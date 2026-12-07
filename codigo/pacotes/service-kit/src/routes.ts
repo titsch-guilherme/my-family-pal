@@ -1,0 +1,193 @@
+import { Headers, type CommandAccepted } from '@mfp/contracts';
+import type { FastifyInstance, FastifyRequest } from 'fastify';
+import type { Actor, RequestContext } from './context.ts';
+import { ConflictError, DuplicateRequestError, UnauthorizedError, ValidationError } from './errors.ts';
+import {
+  IDEMPOTENCY_TTL_SECONDS,
+  fingerprintOf,
+  type IdempotencyRecord,
+  type IdempotencyStore,
+} from './idempotency.ts';
+
+/** JSON Schema (draft-07, validado pelo Ajv nativo do Fastify). */
+export type JsonSchema = Readonly<Record<string, unknown>>;
+
+export interface RouteIdentity {
+  /** Slug do serviço no path (`family`, `nutrition`, `health`...). */
+  readonly slug: string;
+  readonly major: number;
+  readonly name: string;
+}
+
+export const commandRoutePath = ({ slug, major, name }: RouteIdentity): string =>
+  `/api/${slug}/v${major}/commands/${name}`;
+export const queryRoutePath = ({ slug, major, name }: RouteIdentity): string =>
+  `/api/${slug}/v${major}/queries/${name}`;
+
+const IDEMPOTENCY_KEY_FORMAT = /^[A-Za-z0-9._:-]{8,128}$/;
+
+export interface CommandOutput<TResult = unknown> {
+  readonly aggregateId?: string;
+  readonly result?: TResult;
+}
+
+/** Corpo `200` padrão de um command concluído (contrato `CommandAccepted`). */
+export const commandResponse = <TResult>(commandId: string, output: CommandOutput<TResult>): CommandAccepted<TResult> => ({
+  commandId,
+  status: 'completed',
+  ...(output.aggregateId !== undefined ? { aggregateId: output.aggregateId } : {}),
+  ...(output.result !== undefined ? { result: output.result } : {}),
+});
+
+export interface IdempotencyContext {
+  readonly key: string;
+  readonly scope: string;
+  readonly operation: string;
+  readonly fingerprint: string;
+  /**
+   * Monta o registro a gravar junto com o estado e o outbox (store `transactional`).
+   * Use a MESMA `output` devolvida pelo handler: a repetição reproduz exatamente esta resposta.
+   */
+  recordFor(output: CommandOutput): IdempotencyRecord;
+}
+
+export interface CommandContext<TBody> {
+  readonly actor: Actor;
+  readonly body: TBody;
+  readonly ctx: RequestContext;
+  readonly idempotency: IdempotencyContext;
+  readonly request: FastifyRequest;
+}
+
+export interface CommandDefinition<TBody, TResult> extends RouteIdentity {
+  /** JSON Schema do corpo (fonte: `codigo/contratos/<servico>/commands/<Name>.json`, ADR-0018). */
+  readonly bodySchema: JsonSchema;
+  readonly handler: (context: CommandContext<TBody>) => Promise<CommandOutput<TResult>>;
+}
+
+export interface QueryContext<TQuery> {
+  readonly actor: Actor;
+  readonly query: TQuery;
+  readonly ctx: RequestContext;
+  readonly request: FastifyRequest;
+}
+
+export interface QueryDefinition<TQuery, TResult> extends RouteIdentity {
+  readonly querySchema: JsonSchema;
+  readonly handler: (context: QueryContext<TQuery>) => Promise<TResult>;
+}
+
+const requireActor = (request: FastifyRequest): Actor => {
+  if (!request.actor) throw new UnauthorizedError();
+  return request.actor;
+};
+
+const replay = (record: IdempotencyRecord, fingerprint: string): IdempotencyRecord => {
+  if (record.fingerprint !== fingerprint) {
+    throw new ConflictError(
+      'A Idempotency-Key já foi usada com um command ou corpo diferente.',
+      'idempotency-key-reuse',
+    );
+  }
+  return record;
+};
+
+/**
+ * `POST /api/<slug>/v<major>/commands/<Name>`: exige ator autenticado e `Idempotency-Key`,
+ * valida o corpo no JSON Schema, reproduz respostas de repetições (mesma chave + mesmo corpo),
+ * rejeita reuso da chave com corpo diferente (409) e responde `200 CommandAccepted`.
+ */
+export const registerCommand = <TBody, TResult>(app: FastifyInstance, def: CommandDefinition<TBody, TResult>): void => {
+  const store: IdempotencyStore = app.mfp.idempotencyStore;
+
+  app.route({
+    method: 'POST',
+    url: commandRoutePath(def),
+    schema: { body: def.bodySchema },
+    onRequest: (request, _reply, done) => {
+      request.operation = def.name;
+      done();
+    },
+    preValidation: async (request) => {
+      requireActor(request);
+      const key = request.headers[Headers.idempotencyKey];
+      if (typeof key !== 'string' || key.length === 0) {
+        throw new ValidationError('O cabeçalho Idempotency-Key é obrigatório em commands.', [
+          { pointer: `header:${Headers.idempotencyKey}`, detail: 'ausente' },
+        ]);
+      }
+      if (!IDEMPOTENCY_KEY_FORMAT.test(key)) {
+        throw new ValidationError('Idempotency-Key inválida (use UUID/ULID, 8 a 128 caracteres).', [
+          { pointer: `header:${Headers.idempotencyKey}`, detail: 'formato inválido' },
+        ]);
+      }
+    },
+    handler: async (request, reply) => {
+      const actor = requireActor(request);
+      const key = request.headers[Headers.idempotencyKey] as string;
+      const fingerprint = fingerprintOf(def.name, request.body);
+
+      const sendRecord = (record: IdempotencyRecord) =>
+        reply.status(record.status).header('idempotent-replayed', 'true').send(record.body);
+
+      const existing = await store.find(actor.userId, key);
+      if (existing) return sendRecord(replay(existing, fingerprint));
+
+      const idempotency: IdempotencyContext = {
+        key,
+        scope: actor.userId,
+        operation: def.name,
+        fingerprint,
+        recordFor: (output) => ({
+          scope: actor.userId,
+          key,
+          operation: def.name,
+          fingerprint,
+          status: 200,
+          body: commandResponse(key, output),
+          createdAt: new Date().toISOString(),
+          expiresAt: Math.floor(Date.now() / 1000) + IDEMPOTENCY_TTL_SECONDS,
+        }),
+      };
+
+      try {
+        const output = await def.handler({
+          actor,
+          body: request.body as TBody,
+          ctx: request.ctx,
+          idempotency,
+          request,
+        });
+        if (store.mode === 'after-response') await store.save(idempotency.recordFor(output));
+        return await reply.status(200).send(commandResponse(key, output));
+      } catch (error) {
+        if (error instanceof DuplicateRequestError) {
+          const concurrent = await store.find(actor.userId, key);
+          if (concurrent) return sendRecord(replay(concurrent, fingerprint));
+        }
+        throw error;
+      }
+    },
+  });
+};
+
+/** `GET /api/<slug>/v<major>/queries/<Name>`: exige ator autenticado e valida a query string. */
+export const registerQuery = <TQuery, TResult>(app: FastifyInstance, def: QueryDefinition<TQuery, TResult>): void => {
+  app.route({
+    method: 'GET',
+    url: queryRoutePath(def),
+    schema: { querystring: def.querySchema },
+    onRequest: (request, _reply, done) => {
+      request.operation = def.name;
+      done();
+    },
+    preValidation: async (request) => {
+      requireActor(request);
+    },
+    handler: async (request, reply) => {
+      const actor = requireActor(request);
+      const result = await def.handler({ actor, query: request.query as TQuery, ctx: request.ctx, request });
+      return reply.status(200).send(result);
+    },
+  });
+};
