@@ -31,7 +31,7 @@ Cada sub-agente trabalhou em um worktree e uma branch próprios, integrados pelo
 | Admin (`feat/it06-admin-e-landing`) | `web-admin-app`: Vite 8.4.1, monólito modular hexagonal (`users-families`, `catalog`, `assistant-monitoring`) |
 | Landing (`feat/it06-landing-page`) | `landing-page`: Vite com pré-renderização própria (um HTML por rota) e fallback de convite |
 | Revisão holística (`feat/it06-revisao-holistica`) | Revisão de consistência das pastas `00` a `07` e `codigo/README.md`; reconcilia os desvios listados abaixo |
-| Governança e memória (`feat/it06-governanca-e-memoria`) | Este log, `RESUMO.md`, ata da iteração 06, PQ-148 a PQ-188, RISCO-021 a RISCO-026 |
+| Governança e memória (`feat/it06-governanca-e-memoria`) | Este log, `RESUMO.md`, ata da iteração 06, PQ-148 a PQ-197 (PQ-189 a PQ-197 vindas da revisão holística), RISCO-021 a RISCO-026 |
 
 Pastas tocadas: `codigo/` (apps, pacotes, serviços, contratos), `03-arquitetura`, `02-requisitos-nao-funcionais`, `06-qualidade`, `07-devops`, `08-governanca`, `09-memoria-multi-sessao`, `98-prompt`.
 
@@ -59,7 +59,7 @@ Não verificado: deploy, Lambda real (`nodejs26.x`), Cognito real, cold start, d
 
 ## Perguntas em aberto
 
-Consolidadas em `08-governanca/backlog/perguntas-em-aberto.md` (**PQ-148 a PQ-188**, 41 novas). Destaques: `nodejs26.x` em `sa-east-1` (PQ-148, entrou nas 10 mais urgentes, bloqueia o primeiro deploy); dois bundlers e granularidade/versionamento dos remotes (PQ-149 a PQ-152); Swift 6.2 × 6.4.3 no CI (PQ-153); `api-agente` em Fastify ou exceção em Python (PQ-158); geração de contratos e tokens (PQ-166); orçamento do shell e CSP (PQ-183, PQ-184); página pública de exclusão de conta e `.well-known` reais (PQ-180, PQ-182); Cognito real nos frontends (PQ-188). Respondidas por decisão dos agentes e `encaminhadas`: Konsist × task Gradle (PQ-155) e Ajv × zod (PQ-157). Não duplicadas (já existiam): PQ-059, PQ-062, PQ-063, PQ-064, PQ-065, PQ-030, PQ-083, PQ-084, PQ-094.
+Consolidadas em `08-governanca/backlog/perguntas-em-aberto.md` (**PQ-148 a PQ-197**, 50 novas; PQ-189 a PQ-197 da revisão holística). Destaques: `nodejs26.x` em `sa-east-1` (PQ-148, entrou nas 10 mais urgentes, bloqueia o primeiro deploy); dois bundlers e granularidade/versionamento dos remotes (PQ-149 a PQ-152); Swift 6.2 × 6.4.3 no CI (PQ-153); `api-agente` em Fastify ou exceção em Python (PQ-158); geração de contratos e tokens (PQ-166); orçamento do shell e CSP (PQ-183, PQ-184); página pública de exclusão de conta e `.well-known` reais (PQ-180, PQ-182); Cognito real nos frontends (PQ-188). Respondidas por decisão dos agentes e `encaminhadas`: Konsist × task Gradle (PQ-155) e Ajv × zod (PQ-157). Não duplicadas (já existiam): PQ-059, PQ-062, PQ-063, PQ-064, PQ-065, PQ-030, PQ-083, PQ-084, PQ-094.
 
 ## Próximos passos sugeridos
 
@@ -76,4 +76,4 @@ Consolidadas em `08-governanca/backlog/perguntas-em-aberto.md` (**PQ-148 a PQ-18
 - O workspace pnpm usa `allowBuilds` explícito e exceções de idade mínima (`webpack-cli@7.3.2`, `webpack-dev-server@6.2.0`); remova as exceções quando a idade mínima passar.
 - Dois ADRs (0031, 0033) ainda listam como "em aberto" o que a implementação já decidiu (Konsist, Ajv).
 - Aging: nenhuma mudança. Os seis logs têm menos de 30 dias e, pela regra "5 mais recentes **ou** menos de 30 dias", permanecem em `logs/`; a iteração 01 sai das 5 mais recentes mas continua quente até 2027-01-05.
-- Próximo ADR livre: **ADR-0035**. Próximo PQ livre: **PQ-189**. Próximo risco livre: **RISCO-027**.
+- Próximo ADR livre: **ADR-0035**. Próximo PQ livre: **PQ-198**. Próximo risco livre: **RISCO-027**.
