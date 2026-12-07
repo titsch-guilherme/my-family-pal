@@ -108,6 +108,8 @@ Depende de: EP-03, EP-05. Bloqueado por: validade/uso do convite, convite sem ap
 
 Depende de: EP-04, EP-05. Bloqueado por: iOS universal, seletor de tema, dispositivos de referência.
 
+Atualização (iteração 06): a **fundação de código** dos apps já existe em `codigo/apps` (`app-android`, `app-ios`, `web-app` com microfrontends, `web-admin-app`), no formato de ADR-0031 e ADR-0032 (`web-app` com webpack/Module Federation, não Vite); faltam as telas completas, a integração real com Cognito e a geração de contratos e tokens (PQ-166, PQ-187, PQ-188). Bloqueios técnicos novos: PQ-148, PQ-153, PQ-183.
+
 ### EP-08 — Landing page comercial
 
 | Item | Origem |
@@ -117,6 +119,8 @@ Depende de: EP-04, EP-05. Bloqueado por: iOS universal, seletor de tema, disposi
 | Analytics e consentimento de cookies (se adotados) | RNF-LANDING-PRIV-001 |
 
 Depende de: EP-03. Bloqueado por: landing entra no lançamento ou antes (lista de espera), analytics, CMS vs repositório.
+
+Atualização (iteração 06): a fundação da `landing-page` (Vite com pré-renderização própria e fallback de convite) já existe em `codigo/apps/landing-page`; faltam ids das lojas, `.well-known` reais, página pública de exclusão de conta e cabeçalhos por ambiente (PQ-178, PQ-180 a PQ-182).
 
 ### EP-09 — Assistente mínimo
 

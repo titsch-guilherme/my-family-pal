@@ -1,14 +1,14 @@
 ---
 id: GOV-PERGUNTAS-EM-ABERTO
 status: rascunho
-deriva_de: [00-visao/roadmap/README.md, 01-requisitos-funcionais, 02-requisitos-nao-funcionais, 03-arquitetura, 05-design, 07-devops]
+deriva_de: [00-visao/roadmap/README.md, 01-requisitos-funcionais, 02-requisitos-nao-funcionais, 03-arquitetura, 05-design, 07-devops, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md]
 afeta: [08-governanca/backlog, todas as pastas 00 a 07]
 atualizado: 2026-12-07
 ---
 
 # Registro consolidado de perguntas em aberto
 
-Consolida **todas** as perguntas em aberto encontradas nas pastas `00` a `07` em 2026-12-07 (iteração 5), com IDs `PQ-NNN` e referência aos IDs originais (`VIS-PQ-`, `IDF-P-`, `IA-P-`, `ALI-P-`, `SAU-P-`, `BKO-P-`) ou à posição na lista do documento de origem. Perguntas equivalentes de agentes diferentes foram **deduplicadas** em uma única linha, com todas as origens listadas.
+Consolida **todas** as perguntas em aberto encontradas nas pastas `00` a `07` em 2026-12-07 (iteração 5; a iteração 6 acrescentou PQ-148 a PQ-188), com IDs `PQ-NNN` e referência aos IDs originais (`VIS-PQ-`, `IDF-P-`, `IA-P-`, `ALI-P-`, `SAU-P-`, `BKO-P-`) ou à posição na lista do documento de origem. Perguntas equivalentes de agentes diferentes foram **deduplicadas** em uma única linha, com todas as origens listadas.
 
 **Este arquivo é o registro mestre.** Cada documento de origem continua com sua seção "Perguntas em aberto" (a pergunta nasce junto do contexto), mas a decisão é registrada aqui e na [ata](../atas-e-decisoes/README.md); depois, o documento de origem é atualizado e a linha é marcada `respondida`. Sem datas: a fase a que a pergunta bloqueia vem do [roadmap](../../00-visao/roadmap/README.md).
 
@@ -41,17 +41,19 @@ Critério: bloqueiam o início da Fase 0 ou têm risco de retrabalho/rejeição 
 | # | PQ | Pergunta (resumo) | Por que é urgente |
 |---|---|---|---|
 | 1 | [PQ-067](#pq-067) | Região AWS primária: `sa-east-1` ou `us-east-1`? **Encaminhada**: ADR-0002 propõe `sa-east-1` | Define contas, IaC, latência, custo e LGPD; muda cada pilha. Basta aprovar ou rejeitar o ADR-0002 |
-| 2 | [PQ-059](#pq-059) | Sign in with Apple (ou login equivalente) por exigência da Diretriz 4.8 da App Store, em conflito com "login só Google" | Risco de rejeição na loja; muda Cognito, RF de autenticação e design |
-| 3 | [PQ-053](#pq-053) | Bedrock: inferência em outra região é aceitável com dados de saúde/menores? | Define a região do modelo e a base legal (transferência internacional) |
-| 4 | [PQ-038](#pq-038) | Provedor/modelo de LLM e orçamento/cota por família. **Encaminhada em parte**: ADR-0024 (Bedrock) e RNF-CUSTOS-006 (teto) | Sem isso não há custo previsível nem PoC de AgentCore comparável |
-| 5 | [PQ-068](#pq-068) | Orçamento mensal por ambiente (`dev`, `prod`) | Budgets, alarmes e `RNF-CUSTOS-*` precisam do número; define custos fixos aceitos |
-| 6 | [PQ-020](#pq-020) | Validade e uso do link de convite; nome editável pelo convidado | Regra central de convites; já refletida em RF e contratos como sugestão |
-| 7 | [PQ-021](#pq-021) | Convite com app não instalado: deferred deep link vs página web de fallback. **Encaminhada**: ADR-0023 | Decide a arquitetura de `/invite/{token}` e o risco do fluxo principal da Fase 0 |
+| 2 | [PQ-148](#pq-148) | Runtime `nodejs26.x` do Lambda disponível em `sa-east-1`? Se não, imagem de container (plano B do ADR-0033) | **Bloqueia o primeiro deploy** de qualquer serviço: a stack inteira (Node 26) assume o runtime; a checagem é barata e depende da região (PQ-067) |
+| 3 | [PQ-059](#pq-059) | Sign in with Apple (ou login equivalente) por exigência da Diretriz 4.8 da App Store, em conflito com "login só Google" | Risco de rejeição na loja; muda Cognito, RF de autenticação e design |
+| 4 | [PQ-053](#pq-053) | Bedrock: inferência em outra região é aceitável com dados de saúde/menores? | Define a região do modelo e a base legal (transferência internacional) |
+| 5 | [PQ-038](#pq-038) | Provedor/modelo de LLM e orçamento/cota por família. **Encaminhada em parte**: ADR-0024 (Bedrock) e RNF-CUSTOS-006 (teto) | Sem isso não há custo previsível nem PoC de AgentCore comparável |
+| 6 | [PQ-068](#pq-068) | Orçamento mensal por ambiente (`dev`, `prod`) | Budgets, alarmes e `RNF-CUSTOS-*` precisam do número; define custos fixos aceitos |
+| 7 | [PQ-021](#pq-021) | Convite com app não instalado: deferred deep link vs página web de fallback. **Encaminhada**: ADR-0023 (a landing já implementa a página de fallback; faltam ids de lojas e `.well-known`, PQ-178 e PQ-182) | Decide a arquitetura de `/invite/{token}` e o risco do fluxo principal da Fase 0 |
 | 8 | [PQ-022](#pq-022) | Quem entra com Google sem convite cria a própria família? E várias famílias por pessoa (PQ-023)? | Modelo de dados, claims do token e primeira experiência |
 | 9 | [PQ-024](#pq-024) | Quem pode convidar e como alguém vira administrador? Quem é responsável por um menor (PQ-025)? | Matriz de permissões do serviço e do assistente |
 | 10 | [PQ-050](#pq-050) | Validação jurídica de LGPD para dados de saúde e de menores (e DPO) | Condiciona consentimento, retenção e exclusão; risco regulatório |
 
-Seguem de perto (também Alta): PQ-026 (menor com conta e assistente), PQ-028 (dados de saúde entre adultos), PQ-040 (confirmação por botão), PQ-041 (lista de ações sensíveis), PQ-073/PQ-063 (ambiente `dev` e administradores do backoffice), PQ-061 (Cognito: plano e token handler).
+Mudanças em relação à iteração 5: entra PQ-148 (nova, bloqueante técnica); sai PQ-020 (validade do convite), já refletida em RF e contratos como sugestão, que segue de perto.
+
+Seguem de perto (também Alta): PQ-020 (validade do convite), PQ-180 (página pública de exclusão de conta, exigida pelas lojas), PQ-182 (`.well-known` reais), PQ-188 (Cognito real nos frontends web), PQ-026 (menor com conta e assistente), PQ-028 (dados de saúde entre adultos), PQ-040 (confirmação por botão), PQ-041 (lista de ações sensíveis), PQ-073/PQ-063 (ambiente `dev` e administradores do backoffice), PQ-061 (Cognito: plano e token handler).
 
 ## Registro completo
 
@@ -273,6 +275,54 @@ Já consolidadas em outras linhas: `BKO-P-01` (PQ-063), `BKO-P-02` (PQ-019), `BK
 | PQ-135 | Quais indicadores de qualidade do assistente o backoffice mostra? | BKO-P-11; ligada a `06-qualidade/avaliacao-do-assistente` | Volume, sucesso/recusa/erro por ferramenta, confirmações (apresentadas, aceitas, recusadas, expiradas), latência e custo estimado | VIS-FASE-0 | Baixa |
 | PQ-136 | O usuário é avisado quando é bloqueado? Como contesta (canal e prazo)? | BKO-P-12; ligada a RNF-PRIV-012 (canal do titular) | Mensagem de conta bloqueada com contato do suporte; canal e prazo a definir | VIS-FASE-0 | Média |
 
+### 14. Iteração 06: arquitetura dos apps, frontends e microsserviços
+
+Perguntas locais dos ADRs 0031 a 0034, do catálogo de módulos e dos READMEs de componente (`03-arquitetura/02-por-componente/*`, `codigo/apps/*`), consolidadas em 2026-12-07 (iteração 6). Onde já havia pergunta equivalente, a linha nova aponta a existente em vez de duplicá-la: PQ-059 (Sign in with Apple), PQ-062 (PWA e token handler do web-app), PQ-064 e PQ-065 (allowlist de IP e dados de famílias no backoffice), PQ-063 (administradores e papéis), PQ-030 (exclusão de conta), PQ-083 (push), PQ-084 (offline), PQ-094 (tokens, Style Dictionary e fontes), PQ-004 e PQ-077 (idiomas e CMS da landing), PQ-046 e PQ-078 (linguagem do agente), PQ-020, PQ-021 e PQ-138 (convite). Origens novas: `ADR-0031` a `ADR-0034`, `MOD #n` = `03-arquitetura/01-sistema/09-modulos-e-camadas/README.md`, `ARQ-C/<componente> #n`, `COD/<app> #n` = `codigo/apps/<app>/README.md`.
+
+| PQ | Pergunta | Origem | Bloqueia | Prioridade |
+|---|---|---|---|---|
+| PQ-148 <a id="pq-148"></a> | **O runtime gerenciado `nodejs26.x` do Lambda existe em `sa-east-1`** (anunciado em 20/11/2026, regiões não listadas) e com que patch? Decidir entre runtime gerenciado (patch automático) e imagem de container (versão exata, plano B do ADR-0033). Verificar na conta `dev` **antes do primeiro deploy** (ver RISCO-021) | ADR-0033 #1; ARQ-C/servicos-cqrs #3 | VIS-FASE-0 | Alta |
+| PQ-149 | Dois bundlers (webpack/Module Federation no `web-app`; Vite no `web-admin-app` e na `landing-page`): aceitar o custo ou convergir (Rspack em tudo, ou MF com Vite)? (ver RISCO-022) | ADR-0032 #1 | VIS-FASE-1 | Média |
+| PQ-150 | Granularidade dos remotes do `web-app`: 1 por domínio (9, proposto, espelha o mobile) ou agrupar por serviço (`family`+`account`, `foods`+`recipes`+`menu`, `workouts`+`goals`, `home`, `assistant`)? | ADR-0032 #2; MOD #1 | VIS-FASE-0 | Média |
+| PQ-151 | Versionamento e compatibilidade shell ↔ remote: "versão atual + anterior" do contrato de entrada ou `config.json` fixando versões por caminho versionado (`/app/remotes/<id>/<versão>/`, rollback atômico do conjunto)? Hoje os remotes usam caminho fixo (`/app/remotes/<id>/`) | ADR-0032 #3; MOD #2; ARQ-C/web-app #4 | VIS-FASE-0 | Média |
+| PQ-152 | Os remotes ficam no bucket do `web-app` (proposto) ou cada um ganha prefixo e permissão de deploy próprios no IaC? | ADR-0032 #4 | VIS-FASE-0 | Baixa |
+| PQ-153 | iOS: `swift-tools-version` 6.2 (limite do toolchain local, Swift 6.2/Xcode 26.0.1) × toolchain 6.4.3 (`.swift-version`): o CI compila também com 6.2 ou só com 6.4.3? Quando atualizar as máquinas e subir os manifestos para 6.4? (ver RISCO-024) | ADR-0031 #3; MOD #5; ARQ-C/app-ios #3 | VIS-FASE-0 | Média |
+| PQ-154 | JDK do toolchain Gradle: 17 (mínimo do AGP) ou 21? A máquina local tem JDK 18 (e funcionou) | ADR-0031 #4 | VIS-FASE-0 | Baixa |
+| PQ-155 | Teste de arquitetura do Android: Konsist ou task Gradle própria? **[encaminhada — resposta adotada na fundação: task `verifyArchitecture` (Konsist 0.18 não suporta Kotlin 2.5); aguarda o ADR-0031 registrá-la e ser aprovado; migrar quando o Konsist suportar]** | ADR-0031 #1; ARQ-C/app-android #0 | VIS-FASE-0 | Baixa |
+| PQ-156 | Gatilho para dividir um domínio mobile em módulos por camada (ex.: `assistant`): proposta > ~15 mil linhas ou build do módulo > 60 s | ADR-0031 #2 | VIS-FASE-2 | Baixa |
+| PQ-157 | Validação de entrada nos serviços: Ajv + JSON Schema ou zod? **[encaminhada — resposta adotada no template: schema de rota do Fastify (Ajv) a partir dos JSON Schema dos contratos; aguarda o ADR-0033 registrá-la e ser aprovado]** | ADR-0033 #2 | VIS-FASE-0 | Baixa |
+| PQ-158 | O `api-agente` adota Fastify (recomendação do ADR-0033) ou segue aberto à exceção em Python (ADR-0016)? Depende da PoC do AgentCore (ver PQ-046, PQ-078, PQ-048) | ADR-0033 #3 | VIS-FASE-0 | Média |
+| PQ-159 | Formato de log da Lambda (texto × JSON nos *logging controls*) para não reembrulhar as linhas JSON do pino: confirmar no template com uma implantação real | ADR-0033 #4 | VIS-FASE-0 | Média |
+| PQ-160 | Atualização automática de dependências: Renovate (agrupa por ecossistema, cobre Gradle e SwiftPM) ou Dependabot? Defasagem mínima de publicação (idade mínima do pnpm; a fundação sugeriu 30 dias) e as exceções por versão publicada no mesmo dia do pedido (ver RISCO-025) | ADR-0034 #1 | VIS-FASE-0 | Média |
+| PQ-161 | Turborepo/Nx agora ou só quando o CI passar de um limite (ex.: 10 min por PR)? | ADR-0034 #2 | VIS-FASE-1 | Baixa |
+| PQ-162 | A IaC (`codigo/infra`, CDK) entra no mesmo workspace pnpm (hoje não está em `pnpm-workspace.yaml`)? | ADR-0034 #3 | VIS-FASE-0 | Média |
+| PQ-163 | `home` (painel do dia) lê de vários serviços por portas próprias (proposto) ou por uma query de composição no back-end (ex.: `QRY-GetTodayDashboard`)? | MOD #3 | VIS-FASE-0 | Média |
+| PQ-164 | API do `assistant-monitoring` do backoffice (rota administrativa do `api-agente` ou serviço próprio de auditoria) e convenção das rotas administrativas: o esqueleto do `web-admin-app` usa `/api/<serviço>/v1/queries\|commands/Admin<Nome>` no host `admin.` (proposta do agente de implementação); conferir com ADR-0003, `servicos-cqrs` e o catálogo CQRS; publicar os contratos admin em `codigo/contratos` | MOD #4; ARQ-C/web-admin-app #5 | VIS-FASE-0 | Média |
+| PQ-165 | iOS: o `.xcodeproj` não é versionado (XcodeGen); confirmar que o CI roda `scripts/generate-project.sh` antes do build; alinhar nomes de pacote `MFPFeature<Nome>` e diretório `<Nome>` | ARQ-C/app-ios #4, #5 | VIS-FASE-0 | Baixa |
+| PQ-166 | Geração de código a partir de `codigo/contratos` (JSON Schema → TS/Kotlin/Swift, ADR-0018) e de tokens (Style Dictionary, ADR-0025; ver PQ-094): hoje Android e iOS têm DTOs manuais, os tokens foram transcritos à mão e o DTO de `ListFamilyMembers` no web é provisório | ARQ-C/app-ios #6; ARQ-C/app-android #0; ARQ-C/servicos-cqrs #4 | VIS-FASE-0 | Média |
+| PQ-167 | `@mfp/contracts`: adotar subpath exports e abrir `ServiceSlug` (hoje fechado em `family`/`nutrition`/`health`) para novos serviços | ARQ-C/servicos-cqrs #4 | VIS-FASE-0 | Média |
+| PQ-168 | Medir a meta `RNF-CQRS-DESEMP-003` (init da função p95 <= 500 ms com Fastify + Ajv) em Lambda real; minificar o bundle esbuild para reduzir o init | RNF-C/servicos-cqrs (`RNF-CQRS-DESEMP-003`) | VIS-FASE-0 | Média |
+| PQ-169 | Política do ator de desenvolvimento (`x-dev-actor`): só nos ambientes `local` e `test`, nunca em `dev`/`prod`; confirmar como regra e como teste de CI | `codigo/pacotes/service-kit` e `_template-servico` (decisão do agente) | VIS-FASE-0 | Média |
+| PQ-170 | Powertools Metrics e Tracer (2.37.0) ainda não ligados no template: entram com o primeiro serviço real e a pilha de observabilidade (ADR-0010, ADR-0011)? | ARQ-C/servicos-cqrs #5 | VIS-FASE-0 | Baixa |
+| PQ-171 | Android: `compileSdk` 37.1 é exigido pelos AARs atuais (Compose 1.13, hilt-navigation-compose 1.4); confirmar `targetSdk` 37 ou manter menor até a exigência da Play | ARQ-C/app-android #0 | VIS-FASE-0 | Média |
+| PQ-172 | Android: workaround do Hilt 2.61 (força `kotlin-metadata-jvm` 2.5.0 porque o Hilt não lê metadados do Kotlin 2.5): aceitar até o Hilt suportar nativamente e definir quem revisa a cada atualização (ver RISCO-023) | ARQ-C/app-android #0 | VIS-FASE-0 | Média |
+| PQ-173 | Android: refinar os breakpoints do ADR-0028 no shell (`NavigationSuiteScaffold`, barra x rail) | ARQ-C/app-android (tabela do módulo `:app`); ADR-0028 | VIS-FASE-0 | Baixa |
+| PQ-174 | `web-admin-app`: generalizar `NavItem`/`NavIcon`/`FeatureModule` de `@mfp/web-navigation` para ids de qualquer app (`FeatureModule<TId>`) ou manter o `navEntry` local do backoffice | ARQ-C/web-admin-app #3 | VIS-FASE-1 | Baixa |
+| PQ-175 | `web-admin-app`: autorização por grupo do Cognito na UI (`cognito:groups`): ler do token de acesso ou de identidade e como esconder rotas por papel enquanto a API administrativa não existe (ver PQ-063) | ARQ-C/web-admin-app #4 | VIS-FASE-0 | Média |
+| PQ-176 | Extrair o núcleo comum do check de arquitetura hoje copiado em três lugares (`web-app/tooling`, `web-admin-app/tooling`, `landing-page/scripts`) para um pacote do workspace (ver RISCO-026) | ARQ-C/web-admin-app #6 | VIS-FASE-1 | Baixa |
+| PQ-177 | Formato real do token de convite (assumido 16 a 128 caracteres `[A-Za-z0-9_-]`) e como enviá-lo a `QRY-GetInvitePreview`: query string (usada) expõe o token em logs de acesso; alternativas: cabeçalho ou POST (ver PQ-020, PQ-138) | ARQ-C/landing-page #4; COD/landing-page #1 | VIS-FASE-0 | Média |
+| PQ-178 | Ids reais da Play Store e da App Store (hoje placeholders em `store-links.ts`) | ARQ-C/landing-page #4; COD/landing-page #2 | VIS-FASE-0 | Média |
+| PQ-179 | Textos finais de marketing, privacidade e termos da landing (hoje placeholders coerentes com `00-visao`); analytics de marketing e consentimento de cookies (ver PQ-004, PQ-077, PQ-050) | ARQ-C/landing-page #1; COD/landing-page #4 | VIS-FASE-0 | Média |
+| PQ-180 | Página pública de exclusão de conta (exigida pelas lojas; ainda não criada) e seu vínculo com o fluxo de exclusão de PQ-030 | COD/landing-page #4 | VIS-FASE-0 | Alta |
+| PQ-181 | Cabeçalhos da CloudFront por ambiente (`Referrer-Policy`, `X-Robots-Tag: noindex` fora de prod, robots) a implementar no IaC | COD/landing-page #5 | VIS-FASE-0 | Média |
+| PQ-182 | Arquivos `.well-known` reais (`assetlinks.json`, `apple-app-site-association`) no deploy: hoje só exemplos fora de `public/`; dependem dos ids das lojas e das assinaturas dos apps (ver PQ-021, PQ-178) | COD/landing-page; ADR-0023 | VIS-FASE-0 | Alta |
+| PQ-183 | `web-app`: orçamento do shell: ~230 a 260 KB gzip medidos contra 200 KB de `RNF-WEB-DESEMP-002`; aceitar outro limite ou cortar (CSS fora do JS, peso do React Router 8) (ver RISCO-022) | ARQ-C/web-app #5 | VIS-FASE-0 | Média |
+| PQ-184 | `web-app`: extrair o CSS para arquivo (mini-css-extract-plugin) para tirar `'unsafe-inline'` de `style-src` na CSP e ~34 KB gzip do JS inicial | ARQ-C/web-app #3 | VIS-FASE-0 | Média |
+| PQ-185 | `web-app`: pré-carregar todos os remotes após o primeiro render (atual, para montar a navegação) ou declarar os `navItems` estaticamente em `@mfp/web-navigation` e carregar remotes só por rota | ARQ-C/web-app #6 | VIS-FASE-1 | Baixa |
+| PQ-186 | `web-app`: ligar o `aws-rum-web` (CloudWatch RUM, ADR-0012) atrás da porta de telemetria e enviar os sourcemaps ao RUM | ARQ-C/web-app (telemetria); ADR-0012 | VIS-FASE-0 | Média |
+| PQ-187 | Fontes DM Sans e Fraunces ainda não empacotadas em nenhuma plataforma (ADR-0029; ver PQ-094) | ADR-0029; fundações dos apps | VIS-FASE-0 | Média |
+| PQ-188 | Integração real com o Cognito nos frontends web (hoje porta de sessão com adaptador de desenvolvimento) e troca do DTO provisório de `ListFamilyMembers` pelo contrato gerado (ver PQ-166, PQ-062) | ARQ-C/web-app; `@mfp/web-auth` | VIS-FASE-0 | Alta |
+
 ## Perguntas encaminhadas
 
 Perguntas com resposta **proposta** em RNF ou ADR (status `proposto`). Não estão decididas: aprovar o documento indicado fecha a pergunta (ou a parte indicada); rejeitar a reabre.
@@ -298,6 +348,8 @@ Perguntas com resposta **proposta** em RNF ou ADR (status `proposto`). Não est�
 | PQ-101 | RNF-DISP-001; RNF-DISP-003 | — (o sintético de `/` e `/app` em `alertas-e-slos.md` foi alinhado a 99,5%; subir para 99,9% exige mudar o RNF) |
 | PQ-102 | RNF-MANUT-005 | — |
 | PQ-106 | ADR-0008 | — |
+| PQ-155 | ADR-0031 | Registrar no ADR a task Gradle `verifyArchitecture` em lugar do Konsist |
+| PQ-157 | ADR-0033 | Registrar no ADR a escolha do Ajv (já aplicada no template) |
 
 ## Observações sobre este registro
 
@@ -306,3 +358,4 @@ Perguntas com resposta **proposta** em RNF ou ADR (status `proposto`). Não est�
 3. **Módulos 02, 03 e 05** (iteração 5, revisão de consistência): perguntas `ALI-P-*`, `SAU-P-*` e `BKO-P-*` incorporadas como PQ-107 a PQ-136 ou fundidas nas linhas existentes indicadas no início de cada seção.
 4. **Revisão de consistência (2026-12-07):** PQ-137 a PQ-143 vieram da revisão holística entre documentos (convite indisponível sem nomes, reuso do link de convite, texto do menor para não responsáveis, auditoria do assistente, confirmação condicional, slug `health` × `/api/health`, ator da busca de alimentos).
 4. **Fora do registro:** perguntas dos templates (`_template-*`) e de `04-componentes/_template-componente` ("nenhuma"); `00-visao/README.md` e `02-requisitos-nao-funcionais/README.md` apenas apontam para os documentos de origem.
+5. **Iteração 06 (2026-12-07):** PQ-148 a PQ-188 (41 perguntas) vêm das perguntas locais dos ADRs 0031 a 0034, do catálogo de módulos e dos READMEs de componente e de `codigo/apps`, na seção 14. Perguntas que já existiam (PQ-059, PQ-062, PQ-063, PQ-064, PQ-065, PQ-030, PQ-083, PQ-084, PQ-094, PQ-004, PQ-077, PQ-046, PQ-078, PQ-020, PQ-021, PQ-138) **não foram duplicadas**: as linhas novas as citam. Duas já têm resposta adotada pelos agentes (PQ-155 e PQ-157, `encaminhadas`); o ADR correspondente ainda precisa registrá-las. PWA e token handler do `web-app` permanecem em PQ-062.
