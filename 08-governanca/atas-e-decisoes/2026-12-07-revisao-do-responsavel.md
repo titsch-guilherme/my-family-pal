@@ -91,3 +91,13 @@ O responsável revisou a documentação das iterações 05 e 06 (ADRs, itens de 
 4. Responder as 10 perguntas mais urgentes restantes.
 5. Retomar os adiados nos gatilhos da seção 1.4.
 6. Próximo número livre de ADR: **ADR-0037**.
+
+## Adendo — respostas do responsável a perguntas novas (2026-12-07)
+
+| PQ | Decisão |
+|---|---|
+| PQ-204 | Se o **único administrador** ou o **único adulto ativo** exclui a conta, **a família deixa de existir** (excluída com perfis de menores, convites e dados; os outros adultos perdem o acesso). Aplicado em `RN-IDF-AUTH-010` e `RF-IDF-AUTH-010` |
+| PQ-199 | Aceito: o custo ocioso estimado de `prod` cabe nos US$ 50/mês |
+| PQ-212 | Aceito: US$ 50/mês cobre o piloto; rever antes do lançamento público ou ao chegar a ~25 famílias ativas |
+| PQ-215 | Adiada ("nada foi criado ainda"): destino do conteúdo compartilhado na exclusão de conta — `09-memoria-multi-sessao/decisoes-adiadas.md` ADI-011 |
+

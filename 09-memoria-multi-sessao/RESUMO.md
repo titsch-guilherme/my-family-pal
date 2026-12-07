@@ -45,7 +45,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 
 ## Pendências abertas
 
-- **Perguntas ao responsável:** `08-governanca/backlog/perguntas-em-aberto.md`: 231 perguntas (PQ-001 a PQ-231). 30 respondidas e 5 adiadas; as demais seguem abertas ou encaminhadas e estão agrupadas por fase e prioridade em `decisoes-adiadas.md` §3. As 10 mais urgentes estão no topo do registro (PQ-148 `nodejs26.x` em `us-east-1`, PQ-191, PQ-180, PQ-182, PQ-188 …).
+- **Perguntas ao responsável:** `08-governanca/backlog/perguntas-em-aberto.md`: 231 perguntas (PQ-001 a PQ-231). 33 respondidas e 6 adiadas; as demais seguem abertas ou encaminhadas e estão agrupadas por fase e prioridade em `decisoes-adiadas.md` §3. As 10 mais urgentes estão no topo do registro (PQ-148 `nodejs26.x` em `us-east-1`, PQ-191, PQ-180, PQ-182, PQ-188 …).
 - **Decisões adiadas:** `09-memoria-multi-sessao/decisoes-adiadas.md`. **Confira os gatilhos antes de começar qualquer componente, épico ou fase.**
 - **Código pendente da iteração 07:** check da landing aceitar GA4 pós-consentimento; criar `.github/workflows/*.yml`, scripts do ambiente local e `codigo/infra/envs/*`; alinhar as portas do ADR-0035.
 - **Contratos:** catálogo CQRS completo só para identidade e família; faltam os de alimentação, saúde e da API do backoffice.

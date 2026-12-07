@@ -195,7 +195,7 @@ Cenário: Mesma regra de destino
 
 **Como** usuário, **quero** excluir minha conta pelo meu perfil, **para** exercer meu direito de apagar meus dados.
 
-- Origem: (decidido em 2026-12-07, PQ-030). Regras: `RN-IDF-AUTH-010`. Comando: `CMD-DeleteUserAccount`. Status: proposto.
+- Origem: (decidido em 2026-12-07, PQ-030 e PQ-204; PQ-215 adiada). Regras: `RN-IDF-AUTH-010`. Comando: `CMD-DeleteUserAccount`. Status: proposto.
 - Componentes: app-android, app-ios, web-app, servico-identidade-familia.
 
 ```gherkin
@@ -207,18 +207,16 @@ Cenário: Excluir conta
   Dado que o usuário é adulto ativo e escolheu "Excluir conta"
   Quando ele se reautentica e confirma na confirmação reforçada
   Então a conta e os dados dele dentro da família são excluídos
-  E o conteúdo compartilhado que ele criou (ex.: receitas) permanece na família
+  E o destino do conteúdo compartilhado que ele criou (ex.: receitas) segue a decisão da PQ-215 (adiada)
   E o app mostra a tela de introdução
 
-Cenário: Último administrador com outros adultos
-  Dado que o usuário é o único administrador e há outros adultos ativos
+Cenário: Único administrador ou único adulto ativo
+  Dado que o usuário é o único administrador ou o único adulto ativo da família
   Quando ele escolhe "Excluir conta"
-  Então o app pede que ele promova outro administrador antes
-
-Cenário: Único adulto ativo
-  Dado que o usuário é o único adulto ativo
-  Quando ele escolhe "Excluir conta"
-  Então a confirmação reforçada diz que a família, os perfis de menores e os dados dela também serão excluídos
+  Então a confirmação reforçada diz que a família deixa de existir
+  E lista quem perde o acesso (outros adultos) e o que é excluído (perfis de menores, convites e dados da família)
+  Quando ele confirma
+  Então a conta e a família são excluídas
 
 Cenário: Menor com conta vinculada
   Dado que o usuário é menor com conta vinculada

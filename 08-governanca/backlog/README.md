@@ -196,7 +196,7 @@ Depende de: EP-04. Se a App Store ainda exigir Sign in with Apple, abrir item pa
 |---|---|
 | Dashboard de custos AWS e LLM (no `web-admin-app` ou num app de infra, PQ-198) | PQ-038 |
 | Budgets: **dev US$ 20/mês e prod US$ 50/mês**, com alarmes e detecção de anomalia | PQ-068; RNF-CUSTOS-003 |
-| Conferir se o custo ocioso de `prod` cabe no orçamento (PQ-199) | PQ-068, PQ-069 |
+| ~~Conferir se o custo ocioso de `prod` cabe no orçamento (PQ-199)~~ respondida: cabe; US$ 50 cobre o piloto (PQ-212) | PQ-068, PQ-069 |
 
 Depende de: EP-01, EP-10.
 
