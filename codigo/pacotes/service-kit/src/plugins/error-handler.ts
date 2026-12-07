@@ -1,0 +1,103 @@
+import type { ProblemDetails } from '@mfp/contracts';
+import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import { DomainError, ERROR_TYPE_BASE, type ErrorFieldDetail } from '../errors.ts';
+
+export const PROBLEM_CONTENT_TYPE = 'application/problem+json; charset=utf-8';
+
+/** `ProblemDetails` do contrato + `traceId` (todo erro devolvido ao cliente carrega o trace id; padroes-obrigatorios §2). */
+export type ServiceProblem = ProblemDetails & { readonly traceId?: string };
+
+const TITLES: Readonly<Record<number, string>> = {
+  400: 'Requisição inválida',
+  401: 'Não autenticado',
+  403: 'Acesso negado',
+  404: 'Não encontrado',
+  405: 'Método não permitido',
+  409: 'Conflito',
+  413: 'Corpo grande demais',
+  415: 'Tipo de mídia não suportado',
+  422: 'Regra de negócio violada',
+  429: 'Muitas requisições',
+};
+
+const titleFor = (status: number): string => TITLES[status] ?? (status >= 500 ? 'Erro interno' : 'Erro');
+
+interface AjvIssue {
+  readonly instancePath?: string;
+  readonly message?: string;
+  readonly params?: { readonly missingProperty?: string; readonly additionalProperty?: string };
+}
+
+const pointerOf = (issue: AjvIssue, context: string | undefined): string => {
+  const base = issue.instancePath ?? '';
+  const extra = issue.params?.missingProperty ?? issue.params?.additionalProperty;
+  const pointer = extra ? `${base}/${extra}` : base;
+  return context === 'querystring' ? `?${pointer.replace(/^\//, '')}` : pointer || '/';
+};
+
+const fieldErrors = (error: FastifyError): ErrorFieldDetail[] =>
+  ((error.validation ?? []) as AjvIssue[]).map((issue) => ({
+    pointer: pointerOf(issue, error.validationContext),
+    detail: issue.message ?? 'valor inválido',
+  }));
+
+export const buildProblem = (
+  request: FastifyRequest,
+  status: number,
+  code: string,
+  detail: string | undefined,
+  errors?: ReadonlyArray<ErrorFieldDetail>,
+): ServiceProblem => ({
+  type: `${ERROR_TYPE_BASE}/${code}`,
+  title: titleFor(status),
+  status,
+  ...(detail ? { detail } : {}),
+  instance: request.url.split('?')[0] ?? request.url,
+  code,
+  ...(request.ctx ? { correlationId: request.ctx.correlationId, traceId: request.ctx.traceId } : {}),
+  ...(errors && errors.length > 0 ? { errors } : {}),
+});
+
+export const sendProblem = (reply: FastifyReply, problem: ServiceProblem): FastifyReply =>
+  reply.status(problem.status).header('content-type', PROBLEM_CONTENT_TYPE).send(JSON.stringify(problem));
+
+/**
+ * RFC 9457 em todos os erros. Erros de domínio/autorização viram 4xx com `code` estável; validação
+ * do schema vira 400 com `errors[]` (JSON Pointer); qualquer outra coisa vira 500 genérico — detalhes
+ * internos só no log (nunca na resposta).
+ */
+export const installErrorHandler = (app: FastifyInstance): void => {
+  app.setErrorHandler((error: FastifyError | DomainError, request, reply) => {
+    const log = request.log;
+    const operation = request.operation ?? 'unknown';
+
+    if (error instanceof DomainError) {
+      log.warn({ operation, outcome: 'rejected', error_code: error.code }, 'request rejected');
+      return sendProblem(reply, buildProblem(request, error.status, error.code, error.message, error.errors));
+    }
+
+    const fe = error as FastifyError;
+    if (fe.validation) {
+      log.warn({ operation, outcome: 'rejected', error_code: 'validation-failed' }, 'request rejected');
+      return sendProblem(
+        reply,
+        buildProblem(request, 400, 'validation-failed', 'O corpo ou os parâmetros não atendem ao contrato.', fieldErrors(fe)),
+      );
+    }
+
+    const status = fe.statusCode ?? 500;
+    if (status >= 400 && status < 500) {
+      const code = (fe.code ?? 'bad-request').toLowerCase().replace(/^fst_err_/, '').replace(/_/g, '-');
+      log.warn({ operation, outcome: 'rejected', error_code: code }, 'request rejected');
+      return sendProblem(reply, buildProblem(request, status, code, fe.message));
+    }
+
+    log.error({ operation, outcome: 'error', error_code: 'internal-error', err: error }, 'unhandled error');
+    return sendProblem(reply, buildProblem(request, 500, 'internal-error', 'Erro interno. Informe o código de correlação ao suporte.'));
+  });
+
+  app.setNotFoundHandler((request, reply) => {
+    request.log.warn({ operation: 'unknown', outcome: 'rejected', error_code: 'route-not-found' }, 'route not found');
+    return sendProblem(reply, buildProblem(request, 404, 'route-not-found', 'Rota inexistente.'));
+  });
+};

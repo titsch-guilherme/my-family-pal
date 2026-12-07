@@ -1,0 +1,53 @@
+import type { FastifyInstance } from 'fastify';
+import type { IdempotencyStore } from './idempotency.ts';
+
+export type ServiceSide = 'command' | 'query';
+export type ActorType = 'user' | 'assistant' | 'admin' | 'system';
+export type FamilyRole = 'admin' | 'member' | 'minor';
+
+/** Quem está agindo, derivado das claims do autorizador JWT (dicas assinadas; a decisão final é do serviço). */
+export interface Actor {
+  readonly userId: string;
+  /** Família ativa: `X-Family-Id` validado contra as pertenças, ou a única pertença. */
+  readonly familyId: string | undefined;
+  /** Papéis na família ativa (vazio se não houver família ativa). */
+  readonly roles: ReadonlyArray<FamilyRole>;
+  /** Todas as pertenças `familyId -> papel` presentes no token. */
+  readonly memberships: Readonly<Record<string, FamilyRole>>;
+  readonly type: ActorType;
+}
+
+/** Contexto de correlação da requisição (W3C Trace Context + X-Correlation-Id). */
+export interface RequestContext {
+  readonly correlationId: string;
+  readonly traceId: string;
+  /** Span deste serviço (novo por requisição). */
+  readonly spanId: string;
+  readonly parentSpanId: string | undefined;
+  /** `traceparent` a propagar para chamadas e eventos produzidos nesta requisição. */
+  readonly traceparent: string;
+  readonly startedAt: number;
+}
+
+export interface ServiceInfo {
+  readonly service: string;
+  readonly side: ServiceSide;
+  readonly env: string;
+  readonly version: string;
+  readonly idempotencyStore: IdempotencyStore;
+  readonly pseudonymize: (value: string) => string;
+}
+
+declare module 'fastify' {
+  interface FastifyRequest {
+    ctx: RequestContext;
+    actor: Actor | undefined;
+    /** Operação lógica (ex.: `CreateItem`), definida pelo helper de rota; vai para o access log. */
+    operation: string | undefined;
+  }
+  interface FastifyInstance {
+    mfp: ServiceInfo;
+  }
+}
+
+export type ServiceApp = FastifyInstance;

@@ -1,0 +1,27 @@
+{
+  "name": "@mfp/service-kit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kit compartilhado dos microsserviços CQRS (ADR-0033): factory de app Fastify, contexto de requisição, autenticação por claims, erros RFC 9457 e idempotência.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./errors": "./src/errors.ts",
+    "./authz": "./src/authz.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mfp/contracts": "workspace:*",
+    "fastify": "5.12.8"
+  },
+  "devDependencies": {
+    "@fastify/aws-lambda": "6.4.2",
+    "@types/aws-lambda": "8.10.164",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
