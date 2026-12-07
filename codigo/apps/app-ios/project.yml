@@ -1,0 +1,103 @@
+# Fonte do projeto Xcode (XcodeGen 2.49). O .xcodeproj, o Info.plist e o .entitlements são GERADOS
+# (scripts/generate-project.sh) e não são versionados. Ver README.md, seção "Projeto Xcode".
+name: MyFamilyPal
+
+options:
+  bundleIdPrefix: com.myfamilypal
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+
+# Dois ambientes: Dev (Debug, bundle .dev, dev.my-family-pal.com) e Prod (Release).
+configs:
+  Dev: debug
+  Prod: release
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"            # language mode Swift 6 (checagem estrita de concorrência)
+    SWIFT_STRICT_CONCURRENCY: complete
+    TARGETED_DEVICE_FAMILY: "1,2"   # iPhone + iPad
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+  configs:
+    Dev:
+      PRODUCT_BUNDLE_IDENTIFIER: com.myfamilypal.app.dev
+      MFP_ENVIRONMENT: dev
+      MFP_APPLINKS_HOST: dev.my-family-pal.com
+      PRODUCT_NAME: "My Family Pal Dev"
+    Prod:
+      PRODUCT_BUNDLE_IDENTIFIER: com.myfamilypal.app
+      MFP_ENVIRONMENT: prod
+      MFP_APPLINKS_HOST: my-family-pal.com
+      PRODUCT_NAME: "My Family Pal"
+
+# Só o app conhece todos os módulos (composition root).
+packages:
+  Core: { path: Packages/Core }
+  Account: { path: Packages/Features/Account }
+  Family: { path: Packages/Features/Family }
+  Home: { path: Packages/Features/Home }
+  Foods: { path: Packages/Features/Foods }
+  Recipes: { path: Packages/Features/Recipes }
+  Menu: { path: Packages/Features/Menu }
+  Workouts: { path: Packages/Features/Workouts }
+  Goals: { path: Packages/Features/Goals }
+  Assistant: { path: Packages/Features/Assistant }
+
+targets:
+  MyFamilyPal:
+    type: application
+    platform: iOS
+    sources: [MyFamilyPal]
+    info:
+      path: MyFamilyPal/Info.plist
+      properties:
+        CFBundleDisplayName: My Family Pal
+        MFPEnvironment: $(MFP_ENVIRONMENT)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    entitlements:
+      path: MyFamilyPal/MyFamilyPal.entitlements
+      properties:
+        com.apple.developer.associated-domains:
+          - applinks:$(MFP_APPLINKS_HOST)
+    dependencies:
+      - { package: Core, product: MFPCommon }
+      - { package: Core, product: MFPConfig }
+      - { package: Core, product: MFPAuth }
+      - { package: Core, product: MFPNetworking }
+      - { package: Core, product: MFPNavigation }
+      - { package: Core, product: MFPDesignSystem }
+      - { package: Core, product: MFPStorage }
+      - { package: Core, product: MFPTelemetry }
+      - { package: Account, product: MFPFeatureAccount }
+      - { package: Family, product: MFPFeatureFamily }
+      - { package: Home, product: MFPFeatureHome }
+      - { package: Foods, product: MFPFeatureFoods }
+      - { package: Recipes, product: MFPFeatureRecipes }
+      - { package: Menu, product: MFPFeatureMenu }
+      - { package: Workouts, product: MFPFeatureWorkouts }
+      - { package: Goals, product: MFPFeatureGoals }
+      - { package: Assistant, product: MFPFeatureAssistant }
+
+schemes:
+  MyFamilyPal-Dev:
+    build: { targets: { MyFamilyPal: all } }
+    run: { config: Dev }
+    archive: { config: Dev }
+  MyFamilyPal-Prod:
+    build: { targets: { MyFamilyPal: all } }
+    run: { config: Prod }
+    archive: { config: Prod }

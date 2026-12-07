@@ -8,6 +8,28 @@ atualizado: 2026-12-07
 
 # runbook — app-ios
 
-Rascunho a preencher conforme o componente for implementado. Estrutura-modelo em `04-componentes/_template-componente/docs/runbook/README.md`.
+Runbook de desenvolvimento (deploy, rollback e alarmes serão preenchidos com o pipeline de distribuição; modelo em `04-componentes/_template-componente/docs/runbook/README.md`).
 
-Seções: deploy, rollback, alarmes, troubleshooting.
+## Preparar a máquina
+
+1. Xcode 26+ (local atual: 26.0.1, Swift 6.2; o projeto fixa Swift 6.4.3 em `codigo/apps/app-ios/.swift-version`).
+2. XcodeGen 2.49+: baixar o binário de [GitHub Releases](https://github.com/yonaskolb/XcodeGen/releases) (sem Homebrew) e apontar `XCODEGEN=/caminho/xcodegen`.
+
+## Rodar e testar
+
+```bash
+cd codigo/apps/app-ios
+scripts/verify.sh                       # regras de arquitetura + build/test de todos os pacotes
+XCODEGEN=... scripts/generate-project.sh
+open MyFamilyPal.xcodeproj              # esquema MyFamilyPal-Dev (simulador)
+```
+
+## Troubleshooting
+
+| Sintoma | Causa provável | Ação |
+|---|---|---|
+| `xcodeproj does not exist` | Projeto não gerado (não é versionado) | Rodar `scripts/generate-project.sh` |
+| `verify.sh` falha em "regras de arquitetura" | Feature dependendo de outra feature, ou `import` proibido em Domain/Application | Ver mensagem; corrigir o manifest/import (ADR-0031) |
+| Erro de assinatura no simulador | Falta `CODE_SIGNING_ALLOWED=NO` | Passar a flag no `xcodebuild` |
+| Universal Link `/invite/*` não abre o app | AASA ausente ou Associated Domains sem assinatura | Validar o `apple-app-site-association` da landing (ADR-0023) e rodar em dispositivo assinado |
+| Fontes não aparecem | DM Sans/Fraunces ainda não empacotadas | Pendência conhecida; o app usa a fonte do sistema |
