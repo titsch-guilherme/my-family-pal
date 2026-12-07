@@ -28,7 +28,7 @@ Define **o que** se testa em cada tipo de componente, **onde** cada teste roda e
 |---|---|---|---|---|
 | Unidade (`domain`, `application`, ViewModel/model) | JUnit + kotlinx-coroutines-test + Turbine (fakes de `:core:testing`) | Swift Testing (`import Testing`, fakes de `MFPTesting`) | Vitest | Vitest (casos de uso sem Fastify) |
 | Adaptadores e UI | Compose UI test | Swift Testing + ViewInspector/snapshot (proposta) | Vitest + Testing Library | Vitest + `fastify.inject()` (rotas, erros RFC 9457, cabeçalhos); adaptadores DynamoDB com emulador/mocks |
-| Arquitetura (regras R1–R6 de [`09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras), RNF-MANUT-010) | Konsist ou checagem de dependências Gradle | Grafo de targets SwiftPM + imports por pasta | `package.json` dos remotes/pacotes + lint de imports por camada | Lint de imports por camada; serviço não depende de outro serviço |
+| Arquitetura (regras R1–R6 de [`09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras), RNF-MANUT-010) | `./gradlew verifyArchitecture` (task Gradle própria; sem Konsist) | `scripts/verify.sh` (manifests + imports por pasta) | Teste Vitest de imports e `package.json` (`pnpm --filter <app> lint`; sem ESLint por causa do TS 7) | Teste Vitest `tests/architecture.test.ts` em `pnpm test`; serviço não depende de outro serviço |
 | Contrato | Cliente contra `codigo/contratos` | Idem | Cliente contra os schemas + **contrato de remotes MF** (2.2) | Provedor contra os schemas (2.5) |
 | Ponta a ponta | Compose/Espresso instrumentado | XCUITest | Playwright | Integração em `dev` |
 
@@ -39,7 +39,7 @@ Define **o que** se testa em cada tipo de componente, **onde** cada teste roda e
 |---|---|---|---|
 | Unidade (domínio, casos de uso, view models) | JUnit + kotlinx-coroutines-test + Turbine (fakes das portas; MockK só onde um fake não couber) | Swift Testing | PR |
 | Componentes de UI e tokens | Compose UI tests; snapshots (Paparazzi/Roborazzi, proposta) | Snapshot de SwiftUI (proposta) | PR |
-| Arquitetura (módulos e camadas) | Teste de arquitetura: `:feature:*` não depende de `:feature:*`; `domain`/`application` sem Android/Compose/Ktor/Room (ADR-0031) | Verificação do grafo SwiftPM e dos `import` por camada (ADR-0031) | PR |
+| Arquitetura (módulos e camadas) | `./gradlew verifyArchitecture`: `:feature:*` não depende de `:feature:*`; `domain`/`application` sem Android/Compose/Ktor/Hilt (ADR-0031) | `scripts/verify.sh`: manifests das features só com `../../Core` e `import` por camada (ADR-0031) | PR |
 | Dark mode e escala de fonte | Snapshot por tema e escala máxima (RNF-USAB-003/005) | Idem, com Dynamic Type (RNF-IOS-USAB-002) | PR |
 | Tablet, foldable e janela | Snapshots por classe de largura (compact/medium/expanded) e posturas dobráveis (RNF-USAB-007, ADR-0028) | Snapshots iPhone/iPad, Split View/Slide Over | PR + release em dispositivo/emulador |
 | Contrato (cliente) | Cliente gerado/validado contra `codigo/contratos` | Idem | PR |
@@ -54,8 +54,8 @@ Define **o que** se testa em cada tipo de componente, **onde** cada teste roda e
 | Camada | Ferramenta (proposta) | Estágio |
 |---|---|---|
 | Unidade e componentes | Vitest + Testing Library (casos de uso testados sem React) | PR |
-| Arquitetura (módulos e camadas) | Remote/módulo não declara outro módulo de domínio; `domain`/`application` sem `react` nem `fetch` (ADR-0032) | PR |
-| **Contrato de remotes MF** (`web-app`) | Para cada remote: o build gera `mf-manifest.json`; o módulo de entrada exposto satisfaz o contrato de `@mfp/web-navigation` (rotas, item de navegação, `contractVersion` aceito pelo shell); as versões dos compartilhados singleton são as do lockfile (RNF-COMPAT-008) | PR do remote e do shell |
+| Arquitetura (módulos e camadas) | Remote/módulo não declara outro módulo de domínio; `domain`/`application` sem `react` nem `fetch` (ADR-0032). Teste Vitest que varre imports: `pnpm --filter @mfp/web-app-shell lint`, `pnpm --filter @mfp/web-admin-app lint`, `pnpm --filter @mfp/landing-page lint` | PR |
+| **Contrato de remotes MF** (`web-app`) | Para cada remote: o build gera `mf-manifest.json`; o `./Module` exposto satisfaz o `FeatureModule` de `@mfp/web-navigation/react` (`assertFeatureModule(module, { id })`: id, montagens, rotas, itens de navegação); mudança só aditiva ou novo exposto em paralelo (ADR-0032); as versões dos compartilhados singleton são as do lockfile (RNF-COMPAT-008) | PR do remote e do shell |
 | Remote isolado (`web-app`) | Fumaça em `dev` após deploy de um único remote: shell atual carrega o remote novo; falha de um remote não derruba os outros domínios | dev |
 | Contrato (cliente da API) | Validação das chamadas contra os schemas | PR |
 | Acessibilidade | axe-core em testes de componente e de página; Lighthouse CI (RNF-USAB-001, RNF-WEB-USAB-001) | PR |

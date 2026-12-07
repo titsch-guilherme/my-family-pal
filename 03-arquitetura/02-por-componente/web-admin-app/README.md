@@ -13,7 +13,7 @@ Backoffice da operação do produto (React, invariante). Ficha operacional: `04-
 | Item | Definição |
 |---|---|
 | Endereço | `admin.my-family-pal.com` (dev: `admin.dev.my-family-pal.com`) |
-| Stack | React 19.3.1, TypeScript 7.0.2, Vite 8.4.1 (SPA, ADR-0021) + `@vitejs/plugin-react`, React Router 8.5.3, TanStack Query 5.108.6, Vitest 5.1.2 + Testing Library; Node 26.14.0, pnpm (ADR-0034). Versões fixas |
+| Stack | React 19.3.1, TypeScript 7.0.2, Vite 8.4.1 (SPA, ADR-0021) + `@vitejs/plugin-react`, React Router 8.5.3, TanStack Query 5.108.6, Vitest 5.1.2 + Testing Library; Node 26.14.0, pnpm (ADR-0034). Versões fixas. Casa única das versões: [`09-modulos-e-camadas` §7](../../01-sistema/09-modulos-e-camadas/README.md#7-versões-de-toolchain-por-plataforma). |
 | Forma | **Monólito modular** hexagonal: um único bundle, **sem Module Federation** (a quebra em microfrontends é só do `web-app`, ADR-0032) |
 | Hospedagem | S3 privado + distribuição CloudFront própria em `admin.`, WAF mais restritivo, `X-Robots-Tag: noindex` (ADR-0003, ADR-0004) |
 | Código | `codigo/apps/web-admin-app` (pacote `@mfp/web-admin-app`) |
@@ -56,7 +56,7 @@ codigo/apps/web-admin-app/
 ## Comunicação com o back-end
 
 - Somente **API administrativa**, na mesma origem do app: `https://admin.<domínio>/api/*` (HTTP API separada, autorizador do pool do backoffice; ADR-0003, `dominio-e-roteamento.md` §4). O `config.json` usa `apiBaseUrl: ""`. Nunca chama a API pública nem o `/agent`.
-- **Convenção de rotas administrativas (definida nesta iteração):** as rotas administrativas de cada serviço seguem o mesmo formato dos contratos públicos de `03-arquitetura/01-sistema/03-cqrs-e-eventos` — `GET /api/<serviço>/v<major>/queries/<Nome>` e `POST /api/<serviço>/v<major>/commands/<Nome>` — publicadas no host `admin.`, com nomes de operação prefixados por `Admin` (ex.: `AdminSearchFamilies`) para não colidirem com as públicas. O token é do pool do backoffice; `actor.type=admin` e motivo obrigatório nas ações sobre dados de famílias.
+- **Convenção de rotas administrativas** (proposta nesta iteração; casa: [`03-cqrs-e-eventos`, seção 2.2](../../01-sistema/03-cqrs-e-eventos/README.md#22-rotas-administrativas-backoffice)): as rotas administrativas de cada serviço seguem o mesmo formato dos contratos públicos de `03-arquitetura/01-sistema/03-cqrs-e-eventos` — `GET /api/<serviço>/v<major>/queries/<Nome>` e `POST /api/<serviço>/v<major>/commands/<Nome>` — publicadas no host `admin.`, com nomes de operação prefixados por `Admin` (ex.: `AdminSearchFamilies`) para não colidirem com as públicas. O token é do pool do backoffice; `actor.type=admin` e motivo obrigatório nas ações sobre dados de famílias.
 - Fluxo de exemplo: `users-families` → caso de uso `SearchFamilies` → porta `FamilyDirectory` → `http-family-directory` → `GET /api/family/v1/queries/AdminSearchFamilies?by=<email|id|name>&term=<valor>` (DTO e nome **provisórios** até os contratos administrativos entrarem em `codigo/contratos`). A resposta traz só metadados (RN-BKO-USUARIO-002); a busca e a abertura de ficha são auditadas no servidor (RN-BKO-USUARIO-003/007).
 - Commands administrativos seguem as convenções de CQRS com `Idempotency-Key` por tentativa de ação (`@mfp/web-networking`).
 

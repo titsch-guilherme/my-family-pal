@@ -40,13 +40,15 @@ Detalhes em [`03-arquitetura/01-sistema/07-infraestrutura/dominio-e-roteamento.m
 
 | Componente | Stack | Onde |
 |---|---|---|
-| `app-android` | Kotlin + Jetpack Compose, minSdk 30 | Google Play |
-| `app-ios` | Swift + SwiftUI, iOS 26+ | App Store |
-| `web-app` | React + Vite (SPA) | `/app` |
-| `web-admin-app` | React + Vite (SPA) | `admin.` |
-| `landing-page` | React, pré-renderizada | `/` |
-| `api-agente` | Assistente isolado, age com as capacidades do usuário | `/agent` |
-| `servicos-cqrs` | identidade-família, alimentação, saúde | `/api` |
+| `app-android` | Kotlin 2.5 + Jetpack Compose, multi-módulo (`core` + `feature`), minSdk 30 | Google Play |
+| `app-ios` | Swift 6.4.3 + SwiftUI, pacotes SwiftPM (`core` + `feature`), iOS 26+ | App Store |
+| `web-app` | React 19 em microfrontends (webpack 5 + Module Federation: shell + um remote por domínio) | `/app` |
+| `web-admin-app` | React 19 + Vite (SPA modular) | `admin.` |
+| `landing-page` | React 19 + Vite, pré-renderizada | `/` |
+| `api-agente` | Assistente isolado (Node 26 + Fastify), age com as capacidades do usuário | `/agent` |
+| `servicos-cqrs` | identidade-família, alimentação, saúde — Node 26 + Fastify, hexagonal, em Lambda | `/api` |
+
+Módulos, camadas e versões exatas de cada plataforma: [`03-arquitetura/01-sistema/09-modulos-e-camadas`](03-arquitetura/01-sistema/09-modulos-e-camadas/README.md) (ADRs 0031–0034). Como rodar o código: [`codigo/README.md`](codigo/README.md).
 
 Infraestrutura proposta: AWS multi-conta (dev e prod separados), serverless e com custo próximo de zero sem uso, Cognito com Google federado. Visão geral e diagrama em [`03-arquitetura/01-sistema/01-contexto-e-visao-geral`](03-arquitetura/01-sistema/01-contexto-e-visao-geral/README.md).
 
@@ -55,7 +57,8 @@ Infraestrutura proposta: AWS multi-conta (dev e prod separados), serverless e co
 - **Adicionar módulo funcional:** copie `01-requisitos-funcionais/_template-modulo` e use o próximo número.
 - **Adicionar atributo não funcional:** copie `02-requisitos-nao-funcionais/_template-atributo` em `01-sistema/` (compartilhado) ou em `02-por-componente/<c>/` (específico).
 - **Adicionar componente:** ficha em `04-componentes` (de `_template-componente`), arquitetura em `03-arquitetura/02-por-componente`, RNF em `02-requisitos-nao-funcionais/02-por-componente`, código em `codigo/`.
-- **Adicionar microsserviço:** como componente, dentro de `servicos-cqrs`, com contratos no catálogo e em `codigo/contratos/`.
+- **Adicionar microsserviço:** como componente, dentro de `servicos-cqrs`, gerado com `codigo/servicos/servicos-cqrs/scripts/new-service.ts`, com contratos no catálogo e em `codigo/contratos/`.
+- **Adicionar módulo de domínio nos apps:** receita em [`09-modulos-e-camadas`](03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#6-receita-criar-um-novo-módulo-de-domínio).
 - **Adicionar ambiente:** nova conta AWS e novo arquivo em `codigo/infra/envs/` (ver `07-devops/ambientes`).
 - **Remover:** marque como `obsoleto`, ajuste a rastreabilidade (`06-qualidade/rastreabilidade`) e então apague.
 - Prefixos numéricos só onde a ordem importa; pastas `_nome` são modelos ou itens compartilhados.

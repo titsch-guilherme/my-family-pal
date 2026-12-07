@@ -1,7 +1,7 @@
 ---
 id: ADR-0033
 status: proposto
-deriva_de: [pedido do responsável na iteração 06 (itens 3 e 4; prompt a registrar em 98-prompt), ADR-0006, ADR-0007, ADR-0010, ADR-0016, ADR-0018, ADR-0034, 03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/padroes-obrigatorios.md, 02-requisitos-nao-funcionais/01-sistema/desempenho, 02-requisitos-nao-funcionais/01-sistema/manutenibilidade]
+deriva_de: [98-prompt/2026-12-07-003-apps-arch.md (itens 4 e 5 do pedido), ADR-0006, ADR-0007, ADR-0010, ADR-0016, ADR-0018, ADR-0034, 03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/padroes-obrigatorios.md, 02-requisitos-nao-funcionais/01-sistema/desempenho, 02-requisitos-nao-funcionais/01-sistema/manutenibilidade]
 afeta: [servicos-cqrs, api-agente, codigo/servicos, codigo/pacotes/service-kit, codigo/infra, 06-qualidade/estrategia-de-testes, 07-devops/ci-cd]
 atualizado: 2026-12-07
 ---
@@ -40,11 +40,23 @@ Relação: **complementa** o [ADR-0006](0006-compute-servicos-cqrs-lambda.md) (c
 └── main/          composition root: container.ts (liga portas a adaptadores), lambda.ts, server.ts
 ```
 
-Regras: `domain` e `application` não importam Fastify, AWS SDK v3 nem pino; AWS SDK só em `adapters/outbound`; só `main/` conhece implementações concretas. Verificação por teste de arquitetura ([`09-modulos-e-camadas`](../09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras)).
+Regras: `domain` e `application` não importam Fastify, AWS SDK v3 nem pino; AWS SDK só em `adapters/outbound`; só `main/` conhece implementações concretas. Verificação por teste de arquitetura em Vitest (`tests/architecture.test.ts` de cada lado, roda em `pnpm test`; ver [`09-modulos-e-camadas`](../09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras)).
 
 ### 3. `@mfp/service-kit` (`codigo/pacotes/service-kit`)
 
-Kit técnico compartilhado pelos serviços: factory do app Fastify; plugin de contexto (`X-Correlation-Id`, `traceparent`, `request_id`); contexto de autenticação a partir das claims do autorizador JWT (`familyId`, papel) — **o serviço continua sendo quem autoriza**; porta de idempotência; handler de erro RFC 9457 (`application/problem+json`, com `trace_id`); configuração do logger. Não contém regra de negócio de nenhum serviço.
+Kit técnico compartilhado pelos serviços: factory do app Fastify; plugin de contexto (`X-Correlation-Id`, `traceparent`, `request_id`); contexto de autenticação a partir das claims do autorizador JWT (`familyId`, papel) — **o serviço continua sendo quem autoriza**; porta de idempotência; handler de erro RFC 9457 (`application/problem+json`, com `trace_id`); configuração do logger. Não contém regra de negócio de nenhum serviço. API e comportamento: [`codigo/pacotes/service-kit`](../../../codigo/pacotes/service-kit/README.md).
+
+Decisões de implementação tomadas na fundação (2026-12-07):
+
+| Tema | Como ficou |
+|---|---|
+| Idempotência | Chave com escopo **por usuário**: `(userId, Idempotency-Key)`, gravada como `IDEMP#<userId>#<key>` na mesma transação do estado e do outbox (TTL 24 h); impressão digital = command + corpo canônico. `Idempotency-Key` ausente → `400`; mesma chave com outro corpo → `409` ([`04-dados`](../04-dados/README.md), [`03-cqrs-e-eventos`](../03-cqrs-e-eventos/README.md#6-idempotência-correlação-e-retentativas)) |
+| Erros | `400` validação de entrada (inclui cabeçalho obrigatório ausente), `401`, `403`, `404`, `409` (conflito, concorrência, reuso de chave), `422` regra de domínio, `500` genérico sem detalhe ([`03-cqrs-e-eventos`](../03-cqrs-e-eventos/README.md#2-commands)) |
+| Resposta de command | `200` com `CommandAccepted` de `@mfp/contracts`: `{ commandId, status, aggregateId?, result? }` (o template põe `version` e `eventIds` em `result`) |
+| Logs | Ids de família e de ator só pseudonimizados (`family_hash`, `actor_hash`, HMAC com segredo do ambiente); nunca o id em claro |
+| Autenticação de desenvolvimento | Cabeçalho `x-dev-actor` aceito só fora de `prod` (padrão: ambientes `local` e `test`); a factory recusa `devAuth` em `prod` |
+| Empacotamento | `pnpm build` gera um bundle ESM por função com esbuild (alvo `node26`, arm64) |
+| Powertools | Metrics/Tracer 2.37.0 continuam planejados, mas **ainda não são dependência** do template (entram com a primeira métrica de negócio/trace) |
 
 ### 4. Logging com pino (muda a biblioteca, não o padrão)
 
@@ -56,11 +68,11 @@ Kit técnico compartilhado pelos serviços: factory do app Fastify; plugin de co
 
 ### 5. Validação de entrada
 
-O JSON Schema do contrato em `codigo/contratos/` (ADR-0018) é a fonte. O template escolhe como aplicá-lo na borda (schema de rota do Fastify, validado por Ajv, ou zod derivado/espelhado do contrato) e registra a escolha e a justificativa em `03-arquitetura/02-por-componente/servicos-cqrs`. Qualquer que seja a biblioteca, o teste de contrato (2.5 de [`06-qualidade/estrategia-de-testes`](../../../06-qualidade/estrategia-de-testes/README.md)) é o mesmo.
+O JSON Schema do contrato em `codigo/contratos/` (ADR-0018) é a fonte. **Decidido na fundação: o schema de rota do Fastify, validado pelo Ajv nativo** (sem zod nos serviços): o mesmo JSON Schema serve aos clientes nativos e ao catálogo de ferramentas do assistente (extensões `x-assistant.*` aceitas), sem segunda fonte de verdade. Configuração: `additionalProperties: false` nos contratos, `removeAdditional` desligado (campo desconhecido é rejeitado, não descartado), `allErrors` ligado. Justificativa completa em [`02-por-componente/servicos-cqrs`](../../02-por-componente/servicos-cqrs/README.md). O teste de contrato (2.5 de [`06-qualidade/estrategia-de-testes`](../../../06-qualidade/estrategia-de-testes/README.md)) não muda.
 
 ### 6. Template de serviço
 
-`codigo/servicos/servicos-cqrs/_template-servico/{command-side,query-side}` contém a estrutura acima, um command e uma query de exemplo, `lambda.ts`/`server.ts`/`container.ts`, testes com Vitest + `app.inject()` e README. Novo serviço = copiar o template, renomear (`@mfp/<servico>-command`/`-query`), registrar os contratos e criar a pilha CDK (receita "Novo microsserviço" do `AGENTS.md`). O template é pacote do workspace (ADR-0034) e passa por typecheck e testes no CI, para não envelhecer.
+`codigo/servicos/servicos-cqrs/_template-servico/{command-side,query-side}` contém a estrutura acima, um command e uma query de exemplo, `lambda.ts`/`server.ts`/`container.ts`, testes com Vitest + `app.inject()` e README. Novo serviço = rodar `node scripts/new-service.ts <servico-nome> <slug>` em `codigo/servicos/servicos-cqrs` (copia o template sem sobrescrever nada e renomeia pacotes `@mfp/<servico>-command`/`-query`, nome do serviço e slug), registrar os contratos e criar a pilha CDK (receita "Novo microsserviço" do `AGENTS.md`). O template é pacote do workspace (ADR-0034) e passa por typecheck, testes e build no CI, para não envelhecer.
 
 ### 7. `api-agente`: também Fastify + hexagonal, isolado
 
@@ -102,6 +114,6 @@ O runtime gerenciado **`nodejs26.x`** foi anunciado pela AWS em 2026-11-20 ([an�
 ## Perguntas em aberto
 
 1. `nodejs26.x` gerenciado em `sa-east-1`: confirmar na conta `dev` e decidir entre runtime gerenciado (patch automático) e imagem de container (versão exata).
-2. Validação de entrada: schema de rota do Fastify (Ajv) a partir dos JSON Schema dos contratos, ou zod? (decisão do template, a registrar no componente)
+2. ~~Validação de entrada: schema de rota do Fastify (Ajv) a partir dos JSON Schema dos contratos, ou zod?~~ **Respondida na fundação:** Ajv + JSON Schema (seção 5).
 3. O `api-agente` adota Fastify (recomendação deste ADR) ou continua aberto à exceção em Python do ADR-0016?
 4. Formato de log da Lambda (texto × JSON nos *logging controls*) para não reembrulhar as linhas já em JSON do pino: confirmar no template.

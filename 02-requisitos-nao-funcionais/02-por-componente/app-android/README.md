@@ -11,7 +11,7 @@ App nativo Kotlin + Jetpack Compose. Herda todos os RNF de [`../../01-sistema/`]
 
 | ID | Requisito | Métrica | Meta (proposta) | Verificação | restringe | Status |
 |---|---|---|---|---|---|---|
-| RNF-ANDROID-COMPAT-001 | `minSdk 30` (Android 11); `targetSdk` na versão estável exigida pela Google Play | Build | `minSdk = 30`; targetSdk atualizado em até 6 meses do requisito da Play | Lint/CI | RNF-COMPAT-001 | proposto |
+| RNF-ANDROID-COMPAT-001 | `minSdk 30` (Android 11); `targetSdk` na versão estável exigida pela Google Play | Build | `minSdk = 30`; targetSdk atualizado em até 6 meses do requisito da Play. Fundação: `compileSdk` 37.1 e `targetSdk` 37 ([versões](../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#71-android-codigoappsapp-android)) | Lint/CI | RNF-COMPAT-001 | proposto |
 | RNF-ANDROID-USAB-001 | Adaptativo para tablets e foldables | Window size classes | Compact, Medium, Expanded com layout canônico (lista-detalhe); sobrevive a mudança de configuração e a dobrar/desdobrar sem perder estado; postura de mesa | Testes de screenshot; dispositivos/emulador de dobrável | RNF-USAB-007 | proposto |
 | RNF-ANDROID-USAB-002 | Alvos de toque >= 48 dp; fonte até 200%; TalkBack; dark mode com a paleta da marca, sem cor dinâmica (Material You), conforme proposta do [ADR-0027](../../../03-arquitetura/01-sistema/02-decisoes-adr/0027-paleta-da-marca-sem-cor-dinamica-e-liquid-glass-no-chrome.md) | Auditoria | Sem falhas no Accessibility Scanner nas jornadas principais | Scanner + teste manual | RNF-USAB-004/005 | proposto |
 | RNF-ANDROID-OBS-001 | Firebase Crashlytics para crashes e erros não fatais, com versão e build | Crash-free users | >= 99,5% de usuários sem crash; ANR < 0,3%; alerta em regressão | Painel Crashlytics | RNF-OBS-006 | proposto |
@@ -22,6 +22,8 @@ App nativo Kotlin + Jetpack Compose. Herda todos os RNF de [`../../01-sistema/`]
 | RNF-ANDROID-SEG-001 | Segredos e tokens | Armazenamento | Tokens em Keystore/EncryptedSharedPreferences; sem segredo no APK; ofuscação R8; Play Integrity (avaliar) | Revisão; varredura de APK | RNF-SEG-009 | proposto |
 | RNF-ANDROID-COMPAT-002 | App Links verificados para convites (`my-family-pal.com/invite/{token}`) | Verificação | `assetlinks.json` válido e testado em `dev` e `prod` | Teste automatizado de link | RNF-COMPAT-004 | proposto |
 | RNF-ANDROID-DISP-001 | Funciona com rede ruim; cache de leitura e erros claros | Comportamento | Telas principais legíveis offline com dados em cache | Teste de rede simulada | RNF-DISP-007 | proposto |
+| RNF-ANDROID-MANUT-001 | Regras de módulos e camadas verificadas no build (`:feature` só depende de `:core`; `:core` não depende de `:feature`; ninguém depende de `:app`; `domain`/`application` sem Android, Compose, Ktor, Hilt ou serialização; UI não importa adaptadores de saída) | Violações | 0; todo `:feature:*` coberto | `./gradlew verifyArchitecture` (task do `build-logic`, também em `check`) no PR ([`09-modulos-e-camadas` §4](../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras)) | RNF-MANUT-010, RNF-MANUT-013 | proposto |
+| RNF-ANDROID-MANUT-002 | Build reprodutível | Versões flutuantes | Gradle wrapper e `gradle/libs.versions.toml` sem faixas; contornos de compatibilidade (hoje: Hilt 2.61 + `kotlin-metadata-jvm` 2.5.0) registrados no ADR-0031 e removidos quando desnecessários | Revisão de PR; build no CI com o wrapper | RNF-MANUT-011 | proposto |
 
 ## Perguntas em aberto
 

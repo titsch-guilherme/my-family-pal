@@ -19,6 +19,7 @@ Backoffice React em `admin.my-family-pal.com` (`admin.dev.my-family-pal.com` em 
 | RNF-ADMIN-COMPAT-001 | Navegadores desktop evergreen; mobile fora de escopo | Suporte | N e N-1 desktop | E2E | RNF-COMPAT-003 | proposto |
 | RNF-ADMIN-USAB-001 | WCAG 2.2 AA, teclado e dark mode | Violações | 0 AA | axe CI | RNF-USAB-001 | proposto |
 | RNF-ADMIN-DESEMP-001 | Carregamento inicial e listagens | Tempo | Carregamento <= 3 s p75 em desktop; listagens paginadas <= 1 s p95 | Lighthouse CI | RNF-DESEMP-006 | proposto |
+| RNF-ADMIN-MANUT-001 | Fronteiras entre módulos internos verificadas (`users-families`, `catalog`, `assistant-monitoring` não se importam nem importam `src/app`; `domain` puro; `application` só `domain`; saída não importa UI/`di`; `src/app` só usa o `index.ts` de cada módulo) | Violações | 0 | `pnpm --filter @mfp/web-admin-app lint` (teste Vitest sobre `tooling/check-architecture.ts`) no PR ([`09-modulos-e-camadas` §4](../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras)) | RNF-MANUT-010, RNF-MANUT-013 | proposto |
 
 ## Perguntas em aberto
 

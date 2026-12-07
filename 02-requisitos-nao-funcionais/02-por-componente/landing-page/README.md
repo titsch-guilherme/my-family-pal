@@ -16,9 +16,10 @@ Landing comercial React em `my-family-pal.com` (apex canônico; `www` redirecion
 | RNF-LANDING-SEO-001 | SEO técnico | Itens | Títulos/meta únicos, canonical no apex, `robots.txt`, `sitemap.xml`, dados estruturados, Open Graph/Twitter cards, HTTP 301 de `www` | Lighthouse SEO >= 95; verificação em CI | | proposto |
 | RNF-LANDING-USAB-001 | Acessibilidade | Violações | WCAG 2.2 AA, 0 violações axe; Lighthouse accessibility >= 95; dark mode opcional | axe CI | RNF-USAB-001 | proposto |
 | RNF-LANDING-PRIV-001 | Privacidade e cookies | Conformidade | Sem rastreadores antes de consentimento; política e termos acessíveis; analytics sem PII | Varredura de requisições | RNF-PRIV-011 | proposto |
-| RNF-LANDING-ESCAL-001 | Servida inteiramente pelo CDN; independente da API | Arquitetura | Disponível mesmo com API fora do ar; cache longo para assets com hash | Teste de falha | RNF-DISP-001 | proposto |
+| RNF-LANDING-ESCAL-001 | Servida inteiramente pelo CDN; independente da API | Arquitetura | Disponível mesmo com API fora do ar (a única chamada, `QRY-GetInvitePreview` em `/invite/*`, degrada para a mensagem "não foi possível verificar o convite agora"); cache longo para assets com hash | Teste de falha | RNF-DISP-001 | proposto |
 | RNF-LANDING-COMPAT-001 | Rotas reservadas coexistem | Comportamento | `/app`, `/api`, `/agent`, `/invite/*`, `/.well-known/*` roteados para seus destinos; 404 próprio para o resto | Teste E2E de roteamento | | proposto |
 | RNF-LANDING-I18N-001 | pt-BR primeiro; `lang` e `hreflang` quando houver outros idiomas | Config | `lang="pt-BR"` | Lint | RNF-I18N-001 | proposto |
+| RNF-LANDING-MANUT-001 | Fronteiras e restrições verificadas (regras L1–L8: `marketing` e `invite-fallback` não se importam; camadas hexagonais; `marketing` sem rede; sem `@mfp/web-auth`/`@mfp/web-runtime`; sem analytics nem scripts de terceiros) | Violações | 0 | `pnpm --filter @mfp/landing-page lint` (teste Vitest sobre `scripts/check-architecture.ts`) no PR ([`09-modulos-e-camadas` §4](../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras)) | RNF-MANUT-010, RNF-LANDING-PRIV-001 | proposto |
 
 ## Perguntas em aberto
 

@@ -1,7 +1,7 @@
 ---
 id: ADR-0032
 status: proposto
-deriva_de: [pedido do responsável na iteração 06 (itens 2 e 5; prompt a registrar em 98-prompt), ADR-0021, ADR-0004, ADR-0003, ADR-0026, ADR-0031, ADR-0034, 02-requisitos-nao-funcionais/01-sistema/manutenibilidade, 02-requisitos-nao-funcionais/01-sistema/desempenho]
+deriva_de: [98-prompt/2026-12-07-003-apps-arch.md (itens 3, 3.1 e 6 do pedido), ADR-0021, ADR-0004, ADR-0003, ADR-0026, ADR-0031, ADR-0034, 02-requisitos-nao-funcionais/01-sistema/manutenibilidade, 02-requisitos-nao-funcionais/01-sistema/desempenho]
 afeta: [web-app, web-admin-app, landing-page, codigo/apps/web-app, codigo/pacotes, codigo/infra, 07-devops/ci-cd, 06-qualidade/estrategia-de-testes]
 atualizado: 2026-12-07
 ---
@@ -21,7 +21,7 @@ Relação: **substitui parcialmente o [ADR-0021](0021-frontends-web-em-react-com
 
 ### 1. Stack comum aos três frontends
 
-Node **26.14.0**, TypeScript **7.0.2**, React / react-dom **19.3.1**, React Router **8.5.3**, TanStack Query **5.108.6**, Vitest **5.1.2** + Testing Library, zod **4.6.7** quando precisar validar. Pacotes técnicos compartilhados (`@mfp/web-networking`, `@mfp/web-auth`, `@mfp/web-navigation`, `@mfp/web-telemetry`, `@mfp/web-config`, `@mfp/ui`, `@mfp/design-tokens`, `@mfp/contracts`) em `codigo/pacotes/` e `codigo/contratos/`, source-first (ADR-0034).
+Node **26.14.0**, TypeScript **7.0.2**, React / react-dom **19.3.1**, React Router **8.5.3**, TanStack Query **5.108.6**, Vitest **5.1.2** + Testing Library, zod **4.6.7** quando precisar validar (nenhum frontend precisou na fundação: `@mfp/web-config` valida o `config.json` sem dependência). Pacotes técnicos compartilhados (`@mfp/web-networking`, `@mfp/web-auth`, `@mfp/web-navigation`, `@mfp/web-telemetry`, `@mfp/web-config`, `@mfp/web-runtime`, `@mfp/ui`, `@mfp/contracts`) em `codigo/pacotes/` e `codigo/contratos/`, source-first (ADR-0034). `@mfp/web-runtime` (acrescentado na fundação) compõe sessão, clientes HTTP, telemetria e `QueryClient` a partir do `config.json` e monta os providers React, para não repetir o bootstrap no shell, nos remotes standalone e no `web-admin-app`. `@mfp/design-tokens` (gerador do ADR-0025) ainda não existe como pacote: `@mfp/ui/styles.css` importa `tokens.css` de `05-design`. Lista de pacotes e APIs: [`codigo/pacotes`](../../../codigo/pacotes/README.md); versões exatas: [`09-modulos-e-camadas`](../09-modulos-e-camadas/README.md#7-versões-de-toolchain-por-plataforma).
 
 ### 2. Arquitetura hexagonal em todos
 
@@ -32,21 +32,25 @@ Cada módulo de domínio web segue as mesmas camadas do mobile (`domain` / `appl
 | Componente | Build | Estrutura | Decisão de origem |
 |---|---|---|---|
 | `web-app` | **webpack 5.113.0** + webpack-cli 7.3.2 + webpack-dev-server 6.2.0 + **`@module-federation/enhanced` 2.9.7**; transpilação `swc-loader` 0.2.7 / `@swc/core` 1.16.30 | Shell (host) + remotes por domínio | **Este ADR** |
-| `web-admin-app` | Vite **8.4.1** | SPA modular (módulos internos `users-families`, `catalog`, `assistant-monitoring`) | ADR-0021 (mantido) |
-| `landing-page` | Vite **8.4.1** | Pré-renderização estática (`marketing`, `invite-fallback`) | ADR-0021 (mantido) |
+| `web-admin-app` | Vite **8.4.1** + `@vitejs/plugin-react` 6.3.1 | SPA modular (módulos internos `users-families`, `catalog`, `assistant-monitoring`), composição estática com `featureModuleRouteObjects` | ADR-0021 (mantido) |
+| `landing-page` | Vite **8.4.1** + `@vitejs/plugin-react` 6.3.1 | Pré-renderização estática por script próprio (`renderToString` + `StaticRouter`, um HTML por rota; `marketing`, `invite-fallback`); não usa `@mfp/web-runtime` nem `@mfp/web-auth` | ADR-0021 (mantido) |
+
+Configuração de build do `web-app`: uma única config de webpack em `codigo/apps/web-app/tooling/` (`create-config.mjs`, `web-app.mjs`) — **não é pacote do workspace** —, usada pelo shell e por todos os remotes.
 
 ### 4. `web-app` em microfrontends
 
 | Item | Decisão |
 |---|---|
 | Shell (host) | `codigo/apps/web-app/shell` (`@mfp/web-app-shell`), servido em `/app/`. Faz login/sessão (`@mfp/web-auth`), layout e navegação adaptativa (ADR-0028), lê `/app/config.json`, registra os remotes e monta as rotas de cada domínio |
-| Remotes | Um por módulo de domínio: `codigo/apps/web-app/modules/<id>` (`@mfp/web-app-<id>`), `<id>` ∈ `account`, `family`, `home`, `foods`, `recipes`, `menu`, `workouts`, `goals`, `assistant` (mesmos ids do mobile) |
+| Remotes | Um por módulo de domínio: `codigo/apps/web-app/modules/<id>` (`@mfp/web-app-<id>`), `<id>` ∈ `account`, `family`, `home`, `foods`, `recipes`, `menu`, `workouts`, `goals`, `assistant` (mesmos ids do mobile). Um remote pode ter mais de uma montagem de rota (`family` monta `family` e `invite`, para o aceite `/app/invite/:token` do ADR-0023). Cada remote tem uma página standalone **só em desenvolvimento** |
 | Publicação | Cada remote publicado em `/app/remotes/<id>/` com **`mf-manifest.json`** (Module Federation 2) |
 | Descoberta | URLs dos manifests vêm do **`config.json` de runtime** (gerado pelo IaC por ambiente); o shell registra os remotes em runtime. Trocar a versão de um remote = publicar o remote e atualizar o `config.json`, **sem rebuild do shell** |
-| Contrato shell ↔ remote | Cada remote expõe um único módulo de entrada (ex.: `./module`) com rotas, item de navegação e versão do contrato, tipado em `@mfp/web-navigation`. O shell não importa telas; remotes não importam outros remotes (navegação entre domínios por rotas declaradas) |
-| Compartilhados (singleton) | `react`, `react-dom`, `react-router`, `@tanstack/react-query`, `@mfp/web-*`, `@mfp/ui` — singleton com versão exigida igual à do lockfile único (ADR-0034); `react`/`react-dom` com versão estrita |
+| Contrato shell ↔ remote | Cada remote (container `mfp_<id>`) expõe um único módulo `./Module` com `default: FeatureModule` (`{ id, title, routes, navItems }`, tipado em `@mfp/web-navigation/react` e validado em runtime pelo shell com `assertFeatureModule`). O shell não importa telas; remotes não importam outros remotes (navegação entre domínios por rotas declaradas). Detalhe: [`02-por-componente/web-app`](../../02-por-componente/web-app/README.md#2-contrato-de-remote) |
+| Compartilhados (singleton) | `react`, `react-dom`, `react-router`, `@tanstack/react-query`, `@mfp/contracts`, `@mfp/web-*`, `@mfp/ui` (com os subcaminhos usados em runtime) — `singleton: true`, `requiredVersion: ^<versão do lockfile>` para os de terceiros e sem checagem de versão para os pacotes do workspace; `strictVersion: false`. A igualdade de versões vem do lockfile único (ADR-0034), não de versão estrita no MF |
+| Runtime do Module Federation | Em produção o runtime vem do shell (`provideExternalRuntime`) e os remotes não o embutem (`experiments.externalRuntime`) — `remoteEntry.js` cai de ~29 KB para ~9 KB gzip por remote |
 | Falha de um remote | O shell isola cada domínio com *error boundary* e estado "indisponível"; os demais domínios continuam funcionando |
-| Desenvolvimento local | Shell e remotes rodam com webpack-dev-server; um `config.json` local aponta para os remotes locais |
+| Desenvolvimento local | Shell e remotes rodam com webpack-dev-server (shell em `:3000`, remotes em `:3101`–`:3109`); um `config.json` local aponta para os remotes locais |
+| Regras de dependência | Verificadas por um **teste Vitest** que varre os imports (`tooling/check-architecture.ts`, script `lint` do shell), e não por ESLint/dependency-cruiser: o TypeScript 7 nativo ainda não expõe a API usada pelo typescript-eslint. `web-admin-app` e `landing-page` têm checagens equivalentes (`pnpm --filter <app> lint`) — hoje três cópias, a unificar |
 
 ### 5. Hospedagem e cache (complementa ADR-0004)
 
@@ -69,10 +73,10 @@ Mesmo bucket e comportamento `/app/*` do `web-app`. Arquivos com hash: `immutabl
 - (+) Fronteiras de domínio garantidas em runtime e no workspace (um remote não declara dependência de outro).
 - (+) Mesmo host e mesma origem para shell e remotes: CSP continua `script-src 'self'` (sem origem extra para scripts) e sem CORS.
 - (−) **Complexidade**: dois bundlers no repositório (webpack no `web-app`, Vite nos outros dois), configuração de MF, dev server por remote, contrato shell ↔ remote a versionar.
-- (−) **Singletons**: versões divergentes de React/React Router entre shell e remote quebram hooks e contexto. Mitigação: lockfile único com versões exatas (ADR-0034), versão estrita para `react`/`react-dom`, teste de contrato dos remotes no CI.
-- (−) **Versionamento de remotes**: shell e remote em versões diferentes convivem em produção (aba aberta, deploy parcial). Regra: o contrato de entrada do remote é versionado (`contractVersion`) e o shell aceita a versão atual e a anterior; mudança incompatível exige publicar o shell primeiro.
+- (−) **Singletons**: versões divergentes de React/React Router entre shell e remote quebram hooks e contexto. Mitigação: lockfile único com versões exatas (ADR-0034), `requiredVersion` com a versão do lockfile, teste de contrato dos remotes no CI.
+- (−) **Versionamento de remotes**: shell e remote em versões diferentes convivem em produção (aba aberta, deploy parcial). Regra (como implementada na fundação): o `FeatureModule` só recebe mudanças **aditivas** (o shell ignora campos desconhecidos); uma quebra publica um novo exposto (ex.: `./ModuleV2`) em paralelo até o shell migrar — equivalente a "versão atual + anterior" sem campo `contractVersion`. Mudança incompatível nos pacotes compartilhados exige "trem" (shell + remotes do mesmo commit). Detalhe: [`02-por-componente/web-app`, seção 7](../../02-por-componente/web-app/README.md#versionamento-shell--remotes).
 - (−) **Cache no CloudFront**: `mf-manifest.json` precisa de `no-cache` e os chunks dos remotes não podem ser apagados no deploy (abas abertas); invalidação inclui `/app/remotes/<id>/mf-manifest.json`. Rollback de um remote = republicar o manifest anterior.
-- (−) **Desempenho**: carregamento de manifest + `remoteEntry` por domínio acrescenta requisições na primeira navegação; o orçamento de bundle (RNF-WEB-DESEMP-002) passa a valer para shell + remote da rota inicial.
+- (−) **Desempenho**: carregamento de manifest + `remoteEntry` por domínio acrescenta requisições na primeira navegação; o orçamento de bundle (RNF-WEB-DESEMP-002) passa a valer para shell + remote da rota inicial. Medido na fundação: ~260 KB gzip no shell (meta 200 KB), com o CSS injetado como JS — o que também impede tirar `'unsafe-inline'` de `style-src` na CSP enquanto o CSS não for extraído.
 - (−) Pipeline com um job de build/deploy por remote ([`07-devops`](../../../07-devops/README.md)) e testes de contrato de remotes ([`06-qualidade/estrategia-de-testes`](../../../06-qualidade/estrategia-de-testes/README.md)).
 - Componentes: arquitetura interna em `03-arquitetura/02-por-componente/web-app`, `web-admin-app` e `landing-page`; código em `codigo/apps/<c>`.
 

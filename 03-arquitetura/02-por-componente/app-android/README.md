@@ -13,7 +13,7 @@ App nativo Android para telefones, **foldables** e **tablets**. Ficha operaciona
 | Item | Definição |
 |---|---|
 | Linguagem / UI | Kotlin + Jetpack Compose (Material 3), tematizado pelos tokens do design system (ADR-0025, ADR-0026, ADR-0027) |
-| Versões | `minSdk 30` (Android 11); `targetSdk` 37 e `compileSdk` 37.1 (exigido pelos AARs atuais do AndroidX; `targetSdk` deve seguir o exigido pela Play Store); Kotlin 2.5.0, AGP 9.5.3, Gradle 9.9.3, JDK 17+ |
+| Versões | `minSdk 30` (Android 11); `targetSdk` 37 e `compileSdk` 37.1 (exigido pelos AARs atuais do AndroidX; `targetSdk` deve seguir o exigido pela Play Store); Kotlin 2.5, JDK 17+. Demais versões: [`09-modulos-e-camadas` §7.1](../../01-sistema/09-modulos-e-camadas/README.md#71-android-codigoappsapp-android) |
 | Identificador | `com.myfamilypal.app` (prod), `com.myfamilypal.app.dev` (dev) — proposta |
 | Código | `codigo/apps/app-android` |
 
@@ -58,7 +58,7 @@ A verificação é uma task Gradle do `build-logic` (`mfp.architecture`), ligada
 
 `codigo/apps/app-android/{app, core/<x>, feature/<x>, build-logic, gradle}`; ver o [README do código](../../../codigo/apps/app-android/README.md).
 
-Versões fixas em `gradle/libs.versions.toml`: Kotlin 2.5.0, AGP 9.5.3, Gradle 9.9.3, KSP 2.3.15, Hilt 2.61, Compose BOM 2026.12.00 (Material 3 1.5.0), Navigation 3 1.2.2, Lifecycle 2.11.1, Activity Compose 1.13.0, Ktor 3.6.2, kotlinx-serialization 1.13.0, kotlinx-coroutines 1.11.0, Room 2.8.5, DataStore 1.3.0, Turbine 1.2.1, JUnit 4.13.2.
+Versões fixas em `gradle/libs.versions.toml` (sem faixas); a tabela com todas as versões (Kotlin, AGP, Gradle, KSP, Hilt, Compose BOM, Navigation 3, Ktor, Room etc.) fica só em [`09-modulos-e-camadas` §7.1](../../01-sistema/09-modulos-e-camadas/README.md#71-android-codigoappsapp-android).
 
 - Padrão UDF/MVVM: `ViewModel` expõe `StateFlow<UiState>`; telas Compose sem estado de negócio.
 - **Layout adaptativo**: `WindowSizeClass` + `material3-adaptive` (`NavigationSuiteScaffold` para barra/rail/gaveta; `ListDetailPaneScaffold` a partir de `expanded`), Jetpack WindowManager para postura de dobra (mesa/livro). Breakpoints do ADR-0028. Suporte a redimensionamento e multijanela (sem bloquear orientação).

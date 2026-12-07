@@ -2,13 +2,13 @@
 id: CODIGO-PACOTES-WEB-RUNTIME
 status: rascunho
 deriva_de: [03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/02-por-componente/web-app]
-afeta: [web-app, web-admin-app, landing-page]
+afeta: [web-app, web-admin-app]
 atualizado: 2026-12-07
 ---
 
 # `@mfp/web-runtime`
 
-Composição dos pacotes técnicos a partir do `config.json`: cria sessão, clientes HTTP (`api` e `agent`), telemetria e `QueryClient`, e monta os providers React na ordem certa. Evita repetir o bootstrap no shell, em cada remote standalone, no web-admin-app e na landing-page.
+Composição dos pacotes técnicos a partir do `config.json`: cria sessão, clientes HTTP (`api` e `agent`), telemetria e `QueryClient`, e monta os providers React na ordem certa. Evita repetir o bootstrap no shell, em cada remote standalone e no web-admin-app. A landing-page não usa este pacote (não tem sessão nem `QueryClient`; monta só o que precisa a partir de `@mfp/web-config`, `@mfp/web-networking` e `@mfp/web-telemetry`).
 
 ## API — `@mfp/web-runtime`
 

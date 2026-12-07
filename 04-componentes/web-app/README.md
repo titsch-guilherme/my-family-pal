@@ -1,7 +1,7 @@
 ---
 id: COMP-web-app
 status: rascunho
-deriva_de: [03-arquitetura/02-por-componente/web-app, 02-requisitos-nao-funcionais/02-por-componente/web-app, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0032]
+deriva_de: [03-arquitetura/02-por-componente/web-app, 02-requisitos-nao-funcionais/02-por-componente/web-app, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0032, ADR-0034]
 afeta: [api-agente, servicos-cqrs]
 atualizado: 2026-12-07
 ---
@@ -15,22 +15,35 @@ Aplicação web do cliente, com funcionalidades equivalentes às dos apps, servi
 | Item | Valor |
 |---|---|
 | Tipo | Frontend web (SPA em microfrontends, Module Federation) |
-| Stack | React 19.3.1 (React web "normal", não React Native), TypeScript 7.0.2, React Router 8.5.3, TanStack Query 5.108.6, webpack 5.113.0 + `@module-federation/enhanced` 2.9.7, swc; Node 26.14.0 só no build; estáticos em S3 + CloudFront |
-| Peças implantáveis | shell `@mfp/web-app-shell` (`/app/`) e 9 remotes `@mfp/web-app-<id>` (`/app/remotes/<id>/`): `account`, `family`, `home`, `foods`, `recipes`, `menu`, `workouts`, `goals`, `assistant` |
-| Pacotes técnicos usados | `@mfp/web-networking`, `@mfp/web-auth`, `@mfp/web-navigation`, `@mfp/web-telemetry`, `@mfp/web-config`, `@mfp/web-runtime`, `@mfp/ui`, `@mfp/contracts` |
+| Stack | React 19.3 (React web "normal", não React Native), TypeScript 7, React Router 8, TanStack Query 5, webpack 5 + Module Federation 2 (`@module-federation/enhanced`), swc; Node 26.14.0 só no build; estáticos em S3 + CloudFront. Versões exatas: [`09-modulos-e-camadas` §7](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#7-versões-de-toolchain-por-plataforma) |
+| Módulos | Shell `@mfp/web-app-shell` (`/app/`) e 9 remotes `@mfp/web-app-<id>` (`/app/remotes/<id>/`): `account`, `family`, `home`, `foods`, `recipes`, `menu`, `workouts`, `goals`, `assistant` ([`09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md)). Pacotes técnicos: `@mfp/web-networking`, `@mfp/web-auth`, `@mfp/web-navigation`, `@mfp/web-telemetry`, `@mfp/web-config`, `@mfp/web-runtime`, `@mfp/ui`, `@mfp/contracts` |
 | Dono | A definir |
-| Status | rascunho — fundação de código criada (iteração 06): fluxo completo em `family` (lista de membros, adaptador HTTP + fake), demais módulos com estrutura e página placeholder |
+| Status | rascunho — fundação de código criada (iteração 06): fluxo completo em `family` (lista de membros, adaptador HTTP + fake, DTO provisório), demais módulos com estrutura e página placeholder; Cognito real, RUM e fontes pendentes |
 
 ## Requisitos de origem
 
-- RF: `01-requisitos-funcionais/` (todos os módulos ativos); mapa módulo → RF em [`03-arquitetura/01-sistema/09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md)
-- RNF específicos do componente: desempenho (inclui orçamento por remote), escalabilidade, compatibilidade, segurança, usabilidade, observabilidade, disponibilidade
+- RF: `01-requisitos-funcionais/` (todos os módulos ativos); mapa módulo → RF em [`09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#5-mapeamento-módulo--rf--serviço--rota)
+- RNF específicos do componente: desempenho (inclui orçamento por remote), escalabilidade, compatibilidade, segurança, usabilidade, observabilidade, disponibilidade, manutenibilidade (RNF-WEB-MANUT-001)
 
 ## Arquitetura, RNF e código
 
 - RNF: [`02-requisitos-nao-funcionais/02-por-componente/web-app`](../../02-requisitos-nao-funcionais/02-por-componente/web-app/README.md) (e os compartilhados em `02-requisitos-nao-funcionais/01-sistema`)
 - Arquitetura (microfrontends, contrato de remote, camadas, deploy, CSP, versionamento): [`03-arquitetura/02-por-componente/web-app`](../../03-arquitetura/02-por-componente/web-app/README.md)
 - Código: [`codigo/apps/web-app`](../../codigo/apps/web-app/README.md) (esta pasta só tem documentação)
+
+## Como rodar
+
+A partir de `codigo/`, com Node 26.14.0 e pnpm 12:
+
+```bash
+pnpm install
+pnpm --filter @mfp/web-app-shell dev                     # shell em http://localhost:3000/app/
+pnpm --filter "./apps/web-app/modules/*" --parallel dev  # remotes em :3101–:3109
+pnpm --filter "./apps/web-app/**" typecheck              # também: test, build
+pnpm --filter @mfp/web-app-shell lint                    # regras de dependência entre módulos/camadas
+```
+
+Portas, build de um remote, deploy independente, rollback e troubleshooting no [runbook](docs/runbook/README.md).
 
 ## URLs por ambiente
 
@@ -47,7 +60,13 @@ Novos ambientes (`test.`, `performance-test.`) seguem o mesmo padrão; ambiente 
 - SPA com fallback para `index.html` em `/app*` no CloudFront, **exceto** `/app/remotes/*`, `/app/config.json` e arquivos com extensão.
 - Chama `/api` e `/agent` na mesma origem (sem CORS).
 - Um remote fora do ar não derruba o app: a área dele mostra "indisponível" com nova tentativa.
+- O remote `family` também atende `/app/invite/:token` (aceite pela web, ADR-0023).
 
 ## Documentação local
 
-- [`docs/decisoes`](docs/decisoes/README.md) e [`docs/runbook`](docs/runbook/README.md) (rodar local, build, deploy de um remote, rollback, troubleshooting).
+- [`docs/decisoes`](docs/decisoes/README.md): decisões locais de implementação
+- [`docs/runbook`](docs/runbook/README.md): rodar local, build, deploy de um remote, rollback, troubleshooting
+
+## Perguntas em aberto
+
+Ver a seção "Perguntas em aberto" de [`03-arquitetura/02-por-componente/web-app`](../../03-arquitetura/02-por-componente/web-app/README.md) e do [RNF do componente](../../02-requisitos-nao-funcionais/02-por-componente/web-app/README.md) (orçamento do shell, extração de CSS, remotes fixos ou versionados).

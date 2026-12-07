@@ -2,7 +2,7 @@
 id: CODIGO-CONTRATOS
 status: rascunho
 deriva_de: [03-arquitetura/01-sistema/03-cqrs-e-eventos, ADR-0018, ADR-0013]
-afeta: [servicos-cqrs, api-agente, app-android, app-ios, web-app, web-admin-app]
+afeta: [servicos-cqrs, api-agente, app-android, app-ios, web-app, web-admin-app, landing-page]
 atualizado: 2026-12-07
 ---
 
@@ -25,3 +25,10 @@ contratos/
 - Extensões `x-assistant.*` em cada command/query: `exposed`, `tool`, `confirmation` (`none`/`simple`/`reinforced`/`conditional`, proposta) e `description`. O catálogo de ferramentas do assistente é gerado a partir delas e deve bater com `01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas`.
 - Versionamento: mudança aditiva na mesma major; quebra = nova major publicada em paralelo (`RNF-COMPAT-005`, `RNF-CQRS-MANUT-001`).
 - Ainda não há schemas: o catálogo de `servico-identidade-familia` está em rascunho e os de `servico-alimentacao` e `servico-saude` estão pendentes.
+
+## Estado atual: pacote `@mfp/contracts` (iteração 06)
+
+Pacote do workspace pnpm (*source-first*, `src/index.ts`) com o **núcleo comum escrito à mão**: nomes de cabeçalhos (`Headers`), `ServiceSlug` (`family` \| `nutrition` \| `health`), `ProblemDetails` (RFC 9457), `CommandAccepted` (resposta padrão de command) e o envelope `CloudEvent`. Usado pelo `@mfp/service-kit`, pelo template de serviço e pelos frontends. Pendências:
+
+- Gerador JSON Schema → TypeScript/Kotlin/Swift (ADR-0018). Até lá, Android (`:core:contracts`) e iOS (`MFPContracts`) têm DTOs escritos à mão, e o DTO de `ListFamilyMembers` do web-app é provisório.
+- *Subpath exports* (ex.: `@mfp/contracts/family`) e `ServiceSlug` aberto para novos serviços e para o `agent`.
