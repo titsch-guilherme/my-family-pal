@@ -1,14 +1,14 @@
 ---
 id: GOV-RISCOS
 status: rascunho
-deriva_de: [00-visao, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr, 08-governanca/backlog/perguntas-em-aberto.md]
+deriva_de: [00-visao, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr, 08-governanca/backlog/perguntas-em-aberto.md, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md]
 afeta: [08-governanca/backlog, 06-qualidade]
 atualizado: 2026-12-07
 ---
 
 # Registro de riscos
 
-Riscos identificados na iteração 5 (2026-12-07), a partir dos documentos de `00` a `07`. Avaliação **inicial e qualitativa** (nenhum dado real ainda); revisar a cada iteração. Donos: **a definir** para todos (o responsável designa).
+Riscos identificados na iteração 5 (2026-12-07), a partir dos documentos de `00` a `07`, e na iteração 6 (RISCO-021 a RISCO-026, a partir da fundação de código e dos ADRs 0031 a 0034). Avaliação **inicial e qualitativa** (nenhum dado real ainda); revisar a cada iteração. Donos: **a definir** para todos (o responsável designa).
 
 Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição** = combinação (Alta/Alta = crítica). `Perguntas` referencia o [registro de perguntas em aberto](../backlog/perguntas-em-aberto.md) (pelo tema; os IDs `PQ-` são do registro).
 
@@ -36,6 +36,12 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 | RISCO-018 | Documentação cresce mais rápido que o código (desatualização) | Alta | Média | Alta |
 | RISCO-019 | Dependência de Firebase e conta Google para observabilidade mobile | Baixa | Média | Baixa |
 | RISCO-020 | Backoffice com acesso indevido a dados de famílias | Baixa | Alta | Média |
+| RISCO-021 | Runtime `nodejs26.x` do Lambda indisponível em `sa-east-1` | Média | Alta | Alta |
+| RISCO-022 | Complexidade dos microfrontends e de dois bundlers; shell acima do orçamento de bundle | Alta | Média | Alta |
+| RISCO-023 | Workaround Hilt × Kotlin 2.5 e dependência de versões muito recentes no Android | Média | Média | Média |
+| RISCO-024 | Toolchain Swift local (6.2) diferente do declarado (6.4.3) | Média | Baixa | Baixa |
+| RISCO-025 | Versões publicadas no mesmo dia e exceção da idade mínima de pacotes do pnpm | Média | Média | Média |
+| RISCO-026 | Três cópias do check de arquitetura dos frontends web | Alta | Baixa | Baixa |
 
 ## Detalhe
 
@@ -258,6 +264,72 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 | Dono | a definir |
 | Origem | `02-requisitos-nao-funcionais/02-por-componente/web-admin-app/README.md`; `03-arquitetura/02-por-componente/web-admin-app/README.md`; `01-requisitos-funcionais/05-backoffice/README.md` (BKO-P-07, BKO-P-08) |
 | Perguntas | O que o backoffice vê, administradores iniciais (PQ-063, PQ-065, PQ-042) |
+
+### RISCO-021 — Runtime `nodejs26.x` do Lambda indisponível em `sa-east-1`
+
+| | |
+|---|---|
+| Descrição | Toda a stack (ADR-0033, ADR-0034) assume Node.js 26.14.0 em Lambda. O runtime gerenciado `nodejs26.x` foi anunciado em 20/11/2026 sem lista de regiões; pode não existir em `sa-east-1`, ou chegar com patch diferente do fixado no workspace (`.nvmrc`, `engines`). Sem ele, os bundles esbuild do template não rodam como estão. |
+| Probabilidade / Impacto | Média / Alta (bloqueia o primeiro deploy; plano B muda empacotamento e custo de cold start) |
+| Mitigação | Verificar na conta `dev` antes do primeiro deploy (PQ-148); plano B do ADR-0033: imagem de container Lambda com a versão exata; manter o alvo do esbuild em `node26` e o bundle independente do mecanismo de implantação; se necessário, ajustar a versão do Node do workspace e registrar em ADR. |
+| Dono | a definir |
+| Origem | ADR-0033 (pergunta 1); `03-arquitetura/02-por-componente/servicos-cqrs/README.md` (pergunta 3) |
+| Perguntas | PQ-148, PQ-067 |
+
+### RISCO-022 — Complexidade dos microfrontends, dois bundlers e shell acima do orçamento
+
+| | |
+|---|---|
+| Descrição | O `web-app` usa webpack 5 e Module Federation 2 com um shell e nove remotes; o `web-admin-app` e a `landing-page` usam Vite. São dois bundlers, uma config compartilhada fora de pacote (`apps/web-app/tooling`) e um contrato shell ↔ remote a versionar. O JS inicial do shell mede ~230 a 260 KB gzip, acima da meta de 200 KB de `RNF-WEB-DESEMP-002`; o CSS injetado como JS impede remover `'unsafe-inline'` da CSP. Para uma equipe pequena, o custo de manutenção e de depuração pode superar o ganho de isolamento. |
+| Probabilidade / Impacto | Alta / Média |
+| Mitigação | Medir o shell a cada PR (orçamento no CI); extrair o CSS (PQ-184); decidir a granularidade e o versionamento dos remotes cedo (PQ-150, PQ-151); revisar o custo dos remotes após a Fase 0 e agrupar se o ganho não aparecer; reavaliar Rspack ou MF com Vite (PQ-149). |
+| Dono | a definir |
+| Origem | ADR-0032; `03-arquitetura/02-por-componente/web-app/README.md` (perguntas 3 a 6) |
+| Perguntas | PQ-149, PQ-150, PQ-151, PQ-183, PQ-184 |
+
+### RISCO-023 — Workaround Hilt × Kotlin 2.5 e versões recentes no Android
+
+| | |
+|---|---|
+| Descrição | O Hilt 2.61 não lê os metadados do Kotlin 2.5; a fundação força `kotlin-metadata-jvm` 2.5.0. Junto, AGP 9.5.3, KSP 2.3.15 e `compileSdk` 37.1 (exigido pelos AARs) formam uma combinação muito nova: uma atualização isolada pode quebrar o build ou o runtime do Hilt de forma sutil, e o teste de arquitetura é uma task própria (sem Konsist, que não suporta Kotlin 2.5). |
+| Probabilidade / Impacto | Média / Média |
+| Mitigação | Manter o workaround documentado em um único ponto do build; fixar versões exatas e atualizar em bloco por PR dedicado; testes de instrumentação e `assemble` dev/prod no CI; revisar o workaround a cada versão do Hilt (PQ-172) e migrar para Konsist quando houver suporte (PQ-155). |
+| Dono | a definir |
+| Origem | `03-arquitetura/02-por-componente/app-android/README.md` (pergunta 0); ADR-0031 |
+| Perguntas | PQ-155, PQ-171, PQ-172 |
+
+### RISCO-024 — Toolchain Swift local (6.2) diferente do declarado (6.4.3)
+
+| | |
+|---|---|
+| Descrição | Os manifestos `Package.swift` usam `swift-tools-version: 6.2` porque o Xcode local traz Swift 6.2, enquanto o projeto declara 6.4.3 (`.swift-version`) e o pedido fixa 6.4.3. Recursos da 6.4 podem passar despercebidos localmente, ou código que compila no CI (6.4.3) pode não compilar nas máquinas de desenvolvimento. |
+| Probabilidade / Impacto | Média / Baixa |
+| Mitigação | Decidir se o CI compila também com 6.2 (PQ-153); atualizar o Xcode local e subir os manifestos para 6.4; o `.xcodeproj` gerado por XcodeGen e as builds Dev/Prod no simulador fazem parte da verificação (PQ-165). |
+| Dono | a definir |
+| Origem | ADR-0031 (pergunta 3); `03-arquitetura/02-por-componente/app-ios/README.md` (perguntas 3 a 5) |
+| Perguntas | PQ-153, PQ-165 |
+
+### RISCO-025 — Versões publicadas no mesmo dia e exceção da idade mínima do pnpm
+
+| | |
+|---|---|
+| Descrição | A política do workspace é versão exata (`save-exact`) e idade mínima de publicação do pnpm (ADR-0034, RNF-MANUT-012) para reduzir o risco de cadeia de suprimentos. Duas versões pedidas (webpack-cli 7.3.2 e webpack-dev-server 6.2.0) foram publicadas no mesmo dia e entraram por exceção (`minimumReleaseAgeExclude`). Cada exceção reabre a janela de pacote comprometido e relaxa a regra. |
+| Probabilidade / Impacto | Média / Média |
+| Mitigação | Manter a lista de exceções curta, com data e motivo, e removê-las quando a idade mínima passar; auditoria de dependências e `allowBuilds` explícito para scripts de instalação (já restrito a `@swc/core`); lockfile único commitado e `engine-strict`; decidir a ferramenta de atualização (PQ-160). |
+| Dono | a definir |
+| Origem | ADR-0034; `codigo/pnpm-workspace.yaml` |
+| Perguntas | PQ-160 |
+
+### RISCO-026 — Três cópias do check de arquitetura dos frontends web
+
+| | |
+|---|---|
+| Descrição | A checagem das regras hexagonais roda em Vitest (o TypeScript 7 nativo não oferece API para o typescript-eslint) e existe em três cópias (`web-app/tooling`, `web-admin-app/tooling`, `landing-page/scripts`). As cópias podem divergir e relaxar uma regra sem ninguém perceber; o mobile tem as próprias verificações (`verifyArchitecture` no Android). |
+| Probabilidade / Impacto | Alta / Baixa |
+| Mitigação | Extrair o núcleo comum para um pacote do workspace (PQ-176); até lá, tratar uma mudança de regra como mudança nas três cópias e cobrir com teste de contrato do próprio check; manter as regras documentadas em `03-arquitetura/01-sistema/09-modulos-e-camadas`. |
+| Dono | a definir |
+| Origem | `03-arquitetura/02-por-componente/web-admin-app/README.md` (pergunta 6); ADR-0032 |
+| Perguntas | PQ-176 |
 
 ## Como manter
 
