@@ -1,0 +1,92 @@
+import { QueryClient } from '@tanstack/react-query';
+import { createCognitoSessionProvider, createDevSessionProvider, type SessionProvider } from '@mfp/web-auth';
+import type { RuntimeConfig } from '@mfp/web-config';
+import { createFetchHttpClient, isHttpError, type HttpClient } from '@mfp/web-networking';
+import { createConsoleTelemetry, noopTelemetry, type Telemetry } from '@mfp/web-telemetry';
+
+/** Tudo de que uma árvore React de app/módulo precisa, criado uma vez por carregamento de página. */
+export interface WebRuntime {
+  readonly config: RuntimeConfig;
+  readonly session: SessionProvider;
+  readonly http: { readonly api: HttpClient; readonly agent: HttpClient };
+  readonly telemetry: Telemetry;
+  readonly queryClient: QueryClient;
+}
+
+export interface CreateWebRuntimeOptions {
+  /** Nome do app para a telemetria (`web-app`, `web-admin-app`, `landing-page`). */
+  readonly app: string;
+  /** Origem atual (para montar redirect/logout absolutos). Padrão `location.origin`. */
+  readonly origin?: string;
+  readonly fetch?: typeof globalThis.fetch;
+  /** Substituições (testes, RUM criado pelo app, sessão customizada). */
+  readonly session?: SessionProvider;
+  readonly telemetry?: Telemetry;
+  readonly queryClient?: QueryClient;
+}
+
+export function createWebRuntime(config: RuntimeConfig, options: CreateWebRuntimeOptions): WebRuntime {
+  const origin = options.origin ?? globalThis.location?.origin ?? '';
+  const session = options.session ?? createSession(config, origin, options.fetch);
+  const telemetry = options.telemetry ?? createTelemetry(config, options.app);
+  const httpOptions = {
+    session,
+    onUnauthorized: () => telemetry.event('session.unauthorized'),
+    ...(options.fetch ? { fetch: options.fetch } : {}),
+  };
+  return {
+    config,
+    session,
+    telemetry,
+    http: {
+      api: createFetchHttpClient({ baseUrl: config.apiBaseUrl, ...httpOptions }),
+      agent: createFetchHttpClient({ baseUrl: config.agentBaseUrl, timeoutMs: 60_000, ...httpOptions }),
+    },
+    queryClient: options.queryClient ?? createDefaultQueryClient(),
+  };
+}
+
+function createSession(config: RuntimeConfig, origin: string, fetchImpl?: typeof globalThis.fetch): SessionProvider {
+  if (config.auth.mode === 'dev') return createDevSessionProvider();
+  const { auth } = config;
+  return createCognitoSessionProvider({
+    domain: auth.domain,
+    clientId: auth.clientId,
+    redirectUri: new URL(auth.redirectPath, origin).toString(),
+    logoutUri: new URL(auth.logoutPath, origin).toString(),
+    scopes: auth.scopes,
+    ...(auth.identityProvider ? { identityProvider: auth.identityProvider } : {}),
+    ...(fetchImpl ? { fetch: fetchImpl } : {}),
+  });
+}
+
+function createTelemetry(config: RuntimeConfig, app: string): Telemetry {
+  const context = { app, environment: config.environment };
+  switch (config.telemetry.sink) {
+    case 'console':
+      return createConsoleTelemetry({ context });
+    case 'rum':
+      // O cliente do CloudWatch RUM (aws-rum-web) entra aqui via createRumTelemetry quando o app
+      // monitor existir (ADR-0012). Até lá, nada é enviado.
+      return noopTelemetry;
+    default:
+      return noopTelemetry;
+  }
+}
+
+/**
+ * Padrões do TanStack Query para o projeto: dados "frescos" por 30 s (consistência eventual das
+ * projeções CQRS), sem retentativa em erro 4xx e no máximo 2 retentativas no resto.
+ */
+export function createDefaultQueryClient(): QueryClient {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: 30_000,
+        refetchOnWindowFocus: true,
+        retry: (failureCount, error) => !(isHttpError(error) && (error.isClientError || error.kind === 'aborted')) && failureCount < 2,
+      },
+      mutations: { retry: false },
+    },
+  });
+}
