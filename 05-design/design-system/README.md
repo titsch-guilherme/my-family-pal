@@ -1,24 +1,29 @@
 ---
 id: DS-README
 status: rascunho
-deriva_de: [00-visao/proposta-de-valor, 05-design/prototipos/0-prototipo-inicial]
-afeta: [05-design/prototipos, 05-design/marca]
+deriva_de: [00-visao/proposta-de-valor, 05-design/prototipos/0-prototipo-inicial, 05-design/backup-claude-artifacts/design-system, 98-prompt/2026-12-07-001-initial-review (itens 6, 7 e 8)]
+afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, 05-design/prototipos, 05-design/marca]
 atualizado: 2026-12-07
 ---
 
 # design-system
 
-Tokens, componentes e padrões compartilhados entre plataformas (Android, iOS e web-admin).
+Tokens, componentes e padrões compartilhados entre plataformas (Android, iOS/iPadOS, web-app, web-admin-app e landing-page), com tema claro e escuro e layout adaptativo para celulares, foldables e tablets.
 Design é suporte de nível 4: este material não cria requisitos, apenas dá forma visual aos que já existem.
 
 ## Conteúdo
 
 | Arquivo | O que é |
 |---|---|
-| [`referencia-visual.html`](referencia-visual.html) | Página autocontida com as fotos de referência, paleta, papéis semânticos, componentes de exemplo, contraste e tipografia. Tem alternância claro/escuro. Abra no navegador. |
-| [`tokens/tokens.json`](tokens/tokens.json) | Tokens no formato W3C Design Tokens (DTCG). |
-| [`tokens/tokens.css`](tokens/tokens.css) | Os mesmos tokens como variáveis CSS (`--mfp-*`), com tema claro e escuro. |
+| [`tokens/tokens.json`](tokens/tokens.json) | **Fonte única** dos tokens, formato W3C Design Tokens (DTCG): cores, papéis semânticos claro/escuro, tipografia, espaço, raios, tamanhos, sombras, movimento, opacidades, breakpoints e grade. |
+| [`tokens/tokens.css`](tokens/tokens.css) | Os mesmos tokens como variáveis CSS (`--mfp-*`), com tema claro e escuro (automático ou por `data-theme` na raiz ou em qualquer trecho). |
+| [`componentes/`](componentes/README.md) | **Base de componentes**: 23 componentes com guia (`README.md`) e prévia claro/escuro (`preview.html`), mais o CSS de referência [`mfp-components.css`](componentes/mfp-components.css). |
+| [`adaptatividade.md`](adaptatividade.md) | Tema escuro (regras, elevação, imagens), classes de largura de janela, navegação barra → rail → gaveta, lista-detalhe, foldables, orientação, escala de fonte e alvos de toque. |
+| [`plataformas.md`](plataformas.md) | Recomendações por plataforma: Android `minSdk 30` e Material 3 sem cor dinâmica, iOS 26 e Liquid Glass, web; edge-to-edge, splash, ícones, fontes empacotadas, iconografia. |
+| [`referencia-visual.html`](referencia-visual.html) | Página autocontida com as fotos de referência, paleta, papéis, exemplos, contraste e tipografia; alternância claro/escuro. Tem cópia embutida de `tokens.css` e `componentes/mfp-components.css` (sincronizada em 2026-12-07) para abrir com duplo clique; ao mudar os tokens, atualize a cópia. |
 | [`referencias/`](referencias/) | As duas fotos que originaram a paleta. |
+
+Decisões relacionadas (status `proposto`): [ADR-0025](../../03-arquitetura/01-sistema/02-decisoes-adr/0025-tokens-como-fonte-unica-e-geracao-com-style-dictionary.md) geração de tokens com Style Dictionary · [ADR-0026](../../03-arquitetura/01-sistema/02-decisoes-adr/0026-componentes-nativos-tematizados-por-plataforma.md) componentes nativos tematizados · [ADR-0027](../../03-arquitetura/01-sistema/02-decisoes-adr/0027-paleta-da-marca-sem-cor-dinamica-e-liquid-glass-no-chrome.md) paleta da marca e Liquid Glass · [ADR-0028](../../03-arquitetura/01-sistema/02-decisoes-adr/0028-layout-adaptativo-por-classes-de-janela.md) layout adaptativo · [ADR-0029](../../03-arquitetura/01-sistema/02-decisoes-adr/0029-iconografia-e-fontes-empacotadas.md) ícones e fontes.
 
 ## Referências da paleta
 
@@ -33,39 +38,70 @@ As fotos têm balanço quente e baixa saturação; por isso a sálvia foi levada
 ## Regras de uso
 
 1. As telas usam **papéis semânticos** (`--mfp-action-primary-bg`, `--mfp-text-secondary`…), nunca os primitivos diretamente. É assim que o tema escuro funciona sem retrabalho.
-2. **Ações primárias são rosé:** `rose.600` (`#9A4A52`) nos botões, com texto branco (6,04:1). `action-secondary-*` usa o tom claro da mesma rampa. Um botão primário por vista.
+2. **Ações primárias são rosé:** `rose.600` (`#9A4A52`) nos botões, com texto branco (6,04:1). `action-secondary-*` usa o tom claro da mesma rampa. Um botão primário por vista. Seleção (chip, segmento, checkbox marcado) também usa a família rosé.
 3. **A cor da marca é salvia.700** (`#4A5539`), em faixas e identidade. `salvia.500` (`#7A8460`) tem 3,96:1 sobre branco, então serve só para ilustração e elementos grandes, nunca para texto.
-4. **O latão (amarelo) é só para atenção:** `warning-bg` e `warning-fg`. Não use em botões, enfeites ou nutrientes. Erro usa `cereja` (`danger-*`), nunca o rosé, que é a cor das ações.
-5. Alimentação usa sálvia, Saúde usa porcelana, Assistente usa abeto. Nutrientes: proteína sálvia, carboidrato nogueira, gordura porcelana.
+4. **O latão (amarelo) é só para atenção:** `warning-bg` e `warning-fg`. Não use em botões, enfeites, avatares ou nutrientes. Erro usa `cereja` (`danger-*`), nunca o rosé, que é a cor das ações. Ação destrutiva confirmada usa o par `danger-*` (botão `--danger`).
+5. Alimentação usa sálvia, Saúde usa porcelana, Assistente usa abeto. Nutrientes: proteína sálvia, carboidrato nogueira, gordura porcelana. Avatares usam `avatar-1..4` (sálvia, porcelana, nogueira, abeto), escolhidos pelo id do membro.
 6. A cor nunca é o único sinal: estados também levam texto ou ícone.
-7. Alvos de toque de pelo menos 44 px; campos de texto com 16 px (evita zoom automático no iOS).
+7. **Contornos de controles** (campo, checkbox, Composer) usam `border-control` (≥ 3:1); `border-default`/`border-strong` são só divisórias e contornos decorativos.
+8. **Elevação:** no claro, sombra; no escuro, superfície mais clara (`bg-surface-raised`) e sombra como reforço. Ver [`adaptatividade.md`](adaptatividade.md#12-elevação-no-escuro).
+9. Alvos de toque de pelo menos 44 px (48 px recomendado; mínimo no Android); campos de texto com 16 px (evita zoom automático no iOS).
+10. Layout decide pela **largura da janela** (`compact` < 600, `medium` < 840, `expanded` < 1200, `large` < 1600, `xlarge`), não pelo tipo de aparelho.
+
+## Tokens adicionados nesta iteração
+
+| Grupo | Tokens | Para quê |
+|---|---|---|
+| Papéis (claro/escuro) | `bg-surface-raised`, `bg-inverse`, `text-inverse`, `action-inverse`, `border-control`, `scrim`, `state-hover`, `state-pressed`, `progress-fill`, `progress-track`, `avatar-1..4-bg/fg`, `shadow-raised`, `shadow-overlay` | Elevação no escuro, Snackbar, contorno de controles com 3:1, camadas de interação, progresso, avatares sem latão/rosé |
+| `size` | `touch-comfortable`, `control-sm`, `icon-sm/lg`, `avatar-sm/md/lg/xl`, `top-bar`, `nav-rail`, `nav-drawer`, `list-pane`, `dialog-max`, `sheet-max`, `form-max`, `content-max` | Componentes e layout adaptativo |
+| `breakpoint` | `compact` 0, `medium` 600, `expanded` 840, `large` 1200, `xlarge` 1600 | Classes de largura de janela (Material 3) |
+| `layout` | `columns`, `margin`, `gutter` por classe; `pane-gap` | Grade e painéis |
+| `motion`, `opacity` | `duration.sheet`, `easing.decelerate`; `opacity.hover/pressed/scrim-*` | Folhas e camadas de estado |
 
 ## Contraste (WCAG 2.2)
 
-Texto: mínimo 4,5:1. Gráficos e componentes de interface: 3:1. Valores calculados pelo script de geração; todos passam nos dois temas.
+Texto: mínimo 4,5:1. Gráficos e componentes de interface: 3:1. Valores recalculados em 2026-12-07 a partir de `tokens.json` (os valores anteriores de "Botão primário" eram do tempo em que a ação era verde; a linha "Botão de destaque (latão)" saiu porque latão não é usado em botões). Todos passam nos dois temas.
 
 | Par | Mín. | Claro | Escuro |
 |---|---:|---:|---:|
 | Texto principal sobre fundo do app | 4.5 | 15.18 | 16.97 |
 | Texto principal sobre superfície (cartão) | 4.5 | 16.53 | 15.18 |
+| Texto principal sobre superfície elevada | 4.5 | 16.53 | 12.54 |
 | Texto secundário sobre fundo do app | 4.5 | 6.59 | 6.88 |
 | Texto secundário sobre superfície | 4.5 | 7.18 | 6.16 |
+| Texto secundário sobre superfície elevada | 4.5 | 7.18 | 5.09 |
+| Texto secundário sobre `bg-subtle` | 4.5 | 6.02 | 5.09 |
 | Link sobre fundo do app | 4.5 | 8.10 | 10.78 |
-| Botão primário (texto sobre fundo) | 4.5 | 7.93 | 7.77 |
-| Botão secundário | 4.5 | 8.41 | 8.77 |
-| Botão de destaque (latão) | 4.5 | 8.89 | 8.89 |
-| Texto sobre marca (faixa sálvia) | 4.5 | 7.93 | 10.73 |
+| Botão primário | 4.5 | 6.04 | 6.79 |
+| Botão primário em hover | 4.5 | 8.33 | 9.14 |
+| Botão primário pressionado | 4.5 | 11.26 | 11.49 |
+| Botão secundário (e chip/segmento selecionado) | 4.5 | 8.76 | 9.14 |
+| Botão de texto sobre fundo do app | 4.5 | 10.34 | 11.43 |
+| Texto sobre marca (faixa sálvia, bolha do usuário) | 4.5 | 7.93 | 10.73 |
 | Sucesso | 4.5 | 8.74 | 8.78 |
 | Aviso | 4.5 | 6.73 | 10.14 |
-| Erro | 4.5 | 7.51 | 11.49 |
+| Erro | 4.5 | 8.49 | 11.54 |
+| Erro sobre superfície (mensagem de campo) | 4.5 | 9.56 | 12.29 |
 | Informação | 4.5 | 7.90 | 8.70 |
 | Módulo Alimentação | 4.5 | 8.41 | 8.77 |
 | Módulo Saúde | 4.5 | 7.90 | 8.70 |
-| Assistente | 4.5 | 6.48 | 9.14 |
+| Assistente | 4.5 | 7.31 | 8.78 |
+| Snackbar: texto | 4.5 | 15.18 | 13.88 |
+| Snackbar: ação | 4.5 | 7.60 | 6.99 |
+| Avatares (tons 1 a 4) | 4.5 | 8.41–9.55 | 8.41–9.55 |
+| Texto principal sobre faixas de aviso/erro/sucesso/informação (Banner) | 4.5 | ≥ 14.40 | ≥ 13.69 |
 | Foco (anel) sobre fundo do app — UI | 3 | 7.28 | 8.36 |
-| Barra de proteína sobre superfície — UI | 3 | 6.04 | 7.60 |
-| Barra de carboidrato sobre superfície — UI | 3 | 4.80 | 8.89 |
+| Foco (anel) sobre superfície elevada — UI | 3 | 7.93 | 6.18 |
+| Contorno de controle sobre superfície — UI | 3 | 4.45 | 6.16 |
+| Contorno de controle sobre fundo do app — UI | 3 | 4.09 | 6.88 |
+| Checkbox marcado sobre superfície — UI | 3 | 6.04 | 7.60 |
+| Barra de progresso sobre trilho — UI | 3 | 4.79 | 6.18 |
+| Barra de proteína sobre superfície — UI | 3 | 5.70 | 7.48 |
+| Barra de carboidrato sobre superfície — UI | 3 | 4.73 | 6.77 |
 | Barra de gordura sobre superfície — UI | 3 | 4.73 | 6.96 |
+| Barras de macro sobre trilho — UI | 3 | ≥ 3.97 | ≥ 5.59 |
+
+Observação: `border-strong` (`neutro-300`) tem só 1,71:1 sobre branco. Por isso deixou de ser o contorno dos campos (o guia anterior do Field usava `border-strong`); agora é `border-control`.
 
 ## Tipografia
 
@@ -74,12 +110,13 @@ Texto: mínimo 4,5:1. Gráficos e componentes de interface: 3:1. Valores calcula
 | Interface e leitura | [DM Sans](https://fonts.google.com/specimen/DM+Sans) | SIL OFL 1.1 |
 | Títulos e números de destaque | [Fraunces](https://fonts.google.com/specimen/Fraunces) (600) | SIL OFL 1.1 |
 
-Ambas são open source e já aparecem no protótipo inicial. A página de referência carrega as fontes do Google Fonts; **os apps nativos (Kotlin e Swift) precisam empacotar os arquivos TTF**, junto com o texto da licença OFL.
+Ambas são open source e já aparecem no protótipo inicial. A página de referência e as prévias carregam as fontes do Google Fonts; **os apps nativos empacotam os arquivos** e a web em produção as auto-hospeda ([ADR-0029](../../03-arquitetura/01-sistema/02-decisoes-adr/0029-iconografia-e-fontes-empacotadas.md)). Correspondência da escala com Material 3 e iOS (Dynamic Type) em [`adaptatividade.md`](adaptatividade.md#61-escala-tipográfica-por-plataforma).
 
 ## Como consumir
 
-- **Web:** importe `tokens/tokens.css`. Para forçar um tema, use `data-theme="light"` ou `data-theme="dark"` no elemento `<html>`; sem o atributo, vale a preferência do sistema.
-- **Android e iOS:** ler `tokens/tokens.json`. Gerar `colors.xml` e `Color+MFP.swift` com Style Dictionary é uma **proposta em aberto**, não uma decisão.
+- **Web:** importe `tokens/tokens.css` e, para protótipos, `componentes/mfp-components.css`. Para forçar um tema, use `data-theme="light"` ou `data-theme="dark"` no `<html>` (ou num trecho da página); sem o atributo, vale a preferência do sistema.
+- **Android e iOS:** tokens gerados a partir de `tokens/tokens.json` com Style Dictionary (proposta no [ADR-0025](../../03-arquitetura/01-sistema/02-decisoes-adr/0025-tokens-como-fonte-unica-e-geracao-com-style-dictionary.md)); mapeamento para o `ColorScheme` do Material 3 e para Color Sets do asset catalog em [`plataformas.md`](plataformas.md).
+- **Até o gerador existir:** `tokens.css` é mantido à mão; toda chave do JSON precisa ter variável CSS correspondente (conferido em 2026-12-07).
 
 ## Mapeamento a partir do protótipo
 
@@ -91,12 +128,19 @@ Ambas são open source e já aparecem no protótipo inicial. A página de refer�
 | `#5B665F` | neutro.600 |
 | `#C4522D` | cereja.500 (erro) |
 | `#2F5D8A` | porcelana.700 |
-| `#D9A21B` | latao.300 (só atenção) |
+| `#D9A21B`, `#F6E3A8` | latao.300 / latao.100 (só atenção; no avatar da Lia, trocar por `avatar-*`) |
+| `#E2EEE5` | `success-bg` / `module-alimentacao-bg` conforme o uso |
+| `#E0EAF4` | `info-bg` |
+| `#CFC7B6` (borda de campo) | `border-control` |
+| `#E8E1D3` (borda de cartão) | `border-default` |
 
 ## Questões em aberto
 
 - Aprovar o rosé como cor das ações primárias e a sálvia escura como cor da marca; no protótipo as duas funções eram do verde `#2F6B4F`.
-- Aprovar a `cereja` como vermelho de erro, que não vem das fotos.
+- Aprovar a `cereja` como vermelho de erro (e do botão de ação destrutiva), que não vem das fotos.
+- Aprovar os ADRs 0025 a 0029 (geração de tokens, componentes nativos, sem cor dinâmica + Liquid Glass na moldura, layout adaptativo, Lucide + fontes empacotadas).
+- Seletor de tema no app ("Sistema", "Claro", "Escuro") ou só seguir o sistema.
+- App iOS universal (iPhone + iPad) desde o lançamento.
 - Confirmar o uso da foto da cozinha (Ideal Home) apenas como referência interna; trocar por uma foto própria ou licenciada se o material for publicado.
-- Escolher a ferramenta que vai transformar os tokens em código nativo.
-- Definir escala de tipografia para o web-admin (telas densas).
+- Definir escala/densidade de tipografia para o web-admin (telas densas).
+- No iOS, "É menor de idade" como checkbox (como no protótipo) ou `Toggle` (padrão da plataforma para opções binárias)?

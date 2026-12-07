@@ -1,0 +1,27 @@
+---
+id: CODIGO-CONTRATOS
+status: rascunho
+deriva_de: [03-arquitetura/01-sistema/03-cqrs-e-eventos, ADR-0018, ADR-0013]
+afeta: [servicos-cqrs, api-agente, app-android, app-ios, web-app, web-admin-app]
+atualizado: 2026-12-07
+---
+
+# contratos
+
+Schemas máquina-legíveis (JSON Schema) de commands (`CMD-`), queries (`QRY-`) e eventos (`EVT-`). Esta pasta é a **casa dos schemas**; o catálogo legível (o que cada contrato faz, quem pode chamar, ferramenta do assistente) está em `03-arquitetura/01-sistema/03-cqrs-e-eventos`. `04-componentes/servicos-cqrs/_contratos-compartilhados` só aponta para cá.
+
+## Estrutura proposta (ADR-0018, ADR-0013)
+
+```
+contratos/
+├── <servico>/              family | nutrition | health (slug da rota /api/<servico>/v<major>/...)
+│   ├── commands/           <CommandName>.v<major>.json
+│   ├── queries/            <QueryName>.v<major>.json
+│   └── events/             <Evento>.v<major>.json (envelope CloudEvents 1.0)
+├── agent/                  queries publicadas pelo próprio api-agente (ex.: ListMyAssistantActions, proposta)
+└── flags/flags.yaml        catálogo de feature flags (ADR-0013)
+```
+
+- Extensões `x-assistant.*` em cada command/query: `exposed`, `tool`, `confirmation` (`none`/`simple`/`reinforced`/`conditional`, proposta) e `description`. O catálogo de ferramentas do assistente é gerado a partir delas e deve bater com `01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas`.
+- Versionamento: mudança aditiva na mesma major; quebra = nova major publicada em paralelo (`RNF-COMPAT-005`, `RNF-CQRS-MANUT-001`).
+- Ainda não há schemas: o catálogo de `servico-identidade-familia` está em rascunho e os de `servico-alimentacao` e `servico-saude` estão pendentes.

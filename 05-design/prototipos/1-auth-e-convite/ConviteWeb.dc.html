@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Convite na web (sem o app)</title>
+<script src="../0-prototipo-inicial/_runtime/react.js"></script>
+<script src="../0-prototipo-inicial/_runtime/react-dom.js"></script>
+<script src="../0-prototipo-inicial/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="_proto/proto.css">
+<style>
+.web-page { flex: 1; min-height: 0; overflow-y: auto; padding: 28px 24px 28px; display: flex; flex-direction: column; gap: var(--mfp-space-6); }
+.web-hero { display: flex; flex-direction: column; gap: var(--mfp-space-4); text-align: center; }
+.web-hero .mfp-avatar-stack { align-self: center; }
+.web-hero .mfp-avatar--xl { font-size: 28px; }
+</style>
+</helmet>
+<div class="proto" data-theme="{{theme}}">
+  <div class="mfp-app proto-screen">
+    <div class="proto-browser-bar" aria-label="Barra do navegador (simulada)">
+      <span class="proto-browser-bar__url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span>my-family-pal.com/invite/{{token}}…</span></span>
+    </div>
+
+    <div class="web-page">
+      <div class="proto-brand" style="justify-content:center">
+        <span class="proto-brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"></path><path d="M12 17.5c-2.2-1.5-3-2.6-3-3.8a1.8 1.8 0 0 1 3-1.2 1.8 1.8 0 0 1 3 1.2c0 1.2-.8 2.3-3 3.8z"></path></svg></span>
+        <span class="proto-brand__name">My Family Pal</span>
+      </div>
+
+      <sc-if value="{{valid}}">
+        <div class="web-hero">
+          <span class="mfp-avatar-stack" aria-hidden="true">
+            <span class="mfp-avatar mfp-avatar--xl mfp-avatar--tone-1">G</span>
+            <span class="mfp-avatar mfp-avatar--xl mfp-avatar--placeholder">?</span>
+          </span>
+          <div>
+            <p class="mfp-text-label mfp-text-secondary">Convite de Guilherme</p>
+            <h1 class="mfp-text-h1" style="margin-top:6px">Entre na família de Guilherme</h1>
+            <p class="mfp-text-body mfp-text-secondary" style="margin-top:10px">Você aparecerá como <strong style="color:var(--mfp-text-primary)">Pedro</strong>. Para aceitar, instale o app ou continue aqui no navegador.</p>
+          </div>
+        </div>
+
+        <div class="mfp-stack">
+          <a class="proto-store-badge" href="#" aria-label="{{storeAria}}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{storeIcon}}"></path></svg>
+            <span><small>{{storeSmall}}</small>{{storeName}}</span>
+          </a>
+          <p class="mfp-text-caption mfp-text-secondary" style="text-align:center;line-height:1.5">Marcador do selo oficial da loja (o selo real segue as regras de marca do Google e da Apple).</p>
+          <a class="mfp-button mfp-button--outline mfp-button--lg mfp-button--block" href="AceitarConvite.dc.html?state=valido">Continuar no navegador</a>
+        </div>
+
+        <div class="mfp-banner mfp-banner--info">
+          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5v.5"></path></svg>
+          <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Depois de instalar, se o app não abrir o convite sozinho, toque no link de novo.</p></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{invalid}}">
+        <section class="mfp-empty-state" aria-labelledby="es-t" style="padding:var(--mfp-space-8) 0">
+          <div class="mfp-empty-state__illustration mfp-empty-state__illustration--danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1M4 4l16 16"></path></svg></div>
+          <h1 class="mfp-empty-state__title" id="es-t">Este convite não está mais disponível</h1>
+          <p class="mfp-empty-state__body">Ele expirou ou já foi usado. Peça a quem enviou o link para compartilhar um novo convite.</p>
+          <div class="mfp-empty-state__actions">
+            <a class="mfp-button mfp-button--outline mfp-button--block" href="#">Conhecer o My Family Pal</a>
+          </div>
+        </section>
+      </sc-if>
+
+      <p class="mfp-text-caption mfp-text-secondary" style="text-align:center;margin-top:auto;line-height:1.5"><a class="mfp-link" href="#">Termos de Uso</a> · <a class="mfp-link" href="#">Política de Privacidade</a></p>
+    </div>
+  </div>
+
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const state = st.state || q.get('state') || 'android';
+    const defs = [
+      ['android', 'Celular Android sem o app'],
+      ['ios', 'iPhone sem o app'],
+      ['indisponivel', 'Convite indisponível']
+    ];
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const ios = state === 'ios';
+    return {
+      theme, themes, state,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      tbc: state === 'indisponivel' ? 'IDF-P-02' : 'IDF-P-02, IDF-P-01',
+      token: state === 'indisponivel' ? 'zz81Qa' : 'k7Q2xR',
+      valid: state !== 'indisponivel',
+      invalid: state === 'indisponivel',
+      storeSmall: ios ? 'Baixar na' : 'Disponível no',
+      storeName: ios ? 'App Store' : 'Google Play',
+      storeAria: ios ? 'Baixar o My Family Pal na App Store' : 'Baixar o My Family Pal no Google Play',
+      storeIcon: ios ? 'M12 7c-1-2.5 1-4 2.5-4 .2 1.6-1 3.6-2.5 4zM7.5 8c1.6 0 2.6.8 4.5.8S15 8 16.5 8c1.3 0 2.7.7 3.5 2-3 1.7-2.6 6 .5 7-.7 2-2 4-3.6 4-1.3 0-1.8-.8-3.4-.8s-2.2.8-3.4.8C8 21 4 15.7 4 12.3 4 9.6 5.6 8 7.5 8z' : 'M5 3.5v17l9-8.5zM5 3.5l11.5 6.4L14 12M5 20.5l11.5-6.4L14 12M16.5 9.9 20 12l-3.5 2.1'
+    };
+  }
+}
+</script>
+</body>
+</html>

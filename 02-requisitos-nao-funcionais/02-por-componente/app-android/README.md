@@ -1,0 +1,34 @@
+---
+id: RNF-ANDROID
+status: proposto
+deriva_de: [02-requisitos-nao-funcionais/README, 02-requisitos-nao-funcionais/01-sistema/README]
+afeta: [app-android]
+atualizado: 2026-12-07
+---
+# app-android
+
+App nativo Kotlin + Jetpack Compose. Herda todos os RNF de [`../../01-sistema/`](../../01-sistema/README.md); abaixo, os específicos ou mais restritivos. Dados de saúde/menores: [privacidade-e-conformidade](../../01-sistema/privacidade-e-conformidade/README.md).
+
+| ID | Requisito | Métrica | Meta (proposta) | Verificação | restringe | Status |
+|---|---|---|---|---|---|---|
+| RNF-ANDROID-COMPAT-001 | `minSdk 30` (Android 11); `targetSdk` na versão estável exigida pela Google Play | Build | `minSdk = 30`; targetSdk atualizado em até 6 meses do requisito da Play | Lint/CI | RNF-COMPAT-001 | proposto |
+| RNF-ANDROID-USAB-001 | Adaptativo para tablets e foldables | Window size classes | Compact, Medium, Expanded com layout canônico (lista-detalhe); sobrevive a mudança de configuração e a dobrar/desdobrar sem perder estado; postura de mesa | Testes de screenshot; dispositivos/emulador de dobrável | RNF-USAB-007 | proposto |
+| RNF-ANDROID-USAB-002 | Alvos de toque >= 48 dp; fonte até 200%; TalkBack; dark mode com a paleta da marca, sem cor dinâmica (Material You), conforme proposta do [ADR-0027](../../../03-arquitetura/01-sistema/02-decisoes-adr/0027-paleta-da-marca-sem-cor-dinamica-e-liquid-glass-no-chrome.md) | Auditoria | Sem falhas no Accessibility Scanner nas jornadas principais | Scanner + teste manual | RNF-USAB-004/005 | proposto |
+| RNF-ANDROID-OBS-001 | Firebase Crashlytics para crashes e erros não fatais, com versão e build | Crash-free users | >= 99,5% de usuários sem crash; ANR < 0,3%; alerta em regressão | Painel Crashlytics | RNF-OBS-006 | proposto |
+| RNF-ANDROID-OBS-002 | Crashlytics sem PII nem dados de saúde (sem IDs de e-mail, logs customizados sem conteúdo sensível); coleta condicionada a consentimento | Revisão | 0 dados sensíveis em relatórios | Revisão de código; ver privacidade | RNF-OBS-003, RNF-PRIV-008 | proposto |
+| RNF-ANDROID-DESEMP-001 | Cold start | Time to initial display / interativo | <= 2,0 s p90 em dispositivo de referência (a definir); <= 1,2 s em warm start | Macrobenchmark no CI | RNF-DESEMP-005 | proposto |
+| RNF-ANDROID-DESEMP-002 | Tamanho do app | Tamanho de download (AAB comprimido) | <= 30 MB no lançamento; alerta de PR se crescer > 5% | Verificação de tamanho no CI | | proposto |
+| RNF-ANDROID-DESEMP-003 | Fluidez | Frames lentos / congelados | < 5% frames lentos; < 0,1% congelados | Play Vitals, JankStats | RNF-DESEMP-007 | proposto |
+| RNF-ANDROID-SEG-001 | Segredos e tokens | Armazenamento | Tokens em Keystore/EncryptedSharedPreferences; sem segredo no APK; ofuscação R8; Play Integrity (avaliar) | Revisão; varredura de APK | RNF-SEG-009 | proposto |
+| RNF-ANDROID-COMPAT-002 | App Links verificados para convites (`my-family-pal.com/invite/{token}`) | Verificação | `assetlinks.json` válido e testado em `dev` e `prod` | Teste automatizado de link | RNF-COMPAT-004 | proposto |
+| RNF-ANDROID-DISP-001 | Funciona com rede ruim; cache de leitura e erros claros | Comportamento | Telas principais legíveis offline com dados em cache | Teste de rede simulada | RNF-DISP-007 | proposto |
+
+## Perguntas em aberto
+
+- Dispositivo de referência e tamanho-alvo do app (30 MB é realista com Compose e SDKs)?
+- Play Integrity entra no MVP?
+- Confirmar a proposta do ADR-0027 de **não** usar cores dinâmicas (Material You), nem como opção do usuário, para preservar a paleta sálvia/rosé e o contraste validado (ver `05-design/design-system/plataformas.md`, seção 2.2). Registrado como PQ-091 em `08-governanca/backlog/perguntas-em-aberto.md`.
+
+## Estratégia de verificação
+
+Cada requisito indica a verificação na tabela; resultados vão para `06-qualidade/rastreabilidade`. Ficha operacional do componente em `04-componentes/app-android/README.md`; arquitetura em `03-arquitetura/02-por-componente/app-android/`.

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Adicionar membro</title>
+<script src="../0-prototipo-inicial/_runtime/react.js"></script>
+<script src="../0-prototipo-inicial/_runtime/react-dom.js"></script>
+<script src="../0-prototipo-inicial/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="_proto/proto.css">
+</helmet>
+<div class="proto" data-theme="{{theme}}">
+  <div class="mfp-app proto-screen">
+    <header class="mfp-top-bar">
+      <a class="mfp-icon-button mfp-icon-button--outline" href="Familia.dc.html" aria-label="Voltar para Família">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+      </a>
+      <div class="mfp-top-bar__titles"><h1 class="mfp-top-bar__title">Adicionar membro</h1></div>
+    </header>
+
+    <main class="mfp-screen__body mfp-screen__body--form" style="gap:var(--mfp-space-5)">
+      <sc-if value="{{isError}}">
+        <div class="mfp-banner mfp-banner--danger" role="alert">
+          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
+          <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">{{errorText}}</p></div>
+        </div>
+      </sc-if>
+
+      <div class="mfp-field">
+        <label class="mfp-field__label" for="nome">Nome</label>
+        <input class="mfp-field__input" id="nome" type="text" maxlength="60" placeholder="Como a família vai ver" value="{{name}}" onChange="{{onName}}" aria-describedby="nome-h" autocomplete="off">
+        <p class="mfp-field__help" id="nome-h">Obrigatório. Até 60 caracteres.</p>
+      </div>
+
+      <label class="mfp-checkbox mfp-checkbox--card">
+        <input class="mfp-checkbox__input" type="checkbox" id="menor" checked="{{minor}}" onChange="{{toggle}}">
+        <span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+        <span class="mfp-checkbox__text"><span class="mfp-checkbox__label">É menor de idade</span><span class="mfp-checkbox__description">Você gerencia o perfil com total autonomia</span></span>
+      </label>
+
+      <div class="mfp-banner mfp-banner--info" aria-live="polite">
+        <sc-if value="{{minor}}">
+          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"></path></svg>
+        </sc-if>
+        <sc-if value="{{adult}}">
+          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg>
+        </sc-if>
+        <div class="mfp-banner__content">
+          <p class="mfp-banner__title">{{noteTitle}}</p>
+          <p class="mfp-banner__body">{{noteBody}}</p>
+        </div>
+      </div>
+
+      <button type="button" class="mfp-button mfp-button--primary mfp-button--lg mfp-button--block" disabled="{{disabled}}" aria-busy="{{busy}}" onClick="{{go}}">
+        <sc-if value="{{isBusy}}"><span class="mfp-spinner" aria-hidden="true"></span></sc-if>
+        <sc-if value="{{showShareIcon}}">
+          <svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg>
+        </sc-if>
+        {{primaryLabel}}
+      </button>
+    </main>
+  </div>
+
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const state = st.state || q.get('state') || 'vazio';
+    const defs = [
+      ['vazio', 'Formulário vazio (botão desativado)'],
+      ['adulto', 'Adulto preenchido (Pedro)'],
+      ['menor', 'Menor marcado (Lia)'],
+      ['enviando', 'Criando o convite'],
+      ['erroAdulto', 'Falha de rede ao criar o convite'],
+      ['erroMenor', 'Falha de rede ao adicionar menor']
+    ];
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const presetName = { vazio: '', adulto: 'Pedro', menor: 'Lia', enviando: 'Pedro', erroAdulto: 'Pedro', erroMenor: 'Lia' }[state] || '';
+    const presetMinor = state === 'menor' || state === 'erroMenor';
+    const name = st.name !== undefined ? st.name : presetName;
+    const minor = st.minor !== undefined ? st.minor : presetMinor;
+    const empty = name.trim().length === 0;
+    const busy = state === 'enviando';
+    const isError = state === 'erroAdulto' || state === 'erroMenor';
+    return {
+      theme, themes, state,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value, name: undefined, minor: undefined }),
+      tbc: 'IDF-P-08',
+      name,
+      onName: (e) => this.setState({ name: e.target.value }),
+      minor,
+      adult: !minor,
+      toggle: () => this.setState({ minor: !minor }),
+      isError,
+      errorText: minor
+        ? 'Não foi possível adicionar agora. Verifique a conexão e tente de novo.'
+        : 'Não foi possível criar o convite. Verifique a conexão e tente de novo.',
+      noteTitle: minor ? 'Perfil gerenciado por você' : 'Convite pelo compartilhamento do celular',
+      noteBody: minor
+        ? 'Não precisa de conta Google nem de convite. Se a criança ou adolescente tiver uma conta, você pode vincular depois, no perfil.'
+        : 'Você escolhe no menu do próprio celular como enviar o link (WhatsApp, SMS, e-mail ou outro app). A pessoa entra com a conta Google dela.',
+      primaryLabel: busy ? 'Criando convite…' : (minor ? 'Adicionar à família' : 'Compartilhar convite'),
+      showShareIcon: !minor && !busy,
+      isBusy: busy,
+      busy: String(busy),
+      disabled: empty,
+      go: () => { window.location.href = minor ? 'Menor.dc.html?state=criado' : 'Compartilhar.dc.html?state=nativo'; }
+    };
+  }
+}
+</script>
+</body>
+</html>

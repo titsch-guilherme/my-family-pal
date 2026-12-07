@@ -1,3 +1,174 @@
-# infra-como-codigo
+---
+id: DEVOPS-IAC
+status: proposto
+deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0001-estrategia-multi-conta-aws.md, 03-arquitetura/01-sistema/07-infraestrutura]
+afeta: [codigo/infra, 07-devops/ci-cd, 07-devops/ambientes]
+atualizado: 2026-12-07
+---
 
-Provisionamento da infraestrutura.
+# Infraestrutura como código
+
+Como a infraestrutura descrita em [`03-arquitetura/01-sistema/07-infraestrutura`](../../03-arquitetura/01-sistema/07-infraestrutura/README.md) é provisionada. Ferramenta: **AWS CDK v2 em TypeScript** ([ADR-0008](../../03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md)). Código em [`codigo/infra`](../../codigo/infra/README.md).
+
+## 1. Princípios
+
+1. **Ambiente é parâmetro.** Nenhum `if (env === 'prod')` espalhado: o que muda entre ambientes está em `envs/<ambiente>.ts`; o código lê a configuração.
+2. **Tudo que é AWS está no código.** Mudanças manuais no console de `prod` são proibidas (exceto break-glass, registradas e depois refletidas no código).
+3. **Pilhas pequenas, separadas por camada e por ciclo de vida**: recursos com estado (tabelas, buckets, User Pools, chaves) em pilhas separadas das sem estado (funções, rotas), com `RemovalPolicy.RETAIN` e proteção contra exclusão em `prod`.
+4. **Padrões obrigatórios aplicados por Aspects/Mixins**, não por disciplina: tags, retenção de logs, criptografia, bloqueio de acesso público.
+5. **Sintetiza uma vez, implanta o mesmo `cdk.out`** em `dev` e depois em `prod`.
+
+## 2. Estrutura de `codigo/infra/`
+
+```
+codigo/infra/
+├── README.md
+├── package.json  tsconfig.json  cdk.json
+├── bin/
+│   ├── org.ts                  app da organização (conta mfp-management)
+│   └── env.ts                  app de um ambiente: lê envs/<ambiente>.ts (-c env=dev)
+├── envs/
+│   ├── _schema.ts              tipo EnvConfig + validação
+│   ├── org.ts                  contas, OUs, e-mails, permission sets, regiões permitidas
+│   ├── dev.ts
+│   └── prod.ts                 (test.ts, performance-test.ts quando existirem)
+├── lib/
+│   ├── org/                    OUs, contas, SCP, RCP, tag policy, Identity Center, administradores delegados
+│   ├── baseline/               StackSet aplicado a toda conta nova: provedor OIDC, roles mfp-ci-*, bootstrap CDK, S3 Block Public Access, budgets
+│   ├── security/               bucket de log archive, CloudTrail organizacional, GuardDuty, Security Hub, Config
+│   ├── shared/                 zona apex, delegações NS, CAA, role mfp-dns-prod-writer
+│   ├── edge/                   certificados e web ACLs (us-east-1), distribuições CloudFront, CloudFront Functions, registros DNS
+│   ├── identity/               Cognito (pools, Google IdP, app clients, trigger pre-token), domínios auth.
+│   ├── data/                   chave KMS do ambiente, bucket de arquivos de usuário
+│   ├── messaging/              barramento EventBridge do ambiente, arquivamento/replay
+│   ├── api/                    API Gateway HTTP API pública e administrativa, autorizadores, logs de acesso
+│   ├── services/               uma pasta por serviço CQRS: <servico>-data (tabelas) e <servico> (funções, rotas, assinaturas)
+│   ├── agent/                  api-agente (AgentCore Runtime ou Lambda + REST API streaming)
+│   ├── web/                    buckets dos frontends e config.json por ambiente
+│   ├── observability/          dashboards, alarmes, Synthetics, budgets (conteúdo definido em 08-observabilidade-e-feature-toggles)
+│   └── constructs/             CqrsServiceFunction, StaticSite, MfpTable, MfpQueue... (padrões reutilizáveis)
+├── aspects/                    tags obrigatórias, retenção de logs, regras cdk-nag próprias
+└── test/                       testes de asserção e snapshot por pilha
+```
+
+O código das funções fica em `codigo/servicos/...` e `codigo/apps/...`; as pilhas apenas apontam para os pontos de entrada (ex.: `codigo/servicos/servicos-cqrs/<servico>/command-side`).
+
+## 3. Configuração por ambiente (`envs/<ambiente>.ts`)
+
+```ts
+// Exemplo ilustrativo; o schema real fica em envs/_schema.ts
+export const dev: EnvConfig = {
+  name: 'dev',
+  account: '<id da conta mfp-dev>',
+  region: 'sa-east-1',            // ADR-0002 (pergunta em aberto)
+  edgeRegion: 'us-east-1',
+  domain: { apex: 'my-family-pal.com', envDomain: 'dev.my-family-pal.com', zone: 'delegated' },
+  cloudfront: { pricingPlan: 'free' },
+  waf: { apiRateLimitPer5Min: 1000, agentRateLimitPer5Min: 100, adminAllowlist: [] },
+  data: { retainOnDelete: false, pointInTimeRecovery: false, deletionProtection: false },
+  observability: { logRetentionDays: 7, synthetics: false, securityHub: false },
+  agent: { runtime: 'agentcore', reservedConcurrency: 5 },
+  web: { noindex: true },
+  budgetMonthlyUsd: 20,
+};
+```
+
+- `prod.ts` difere em `domain.envDomain = 'my-family-pal.com'`, `zone: 'apex-cross-account'`, retenção, PITR, proteção contra exclusão, Synthetics, Security Hub, `noindex: false` e orçamento.
+- IDs de conta não são segredos e podem ficar no repositório; segredos nunca (ver [`contas-e-isolamento.md`](../../03-arquitetura/01-sistema/07-infraestrutura/contas-e-isolamento.md#6-segredos-e-configuração)).
+- O schema valida a configuração na síntese (ex.: `prod` não pode ter `retainOnDelete: false`).
+
+## 4. Estado e bootstrap
+
+- **Estado**: cada pilha é uma stack do CloudFormation na conta/região de destino; não há arquivo de estado para proteger.
+- **Bootstrap do CDK**: em toda conta de workload, na região primária e em `us-east-1`, aplicado pelo StackSet de baseline (template do `cdk bootstrap` com confiança nas roles de CI daquela conta).
+- **Primeira vez (manual, uma única vez)**:
+  1. Criar a conta `mfp-management` (root com MFA, alerta de faturamento), habilitar Organizations e IAM Identity Center; criar o usuário administrador no Identity Center.
+  2. Com credenciais SSO locais: `cdk bootstrap` na `mfp-management` e `cdk deploy` da app `org` (cria OUs, contas, SCP/RCP em modo NonProd primeiro, administradores delegados e o StackSet de baseline).
+  3. Implantar `security` e `shared`; apontar os servidores de nome do registrador do domínio para a zona Route 53 criada.
+  4. Criar no GitHub os Environments `dev` e `prod` (revisores obrigatórios em `prod`).
+  5. Criar fora do CDK, por ambiente: cliente OAuth do Google, projeto Firebase, segredos (valores) nos recursos vazios criados pelo CDK.
+  6. A partir daqui, o pipeline implanta os ambientes ([`07-devops/ci-cd`](../ci-cd/README.md)).
+
+## 5. Ordem de deploy e dependências
+
+Para um ambiente (cada linha é uma ou mais pilhas `mfp-<env>-<camada>`):
+
+| # | Pilha | Região | Depende de |
+|---|---|---|---|
+| 1 | `dns` (zona delegada ou registros no apex via role cruzada) | global | baseline, `shared` |
+| 2 | `edge-global` (certificados ACM, web ACLs) | us-east-1 | 1 (validação DNS) |
+| 3 | `data`, `messaging` | primária | - |
+| 4 | `identity` (pools, IdP Google, app clients; **sem** domínio próprio) | primária | 3 (chave KMS) |
+| 5 | `api` (HTTP APIs e autorizadores) | primária | 4 |
+| 6 | `svc-<servico>-data` e `svc-<servico>` | primária | 3, 5 |
+| 7 | `agent` | primária | 4, 5 |
+| 8 | `web` (buckets e `config.json`) | primária | 4 |
+| 9 | `edge` (distribuições, funções, registros ALIAS) | us-east-1 | 2, 5, 7, 8 |
+| 10 | `identity-domain` (domínios `auth.D` e `auth.admin.D`) | primária + us-east-1 | 9 (exige registro A do domínio pai) |
+| 11 | `observability` | primária + us-east-1 | todas |
+
+Referências entre regiões (certificado em us-east-1 usado pela distribuição; origens regionais) usam parâmetros SSM exportados por pilha, não `Fn::ImportValue` direto, para não travar atualizações.
+
+## 6. Convenções de nomes e tags
+
+| Item | Padrão | Exemplo |
+|---|---|---|
+| Conta | `mfp-<função>` | `mfp-prod` |
+| Pilha | `mfp-<env>-<camada>[-<nome>]` | `mfp-prod-svc-alimentacao-data` |
+| Função Lambda | `mfp-<env>-<servico>-<command\|query\|projector\|...>` | `mfp-dev-saude-query` |
+| Tabela DynamoDB | `mfp-<env>-<servico>-<propósito>` | `mfp-prod-alimentacao-receitas` |
+| Bucket S3 | `mfp-<env>-<propósito>-<id da conta>` (unicidade global) | `mfp-dev-web-app-site-123456789012` |
+| Parâmetro SSM | `/mfp/<env>/<componente>/<chave>` | `/mfp/prod/identity/user-pool-id` |
+| Segredo | `mfp/<env>/<componente>/<nome>` | `mfp/dev/identity/google-client-secret` |
+| Role de CI | `mfp-ci-plan`, `mfp-ci-deploy` | - |
+
+Demais nomes físicos: deixar o CDK gerar (permite substituição sem conflito).
+
+**Tags obrigatórias** (Aspect na raiz da app + *tag policy* da organização):
+
+| Tag | Valores |
+|---|---|
+| `project` | `my-family-pal` |
+| `env` | `prod`, `dev`, `test`, `performance-test`, `shared`, `security`, `management` |
+| `component` | `landing-page`, `web-app`, `web-admin-app`, `api-agente`, `servico-<nome>`, `platform` |
+| `layer` | `edge`, `identity`, `data`, `messaging`, `api`, `service`, `agent`, `web`, `observability`, `baseline` |
+| `data-classification` | `public`, `internal`, `personal`, `sensitive-health` |
+| `managed-by` | `cdk` |
+| `repo` | `myfamilypal` |
+
+`env`, `component` e `layer` são ativadas como *cost allocation tags* na conta de gerenciamento.
+
+## 7. Qualidade do código de infraestrutura
+
+- **Testes**: asserções (`aws-cdk-lib/assertions`) para regras críticas (ex.: bucket nunca público, tabela de saúde com chave do cliente, log group com retenção) e snapshot por pilha.
+- **cdk-nag** (pacote AwsSolutions + regras próprias) quebra o build em violações não justificadas; supressões exigem motivo no código.
+- **`cdk diff`** em todo PR contra `dev` e `prod` (role `mfp-ci-plan`), publicado como comentário.
+- **Drift**: detecção agendada semanal nas pilhas de `prod`; drift abre issue.
+- Versões do CDK fixadas; atualização mensal em PR próprio.
+
+## 8. Promoção dev → prod
+
+1. Merge em `main` → `cdk synth` uma vez (todas as pilhas de `dev` e `prod`) → artefato `cdk.out` versionado no run.
+2. Deploy em `dev` com `mfp-ci-deploy` da `mfp-dev` → testes de fumaça/E2E.
+3. Aprovação manual no Environment `prod` mostrando o change set de cada pilha.
+4. Deploy em `prod` a partir do **mesmo** `cdk.out`.
+
+Detalhes do pipeline em [`07-devops/ci-cd`](../ci-cd/README.md).
+
+## 9. Fora do CDK (documentado, manual)
+
+| Recurso | Onde fica | Por quê |
+|---|---|---|
+| Registro do domínio `my-family-pal.com` | Registrador atual | Só os servidores de nome apontam para o Route 53 (pergunta: transferir o registro para o Route 53?) |
+| Cliente OAuth do Google (por ambiente) | Google Cloud Console | Fora da AWS |
+| Projetos Firebase (por ambiente) | Firebase | Fora da AWS ([ADR-0012](../../03-arquitetura/01-sistema/02-decisoes-adr/0012-monitoramento-mobile-e-web.md)) |
+| GitHub (Environments, proteção de branch) | GitHub | Fora da AWS |
+| Contas nas lojas (Play Console, App Store Connect) | Lojas | Fora da AWS |
+
+Se esses recursos crescerem, avaliar OpenTofu só para eles (novo ADR).
+
+## Perguntas em aberto
+
+1. E-mails raiz das contas AWS (um alias por conta) e quem os recebe.
+2. Transferir o registro do domínio para o Route 53 Domains?
+3. Valores iniciais de orçamento por ambiente.

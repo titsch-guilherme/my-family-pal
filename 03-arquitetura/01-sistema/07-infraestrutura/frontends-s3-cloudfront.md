@@ -1,0 +1,81 @@
+---
+id: ARQ-INFRA-FRONTENDS
+status: proposto
+deriva_de: [98-prompt/2026-12-07-001-initial-review.md (item 4.3.4), 02-requisitos-nao-funcionais/01-sistema/custos, 02-requisitos-nao-funcionais/01-sistema/desempenho, 02-requisitos-nao-funcionais/01-sistema/seguranca]
+afeta: [landing-page, web-app, web-admin-app, 07-devops/ci-cd, codigo/infra]
+atualizado: 2026-12-07
+---
+
+# Frontends web serverless em S3 + CloudFront
+
+Landing, web-app e web-admin-app são aplicações React + Vite compiladas para arquivos estáticos, servidas por CloudFront a partir de buckets S3 privados. Não há servidor web. Decisão em [ADR-0004](../02-decisoes-adr/0004-frontends-estaticos-s3-cloudfront.md). Arquitetura interna de cada app: [`03-arquitetura/02-por-componente`](../../02-por-componente/).
+
+## 1. Buckets
+
+| App | Bucket (por conta de ambiente) | Prefixo dentro do bucket | Distribuição | Path público |
+|---|---|---|---|---|
+| `landing-page` | `mfp-<env>-landing-site-<id da conta>` | raiz | principal (`D`) | `/` (default) |
+| `web-app` | `mfp-<env>-web-app-site-<id da conta>` | `app/` (Vite `base: '/app/'`) | principal (`D`) | `/app/*` |
+| `web-admin-app` | `mfp-<env>-web-admin-site-<id da conta>` | raiz | backoffice (`admin.D`) | `/*` |
+
+Configuração comum dos buckets:
+- Block Public Access ligado; sem website hosting do S3 (a origem é o endpoint REST do bucket, acessado só via **OAC**).
+- Bucket policy permitindo `s3:GetObject` apenas para `cloudfront.amazonaws.com` com `aws:SourceArn` igual à distribuição do mesmo ambiente.
+- Criptografia SSE-S3 (dados públicos por natureza; sem custo de KMS).
+- Versionamento ligado com ciclo de vida que expira versões não correntes após 30 dias (permite rollback rápido sem crescer custo).
+- Um bucket por app: deploy, permissões de CI e rollback independentes; um app não sobrescreve outro.
+
+## 2. Cache
+
+| Arquivo | `Cache-Control` gravado no upload | Por quê |
+|---|---|---|
+| Assets com hash no nome (`/assets/*.js`, `.css`, fontes, imagens) | `public, max-age=31536000, immutable` | Nome muda a cada build; cache eterno |
+| `index.html` (de cada app e das páginas pré-renderizadas da landing) | `no-cache` (revalida sempre; resposta 304 barata) | Aponta para os assets da versão atual |
+| `config.json` (config de runtime, ver seção 5) | `no-cache` | Muda por ambiente/deploy sem rebuild |
+| `/.well-known/*` | `public, max-age=3600` e `Content-Type: application/json` | Lido pelos sistemas operacionais; não pode ter redirect |
+
+Políticas do CloudFront: `CachingOptimized` (gerenciada) nos comportamentos de S3, com compressão Brotli/Gzip. O `Cache-Control` do objeto define o TTL efetivo.
+
+## 3. SPA fallback (só onde há SPA)
+
+- **web-app**: CloudFront Function de viewer request no comportamento `/app/*`. Se a URI não tem extensão de arquivo (ex.: `/app/familia/membros`), reescreve para `/app/index.html`. Arquivos inexistentes com extensão retornam 404 de verdade.
+- **web-admin-app**: a mesma função no comportamento default do host `admin.D`.
+- **landing**: não é SPA. Páginas pré-renderizadas (SEO) viram `.../index.html`; a função do default reescreve `/sobre` → `/sobre/index.html` e `/invite/*` → `/invite/index.html`.
+- Proibido usar *custom error responses* (403/404 → `index.html`) na distribuição principal: eles valem para todos os comportamentos e transformariam erros da `/api` e do `/agent` em HTML com status 200.
+
+CloudFront Functions estão incluídas no plano flat-rate e custam centavos no modelo pay-as-you-go; Lambda@Edge não é necessário.
+
+## 4. Deploy e invalidação
+
+Ordem do deploy (detalhe em [`07-devops/ci-cd`](../../../07-devops/ci-cd/README.md)):
+
+1. Upload dos assets com hash (`immutable`), **sem apagar** os antigos (abas abertas ainda pedem chunks da versão anterior).
+2. Upload de `index.html` e demais arquivos sem hash (`no-cache`).
+3. Invalidação apenas dos arquivos sem hash: `/app/index.html` (web-app), `/index.html` e páginas alteradas (landing), `/index.html` (backoffice). Com `no-cache` a invalidação é quase redundante, mas garante efeito imediato nas bordas.
+4. Limpeza de assets antigos por ciclo de vida/rotina após N dias (ex.: 30).
+
+Invalidações: as primeiras 1.000 paths por mês são gratuitas; nunca invalidar `/*` como rotina.
+
+Rollback: republicar o `index.html` (e `config.json`) da versão anterior; os assets antigos ainda estão no bucket.
+
+## 5. Build único, configuração em runtime
+
+Como API, assistente e web-app estão no **mesmo host**, as URLs da API são relativas (`/api`, `/agent`) e não mudam por ambiente. O que muda (ID do app client do Cognito, domínio `auth.D`, chaves públicas de RUM/analytics, ambiente) vai em `/app/config.json`, gerado pelo IaC de cada ambiente e lido pelo app na inicialização.
+
+Benefício: **o mesmo artefato** de build é promovido de `dev` para `prod` ([`07-devops/ci-cd`](../../../07-devops/ci-cd/README.md#2-promoção-dev--prod)). Nenhum segredo vai em `config.json` (todo conteúdo é público).
+
+## 6. Segurança e qualidade de entrega
+
+- Response headers policy com HSTS, CSP por app, `nosniff`, `Referrer-Policy` e `frame-ancestors 'none'` ([`dominio-e-roteamento.md`](dominio-e-roteamento.md#10-cabeçalhos-de-segurança)).
+- Sem SSR: a landing usa pré-renderização no build (SSG); se um dia precisar de SSR, avaliar Lambda Web Functions como origem (registrar ADR).
+- HTTP/2 e HTTP/3 ligados; IPv6 ligado.
+- Logs de acesso padrão do CloudFront opcionais, com retenção curta ([`08-observabilidade-e-feature-toggles`](../08-observabilidade-e-feature-toggles/README.md)).
+
+## 7. Custo
+
+Praticamente zero sem uso: S3 (centavos por GB armazenado; coberto pelos créditos de S3 do plano flat-rate), CloudFront no plano Free (1 milhão de requisições e 100 GB/mês por distribuição) ou pay-as-you-go com volume baixo, CloudFront Functions (centavos). Ver [`escalabilidade-e-custos.md`](escalabilidade-e-custos.md).
+
+## Perguntas em aberto
+
+1. A landing terá conteúdo gerenciado (CMS) ou só conteúdo versionado no repositório? (afeta pipeline de publicação)
+2. Prazo de retenção dos assets antigos após deploy (proposta: 30 dias).

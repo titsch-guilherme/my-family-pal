@@ -1,43 +1,64 @@
-# myfamilypal
+# My Family Pal
 
-Hub de gestão do dia a dia da família (alimentação e saúde inicialmente), AI Native, com login Google.
+**[my-family-pal.com](https://my-family-pal.com)**: hub centralizador das atividades administrativas de uma casa. Começa por alimentação e saúde/exercícios e, no longo prazo, cobre calendário, tarefas e lembretes, tarefas domésticas, medicação, plano de estudo e finanças. É AI Native: tudo pode ser feito pelo assistente, com as permissões de quem pede. Login com Google; membros entram por link de convite compartilhado pelo celular.
 
-Esta pasta concentra toda a informação do aplicativo, do nível macro (visão, requisitos, arquitetura) ao micro (componente, serviço, funcionalidade).
+Este repositório concentra toda a informação do produto, do nível macro (visão, requisitos, arquitetura) ao micro (componente, serviço, funcionalidade), e o código em `codigo/`.
+
+> **Pessoas e agentes de IA:** leia o [`AGENTS.md`](AGENTS.md) antes de alterar qualquer coisa e, para saber em que ponto o trabalho está, o [`09-memoria-multi-sessao/RESUMO.md`](09-memoria-multi-sessao/RESUMO.md).
 
 ## Como navegar (macro → micro)
 
-1. `00-visao` — por que e para quem
-2. `01-requisitos-funcionais` — o que faz (módulo > capacidade > funcionalidade)
-3. `02-requisitos-nao-funcionais` — como se comporta (atributos de qualidade)
-4. `03-arquitetura` — como é construído (visão geral > decisões > detalhes)
-5. `04-componentes` — onde vive cada parte (docs + src + tests)
-6. `05-design` a `08-governanca` — apoio: design, qualidade, devops, governança
+| Pasta | Pergunta que responde |
+|---|---|
+| [`00-visao`](00-visao/README.md) | Por que existe e para quem; roadmap de longo prazo |
+| [`01-requisitos-funcionais`](01-requisitos-funcionais/README.md) | O que faz (módulo > capacidade > funcionalidade) |
+| [`02-requisitos-nao-funcionais`](02-requisitos-nao-funcionais/README.md) | Com que qualidade (`01-sistema/` compartilhado, `02-por-componente/` específico) |
+| [`03-arquitetura`](03-arquitetura/README.md) | Como é construído (`01-sistema/` com ADRs e diagrama draw.io, `02-por-componente/`) |
+| [`04-componentes`](04-componentes/README.md) | Ficha de cada componente (só documentação) |
+| [`05-design`](05-design/README.md) | Design system (tokens + componentes), fluxos, protótipos, marca |
+| [`06-qualidade`](06-qualidade/README.md) | Estratégia de testes, avaliação do assistente, rastreabilidade |
+| [`07-devops`](07-devops/README.md) | Ambientes, CI/CD, infraestrutura como código, operação |
+| [`08-governanca`](08-governanca/README.md) | Riscos, backlog, perguntas em aberto, atas, pesquisas |
+| [`09-memoria-multi-sessao`](09-memoria-multi-sessao/README.md) | Log de cada iteração de trabalho e resumo do estado atual |
+| [`98-prompt`](98-prompt/) | Prompts brutos de cada iteração |
+| [`codigo`](codigo/README.md) | Monorepo: apps, serviços, pacotes, contratos, IaC |
+
+## Mapa de domínio
+
+| Endereço (prod) | Endereço (dev) | O que é |
+|---|---|---|
+| `my-family-pal.com` (e `www.`) | `dev.my-family-pal.com` | Landing page comercial (React) |
+| `my-family-pal.com/app` | `dev.my-family-pal.com/app` | Web-app (React) |
+| `my-family-pal.com/api` | `dev.my-family-pal.com/api` | API dos microsserviços CQRS |
+| `my-family-pal.com/agent` | `dev.my-family-pal.com/agent` | Assistente (`api-agente`) |
+| `my-family-pal.com/invite/{token}` | `dev.my-family-pal.com/invite/{token}` | Link de convite (abre o app ou a página de fallback) |
+| `admin.my-family-pal.com` | `admin.dev.my-family-pal.com` | Backoffice (`web-admin-app`) |
+
+Detalhes em [`03-arquitetura/01-sistema/07-infraestrutura/dominio-e-roteamento.md`](03-arquitetura/01-sistema/07-infraestrutura/dominio-e-roteamento.md). Novos ambientes (`test.`, `performance-test.`) seguem o mesmo padrão ([`07-devops/ambientes`](07-devops/ambientes/README.md)).
+
+## Componentes
+
+| Componente | Stack | Onde |
+|---|---|---|
+| `app-android` | Kotlin + Jetpack Compose, minSdk 30 | Google Play |
+| `app-ios` | Swift + SwiftUI, iOS 26+ | App Store |
+| `web-app` | React + Vite (SPA) | `/app` |
+| `web-admin-app` | React + Vite (SPA) | `admin.` |
+| `landing-page` | React, pré-renderizada | `/` |
+| `api-agente` | Assistente isolado, age com as capacidades do usuário | `/agent` |
+| `servicos-cqrs` | identidade-família, alimentação, saúde | `/api` |
+
+Infraestrutura proposta: AWS multi-conta (dev e prod separados), serverless e com custo próximo de zero sem uso, Cognito com Google federado. Visão geral e diagrama em [`03-arquitetura/01-sistema/01-contexto-e-visao-geral`](03-arquitetura/01-sistema/01-contexto-e-visao-geral/README.md).
 
 ## Convenções de flexibilidade
 
 - **Adicionar módulo funcional:** copie `01-requisitos-funcionais/_template-modulo` e use o próximo número.
-- **Adicionar atributo não funcional:** copie `02-requisitos-nao-funcionais/_template-atributo`.
-- **Adicionar componente:** copie `04-componentes/_template-componente`.
-- **Adicionar microsserviço:** copie `04-componentes/servicos-cqrs/_template-servico`.
-- **Remover:** apague a pasta e ajuste a rastreabilidade (`06-qualidade/rastreabilidade`).
+- **Adicionar atributo não funcional:** copie `02-requisitos-nao-funcionais/_template-atributo` em `01-sistema/` (compartilhado) ou em `02-por-componente/<c>/` (específico).
+- **Adicionar componente:** ficha em `04-componentes` (de `_template-componente`), arquitetura em `03-arquitetura/02-por-componente`, RNF em `02-requisitos-nao-funcionais/02-por-componente`, código em `codigo/`.
+- **Adicionar microsserviço:** como componente, dentro de `servicos-cqrs`, com contratos no catálogo e em `codigo/contratos/`.
+- **Adicionar ambiente:** nova conta AWS e novo arquivo em `codigo/infra/envs/` (ver `07-devops/ambientes`).
+- **Remover:** marque como `obsoleto`, ajuste a rastreabilidade (`06-qualidade/rastreabilidade`) e então apague.
 - Prefixos numéricos só onde a ordem importa; pastas `_nome` são modelos ou itens compartilhados.
 - Cada pasta tem um `README.md` com seu propósito.
-- Decisões de arquitetura: `03-arquitetura/02-decisoes-adr`, um arquivo por decisão (`NNNN-titulo.md`).
-
-## Estrutura (visão resumida)
-
-- `00-visao/`
-- `01-requisitos-funcionais/`
-- `02-requisitos-nao-funcionais/`
-- `03-arquitetura/`
-- `04-componentes/`
-  - `app-android/`
-  - `app-ios/`
-  - `web-app/`
-  - `web-admin-app/`
-  - `api-agente/`
-  - `servicos-cqrs/`
-- `05-design/`
-- `06-qualidade/`
-- `07-devops/`
-- `08-governanca/`
+- Decisões de arquitetura: `03-arquitetura/01-sistema/02-decisoes-adr`, um arquivo por decisão (`NNNN-titulo.md`).
+- Cada iteração de trabalho deixa um log em `09-memoria-multi-sessao/logs/` e atualiza o `RESUMO.md`.

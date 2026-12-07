@@ -1,4 +1,5 @@
-/* My Family Pal — design tokens (rascunho). Gerado; edite a fonte, não este arquivo.
+/* My Family Pal — design tokens (rascunho). Fonte: tokens.json. Mantido à mão até o gerador (ADR-0025)
+   existir; depois será gerado e não deverá ser editado.
    Fontes: DM Sans e Fraunces (SIL Open Font License 1.1). */
 
 :root {
@@ -133,6 +134,48 @@
   --mfp-size-control-lg: 54px;
   --mfp-size-icon-md: 24px;
   --mfp-size-tabbar: 52px;
+  --mfp-size-touch-comfortable: 48px;
+  --mfp-size-control-sm: 40px;
+  --mfp-size-icon-sm: 20px;
+  --mfp-size-icon-lg: 32px;
+  --mfp-size-avatar-sm: 32px;
+  --mfp-size-avatar-md: 40px;
+  --mfp-size-avatar-lg: 56px;
+  --mfp-size-avatar-xl: 72px;
+  --mfp-size-top-bar: 64px;
+  --mfp-size-nav-rail: 80px;
+  --mfp-size-nav-drawer: 320px;
+  --mfp-size-list-pane: 360px;
+  --mfp-size-dialog-max: 560px;
+  --mfp-size-sheet-max: 640px;
+  --mfp-size-form-max: 560px;
+  --mfp-size-content-max: 1040px;
+
+  /* Breakpoints (largura da janela). Variáveis CSS não funcionam dentro de @media:
+     use os valores literais nas media queries e estas variáveis só em JS/documentação. */
+  --mfp-breakpoint-compact: 0px;
+  --mfp-breakpoint-medium: 600px;
+  --mfp-breakpoint-expanded: 840px;
+  --mfp-breakpoint-large: 1200px;
+  --mfp-breakpoint-xlarge: 1600px;
+
+  /* Grade por classe de largura */
+  --mfp-layout-columns-compact: 4;
+  --mfp-layout-columns-medium: 8;
+  --mfp-layout-columns-expanded: 12;
+  --mfp-layout-columns-large: 12;
+  --mfp-layout-columns-xlarge: 12;
+  --mfp-layout-margin-compact: 16px;
+  --mfp-layout-margin-medium: 24px;
+  --mfp-layout-margin-expanded: 24px;
+  --mfp-layout-margin-large: 24px;
+  --mfp-layout-margin-xlarge: 24px;
+  --mfp-layout-gutter-compact: 16px;
+  --mfp-layout-gutter-medium: 24px;
+  --mfp-layout-gutter-expanded: 24px;
+  --mfp-layout-gutter-large: 24px;
+  --mfp-layout-gutter-xlarge: 24px;
+  --mfp-layout-pane-gap: 24px;
 
   /* Sombras e movimento */
   --mfp-shadow-sm: 0px 1px 2px 0px rgba(32,31,24,0.08);
@@ -141,12 +184,21 @@
   --mfp-duration-fast: 120ms;
   --mfp-duration-base: 200ms;
   --mfp-duration-slow: 320ms;
+  --mfp-duration-sheet: 280ms;
   --mfp-easing-standard: cubic-bezier(0.2,0,0,1);
+  --mfp-easing-decelerate: cubic-bezier(0,0,0,1);
+  --mfp-opacity-hover: 0.08;
+  --mfp-opacity-pressed: 0.12;
+  --mfp-opacity-scrim-light: 0.48;
+  --mfp-opacity-scrim-dark: 0.64;
 }
 
-/* Papéis semânticos — tema claro (padrão) */
+/* Papéis semânticos — tema claro (padrão).
+   [data-theme] também vale em qualquer elemento: permite mostrar claro e escuro lado a lado
+   (prévias de componentes). Quem aplica o tema num elemento deve repor background e color nele. */
 :root,
-:root[data-theme="light"] {
+:root[data-theme="light"],
+[data-theme="light"] {
   color-scheme: light;
   --mfp-bg-app: var(--mfp-color-neutro-50);
   --mfp-bg-surface: var(--mfp-color-neutro-0);
@@ -183,6 +235,26 @@
   --mfp-macro-proteina: var(--mfp-color-salvia-600);
   --mfp-macro-carboidrato: var(--mfp-color-nogueira-500);
   --mfp-macro-gordura: var(--mfp-color-porcelana-500);
+  --mfp-bg-surface-raised: var(--mfp-color-neutro-0);
+  --mfp-bg-inverse: var(--mfp-color-neutro-900);
+  --mfp-text-inverse: var(--mfp-color-neutro-50);
+  --mfp-action-inverse: var(--mfp-color-rose-300);
+  --mfp-border-control: var(--mfp-color-neutro-500);
+  --mfp-scrim: rgba(20,20,15,0.48);
+  --mfp-state-hover: rgba(32,31,24,0.08);
+  --mfp-state-pressed: rgba(32,31,24,0.12);
+  --mfp-progress-fill: var(--mfp-color-salvia-600);
+  --mfp-progress-track: var(--mfp-color-neutro-100);
+  --mfp-avatar-1-bg: var(--mfp-color-salvia-100);
+  --mfp-avatar-1-fg: var(--mfp-color-salvia-800);
+  --mfp-avatar-2-bg: var(--mfp-color-porcelana-100);
+  --mfp-avatar-2-fg: var(--mfp-color-porcelana-800);
+  --mfp-avatar-3-bg: var(--mfp-color-nogueira-100);
+  --mfp-avatar-3-fg: var(--mfp-color-nogueira-800);
+  --mfp-avatar-4-bg: var(--mfp-color-abeto-100);
+  --mfp-avatar-4-fg: var(--mfp-color-abeto-800);
+  --mfp-shadow-raised: 0px 4px 12px 0px rgba(32,31,24,0.12);
+  --mfp-shadow-overlay: 0px 8px 24px 0px rgba(32,31,24,0.16);
 }
 
 /* Tema escuro: automático pelo sistema, a menos que data-theme="light" */
@@ -224,11 +296,32 @@
     --mfp-macro-proteina: var(--mfp-color-salvia-300);
     --mfp-macro-carboidrato: var(--mfp-color-nogueira-300);
     --mfp-macro-gordura: var(--mfp-color-porcelana-300);
+    --mfp-bg-surface-raised: var(--mfp-color-neutro-800);
+    --mfp-bg-inverse: var(--mfp-color-neutro-100);
+    --mfp-text-inverse: var(--mfp-color-neutro-900);
+    --mfp-action-inverse: var(--mfp-color-rose-700);
+    --mfp-border-control: var(--mfp-color-neutro-400);
+    --mfp-scrim: rgba(0,0,0,0.64);
+    --mfp-state-hover: rgba(248,245,238,0.08);
+    --mfp-state-pressed: rgba(248,245,238,0.12);
+    --mfp-progress-fill: var(--mfp-color-salvia-300);
+    --mfp-progress-track: var(--mfp-color-neutro-800);
+    --mfp-avatar-1-bg: var(--mfp-color-salvia-800);
+    --mfp-avatar-1-fg: var(--mfp-color-salvia-100);
+    --mfp-avatar-2-bg: var(--mfp-color-porcelana-800);
+    --mfp-avatar-2-fg: var(--mfp-color-porcelana-100);
+    --mfp-avatar-3-bg: var(--mfp-color-nogueira-800);
+    --mfp-avatar-3-fg: var(--mfp-color-nogueira-100);
+    --mfp-avatar-4-bg: var(--mfp-color-abeto-800);
+    --mfp-avatar-4-fg: var(--mfp-color-abeto-100);
+    --mfp-shadow-raised: 0px 4px 12px 0px rgba(0,0,0,0.48);
+    --mfp-shadow-overlay: 0px 8px 24px 0px rgba(0,0,0,0.60);
   }
 }
 
-/* Tema escuro: forçado */
-:root[data-theme="dark"] {
+/* Tema escuro: forçado (na raiz ou num trecho da página) */
+:root[data-theme="dark"],
+[data-theme="dark"] {
   color-scheme: dark;
   --mfp-bg-app: var(--mfp-color-neutro-950);
   --mfp-bg-surface: var(--mfp-color-neutro-900);
@@ -265,4 +358,24 @@
   --mfp-macro-proteina: var(--mfp-color-salvia-300);
   --mfp-macro-carboidrato: var(--mfp-color-nogueira-300);
   --mfp-macro-gordura: var(--mfp-color-porcelana-300);
+  --mfp-bg-surface-raised: var(--mfp-color-neutro-800);
+  --mfp-bg-inverse: var(--mfp-color-neutro-100);
+  --mfp-text-inverse: var(--mfp-color-neutro-900);
+  --mfp-action-inverse: var(--mfp-color-rose-700);
+  --mfp-border-control: var(--mfp-color-neutro-400);
+  --mfp-scrim: rgba(0,0,0,0.64);
+  --mfp-state-hover: rgba(248,245,238,0.08);
+  --mfp-state-pressed: rgba(248,245,238,0.12);
+  --mfp-progress-fill: var(--mfp-color-salvia-300);
+  --mfp-progress-track: var(--mfp-color-neutro-800);
+  --mfp-avatar-1-bg: var(--mfp-color-salvia-800);
+  --mfp-avatar-1-fg: var(--mfp-color-salvia-100);
+  --mfp-avatar-2-bg: var(--mfp-color-porcelana-800);
+  --mfp-avatar-2-fg: var(--mfp-color-porcelana-100);
+  --mfp-avatar-3-bg: var(--mfp-color-nogueira-800);
+  --mfp-avatar-3-fg: var(--mfp-color-nogueira-100);
+  --mfp-avatar-4-bg: var(--mfp-color-abeto-800);
+  --mfp-avatar-4-fg: var(--mfp-color-abeto-100);
+  --mfp-shadow-raised: 0px 4px 12px 0px rgba(0,0,0,0.48);
+  --mfp-shadow-overlay: 0px 8px 24px 0px rgba(0,0,0,0.60);
 }

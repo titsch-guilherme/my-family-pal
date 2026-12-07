@@ -1,3 +1,189 @@
-# backlog
+---
+id: GOV-BACKLOG
+status: rascunho
+deriva_de: [00-visao/roadmap/README.md, 03-arquitetura/01-sistema/02-decisoes-adr/README.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 07-devops]
+afeta: [08-governanca/riscos, 06-qualidade/rastreabilidade]
+atualizado: 2026-12-07
+---
 
-Épicos e itens priorizados.
+# Backlog
+
+## O que entra no backlog
+
+| Entra | Não entra |
+|---|---|
+| Trabalho derivado de RF, RNF ou ADR **aprovado** (ou de ADR `proposto` cuja aprovação é pré-condição declarada) | Requisitos novos sem origem (vão primeiro para `01`/`02` ou para [`perguntas-em-aberto.md`](perguntas-em-aberto.md)) |
+| Épicos de fundação e infraestrutura (sem RF próprio, mas exigidos por RNF/ADR) | Detalhe de implementação de um componente (fica em `04-componentes/<c>/docs`) |
+| Pesquisas e PoCs com critério de saída (referenciadas em [`../pesquisas`](../pesquisas/README.md)) | Estimativas: esta iteração **não estima** |
+| Mitigações de risco de [`../riscos`](../riscos/README.md) | Itens de fases 1 em diante sem especificação (ver roadmap) |
+
+Regras: cada item cita sua origem (RF/RNF/ADR/PQ/RISCO), tem um épico `EP-NN` e uma definição de pronto que inclui **atualização da rastreabilidade** ([`06-qualidade/rastreabilidade`](../../06-qualidade/rastreabilidade/README.md)). Prioridade e sequência são do responsável; abaixo está só uma ordem de dependência. Perguntas **Alta** do registro bloqueiam os épicos indicados.
+
+## Backlog inicial — Fase 0 (`VIS-FASE-0`)
+
+Sem estimativas e sem datas. A coluna "Depende de" indica ordem lógica; "Bloqueado por" lista perguntas em aberto do [registro](perguntas-em-aberto.md) (IDs `PQ-`).
+
+### EP-01 — Contas AWS e fundação de organização
+
+| Item | Origem |
+|---|---|
+| Criar organização AWS e contas `mfp-management`, `mfp-security`, `mfp-shared`, `mfp-dev`, `mfp-prod` e OUs | ADR-0001, `03-arquitetura/01-sistema/07-infraestrutura/contas-e-isolamento.md` |
+| IAM Identity Center (acesso humano sem chaves longas), permission sets, MFA | RNF-SEG-003, RNF-SEG-004 |
+| SCPs (regiões permitidas, proteção do trilho de auditoria) | ADR-0001, ADR-0002 |
+| Auditoria na conta de segurança: CloudTrail organizacional, GuardDuty, Security Hub, Config | RNF-SEG-013 |
+| Orçamentos (Budgets), detecção de anomalia e tags de custo por conta | RNF-CUSTOS-003/004/005 |
+| Registrar domínio/zona Route 53 `my-family-pal.com` na conta `mfp-shared` e delegar `dev.` | ADR-0003 |
+
+Bloqueado por: região primária, orçamento por ambiente, Control Tower sim/não, e-mails raiz, acesso a `prod` (ver PQ de infraestrutura na seção 6 do registro).
+
+### EP-02 — Infraestrutura como código e pipeline
+
+| Item | Origem |
+|---|---|
+| Estrutura de `codigo/infra/` com ambiente como parâmetro (`dev`, `prod`; `test` e `performance-test` sem retrabalho) | ADR-0008, ADR-0030, RNF-MANUT-002, RNF-ESCAL-007 |
+| Bootstrap do CDK e roles OIDC por conta (`mfp-ci-plan`, `mfp-ci-deploy`) | ADR-0009 |
+| Pipeline: PR (lint, testes, `cdk synth`, `cdk-nag`, gitleaks), merge → deploy `dev` → aprovação → `prod` | `07-devops/ci-cd`, ADR-0009, [`estrategia-de-testes`](../../06-qualidade/estrategia-de-testes/README.md) |
+| Política de custo em IaC (sem NAT/recurso fixo sem aprovação) | RNF-CUSTOS-002 |
+| Pacote de contratos `codigo/contratos/` com validação e retrocompatibilidade no CI | ADR-0018, RNF-MANUT-006 |
+
+Depende de: EP-01. Bloqueado por: aprovação do ADR-0008 (CDK) e do ADR-0016 (TypeScript).
+
+### EP-03 — Borda, domínio e hospedagem dos frontends
+
+| Item | Origem |
+|---|---|
+| Distribuição CloudFront por ambiente com comportamentos por path (`/`, `/app*`, `/api/*`, `/agent/*`) e distribuição de `admin.` | ADR-0003, ADR-0004 |
+| Certificados ACM em `us-east-1`, WAF, S3 privado com OAC, redirecionamento `www` → apex | ADR-0003, ADR-0004, RNF-SEG-010 |
+| `/.well-known/` (App Links/Universal Links) e rota `/invite/{token}` no apex | ADR-0003, ADR-0023 |
+| Domínio `auth.` do Cognito | ADR-0003, ADR-0015 |
+
+Depende de: EP-01, EP-02. Bloqueado por: `dev` aberto ou restrito.
+
+### EP-04 — Identidade (Cognito) e autenticação
+
+| Item | Origem |
+|---|---|
+| User Pool por ambiente, Google como IdP federado, Authorization Code + PKCE | ADR-0015 |
+| Lambda de pre-token generation com claims de família/papel | ADR-0015 |
+| App clients por cliente (apps, web-app) e pool/app client do backoffice com MFA | ADR-0015, RNF-ADMIN-SEG-001/002 |
+| Decisão e implementação do segundo IdP (Sign in with Apple), se aprovado | PQ da Diretriz 4.8 |
+| RF `RF-IDF-AUTH-001..009` | `01-identidade-e-familia/capacidades/autenticacao-google` |
+
+Depende de: EP-01/02/03. Bloqueado por: Diretriz 4.8, plano Cognito, UX de login em navegador, administradores do backoffice.
+
+### EP-05 — Serviço identidade-família (CQRS)
+
+| Item | Origem |
+|---|---|
+| Esqueleto do serviço: command-side, query-side, projeções, outbox, consumidores (Lambda arm64, DynamoDB, EventBridge, SQS) | ADR-0006, ADR-0016, ADR-0019, ADR-0020 |
+| Contratos de `catalogo-identidade-familia.md` publicados em `codigo/contratos/` (CMD/QRY/EVT) | ADR-0018 |
+| Família e membros: `RF-IDF-FAMILIA-001..008`, `RF-IDF-MEMBRO-001..010` | `capacidades/gestao-de-familia`, `capacidades/cadastro-de-membros` |
+| Autorização por papel (`admin`, `member`, `minor`, `guardian`) em todo command/query | RNF-CQRS-SEG-001, RNF-SEG-008 |
+| Exclusão e exportação por família/titular propagadas | RNF-CQRS-PRIV-001, RNF-PRIV-005/006 |
+| Lacunas de contrato: converter menor em adulto, reemitir/compartilhar convite, auditoria do assistente | Ver "Lacunas" na [rastreabilidade](../../06-qualidade/rastreabilidade/README.md) |
+
+Depende de: EP-02. Bloqueado por: múltiplas famílias, quem convida, responsável pelo menor, saúde entre adultos, dados de quem sai, consentimento/LGPD.
+
+### EP-06 — Convites
+
+| Item | Origem |
+|---|---|
+| Criação, expiração, revogação, aceite idempotente; token >= 128 bits só como hash | `RF-IDF-CONVITE-001..015`, RNF-SEG-014 |
+| Página `my-family-pal.com/invite/{token}` (prévia mínima, lojas, "Continuar no navegador") | ADR-0023, `RF-IDF-CONVITE-004` |
+| Deferred deep link sem terceiros e App Links/Universal Links | ADR-0023, RNF-ANDROID-COMPAT-002, RNF-IOS-COMPAT-002 |
+| Rota pública com limite de taxa no WAF e resposta genérica anti-enumeração | RNF-SEG-014 |
+| Compartilhamento nativo e "Copiar link" no web-app | `RF-IDF-CONVITE-002`, `RF-IDF-CONVITE-015` |
+
+Depende de: EP-03, EP-05. Bloqueado por: validade/uso do convite, convite sem app instalado, primeira família.
+
+### EP-07 — App shells: Android, iOS e web
+
+| Item | Origem |
+|---|---|
+| `app-android` (Kotlin, Compose, `minSdk 30`): splash, introdução, login, navegação, tela Família, convite, perfil do menor | ADR-0022, RNF-ANDROID-* |
+| `app-ios` (Swift, SwiftUI, iOS 26): idem | ADR-0022, RNF-IOS-* |
+| `web-app` (React + Vite, `base: /app/`): login, família, convite, assistente | ADR-0021, RNF-WEB-* |
+| Design system gerado de tokens (Style Dictionary), dark mode, foldable/tablet | ADR-0025 a ADR-0029, `05-design/design-system` |
+| Telas faltantes: "Criar sua família", perfil de membro adulto, estado sem família | PQ de prototipação |
+
+Depende de: EP-04, EP-05. Bloqueado por: iOS universal, seletor de tema, dispositivos de referência.
+
+### EP-08 — Landing page comercial
+
+| Item | Origem |
+|---|---|
+| `landing-page` React pré-renderizada (SSG), SEO técnico, CWV | ADR-0021, RNF-LANDING-* |
+| Política de privacidade e termos em pt-BR | RNF-PRIV-011 |
+| Analytics e consentimento de cookies (se adotados) | RNF-LANDING-PRIV-001 |
+
+Depende de: EP-03. Bloqueado por: landing entra no lançamento ou antes (lista de espera), analytics, CMS vs repositório.
+
+### EP-09 — Assistente mínimo
+
+| Item | Origem |
+|---|---|
+| `api-agente` isolado em `/agent` (PoC de AgentCore e plano B Lambda streaming) | ADR-0007; PoC em [`pesquisas`](../pesquisas/README.md) |
+| Repasse do token do usuário e filtro de ferramentas por permissão; autorização final no serviço | ADR-0017, `RF-IA-LIMITES-001..003`, RNF-AGENTE-SEG-001/003/004 |
+| Ferramentas de identidade e família do [catálogo](../../01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas/README.md) (18 ferramentas + 2 do assistente) | `RF-IA-FERRAMENTAS-001..006` |
+| Confirmação (nenhuma/simples/reforçada) por evento estruturado da UI | `RF-IA-LIMITES-004/005`, RNF-AGENTE-SEG-007 |
+| Provedor de LLM Bedrock, limites de custo por turno/usuário/família | ADR-0024, RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001 |
+| Conversa, histórico, resultado com cartão/atalho | `RF-IA-CONVERSA-001..010` |
+| Conjunto de avaliação como portão | [`avaliacao-do-assistente`](../../06-qualidade/avaliacao-do-assistente/README.md) |
+
+Depende de: EP-04, EP-05. Bloqueado por: região/inferência do Bedrock, modelo e orçamento, confirmação só por botão, histórico, menor com conta, resultado da PoC.
+
+### EP-10 — Observabilidade, feature toggles e operação
+
+| Item | Origem |
+|---|---|
+| Logs estruturados, tracing (X-Ray/OpenTelemetry), métricas RED/USE, painéis e alarmes em IaC | ADR-0010, ADR-0011, RNF-OBS-001..005 |
+| Redação de PII/saúde na telemetria; retenção e amostragem | ADR-0014, RNF-OBS-003, RNF-OBS-008 |
+| Monitoramento de apps (Firebase Crashlytics) e web (CloudWatch RUM) | ADR-0012, RNF-OBS-006 |
+| Feature toggles (AppConfig e Remote Config, OpenFeature) | ADR-0013, RNF-MANUT-009 |
+| Sintéticos de fumaça, SLOs, canal de alerta, runbooks | RNF-DISP-001, `07-devops/operacao` |
+
+Depende de: EP-02. Bloqueado por: canal de alerta/plantão, Firebase Analytics e consentimento, projetos Firebase.
+
+### EP-11 — Backoffice mínimo
+
+| Item | Origem |
+|---|---|
+| `web-admin-app` em `admin.my-family-pal.com` com MFA obrigatório, papéis de operador e trilha de auditoria | RNF-ADMIN-*, `01-requisitos-funcionais/05-backoffice` |
+| Gestão de usuários e famílias (busca, bloqueio, revogação de sessões, pedidos de privacidade) | `RF-BKO-USUARIO-001..008` |
+| Monitoramento do assistente (indicadores e auditoria minimizada, sem ler conversas) | `RF-BKO-ASSIST-001..005` |
+| Busca de usuários e famílias com acesso mínimo e auditado | RNF-PRIV-013 |
+
+Depende de: EP-04, EP-05. Bloqueado por: administradores iniciais, IdP e papéis de operador (PQ-063), restrição de rede (PQ-064), o que o backoffice pode ver (PQ-065), ações de suporte e bloqueio (PQ-133, PQ-134, PQ-136). A gestão do catálogo base (`RF-BKO-CATBASE-*`) entra com a Fase 1.
+
+### EP-12 — Privacidade e conformidade (transversal)
+
+| Item | Origem |
+|---|---|
+| Consentimento (responsável por menores; dados de saúde; assistente) com versão e revogação | RNF-PRIV-002/003 |
+| Política de retenção por categoria implementada (TTL) | RNF-PRIV-007 |
+| Exclusão de conta e exportação | RNF-PRIV-005/006, `CMD-DeleteUserAccount` (contrato pendente de RF: `IDF-P-13`, PQ-030) |
+| Rótulos de privacidade das lojas, política para público infantil | RNF-IOS-PRIV-001 |
+| DPO e canal do titular; plano de resposta a incidentes | RNF-PRIV-010/012 |
+
+Bloqueado por: validação jurídica de LGPD, consentimento, retenção, políticas de público infantil.
+
+### EP-13 — Pesquisa e validação de hipóteses (paralelo)
+
+PoC de AgentCore, base de alimentos e validação das hipóteses `VIS-HIP-01/05/06/07` da Fase 0: ver [`pesquisas`](../pesquisas/README.md).
+
+## Fases 1 e 2 (ainda sem backlog)
+
+As capacidades de `01-requisitos-funcionais/02-alimentacao` (`VIS-FASE-1`) e `01-requisitos-funcionais/03-saude-e-exercicios` (`VIS-FASE-2`), e a gestão do catálogo base em `05-backoffice`, já estão escritas em `rascunho`, mas dependem das perguntas PQ-107 a PQ-136 (e de PQ-018, PQ-019, PQ-028) do [registro](perguntas-em-aberto.md). Os épicos dessas fases entram aqui quando as sugestões forem confirmadas e os contratos dos serviços `servico-alimentacao` e `servico-saude` estiverem no catálogo de `03-arquitetura/01-sistema/03-cqrs-e-eventos`.
+
+## Ordem de dependência (resumo)
+
+```
+EP-01 ─► EP-02 ─► EP-03 ─► EP-04 ─► EP-05 ─► EP-06
+                     │              └──────► EP-09
+                     ├─► EP-08       EP-04/05 ─► EP-07, EP-11
+                     └─► EP-10       EP-12 e EP-13 em paralelo
+```
+
+## Perguntas em aberto
+
+Todas consolidadas em [`perguntas-em-aberto.md`](perguntas-em-aberto.md). As que mais travam épicos: região (EP-01), Diretriz 4.8 (EP-04), regras de convite e família (EP-05/06), Bedrock e orçamento (EP-09), LGPD (EP-12).

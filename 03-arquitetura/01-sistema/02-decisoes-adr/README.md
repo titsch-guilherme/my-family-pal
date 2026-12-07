@@ -1,0 +1,111 @@
+---
+id: ARQ-ADR-INDICE
+status: proposto
+deriva_de: [03-arquitetura/README.md]
+afeta: [03-arquitetura, 04-componentes, codigo]
+atualizado: 2026-12-07
+---
+
+# Decisões de arquitetura (ADR)
+
+Registro de todas as decisões estruturais do sistema, com **numeração única** (nunca reutilizada). Formato e regras: [`03-arquitetura/README.md`](../../README.md#como-registrar-uma-decisão-adr). Um ADR `aprovado` não é editado; mudanças geram novo ADR e o anterior passa a `substituido`.
+
+Status possíveis: `proposto` → `aprovado` → (`substituido` | `obsoleto`). **Nenhum ADR está aprovado ainda**: todos aguardam o responsável.
+
+## Faixas reservadas (iteração 4)
+
+Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas.
+
+| Faixa | Tema | Onde o detalhe mora |
+|---|---|---|
+| ADR-0001 a ADR-0009 | Infraestrutura, AWS, domínio, ambientes, IaC, compute | `03-arquitetura/01-sistema/07-infraestrutura/`, `07-devops/` |
+| ADR-0010 a ADR-0014 | Observabilidade, logging, tracing, feature toggles | `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/` |
+| ADR-0015 a ADR-0024 | Arquitetura de sistema e componentes | `01`, `03`–`06` de `01-sistema/` e `02-por-componente/` |
+| ADR-0025 a ADR-0029 | Design system e plataformas visuais | `05-design/design-system/` |
+| ADR-0030 | Organização do repositório | `AGENTS.md`, `codigo/` |
+
+## Índice
+
+
+### Infraestrutura, AWS, domínio, ambientes, IaC, compute
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0001](0001-estrategia-multi-conta-aws.md) | Estratégia multi-conta AWS e isolamento de ambientes | `proposto` |
+| [ADR-0002](0002-regiao-aws-primaria.md) | Região AWS primária | `proposto` |
+| [ADR-0003](0003-dominio-e-roteamento-por-path.md) | Domínio `my-family-pal.com` e roteamento por path no CloudFront | `proposto` |
+| [ADR-0004](0004-frontends-estaticos-s3-cloudfront.md) | Frontends web estáticos em S3 privado + CloudFront | `proposto` |
+| [ADR-0005](0005-serverless-first-e-rede-sem-vpc.md) | Serverless-first, custo ocioso ~zero e sem VPC por padrão | `proposto` |
+| [ADR-0006](0006-compute-servicos-cqrs-lambda.md) | Compute dos serviços CQRS: AWS Lambda + API Gateway HTTP API | `proposto` |
+| [ADR-0007](0007-compute-api-agente.md) | Compute do `api-agente`: Bedrock AgentCore Runtime, com Lambda streaming como plano B | `proposto` |
+| [ADR-0008](0008-iac-aws-cdk-typescript.md) | Infraestrutura como código com AWS CDK v2 (TypeScript) | `proposto` |
+| [ADR-0009](0009-ci-cd-github-actions-oidc.md) | CI/CD com GitHub Actions, OIDC por conta e promoção dev → prod | `proposto` |
+
+### Observabilidade, logging, tracing, feature toggles
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0010](0010-logging-e-tracing.md) | Logging estruturado e tracing distribuído | `proposto` |
+| [ADR-0011](0011-metricas-alertas-e-dashboards.md) | Métricas, alertas e dashboards | `proposto` |
+| [ADR-0012](0012-monitoramento-mobile-e-web.md) | Monitoramento de mobile e frontends web | `proposto` |
+| [ADR-0013](0013-feature-toggles.md) | Feature toggles | `proposto` |
+| [ADR-0014](0014-privacidade-retencao-e-amostragem-da-telemetria.md) | Privacidade, retenção e amostragem da telemetria | `proposto` |
+
+### Arquitetura de sistema e componentes
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0015](0015-identidade-cognito-com-google-federado.md) | Identidade com Amazon Cognito, Google federado e claims de família | `proposto` |
+| [ADR-0016](0016-linguagem-e-runtime-do-back-end.md) | Linguagem e runtime do back-end: TypeScript em Node.js (arm64) | `proposto` |
+| [ADR-0017](0017-assistente-com-capacidades-do-usuario.md) | O assistente age com as capacidades do usuário (repasse do token no MVP) | `proposto` |
+| [ADR-0018](0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) | Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema | `proposto` |
+| [ADR-0019](0019-eventos-com-eventbridge-sqs-e-outbox.md) | Eventos com EventBridge + SQS e outbox via DynamoDB Streams e EventBridge Pipes | `proposto` |
+| [ADR-0020](0020-persistencia-dynamodb-tabela-por-servico.md) | Persistência: DynamoDB on-demand, tabelas por serviço, estado atual + outbox, chave por família | `proposto` |
+| [ADR-0021](0021-frontends-web-em-react-com-vite.md) | Frontends web em React + Vite: SPAs e landing pré-renderizada | `proposto` |
+| [ADR-0022](0022-mobile-nativo-versoes-minimas-e-layout-adaptativo.md) | Apps mobile nativos: Kotlin/Compose (minSdk 30) e Swift/SwiftUI (iOS 26), adaptativos | `proposto` |
+| [ADR-0023](0023-convites-por-link-universal-e-deferred-deep-link.md) | Convites por link universal, share nativo e deferred deep link sem terceiros | `proposto` |
+| [ADR-0024](0024-provedor-llm-amazon-bedrock.md) | Provedor de LLM: Amazon Bedrock (proposto) | `proposto` |
+
+### Design system e plataformas visuais
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0025](0025-tokens-como-fonte-unica-e-geracao-com-style-dictionary.md) | Tokens como fonte única e geração para as plataformas com Style Dictionary | `proposto` |
+| [ADR-0026](0026-componentes-nativos-tematizados-por-plataforma.md) | Componentes nativos de cada plataforma, tematizados pelos tokens | `proposto` |
+| [ADR-0027](0027-paleta-da-marca-sem-cor-dinamica-e-liquid-glass-no-chrome.md) | Paleta da marca (sem cor dinâmica) e Liquid Glass só na moldura do iOS 26 | `proposto` |
+| [ADR-0028](0028-layout-adaptativo-por-classes-de-janela.md) | Layout adaptativo por classes de largura de janela | `proposto` |
+| [ADR-0029](0029-iconografia-e-fontes-empacotadas.md) | Iconografia única (Lucide) e fontes empacotadas (DM Sans e Fraunces) | `proposto` |
+
+### Organização do repositório
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0030](0030-codigo-em-pasta-raiz-codigo.md) | Código e testes em `codigo/`, documentação em `04-componentes` | `proposto` |
+
+## Relações importantes entre ADRs
+
+| ADR | Depende de / relaciona-se com |
+|---|---|
+| ADR-0017 (assistente com capacidades do usuário) | ADR-0015 (emissor de tokens), ADR-0007 (compute do agente: a PoC precisa confirmar o repasse do token), ADR-0024 (LLM) |
+| ADR-0019 (eventos) e ADR-0020 (persistência) | ADR-0018 (envelope), ADR-0005 (serverless, sem VPC), ADR-0006 (Lambda) |
+| ADR-0021 (frontends React) | ADR-0004 (hospedagem estática), ADR-0003 (paths), ADR-0025 a ADR-0029 (design system) |
+| ADR-0022 (mobile) | ADR-0027 (paleta, Liquid Glass), ADR-0028 (classes de janela), ADR-0012 (Firebase) |
+| ADR-0023 (convites) | ADR-0003 (`/invite/*` e `/.well-known/*` no apex), ADR-0015 |
+| ADR-0024 (Bedrock) | ADR-0002 (região `sa-east-1` e disponibilidade de modelos) |
+| ADR-0016 (TypeScript) | ADR-0008 (CDK em TypeScript) |
+
+## Decisões ainda sem ADR
+
+| Tema | Onde está a discussão |
+|---|---|
+| Base de alimentos e código de barras | `03-arquitetura/01-sistema/06-integracoes` |
+| Notificações push e e-mail transacional | `03-arquitetura/01-sistema/06-integracoes` |
+| Consentimento e retenção de dados sensíveis | `03-arquitetura/01-sistema/04-dados` (depende de RNF de privacidade) |
+| Segundo IdP (Sign in with Apple) por exigência da App Store | `03-arquitetura/01-sistema/06-integracoes` |
+| Evolução para token derivado do agente (opção B) | `03-arquitetura/01-sistema/05-seguranca-e-autenticacao/assistente-com-capacidades-do-usuario.md` |
+
+## Como adicionar
+
+1. Pegue o próximo número livre (a partir de ADR-0031).
+2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
+3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

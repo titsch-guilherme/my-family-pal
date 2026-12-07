@@ -1,18 +1,33 @@
 # AGENTS.md — myfamilypal
 
-Guia para pessoas e agentes de IA que trabalham neste repositório. Leia este arquivo antes de criar ou alterar qualquer coisa.
+Guia para pessoas e agentes de IA que trabalham neste repositório. Leia este arquivo antes de criar ou alterar qualquer coisa. Depois leia `09-memoria-multi-sessao/RESUMO.md` e os 3 logs mais recentes de `09-memoria-multi-sessao/logs/` (ver seção 7).
 
 ## 1. O que é o projeto
 
-**My Family Pal**: hub de gestão do dia a dia da família, com módulos que crescem ao longo do tempo (iniciais: alimentação e saúde/exercícios). É **AI Native**: todas as funcionalidades podem ser usadas pelo assistente. Autenticação por conta Google; membros entram em uma família por convite (e-mail, SMS ou WhatsApp).
+**My Family Pal** (`my-family-pal.com`): hub centralizador das atividades administrativas de uma casa, para que a família não precise passar por várias fontes. Começa por **alimentação** e **saúde/exercícios**; no longo prazo inclui calendário, tarefas e lembretes, tarefas domésticas (chores), medicação, plano de estudo e finanças (ver `00-visao/roadmap`). É **AI Native**: todas as funcionalidades podem ser usadas pelo assistente, sempre com as permissões de quem está no chat.
+
+Entrada: login com conta Google. Novos membros entram por um **link de convite** compartilhado pelo mecanismo nativo de compartilhamento do sistema operacional (o app não escolhe o canal). Um membro **menor** pode ser um perfil gerenciado pelo responsável, sem conta Google.
 
 ### Invariantes (não mudam sem um ADR aprovado)
 
-1. **Apps nativos:** Android em Kotlin, iOS em Swift.
-2. **Backoffice:** `web-admin-app` em React.
+1. **Apps nativos:** Android em Kotlin (minSdk 30), iOS em Swift (iOS 26 mínimo).
+2. **Web em React:** `web-app` (React "normal", não React Native), `web-admin-app` (backoffice) e `landing-page`.
 3. **CQRS:** os microsserviços separam commands (escrita) e queries (leitura).
-4. **`api-agente` é isolada** dos microsserviços, com autenticação e segurança próprias. Ela só chega aos serviços por contratos CQRS publicados.
+4. **`api-agente` é isolada** dos microsserviços, com autenticação e segurança próprias. Ela só chega aos serviços por contratos CQRS publicados e **age com as capacidades do usuário autenticado**, nunca com mais.
 5. **AI Native:** toda capacidade funcional nova precisa ter o campo "uso via assistente" preenchido.
+
+### Decisões do responsável (2026-12-07)
+
+| Tema | Decisão |
+|---|---|
+| Domínio | `my-family-pal.com` é a referência para todos os documentos |
+| Mapa de domínio | `my-family-pal.com` e `www.` → landing-page; `/app` → web-app; `/api` → API dos microsserviços; `/agent` → assistente; `admin.my-family-pal.com` → backoffice |
+| Ambientes | `prod` (`my-family-pal.com`) e `dev` (`dev.my-family-pal.com`); ambiente é parâmetro, para acrescentar `test.`/`performance-test.` depois |
+| Nuvem | AWS, contas separadas por ambiente, serviços gerenciados, escala horizontal, custo tendendo a zero sem uso |
+| Identidade | Amazon Cognito com Google federado |
+| Código | Todo código fica em `codigo/`; `04-componentes` só tem documentação (ADR-0030) |
+
+As propostas técnicas que detalham essas decisões estão nos ADRs 0001–0030 (`status: proposto`), indexados em `03-arquitetura/01-sistema/02-decisoes-adr/README.md`.
 
 ## 2. Hierarquia (do macro ao micro)
 
@@ -23,14 +38,16 @@ Quanto menor o número do nível, maior a autoridade. Em caso de conflito, **o n
 | 0 | `00-visao` | Por que existe, para quem | Define a intenção; guia todo o resto |
 | 1 | `01-requisitos-funcionais` e `02-requisitos-nao-funcionais` | O que faz e com que qualidade | Fonte da verdade sobre comportamento esperado |
 | 2 | `03-arquitetura` | Como será construído (decisões) | Restringe os componentes |
-| 3 | `04-componentes` | Como cada parte é implementada | Implementa o que os níveis acima definem |
+| 3 | `04-componentes` (docs) e `codigo/` (implementação) | Como cada parte é implementada | Implementa o que os níveis acima definem |
 | 4 | `05-design`, `06-qualidade`, `07-devops` | Como se apresenta, se verifica e se entrega | Apoio transversal; deriva dos níveis 0 a 3 |
 | — | `08-governanca` | Como o projeto é conduzido | Registro; não define comportamento do produto |
+| — | `09-memoria-multi-sessao`, `98-prompt` | O que cada iteração fez e pediu | Memória de trabalho; nunca prevalece sobre `00`–`08` |
 
 Regras de hierarquia:
 
 - **Nunca edite um nível para contradizer um superior.** Se a implementação exige mudar algo acima, altere o nível superior primeiro (ou registre um ADR) e só então desça a mudança.
-- Dentro de `01`, a ordem é módulo → capacidade → funcionalidade. Dentro de `04`, componente → docs/src/tests.
+- Dentro de `01`, a ordem é módulo → capacidade → funcionalidade.
+- Em `02` e `03`, o que é **compartilhado pelo sistema** fica em `01-sistema/` e o que é **específico de um componente** fica em `02-por-componente/<componente>/`. O específico só pode ser igual ou mais restritivo que o do sistema.
 - Requisitos funcionais (RF) e não funcionais (RNF) têm o mesmo nível; RNF restringe como o RF é atendido.
 
 ## 3. Mapa de pastas
@@ -39,25 +56,35 @@ Regras de hierarquia:
 myfamilypal/
 ├── AGENTS.md                      este arquivo
 ├── README.md                      apresentação e convenções de estrutura
-├── 00-visao/                      proposta de valor, glossário, personas, roadmap
+├── 00-visao/                      proposta de valor, glossário, personas e jornadas, roadmap
 ├── 01-requisitos-funcionais/      módulo > capacidade > funcionalidade
 │   ├── _template-modulo/
-│   ├── 01-identidade-e-familia/
-│   ├── 02-alimentacao/
-│   ├── 03-saude-e-exercicios/
-│   ├── 04-assistente-ia/
-│   └── 05-backoffice/
-├── 02-requisitos-nao-funcionais/  um atributo de qualidade por pasta
-├── 03-arquitetura/                contexto, ADRs, CQRS/eventos, dados, segurança, integrações, infra
-├── 04-componentes/
-│   ├── app-android/  app-ios/  web-app/  web-admin-app/
+│   ├── 01-identidade-e-familia/   02-alimentacao/   03-saude-e-exercicios/
+│   └── 04-assistente-ia/          05-backoffice/
+├── 02-requisitos-nao-funcionais/
+│   ├── _template-atributo/
+│   ├── 01-sistema/                um atributo de qualidade por pasta (compartilhado)
+│   └── 02-por-componente/<c>/     RNF específicos de cada componente
+├── 03-arquitetura/
+│   ├── 01-sistema/                contexto (+ diagrama draw.io), ADRs, CQRS/eventos, dados,
+│   │                              segurança, integrações, infraestrutura, observabilidade
+│   └── 02-por-componente/<c>/     arquitetura interna de cada componente
+├── 04-componentes/                só documentação: ficha (README) + docs/decisoes + docs/runbook
+│   ├── app-android/  app-ios/  web-app/  web-admin-app/  landing-page/
 │   ├── api-agente/                isolada
-│   └── servicos-cqrs/             _contratos-compartilhados + um serviço por domínio
-├── 05-design/                     design system, fluxos, protótipos, conversa com assistente, marca
+│   └── servicos-cqrs/             um serviço por domínio
+├── 05-design/                     design system (tokens + componentes), fluxos, protótipos, conversa, marca
 ├── 06-qualidade/                  estratégia de testes, avaliação do assistente, rastreabilidade
-├── 07-devops/                     ci-cd, ambientes, infra como código, operação
-└── 08-governanca/                 riscos, backlog, atas e decisões, pesquisas
+├── 07-devops/                     ambientes, ci-cd, infra como código, operação
+├── 08-governanca/                 riscos, backlog e perguntas em aberto, atas e decisões, pesquisas
+├── 09-memoria-multi-sessao/       log de cada iteração, resumo e regras de aging
+├── 98-prompt/                     prompts brutos de cada iteração
+└── codigo/                        monorepo: apps/, servicos/, pacotes/, contratos/, infra/
 ```
+
+Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page`, `api-agente` e `servicos-cqrs` (`servico-identidade-familia`, `servico-alimentacao`, `servico-saude`). O mesmo nome é usado em `02/02-por-componente`, `03/02-por-componente`, `04-componentes` e `codigo/`.
+
+`99-temp/` é rascunho local, ignorado pelo git. Nada lá é fonte de verdade.
 
 ### Para que serve cada pasta e o que ela recebe
 
@@ -65,13 +92,15 @@ myfamilypal/
 |---|---|---|
 | `00-visao` | Intenção, personas, jornadas, termos do domínio, fases | Detalhe de funcionalidade ou tecnologia |
 | `01-requisitos-funcionais` | Histórias, regras de negócio, fluxos e uso via assistente por capacidade | Escolhas de tecnologia; metas de desempenho |
-| `02-requisitos-nao-funcionais` | Atributos com métrica, meta e forma de verificação | Comportamento de negócio |
-| `03-arquitetura` | Decisões estruturais, contratos, modelo de dados, fronteiras de confiança | Código; requisitos de negócio |
-| `04-componentes` | Docs, código e testes de cada componente | Decisões que afetam mais de um componente (vão para `03`) |
-| `05-design` | Tokens, wireframes, protótipos, marca | Regras de negócio |
-| `06-qualidade` | Estratégia, conjuntos de avaliação, matriz de rastreabilidade | Testes de um componente específico (ficam no `tests/` dele) |
-| `07-devops` | Pipelines, ambientes, infra, runbooks globais | Runbook de um único componente (fica em `docs/runbook`) |
-| `08-governanca` | Riscos, backlog, atas, pesquisas | Qualquer requisito vigente |
+| `02-requisitos-nao-funcionais` | Atributos com métrica, meta e forma de verificação (sistema ou componente) | Comportamento de negócio |
+| `03-arquitetura` | Decisões estruturais (ADRs), catálogo de contratos, modelo de dados, fronteiras de confiança, infraestrutura; arquitetura interna de cada componente | Código; requisitos de negócio |
+| `04-componentes` | Ficha do componente (responsabilidade, URLs, links para RF/RNF/arquitetura/código), decisões locais de implementação, runbook | Código (vai em `codigo/`); arquitetura do componente (vai em `03/02-por-componente`) |
+| `codigo` | Código, testes, schemas de contratos, IaC, pacotes compartilhados | Documentação de produto ou arquitetura |
+| `05-design` | Tokens, componentes visuais, wireframes, protótipos, marca | Regras de negócio |
+| `06-qualidade` | Estratégia, conjuntos de avaliação, matriz de rastreabilidade | Testes de um componente específico (ficam em `codigo/<...>/tests`) |
+| `07-devops` | Pipelines, ambientes, infra, runbooks globais | Runbook de um único componente (fica em `04-componentes/<c>/docs/runbook`) |
+| `08-governanca` | Riscos, backlog, registro de perguntas em aberto, atas, pesquisas | Qualquer requisito vigente |
+| `09-memoria-multi-sessao` | Log por iteração, resumo do estado atual | Requisitos ou decisões (só links para eles) |
 
 ## 4. Como o conteúdo progride entre pastas
 
@@ -80,16 +109,16 @@ O fluxo normal desce na hierarquia. Cada transição tem um critério de passage
 ```
 00-visao
    ↓  (necessidade validada, persona e jornada descritas)
-01/02 requisitos  (RF + RNF)
+01/02 requisitos  (RF + RNF de sistema e de componente)
    ↓  (critérios de aceite escritos; RNF com métrica; uso via assistente definido)
-03-arquitetura  (ADRs, contratos CQRS, dados, segurança)
-   ↓  (decisão aprovada; contrato de command/query/evento publicado)
-04-componentes  (docs locais → src → tests)
+03-arquitetura  (ADRs, catálogo de contratos, dados, segurança, arquitetura por componente)
+   ↓  (decisão aprovada; contrato publicado)
+04-componentes (ficha) → codigo/ (src → tests)
    ↓  (testes passando; critérios de aceite cobertos)
-06-qualidade  (rastreabilidade atualizada) → 07-devops (entrega)
+06-qualidade  (rastreabilidade atualizada) → 07-devops (entrega em dev, depois prod)
 ```
 
-`05-design` acompanha as etapas 01 a 04. `08-governanca` registra o que aconteceu em qualquer etapa.
+`05-design` acompanha as etapas 01 a 04. `08-governanca` registra o que aconteceu em qualquer etapa. `09-memoria-multi-sessao` registra cada iteração de trabalho.
 
 ### Critérios de passagem
 
@@ -97,7 +126,7 @@ O fluxo normal desce na hierarquia. Cada transição tem um critério de passage
 |---|---|---|
 | Visão → Requisitos | Problema, persona e jornada definidos | Módulo/capacidade em `01`; atributos em `02` |
 | Requisitos → Arquitetura | Histórias com critério de aceite; RNF com métrica; campo "uso via assistente" preenchido | ADR, contrato de command/query/evento, atualização do modelo de dados |
-| Arquitetura → Componentes | ADR com status `aprovado`; contrato publicado em `servicos-cqrs/_contratos-compartilhados` | Requisitos locais em `docs/requisitos` do componente, depois código e testes |
+| Arquitetura → Componentes | ADR com status `aprovado`; contrato no catálogo de `03-arquitetura/01-sistema/03-cqrs-e-eventos` e schema em `codigo/contratos/` | Ficha atualizada em `04-componentes/<c>`, depois código e testes em `codigo/` |
 | Componentes → Qualidade | Testes cobrem os critérios de aceite | Linha na matriz de `06-qualidade/rastreabilidade` |
 | Qualidade → DevOps | Rastreabilidade completa e RNF verificados | Pipeline/ambiente atualizado |
 
@@ -105,7 +134,7 @@ O fluxo normal desce na hierarquia. Cada transição tem um critério de passage
 
 Quando a implementação revela algo que os níveis superiores não previam:
 
-1. Registre o achado em `08-governanca/atas-e-decisoes` ou `riscos`.
+1. Registre o achado em `08-governanca/atas-e-decisoes`, `riscos` ou `backlog/perguntas-em-aberto.md`.
 2. Proponha a mudança no nível correto (requisito, ADR ou visão), com status `proposto`.
 3. Após aprovação, desça a mudança pelo fluxo normal.
 4. Nunca resolva só no código e deixe a documentação superior desatualizada.
@@ -115,18 +144,20 @@ Quando a implementação revela algo que os níveis superiores não previam:
 **Nova funcionalidade**
 1. Localize o módulo em `01`. Se não existir, copie `_template-modulo` com o próximo número.
 2. Crie ou atualize a capacidade (histórias, regras, fluxos, **uso via assistente**).
-3. Verifique se há RNF afetado em `02`; crie ou ajuste.
-4. Se exigir novo contrato, abra ADR e contrato em `03` e `servicos-cqrs/_contratos-compartilhados`.
-5. Atualize o catálogo de ferramentas do assistente em `01-requisitos-funcionais/04-assistente-ia`.
-6. Implemente nos componentes afetados e atualize a rastreabilidade.
+3. Verifique RNF afetados em `02-requisitos-nao-funcionais/01-sistema` e em `02-por-componente`; crie ou ajuste.
+4. Se exigir novo contrato, abra ADR (se for decisão estrutural) e registre o contrato no catálogo de `03-arquitetura/01-sistema/03-cqrs-e-eventos` e o schema em `codigo/contratos/`.
+5. Atualize o catálogo de ferramentas do assistente em `01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas`.
+6. Implemente em `codigo/` e atualize a rastreabilidade.
 
-**Novo requisito não funcional:** copie `_template-atributo`, defina métrica e meta, liste componentes afetados e atualize `06-qualidade`.
+**Novo requisito não funcional:** decida se é de sistema (`01-sistema/<atributo>`) ou de componente (`02-por-componente/<c>`); copie `_template-atributo`, defina métrica, meta e verificação, liste componentes afetados e atualize `06-qualidade`.
 
-**Nova decisão arquitetural:** crie `03-arquitetura/02-decisoes-adr/NNNN-titulo.md` (status `proposto`), liste impactos nos componentes e só então altere `04`.
+**Nova decisão arquitetural:** crie `03-arquitetura/01-sistema/02-decisoes-adr/NNNN-titulo.md` (status `proposto`, próximo número livre — ver índice), liste impactos nos componentes e só então altere `04` e `codigo/`.
 
-**Novo componente:** copie `04-componentes/_template-componente`, referencie os requisitos de origem, registre no mapa deste arquivo e em `03-arquitetura/01-contexto-e-visao-geral`.
+**Novo componente:** crie a ficha a partir de `04-componentes/_template-componente`, a arquitetura em `03-arquitetura/02-por-componente/<c>`, os RNF em `02-requisitos-nao-funcionais/02-por-componente/<c>`, o código a partir de `codigo/_template-componente`; registre no mapa deste arquivo, em `03-arquitetura/01-sistema/01-contexto-e-visao-geral` (inclusive o diagrama draw.io) e no mapa de domínio se tiver URL.
 
-**Novo microsserviço:** copie `servicos-cqrs/_template-servico`, publique seus contratos em `_contratos-compartilhados`, ligue-o a um módulo de `01` e exponha ao `api-agente` apenas via contrato.
+**Novo microsserviço:** como "novo componente", dentro de `servicos-cqrs`; publique os contratos no catálogo e em `codigo/contratos/`, ligue-o a um módulo de `01` e exponha ao `api-agente` apenas via contrato.
+
+**Novo ambiente** (ex.: `test.`): siga `07-devops/ambientes` — nova conta AWS em `Workloads`, novo arquivo de configuração em `codigo/infra/envs/`, delegação de subdomínio. Não deve exigir mudança de código.
 
 **Remover algo:** marque o documento como `obsoleto` com data e motivo, remova as referências na rastreabilidade e só então apague a pasta.
 
@@ -136,20 +167,29 @@ Quando a implementação revela algo que os níveis superiores não previam:
 
 | Tipo | Formato | Exemplo |
 |---|---|---|
-| Requisito funcional | `RF-<modulo>-<capacidade>-NNN` | `RF-ALI-CARDAPIO-001` |
-| Requisito não funcional | `RNF-<atributo>-NNN` | `RNF-DESEMPENHO-002` |
-| Decisão de arquitetura | `ADR-NNNN` | `ADR-0007` |
-| Contrato | `CMD-`, `QRY-`, `EVT-` + nome | `CMD-CriarReceita` |
+| Visão | `VIS-<tipo>-NN` | `VIS-PER-01`, `VIS-FASE-0`, `VIS-PQ-05` |
+| Requisito funcional | `RF-<modulo>-<capacidade>-NNN` | `RF-IDF-CONVITE-001` |
+| Regra de negócio / fluxo | `RN-<modulo>-<capacidade>-NNN` / `FL-<modulo>-<capacidade>-NN` | `RN-IA-LIMITES-005` |
+| RNF de sistema | `RNF-<ATRIBUTO>-NNN` | `RNF-DESEMP-002` |
+| RNF de componente | `RNF-<COMPONENTE>-<ATRIBUTO>-NNN` | `RNF-ANDROID-COMPAT-001` |
+| Decisão de arquitetura | `ADR-NNNN` | `ADR-0017` |
+| Contrato | `CMD-`, `QRY-`, `EVT-` + nome | `CMD-CreateInvite` |
+| Pergunta em aberto (local) | `<SIGLA>-P-NN` (módulo) ou `VIS-PQ-NN` (visão) | `IDF-P-07`, `ALI-P-19` |
+| Pergunta em aberto (consolidada) | `PQ-NNN` | ver `08-governanca/backlog/perguntas-em-aberto.md` |
+
+Estados de pergunta consolidada: `aberta`, `encaminhada` (há resposta proposta em RNF/ADR aguardando aprovação) e `respondida` (decisão registrada em ata). Logs de `09-memoria-multi-sessao` têm estados próprios (`ativo`, `consolidado`, `compactado`), definidos no README da pasta.
+
+Siglas de módulo: `IDF` (identidade e família), `ALI` (alimentação), `SAU` (saúde e exercícios), `IA` (assistente), `BKO` (backoffice).
 
 ### Cabeçalho mínimo dos documentos (front matter)
 
 ```yaml
 ---
-id: RF-ALI-CARDAPIO-001
+id: RF-IDF-CONVITE-001
 status: rascunho        # rascunho | proposto | aprovado | implementado | obsoleto
 deriva_de: [00-visao/proposta-de-valor]
-afeta: [servico-alimentacao, api-agente, app-android]
-atualizado: 2026-12-06
+afeta: [servico-identidade-familia, api-agente, app-android]
+atualizado: 2026-12-07
 ---
 ```
 
@@ -159,37 +199,32 @@ atualizado: 2026-12-06
 - Linke em vez de copiar: uma informação tem **uma casa**; as outras pastas apontam para ela.
 - Prefixos numéricos indicam ordem relevante; pastas iniciadas por `_` são modelos ou itens compartilhados.
 - Escreva a documentação em português; identificadores, nomes de código e contratos em inglês ou no padrão da linguagem do componente.
-- Dados de saúde são sensíveis: qualquer documento que os trate deve apontar para `02-requisitos-nao-funcionais/privacidade-e-conformidade`.
+- URLs de exemplo usam o domínio real: `https://my-family-pal.com/...` (prod) e `https://dev.my-family-pal.com/...` (dev).
+- **Dados sensíveis:** saúde, medicação, finanças e dados de menores. Qualquer documento que os trate deve apontar para `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 
 ## 7. Regras para agentes de IA
 
-1. **Orientação primeiro:** leia este arquivo, o `README.md` da pasta de destino e os documentos listados em `deriva_de`.
+1. **Orientação primeiro:** leia este arquivo, `09-memoria-multi-sessao/RESUMO.md`, os 3 logs mais recentes, o `README.md` da pasta de destino e os documentos listados em `deriva_de`.
 2. **Escreva no nível certo:** use a tabela da seção 3. Se o conteúdo não cabe em nenhuma pasta, pergunte antes de criar uma nova.
 3. **Respeite a hierarquia:** não altere um nível superior para justificar uma mudança inferior sem registrar a proposta e obter aprovação.
-4. **Não invente requisitos:** se algo estiver ausente ou ambíguo, registre como pergunta em `08-governanca` e pergunte ao responsável.
+4. **Não invente requisitos:** se algo estiver ausente ou ambíguo, registre em `08-governanca/backlog/perguntas-em-aberto.md` e pergunte ao responsável.
 5. **Preserve as invariantes** da seção 1. Mudar uma delas exige ADR aprovado.
 6. **Mantenha a rastreabilidade:** toda entrega deve citar o RF/RNF de origem e atualizar `06-qualidade/rastreabilidade`.
-7. **Segurança do agente:** o `api-agente` nunca acessa dados diretamente. Só usa as ferramentas expostas pelos contratos CQRS, e ações destrutivas ou sensíveis exigem confirmação do usuário (ver `01-requisitos-funcionais/04-assistente-ia`).
+7. **Segurança do agente:** o `api-agente` nunca acessa dados diretamente. Só usa as ferramentas expostas pelos contratos CQRS, com o token do usuário, e ações destrutivas ou sensíveis exigem confirmação (ver `01-requisitos-funcionais/04-assistente-ia` e ADR-0017).
 8. **Mudanças pequenas e revisáveis:** uma mudança lógica por vez, com o que mudou e por quê.
 9. **Sem segredos no repositório:** credenciais, tokens e dados reais de usuários nunca entram nos arquivos.
+10. **Memória multi-sessão:** arquivos `98-prompt/[NOT-SENT]*` são rascunhos do responsável ainda não enviados; não os use como fonte. Ao terminar uma iteração, salve o prompt bruto em `98-prompt/AAAA-MM-DD-NNN-tema.md` (se ainda não estiver lá), escreva o log em `09-memoria-multi-sessao/logs/`, atualize o `RESUMO.md` e aplique as regras de aging (ver `09-memoria-multi-sessao/README.md`).
+11. **Trabalho com sub-agentes:** divida por pasta/escopo sem sobreposição de arquivos, reserve faixas de numeração (ADRs, IDs) por agente e faça uma revisão de consistência entre documentos ao final.
 
 ## 8. Checklist antes de concluir qualquer tarefa
 
-- [ ] O conteúdo está na pasta correta e no nível correto da hierarquia?
+- [ ] O conteúdo está na pasta correta e no nível correto da hierarquia (sistema × componente; docs × código)?
 - [ ] Os documentos têm front matter com `id`, `status`, `deriva_de` e `afeta`?
 - [ ] Os níveis superiores continuam consistentes com o que foi feito?
 - [ ] "Uso via assistente" preenchido para toda capacidade nova ou alterada?
-- [ ] RNF afetados revisados?
-- [ ] Rastreabilidade e READMEs atualizados?
+- [ ] RNF afetados revisados (sistema e componente)?
+- [ ] Rastreabilidade, READMEs e índice de ADRs atualizados?
+- [ ] Perguntas novas registradas em `08-governanca/backlog/perguntas-em-aberto.md`?
+- [ ] Log da iteração e `RESUMO.md` atualizados em `09-memoria-multi-sessao`?
 - [ ] Nenhuma invariante violada?
 
-<!-- CODEGRAPH_START -->
-## CodeGraph
-
-In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the repo root), reach for it BEFORE grep/find or reading files when you need to understand or locate code:
-
-- **MCP tool** (when available): `codegraph_explore` answers most code questions in one call — the relevant symbols' verbatim source plus the call paths between them, including dynamic-dispatch hops grep can't follow. Name a file or symbol in the query to read its current line-numbered source. If it's listed but deferred, load it by name via tool search.
-- **Shell** (always works): `codegraph explore "<symbol names or question>"` prints the same output.
-
-If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
-<!-- CODEGRAPH_END -->

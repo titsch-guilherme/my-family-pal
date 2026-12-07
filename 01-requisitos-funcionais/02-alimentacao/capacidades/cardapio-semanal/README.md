@@ -1,3 +1,49 @@
+---
+id: CAP-ALI-CARDAPIO
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/prototipos/0-prototipo-inicial]
+afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
+atualizado: 2026-12-07
+---
+
 # cardapio-semanal
 
-Cardápio semanal único gerado a partir das receitas, atendendo os macros de todos os membros com alvo.
+## Resumo
+
+**Um único cardápio por semana para a família**, planejado pelo app a partir do catálogo de receitas da família, buscando atender as metas de macros de **todos os membros que têm meta** (pedido, iteração 1). O app propõe um **rascunho**, mostra a cobertura das metas por membro e por dia, o usuário ajusta e **aprova**. Todos consultam o que há para cada refeição.
+
+## Atores
+
+Administrador e membro adulto (geram, ajustam, aprovam [sugestão ALI-P-05]); todos os membros consultam (menor com conta vinculada só vê); assistente.
+
+## Requisitos
+
+| ID | Título | Origem | Status |
+|---|---|---|---|
+| RF-ALI-CARDAPIO-001 | Ver o cardápio da semana | protótipo `Cardapio` | rascunho |
+| RF-ALI-CARDAPIO-002 | Gerar o cardápio da semana | pedido (iteração 1), protótipo `Assistente` | rascunho |
+| RF-ALI-CARDAPIO-003 | Ver a cobertura das metas por membro e por dia | protótipo `Cardapio`; [sugestão ALI-P-03], [sugestão ALI-P-17] | rascunho |
+| RF-ALI-CARDAPIO-004 | Ajustar uma refeição | protótipo `Cardapio`; [sugestão ALI-P-05] | rascunho |
+| RF-ALI-CARDAPIO-005 | Aprovar o cardápio | protótipo `Cardapio` ("Aprovar cardápio da semana"); [sugestão ALI-P-05] | rascunho |
+| RF-ALI-CARDAPIO-006 | Gerar de novo, substituindo o cardápio existente | protótipo `Assistente`; derivado | rascunho |
+| RF-ALI-CARDAPIO-007 | Gerar com preferências pontuais | protótipo `Assistente` ("sem peixe"); [sugestão ALI-P-06] | rascunho |
+| RF-ALI-CARDAPIO-008 | Navegar entre semanas e consultar semanas passadas | derivado; [sugestão ALI-P-20] | rascunho |
+| RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | derivado; [sugestão ALI-P-07] | rascunho |
+| RF-ALI-CARDAPIO-010 | Marcar uma refeição como sobra de outra | hipótese a validar (rotina familiar comum); [sugestão ALI-P-01] | rascunho |
+| RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | jornada `VIS-JOR-04` ("O que tem para o jantar hoje?") | rascunho |
+
+## Documentos
+
+- [Histórias de usuário](historias-de-usuario/README.md)
+- [Regras de negócio](regras-de-negocio/README.md)
+- [Fluxos](fluxos/README.md)
+- [Uso via assistente](uso-via-assistente/README.md)
+
+## Relações
+
+- Design: `05-design/prototipos/0-prototipo-inicial/Cardapio.dc.html` (aba Cardápio: dias Seg a Dom, refeições com horário, kcal por porção, porções por membro, "Metas atendidas no dia", selo Rascunho, "Aprovar cardápio da semana") e `Assistente.dc.html`.
+- Depende de: `catalogo-de-receitas`, `macros-por-membro`, `01-requisitos-funcionais/01-identidade-e-familia` (membros).
+- **Dado sensível:** a cobertura revela algo sobre metas de saúde: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (`RN-ALI-MACRO-006`).
+- RNF: `02-requisitos-nao-funcionais/01-sistema/desempenho` (tempo de geração), `02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs`.
+- Arquitetura: `03-arquitetura/01-sistema/03-cqrs-e-eventos` (contratos de geração e aprovação).
+- Perguntas em aberto: `ALI-P-01` a `ALI-P-08`, `ALI-P-17`, `ALI-P-20` no [README do módulo](../../README.md#perguntas-em-aberto).
