@@ -1,7 +1,7 @@
 ---
 id: ARQ-COMP-WEB-ADMIN-APP
 status: proposto
-deriva_de: [03-arquitetura/01-sistema/01-contexto-e-visao-geral, 01-requisitos-funcionais/05-backoffice, ADR-0003, ADR-0004, ADR-0015, ADR-0021]
+deriva_de: [03-arquitetura/01-sistema/01-contexto-e-visao-geral, 03-arquitetura/01-sistema/09-modulos-e-camadas, 01-requisitos-funcionais/05-backoffice, ADR-0003, ADR-0004, ADR-0015, ADR-0021, ADR-0032]
 afeta: [web-admin-app]
 atualizado: 2026-12-07
 ---
@@ -13,41 +13,66 @@ Backoffice da operação do produto (React, invariante). Ficha operacional: `04-
 | Item | Definição |
 |---|---|
 | Endereço | `admin.my-family-pal.com` (dev: `admin.dev.my-family-pal.com`) |
-| Stack | React + TypeScript + Vite (SPA), React Router, TanStack Query, componentes de tabela/formulário do design system |
+| Stack | React 19.3.1, TypeScript 7.0.2, Vite 8.4.1 (SPA, ADR-0021) + `@vitejs/plugin-react`, React Router 8.5.3, TanStack Query 5.108.6, Vitest 5.1.2 + Testing Library; Node 26.14.0, pnpm (ADR-0034). Versões fixas |
+| Forma | **Monólito modular** hexagonal: um único bundle, **sem Module Federation** (a quebra em microfrontends é só do `web-app`, ADR-0032) |
 | Hospedagem | S3 privado + distribuição CloudFront própria em `admin.`, WAF mais restritivo, `X-Robots-Tag: noindex` (ADR-0003, ADR-0004) |
-| Código | `codigo/apps/web-admin-app` |
+| Código | `codigo/apps/web-admin-app` (pacote `@mfp/web-admin-app`) |
 
-## Camadas e módulos
+## Módulos e camadas
+
+Os módulos de domínio do backoffice são `users-families`, `catalog` e `assistant-monitoring`; o catálogo canônico (capacidades de origem, serviço, rota) está em [`09-modulos-e-camadas`](../../01-sistema/09-modulos-e-camadas/README.md) (§2.2 e §5) e a decisão em [ADR-0032](../../01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md). Não repetimos a tabela aqui.
 
 ```
-src/
-├── app/         bootstrap, roteamento protegido por grupo do Cognito
-├── features/    usuarios-e-familias, catalogo-base, monitoramento-assistente (01-requisitos-funcionais/05-backoffice)
-├── shared/api/  cliente gerado dos contratos administrativos
-├── shared/auth/ PKCE com o User Pool do backoffice
-└── shared/ui/
+codigo/apps/web-admin-app/
+├── index.html, vite.config.ts, public/config.json (dev: auth.mode = dev)
+├── tooling/check-architecture.ts   regras de dependência (executável)
+├── src/
+│   ├── main.tsx                    startWebApp (@mfp/web-runtime): config → runtime → sessão → render
+│   ├── app/                        composição: App, rotas, layout, páginas de login/callback, admin-modules.ts
+│   └── modules/<módulo>/
+│       ├── domain/                 entidades, regras puras, PORTAS (FamilyDirectory, CatalogGateway...)
+│       ├── application/            casos de uso (SearchFamilies, GetCatalogOverview...)
+│       ├── adapters/outbound/      http (via @mfp/web-networking) e fake
+│       ├── adapters/inbound/ui/    páginas e hooks (TanStack Query)
+│       ├── di/                     provider React que escolhe adaptador e cria os casos de uso
+│       ├── module.tsx              FeatureModule (@mfp/web-navigation/react) + entrada de menu
+│       └── index.ts                API pública do módulo (só `src/app` importa daqui)
+└── tests/                          Vitest (unidade, componentes, arquitetura)
 ```
+
+- **Composição:** `src/app/admin-modules.ts` é o único lugar que conhece todos os módulos. Cada módulo exporta um `FeatureModule` com montagem de rota explícita (`families`, `catalog`, `assistant-monitoring`), validado por `assertFeatureModule(..., { mounts })` — `MODULE_MOUNTS` de `@mfp/web-navigation` descreve só os módulos do web-app. As rotas vêm de `featureModuleRouteObjects`.
+- **Menu:** `NavItem.moduleId` é tipado com os ids do web-app; por isso os módulos do backoffice deixam `navItems` vazio e exportam uma entrada de menu própria (`navEntry`). Ver pergunta 3.
+- **Regras de dependência** (verificadas por `pnpm --filter @mfp/web-admin-app lint`, teste Vitest sobre o código real): R1 módulo não importa outro módulo nem `src/app`; R2 `domain` não importa React, HTTP, adaptadores nem pacotes; R3 `application` só importa `domain`; R4 adaptador de saída não importa UI nem `di`; R5 `src/app` só importa módulos pelo `index.ts`. As mesmas regras do web-app (§3.3 do catálogo), com o layout `src/modules/<id>/`.
+- **Pacotes técnicos reutilizados:** `@mfp/web-runtime` (bootstrap/providers), `@mfp/web-networking`, `@mfp/web-auth`, `@mfp/web-config`, `@mfp/web-telemetry`, `@mfp/web-navigation`, `@mfp/ui` (tema e `styles.css`) e `@mfp/contracts`.
+- **Adaptadores fake:** a flag `dev.fakeAdapters` do `config.json` (só local) liga os fakes de `users-families`; `catalog` e `assistant-monitoring` usam só fake até existirem os contratos administrativos.
 
 ## Autenticação e autorização
 
-- **User Pool do backoffice** (separado), login em `auth.admin.my-family-pal.com`, MFA obrigatório, sem cadastro aberto.
-- Grupos do Cognito controlam rotas e ações na UI; a API administrativa reautoriza.
-- Sessão curta (access 15 min, refresh 8 h); reautenticação para ações destrutivas.
+- **User Pool do backoffice** (separado do pool dos usuários finais, ADR-0015): login gerenciado em `auth.admin.my-family-pal.com`, MFA obrigatório, sem cadastro aberto. O app usa `@mfp/web-auth` com `auth.mode = "cognito"` apontando para o domínio e o app client do pool do backoffice; callback em `/auth/callback` e logout em `/` (host próprio, base `/`). Em local, `auth.mode = "dev"` (rejeitado em `prod` por `@mfp/web-config`).
+- Sessão só em memória; as rotas do app ficam atrás de `RequireSession` (anônimo vai a `/auth/sign-in?returnTo=...`; `returnTo` só aceita caminhos internos).
+- Grupos do Cognito (Suporte, Curador, Auditor, Administrador da plataforma) controlarão rotas e ações na UI; **ainda não implementado** — a API administrativa reautoriza em qualquer caso. Pergunta 4.
+- Sessão curta (access 15 min, refresh 8 h); reautenticação para ações destrutivas (a implementar com as ações de bloqueio).
 
 ## Comunicação com o back-end
 
-- Somente **API administrativa** em `admin.my-family-pal.com/api/*` (HTTP API separada, autorizador do pool do backoffice). Nunca chama a API pública nem o `/agent`.
-- Commands administrativos seguem as convenções de `03-arquitetura/01-sistema/03-cqrs-e-eventos` com `actor.type=admin` e motivo obrigatório nas ações sobre dados de famílias.
+- Somente **API administrativa**, na mesma origem do app: `https://admin.<domínio>/api/*` (HTTP API separada, autorizador do pool do backoffice; ADR-0003, `dominio-e-roteamento.md` §4). O `config.json` usa `apiBaseUrl: ""`. Nunca chama a API pública nem o `/agent`.
+- **Convenção de rotas administrativas (definida nesta iteração):** as rotas administrativas de cada serviço seguem o mesmo formato dos contratos públicos de `03-arquitetura/01-sistema/03-cqrs-e-eventos` — `GET /api/<serviço>/v<major>/queries/<Nome>` e `POST /api/<serviço>/v<major>/commands/<Nome>` — publicadas no host `admin.`, com nomes de operação prefixados por `Admin` (ex.: `AdminSearchFamilies`) para não colidirem com as públicas. O token é do pool do backoffice; `actor.type=admin` e motivo obrigatório nas ações sobre dados de famílias.
+- Fluxo de exemplo: `users-families` → caso de uso `SearchFamilies` → porta `FamilyDirectory` → `http-family-directory` → `GET /api/family/v1/queries/AdminSearchFamilies?by=<email|id|name>&term=<valor>` (DTO e nome **provisórios** até os contratos administrativos entrarem em `codigo/contratos`). A resposta traz só metadados (RN-BKO-USUARIO-002); a busca e a abertura de ficha são auditadas no servidor (RN-BKO-USUARIO-003/007).
+- Commands administrativos seguem as convenções de CQRS com `Idempotency-Key` por tentativa de ação (`@mfp/web-networking`).
 
 ## Offline e cache
 
-Sem offline. Cache só em memória.
+Sem offline. Cache só em memória (TanStack Query); termos de busca (que podem ser e-mails) não vão para telemetria.
 
 ## Observabilidade
 
-CloudWatch RUM (ADR-0012) e auditoria de ações administrativas; ver [`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`](../../01-sistema/08-observabilidade-e-feature-toggles/README.md).
+CloudWatch RUM (ADR-0012; hoje `telemetry.sink` console/no-op, ver `@mfp/web-telemetry`) e auditoria de ações administrativas; ver [`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`](../../01-sistema/08-observabilidade-e-feature-toggles/README.md).
 
 ## Perguntas em aberto
 
-1. Quais dados de famílias o backoffice pode ver (e com que anonimização), especialmente saúde, menores e conversas?
+1. Quais dados de famílias o backoffice pode ver (e com que anonimização), especialmente saúde, menores e conversas? (A ficha do esqueleto mostra só metadados e contagem de menores, conforme RN-BKO-USUARIO-002.)
 2. Allowlist de IP para `admin.`?
+3. `NavItem.moduleId` e `NavIcon` de `@mfp/web-navigation` são fechados nos ids do web-app: generalizar para `FeatureModule<TId>` com `NavItem<TId>` (proposta ao pacote) ou manter o `navEntry` local do backoffice?
+4. Autorização por grupo do Cognito na UI (claim `cognito:groups`): onde ler (token de acesso ou de identidade) e como esconder rotas por papel antes da API administrativa existir?
+5. Contratos administrativos (`AdminSearchFamilies` e demais) e a rota de `assistant-monitoring` (API administrativa do `api-agente` ou serviço de auditoria próprio) — pergunta 4 de `09-modulos-e-camadas`.
+6. Dívida: `tooling/check-architecture.ts` é adaptação do script do web-app; extrair o núcleo comum quando houver um terceiro consumidor (landing-page).
