@@ -1,0 +1,134 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Alimento.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Adicionar alimento",
+      "w": 390,
+      "x": 940,
+      "y": 1250
+    },
+    "Assistente.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Assistente",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Cardapio.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Cardápio semanal",
+      "w": 390,
+      "x": 0,
+      "y": 1250
+    },
+    "Convite.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Convidar membro",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Familia.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Família e metas",
+      "w": 390,
+      "x": 1410,
+      "y": 1250
+    },
+    "Login.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Entrar",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Início",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Objetivo.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Objetivos e progresso",
+      "w": 390,
+      "x": 470,
+      "y": 2500
+    },
+    "Receitas.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Receitas da família",
+      "w": 390,
+      "x": 470,
+      "y": 1250
+    },
+    "Saude.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Treinos",
+      "w": 390,
+      "x": 0,
+      "y": 2500
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-06T20:25:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "n1": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "Acesso, início e assistente",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "n2": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "Alimentação e família",
+      "w": 240,
+      "x": 0,
+      "y": 990
+    },
+    "n3": {
+      "kind": "title1",
+      "maxW": 860,
+      "text": "Saúde",
+      "w": 240,
+      "x": 0,
+      "y": 2240
+    }
+  },
+  "order": [
+    "Login.dc.html",
+    "Convite.dc.html",
+    "Main.dc.html",
+    "Assistente.dc.html",
+    "Cardapio.dc.html",
+    "Receitas.dc.html",
+    "Alimento.dc.html",
+    "Familia.dc.html",
+    "Saude.dc.html",
+    "Objetivo.dc.html"
+  ],
+  "pages": [],
+  "title": "My Family Pal"
+}

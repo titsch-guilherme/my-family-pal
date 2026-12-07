@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Family Pal — Design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<style>
+/* My Family Pal — design tokens (rascunho). Gerado; edite a fonte, não este arquivo.
+   Fontes: DM Sans e Fraunces (SIL Open Font License 1.1). */
+
+:root {
+  /* Primitivos de cor */
+  /* salvia: Verde-sálvia/oliva dos armários da cozinha de referência; 700-900 = ripado escurecido (cor da marca) */
+  --mfp-color-salvia-50: #F1F3EA;
+  --mfp-color-salvia-100: #E1E6D3;
+  --mfp-color-salvia-200: #C8D0B0;
+  --mfp-color-salvia-300: #A9B38A;
+  --mfp-color-salvia-400: #8B966C;
+  --mfp-color-salvia-500: #7A8460;
+  --mfp-color-salvia-600: #5F6B48;
+  --mfp-color-salvia-700: #4A5539;
+  --mfp-color-salvia-800: #384129;
+  --mfp-color-salvia-900: #272E1D;
+  --mfp-color-salvia-950: #181D12;
+  /* abeto: Verde profundo do abeto da árvore de referência (sucesso e alimentação) */
+  --mfp-color-abeto-50: #EAF1EC;
+  --mfp-color-abeto-100: #D0E0D5;
+  --mfp-color-abeto-200: #A9C5B3;
+  --mfp-color-abeto-300: #7FA78F;
+  --mfp-color-abeto-400: #5B8A6F;
+  --mfp-color-abeto-500: #437158;
+  --mfp-color-abeto-600: #345C47;
+  --mfp-color-abeto-700: #274936;
+  --mfp-color-abeto-800: #1B3626;
+  --mfp-color-abeto-900: #112419;
+  --mfp-color-abeto-950: #0A160F;
+  /* rose: Rosé fosco das bolas da árvore; 600 é a cor das ações primárias */
+  --mfp-color-rose-50: #FBF1EF;
+  --mfp-color-rose-100: #F5DEDA;
+  --mfp-color-rose-200: #E9C3BC;
+  --mfp-color-rose-300: #D9A39B;
+  --mfp-color-rose-400: #C58680;
+  --mfp-color-rose-500: #AD6C6A;
+  --mfp-color-rose-600: #9A4A52;
+  --mfp-color-rose-700: #7D3844;
+  --mfp-color-rose-800: #5F2A33;
+  --mfp-color-rose-900: #421C23;
+  /* cereja: Vermelho funcional, fora das fotos de referência; só para erro */
+  --mfp-color-cereja-50: #FDEEEE;
+  --mfp-color-cereja-100: #F9D6D6;
+  --mfp-color-cereja-200: #F1AFAF;
+  --mfp-color-cereja-300: #E48484;
+  --mfp-color-cereja-400: #D25458;
+  --mfp-color-cereja-500: #BB343C;
+  --mfp-color-cereja-600: #A12630;
+  --mfp-color-cereja-700: #841E27;
+  --mfp-color-cereja-800: #65171E;
+  --mfp-color-cereja-900: #471015;
+  /* latao: Latão dos puxadores e champanhe das bolas facetadas; só para atenção */
+  --mfp-color-latao-50: #FAF5E6;
+  --mfp-color-latao-100: #F2E8C8;
+  --mfp-color-latao-200: #E6D49E;
+  --mfp-color-latao-300: #D6BC72;
+  --mfp-color-latao-400: #C2A453;
+  --mfp-color-latao-500: #A98C3C;
+  --mfp-color-latao-600: #86702F;
+  --mfp-color-latao-700: #665426;
+  --mfp-color-latao-800: #483B1B;
+  --mfp-color-latao-900: #2F2613;
+  /* nogueira: Madeira da bancada de nogueira (ilustrações e avatares) */
+  --mfp-color-nogueira-50: #F6EFE8;
+  --mfp-color-nogueira-100: #EADCCD;
+  --mfp-color-nogueira-200: #D6BEA6;
+  --mfp-color-nogueira-300: #C0A084;
+  --mfp-color-nogueira-400: #A88769;
+  --mfp-color-nogueira-500: #8D6D52;
+  --mfp-color-nogueira-600: #705440;
+  --mfp-color-nogueira-700: #55403A;
+  --mfp-color-nogueira-800: #3E2F25;
+  --mfp-color-nogueira-900: #2A2019;
+  /* porcelana: Azul dos potes de porcelana (informação, saúde, gordura) */
+  --mfp-color-porcelana-50: #EEF3F8;
+  --mfp-color-porcelana-100: #D8E3EF;
+  --mfp-color-porcelana-200: #B4C8DE;
+  --mfp-color-porcelana-300: #8EABCB;
+  --mfp-color-porcelana-400: #6D8FB5;
+  --mfp-color-porcelana-500: #52769D;
+  --mfp-color-porcelana-600: #3F5F85;
+  --mfp-color-porcelana-700: #324C6B;
+  --mfp-color-porcelana-800: #263A53;
+  --mfp-color-porcelana-900: #1A283A;
+  --mfp-color-porcelana-950: #111B28;
+  /* neutro: Neutros quentes: creme das paredes e do sofá, grafite do piso */
+  --mfp-color-neutro-0: #FFFFFF;
+  --mfp-color-neutro-50: #F8F5EE;
+  --mfp-color-neutro-100: #EFEBE0;
+  --mfp-color-neutro-200: #E2DDCF;
+  --mfp-color-neutro-300: #CBC6B6;
+  --mfp-color-neutro-400: #A29E8F;
+  --mfp-color-neutro-500: #7A7869;
+  --mfp-color-neutro-600: #5A5849;
+  --mfp-color-neutro-700: #444336;
+  --mfp-color-neutro-800: #2F2E25;
+  --mfp-color-neutro-900: #201F18;
+  --mfp-color-neutro-950: #14140F;
+
+  /* Tipografia */
+  --mfp-font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mfp-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --mfp-type-display-size: 38px; --mfp-type-display-line: 1.1; --mfp-type-display-weight: 600;
+  --mfp-type-h1-size: 28px; --mfp-type-h1-line: 1.15; --mfp-type-h1-weight: 600;
+  --mfp-type-h2-size: 22px; --mfp-type-h2-line: 1.2; --mfp-type-h2-weight: 600;
+  --mfp-type-h3-size: 20px; --mfp-type-h3-line: 1.25; --mfp-type-h3-weight: 600;
+  --mfp-type-title-size: 17px; --mfp-type-title-line: 1.3; --mfp-type-title-weight: 700;
+  --mfp-type-body-size: 16px; --mfp-type-body-line: 1.5; --mfp-type-body-weight: 400;
+  --mfp-type-body-sm-size: 14px; --mfp-type-body-sm-line: 1.45; --mfp-type-body-sm-weight: 400;
+  --mfp-type-label-size: 13px; --mfp-type-label-line: 1.3; --mfp-type-label-weight: 700;
+  --mfp-type-caption-size: 12px; --mfp-type-caption-line: 1.3; --mfp-type-caption-weight: 500;
+  --mfp-type-overline-size: 12px; --mfp-type-overline-line: 1.3; --mfp-type-overline-weight: 700;
+
+  /* Espaçamento, raios, tamanhos */
+  --mfp-space-1: 4px;
+  --mfp-space-2: 8px;
+  --mfp-space-3: 12px;
+  --mfp-space-4: 16px;
+  --mfp-space-5: 20px;
+  --mfp-space-6: 24px;
+  --mfp-space-8: 32px;
+  --mfp-space-10: 40px;
+  --mfp-space-12: 48px;
+  --mfp-space-16: 64px;
+  --mfp-radius-sm: 8px;
+  --mfp-radius-md: 12px;
+  --mfp-radius-lg: 16px;
+  --mfp-radius-xl: 20px;
+  --mfp-radius-2xl: 28px;
+  --mfp-radius-full: 999px;
+  --mfp-size-touch-min: 44px;
+  --mfp-size-control-md: 48px;
+  --mfp-size-control-lg: 54px;
+  --mfp-size-icon-md: 24px;
+  --mfp-size-tabbar: 52px;
+
+  /* Sombras e movimento */
+  --mfp-shadow-sm: 0px 1px 2px 0px rgba(32,31,24,0.08);
+  --mfp-shadow-md: 0px 4px 12px 0px rgba(32,31,24,0.12);
+  --mfp-shadow-fab: 0px 6px 16px 0px rgba(32,31,24,0.25);
+  --mfp-duration-fast: 120ms;
+  --mfp-duration-base: 200ms;
+  --mfp-duration-slow: 320ms;
+  --mfp-easing-standard: cubic-bezier(0.2,0,0,1);
+}
+
+/* Papéis semânticos — tema claro (padrão) */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --mfp-bg-app: var(--mfp-color-neutro-50);
+  --mfp-bg-surface: var(--mfp-color-neutro-0);
+  --mfp-bg-subtle: var(--mfp-color-neutro-100);
+  --mfp-bg-brand: var(--mfp-color-salvia-700);
+  --mfp-text-primary: var(--mfp-color-neutro-900);
+  --mfp-text-secondary: var(--mfp-color-neutro-600);
+  --mfp-text-disabled: var(--mfp-color-neutro-400);
+  --mfp-text-on-brand: var(--mfp-color-neutro-0);
+  --mfp-text-link: var(--mfp-color-porcelana-700);
+  --mfp-border-default: var(--mfp-color-neutro-200);
+  --mfp-border-strong: var(--mfp-color-neutro-300);
+  --mfp-border-focus: var(--mfp-color-salvia-700);
+  --mfp-action-primary-bg: var(--mfp-color-rose-600);
+  --mfp-action-primary-bg-hover: var(--mfp-color-rose-700);
+  --mfp-action-primary-bg-pressed: var(--mfp-color-rose-800);
+  --mfp-action-primary-fg: var(--mfp-color-neutro-0);
+  --mfp-action-secondary-bg: var(--mfp-color-rose-100);
+  --mfp-action-secondary-fg: var(--mfp-color-rose-800);
+  --mfp-success-bg: var(--mfp-color-abeto-50);
+  --mfp-success-fg: var(--mfp-color-abeto-700);
+  --mfp-warning-bg: var(--mfp-color-latao-50);
+  --mfp-warning-fg: var(--mfp-color-latao-700);
+  --mfp-danger-bg: var(--mfp-color-cereja-50);
+  --mfp-danger-fg: var(--mfp-color-cereja-700);
+  --mfp-info-bg: var(--mfp-color-porcelana-50);
+  --mfp-info-fg: var(--mfp-color-porcelana-700);
+  --mfp-module-alimentacao-bg: var(--mfp-color-salvia-100);
+  --mfp-module-alimentacao-fg: var(--mfp-color-salvia-800);
+  --mfp-module-saude-bg: var(--mfp-color-porcelana-50);
+  --mfp-module-saude-fg: var(--mfp-color-porcelana-700);
+  --mfp-module-assistente-bg: var(--mfp-color-abeto-100);
+  --mfp-module-assistente-fg: var(--mfp-color-abeto-700);
+  --mfp-macro-proteina: var(--mfp-color-salvia-600);
+  --mfp-macro-carboidrato: var(--mfp-color-nogueira-500);
+  --mfp-macro-gordura: var(--mfp-color-porcelana-500);
+}
+
+/* Tema escuro: automático pelo sistema, a menos que data-theme="light" */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --mfp-bg-app: var(--mfp-color-neutro-950);
+    --mfp-bg-surface: var(--mfp-color-neutro-900);
+    --mfp-bg-subtle: var(--mfp-color-neutro-800);
+    --mfp-bg-brand: var(--mfp-color-salvia-800);
+    --mfp-text-primary: var(--mfp-color-neutro-50);
+    --mfp-text-secondary: var(--mfp-color-neutro-400);
+    --mfp-text-disabled: var(--mfp-color-neutro-600);
+    --mfp-text-on-brand: var(--mfp-color-neutro-0);
+    --mfp-text-link: var(--mfp-color-porcelana-200);
+    --mfp-border-default: var(--mfp-color-neutro-700);
+    --mfp-border-strong: var(--mfp-color-neutro-600);
+    --mfp-border-focus: var(--mfp-color-salvia-300);
+    --mfp-action-primary-bg: var(--mfp-color-rose-300);
+    --mfp-action-primary-bg-hover: var(--mfp-color-rose-200);
+    --mfp-action-primary-bg-pressed: var(--mfp-color-rose-100);
+    --mfp-action-primary-fg: var(--mfp-color-rose-900);
+    --mfp-action-secondary-bg: var(--mfp-color-rose-900);
+    --mfp-action-secondary-fg: var(--mfp-color-rose-200);
+    --mfp-success-bg: var(--mfp-color-abeto-900);
+    --mfp-success-fg: var(--mfp-color-abeto-200);
+    --mfp-warning-bg: var(--mfp-color-latao-900);
+    --mfp-warning-fg: var(--mfp-color-latao-200);
+    --mfp-danger-bg: var(--mfp-color-cereja-900);
+    --mfp-danger-fg: var(--mfp-color-cereja-100);
+    --mfp-info-bg: var(--mfp-color-porcelana-900);
+    --mfp-info-fg: var(--mfp-color-porcelana-200);
+    --mfp-module-alimentacao-bg: var(--mfp-color-salvia-900);
+    --mfp-module-alimentacao-fg: var(--mfp-color-salvia-200);
+    --mfp-module-saude-bg: var(--mfp-color-porcelana-900);
+    --mfp-module-saude-fg: var(--mfp-color-porcelana-200);
+    --mfp-module-assistente-bg: var(--mfp-color-abeto-900);
+    --mfp-module-assistente-fg: var(--mfp-color-abeto-200);
+    --mfp-macro-proteina: var(--mfp-color-salvia-300);
+    --mfp-macro-carboidrato: var(--mfp-color-nogueira-300);
+    --mfp-macro-gordura: var(--mfp-color-porcelana-300);
+  }
+}
+
+/* Tema escuro: forçado */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --mfp-bg-app: var(--mfp-color-neutro-950);
+  --mfp-bg-surface: var(--mfp-color-neutro-900);
+  --mfp-bg-subtle: var(--mfp-color-neutro-800);
+  --mfp-bg-brand: var(--mfp-color-salvia-800);
+  --mfp-text-primary: var(--mfp-color-neutro-50);
+  --mfp-text-secondary: var(--mfp-color-neutro-400);
+  --mfp-text-disabled: var(--mfp-color-neutro-600);
+  --mfp-text-on-brand: var(--mfp-color-neutro-0);
+  --mfp-text-link: var(--mfp-color-porcelana-200);
+  --mfp-border-default: var(--mfp-color-neutro-700);
+  --mfp-border-strong: var(--mfp-color-neutro-600);
+  --mfp-border-focus: var(--mfp-color-salvia-300);
+  --mfp-action-primary-bg: var(--mfp-color-rose-300);
+  --mfp-action-primary-bg-hover: var(--mfp-color-rose-200);
+  --mfp-action-primary-bg-pressed: var(--mfp-color-rose-100);
+  --mfp-action-primary-fg: var(--mfp-color-rose-900);
+  --mfp-action-secondary-bg: var(--mfp-color-rose-900);
+  --mfp-action-secondary-fg: var(--mfp-color-rose-200);
+  --mfp-success-bg: var(--mfp-color-abeto-900);
+  --mfp-success-fg: var(--mfp-color-abeto-200);
+  --mfp-warning-bg: var(--mfp-color-latao-900);
+  --mfp-warning-fg: var(--mfp-color-latao-200);
+  --mfp-danger-bg: var(--mfp-color-cereja-900);
+  --mfp-danger-fg: var(--mfp-color-cereja-100);
+  --mfp-info-bg: var(--mfp-color-porcelana-900);
+  --mfp-info-fg: var(--mfp-color-porcelana-200);
+  --mfp-module-alimentacao-bg: var(--mfp-color-salvia-900);
+  --mfp-module-alimentacao-fg: var(--mfp-color-salvia-200);
+  --mfp-module-saude-bg: var(--mfp-color-porcelana-900);
+  --mfp-module-saude-fg: var(--mfp-color-porcelana-200);
+  --mfp-module-assistente-bg: var(--mfp-color-abeto-900);
+  --mfp-module-assistente-fg: var(--mfp-color-abeto-200);
+  --mfp-macro-proteina: var(--mfp-color-salvia-300);
+  --mfp-macro-carboidrato: var(--mfp-color-nogueira-300);
+  --mfp-macro-gordura: var(--mfp-color-porcelana-300);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--mfp-bg-app);color:var(--mfp-text-primary);font:400 16px/1.5 var(--mfp-font-sans)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 80px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:40px 0 8px;flex-wrap:wrap}
+h1{font:600 38px/1.1 var(--mfp-font-display);margin:0 0 8px}
+h2{font:600 28px/1.15 var(--mfp-font-display);margin:56px 0 8px}
+h3{font:700 14px/1.3 var(--mfp-font-sans);margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em;color:var(--mfp-text-secondary)}
+p.lead{margin:0;color:var(--mfp-text-secondary);max-width:62ch}
+p.note{color:var(--mfp-text-secondary);font-size:14px;max-width:70ch;margin:8px 0 16px}
+button.theme{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--mfp-border-strong);background:var(--mfp-bg-surface);color:var(--mfp-text-primary);font:700 14px var(--mfp-font-sans);cursor:pointer}
+:focus-visible{outline:2px solid var(--mfp-border-focus);outline-offset:2px}
+.band{margin-top:24px;border-radius:var(--mfp-radius-2xl);background:var(--mfp-bg-brand);color:var(--mfp-text-on-brand);padding:28px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.band strong{font:600 22px/1.25 var(--mfp-font-display);max-width:28ch;display:block}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:var(--mfp-radius-lg);border:1px solid var(--mfp-border-default)}
+figcaption{padding:10px 0 4px}figcaption b{display:block;font-size:15px}
+.chip{display:flex;gap:12px;align-items:center;padding:10px 0}
+.chip .dot{width:36px;height:36px;border-radius:50%;border:1px solid var(--mfp-border-strong);flex:none}
+.chip b{display:block;font-size:15px}.chip small{color:var(--mfp-text-secondary);font-size:13px}
+.ramp{margin-bottom:20px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));border-radius:var(--mfp-radius-lg);overflow:hidden;border:1px solid var(--mfp-border-default)}
+.sw{padding:12px 8px;min-height:84px;display:flex;flex-direction:column;gap:2px;font-size:12px}
+.sw b{font-size:14px}.sw i{font-style:normal;font-size:11px;font-weight:700;opacity:.85;margin-top:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--mfp-bg-surface);border-radius:var(--mfp-radius-lg);overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--mfp-border-default);text-align:left}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mfp-text-secondary)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+td.ok{color:var(--mfp-success-fg)} td.ok2{color:var(--mfp-text-primary)}
+.tablewrap{overflow-x:auto;border-radius:var(--mfp-radius-lg);border:1px solid var(--mfp-border-default)}
+.trow{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--mfp-border-default)}
+.tmeta small{display:block;color:var(--mfp-text-secondary);font-size:12px}
+@media(max-width:560px){.trow{grid-template-columns:1fr;gap:4px}}
+.sp{display:flex;align-items:center;gap:12px;margin:6px 0}.sp span{height:16px;background:var(--mfp-color-salvia-500);border-radius:4px}
+.rd,.sh{display:inline-flex;flex-direction:column;gap:8px;margin:0 16px 16px 0;align-items:flex-start}
+.rd span{width:72px;height:72px;background:var(--mfp-action-secondary-bg);border:1.5px solid var(--mfp-color-salvia-500)}
+.sh{width:120px;height:80px;background:var(--mfp-bg-surface);border-radius:var(--mfp-radius-lg);padding:12px;justify-content:flex-end}
+small{font-size:12px;color:var(--mfp-text-secondary)}
+.demo{background:var(--mfp-bg-subtle);border-radius:var(--mfp-radius-2xl);padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.demo h3{margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--mfp-size-control-md);padding:0 22px;border-radius:999px;border:0;font:700 15px var(--mfp-font-sans);cursor:pointer;transition:background var(--mfp-duration-fast) var(--mfp-easing-standard)}
+.btn.p{background:var(--mfp-action-primary-bg);color:var(--mfp-action-primary-fg)}.btn.p:hover{background:var(--mfp-action-primary-bg-hover)}.btn.p:active{background:var(--mfp-action-primary-bg-pressed)}
+.btn.s{background:var(--mfp-action-secondary-bg);color:var(--mfp-action-secondary-fg)}
+.btn.on{background:var(--mfp-color-neutro-50);color:var(--mfp-color-salvia-800)}
+.btn.o{background:transparent;color:var(--mfp-text-primary);border:1.5px solid var(--mfp-border-strong)}
+.btn[disabled]{background:var(--mfp-bg-subtle);color:var(--mfp-text-disabled);cursor:not-allowed;border:1.5px dashed var(--mfp-border-strong)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.badge{font:700 12px var(--mfp-font-sans);padding:4px 10px;border-radius:12px}
+.field label{display:block;font:700 13px var(--mfp-font-sans);margin-bottom:6px}
+.field input{width:100%;min-height:var(--mfp-size-control-md);padding:0 14px;border-radius:var(--mfp-radius-md);border:1.5px solid var(--mfp-border-strong);background:var(--mfp-bg-surface);color:var(--mfp-text-primary);font:400 16px var(--mfp-font-sans)}
+.card{background:var(--mfp-bg-surface);border:1px solid var(--mfp-border-default);border-radius:var(--mfp-radius-lg);padding:14px 16px}
+.card .ov{font:700 12px var(--mfp-font-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--mfp-text-secondary);margin:0}
+.card .t{font:700 16px/1.3 var(--mfp-font-sans);margin:3px 0 8px}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:10px 0 8px}
+.leg{display:flex;justify-content:space-between;font-size:13px;gap:8px;flex-wrap:wrap}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.av{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 16px var(--mfp-font-sans)}
+.tab{display:flex;background:var(--mfp-bg-surface);border:1px solid var(--mfp-border-default);border-radius:var(--mfp-radius-lg);overflow:hidden}
+.tab span{flex:1;min-height:var(--mfp-size-tabbar);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--mfp-text-secondary);gap:3px}
+.tab span.on{color:var(--mfp-module-alimentacao-fg);font-weight:700}
+.mod{display:flex;gap:10px;flex-wrap:wrap}.mod span{padding:10px 16px;border-radius:var(--mfp-radius-lg);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div><small>My Family Pal · rascunho · 2026-12-07</small><h1>Design system</h1><p class="lead">Paleta, tipografia e componentes, a partir de duas fotos de referência: uma cozinha verde-sálvia com bancada de nogueira e puxadores de latão, e uma árvore de abeto com bolas rosé e champanhe. Fontes open source: DM Sans e Fraunces (SIL OFL 1.1).</p></div><button class="theme" id="theme" aria-pressed="false">Alternar claro / escuro</button></header>
+
+<div class="band"><strong>A rotina da família, num só lugar.</strong><div class="row"><a class="btn on" href="#componentes" style="text-decoration:none">Ver componentes</a></div></div>
+
+<h2>Referências</h2>
+<p class="note">As duas fotos que definem a paleta. Cada cor ao lado vem de uma área da foto e aponta para o tom da paleta que a representa. As fotos têm balanço quente e baixa saturação, então a sálvia foi levada um pouco mais para o verde do que o medido (matiz ≈ 76° em vez de ≈ 62°).</p>
+<div class="refs">
+<figure><img src="referencias/cozinha-salvia.jpg" alt="Cozinha com armários verde-sálvia, bancada de nogueira e puxadores de latão" width="877" height="626"><figcaption><b>Cozinha verde-sálvia</b><small>Foto: Ideal Home, via Google Imagens. Uso apenas como referência interna.</small></figcaption><div class="chip"><span class="dot" style="background:#7A8460"></span><div><b>Sálvia do armário</b><small>#7A8460 · salvia.500</small></div></div><div class="chip"><span class="dot" style="background:#384129"></span><div><b>Ripado escurecido</b><small>#384129 · salvia.800</small></div></div><div class="chip"><span class="dot" style="background:#A88769"></span><div><b>Nogueira da bancada</b><small>#A88769 · nogueira.400</small></div></div><div class="chip"><span class="dot" style="background:#C2A453"></span><div><b>Latão dos puxadores</b><small>#C2A453 · latao.400</small></div></div><div class="chip"><span class="dot" style="background:#52769D"></span><div><b>Porcelana dos potes</b><small>#52769D · porcelana.500</small></div></div><div class="chip"><span class="dot" style="background:#EFEBE0"></span><div><b>Creme da parede</b><small>#EFEBE0 · neutro.100</small></div></div></figure>
+<figure><img src="referencias/arvore-abeto.jpg" alt="Árvore de abeto com luzes quentes e bolas rosé e champanhe" width="900" height="1599" style="max-height:640px;object-fit:cover;object-position:center 30%"><figcaption><b>Árvore de abeto</b><small>Foto enviada pelo time do projeto.</small></figcaption><div class="chip"><span class="dot" style="background:#274936"></span><div><b>Abeto</b><small>#274936 · abeto.700</small></div></div><div class="chip"><span class="dot" style="background:#C58680"></span><div><b>Rosé fosco das bolas</b><small>#C58680 · rose.400</small></div></div><div class="chip"><span class="dot" style="background:#E6D49E"></span><div><b>Champanhe facetado</b><small>#E6D49E · latao.200</small></div></div><div class="chip"><span class="dot" style="background:#F2E8C8"></span><div><b>Luz quente</b><small>#F2E8C8 · latao.100</small></div></div><div class="chip"><span class="dot" style="background:#2F2E25"></span><div><b>Grafite do piso</b><small>#2F2E25 · neutro.800</small></div></div><div class="chip"><span class="dot" style="background:#F8F5EE"></span><div><b>Parede clara</b><small>#F8F5EE · neutro.50</small></div></div></figure>
+</div>
+
+<h2>Paleta</h2>
+<p class="note">A sálvia do armário (#7A8460, tom 500) tem 3,96:1 sobre branco: serve para elementos grandes e decorativos. Texto verde usa o tom 700. Botões primários usam o rosé 600 (6,04:1 com texto branco).</p>
+<div class="ramp"><h3>salvia</h3><div class="strip"><div class="sw" style="background:#F1F3EA;color:#000000"><b>50</b><span>#F1F3EA</span></div><div class="sw" style="background:#E1E6D3;color:#000000"><b>100</b><span>#E1E6D3</span></div><div class="sw" style="background:#C8D0B0;color:#000000"><b>200</b><span>#C8D0B0</span></div><div class="sw" style="background:#A9B38A;color:#000000"><b>300</b><span>#A9B38A</span></div><div class="sw" style="background:#8B966C;color:#000000"><b>400</b><span>#8B966C</span></div><div class="sw" style="background:#7A8460;color:#000000"><b>500</b><span>#7A8460</span><i>armário</i></div><div class="sw" style="background:#5F6B48;color:#FFFFFF"><b>600</b><span>#5F6B48</span></div><div class="sw" style="background:#4A5539;color:#FFFFFF"><b>700</b><span>#4A5539</span></div><div class="sw" style="background:#384129;color:#FFFFFF"><b>800</b><span>#384129</span><i>ripado</i></div><div class="sw" style="background:#272E1D;color:#FFFFFF"><b>900</b><span>#272E1D</span></div><div class="sw" style="background:#181D12;color:#FFFFFF"><b>950</b><span>#181D12</span></div></div></div><div class="ramp"><h3>abeto</h3><div class="strip"><div class="sw" style="background:#EAF1EC;color:#000000"><b>50</b><span>#EAF1EC</span></div><div class="sw" style="background:#D0E0D5;color:#000000"><b>100</b><span>#D0E0D5</span></div><div class="sw" style="background:#A9C5B3;color:#000000"><b>200</b><span>#A9C5B3</span></div><div class="sw" style="background:#7FA78F;color:#000000"><b>300</b><span>#7FA78F</span></div><div class="sw" style="background:#5B8A6F;color:#000000"><b>400</b><span>#5B8A6F</span></div><div class="sw" style="background:#437158;color:#FFFFFF"><b>500</b><span>#437158</span></div><div class="sw" style="background:#345C47;color:#FFFFFF"><b>600</b><span>#345C47</span></div><div class="sw" style="background:#274936;color:#FFFFFF"><b>700</b><span>#274936</span><i>abeto</i></div><div class="sw" style="background:#1B3626;color:#FFFFFF"><b>800</b><span>#1B3626</span></div><div class="sw" style="background:#112419;color:#FFFFFF"><b>900</b><span>#112419</span></div><div class="sw" style="background:#0A160F;color:#FFFFFF"><b>950</b><span>#0A160F</span></div></div></div><div class="ramp"><h3>rose</h3><div class="strip"><div class="sw" style="background:#FBF1EF;color:#000000"><b>50</b><span>#FBF1EF</span></div><div class="sw" style="background:#F5DEDA;color:#000000"><b>100</b><span>#F5DEDA</span></div><div class="sw" style="background:#E9C3BC;color:#000000"><b>200</b><span>#E9C3BC</span></div><div class="sw" style="background:#D9A39B;color:#000000"><b>300</b><span>#D9A39B</span></div><div class="sw" style="background:#C58680;color:#000000"><b>400</b><span>#C58680</span><i>bola rosé</i></div><div class="sw" style="background:#AD6C6A;color:#000000"><b>500</b><span>#AD6C6A</span></div><div class="sw" style="background:#9A4A52;color:#FFFFFF"><b>600</b><span>#9A4A52</span></div><div class="sw" style="background:#7D3844;color:#FFFFFF"><b>700</b><span>#7D3844</span></div><div class="sw" style="background:#5F2A33;color:#FFFFFF"><b>800</b><span>#5F2A33</span></div><div class="sw" style="background:#421C23;color:#FFFFFF"><b>900</b><span>#421C23</span></div></div></div><div class="ramp"><h3>cereja</h3><div class="strip"><div class="sw" style="background:#FDEEEE;color:#000000"><b>50</b><span>#FDEEEE</span></div><div class="sw" style="background:#F9D6D6;color:#000000"><b>100</b><span>#F9D6D6</span></div><div class="sw" style="background:#F1AFAF;color:#000000"><b>200</b><span>#F1AFAF</span></div><div class="sw" style="background:#E48484;color:#000000"><b>300</b><span>#E48484</span></div><div class="sw" style="background:#D25458;color:#000000"><b>400</b><span>#D25458</span></div><div class="sw" style="background:#BB343C;color:#FFFFFF"><b>500</b><span>#BB343C</span></div><div class="sw" style="background:#A12630;color:#FFFFFF"><b>600</b><span>#A12630</span></div><div class="sw" style="background:#841E27;color:#FFFFFF"><b>700</b><span>#841E27</span></div><div class="sw" style="background:#65171E;color:#FFFFFF"><b>800</b><span>#65171E</span></div><div class="sw" style="background:#471015;color:#FFFFFF"><b>900</b><span>#471015</span></div></div></div><div class="ramp"><h3>latao</h3><div class="strip"><div class="sw" style="background:#FAF5E6;color:#000000"><b>50</b><span>#FAF5E6</span></div><div class="sw" style="background:#F2E8C8;color:#000000"><b>100</b><span>#F2E8C8</span></div><div class="sw" style="background:#E6D49E;color:#000000"><b>200</b><span>#E6D49E</span><i>champanhe</i></div><div class="sw" style="background:#D6BC72;color:#000000"><b>300</b><span>#D6BC72</span></div><div class="sw" style="background:#C2A453;color:#000000"><b>400</b><span>#C2A453</span><i>puxador</i></div><div class="sw" style="background:#A98C3C;color:#000000"><b>500</b><span>#A98C3C</span></div><div class="sw" style="background:#86702F;color:#FFFFFF"><b>600</b><span>#86702F</span></div><div class="sw" style="background:#665426;color:#FFFFFF"><b>700</b><span>#665426</span></div><div class="sw" style="background:#483B1B;color:#FFFFFF"><b>800</b><span>#483B1B</span></div><div class="sw" style="background:#2F2613;color:#FFFFFF"><b>900</b><span>#2F2613</span></div></div></div><div class="ramp"><h3>nogueira</h3><div class="strip"><div class="sw" style="background:#F6EFE8;color:#000000"><b>50</b><span>#F6EFE8</span></div><div class="sw" style="background:#EADCCD;color:#000000"><b>100</b><span>#EADCCD</span></div><div class="sw" style="background:#D6BEA6;color:#000000"><b>200</b><span>#D6BEA6</span></div><div class="sw" style="background:#C0A084;color:#000000"><b>300</b><span>#C0A084</span></div><div class="sw" style="background:#A88769;color:#000000"><b>400</b><span>#A88769</span><i>bancada</i></div><div class="sw" style="background:#8D6D52;color:#FFFFFF"><b>500</b><span>#8D6D52</span></div><div class="sw" style="background:#705440;color:#FFFFFF"><b>600</b><span>#705440</span></div><div class="sw" style="background:#55403A;color:#FFFFFF"><b>700</b><span>#55403A</span></div><div class="sw" style="background:#3E2F25;color:#FFFFFF"><b>800</b><span>#3E2F25</span></div><div class="sw" style="background:#2A2019;color:#FFFFFF"><b>900</b><span>#2A2019</span></div></div></div><div class="ramp"><h3>porcelana</h3><div class="strip"><div class="sw" style="background:#EEF3F8;color:#000000"><b>50</b><span>#EEF3F8</span></div><div class="sw" style="background:#D8E3EF;color:#000000"><b>100</b><span>#D8E3EF</span></div><div class="sw" style="background:#B4C8DE;color:#000000"><b>200</b><span>#B4C8DE</span></div><div class="sw" style="background:#8EABCB;color:#000000"><b>300</b><span>#8EABCB</span></div><div class="sw" style="background:#6D8FB5;color:#000000"><b>400</b><span>#6D8FB5</span></div><div class="sw" style="background:#52769D;color:#FFFFFF"><b>500</b><span>#52769D</span><i>porcelana</i></div><div class="sw" style="background:#3F5F85;color:#FFFFFF"><b>600</b><span>#3F5F85</span></div><div class="sw" style="background:#324C6B;color:#FFFFFF"><b>700</b><span>#324C6B</span></div><div class="sw" style="background:#263A53;color:#FFFFFF"><b>800</b><span>#263A53</span></div><div class="sw" style="background:#1A283A;color:#FFFFFF"><b>900</b><span>#1A283A</span></div><div class="sw" style="background:#111B28;color:#FFFFFF"><b>950</b><span>#111B28</span></div></div></div><div class="ramp"><h3>neutro</h3><div class="strip"><div class="sw" style="background:#FFFFFF;color:#000000"><b>0</b><span>#FFFFFF</span></div><div class="sw" style="background:#F8F5EE;color:#000000"><b>50</b><span>#F8F5EE</span></div><div class="sw" style="background:#EFEBE0;color:#000000"><b>100</b><span>#EFEBE0</span></div><div class="sw" style="background:#E2DDCF;color:#000000"><b>200</b><span>#E2DDCF</span></div><div class="sw" style="background:#CBC6B6;color:#000000"><b>300</b><span>#CBC6B6</span></div><div class="sw" style="background:#A29E8F;color:#000000"><b>400</b><span>#A29E8F</span></div><div class="sw" style="background:#7A7869;color:#000000"><b>500</b><span>#7A7869</span></div><div class="sw" style="background:#5A5849;color:#FFFFFF"><b>600</b><span>#5A5849</span></div><div class="sw" style="background:#444336;color:#FFFFFF"><b>700</b><span>#444336</span></div><div class="sw" style="background:#2F2E25;color:#FFFFFF"><b>800</b><span>#2F2E25</span></div><div class="sw" style="background:#201F18;color:#FFFFFF"><b>900</b><span>#201F18</span></div><div class="sw" style="background:#14140F;color:#FFFFFF"><b>950</b><span>#14140F</span></div></div></div>
+
+<h2>Papéis semânticos</h2>
+<p class="note">As telas usam sempre os papéis (<code>--mfp-action-primary-bg</code>), nunca os primitivos. É assim que o tema escuro funciona sem retrabalho. O latão aparece só em avisos de atenção.</p>
+<div class="demo" id="componentes">
+ <div><h3>Botões</h3><div class="row"><button class="btn p">Salvar metas</button><button class="btn s">Revisar</button><button class="btn o">Cancelar</button><button class="btn p" disabled>Indisponível</button></div>
+ <h3 style="margin-top:20px">Feedback</h3><div class="row"><span class="badge" style="background:var(--mfp-success-bg);color:var(--mfp-success-fg)">Aceito</span><span class="badge" style="background:var(--mfp-warning-bg);color:var(--mfp-warning-fg)">Pendente</span><span class="badge" style="background:var(--mfp-danger-bg);color:var(--mfp-danger-fg)">Falhou</span><span class="badge" style="background:var(--mfp-info-bg);color:var(--mfp-info-fg)">Rascunho</span></div>
+ <h3 style="margin-top:20px">Módulos</h3><div class="mod"><span style="background:var(--mfp-module-alimentacao-bg);color:var(--mfp-module-alimentacao-fg)">Alimentação</span><span style="background:var(--mfp-module-saude-bg);color:var(--mfp-module-saude-fg)">Saúde</span><span style="background:var(--mfp-module-assistente-bg);color:var(--mfp-module-assistente-fg)">Assistente</span></div>
+ <h3 style="margin-top:20px">Membros</h3><div class="row"><span class="av" style="background:#4A5539;color:#FFFFFF">G</span><span class="av" style="background:#9A4A52;color:#FFFFFF">M</span><span class="av" style="background:#3F5F85;color:#FFFFFF">P</span><span class="av" style="background:#274936;color:#FFFFFF">L</span><span class="av" style="background:#8D6D52;color:#FFFFFF">A</span><span class="av" style="background:#345C47;color:#FFFFFF">R</span></div></div>
+ <div><div class="field"><label for="e">E-mail do convidado</label><input id="e" type="email" placeholder="nome@gmail.com"></div>
+ <h3 style="margin-top:20px">Cartão de refeição</h3>
+ <div class="card"><p class="ov">Jantar · 19:30</p><p class="t">Frango ao curry com arroz integral</p><small>620 kcal por porção</small>
+ <div class="bar"><div style="width:28%;background:var(--mfp-macro-proteina)"></div><div style="width:42%;background:var(--mfp-macro-carboidrato)"></div><div style="width:30%;background:var(--mfp-macro-gordura)"></div></div>
+ <div class="leg"><span><i style="background:var(--mfp-macro-proteina)"></i>Proteína 28%</span><span><i style="background:var(--mfp-macro-carboidrato)"></i>Carboidrato 42%</span><span><i style="background:var(--mfp-macro-gordura)"></i>Gordura 30%</span></div></div>
+ <h3 style="margin-top:20px">Navegação</h3><div class="tab"><span>Início</span><span class="on">Alimentação</span><span>Saúde</span><span>Assistente</span><span>Família</span></div></div>
+</div>
+
+<h2>Contraste (WCAG 2.2)</h2>
+<p class="note">Texto: mínimo 4,5:1. Elementos gráficos de interface: 3:1. Todos os pares abaixo passam nos dois temas.</p>
+<div class="tablewrap"><table><thead><tr><th>Par</th><th>Mín.</th><th>Claro</th><th>Escuro</th></tr></thead><tbody><tr><td>Texto principal sobre fundo do app</td><td class='n'>4.5</td><td class="n ok">15.18</td><td class="n ok">16.97</td></tr><tr><td>Texto principal sobre superfície (cartão)</td><td class='n'>4.5</td><td class="n ok">16.53</td><td class="n ok">15.18</td></tr><tr><td>Texto secundário sobre fundo do app</td><td class='n'>4.5</td><td class="n ok2">6.59</td><td class="n ok2">6.88</td></tr><tr><td>Texto secundário sobre superfície</td><td class='n'>4.5</td><td class="n ok">7.18</td><td class="n ok2">6.16</td></tr><tr><td>Link sobre fundo do app</td><td class='n'>4.5</td><td class="n ok">8.10</td><td class="n ok">10.78</td></tr><tr><td>Botão primário (texto sobre fundo)</td><td class='n'>4.5</td><td class="n ok2">6.04</td><td class="n ok2">6.79</td></tr><tr><td>Botão secundário</td><td class='n'>4.5</td><td class="n ok">8.76</td><td class="n ok">9.14</td></tr><tr><td>Texto sobre marca (faixa sálvia)</td><td class='n'>4.5</td><td class="n ok">7.93</td><td class="n ok">10.73</td></tr><tr><td>Sucesso</td><td class='n'>4.5</td><td class="n ok">8.74</td><td class="n ok">8.78</td></tr><tr><td>Aviso</td><td class='n'>4.5</td><td class="n ok2">6.73</td><td class="n ok">10.14</td></tr><tr><td>Erro</td><td class='n'>4.5</td><td class="n ok">8.49</td><td class="n ok">11.54</td></tr><tr><td>Informação</td><td class='n'>4.5</td><td class="n ok">7.90</td><td class="n ok">8.70</td></tr><tr><td>Módulo Alimentação</td><td class='n'>4.5</td><td class="n ok">8.41</td><td class="n ok">8.77</td></tr><tr><td>Módulo Saúde</td><td class='n'>4.5</td><td class="n ok">7.90</td><td class="n ok">8.70</td></tr><tr><td>Assistente</td><td class='n'>4.5</td><td class="n ok">7.31</td><td class="n ok">8.78</td></tr><tr><td>Foco (anel) sobre fundo do app — UI</td><td class='n'>3</td><td class="n ok">7.28</td><td class="n ok">8.36</td></tr><tr><td>Barra de proteína sobre superfície — UI</td><td class='n'>3</td><td class="n ok2">5.70</td><td class="n ok">7.48</td></tr><tr><td>Barra de carboidrato sobre superfície — UI</td><td class='n'>3</td><td class="n ok2">4.73</td><td class="n ok2">6.77</td></tr><tr><td>Barra de gordura sobre superfície — UI</td><td class='n'>3</td><td class="n ok2">4.73</td><td class="n ok2">6.96</td></tr></tbody></table></div>
+
+<h2>Tipografia</h2>
+<p class="note">DM Sans para interface e leitura; Fraunces (600) só em títulos e números de destaque. Campos de texto com 16 px para evitar zoom automático no iOS.</p>
+<div class="trow"><div class="tmeta"><b>display</b><small>Fraunces 600 · 38/1.1</small></div><div style="font-family:var(--mfp-font-display);font-size:38px;line-height:1.1;font-weight:600;">A rotina da família, num só lugar.</div></div><div class="trow"><div class="tmeta"><b>h1</b><small>Fraunces 600 · 28/1.15</small></div><div style="font-family:var(--mfp-font-display);font-size:28px;line-height:1.15;font-weight:600;">Cardápio da semana</div></div><div class="trow"><div class="tmeta"><b>h2</b><small>Fraunces 600 · 22/1.2</small></div><div style="font-family:var(--mfp-font-display);font-size:22px;line-height:1.2;font-weight:600;">Metas diárias</div></div><div class="trow"><div class="tmeta"><b>h3</b><small>Fraunces 600 · 20/1.25</small></div><div style="font-family:var(--mfp-font-display);font-size:20px;line-height:1.25;font-weight:600;">Treino A — Peito e tríceps</div></div><div class="trow"><div class="tmeta"><b>title</b><small>DM Sans 700 · 17/1.3</small></div><div style="font-family:var(--mfp-font-sans);font-size:17px;line-height:1.3;font-weight:700;">Frango ao curry com arroz integral</div></div><div class="trow"><div class="tmeta"><b>body</b><small>DM Sans 400 · 16/1.5</small></div><div style="font-family:var(--mfp-font-sans);font-size:16px;line-height:1.5;font-weight:400;">Planeje as refeições de todos e acompanhe a saúde de cada um.</div></div><div class="trow"><div class="tmeta"><b>body-sm</b><small>DM Sans 400 · 14/1.45</small></div><div style="font-family:var(--mfp-font-sans);font-size:14px;line-height:1.45;font-weight:400;">Planeje as refeições de todos e acompanhe a saúde de cada um.</div></div><div class="trow"><div class="tmeta"><b>label</b><small>DM Sans 700 · 13/1.3</small></div><div style="font-family:var(--mfp-font-sans);font-size:13px;line-height:1.3;font-weight:700;">Proteína 28%</div></div><div class="trow"><div class="tmeta"><b>caption</b><small>DM Sans 500 · 12/1.3</small></div><div style="font-family:var(--mfp-font-sans);font-size:12px;line-height:1.3;font-weight:500;">Proteína 28%</div></div><div class="trow"><div class="tmeta"><b>overline</b><small>DM Sans 700 · 12/1.3</small></div><div style="font-family:var(--mfp-font-sans);font-size:12px;line-height:1.3;font-weight:700;text-transform:uppercase;letter-spacing:.06em;">Próxima refeição</div></div>
+
+<h2>Espaçamento, raios e sombras</h2>
+<div class="cols"><div><div class="sp"><span style="width:4px"></span><small>space-1 · 4px</small></div><div class="sp"><span style="width:8px"></span><small>space-2 · 8px</small></div><div class="sp"><span style="width:12px"></span><small>space-3 · 12px</small></div><div class="sp"><span style="width:16px"></span><small>space-4 · 16px</small></div><div class="sp"><span style="width:20px"></span><small>space-5 · 20px</small></div><div class="sp"><span style="width:24px"></span><small>space-6 · 24px</small></div><div class="sp"><span style="width:32px"></span><small>space-8 · 32px</small></div><div class="sp"><span style="width:40px"></span><small>space-10 · 40px</small></div><div class="sp"><span style="width:48px"></span><small>space-12 · 48px</small></div><div class="sp"><span style="width:64px"></span><small>space-16 · 64px</small></div></div><div><div class="rd"><span style="border-radius:8px"></span><small>radius-sm · 8px</small></div><div class="rd"><span style="border-radius:12px"></span><small>radius-md · 12px</small></div><div class="rd"><span style="border-radius:16px"></span><small>radius-lg · 16px</small></div><div class="rd"><span style="border-radius:20px"></span><small>radius-xl · 20px</small></div><div class="rd"><span style="border-radius:28px"></span><small>radius-2xl · 28px</small></div><div class="rd"><span style="border-radius:36px"></span><small>radius-full · 999px</small></div><br><div class="sh" style="box-shadow:var(--mfp-shadow-sm)"><small>shadow-sm</small></div><div class="sh" style="box-shadow:var(--mfp-shadow-md)"><small>shadow-md</small></div><div class="sh" style="box-shadow:var(--mfp-shadow-fab)"><small>shadow-fab</small></div></div></div>
+</div>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme');
+var dark=matchMedia('(prefers-color-scheme: dark)').matches;
+function set(d){r.setAttribute('data-theme',d?'dark':'light');b.setAttribute('aria-pressed',String(d));}
+set(dark);b.addEventListener('click',function(){dark=!dark;set(dark);});})();
+</script>
+</body>
+</html>
