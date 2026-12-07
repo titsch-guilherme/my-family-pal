@@ -39,7 +39,7 @@ sequenceDiagram
   C->>G: POST /api/family/v1/commands/CreateInvite (JWT, Idempotency-Key)
   G->>W: JWT validado
   W->>T: TransactWriteItems: estado + evento (outbox) + chave de idempotência
-  W-->>C: 200 { aggregateId, version, eventIds }
+  W-->>C: 200 CommandAccepted { commandId, status, aggregateId, result }
   T-->>P: DynamoDB Streams (só itens de evento)
   P->>B: evento no envelope padrão
   B->>Q: regra do consumidor
@@ -57,10 +57,35 @@ sequenceDiagram
 | Slugs de serviço | `family` (identidade-família), `nutrition` (alimentação), `health` (saúde) |
 | Corpo | JSON validado contra o schema do command (`codigo/contratos/`). Campos desconhecidos são rejeitados |
 | Contexto | `familyId` vem do corpo quando o command atua sobre uma família; o serviço confere se o chamador pertence a ela (nunca confia só no corpo nem só no token) |
-| Resposta síncrona | `200` com `{ aggregateId, version, eventIds }` após persistir. Erros no formato RFC 9457 (`application/problem+json`) com `type` estável (ex.: `.../errors/invite-expired`) |
+| Resposta síncrona | `200` com o envelope `CommandAccepted` de `@mfp/contracts` após persistir: `{ commandId, status: "completed" \| "accepted", aggregateId?, result? }`. `status = "accepted"` fica reservado a command que conclui de forma assíncrona. A versão do agregado e os ids dos eventos vão em `result` (`{ version, eventIds }` no template de serviço). Erros: seção [2.1](#21-erros-rfc-9457) |
 | Efeito | Um command altera **um agregado** e grava, na mesma transação, os eventos resultantes (outbox) |
 | Autorização | Sempre no handler, com base no token e nos dados do próprio serviço (ver `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`) |
 | Uso via assistente | Todo command declara no schema: `x-assistant.exposed` (bool), `x-assistant.tool` (nome da ferramenta no catálogo `01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas`), `x-assistant.confirmation` e `x-assistant.description` (texto para o modelo). **Proposta:** `confirmation` usa os três níveis do RF (`none` / `simple` / `reinforced`, `RF-IA-LIMITES-004`) em vez de um booleano; quando o nível depende do estado (ex.: `generate_weekly_menu` só confirma se substitui um cardápio; `delete_goal` é reforçada se há registros), o schema declara `conditional` com a regra de origem (`RN-...`), e o `api-agente` consulta o estado pela query do próprio serviço antes de decidir. O nível de cada ferramenta vem do `uso-via-assistente` da capacidade |
+
+### 2.1 Erros (RFC 9457)
+
+Todo erro é `application/problem+json` com `type` estável (`https://my-family-pal.com/errors/<code>`, ex.: `.../errors/invite-expired`), `title`, `status`, `detail` (sem dado pessoal), `instance`, `code`, `correlationId`, `traceId` e `errors[]` (`pointer` em JSON Pointer; `?param` para query string; `header:<nome>` para cabeçalho). Mapeamento de status, igual para commands e queries (implementado no `@mfp/service-kit`):
+
+| Status | Quando |
+|---|---|
+| `400` | Corpo, query string ou cabeçalho inválido (schema do contrato), incluindo `Idempotency-Key` ausente em command |
+| `401` | Sem identidade válida |
+| `403` | Identidade válida sem permissão (pertença/papel na família) |
+| `404` | Recurso ou rota inexistente |
+| `409` | Conflito: concorrência (`version`), `Idempotency-Key` reusada com outro corpo, projeção atrás de `minVersion` |
+| `422` | Entrada válida, mas violando regra de domínio (`RN-*`), ex.: convite expirado |
+| `500` | Erro não previsto; resposta genérica, detalhe só no log |
+
+### 2.2 Rotas administrativas (backoffice)
+
+Rotas usadas só pelo `web-admin-app` seguem o **mesmo formato** dos contratos públicos, publicadas na **API administrativa** (host `admin.<domínio>`, HTTP API separada com o autorizador do pool do backoffice — ADR-0003, ADR-0015, [`dominio-e-roteamento.md`](../07-infraestrutura/dominio-e-roteamento.md#4-distribuição-do-backoffice-admind)):
+
+- `GET https://admin.<domínio>/api/<servico>/v<major>/queries/Admin<Nome>` e `POST .../commands/Admin<Nome>`;
+- o prefixo `Admin` no nome evita colisão com contratos públicos e deixa explícito, no catálogo e nos logs, que a operação é de backoffice (ex.: `QRY-AdminSearchFamilies`);
+- o serviço reautoriza sempre (`actor.type = admin`, papel do operador); ações sobre dados de famílias exigem motivo e são auditadas (`RN-BKO-*`);
+- no serviço, essas rotas são funções e `main/` próprios (`admin-*`), nunca expostas na API pública ([`02-por-componente/servicos-cqrs`](../../02-por-componente/servicos-cqrs/README.md)).
+
+Convenção proposta na fundação do `web-admin-app` (iteração 06); os contratos administrativos ainda não estão no catálogo nem em `codigo/contratos` (pendente: API do backoffice).
 
 ## 3. Queries
 
@@ -127,7 +152,7 @@ Verificação: testes de contrato no CI comparam o schema novo com o publicado e
 
 | Tema | Regra |
 |---|---|
-| Idempotência de command | Cabeçalho `Idempotency-Key` (UUID/ULID gerado pelo cliente; o `api-agente` gera um por ação confirmada) obrigatório em todo command. O handler grava a chave na mesma transação do agregado (TTL 24 h). Repetição com o mesmo corpo devolve a resposta original; com corpo diferente devolve `409` |
+| Idempotência de command | Cabeçalho `Idempotency-Key` (UUID/ULID gerado pelo cliente **por tentativa de ação do usuário** e repetido nas retentativas da mesma ação; o `api-agente` gera um por ação confirmada) obrigatório em todo command (`400` se ausente). A chave tem escopo **por usuário** (`userId` + chave; item `IDEMP#<userId>#<key>` em [`04-dados`](../04-dados/README.md)) e é gravada na mesma transação do agregado (TTL 24 h). Repetição com o mesmo corpo devolve a resposta original; com corpo diferente devolve `409` |
 | Concorrência | Escrita condicional por `version` do agregado (optimistic locking). Conflito → `409` com `type` `.../errors/concurrency-conflict`; o cliente recarrega e tenta de novo |
 | Idempotência de consumidor | Todo consumidor de evento é idempotente: grava `lastEventId`/`aggregateVersion` na projeção e ignora eventos já aplicados ou mais antigos |
 | Retentativa | SQS com visibilidade e `maxReceiveCount` (proposta 5) → DLQ por consumidor, com alarme (ver `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`) |

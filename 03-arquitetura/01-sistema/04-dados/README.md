@@ -125,7 +125,7 @@ Exemplo para `mfp-<env>-identidade-familia-write`:
 | Convite | `FAMILY#<familyId>` | `INVITE#<inviteId>` | `INVITETOKEN#<tokenHash>` / `INVITE` |
 | Conta | `USER#<userId>` | `META` | `SUB#<cognitoSub>` / `USER` |
 | Evento (outbox) | `FAMILY#<familyId>` | `EVENT#<ulid>` | — (TTL) |
-| Idempotência | `IDEMP#<key>` | `IDEMP` | — (TTL 24 h) |
+| Idempotência | `IDEMP#<userId>#<key>` (escopo por usuário: a mesma `Idempotency-Key` de outra pessoa nunca reproduz a resposta de alguém) | `IDEMP` | — (TTL 24 h) |
 
 Regras de isolamento:
 1. Todo item de domínio tem `PK` iniciada pela família (`FAMILY#<familyId>`), exceto conta de usuário e índices técnicos.

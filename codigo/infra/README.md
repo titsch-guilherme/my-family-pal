@@ -1,7 +1,7 @@
 ---
 id: CODIGO-INFRA
 status: proposto
-deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 07-devops/infra-como-codigo]
+deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md, 07-devops/infra-como-codigo]
 afeta: [07-devops/ci-cd]
 atualizado: 2026-12-07
 ---
@@ -25,6 +25,8 @@ codigo/infra/
 ```
 
 ## Comandos (previstos)
+
+Esta pasta ainda **não** é pacote do workspace pnpm de `codigo/` (pergunta 3 do [ADR-0034](../../03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md)). Os comandos abaixo usam `npm`/`npx` como referência; se a IaC entrar no workspace, viram `pnpm --filter <pacote-da-infra> ...` com o lockfile único e Node 26.14.0.
 
 | Ação | Comando |
 |---|---|

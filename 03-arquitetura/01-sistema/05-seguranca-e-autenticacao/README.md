@@ -150,7 +150,7 @@ Diagrama: página 3 de [`../01-contexto-e-visao-geral/diagramas/arquitetura-macr
 ## 6. Outros controles transversais
 
 - **Segredos**: client secret do Google no Cognito; demais segredos no Secrets Manager/SSM. Nada no repositório.
-- **Convites**: token de ≥ 128 bits, guardado como hash, uso único, expiração; página `/invite/{token}` com `Referrer-Policy: no-referrer` e sem scripts de terceiros (evita vazamento do token).
+- **Convites**: token de ≥ 128 bits, guardado como hash, uso único, expiração; página `/invite/{token}` com `Referrer-Policy: no-referrer` e sem scripts de terceiros (evita vazamento do token). A página é um HTML estático sem token; o navegador busca a prévia na mesma origem por `QRY-GetInvitePreview` (única query sem login, limite de taxa no WAF, mesma resposta para token inválido, expirado ou usado) e a telemetria só registra a rota normalizada `/invite/:token` (ADR-0023). Pendente: na fundação o token vai na query string de `GetInvitePreview` e pode aparecer em logs de acesso; e o formato aceito pelo cliente (16 a 128 caracteres `[A-Za-z0-9_-]`) precisa refletir o mínimo de 128 bits (≥ 22 caracteres em base64url).
 - **Cabeçalhos** nas distribuições: HSTS, CSP restrita por app, `X-Content-Type-Options`, `frame-ancestors 'none'`.
 - **Logs**: nunca tokens, nunca dados sensíveis; IDs em vez de nomes.
 - **Dados sensíveis**: ver classificação em [`03-arquitetura/01-sistema/04-dados`](../04-dados/README.md).

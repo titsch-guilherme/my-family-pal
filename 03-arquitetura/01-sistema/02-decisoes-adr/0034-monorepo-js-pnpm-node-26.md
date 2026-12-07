@@ -1,7 +1,7 @@
 ---
 id: ADR-0034
 status: proposto
-deriva_de: [pedido do responsável na iteração 06 (itens 2, 3 e 5; prompt a registrar em 98-prompt), ADR-0016, ADR-0030, ADR-0008, ADR-0009, 02-requisitos-nao-funcionais/01-sistema/manutenibilidade]
+deriva_de: [98-prompt/2026-12-07-003-apps-arch.md (itens 3, 4 e 6 do pedido), ADR-0016, ADR-0030, ADR-0008, ADR-0009, 02-requisitos-nao-funcionais/01-sistema/manutenibilidade]
 afeta: [web-app, web-admin-app, landing-page, servicos-cqrs, api-agente, codigo, codigo/contratos, codigo/pacotes, codigo/infra, 07-devops/ci-cd]
 atualizado: 2026-12-07
 ---
@@ -12,7 +12,7 @@ Relação: **complementa** o [ADR-0016](0016-linguagem-e-runtime-do-back-end.md)
 
 ## Contexto
 
-- Frontends web, serviços CQRS, `api-agente`, contratos, pacotes compartilhados e IaC (CDK em TypeScript, ADR-0008) são TypeScript e vivem em `codigo/` (ADR-0030). Eles compartilham tipos de contrato (`@mfp/contracts`), kits técnicos (`@mfp/service-kit`, `@mfp/web-*`) e o design system web (`@mfp/ui`, `@mfp/design-tokens`).
+- Frontends web, serviços CQRS, `api-agente`, contratos, pacotes compartilhados e IaC (CDK em TypeScript, ADR-0008) são TypeScript e vivem em `codigo/` (ADR-0030). Eles compartilham tipos de contrato (`@mfp/contracts`), kits técnicos (`@mfp/service-kit`, `@mfp/web-*`) e o design system web (`@mfp/ui`; `@mfp/design-tokens` quando o gerador do ADR-0025 existir).
 - O responsável fixou **Node v26.14.0** para React e microsserviços (iteração 06).
 - Microfrontends exigem que shell e remotes usem **as mesmas versões** das bibliotecas compartilhadas como singleton (ADR-0032).
 - A base do workspace já existe: `codigo/package.json` (`packageManager: pnpm@12.26.0`, `engines.node: 26.14.0`), `codigo/pnpm-workspace.yaml`, `codigo/tsconfig.base.json` e `codigo/.nvmrc`.
@@ -28,7 +28,7 @@ Relação: **complementa** o [ADR-0016](0016-linguagem-e-runtime-do-back-end.md)
 
 ### 2. Node 26.14.0 fixado
 
-- Uma versão em todo o ciclo de desenvolvimento e CI: `codigo/.nvmrc` (`26.14.0`) e `engines.node` (`26.14.0`, com verificação estrita de engine). O CI lê o `.nvmrc`.
+- Uma versão em todo o ciclo de desenvolvimento e CI: `codigo/.nvmrc` e `codigo/.node-version` (`26.14.0`) e `engines.node` (`26.14.0`, com verificação estrita de engine: `engine-strict=true` em `codigo/.npmrc`). O CI lê o `.nvmrc`.
 - Em produção na Lambda, o runtime é `nodejs26.x` (patch gerenciado pela AWS) ou imagem de container com 26.14.0 exato — ver [ADR-0033](0033-microsservicos-fastify-hexagonal.md#8-runtime-node-26-na-lambda).
 - O Node 26 não traz mais o Corepack: o pnpm é instalado no CI por ação/instalador com versão fixa; o campo `packageManager` continua sendo a fonte da versão.
 
@@ -41,11 +41,13 @@ Relação: **complementa** o [ADR-0016](0016-linguagem-e-runtime-do-back-end.md)
 ### 4. Testes e scripts
 
 - **Vitest 5.1.2** em todos os pacotes JS/TS (Testing Library nos frontends, `app.inject()` nos serviços).
-- Scripts da raiz: `pnpm -r run build|typecheck|test|lint` com `--if-present`; o CI roda por pacote afetado (filtros do pnpm por caminho alterado).
+- Scripts da raiz (`codigo/package.json`): `pnpm build|typecheck|test|lint` = `pnpm -r --if-present run <script>`; o CI roda por pacote afetado (filtros do pnpm por caminho alterado).
+- **`lint` = checagem de arquitetura**, não ESLint: o TypeScript 7 nativo ainda não expõe a API JS usada pelo typescript-eslint (ver Consequências). Nos frontends o script `lint` roda o teste Vitest de arquitetura (`tests/architecture.test.ts`); nos serviços o teste de arquitetura faz parte de `pnpm test`. Lint de estilo/formatação fica pendente até haver ferramenta compatível com o TS 7.
 
 ### 5. Versões exatas e lockfile único
 
-- Toda dependência é declarada com **versão exata** (`save-exact`), sem `^`/`~`, em todos os `package.json`.
+- Toda dependência é declarada com **versão exata** (`save-exact=true` em `codigo/.npmrc`), sem `^`/`~`, em todos os `package.json`. Exceção deliberada: `peerDependencies` dos pacotes internos (ex.: `react: ^19.3.1`), que só expressam compatibilidade.
+- Segurança da instalação (pnpm 12, `codigo/pnpm-workspace.yaml`): scripts de instalação bloqueados por padrão; `allowBuilds` lista explicitamente o que pode rodar (`@swc/core` e `esbuild` com `false`: o binário nativo vem por dependência opcional). Versões mais novas que a idade mínima de publicação do pnpm entram só por `minimumReleaseAgeExclude` com versão fixa (hoje `webpack-cli@7.3.2` e `webpack-dev-server@6.2.0`), a remover quando passarem da idade mínima.
 - **Um único lockfile** (`codigo/pnpm-lock.yaml`), versionado e usado com instalação congelada no CI (`--frozen-lockfile`). É o que garante as mesmas versões de React, React Router, TanStack Query e pacotes `@mfp/*` no shell e nos remotes (ADR-0032).
 - Política de atualização: ver [`manutenibilidade`](../../../02-requisitos-nao-funcionais/01-sistema/manutenibilidade/README.md) (RNF-MANUT-012) — atualização automatizada em PRs agrupados, CI verde obrigatório; patch de segurança em até 14 dias (RNF-MANUT-007); troca de **major** de Node, React, TypeScript, Fastify, webpack/Vite ou do pnpm exige revisão deste ADR (ou novo ADR).
 
@@ -67,7 +69,7 @@ Relação: **complementa** o [ADR-0016](0016-linguagem-e-runtime-do-back-end.md)
 - (+) Um comando instala e verifica todo o JS/TS; versões idênticas em todo o monorepo; builds reprodutíveis.
 - (+) Sem etapa de build nos pacotes internos: mudança em `@mfp/contracts` é vista imediatamente por serviços e frontends.
 - (−) Toda mudança de dependência altera o lockfile único: conflitos de merge no lockfile são esperados (resolver regenerando).
-- (−) TypeScript 7 é recente: ferramentas que usam a API programática do compilador (ex.: lint com regras que dependem de tipos) podem ainda não suportá-lo; validar e, se necessário, manter essas regras desligadas até haver suporte.
+- (−) TypeScript 7 é recente: ferramentas que usam a API programática do compilador não o suportam. **Confirmado na fundação:** o typescript-eslint não roda com o TS 7 nativo; por isso as regras de dependência são testes Vitest que varrem imports (três cópias hoje: `apps/web-app/tooling`, `apps/web-admin-app/tooling`, `apps/landing-page/scripts`, além dos testes dos serviços — dívida: extrair um núcleo comum) e não há lint de estilo.
 - (−) `erasableSyntaxOnly` exclui bibliotecas/estilos que dependem de `enum` e decorators com metadados no código próprio.
 - `07-devops`: jobs de CI por caminho em `codigo/**`, instalação congelada e cache do store do pnpm ([`07-devops/README.md`](../../../07-devops/README.md)).
 
