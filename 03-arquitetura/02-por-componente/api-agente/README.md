@@ -1,7 +1,7 @@
 ---
 id: ARQ-COMP-API-AGENTE
 status: proposto
-deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, ADR-0007, ADR-0016, ADR-0017, ADR-0024]
+deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0007, ADR-0016, ADR-0017, ADR-0024, ADR-0033]
 afeta: [api-agente]
 atualizado: 2026-12-07
 ---
@@ -14,13 +14,25 @@ Assistente AI Native: conversa com o usuário e opera as funcionalidades **exclu
 |---|---|
 | Endereço | `my-family-pal.com/agent/*` (dev: `dev.`) |
 | Compute | Alvo **Amazon Bedrock AgentCore Runtime** (sessão isolada por conversa); plano B **Lambda com response streaming** atrás de API Gateway REST — sujeito a PoC ([ADR-0007](../../01-sistema/02-decisoes-adr/0007-compute-api-agente.md); análise em `03-arquitetura/01-sistema/07-infraestrutura/analise-compute-microsservicos.md`) |
-| Empacotamento | Servidor HTTP em container com o contrato do AgentCore (`/invocations`, `/ping`, porta 8080), executável em Lambda via Lambda Web Adapter (ADR-0007) |
-| Linguagem | TypeScript / Node.js (ADR-0016) |
+| Empacotamento | Servidor HTTP **Fastify** em container com o contrato do AgentCore (`POST /invocations`, `GET /ping`, porta **8080**), executável em Lambda via Lambda Web Adapter (ADR-0007) — não usa `@fastify/aws-lambda`, para manter o mesmo servidor e o streaming |
+| Linguagem e framework | TypeScript 7.0.2 em Node 26.14.0 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR-0033](../../01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), seção "api-agente"; ADR-0016). Camadas: [`09-modulos-e-camadas`](../../01-sistema/09-modulos-e-camadas/README.md) |
 | LLM | Amazon Bedrock (Converse/ConverseStream com uso de ferramentas) + Guardrails (ADR-0024) |
 | Dados próprios | DynamoDB `mfp-<env>-agente`: conversas, `PendingAction`, auditoria, cotas (CMK; TTL) |
 | Código | `codigo/servicos/api-agente` |
 
 ## Módulos
+
+Servidor Fastify hexagonal, **app próprio e isolado** dos serviços CQRS: não importa código de nenhum serviço, não usa o plugin de autenticação por claims do API Gateway do `@mfp/service-kit` (a autenticação de entrada é própria, abaixo) e só reutiliza do kit as partes genéricas (logger pino com os campos obrigatórios, correlação, erros RFC 9457) e `@mfp/contracts`. Mapeamento das pastas para as camadas:
+
+| Camada | Pastas |
+|---|---|
+| `domain/` + `application/` | `policy/`, `confirmations/`, `quotas/`, `context/`, laço do agente e casos de uso (enviar mensagem, confirmar/rejeitar ação, excluir conversa) |
+| `ports/` | LLM, ferramentas (contratos CQRS), conversas/memória, auditoria, validação de token |
+| `adapters/inbound/` | `http/`: Fastify (`/invocations`, `/ping`, streaming); roteia a ação lógica pelo campo `action` |
+| `adapters/outbound/` | `llm/` (Bedrock + Guardrails), `tools/`/`executor` HTTP (lista de hosts permitidos, token do usuário), DynamoDB `mfp-<env>-agente`, `auth/` (JWKS do Cognito) |
+| `main/` | `container.ts` (composition root), `server.ts` (`app.listen` na 8080) |
+
+Estrutura por responsabilidade (as pastas abaixo se distribuem nas camadas da tabela):
 
 ```
 codigo/servicos/api-agente/src/

@@ -1,0 +1,42 @@
+// API pública de @mfp/service-kit (ADR-0033).
+export { createServiceApp, type ServiceAppOptions } from './app.ts';
+export type { Actor, ActorType, FamilyRole, RequestContext, ServiceApp, ServiceInfo, ServiceSide } from './context.ts';
+export { assertFamilyAdmin, assertFamilyMember, roleInFamily } from './authz.ts';
+export {
+  ConflictError,
+  DomainError,
+  DuplicateRequestError,
+  ERROR_TYPE_BASE,
+  ForbiddenError,
+  NotFoundError,
+  UnauthorizedError,
+  ValidationError,
+  type ErrorFieldDetail,
+} from './errors.ts';
+export {
+  IDEMPOTENCY_TTL_SECONDS,
+  InMemoryIdempotencyStore,
+  fingerprintOf,
+  stableStringify,
+  type IdempotencyRecord,
+  type IdempotencyStore,
+} from './idempotency.ts';
+export { formatTraceparent, newSpanId, newTraceId, parseTraceparent, ulid, uuid } from './ids.ts';
+export { REDACT_PATHS, createPseudonymizer } from './logging.ts';
+export { CLAIM_MEMBERSHIPS, CLAIM_UID, DEV_ACTOR_HEADER, FAMILY_HEADER, buildActor, parseMemberships } from './plugins/auth-context.ts';
+export { PROBLEM_CONTENT_TYPE, buildProblem, sendProblem, type ServiceProblem } from './plugins/error-handler.ts';
+export {
+  commandResponse,
+  commandRoutePath,
+  queryRoutePath,
+  registerCommand,
+  registerQuery,
+  type CommandContext,
+  type CommandDefinition,
+  type CommandOutput,
+  type IdempotencyContext,
+  type JsonSchema,
+  type QueryContext,
+  type QueryDefinition,
+  type RouteIdentity,
+} from './routes.ts';

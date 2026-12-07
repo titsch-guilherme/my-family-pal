@@ -15,7 +15,7 @@ Orquestra o assistente de IA: recebe o chat do usuário, usa apenas as ferrament
 | Item | Valor |
 |---|---|
 | Tipo | Serviço backend isolado (assistente de IA) |
-| Stack | TypeScript em Node.js (ADR-0016, proposto); compute: Bedrock AgentCore Runtime condicionado a PoC, plano B Lambda com response streaming atrás de API Gateway REST API (ADR-0007, proposto); LLM: Amazon Bedrock (ADR-0024, proposto) |
+| Stack | TypeScript 7.0.2 em Node 26.14.0 com **Fastify 5.12.8**, hexagonal, servidor HTTP em container (`/invocations`, `/ping`, porta 8080) ([ADR-0033](../../03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), ADR-0016); compute: Bedrock AgentCore Runtime condicionado a PoC, plano B Lambda com response streaming atrás de API Gateway REST API (ADR-0007, proposto); LLM: Amazon Bedrock (ADR-0024, proposto) |
 | Dono | A definir |
 | Status | rascunho |
 
