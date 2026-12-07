@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="foods_title">Alimentos</string>
+    <string name="foods_error">Não foi possível carregar. Tente de novo em instantes.</string>
+</resources>

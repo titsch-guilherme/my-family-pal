@@ -1,0 +1,51 @@
+package com.myfamilypal.core.designsystem.theme
+
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Shapes
+import androidx.compose.material3.Typography
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+// Fontes da marca: Fraunces (títulos) e DM Sans (texto), ADR-0029. Ainda não empacotadas:
+// enquanto isso usamos as famílias genéricas do sistema (Serif/SansSerif).
+private val Display = FontFamily.Serif
+private val Sans = FontFamily.SansSerif
+
+private fun style(family: FontFamily, size: Int, lineHeight: Double, weight: Int) = TextStyle(
+    fontFamily = family,
+    fontSize = size.sp,
+    lineHeight = (size * lineHeight).sp,
+    fontWeight = FontWeight(weight),
+)
+
+// Escala de tokens.json > typography mapeada para os papéis do M3.
+internal val MfpTypography = Typography(
+    displayLarge = style(Display, 38, 1.1, 600),
+    headlineLarge = style(Display, 28, 1.15, 600),
+    headlineMedium = style(Display, 22, 1.2, 600),
+    headlineSmall = style(Display, 20, 1.25, 600),
+    titleLarge = style(Sans, 17, 1.3, 700),
+    titleMedium = style(Sans, 17, 1.3, 700),
+    bodyLarge = style(Sans, 16, 1.5, 400),
+    bodyMedium = style(Sans, 14, 1.45, 400),
+    bodySmall = style(Sans, 12, 1.3, 500),
+    labelLarge = style(Sans, 13, 1.3, 700),
+    labelMedium = style(Sans, 12, 1.3, 700),
+    labelSmall = style(Sans, 12, 1.3, 700),
+)
+
+// radius-sm 8, md 12, lg 16, xl 20, 2xl 28 (plataformas.md §2.2).
+internal val MfpShapes = Shapes(
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(28.dp),
+)
+
+/** Botões são pílulas (`radius-full`). */
+val MfpButtonShape = CircleShape
