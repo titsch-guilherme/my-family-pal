@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Receitas da família</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2F6B4F;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FBF7F0;color:#1F2A24;font-family:'DM Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;position:relative">
+  <header style="padding:20px 20px 8px">
+    <h1 style="margin:0;font-family:'Fraunces',serif;font-weight:600;font-size:28px">Alimentação</h1>
+  </header>
+
+  <div style="padding:0 20px 10px">
+    <div style="display:flex;background:#EFE9DC;border-radius:24px;padding:4px">
+      <sc-for list="{{seg}}" as="s" hint-placeholder-count="3">
+        <a href="{{s.href}}" style="flex:1;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:20px;font-size:14px;font-weight:700;background:{{s.bg}};color:{{s.fg}}">{{s.label}}</a>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="padding:4px 20px 0">
+    <label for="busca" style="position:absolute;left:-9999px">Buscar receita</label>
+    <div style="display:flex;align-items:center;gap:10px;min-height:48px;box-sizing:border-box;padding:0 14px;border-radius:24px;background:#fff;border:1.5px solid #CFC7B6">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B665F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3"></path></svg>
+      <input id="busca" type="search" placeholder="Buscar nas receitas da família" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-family:inherit;font-size:15px;color:#1F2A24">
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;padding:12px 20px 4px;overflow-x:auto">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+      <button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="flex:none;min-height:40px;padding:0 16px;border-radius:20px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1.5px solid {{c.border}};background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
+    </sc-for>
+  </div>
+
+  <main style="flex:1;min-height:0;overflow-y:auto;padding:8px 20px 96px;display:flex;flex-direction:column;gap:10px">
+    <sc-for list="{{recipes}}" as="r" hint-placeholder-count="4">
+      <article style="display:flex;gap:12px;background:#fff;border:1px solid #E8E1D3;border-radius:18px;padding:12px">
+        <div aria-hidden="true" style="width:72px;height:72px;border-radius:14px;background:{{r.tint}};color:{{r.ink}};display:flex;align-items:center;justify-content:center;flex:none">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-1.5 1-1.5 1-3M12 7c0-1.5 1-1.5 1-3M16 7c0-1.5 1-1.5 1-3"></path></svg>
+        </div>
+        <div style="flex:1;min-width:0">
+          <p style="margin:0;font-size:16px;font-weight:700;line-height:1.3">{{r.name}}</p>
+          <p style="margin:2px 0 6px;font-size:13px;color:#5B665F">{{r.cat}} · {{r.time}} min · {{r.serv}} porções</p>
+          <p style="margin:0;font-size:13px;font-weight:500">{{r.kcal}} kcal · P {{r.p}} g · C {{r.c}} g · G {{r.g}} g</p>
+        </div>
+      </article>
+    </sc-for>
+  </main>
+
+  <a href="Receitas.dc.html" style="position:absolute;right:20px;bottom:92px;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border-radius:26px;background:#2F6B4F;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 16px rgba(31,42,36,.25)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+    Nova receita
+  </a>
+
+  <nav aria-label="Navegação principal" style="display:flex;background:#fff;border-top:1px solid #E8E1D3;padding:6px 4px 14px">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+      <a href="{{t.href}}" style="flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:{{t.color}};font-weight:{{t.weight}}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{t.sw}}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+        <span>{{t.label}}</span>
+      </a>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const food = 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5';
+    const active = 'food';
+    const tabs = [
+      { id: 'home', label: 'Início', href: 'Main.dc.html', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', href: 'Cardapio.dc.html', icon: food },
+      { id: 'health', label: 'Saúde', href: 'Saude.dc.html', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', href: 'Assistente.dc.html', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z' },
+      { id: 'family', label: 'Família', href: 'Familia.dc.html', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, color: t.id === active ? '#2F6B4F' : '#5B665F', weight: t.id === active ? 700 : 500, sw: t.id === active ? 2.4 : 1.8 }));
+
+    const seg = [
+      { label: 'Cardápio', href: 'Cardapio.dc.html', on: false },
+      { label: 'Receitas', href: 'Receitas.dc.html', on: true },
+      { label: 'Alimentos', href: 'Alimento.dc.html', on: false }
+    ].map((s) => ({ ...s, bg: s.on ? '#fff' : 'transparent', fg: s.on ? '#2F6B4F' : '#5B665F' }));
+
+    const cat = (this.state && this.state.cat) || 'Todas';
+    const chips = ['Todas', 'Café da manhã', 'Almoço e jantar', 'Lanche'].map((label) => ({
+      label,
+      pressed: label === cat,
+      bg: label === cat ? '#2F6B4F' : '#fff',
+      fg: label === cat ? '#fff' : '#1F2A24',
+      border: label === cat ? '#2F6B4F' : '#CFC7B6',
+      pick: () => this.setState({ cat: label })
+    }));
+
+    const tints = {
+      'Café da manhã': ['#F6E3A8', '#6B5410'],
+      'Almoço e jantar': ['#E2EEE5', '#2F6B4F'],
+      'Lanche': ['#FBE4DA', '#9A3E1E']
+    };
+    const all = [
+      { name: 'Omelete de queijo com torrada integral', cat: 'Café da manhã', time: 15, serv: 2, kcal: 420, p: 28, c: 32, g: 20 },
+      { name: 'Frango grelhado, arroz e feijão', cat: 'Almoço e jantar', time: 40, serv: 4, kcal: 640, p: 46, c: 70, g: 16 },
+      { name: 'Frango ao curry com arroz integral', cat: 'Almoço e jantar', time: 45, serv: 4, kcal: 620, p: 42, c: 68, g: 18 },
+      { name: 'Panqueca de banana e aveia', cat: 'Café da manhã', time: 20, serv: 3, kcal: 380, p: 16, c: 58, g: 9 },
+      { name: 'Sanduíche natural de atum', cat: 'Lanche', time: 10, serv: 2, kcal: 310, p: 24, c: 34, g: 8 },
+      { name: 'Strogonoff leve de carne', cat: 'Almoço e jantar', time: 35, serv: 4, kcal: 560, p: 40, c: 52, g: 20 }
+    ];
+    const recipes = all
+      .filter((r) => cat === 'Todas' || r.cat === cat)
+      .map((r) => ({ ...r, tint: tints[r.cat][0], ink: tints[r.cat][1] }));
+    return { tabs, seg, chips, recipes };
+  }
+}
+</script>
+</body>
+</html>

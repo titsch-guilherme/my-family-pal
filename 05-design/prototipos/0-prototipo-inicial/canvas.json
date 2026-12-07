@@ -1,0 +1,126 @@
+{
+  "artboards": [
+    {
+      "file": "Login.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Entrar",
+      "is_interactive": true
+    },
+    {
+      "file": "Convite.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Convidar membro",
+      "is_interactive": true
+    },
+    {
+      "file": "Main.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Início",
+      "is_interactive": true
+    },
+    {
+      "file": "Assistente.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Assistente",
+      "is_interactive": true
+    },
+    {
+      "file": "Cardapio.dc.html",
+      "x": 0,
+      "y": 1250,
+      "w": 390,
+      "h": 844,
+      "title": "Cardápio semanal",
+      "is_interactive": true
+    },
+    {
+      "file": "Receitas.dc.html",
+      "x": 470,
+      "y": 1250,
+      "w": 390,
+      "h": 844,
+      "title": "Receitas da família",
+      "is_interactive": true
+    },
+    {
+      "file": "Alimento.dc.html",
+      "x": 940,
+      "y": 1250,
+      "w": 390,
+      "h": 844,
+      "title": "Adicionar alimento",
+      "is_interactive": true
+    },
+    {
+      "file": "Familia.dc.html",
+      "x": 1410,
+      "y": 1250,
+      "w": 390,
+      "h": 844,
+      "title": "Família e metas",
+      "is_interactive": true
+    },
+    {
+      "file": "Saude.dc.html",
+      "x": 0,
+      "y": 2500,
+      "w": 390,
+      "h": 844,
+      "title": "Treinos",
+      "is_interactive": true
+    },
+    {
+      "file": "Objetivo.dc.html",
+      "x": 470,
+      "y": 2500,
+      "w": 390,
+      "h": 844,
+      "title": "Objetivos e progresso",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "n1",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Acesso, início e assistente",
+      "kind": "title1"
+    },
+    {
+      "id": "n2",
+      "x": 0,
+      "y": 990,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Alimentação e família",
+      "kind": "title1"
+    },
+    {
+      "id": "n3",
+      "x": 0,
+      "y": 2240,
+      "w": 240,
+      "maxW": 860,
+      "text": "Saúde",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

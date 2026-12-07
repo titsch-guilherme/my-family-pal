@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cardápio semanal</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2F6B4F;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FBF7F0;color:#1F2A24;font-family:'DM Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+  <header style="padding:20px 20px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <h1 style="margin:0;font-family:'Fraunces',serif;font-weight:600;font-size:28px">Alimentação</h1>
+    <button aria-label="Gerar o cardápio novamente com o assistente" style="width:44px;height:44px;border-radius:50%;border:none;background:#E2EEE5;color:#2F6B4F;display:flex;align-items:center;justify-content:center;cursor:pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"></path></svg>
+    </button>
+  </header>
+
+  <div style="padding:0 20px 10px">
+    <div style="display:flex;background:#EFE9DC;border-radius:24px;padding:4px">
+      <sc-for list="{{seg}}" as="s" hint-placeholder-count="3">
+        <a href="{{s.href}}" style="flex:1;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:20px;font-size:14px;font-weight:700;background:{{s.bg}};color:{{s.fg}}">{{s.label}}</a>
+      </sc-for>
+    </div>
+  </div>
+
+  <main style="flex:1;min-height:0;overflow-y:auto;padding:4px 20px 16px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <div style="display:flex;align-items:center;gap:4px">
+        <button aria-label="Semana anterior" style="width:44px;height:44px;border-radius:50%;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+        <span style="font-weight:700;font-size:17px">7 – 13 dez</span>
+        <button aria-label="Próxima semana" style="width:44px;height:44px;border-radius:50%;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+      </div>
+      <span style="font-size:13px;font-weight:700;padding:5px 12px;border-radius:14px;background:#F6E3A8;color:#6B5410">Rascunho</span>
+    </div>
+
+    <div style="display:flex;gap:6px">
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+        <button onClick="{{d.pick}}" aria-pressed="{{d.pressed}}" style="flex:1;min-width:0;min-height:60px;border-radius:16px;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;border:1.5px solid {{d.border}};background:{{d.bg}};color:{{d.fg}}">
+          <span style="font-size:12px;font-weight:500">{{d.label}}</span>
+          <span style="font-size:17px;font-weight:700">{{d.num}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <section style="background:#fff;border:1px solid #E8E1D3;border-radius:18px;padding:14px 16px">
+      <p style="margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5B665F">Metas atendidas no dia</p>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{coverage}}" as="m" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;gap:10px;min-height:30px">
+            <span style="width:26px;height:26px;border-radius:50%;background:{{m.color}};color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none">{{m.init}}</span>
+            <span style="width:76px;font-size:14px;font-weight:500">{{m.name}}</span>
+            <span style="flex:1;display:flex;justify-content:space-between;font-size:13px;color:#1F2A24"><span>Prot. {{m.p}}%</span><span>Carb. {{m.c}}%</span><span>Gord. {{m.g}}%</span></span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <sc-for list="{{meals}}" as="r" hint-placeholder-count="4">
+      <article style="background:#fff;border:1px solid #E8E1D3;border-radius:18px;padding:14px 16px;display:flex;gap:10px">
+        <div style="flex:1;min-width:0">
+          <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5B665F">{{r.slot}} · {{r.time}}</p>
+          <p style="margin:3px 0 0;font-size:16px;font-weight:700;line-height:1.3">{{r.name}}</p>
+          <p style="margin:2px 0 8px;font-size:13px;color:#5B665F">{{r.kcal}} kcal por porção</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <sc-for list="{{r.por}}" as="p" hint-placeholder-count="3">
+              <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:14px;background:#F4EFE4;font-size:13px;font-weight:500">
+                <span style="width:20px;height:20px;border-radius:50%;background:{{p.color}};color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">{{p.init}}</span>{{p.val}} porç.
+              </span>
+            </sc-for>
+          </div>
+        </div>
+        <button aria-label="Trocar receita" style="width:44px;height:44px;border-radius:50%;border:1px solid #E8E1D3;background:#fff;color:#2F6B4F;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4M21 7H8a4 4 0 0 0-4 4M7 21l-4-4 4-4M3 17h13a4 4 0 0 0 4-4"></path></svg>
+        </button>
+      </article>
+    </sc-for>
+
+    <button style="min-height:54px;border-radius:27px;border:none;background:#2F6B4F;color:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer">Aprovar cardápio da semana</button>
+  </main>
+
+  <nav aria-label="Navegação principal" style="display:flex;background:#fff;border-top:1px solid #E8E1D3;padding:6px 4px 14px">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+      <a href="{{t.href}}" style="flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:{{t.color}};font-weight:{{t.weight}}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{t.sw}}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+        <span>{{t.label}}</span>
+      </a>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const food = 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5';
+    const active = 'food';
+    const tabs = [
+      { id: 'home', label: 'Início', href: 'Main.dc.html', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', href: 'Cardapio.dc.html', icon: food },
+      { id: 'health', label: 'Saúde', href: 'Saude.dc.html', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', href: 'Assistente.dc.html', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z' },
+      { id: 'family', label: 'Família', href: 'Familia.dc.html', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, color: t.id === active ? '#2F6B4F' : '#5B665F', weight: t.id === active ? 700 : 500, sw: t.id === active ? 2.4 : 1.8 }));
+
+    const segDefs = [
+      { label: 'Cardápio', href: 'Cardapio.dc.html', on: true },
+      { label: 'Receitas', href: 'Receitas.dc.html', on: false },
+      { label: 'Alimentos', href: 'Alimento.dc.html', on: false }
+    ];
+    const seg = segDefs.map((s) => ({ ...s, bg: s.on ? '#fff' : 'transparent', fg: s.on ? '#2F6B4F' : '#5B665F' }));
+
+    const day = this.state && this.state.day !== undefined ? this.state.day : 0;
+    const labels = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+    const days = labels.map((label, i) => ({
+      label,
+      num: 7 + i,
+      pressed: i === day,
+      bg: i === day ? '#2F6B4F' : '#fff',
+      fg: i === day ? '#fff' : '#1F2A24',
+      border: i === day ? '#2F6B4F' : '#E8E1D3',
+      pick: () => this.setState({ day: i })
+    }));
+
+    const fmt = (n) => String(n).replace('.', ',');
+    const bf = [
+      { name: 'Omelete de queijo com torrada integral', kcal: 420, por: [1.5, 1, 1.2] },
+      { name: 'Panqueca de banana e aveia', kcal: 380, por: [1.5, 1, 1.5] },
+      { name: 'Iogurte com granola e frutas', kcal: 340, por: [2, 1, 1.5] }
+    ];
+    const lunch = [
+      { name: 'Frango grelhado, arroz e feijão', kcal: 640, por: [1.2, 1, 1.2] },
+      { name: 'Carne moída com purê de batata', kcal: 610, por: [1.5, 1, 1.2] },
+      { name: 'Macarrão integral com frango ao molho', kcal: 590, por: [1.5, 1, 1.5] },
+      { name: 'Tilápia assada com legumes', kcal: 480, por: [1.5, 1.2, 1.2] }
+    ];
+    const snack = [
+      { name: 'Sanduíche natural de atum', kcal: 310, por: [1, 1, 1] },
+      { name: 'Vitamina de frutas com whey', kcal: 280, por: [1.5, 1, 1] },
+      { name: 'Pão com ovo mexido', kcal: 330, por: [1, 1, 1.5] }
+    ];
+    const dinner = [
+      { name: 'Frango ao curry com arroz integral', kcal: 620, por: [1.2, 1, 1.2] },
+      { name: 'Strogonoff leve de carne', kcal: 560, por: [1.5, 1, 1.2] },
+      { name: 'Sopa de legumes com frango', kcal: 420, por: [1.5, 1.2, 1.5] },
+      { name: 'Omelete de forno com salada', kcal: 450, por: [1.5, 1, 1.2] }
+    ];
+    const people = [
+      { init: 'G', name: 'Guilherme', color: '#2F6B4F' },
+      { init: 'M', name: 'Marina', color: '#C4522D' },
+      { init: 'P', name: 'Pedro', color: '#2F5D8A' }
+    ];
+    const slots = [
+      ['Café da manhã', '07:30', bf[day % 3]],
+      ['Almoço', '12:30', lunch[day % 4]],
+      ['Lanche', '16:00', snack[day % 3]],
+      ['Jantar', '19:30', dinner[(day + 1) % 4]]
+    ];
+    const meals = slots.map(([slot, time, r]) => ({
+      slot, time, name: r.name, kcal: r.kcal,
+      por: r.por.map((v, i) => ({ init: people[i].init, color: people[i].color, val: fmt(v) }))
+    }));
+    const coverage = people.map((p, mi) => ({
+      ...p,
+      p: 94 + ((day * 3 + mi * 5) % 9),
+      c: 95 + ((day * 2 + mi * 4 + 3) % 8),
+      g: 93 + ((day * 4 + mi * 3 + 5) % 10)
+    }));
+    return { tabs, seg, days, meals, coverage };
+  }
+}
+</script>
+</body>
+</html>
