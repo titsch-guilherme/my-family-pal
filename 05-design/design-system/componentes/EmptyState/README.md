@@ -26,7 +26,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 1. **Ilustração:** círculo de 96 px com ícone de 40 px. Usa o par do módulo (`module-*-bg/fg`) ou `bg-subtle`/`text-secondary` quando neutro. Decorativa (`aria-hidden`).
 2. **Título:** `h3` (Fraunces 600, 20 px). Afirmação curta: "Nenhuma receita ainda".
 3. **Corpo:** 15 px, `text-secondary`, no máximo duas frases.
-4. **Ações:** até duas, empilhadas, largura máxima 320 px. A principal pode ser o único primário rosé da vista.
+4. **Ações:** até duas, empilhadas, largura máxima 320 px. A principal pode ser o único primário (abeto) da vista.
 
 ## Variantes
 

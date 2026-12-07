@@ -24,7 +24,7 @@
   --mfp-color-salvia-800: #384129;
   --mfp-color-salvia-900: #272E1D;
   --mfp-color-salvia-950: #181D12;
-  /* abeto: Verde profundo do abeto da árvore de referência (sucesso e alimentação) */
+  /* abeto: Verde profundo do abeto da árvore de referência; 600 é a cor das ações primárias (assistente também usa a rampa) */
   --mfp-color-abeto-50: #EAF1EC;
   --mfp-color-abeto-100: #D0E0D5;
   --mfp-color-abeto-200: #A9C5B3;
@@ -36,7 +36,7 @@
   --mfp-color-abeto-800: #1B3626;
   --mfp-color-abeto-900: #112419;
   --mfp-color-abeto-950: #0A160F;
-  /* rose: Rosé fosco das bolas da árvore; 600 é a cor das ações primárias */
+  /* rose: Rosé fosco das bolas da árvore; acento afetivo (favoritas, conquistas). Nunca em botões nem em erro */
   --mfp-color-rose-50: #FBF1EF;
   --mfp-color-rose-100: #F5DEDA;
   --mfp-color-rose-200: #E9C3BC;
@@ -220,14 +220,16 @@
   --mfp-border-default: var(--mfp-color-neutro-200);
   --mfp-border-strong: var(--mfp-color-neutro-300);
   --mfp-border-focus: var(--mfp-color-salvia-700);
-  --mfp-action-primary-bg: var(--mfp-color-rose-600);
-  --mfp-action-primary-bg-hover: var(--mfp-color-rose-700);
-  --mfp-action-primary-bg-pressed: var(--mfp-color-rose-800);
+  --mfp-action-primary-bg: var(--mfp-color-abeto-600);
+  --mfp-action-primary-bg-hover: var(--mfp-color-abeto-700);
+  --mfp-action-primary-bg-pressed: var(--mfp-color-abeto-800);
   --mfp-action-primary-fg: var(--mfp-color-neutro-0);
-  --mfp-action-secondary-bg: var(--mfp-color-rose-100);
-  --mfp-action-secondary-fg: var(--mfp-color-rose-800);
-  --mfp-success-bg: var(--mfp-color-abeto-50);
-  --mfp-success-fg: var(--mfp-color-abeto-700);
+  --mfp-action-secondary-bg: var(--mfp-color-abeto-100);
+  --mfp-action-secondary-fg: var(--mfp-color-abeto-800);
+  --mfp-accent-bg: var(--mfp-color-rose-100);
+  --mfp-accent-fg: var(--mfp-color-rose-800);
+  --mfp-success-bg: var(--mfp-color-salvia-50);
+  --mfp-success-fg: var(--mfp-color-salvia-700);
   --mfp-warning-bg: var(--mfp-color-latao-50);
   --mfp-warning-fg: var(--mfp-color-latao-700);
   --mfp-danger-bg: var(--mfp-color-cereja-50);
@@ -246,7 +248,7 @@
   --mfp-bg-surface-raised: var(--mfp-color-neutro-0);
   --mfp-bg-inverse: var(--mfp-color-neutro-900);
   --mfp-text-inverse: var(--mfp-color-neutro-50);
-  --mfp-action-inverse: var(--mfp-color-rose-300);
+  --mfp-action-inverse: var(--mfp-color-abeto-300);
   --mfp-border-control: var(--mfp-color-neutro-500);
   --mfp-scrim: rgba(20,20,15,0.48);
   --mfp-state-hover: rgba(32,31,24,0.08);
@@ -281,14 +283,16 @@
     --mfp-border-default: var(--mfp-color-neutro-700);
     --mfp-border-strong: var(--mfp-color-neutro-600);
     --mfp-border-focus: var(--mfp-color-salvia-300);
-    --mfp-action-primary-bg: var(--mfp-color-rose-300);
-    --mfp-action-primary-bg-hover: var(--mfp-color-rose-200);
-    --mfp-action-primary-bg-pressed: var(--mfp-color-rose-100);
-    --mfp-action-primary-fg: var(--mfp-color-rose-900);
-    --mfp-action-secondary-bg: var(--mfp-color-rose-900);
-    --mfp-action-secondary-fg: var(--mfp-color-rose-200);
-    --mfp-success-bg: var(--mfp-color-abeto-900);
-    --mfp-success-fg: var(--mfp-color-abeto-200);
+    --mfp-action-primary-bg: var(--mfp-color-abeto-300);
+    --mfp-action-primary-bg-hover: var(--mfp-color-abeto-200);
+    --mfp-action-primary-bg-pressed: var(--mfp-color-abeto-100);
+    --mfp-action-primary-fg: var(--mfp-color-abeto-900);
+    --mfp-action-secondary-bg: var(--mfp-color-abeto-900);
+    --mfp-action-secondary-fg: var(--mfp-color-abeto-200);
+    --mfp-accent-bg: var(--mfp-color-rose-900);
+    --mfp-accent-fg: var(--mfp-color-rose-200);
+    --mfp-success-bg: var(--mfp-color-salvia-900);
+    --mfp-success-fg: var(--mfp-color-salvia-200);
     --mfp-warning-bg: var(--mfp-color-latao-900);
     --mfp-warning-fg: var(--mfp-color-latao-200);
     --mfp-danger-bg: var(--mfp-color-cereja-900);
@@ -307,7 +311,7 @@
     --mfp-bg-surface-raised: var(--mfp-color-neutro-800);
     --mfp-bg-inverse: var(--mfp-color-neutro-100);
     --mfp-text-inverse: var(--mfp-color-neutro-900);
-    --mfp-action-inverse: var(--mfp-color-rose-700);
+    --mfp-action-inverse: var(--mfp-color-abeto-600);
     --mfp-border-control: var(--mfp-color-neutro-400);
     --mfp-scrim: rgba(0,0,0,0.64);
     --mfp-state-hover: rgba(248,245,238,0.08);
@@ -343,14 +347,16 @@
   --mfp-border-default: var(--mfp-color-neutro-700);
   --mfp-border-strong: var(--mfp-color-neutro-600);
   --mfp-border-focus: var(--mfp-color-salvia-300);
-  --mfp-action-primary-bg: var(--mfp-color-rose-300);
-  --mfp-action-primary-bg-hover: var(--mfp-color-rose-200);
-  --mfp-action-primary-bg-pressed: var(--mfp-color-rose-100);
-  --mfp-action-primary-fg: var(--mfp-color-rose-900);
-  --mfp-action-secondary-bg: var(--mfp-color-rose-900);
-  --mfp-action-secondary-fg: var(--mfp-color-rose-200);
-  --mfp-success-bg: var(--mfp-color-abeto-900);
-  --mfp-success-fg: var(--mfp-color-abeto-200);
+  --mfp-action-primary-bg: var(--mfp-color-abeto-300);
+  --mfp-action-primary-bg-hover: var(--mfp-color-abeto-200);
+  --mfp-action-primary-bg-pressed: var(--mfp-color-abeto-100);
+  --mfp-action-primary-fg: var(--mfp-color-abeto-900);
+  --mfp-action-secondary-bg: var(--mfp-color-abeto-900);
+  --mfp-action-secondary-fg: var(--mfp-color-abeto-200);
+  --mfp-accent-bg: var(--mfp-color-rose-900);
+  --mfp-accent-fg: var(--mfp-color-rose-200);
+  --mfp-success-bg: var(--mfp-color-salvia-900);
+  --mfp-success-fg: var(--mfp-color-salvia-200);
   --mfp-warning-bg: var(--mfp-color-latao-900);
   --mfp-warning-fg: var(--mfp-color-latao-200);
   --mfp-danger-bg: var(--mfp-color-cereja-900);
@@ -369,7 +375,7 @@
   --mfp-bg-surface-raised: var(--mfp-color-neutro-800);
   --mfp-bg-inverse: var(--mfp-color-neutro-100);
   --mfp-text-inverse: var(--mfp-color-neutro-900);
-  --mfp-action-inverse: var(--mfp-color-rose-700);
+  --mfp-action-inverse: var(--mfp-color-abeto-600);
   --mfp-border-control: var(--mfp-color-neutro-400);
   --mfp-scrim: rgba(0,0,0,0.64);
   --mfp-state-hover: rgba(248,245,238,0.08);
@@ -1214,7 +1220,7 @@ code{font:500 .9em ui-monospace,Menlo,monospace}
 </div>
 
 <h2>Paleta</h2>
-<p class="note">A sálvia do armário (#7A8460, tom 500) tem 3,96:1 sobre branco: serve para elementos grandes e decorativos. Texto verde usa o tom 700. Botões primários usam o rosé 600 (6,04:1 com texto branco).</p>
+<p class="note">A sálvia do armário (#7A8460, tom 500) tem 3,96:1 sobre branco: serve para elementos grandes e decorativos. Texto verde usa o tom 700. Botões primários usam o abeto 600 (7,59:1 com texto branco); o rosé é acento (favoritas, conquistas).</p>
 <div class="ramp"><h3>salvia</h3><div class="strip"><div class="sw" style="background:#F1F3EA;color:#000000"><b>50</b><span>#F1F3EA</span></div><div class="sw" style="background:#E1E6D3;color:#000000"><b>100</b><span>#E1E6D3</span></div><div class="sw" style="background:#C8D0B0;color:#000000"><b>200</b><span>#C8D0B0</span></div><div class="sw" style="background:#A9B38A;color:#000000"><b>300</b><span>#A9B38A</span></div><div class="sw" style="background:#8B966C;color:#000000"><b>400</b><span>#8B966C</span></div><div class="sw" style="background:#7A8460;color:#000000"><b>500</b><span>#7A8460</span><i>armário</i></div><div class="sw" style="background:#5F6B48;color:#FFFFFF"><b>600</b><span>#5F6B48</span></div><div class="sw" style="background:#4A5539;color:#FFFFFF"><b>700</b><span>#4A5539</span></div><div class="sw" style="background:#384129;color:#FFFFFF"><b>800</b><span>#384129</span><i>ripado</i></div><div class="sw" style="background:#272E1D;color:#FFFFFF"><b>900</b><span>#272E1D</span></div><div class="sw" style="background:#181D12;color:#FFFFFF"><b>950</b><span>#181D12</span></div></div></div><div class="ramp"><h3>abeto</h3><div class="strip"><div class="sw" style="background:#EAF1EC;color:#000000"><b>50</b><span>#EAF1EC</span></div><div class="sw" style="background:#D0E0D5;color:#000000"><b>100</b><span>#D0E0D5</span></div><div class="sw" style="background:#A9C5B3;color:#000000"><b>200</b><span>#A9C5B3</span></div><div class="sw" style="background:#7FA78F;color:#000000"><b>300</b><span>#7FA78F</span></div><div class="sw" style="background:#5B8A6F;color:#000000"><b>400</b><span>#5B8A6F</span></div><div class="sw" style="background:#437158;color:#FFFFFF"><b>500</b><span>#437158</span></div><div class="sw" style="background:#345C47;color:#FFFFFF"><b>600</b><span>#345C47</span></div><div class="sw" style="background:#274936;color:#FFFFFF"><b>700</b><span>#274936</span><i>abeto</i></div><div class="sw" style="background:#1B3626;color:#FFFFFF"><b>800</b><span>#1B3626</span></div><div class="sw" style="background:#112419;color:#FFFFFF"><b>900</b><span>#112419</span></div><div class="sw" style="background:#0A160F;color:#FFFFFF"><b>950</b><span>#0A160F</span></div></div></div><div class="ramp"><h3>rose</h3><div class="strip"><div class="sw" style="background:#FBF1EF;color:#000000"><b>50</b><span>#FBF1EF</span></div><div class="sw" style="background:#F5DEDA;color:#000000"><b>100</b><span>#F5DEDA</span></div><div class="sw" style="background:#E9C3BC;color:#000000"><b>200</b><span>#E9C3BC</span></div><div class="sw" style="background:#D9A39B;color:#000000"><b>300</b><span>#D9A39B</span></div><div class="sw" style="background:#C58680;color:#000000"><b>400</b><span>#C58680</span><i>bola rosé</i></div><div class="sw" style="background:#AD6C6A;color:#000000"><b>500</b><span>#AD6C6A</span></div><div class="sw" style="background:#9A4A52;color:#FFFFFF"><b>600</b><span>#9A4A52</span></div><div class="sw" style="background:#7D3844;color:#FFFFFF"><b>700</b><span>#7D3844</span></div><div class="sw" style="background:#5F2A33;color:#FFFFFF"><b>800</b><span>#5F2A33</span></div><div class="sw" style="background:#421C23;color:#FFFFFF"><b>900</b><span>#421C23</span></div></div></div><div class="ramp"><h3>cereja</h3><div class="strip"><div class="sw" style="background:#FDEEEE;color:#000000"><b>50</b><span>#FDEEEE</span></div><div class="sw" style="background:#F9D6D6;color:#000000"><b>100</b><span>#F9D6D6</span></div><div class="sw" style="background:#F1AFAF;color:#000000"><b>200</b><span>#F1AFAF</span></div><div class="sw" style="background:#E48484;color:#000000"><b>300</b><span>#E48484</span></div><div class="sw" style="background:#D25458;color:#000000"><b>400</b><span>#D25458</span></div><div class="sw" style="background:#BB343C;color:#FFFFFF"><b>500</b><span>#BB343C</span></div><div class="sw" style="background:#A12630;color:#FFFFFF"><b>600</b><span>#A12630</span></div><div class="sw" style="background:#841E27;color:#FFFFFF"><b>700</b><span>#841E27</span></div><div class="sw" style="background:#65171E;color:#FFFFFF"><b>800</b><span>#65171E</span></div><div class="sw" style="background:#471015;color:#FFFFFF"><b>900</b><span>#471015</span></div></div></div><div class="ramp"><h3>latao</h3><div class="strip"><div class="sw" style="background:#FAF5E6;color:#000000"><b>50</b><span>#FAF5E6</span></div><div class="sw" style="background:#F2E8C8;color:#000000"><b>100</b><span>#F2E8C8</span></div><div class="sw" style="background:#E6D49E;color:#000000"><b>200</b><span>#E6D49E</span><i>champanhe</i></div><div class="sw" style="background:#D6BC72;color:#000000"><b>300</b><span>#D6BC72</span></div><div class="sw" style="background:#C2A453;color:#000000"><b>400</b><span>#C2A453</span><i>puxador</i></div><div class="sw" style="background:#A98C3C;color:#000000"><b>500</b><span>#A98C3C</span></div><div class="sw" style="background:#86702F;color:#FFFFFF"><b>600</b><span>#86702F</span></div><div class="sw" style="background:#665426;color:#FFFFFF"><b>700</b><span>#665426</span></div><div class="sw" style="background:#483B1B;color:#FFFFFF"><b>800</b><span>#483B1B</span></div><div class="sw" style="background:#2F2613;color:#FFFFFF"><b>900</b><span>#2F2613</span></div></div></div><div class="ramp"><h3>nogueira</h3><div class="strip"><div class="sw" style="background:#F6EFE8;color:#000000"><b>50</b><span>#F6EFE8</span></div><div class="sw" style="background:#EADCCD;color:#000000"><b>100</b><span>#EADCCD</span></div><div class="sw" style="background:#D6BEA6;color:#000000"><b>200</b><span>#D6BEA6</span></div><div class="sw" style="background:#C0A084;color:#000000"><b>300</b><span>#C0A084</span></div><div class="sw" style="background:#A88769;color:#000000"><b>400</b><span>#A88769</span><i>bancada</i></div><div class="sw" style="background:#8D6D52;color:#FFFFFF"><b>500</b><span>#8D6D52</span></div><div class="sw" style="background:#705440;color:#FFFFFF"><b>600</b><span>#705440</span></div><div class="sw" style="background:#55403A;color:#FFFFFF"><b>700</b><span>#55403A</span></div><div class="sw" style="background:#3E2F25;color:#FFFFFF"><b>800</b><span>#3E2F25</span></div><div class="sw" style="background:#2A2019;color:#FFFFFF"><b>900</b><span>#2A2019</span></div></div></div><div class="ramp"><h3>porcelana</h3><div class="strip"><div class="sw" style="background:#EEF3F8;color:#000000"><b>50</b><span>#EEF3F8</span></div><div class="sw" style="background:#D8E3EF;color:#000000"><b>100</b><span>#D8E3EF</span></div><div class="sw" style="background:#B4C8DE;color:#000000"><b>200</b><span>#B4C8DE</span></div><div class="sw" style="background:#8EABCB;color:#000000"><b>300</b><span>#8EABCB</span></div><div class="sw" style="background:#6D8FB5;color:#000000"><b>400</b><span>#6D8FB5</span></div><div class="sw" style="background:#52769D;color:#FFFFFF"><b>500</b><span>#52769D</span><i>porcelana</i></div><div class="sw" style="background:#3F5F85;color:#FFFFFF"><b>600</b><span>#3F5F85</span></div><div class="sw" style="background:#324C6B;color:#FFFFFF"><b>700</b><span>#324C6B</span></div><div class="sw" style="background:#263A53;color:#FFFFFF"><b>800</b><span>#263A53</span></div><div class="sw" style="background:#1A283A;color:#FFFFFF"><b>900</b><span>#1A283A</span></div><div class="sw" style="background:#111B28;color:#FFFFFF"><b>950</b><span>#111B28</span></div></div></div><div class="ramp"><h3>neutro</h3><div class="strip"><div class="sw" style="background:#FFFFFF;color:#000000"><b>0</b><span>#FFFFFF</span></div><div class="sw" style="background:#F8F5EE;color:#000000"><b>50</b><span>#F8F5EE</span></div><div class="sw" style="background:#EFEBE0;color:#000000"><b>100</b><span>#EFEBE0</span></div><div class="sw" style="background:#E2DDCF;color:#000000"><b>200</b><span>#E2DDCF</span></div><div class="sw" style="background:#CBC6B6;color:#000000"><b>300</b><span>#CBC6B6</span></div><div class="sw" style="background:#A29E8F;color:#000000"><b>400</b><span>#A29E8F</span></div><div class="sw" style="background:#7A7869;color:#000000"><b>500</b><span>#7A7869</span></div><div class="sw" style="background:#5A5849;color:#FFFFFF"><b>600</b><span>#5A5849</span></div><div class="sw" style="background:#444336;color:#FFFFFF"><b>700</b><span>#444336</span></div><div class="sw" style="background:#2F2E25;color:#FFFFFF"><b>800</b><span>#2F2E25</span></div><div class="sw" style="background:#201F18;color:#FFFFFF"><b>900</b><span>#201F18</span></div><div class="sw" style="background:#14140F;color:#FFFFFF"><b>950</b><span>#14140F</span></div></div></div>
 
 <h2>Papéis semânticos</h2>
@@ -1265,7 +1271,7 @@ code{font:500 .9em ui-monospace,Menlo,monospace}
 
 <h2>Contraste (WCAG 2.2)</h2>
 <p class="note">Texto: mínimo 4,5:1. Gráficos e componentes de interface (UI): 3:1. Valores copiados da tabela do README do design system (recalculados em 2026-12-07 a partir de <code>tokens.json</code>). Todos os pares passam nos dois temas.</p>
-<div class="tablewrap"><table><thead><tr><th>Par</th><th>Mín.</th><th>Claro</th><th>Escuro</th></tr></thead><tbody><tr><td>Texto principal sobre fundo do app</td><td class='n'>4.5</td><td class="n ok">15.18</td><td class="n ok">16.97</td></tr><tr><td>Texto principal sobre superfície (cartão)</td><td class='n'>4.5</td><td class="n ok">16.53</td><td class="n ok">15.18</td></tr><tr><td>Texto principal sobre superfície elevada</td><td class='n'>4.5</td><td class="n ok">16.53</td><td class="n ok">12.54</td></tr><tr><td>Texto secundário sobre fundo do app</td><td class='n'>4.5</td><td class="n ok">6.59</td><td class="n ok">6.88</td></tr><tr><td>Texto secundário sobre superfície</td><td class='n'>4.5</td><td class="n ok">7.18</td><td class="n ok">6.16</td></tr><tr><td>Texto secundário sobre superfície elevada</td><td class='n'>4.5</td><td class="n ok">7.18</td><td class="n ok">5.09</td></tr><tr><td>Texto secundário sobre bg-subtle</td><td class='n'>4.5</td><td class="n ok">6.02</td><td class="n ok">5.09</td></tr><tr><td>Link sobre fundo do app</td><td class='n'>4.5</td><td class="n ok">8.10</td><td class="n ok">10.78</td></tr><tr><td>Botão primário</td><td class='n'>4.5</td><td class="n ok">6.04</td><td class="n ok">6.79</td></tr><tr><td>Botão primário em hover</td><td class='n'>4.5</td><td class="n ok">8.33</td><td class="n ok">9.14</td></tr><tr><td>Botão primário pressionado</td><td class='n'>4.5</td><td class="n ok">11.26</td><td class="n ok">11.49</td></tr><tr><td>Botão secundário (e chip/segmento selecionado)</td><td class='n'>4.5</td><td class="n ok">8.76</td><td class="n ok">9.14</td></tr><tr><td>Botão de texto sobre fundo do app</td><td class='n'>4.5</td><td class="n ok">10.34</td><td class="n ok">11.43</td></tr><tr><td>Texto sobre marca (faixa sálvia, bolha do usuário)</td><td class='n'>4.5</td><td class="n ok">7.93</td><td class="n ok">10.73</td></tr><tr><td>Sucesso</td><td class='n'>4.5</td><td class="n ok">8.74</td><td class="n ok">8.78</td></tr><tr><td>Aviso</td><td class='n'>4.5</td><td class="n ok">6.73</td><td class="n ok">10.14</td></tr><tr><td>Erro</td><td class='n'>4.5</td><td class="n ok">8.49</td><td class="n ok">11.54</td></tr><tr><td>Erro sobre superfície (mensagem de campo)</td><td class='n'>4.5</td><td class="n ok">9.56</td><td class="n ok">12.29</td></tr><tr><td>Informação</td><td class='n'>4.5</td><td class="n ok">7.90</td><td class="n ok">8.70</td></tr><tr><td>Módulo Alimentação</td><td class='n'>4.5</td><td class="n ok">8.41</td><td class="n ok">8.77</td></tr><tr><td>Módulo Saúde</td><td class='n'>4.5</td><td class="n ok">7.90</td><td class="n ok">8.70</td></tr><tr><td>Assistente</td><td class='n'>4.5</td><td class="n ok">7.31</td><td class="n ok">8.78</td></tr><tr><td>Snackbar: texto</td><td class='n'>4.5</td><td class="n ok">15.18</td><td class="n ok">13.88</td></tr><tr><td>Snackbar: ação</td><td class='n'>4.5</td><td class="n ok">7.60</td><td class="n ok">6.99</td></tr><tr><td>Avatares (tons 1 a 4)</td><td class='n'>4.5</td><td class="n ok">8.41–9.55</td><td class="n ok">8.41–9.55</td></tr><tr><td>Texto principal sobre faixas de aviso/erro/sucesso/informação (Banner)</td><td class='n'>4.5</td><td class="n ok">≥ 14.40</td><td class="n ok">≥ 13.69</td></tr><tr><td>Foco (anel) sobre fundo do app — UI</td><td class='n'>3</td><td class="n ok">7.28</td><td class="n ok">8.36</td></tr><tr><td>Foco (anel) sobre superfície elevada — UI</td><td class='n'>3</td><td class="n ok">7.93</td><td class="n ok">6.18</td></tr><tr><td>Contorno de controle sobre superfície — UI</td><td class='n'>3</td><td class="n ok">4.45</td><td class="n ok">6.16</td></tr><tr><td>Contorno de controle sobre fundo do app — UI</td><td class='n'>3</td><td class="n ok">4.09</td><td class="n ok">6.88</td></tr><tr><td>Checkbox marcado sobre superfície — UI</td><td class='n'>3</td><td class="n ok">6.04</td><td class="n ok">7.60</td></tr><tr><td>Barra de progresso sobre trilho — UI</td><td class='n'>3</td><td class="n ok">4.79</td><td class="n ok">6.18</td></tr><tr><td>Barra de proteína sobre superfície — UI</td><td class='n'>3</td><td class="n ok">5.70</td><td class="n ok">7.48</td></tr><tr><td>Barra de carboidrato sobre superfície — UI</td><td class='n'>3</td><td class="n ok">4.73</td><td class="n ok">6.77</td></tr><tr><td>Barra de gordura sobre superfície — UI</td><td class='n'>3</td><td class="n ok">4.73</td><td class="n ok">6.96</td></tr><tr><td>Barras de macro sobre trilho — UI</td><td class='n'>3</td><td class="n ok">≥ 3.97</td><td class="n ok">≥ 5.59</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Par</th><th>Mín.</th><th>Claro</th><th>Escuro</th></tr></thead><tbody><tr><td>Texto principal sobre fundo do app</td><td class='n'>4.5</td><td class="n ok">15.18</td><td class="n ok">16.97</td></tr><tr><td>Texto principal sobre superfície (cartão)</td><td class='n'>4.5</td><td class="n ok">16.53</td><td class="n ok">15.18</td></tr><tr><td>Texto principal sobre superfície elevada</td><td class='n'>4.5</td><td class="n ok">16.53</td><td class="n ok">12.54</td></tr><tr><td>Texto secundário sobre fundo do app</td><td class='n'>4.5</td><td class="n ok">6.59</td><td class="n ok">6.88</td></tr><tr><td>Texto secundário sobre superfície</td><td class='n'>4.5</td><td class="n ok">7.18</td><td class="n ok">6.16</td></tr><tr><td>Texto secundário sobre superfície elevada</td><td class='n'>4.5</td><td class="n ok">7.18</td><td class="n ok">5.09</td></tr><tr><td>Texto secundário sobre bg-subtle</td><td class='n'>4.5</td><td class="n ok">6.02</td><td class="n ok">5.09</td></tr><tr><td>Link sobre fundo do app</td><td class='n'>4.5</td><td class="n ok">8.10</td><td class="n ok">10.78</td></tr><tr><td>Botão primário</td><td class='n'>4.5</td><td class="n ok">7.59</td><td class="n ok">6.07</td></tr><tr><td>Botão primário em hover</td><td class='n'>4.5</td><td class="n ok">10.04</td><td class="n ok">8.78</td></tr><tr><td>Botão primário pressionado</td><td class='n'>4.5</td><td class="n ok">13.11</td><td class="n ok">11.86</td></tr><tr><td>Botão secundário (e chip/segmento selecionado)</td><td class='n'>4.5</td><td class="n ok">9.55</td><td class="n ok">8.78</td></tr><tr><td>Acento (favorita, conquista)</td><td class='n'>4.5</td><td class="n ok">8.76</td><td class="n ok">9.14</td></tr><tr><td>Botão de texto sobre fundo do app</td><td class='n'>4.5</td><td class="n ok">12.04</td><td class="n ok">9.96</td></tr><tr><td>Texto sobre marca (faixa sálvia, bolha do usuário)</td><td class='n'>4.5</td><td class="n ok">7.93</td><td class="n ok">10.73</td></tr><tr><td>Sucesso</td><td class='n'>4.5</td><td class="n ok">7.08</td><td class="n ok">8.77</td></tr><tr><td>Aviso</td><td class='n'>4.5</td><td class="n ok">6.73</td><td class="n ok">10.14</td></tr><tr><td>Erro</td><td class='n'>4.5</td><td class="n ok">8.49</td><td class="n ok">11.54</td></tr><tr><td>Erro sobre superfície (mensagem de campo)</td><td class='n'>4.5</td><td class="n ok">9.56</td><td class="n ok">12.29</td></tr><tr><td>Informação</td><td class='n'>4.5</td><td class="n ok">7.90</td><td class="n ok">8.70</td></tr><tr><td>Módulo Alimentação</td><td class='n'>4.5</td><td class="n ok">8.41</td><td class="n ok">8.77</td></tr><tr><td>Módulo Saúde</td><td class='n'>4.5</td><td class="n ok">7.90</td><td class="n ok">8.70</td></tr><tr><td>Assistente</td><td class='n'>4.5</td><td class="n ok">7.31</td><td class="n ok">8.78</td></tr><tr><td>Snackbar: texto</td><td class='n'>4.5</td><td class="n ok">15.18</td><td class="n ok">13.88</td></tr><tr><td>Snackbar: ação</td><td class='n'>4.5</td><td class="n ok">6.16</td><td class="n ok">6.37</td></tr><tr><td>Avatares (tons 1 a 4)</td><td class='n'>4.5</td><td class="n ok">8.41–9.55</td><td class="n ok">8.41–9.55</td></tr><tr><td>Texto principal sobre faixas de aviso/erro/sucesso/informação (Banner)</td><td class='n'>4.5</td><td class="n ok">≥ 14.40</td><td class="n ok">≥ 12.90</td></tr><tr><td>Foco (anel) sobre fundo do app — UI</td><td class='n'>3</td><td class="n ok">7.28</td><td class="n ok">8.36</td></tr><tr><td>Foco (anel) sobre superfície elevada — UI</td><td class='n'>3</td><td class="n ok">7.93</td><td class="n ok">6.18</td></tr><tr><td>Contorno de controle sobre superfície — UI</td><td class='n'>3</td><td class="n ok">4.45</td><td class="n ok">6.16</td></tr><tr><td>Contorno de controle sobre fundo do app — UI</td><td class='n'>3</td><td class="n ok">4.09</td><td class="n ok">6.88</td></tr><tr><td>Checkbox marcado sobre superfície — UI</td><td class='n'>3</td><td class="n ok">7.59</td><td class="n ok">6.16</td></tr><tr><td>Barra de progresso sobre trilho — UI</td><td class='n'>3</td><td class="n ok">4.79</td><td class="n ok">6.18</td></tr><tr><td>Barra de proteína sobre superfície — UI</td><td class='n'>3</td><td class="n ok">5.70</td><td class="n ok">7.48</td></tr><tr><td>Barra de carboidrato sobre superfície — UI</td><td class='n'>3</td><td class="n ok">4.73</td><td class="n ok">6.77</td></tr><tr><td>Barra de gordura sobre superfície — UI</td><td class='n'>3</td><td class="n ok">4.73</td><td class="n ok">6.96</td></tr><tr><td>Barras de macro sobre trilho — UI</td><td class='n'>3</td><td class="n ok">≥ 3.97</td><td class="n ok">≥ 5.59</td></tr></tbody></table></div>
 <p class="note"><code>border-strong</code> (neutro-300) tem só 1,71:1 sobre branco: serve apenas como divisória ou contorno decorativo. Contornos de controles (campo, checkbox, Composer) usam <code>border-control</code>.</p>
 
 <h2>Tipografia</h2>

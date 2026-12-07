@@ -26,7 +26,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 1. **Sugestões** (`mfp-composer__suggestions`): [Chip](../Chip/README.md) `--suggestion`; somem depois da primeira mensagem ou viram respostas rápidas do contexto.
 2. **Barra** (`mfp-composer__bar`): pílula de 52 px, borda `border-control`, cresce até 5 linhas (144 px) e depois rola.
 3. **Campo** (`mfp-composer__input`): `textarea`, 16 px (sem zoom no iOS), rótulo oculto "Mensagem para o assistente".
-4. **Enviar**: [IconButton](../IconButton/README.md) `--filled` (rosé). Durante a resposta vira **Parar** (`--outline`, ícone quadrado).
+4. **Enviar**: [IconButton](../IconButton/README.md) `--filled` (abeto). Durante a resposta vira **Parar** (`--outline`, ícone quadrado).
 5. **Contexto** (`mfp-composer__context`): avatar 20 px + "Agindo como <pessoa> · pede confirmação antes de alterar dados".
 
 ## Variantes
@@ -54,7 +54,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 
 ## Acessibilidade
 
-- Borda da barra contra a superfície: 4,45 (claro) / 6,16 (escuro). Placeholder `text-secondary`: 7,18 / 6,16. Enviar (rosé): 6,04 / 6,79.
+- Borda da barra contra a superfície: 4,45 (claro) / 6,16 (escuro). Placeholder `text-secondary`: 7,18 / 6,16. Enviar (abeto): 7,59 / 6,07.
 - `textarea` com `<label>` oculto; botões com `aria-label` ("Enviar mensagem", "Parar resposta"). O botão Parar recebe o foco só se o foco estava em Enviar.
 - Teclado físico: Enter envia, Shift+Enter quebra linha. Teclado virtual: tecla de ação "Enviar" (`enterkeyhint="send"`).
 - O ditado do sistema (microfone do teclado) é o caminho de voz; o app não substitui o teclado.
@@ -62,7 +62,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 
 ## Tema escuro e telas grandes
 
-- No escuro a barra fica em `neutro-900` com borda `neutro-400`; o Enviar inverte para `rose-300` com ícone `rose-900`.
+- No escuro a barra fica em `neutro-900` com borda `neutro-400`; o Enviar inverte para `abeto-300` com ícone `abeto-900`.
 - O Composer fica **acima do teclado** e respeita a área segura inferior. Em `compact` ele fica acima da TabBar (ou a TabBar se esconde com o teclado aberto).
 - Em `expanded`+ a largura acompanha a coluna da conversa (máximo 720 px). No painel de apoio, ocupa a largura do painel.
 - Em foldable meia-dobra (postura de mesa), o Composer vai para a metade de baixo, junto com o teclado; o histórico fica em cima.

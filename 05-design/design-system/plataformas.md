@@ -72,7 +72,7 @@ A versão mínima do RNF de compatibilidade é do agente de RNF (ver [`02-requis
 
 **Decisão proposta (ADR-0027): manter a paleta da marca e não usar cor dinâmica.**
 
-Motivos: (1) cor dinâmica não existe no Android 11, que está no nosso piso; (2) as regras de função das cores (rosé = ação, latão = atenção, cereja = erro, módulos por cor) se perdem quando a paleta vem do papel de parede; (3) contraste validado só vale para a nossa paleta; (4) identidade igual entre Android, iOS e web.
+Motivos: (1) cor dinâmica não existe no Android 11, que está no nosso piso; (2) as regras de função das cores (abeto = ação, rosé = acento, latão = atenção, cereja = erro, módulos por cor) se perdem quando a paleta vem do papel de parede; (3) contraste validado só vale para a nossa paleta; (4) identidade igual entre Android, iOS e web.
 
 O app usa **Material 3** como base de componentes, com `MaterialTheme(colorScheme = mfpLight/mfpDark, typography = mfpTypography, shapes = mfpShapes)`. Mapeamento dos papéis:
 
@@ -133,9 +133,9 @@ Como o mínimo é o 26, **não há caminho de compatibilidade** para o design pr
 
 **Decisão proposta (ADR-0027): o vidro fica na moldura do sistema; o conteúdo fica com a marca.**
 
-- **Moldura (chrome) = sistema:** `TabView`, barras de navegação, toolbars, sheets, menus e alertas usam o material padrão do iOS 26, sem fundo próprio pintado por cima. O `tint` global do app é `action-primary-bg` (rosé), então o item ativo e os botões do sistema ficam rosé.
+- **Moldura (chrome) = sistema:** `TabView`, barras de navegação, toolbars, sheets, menus e alertas usam o material padrão do iOS 26, sem fundo próprio pintado por cima. O `tint` global do app é `action-primary-bg` (abeto), então o item ativo e os botões do sistema ficam abeto.
 - **Conteúdo = marca:** cartões, listas, campos, bolhas do assistente, botões de conteúdo usam os tokens (`bg-surface`, `action-primary-*`…). Não aplicar `.glassEffect()` em cartões ou listas.
-- Botões flutuantes sobre conteúdo (ex.: "Nova receita") podem usar `.buttonStyle(.glassProminent)` com `tint` rosé; botões dentro de formulários usam o nosso `ButtonStyle` (ver [Button](componentes/Button/README.md)).
+- Botões flutuantes sobre conteúdo (ex.: "Nova receita") podem usar `.buttonStyle(.glassProminent)` com `tint` abeto; botões dentro de formulários usam o nosso `ButtonStyle` (ver [Button](componentes/Button/README.md)).
 - Texto sobre vidro é responsabilidade do sistema (ele ajusta contraste); não colocar texto nosso com cor fixa sobre vidro.
 
 ### 3.3 Cores e tipografia no SwiftUI

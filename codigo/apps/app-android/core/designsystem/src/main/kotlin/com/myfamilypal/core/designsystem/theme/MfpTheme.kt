@@ -54,7 +54,7 @@ private fun MfpColors.toColorScheme(dark: Boolean): ColorScheme {
     )
 }
 
-/** Tema do My Family Pal: Material 3 com a paleta sálvia/rosé, claro/escuro conforme o sistema. */
+/** Tema do My Family Pal: Material 3 com a paleta sálvia/abeto (rosé como acento), claro/escuro conforme o sistema. */
 @Composable
 fun MfpTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

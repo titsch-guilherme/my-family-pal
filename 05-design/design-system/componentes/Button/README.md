@@ -9,7 +9,7 @@ aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 
 # Button
 
-Botão em pílula para as ações da tela. O **primário é rosé** e aparece **uma vez por vista**; as demais ações usam secundário, contorno ou texto.
+Botão em pílula para as ações da tela. O **primário é abeto** e aparece **uma vez por vista**; as demais ações usam secundário, contorno ou texto.
 
 Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em [`../mfp-components.css`](../mfp-components.css).
 
@@ -34,7 +34,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 | Contorno | `mfp-button--outline` | Neutras e "Cancelar" | `border-strong`, `text-primary` |
 | Texto | `mfp-button--text` | Ações terciárias e links de ação ("Vincular depois") | `action-secondary-fg` |
 | Perigo | `mfp-button--danger` | Ação destrutiva **confirmada** ("Remover membro"); nunca como primário de uma tela comum | `danger-bg`, `danger-fg` |
-| Google | `mfp-button--google` | Só "Continuar com Google" / "Entrar com Google e aceitar". Segue as regras de marca do Google: logotipo "G" colorido, fundo neutro, sem rosé | `bg-surface`, `text-primary` (borda) |
+| Google | `mfp-button--google` | Só "Continuar com Google" / "Entrar com Google e aceitar". Segue as regras de marca do Google: logotipo "G" colorido, fundo neutro, sem a cor de ação | `bg-surface`, `text-primary` (borda) |
 
 Tamanhos: `mfp-button--sm` (40 px, área de toque estendida a 48 px; só em listas e cartões densos), padrão (48 px), `mfp-button--lg` (54 px; CTA de telas de entrada e rodapé de formulário). `mfp-button--block` ocupa a largura toda (rodapés em compact).
 
@@ -56,15 +56,15 @@ Tamanhos: `mfp-button--sm` (40 px, área de toque estendida a 48 px; só em list
 
 ## Acessibilidade
 
-- Texto sobre fundo: primário 6,04:1 (claro) e 6,79:1 (escuro); secundário 8,76:1 e 9,14:1; perigo 7,51:1 e 11,49:1. Todos acima de 4,5:1.
+- Texto sobre fundo: primário 7,59:1 (claro) e 6,07:1 (escuro); secundário 9,55:1 e 8,78:1; perigo 7,51:1 e 11,49:1. Todos acima de 4,5:1.
 - Área de toque mínima de 48 px (44 px é o piso absoluto do iOS).
 - Use `<button>` para ações e `<a>` só para navegação. Prefira `aria-disabled="true"` a `disabled` quando o botão precisa continuar focável para explicar o motivo.
 - Durante o carregamento, anuncie a conclusão por região viva (`aria-live="polite"`) ou pelo Snackbar.
-- Não use latão (amarelo) em botões, nem `rose-400`/`rose-500` como fundo com texto branco (perde contraste).
+- Não use latão (amarelo) em botões, nem `abeto-400` ou mais claro como fundo com texto branco (3,95:1, perde contraste). O rosé é acento (`accent-*`) e não vai em botão.
 
 ## Tema escuro e telas grandes
 
-- No escuro o primário inverte: fundo `rose-300` com texto `rose-900`; o hover **clareia** (`rose-200`). Não há sombra.
+- No escuro o primário inverte: fundo `abeto-300` com texto `abeto-900`; o hover **clareia** (`abeto-200`). Não há sombra.
 - Em `medium` e maiores, botões não esticam: o rodapé de formulário fica alinhado à direita (ou à esquerda do conteúdo, no web-admin) e o formulário tem largura máxima `size-form-max` (560 px). `mfp-button--block` é só para `compact`.
 - Em diálogos, a ação confirmatória fica à direita e "Cancelar" à esquerda dela (Android e web); no iOS siga a ordem da plataforma no `confirmationDialog`/`alert`.
 

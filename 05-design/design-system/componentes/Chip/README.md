@@ -9,7 +9,7 @@ aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 
 # Chip
 
-Controle compacto em pílula para **filtrar** (categorias de receita), **escolher uma opção rápida** (objetivo: peso, cintura) e **sugerir pedidos ao assistente** ("Montar cardápio da semana"). Selecionado usa o rosé claro das ações secundárias com marca de seleção.
+Controle compacto em pílula para **filtrar** (categorias de receita), **escolher uma opção rápida** (objetivo: peso, cintura) e **sugerir pedidos ao assistente** ("Montar cardápio da semana"). Selecionado usa o abeto claro das ações secundárias com marca de seleção.
 
 Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em [`../mfp-components.css`](../mfp-components.css).
 
@@ -54,7 +54,7 @@ Para alternar **vistas** de uma tela (Cardápio, Receitas, Alimentos) use [Segme
 
 ## Acessibilidade
 
-- Selecionado: texto 8,76:1 (claro) e 9,14:1 (escuro); borda rosé contra a superfície 6,04:1 e 7,60:1. Não selecionado: `text-primary` sobre `bg-surface` 16,53:1 e 15,18:1.
+- Selecionado: texto 9,55:1 (claro) e 8,78:1 (escuro); borda abeto contra a superfície 7,59:1 e 6,16:1. Não selecionado: `text-primary` sobre `bg-surface` 16,53:1 e 15,18:1.
 - A seleção tem três sinais: marca de seleção, peso 700 e cor. Nunca só a cor.
 - Grupo de filtros com `role="group"` e `aria-label` ("Filtrar receitas"); escolha única com `role="radiogroup"` e setas para mover.
 - Área de toque de 48 px garantida pelo pseudo-elemento; mantenha 8 px entre chips.
@@ -62,7 +62,7 @@ Para alternar **vistas** de uma tela (Cardápio, Receitas, Alimentos) use [Segme
 
 ## Tema escuro e telas grandes
 
-- No escuro o selecionado vira `rose-900` com texto `rose-200` e borda `rose-300`.
+- No escuro o selecionado vira `abeto-900` com texto `abeto-200` e borda `abeto-300`.
 - Em `compact`, a fileira de chips rola na horizontal sem barra visível, com margem `layout-margin-compact` nas pontas. Em `medium` e maiores, os chips quebram linha.
 - Com fonte grande, chips crescem em altura (min-height, não height fixa) e quebram linha.
 

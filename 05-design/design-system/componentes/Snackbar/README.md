@@ -23,7 +23,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 1. **Contêiner:** superfície **inversa** (`bg-inverse` / `text-inverse`), `radius-md`, `shadow-raised`, altura mínima 48 px, largura máxima 560 px.
 2. **Ícone (opcional):** 20 px, em `text-inverse`. Obrigatório quando a mensagem é de erro.
 3. **Texto:** 14 px, frase completa no passado ("Convite compartilhado.").
-4. **Ação (opcional):** texto em `action-inverse` (rosé), 700, área de toque de 44 px.
+4. **Ação (opcional):** texto em `action-inverse` (abeto), 700, área de toque de 44 px.
 5. **Fechar (opcional):** obrigatório quando a Snackbar não se fecha sozinha.
 
 ## Variantes
@@ -71,14 +71,14 @@ Uma por vez: a nova substitui a anterior. Não empilhe.
 
 ## Acessibilidade
 
-- Texto inverso: 15,18:1 (claro) e 13,88:1 (escuro). Ação `action-inverse`: 7,60:1 e 6,99:1.
+- Texto inverso: 15,18:1 (claro) e 13,88:1 (escuro). Ação `action-inverse`: 6,16:1 e 6,37:1.
 - `role="status"` (aria-live polite) para confirmações; `role="alert"` para erro. A ação é alcançável por teclado e o foco **não** é roubado ao aparecer.
 - "Desfazer" também precisa existir em outro lugar quando a ação for importante (ex.: cancelar convite no perfil do membro), porque a Snackbar some.
 - Nunca use Snackbar para pedir confirmação de ação destrutiva.
 
 ## Tema escuro e telas grandes
 
-- No escuro a superfície inversa fica clara (`neutro-100`) com texto escuro e ação `rose-700`: continua sendo o elemento de maior contraste da tela.
+- No escuro a superfície inversa fica clara (`neutro-100`) com texto escuro e ação `abeto-600`: continua sendo o elemento de maior contraste da tela.
 - Em telas grandes a largura máxima é 560 px; não estique de borda a borda.
 - Em foldable aberto com dobradiça vertical, a Snackbar fica no painel onde a ação aconteceu.
 

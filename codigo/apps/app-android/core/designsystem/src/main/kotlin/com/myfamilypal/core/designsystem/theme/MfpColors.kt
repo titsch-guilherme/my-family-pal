@@ -24,6 +24,8 @@ data class MfpColors(
     val actionPrimaryFg: Color,
     val actionSecondaryBg: Color,
     val actionSecondaryFg: Color,
+    val accentBg: Color,
+    val accentFg: Color,
     val successBg: Color,
     val successFg: Color,
     val warningBg: Color,

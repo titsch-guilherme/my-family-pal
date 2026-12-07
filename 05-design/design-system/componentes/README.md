@@ -114,4 +114,4 @@ Referência para quem atualizar [`../../prototipos/1-auth-e-convite`](../../prot
 | Aceitar convite | `mfp-avatar--xl` + `mfp-avatar--placeholder`, `mfp-button--google --lg --block`, `mfp-empty-state` (indisponível), `mfp-progress--indeterminate` (validando) |
 | Menor | `mfp-top-bar`, `mfp-card` + `mfp-avatar--lg` + `mfp-badge--info`, `mfp-list-item` (atalhos), `mfp-button--primary` |
 
-Observações para o protótipo: o avatar amarelo (latão) da Lia deve passar para um dos tons `--tone-1..4`; botões primários verdes passam a rosé; bordas de campos usam `border-control`; o link do convite é `my-family-pal.com/invite/{token}` (o protótipo `1-auth-e-convite` atualizado em 2026-12-07 já usa esse formato; vale como checklist para os próximos protótipos).
+Observações para o protótipo: o avatar amarelo (latão) da Lia deve passar para um dos tons `--tone-1..4`; botões primários passam a abeto (`action-primary-*`, revisado em 2026-12-07); bordas de campos usam `border-control`; o link do convite é `my-family-pal.com/invite/{token}` (o protótipo `1-auth-e-convite` atualizado em 2026-12-07 já usa esse formato; vale como checklist para os próximos protótipos).

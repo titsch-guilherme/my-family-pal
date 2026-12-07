@@ -22,11 +22,11 @@ Princípio: **um único design que se reorganiza**, não telas diferentes por ap
 ### 1.1 Regras
 
 1. **Padrão: seguir o sistema.** Android (`isSystemInDarkTheme()`), iOS (`colorScheme`) e web (`prefers-color-scheme`). Na web dá para forçar com `data-theme="light"|"dark"` em `<html>` ou em qualquer trecho da página (o `tokens.css` aceita tema em subárvore, usado nas prévias).
-2. **Só papéis semânticos.** O tema escuro funciona trocando o valor dos papéis (`bg-app`, `text-primary`, `action-primary-bg`…). Componente que usa primitivo (`rose-600`) quebra no escuro.
+2. **Só papéis semânticos.** O tema escuro funciona trocando o valor dos papéis (`bg-app`, `text-primary`, `action-primary-bg`…). Componente que usa primitivo (`abeto-600`) quebra no escuro.
 3. **Nada de preto puro nem branco puro em grandes áreas.** Fundo do app no escuro é `neutro-950` (`#14140F`, grafite quente); texto é `neutro-50` (creme), não `#FFFFFF`.
-4. **As funções de cor não mudam:** ações continuam rosé (no escuro, `rose-300` com texto `rose-900`), marca continua sálvia, latão só atenção, cereja só erro.
+4. **As funções de cor não mudam:** ações continuam abeto (no escuro, `abeto-300` com texto `abeto-900`), marca continua sálvia, rosé só acento, latão só atenção, cereja só erro.
 5. **Tons claros viram tons escuros nos pares fundo/texto:** os pares `*-bg`/`*-fg` (sucesso, aviso, erro, informação, módulos, avatares) invertem a rampa (`50/100` ↔ `800/900`). Todos os pares passam 4,5:1 nos dois temas (tabela no [`README.md`](README.md#contraste-wcag-22)).
-6. **Hover clareia no escuro.** No claro, o hover do primário escurece (`rose-700`); no escuro, clareia (`rose-200`). As camadas genéricas `state-hover`/`state-pressed` já trazem a cor certa para cada tema.
+6. **Hover clareia no escuro.** No claro, o hover do primário escurece (`abeto-700`); no escuro, clareia (`abeto-200`). As camadas genéricas `state-hover`/`state-pressed` já trazem a cor certa para cada tema.
 7. **Seletor de tema no app:** proposto "Sistema" (padrão), "Claro" e "Escuro" em Configurações. É pergunta em aberto (seção 8).
 
 ### 1.2 Elevação no escuro

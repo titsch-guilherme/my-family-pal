@@ -35,7 +35,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 ```
 
 1. **Trilha** `mfp-segmented`: `bg-subtle`, `radius-full`; ocupa a largura (ou `--inline`, largura do conteúdo).
-2. **Segmento** `__item`: altura 40 px (`size-control-sm`) com área de toque estendida a 48 px; 14 px 500; selecionado em rosé claro (é uma escolha do usuário, logo cor de ação).
+2. **Segmento** `__item`: altura 40 px (`size-control-sm`) com área de toque estendida a 48 px; 14 px 500; selecionado em abeto claro (é uma escolha do usuário, logo cor de ação).
 3. **Tabs** `mfp-tabs` > `__tab`: 48 px, sublinhado de 3 px no selecionado.
 
 ## Variantes
@@ -66,14 +66,14 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 
 ## Acessibilidade
 
-- Selecionado: `action-secondary-fg` sobre `action-secondary-bg` 8,76:1 (claro) e 9,14:1 (escuro). Não selecionado: `text-secondary` sobre `bg-subtle` 6,02:1 e 5,09:1.
-- O selecionado também muda o peso (700): a cor não é o único sinal. Sublinhado das Tabs contra a superfície: 6,04:1 (claro) e 7,60:1 (escuro).
+- Selecionado: `action-secondary-fg` sobre `action-secondary-bg` 9,55:1 (claro) e 8,78:1 (escuro). Não selecionado: `text-secondary` sobre `bg-subtle` 6,02:1 e 5,09:1.
+- O selecionado também muda o peso (700): a cor não é o único sinal. Sublinhado das Tabs contra a superfície: 7,59:1 (claro) e 6,16:1 (escuro).
 - Escolha a semântica certa: links de navegação (`aria-current`), botões alternáveis (`aria-pressed`) ou abas (`role="tab"` + setas do teclado com *roving tabindex*). Não misture.
 - Com fonte grande, se os rótulos não cabem, troque o segmentado por Tabs roláveis (não reduza a fonte nem quebre o rótulo em duas linhas).
 
 ## Tema escuro e telas grandes
 
-- No escuro, a trilha é `neutro-800` e o selecionado `rose-900` com texto `rose-200`; o rosé claro do tema claro não é usado.
+- No escuro, a trilha é `neutro-800` e o selecionado `abeto-900` com texto `abeto-200`; o abeto claro do tema claro não é usado.
 - Em `medium`+, o segmentado não ocupa a largura toda: use `--inline` alinhado ao conteúdo (máx. ~480 px). Em `expanded` com lista-detalhe, o segmentado de subpáginas fica no topo do painel de lista; o de filtro, no painel que ele filtra.
 
 ## Mapeamento por plataforma

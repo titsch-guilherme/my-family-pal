@@ -69,7 +69,7 @@ A casa `mfp-shell` já troca TabBar por rail a partir de 600 px; a passagem para
 ## Acessibilidade
 
 - Mesmo `<nav aria-label="Navegação principal">` e mesma ordem da TabBar: quem troca de orientação não perde a referência.
-- Contraste igual ao da TabBar (rótulo inativo 7,18:1 claro / 6,16:1 escuro). FAB primário 6,04:1 (claro) e 6,79:1 (escuro).
+- Contraste igual ao da TabBar (rótulo inativo 7,18:1 claro / 6,16:1 escuro). FAB primário 7,59:1 (claro) e 6,07:1 (escuro).
 - Itens com 60 px de altura no rail e 56 px no expandido (acima de 48 px).
 - A ordem de foco é: header (FAB) → destinos → footer → conteúdo. Em teclado, a seta vertical pode mover entre destinos (opcional na web).
 
