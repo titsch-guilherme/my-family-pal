@@ -1,0 +1,41 @@
+package com.myfamilypal.core.testing
+
+import com.myfamilypal.core.auth.Session
+import com.myfamilypal.core.auth.SessionProvider
+import com.myfamilypal.core.common.IdGenerator
+import com.myfamilypal.core.telemetry.Telemetry
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+class FakeSessionProvider(
+    session: Session? = Session(userId = "user-1", familyId = "family-1", role = "admin"),
+    private var token: String? = "test-token",
+) : SessionProvider {
+    private val state = MutableStateFlow(session)
+    override val session: StateFlow<Session?> = state.asStateFlow()
+    override suspend fun accessToken(): String? = token
+    override suspend fun signOut() {
+        token = null
+        state.value = null
+    }
+}
+
+/** Telemetria que só grava o que recebeu, para asserções. */
+class FakeTelemetry : Telemetry {
+    val events = mutableListOf<Pair<String, Map<String, String>>>()
+    val errors = mutableListOf<Throwable>()
+    override fun event(name: String, params: Map<String, String>) {
+        events += name to params
+    }
+
+    override fun recordError(throwable: Throwable, correlationId: String?) {
+        errors += throwable
+    }
+}
+
+/** Gera `id-1`, `id-2`, ... (determinístico). */
+class SequentialIdGenerator(private val prefix: String = "id") : IdGenerator {
+    private var n = 0
+    override fun newId(): String = "$prefix-${++n}"
+}
