@@ -1,0 +1,70 @@
+// Contratos de rota: um módulo navega para outro SÓ por estas funções (nunca importando o outro módulo).
+// Os caminhos são relativos à base do app (sem `/app`); use com <Link to> dentro de um router com basename.
+
+const seg = (value: string): string => encodeURIComponent(value);
+
+export const routes = {
+  root: () => '/',
+  auth: {
+    callback: () => '/auth/callback',
+    signIn: (returnTo?: string) => (returnTo ? `/auth/sign-in?returnTo=${seg(returnTo)}` : '/auth/sign-in'),
+  },
+  account: {
+    root: () => '/account',
+    profile: () => '/account/profile',
+  },
+  family: {
+    root: () => '/family',
+    member: (memberId: string) => `/family/members/${seg(memberId)}`,
+    /** Link de convite aberto na web (ADR-0023): `/app/invite/{token}`. */
+    acceptInvite: (token: string) => `/invite/${seg(token)}`,
+  },
+  home: {
+    root: () => '/home',
+  },
+  foods: {
+    root: () => '/foods',
+    food: (foodId: string) => `/foods/${seg(foodId)}`,
+  },
+  recipes: {
+    root: () => '/recipes',
+    recipe: (recipeId: string) => `/recipes/${seg(recipeId)}`,
+  },
+  menu: {
+    root: () => '/menu',
+  },
+  workouts: {
+    root: () => '/workouts',
+    workout: (workoutId: string) => `/workouts/${seg(workoutId)}`,
+  },
+  goals: {
+    root: () => '/goals',
+  },
+  assistant: {
+    root: () => '/assistant',
+  },
+} as const;
+
+/**
+ * Padrões de rota com segmentos dinâmicos. Usados para normalizar URLs antes de enviar à
+ * telemetria (nada de token de convite ou id em URL de RUM — ADR-0012/ADR-0014).
+ */
+export const ROUTE_TEMPLATES: readonly string[] = [
+  '/invite/:token',
+  '/family/members/:memberId',
+  '/foods/:foodId',
+  '/recipes/:recipeId',
+  '/workouts/:workoutId',
+];
+
+/** `/invite/abc123` → `/invite/:token`; caminho desconhecido com mais de um segmento → `/<primeiro>/*`. */
+export function toRouteTemplate(path: string): string {
+  const clean = `/${path.split(/[?#]/)[0]!.replace(/^\/+|\/+$/g, '')}`;
+  const parts = clean.split('/').slice(1);
+  for (const template of ROUTE_TEMPLATES) {
+    const tParts = template.split('/').slice(1);
+    if (tParts.length === parts.length && tParts.every((t, i) => t.startsWith(':') || t === parts[i])) return template;
+  }
+  if (parts.length <= 1) return clean;
+  return `/${parts[0]}/*`;
+}

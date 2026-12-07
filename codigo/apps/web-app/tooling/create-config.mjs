@@ -1,0 +1,169 @@
+// Config de webpack única do web-app (shell e remotes). Cada pacote tem um webpack.config.js de 3 linhas
+// que chama createShellConfig/createRemoteConfig.
+//
+// As dependências de build (webpack, plugins, loaders) são declaradas em cada pacote consumidor e
+// resolvidas a partir dele (createRequire), porque esta pasta não é um pacote do workspace.
+
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import {
+  BASE_PATH,
+  EXPOSED_MODULE,
+  REMOTE_DEV_PORTS,
+  SHARED_SINGLETONS,
+  SHELL_DEV_PORT,
+  containerName,
+  remoteBasePath,
+} from './web-app.mjs';
+
+const TOOLING_DIR = import.meta.dirname;
+/** config.json de dev servido em /app/config.json pelo shell e pelos remotes standalone. */
+const DEV_PUBLIC_DIR = path.resolve(TOOLING_DIR, '../shell/public');
+const HTML_TEMPLATE = path.join(TOOLING_DIR, 'index.html');
+
+function toolsFor(dir) {
+  const require = createRequire(path.join(dir, 'package.json'));
+  return {
+    resolve: (id) => require.resolve(id),
+    HtmlWebpackPlugin: require('html-webpack-plugin'),
+    ModuleFederationPlugin: require('@module-federation/enhanced/webpack').ModuleFederationPlugin,
+    pkg: JSON.parse(readFileSync(path.join(dir, 'package.json'), 'utf8')),
+  };
+}
+
+/** Pacotes a compartilhar: só os que o consumidor declara (evita resolver o que ele não usa). */
+export function sharedConfig(pkg) {
+  const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+  const shared = {};
+  for (const request of SHARED_SINGLETONS) {
+    const root = request.startsWith('@') ? request.split('/').slice(0, 2).join('/') : request.split('/')[0];
+    const version = deps[root];
+    if (!version) continue;
+    shared[request] = {
+      singleton: true,
+      // Pacotes do workspace (workspace:*) não têm versão publicada: compatibilidade é garantida
+      // pela política de versões do web-app (ver README: versionamento shell × remotes).
+      requiredVersion: version.startsWith('workspace:') ? false : `^${version}`,
+      strictVersion: false,
+    };
+  }
+  return shared;
+}
+
+function baseConfig({ dir, mode, tools, uniqueName, publicPath }) {
+  const dev = mode !== 'production';
+  return {
+    mode: dev ? 'development' : 'production',
+    context: dir,
+    devtool: dev ? 'eval-cheap-module-source-map' : 'hidden-source-map',
+    resolve: { extensions: ['.ts', '.tsx', '.js', '.mjs', '.json'] },
+    module: {
+      rules: [
+        {
+          test: /\.[cm]?tsx?$/,
+          exclude: /node_modules/,
+          use: {
+            loader: tools.resolve('swc-loader'),
+            options: {
+              jsc: {
+                parser: { syntax: 'typescript', tsx: true },
+                transform: { react: { runtime: 'automatic', development: dev } },
+                target: 'es2022',
+              },
+              module: { type: 'es6' },
+            },
+          },
+        },
+        { test: /\.css$/, use: [tools.resolve('style-loader'), tools.resolve('css-loader')] },
+      ],
+    },
+    output: {
+      path: path.join(dir, 'dist'),
+      publicPath,
+      uniqueName,
+      filename: dev ? '[name].js' : 'assets/[name].[contenthash:10].js',
+      chunkFilename: dev ? '[name].js' : 'assets/[name].[contenthash:10].js',
+      assetModuleFilename: 'assets/[name].[contenthash:10][ext]',
+      clean: true,
+    },
+    performance: dev ? false : { hints: 'warning', maxEntrypointSize: 600_000, maxAssetSize: 600_000 },
+    stats: 'errors-warnings',
+    infrastructureLogging: { level: 'warn' },
+  };
+}
+
+/** Shell (host): publicPath /app/, sem remotes fixos — registrados em runtime a partir do config.json. */
+export function createShellConfig({ dir, mode }) {
+  const tools = toolsFor(dir);
+  const config = baseConfig({ dir, mode, tools, uniqueName: 'mfp_shell', publicPath: BASE_PATH });
+  return {
+    ...config,
+    entry: { main: './src/index.ts' },
+    plugins: [
+      new tools.ModuleFederationPlugin({
+        name: 'mfp_shell',
+        remotes: {},
+        shared: sharedConfig(tools.pkg),
+        manifest: false,
+        dts: false,
+        // Disponibiliza o runtime do MF para os remotes (que não o embutem em produção).
+        experiments: { provideExternalRuntime: true },
+      }),
+      new tools.HtmlWebpackPlugin({ template: HTML_TEMPLATE, title: 'My Family Pal' }),
+    ],
+    devServer: {
+      port: SHELL_DEV_PORT,
+      hot: false,
+      liveReload: true,
+      devMiddleware: { publicPath: BASE_PATH },
+      static: [{ directory: DEV_PUBLIC_DIR, publicPath: BASE_PATH, watch: true }],
+      historyApiFallback: { index: `${BASE_PATH}index.html` },
+      client: { overlay: { warnings: false } },
+    },
+  };
+}
+
+/**
+ * Remote: expõe só `./Module` e gera remoteEntry.js + mf-manifest.json em /app/remotes/<id>/.
+ * Em development também gera uma página standalone (src/index.ts) servida em http://localhost:<porta>/app/.
+ */
+export function createRemoteConfig({ dir, id, mode }) {
+  const port = REMOTE_DEV_PORTS[id];
+  if (!port) throw new Error(`Remote desconhecido: ${id} (cadastre em tooling/web-app.mjs)`);
+  const dev = mode !== 'production';
+  const base = remoteBasePath(id);
+  const tools = toolsFor(dir);
+  // Em dev o shell roda em outra porta: o publicPath precisa ser absoluto para os chunks virem do remote.
+  const publicPath = dev ? `http://localhost:${port}${base}` : base;
+  const config = baseConfig({ dir, mode, tools, uniqueName: containerName(id), publicPath });
+  return {
+    ...config,
+    entry: dev ? { main: './src/index.ts' } : {},
+    plugins: [
+      new tools.ModuleFederationPlugin({
+        name: containerName(id),
+        filename: 'remoteEntry.js',
+        exposes: { [EXPOSED_MODULE]: './src/module.tsx' },
+        shared: sharedConfig(tools.pkg),
+        manifest: true,
+        dts: false,
+        // Em produção o remote usa o runtime do MF fornecido pelo shell (remoteEntry menor).
+        // Em dev ele embute o runtime para também rodar standalone.
+        ...(dev ? {} : { experiments: { externalRuntime: true } }),
+      }),
+      ...(dev ? [new tools.HtmlWebpackPlugin({ template: HTML_TEMPLATE, title: `My Family Pal — ${id} (standalone)`, chunks: ['main'] })] : []),
+    ],
+    devServer: {
+      port,
+      hot: false,
+      liveReload: true,
+      // O shell (outra porta) busca mf-manifest.json e chunks deste servidor.
+      allowedOrigins: [`http://localhost:${SHELL_DEV_PORT}`],
+      devMiddleware: { publicPath: base },
+      static: [{ directory: DEV_PUBLIC_DIR, publicPath: BASE_PATH, watch: false }],
+      historyApiFallback: { index: `${base}index.html` },
+      client: { overlay: { warnings: false } },
+    },
+  };
+}
