@@ -1,13 +1,12 @@
 ---
 id: COMP-app-ios
 status: rascunho
-deriva_de: [03-arquitetura/02-por-componente/app-ios, 02-requisitos-nao-funcionais/02-por-componente/app-ios]
+deriva_de: [03-arquitetura/02-por-componente/app-ios, 02-requisitos-nao-funcionais/02-por-componente/app-ios, ADR-0031]
 afeta: [api-agente, servicos-cqrs]
 atualizado: 2026-12-07
 ---
 
 # app-ios
-
 Experiência nativa do My Family Pal no iPhone e iPad, com todas as funcionalidades dos módulos ativos e o chat com o assistente.
 
 ## Resumo
@@ -15,7 +14,9 @@ Experiência nativa do My Family Pal no iPhone e iPad, com todas as funcionalida
 | Item | Valor |
 |---|---|
 | Tipo | App nativo móvel |
-| Stack | Swift, SwiftUI; iOS mínimo 26; distribuído pela App Store |
+| Stack | Swift 6.4.3 (language mode 6), SwiftUI, Swift Concurrency, Observation, URLSession; módulos SwiftPM locais (core + features); projeto Xcode via XcodeGen; testes com Swift Testing; iOS/iPadOS mínimo 26; distribuído pela App Store |
+| Estrutura | Multi-modular em 2 eixos (core + features hexagonais): [`03-arquitetura/01-sistema/09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md), ADR-0031 |
+| Como rodar | `codigo/apps/app-ios`: `scripts/verify.sh` (testes dos pacotes) e `scripts/generate-project.sh` + esquema `MyFamilyPal-Dev`; detalhes no [runbook](docs/runbook/README.md) |
 | Dono | A definir |
 | Status | rascunho |
 
@@ -28,7 +29,7 @@ Experiência nativa do My Family Pal no iPhone e iPad, com todas as funcionalida
 
 - RNF: [`02-requisitos-nao-funcionais/02-por-componente/app-ios`](../../02-requisitos-nao-funcionais/02-por-componente/app-ios/README.md) (e os compartilhados em `02-requisitos-nao-funcionais/01-sistema`)
 - Arquitetura: [`03-arquitetura/02-por-componente/app-ios`](../../03-arquitetura/02-por-componente/app-ios/README.md)
-- Código: [`codigo/apps/app-ios`](../../codigo/apps/app-ios/README.md) (esta pasta só tem documentação)
+- Código: [`codigo/apps/app-ios`](../../codigo/apps/app-ios/README.md) (fundação criada na iteração 06; esta pasta tem só documentação)
 
 ## URLs por ambiente
 

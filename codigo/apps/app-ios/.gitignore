@@ -1,0 +1,4 @@
+# Gerados pelo XcodeGen a partir de project.yml (scripts/generate-project.sh)
+*.xcodeproj/
+MyFamilyPal/Info.plist
+MyFamilyPal/MyFamilyPal.entitlements

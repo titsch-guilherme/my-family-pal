@@ -1,7 +1,7 @@
 ---
 id: ARQ-COMP-APP-IOS
 status: proposto
-deriva_de: [AGENTS.md, 03-arquitetura/01-sistema/01-contexto-e-visao-geral, ADR-0015, ADR-0022, ADR-0023, ADR-0028]
+deriva_de: [AGENTS.md, 03-arquitetura/01-sistema/01-contexto-e-visao-geral, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0015, ADR-0022, ADR-0023, ADR-0027, ADR-0028, ADR-0031]
 afeta: [app-ios]
 atualizado: 2026-12-07
 ---
@@ -12,27 +12,57 @@ App nativo para iPhone e **iPad**. Ficha operacional: `04-componentes/app-ios/RE
 
 | Item | Definição |
 |---|---|
-| Linguagem / UI | Swift + SwiftUI, tematizado pelos tokens do design system; Liquid Glass só na moldura do sistema (ADR-0026, ADR-0027) |
+| Linguagem / UI | **Swift 6.4.3** (language mode 6, checagem estrita de concorrência) + SwiftUI + Swift Concurrency, tematizado pelos tokens do design system; Liquid Glass só na moldura do sistema (ADR-0026, ADR-0027) |
 | Versão mínima | iOS / iPadOS **26** |
 | Identificador | `com.myfamilypal.app` (prod), `com.myfamilypal.app.dev` (dev) — proposta |
 | Código | `codigo/apps/app-ios` |
 
 ## Camadas e módulos (Swift Package Manager local)
 
+O catálogo canônico de módulos (técnicos e de domínio, nas três plataformas) e as camadas hexagonais estão em [`03-arquitetura/01-sistema/09-modulos-e-camadas`](../../01-sistema/09-modulos-e-camadas/README.md); a decisão, em ADR-0031 (`03-arquitetura/01-sistema/02-decisoes-adr/`, detalha o ADR-0022). Aqui só o que é específico do iOS.
+
 ```
-MyFamilyPal (app target)   @main, composição de dependências, schemes dev/prod
-Packages/
-├── DesignSystem           tokens gerados, componentes Mfp*
-├── Networking             URLSession + async/await, middlewares (auth, correlação, traceparent, Idempotency-Key)
-├── Contracts              tipos gerados de codigo/contratos
-├── Auth                   ASWebAuthenticationSession + PKCE, Keychain, renovação
-├── Persistence            SwiftData (cache)
-├── Telemetry              Crashlytics, Performance, analytics com consentimento
-└── Features/{Onboarding, Family, Nutrition, Health, Assistant}
+codigo/apps/app-ios/
+├── .swift-version             6.4.3
+├── project.yml                XcodeGen: app target, configs Dev/Prod, esquemas
+├── MyFamilyPal/App/           app target: @main, AppDependencies (composition root), AppRouter, RootView
+├── Packages/Core/             1 pacote SwiftPM, 10 targets: MFPDesignSystem, MFPNetworking, MFPNavigation,
+│                              MFPAuth, MFPContracts, MFPStorage, MFPTelemetry, MFPConfig, MFPCommon, MFPTesting
+└── Packages/Features/<Nome>/  1 pacote por domínio (Account, Family, Home, Foods, Recipes, Menu, Workouts,
+                               Goals, Assistant); target MFPFeature<Nome> com
+                               Domain/ Application/ Adapters/{Outbound,Inbound}/ DI/
 ```
 
+### Regras de dependência (verificáveis)
+
+- Feature depende **só de `../../Core`** no `Package.swift`; nunca de outra feature. Navegação entre domínios usa as rotas tipadas de `MFPNavigation`.
+- `Core` não depende de features. Só o app target conhece todos os módulos (injeção manual no `AppDependencies`).
+- `Domain`/`Application` não importam SwiftUI, UIKit, SwiftData nem `MFPNetworking`/`MFPStorage`/`MFPDesignSystem`. Como estão no mesmo target da feature, isso é verificado por `scripts/verify.sh` (grep de imports), que também confere os manifests.
+- Ports (`Sendable`) no domínio; adaptadores HTTP sobre `MFPNetworking` + `MFPContracts`; adaptadores fake para testes/dev.
+
+### Versões e toolchain
+
+| Item | Valor |
+|---|---|
+| Swift do projeto | 6.4.3 (`.swift-version`); language mode 6 em todos os pacotes |
+| `swift-tools-version` dos manifests | **6.2** (mínimo compatível com 6.4.3; é o que o Xcode 26.0.1 local suporta, para permitir verificação local) |
+| Plataformas | `.iOS(.v26)`; `.macOS(.v26)` apenas para `swift build/test` local dos pacotes |
+| Projeto Xcode | XcodeGen 2.49 (`project.yml` versionado; `.xcodeproj` gerado e não commitado) |
+| Testes | Swift Testing (`import Testing`) |
+| Config | `Dev` (`com.myfamilypal.app.dev`, `dev.my-family-pal.com`) e `Prod` (`com.myfamilypal.app`, `my-family-pal.com`) |
+
+### Fluxo de exemplo: Family
+
+`FamilyRepository` (porta) → `ListFamilyMembers` (caso de uso) → `HTTPFamilyRepository` (`GET /api/family/v1/queries/ListFamilyMembers` via `APIClient`) ou `FakeFamilyRepository` → `FamilyModel` (`@Observable @MainActor`, estado imutável `FamilyState`) → `FamilyView`.
+
+### Núcleo técnico (resumo)
+
+- `MFPNetworking`: `APIClient` (struct `Sendable` sobre `URLSession` async) com middlewares de `Authorization` (porta `SessionProvider` do `MFPAuth`), `X-Correlation-Id`, `traceparent` e `Idempotency-Key` (só commands); `application/problem+json` vira `APIError.problem`.
+- `MFPDesignSystem`: cores claro/escuro de `tokens.json` (sem cor dinâmica, ADR-0027), tipografia DM Sans/Fraunces, `MfpCard` e `MfpPrimaryButtonStyle`. Liquid Glass só no chrome do sistema.
+- `MFPNavigation`: `Route` e `Tab` tipados, `DeepLinkParser` para `/invite/{token}`, porta `Navigator`.
+
 - Padrão UDF/MVVM com `@Observable` e Swift Concurrency (Swift 6, checagem estrita de concorrência).
-- **iPad e multitarefa**: `NavigationSplitView` (lista-detalhe) a partir de `expanded`, `TabView` adaptável a barra lateral; suporte a Split View/Stage Manager e todas as orientações; breakpoints do ADR-0028.
+- **iPad e multitarefa**: `NavigationSplitView` (lista-detalhe) a partir de `expanded`, `TabView` com `.sidebarAdaptable` (barra lateral); suporte a Split View/Stage Manager e todas as orientações; breakpoints do ADR-0028.
 - **Dark mode**: tokens claro/escuro; segue o sistema.
 - Splash: launch screen padrão do sistema; depois a intro com "Continuar com Google".
 
@@ -65,3 +95,7 @@ Firebase Crashlytics e Performance (ADR-0012), upload de dSYM no CI; sem dados p
 
 1. Sign in with Apple será aceito como segundo login (só iOS ou todas as plataformas)?
 2. Widgets, Siri/App Intents (o assistente via voz do sistema) estão no roadmap?
+3. (iteração 06) Os `Package.swift` usam `swift-tools-version: 6.2` por limitação do toolchain local (Swift 6.2/Xcode 26.0.1); subir para 6.4 quando o Xcode local for atualizado.
+4. (iteração 06) O `.xcodeproj` não é versionado (gerado por XcodeGen); confirmar que o CI gerará o projeto antes do build.
+5. (iteração 06) Pacotes de features têm o nome `MFPFeature<Nome>` em um diretório `<Nome>`; revisar se vale alinhar para evitar divergência de nomes no Xcode.
+6. (iteração 06) Contratos Swift (`MFPContracts`) estão escritos à mão; definir a geração a partir de `codigo/contratos` (JSON de contrato) e a de tokens com Style Dictionary (ADR-0025).
