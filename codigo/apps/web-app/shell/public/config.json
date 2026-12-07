@@ -1,0 +1,19 @@
+{
+  "environment": "local",
+  "apiBaseUrl": "",
+  "agentBaseUrl": "",
+  "auth": { "mode": "dev" },
+  "remotes": {
+    "account": "http://localhost:3101/app/remotes/account/mf-manifest.json",
+    "family": "http://localhost:3102/app/remotes/family/mf-manifest.json",
+    "home": "http://localhost:3103/app/remotes/home/mf-manifest.json",
+    "foods": "http://localhost:3104/app/remotes/foods/mf-manifest.json",
+    "recipes": "http://localhost:3105/app/remotes/recipes/mf-manifest.json",
+    "menu": "http://localhost:3106/app/remotes/menu/mf-manifest.json",
+    "workouts": "http://localhost:3107/app/remotes/workouts/mf-manifest.json",
+    "goals": "http://localhost:3108/app/remotes/goals/mf-manifest.json",
+    "assistant": "http://localhost:3109/app/remotes/assistant/mf-manifest.json"
+  },
+  "flags": { "dev.fakeAdapters": true },
+  "telemetry": { "sink": "console", "sampleRate": 1 }
+}

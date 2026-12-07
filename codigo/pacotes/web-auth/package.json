@@ -1,0 +1,30 @@
+{
+  "name": "@mfp/web-auth",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sessão dos frontends web: porta SessionProvider, sessão em memória, PKCE (WebCrypto) e adaptadores Cognito/dev.",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react/index.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "react": "19.3.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
