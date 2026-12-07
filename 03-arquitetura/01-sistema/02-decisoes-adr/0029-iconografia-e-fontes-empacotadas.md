@@ -8,6 +8,8 @@ atualizado: 2026-12-07
 
 # ADR-0029 — Iconografia única (Lucide) e fontes empacotadas (DM Sans e Fraunces)
 
+> **Estado na fundação de código (iteração 06):** nenhuma plataforma empacota as fontes ainda (Android e iOS caem na fonte do sistema; a web declara as famílias em `tokens.css`, mas não auto-hospeda os arquivos e cai na pilha de fallback) e os ícones Lucide não foram incorporados. A decisão continua pendente de implementação; ver [`05-design/design-system/plataformas.md`](../../../05-design/design-system/plataformas.md#0-consumo-dos-tokens-no-código-estado-atual).
+
 ## Contexto
 
 O design system define DM Sans (interface) e Fraunces (títulos), ambas SIL OFL 1.1, e ícones de "traço de 2 px com pontas arredondadas", mas não havia conjunto de ícones escolhido. Os protótipos usam ícones nesse estilo desenhados à mão. As plataformas têm conjuntos próprios (Material Symbols, SF Symbols) com estilos diferentes, e SF Symbols só pode ser usado em plataformas Apple.

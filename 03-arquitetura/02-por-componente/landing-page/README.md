@@ -13,7 +13,7 @@ Página comercial do produto (novo componente, iteração 4), em React. Também 
 | Item | Definição |
 |---|---|
 | Endereço | `my-family-pal.com` (canônico); `www.my-family-pal.com` → 301 para o apex. Dev: `dev.my-family-pal.com` com `noindex` |
-| Stack | React 19.3.1 + TypeScript 7.0.2 + Vite 8.4.1 + React Router 8.5.3 (ADR-0021 mantido para a landing, ADR-0032) com **pré-renderização estática** no build: script próprio (`scripts/prerender.ts`) sobre o build SSR do Vite, `renderToString` + `StaticRouter` por rota, hidratação mínima (`hydrateRoot`) |
+| Stack | React 19.3.1 + TypeScript 7.0.2 + Vite 8.4.1 + React Router 8.5.3 (ADR-0021 mantido para a landing, ADR-0032) com **pré-renderização estática** no build: script próprio (`scripts/prerender.ts`) sobre o build SSR do Vite, `renderToString` + `StaticRouter` por rota, hidratação mínima (`hydrateRoot`). Casa única das versões: [`09-modulos-e-camadas` §7](../../01-sistema/09-modulos-e-camadas/README.md#7-versões-de-toolchain-por-plataforma). |
 | Hospedagem | S3 privado + comportamento padrão (`*`) da distribuição do apex (ADR-0003, ADR-0004) |
 | Código | `codigo/apps/landing-page` |
 

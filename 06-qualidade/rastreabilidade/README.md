@@ -1,7 +1,7 @@
 ---
 id: QUAL-RASTREABILIDADE
 status: rascunho
-deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/prototipos/1-auth-e-convite]
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/prototipos/1-auth-e-convite, 03-arquitetura/01-sistema/09-modulos-e-camadas, codigo]
 afeta: [06-qualidade/estrategia-de-testes, 07-devops/ci-cd]
 atualizado: 2026-12-07
 ---
@@ -12,7 +12,7 @@ Matriz que liga **requisito → quem o implementa → contrato → qualidade exi
 
 ## Como ler e manter
 
-- **Status de teste** (última coluna): `NI` = não iniciado. Não existe código ainda; nada passa de `NI`.
+- **Status de teste** (última coluna): `NI` = não iniciado. A fundação de código (iteração 06, [seção 3](#3-fundações-de-componente-iteração-06)) tem testes de esqueleto e um fluxo de exemplo, mas nenhum cobre ainda os critérios de aceite de um RF; por isso nada passa de `NI`.
 - **Contratos:** IDs de `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md` (rascunho); schemas em `codigo/contratos/`. `pendente (cat. ali)`, `pendente (cat. sau)` e `pendente (API admin)` = catálogo do serviço ainda não escrito. `—` = sem contrato (fluxo só de cliente ou de plataforma). `(lacuna)` = o RF ou a ferramenta do assistente pede algo que o catálogo ainda não tem.
 - **Componentes:** `and` = `app-android`, `ios` = `app-ios`, `web` = `web-app`, `id-fam` = serviço `identidade-família` (`servicos-cqrs`), `agente` = `api-agente`, `land` = `landing-page` (página `/invite/{token}`), `ali` = `servico-alimentacao`, `sau` = `servico-saude`, `admin` = `web-admin-app`, `apps` = `and, ios, web`.
 - **RNF:** IDs de `02-requisitos-nao-funcionais/`. RNF transversais a quase todas as linhas (`RNF-SEG-008`, `RNF-OBS-001`, `RNF-OBS-003`, `RNF-USAB-001`, `RNF-USAB-003`, `RNF-COMPAT-004`) valem para tudo e são citados só onde pesam mais.
@@ -37,7 +37,7 @@ Fluxo de uso: ao implementar um RF, preencher a coluna de teste com o caminho do
 | RF-IDF-AUTH-006 | Sessão mantida entre aberturas | and, ios | — (refresh do Cognito) | RNF-SEG-009 | ADR-0015 | 1 `sessao` | NI |
 | RF-IDF-AUTH-007 | Login cancelado ou com falha | and, ios | — | RNF-USAB-011 | ADR-0015 | 1 `carregando`, `erro`; FL-IDF-AUTH-01 E3 em 1 `bloqueada` | NI |
 | RF-IDF-AUTH-008 | Sair da conta | and, ios, web | — | RNF-SEG-009 | ADR-0015 | 7 `confirmarSairConta`; 2 `sairConta` | NI |
-| RF-IDF-AUTH-009 | Login no web-app | web | QRY-GetMyContext | RNF-SEG-009, RNF-WEB-SEG-001 | ADR-0015, ADR-0021 | Mesma tela 1, sem splash | NI |
+| RF-IDF-AUTH-009 | Login no web-app | web | QRY-GetMyContext | RNF-SEG-009, RNF-WEB-SEG-001 | ADR-0015, ADR-0032 | Mesma tela 1, sem splash | NI |
 
 #### Gestão de família (`gestao-de-familia`)
 
@@ -85,7 +85,7 @@ Fluxo de uso: ao implementar um RF, preencher a coluna de teste com o caminho do
 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | id-fam, apps | CMD-AcceptInvite (idempotente) | RNF-CQRS-DISP-001 | ADR-0018 | 11 `jaMembro` | NI |
 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | and, ios, web, id-fam | CMD-LeaveFamily, CMD-AcceptInvite | RNF-PRIV-006 | ADR-0015 | 11 `outraFamilia`, `trocarConfirmar`, `trocarUnicoAdulto`, `saidaBloqueada` | NI |
 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de menor | and, ios, id-fam | CMD-CreateAccountLinkInvite, CMD-AcceptInvite, EVT-AccountLinkedToMember | RNF-PRIV-003, RNF-SEG-014 | ADR-0023 | 8 `semConta` → 5; 8 `vinculoPendente`; 11 `vinculo`, `vinculoContaEmFamilia` | NI |
-| RF-IDF-CONVITE-015 | Compartilhar convite no web-app | web | CMD-CreateInvite | RNF-WEB-USAB-001 | ADR-0021, ADR-0023 | 5 `web`, `webCopiado` | NI |
+| RF-IDF-CONVITE-015 | Compartilhar convite no web-app | web | CMD-CreateInvite | RNF-WEB-USAB-001 | ADR-0032, ADR-0023 | 5 `web`, `webCopiado` | NI |
 
 ### 1.2 Assistente (`RF-IA-*`)
 
@@ -283,7 +283,7 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-ESCAL-003/005 | Crescimento 10x sem intervenção; throttling | Teste de carga | k6 em dev, agendado |
 | RNF-ESCAL-004 | Quotas monitoradas | Alarmes de quota | CloudWatch alarms (IaC) em dev/prod |
 | RNF-ESCAL-007 / RNF-MANUT-002 | Ambiente é parâmetro | Criar ambiente efêmero | Workflow de CI (`cdk deploy` com `env` novo) agendado |
-| RNF-OBS-001 | Logs JSON padronizados | Teste de esquema de log | Teste unitário/PR (Powertools) |
+| RNF-OBS-001 | Logs JSON padronizados | Teste de esquema de log | Teste unitário/PR do logger pino configurado pelo `@mfp/service-kit` (campos obrigatórios, redação, `actor_hash`/`family_hash`; ADR-0033) |
 | RNF-OBS-002 | Trace ponta a ponta | Trace sintético | CloudWatch Synthetics + X-Ray em dev/prod |
 | RNF-OBS-003 | Sem PII/saúde em telemetria | Testes de redação; varredura de logs | PR + varredura agendada (Logs Insights) |
 | RNF-OBS-004/005/008 | Métricas, alertas, retenção | Painel e alarmes em IaC; revisão trimestral | `cdk-nag`/snapshot PR; revisão manual |
@@ -341,8 +341,31 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-MANUT-006 | Contratos versionados e testados | CI | Teste de contrato em PR |
 | RNF-MANUT-007 | Dependências e vulnerabilidades | Varredura | Dependabot/Renovate + varredura agendada |
 | RNF-MANUT-008/009 | Docs e runbooks; ciclo de vida de toggles | Revisão de PR; relatório mensal | PR; agendado |
+| RNF-MANUT-010 | Regras de módulos e camadas | Teste de arquitetura por plataforma | PR: `./gradlew verifyArchitecture` (Android), `scripts/verify.sh` (iOS), `pnpm -r lint` (frontends), `pnpm -r test` (serviços) — [`09-modulos-e-camadas` §4](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras) |
+| RNF-MANUT-011 | Toolchain e dependências fixadas | Versões conferidas no início do job; instalação congelada | PR: `pnpm install --frozen-lockfile` (Node 26.14.0 do `.nvmrc`), Gradle wrapper, `.swift-version` |
+| RNF-MANUT-012 | Política de atualização | Relatório da ferramenta de atualização | Agendado (Renovate ou Dependabot, a decidir) |
+| RNF-MANUT-013 | Novo módulo sem tocar outros domínios | Revisão do PR de criação + teste de arquitetura | PR |
+| RNF-COMPAT-007 | Runtime de produção na mesma major do toolchain | Conferência de versão no job e na IaC | PR (job) + revisão de IaC (`nodejs26.x` ou imagem) |
+| RNF-COMPAT-008 | Shell e remotes do `web-app` implantados em momentos diferentes | Contrato de remote (`assertFeatureModule`) + E2E com remote de versão anterior | PR do remote/shell; dev |
 
 RNF por componente (`02-por-componente/`) seguem as mesmas ferramentas por tipo de componente; ver [`estrategia-de-testes`](../estrategia-de-testes/README.md) e, para o assistente, [`avaliacao-do-assistente`](../avaliacao-do-assistente/README.md).
+
+## 3. Fundações de componente (iteração 06)
+
+Uma linha por fundação de código. Os testes abaixo verificam a estrutura (camadas, regras de dependência, pacotes técnicos) e um fluxo de exemplo; **não** contam como cobertura dos RF da seção 1 até cobrirem os critérios de aceite. Comandos completos nas fichas de [`04-componentes`](../../04-componentes/README.md).
+
+| Componente | Código | Fluxo de exemplo (RF / contrato) | Verificação da fundação | RNF de manutenibilidade | Estado em 2026-12-07 |
+|---|---|---|---|---|---|
+| `app-android` | `codigo/apps/app-android` | `:feature:family` lista membros (RF-IDF-FAMILIA-002 / `QRY-ListFamilyMembers`; adaptador HTTP + fake) | `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` | RNF-ANDROID-MANUT-001/002 | Verde (assemble dev/prod, 24 testes, arquitetura); app executado no emulador |
+| `app-ios` | `codigo/apps/app-ios` | `MFPFeatureFamily` lista membros (RF-IDF-FAMILIA-002 / `QRY-ListFamilyMembers`; HTTP + fake) | `scripts/verify.sh`; `scripts/generate-project.sh` + `xcodebuild` (`MyFamilyPal-Dev`/`-Prod`, simulador) | RNF-IOS-MANUT-001/002 | Verde (`swift test` em todos os pacotes; build Dev/Prod) |
+| `web-app` | `codigo/apps/web-app` | Remote `family` lista membros (RF-IDF-FAMILIA-002 / `QRY-ListFamilyMembers`; DTO provisório) | `pnpm --filter "./apps/web-app/**" typecheck\|test\|lint\|build` | RNF-WEB-MANUT-001 | Verde (shell + 9 remotes; carregamento real em navegador headless) |
+| `web-admin-app` | `codigo/apps/web-admin-app` | `users-families` busca famílias (RF-BKO-USUARIO-001 / `AdminSearchFamilies`, nome e DTO provisórios) | `pnpm --filter @mfp/web-admin-app typecheck\|test\|lint\|build` | RNF-ADMIN-MANUT-001 | Verde |
+| `landing-page` | `codigo/apps/landing-page` | `invite-fallback` mostra a prévia do convite (RF-IDF-CONVITE-009 / `QRY-GetInvitePreview`) | `pnpm --filter @mfp/landing-page typecheck\|test\|lint\|build` | RNF-LANDING-MANUT-001 | Verde (JS inicial ~89 KB gzip) |
+| `servicos-cqrs` | `codigo/servicos/servicos-cqrs/_template-servico`, `codigo/pacotes/service-kit` | Agregado genérico `Item` (`CreateItem` → outbox → projeção → `GetItem`/`ListItems`); sem RF | `pnpm typecheck`, `pnpm test`, `pnpm build` em cada lado e no `service-kit` | RNF-CQRS-MANUT-002 | Verde (template e kit; bundles executam); os três serviços ainda não foram gerados |
+| `api-agente` | `codigo/servicos/api-agente` | — | — | RNF-AGENTE-MANUT-001 | Sem código |
+| Pacotes web | `codigo/pacotes/web-*`, `codigo/pacotes/ui-web`, `codigo/contratos` | — (cabeçalhos HTTP, PKCE, config, telemetria sem PII, tema) | `pnpm -r typecheck`, `pnpm -r test` | RNF-MANUT-010/011 | Verde |
+
+Validação combinada da integração: em `codigo/`, `pnpm install`, `pnpm -r typecheck`, `pnpm -r test` (194 testes em 22 pacotes), `pnpm -r lint` e `pnpm -r build`, todos com saída 0.
 
 ## Lacunas encontradas ao montar a matriz
 

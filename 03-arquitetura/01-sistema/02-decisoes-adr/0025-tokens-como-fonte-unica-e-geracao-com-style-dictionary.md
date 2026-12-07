@@ -8,6 +8,8 @@ atualizado: 2026-12-07
 
 # ADR-0025 — Tokens como fonte única e geração para as plataformas com Style Dictionary
 
+> **Estado na fundação de código (iteração 06):** o *build* com Style Dictionary **ainda não existe** (`codigo/pacotes/design-tokens` só tem README). Até ele existir, cada plataforma consome os tokens assim: web importa `tokens.css` (mantido à mão) via `@mfp/ui/styles.css`; Android tem os papéis transcritos de `tokens.json` em `:core:designsystem` (`MfpColorTokens.kt`, marcado "não edite à mão"); iOS os tem transcritos em `MFPDesignSystem/Tokens.swift` (sem asset catalog). A verificação de contraste no *build* também fica para quando o gerador existir. Detalhe: [`05-design/design-system/plataformas.md`](../../../05-design/design-system/plataformas.md#0-consumo-dos-tokens-no-código-estado-atual).
+
 ## Contexto
 
 O design system tem tokens em `05-design/design-system/tokens/tokens.json` (formato W3C Design Tokens, DTCG) e uma cópia escrita à mão em `tokens.css`. Os apps nativos (Kotlin/Compose e Swift/SwiftUI) precisam das mesmas cores, tipografia, espaços, raios e temas claro/escuro. Copiar valores à mão em três linguagens gera divergência, e o contraste validado só vale se os valores forem idênticos em todo lugar. O design system já registrava "gerar código nativo com Style Dictionary" como questão em aberto.

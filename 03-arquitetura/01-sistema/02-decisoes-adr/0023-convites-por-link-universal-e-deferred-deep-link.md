@@ -22,6 +22,8 @@ atualizado: 2026-12-07
 3. Sem app instalado: **página de fallback estática** em `/invite/*` (parte da `landing-page`, sem scripts de terceiros, `Referrer-Policy: no-referrer`) com: loja + **Play Install Referrer** (Android, deferred determinístico), "Já instalei, abrir convite" (iOS) e **aceite pela web** em `/app/invite/{token}`.
 4. Nenhuma integração de servidor com provedores de SMS/WhatsApp/e-mail para convites.
 
+> Detalhe da fundação de código (iteração 06): "estática" vale para o HTML e para a hospedagem. A página é pré-renderizada uma única vez (`/invite/index.html`, sem token, estado "verificando o convite") e, depois da hidratação, o próprio navegador lê o token, valida o formato e busca a prévia na mesma origem com `GET /api/family/v1/queries/GetInvitePreview` (`QRY-GetInvitePreview`, pública, sem `Authorization`, com limite de taxa no WAF). Não há servidor de renderização nem script de terceiros. Ver [`02-por-componente/landing-page`](../../02-por-componente/landing-page/README.md) e [`05-seguranca-e-autenticacao`](../05-seguranca-e-autenticacao/README.md).
+
 ## Alternativas consideradas
 
 | Opção | Prós | Contras |

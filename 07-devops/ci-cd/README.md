@@ -1,7 +1,7 @@
 ---
 id: DEVOPS-CICD
 status: proposto
-deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0004-frontends-estaticos-s3-cloudfront.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md]
+deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0004-frontends-estaticos-s3-cloudfront.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md]
 afeta: [landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra, codigo/contratos]
 atualizado: 2026-12-07
 ---
@@ -43,7 +43,7 @@ flowchart LR
 
 | Etapa | Detalhe |
 |---|---|
-| Build | `codigo/apps/<app>/**`: instalar (lockfile único, `--frozen-lockfile`), lint, testes, build (Vite na landing e no backoffice; webpack 5 + Module Federation no web-app, com um job por remote em `codigo/apps/web-app/modules/<id>` e deploy independente em `/app/remotes/<id>/` — [ADR-0032](../../03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md), [`07-devops`](../README.md#toolchains-fixados-e-jobs-de-ci-do-monorepo)), testes de acessibilidade básicos |
+| Build | `codigo/apps/<app>/**`: instalar (lockfile único, `--frozen-lockfile`), `typecheck`, `test`, `lint` (hoje = checagem de arquitetura, teste Vitest; sem ESLint por causa do TypeScript 7), `build` (Vite na landing — com pré-renderização — e no backoffice; webpack 5 + Module Federation no web-app, com um job por remote em `codigo/apps/web-app/modules/<id>` e deploy independente em `/app/remotes/<id>/` — [ADR-0032](../../03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md), [`07-devops`](../README.md#toolchains-fixados-e-jobs-de-ci-do-monorepo)), testes de acessibilidade básicos |
 | Artefato | `dist/` compactado, igual para todos os ambientes |
 | Deploy | Role `mfp-ci-deploy` da conta: (1) `s3 sync` dos assets com hash, `Cache-Control: immutable`, sem `--delete`; (2) `index.html` e arquivos sem hash com `no-cache`; (3) `config.json` vem do IaC do ambiente; (4) invalidação só dos arquivos sem hash |
 | Verificação | Synthetics/fumaça: `/`, `/app/`, `/.well-known/apple-app-site-association` retornam 200 com o tipo correto |
@@ -55,10 +55,10 @@ Regras de cache e SPA fallback: [`frontends-s3-cloudfront.md`](../../03-arquitet
 
 | Etapa | Detalhe |
 |---|---|
-| Build | Testes unitários do domínio, testes de contrato contra `codigo/contratos`, empacotamento das funções `command-side`, `query-side` e consumidores (arm64) |
+| Build | Em cada lado: `pnpm typecheck`, `pnpm test` (domínio, casos de uso, HTTP com `app.inject()`, adaptadores DynamoDB com client mockado, teste de arquitetura), testes de contrato contra `codigo/contratos`, `pnpm build` (um bundle ESM por função com esbuild, alvo `node26`, arm64: `command-side`, `query-side` e projetores). O `_template-servico` roda tudo isso sem deploy |
 | Deploy | Pilhas `mfp-<env>-svc-<servico>` via CDK com o artefato já empacotado |
 | Prod | Alias `live` + deploy gradual (canário 10% por 5-10 min, depois 100%) com rollback automático por alarmes de erro/latência ([alertas](../../03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/alertas-e-slos.md)) |
-| Verificação | `GET /api/health` e fumaça de um command/query por serviço em `dev` |
+| Verificação | Verificação de saúde e fumaça de um command/query por serviço em `dev`. O `@mfp/service-kit` expõe `GET /health` em cada app; o caminho público (`/api/health` ou `/api/_health`) depende da colisão com o slug `health` do `servico-saude` (pergunta 3 de [`03-cqrs-e-eventos`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/README.md#perguntas-em-aberto)) |
 
 ### 3.3 `api-agente`
 
@@ -70,7 +70,7 @@ Igual aos serviços, com duas diferenças:
 
 | Etapa | Android (`codigo/apps/app-android`) | iOS (`codigo/apps/app-ios`) |
 |---|---|---|
-| PR | Gradle: lint, testes unitários, build da variante dev | `xcodebuild`: testes, build do esquema dev (runner macOS) |
+| PR | `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (+ Android Lint) | `scripts/verify.sh` (regras de módulos + `swift build`/`swift test` dos pacotes), `scripts/generate-project.sh` (o `.xcodeproj` não é versionado) e `xcodebuild` do esquema `MyFamilyPal-Dev` (runner macOS) |
 | Variantes | dev (aponta para `dev.my-family-pal.com`) e prod | idem (esquemas/configurações) |
 | Assinatura | Chave de upload em segredo do GitHub Environment; Play App Signing | Certificados/perfis via chave de API do App Store Connect (ex.: fastlane match) |
 | Distribuição dev | Faixa de teste interno da Play Console ou Firebase App Distribution | TestFlight interno |
@@ -84,7 +84,7 @@ Os arquivos `/.well-known/assetlinks.json` e `apple-app-site-association` são p
 
 | Etapa | Detalhe |
 |---|---|
-| PR | `npm ci`, testes de asserção, `cdk synth`, `cdk-nag`, `cdk diff` contra `dev` e `prod` (role `mfp-ci-plan`) publicado no PR |
+| PR | Instalação congelada, testes de asserção, `cdk synth`, `cdk-nag`, `cdk diff` contra `dev` e `prod` (role `mfp-ci-plan`) publicado no PR. `codigo/infra` ainda não tem código nem está no workspace pnpm (pergunta 3 do [ADR-0034](../../03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md)); se entrar, usa `pnpm install --frozen-lockfile` como o resto do JS/TS |
 | Merge | `cdk deploy` em `dev` a partir do `cdk.out` sintetizado no run |
 | Prod | Aprovação manual com change sets visíveis; `cdk deploy` em `prod` do mesmo `cdk.out` |
 | Organização | App `org` (conta `mfp-management`) em workflow separado, sempre com aprovação manual, inclusive para SCPs (primeiro `NonProd`, depois `Prod`) |
@@ -101,7 +101,7 @@ Validação de schema e checagem de compatibilidade (mudança incompatível em c
 - OIDC com confiança restrita a repositório + branch/Environment; nenhuma access key AWS no GitHub.
 - Segredos não AWS (assinatura mobile, chaves de loja) só em GitHub Environment secrets, nunca no repositório.
 - Ações de terceiros fixadas por SHA; `permissions:` mínimas por job.
-- Varreduras: dependências (Dependabot), segredos (secret scanning + push protection), SAST (CodeQL), `cdk-nag` para IaC.
+- Varreduras: dependências (Renovate ou Dependabot, a decidir — RNF-MANUT-007/012), segredos (secret scanning + push protection), SAST (CodeQL), `cdk-nag` para IaC.
 - Logs do pipeline não imprimem tokens nem `config.json` de outros ambientes.
 
 ## Perguntas em aberto

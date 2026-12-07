@@ -13,7 +13,7 @@ Aplicação web do cliente final, com funcionalidades equivalentes aos apps (inc
 | Item | Definição |
 |---|---|
 | Endereço | `my-family-pal.com/app/` (dev: `dev.my-family-pal.com/app/`); remotes em `/app/remotes/<id>/` |
-| Stack | Node 26.14.0, TypeScript 7.0.2, React 19.3.1, React Router 8.5.3, TanStack Query 5.108.6, webpack 5.113.0 + `@module-federation/enhanced` 2.9.7, `swc-loader` 0.2.7 / `@swc/core` 1.16.30, Vitest 5.1.2 + Testing Library |
+| Stack | Node 26.14.0, TypeScript 7.0.2, React 19.3.1, React Router 8.5.3, TanStack Query 5.108.6, webpack 5.113.0 + `@module-federation/enhanced` 2.9.7, `swc-loader` 0.2.7 / `@swc/core` 1.16.30, Vitest 5.1.2 + Testing Library. Casa única das versões: [`09-modulos-e-camadas` §7](../../01-sistema/09-modulos-e-camadas/README.md#7-versões-de-toolchain-por-plataforma). |
 | Pacotes técnicos | `@mfp/web-networking`, `@mfp/web-auth`, `@mfp/web-navigation`, `@mfp/web-telemetry`, `@mfp/web-config`, `@mfp/web-runtime`, `@mfp/ui`, `@mfp/contracts` (em `codigo/pacotes` e `codigo/contratos`) |
 | Hospedagem | S3 privado + CloudFront do apex, comportamento `/app/*` ([ADR-0004](../../01-sistema/02-decisoes-adr/0004-frontends-estaticos-s3-cloudfront.md)) |
 

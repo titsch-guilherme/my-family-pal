@@ -1,7 +1,7 @@
 ---
 id: DS-PLATAFORMAS
 status: proposto
-deriva_de: [98-prompt/2026-12-07-initial-review (itens 6 e 7), 99-temp/brief-iteracao-4 (decisão 7), 05-design/design-system/README, 05-design/design-system/adaptatividade]
+deriva_de: [98-prompt/2026-12-07-initial-review (itens 6 e 7), 99-temp/brief-iteracao-4 (decisão 7), 05-design/design-system/README, 05-design/design-system/adaptatividade, 03-arquitetura/01-sistema/09-modulos-e-camadas]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page]
 atualizado: 2026-12-07
 ---
@@ -22,15 +22,27 @@ Decisões registradas como ADR (status `proposto`):
 
 ---
 
+## 0. Consumo dos tokens no código (estado atual)
+
+Como cada plataforma consome `tokens/tokens.json` **hoje**, na fundação de código (iteração 06). O alvo continua sendo o do ADR-0025 (tudo gerado por Style Dictionary) e o do ADR-0029 (fontes e ícones empacotados); as seções 2 a 5 descrevem esse alvo.
+
+| Plataforma | Módulo | Como os tokens chegam hoje | Fontes | Pendência |
+|---|---|---|---|---|
+| Android | `:core:designsystem` (`codigo/apps/app-android/core/designsystem`) | Papéis semânticos claro/escuro transcritos de `tokens.json` em `theme/MfpColorTokens.kt` (cabeçalho "não edite à mão; regenere quando os tokens mudarem"), consumidos por `MfpTheme` (M3, sem cor dinâmica); tipografia de `tokens.json > typography` mapeada para os papéis do M3 em `MfpType.kt` | Não empacotadas: cai na fonte do sistema | Gerador (ADR-0025); `res/font/` (ADR-0029) |
+| iOS / iPadOS | target `MFPDesignSystem` do pacote `Packages/Core` (`codigo/apps/app-ios`) | Cores claro/escuro transcritas em `Tokens.swift` (extensão `Color` com par claro/escuro, sem asset catalog); `MfpCard`, `MfpPrimaryButtonStyle` | `Font.custom("DM Sans"/"Fraunces", relativeTo:)` declarado, mas arquivos não empacotados: cai na fonte do sistema | Gerador com Color Sets (ADR-0025); fontes no bundle + `UIAppFonts` (ADR-0029) |
+| Web (`web-app`, `web-admin-app`, `landing-page`) | `@mfp/ui` (`codigo/pacotes/ui-web`) | `@mfp/ui/styles.css` faz `@import` de `tokens/tokens.css` e de `componentes/mfp-components.css` **daqui de `05-design`** (sem cópia); cada app hospedeiro importa `@mfp/ui/styles.css` uma vez (remotes do `web-app` não reimportam) | `tokens.css` declara as famílias, mas não há `@font-face` auto-hospedado: cai na pilha de fallback | `@mfp/design-tokens` (gerador; o `@import` passa a apontar para o CSS gerado sem mudar a API de `@mfp/ui`); WOFF2 auto-hospedadas (ADR-0029) |
+
+Regra até o gerador existir: mudar um token = mudar `tokens.json` **e** `tokens.css` (conferidos à mão) **e** as transcrições de Android (`MfpColorTokens.kt`) e iOS (`Tokens.swift`). Catálogo de módulos: [`09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md).
+
 ## 1. Resumo das versões
 
 | | Android | iOS / iPadOS | Web |
 |---|---|---|---|
 | Mínimo | `minSdk 30` (Android 11) | iOS 26 / iPadOS 26 | Navegadores *evergreen* (duas últimas versões); detalhar no RNF de compatibilidade |
-| Alvo | `targetSdk`/`compileSdk` = o nível exigido pela Google Play na data de publicação (hoje ≥ 36, Android 16) | SDK do Xcode corrente (26.x ou superior) | — |
+| Alvo | `targetSdk`/`compileSdk` = o nível exigido pela Google Play na data de publicação; a fundação usa `compileSdk` 37.1 e `targetSdk` 37 ([versões](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#71-android-codigoappsapp-android)) | SDK do Xcode corrente (26.x ou superior) | — |
 | UI | Jetpack Compose + Material 3 (`androidx.compose.material3`, `material3-adaptive`) | SwiftUI (UIKit só onde a SwiftUI não cobrir) | React (web-app, web-admin-app, landing-page) |
 | Aparelhos | Celulares, foldables, tablets, ChromeOS | iPhone e iPad (universal — proposta) | Celular, tablet, desktop |
-| Módulo de design system no código | `:core:designsystem` | `MFPDesignSystem` | `@mfp/ui` (+ `@mfp/design-tokens`) |
+| Módulo de design system no código | `:core:designsystem` | `MFPDesignSystem` (target do pacote `Packages/Core`) | `@mfp/ui` (`@mfp/design-tokens` quando o gerador existir) |
 
 Nomes dos módulos conforme [`03-arquitetura/01-sistema/09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md) (ADR-0031, ADR-0032).
 
@@ -128,7 +140,7 @@ Como o mínimo é o 26, **não há caminho de compatibilidade** para o design pr
 
 ### 3.3 Cores e tipografia no SwiftUI
 
-- Cores geradas como *Color Sets* no asset catalog com aparência *Any* e *Dark* (um por papel semântico) + extensão `Color.mfp.*`/`ShapeStyle` (ADR-0025). `AccentColor` = `action-primary-bg`.
+- Cores geradas como *Color Sets* no asset catalog com aparência *Any* e *Dark* (um por papel semântico) + extensão `Color.mfp.*`/`ShapeStyle` (ADR-0025). `AccentColor` = `action-primary-bg`. Hoje: transcritas em `Tokens.swift`, sem asset catalog (seção 0).
 - Fontes com `Font.custom("DM Sans", size: 16, relativeTo: .body)` para escalar com Dynamic Type (tabela em [`adaptatividade.md`](adaptatividade.md#61-escala-tipográfica-por-plataforma)).
 - Alvos de toque de 44 pt mínimos; preferir 48.
 
@@ -143,7 +155,7 @@ Como o mínimo é o 26, **não há caminho de compatibilidade** para o design pr
 
 ## 4. Web (web-app, web-admin-app, landing-page)
 
-- Consome `tokens.css` (gerado) e uma biblioteca React própria (`@mfp/ui`, proposta no ADR-0026) que usa as classes de [`componentes/mfp-components.css`](componentes/mfp-components.css) como referência.
+- Consome `tokens.css` e a biblioteca React própria `@mfp/ui` (ADR-0026; `codigo/pacotes/ui-web`), cuja folha `@mfp/ui/styles.css` importa `tokens.css` e [`componentes/mfp-components.css`](componentes/mfp-components.css) sem copiá-los. Hoje `tokens.css` é mantido à mão; com o gerador (ADR-0025) passa a ser gerado (seção 0).
 - `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` + `env(safe-area-inset-*)` (o CSS de referência já usa).
 - Tema: `prefers-color-scheme` + `data-theme` para o seletor do app; `<meta name="theme-color">` com `bg-app` claro e escuro.
 - Compartilhar convite no web-app: Web Share API quando existir; senão, "Copiar link".
@@ -189,6 +201,8 @@ DM Sans e Fraunces (SIL OFL 1.1) **empacotadas nos apps**, sem download em tempo
 
 O texto da licença OFL vai junto (tela "Licenças" nos apps; arquivo no repositório de código).
 
+**Pendente:** nenhuma plataforma empacota as fontes ainda (seção 0).
+
 ---
 
 ## 6. Iconografia
@@ -218,5 +232,5 @@ SF Symbols só podem ser usados em plataformas Apple (licença), por isso não s
 1. Confirmar que **não** haverá cor dinâmica no Android, nem como opção do usuário.
 2. App iOS universal (iPhone + iPad) já no lançamento? E "Designed for iPad" no Mac?
 3. Aprovar Lucide como conjunto de ícones (alternativa: Material Symbols Rounded, Apache 2.0).
-4. Onde ficam a configuração do Style Dictionary e os artefatos gerados dentro de `codigo/` (ver ADR-0025)?
+4. Onde ficam a configuração do Style Dictionary e os artefatos gerados dentro de `codigo/` (ver ADR-0025)? Proposta parcial: configuração em `codigo/pacotes/design-tokens` (`@mfp/design-tokens`, hoje só README); falta decidir se Kotlin/Swift gerados são escritos direto em `:core:designsystem`/`MFPDesignSystem` (versionados) ou gerados no build de cada app.
 5. Suporte a ChromeOS e a Android XR/TV: fora de escopo por enquanto? Proposta: ChromeOS "funciona" (é janela redimensionável), demais fora.
