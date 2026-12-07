@@ -1,0 +1,36 @@
+// swift-tools-version: 6.2
+// Núcleo técnico compartilhado (módulos `core`). Não depende de nenhuma feature.
+// Mínimo 6.2 por limitação do toolchain local; o projeto usa Swift 6.4.3 (.swift-version).
+import PackageDescription
+
+let package = Package(
+    name: "Core",
+    platforms: [.iOS(.v26), .macOS(.v26)],
+    products: [
+        .library(name: "MFPCommon", targets: ["MFPCommon"]),
+        .library(name: "MFPContracts", targets: ["MFPContracts"]),
+        .library(name: "MFPConfig", targets: ["MFPConfig"]),
+        .library(name: "MFPAuth", targets: ["MFPAuth"]),
+        .library(name: "MFPNetworking", targets: ["MFPNetworking"]),
+        .library(name: "MFPNavigation", targets: ["MFPNavigation"]),
+        .library(name: "MFPDesignSystem", targets: ["MFPDesignSystem"]),
+        .library(name: "MFPStorage", targets: ["MFPStorage"]),
+        .library(name: "MFPTelemetry", targets: ["MFPTelemetry"]),
+        .library(name: "MFPTesting", targets: ["MFPTesting"]),
+    ],
+    targets: [
+        .target(name: "MFPCommon"),
+        .target(name: "MFPContracts"),
+        .target(name: "MFPConfig"),
+        .target(name: "MFPAuth", dependencies: ["MFPCommon"]),
+        .target(name: "MFPNetworking", dependencies: ["MFPCommon", "MFPContracts", "MFPAuth"]),
+        .target(name: "MFPNavigation"),
+        .target(name: "MFPDesignSystem"),
+        .target(name: "MFPStorage", dependencies: ["MFPCommon"]),
+        .target(name: "MFPTelemetry"),
+        .target(name: "MFPTesting", dependencies: ["MFPCommon", "MFPAuth", "MFPNetworking", "MFPContracts"]),
+        .testTarget(name: "MFPNetworkingTests", dependencies: ["MFPNetworking", "MFPTesting", "MFPContracts", "MFPAuth", "MFPCommon"]),
+        .testTarget(name: "MFPNavigationTests", dependencies: ["MFPNavigation"]),
+    ],
+    swiftLanguageModes: [.v6]
+)
