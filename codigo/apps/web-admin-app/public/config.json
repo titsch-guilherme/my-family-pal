@@ -1,0 +1,9 @@
+{
+  "environment": "local",
+  "apiBaseUrl": "",
+  "agentBaseUrl": "",
+  "auth": { "mode": "dev" },
+  "remotes": {},
+  "flags": { "dev.fakeAdapters": true },
+  "telemetry": { "sink": "console", "sampleRate": 1 }
+}
