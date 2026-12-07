@@ -1,3 +1,48 @@
+---
+id: COMP-app-ios
+status: rascunho
+deriva_de: [03-arquitetura/02-por-componente/app-ios, 02-requisitos-nao-funcionais/02-por-componente/app-ios]
+afeta: [api-agente, servicos-cqrs]
+atualizado: 2026-12-07
+---
+
 # app-ios
 
-App nativo iOS (Swift).
+Experiência nativa do My Family Pal no iPhone e iPad, com todas as funcionalidades dos módulos ativos e o chat com o assistente.
+
+## Resumo
+
+| Item | Valor |
+|---|---|
+| Tipo | App nativo móvel |
+| Stack | Swift, SwiftUI; iOS mínimo 26; distribuído pela App Store |
+| Dono | A definir |
+| Status | rascunho |
+
+## Requisitos de origem
+
+- RF: `01-requisitos-funcionais/` (todos os módulos ativos)
+- RNF específicos do componente: compatibilidade (iOS 26), usabilidade-e-acessibilidade (dark mode, iPad), seguranca, `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`
+
+## Arquitetura, RNF e código
+
+- RNF: [`02-requisitos-nao-funcionais/02-por-componente/app-ios`](../../02-requisitos-nao-funcionais/02-por-componente/app-ios/README.md) (e os compartilhados em `02-requisitos-nao-funcionais/01-sistema`)
+- Arquitetura: [`03-arquitetura/02-por-componente/app-ios`](../../03-arquitetura/02-por-componente/app-ios/README.md)
+- Código: [`codigo/apps/app-ios`](../../codigo/apps/app-ios/README.md) (esta pasta só tem documentação)
+
+## URLs por ambiente
+
+| Ambiente | Acesso |
+|---|---|
+| prod | App Store (sem URL web). Consome `https://my-family-pal.com/api` e `/agent` |
+| dev | TestFlight. Consome `https://dev.my-family-pal.com/api` e `/agent` |
+
+Novos ambientes (`test.`, `performance-test.`) seguem o mesmo padrão; ambiente é parâmetro (ver `03-arquitetura/01-sistema/07-infraestrutura`).
+
+## Notas
+
+Invariante: Swift nativo (`AGENTS.md`, seção 1). Links de convite abrem o app por Universal Links (arquivos em `/.well-known/` servidos pela `landing-page`).
+
+## Documentação local
+
+- [`docs/decisoes`](docs/decisoes/README.md) e [`docs/runbook`](docs/runbook/README.md), conforme o modelo `_template-componente`.

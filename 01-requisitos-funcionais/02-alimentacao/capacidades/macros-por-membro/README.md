@@ -1,3 +1,44 @@
+---
+id: CAP-ALI-MACRO
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros]
+afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
+atualizado: 2026-12-07
+---
+
 # macros-por-membro
 
-Metas de macronutrientes por membro.
+## Resumo
+
+Meta **diária** de macronutrientes (proteína, carboidrato, gordura, em gramas) de cada membro. É opcional e individual: o [cardápio semanal](../cardapio-semanal/README.md) considera apenas os membros que têm meta. A meta de um menor é definida e alterada pelo responsável, com autonomia total (`RN-IDF-MEMBRO-005`). **Metas são dados de saúde.**
+
+## Atores
+
+Membro adulto (própria meta), responsável (meta do menor), menor com conta vinculada (só vê a própria [sugestão IDF-P-09]), assistente.
+
+## Requisitos
+
+| ID | Título | Origem | Status |
+|---|---|---|---|
+| RF-ALI-MACRO-001 | Definir a própria meta de macros | pedido (iteração 1) | rascunho |
+| RF-ALI-MACRO-002 | Definir a meta de macros de um menor | pedido (iterações 1 e 3) | rascunho |
+| RF-ALI-MACRO-003 | Ver meta de macros | pedido (iteração 1) | rascunho |
+| RF-ALI-MACRO-004 | Alterar meta de macros | derivado; [sugestão ALI-P-16] | rascunho |
+| RF-ALI-MACRO-005 | Remover meta de macros | derivado | rascunho |
+| RF-ALI-MACRO-006 | Meta de outro adulto por delegação | [sugestão ALI-P-19] | rascunho |
+| RF-ALI-MACRO-007 | Visibilidade da meta entre membros | [sugestão ALI-P-17]; `IDF-P-12` | rascunho |
+| RF-ALI-MACRO-008 | Histórico de alterações da meta | [sugestão ALI-P-16] | rascunho |
+
+## Documentos
+
+- [Histórias de usuário](historias-de-usuario/README.md)
+- [Regras de negócio](regras-de-negocio/README.md)
+- [Fluxos](fluxos/README.md)
+- [Uso via assistente](uso-via-assistente/README.md)
+
+## Relações
+
+- Matriz de permissões e menor: `01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio` (`RN-IDF-MEMBRO-005`, `-007`, `-012`).
+- Design: o perfil do menor (`05-design/prototipos/1-auth-e-convite/Menor.dc.html`) traz o atalho "Metas diárias de macros". A tela de metas de macros não existe nos protótipos atuais (lacuna de design).
+- **Dado sensível (saúde; menores):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
+- Perguntas em aberto: `ALI-P-02`, `ALI-P-15`, `ALI-P-16`, `ALI-P-17`, `ALI-P-19` no [README do módulo](../../README.md#perguntas-em-aberto).

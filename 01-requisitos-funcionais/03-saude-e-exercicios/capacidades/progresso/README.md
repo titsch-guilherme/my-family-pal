@@ -1,3 +1,42 @@
+---
+id: CAP-SAU-PROGRESSO
+status: rascunho
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/prototipos/0-prototipo-inicial]
+afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
+atualizado: 2026-12-07
+---
+
 # progresso
 
-Registro de progresso por objetivo (peso, medidas).
+## Resumo
+
+Registro de **progresso** (peso, medidas, desempenho) de um membro **ligado a um objetivo**: valor, data e nota opcional, com histórico e gráfico. É a capacidade de uso mais frequente do módulo, em especial pelo assistente ("Registra que o Pedro pesou 54,2 kg hoje"). **Dado de saúde.**
+
+## Atores
+
+Membro adulto e administrador (o próprio progresso), responsável (progresso do menor), menor com conta vinculada (registra o **próprio** progresso [sugestão IDF-P-09]), assistente.
+
+## Requisitos
+
+| ID | Título | Origem | Status |
+|---|---|---|---|
+| RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | pedido (iteração 1: "inserir progress para um objetivo"), protótipo `Objetivo` | rascunho |
+| RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | protótipo `Objetivo` | rascunho |
+| RF-SAU-PROGRESSO-003 | Editar registro | derivado | rascunho |
+| RF-SAU-PROGRESSO-004 | Excluir registro | derivado | rascunho |
+| RF-SAU-PROGRESSO-005 | Registrar medida quando não há objetivo | protótipo `Assistente`; [sugestão SAU-P-07] | rascunho |
+| RF-SAU-PROGRESSO-006 | Registrar progresso de um menor e do próprio menor com conta | pedido (iteração 3); [sugestão IDF-P-09] | rascunho |
+
+## Documentos
+
+- [Histórias de usuário](historias-de-usuario/README.md)
+- [Regras de negócio](regras-de-negocio/README.md)
+- [Fluxos](fluxos/README.md)
+- [Uso via assistente](uso-via-assistente/README.md)
+
+## Relações
+
+- Design: `05-design/prototipos/0-prototipo-inicial/Objetivo.dc.html` (gráfico de barras "8 semanas atrás — hoje", formulário "Registrar progresso": valor e data, "Salvar registro") e `Assistente.dc.html`.
+- Depende de: `01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos`.
+- **Dado sensível (saúde; menores):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
+- Perguntas em aberto: `SAU-P-01`, `SAU-P-07`, `SAU-P-08`, `SAU-P-09` no [README do módulo](../../README.md#perguntas-em-aberto).

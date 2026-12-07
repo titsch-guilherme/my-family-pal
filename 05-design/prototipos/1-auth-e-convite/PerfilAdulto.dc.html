@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Perfil de membro adulto</title>
+<script src="../0-prototipo-inicial/_runtime/react.js"></script>
+<script src="../0-prototipo-inicial/_runtime/react-dom.js"></script>
+<script src="../0-prototipo-inicial/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="_proto/proto.css">
+</helmet>
+<div class="proto" data-theme="{{theme}}">
+  <div class="mfp-app proto-screen">
+    <header class="mfp-top-bar">
+      <a class="mfp-icon-button mfp-icon-button--outline" href="{{backHref}}" aria-label="Voltar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+      </a>
+      <div class="mfp-top-bar__titles"><h1 class="mfp-top-bar__title">{{screenTitle}}</h1></div>
+    </header>
+
+    <main class="mfp-screen__body" style="gap:var(--mfp-space-4)">
+      <section class="mfp-card">
+        <div class="mfp-card__header">
+          <span class="{{avatarClass}}" aria-hidden="true">{{init}}</span>
+          <span style="flex:1;min-width:0">
+            <span class="mfp-text-title" style="display:block">{{name}}</span>
+            <span class="mfp-text-body-sm mfp-text-secondary" style="display:block">{{meta}}</span>
+          </span>
+          <sc-if value="{{hasBadge}}"><span class="mfp-badge mfp-badge--success">Ativo</span></sc-if>
+        </div>
+        <dl class="proto-facts" style="margin-top:16px">
+          <sc-for list="{{facts}}" as="f"><dt>{{f.k}}</dt><dd>{{f.v}}</dd></sc-for>
+        </dl>
+      </section>
+
+      <sc-if value="{{hasNote}}">
+        <div class="mfp-banner mfp-banner--info">
+          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5v.5"></path></svg>
+          <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">{{note}}</p></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{hasActions}}">
+        <div class="mfp-stack">
+          <sc-for list="{{actions}}" as="a">
+            <sc-if value="{{a.isLink}}"><a class="{{a.cls}}" href="{{a.href}}">{{a.label}}</a></sc-if>
+            <sc-if value="{{a.isAction}}"><button type="button" class="{{a.cls}}" onClick="{{a.act}}">{{a.label}}</button></sc-if>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{hasPrivacy}}">
+        <p class="mfp-text-caption mfp-text-secondary" style="line-height:1.5">{{privacy}}</p>
+      </sc-if>
+    </main>
+
+    <sc-if value="{{hasDialog}}">
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained"></div>
+        <section class="mfp-dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t">
+          <sc-if value="{{dialogDanger}}">
+            <svg class="mfp-dialog__icon" style="color:var(--mfp-danger-fg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"></path><path d="M12 10v5M12 18v.5"></path></svg>
+          </sc-if>
+          <h2 class="mfp-dialog__title" id="dlg-t">{{dialogTitle}}</h2>
+          <sc-if value="{{dialogBody}}"><p class="mfp-dialog__body">{{dialogBody}}</p></sc-if>
+          <sc-if value="{{dialogHasItems}}">
+            <ul class="proto-consequences"><sc-for list="{{dialogItems}}" as="d"><li>{{d}}</li></sc-for></ul>
+          </sc-if>
+          <sc-if value="{{dialogHasField}}">
+            <div class="mfp-field">
+              <label class="mfp-field__label" for="nome">Nome</label>
+              <input class="mfp-field__input" id="nome" type="text" maxlength="60" value="{{renameValue}}" onChange="{{onRename}}" aria-describedby="nome-h">
+              <p class="mfp-field__help" id="nome-h">Aparece para toda a família. Até 60 caracteres.</p>
+            </div>
+          </sc-if>
+          <div class="mfp-dialog__actions">
+            <button type="button" class="mfp-button mfp-button--text" onClick="{{closeDialog}}">{{dialogCancel}}</button>
+            <button type="button" class="{{dialogConfirmCls}}" disabled="{{dialogConfirmDisabled}}" onClick="{{confirm}}">{{dialogConfirm}}</button>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+  </div>
+
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const state = st.state || q.get('state') || 'adminVeMembro';
+    const defs = [
+      ['adminVeMembro', 'Administrador vê Marina (Membro)'],
+      ['adminVeAdmin', 'Administrador vê Marina (Administrador)'],
+      ['membroVeOutro', 'Membro vê Guilherme (sem ações)'],
+      ['proprioAdmin', 'Próprio perfil · administrador (há outro)'],
+      ['proprioUltimoAdmin', 'Próprio perfil · único administrador'],
+      ['proprioUnicoAdulto', 'Próprio perfil · único adulto da família'],
+      ['proprioMembro', 'Próprio perfil · Membro (Marina)'],
+      ['semFamilia', 'Próprio perfil · ainda sem família'],
+      ['confirmarPromover', 'Confirmar: tornar administrador'],
+      ['confirmarRebaixar', 'Confirmar: remover papel de administrador'],
+      ['confirmarRemover', 'Confirmar: remover Marina da família'],
+      ['confirmarSair', 'Confirmar: sair da família'],
+      ['sairBloqueado', 'Sair bloqueado (único administrador)'],
+      ['confirmarSairUnico', 'Confirmar: sair sendo o único adulto'],
+      ['confirmarSairConta', 'Confirmar: sair da conta'],
+      ['editarNome', 'Editar o próprio nome']
+    ];
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const go = (s) => () => this.setState({ state: s, base: baseState, rename: undefined });
+    const B = (variant, label, act) => ({ cls: 'mfp-button ' + variant + ' mfp-button--block', label, act, isAction: true, isLink: false });
+    const marina = { init: 'M', tone: 2, name: 'Marina' };
+    const gui = { init: 'G', tone: 1, name: 'Guilherme' };
+    const P = {
+      adminVeMembro: { who: marina, role: 'Membro', actions: () => [B('mfp-button--secondary', 'Tornar administrador', go('confirmarPromover')), B('mfp-button--danger', 'Remover da família', go('confirmarRemover'))], privacy: true, tbc: 'IDF-P-03, IDF-P-12' },
+      adminVeAdmin: { who: marina, role: 'Administrador', actions: () => [B('mfp-button--outline', 'Remover papel de administrador', go('confirmarRebaixar')), B('mfp-button--danger', 'Remover da família', go('confirmarRemover'))], privacy: true, tbc: 'IDF-P-03, IDF-P-12' },
+      membroVeOutro: { who: gui, role: 'Administrador', actions: () => [], privacy: true, back: 'Familia.dc.html?state=membro', tbc: 'IDF-P-08, IDF-P-12' },
+      proprioAdmin: { who: gui, own: true, role: 'Administrador', actions: () => [B('mfp-button--outline', 'Editar nome', go('editarNome')), B('mfp-button--outline', 'Remover meu papel de administrador', go('confirmarRebaixar')), B('mfp-button--danger', 'Sair da família', go('confirmarSair')), B('mfp-button--text', 'Sair da conta', go('confirmarSairConta'))], tbc: 'IDF-P-03' },
+      proprioUltimoAdmin: { who: gui, own: true, role: 'Administrador', note: 'Você é o único administrador. A família precisa de pelo menos um; para deixar o papel ou sair, torne outro adulto administrador antes.', actions: () => [B('mfp-button--outline', 'Editar nome', go('editarNome')), B('mfp-button--danger', 'Sair da família', go('sairBloqueado')), B('mfp-button--text', 'Sair da conta', go('confirmarSairConta'))], tbc: 'IDF-P-03' },
+      proprioUnicoAdulto: { who: gui, own: true, role: 'Administrador', note: 'Você é o único adulto da família. Se sair, a família é excluída.', actions: () => [B('mfp-button--outline', 'Editar nome', go('editarNome')), B('mfp-button--danger', 'Sair da família', go('confirmarSairUnico')), B('mfp-button--text', 'Sair da conta', go('confirmarSairConta'))], tbc: 'IDF-P-11' },
+      proprioMembro: { who: marina, own: true, role: 'Membro', actions: () => [B('mfp-button--outline', 'Editar nome', go('editarNome')), B('mfp-button--danger', 'Sair da família', go('confirmarSair')), B('mfp-button--text', 'Sair da conta', go('confirmarSairConta'))], back: 'Familia.dc.html?state=membro', tbc: 'IDF-P-11' },
+      semFamilia: { who: gui, own: true, noFamily: true, actions: () => [B('mfp-button--outline', 'Sair da conta', go('confirmarSairConta'))], back: 'CriarFamilia.dc.html', tbc: 'IDF-P-06' }
+    };
+    const baseFor = { confirmarPromover: 'adminVeMembro', confirmarRebaixar: 'adminVeAdmin', confirmarRemover: 'adminVeMembro', confirmarSair: 'proprioMembro', sairBloqueado: 'proprioUltimoAdmin', confirmarSairUnico: 'proprioUnicoAdulto', confirmarSairConta: 'proprioAdmin', editarNome: 'proprioAdmin' };
+    const baseState = P[state] ? state : (st.base && P[st.base] ? st.base : baseFor[state]);
+    const p = P[baseState];
+    const who = p.who;
+    const ownName = st.ownName && p.own ? st.ownName : who.name;
+    const displayName = p.own ? ownName : who.name;
+    const email = who === gui ? 'guilherme@exemplo.com' : 'marina@exemplo.com';
+    const facts = p.noFamily
+      ? [{ k: 'E-mail', v: email }, { k: 'Família', v: 'nenhuma ainda' }]
+      : (p.own
+        ? [{ k: 'E-mail', v: email }, { k: 'Papel', v: p.role }, { k: 'Status', v: 'Ativo' }, { k: 'Família', v: 'Família de Guilherme' }]
+        : [{ k: 'Papel', v: p.role }, { k: 'Status', v: 'Ativo' }]);
+    const D = {
+      confirmarPromover: { title: 'Tornar Marina administrador?', body: 'Marina poderá convidar e remover membros, adicionar e gerenciar menores, mudar papéis e renomear a família.', confirm: 'Tornar administrador', cls: 'mfp-button--primary', href: 'PerfilAdulto.dc.html?state=adminVeAdmin' },
+      confirmarRebaixar: baseState === 'proprioAdmin'
+        ? { title: 'Deixar de ser administrador?', body: 'Você continua na família como Membro. Só um administrador pode devolver o papel a você.', confirm: 'Deixar de ser administrador', cls: 'mfp-button--primary', href: 'Familia.dc.html' }
+        : { title: 'Remover o papel de administrador de Marina?', body: 'Marina continua na família como Membro.', confirm: 'Remover papel', cls: 'mfp-button--primary', href: 'PerfilAdulto.dc.html?state=adminVeMembro' },
+      confirmarRemover: { danger: true, title: 'Remover Marina da família?', items: ['Marina perde o acesso agora, em todos os dispositivos e no assistente.', 'Os dados pessoais de Marina (metas, objetivos, progresso, treinos) deixam a família.', 'As receitas que Marina criou continuam na família.'], confirm: 'Remover da família', cls: 'mfp-button--danger', href: 'Familia.dc.html' },
+      confirmarSair: { danger: true, title: 'Sair da família de Guilherme?', items: ['Você perde o acesso ao cardápio, às metas e aos registros da família.', 'Seus dados pessoais (metas, objetivos, progresso, treinos) deixam a família; as receitas que você criou continuam.', 'Para voltar, você precisará de um novo convite.'], confirm: 'Sair da família', cls: 'mfp-button--danger', href: 'CriarFamilia.dc.html' },
+      sairBloqueado: { title: 'Antes de sair, escolha outro administrador', body: 'Você é o único administrador. Torne outro adulto administrador antes de sair.', cancel: 'Agora não', confirm: 'Ver membros', cls: 'mfp-button--primary', href: 'Familia.dc.html' },
+      confirmarSairUnico: { danger: true, title: 'Sair e excluir a família?', items: ['Você é o único adulto da família. Sair exclui a família, os perfis de menores e todos os dados.', 'Os convites pendentes deixam de funcionar.', 'Não dá para desfazer.'], confirm: 'Sair e excluir a família', cls: 'mfp-button--danger', href: 'CriarFamilia.dc.html' },
+      confirmarSairConta: { title: 'Sair da conta neste dispositivo?', body: p.noFamily ? 'Você pode entrar de novo com a mesma conta Google quando quiser.' : 'Você continua na família e pode entrar de novo quando quiser.', confirm: 'Sair da conta', cls: 'mfp-button--primary', href: 'Login.dc.html' },
+      editarNome: { title: 'Editar nome', field: true, confirm: 'Salvar', cls: 'mfp-button--primary', href: '#' }
+    };
+    const d = P[state] ? null : D[state];
+    const renameValue = st.rename !== undefined ? st.rename : displayName;
+    const renameEmpty = renameValue.trim().length === 0;
+    const actions = p.actions();
+    return {
+      theme, themes, state,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value, base: undefined, rename: undefined }),
+      tbc: p.tbc || '',
+      backHref: p.back || 'Familia.dc.html',
+      screenTitle: p.own ? 'Seu perfil' : who.name,
+      avatarClass: 'mfp-avatar mfp-avatar--lg mfp-avatar--tone-' + who.tone,
+      init: displayName[0] || who.init,
+      name: displayName + (p.own ? ' (você)' : ''),
+      meta: p.noFamily ? 'Conta Google' : 'Conta Google · ' + p.role,
+      hasBadge: !p.noFamily,
+      facts,
+      hasNote: !!p.note, note: p.note || '',
+      hasActions: actions.length > 0, actions,
+      hasPrivacy: !!p.privacy,
+      privacy: 'Metas, objetivos, progresso e treinos de ' + who.name + ' não aparecem para outros adultos.',
+      hasDialog: !!d,
+      dialogDanger: !!(d && d.danger),
+      dialogTitle: d ? d.title : '',
+      dialogBody: d && d.body ? d.body : '',
+      dialogHasItems: !!(d && d.items), dialogItems: (d && d.items) || [],
+      dialogHasField: !!(d && d.field),
+      dialogCancel: (d && d.cancel) || 'Cancelar',
+      dialogConfirm: d ? d.confirm : '',
+      dialogConfirmCls: 'mfp-button ' + (d ? d.cls : ''),
+      dialogConfirmDisabled: !!(d && d.field && renameEmpty),
+      renameValue,
+      onRename: (e) => this.setState({ rename: e.target.value }),
+      confirm: () => {
+        if (d && d.field) { this.setState({ state: baseState, base: undefined, rename: undefined, ownName: renameValue.trim() }); return; }
+        if (d) window.location.href = d.href;
+      },
+      closeDialog: () => this.setState({ state: baseState, base: undefined, rename: undefined })
+    };
+  }
+}
+</script>
+</body>
+</html>

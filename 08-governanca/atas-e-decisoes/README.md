@@ -1,3 +1,30 @@
-# atas-e-decisoes
+---
+id: GOV-ATAS
+status: rascunho
+deriva_de: [AGENTS.md, 09-memoria-multi-sessao]
+afeta: [08-governanca]
+atualizado: 2026-12-07
+---
 
-Registro de reuniões e decisões de produto.
+# Atas e decisões
+
+Uma ata por iteração de trabalho, no formato `AAAA-MM-DD-iteracao-NN.md`. Registra **o que o responsável decidiu**, **o que os agentes propuseram** (aguardando aprovação) e **os próximos passos**. Não substitui os ADRs (que guardam o raciocínio de cada decisão estrutural) nem o log da memória multi-sessão (`09-memoria-multi-sessao/`, que registra o que foi feito); a ata é o ponto de entrada para ambos.
+
+## Estrutura de uma ata
+
+1. **Decisões do responsável** (valem; documentos devem refleti-las).
+2. **Decisões propostas** (status `proposto`; lista de ADRs e outros itens).
+3. **Pontos de atenção** (inconsistências encontradas, riscos novos).
+4. **Próximos passos**.
+
+## Índice
+
+| Ata | Iteração | Resumo |
+|---|---|---|
+| [`2026-12-07-iteracao-05.md`](2026-12-07-iteracao-05.md) | 5 (prompt `98-prompt/2026-12-07-001-initial-review.md`) | Domínio `my-family-pal.com`, ambientes, AWS multi-conta, Cognito, mobile (minSdk 30, iOS 26), dark mode/foldable/tablet, código em `codigo/`; 30 ADRs propostos |
+
+## Regras
+
+- Uma decisão só entra na seção 1 se o responsável a tomou explicitamente.
+- Decisão estrutural gera ADR; a ata só aponta para ele.
+- Atas aprovadas não são editadas; correção entra na ata seguinte.

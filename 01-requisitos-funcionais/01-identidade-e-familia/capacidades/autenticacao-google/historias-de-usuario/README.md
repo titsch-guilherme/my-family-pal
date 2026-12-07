@@ -1,0 +1,192 @@
+---
+id: HU-IDF-AUTH
+status: rascunho
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
+afeta: [app-android, app-ios, web-app, servico-identidade-familia]
+atualizado: 2026-12-07
+---
+
+# historias-de-usuario — autenticacao-google
+
+### RF-IDF-AUTH-001 — Splash padrão do sistema operacional
+
+**Como** visitante ou usuário, **quero** ver a abertura padrão do meu sistema ao abrir o app, **para** ter uma entrada rápida e familiar.
+
+- Origem: pedido (iteração 3). Regras: `RN-IDF-AUTH-009`. Fluxos: `FL-IDF-AUTH-01`, `FL-IDF-AUTH-02`.
+- Componentes: app-android, app-ios.
+
+```gherkin
+Cenário: Abertura do app no Android ou iOS
+  Dado que o app está fechado
+  Quando o usuário abre o app
+  Então é exibida a splash screen padrão da plataforma, com o ícone do app
+  E não há tela de abertura própria desenhada pelo app
+
+Cenário: Fim da splash sem sessão
+  Dado que não há sessão válida no dispositivo
+  Quando a splash termina
+  Então o app mostra a tela de introdução (RF-IDF-AUTH-002)
+
+Cenário: Fim da splash com sessão
+  Dado que há sessão válida no dispositivo
+  Quando a splash termina
+  Então o app mostra o destino definido em RF-IDF-AUTH-005, sem passar pela introdução
+```
+
+### RF-IDF-AUTH-002 — Tela de introdução
+
+**Como** visitante, **quero** uma tela simples que explique o app e tenha um único jeito de entrar, **para** começar sem precisar decidir nada.
+
+- Origem: pedido (iteração 3), protótipo `05-design/prototipos/1-auth-e-convite/Login.dc.html`. Regras: `RN-IDF-AUTH-001`, `RN-IDF-AUTH-008`. Fluxo: `FL-IDF-AUTH-01`.
+- Componentes: app-android, app-ios, web-app.
+
+```gherkin
+Cenário: Conteúdo da introdução
+  Dado que o visitante está na tela de introdução
+  Então ele vê o nome My Family Pal, uma frase que resume a proposta e uma prévia ilustrativa do app
+  E vê um único botão de ação, "Continuar com Google"
+  E vê a orientação "Recebeu um convite? Abra o link que a pessoa enviou e ele leva você direto para a família."
+  E vê que, ao continuar, concorda com os Termos de Uso e a Política de Privacidade, com links para ambos
+
+Cenário: Não há outros meios de entrada
+  Dado que o visitante está na tela de introdução
+  Então não há campos de e-mail e senha, nem botões de outros provedores, nem opção de cadastro separada
+```
+
+### RF-IDF-AUTH-003 — Entrar com conta Google
+
+**Como** visitante, **quero** entrar com a minha conta Google, **para** não criar outra senha.
+
+- Origem: pedido (iterações 1 e 3). Regras: `RN-IDF-AUTH-001`, `RN-IDF-AUTH-002`. Fluxos: `FL-IDF-AUTH-01`, `FL-IDF-AUTH-03`.
+- Componentes: app-android, app-ios, web-app, servico-identidade-familia.
+
+```gherkin
+Cenário: Login bem-sucedido
+  Dado que o visitante está na tela de introdução
+  Quando ele toca em "Continuar com Google"
+  E escolhe uma conta Google e autoriza o acesso na tela do Google
+  Então o app cria a sessão do usuário
+  E leva o usuário ao destino definido em RF-IDF-AUTH-005
+
+Cenário: Mesma conta em outro dispositivo
+  Dado que o usuário já entrou com a conta Google "ana@exemplo.com" no celular
+  Quando ele entra com a mesma conta em outro dispositivo ou no web-app
+  Então ele é reconhecido como o mesmo usuário e vê a mesma família e os mesmos dados
+```
+
+### RF-IDF-AUTH-004 — Criação da conta no primeiro acesso
+
+**Como** visitante que entra pela primeira vez, **quero** que minha conta seja criada com os dados da conta Google, **para** não preencher cadastro.
+
+- Origem: pedido (iteração 1). Regras: `RN-IDF-AUTH-003`, `RN-IDF-AUTH-004`.
+
+```gherkin
+Cenário: Primeiro login de uma conta Google
+  Dado que a conta Google nunca entrou no My Family Pal
+  Quando o login com Google é concluído
+  Então é criada uma conta de usuário com o nome, o e-mail e a foto da conta Google
+  E nenhum formulário adicional de cadastro é exibido
+  E nenhuma família é criada automaticamente
+```
+
+### RF-IDF-AUTH-005 — Destino após o login [sugestão IDF-P-06]
+
+**Como** usuário que acabou de entrar, **quero** ir direto para o lugar certo, **para** não me perder logo no início.
+
+- Origem: pedido (iteração 3: "ao autenticar, o usuário entrará na área principal do app"); caso sem família é [sugestão IDF-P-06]. Regras: `RN-IDF-AUTH-004`, `RN-IDF-AUTH-005`.
+
+```gherkin
+Cenário: Usuário que já participa de uma família
+  Dado que o usuário é membro ativo de uma família
+  Quando o login é concluído
+  Então o app mostra a área principal (Início) dessa família
+
+Cenário: Login iniciado pelo aceite de convite
+  Dado que o usuário iniciou o login pelo botão "Entrar com Google e aceitar" de um convite válido
+  Quando o login é concluído
+  Então o aceite é processado conforme RF-IDF-CONVITE-010
+  E o app mostra o Início da família do convite
+
+Cenário: Usuário sem família e sem convite
+  Dado que o usuário não participa de nenhuma família
+  E o login não foi iniciado por um convite
+  Quando o login é concluído
+  Então o app mostra a tela "Criar sua família" (RF-IDF-FAMILIA-001)
+```
+
+### RF-IDF-AUTH-006 — Sessão mantida entre aberturas
+
+**Como** usuário, **quero** continuar conectado ao reabrir o app, **para** não precisar entrar toda vez.
+
+- Origem: protótipo (fluxo "Splash → Início"). Regras: `RN-IDF-AUTH-006`. Fluxo: `FL-IDF-AUTH-02`.
+
+```gherkin
+Cenário: Reabrir o app com sessão válida
+  Dado que o usuário entrou anteriormente e não saiu da conta
+  E a sessão continua válida
+  Quando ele reabre o app
+  Então ele vai da splash direto para o destino de RF-IDF-AUTH-005, sem passar pela introdução
+
+Cenário: Sessão expirada ou revogada
+  Dado que a sessão do usuário expirou ou foi revogada
+  Quando ele reabre o app ou faz uma ação
+  Então o app mostra a tela de introdução
+  E, após novo login, volta ao Início da família
+```
+
+### RF-IDF-AUTH-007 — Login cancelado ou com falha
+
+**Como** visitante, **quero** saber o que aconteceu quando o login não dá certo, **para** tentar de novo.
+
+- Origem: protótipo. Fluxo: `FL-IDF-AUTH-01` (A1, E1, E2).
+
+```gherkin
+Cenário: Usuário cancela a tela do Google
+  Dado que o visitante tocou em "Continuar com Google"
+  Quando ele fecha ou cancela a tela do Google
+  Então ele volta à tela de introdução sem mensagem de erro
+  E nenhuma conta é criada
+
+Cenário: Falha de rede ou do provedor
+  Dado que o visitante tocou em "Continuar com Google"
+  Quando o login falha por falta de conexão ou erro do provedor
+  Então o app mostra uma mensagem curta explicando que não foi possível entrar e a opção de tentar de novo
+  E nenhuma conta parcial é criada
+```
+
+### RF-IDF-AUTH-008 — Sair da conta
+
+**Como** usuário, **quero** sair da minha conta no dispositivo, **para** proteger meus dados ou trocar de conta.
+
+- Origem: necessário para troca de conta e dispositivos compartilhados. Regras: `RN-IDF-AUTH-007`. Fluxo: `FL-IDF-AUTH-04`.
+
+```gherkin
+Cenário: Sair da conta
+  Dado que o usuário está conectado
+  Quando ele escolhe "Sair da conta" no seu perfil e confirma
+  Então a sessão do dispositivo é encerrada
+  E o app mostra a tela de introdução
+  E nenhum dado da família continua visível no dispositivo
+
+Cenário: Sair da conta não é sair da família
+  Dado que o usuário saiu da conta
+  Quando ele entra de novo com a mesma conta Google
+  Então ele continua membro da mesma família, com o mesmo papel
+```
+
+### RF-IDF-AUTH-009 — Login no web-app
+
+**Como** usuário, **quero** entrar no web-app em `my-family-pal.com/app` com a mesma conta Google, **para** usar o app no computador.
+
+- Origem: segunda iteração (web-app com funcionalidades semelhantes). Regras: `RN-IDF-AUTH-002`.
+- Componentes: web-app.
+
+```gherkin
+Cenário: Acesso ao web-app sem sessão
+  Dado que o visitante abre my-family-pal.com/app sem sessão
+  Então ele vê a mesma introdução do app (sem splash) com "Continuar com Google"
+
+Cenário: Mesma regra de destino
+  Dado que o visitante entrou com Google no web-app
+  Então o destino segue RF-IDF-AUTH-005
+```
