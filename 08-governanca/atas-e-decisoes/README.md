@@ -1,3 +1,32 @@
-# atas-e-decisoes
+---
+id: GOV-ATAS
+status: rascunho
+deriva_de: [AGENTS.md, 09-memoria-multi-sessao, 98-prompt/2026-12-07-003-apps-arch.md]
+afeta: [08-governanca]
+atualizado: 2026-12-07
+---
 
-Registro de reuniões e decisões de produto.
+# Atas e decisões
+
+Uma ata por iteração de trabalho, no formato `AAAA-MM-DD-iteracao-NN.md` (ou `AAAA-MM-DD-<tema>.md`, como a ata da revisão do responsável). Registra **o que o responsável decidiu**, **o que os agentes propuseram** (aguardando aprovação) e **os próximos passos**. Não substitui os ADRs (que guardam o raciocínio de cada decisão estrutural) nem o log da memória multi-sessão (`09-memoria-multi-sessao/`, que registra o que foi feito); a ata é o ponto de entrada para ambos.
+
+## Estrutura de uma ata
+
+1. **Decisões do responsável** (valem; documentos devem refleti-las).
+2. **Decisões propostas** (status `proposto`; lista de ADRs e outros itens).
+3. **Pontos de atenção** (inconsistências encontradas, riscos novos).
+4. **Próximos passos**.
+
+## Índice
+
+| Ata | Iteração | Resumo |
+|---|---|---|
+| [`2026-12-07-iteracao-05.md`](2026-12-07-iteracao-05.md) | 5 (prompt `98-prompt/2026-12-07-001-initial-review.md`) | Domínio `my-family-pal.com`, ambientes, AWS multi-conta, Cognito, mobile (minSdk 30, iOS 26), dark mode/foldable/tablet, código em `codigo/`; 30 ADRs propostos |
+| [`2026-12-07-iteracao-06.md`](2026-12-07-iteracao-06.md) | 6 (prompt `98-prompt/2026-12-07-003-apps-arch.md`) | Arquitetura modular dos apps (`core`/`feature`), frontends React hexagonais com microfrontends no `web-app`, microsserviços Fastify com template, monorepo pnpm e fundação de código; ADRs 0031 a 0034 propostos; 20 decisões técnicas dos agentes a aprovar |
+| [`2026-12-07-revisao-do-responsavel.md`](2026-12-07-revisao-do-responsavel.md) | 7 (revisão do responsável; `99-temp/brief-iteracao-7.md`) | ADRs 0001, 0003–0023 e 0025–0030 aprovados; ADR-0002 com região `us-east-1`; 29 PQs respondidas; testes de dispositivo só locais com evidência no PR; ambiente local completo e workflows (ADR-0035 e ADR-0036 propostos); adiados: ADR-0024, módulos de RF 01–05, PQ-046/050/054/063 |
+
+## Regras
+
+- Uma decisão só entra na seção 1 se o responsável a tomou explicitamente.
+- Decisão estrutural gera ADR; a ata só aponta para ele.
+- Atas aprovadas não são editadas; correção entra na ata seguinte.

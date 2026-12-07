@@ -1,0 +1,37 @@
+import { query, type HttpClient } from '@mfp/web-networking';
+import type { InvitePreviewGateway } from '../../application/invite-preview-gateway.ts';
+import type { InvitePreview } from '../../domain/invite-preview.ts';
+
+interface InvitePreviewDto {
+  readonly state?: string;
+  readonly familyName?: string;
+  readonly inviterFirstName?: string;
+  readonly invitedName?: string;
+}
+
+function toDomain(dto: InvitePreviewDto): InvitePreview {
+  if (dto.state === 'valid' && dto.familyName && dto.inviterFirstName) {
+    return {
+      state: 'valid',
+      familyName: dto.familyName,
+      inviterFirstName: dto.inviterFirstName,
+      ...(dto.invitedName ? { invitedName: dto.invitedName } : {}),
+    };
+  }
+  return { state: 'unavailable' };
+}
+
+/** `GET /api/family/v1/queries/GetInvitePreview?token=...` — única rota pública (sem Authorization). */
+export function createHttpInvitePreviewGateway(http: HttpClient): InvitePreviewGateway {
+  return {
+    async getPreview(token, signal) {
+      const dto = await query<InvitePreviewDto>(http, {
+        service: 'family',
+        name: 'GetInvitePreview',
+        params: { token },
+        ...(signal ? { signal } : {}),
+      });
+      return toDomain(dto);
+    },
+  };
+}

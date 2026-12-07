@@ -1,0 +1,23 @@
+# Workspace JS/TS do monorepo (ADR-0034). Apps nativos (Android/iOS) ficam fora: usam Gradle e SwiftPM.
+packages:
+  - contratos
+  - pacotes/*
+  - apps/web-app/shell
+  - apps/web-app/modules/*
+  - apps/web-admin-app
+  - apps/landing-page
+  - servicos/api-agente
+  - servicos/servicos-cqrs/*/command-side
+  - servicos/servicos-cqrs/*/query-side
+
+# Scripts de instalação de dependências: bloqueados por padrão no pnpm 12; liberar só o que for necessário.
+# @swc/core e esbuild trazem o binário nativo por dependência opcional — o postinstall não é necessário.
+allowBuilds:
+  '@swc/core': false
+  esbuild: false
+
+# Versões publicadas há menos tempo que a idade mínima do pnpm, fixadas de propósito (ADR-0034).
+# Remover a exceção quando a versão ultrapassar a idade mínima.
+minimumReleaseAgeExclude:
+  - webpack-cli@7.3.2
+  - webpack-dev-server@6.2.0

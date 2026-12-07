@@ -1,9 +1,9 @@
 ---
 id: VIS-README
 status: rascunho
-deriva_de: [AGENTS.md]
+deriva_de: [AGENTS.md, 98-prompt/2026-12-07-001-initial-review.md]
 afeta: [01-requisitos-funcionais, 02-requisitos-nao-funcionais, 03-arquitetura, 05-design]
-atualizado: 2026-12-06
+atualizado: 2026-12-07
 ---
 
 # 00-visao
@@ -21,17 +21,35 @@ Esta pasta responde **"por que existe e para quem?"**. É o ponto de partida: to
 | Guia | `01-requisitos-funcionais`, `02-requisitos-nao-funcionais`, `03-arquitetura` e `05-design` |
 | Regra de conflito | Se algo abaixo contradiz a visão, ou a visão é atualizada primeiro ou a mudança é descartada. |
 
-## Resumo da visão (rascunho)
+## Resumo da visão
 
-**My Family Pal** é um hub para a gestão do dia a dia da família. Começa por dois módulos, **alimentação** e **saúde/exercícios**, e cresce com novos módulos ao longo do tempo.
+**My Family Pal** é o **hub que centraliza todas as atividades administrativas de uma casa**. Em vez de espalhar a vida da família entre agenda, aplicativos de lista, grupos de mensagem, planilhas, anotações e aplicativos isolados de dieta, treino ou finanças, a família tem **um único lugar** para planejar, registrar e acompanhar o que precisa ser feito, com um assistente que opera tudo por conversa.
 
-Três ideias sustentam o produto:
+O produto está em **my-family-pal.com**, com aplicativos para Android e iOS e uma versão web.
 
-1. **A família é a unidade, não o indivíduo.** Um cardápio semanal único atende as metas de todos os membros; cada pessoa tem seus próprios objetivos dentro do grupo.
-2. **AI Native.** O assistente está presente no app e qualquer funcionalidade pode ser usada por meio dele, não só pelas telas.
-3. **Entrada sem atrito.** Login com conta Google e convite de novos membros por e-mail, SMS ou WhatsApp.
+**Como cresce:** o produto começa pela fundação (identidade, família e assistente) e por dois módulos, **alimentação** e **saúde/exercícios**. No longo prazo, soma os módulos de organização da casa: **calendário, tarefas, lembretes e tarefas domésticas (chores)**, **medicação**, **acompanhamento de plano de estudo** e **finanças**. A ordem está em [`roadmap`](roadmap/README.md); prioridades depois da fase 2 são hipóteses.
 
-> Este resumo é um ponto de partida. Os campos marcados como *a definir* nos documentos abaixo precisam ser preenchidos antes de avançar para `01` e `02`.
+| Hoje (fases 0 a 2) | Longo prazo (hipóteses de ordem) |
+|---|---|
+| Família, membros, convites e perfis gerenciados de menores | Calendário da família e eventos |
+| Assistente capaz de operar todas as funcionalidades | Tarefas, lembretes e tarefas domésticas (chores) |
+| Alimentação: cardápio semanal único da família, receitas, alimentos com código de barras, metas de macros por membro | Medicação |
+| Saúde e exercícios: treinos, objetivos e progresso de peso e medidas | Plano de estudo |
+| | Finanças e orçamento da casa |
+
+## Princípios do produto
+
+A versão completa, com justificativa, está em [`proposta-de-valor`](proposta-de-valor/README.md#4-princípios-do-produto).
+
+| ID | Princípio | Em uma linha |
+|---|---|---|
+| VIS-PRI-01 | Hub único da casa | Cada informação administrativa da família tem um lugar só, e os módulos se conectam entre si. |
+| VIS-PRI-02 | A família é a unidade | O produto planeja para o grupo (ex.: um cardápio semanal único), respeitando as metas e o espaço de cada membro. |
+| VIS-PRI-03 | AI Native | Tudo o que se faz nas telas pode ser feito pelo assistente, que age com as mesmas permissões de quem conversa com ele. |
+| VIS-PRI-04 | Entrada sem atrito | Login com conta Google; convite por um link compartilhado pelo próprio celular; menor entra sem precisar de conta. |
+| VIS-PRI-05 | Cuidado com o que é sensível | Saúde, medicação, finanças e dados de menores recebem proteção reforçada e transparência sobre quem vê o quê. |
+| VIS-PRI-06 | Crescer por módulos | Novos módulos entram sem mudar o jeito de usar o produto; cada um segue a mesma lógica de família, membros e assistente. |
+| VIS-PRI-07 | Quem organiza não carrega tudo sozinho | O produto distribui o trabalho da casa entre os membros, em vez de concentrá-lo em uma pessoa. |
 
 ## O que entra e o que não entra
 
@@ -45,37 +63,25 @@ Três ideias sustentam o produto:
 
 ## Estrutura
 
-| Pasta | Conteúdo | O que deve responder |
+| Pasta | Conteúdo | Pergunta que responde |
 |---|---|---|
-| `proposta-de-valor` | Problema, público, diferenciais, princípios, o que o produto **não** é | Qual dor resolvemos? Por que a família, e não o indivíduo, como unidade? O que nos diferencia? |
-| `glossario` | Termos do domínio | O que significam família, membro, macro, cardápio, receita, alimento, objetivo, progresso, convite, assistente? |
-| `personas-e-jornadas` | Personas, jornadas e cenários | Quem usa? Em que momento? Como é a primeira semana de uma família no app? |
-| `roadmap` | Fases, marcos e critérios de sucesso | O que vem primeiro? Quando um módulo está pronto para ser lançado? |
+| [`proposta-de-valor`](proposta-de-valor/README.md) | Problema, público, proposta de valor, princípios, diferenciais, fora de escopo, hipóteses | Qual dor resolvemos, para quem, e por que um hub da família? |
+| [`glossario`](glossario/README.md) | Termos do domínio, dos módulos atuais e dos futuros | O que significa cada palavra que usamos? |
+| [`personas-e-jornadas`](personas-e-jornadas/README.md) | Personas e jornadas (primeira família, convite e aceite, rotina semanal, assistente) | Quem usa, em que momento e como? |
+| [`roadmap`](roadmap/README.md) | Fases, objetivo e critério de sucesso por fase | O que vem primeiro e quando uma fase está pronta? |
 
-## Conteúdo mínimo de cada subpasta
+## Identificadores desta pasta
 
-### `proposta-de-valor`
-- Declaração do problema (rascunho a validar).
-- Público-alvo e contexto de uso.
-- Proposta de valor em uma frase.
-- Princípios do produto (ponto de partida: família como unidade, AI Native, entrada sem atrito).
-- Fora de escopo: o que o produto não pretende ser.
-- Hipóteses a validar e como validar.
+| Prefixo | Uso | Exemplo |
+|---|---|---|
+| `VIS-PRI-NN` | Princípio do produto | `VIS-PRI-03` |
+| `VIS-HIP-NN` | Hipótese a validar | `VIS-HIP-02` |
+| `VIS-PER-NN` | Persona | `VIS-PER-01` |
+| `VIS-JOR-NN` | Jornada | `VIS-JOR-02` |
+| `VIS-FASE-N` | Fase do roadmap | `VIS-FASE-1` |
+| `VIS-PQ-NN` | Pergunta em aberto da visão | `VIS-PQ-04` |
 
-### `glossario`
-- Um termo por entrada: definição curta, exemplo e sinônimos a evitar.
-- Termos do domínio têm uma definição única. Os outros documentos apontam para cá.
-
-### `personas-e-jornadas`
-- Personas: quem é, objetivos, frustrações, papel na família (quem organiza, quem participa).
-- Jornadas: da descoberta do app até a rotina semanal, incluindo a entrada de novos membros por convite.
-- Cenários de uso pelo assistente, além das telas.
-
-### `roadmap`
-- Fases ordenadas, cada uma com o módulo ou capacidade, objetivo e critério de sucesso.
-- Primeira fase: autenticação e convite de membros, que sustentam todos os módulos.
-- Em seguida: alimentação e saúde/exercícios, nessa ordem ou conforme priorização.
-- Cada fase aponta para os módulos correspondentes em `01-requisitos-funcionais`.
+Requisitos em `01` citam esses IDs em `deriva_de` (ex.: `deriva_de: [00-visao/personas-e-jornadas#VIS-JOR-02]`).
 
 ## Como o conteúdo sai daqui
 
@@ -83,32 +89,53 @@ Três ideias sustentam o produto:
 
 | Saída | Destino |
 |---|---|
-| Fase do roadmap | Módulo ou capacidade em `01-requisitos-funcionais` |
-| Princípios e restrições do produto | Atributos em `02-requisitos-nao-funcionais` (ex.: privacidade de dados de saúde) |
+| Fase do roadmap | Módulo ou capacidade em `01-requisitos-funcionais` (lista em [`01-requisitos-funcionais/README.md`](../01-requisitos-funcionais/README.md)) |
+| Princípios e restrições do produto | Atributos em `02-requisitos-nao-funcionais` (ex.: privacidade de saúde, medicação, finanças e menores) |
 | Princípio AI Native | Campo "uso via assistente" em toda capacidade de `01` |
 | Termos do glossário | Vocabulário de todos os outros documentos |
 | Personas e jornadas | Fluxos em `05-design` e histórias de usuário em `01` |
 
 ## Convenções
 
-- Documentos desta pasta usam o cabeçalho padrão do `AGENTS.md` (`id`, `status`, `deriva_de`, `afeta`, `atualizado`) e o prefixo `VIS-` nos identificadores.
+- Cabeçalho padrão do `AGENTS.md` (`id`, `status`, `deriva_de`, `afeta`, `atualizado`) e prefixo `VIS-` nos identificadores.
 - Mudanças na visão são raras e deliberadas. Registre o motivo em `08-governanca/atas-e-decisoes` e avise quais pastas abaixo precisam ser revisadas.
-- Linguagem de produto, sem jargão técnico. Quem lê aqui deve conseguir entender o produto sem conhecer a arquitetura.
-- Dados de saúde são sensíveis: qualquer cenário que os trate deve apontar para `02-requisitos-nao-funcionais/privacidade-e-conformidade`.
+- Linguagem de produto, sem tecnologia. Quem lê aqui entende o produto sem conhecer a arquitetura. O domínio `my-family-pal.com` aparece como endereço do produto; como ele é organizado tecnicamente fica em `03-arquitetura`.
+- Dados de saúde, medicação, finanças e de menores são sensíveis: todo cenário que os trate aponta para [`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`](../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md).
+
+## Decisões já tomadas pelo responsável pelo produto
+
+Respostas que antes eram perguntas em aberto e agora orientam a visão.
+
+| Tema | Decisão | Onde está detalhada |
+|---|---|---|
+| Ambição do produto | Hub centralizador de todas as atividades administrativas da casa | `proposta-de-valor` |
+| Módulos de longo prazo | Calendário, tarefas, lembretes, chores, medicação, plano de estudo, finanças | `roadmap` |
+| Ordem inicial | Fundação, depois alimentação, depois saúde/exercícios | `roadmap` |
+| Menores | Têm perfil gerenciado pelo responsável, com autonomia total dele; conta Google do menor é opcional | `glossario`, `personas-e-jornadas` |
+| Convite | Link compartilhado pelo mecanismo de compartilhamento nativo do celular; quem convida informa só o nome e se é menor | `personas-e-jornadas` (VIS-JOR-02) |
+| Endereço | `my-family-pal.com` é o domínio oficial do produto | Este documento |
+| Visibilidade e gestão entre adultos | Todo membro adulto gerencia a família como um todo e vê e registra informações dos outros adultos. Responde `VIS-PQ-06` para a família inicial | `personas-e-jornadas` |
+| Restrições alimentares | Sem restrições formais na geração do cardápio; apenas avisos quando um alimento viola regras de boa alimentação | `personas-e-jornadas` |
+| Mercado e unidades | Foco inicial no mercado americano (alimentos, cardápios, lei de dados de menores), com o Brasil como mercado secundário; unidade de medida é configuração do app, com tudo em unidades internacionais internamente | `personas-e-jornadas` |
+| Público-alvo | Famílias com crianças que precisam de uma gestão mais ativa da casa. **EUA é o mercado primário e o Brasil o secundário.** Decidido em 2026-12-07 (`VIS-PQ-01`) | `proposta-de-valor`, `personas-e-jornadas` |
+| Idiomas | O produto suporta mais de um idioma desde o início (inglês dos EUA e português do Brasil), com unidade de medida configurável. Decidido em 2026-12-07 (`VIS-PQ-04`, PQ-147) | `personas-e-jornadas` |
+| Família-alvo inicial | A família do responsável pelo produto: Guilherme, Jessica e Maya, moradores dos EUA, usando o português. Serve de caso real para o público-alvo acima; outras famílias entram por entrevistas (`VIS-HIP-01`) | `personas-e-jornadas` (VIS-PER-01 a 03) |
 
 ## Perguntas em aberto
 
-Itens que o responsável pelo produto precisa decidir. Nada aqui está decidido.
+Itens que o responsável pelo produto precisa decidir. As linhas marcadas como respondidas registram a decisão do responsável e permanecem para rastreio. Perguntas específicas de cada documento ficam no próprio documento.
 
-| Tema | Pergunta |
-|---|---|
-| Público | Quem é a família-alvo inicial (tamanho, perfil, faixa etária dos membros)? |
-| Problema | Qual é a dor principal que o app resolve primeiro, alimentação ou saúde? |
-| Diferencial | O que o app faz que apps de dieta, de treino ou de organização familiar não fazem? |
-| Menores | Crianças e adolescentes terão perfil próprio? Isso muda privacidade e consentimento. |
-| Sucesso | Quais indicadores dizem que a primeira fase deu certo? |
-| Modelo | Como o produto se sustenta (gratuito, assinatura, outro)? |
-| Mercado | Quais idiomas e países na primeira fase? |
+| ID | Tema | Pergunta |
+|---|---|---|
+| VIS-PQ-01 | Público | **Respondida em 2026-12-07 (PQ-001):** famílias com crianças que precisam de uma gestão mais ativa; EUA mercado primário, Brasil secundário. A família do responsável é o primeiro caso real. |
+| VIS-PQ-02 | Sucesso | Quais números dizem que cada fase deu certo? O `roadmap` traz critérios qualitativos e deixa as metas numéricas a definir. |
+| VIS-PQ-03 | Modelo | Como o produto se sustenta (gratuito, assinatura por família, módulos pagos, outro)? |
+| VIS-PQ-04 | Mercado | **Respondida em 2026-12-07 (PQ-001, PQ-147):** EUA primário e Brasil secundário; en-US e pt-BR desde o início, com internacionalização e unidade de medida configurável; catálogo de alimentos dos EUA inicialmente. |
+| VIS-PQ-05 | Fontes externas | "Sem passar por várias fontes" significa que o hub **traz** dados de fora (agendas, bancos, escola) ou que ele **substitui** essas fontes com registro manual e assistido? Isso muda o escopo de calendário e finanças. |
+| VIS-PQ-06 | Visibilidade entre adultos | **Respondida em 2026-12-07 (PQ-028, PQ-144):** todo adulto vê e edita as informações dos outros adultos (inclusive medidas), sem delegação; menores ficam com os responsáveis. |
+| VIS-PQ-07 | Várias famílias | Uma pessoa pode pertencer a mais de uma família (ex.: pais separados, avós)? |
+| VIS-PQ-08 | Maioridade | O que acontece com o perfil gerenciado quando o menor atinge a maioridade? |
+| VIS-PQ-09 | Prioridade futura | Depois da fase 2, qual módulo vem primeiro? A ordem do `roadmap` é hipótese. |
 
 ## Manutenção
 

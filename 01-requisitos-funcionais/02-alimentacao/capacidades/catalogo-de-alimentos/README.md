@@ -1,3 +1,47 @@
+---
+id: CAP-ALI-ALIMENTO
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/prototipos/0-prototipo-inicial]
+afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
+atualizado: 2026-12-07
+---
+
 # catalogo-de-alimentos
 
-Banco de alimentos pré-cadastrados e alimentos próprios; busca por código de barras.
+## Resumo
+
+Banco de alimentos usado nas receitas: o **catálogo base** (pré-cadastrado e mantido pela equipe do produto), com busca por nome e por **código de barras**, e os **alimentos próprios** da família. Cada alimento traz valores de calorias e macros por 100 g e uma porção padrão.
+
+## Atores
+
+Administrador, membro adulto (cadastram e editam), menor com conta vinculada (só consulta), assistente. Operador mantém o catálogo base em `01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base`.
+
+## Requisitos
+
+| ID | Título | Origem | Status |
+|---|---|---|---|
+| RF-ALI-ALIMENTO-001 | Buscar alimento por nome | pedido (iteração 1), protótipo `Alimento` | rascunho |
+| RF-ALI-ALIMENTO-002 | Buscar alimento por código de barras | pedido (iteração 1), protótipo `Alimento` | rascunho |
+| RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | protótipo `Alimento` | rascunho |
+| RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | protótipo `Alimento`; [sugestão ALI-P-13] | rascunho |
+| RF-ALI-ALIMENTO-005 | Cadastrar alimento próprio | pedido (iteração 1) | rascunho |
+| RF-ALI-ALIMENTO-006 | Editar alimento próprio | derivado | rascunho |
+| RF-ALI-ALIMENTO-007 | Excluir alimento próprio | derivado | rascunho |
+| RF-ALI-ALIMENTO-008 | Código de barras não encontrado | derivado de RF-ALI-ALIMENTO-002 | rascunho |
+| RF-ALI-ALIMENTO-009 | Catálogo base somente leitura para a família | derivado; [sugestão ALI-P-13] | rascunho |
+
+## Documentos
+
+- [Histórias de usuário](historias-de-usuario/README.md)
+- [Regras de negócio](regras-de-negocio/README.md)
+- [Fluxos](fluxos/README.md)
+- [Uso via assistente](uso-via-assistente/README.md)
+
+## Relações
+
+- Design: `05-design/prototipos/0-prototipo-inicial/Alimento.dc.html` (aba Alimentos).
+- Usado por: `01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas` (ingredientes).
+- Curadoria: `01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base`.
+- RNF: `02-requisitos-nao-funcionais/01-sistema/desempenho` (busca), `02-requisitos-nao-funcionais/02-por-componente/app-android` e `app-ios` (acesso à câmera para leitura do código).
+- Arquitetura: `03-arquitetura/01-sistema/06-integracoes` (fonte do catálogo base).
+- Perguntas em aberto: `ALI-P-09`, `ALI-P-12`, `ALI-P-13`, `ALI-P-14` no [README do módulo](../../README.md#perguntas-em-aberto).

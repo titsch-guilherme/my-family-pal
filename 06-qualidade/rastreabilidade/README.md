@@ -1,3 +1,391 @@
-# rastreabilidade
+---
+id: QUAL-RASTREABILIDADE
+status: rascunho
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/prototipos/1-auth-e-convite, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
+afeta: [06-qualidade/estrategia-de-testes, 07-devops/ci-cd, .github]
+atualizado: 2026-12-07
+---
 
-Matriz requisito > componente > teste.
+# Rastreabilidade
+
+Matriz que liga **requisito → quem o implementa → contrato → qualidade exigida → decisão → tela → teste**. Cobre os módulos `01-identidade-e-familia`, `04-assistente-ia`, `02-alimentacao`, `03-saude-e-exercicios` e `05-backoffice`. Os três últimos ainda não têm catálogo de contratos: as linhas trazem placeholders `pendente (...)` e a ferramenta do assistente correspondente.
+
+## Como ler e manter
+
+- **Status de teste** (última coluna): `NI` = não iniciado. A fundação de código (iteração 06, [seção 3](#3-fundações-de-componente-iteração-06)) tem testes de esqueleto e um fluxo de exemplo, mas nenhum cobre ainda os critérios de aceite de um RF; por isso nada passa de `NI`.
+- **Contratos:** IDs de `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md` (rascunho); schemas em `codigo/contratos/`. `pendente (cat. ali)`, `pendente (cat. sau)` e `pendente (API admin)` = catálogo do serviço ainda não escrito. `—` = sem contrato (fluxo só de cliente ou de plataforma). `(lacuna)` = o RF ou a ferramenta do assistente pede algo que o catálogo ainda não tem.
+- **Componentes:** `and` = `app-android`, `ios` = `app-ios`, `web` = `web-app`, `id-fam` = serviço `identidade-família` (`servicos-cqrs`), `agente` = `api-agente`, `land` = `landing-page` (página `/invite/{token}`), `ali` = `servico-alimentacao`, `sau` = `servico-saude`, `admin` = `web-admin-app`, `apps` = `and, ios, web`.
+- **RNF:** IDs de `02-requisitos-nao-funcionais/`. RNF transversais a quase todas as linhas (`RNF-SEG-008`, `RNF-OBS-001`, `RNF-OBS-003`, `RNF-USAB-001`, `RNF-USAB-003`, `RNF-COMPAT-004`) valem para tudo e são citados só onde pesam mais.
+- **ADRs:** todos `proposto`. Os que valem para todas as linhas: ADR-0006 (Lambda), ADR-0016 (TypeScript), ADR-0018 (contratos), ADR-0020 (DynamoDB).
+- **Tela:** número, nome e estado (`?state=`) da tela em `05-design/prototipos/1-auth-e-convite` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Menor, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/prototipos/0-prototipo-inicial/`. `n/p` = não prototipada.
+
+Fluxo de uso: ao implementar um RF, preencher a coluna de teste com o caminho do teste em `codigo/`, **onde ele roda** e o PR que o introduziu, e subir o status. Formato da coluna "Teste": `CI: <caminho do teste>` para o que roda nos workflows `ci-<componente>.yml`; `Local: <caminho do teste> (PR #<n>)` para o que só roda na máquina do desenvolvedor (emulador/simulador, Mac, ambiente local), em que o PR guarda a evidência. Um RF pode ter as duas formas (ex.: `CI: .../FamilyViewModelTest.kt; Local: .../FamilyScreenTest.kt (PR #42)`).
+
+## Onde ficam as evidências
+
+| Tipo de verificação | Onde fica a prova | Quem confere |
+|---|---|---|
+| Testes da CI (unidade, componente, arquitetura, contrato, build, IaC, docs) | Execução do workflow `ci-<componente>.yml` do PR (job `resultado`, relatórios como artefato do run); histórico do GitHub Actions | Proteção de `main` (check obrigatório) |
+| Testes locais com dispositivo (emulador Android, simulador iOS), tudo que exige Mac/Xcode, acessibilidade manual, dark mode e tablet | **Anexos da seção "Evidências" do PR**, no formato do template da aplicação ([`.github/PULL_REQUEST_TEMPLATE/`](../../.github/PULL_REQUEST_TEMPLATE/)): SHA testado, versões, dispositivos, relatório e capturas | Revisor do PR (Definition of Done; portão G1L de [`estrategia-de-testes`](../estrategia-de-testes/README.md#4-portões-de-qualidade)) |
+| Fluxos transversais no ambiente local ([ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)) | Anexos do PR (perfil, componentes, saída do fluxo) | Revisor do PR |
+| Pós-deploy em `dev` (fumaça, integração, E2E, avaliação do assistente) | Execução do `deploy-dev.yml` do SHA (relatórios no resumo do run) | Portão G2; aprovador de `prod` |
+| Release de loja | Anexos do PR de release (versão/build, faixa interna/TestFlight, relatórios) | Responsável, antes da produção nas lojas (G5) |
+
+Evidências **não** são versionadas no repositório (binários, risco de dado pessoal, desatualização; [ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#7-evidências-no-pr)). A matriz guarda o **link para o PR**, que é o registro da verificação local.
+
+## 1. Matriz RF → teste
+
+### 1.1 Identidade e família (`RF-IDF-*`)
+
+#### Autenticação com Google (`autenticacao-google`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IDF-AUTH-001 | Splash padrão do SO | and, ios | — | RNF-DESEMP-005, RNF-ANDROID-DESEMP-001, RNF-IOS-DESEMP-001 | ADR-0022 | Não desenhada (padrão do sistema) | NI |
+| RF-IDF-AUTH-002 | Tela de introdução | and, ios | — | RNF-USAB-001, RNF-USAB-003 | ADR-0022, ADR-0026 | 1 Login | NI |
+| RF-IDF-AUTH-003 | Entrar com conta Google | and, ios, id-fam | CMD-RegisterUserAccount, QRY-GetMyContext | RNF-SEG-009, RNF-ANDROID-SEG-001, RNF-IOS-SEG-001 | ADR-0015 | 1 Login (`mfp-button--google`) | NI |
+| RF-IDF-AUTH-004 | Criação da conta no primeiro acesso | id-fam | CMD-RegisterUserAccount, EVT-UserAccountRegistered | RNF-PRIV-004, RNF-CQRS-DISP-001 | ADR-0015, ADR-0019 | 1 → 2 (nenhum formulário de cadastro) | NI |
+| RF-IDF-AUTH-005 | Destino após o login | and, ios, web, id-fam | QRY-GetMyContext | RNF-DESEMP-001 | ADR-0015 | 1 `primeiro` → 2; `comFamilia` → Início; 11 `valido` → Início | NI |
+| RF-IDF-AUTH-006 | Sessão mantida entre aberturas | and, ios | — (refresh do Cognito) | RNF-SEG-009 | ADR-0015 | 1 `sessao` | NI |
+| RF-IDF-AUTH-007 | Login cancelado ou com falha | and, ios | — | RNF-USAB-011 | ADR-0015 | 1 `carregando`, `erro`; FL-IDF-AUTH-01 E3 em 1 `bloqueada` | NI |
+| RF-IDF-AUTH-008 | Sair da conta | and, ios, web | — | RNF-SEG-009 | ADR-0015 | 7 `confirmarSairConta`; 2 `sairConta` | NI |
+| RF-IDF-AUTH-009 | Login no web-app | web | QRY-GetMyContext | RNF-SEG-009, RNF-WEB-SEG-001 | ADR-0015, ADR-0032 | Mesma tela 1, sem splash | NI |
+
+#### Gestão de família (`gestao-de-familia`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IDF-FAMILIA-001 | Criar a primeira família | and, ios, web, id-fam | CMD-CreateFamily, EVT-FamilyCreated, EVT-MemberJoined | RNF-CQRS-DISP-001 | ADR-0015, ADR-0019 | 2 | NI |
+| RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | and, ios, web, id-fam | QRY-GetFamily, QRY-ListFamilyMembers, QRY-ListPendingInvites | RNF-DESEMP-001, RNF-CQRS-CONS-001 | ADR-0020 | 3 `admin`, `membro`; 9 | NI |
+| RF-IDF-FAMILIA-003 | Nome da família | and, ios, web, id-fam | CMD-RenameFamily, EVT-FamilyRenamed | RNF-CQRS-SEG-001 | ADR-0018 | 3 `renomear`; campo em 2; sobrelinha da TopBar em 3 e 9 | NI |
+| RF-IDF-FAMILIA-004 | Promover membro a administrador | and, ios, web, id-fam | CMD-ChangeMemberRole, EVT-MemberRoleChanged | RNF-CQRS-SEG-001, RNF-SEG-008 | ADR-0015 | 7 `adminVeMembro`, `confirmarPromover` | NI |
+| RF-IDF-FAMILIA-005 | Deixar de ser administrador | and, ios, web, id-fam | CMD-ChangeMemberRole, EVT-MemberRoleChanged | RNF-CQRS-SEG-001 | ADR-0015 | 7 `adminVeAdmin`, `proprioAdmin`, `confirmarRebaixar`, `proprioUltimoAdmin` | NI |
+| RF-IDF-FAMILIA-006 | Remover membro adulto | and, ios, web, id-fam | CMD-RemoveMember, EVT-MemberRemoved | RNF-PRIV-006, RNF-CQRS-PRIV-001 | ADR-0019 | 7 `confirmarRemover` | NI |
+| RF-IDF-FAMILIA-007 | Remover perfil de menor | and, ios, web, id-fam | CMD-RemoveMember, EVT-MemberRemoved | RNF-PRIV-003, RNF-PRIV-006 | ADR-0019 | 8 `confirmarRemover` | NI |
+| RF-IDF-FAMILIA-008 | Sair da família | and, ios, web, id-fam | CMD-LeaveFamily, EVT-MemberLeft | RNF-PRIV-006, RNF-CQRS-PRIV-001 | ADR-0019 | 7 `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`; 2 `removido` | NI |
+
+#### Cadastro de membros (`cadastro-de-membros`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IDF-MEMBRO-001 | Adicionar menor gerenciado | and, ios, web, id-fam | CMD-AddManagedMinor, EVT-ManagedMinorAdded, EVT-MemberJoined | RNF-PRIV-003, RNF-PRIV-004 | ADR-0020 | 4 `menor` → 8 `criado` | NI |
+| RF-IDF-MEMBRO-002 | Perfil do menor | and, ios, web, id-fam | QRY-GetMemberProfile | RNF-PRIV-003 | ADR-0020 | 8 | NI |
+| RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do menor | id-fam, agente | CMD-UpdateMemberProfile (autorização `guardian`) | RNF-CQRS-SEG-001, RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | 8 (atalhos para as telas do protótipo 0) | NI |
+| RF-IDF-MEMBRO-004 | Conta Google opcional do menor | and, ios, id-fam | CMD-CreateAccountLinkInvite, EVT-AccountLinkedToMember | RNF-PRIV-003 | ADR-0015, ADR-0023 | 8 `semConta`, `vinculoPendente`, `vinculada` | NI |
+| RF-IDF-MEMBRO-005 | Uso do app pelo menor com conta vinculada | and, ios, id-fam, agente | autorização `minor` em todos os contratos | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | **Não desenhado** (depende de IDF-P-09 e das telas dos módulos 02/03) | NI |
+| RF-IDF-MEMBRO-006 | Desvincular conta Google do menor | and, ios, web, id-fam | CMD-UnlinkAccountFromMember, EVT-AccountUnlinkedFromMember | RNF-PRIV-003 | ADR-0015 | 8 `confirmarDesvincular` | NI |
+| RF-IDF-MEMBRO-007 | Converter perfil de menor em adulto | and, ios, web, id-fam | CMD-ConvertMinorToAdult, EVT-MinorConvertedToAdult | RNF-PRIV-003 | — | 8 `vinculada`, `confirmarConverter`; aviso em `semConta` | NI |
+| RF-IDF-MEMBRO-008 | Perfil de membro adulto | and, ios, web, id-fam | QRY-GetMemberProfile | RNF-PRIV-004 | ADR-0020 | 7 | NI |
+| RF-IDF-MEMBRO-009 | Editar nome de exibição | and, ios, web, id-fam | CMD-UpdateMemberProfile, EVT-MemberProfileUpdated | RNF-CQRS-SEG-001 | ADR-0018 | 7 `editarNome`; 8 `editarNome`; 6 `corrigirNome` | NI |
+| RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | id-fam, agente, apps | autorização em todos os CMD/QRY | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-004 | ADR-0017 | 3 `membro` (sem Adicionar, sem pendentes); 7 `membroVeOutro` (sem ações) | NI |
+
+#### Convites (`convites`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IDF-CONVITE-001 | Adicionar membro: nome e "É menor de idade" | and, ios, web | CMD-CreateInvite ou CMD-AddManagedMinor | RNF-USAB-001 | ADR-0023 | 4 | NI |
+| RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | and, ios, id-fam | CMD-CreateInvite, EVT-InviteCreated | RNF-SEG-014 | ADR-0023 | 5 `nativo` | NI |
+| RF-IDF-CONVITE-003 | Membro pendente após compartilhar | and, ios, web, id-fam | QRY-ListFamilyMembers (`pending`), QRY-ListPendingInvites | RNF-CQRS-CONS-002 | ADR-0020 | 3 `admin`, `aposCompartilhar` | NI |
+| RF-IDF-CONVITE-004 | Abertura do link (app instalado, sem app, fallback web) | and, ios, land, id-fam | QRY-GetInvitePreview | RNF-ANDROID-COMPAT-002, RNF-IOS-COMPAT-002, RNF-LANDING-COMPAT-001, RNF-SEG-014 | ADR-0003, ADR-0023 | 10; 11 | NI |
+| RF-IDF-CONVITE-005 | Validade e uso único | id-fam | CMD-ExpireInvite, EVT-InviteExpired | RNF-SEG-014 | ADR-0023 | 5 ("vale por 7 dias"); 3 e 6 `expirado`; 11 `indisponivel` | NI |
+| RF-IDF-CONVITE-006 | Compartilhar de novo convite pendente | and, ios, web | QRY-GetInviteShareLink (`share_invite_again` + share no dispositivo) | RNF-SEG-014 | ADR-0023 | 6 `valido` | NI |
+| RF-IDF-CONVITE-007 | Cancelar convite pendente | and, ios, web, id-fam | CMD-RevokeInvite, EVT-InviteRevoked | RNF-SEG-014 | ADR-0023 | 6 `cancelar` | NI |
+| RF-IDF-CONVITE-008 | Gerar novo convite após expirar | and, ios, web, id-fam | CMD-RenewInvite, EVT-InviteCreated | RNF-SEG-014 | ADR-0023 | 6 `expirado` | NI |
+| RF-IDF-CONVITE-009 | Tela de aceite: convite válido | and, ios, web, land | QRY-GetInvitePreview | RNF-SEG-014, RNF-PRIV-004 | ADR-0023 | 11 `valido`, `validoConectado` | NI |
+| RF-IDF-CONVITE-010 | Aceitar convite | and, ios, web, id-fam | CMD-AcceptInvite, EVT-InviteAccepted, EVT-MemberJoined | RNF-CQRS-DISP-001, RNF-SEG-014 | ADR-0015, ADR-0019 | 11 `valido` → Início | NI |
+| RF-IDF-CONVITE-011 | Convite indisponível | and, ios, web, land | QRY-GetInvitePreview | RNF-SEG-014 | ADR-0023 | 11 `indisponivel`; 10 `indisponivel` | NI |
+| RF-IDF-CONVITE-012 | Convidado já é membro desta família | id-fam, apps | CMD-AcceptInvite (idempotente) | RNF-CQRS-DISP-001 | ADR-0018 | 11 `jaMembro` | NI |
+| RF-IDF-CONVITE-013 | Convidado já é membro de outra família | and, ios, web, id-fam | CMD-LeaveFamily, CMD-AcceptInvite | RNF-PRIV-006 | ADR-0015 | 11 `outraFamilia`, `trocarConfirmar`, `trocarUnicoAdulto`, `saidaBloqueada` | NI |
+| RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de menor | and, ios, id-fam | CMD-CreateAccountLinkInvite, CMD-AcceptInvite, EVT-AccountLinkedToMember | RNF-PRIV-003, RNF-SEG-014 | ADR-0023 | 8 `semConta` → 5; 8 `vinculoPendente`; 11 `vinculo`, `vinculoContaEmFamilia` | NI |
+| RF-IDF-CONVITE-015 | Compartilhar convite no web-app | web | CMD-CreateInvite | RNF-WEB-USAB-001 | ADR-0032, ADR-0023 | 5 `web`, `webCopiado` | NI |
+
+### 1.2 Assistente (`RF-IA-*`)
+
+Telas: o assistente não está no protótipo 1; há só o esboço `05-design/prototipos/0-prototipo-inicial/Assistente.dc.html` (protótipo inicial) e as diretrizes de [`05-design/conversa-com-assistente`](../../05-design/conversa-com-assistente/README.md). Por isso `n/p` abaixo.
+
+#### Catálogo de ferramentas (`catalogo-de-ferramentas`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IA-FERRAMENTAS-001 | Cobertura total das funcionalidades | agente | todos os CMD/QRY expostos | RNF-AGENTE-QUAL-001 | ADR-0017, ADR-0018 | — | NI |
+| RF-IA-FERRAMENTAS-002 | Ficha obrigatória de cada ferramenta | agente | — | RNF-MANUT-008 | ADR-0017 | — | NI |
+| RF-IA-FERRAMENTAS-003 | Ferramentas espelham commands e queries | agente | todos os CMD/QRY (coluna "Assistente" do catálogo) | RNF-AGENTE-SEG-005, RNF-MANUT-006 | ADR-0018 | — | NI |
+| RF-IA-FERRAMENTAS-004 | Ferramentas visíveis conforme o papel | agente | `QRY-GetMyContext` | RNF-AGENTE-SEG-004 | ADR-0017 | — | NI |
+| RF-IA-FERRAMENTAS-005 | Membro-alvo nas ferramentas | agente, id-fam | CMD/QRY com `memberId` | RNF-AGENTE-SEG-009 | ADR-0017 | — | NI |
+| RF-IA-FERRAMENTAS-006 | Catálogo atualizado junto com a capacidade | doc/CI | — | RNF-MANUT-008 | ADR-0030 | — | NI |
+
+#### Confirmações e limites (`confirmacoes-e-limites`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IA-LIMITES-001 | Agir com as capacidades do usuário | agente, id-fam | token do usuário em todo CMD/QRY | RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-003 | ADR-0017, ADR-0015 | — | NI |
+| RF-IA-LIMITES-002 | Paridade com a interface | agente, apps | todos | RNF-AGENTE-SEG-001 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | id-fam | autorização no serviço | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-004 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-004 | Níveis de confirmação | agente, apps | colunas "Assistente/Confirmação" do catálogo | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
+| RF-IA-LIMITES-005 | Como a confirmação acontece | agente, apps | evento estruturado da UI | RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
+| RF-IA-LIMITES-006 | Ações em nome de menor só pelo responsável | agente, id-fam | CMD com `guardian` | RNF-AGENTE-SEG-009, RNF-PRIV-003 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-007 | Dados de outro adulto | agente, serviços | QRY de saúde (módulos 02/03) | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-008 | Auditoria das ações do assistente | agente | QRY-ListMyAssistantActions (publicada pelo `api-agente`, proposta) | RNF-AGENTE-SEG-011, RNF-AGENTE-OBS-001, RNF-OBS-007 | ADR-0010, ADR-0014 | n/p | NI |
+| RF-IA-LIMITES-009 | Conteúdo não é instrução | agente | — | RNF-AGENTE-SEG-006 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-010 | Permissões atuais a cada pedido | agente, id-fam | QRY-GetMyContext | RNF-AGENTE-SEG-003, RNF-AGENTE-SEG-004 | ADR-0015, ADR-0017 | — | NI |
+| RF-IA-LIMITES-011 | Pedidos em lote | agente | vários CMD | RNF-AGENTE-SEG-010, RNF-AGENTE-CUSTOS-001 | ADR-0017 | n/p | NI |
+| RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-008 | ADR-0017 | — | NI |
+
+#### Conversação (`conversacao`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IA-CONVERSA-001 | Acesso ao assistente | and, ios, web, agente | — (endpoint `/agent`) | RNF-AGENTE-SEG-003, RNF-USAB-012 | ADR-0007, ADR-0003 | n/p | NI |
+| RF-IA-CONVERSA-002 | Pedido em linguagem natural | agente | CMD/QRY por ferramenta | RNF-AGENTE-DESEMP-001, RNF-DESEMP-004 | ADR-0007, ADR-0024 | n/p | NI |
+| RF-IA-CONVERSA-003 | O assistente sabe quem é o usuário | agente | QRY-GetMyContext (`get_current_user_context`) | RNF-AGENTE-SEG-003 | ADR-0017 | — | NI |
+| RF-IA-CONVERSA-004 | Referência a membros por nome e desambiguação | agente | QRY-ListFamilyMembers | RNF-AGENTE-QUAL-001 | ADR-0017 | n/p | NI |
+| RF-IA-CONVERSA-005 | Resultado da ação com cartão e atalho | agente, apps | — | RNF-USAB-012 | ADR-0007 | n/p | NI |
+| RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | agente, apps | QRY-GetMyContext | RNF-AGENTE-SEG-004 | ADR-0017 | n/p | NI |
+| RF-IA-CONVERSA-007 | Pedido fora do que o app faz ou não permitido | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-006 | ADR-0017 | n/p | NI |
+| RF-IA-CONVERSA-008 | Falha ao executar | agente, apps | erros dos contratos | RNF-AGENTE-DISP-001, RNF-DISP-005 | ADR-0007 | n/p | NI |
+| RF-IA-CONVERSA-009 | Histórico da conversa | agente | — (armazenamento da conversa) | RNF-AGENTE-PRIV-001, RNF-PRIV-007 | ADR-0014 | n/p | NI |
+| RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | and, ios, agente | — | RNF-AGENTE-SEG-007 | ADR-0022 | n/p | NI |
+
+### 1.3 Alimentação (`RF-ALI-*`)
+
+Contratos: `servico-alimentacao` ainda **não tem catálogo** em `03-arquitetura/01-sistema/03-cqrs-e-eventos/` (marcado como pendente na seção 8 do `README.md` dessa pasta). A coluna traz `pendente (cat. ali)` e a ferramenta do assistente correspondente (`01-requisitos-funcionais/02-alimentacao/capacidades/*/uso-via-assistente`), que vira CMD/QRY quando o catálogo for escrito. Tela: arquivo do protótipo inicial em `05-design/prototipos/0-prototipo-inicial/` (`P0 <arquivo>`), citado na origem do RF; `n/p` = não prototipada. `ali` = `servico-alimentacao`.
+
+#### Catálogo de alimentos (`catalogo-de-alimentos`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-ALI-ALIMENTO-001 | Buscar alimento por nome | and, ios, web, ali, agente | pendente (cat. ali); `search_foods` | RNF-CQRS-DESEMP-001 | ADR-0020 | P0 Alimento | NI |
+| RF-ALI-ALIMENTO-002 | Buscar alimento por código de barras | and, ios, ali, agente | pendente (cat. ali); `lookup_food_by_barcode` | RNF-DESEMP-009, RNF-DISP-005 | ADR-0020 | P0 Alimento | NI |
+| RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | and, ios, web, ali, agente | pendente (cat. ali); `get_food` | RNF-CQRS-DESEMP-001 | ADR-0020 | P0 Alimento | NI |
+| RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | and, ios, web, ali, agente | pendente (cat. ali); `add_food_to_family_catalog` | RNF-CQRS-SEG-001 | ADR-0018 | P0 Alimento | NI |
+| RF-ALI-ALIMENTO-005 | Cadastrar alimento próprio | and, ios, web, ali, agente | pendente (cat. ali); `create_food` | RNF-CQRS-SEG-001, RNF-CQRS-DISP-001 | ADR-0018 | n/p | NI |
+| RF-ALI-ALIMENTO-006 | Editar alimento próprio | and, ios, web, ali, agente | pendente (cat. ali); `update_food` | RNF-CQRS-SEG-001, RNF-CQRS-CONS-001 | ADR-0018, ADR-0019 | n/p | NI |
+| RF-ALI-ALIMENTO-007 | Excluir alimento próprio | and, ios, web, ali, agente | pendente (cat. ali); `delete_food` | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
+| RF-ALI-ALIMENTO-008 | Código de barras não encontrado | and, ios, ali, agente | pendente (cat. ali); `lookup_food_by_barcode`, `create_food` | RNF-USAB-011 | ADR-0020 | P0 Alimento | NI |
+| RF-ALI-ALIMENTO-009 | Catálogo base somente leitura para a família | ali | pendente (cat. ali); autorização no serviço | RNF-CQRS-SEG-001 | ADR-0018 | — | NI |
+
+#### Catálogo de receitas (`catalogo-de-receitas`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-ALI-RECEITA-001 | Listar e buscar receitas da família | and, ios, web, ali, agente | pendente (cat. ali); `search_recipes` | RNF-CQRS-DESEMP-001 | ADR-0020 | P0 Receitas | NI |
+| RF-ALI-RECEITA-002 | Ver receita | and, ios, web, ali, agente | pendente (cat. ali); `get_recipe` | RNF-CQRS-DESEMP-001 | ADR-0020 | P0 Receitas | NI |
+| RF-ALI-RECEITA-003 | Criar receita | and, ios, web, ali, agente | pendente (cat. ali); `create_recipe` | RNF-CQRS-SEG-001, RNF-CQRS-DISP-001 | ADR-0018, ADR-0019 | P0 Receitas | NI |
+| RF-ALI-RECEITA-004 | Editar receita | and, ios, web, ali, agente | pendente (cat. ali); `update_recipe` | RNF-CQRS-SEG-001, RNF-CQRS-CONS-001 | ADR-0018 | n/p | NI |
+| RF-ALI-RECEITA-005 | Excluir receita | and, ios, web, ali, agente | pendente (cat. ali); `delete_recipe` | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
+| RF-ALI-RECEITA-006 | Macros calculados da receita | ali | pendente (cat. ali); `get_recipe` | RNF-CQRS-CONS-001 | ADR-0020 | P0 Receitas | NI |
+
+#### Macros por membro (`macros-por-membro`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-ALI-MACRO-001 | Definir a própria meta de macros | and, ios, web, ali, agente | pendente (cat. ali); `set_member_macro_targets` | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018 | n/p | NI |
+| RF-ALI-MACRO-002 | Definir a meta de macros de um menor | and, ios, web, ali, agente | pendente (cat. ali); `set_member_macro_targets` (autorização `guardian`) | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
+| RF-ALI-MACRO-003 | Ver meta de macros | and, ios, web, ali, agente | pendente (cat. ali); `get_member_macro_targets` | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | NI |
+| RF-ALI-MACRO-004 | Alterar meta de macros | and, ios, web, ali, agente | pendente (cat. ali); `set_member_macro_targets` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
+| RF-ALI-MACRO-005 | Remover meta de macros | and, ios, web, ali, agente | pendente (cat. ali); `delete_member_macro_targets` | RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | n/p | NI |
+| RF-ALI-MACRO-006 | Meta de outro adulto por delegação [sugestão ALI-P-19] | ali, agente | pendente (cat. ali; depende de ALI-P-19) | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | NI |
+| RF-ALI-MACRO-007 | Visibilidade da meta entre membros [sugestão ALI-P-17] | ali, agente | pendente (cat. ali); `get_member_macro_targets`, `get_weekly_menu` (cobertura) | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | NI |
+| RF-ALI-MACRO-008 | Histórico de alterações da meta [sugestão ALI-P-16] | and, ios, web, ali, agente | pendente (cat. ali); `get_member_macro_targets(include_history)` | RNF-PRIV-007 | ADR-0020 | n/p | NI |
+
+#### Cardápio semanal (`cardapio-semanal`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-ALI-CARDAPIO-001 | Ver o cardápio da semana | and, ios, web, ali, agente | pendente (cat. ali); `get_weekly_menu` | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020 | P0 Cardapio | NI |
+| RF-ALI-CARDAPIO-002 | Gerar o cardápio da semana | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` | RNF-DESEMP-008, RNF-CQRS-CONS-002 | ADR-0006, ADR-0019 | P0 Assistente | NI |
+| RF-ALI-CARDAPIO-003 | Ver a cobertura das metas por membro e por dia | and, ios, web, ali, agente | pendente (cat. ali); `get_weekly_menu` | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0020 | P0 Cardapio | NI |
+| RF-ALI-CARDAPIO-004 | Ajustar uma refeição | and, ios, web, ali, agente | pendente (cat. ali); `update_menu_meal` | RNF-CQRS-DESEMP-002, RNF-CQRS-CONS-002 | ADR-0018 | P0 Cardapio | NI |
+| RF-ALI-CARDAPIO-005 | Aprovar o cardápio | and, ios, web, ali, agente | pendente (cat. ali); `approve_weekly_menu` | RNF-CQRS-DISP-001 | ADR-0018, ADR-0019 | P0 Cardapio | NI |
+| RF-ALI-CARDAPIO-006 | Gerar de novo, substituindo o cardápio existente | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` | RNF-DESEMP-008, RNF-AGENTE-SEG-002 | ADR-0017 | n/p | NI |
+| RF-ALI-CARDAPIO-007 | Gerar com preferências pontuais | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` (opções) | RNF-DESEMP-008 | ADR-0017 | P0 Assistente | NI |
+| RF-ALI-CARDAPIO-008 | Navegar entre semanas e consultar semanas passadas | and, ios, web, ali, agente | pendente (cat. ali); `get_weekly_menu` | RNF-CQRS-DESEMP-001 | ADR-0020 | n/p | NI |
+| RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` | RNF-USAB-011 | — | n/p | NI |
+| RF-ALI-CARDAPIO-010 | Marcar uma refeição como sobra de outra [sugestão ALI-P-01] | and, ios, web, ali, agente | pendente (cat. ali); `update_menu_meal` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
+| RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | and, ios, web, ali, agente | pendente (cat. ali); `get_weekly_menu(day)` | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020 | n/p | NI |
+
+### 1.4 Saúde e exercícios (`RF-SAU-*`)
+
+Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.md` de `03-arquitetura/01-sistema/03-cqrs-e-eventos/`). Coluna com `pendente (cat. sau)` e a ferramenta de `01-requisitos-funcionais/03-saude-e-exercicios/capacidades/*/uso-via-assistente`. Todo RF deste módulo trata **dado sensível de saúde**: valem `RNF-PRIV-002`, `RNF-PRIV-008` e `RNF-OBS-003` em todas as linhas. `sau` = `servico-saude`.
+
+#### Objetivos (`objetivos`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | and, ios, web, sau, agente | pendente (cat. sau); `list_goals` | RNF-CQRS-DESEMP-001, RNF-AGENTE-SEG-008 | ADR-0020 | P0 Objetivo | NI |
+| RF-SAU-OBJETIVO-002 | Criar objetivo | and, ios, web, sau, agente | pendente (cat. sau); `create_goal` | RNF-PRIV-002, RNF-CQRS-DISP-001 | ADR-0018, ADR-0019 | P0 Objetivo | NI |
+| RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | and, ios, web, sau, agente | pendente (cat. sau); `get_goal` | RNF-CQRS-CONS-001 | ADR-0020 | P0 Objetivo | NI |
+| RF-SAU-OBJETIVO-004 | Editar objetivo | and, ios, web, sau, agente | pendente (cat. sau); `update_goal` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
+| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo [sugestão SAU-P-10] | and, ios, web, sau, agente | pendente (cat. sau); `update_goal` (estado) | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
+| RF-SAU-OBJETIVO-006 | Excluir objetivo [sugestão SAU-P-12] | and, ios, web, sau, agente | pendente (cat. sau); `delete_goal` | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | n/p | NI |
+| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um menor | and, ios, web, sau, agente | pendente (cat. sau); ferramentas de objetivo com autorização `guardian` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
+
+#### Treinos (`treinos`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-SAU-TREINO-001 | Listar os treinos do membro | and, ios, web, sau, agente | pendente (cat. sau); `list_workouts` | RNF-CQRS-DESEMP-001, RNF-AGENTE-SEG-008 | ADR-0020 | P0 Saude | NI |
+| RF-SAU-TREINO-002 | Ver treino | and, ios, web, sau, agente | pendente (cat. sau); `get_workout` | RNF-CQRS-DESEMP-001 | ADR-0020 | P0 Saude | NI |
+| RF-SAU-TREINO-003 | Criar treino | and, ios, web, sau, agente | pendente (cat. sau); `create_workout` | RNF-CQRS-SEG-001, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude | NI |
+| RF-SAU-TREINO-004 | Editar treino | and, ios, web, sau, agente | pendente (cat. sau); `update_workout` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
+| RF-SAU-TREINO-005 | Excluir treino | and, ios, web, sau, agente | pendente (cat. sau); `delete_workout` | RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
+| RF-SAU-TREINO-006 | Plano semanal de treinos [sugestão SAU-P-03] | and, ios, web, sau, agente | pendente (cat. sau); `get_workout_schedule`, `set_workout_schedule` | RNF-CQRS-SEG-001 | ADR-0018 | P0 Saude | NI |
+| RF-SAU-TREINO-007 | Registrar sessão de treino realizada [sugestão SAU-P-04] | and, ios, web, sau, agente | pendente (cat. sau); `log_workout_session` | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude | NI |
+| RF-SAU-TREINO-008 | Gerenciar os treinos de um menor | and, ios, web, sau, agente | pendente (cat. sau); ferramentas de treino com autorização `guardian` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
+| RF-SAU-TREINO-009 | Gerenciar treinos de outro adulto por delegação [sugestão SAU-P-02] | sau, agente | pendente (cat. sau; depende de SAU-P-02) | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | NI |
+
+#### Progresso (`progresso`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | and, ios, web, sau, agente | pendente (cat. sau); `record_progress` | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018, ADR-0019 | P0 Objetivo | NI |
+| RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | and, ios, web, sau, agente | pendente (cat. sau); `get_progress_history` | RNF-CQRS-DESEMP-001, RNF-USAB-008 | ADR-0020 | P0 Objetivo | NI |
+| RF-SAU-PROGRESSO-003 | Editar registro | and, ios, web, sau, agente | pendente (cat. sau); `update_progress_entry` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
+| RF-SAU-PROGRESSO-004 | Excluir registro | and, ios, web, sau, agente | pendente (cat. sau); `delete_progress_entry` | RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | n/p | NI |
+| RF-SAU-PROGRESSO-005 | Registrar medida quando não há objetivo [sugestão SAU-P-07] | and, ios, web, sau, agente | pendente (cat. sau; depende de SAU-P-07); `record_progress` | RNF-PRIV-004 | — | P0 Assistente | NI |
+| RF-SAU-PROGRESSO-006 | Registrar progresso de um menor e do próprio menor com conta | and, ios, web, sau, agente | pendente (cat. sau); `record_progress` (autorização `guardian`/`minor`) | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | P0 Assistente | NI |
+
+### 1.5 Backoffice (`RF-BKO-*`)
+
+Contratos: a **API administrativa** (`admin.my-family-pal.com/api/*`, ver `03-arquitetura/02-por-componente/web-admin-app/README.md`) ainda não tem catálogo; coluna `pendente (API admin)` com o serviço dono do dado. O backoffice **não é usado pelo assistente** (`IA-P-12`): nenhuma linha tem ferramenta. Valem em todas as linhas `RNF-SEG-015`, `RNF-ADMIN-SEG-001`, `RNF-ADMIN-SEG-002` e `RNF-ADMIN-USAB-001`. `admin` = `web-admin-app`. Telas: sem protótipo (`n/p`).
+
+#### Gestão de catálogo base (`gestao-de-catalogo-base`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-BKO-CATBASE-001 | Listar e buscar itens do catálogo base | admin, ali | pendente (API admin → `servico-alimentacao`) | RNF-ADMIN-DESEMP-001 | ADR-0021 | n/p | NI |
+| RF-BKO-CATBASE-002 | Criar item do catálogo base | admin, ali | pendente (API admin → `servico-alimentacao`) | RNF-CQRS-SEG-001, RNF-OBS-007 | ADR-0018 | n/p | NI |
+| RF-BKO-CATBASE-003 | Editar item do catálogo base | admin, ali | pendente (API admin → `servico-alimentacao`); evento para recálculo de receitas | RNF-CQRS-CONS-001, RNF-OBS-007 | ADR-0018, ADR-0019 | n/p | NI |
+| RF-BKO-CATBASE-004 | Desativar e reativar item | admin, ali | pendente (API admin → `servico-alimentacao`) | RNF-OBS-007 | ADR-0018 | n/p | NI |
+| RF-BKO-CATBASE-005 | Importar itens em lote [sugestão BKO-P-02] | admin, ali | pendente (API admin; importação depende da fonte em `03-arquitetura/01-sistema/06-integracoes`) | RNF-DISP-006 | ADR-0019 | n/p | NI |
+| RF-BKO-CATBASE-006 | Revisar sugestões de produtos das famílias [sugestão BKO-P-04] | admin, ali | pendente (API admin → `servico-alimentacao`) | RNF-PRIV-013 | ADR-0018 | n/p | NI |
+| RF-BKO-CATBASE-007 | Histórico de alterações do item | admin, ali | pendente (API admin → `servico-alimentacao`) | RNF-OBS-007 | ADR-0020 | n/p | NI |
+
+#### Gestão de usuários e famílias (`gestao-de-usuarios-e-familias`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-BKO-USUARIO-001 | Buscar usuários e famílias | admin, id-fam | pendente (API admin → `servico-identidade-familia`) | RNF-PRIV-013, RNF-ADMIN-PRIV-001, RNF-ADMIN-DESEMP-001 | ADR-0015 | n/p | NI |
+| RF-BKO-USUARIO-002 | Ver a ficha da família | admin, id-fam | pendente (API admin → `servico-identidade-familia`) | RNF-PRIV-013, RNF-ADMIN-PRIV-001 | ADR-0015 | n/p | NI |
+| RF-BKO-USUARIO-003 | Ver a ficha do usuário | admin, id-fam | pendente (API admin → `servico-identidade-familia`) | RNF-PRIV-013, RNF-ADMIN-PRIV-001 | ADR-0015 | n/p | NI |
+| RF-BKO-USUARIO-004 | Bloquear e desbloquear usuário | admin, id-fam, agente | pendente (API admin → `servico-identidade-familia` + Cognito) | RNF-SEG-009, RNF-OBS-007 | ADR-0015 | n/p | NI |
+| RF-BKO-USUARIO-005 | Bloquear e desbloquear família [sugestão BKO-P-09] | admin, id-fam | pendente (API admin → `servico-identidade-familia`) | RNF-SEG-009, RNF-OBS-007 | ADR-0015 | n/p | NI |
+| RF-BKO-USUARIO-006 | Ações de suporte: revogar sessões e cancelar convite pendente [sugestão BKO-P-05] | admin, id-fam | pendente (API admin); provável reuso de `CMD-RevokeInvite` com `actor.type=admin` | RNF-SEG-009, RNF-SEG-014, RNF-OBS-007 | ADR-0015, ADR-0018 | n/p | NI |
+| RF-BKO-USUARIO-007 | Trilha de auditoria das ações dos operadores | admin | pendente (API admin; armazenamento de auditoria) | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014 | n/p | NI |
+| RF-BKO-USUARIO-008 | Apoiar pedidos de privacidade (exportação e exclusão) [sugestão BKO-P-06] | admin, id-fam, ali, sau | pendente (API admin); relaciona-se a `CMD-DeleteUserAccount` (sem RF próprio, ver lacunas) | RNF-PRIV-005, RNF-PRIV-006, RNF-CQRS-PRIV-001 | ADR-0019 | n/p | NI |
+
+#### Monitoramento do assistente (`monitoramento-do-assistente`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-BKO-ASSIST-001 | Painel de uso e qualidade do assistente | admin, agente | pendente (API admin → `api-agente`; métricas) | RNF-OBS-004, RNF-AGENTE-QUAL-001, RNF-CUSTOS-006 | ADR-0011 | n/p | NI |
+| RF-BKO-ASSIST-002 | Consultar a auditoria de ações do assistente | admin, agente | pendente (API admin → auditoria do `api-agente`) | RNF-AGENTE-OBS-001, RNF-AGENTE-SEG-011, RNF-ADMIN-PRIV-001 | ADR-0010, ADR-0014 | n/p | NI |
+| RF-BKO-ASSIST-003 | Ver recusas e tentativas suspeitas | admin, agente | pendente (API admin → auditoria do `api-agente`) | RNF-AGENTE-SEG-006, RNF-AGENTE-SEG-011 | ADR-0010 | n/p | NI |
+| RF-BKO-ASSIST-004 | Revisão de qualidade por amostra [sugestão BKO-P-08] | admin, agente | pendente (API admin; acesso a conteúdo de conversa depende de BKO-P-08) | RNF-AGENTE-PRIV-001, RNF-PRIV-007, RNF-PRIV-013 | ADR-0014 | n/p | NI |
+| RF-BKO-ASSIST-005 | Acesso restrito e registro das consultas | admin | pendente (API admin; auditoria de operador) | RNF-PRIV-013, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0015 | n/p | NI |
+
+## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
+
+Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos-nao-funcionais/01-sistema/README.md). Estágios do pipeline: **PR** (a cada pull request), **dev** (após deploy em `dev.my-family-pal.com`), **prod** (sintético/monitoramento contínuo), **agendado**, **release** (por versão de loja), **manual**. Ferramentas marcadas `(proposta)` ainda não foram decididas em ADR.
+
+| RNF | Resumo da meta | Forma de verificação | Ferramenta / pipeline |
+|---|---|---|---|
+| RNF-ESCAL-001/006 | Back-end stateless; leitura escala separada da escrita | Revisão de arquitetura; réplicas múltiplas | Revisão de PR + teste de carga (k6, proposta) em dev |
+| RNF-ESCAL-002 | Escala a zero | Inspeção da IaC | `cdk-nag` + política em PR |
+| RNF-ESCAL-003/005 | Crescimento 10x sem intervenção; throttling | Teste de carga | k6 em dev, agendado |
+| RNF-ESCAL-004 | Quotas monitoradas | Alarmes de quota | CloudWatch alarms (IaC) em dev/prod |
+| RNF-ESCAL-007 / RNF-MANUT-002 | Ambiente é parâmetro | Criar ambiente efêmero | Workflow de CI (`cdk deploy` com `env` novo) agendado |
+| RNF-OBS-001 | Logs JSON padronizados | Teste de esquema de log | Teste unitário/PR do logger pino configurado pelo `@mfp/service-kit` (campos obrigatórios, redação, `actor_hash`/`family_hash`; ADR-0033) |
+| RNF-OBS-002 | Trace ponta a ponta | Trace sintético | CloudWatch Synthetics + X-Ray em dev/prod |
+| RNF-OBS-003 | Sem PII/saúde em telemetria | Testes de redação; varredura de logs | PR + varredura agendada (Logs Insights) |
+| RNF-OBS-004/005/008 | Métricas, alertas, retenção | Painel e alarmes em IaC; revisão trimestral | `cdk-nag`/snapshot PR; revisão manual |
+| RNF-OBS-006 | Crash nos clientes | Painel de estabilidade | Crashlytics, release |
+| RNF-OBS-007 | Auditoria separada | Verificação de configuração | AWS Config + revisão PR |
+| RNF-COMPAT-001 | Android 11+ | Emulador API 30 e atual | **Local** com Gradle Managed Devices, evidência no PR (ADR-0036); CI só build e testes JVM |
+| RNF-COMPAT-002 | iOS 26+ | Simulador | **Local** no Mac (MCP do Xcode ou `xcodebuild test`), evidência no PR (ADR-0036); fora da CI |
+| RNF-COMPAT-003 | Navegadores evergreen | E2E Chromium/Firefox/WebKit | Playwright em dev |
+| RNF-COMPAT-004 | Celular, tablet, dobrável | Screenshot por classe de tamanho | Android: Roborazzi na JVM (CI, proposta) + emulador de tablet/dobrável (local); iOS: simulador iPhone/iPad e previews (local); evidência no PR |
+| RNF-COMPAT-005 | Contratos retrocompatíveis | Testes de contrato consumer-driven | PR (JSON Schema + versões anteriores) |
+| RNF-COMPAT-006 | Orientação de atualização | Teste manual por release | Checklist de release |
+| RNF-CUSTOS-001 | Custo ocioso ~zero | "Ambiente ocioso" 7 dias | Cost Explorer, mensal |
+| RNF-CUSTOS-002/005 | Sem recurso de custo fixo; tags | Policy-as-code | `cdk-nag` + Aspects de tag em PR; AWS Config |
+| RNF-CUSTOS-003/004 | Budgets e anomalia | Verificação em IaC; teste de disparo | PR + manual |
+| RNF-CUSTOS-006 | Teto de LLM por família | Métrica de tokens; teste de limite | Teste de integração em dev; relatório mensal |
+| RNF-CUSTOS-007/008 | Retenção/amostragem; custo por feature | IaC; revisão de PR | PR |
+| RNF-DESEMP-001/002 | Latência query/command | Teste de carga e métricas | k6 em dev; p95 em dashboard prod |
+| RNF-DESEMP-003 | Cold start <= 1,5 s | Métrica de init; sintético | Synthetics dev/prod |
+| RNF-DESEMP-004 | Primeiro token <= 2,5 s p95 | Sintético; métrica própria | Suíte de avaliação do assistente + Synthetics |
+| RNF-DESEMP-005/007 | Start e fluidez nativos | Macrobenchmark / XCTest metrics | Local release (dispositivo de referência), evidência no PR de release |
+| RNF-DESEMP-006 | Web rápida | RUM + Lighthouse CI | PR (Lighthouse CI) + CloudWatch RUM |
+| RNF-DESEMP-008/009 | Cardápio e código de barras | Teste de carga/sintético | k6 em dev (quando existirem) |
+| RNF-SEG-001/002/003 | Conta por ambiente; menor privilégio; sem chaves longas | Revisão de IaC; Access Analyzer; Config; SCP | `cdk-nag`, IAM Access Analyzer, AWS Config |
+| RNF-SEG-004 | MFA de administradores | Auditoria periódica | Agendado (Cognito/IAM Identity Center) |
+| RNF-SEG-005/010/011 | TLS, borda, cabeçalhos | Varredura TLS; teste de regras; teste de cabeçalhos | Teste automatizado em dev (curl/Playwright, ZAP proposta) |
+| RNF-SEG-006 | Criptografia em repouso | AWS Config | Config rules |
+| RNF-SEG-007 | Sem segredos no repositório | Varredura | gitleaks em PR |
+| RNF-SEG-008 | Autenticação/autorização em toda requisição | Testes de autorização; revisão de contratos | Matriz papel x contrato em testes de integração (PR/dev) |
+| RNF-SEG-009 | Tokens e sessões | Revisão e testes | PR + revisão |
+| RNF-SEG-012 | Segurança no ciclo | SAST/dependências | CI (dependency scanning, CodeQL proposta) |
+| RNF-SEG-013 | Auditoria na conta de segurança | AWS Config | Config |
+| RNF-SEG-014 | Links de convite seguros | Teste funcional e de segurança | Integração em dev (entropia, expiração, uso único, enumeração) |
+| RNF-SEG-015 | Backoffice restrito | Teste de autorização | E2E em dev |
+| RNF-PRIV-001/004/007 | Inventário, minimização, retenção | Revisão por release; TTL | Checklist de release; teste de TTL em dev |
+| RNF-PRIV-002/003 | Consentimento; menores | Teste funcional e de autorização | E2E em dev + revisão jurídica |
+| RNF-PRIV-005/006 | Exportação; exclusão | Teste ponta a ponta de exclusão; backups | E2E em dev, semestral em prod |
+| RNF-PRIV-008 | Sem saúde/chat em analytics ou treino de terceiros | Revisão de integrações | Manual por release |
+| RNF-PRIV-009 | Residência de dados | Região única `us-east-1` (ADR-0002, PQ-067) | Revisão de IaC; SCP `region-allowlist`; `cdk synth` em PR |
+| RNF-PRIV-010/011/012 | Incidente; política; DPO | Simulação anual; revisão; checklist | Manual |
+| RNF-PRIV-013 | Backoffice mínimo e auditado | Revisão de logs de auditoria | Agendado |
+| RNF-USAB-001/004/009 | WCAG 2.2 AA, alvos, teclado | axe/Lighthouse CI; lint de acessibilidade; auditoria em dispositivo | CI (axe-core, Android Lint a11y); local com evidência no PR (Accessibility Scanner, Accessibility Inspector/Audit, TalkBack, VoiceOver) |
+| RNF-USAB-002/003 | Contraste e dark mode | Validação de tokens; screenshot por tema | Teste do gerador de tokens (ADR-0025) em PR; capturas por tema (CI na web e no Android JVM; local no iOS, evidência no PR) |
+| RNF-USAB-005/006/008/012 | Fonte, leitor de tela, movimento, assistente | UI com escala máxima; auditoria manual | Local por PR que muda UI e por release, evidência no PR |
+| RNF-USAB-007 | Tablet e foldable | Testes por classe de janela | Capturas na JVM (CI, Android) + emulador/simulador de tablet e dobrável (local, evidência no PR) |
+| RNF-USAB-010/011 | Eficiência; mensagens | Teste de usabilidade com 5 famílias; revisão de conteúdo | Manual por release maior |
+| RNF-DISP-001/002 | SLO de API e assistente | SLO em CloudWatch; sintético | Synthetics prod |
+| RNF-DISP-003/004 | DR e backups | Exercício semestral de restauração | Manual agendado |
+| RNF-DISP-005 | Falha de dependência externa | Fault injection | Teste de caos em dev |
+| RNF-DISP-006 | Idempotência e DLQ | Teste de duplicidade e falha | Integração em dev |
+| RNF-DISP-007/009 | Offline/rede ruim; status | Rede simulada; manual | Release |
+| RNF-DISP-008 | Deploy sem indisponibilidade | Exercício de rollback | Pipeline (canário/alias) em dev |
+| RNF-MANUT-001/003 | 100% IaC; ambientes reproduzíveis | Drift semanal; comparação de planos | `cdk diff` agendado |
+| RNF-MANUT-004 | Deploy automatizado | Métricas do pipeline | GitHub Actions |
+| RNF-MANUT-005 | Cobertura >= 70% no domínio dos serviços | Cobertura e lint | CI falha abaixo do limiar |
+| RNF-MANUT-006 | Contratos versionados e testados | CI | Teste de contrato em PR |
+| RNF-MANUT-007 | Dependências e vulnerabilidades | Varredura | Dependabot/Renovate + varredura agendada |
+| RNF-MANUT-008/009 | Docs e runbooks; ciclo de vida de toggles | Revisão de PR; relatório mensal | PR; agendado |
+| RNF-MANUT-010 | Regras de módulos e camadas | Teste de arquitetura por plataforma | PR: `./gradlew verifyArchitecture` (Android, CI), regras de `scripts/verify.sh` (iOS, CI em shell; build/test local), `pnpm -r lint` (frontends, CI), `pnpm -r test` (serviços, CI) — [`09-modulos-e-camadas` §4](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras) |
+| RNF-MANUT-011 | Toolchain e dependências fixadas | Versões conferidas no início do job; instalação congelada | PR: `pnpm install --frozen-lockfile` (Node 26.14.0 do `.nvmrc`), Gradle wrapper, `.swift-version` |
+| RNF-MANUT-012 | Política de atualização | Relatório da ferramenta de atualização | Agendado (Renovate ou Dependabot, a decidir) |
+| RNF-MANUT-013 | Novo módulo sem tocar outros domínios | Revisão do PR de criação + teste de arquitetura | PR |
+| RNF-COMPAT-007 | Runtime de produção na mesma major do toolchain | Conferência de versão no job e na IaC | PR (job) + revisão de IaC (`nodejs26.x` ou imagem) |
+| RNF-COMPAT-008 | Shell e remotes do `web-app` implantados em momentos diferentes | Contrato de remote (`assertFeatureModule`) + E2E com remote de versão anterior | PR do remote/shell; dev |
+| RNF-MANUT-014 | Verificação mobile local com evidência no PR; CI sem Mac nem emulador | Seção "Evidências" do template da aplicação | Revisão do PR (portão G1L); estrutura de `.github/workflows` (ADR-0036) |
+| RNF-CUSTOS-009/010 | Orçamento `dev` US$ 20 e `prod` US$ 50; custos fixos aceitos listados | Budgets e lista de fixos em IaC | `cdk synth`/`cdk-nag` em PR; revisão mensal |
+| RNF-CUSTOS-011 | Dashboard de custos | Painel versionado em IaC (camada 1) e visão do backoffice (camada 2) | Snapshot de IaC em PR; revisão mensal ([`07-devops/operacao`](../../07-devops/operacao/README.md)) |
+
+RNF por componente (`02-por-componente/`) seguem as mesmas ferramentas por tipo de componente; ver [`estrategia-de-testes`](../estrategia-de-testes/README.md) e, para o assistente, [`avaliacao-do-assistente`](../avaliacao-do-assistente/README.md).
+
+## 3. Fundações de componente (iteração 06)
+
+Uma linha por fundação de código. Os testes abaixo verificam a estrutura (camadas, regras de dependência, pacotes técnicos) e um fluxo de exemplo; **não** contam como cobertura dos RF da seção 1 até cobrirem os critérios de aceite. Comandos completos nas fichas de [`04-componentes`](../../04-componentes/README.md).
+
+| Componente | Código | Fluxo de exemplo (RF / contrato) | Verificação da fundação | RNF de manutenibilidade | Estado em 2026-12-07 |
+|---|---|---|---|---|---|
+| `app-android` | `codigo/apps/app-android` | `:feature:family` lista membros (RF-IDF-FAMILIA-002 / `QRY-ListFamilyMembers`; adaptador HTTP + fake) | `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (CI Linux); execução no emulador é local | RNF-ANDROID-MANUT-001/002 | Verde (assemble dev/prod, 24 testes, arquitetura); app executado no emulador |
+| `app-ios` | `codigo/apps/app-ios` | `MFPFeatureFamily` lista membros (RF-IDF-FAMILIA-002 / `QRY-ListFamilyMembers`; HTTP + fake) | `scripts/verify.sh`; `scripts/generate-project.sh` + `xcodebuild` (`MyFamilyPal-Dev`/`-Prod`, simulador) — **locais** no Mac; na CI só as regras (ADR-0036) | RNF-IOS-MANUT-001/002 | Verde (`swift test` em todos os pacotes; build Dev/Prod) |
+| `web-app` | `codigo/apps/web-app` | Remote `family` lista membros (RF-IDF-FAMILIA-002 / `QRY-ListFamilyMembers`; DTO provisório) | `pnpm --filter "./apps/web-app/**" typecheck\|test\|lint\|build` | RNF-WEB-MANUT-001 | Verde (shell + 9 remotes; carregamento real em navegador headless) |
+| `web-admin-app` | `codigo/apps/web-admin-app` | `users-families` busca famílias (RF-BKO-USUARIO-001 / `AdminSearchFamilies`, nome e DTO provisórios) | `pnpm --filter @mfp/web-admin-app typecheck\|test\|lint\|build` | RNF-ADMIN-MANUT-001 | Verde |
+| `landing-page` | `codigo/apps/landing-page` | `invite-fallback` mostra a prévia do convite (RF-IDF-CONVITE-009 / `QRY-GetInvitePreview`) | `pnpm --filter @mfp/landing-page typecheck\|test\|lint\|build` | RNF-LANDING-MANUT-001 | Verde (JS inicial ~89 KB gzip) |
+| `servicos-cqrs` | `codigo/servicos/servicos-cqrs/_template-servico`, `codigo/pacotes/service-kit` | Agregado genérico `Item` (`CreateItem` → outbox → projeção → `GetItem`/`ListItems`); sem RF | `pnpm typecheck`, `pnpm test`, `pnpm build` em cada lado e no `service-kit` | RNF-CQRS-MANUT-002 | Verde (template e kit; bundles executam); os três serviços ainda não foram gerados |
+| `api-agente` | `codigo/servicos/api-agente` | — | — | RNF-AGENTE-MANUT-001 | Sem código |
+| Pacotes web | `codigo/pacotes/web-*`, `codigo/pacotes/ui-web`, `codigo/contratos` | — (cabeçalhos HTTP, PKCE, config, telemetria sem PII, tema) | `pnpm -r typecheck`, `pnpm -r test` | RNF-MANUT-010/011 | Verde |
+
+Validação combinada da integração: em `codigo/`, `pnpm install`, `pnpm -r typecheck`, `pnpm -r test` (194 testes em 22 pacotes), `pnpm -r lint` e `pnpm -r build`, todos com saída 0.
+
+## Lacunas encontradas ao montar a matriz
+
+- Resolvidas na revisão de 2026-12-07 (contratos propostos em `catalogo-identidade-familia.md`): `CMD-ConvertMinorToAdult` (`RF-IDF-MEMBRO-007`), `QRY-GetInviteShareLink` (`RF-IDF-CONVITE-006`; depende de guardar o token cifrado, pergunta 1 do catálogo), `CMD-RenewInvite` (`RF-IDF-CONVITE-008`) e `QRY-ListMyAssistantActions` (`RF-IA-LIMITES-008`, query do `api-agente`, não do serviço de identidade).
+- `CMD-DeleteUserAccount` e `EVT-UserAccountDeleted` seguem **pendentes de RF** (`IDF-P-13` / `RNF-PRIV-006`); não têm linha na matriz até o RF existir.
+- `servico-alimentacao`, `servico-saude` e a API administrativa do backoffice **não têm catálogo de contratos**: 76 linhas (`RF-ALI-*`, `RF-SAU-*`, `RF-BKO-*`) estão com `pendente (...)`. Ao escrever cada catálogo em `03-arquitetura/01-sistema/03-cqrs-e-eventos/`, substituir o placeholder pelos IDs `CMD-`/`QRY-`/`EVT-`.
+- RFs marcados `[sugestão ...]` dependem de resposta do responsável à pergunta citada (ex.: `RF-ALI-MACRO-006`/`ALI-P-19`, `RF-SAU-TREINO-009`/`SAU-P-02`, `RF-BKO-ASSIST-004`/`BKO-P-08`); a linha existe para não perder rastreio, mas pode sair se a sugestão for recusada.
+- Nenhuma capacidade tem teste; a coluna fica `NI` até haver código em `codigo/`.

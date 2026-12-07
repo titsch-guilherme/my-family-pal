@@ -1,0 +1,39 @@
+{
+  "name": "@mfp/web-runtime",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Composição dos pacotes técnicos web a partir do config.json: sessão, clientes HTTP, telemetria, QueryClient e providers React. Usado pelo shell, pelos remotes em modo standalone e pelos demais frontends.",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react/index.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mfp/web-auth": "workspace:*",
+    "@mfp/web-config": "workspace:*",
+    "@mfp/web-networking": "workspace:*",
+    "@mfp/web-telemetry": "workspace:*"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.108.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "5.108.6",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "31.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

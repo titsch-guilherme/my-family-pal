@@ -1,0 +1,35 @@
+---
+id: RN-IDF-AUTH
+status: rascunho
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
+afeta: [app-android, app-ios, web-app, servico-identidade-familia]
+atualizado: 2026-12-07
+---
+
+# regras-de-negocio — autenticacao-google
+
+## Regras
+
+| ID | Regra | Origem | Requisitos |
+|---|---|---|---|
+| RN-IDF-AUTH-001 | O único meio de login é a conta Google. Não há e-mail/senha nem outros provedores nesta fase (e-mail e senha, vínculo e criação de senha estão no backlog, `BL-IDF-AUTH-01` a `-03`, por causa da Diretriz 4.8 da App Store; PQ-059). | pedido (iteração 1) | RF-IDF-AUTH-002, RF-IDF-AUTH-003 |
+| RN-IDF-AUTH-002 | Um usuário é identificado pela conta Google. A mesma conta Google é o mesmo usuário em todos os dispositivos e no web-app. | pedido | RF-IDF-AUTH-003, RF-IDF-AUTH-009 |
+| RN-IDF-AUTH-003 | No primeiro login, a conta do usuário é criada com nome, e-mail e foto da conta Google. O nome exibido na família pode ser alterado depois (`RN-IDF-MEMBRO-010`). | pedido | RF-IDF-AUTH-004 |
+| RN-IDF-AUTH-004 | O login não cria família. Família só é criada por ação explícita do usuário (`RF-IDF-FAMILIA-001`) ou o usuário entra em uma pelo aceite de convite. | (decidido em 2026-12-07, PQ-022) | RF-IDF-AUTH-004, RF-IDF-AUTH-005 |
+| RN-IDF-AUTH-005 | Toda tela do app, exceto a introdução, a tela de aceite de convite e as páginas legais, exige sessão válida. Usuário com sessão e sem família só acessa a tela "Criar sua família" e o próprio perfil. | pedido + (decidido em 2026-12-07, PQ-022) | RF-IDF-AUTH-005 |
+| RN-IDF-AUTH-006 | A sessão continua válida entre aberturas até o usuário sair, até expirar ou até ser revogada (ex.: bloqueio pelo backoffice). Durações e reautenticação ficam em `02-requisitos-nao-funcionais/01-sistema/seguranca`. | protótipo | RF-IDF-AUTH-006 |
+| RN-IDF-AUTH-007 | "Sair da conta" encerra a sessão apenas no dispositivo atual e remove do dispositivo os dados da família guardados localmente. Não altera a participação na família. | necessário | RF-IDF-AUTH-008 |
+| RN-IDF-AUTH-008 | Ao continuar com Google (na introdução ou no aceite), o usuário declara concordar com os Termos de Uso e a Política de Privacidade vigentes. A versão aceita e a data são registradas (`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`). | protótipo | RF-IDF-AUTH-002 |
+| RN-IDF-AUTH-010 | "Excluir conta" fica no perfil do próprio usuário, ao lado de "Sair da família" e "Sair da conta". Exige reautenticação e confirmação reforçada que explica o efeito: a conta e **os dados do usuário dentro da família** (metas, objetivos, progresso, treinos, histórico do assistente) são excluídos; o destino do conteúdo compartilhado que ele criou (ex.: receitas) está **em aberto** (PQ-215, adiada até a implementação). Se o usuário é o **único administrador** ou o **único adulto ativo**, a **família deixa de existir**: ela é excluída com todos os perfis de menores, membros pendentes, convites e dados, e os outros adultos perdem o acesso a ela (decidido em 2026-12-07, PQ-204); a confirmação reforçada diz isso explicitamente e lista quem será afetado. Prazo e forma de exclusão: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`. Só o próprio usuário exclui a conta; menor com conta vinculada não tem a opção (o responsável desvincula ou remove o perfil). Executa `CMD-DeleteUserAccount` (`EVT-UserAccountDeleted`). | (decidido em 2026-12-07, PQ-030, PQ-204); PQ-215 adiada | RF-IDF-AUTH-010 |
+| RN-IDF-AUTH-011 | No primeiro acesso, antes de criar a conta, o usuário vê e aceita os Termos de Uso e a Política de Privacidade; a versão aceita e a data são registradas e uma nova versão pede novo aceite. O **texto** dos termos e da política está **a definir** (pendência do responsável, PQ-051; validação jurídica adiada, PQ-050). | (decidido em 2026-12-07, PQ-051) | RF-IDF-AUTH-011, RF-IDF-AUTH-002 |
+| RN-IDF-AUTH-012 | O login com Google pode abrir uma aba do navegador do sistema (página de login hospedada pelo provedor de identidade) em vez de um seletor nativo de contas; essa experiência é aceita. | (decidido em 2026-12-07, PQ-060) | RF-IDF-AUTH-003 |
+| RN-IDF-AUTH-009 | No Android e no iOS, a abertura usa a splash padrão da plataforma; o app não desenha splash própria. Se a verificação da sessão demorar, a tela seguinte mostra um indicador de carregamento. | pedido (iteração 3) | RF-IDF-AUTH-001 |
+
+## Mensagens ao usuário
+
+| Situação | Mensagem (sugerida) |
+|---|---|
+| Falha de login (rede ou provedor) | "Não foi possível entrar agora. Verifique a conexão e tente de novo." |
+| Sessão expirada | "Sua sessão terminou. Entre de novo para continuar." |
+| Confirmação de excluir conta | "Excluir sua conta? Sua conta e seus dados dentro da família serão apagados e isso não pode ser desfeito." |
+| Confirmação de sair da conta | "Sair da conta neste dispositivo? Você continua na família e pode entrar de novo quando quiser." |

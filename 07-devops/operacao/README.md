@@ -1,3 +1,77 @@
-# operacao
+---
+id: DEVOPS-OPERACAO
+status: aprovado
+deriva_de: [03-arquitetura/01-sistema/07-infraestrutura, 03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/custos, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
+afeta: [api-agente, servicos-cqrs, landing-page, web-app, web-admin-app, app-android, app-ios, codigo/infra]
+atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
+---
 
-Monitoramento, incidentes e runbooks globais.
+# Operação
+
+Esqueleto de como o sistema é operado em produção. O **detalhamento de observabilidade** (logs, métricas, traces, alertas, SLOs, feature toggles) é de [`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`](../../03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/README.md); aqui só se organiza o uso disso no dia a dia. Runbooks de um único componente ficam em `04-componentes/<componente>/docs/runbook`.
+
+## 1. Monitoramento e alertas
+
+- Alertas e SLOs sugeridos: [`alertas-e-slos.md`](../../03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/alertas-e-slos.md).
+- Canal de alerta: SNS → e-mail/chat (definir destinatários).
+- Painéis: 3 dashboards por ambiente ([ADR-0011](../../03-arquitetura/01-sistema/02-decisoes-adr/0011-metricas-alertas-e-dashboards.md)).
+- Custo: AWS Budgets por conta de workload (`dev` US$ 20/mês, `prod` US$ 50/mês — PQ-068), criados na conta pagadora `mfp-management`, com alertas em 50%, 80% e 100% do real e 100% do previsto (RNF-CUSTOS-003/009); Cost Anomaly Detection (RNF-CUSTOS-004); dashboard de custos (1.1).
+
+### 1.1 Dashboard de custos
+
+Pedido do responsável (PQ-038: "dashboard de monitoramento para acompanhamento de custos, na área de admin ou talvez app infra"); requisito em RNF-CUSTOS-011 de [`custos`](../../02-requisitos-nao-funcionais/01-sistema/custos/README.md). O desenho é da observabilidade — [`alertas-e-slos.md` §4](../../03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/alertas-e-slos.md#4-dashboard-de-custos-proposta-pq-038) (proposta) — e aqui fica só o uso no dia a dia:
+
+| Camada | Onde se olha | O que mostra | Quando existe |
+|---|---|---|---|
+| 1 — IaC, sem código de produto | Console AWS: Budgets e Cost Explorer (`mfp-management`, com leitura das contas membro ao próprio custo) e o CloudWatch dashboard **"Custos"** em `mfp-prod` (widgets equivalentes no dashboard de `dev`) | Real × orçamento e previsão por conta; custo por serviço AWS e por componente (tags `env`/`component`); custo do LLM total e médio por família ativa contra a meta (US$ 1) e o teto (US$ 3) de RNF-CUSTOS-006 | Com a primeira pilha de `observability` |
+| 2 — Backoffice | Visão "Custos" no `web-admin-app`, só para administradores da plataforma (rota `AdminGetCostSummary`, retrato diário) | Mês por serviço/componente × orçamento; LLM por família (lista das que passaram de 80% do teto); tendência de 30 dias | Quando o backoffice existir |
+
+Um "app de infra" separado não é criado agora (motivos no mesmo documento, §4.3). Alertas de orçamento e de anomalia disparam o runbook "Alarme de orçamento/anomalia de custo" (seção 3).
+
+## 2. Incidentes (a detalhar)
+
+- Severidades: usar as de `alertas-e-slos.md`.
+- Fluxo mínimo: detectar → avaliar severidade → mitigar (rollback, feature toggle, bloqueio no WAF) → comunicar → registrar em `08-governanca/atas-e-decisoes` → pós-incidente com ações.
+- Incidente com dados pessoais/saúde: seguir o RNF de privacidade (comunicação à ANPD/titulares quando aplicável).
+
+## 3. Runbooks globais (a escrever)
+
+| Runbook | Quando |
+|---|---|
+| Acesso break-glass a `prod` | Incidente que exige ação fora do pipeline |
+| Rollback de deploy (frontends, funções, agente, infraestrutura) | Regressão após release |
+| Desligar funcionalidade por feature toggle (kill switch) | Erro funcional sem deploy |
+| Bloquear tráfego abusivo no WAF / reduzir limites do `/agent` | Ataque ou custo de LLM fora do normal |
+| Restaurar tabela DynamoDB (PITR) e objetos S3 (versionamento) | Perda/corrupção de dados |
+| Rotacionar segredos (Google OAuth, provedores de mensagem) | Vazamento ou rotina |
+| Indisponibilidade do Google/Cognito no login | Falha de IdP |
+| Indisponibilidade ou cota do provedor de LLM (Bedrock proposto; ADR-0024 adiado) | Assistente degradado |
+| Alarme de orçamento/anomalia de custo | Gasto inesperado (consultar o dashboard de custos, 1.1; LLM acima do teto por família aciona a degradação de RNF-CUSTOS-006) |
+| Incluir/remover testador do `dev` | Mudança na allowlist de e-mails (parâmetro SSM `/mfp/dev/auth/allowed-emails`; PQ-073) |
+| Reprocessar mensagens de DLQ | Falha de consumidor de eventos |
+| Renovação/erro de certificado ou DNS | Falha na borda |
+
+## 4. Backups e recuperação
+
+- DynamoDB: PITR nas tabelas de `prod` (35 dias); backups sob demanda antes de migrações.
+- S3: versionamento nos buckets de dados de usuário e de frontends.
+- Cognito: sem backup nativo de usuários; avaliar exportação periódica de atributos (pergunta em aberto, depende do ADR de identidade).
+- RTO/RPO: definidos no RNF [`disponibilidade-e-resiliencia`](../../02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia/README.md).
+
+## 5. Rotinas
+
+| Rotina | Frequência |
+|---|---|
+| Revisar alarmes disparados e o dashboard de custos (por conta, componente e LLM por família) | Semanal |
+| Revisão de custos contra o orçamento (`dev` US$ 20, `prod` US$ 50) e da lista de custos fixos aceitos (RNF-CUSTOS-010) | Mensal |
+| Revisar drift e achados do GuardDuty/Security Hub | Semanal |
+| Revisar feature flags vencidas | Mensal |
+| Atualizar dependências e CDK | Mensal |
+| Testar restauração de backup em `dev` | Trimestral |
+| Revisar acessos no Identity Center | Trimestral |
+
+## Perguntas em aberto
+
+1. Quem recebe alertas e em que horário (há plantão)?
+2. Ferramenta de status público para usuários (página de status)?

@@ -1,0 +1,68 @@
+---
+id: MEM-RESUMO
+status: ativo
+deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
+afeta: []
+atualizado: 2026-12-07
+---
+
+# Resumo do estado do projeto
+
+Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/README.md`). Este resumo aponta para as fontes; em caso de conflito, valem os documentos de `00`–`08`.
+
+## Onde estamos
+
+- **Fase:** documentação e desenho, com a **fundação de código criada** (iteração 06), antes da Fase 0 (fundação de nuvem) do roadmap (`00-visao/roadmap`). Em `codigo/` existem o workspace pnpm, `@mfp/contracts` mínimo, `@mfp/service-kit` e o template de microsserviço, os pacotes web, e a fundação de `app-android`, `app-ios`, `web-app` (microfrontends), `web-admin-app` e `landing-page`. Nada foi implantado na AWS; sem serviço de negócio, sem Cognito real.
+- **Documentos:** visão, RF (identidade/família e assistente detalhados; alimentação, saúde e backoffice em primeiro rascunho), RNF, arquitetura de sistema e por componente, design system com componentes e protótipo 1 com tokens.
+- **Status:** revisão do responsável incorporada (iteração 07). **Aprovados:** ADRs 0001–0023 e 0025–0030 (0002 com `us-east-1`) e 89 documentos. **Adiados:** ADR-0024 e a revisão dos 5 módulos de RF, que continuam `rascunho`, mas já com as decisões das PQs aplicadas. **Aguardando revisão:** ADRs 0031–0036 e 72 documentos alterados pela iteração 06 depois da revisão. Veja `decisoes-adiadas.md`. Código validado na iteração 06: 194 testes JS em 22 pacotes, 24 testes Android + `verifyArchitecture`, testes Swift e `xcodebuild` Dev/Prod.
+
+## Decisões vigentes do responsável
+
+| Tema | Decisão | Desde |
+|---|---|---|
+| Produto | Hub centralizador das atividades administrativas da casa; AI Native | it. 01, ampliado na 05 |
+| Clientes | Android Kotlin (minSdk 30), iOS Swift (iOS 26), web-app React, backoffice React, landing React | it. 02 e 05 |
+| Back-end | Microsserviços CQRS + `api-agente` isolada, que age com as capacidades do usuário | it. 02 e 05 |
+| Entrada | Login Google (via Cognito); convite por link no share nativo do OS; menor como perfil gerenciado | it. 04 e 05 |
+| Domínio | `my-family-pal.com`: `/` landing, `/app`, `/api`, `/agent`, `admin.`; dev em `dev.my-family-pal.com` | it. 05 |
+| Nuvem | AWS multi-conta, serverless, custo ~0 sem uso | it. 05 |
+| Repositório | Docs em `00`–`09`; código em `codigo/` | it. 05 |
+| Mobile | Multi-modular em dois eixos: módulos técnicos `core` e módulos de domínio `feature`. Android: Kotlin 2.5, Jetpack Compose, Coroutines. iOS: Swift 6.4.3, SwiftUI, Swift Concurrency | it. 06 |
+| Frontends web | Node v26.14.0, React 19.3.1, arquitetura hexagonal; `web-app` em microfrontends (webpack + Module Federation) com quebra similar à do mobile | it. 06 |
+| Microsserviços | Node v26.14.0 + Fastify 5.12.8, hexagonais, com template de serviço | it. 06 |
+| Fundação de código | Criada para cada app frontend (Android, iOS, `web-app`, `web-admin-app`, `landing-page`) | it. 06 |
+| Mercado e idiomas | EUA primário, Brasil secundário; famílias com crianças que pedem gestão ativa; en-US e pt-BR desde o início; unidade configurável (SI no armazenamento); catálogo de alimentos dos EUA primeiro | it. 07 |
+| Região e custos | `us-east-1` (inclusive inferência do LLM por enquanto); Budgets `dev` US$ 20 e `prod` US$ 50; custos fixos inevitáveis aceitos; LLM US$ 1 (meta) e US$ 3 (teto) por família/mês; dashboard de custos | it. 07 |
+| Identidade e acesso | Cognito managed login aceito; plano Essentials; `dev` só com contas Google convidadas; e-mail e senha + vincular Google no backlog (Diretriz 4.8) | it. 07 |
+| Família | Convite 7 dias e uso único; uma família por conta; só administradores convidam; todos os administradores são responsáveis pelos menores; adultos veem e editam tudo uns dos outros; perfil com "Sair da família" e "Excluir conta" (exclui também os dados na família); aviso ao adicionar menor; termos e política a definir | it. 07 |
+| Assistente | Confirmação só por botão (5 min); lote > 5 com lista; exclusão em massa só pela interface; histórico por usuário, 90 dias | it. 07 |
+| Qualidade e CI | Emulador/simulador e builds de loja só locais, com evidência no PR; template de PR por aplicação (Definition of Done); MCP do Xcode; ambiente local completo; GA4 com consentimento nos frontends web | it. 07 |
+
+## Propostas aguardando aprovação
+
+- **Aguardando revisão:** ADRs 0031–0034 (iteração 06) e 0035–0036 (ambiente local; workflows e templates de PR), além das 20 escolhas técnicas da ata da iteração 06. Próximo número livre: **ADR-0037**.
+- **Adiados com gatilho:** ADR-0024 (provedor de LLM) e outros itens em `decisoes-adiadas.md`.
+
+## Pendências abertas
+
+- **Perguntas ao responsável:** `08-governanca/backlog/perguntas-em-aberto.md`: 231 perguntas (PQ-001 a PQ-231). 33 respondidas e 6 adiadas; as demais seguem abertas ou encaminhadas e estão agrupadas por fase e prioridade em `decisoes-adiadas.md` §3. As 10 mais urgentes estão no topo do registro (PQ-148 `nodejs26.x` em `us-east-1`, PQ-191, PQ-180, PQ-182, PQ-188 …).
+- **Decisões adiadas:** `09-memoria-multi-sessao/decisoes-adiadas.md`. **Confira os gatilhos antes de começar qualquer componente, épico ou fase.**
+- **Código pendente da iteração 07:** check da landing aceitar GA4 pós-consentimento; criar `.github/workflows/*.yml`, scripts do ambiente local e `codigo/infra/envs/*`; alinhar as portas do ADR-0035.
+- **Contratos:** catálogo CQRS completo só para identidade e família; faltam os de alimentação, saúde e da API do backoffice.
+- **Riscos:** `08-governanca/riscos/README.md` (28 riscos; críticos: Diretriz 4.8 da App Store; convite sem app instalado; novos da iteração 06: RISCO-021 a RISCO-026, como `nodejs26.x` no Lambda e microfrontends com dois bundlers).
+- **Código (iteração 06):** geradores de contratos e de tokens (DTOs e tokens ainda manuais), fontes DM Sans/Fraunces não empacotadas, Cognito real, ids das lojas e `.well-known`, página pública de exclusão de conta, shell do `web-app` acima de 200 KB gzip, núcleo comum do check de arquitetura web (3 cópias).
+- **Pesquisas:** PoC do AgentCore, base de alimentos, validação de hipóteses (`08-governanca/pesquisas`).
+- **Design:** visão do menor com conta vinculada; telas de alimentação e saúde com o novo design system; protótipo do backoffice.
+- **Diagrama draw.io:** conferir layout no diagrams.net.
+
+## Índice de iterações
+
+| # | Data | Tema | Log | Status |
+|---|---|---|---|---|
+| 01 | 2026-12-06 | Ideia do produto e protótipo inicial | [log](logs/2026-12-06-01-ideia-e-prototipo-inicial.md) | ativo |
+| 02 | 2026-12-06 | Estrutura de pastas, AGENTS.md, visão inicial | [log](logs/2026-12-06-02-estrutura-de-pastas.md) | ativo |
+| 03 | 2026-12-07 | Design system: paleta sálvia/rosé | [log](logs/2026-12-07-03-design-system-paleta.md) | ativo |
+| 04 | 2026-12-07 | Protótipo de autenticação, convite e aceite | [log](logs/2026-12-07-04-auth-e-convite.md) | ativo |
+| 05 | 2026-12-07 | Revisão geral: visão, domínio, AWS, design system, estrutura | [log](logs/2026-12-07-05-revisao-geral-visao-infra-design.md) | ativo |
+| 06 | 2026-12-07 | Arquitetura modular dos apps, frontends, microsserviços e fundação de código | [log](logs/2026-12-07-06-arquitetura-apps-e-fundacao.md) | ativo |
+| 07 | 2026-12-07 | Incorporação da revisão do responsável; decisões adiadas com gatilho | [log](logs/2026-12-07-07-incorporacao-da-revisao.md) | ativo |

@@ -1,0 +1,95 @@
+// @vitest-environment jsdom
+import { createDevSessionProvider } from '@mfp/web-auth';
+import { parseRuntimeConfig } from '@mfp/web-config';
+import type { ModuleId } from '@mfp/web-navigation';
+import type { FeatureModule } from '@mfp/web-navigation/react';
+import { createWebRuntime } from '@mfp/web-runtime';
+import { WebRuntimeProvider } from '@mfp/web-runtime/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
+import { MemoryRouter, useParams } from 'react-router';
+import { afterEach, describe, expect, it } from 'vitest';
+import { AppRoutes } from '../src/app/App.tsx';
+import { RemoteRegistryProvider } from '../src/remotes/remote-context.tsx';
+import { createRemoteRegistry, type RemoteLoader } from '../src/remotes/remote-registry.ts';
+
+afterEach(cleanup);
+
+function InvitePage() {
+  return <p>convite {useParams().token}</p>;
+}
+
+const modules: Partial<Record<ModuleId, FeatureModule>> = {
+  home: {
+    id: 'home',
+    title: 'Início',
+    routes: [{ path: 'home', children: [{ index: true, element: <h1>Hoje</h1> }] }],
+    navItems: [{ id: 'home', moduleId: 'home', label: 'Início', to: '/home', icon: 'home', order: 10, placement: 'primary' }],
+  },
+  family: {
+    id: 'family',
+    title: 'Família',
+    routes: [
+      { path: 'family', children: [{ index: true, element: <h1>Membros</h1> }] },
+      { path: 'invite', children: [{ path: ':token', element: <InvitePage /> }] },
+    ],
+    navItems: [{ id: 'family', moduleId: 'family', label: 'Família', to: '/family', icon: 'family', order: 50, placement: 'primary' }],
+  },
+};
+
+async function renderShell(path: string, options: { anonymous?: boolean; broken?: ModuleId[] } = {}) {
+  const loader: RemoteLoader = {
+    load: async (id) => {
+      if (options.broken?.includes(id)) throw new Error('remote fora do ar');
+      return modules[id];
+    },
+  };
+  const registry = createRemoteRegistry({ loader, configured: ['home', 'family', 'menu'] });
+  const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' } });
+  const session = createDevSessionProvider({ autoSignIn: !options.anonymous });
+  await session.initialize();
+  const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', session, fetch: async () => Response.json({}) });
+  await registry.preloadAll();
+  render(
+    <WebRuntimeProvider runtime={runtime}>
+      <RemoteRegistryProvider registry={registry}>
+        <MemoryRouter initialEntries={[path]}>
+          <AppRoutes />
+        </MemoryRouter>
+      </RemoteRegistryProvider>
+    </WebRuntimeProvider>,
+  );
+  return registry;
+}
+
+describe('shell', () => {
+  it('redireciona / para o início e monta a navegação com os navItems dos remotes', async () => {
+    await renderShell('/');
+    expect(await screen.findByRole('heading', { name: 'Hoje' })).toBeTruthy();
+    const nav = screen.getByRole('navigation', { name: 'Navegação principal' });
+    expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(['Início', 'Família']);
+    expect(within(nav).getByRole('link', { name: 'Início' }).getAttribute('aria-current')).toBe('page');
+  });
+
+  it('deep link /invite/:token é público e pertence ao remote family', async () => {
+    await renderShell('/invite/tok-9', { anonymous: true });
+    expect(await screen.findByText('convite tok-9')).toBeTruthy();
+  });
+
+  it('rota protegida manda anônimo para o login', async () => {
+    await renderShell('/family', { anonymous: true });
+    expect(await screen.findByRole('button', { name: 'Entrar com Google' })).toBeTruthy();
+  });
+
+  it('um remote fora do ar não derruba o shell', async () => {
+    await renderShell('/menu', { broken: ['menu'] });
+    expect((await screen.findByRole('alert')).textContent).toContain('Cardápio indisponível');
+    expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Navegação principal' })).toBeTruthy();
+  });
+
+  it('remote ausente do config.json mostra indisponível sem botão de nova tentativa', async () => {
+    await renderShell('/goals');
+    expect((await screen.findByRole('alert')).textContent).toContain('Objetivos indisponível');
+    expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull();
+  });
+});

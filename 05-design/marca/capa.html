@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capa e símbolo — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../design-system/tokens/tokens.css">
+<style>
+/* Capa da marca, adaptada de backup-claude-artifacts/design-system/components/Cover com os tokens --mfp-*.
+   Primitivos são usados de propósito: é ilustração de marca, não interface. */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.theme { padding: 24px; background: var(--mfp-bg-app); color: var(--mfp-text-primary); }
+.theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.cover { position: relative; max-width: 960px; height: 288px; overflow: hidden; border-radius: var(--mfp-radius-2xl); background: var(--mfp-bg-app); border: 1px solid var(--mfp-border-default); }
+.cover svg { position: absolute; right: 0; top: 0; height: 288px; width: auto; }
+.a { fill: var(--mfp-color-salvia-700); } .b { fill: var(--mfp-color-rose-400); } .c { fill: var(--mfp-color-abeto-500); }
+.n { fill: var(--mfp-color-nogueira-500); } .e { fill: var(--mfp-bg-subtle); } .d { fill: var(--mfp-color-rose-300); }
+.txt { position: absolute; left: 32px; bottom: 28px; width: min(420px, 45%); }
+.txt h1 { margin: 0; font: 600 clamp(44px, 7vw, 80px)/.95 var(--mfp-font-display); color: var(--mfp-text-primary); }
+.txt p { margin: 14px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.marks { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; margin-top: 24px; }
+.symbol { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: var(--mfp-bg-brand); color: var(--mfp-text-on-brand); }
+.symbol svg { width: 36px; height: 36px; }
+.lockup { display: inline-flex; align-items: center; gap: 12px; font: 600 26px/1 var(--mfp-font-display); }
+.lockup .symbol { width: 44px; height: 44px; border-radius: 12px; }
+.lockup .symbol svg { width: 24px; height: 24px; }
+.note { margin: 16px 0 0; font: 400 13px/1.45 var(--mfp-font-sans); color: var(--mfp-text-secondary); max-width: 640px; }
+</style>
+</head>
+<body>
+<section class="theme" data-theme="light" aria-label="Tema claro">
+  <h2>Tema claro</h2>
+  <div data-demo>
+    <div class="cover">
+      <!-- Blocos: salvia-700 (laje), rose-400 (disco), abeto-500, nogueira-500, faixa clara com bolas rosé.
+           Padrão de discos: as bolas de Natal da referência; passo de 32 px, raio 12. -->
+      <svg viewBox="0 0 480 288" aria-hidden="true">
+        <rect class="a" x="0" y="-28" width="200" height="212" rx="28"/>
+        <rect class="b" x="208" y="16" width="128" height="128" rx="64"/>
+        <rect class="c" x="344" y="0" width="136" height="176" rx="28"/>
+        <rect class="n" x="0" y="192" width="200" height="108" rx="28"/>
+        <rect class="e" x="208" y="152" width="272" height="148" rx="28"/>
+        <g class="d"><circle cx="240" cy="184" r="12"/><circle cx="272" cy="184" r="12"/><circle cx="304" cy="184" r="12"/><circle cx="336" cy="184" r="12"/><circle cx="368" cy="184" r="12"/><circle cx="400" cy="184" r="12"/><circle cx="432" cy="184" r="12"/><circle cx="464" cy="184" r="12"/><circle cx="240" cy="216" r="12"/><circle cx="272" cy="216" r="12"/><circle cx="304" cy="216" r="12"/><circle cx="336" cy="216" r="12"/><circle cx="368" cy="216" r="12"/><circle cx="400" cy="216" r="12"/><circle cx="432" cy="216" r="12"/><circle cx="464" cy="216" r="12"/><circle cx="240" cy="248" r="12"/><circle cx="272" cy="248" r="12"/><circle cx="304" cy="248" r="12"/><circle cx="336" cy="248" r="12"/><circle cx="368" cy="248" r="12"/><circle cx="400" cy="248" r="12"/><circle cx="432" cy="248" r="12"/><circle cx="464" cy="248" r="12"/><circle cx="240" cy="280" r="12"/><circle cx="272" cy="280" r="12"/><circle cx="304" cy="280" r="12"/><circle cx="336" cy="280" r="12"/><circle cx="368" cy="280" r="12"/><circle cx="400" cy="280" r="12"/><circle cx="432" cy="280" r="12"/><circle cx="464" cy="280" r="12"/></g>
+      </svg>
+      <div class="txt"><h1>My Family Pal</h1><p>A rotina da família, num só lugar.</p></div>
+    </div>
+    <div class="marks">
+      <span class="symbol" role="img" aria-label="Símbolo provisório do My Family Pal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M12 17.5c-2.2-1.5-3-2.6-3-3.8a1.8 1.8 0 0 1 3-1.2 1.8 1.8 0 0 1 3 1.2c0 1.2-.8 2.3-3 3.8z"/></svg>
+      </span>
+      <span class="lockup">
+        <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M12 17.5c-2.2-1.5-3-2.6-3-3.8a1.8 1.8 0 0 1 3-1.2 1.8 1.8 0 0 1 3 1.2c0 1.2-.8 2.3-3 3.8z"/></svg></span>
+        My Family Pal
+      </span>
+    </div>
+    <p class="note">Símbolo provisório (casa com coração, do protótipo) sobre <code>bg-brand</code>. O logotipo definitivo e o ícone do app ainda não foram desenhados.</p>
+  </div>
+</section>
+<section class="theme" data-theme="dark" aria-label="Tema escuro"><h2>Tema escuro</h2></section>
+<script>
+(function () {
+  var src = document.querySelector('[data-theme="light"] [data-demo]');
+  var dst = document.querySelector('[data-theme="dark"]');
+  if (src && dst) dst.appendChild(src.cloneNode(true));
+})();
+</script>
+</body>
+</html>

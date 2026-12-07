@@ -1,0 +1,56 @@
+---
+id: RN-ALI-CARDAPIO
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
+afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
+atualizado: 2026-12-07
+---
+
+# regras-de-negocio — cardapio-semanal
+
+## Regras
+
+| ID | Regra | Origem | Requisitos |
+|---|---|---|---|
+| RN-ALI-CARDAPIO-001 | Existe **no máximo um cardápio por família e por semana**, único para toda a família (não há cardápio por pessoa). A semana vai de segunda a domingo. | pedido (iteração 1); protótipo | RF-ALI-CARDAPIO-001, -002, -006, -011 |
+| RN-ALI-CARDAPIO-002 | Estados: **Rascunho** e **Aprovado** (diagrama abaixo). Gerar cria Rascunho. Aprovar muda para Aprovado. Gerar de novo substitui o cardápio e volta a Rascunho. Editar um aprovado o mantém aprovado, com registro da alteração. | protótipo; [sugestão ALI-P-05] | RF-ALI-CARDAPIO-002, -005, -006 |
+| RN-ALI-CARDAPIO-003 | O cardápio tem, por dia, as refeições **café da manhã, almoço, lanche e jantar**; uma refeição tem uma ou mais receitas. A categoria da receita define onde ela entra: Café da manhã → café da manhã; Almoço e jantar → almoço e jantar; Lanche → lanche. Ao gerar, o usuário pode escolher quais refeições planejar (padrão: todas). | protótipo; (decidido em 2026-12-07, PQ-145: sem tipo "sobra") | RF-ALI-CARDAPIO-001, -002, -004 |
+| RN-ALI-CARDAPIO-004 | **Porções por membro:** cada membro **com meta** recebe uma fração de porção por refeição, calculada pelo app em passos de 0,25 entre 0,5 e 3. Membro sem meta come 1 porção e não entra no cálculo. O usuário pode alterar a porção manualmente; gerar de novo descarta as porções manuais (`RN-ALI-CARDAPIO-002`). | protótipo ("1,5 / 1 / 1,2 porç."); [sugestão ALI-P-04] | RF-ALI-CARDAPIO-001, -004 |
+| RN-ALI-CARDAPIO-005 | **Cobertura** de um macro, para um membro e um dia = soma, nas refeições do dia, de (porções do membro × macro por porção da receita) ÷ alvo diário do macro × 100. Considera só os macros definidos na meta. O macro é "atendido" quando a cobertura está entre **90% e 110%** (parâmetro do produto). Cobertura da semana: média dos dias. | protótipo ("Metas atendidas no dia"); [sugestão ALI-P-03] | RF-ALI-CARDAPIO-003 |
+| RN-ALI-CARDAPIO-006 | O cardápio usa **apenas receitas elegíveis do catálogo da família** (`RN-ALI-RECEITA-007`). Uma receita aparece no máximo 2 vezes por semana, salvo falta de receitas. | pedido (iteração 1); [sugestão ALI-P-08] | RF-ALI-CARDAPIO-002, -009 |
+| RN-ALI-CARDAPIO-007 | **Melhor esforço:** o app busca a melhor cobertura possível. Se não alcança a faixa, o cardápio é gerado mesmo assim, com aviso por dia e membro. Nunca cria receitas nem inclui alimento fora do catálogo da família. Sem receitas elegíveis para um tipo de refeição, essa refeição fica vazia com aviso. Sem metas, usa porção padrão. | [sugestão ALI-P-07] | RF-ALI-CARDAPIO-009 |
+| RN-ALI-CARDAPIO-008 | **Preferências pontuais** de uma geração: excluir alimentos, categorias de alimento ou receitas; fixar uma receita em uma refeição; limitar a energia de uma refeição ("mais leve"). Valem só para aquela geração; não são restrições permanentes. | protótipo `Assistente`; [sugestão ALI-P-06] | RF-ALI-CARDAPIO-007 |
+| RN-ALI-CARDAPIO-009 | Ajustar uma refeição (trocar receita, adicionar, remover, mudar porções) recalcula as porções automáticas e a cobertura do dia. Receita de categoria incompatível com a refeição é permitida com aviso. | protótipo; derivado | RF-ALI-CARDAPIO-004 |
+| RN-ALI-CARDAPIO-010 | Aprovar guarda um instantâneo: metas usadas, cobertura e receitas (nome e macros por porção, `RN-ALI-RECEITA-006`). Mudanças posteriores em metas, receitas ou alimentos não alteram o aprovado. | [sugestão ALI-P-05] | RF-ALI-CARDAPIO-005 |
+| RN-ALI-CARDAPIO-011 | Pode-se gerar cardápio para a semana atual e futuras. Semanas passadas são somente leitura e guardadas para consulta; prazo de retenção em RNF. | [sugestão ALI-P-20] | RF-ALI-CARDAPIO-008 |
+| RN-ALI-CARDAPIO-012 | **Replicar (duplicar):** o usuário copia uma refeição (receitas e porções) de outro dia ou refeição para um destino, ou copia um cardápio semanal anterior para outra semana. A cópia é uma refeição comum, independente da original: **não existe tipo especial "sobra"** nem vínculo entre original e cópia. Porções e cobertura são recalculadas com as metas vigentes (`RN-ALI-CARDAPIO-004`, `-005`); a cópia de uma semana entra em Rascunho. Backlog, a detalhar. | (decidido em 2026-12-07, PQ-145) | RF-ALI-CARDAPIO-010, -012 |
+| RN-ALI-CARDAPIO-013 | **Permissões:** ver o cardápio: qualquer membro; gerar, ajustar, aprovar: membro adulto [sugestão ALI-P-05]; menor com conta vinculada só vê. Os valores das metas de outros adultos são visíveis a adultos (`RN-ALI-MACRO-006`, PQ-028). O assistente tem as mesmas permissões. | `RN-IDF-MEMBRO-012`; (decidido em 2026-12-07, PQ-028) | todos |
+
+## Estados
+
+| Estado | Significado | Vai para | Quando |
+|---|---|---|---|
+| (sem cardápio) | Semana sem plano | Rascunho | Gerar |
+| Rascunho | Proposta editável | Aprovado | Aprovar |
+| Rascunho | | Rascunho | Gerar de novo (substitui) |
+| Aprovado | Plano oficial da semana | Aprovado | Editar refeição (registra alteração) |
+| Aprovado | | Rascunho | Gerar de novo (substitui; confirmação simples) |
+
+```mermaid
+stateDiagram-v2
+  [*] --> Rascunho: gerar
+  Rascunho --> Rascunho: ajustar / gerar de novo
+  Rascunho --> Aprovado: aprovar
+  Aprovado --> Aprovado: ajustar (registrado)
+  Aprovado --> Rascunho: gerar de novo (confirmação)
+```
+
+## Mensagens ao usuário
+
+| Situação | Mensagem (sugerida) |
+|---|---|
+| Substituir cardápio | "Já existe um cardápio para esta semana. Gerar outro substitui o atual. Continuar?" |
+| Meta não atendida | "A meta de {macro} de {nome} ficou em {x}% em {dia}." |
+| Sem metas | "Nenhum membro tem meta de macros. O cardápio foi gerado sem considerar metas." |
+| Sem receitas | "Cadastre receitas para gerar o cardápio." |
+| Receita incompatível | "Esta receita é de {categoria}. Usar mesmo assim no {refeição}?" |

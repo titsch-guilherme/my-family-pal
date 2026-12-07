@@ -1,3 +1,43 @@
+---
+id: CAP-ALI-RECEITA
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/prototipos/0-prototipo-inicial]
+afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
+atualizado: 2026-12-07
+---
+
 # catalogo-de-receitas
 
-Catálogo de receitas da família.
+## Resumo
+
+Catálogo de receitas da família: cada receita tem categoria, tempo de preparo, número de porções, ingredientes (alimentos com quantidade) e modo de preparo. Calorias e macros por porção são **sempre calculados** a partir dos ingredientes. O catálogo é a base do [cardápio semanal](../cardapio-semanal/README.md).
+
+## Atores
+
+Administrador e membro adulto (criam, editam, excluem), menor com conta vinculada (só consulta), assistente.
+
+## Requisitos
+
+| ID | Título | Origem | Status |
+|---|---|---|---|
+| RF-ALI-RECEITA-001 | Listar e buscar receitas da família | protótipo `Receitas` | rascunho |
+| RF-ALI-RECEITA-002 | Ver receita | protótipo `Receitas` | rascunho |
+| RF-ALI-RECEITA-003 | Criar receita | pedido (iteração 1) | rascunho |
+| RF-ALI-RECEITA-004 | Editar receita | derivado; [sugestão ALI-P-10] | rascunho |
+| RF-ALI-RECEITA-005 | Excluir receita | derivado; [sugestão ALI-P-10] | rascunho |
+| RF-ALI-RECEITA-006 | Macros calculados da receita | pedido (iteração 1), protótipo `Receitas` | rascunho |
+
+## Documentos
+
+- [Histórias de usuário](historias-de-usuario/README.md)
+- [Regras de negócio](regras-de-negocio/README.md)
+- [Fluxos](fluxos/README.md)
+- [Uso via assistente](uso-via-assistente/README.md)
+
+## Relações
+
+- Design: `05-design/prototipos/0-prototipo-inicial/Receitas.dc.html` (aba Receitas).
+- Depende de: `01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos` (ingredientes).
+- Usada por: `01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal`.
+- RNF: `02-requisitos-nao-funcionais/01-sistema/desempenho`, `usabilidade-e-acessibilidade`.
+- Perguntas em aberto: `ALI-P-09`, `ALI-P-10`, `ALI-P-11` no [README do módulo](../../README.md#perguntas-em-aberto).

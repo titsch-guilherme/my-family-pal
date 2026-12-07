@@ -1,0 +1,30 @@
+{
+  "name": "@mfp/web-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Configuração de runtime dos frontends web (config.json por ambiente, sem rebuild — ADR-0004) e flags (ADR-0013).",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react/index.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "react": "19.3.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

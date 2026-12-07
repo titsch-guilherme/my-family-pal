@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SegmentedControl — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.pv-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pv-narrow { max-width: 360px; }
+.pv-panel { padding-top: 12px; }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>SegmentedControl</h1>
+  <p>Controle segmentado (2 a 4 opções) para subpáginas ou filtro de escolha única, e Tabs para muitas opções.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div data-demo>
+      <div class="pv-group pv-narrow">
+        <h3>Navegação entre subpáginas (Alimentação): links com aria-current</h3>
+        <nav aria-label="Seções de Alimentação">
+          <div class="mfp-segmented">
+            <a class="mfp-segmented__item" href="#" aria-current="page">Cardápio</a>
+            <a class="mfp-segmented__item" href="#">Receitas</a>
+            <a class="mfp-segmented__item" href="#">Alimentos</a>
+          </div>
+        </nav>
+      </div>
+      <div class="pv-group pv-narrow">
+        <h3>Filtro de escolha única (Objetivo): botões com aria-pressed</h3>
+        <div class="mfp-segmented" role="group" aria-label="Objetivo exibido">
+          <button class="mfp-segmented__item" type="button" aria-pressed="true">Peso</button>
+          <button class="mfp-segmented__item" type="button" aria-pressed="false">Cintura</button>
+          <button class="mfp-segmented__item" type="button" aria-pressed="false">Massa magra</button>
+        </div>
+      </div>
+      <div class="pv-group">
+        <h3>Em linha (largura do conteúdo) e estados: hover, foco, desativado</h3>
+        <div class="mfp-stack">
+          <div class="mfp-segmented mfp-segmented--inline" role="group" aria-label="Período">
+            <button class="mfp-segmented__item" type="button" aria-pressed="true">Semana</button>
+            <button class="mfp-segmented__item is-hover" type="button" aria-pressed="false">Mês</button>
+            <button class="mfp-segmented__item is-focus" type="button" aria-pressed="false">3 meses</button>
+          </div>
+          <div class="mfp-segmented mfp-segmented--inline" role="group" aria-label="Período (com opção indisponível)">
+            <button class="mfp-segmented__item" type="button" aria-pressed="true">Semana</button>
+            <button class="mfp-segmented__item" type="button" aria-pressed="false" disabled>Ano</button>
+          </div>
+        </div>
+      </div>
+      <div class="pv-group">
+        <h3>Tabs (mfp-tabs): muitas opções ou rótulos longos, com rolagem</h3>
+        <div class="mfp-tabs" role="tablist" aria-label="Dias da semana">
+          <button class="mfp-tabs__tab" role="tab" type="button" aria-selected="false" aria-controls="dia" id="t-seg" tabindex="-1">Segunda</button>
+          <button class="mfp-tabs__tab" role="tab" type="button" aria-selected="true" aria-controls="dia" id="t-ter">Terça</button>
+          <button class="mfp-tabs__tab is-hover" role="tab" type="button" aria-selected="false" aria-controls="dia" id="t-qua" tabindex="-1">Quarta</button>
+          <button class="mfp-tabs__tab" role="tab" type="button" aria-selected="false" aria-controls="dia" id="t-qui" tabindex="-1">Quinta</button>
+          <button class="mfp-tabs__tab" role="tab" type="button" aria-selected="false" aria-controls="dia" id="t-sex" tabindex="-1">Sexta</button>
+        </div>
+        <div id="dia" role="tabpanel" aria-labelledby="t-ter" class="mfp-text-body-sm mfp-text-secondary pv-panel">Refeições de terça, 8 de dezembro.</div>
+      </div>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+  </section>
+</main>
+<script>
+/* Copia a demonstração do tema claro para o escuro: a marcação tem uma única fonte. */
+(function () {
+  var src = document.querySelector('[data-theme="light"] [data-demo]');
+  var dst = document.querySelector('[data-theme="dark"]');
+  if (!src || !dst) return;
+  var c = src.cloneNode(true);
+  c.querySelectorAll('[id]').forEach(function (e) { e.id += '-d'; });
+  c.querySelectorAll('[for]').forEach(function (e) { e.htmlFor += '-d'; });
+  c.querySelectorAll('input[name]').forEach(function (e) { e.name += '-d'; });
+  ['aria-labelledby', 'aria-describedby', 'aria-controls'].forEach(function (a) {
+    c.querySelectorAll('[' + a + ']').forEach(function (e) {
+      e.setAttribute(a, e.getAttribute(a).split(' ').map(function (x) { return x + '-d'; }).join(' '));
+    });
+  });
+  dst.appendChild(c);
+})();
+</script>
+</body>
+</html>
