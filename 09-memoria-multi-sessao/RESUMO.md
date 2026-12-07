@@ -38,7 +38,7 @@ ADRs 0001–0034 (índice em `03-arquitetura/01-sistema/02-decisoes-adr/README.m
 
 ## Pendências abertas
 
-- **Perguntas ao responsável:** `08-governanca/backlog/perguntas-em-aberto.md`: 188 perguntas (PQ-001 a PQ-188; a iteração 06 acrescentou PQ-148 a PQ-188), as 10 mais urgentes no topo (PQ-148, `nodejs26.x` em `sa-east-1`, bloqueia o primeiro deploy); as `encaminhadas` já têm resposta proposta em RNF/ADR e fecham quando ela for aprovada.
+- **Perguntas ao responsável:** `08-governanca/backlog/perguntas-em-aberto.md`: 197 perguntas (PQ-001 a PQ-197; a iteração 06 acrescentou PQ-148 a PQ-197), as 10 mais urgentes no topo (PQ-148, `nodejs26.x` em `sa-east-1`, bloqueia o primeiro deploy); as `encaminhadas` já têm resposta proposta em RNF/ADR e fecham quando ela for aprovada.
 - **Contratos:** catálogo CQRS completo só para identidade e família; faltam os de alimentação, saúde e da API do backoffice.
 - **Riscos:** `08-governanca/riscos/README.md` (26 riscos; críticos: Diretriz 4.8 da App Store; convite sem app instalado; novos da iteração 06: RISCO-021 a RISCO-026, como `nodejs26.x` no Lambda e microfrontends com dois bundlers).
 - **Código (iteração 06):** geradores de contratos e de tokens (DTOs e tokens ainda manuais), fontes DM Sans/Fraunces não empacotadas, Cognito real, ids das lojas e `.well-known`, página pública de exclusão de conta, shell do `web-app` acima de 200 KB gzip, núcleo comum do check de arquitetura web (3 cópias).

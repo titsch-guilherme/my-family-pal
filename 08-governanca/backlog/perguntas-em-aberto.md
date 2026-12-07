@@ -8,7 +8,7 @@ atualizado: 2026-12-07
 
 # Registro consolidado de perguntas em aberto
 
-Consolida **todas** as perguntas em aberto encontradas nas pastas `00` a `07` em 2026-12-07 (iteração 5; a iteração 6 acrescentou PQ-148 a PQ-188), com IDs `PQ-NNN` e referência aos IDs originais (`VIS-PQ-`, `IDF-P-`, `IA-P-`, `ALI-P-`, `SAU-P-`, `BKO-P-`) ou à posição na lista do documento de origem. Perguntas equivalentes de agentes diferentes foram **deduplicadas** em uma única linha, com todas as origens listadas.
+Consolida **todas** as perguntas em aberto encontradas nas pastas `00` a `07` em 2026-12-07 (iteração 5; a iteração 6 acrescentou PQ-148 a PQ-197), com IDs `PQ-NNN` e referência aos IDs originais (`VIS-PQ-`, `IDF-P-`, `IA-P-`, `ALI-P-`, `SAU-P-`, `BKO-P-`) ou à posição na lista do documento de origem. Perguntas equivalentes de agentes diferentes foram **deduplicadas** em uma única linha, com todas as origens listadas.
 
 **Este arquivo é o registro mestre.** Cada documento de origem continua com sua seção "Perguntas em aberto" (a pergunta nasce junto do contexto), mas a decisão é registrada aqui e na [ata](../atas-e-decisoes/README.md); depois, o documento de origem é atualizado e a linha é marcada `respondida`. Sem datas: a fase a que a pergunta bloqueia vem do [roadmap](../../00-visao/roadmap/README.md).
 
@@ -293,7 +293,7 @@ Perguntas locais dos ADRs 0031 a 0034, do catálogo de módulos e dos READMEs de
 | PQ-157 | Validação de entrada nos serviços: Ajv + JSON Schema ou zod? **[encaminhada — resposta adotada no template: schema de rota do Fastify (Ajv) a partir dos JSON Schema dos contratos; aguarda o ADR-0033 registrá-la e ser aprovado]** | ADR-0033 #2 | VIS-FASE-0 | Baixa |
 | PQ-158 | O `api-agente` adota Fastify (recomendação do ADR-0033) ou segue aberto à exceção em Python (ADR-0016)? Depende da PoC do AgentCore (ver PQ-046, PQ-078, PQ-048) | ADR-0033 #3 | VIS-FASE-0 | Média |
 | PQ-159 | Formato de log da Lambda (texto × JSON nos *logging controls*) para não reembrulhar as linhas JSON do pino: confirmar no template com uma implantação real | ADR-0033 #4 | VIS-FASE-0 | Média |
-| PQ-160 | Atualização automática de dependências: Renovate (agrupa por ecossistema, cobre Gradle e SwiftPM) ou Dependabot? Defasagem mínima de publicação (idade mínima do pnpm; a fundação sugeriu 30 dias) e as exceções por versão publicada no mesmo dia do pedido (ver RISCO-025) | ADR-0034 #1 | VIS-FASE-0 | Média |
+| PQ-160 | Atualização automática de dependências: Renovate (agrupa por ecossistema, cobre Gradle e SwiftPM) ou Dependabot? Defasagem máxima aceitável (RNF-MANUT-012 propõe 30 dias), idade mínima de publicação do pnpm e as exceções por versão publicada no mesmo dia do pedido (ver RISCO-025) | ADR-0034 #1 | VIS-FASE-0 | Média |
 | PQ-161 | Turborepo/Nx agora ou só quando o CI passar de um limite (ex.: 10 min por PR)? | ADR-0034 #2 | VIS-FASE-1 | Baixa |
 | PQ-162 | A IaC (`codigo/infra`, CDK) entra no mesmo workspace pnpm (hoje não está em `pnpm-workspace.yaml`)? | ADR-0034 #3 | VIS-FASE-0 | Média |
 | PQ-163 | `home` (painel do dia) lê de vários serviços por portas próprias (proposto) ou por uma query de composição no back-end (ex.: `QRY-GetTodayDashboard`)? | MOD #3 | VIS-FASE-0 | Média |
@@ -322,6 +322,15 @@ Perguntas locais dos ADRs 0031 a 0034, do catálogo de módulos e dos READMEs de
 | PQ-186 | `web-app`: ligar o `aws-rum-web` (CloudWatch RUM, ADR-0012) atrás da porta de telemetria e enviar os sourcemaps ao RUM | ARQ-C/web-app (telemetria); ADR-0012 | VIS-FASE-0 | Média |
 | PQ-187 | Fontes DM Sans e Fraunces ainda não empacotadas em nenhuma plataforma (ADR-0029; ver PQ-094) | ADR-0029; fundações dos apps | VIS-FASE-0 | Média |
 | PQ-188 | Integração real com o Cognito nos frontends web (hoje porta de sessão com adaptador de desenvolvimento) e troca do DTO provisório de `ListFamilyMembers` pelo contrato gerado (ver PQ-166, PQ-062) | ARQ-C/web-app; `@mfp/web-auth` | VIS-FASE-0 | Alta |
+| PQ-189 | Resposta de command padronizada como `CommandAccepted` (`commandId`, `status`, `aggregateId`, `result` com `version`/`eventIds`), como no código; aprovar e definir quando usar `status: "accepted"` (processamento assíncrono, ex.: `CMD-GenerateWeeklyMenu`) | REV-06 #1; `03-cqrs-e-eventos` §2; `@mfp/contracts` | VIS-FASE-0 | Média |
+| PQ-190 | Acesso a recurso de outra família: responder 403 ou 404 (não revelar existência)? O `@mfp/service-kit` hoje usa os dois de forma genérica | REV-06 #2; `03-cqrs-e-eventos` §2.1 | VIS-FASE-0 | Média |
+| PQ-191 | Entropia mínima do token de convite: a landing aceita 16–128 caracteres, mas o requisito de segurança pede ≥ 128 bits (≥ 22 caracteres base64url); qual mínimo vale? (ver PQ-177, PQ-020) | REV-06 #3; ADR-0023; `codigo/apps/landing-page` | VIS-FASE-0 | Alta |
+| PQ-192 | Lint de estilo/formatação compatível com TypeScript 7 nativo (Biome, oxlint, outro) e medição de cobertura nos pacotes JS: `RNF-MANUT-005` hoje não é atendido (ver PQ-102) | REV-06 #4; RNF-MANUT-005 | VIS-FASE-0 | Média |
+| PQ-193 | Aprovar a exceção do `RNF-MANUT-011`: faixas de versão permitidas só em `peerDependencies` de pacotes internos (o resto é versão exata) | REV-06 #5; RNF-MANUT-011; ADR-0034 | VIS-FASE-0 | Baixa |
+| PQ-194 | Aprovar a revisão do ADR-0031: XcodeGen (`project.yml`, `.xcodeproj` não versionado), alternativa que a primeira versão do ADR havia descartado | REV-06 #6; ADR-0031; PQ-165 | VIS-FASE-0 | Média |
+| PQ-195 | Código Kotlin/Swift gerado pelo Style Dictionary: versionado dentro de `:core:designsystem`/`MFPDesignSystem` ou gerado no build a partir de `codigo/pacotes/design-tokens`? (ver PQ-094, PQ-166) | REV-06 #7; ADR-0025 | VIS-FASE-0 | Baixa |
+| PQ-196 | Quando Powertools Metrics/Tracer passam a ser dependência do template de serviço (ver PQ-170) | REV-06 #8; ADR-0033 | VIS-FASE-0 | Baixa |
+| PQ-197 | `AGENTS.md` e `README.md` da raiz seguem sem front matter (convenção anterior) ou passam a tê-lo, como os demais documentos? | REV-06 #9; AGENTS.md §6 | — | Baixa |
 
 ## Perguntas encaminhadas
 
@@ -348,8 +357,8 @@ Perguntas com resposta **proposta** em RNF ou ADR (status `proposto`). Não est�
 | PQ-101 | RNF-DISP-001; RNF-DISP-003 | — (o sintético de `/` e `/app` em `alertas-e-slos.md` foi alinhado a 99,5%; subir para 99,9% exige mudar o RNF) |
 | PQ-102 | RNF-MANUT-005 | — |
 | PQ-106 | ADR-0008 | — |
-| PQ-155 | ADR-0031 | Registrar no ADR a task Gradle `verifyArchitecture` em lugar do Konsist |
-| PQ-157 | ADR-0033 | Registrar no ADR a escolha do Ajv (já aplicada no template) |
+| PQ-155 | ADR-0031 (task Gradle `verifyArchitecture`, registrada na revisão holística) | — |
+| PQ-157 | ADR-0033 (Ajv + JSON Schema, registrado na revisão holística) | — |
 
 ## Observações sobre este registro
 
@@ -358,4 +367,4 @@ Perguntas com resposta **proposta** em RNF ou ADR (status `proposto`). Não est�
 3. **Módulos 02, 03 e 05** (iteração 5, revisão de consistência): perguntas `ALI-P-*`, `SAU-P-*` e `BKO-P-*` incorporadas como PQ-107 a PQ-136 ou fundidas nas linhas existentes indicadas no início de cada seção.
 4. **Revisão de consistência (2026-12-07):** PQ-137 a PQ-143 vieram da revisão holística entre documentos (convite indisponível sem nomes, reuso do link de convite, texto do menor para não responsáveis, auditoria do assistente, confirmação condicional, slug `health` × `/api/health`, ator da busca de alimentos).
 4. **Fora do registro:** perguntas dos templates (`_template-*`) e de `04-componentes/_template-componente` ("nenhuma"); `00-visao/README.md` e `02-requisitos-nao-funcionais/README.md` apenas apontam para os documentos de origem.
-5. **Iteração 06 (2026-12-07):** PQ-148 a PQ-188 (41 perguntas) vêm das perguntas locais dos ADRs 0031 a 0034, do catálogo de módulos e dos READMEs de componente e de `codigo/apps`, na seção 14. Perguntas que já existiam (PQ-059, PQ-062, PQ-063, PQ-064, PQ-065, PQ-030, PQ-083, PQ-084, PQ-094, PQ-004, PQ-077, PQ-046, PQ-078, PQ-020, PQ-021, PQ-138) **não foram duplicadas**: as linhas novas as citam. Duas já têm resposta adotada pelos agentes (PQ-155 e PQ-157, `encaminhadas`); o ADR correspondente ainda precisa registrá-las. PWA e token handler do `web-app` permanecem em PQ-062.
+5. **Iteração 06 (2026-12-07):** PQ-148 a PQ-188 (41 perguntas) vêm das perguntas locais dos ADRs 0031 a 0034, do catálogo de módulos e dos READMEs de componente e de `codigo/apps`, na seção 14. Perguntas que já existiam (PQ-059, PQ-062, PQ-063, PQ-064, PQ-065, PQ-030, PQ-083, PQ-084, PQ-094, PQ-004, PQ-077, PQ-046, PQ-078, PQ-020, PQ-021, PQ-138) **não foram duplicadas**: as linhas novas as citam. Duas já têm resposta adotada pelos agentes (PQ-155 e PQ-157, `encaminhadas`), registrada nos ADR-0031 e ADR-0033 pela revisão holística. PWA e token handler do `web-app` permanecem em PQ-062. PQ-189 a PQ-197 vieram da revisão holística de consistência da iteração 06 (origem `REV-06 #n`).
