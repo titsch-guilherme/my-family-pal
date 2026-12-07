@@ -1,9 +1,10 @@
 ---
 id: ADR-0026
-status: proposto
+status: aprovado
 deriva_de: [AGENTS.md (invariantes 1 e 2), 05-design/design-system/componentes/README, 05-design/design-system/plataformas]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0026 — Componentes nativos de cada plataforma, tematizados pelos tokens

@@ -44,6 +44,20 @@ xcodebuild -project MyFamilyPal.xcodeproj -scheme MyFamilyPal-Dev \
 
 Passo a passo e troubleshooting no [runbook](docs/runbook/README.md).
 
+## Qualidade, CI e ambiente local
+
+Decisões de 2026-12-07 ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md), [ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md); ADRs `proposto` até a revisão):
+
+| Item | Valor |
+|---|---|
+| Região AWS | `us-east-1` (primária; ADR-0002 aprovado com a mudança) |
+| Workflow de CI | `.github/workflows/ci-app-ios.yml`, com filtro de caminho em `codigo/apps/app-ios/**` |
+| O que a CI roda | apenas o que roda **sem Mac**: lint e testes de pacotes Swift compatíveis com Linux, se houver |
+| Template de PR | `.github/PULL_REQUEST_TEMPLATE/app-ios.md` (Definition of Done do componente; todo PR segue o template) |
+| Testado só localmente, com evidência no PR | `swift test`/`xcodebuild` e testes com **simulador** no Mac, com o **MCP do Xcode** (`claude mcp add --transport stdio xcode -- xcrun mcpbridge`); anexar logs, screenshots, vídeo ou relatório ao PR (RISCO-028); build de loja também local |
+| Ambiente local | o app aponta para o ambiente local completo ([`codigo/ambiente-local`](../../codigo/ambiente-local/README.md), [ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)) ou para `dev`; detalhes no [runbook](docs/runbook/README.md) |
+| Idiomas e unidades | en-US e pt-BR desde o início; unidade configurável, dados em SI (PQ-147) |
+
 ## URLs por ambiente
 
 | Ambiente | Acesso |

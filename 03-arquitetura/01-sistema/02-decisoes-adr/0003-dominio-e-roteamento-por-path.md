@@ -1,9 +1,10 @@
 ---
 id: ADR-0003
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-07-001-initial-review.md (itens 1, 3 e 4), 02-requisitos-nao-funcionais/01-sistema/seguranca]
 afeta: [landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0003 — Domínio `my-family-pal.com` e roteamento por path no CloudFront

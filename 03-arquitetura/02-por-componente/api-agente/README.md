@@ -16,7 +16,7 @@ Assistente AI Native: conversa com o usuário e opera as funcionalidades **exclu
 | Compute | Alvo **Amazon Bedrock AgentCore Runtime** (sessão isolada por conversa); plano B **Lambda com response streaming** atrás de API Gateway REST — sujeito a PoC ([ADR-0007](../../01-sistema/02-decisoes-adr/0007-compute-api-agente.md); análise em `03-arquitetura/01-sistema/07-infraestrutura/analise-compute-microsservicos.md`) |
 | Empacotamento | Servidor HTTP **Fastify** em container com o contrato do AgentCore (`POST /invocations`, `GET /ping`, porta **8080**), executável em Lambda via Lambda Web Adapter (ADR-0007) — não usa `@fastify/aws-lambda`, para manter o mesmo servidor e o streaming |
 | Linguagem e framework | TypeScript 7.0.2 em Node 26.14.0 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR-0033](../../01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), seção "api-agente"; ADR-0016). Camadas: [`09-modulos-e-camadas`](../../01-sistema/09-modulos-e-camadas/README.md) |
-| LLM | Amazon Bedrock (Converse/ConverseStream com uso de ferramentas) + Guardrails (ADR-0024) |
+| LLM | Proposta: Amazon Bedrock (Converse/ConverseStream com uso de ferramentas) + Guardrails ([ADR-0024](../../01-sistema/02-decisoes-adr/0024-provedor-llm-amazon-bedrock.md), `proposto`, **decisão adiada** em 2026-12-07: retomar ao iniciar a implementação do `api-agente`). Inferência na região primária `us-east-1` por enquanto, sem inferência entre regiões (PQ-053, ADR-0002). Metas de custo aceitas: US$ 1/família/mês, teto US$ 3 (PQ-038, `RNF-CUSTOS-006`) |
 | Dados próprios | DynamoDB `mfp-<env>-agente`: conversas, `PendingAction`, auditoria, cotas (CMK; TTL) |
 | Código | `codigo/servicos/api-agente` |
 
@@ -49,7 +49,7 @@ codigo/servicos/api-agente/src/
 └── quotas/        limites por usuário/família (mensagens, tokens, ferramentas por turno)
 ```
 
-Orquestração: laço próprio e enxuto sobre a API Converse do Bedrock (o modelo propõe, o executor decide e executa). Frameworks de agente (ex.: Strands Agents, LangGraph) podem ser usados para o laço, desde que o executor, a política e a confirmação continuem sendo código nosso e testável (pergunta 1).
+Orquestração (proposta): laço próprio e enxuto sobre a API Converse do Bedrock (o modelo propõe, o executor decide e executa). Frameworks de agente (ex.: Strands Agents, LangGraph) podem ser usados para o laço, desde que o executor, a política e a confirmação continuem sendo código nosso e testável. A escolha laço próprio × framework (PQ-046) foi **adiada** junto com o ADR-0024 (pergunta 1). As portas `LLM` e `ports/` isolam essa escolha do domínio.
 
 ## Ações lógicas (API do agente)
 
@@ -82,8 +82,21 @@ Sem cache de dados de domínio (sempre consulta os serviços). Estado: históric
 
 Logs sem conteúdo de mensagens em produção (ADR-0014), tracing 100% enquanto o volume for baixo, métricas de tokens/custo por família (sem ID em dimensão de métrica — vai em log/EMF conforme ADR-0011), taxa de confirmações/rejeições, `403` vindos dos serviços. Avaliação contínua em `06-qualidade`. Ver [`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`](../../01-sistema/08-observabilidade-e-feature-toggles/README.md).
 
+## CI e testes
+
+Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) (proposto).
+
+| Item | Definição |
+|---|---|
+| Workflow | `.github/workflows/ci-api-agente.yml`, filtro de caminho `codigo/servicos/api-agente/**`, `codigo/contratos/**` (o registro de ferramentas é gerado dos contratos) e pacotes `@mfp/*` de que depende; usa `_node.yml` |
+| Na CI | Tudo: checagem de arquitetura, `typecheck`, testes de política/confirmação/cotas/executor com LLM e serviços falsos (sem chamar o modelo real), build da imagem do container. A avaliação do assistente contra o modelo real (`06-qualidade/avaliacao-do-assistente`) roda fora do caminho obrigatório do PR, conforme o [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) |
+| Só local | Conversas exploratórias contra o modelo real em `dev`, se úteis, com o resultado anexado ao PR |
+| Template de PR | `.github/PULL_REQUEST_TEMPLATE/api-agente.md` (Definition of Done: ferramenta só via contrato, confirmação de ações sensíveis, logs sem conteúdo de mensagens) |
+| Deploy | `deploy-dev.yml` após merge (só se o agente mudou) e `deploy-prod.yml` com aprovação manual, via `_cdk-deploy.yml` |
+| Ambiente local completo | Servidor Fastify na porta 8080 (`main/server.ts`) chamando os serviços locais com o token do usuário; o LLM local é um adaptador falso ou o provedor real por configuração; detalhe no [ADR-0035](../../01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md) (proposto) |
+
 ## Perguntas em aberto
 
-1. Laço próprio sobre Converse ou framework de agentes? Se o melhor framework for Python, abrir exceção ao ADR-0016.
-2. Modelo(s) inicial(is) do Bedrock e orçamento por família.
+1. Adiada (2026-12-07, PQ-046): laço próprio sobre Converse ou framework de agentes? Se o melhor framework for Python, abrir exceção ao ADR-0016. Retomar com o ADR-0024 ao iniciar a implementação.
+2. Adiada com o ADR-0024: provedor e modelo(s) iniciais. O orçamento por família já está aceito (PQ-038: meta US$ 1, teto US$ 3/família/mês) e entra no dashboard de custos (`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`).
 3. Conversas: a retenção padrão de 90 dias já está proposta em `RNF-PRIV-007` (`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`) e no modelo de dados (`03-arquitetura/01-sistema/04-dados`, seção 5), aguardando validação; segue em aberto só se o usuário pode desativar o histórico.

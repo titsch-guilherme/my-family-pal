@@ -1,9 +1,10 @@
 ---
 id: RNF-SEG
-status: proposto
+status: aprovado
 deriva_de: [00-visao, 02-requisitos-nao-funcionais/README, 03-arquitetura/01-sistema/05-seguranca-e-autenticacao]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 # seguranca
 
@@ -28,7 +29,10 @@ Autenticação, autorização, isolamento, proteção de dados e segredos. Ident
 | RNF-SEG-011 | Cabeçalhos de segurança e proteção web | CSP, X-Content-Type-Options, frame-ancestors, CORS restritivo | Nota A em scanner de cabeçalhos; CORS apenas para origens próprias | Teste automatizado | web-app, web-admin-app, landing-page | proposto |
 | RNF-SEG-012 | Segurança no ciclo de desenvolvimento | Vulnerabilidades | SAST, SCA e varredura de IaC no CI; sem achado crítico/alto aberto > 14 dias; modelagem de ameaças por componente novo | CI | todos | proposto |
 | RNF-SEG-013 | Auditoria e detecção na conta de segurança | Cobertura | CloudTrail organizacional, GuardDuty, Security Hub e Config ativos em todas as contas, enviados a `mfp-security` | AWS Config | infra | proposto |
-| RNF-SEG-014 | Links de convite seguros | Entropia/validade | Token de convite com >= 128 bits, expiração (proposta 7 dias), uso único, revogável, nunca contém PII | Teste funcional e de segurança | servicos-cqrs, apps | proposto |
+| RNF-SEG-014 | Links de convite seguros | Entropia/validade | Token de convite com >= 128 bits, expiração de 7 dias (PQ-020), uso único, revogável, nunca contém PII | Teste funcional e de segurança | servicos-cqrs, apps | proposto |
+| RNF-SEG-016 | Ambiente `dev` restrito por padrão (PQ-073) | Quem acessa | Só contas Google convidadas (lista explícita no User Pool de `dev`; sem auto-cadastro); WAF/allowlist de IP possível, mas não obrigatório por enquanto; `prod` não é afetado | Teste de login com conta não convidada em `dev` (deve ser negado) | infra, servicos-cqrs, web | proposto |
+| RNF-SEG-017 | Exclusão de conta remove também os dados do usuário na família (PQ-030) | Dados remanescentes | 0 dados pessoais do usuário na família após a exclusão (prazos de RNF-PRIV-006); tokens revogados (RNF-SEG-009) | Teste ponta a ponta de exclusão | servicos-cqrs, api-agente | proposto |
+| RNF-SEG-018 | Autorização entre adultos da família (PQ-028/PQ-144) | Regra de acesso | RBAC por família/papel: adultos veem e editam dados uns dos outros; menores com conta veem só os próprios dados e o cardápio e não alteram metas, convidam nem saem (PQ-026); nada fora da família | Testes de autorização por papel (adulto, menor, admin) | servicos-cqrs, api-agente | proposto |
 | RNF-SEG-015 | Backoffice com acesso restrito | Exposição | Subdomínio dedicado, pool Cognito separado, papéis de admin; sem acesso de usuários finais; acesso por IP/VPN opcional | Teste de autorização | web-admin-app | proposto |
 
 ## Cenários de qualidade

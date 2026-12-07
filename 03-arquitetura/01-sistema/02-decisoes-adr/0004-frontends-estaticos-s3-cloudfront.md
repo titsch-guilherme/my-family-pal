@@ -1,9 +1,10 @@
 ---
 id: ADR-0004
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-07-001-initial-review.md (item 4.3.4), 02-requisitos-nao-funcionais/01-sistema/custos, 02-requisitos-nao-funcionais/01-sistema/desempenho]
 afeta: [landing-page, web-app, web-admin-app, 07-devops/ci-cd, codigo/infra]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0004 — Frontends web estáticos em S3 privado + CloudFront

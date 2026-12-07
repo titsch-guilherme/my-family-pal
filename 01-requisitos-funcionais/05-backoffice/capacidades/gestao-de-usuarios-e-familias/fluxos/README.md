@@ -57,7 +57,7 @@ atualizado: 2026-12-07
 2. Filtra por operador, ação, alvo e período.
 3. Abre um registro e vê todos os campos; nenhuma ação altera o registro.
 
-### FL-BKO-USUARIO-04 — Executar pedido de privacidade [sugestão BKO-P-06]
+### FL-BKO-USUARIO-04 — Executar pedido de privacidade (decidido em 2026-12-07, PQ-030)
 
 - Ator principal: administrador da plataforma.
 - Requisitos: RF-BKO-USUARIO-008.
@@ -69,5 +69,5 @@ atualizado: 2026-12-07
 4. O sistema executa; o pedido vai a Concluído; o titular é informado pelo canal definido em privacidade.
 
 **Erros**
-- E1 — titular ainda é membro de uma família: o pedido orienta a sair da família antes (`IDF-P-13`).
+- E1 — titular é o último administrador de uma família com outros adultos ativos, ou o único adulto ativo: a execução avisa o efeito sobre a família (promover outro administrador antes, ou exclusão da família) conforme `RN-IDF-AUTH-010`.
 - E2 — falha parcial: o pedido fica Em execução, com o que falta listado.

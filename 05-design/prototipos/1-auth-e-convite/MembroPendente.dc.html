@@ -142,7 +142,7 @@ class Component extends DCLogic {
       theme, themes, state,
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => { const v = e.target.value; this.setState({ state: v, rename: undefined, person: v === 'expirado' ? 'ana' : (v === 'valido' ? 'pedro' : who) }); },
-      tbc: expired ? 'IDF-P-01 (validade)' : 'IDF-P-01',
+      tbc: expired ? '': '',
       name: person.name, init: person.init, token: person.token,
       expired,
       meta: expired ? 'Convite expirado · gere um novo' : 'Convite compartilhado · aguardando',

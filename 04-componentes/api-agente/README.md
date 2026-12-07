@@ -35,6 +35,20 @@ Orquestra o assistente de IA: recebe o chat do usuário, usa apenas as ferrament
 
 Ainda não há código. Quando houver, segue o modelo dos serviços (pacote `@mfp/api-agente` do workspace pnpm, já listado em `codigo/pnpm-workspace.yaml`): `pnpm --filter @mfp/api-agente typecheck | test | dev`, servidor local na porta 8080. Avaliação do assistente: [`06-qualidade/avaliacao-do-assistente`](../../06-qualidade/avaliacao-do-assistente/README.md).
 
+## Qualidade, CI e ambiente local
+
+Decisões de 2026-12-07 ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md), [ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md); ADRs `proposto` até a revisão):
+
+| Item | Valor |
+|---|---|
+| Região AWS | `us-east-1` (primária; ADR-0002 aprovado com a mudança) |
+| Workflow de CI | `.github/workflows/ci-api-agente.yml`, com filtro de caminho em `codigo/servicos/api-agente/**` |
+| O que a CI roda | lint, typecheck e testes sem dependência de dispositivo |
+| Template de PR | `.github/PULL_REQUEST_TEMPLATE/api-agente.md` (Definition of Done do componente; todo PR segue o template) |
+| Testado só localmente, com evidência no PR | execução local do agente e, quando mudar ferramentas ou prompts, a evidência da [avaliação do assistente](../../06-qualidade/avaliacao-do-assistente/README.md), anexada ao PR |
+| Ambiente local | ambiente local completo ([`codigo/ambiente-local`](../../codigo/ambiente-local/README.md), [ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)); o provedor de LLM (ADR-0024) está **adiado**: o ambiente local usa o que o ADR-0035 definir |
+| Inferência | Bedrock na região primária `us-east-1` por enquanto (PQ-053); provedor de LLM adiado (ADR-0024) |
+
 ## URLs por ambiente
 
 | Ambiente | Acesso |

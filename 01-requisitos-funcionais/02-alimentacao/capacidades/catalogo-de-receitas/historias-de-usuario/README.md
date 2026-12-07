@@ -42,7 +42,7 @@ Cenário: Detalhe
   E vê calorias e macros por porção (RF-ALI-RECEITA-006)
 
 Cenário: Menor com conta vinculada
-  Então ele vê a receita, sem as ações de editar e excluir [sugestão IDF-P-09]
+  Então ele vê a receita, sem as ações de editar e excluir (decidido em 2026-12-07, PQ-026)
 ```
 
 ### RF-ALI-RECEITA-003 — Criar receita

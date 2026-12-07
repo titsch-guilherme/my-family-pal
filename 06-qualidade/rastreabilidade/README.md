@@ -1,8 +1,8 @@
 ---
 id: QUAL-RASTREABILIDADE
 status: rascunho
-deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/prototipos/1-auth-e-convite, 03-arquitetura/01-sistema/09-modulos-e-camadas, codigo]
-afeta: [06-qualidade/estrategia-de-testes, 07-devops/ci-cd]
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/prototipos/1-auth-e-convite, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
+afeta: [06-qualidade/estrategia-de-testes, 07-devops/ci-cd, .github]
 atualizado: 2026-12-07
 ---
 
@@ -19,7 +19,19 @@ Matriz que liga **requisito → quem o implementa → contrato → qualidade exi
 - **ADRs:** todos `proposto`. Os que valem para todas as linhas: ADR-0006 (Lambda), ADR-0016 (TypeScript), ADR-0018 (contratos), ADR-0020 (DynamoDB).
 - **Tela:** número, nome e estado (`?state=`) da tela em `05-design/prototipos/1-auth-e-convite` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Menor, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/prototipos/0-prototipo-inicial/`. `n/p` = não prototipada.
 
-Fluxo de uso: ao implementar um RF, preencher a coluna de teste com o caminho do teste em `codigo/` e subir o status.
+Fluxo de uso: ao implementar um RF, preencher a coluna de teste com o caminho do teste em `codigo/`, **onde ele roda** e o PR que o introduziu, e subir o status. Formato da coluna "Teste": `CI: <caminho do teste>` para o que roda nos workflows `ci-<componente>.yml`; `Local: <caminho do teste> (PR #<n>)` para o que só roda na máquina do desenvolvedor (emulador/simulador, Mac, ambiente local), em que o PR guarda a evidência. Um RF pode ter as duas formas (ex.: `CI: .../FamilyViewModelTest.kt; Local: .../FamilyScreenTest.kt (PR #42)`).
+
+## Onde ficam as evidências
+
+| Tipo de verificação | Onde fica a prova | Quem confere |
+|---|---|---|
+| Testes da CI (unidade, componente, arquitetura, contrato, build, IaC, docs) | Execução do workflow `ci-<componente>.yml` do PR (job `resultado`, relatórios como artefato do run); histórico do GitHub Actions | Proteção de `main` (check obrigatório) |
+| Testes locais com dispositivo (emulador Android, simulador iOS), tudo que exige Mac/Xcode, acessibilidade manual, dark mode e tablet | **Anexos da seção "Evidências" do PR**, no formato do template da aplicação ([`.github/PULL_REQUEST_TEMPLATE/`](../../.github/PULL_REQUEST_TEMPLATE/)): SHA testado, versões, dispositivos, relatório e capturas | Revisor do PR (Definition of Done; portão G1L de [`estrategia-de-testes`](../estrategia-de-testes/README.md#4-portões-de-qualidade)) |
+| Fluxos transversais no ambiente local ([ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)) | Anexos do PR (perfil, componentes, saída do fluxo) | Revisor do PR |
+| Pós-deploy em `dev` (fumaça, integração, E2E, avaliação do assistente) | Execução do `deploy-dev.yml` do SHA (relatórios no resumo do run) | Portão G2; aprovador de `prod` |
+| Release de loja | Anexos do PR de release (versão/build, faixa interna/TestFlight, relatórios) | Responsável, antes da produção nas lojas (G5) |
+
+Evidências **não** são versionadas no repositório (binários, risco de dado pessoal, desatualização; [ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#7-evidências-no-pr)). A matriz guarda o **link para o PR**, que é o registro da verificação local.
 
 ## 1. Matriz RF → teste
 
@@ -289,10 +301,10 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-OBS-004/005/008 | Métricas, alertas, retenção | Painel e alarmes em IaC; revisão trimestral | `cdk-nag`/snapshot PR; revisão manual |
 | RNF-OBS-006 | Crash nos clientes | Painel de estabilidade | Crashlytics, release |
 | RNF-OBS-007 | Auditoria separada | Verificação de configuração | AWS Config + revisão PR |
-| RNF-COMPAT-001 | Android 11+ | Emulador API 30 e atual | PR/release (Gradle Managed Devices ou similar) |
-| RNF-COMPAT-002 | iOS 26+ | Simulador | PR/release (Xcode) |
+| RNF-COMPAT-001 | Android 11+ | Emulador API 30 e atual | **Local** com Gradle Managed Devices, evidência no PR (ADR-0036); CI só build e testes JVM |
+| RNF-COMPAT-002 | iOS 26+ | Simulador | **Local** no Mac (MCP do Xcode ou `xcodebuild test`), evidência no PR (ADR-0036); fora da CI |
 | RNF-COMPAT-003 | Navegadores evergreen | E2E Chromium/Firefox/WebKit | Playwright em dev |
-| RNF-COMPAT-004 | Celular, tablet, dobrável | Screenshot por classe de tamanho | Paparazzi/Roborazzi (proposta) + snapshot SwiftUI; release |
+| RNF-COMPAT-004 | Celular, tablet, dobrável | Screenshot por classe de tamanho | Android: Roborazzi na JVM (CI, proposta) + emulador de tablet/dobrável (local); iOS: simulador iPhone/iPad e previews (local); evidência no PR |
 | RNF-COMPAT-005 | Contratos retrocompatíveis | Testes de contrato consumer-driven | PR (JSON Schema + versões anteriores) |
 | RNF-COMPAT-006 | Orientação de atualização | Teste manual por release | Checklist de release |
 | RNF-CUSTOS-001 | Custo ocioso ~zero | "Ambiente ocioso" 7 dias | Cost Explorer, mensal |
@@ -303,7 +315,7 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-DESEMP-001/002 | Latência query/command | Teste de carga e métricas | k6 em dev; p95 em dashboard prod |
 | RNF-DESEMP-003 | Cold start <= 1,5 s | Métrica de init; sintético | Synthetics dev/prod |
 | RNF-DESEMP-004 | Primeiro token <= 2,5 s p95 | Sintético; métrica própria | Suíte de avaliação do assistente + Synthetics |
-| RNF-DESEMP-005/007 | Start e fluidez nativos | Macrobenchmark / XCTest metrics | Release (dispositivo de referência) |
+| RNF-DESEMP-005/007 | Start e fluidez nativos | Macrobenchmark / XCTest metrics | Local release (dispositivo de referência), evidência no PR de release |
 | RNF-DESEMP-006 | Web rápida | RUM + Lighthouse CI | PR (Lighthouse CI) + CloudWatch RUM |
 | RNF-DESEMP-008/009 | Cardápio e código de barras | Teste de carga/sintético | k6 em dev (quando existirem) |
 | RNF-SEG-001/002/003 | Conta por ambiente; menor privilégio; sem chaves longas | Revisão de IaC; Access Analyzer; Config; SCP | `cdk-nag`, IAM Access Analyzer, AWS Config |
@@ -321,13 +333,13 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-PRIV-002/003 | Consentimento; menores | Teste funcional e de autorização | E2E em dev + revisão jurídica |
 | RNF-PRIV-005/006 | Exportação; exclusão | Teste ponta a ponta de exclusão; backups | E2E em dev, semestral em prod |
 | RNF-PRIV-008 | Sem saúde/chat em analytics ou treino de terceiros | Revisão de integrações | Manual por release |
-| RNF-PRIV-009 | Residência de dados | ADR de região | Revisão de IaC (SCP de regiões) |
+| RNF-PRIV-009 | Residência de dados | Região única `us-east-1` (ADR-0002, PQ-067) | Revisão de IaC; SCP `region-allowlist`; `cdk synth` em PR |
 | RNF-PRIV-010/011/012 | Incidente; política; DPO | Simulação anual; revisão; checklist | Manual |
 | RNF-PRIV-013 | Backoffice mínimo e auditado | Revisão de logs de auditoria | Agendado |
-| RNF-USAB-001/004/009 | WCAG 2.2 AA, alvos, teclado | axe/Lighthouse CI; lint de acessibilidade | PR (axe-core, Android Lint a11y, Accessibility Inspector); manual por release |
-| RNF-USAB-002/003 | Contraste e dark mode | Validação de tokens; screenshot por tema | Teste do gerador de tokens (ADR-0025) em PR; snapshots |
-| RNF-USAB-005/006/008/012 | Fonte, leitor de tela, movimento, assistente | UI com escala máxima; auditoria manual | Release |
-| RNF-USAB-007 | Tablet e foldable | Testes por classe de janela | Snapshots + dispositivos (release) |
+| RNF-USAB-001/004/009 | WCAG 2.2 AA, alvos, teclado | axe/Lighthouse CI; lint de acessibilidade; auditoria em dispositivo | CI (axe-core, Android Lint a11y); local com evidência no PR (Accessibility Scanner, Accessibility Inspector/Audit, TalkBack, VoiceOver) |
+| RNF-USAB-002/003 | Contraste e dark mode | Validação de tokens; screenshot por tema | Teste do gerador de tokens (ADR-0025) em PR; capturas por tema (CI na web e no Android JVM; local no iOS, evidência no PR) |
+| RNF-USAB-005/006/008/012 | Fonte, leitor de tela, movimento, assistente | UI com escala máxima; auditoria manual | Local por PR que muda UI e por release, evidência no PR |
+| RNF-USAB-007 | Tablet e foldable | Testes por classe de janela | Capturas na JVM (CI, Android) + emulador/simulador de tablet e dobrável (local, evidência no PR) |
 | RNF-USAB-010/011 | Eficiência; mensagens | Teste de usabilidade com 5 famílias; revisão de conteúdo | Manual por release maior |
 | RNF-DISP-001/002 | SLO de API e assistente | SLO em CloudWatch; sintético | Synthetics prod |
 | RNF-DISP-003/004 | DR e backups | Exercício semestral de restauração | Manual agendado |
@@ -341,12 +353,15 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-MANUT-006 | Contratos versionados e testados | CI | Teste de contrato em PR |
 | RNF-MANUT-007 | Dependências e vulnerabilidades | Varredura | Dependabot/Renovate + varredura agendada |
 | RNF-MANUT-008/009 | Docs e runbooks; ciclo de vida de toggles | Revisão de PR; relatório mensal | PR; agendado |
-| RNF-MANUT-010 | Regras de módulos e camadas | Teste de arquitetura por plataforma | PR: `./gradlew verifyArchitecture` (Android), `scripts/verify.sh` (iOS), `pnpm -r lint` (frontends), `pnpm -r test` (serviços) — [`09-modulos-e-camadas` §4](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras) |
+| RNF-MANUT-010 | Regras de módulos e camadas | Teste de arquitetura por plataforma | PR: `./gradlew verifyArchitecture` (Android, CI), regras de `scripts/verify.sh` (iOS, CI em shell; build/test local), `pnpm -r lint` (frontends, CI), `pnpm -r test` (serviços, CI) — [`09-modulos-e-camadas` §4](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras) |
 | RNF-MANUT-011 | Toolchain e dependências fixadas | Versões conferidas no início do job; instalação congelada | PR: `pnpm install --frozen-lockfile` (Node 26.14.0 do `.nvmrc`), Gradle wrapper, `.swift-version` |
 | RNF-MANUT-012 | Política de atualização | Relatório da ferramenta de atualização | Agendado (Renovate ou Dependabot, a decidir) |
 | RNF-MANUT-013 | Novo módulo sem tocar outros domínios | Revisão do PR de criação + teste de arquitetura | PR |
 | RNF-COMPAT-007 | Runtime de produção na mesma major do toolchain | Conferência de versão no job e na IaC | PR (job) + revisão de IaC (`nodejs26.x` ou imagem) |
 | RNF-COMPAT-008 | Shell e remotes do `web-app` implantados em momentos diferentes | Contrato de remote (`assertFeatureModule`) + E2E com remote de versão anterior | PR do remote/shell; dev |
+| RNF-MANUT-014 | Verificação mobile local com evidência no PR; CI sem Mac nem emulador | Seção "Evidências" do template da aplicação | Revisão do PR (portão G1L); estrutura de `.github/workflows` (ADR-0036) |
+| RNF-CUSTOS-009/010 | Orçamento `dev` US$ 20 e `prod` US$ 50; custos fixos aceitos listados | Budgets e lista de fixos em IaC | `cdk synth`/`cdk-nag` em PR; revisão mensal |
+| RNF-CUSTOS-011 | Dashboard de custos | Painel versionado em IaC (camada 1) e visão do backoffice (camada 2) | Snapshot de IaC em PR; revisão mensal ([`07-devops/operacao`](../../07-devops/operacao/README.md)) |
 
 RNF por componente (`02-por-componente/`) seguem as mesmas ferramentas por tipo de componente; ver [`estrategia-de-testes`](../estrategia-de-testes/README.md) e, para o assistente, [`avaliacao-do-assistente`](../avaliacao-do-assistente/README.md).
 
@@ -356,8 +371,8 @@ Uma linha por fundação de código. Os testes abaixo verificam a estrutura (cam
 
 | Componente | Código | Fluxo de exemplo (RF / contrato) | Verificação da fundação | RNF de manutenibilidade | Estado em 2026-12-07 |
 |---|---|---|---|---|---|
-| `app-android` | `codigo/apps/app-android` | `:feature:family` lista membros (RF-IDF-FAMILIA-002 / `QRY-ListFamilyMembers`; adaptador HTTP + fake) | `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` | RNF-ANDROID-MANUT-001/002 | Verde (assemble dev/prod, 24 testes, arquitetura); app executado no emulador |
-| `app-ios` | `codigo/apps/app-ios` | `MFPFeatureFamily` lista membros (RF-IDF-FAMILIA-002 / `QRY-ListFamilyMembers`; HTTP + fake) | `scripts/verify.sh`; `scripts/generate-project.sh` + `xcodebuild` (`MyFamilyPal-Dev`/`-Prod`, simulador) | RNF-IOS-MANUT-001/002 | Verde (`swift test` em todos os pacotes; build Dev/Prod) |
+| `app-android` | `codigo/apps/app-android` | `:feature:family` lista membros (RF-IDF-FAMILIA-002 / `QRY-ListFamilyMembers`; adaptador HTTP + fake) | `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (CI Linux); execução no emulador é local | RNF-ANDROID-MANUT-001/002 | Verde (assemble dev/prod, 24 testes, arquitetura); app executado no emulador |
+| `app-ios` | `codigo/apps/app-ios` | `MFPFeatureFamily` lista membros (RF-IDF-FAMILIA-002 / `QRY-ListFamilyMembers`; HTTP + fake) | `scripts/verify.sh`; `scripts/generate-project.sh` + `xcodebuild` (`MyFamilyPal-Dev`/`-Prod`, simulador) — **locais** no Mac; na CI só as regras (ADR-0036) | RNF-IOS-MANUT-001/002 | Verde (`swift test` em todos os pacotes; build Dev/Prod) |
 | `web-app` | `codigo/apps/web-app` | Remote `family` lista membros (RF-IDF-FAMILIA-002 / `QRY-ListFamilyMembers`; DTO provisório) | `pnpm --filter "./apps/web-app/**" typecheck\|test\|lint\|build` | RNF-WEB-MANUT-001 | Verde (shell + 9 remotes; carregamento real em navegador headless) |
 | `web-admin-app` | `codigo/apps/web-admin-app` | `users-families` busca famílias (RF-BKO-USUARIO-001 / `AdminSearchFamilies`, nome e DTO provisórios) | `pnpm --filter @mfp/web-admin-app typecheck\|test\|lint\|build` | RNF-ADMIN-MANUT-001 | Verde |
 | `landing-page` | `codigo/apps/landing-page` | `invite-fallback` mostra a prévia do convite (RF-IDF-CONVITE-009 / `QRY-GetInvitePreview`) | `pnpm --filter @mfp/landing-page typecheck\|test\|lint\|build` | RNF-LANDING-MANUT-001 | Verde (JS inicial ~89 KB gzip) |

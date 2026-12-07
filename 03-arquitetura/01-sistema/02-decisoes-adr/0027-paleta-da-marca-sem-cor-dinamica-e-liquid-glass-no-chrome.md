@@ -1,9 +1,10 @@
 ---
 id: ADR-0027
-status: proposto
+status: aprovado
 deriva_de: [99-temp/brief-iteracao-4 (decisão 7: Android minSdk 30, iOS 26), 05-design/design-system/README, 05-design/design-system/plataformas]
 afeta: [app-android, app-ios]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0027 — Paleta da marca (sem cor dinâmica) e Liquid Glass só na moldura do iOS 26

@@ -1,9 +1,10 @@
 ---
 id: ADR-0001
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-07-001-initial-review.md (item 4.1.1), 02-requisitos-nao-funcionais/01-sistema/seguranca, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 02-requisitos-nao-funcionais/01-sistema/custos]
 afeta: [api-agente, servicos-cqrs, landing-page, web-app, web-admin-app, 07-devops, codigo/infra]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0001 — Estratégia multi-conta AWS e isolamento de ambientes

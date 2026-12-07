@@ -1,9 +1,10 @@
 ---
 id: ADR-0008
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-07-001-initial-review.md (item 4), 02-requisitos-nao-funcionais/01-sistema/manutenibilidade]
 afeta: [codigo/infra, 07-devops, servicos-cqrs, api-agente, landing-page, web-app, web-admin-app]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0008 — Infraestrutura como código com AWS CDK v2 (TypeScript)
@@ -31,5 +32,5 @@ Motivos da escolha: mesmo idioma dos frontends e (provavelmente) dos serviços; 
 - Recursos fora da AWS (repositório GitHub, projeto Firebase, cliente OAuth no Google Cloud) **não** ficam no CDK: são documentados e criados manualmente; se crescerem, adotar OpenTofu só para eles (registrar ADR).
 - `cdk diff` em todo PR; deploy de prod a partir do mesmo `cdk.out` sintetizado e testado em dev.
 - Pilhas pequenas por camada para evitar o limite de recursos e reduzir o raio de explosão; recursos com dados usam `RemovalPolicy.RETAIN` e proteção contra exclusão.
-- Bootstrap do CDK em cada conta, na região primária e em `us-east-1`.
+- Bootstrap do CDK em cada conta, na região primária `us-east-1` (que também é a região do edge; ADR-0002).
 - Refatorações de nomes de constructs usam `cdk refactor` (ainda em preview) ou são evitadas em recursos com estado.

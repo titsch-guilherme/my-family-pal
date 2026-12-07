@@ -1,12 +1,12 @@
 # AGENTS.md — myfamilypal
 
-Guia para pessoas e agentes de IA que trabalham neste repositório. Leia este arquivo antes de criar ou alterar qualquer coisa. Depois leia `09-memoria-multi-sessao/RESUMO.md` e os 3 logs mais recentes de `09-memoria-multi-sessao/logs/` (ver seção 7).
+Guia para pessoas e agentes de IA que trabalham neste repositório. Leia este arquivo antes de criar ou alterar qualquer coisa. Depois leia `09-memoria-multi-sessao/RESUMO.md`, os 3 logs mais recentes de `09-memoria-multi-sessao/logs/` e `09-memoria-multi-sessao/decisoes-adiadas.md` (ver seção 7).
 
 ## 1. O que é o projeto
 
-**My Family Pal** (`my-family-pal.com`): hub centralizador das atividades administrativas de uma casa, para que a família não precise passar por várias fontes. Começa por **alimentação** e **saúde/exercícios**; no longo prazo inclui calendário, tarefas e lembretes, tarefas domésticas (chores), medicação, plano de estudo e finanças (ver `00-visao/roadmap`). É **AI Native**: todas as funcionalidades podem ser usadas pelo assistente, sempre com as permissões de quem está no chat.
+**My Family Pal** (`my-family-pal.com`): hub centralizador das atividades administrativas de uma casa, para que a família não precise passar por várias fontes. Público: famílias com crianças que pedem gestão ativa; EUA como mercado primário e Brasil como secundário. Começa por **alimentação** e **saúde/exercícios**; no longo prazo inclui calendário, tarefas e lembretes, tarefas domésticas (chores), medicação, plano de estudo e finanças (ver `00-visao/roadmap`). É **AI Native**: todas as funcionalidades podem ser usadas pelo assistente, sempre com as permissões de quem está no chat.
 
-Entrada: login com conta Google. Novos membros entram por um **link de convite** compartilhado pelo mecanismo nativo de compartilhamento do sistema operacional (o app não escolhe o canal). Um membro **menor** pode ser um perfil gerenciado pelo responsável, sem conta Google.
+Entrada: login com conta Google (por enquanto; e-mail e senha, vínculo de conta Google e criação de senha estão no backlog — PQ-059, mitigação da Diretriz 4.8 da App Store). Novos membros entram por um **link de convite** compartilhado pelo mecanismo nativo de compartilhamento do sistema operacional (o app não escolhe o canal). Um membro **menor** pode ser um perfil gerenciado pelo responsável, sem conta Google.
 
 ### Invariantes (não mudam sem um ADR aprovado)
 
@@ -24,10 +24,17 @@ Entrada: login com conta Google. Novos membros entram por um **link de convite**
 | Mapa de domínio | `my-family-pal.com` e `www.` → landing-page; `/app` → web-app; `/api` → API dos microsserviços; `/agent` → assistente; `admin.my-family-pal.com` → backoffice |
 | Ambientes | `prod` (`my-family-pal.com`) e `dev` (`dev.my-family-pal.com`); ambiente é parâmetro, para acrescentar `test.`/`performance-test.` depois |
 | Nuvem | AWS, contas separadas por ambiente, serviços gerenciados, escala horizontal, custo tendendo a zero sem uso |
-| Identidade | Amazon Cognito com Google federado |
+| Identidade | Amazon Cognito com Google federado; managed login em aba do navegador aceito; plano Essentials. Futuro (backlog): e-mail e senha, vincular conta Google e criar senha (PQ-059) |
+| Região AWS | `us-east-1` como primária (inclusive inferência do LLM, por enquanto) — ADR-0002 |
+| Mercado e idiomas | EUA primário, Brasil secundário; público: famílias com crianças que pedem gestão ativa. Multi-idioma desde o início (en-US e pt-BR), unidade de medida configurável com armazenamento em SI; catálogo de alimentos dos EUA primeiro |
+| Custos | AWS Budgets: `dev` US$ 20/mês, `prod` US$ 50/mês; custos fixos inevitáveis aceitos; LLM: meta US$ 1 e teto US$ 3 por família/mês; dashboard de custos |
+| Ambiente `dev` | Só contas Google convidadas (WAF/allowlist possível) |
+| IaC | AWS CDK (TypeScript) |
+| Testes e CI | Testes com emulador/simulador e builds de loja rodam **localmente**, com **evidência anexada ao PR**; a CI roda só o que não depende de Mac/emulador. Template de PR por aplicação = Definition of Done. iOS local com o MCP do Xcode. Ambiente local completo para mudanças transversais (ADR-0035, ADR-0036) |
+| Permissões entre adultos | Todos os adultos da família veem e editam as informações uns dos outros; menores ficam com os responsáveis (todos os administradores) |
 | Código | Todo código fica em `codigo/`; `04-componentes` só tem documentação (ADR-0030) |
 
-As propostas técnicas que detalham essas decisões estão nos ADRs 0001–0034 (`status: proposto`), indexados em `03-arquitetura/01-sistema/02-decisoes-adr/README.md`.
+ADRs **aprovados** pelo responsável em 2026-12-07: 0001–0023 e 0025–0030 (0002 com a região `us-east-1`). **Adiado:** ADR-0024 (provedor de LLM). **Aguardando revisão:** 0031–0036. Índice em `03-arquitetura/01-sistema/02-decisoes-adr/README.md`; adiados e pendências com gatilho de retomada em `09-memoria-multi-sessao/decisoes-adiadas.md`.
 
 ### Stack e arquitetura dos apps e serviços (iteração 06, ADRs 0031–0034, `proposto`)
 
@@ -88,8 +95,9 @@ myfamilypal/
 ├── 06-qualidade/                  estratégia de testes, avaliação do assistente, rastreabilidade
 ├── 07-devops/                     ambientes, ci-cd, infra como código, operação
 ├── 08-governanca/                 riscos, backlog e perguntas em aberto, atas e decisões, pesquisas
-├── 09-memoria-multi-sessao/       log de cada iteração, resumo e regras de aging
+├── 09-memoria-multi-sessao/       log de cada iteração, resumo, decisões adiadas e regras de aging
 ├── 98-prompt/                     prompts brutos de cada iteração
+├── .github/                       templates de PR por aplicação (Definition of Done) e workflows (ADR-0036)
 └── codigo/                        monorepo (ver codigo/README.md)
     ├── package.json, pnpm-workspace.yaml, pnpm-lock.yaml, tsconfig.base.json, .nvmrc   workspace pnpm JS/TS (ADR-0034)
     ├── apps/                      app-android (Gradle), app-ios (SwiftPM + XcodeGen), web-app (shell + modules/<id>
@@ -221,7 +229,7 @@ atualizado: 2026-12-07
 
 ### Regras gerais
 
-- Cada pasta tem um `README.md`. Mantenha-o curto e fiel ao conteúdo.
+- Cada pasta tem um `README.md`. Mantenha-o curto e fiel ao conteúdo. **Exceção:** `.github/` e `.github/PULL_REQUEST_TEMPLATE/` não têm README (o GitHub mostraria `.github/README.md` no lugar do README da raiz, e todo `.md` em `PULL_REQUEST_TEMPLATE/` vira template); a documentação deles está no ADR-0036 e em `.github/workflows/README.md`.
 - Linke em vez de copiar: uma informação tem **uma casa**; as outras pastas apontam para ela.
 - Prefixos numéricos indicam ordem relevante; pastas iniciadas por `_` são modelos ou itens compartilhados.
 - Escreva a documentação em português; identificadores, nomes de código e contratos em inglês ou no padrão da linguagem do componente.
@@ -231,16 +239,17 @@ atualizado: 2026-12-07
 ## 7. Regras para agentes de IA
 
 1. **Orientação primeiro:** leia este arquivo, `09-memoria-multi-sessao/RESUMO.md`, os 3 logs mais recentes, o `README.md` da pasta de destino e os documentos listados em `deriva_de`.
-2. **Escreva no nível certo:** use a tabela da seção 3. Se o conteúdo não cabe em nenhuma pasta, pergunte antes de criar uma nova.
-3. **Respeite a hierarquia:** não altere um nível superior para justificar uma mudança inferior sem registrar a proposta e obter aprovação.
-4. **Não invente requisitos:** se algo estiver ausente ou ambíguo, registre em `08-governanca/backlog/perguntas-em-aberto.md` e pergunte ao responsável.
-5. **Preserve as invariantes** da seção 1. Mudar uma delas exige ADR aprovado.
-6. **Mantenha a rastreabilidade:** toda entrega deve citar o RF/RNF de origem e atualizar `06-qualidade/rastreabilidade`.
-7. **Segurança do agente:** o `api-agente` nunca acessa dados diretamente. Só usa as ferramentas expostas pelos contratos CQRS, com o token do usuário, e ações destrutivas ou sensíveis exigem confirmação (ver `01-requisitos-funcionais/04-assistente-ia` e ADR-0017).
-8. **Mudanças pequenas e revisáveis:** uma mudança lógica por vez, com o que mudou e por quê.
-9. **Sem segredos no repositório:** credenciais, tokens e dados reais de usuários nunca entram nos arquivos.
-10. **Memória multi-sessão:** arquivos `98-prompt/[NOT-SENT]*` são rascunhos do responsável ainda não enviados; não os use como fonte. Ao terminar uma iteração, salve o prompt bruto em `98-prompt/AAAA-MM-DD-NNN-tema.md` (se ainda não estiver lá), escreva o log em `09-memoria-multi-sessao/logs/`, atualize o `RESUMO.md` e aplique as regras de aging (ver `09-memoria-multi-sessao/README.md`).
-11. **Trabalho com sub-agentes:** divida por pasta/escopo sem sobreposição de arquivos, reserve faixas de numeração (ADRs, IDs) por agente e faça uma revisão de consistência entre documentos ao final.
+2. **Decisões adiadas:** antes de começar um componente, épico ou fase, confira `09-memoria-multi-sessao/decisoes-adiadas.md`. Se o trabalho atinge um gatilho de retomada, leve a decisão ao responsável antes de implementar; não decida nem implemente provisoriamente o que depende dela.
+3. **Escreva no nível certo:** use a tabela da seção 3. Se o conteúdo não cabe em nenhuma pasta, pergunte antes de criar uma nova.
+4. **Respeite a hierarquia:** não altere um nível superior para justificar uma mudança inferior sem registrar a proposta e obter aprovação.
+5. **Não invente requisitos:** se algo estiver ausente ou ambíguo, registre em `08-governanca/backlog/perguntas-em-aberto.md` e pergunte ao responsável.
+6. **Preserve as invariantes** da seção 1. Mudar uma delas exige ADR aprovado.
+7. **Mantenha a rastreabilidade:** toda entrega deve citar o RF/RNF de origem e atualizar `06-qualidade/rastreabilidade`.
+8. **Segurança do agente:** o `api-agente` nunca acessa dados diretamente. Só usa as ferramentas expostas pelos contratos CQRS, com o token do usuário, e ações destrutivas ou sensíveis exigem confirmação (ver `01-requisitos-funcionais/04-assistente-ia` e ADR-0017).
+9. **Mudanças pequenas e revisáveis:** uma mudança lógica por vez, com o que mudou e por quê.
+10. **Sem segredos no repositório:** credenciais, tokens e dados reais de usuários nunca entram nos arquivos.
+11. **Memória multi-sessão:** arquivos `98-prompt/[NOT-SENT]*` são rascunhos do responsável ainda não enviados; não os use como fonte. Ao terminar uma iteração, salve o prompt bruto em `98-prompt/AAAA-MM-DD-NNN-tema.md` (se ainda não estiver lá), escreva o log em `09-memoria-multi-sessao/logs/`, atualize o `RESUMO.md` e aplique as regras de aging (ver `09-memoria-multi-sessao/README.md`).
+12. **Trabalho com sub-agentes:** divida por pasta/escopo sem sobreposição de arquivos, reserve faixas de numeração (ADRs, IDs) por agente e faça uma revisão de consistência entre documentos ao final.
 
 ## 8. Checklist antes de concluir qualquer tarefa
 
@@ -252,6 +261,7 @@ atualizado: 2026-12-07
 - [ ] Rastreabilidade, READMEs e índice de ADRs atualizados?
 - [ ] Se mexeu em código: testes e checagens de arquitetura da plataforma verdes (comandos em `07-devops/README.md`, "Comandos de verificação") e versões novas registradas em `09-modulos-e-camadas` §7?
 - [ ] Perguntas novas registradas em `08-governanca/backlog/perguntas-em-aberto.md`?
-- [ ] Log da iteração e `RESUMO.md` atualizados em `09-memoria-multi-sessao`?
+- [ ] Log da iteração e `RESUMO.md` atualizados em `09-memoria-multi-sessao`? Decisões adiadas registradas em `decisoes-adiadas.md`?
+- [ ] PR com o template da aplicação e, se houve teste local (emulador, simulador, ambiente local), evidências anexadas?
 - [ ] Nenhuma invariante violada?
 

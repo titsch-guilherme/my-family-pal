@@ -91,6 +91,19 @@ Versões fixas em `gradle/libs.versions.toml` (sem faixas); a tabela com todas a
 
 Firebase Crashlytics e Performance (ADR-0012); `traceparent` nas chamadas; nenhum dado pessoal/saúde em telemetria (ADR-0014). Flags exclusivas de mobile no Remote Config; demais via `/api/flags` (ADR-0013). Ver [`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`](../../01-sistema/08-observabilidade-e-feature-toggles/README.md).
 
+## CI e testes
+
+Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) (proposto). Decisão do responsável (2026-12-07): testes com emulador **não rodam na CI**.
+
+| Item | Definição |
+|---|---|
+| Workflow | `.github/workflows/ci-app-android.yml`, runner Linux, filtro de caminho `codigo/apps/app-android/**` (e `05-design/design-system/tokens/` quando a geração de tokens existir) |
+| Na CI | `./gradlew verifyArchitecture`, lint do Android, testes JVM (unitários de `domain`/`application`/`adapters`, ViewModels, Compose com Robolectric se adotado) e build (`assemble` das variantes `dev` e `prod`) |
+| Só local | Testes instrumentados (`connectedCheck`, Compose UI em dispositivo), testes de layout adaptativo em emulador de foldable/tablet e o build assinado de loja; as **evidências** (relatório do Gradle, logs, screenshots ou vídeo) vão **anexadas ao PR** |
+| Template de PR | `.github/PULL_REQUEST_TEMPLATE/app-android.md` (Definition of Done, com checklist de evidências de dispositivo) |
+| Deploy | Sem `deploy-*.yml` para o app: distribuição de loja (Play Console) feita localmente, conforme [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) e `07-devops` |
+| Ambiente local completo | Emulador com a variante `dev` apontando, por configuração, para a API, o `api-agente` e o login locais (no emulador, o host é `10.0.2.2`); detalhe no [ADR-0035](../../01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md) (proposto) |
+
 ## Perguntas em aberto
 
 0. (Fundação, iteração 06) `compileSdk` 37.1 é exigido pelos AARs atuais do AndroidX (Compose 1.13, hilt-navigation-compose 1.4): confirmar `targetSdk` 37 ou manter menor até a exigência da Play. O Hilt 2.61 não lê metadados do Kotlin 2.5: contornado forçando `kotlin-metadata-jvm` 2.5.0; revisar quando o Hilt suportar nativamente. O teste de arquitetura é uma task Gradle própria (sem Konsist, cuja versão estável 0.18 é anterior ao Kotlin 2.5): aceitar ou migrar para Konsist? DTOs de `:core:contracts` são manuais até a geração a partir de `codigo/contratos`.

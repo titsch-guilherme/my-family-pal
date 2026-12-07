@@ -1,41 +1,61 @@
 ---
 id: DEVOPS-CICD
 status: proposto
-deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0004-frontends-estaticos-s3-cloudfront.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md]
-afeta: [landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra, codigo/contratos]
+deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0004-frontends-estaticos-s3-cloudfront.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
+afeta: [.github, landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra, codigo/contratos]
 atualizado: 2026-12-07
 ---
 
 # CI/CD
 
-Esboço dos pipelines por tipo de artefato. Orquestrador: **GitHub Actions** com **OIDC** para a AWS ([ADR-0009](../../03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md)). O monorepo (`codigo/`) dispara workflows por caminho.
+Pipelines do monorepo `codigo/`. Orquestrador: **GitHub Actions** com **OIDC** para a AWS ([ADR-0009](../../03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md)). Estrutura de `.github/workflows`, templates de PR e testes locais: [ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) (proposto). Lista dos arquivos: [`.github/workflows/README.md`](../../.github/workflows/README.md).
+
+> **Estado:** nenhum workflow existe ainda (só a estrutura e os templates de PR). Os `.yml` são criados na primeira iteração de implementação, antes do primeiro deploy.
+
+**Decisão do responsável (2026-12-07):** a CI roda só o que **não depende de Mac nem de emulador/simulador**; testes com dispositivo, builds iOS e builds de loja rodam **localmente**, com **evidência anexada ao PR**; todo PR segue o **template da aplicação** (Definition of Done).
 
 ## 1. Visão geral
 
 ```mermaid
 flowchart LR
-  PR["Pull request"] --> CHK["Checks por caminho:<br/>lint, testes, build,<br/>segurança, cdk diff"]
+  DEV["Máquina do desenvolvedor<br/>ambiente local (ADR-0035)<br/>emulador/simulador, Mac"] -->|evidência anexada| PR["Pull request<br/>(template da aplicação)"]
+  PR --> CHK["ci-*.yml por componente<br/>runner Linux"]
   CHK --> MERGE["Merge em main"]
-  MERGE --> BUILD["Build único<br/>(artefatos versionados)"]
-  BUILD --> DEV["Deploy dev<br/>(automático)"]
-  DEV --> TEST["Fumaça + E2E<br/>+ avaliação do assistente"]
-  TEST --> APPROVAL{"Aprovação manual<br/>(Environment prod)"}
-  APPROVAL --> PROD["Deploy prod<br/>(gradual + rollback por alarme)"]
+  MERGE --> BUILD["deploy-dev.yml:<br/>build único por SHA"]
+  BUILD --> DEVENV["Deploy dev<br/>(só o que mudou)"]
+  DEVENV --> G2["G2: fumaça, integração, E2E,<br/>avaliação do assistente"]
+  G2 --> APPROVAL{"deploy-prod.yml:<br/>aprovação manual<br/>(Environment prod)"}
+  APPROVAL --> PROD["Deploy prod<br/>(mesmos artefatos, canário + rollback)"]
+  DEV -.->|"apps móveis: build de loja local"| STORES["Play Console (faixa interna)<br/>TestFlight"]
 ```
 
-| Gatilho | O que roda |
-|---|---|
-| Pull request | Workflows dos caminhos alterados: lint, testes unitários, build, varredura de dependências e segredos, `cdk synth` + `cdk-nag` + `cdk diff` (role `mfp-ci-plan`) |
-| Merge em `main` | Build único → deploy `dev` → testes → aguarda aprovação → deploy `prod` |
-| Tag de release mobile | Pipelines de loja ([seção 3.4](#34-apps-móveis-android-e-ios)) |
-| Agendado (semanal) | Detecção de drift em `prod`, atualização de dependências, varredura de vulnerabilidades |
+| Gatilho | Workflow | O que roda |
+|---|---|---|
+| Pull request para `main` | `ci-<componente>.yml` | Job `changes` decide o que mudou; jobs de verificação do componente; job `resultado` (check obrigatório) |
+| Push em `main` (merge) | `ci-<componente>.yml` + `deploy-dev.yml` | Mesmas verificações; build único; deploy em `dev`; portão G2 |
+| Manual, com o SHA aprovado em `dev` | `deploy-prod.yml` | Aprovação no Environment `prod`; deploy dos mesmos artefatos |
+| Agendado (`schedule` nos workflows existentes) | `ci-infra.yml`, `ci-api-agente.yml` | Drift e `cdk diff` de `prod` (semanal); avaliação do assistente em `dev` (semanal) |
+| Release mobile | — (local) | Build de loja assinado e envio à faixa interna/TestFlight a partir da máquina do desenvolvedor (seção 3.4) |
 
-## 2. Promoção dev → prod
+## 2. Estrutura de `.github/workflows`
 
-- **Um artefato por commit**, promovido sem rebuild: bundle de frontend (`.zip`), pacote de cada função/imagem do agente (hash), `cdk.out`.
-- `dev` recebe automaticamente; `prod` exige aprovação no GitHub Environment `prod` (revisor: responsável), com o change set do CloudFormation anexado ao resumo do run.
-- Proteções da branch `main`: PR obrigatório, checks verdes, histórico linear.
-- Janela de deploy em prod e congelamentos: a definir em [`operacao`](../operacao/README.md).
+| Arquivo | Caminhos (job `changes`) | Runner | Resumo |
+|---|---|---|---|
+| `ci-web-app.yml` | `codigo/apps/web-app/**`, `codigo/pacotes/web-*/**`, `codigo/pacotes/ui-web/**`, `codigo/contratos/**`, base | Linux | Shell + **um job por remote** alterado (matriz); seção 3.1 |
+| `ci-web-admin-app.yml` | `codigo/apps/web-admin-app/**` + pacotes web, contratos, base | Linux | Seção 3.1 |
+| `ci-landing-page.yml` | `codigo/apps/landing-page/**` + pacotes web, base | Linux | Seção 3.1 |
+| `ci-app-android.yml` | `codigo/apps/app-android/**` | Linux | Seção 3.4 (sem emulador) |
+| `ci-app-ios.yml` | `codigo/apps/app-ios/**` | Linux | Seção 3.4 (sem Mac) |
+| `ci-servicos.yml` | `codigo/servicos/servicos-cqrs/**`, `codigo/pacotes/service-kit/**`, `codigo/contratos/**`, base | Linux + DynamoDB Local | Matriz serviço × lado; seção 3.2 |
+| `ci-api-agente.yml` | `codigo/servicos/api-agente/**`, `service-kit`, contratos, base | Linux | Seção 3.3 |
+| `ci-contratos.yml` | `codigo/contratos/**` | Linux | Seção 3.6 |
+| `ci-infra.yml` | `codigo/infra/**` | Linux | Seção 3.5 |
+| `ci-docs.yml` | `**/*.md`, `.github/**` | Linux | Links relativos e front matter (templates de PR são exceção) |
+| `deploy-dev.yml` | push em `main` | Linux | Seção 4 |
+| `deploy-prod.yml` | manual | Linux | Seção 4 |
+| `_node.yml`, `_cdk-deploy.yml`, `_frontend-deploy.yml` | reutilizáveis (`workflow_call`) | Linux | Setup Node/pnpm e tarefas; deploy CDK; deploy de frontend |
+
+"Base" = `codigo/package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `tsconfig.base.json`, `.nvmrc` (disparam todos os workflows JS/TS). O filtro de caminho fica num job `changes` (não em `on.paths`) para que o job `resultado` sempre reporte; a proteção de `main` exige só os `resultado`. Regras comuns (permissões mínimas, ações fixadas por SHA, toolchain conferido no início, concorrência): [ADR-0036 §2](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#2-regras-comuns-a-todos-os-workflows).
 
 ## 3. Pipelines por tipo de artefato
 
@@ -43,69 +63,82 @@ flowchart LR
 
 | Etapa | Detalhe |
 |---|---|
-| Build | `codigo/apps/<app>/**`: instalar (lockfile único, `--frozen-lockfile`), `typecheck`, `test`, `lint` (hoje = checagem de arquitetura, teste Vitest; sem ESLint por causa do TypeScript 7), `build` (Vite na landing — com pré-renderização — e no backoffice; webpack 5 + Module Federation no web-app, com um job por remote em `codigo/apps/web-app/modules/<id>` e deploy independente em `/app/remotes/<id>/` — [ADR-0032](../../03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md), [`07-devops`](../README.md#toolchains-fixados-e-jobs-de-ci-do-monorepo)), testes de acessibilidade básicos |
-| Artefato | `dist/` compactado, igual para todos os ambientes |
-| Deploy | Role `mfp-ci-deploy` da conta: (1) `s3 sync` dos assets com hash, `Cache-Control: immutable`, sem `--delete`; (2) `index.html` e arquivos sem hash com `no-cache`; (3) `config.json` vem do IaC do ambiente; (4) invalidação só dos arquivos sem hash |
-| Verificação | Synthetics/fumaça: `/`, `/app/`, `/.well-known/apple-app-site-association` retornam 200 com o tipo correto |
-| Rollback | Republicar `index.html` da versão anterior (assets antigos ainda estão no bucket) |
+| CI (PR) | Via `_node.yml`: `pnpm install --frozen-lockfile`, `typecheck`, `test` (Vitest + axe), `lint` (checagem de arquitetura; sem ESLint por causa do TypeScript 7), `build` (Vite na landing — com pré-renderização — e no backoffice; webpack 5 + Module Federation no web-app). No `ci-web-app.yml`, o job `changes` monta a matriz com o **shell e só os remotes afetados** (`codigo/apps/web-app/modules/<id>`; mudança num pacote compartilhado roda os dependentes); cada remote verifica o contrato (`assertFeatureModule`) e o orçamento de bundle; E2E headless com shell e remotes buildados, incluindo remote fora do ar ([ADR-0032](../../03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md)) |
+| Artefato | `dist/` compactado por app/remote, gerado uma vez no `deploy-dev.yml` e guardado por SHA |
+| Deploy | `_frontend-deploy.yml` com a role `mfp-ci-deploy` da conta: (1) `s3 sync` dos assets com hash, `Cache-Control: immutable`, sem `--delete`; (2) `index.html` e arquivos sem hash com `no-cache`; (3) `config.json` vem do IaC do ambiente; (4) invalidação só dos arquivos sem hash. Remote do `web-app` tem **deploy independente** em `/app/remotes/<id>/` + atualização do `config.json`; shell e outros remotes não são republicados |
+| Verificação | Fumaça: `/`, `/app/`, `/app/qualquer-rota`, `/.well-known/apple-app-site-association` e `assetlinks.json` retornam 200 com o tipo correto; E2E web (Playwright) no G2 |
+| Rollback | Republicar `index.html` (ou `config.json` do remote) da versão anterior; os assets antigos continuam no bucket |
+| Local | Capturas de mudança visual e E2E de mudança transversal no ambiente local, anexados ao PR |
 
-Regras de cache e SPA fallback: [`frontends-s3-cloudfront.md`](../../03-arquitetura/01-sistema/07-infraestrutura/frontends-s3-cloudfront.md).
+Regras de cache e SPA fallback: [`frontends-s3-cloudfront.md`](../../03-arquitetura/01-sistema/07-infraestrutura/frontends-s3-cloudfront.md). GA4 com consentimento nos três frontends: configurado por ambiente no `config.json` (RNF-OBS-009, RNF-PRIV-014).
 
 ### 3.2 Serviços CQRS (`codigo/servicos/servicos-cqrs/<servico>`)
 
 | Etapa | Detalhe |
 |---|---|
-| Build | Em cada lado: `pnpm typecheck`, `pnpm test` (domínio, casos de uso, HTTP com `app.inject()`, adaptadores DynamoDB com client mockado, teste de arquitetura), testes de contrato contra `codigo/contratos`, `pnpm build` (um bundle ESM por função com esbuild, alvo `node26`, arm64: `command-side`, `query-side` e projetores). O `_template-servico` roda tudo isso sem deploy |
-| Deploy | Pilhas `mfp-<env>-svc-<servico>` via CDK com o artefato já empacotado |
+| CI (PR) | `ci-servicos.yml`, matriz `{serviço} × {command-side, query-side}` via `_node.yml`: `typecheck`; `test` (domínio, casos de uso, HTTP com `app.inject()`, teste de arquitetura); integração dos adaptadores DynamoDB contra o **DynamoDB Local** como *service container* do job; contrato do provedor contra `codigo/contratos`; cobertura do domínio; `build` (um bundle ESM por função com esbuild, alvo `node26`, arm64: `command-side`, `query-side` e projetores). O `_template-servico` roda tudo isso sem deploy |
+| Deploy | Pilhas `mfp-<env>-svc-<servico>` via `_cdk-deploy.yml` com o bundle já gerado |
 | Prod | Alias `live` + deploy gradual (canário 10% por 5-10 min, depois 100%) com rollback automático por alarmes de erro/latência ([alertas](../../03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/alertas-e-slos.md)) |
-| Verificação | Verificação de saúde e fumaça de um command/query por serviço em `dev`. O `@mfp/service-kit` expõe `GET /health` em cada app; o caminho público (`/api/health` ou `/api/_health`) depende da colisão com o slug `health` do `servico-saude` (pergunta 3 de [`03-cqrs-e-eventos`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/README.md#perguntas-em-aberto)) |
+| Verificação | Saúde e fumaça de um command/query por serviço em `dev`. O `@mfp/service-kit` expõe `GET /health` em cada app; o caminho público (`/api/health` ou `/api/_health`) depende da colisão com o slug `health` do `servico-saude` (PQ-142) |
+| Local | Fluxos entre serviços (command → evento → projeção → query) no ambiente local, anexados ao PR quando a mudança é transversal |
 
 ### 3.3 `api-agente`
 
-Igual aos serviços, com duas diferenças:
-- **Portão de qualidade do assistente**: o conjunto de avaliação de [`06-qualidade`](../../06-qualidade/README.md) roda em `dev` (respostas, escolha de ferramentas, confirmação de ações sensíveis, respeito às permissões do usuário). Regressão bloqueia a promoção.
+Igual aos serviços, com três diferenças:
+- **CI com LLM `mock`:** testes determinísticos da política do agente (filtro de ferramentas por papel, confirmação imposta pelo agente, propagação do token, limites) e contrato de cada ferramenta; build da imagem arm64 sem publicar.
+- **Portão do assistente com o modelo real** ([`06-qualidade/avaliacao-do-assistente`](../../06-qualidade/avaliacao-do-assistente/README.md)): roda no `deploy-dev.yml` contra `dev` (G2), **antes** de o SHA poder ir a `prod`, e semanalmente (agendado). Regressão bloqueia a promoção. Opcionalmente, o desenvolvedor roda a suíte no ambiente local com `--llm dev` e anexa o relatório ao PR.
 - Artefato é uma imagem de container (AgentCore) ou pacote Lambda (plano B), conforme [ADR-0007](../../03-arquitetura/01-sistema/02-decisoes-adr/0007-compute-api-agente.md); deploy gradual por versão/endpoint.
 
 ### 3.4 Apps móveis (Android e iOS)
 
 | Etapa | Android (`codigo/apps/app-android`) | iOS (`codigo/apps/app-ios`) |
 |---|---|---|
-| PR | `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (+ Android Lint) | `scripts/verify.sh` (regras de módulos + `swift build`/`swift test` dos pacotes), `scripts/generate-project.sh` (o `.xcodeproj` não é versionado) e `xcodebuild` do esquema `MyFamilyPal-Dev` (runner macOS) |
-| Variantes | dev (aponta para `dev.my-family-pal.com`) e prod | idem (esquemas/configurações) |
-| Assinatura | Chave de upload em segredo do GitHub Environment; Play App Signing | Certificados/perfis via chave de API do App Store Connect (ex.: fastlane match) |
-| Distribuição dev | Faixa de teste interno da Play Console ou Firebase App Distribution | TestFlight interno |
-| Produção | Faixa de produção com lançamento escalonado | App Store com lançamento gradual (phased release) |
-| Aprovação | Environment `prod` + revisão da loja | idem |
-| Pós-release | Crashlytics e mapeamentos/dSYM enviados no build ([ADR-0012](../../03-arquitetura/01-sistema/02-decisoes-adr/0012-monitoramento-mobile-e-web.md)) | idem |
+| CI (PR), runner Linux | `ci-app-android.yml`: `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture lintDevDebug`; testes do Compose na JVM (Robolectric/Roborazzi, quando existirem). **Sem emulador** | `ci-app-ios.yml`: só o que roda **sem Mac** — regras de dependência de `scripts/verify.sh`, validação do `project.yml`, lint de Swift (proposta) e pacotes compatíveis com Linux, se houver |
+| Local (PR, evidência anexada) | Instrumentados em emulador com **Gradle Managed Devices** (API 30 e atual; celular, tablet, dobrável); `adb` para capturas, vídeo e App Links em `dev` | `scripts/verify.sh` completo, `generate-project.sh` + `xcodebuild` (`Dev`/`Prod`), Swift Testing e XCUITest no **simulador iOS 26** e no mais recente, pelo **MCP do Xcode** (`claude mcp add --transport stdio xcode -- xcrun mcpbridge`, Xcode 26.3+) ou `xcodebuild test` |
+| Back-end dos testes locais | Ambiente local (`http://10.0.2.2:4000`) ou `dev` | Ambiente local (`http://localhost:4000`) ou `dev` |
+| Variantes | dev (aponta para `dev.my-family-pal.com`) e prod; configuração local só de depuração (ADR-0035) | idem (esquemas/configurações) |
+| Build de loja | **Local**: `bundleProdRelease` assinado com a chave de upload guardada fora do repositório; Play App Signing | **Local**: archive `Prod` assinado (certificados/perfis na Keychain; chave de API do App Store Connect com papel mínimo) |
+| Distribuição | **Manual**, da máquina do desenvolvedor: faixa interna da Play Console → produção com lançamento escalonado | **Manual**, do Mac: TestFlight interno → App Store com lançamento gradual |
+| Aprovação | PR de release com evidências (portão G5) + revisão da loja | idem |
+| Pós-release | Mapeamento enviado ao Crashlytics no build local ([ADR-0012](../../03-arquitetura/01-sistema/02-decisoes-adr/0012-monitoramento-mobile-e-web.md)) | dSYM enviado ao Crashlytics no build local |
 
-Os arquivos `/.well-known/assetlinks.json` e `apple-app-site-association` são publicados pelo pipeline da landing, com as impressões de certificado/IDs de cada variante (fonte: configuração por ambiente).
+Não há `deploy-*.yml` para os apps. Os arquivos `/.well-known/assetlinks.json` e `apple-app-site-association` são publicados pelo pipeline da landing, com as impressões de certificado/IDs de cada variante (fonte: configuração por ambiente).
 
 ### 3.5 Infraestrutura (`codigo/infra`)
 
 | Etapa | Detalhe |
 |---|---|
-| PR | Instalação congelada, testes de asserção, `cdk synth`, `cdk-nag`, `cdk diff` contra `dev` e `prod` (role `mfp-ci-plan`) publicado no PR. `codigo/infra` ainda não tem código nem está no workspace pnpm (pergunta 3 do [ADR-0034](../../03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md)); se entrar, usa `pnpm install --frozen-lockfile` como o resto do JS/TS |
-| Merge | `cdk deploy` em `dev` a partir do `cdk.out` sintetizado no run |
-| Prod | Aprovação manual com change sets visíveis; `cdk deploy` em `prod` do mesmo `cdk.out` |
-| Organização | App `org` (conta `mfp-management`) em workflow separado, sempre com aprovação manual, inclusive para SCPs (primeiro `NonProd`, depois `Prod`) |
-| Agendado | Drift detection semanal em `prod` |
+| CI (PR) | `ci-infra.yml`: instalação congelada, testes de asserção e snapshot, `cdk synth` de `dev`, `prod` e do ambiente fictício `test`, `cdk-nag`, `cdk diff` contra `dev` e `prod` (role `mfp-ci-plan` via OIDC) publicado no PR. `codigo/infra` ainda não tem código nem está no workspace pnpm (pergunta 3 do [ADR-0034](../../03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md)); se entrar, usa `pnpm install --frozen-lockfile` como o resto do JS/TS |
+| Merge | `deploy-dev.yml` sintetiza o `cdk.out` uma vez e implanta em `dev` via `_cdk-deploy.yml` |
+| Prod | `deploy-prod.yml`: aprovação manual com change sets visíveis; `cdk deploy` em `prod` do **mesmo** `cdk.out` |
+| Organização | App `org` (conta `mfp-management`) fora dos deploys de ambiente, sempre com aprovação manual (execução manual com SSO ou `workflow_dispatch` dedicado no `deploy-prod.yml`, a decidir na implementação), inclusive para SCPs (primeiro `NonProd`, depois `Prod`) |
+| Agendado | Drift detection semanal em `prod` (`schedule` do `ci-infra.yml`) |
 
-Detalhes em [`infra-como-codigo`](../infra-como-codigo/README.md).
+Detalhes em [`infra-como-codigo`](../infra-como-codigo/README.md). Região única: `us-east-1` ([ADR-0002](../../03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md)).
 
 ### 3.6 Contratos (`codigo/contratos`)
 
-Validação de schema e checagem de compatibilidade (mudança incompatível em command/query/evento publicado falha o PR). Regras de versionamento: [`03-cqrs-e-eventos`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/README.md). Flags: sincronização do catálogo `codigo/contratos/flags/flags.yaml` com o AppConfig ([ADR-0013](../../03-arquitetura/01-sistema/02-decisoes-adr/0013-feature-toggles.md)).
+`ci-contratos.yml`: validação de schema, exemplos válidos/inválidos, checagem de compatibilidade contra `main` (mudança incompatível em command/query/evento publicado falha o PR) e cobertura do catálogo. Os consumidores (frontends, serviços, agente) rodam nos próprios workflows, que incluem `codigo/contratos/**`. Regras de versionamento: [`03-cqrs-e-eventos`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/README.md). Flags: sincronização do catálogo `codigo/contratos/flags/flags.yaml` com o AppConfig ([ADR-0013](../../03-arquitetura/01-sistema/02-decisoes-adr/0013-feature-toggles.md)).
 
-## 4. Segurança do pipeline
+## 4. Promoção dev → prod
+
+- **`deploy-dev.yml`** (push em `main`, Environment `dev`): `changes` desde o último deploy bem-sucedido → **build único** dos artefatos do SHA (bundles de frontend, bundles das funções, imagem do agente, `cdk.out`), guardados por SHA → infra e pilhas de serviço (`_cdk-deploy.yml`) → frontends (`_frontend-deploy.yml`) → `api-agente` → **G2**: fumaça, integração e autorização, E2E web, segurança de borda, avaliação do assistente, sintéticos. Só implanta o que mudou.
+- **`deploy-prod.yml`** (manual, Environment `prod` com revisor obrigatório = responsável): recebe o SHA, confere que ele passou no G2, mostra os change sets do CloudFormation no resumo, implanta **os mesmos artefatos** (sem rebuild), deploy gradual com rollback por alarme e fumaça pós-deploy.
+- Proteções da branch `main`: PR obrigatório com template preenchido, checks `resultado` verdes, histórico linear.
+- Janela de deploy em prod e congelamentos: a definir em [`operacao`](../operacao/README.md) (PQ-089).
+
+## 5. Segurança do pipeline
 
 - OIDC com confiança restrita a repositório + branch/Environment; nenhuma access key AWS no GitHub.
-- Segredos não AWS (assinatura mobile, chaves de loja) só em GitHub Environment secrets, nunca no repositório.
+- Sem segredos de assinatura mobile no GitHub enquanto o build de loja for local; quando houver segredos não AWS, só em GitHub Environment secrets, nunca no repositório.
 - Ações de terceiros fixadas por SHA; `permissions:` mínimas por job.
-- Varreduras: dependências (Renovate ou Dependabot, a decidir — RNF-MANUT-007/012), segredos (secret scanning + push protection), SAST (CodeQL), `cdk-nag` para IaC.
+- Varreduras: dependências (Renovate ou Dependabot, a decidir — PQ-160, RNF-MANUT-007/012), segredos (secret scanning + push protection), SAST (CodeQL, configuração padrão), `cdk-nag` para IaC.
 - Logs do pipeline não imprimem tokens nem `config.json` de outros ambientes.
+- Evidências anexadas aos PRs só com dados sintéticos (ADR-0036 §7).
 
 ## Perguntas em aberto
 
-1. Plano do GitHub (minutos de macOS para iOS entram no custo).
-2. Ferramenta de assinatura/distribuição iOS (fastlane ou alternativa).
-3. Política de janela de deploy em prod (ex.: não implantar sexta à noite).
+1. ~~Plano do GitHub (minutos de macOS para iOS entram no custo).~~ Respondida em 2026-12-07: a CI não usa macOS.
+2. Ferramenta de assinatura/distribuição local (fastlane, Gradle Play Publisher, Xcode Organizer) e quem guarda as chaves de upload (PQ-089; pergunta 4 do ADR-0036).
+3. Política de janela de deploy em prod (ex.: não implantar sexta à noite) (PQ-089).
+4. Como executar a app `org` (manual com SSO ou workflow dedicado com aprovação)?

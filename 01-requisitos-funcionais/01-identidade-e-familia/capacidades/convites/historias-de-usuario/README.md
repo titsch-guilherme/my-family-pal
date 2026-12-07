@@ -34,13 +34,19 @@ Cenário: Botão principal para menor
   E a nota explica que o perfil é gerenciado por quem adiciona e não precisa de conta Google nem de convite
   E o fluxo segue RF-IDF-MEMBRO-001
 
+Cenário: Aviso ao marcar "É menor de idade" (proposto, decidido em 2026-12-07, PQ-051)
+  Dado que o administrador está no formulário
+  Quando ele marca "É menor de idade"
+  Então o app mostra um aviso (disclaimer) sobre dados de menores e a responsabilidade do adulto, com link para a Política de Privacidade
+  E o texto do aviso está a definir junto com os termos de uso e a política de privacidade
+
 Cenário: Nome obrigatório
   Dado que o campo "Nome" está vazio ou só tem espaços
   Então o botão principal fica desabilitado
 
 Cenário: Membro sem permissão
   Dado que o usuário tem papel Membro
-  Então a tela Família não mostra "Adicionar" [sugestão IDF-P-08]
+  Então a tela Família não mostra "Adicionar" (decidido em 2026-12-07, PQ-024)
 ```
 
 ### RF-IDF-CONVITE-002 — Compartilhar convite pela folha nativa
@@ -88,11 +94,11 @@ Cenário: Folha de compartilhamento fechada sem enviar
   E o convite pode ser compartilhado de novo (RF-IDF-CONVITE-006)
 ```
 
-### RF-IDF-CONVITE-004 — Abertura do link [sugestão IDF-P-02]
+### RF-IDF-CONVITE-004 — Abertura do link (decidido em 2026-12-07, PQ-021)
 
 **Como** convidado, **quero** que o link abra o app se eu já o tiver, ou me leve a instalá-lo ou a usar a versão web, **para** chegar ao convite sem me perder.
 
-- Origem: protótipo (fluxo "toca no link → app (ou loja)"); comportamento sem app é [sugestão IDF-P-02]. Regras: `RN-IDF-CONVITE-006`, `RN-IDF-CONVITE-018`. Fluxo: `FL-IDF-CONVITE-02`.
+- Origem: protótipo (fluxo "toca no link → app (ou loja)"); comportamento sem app é (decidido em 2026-12-07, PQ-021). Regras: `RN-IDF-CONVITE-006`, `RN-IDF-CONVITE-018`. Fluxo: `FL-IDF-CONVITE-02`.
 
 ```gherkin
 Cenário: App instalado
@@ -106,7 +112,7 @@ Cenário: App não instalado em celular
   Então o navegador abre a página do convite em my-family-pal.com/invite/{token}
   E a página mostra o convite, o botão da loja da plataforma (Google Play ou App Store) e "Continuar no navegador"
 
-Cenário: Convite preservado após instalar [sugestão IDF-P-02]
+Cenário: Convite preservado após instalar (decidido em 2026-12-07, PQ-021)
   Dado que o convidado instalou o app a partir da página do convite
   Quando ele abre o app pela primeira vez
   Então, se a plataforma permitir recuperar o convite, o app mostra a tela de aceite em vez da introdução
@@ -117,7 +123,7 @@ Cenário: Continuar no navegador ou link aberto no computador
   Então ele vê a tela de aceite no web-app e pode aceitar com a conta Google
 ```
 
-### RF-IDF-CONVITE-005 — Validade e uso único do convite [sugestão IDF-P-01]
+### RF-IDF-CONVITE-005 — Validade e uso único do convite (decidido em 2026-12-07, PQ-020)
 
 **Como** administrador, **quero** que o link expire e só possa ser usado uma vez, **para** que um link encaminhado ou esquecido não dê acesso à família.
 
@@ -200,7 +206,7 @@ Cenário: Gerar novo convite
 Cenário: Convite válido
   Dado que o convidado abriu um link de convite válido
   Então ele vê "Convite de {nome de quem convidou}" e "Entre na família de {nome de quem convidou}"
-  E vê "Você aparecerá como {nome digitado no convite}" [sugestão IDF-P-01]
+  E vê "Você aparecerá como {nome digitado no convite}" (decidido em 2026-12-07, PQ-020)
   E vê o botão "Entrar com Google e aceitar"
   E vê que, ao continuar, concorda com os Termos de Uso e a Política de Privacidade
   E não vê nenhum outro dado da família (membros, cardápio, saúde)
@@ -271,7 +277,7 @@ Cenário: Conta já pertence à família do convite
   E o convite não é consumido
 ```
 
-### RF-IDF-CONVITE-013 — Convidado já é membro de outra família [sugestão IDF-P-05]
+### RF-IDF-CONVITE-013 — Convidado já é membro de outra família (decidido em 2026-12-07, PQ-023)
 
 **Como** convidado que já participa de outra família, **quero** entender por que não posso entrar direto e o que fazer, **para** decidir se troco de família.
 

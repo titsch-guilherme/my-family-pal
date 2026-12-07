@@ -33,6 +33,10 @@ Reenviar a versão anterior de `dist/` ao bucket (guardar o artefato de cada rel
 - Core Web Vitals pelo RUM (LCP p75 acima de 2,0 s) quando o app monitor existir; hoje o destino `rum` da telemetria ainda é no-op.
 - Taxa de `GetInvitePreview` com erro/429 (WAF) vista no lado do serviço; a página mostra "Não foi possível verificar o convite agora" com tentar de novo.
 
+## Ambiente local e evidências de teste
+
+- Para testar a página de convite contra o backend, rode o ambiente local completo ([`codigo/ambiente-local`](../../../../codigo/ambiente-local/README.md), ADR-0035); anexe screenshots ao PR quando a página mudar (ADR-0036).
+
 ## Troubleshooting
 
 | Sintoma | Causa provável | Ação |

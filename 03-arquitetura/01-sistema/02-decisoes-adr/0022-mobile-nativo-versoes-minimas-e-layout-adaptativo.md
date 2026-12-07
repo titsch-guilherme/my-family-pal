@@ -1,9 +1,10 @@
 ---
 id: ADR-0022
-status: proposto
+status: aprovado
 deriva_de: [AGENTS.md, 98-prompt/2026-12-07-001-initial-review.md, 02-requisitos-nao-funcionais/01-sistema/compatibilidade, 02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade]
 afeta: [app-android, app-ios, 05-design/design-system]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0022 — Apps mobile nativos: Kotlin/Compose (minSdk 30) e Swift/SwiftUI (iOS 26), adaptativos

@@ -1,9 +1,10 @@
 ---
 id: COMP-WEB-APP-DOCS
-status: rascunho
+status: aprovado
 deriva_de: [04-componentes/web-app, 03-arquitetura/02-por-componente/web-app]
 afeta: [web-app]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # docs

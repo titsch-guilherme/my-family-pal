@@ -89,13 +89,26 @@ Igual ao Android: `https://<domínio>/api/...` e `/agent/...`, mesmos cabeçalho
 
 ## Observabilidade
 
-Firebase Crashlytics e Performance (ADR-0012), upload de dSYM no CI; sem dados pessoais/saúde (ADR-0014); flags conforme ADR-0013. Ver [`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`](../../01-sistema/08-observabilidade-e-feature-toggles/README.md).
+Firebase Crashlytics e Performance (ADR-0012), upload de dSYM no build de arquivo (archive) feito localmente no Mac (a CI não compila o app; ver "CI e testes"); sem dados pessoais/saúde (ADR-0014); flags conforme ADR-0013. Ver [`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`](../../01-sistema/08-observabilidade-e-feature-toggles/README.md).
+
+## CI e testes
+
+Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) (proposto). Decisão do responsável (2026-12-07): a CI roda **só o que não depende de Mac nem de simulador**.
+
+| Item | Definição |
+|---|---|
+| Workflow | `.github/workflows/ci-app-ios.yml`, runner Linux, filtro de caminho `codigo/apps/app-ios/**` |
+| Na CI | Regras de arquitetura de `scripts/verify.sh` (checagem dos manifests e dos imports de `Domain`/`Application`, que é shell + grep), lint Swift e `swift build`/`swift test` dos pacotes ou targets compatíveis com Linux (sem SwiftUI/UIKit/SwiftData), **se houver** |
+| Só local (Mac) | Geração do projeto (`scripts/generate-project.sh`, XcodeGen), build do app, testes dos pacotes com SwiftUI, testes no simulador (Swift Testing/XCTest, UI) e archive de loja. Estratégia de teste local com o **MCP do Xcode** para o agente de código: `claude mcp add --transport stdio xcode -- xcrun mcpbridge`. As **evidências** (logs de `scripts/verify.sh`/testes, screenshots, vídeos ou relatórios) vão **anexadas ao PR** |
+| Template de PR | `.github/PULL_REQUEST_TEMPLATE/app-ios.md` (Definition of Done, com checklist de evidências de simulador) |
+| Deploy | Sem `deploy-*.yml` para o app: distribuição (TestFlight/App Store) feita localmente no Mac, conforme [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) e `07-devops` |
+| Ambiente local completo | Simulador com a configuração `Dev` apontando, por configuração, para a API, o `api-agente` e o login locais; detalhe no [ADR-0035](../../01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md) (proposto) |
 
 ## Perguntas em aberto
 
-1. Sign in with Apple será aceito como segundo login (só iOS ou todas as plataformas)?
+1. Diretriz 4.8 da App Store (PQ-059, 2026-12-07): o responsável pediu um item de backlog separado para criar usuário com e-mail e senha, vincular conta Google a usuário existente e criar senha para usuário Google (direção em [`05-seguranca-e-autenticacao`](../../01-sistema/05-seguranca-e-autenticacao/README.md)). Falta confirmar, antes da submissão, se isso basta para a regra vigente ou se Sign in with Apple ainda será exigido.
 2. Widgets, Siri/App Intents (o assistente via voz do sistema) estão no roadmap?
 3. (iteração 06) Os `Package.swift` usam `swift-tools-version: 6.2` por limitação do toolchain local (Swift 6.2/Xcode 26.0.1); subir para 6.4 quando o Xcode local for atualizado.
-4. (iteração 06) O `.xcodeproj` não é versionado (gerado por XcodeGen); confirmar que o CI gerará o projeto antes do build.
+4. Respondida (2026-12-07): a CI não compila o app iOS (sem Mac); o `.xcodeproj` é gerado localmente por `scripts/generate-project.sh` antes do build (ver "CI e testes").
 5. (iteração 06) Pacotes de features têm o nome `MFPFeature<Nome>` em um diretório `<Nome>`; revisar se vale alinhar para evitar divergência de nomes no Xcode.
 6. (iteração 06) Contratos Swift (`MFPContracts`) estão escritos à mão; definir a geração a partir de `codigo/contratos` (JSON de contrato) e a de tokens com Style Dictionary (ADR-0025).

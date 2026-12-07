@@ -1,9 +1,10 @@
 ---
 id: DS-COMP-CONFIRMCARD
-status: rascunho
+status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/conversa-com-assistente/README, 01-requisitos-funcionais/04-assistente-ia, 03-arquitetura/01-sistema/02-decisoes-adr/0017-assistente-com-capacidades-do-usuario]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ConfirmCard

@@ -43,6 +43,11 @@ adb shell am start -a android.intent.action.VIEW -d "https://dev.my-family-pal.c
 
 (A verificação `autoVerify` do App Link depende do `assetlinks.json` publicado; o comando acima abre o app direto.)
 
+## Ambiente local e evidências de teste
+
+- **Testes com emulador rodam só localmente** (ADR-0036): rode no emulador e anexe logs, screenshots ou vídeo ao PR. A CI não usa emulador.
+- Para apontar o app para um ambiente local completo (backend e frontends na sua máquina), siga [`codigo/ambiente-local`](../../../../codigo/ambiente-local/README.md) (ADR-0035); o emulador alcança o host por `10.0.2.2`.
+
 ## Troubleshooting
 
 - `Hilt: Provided Metadata instance has version 2.5.0, while maximum supported version is 2.4.0`: o `kotlin-metadata-jvm` embutido no Dagger é mais antigo que o Kotlin do projeto; o plugin `mfp.android.hilt` força a versão do Kotlin. Reavaliar ao subir o Hilt.

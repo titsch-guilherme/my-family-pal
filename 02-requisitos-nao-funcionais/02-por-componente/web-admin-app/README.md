@@ -15,6 +15,7 @@ Backoffice React em `admin.my-family-pal.com` (`admin.dev.my-family-pal.com` em 
 | RNF-ADMIN-SEG-002 | Acesso restrito por papel e lista explícita de operadores | Provisionamento | Contas criadas por convite interno; sem auto-cadastro; papéis de operador definidos em `01-requisitos-funcionais/05-backoffice` (Curador de catálogo, Suporte, Auditor do assistente, Administrador da plataforma; sugestão `BKO-P-01`), cada um com o mínimo necessário; sessão <= 8 h, ociosidade <= 30 min | Teste de autorização | RNF-SEG-015 | proposto |
 | RNF-ADMIN-SEG-003 | Restrição de rede opcional na borda | Controle | WAF com regra de IP/ASN permitido ou VPN, configurável por ambiente (a decidir) | Teste na borda | RNF-SEG-010 | proposto |
 | RNF-ADMIN-PRIV-001 | Acesso a dados de usuários mínimo e auditado | Auditoria | 100% das visualizações de dados pessoais registradas com motivo; dados de saúde ocultos por padrão; ações de alteração com trilha imutável | Revisão de auditoria | RNF-PRIV-013, RNF-OBS-007 | proposto |
+| RNF-ADMIN-PRIV-002 | Google Analytics 4 e cookies com consentimento | Conformidade | GA4 só após consentimento; nenhum dado de usuário final, de saúde ou de menores nos eventos do backoffice; apenas uso da interface (herda RNF-OBS-009, RNF-PRIV-014) | Varredura de requisições antes/depois do consentimento | RNF-OBS-003, RNF-PRIV-008 | proposto |
 | RNF-ADMIN-SEG-004 | Sem indexação e cabeçalhos estritos | Config | `noindex`, CSP estrita, `frame-ancestors none` | Scanner | RNF-SEG-011 | proposto |
 | RNF-ADMIN-COMPAT-001 | Navegadores desktop evergreen; mobile fora de escopo | Suporte | N e N-1 desktop | E2E | RNF-COMPAT-003 | proposto |
 | RNF-ADMIN-USAB-001 | WCAG 2.2 AA, teclado e dark mode | Violações | 0 AA | axe CI | RNF-USAB-001 | proposto |
@@ -25,6 +26,7 @@ Backoffice React em `admin.my-family-pal.com` (`admin.dev.my-family-pal.com` em 
 
 - Quem são os operadores iniciais e qual IdP (Google corporativo via Cognito, ou usuário/senha + MFA)? A arquitetura propõe User Pool separado com MFA obrigatório (ADR-0015, `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`, seção 3); `BKO-P-01`.
 - Necessidade de restrição por IP/VPN já no MVP?
+- O backoffice abriga o dashboard de custos (RNF-CUSTOS-011) ou fica num app de infra separado?
 
 ## Estratégia de verificação
 

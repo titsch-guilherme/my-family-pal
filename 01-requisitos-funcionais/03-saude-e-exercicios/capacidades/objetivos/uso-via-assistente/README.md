@@ -8,17 +8,17 @@ atualizado: 2026-12-07
 
 # uso-via-assistente — objetivos
 
-Dado de **saúde** e de **menor**: auditoria minimizada (`RN-IA-LIMITES-010`). Ações sobre menor só pelo responsável (`RN-IA-LIMITES-008`); objetivos de outro adulto não são lidos nem alterados (`RN-IA-LIMITES-009`). Toda ferramenta recebe um membro-alvo (padrão: o próprio usuário).
+Dado de **saúde** e de **menor**: auditoria minimizada (`RN-IA-LIMITES-010`). Ações sobre menor só pelo responsável (`RN-IA-LIMITES-008`); entre adultos não há restrição (`RN-IA-LIMITES-009`, (decidido em 2026-12-07, PQ-028 e PQ-144)). Toda ferramenta recebe um membro-alvo (padrão: o próprio usuário).
 
 ## Ferramentas
 
 | Ferramenta | Tipo | O que faz | Quem pode usar | Confirmação | Requisitos |
 |---|---|---|---|---|---|
-| `list_goals` | query | Lista objetivos do membro-alvo, com andamento | próprio; responsável (menor); menor com conta (os próprios) | nenhuma | RF-SAU-OBJETIVO-001, -003, -007 |
+| `list_goals` | query | Lista objetivos do membro-alvo, com andamento | qualquer adulto (inclusive sobre outro adulto); responsável (menor); menor com conta (os próprios) | nenhuma | RF-SAU-OBJETIVO-001, -003, -007 |
 | `get_goal` | query | Detalhe e andamento de um objetivo | idem | nenhuma | RF-SAU-OBJETIVO-003 |
-| `create_goal` | command | Cria objetivo (tipo, valor atual, alvo, prazo) | próprio adulto; responsável (menor) | nenhuma | RF-SAU-OBJETIVO-002, -007 |
-| `update_goal` | command | Altera alvo, prazo, título ou estado (concluir, arquivar, reativar) | próprio adulto; responsável (menor) | nenhuma | RF-SAU-OBJETIVO-004, -005 |
-| `delete_goal` | command | Exclui objetivo e seus registros | próprio adulto; responsável (menor) | simples (só registro inicial); **reforçada** se houver outros registros [sugestão SAU-P-12] | RF-SAU-OBJETIVO-006 |
+| `create_goal` | command | Cria objetivo (tipo, valor atual, alvo, prazo) | qualquer adulto (inclusive sobre outro adulto); responsável (menor) | nenhuma | RF-SAU-OBJETIVO-002, -007 |
+| `update_goal` | command | Altera alvo, prazo, título ou estado (concluir, arquivar, reativar) | qualquer adulto (inclusive sobre outro adulto); responsável (menor) | nenhuma | RF-SAU-OBJETIVO-004, -005 |
+| `delete_goal` | command | Exclui objetivo e seus registros | qualquer adulto (inclusive sobre outro adulto); responsável (menor) | simples (só registro inicial); **reforçada** se houver outros registros [sugestão SAU-P-12] | RF-SAU-OBJETIVO-006 |
 
 ## Exemplos de pedidos
 
@@ -33,8 +33,8 @@ Dado de **saúde** e de **menor**: auditoria minimizada (`RN-IA-LIMITES-010`). A
 
 ## Permissões e limites
 
-- Menor com conta vinculada: só `list_goals` e `get_goal` dos próprios objetivos [sugestão IDF-P-09].
-- Administrador não acessa objetivos de outro adulto [sugestão IDF-P-12].
+- Menor com conta vinculada: só `list_goals` e `get_goal` dos próprios objetivos (decidido em 2026-12-07, PQ-026).
+- Adultos veem e alteram objetivos de outros adultos (decidido em 2026-12-07, PQ-028 e PQ-144).
 - Para menores, o assistente repete o aviso de que não substitui profissional de saúde na criação [sugestão SAU-P-11] e não dá recomendações de saúde.
 
 ## O que não é feito pelo assistente
@@ -56,6 +56,6 @@ Cenário: Exclusão com histórico
   Então o assistente exige confirmação reforçada informando os 12 registros e oferece arquivar
 
 Cenário: Outro adulto
-  Quando o usuário pergunta "como está o objetivo da Marina?"
-  Então o assistente recusa e não chama ferramenta
+  Quando o usuário pergunta "como está o objetivo da Marina?" e Marina é adulta
+  Então o assistente chama list_goals com a Marina como alvo e responde (decidido em 2026-12-07, PQ-028)
 ```

@@ -1,9 +1,10 @@
 ---
 id: ADR-0006
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-07-001-initial-review.md (itens 4.2 e 5), 02-requisitos-nao-funcionais/01-sistema/custos, 02-requisitos-nao-funcionais/01-sistema/escalabilidade, 02-requisitos-nao-funcionais/01-sistema/desempenho]
 afeta: [servicos-cqrs, codigo/servicos, codigo/infra]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0006 — Compute dos serviços CQRS: AWS Lambda + API Gateway HTTP API
@@ -23,7 +24,7 @@ Os microsserviços CQRS (identidade e família, alimentação, saúde, e futuros
 | Opção | Nota (0-5) | Motivo de não escolher |
 |---|---|---|
 | Lambda + Function URL | 4,28 | Sem autorizador/throttling gerenciados; OAC exige hash do corpo em `POST` |
-| Lambda Web Functions | 3,96 | Lançado em out/2026, fora de `sa-east-1`, IaC imatura; candidato futuro |
+| Lambda Web Functions | 3,96 | Lançado em out/2026, IaC imatura; candidato futuro (a avaliação original também citava a ausência em `sa-east-1`; com a região `us-east-1` do ADR-0002, confirmar a disponibilidade lá) |
 | ECS Express Mode / Fargate + ALB | 3,64 / 3,57 | Piso de ~US$ 50-70/mês por serviço; exige VPC |
 | Fargate Spot | 3,49 | Mesmo piso; interrupções |
 | App Runner | 3,26 | Fechado a novos clientes desde 30/04/2026 |

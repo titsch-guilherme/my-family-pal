@@ -8,7 +8,7 @@ atualizado: 2026-12-07
 
 # historias-de-usuario — gestao-de-familia
 
-### RF-IDF-FAMILIA-001 — Criar a primeira família [sugestão IDF-P-06]
+### RF-IDF-FAMILIA-001 — Criar a primeira família (decidido em 2026-12-07, PQ-022)
 
 **Como** usuário que entrou sem convite, **quero** criar a minha família, **para** começar a usar o app e convidar os outros.
 
@@ -58,7 +58,7 @@ Cenário: Lista vista por um membro sem papel de administrador
   Dado que o usuário tem papel Membro
   Quando ele abre a aba Família
   Então vê a lista de membros ativos e menores
-  E não vê o botão "Adicionar", membros pendentes nem ações de gestão [sugestão IDF-P-08]
+  E não vê o botão "Adicionar", membros pendentes nem ações de gestão (decidido em 2026-12-07, PQ-024)
 
 Cenário: Abrir um membro
   Dado que o administrador está na tela Família
@@ -83,7 +83,7 @@ Cenário: Sem permissão
   Então o nome da família aparece sem opção de edição
 ```
 
-### RF-IDF-FAMILIA-004 — Promover membro a administrador [sugestão IDF-P-03]
+### RF-IDF-FAMILIA-004 — Promover membro a administrador (decidido em 2026-12-07, PQ-024)
 
 **Como** administrador, **quero** tornar outro adulto administrador, **para** dividir a gestão da família.
 
@@ -102,7 +102,7 @@ Cenário: Alvo inválido
   Então a opção "Tornar administrador" não aparece
 ```
 
-### RF-IDF-FAMILIA-005 — Deixar de ser administrador [sugestão IDF-P-03]
+### RF-IDF-FAMILIA-005 — Deixar de ser administrador (decidido em 2026-12-07, PQ-024)
 
 **Como** administrador, **quero** retirar o papel de administrador de alguém (ou o meu), **para** ajustar quem gerencia a família.
 
@@ -139,7 +139,7 @@ Cenário: Não remove a si mesmo
   Dado que o administrador abriu o próprio perfil
   Então a ação disponível é "Sair da família" (RF-IDF-FAMILIA-008), não "Remover"
 
-Cenário: Remover administrador mantendo ao menos um [sugestão IDF-P-03]
+Cenário: Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024)
   Dado que a família tem dois administradores
   Quando um remove o outro e confirma
   Então a remoção é feita
@@ -179,7 +179,7 @@ Cenário: Membro sai
   E o app mostra a tela "Criar sua família"
   E os administradores veem que ele não está mais na lista
 
-Cenário: Último administrador com outros adultos [sugestão IDF-P-03]
+Cenário: Último administrador com outros adultos (decidido em 2026-12-07, PQ-024)
   Dado que o usuário é o único administrador e há outros adultos ativos
   Quando ele escolhe "Sair da família"
   Então o app explica que ele precisa tornar outro adulto administrador antes
@@ -192,7 +192,7 @@ Cenário: Único adulto ativo [sugestão IDF-P-11]
   Quando ele confirma
   Então a família é excluída e o app mostra a tela "Criar sua família"
 
-Cenário: Menor com conta vinculada [sugestão IDF-P-09]
+Cenário: Menor com conta vinculada (decidido em 2026-12-07, PQ-026)
   Dado que o usuário é um menor com conta vinculada
   Então a opção "Sair da família" não aparece; só o responsável pode removê-lo
 ```

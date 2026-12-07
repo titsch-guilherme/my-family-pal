@@ -116,21 +116,23 @@ Respostas que antes eram perguntas em aberto e agora orientam a visão.
 | Endereço | `my-family-pal.com` é o domínio oficial do produto | Este documento |
 | Visibilidade e gestão entre adultos | Todo membro adulto gerencia a família como um todo e vê e registra informações dos outros adultos. Responde `VIS-PQ-06` para a família inicial | `personas-e-jornadas` |
 | Restrições alimentares | Sem restrições formais na geração do cardápio; apenas avisos quando um alimento viola regras de boa alimentação | `personas-e-jornadas` |
-| Mercado e unidades | Foco inicial no mercado americano (alimentos, cardápios, lei de dados de menores); unidade de medida é configuração do app, com tudo em unidades internacionais internamente | `personas-e-jornadas` |
-| Família-alvo inicial | A família do responsável pelo produto: Guilherme, Jessica e Maya, moradores dos EUA, usando o português. Responde em parte `VIS-PQ-01`; outras famílias entram por entrevistas (`VIS-HIP-01`) | `personas-e-jornadas` (VIS-PER-01 a 03) |
+| Mercado e unidades | Foco inicial no mercado americano (alimentos, cardápios, lei de dados de menores), com o Brasil como mercado secundário; unidade de medida é configuração do app, com tudo em unidades internacionais internamente | `personas-e-jornadas` |
+| Público-alvo | Famílias com crianças que precisam de uma gestão mais ativa da casa. **EUA é o mercado primário e o Brasil o secundário.** Decidido em 2026-12-07 (`VIS-PQ-01`) | `proposta-de-valor`, `personas-e-jornadas` |
+| Idiomas | O produto suporta mais de um idioma desde o início (inglês dos EUA e português do Brasil), com unidade de medida configurável. Decidido em 2026-12-07 (`VIS-PQ-04`, PQ-147) | `personas-e-jornadas` |
+| Família-alvo inicial | A família do responsável pelo produto: Guilherme, Jessica e Maya, moradores dos EUA, usando o português. Serve de caso real para o público-alvo acima; outras famílias entram por entrevistas (`VIS-HIP-01`) | `personas-e-jornadas` (VIS-PER-01 a 03) |
 
 ## Perguntas em aberto
 
-Itens que o responsável pelo produto precisa decidir. Nada aqui está decidido. Perguntas específicas de cada documento ficam no próprio documento.
+Itens que o responsável pelo produto precisa decidir. As linhas marcadas como respondidas registram a decisão do responsável e permanecem para rastreio. Perguntas específicas de cada documento ficam no próprio documento.
 
 | ID | Tema | Pergunta |
 |---|---|---|
-| VIS-PQ-01 | Público | A família-alvo inicial é a do responsável pelo produto (2 adultos e 1 criança, EUA). Em aberto: o produto mira só famílias parecidas com essa ou um público mais amplo? |
+| VIS-PQ-01 | Público | **Respondida em 2026-12-07 (PQ-001):** famílias com crianças que precisam de uma gestão mais ativa; EUA mercado primário, Brasil secundário. A família do responsável é o primeiro caso real. |
 | VIS-PQ-02 | Sucesso | Quais números dizem que cada fase deu certo? O `roadmap` traz critérios qualitativos e deixa as metas numéricas a definir. |
 | VIS-PQ-03 | Modelo | Como o produto se sustenta (gratuito, assinatura por família, módulos pagos, outro)? |
-| VIS-PQ-04 | Mercado | Quais idiomas e países na primeira fase? A família inicial mora nos EUA e usa o português (decidido: foco no mercado americano, ver `personas-e-jornadas`). |
+| VIS-PQ-04 | Mercado | **Respondida em 2026-12-07 (PQ-001, PQ-147):** EUA primário e Brasil secundário; en-US e pt-BR desde o início, com internacionalização e unidade de medida configurável; catálogo de alimentos dos EUA inicialmente. |
 | VIS-PQ-05 | Fontes externas | "Sem passar por várias fontes" significa que o hub **traz** dados de fora (agendas, bancos, escola) ou que ele **substitui** essas fontes com registro manual e assistido? Isso muda o escopo de calendário e finanças. |
-| VIS-PQ-06 | Visibilidade entre adultos | Dentro da família, um adulto vê o peso, as medidas, a medicação e os gastos de outro adulto? Qual é o padrão e quem pode mudar? **Decidido para a família inicial:** todo adulto vê e registra dados dos outros adultos; falta decidir se isso vale como padrão para outras famílias. |
+| VIS-PQ-06 | Visibilidade entre adultos | **Respondida em 2026-12-07 (PQ-028, PQ-144):** todo adulto vê e edita as informações dos outros adultos (inclusive medidas), sem delegação; menores ficam com os responsáveis. |
 | VIS-PQ-07 | Várias famílias | Uma pessoa pode pertencer a mais de uma família (ex.: pais separados, avós)? |
 | VIS-PQ-08 | Maioridade | O que acontece com o perfil gerenciado quando o menor atinge a maioridade? |
 | VIS-PQ-09 | Prioridade futura | Depois da fase 2, qual módulo vem primeiro? A ordem do `roadmap` é hipótese. |

@@ -20,14 +20,14 @@ Usuário sem família (cria a primeira), administrador, membro adulto, assistent
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IDF-FAMILIA-001 | Criar a primeira família | [sugestão IDF-P-06] | rascunho |
+| RF-IDF-FAMILIA-001 | Criar a primeira família | (decidido em 2026-12-07, PQ-022) | rascunho |
 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | pedido (iteração 3), protótipo `Familia` | rascunho |
 | RF-IDF-FAMILIA-003 | Nome da família | [sugestão IDF-P-10] | rascunho |
-| RF-IDF-FAMILIA-004 | Promover membro a administrador | [sugestão IDF-P-03] | rascunho |
-| RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | [sugestão IDF-P-03] | rascunho |
+| RF-IDF-FAMILIA-004 | Promover membro a administrador | (decidido em 2026-12-07, PQ-024) | rascunho |
+| RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | (decidido em 2026-12-07, PQ-024) | rascunho |
 | RF-IDF-FAMILIA-006 | Remover membro adulto | derivado (gestão de membros) | rascunho |
 | RF-IDF-FAMILIA-007 | Remover perfil de menor | derivado; efeito nos dados é [sugestão IDF-P-11] | rascunho |
-| RF-IDF-FAMILIA-008 | Sair da família | derivado; [sugestão IDF-P-03], [sugestão IDF-P-11] | rascunho |
+| RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | derivado; (decidido em 2026-12-07, PQ-024 e PQ-030), [sugestão IDF-P-11] | rascunho |
 
 ## Documentos
 

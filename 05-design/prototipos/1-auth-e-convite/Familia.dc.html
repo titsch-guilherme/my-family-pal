@@ -168,7 +168,7 @@ class Component extends DCLogic {
       theme, themes, state,
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value, rename: undefined }),
-      tbc: isMember ? 'IDF-P-08, IDF-P-07' : 'IDF-P-08, IDF-P-10',
+      tbc: isMember ? '': 'IDF-P-10',
       familyName: st.familyName || 'Família de Guilherme',
       isAdmin: !isMember,
       isLoading: state === 'carregando',

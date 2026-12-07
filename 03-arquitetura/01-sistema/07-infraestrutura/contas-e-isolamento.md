@@ -1,9 +1,10 @@
 ---
 id: ARQ-INFRA-CONTAS
-status: proposto
+status: aprovado
 deriva_de: [02-requisitos-nao-funcionais/01-sistema/seguranca, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 02-requisitos-nao-funcionais/01-sistema/custos, 98-prompt/2026-12-07-001-initial-review.md (item 4.1.1)]
 afeta: [api-agente, servicos-cqrs, landing-page, web-app, web-admin-app, 07-devops, codigo/infra]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Contas AWS e isolamento de ambientes
@@ -57,7 +58,7 @@ SCPs limitam o que **as identidades das contas** podem fazer; RCPs limitam **que
 |---|---|---|---|
 | `deny-leave-organization` | SCP | Root (todas as OUs) | Nega `organizations:LeaveOrganization` |
 | `protect-audit-trail` | SCP | Root | Nega `cloudtrail:StopLogging`, `DeleteTrail`, `UpdateTrail`, `PutEventSelectors`; nega desligar GuardDuty, Security Hub, Config e Access Analyzer, exceto para a role de baseline da organização |
-| `region-allowlist` | SCP | Root | Nega ações fora de `[<região primária>, us-east-1]`, com `NotAction` para serviços globais (IAM, Organizations, CloudFront, Route 53, WAF global, STS, Support, Budgets, Cost Explorer, ACM em us-east-1) |
+| `region-allowlist` | SCP | Root | Nega ações fora de `us-east-1` (região primária e do edge, ADR-0002), com `NotAction` para serviços globais (IAM, Organizations, CloudFront, Route 53, WAF global, STS, Support, Budgets, Cost Explorer). Abrir outra região (ex.: célula futura para o Brasil) exige ADR |
 | `deny-iam-users-and-keys` | SCP | Workloads | Nega `iam:CreateUser`, `iam:CreateAccessKey`, `iam:CreateLoginProfile` (acesso humano só por Identity Center; CI só por OIDC) |
 | `deny-root-user` | SCP + gestão centralizada de root | Workloads, Infrastructure, Security | Remove credenciais de root das contas-membro (gestão centralizada de acesso root do IAM) e nega ações do root |
 | `protect-baseline-roles` | SCP | Root | Nega alterar/apagar as roles de baseline (`mfp-org-*`, `mfp-ci-*`) e o provedor OIDC, exceto pela role de baseline |
@@ -147,19 +148,20 @@ Um único ponto de login (com MFA obrigatório) para todas as contas; nenhum usu
 
 Resumo (decisão e análise completa em [ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md)):
 
-| | `sa-east-1` (São Paulo) | `us-east-1` (N. Virginia) |
-|---|---|---|
-| Latência para usuários no Brasil | ~10-30 ms | ~110-150 ms |
-| Residência de dados / LGPD | Dados ficam no Brasil; narrativa de conformidade simples para dados de saúde | Transferência internacional (art. 33 da LGPD) precisa de base legal e transparência |
-| Preço | Mais caro (ex.: API Gateway HTTP API US$ 1,59/milhão vs US$ 1,00) | Referência mais barata |
-| Serviços novos | Chegam depois (ex.: Lambda Web Functions ainda não disponível; AgentCore chegou em mai/2026) | Primeiro a receber |
-| Modelos no Bedrock | Catálogo menor; parte via inferência entre regiões (dado sai do país) | Catálogo mais amplo |
+**Decisão (PQ-067, 2026-12-07):** `us-east-1` (N. Virginia) é a **única região** de todas as contas de workload: dados, compute, identidade, eventos, LLM e edge (ACM e web ACL do CloudFront, métricas do CloudFront). Mercado primário EUA, Brasil secundário (PQ-001).
 
-**Recomendação:** `sa-east-1` como região primária (dados e compute), `us-east-1` apenas para o que é obrigatório (certificados ACM e web ACL do CloudFront, métricas do CloudFront). Pergunta em aberto para o responsável.
+| Conta | Região | Observação |
+|---|---|---|
+| `mfp-management` | `us-east-1` | Organizations, Identity Center, AWS Budgets (um por conta de workload: `dev` US$ 20/mês, `prod` US$ 50/mês — PQ-068), Cost Explorer e Cost Anomaly Detection (globais); acesso das contas-membro ao próprio custo no Cost Explorer habilitado (dashboard de custos: [`alertas-e-slos.md`](../08-observabilidade-e-feature-toggles/alertas-e-slos.md)) |
+| `mfp-security` | `us-east-1` | Agregadores de GuardDuty, Security Hub, Config; bucket de logs de auditoria |
+| `mfp-shared` | `us-east-1` | Zona Route 53 do apex (global), artefatos compartilhados |
+| `mfp-dev` / `mfp-prod` | `us-east-1` | Workload completo do ambiente e edge |
+
+A proposta anterior (`sa-east-1` como primária, `us-east-1` só para o edge) foi substituída; a comparação fica no [ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md). Consequências de conformidade (dados nos EUA, transferência internacional na LGPD para usuários brasileiros, COPPA para menores) estão no mesmo ADR e no RNF de privacidade.
 
 ## Perguntas em aberto
 
-1. Região primária (ver acima e ADR-0002).
+1. ~~Região primária~~ — respondida (PQ-067): `us-east-1` (ver acima e ADR-0002).
 2. Control Tower agora ou depois (recomendação: depois)?
 3. Security Hub e Config em `dev`: ligar (custo pequeno, mais cobertura) ou só em `prod`?
 4. Algum provedor externo (ex.: base de alimentos; futuros provedores de notificação) exige IP de origem fixo? Se sim, haverá NAT em uma conta.

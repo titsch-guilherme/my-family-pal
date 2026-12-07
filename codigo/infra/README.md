@@ -1,14 +1,20 @@
 ---
 id: CODIGO-INFRA
 status: proposto
-deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md, 07-devops/infra-como-codigo]
-afeta: [07-devops/ci-cd]
+deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 07-devops/infra-como-codigo, 02-requisitos-nao-funcionais/01-sistema/custos]
+afeta: [07-devops/ci-cd, codigo/ambiente-local]
 atualizado: 2026-12-07
 ---
 
 # codigo/infra
 
-Infraestrutura como código do My Family Pal em **AWS CDK v2 (TypeScript)** ([ADR-0008](../../03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md)). Ainda sem código: esta pasta recebe a estrutura descrita abaixo quando a implementação começar.
+Infraestrutura como código do My Family Pal em **AWS CDK v2 (TypeScript)** ([ADR-0008](../../03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md); confirmada pelo responsável, PQ-106). Ainda sem código: esta pasta recebe a estrutura descrita abaixo quando a implementação começar.
+
+| Parâmetro | Valor |
+|---|---|
+| Região | **`us-east-1`**, única para todos os ambientes, inclusive o edge (CloudFront, ACM, WAF) ([ADR-0002](../../03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md), PQ-067); o schema de `envs/` rejeita outra região |
+| Orçamento (AWS Budgets) | `dev` **US$ 20/mês**, `prod` **US$ 50/mês** (PQ-068, RNF-CUSTOS-009), valor em `envs/<ambiente>.ts` (`budget.monthlyUsd`); o Budget de cada conta é criado pela app `org` na `mfp-management`, com alertas em 50%, 80% e 100% do real e 100% do previsto (RNF-CUSTOS-003) |
+| `dev` restrito | `auth.restrictToAllowlist: true` em `envs/dev.ts` (gatilho Pre sign-up + allowlist no SSM, PQ-073); WAF com allowlist de IP opcional |
 
 A documentação completa (princípios, configuração por ambiente, bootstrap, ordem de deploy, nomes e tags) está em [`07-devops/infra-como-codigo`](../../07-devops/infra-como-codigo/README.md). A arquitetura que este código implementa está em [`03-arquitetura/01-sistema/07-infraestrutura`](../../03-arquitetura/01-sistema/07-infraestrutura/README.md).
 
@@ -17,8 +23,8 @@ A documentação completa (princípios, configuração por ambiente, bootstrap, 
 ```
 codigo/infra/
 ├── bin/          org.ts (organização) · env.ts (um ambiente, -c env=<nome>)
-├── envs/         _schema.ts · org.ts · dev.ts · prod.ts
-├── lib/          org · baseline · security · shared · edge · identity · data · messaging
+├── envs/         _schema.ts · org.ts · dev.ts · prod.ts   (região us-east-1, budget, auth.restrictToAllowlist)
+├── lib/          org (inclui Budgets) · baseline · security · shared · edge · identity · data · messaging
 │                 api · services/<servico> · agent · web · observability · constructs
 ├── aspects/      tags obrigatórias, retenção de logs, regras cdk-nag
 └── test/         asserções e snapshots por pilha
@@ -26,7 +32,7 @@ codigo/infra/
 
 ## Comandos (previstos)
 
-Esta pasta ainda **não** é pacote do workspace pnpm de `codigo/` (pergunta 3 do [ADR-0034](../../03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md)). Os comandos abaixo usam `npm`/`npx` como referência; se a IaC entrar no workspace, viram `pnpm --filter <pacote-da-infra> ...` com o lockfile único e Node 26.14.0.
+Na CI, estes comandos rodam no `ci-infra.yml` (synth, `cdk-nag`, diff) e os deploys nos `deploy-dev.yml`/`deploy-prod.yml` via `_cdk-deploy.yml` ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md); ainda não criados). Esta pasta ainda **não** é pacote do workspace pnpm de `codigo/` (pergunta 3 do [ADR-0034](../../03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md)). Os comandos abaixo usam `npm`/`npx` como referência; se a IaC entrar no workspace, viram `pnpm --filter <pacote-da-infra> ...` com o lockfile único e Node 26.14.0.
 
 | Ação | Comando |
 |---|---|
@@ -42,3 +48,5 @@ Esta pasta ainda **não** é pacote do workspace pnpm de `codigo/` (pergunta 3 d
 - Nenhum segredo neste diretório; o CDK cria recursos de segredo vazios e o valor é inserido fora do código.
 - Toda pilha recebe as tags obrigatórias e passa no `cdk-nag`.
 - Recursos com estado ficam em pilhas separadas, com retenção e proteção contra exclusão em `prod`.
+- Definições de tabela e de assinatura de eventos dos serviços são as mesmas lidas pelo [ambiente local](../ambiente-local/README.md) (ADR-0035), para não divergirem.
+- E-mails da allowlist de `dev` não entram aqui: o CDK cria o parâmetro SSM vazio.

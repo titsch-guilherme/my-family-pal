@@ -1,9 +1,10 @@
 ---
 id: PROTOTYPE-AUTH-CONVITE
-status: rascunho
+status: aprovado
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 00-visao/glossario, 05-design/design-system, 05-design/design-system/componentes, 05-design/design-system/adaptatividade.md, 05-design/fluxos-e-wireframes, 98-prompt/2026-12-07-001-initial-review.md (terceira iteração, item 8)]
 afeta: [app-android, app-ios, web-app, landing-page]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Protótipo 1 — Autenticação, família, convite e aceite
@@ -23,7 +24,7 @@ Abra `http://localhost:8000/prototipos/1-auth-e-convite/Login.dc.html`. O servid
 
 - **Parâmetros de URL:** `?state=<id>&theme=system|light|dark` abre a tela direto num estado e tema (ex.: `AceitarConvite.dc.html?state=outraFamilia&theme=dark`). Os ids estão na coluna "Estados" abaixo.
 - **Barra "Protótipo"** (faixa tracejada abaixo de cada tela, fora da área do app): escolhe o **estado**, o **tema** (Sistema / Claro / Escuro) e mostra o selo **"A confirmar: IDF-P-…"** do estado em exibição. Em "Sistema" vale `prefers-color-scheme`; "Claro"/"Escuro" forçam `data-theme` no contêiner da tela.
-- **Canvas:** [`canvas.json`](canvas.json) posiciona os 11 artboards. Telas de celular têm 390 × 980 (tela de 390 × 844 + 136 da barra do protótipo); a tela adaptativa tem 1024 × 768 e funciona em qualquer largura (redimensione a janela).
+- **Canvas:** [`canvas.json`](canvas.json) posiciona os 11 artboards (sem mudança nesta iteração: os novos estados são opções da barra, não telas). Telas de celular têm 390 × 980 (tela de 390 × 844 + 136 da barra do protótipo); a tela adaptativa tem 1024 × 768 e funciona em qualquer largura (redimensione a janela).
 - [`_proto/proto.css`](_proto/proto.css) só tem a moldura do protótipo (barra de controles, posição de diálogos e Snackbar, barra de endereço simulada, marcador de selo de loja). Não é componente do design system e usa apenas papéis semânticos.
 
 ## Telas
@@ -33,10 +34,10 @@ Abra `http://localhost:8000/prototipos/1-auth-e-convite/Login.dc.html`. O servid
 | 1 | [`Login.dc.html`](Login.dc.html) | Introdução e login Google | `primeiro` (→ Criar sua família), `comFamilia` (→ Início), `carregando`, `erro`, `sessao`, `bloqueada` | RF-IDF-AUTH-002 a -007, -009 |
 | 2 | [`CriarFamilia.dc.html`](CriarFamilia.dc.html) | **Nova.** Criar sua família (quem entra sem convite) | `padrao`, `vazio`, `criando`, `erro`, `removido`, `sairConta` | RF-IDF-FAMILIA-001, -003; RF-IDF-AUTH-005, -008 |
 | 3 | [`Familia.dc.html`](Familia.dc.html) | Família: lista de membros | `admin`, `membro`, `carregando`, `aposCompartilhar`, `renomear` | RF-IDF-FAMILIA-002, -003; RF-IDF-CONVITE-003, -005 |
-| 4 | [`Convite.dc.html`](Convite.dc.html) | Adicionar membro (Nome + "É menor de idade") | `vazio`, `adulto`, `menor`, `enviando`, `erroAdulto`, `erroMenor` | RF-IDF-CONVITE-001, -002; RF-IDF-MEMBRO-001 |
+| 4 | [`Convite.dc.html`](Convite.dc.html) | Adicionar membro (Nome + "É menor de idade") | `vazio`, `adulto`, `menor` (com **aviso de dados de menores**), `enviando`, `erroAdulto`, `erroMenor` | RF-IDF-CONVITE-001, -002; RF-IDF-MEMBRO-001; PQ-051 |
 | 5 | [`Compartilhar.dc.html`](Compartilhar.dc.html) | Marcador da folha nativa; "Copiar link" no web-app | `nativo`, `web`, `webCopiado` | RF-IDF-CONVITE-002, -005, -015 |
 | 6 | [`MembroPendente.dc.html`](MembroPendente.dc.html) | **Nova.** Detalhe do membro pendente | `valido`, `expirado`, `cancelar`, `corrigirNome` | RF-IDF-CONVITE-005 a -008; RF-IDF-MEMBRO-009 |
-| 7 | [`PerfilAdulto.dc.html`](PerfilAdulto.dc.html) | **Nova.** Perfil de adulto (de outro e o próprio) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `editarNome` | RF-IDF-FAMILIA-004 a -006, -008; RF-IDF-MEMBRO-008 a -010; RF-IDF-AUTH-008 |
+| 7 | [`PerfilAdulto.dc.html`](PerfilAdulto.dc.html) | **Nova.** Perfil de adulto (de outro e o próprio) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `confirmarExcluirConta` (**novo**), `editarNome` | RF-IDF-FAMILIA-004 a -006, -008; RF-IDF-MEMBRO-008 a -010; RF-IDF-AUTH-008; PQ-030 |
 | 8 | [`Menor.dc.html`](Menor.dc.html) | Perfil de menor gerenciado | `criado`, `semConta`, `vinculoPendente`, `vinculada`, `confirmarCancelarVinculo`, `confirmarDesvincular`, `confirmarConverter`, `confirmarRemover`, `editarNome` | RF-IDF-MEMBRO-001 a -004, -006, -007, -009; RF-IDF-CONVITE-014; RF-IDF-FAMILIA-007 |
 | 9 | [`FamiliaAdaptativa.dc.html`](FamiliaAdaptativa.dc.html) | **Nova.** Família adaptativa: TabBar → NavigationRail → lista-detalhe | `nenhum`, `guilherme`, `marina`, `pedro`, `ana`, `lia` (+ `&pane=detail`) | RF-IDF-FAMILIA-002 (telas grandes) |
 | 10 | [`ConviteWeb.dc.html`](ConviteWeb.dc.html) | **Nova.** `my-family-pal.com/invite/{token}` aberto sem o app | `android`, `ios`, `indisponivel` | RF-IDF-CONVITE-004 |
@@ -94,6 +95,8 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 | RF-IDF-AUTH-006 Sessão | 1 `sessao` |
 | RF-IDF-AUTH-007 Falha/cancelamento | 1 `carregando`, `erro`; FL-IDF-AUTH-01 E3 em 1 `bloqueada` |
 | RF-IDF-AUTH-008 Sair da conta | 7 `confirmarSairConta`; 2 `sairConta` |
+| PQ-030 Excluir conta (e dados do usuário na família) | 7 `proprio*` (botão "Excluir conta"), `confirmarExcluirConta` (confirmação reforçada) |
+| PQ-051 Aviso ao marcar menor de idade | 4 `menor`, `erroMenor` (Banner `--warning` com link para a Política de privacidade; texto a confirmar) |
 | RF-IDF-AUTH-009 Login no web-app | Mesma tela 1, sem splash |
 | RF-IDF-CONVITE-001 Adicionar membro | 4 |
 | RF-IDF-CONVITE-002 Folha nativa | 5 `nativo` |
@@ -136,10 +139,10 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 | 1 Login | `mfp-button--google --lg --block` (+ `aria-busy` e `mfp-spinner`), `mfp-avatar-stack` + `mfp-avatar--tone-1..4`, `mfp-text-display`, `mfp-banner--danger|info|warning`, `mfp-link` |
 | 2 Criar sua família | `mfp-field`, `mfp-banner--info|warning|danger`, `mfp-button--primary --lg --block` (desativado sem nome), `mfp-button--text`, `mfp-icon-button` + `mfp-avatar--sm`, `mfp-dialog` |
 | 3 Família | `mfp-top-bar--large` (sobrelinha = nome da família), `mfp-icon-button`, `mfp-button--secondary --sm`, `mfp-list` + `mfp-list-item` + `mfp-avatar--tone-*` + `mfp-badge--success|warning|info`, `mfp-progress--indeterminate`, `mfp-tab-bar`, `mfp-snackbar`, `mfp-dialog` + `mfp-field` |
-| 4 Adicionar membro | `mfp-top-bar` + `mfp-icon-button--outline`, `mfp-screen__body--form`, `mfp-field`, `mfp-checkbox--card` (input nativo), `mfp-banner--info|danger`, `mfp-button--primary --lg --block` |
+| 4 Adicionar membro | `mfp-top-bar` + `mfp-icon-button--outline`, `mfp-screen__body--form`, `mfp-field`, `mfp-checkbox--card` (input nativo), `mfp-banner--info|warning|danger` (warning = aviso de menor), `mfp-link`, `mfp-button--primary --lg --block` |
 | 5 Compartilhar | `mfp-scrim--contained` + `mfp-sheet--contained` (marcador), `mfp-dialog` + `mfp-field` (readonly), `mfp-snackbar` |
 | 6 Membro pendente | `mfp-card` + `mfp-avatar--lg` + `mfp-badge--warning`, `mfp-banner--warning`, `mfp-button--primary|outline|danger`, `mfp-dialog` |
-| 7 Perfil de adulto | `mfp-card`, `mfp-badge--success`, `mfp-banner--info`, `mfp-button--secondary|outline|danger|text`, `mfp-dialog` (simples e reforçado) |
+| 7 Perfil de adulto | `mfp-card`, `mfp-badge--success`, `mfp-banner--info`, `mfp-button--secondary|outline|danger|text` (inclui "Excluir conta"), `mfp-dialog` (simples e reforçado) |
 | 8 Menor | `mfp-card`, `mfp-card__title--display`, `mfp-list--divided` + `mfp-list-item__icon--alimentacao|saude`, `mfp-badge` (Sem conta) / `--warning` (Vínculo pendente) / `--success` (Vinculada) / `--info` (Menor), `mfp-snackbar`, `mfp-dialog` |
 | 9 Família adaptativa | `mfp-shell` (TabBar < 600; `mfp-nav-rail` + `mfp-fab--icon` ≥ 600), `mfp-list-detail` (`data-pane`), `mfp-list-item[aria-current]`, `mfp-empty-state` ("Escolha um membro") |
 | 10 Página web do convite | `mfp-avatar--xl` + `--placeholder`, `mfp-button--outline`, `mfp-banner--info`, `mfp-empty-state` |
@@ -158,29 +161,26 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 9. **Página web do convite** (tela 10): mostra só o que a tela de aceite mostra (quem convidou, nome da família, nome do convidado), o selo da loja da plataforma (marcador; o selo oficial segue as regras de marca da Apple e do Google), "Continuar no navegador" (abre a tela 11 no web-app) e a orientação de tocar no link de novo após instalar.
 10. **Tema:** cada tela segue `prefers-color-scheme` e aceita `data-theme`. Elevação no escuro por superfície (`bg-surface-raised`) e borda nos cartões da ilustração da introdução.
 11. **Adaptatividade (tela 9):** a mesma tela em três larguras — `compact` (< 600) com TabBar e um painel; `medium` (600–839) com NavigationRail e um painel (detalhe empilhado com botão voltar); `expanded` (≥ 840) com rail e lista-detalhe (lista de 360 + perfil). A ação "Adicionar" vai para o FAB no topo do rail a partir de 600.
-12. **Barra do protótipo fora da tela** e marcadores "A confirmar" nela, para não poluir o desenho do app.
+12. **Aviso de menor (PQ-051) e exclusão de conta (PQ-030)** (iteração 07): ao marcar "É menor de idade" na tela 4 aparece um Banner `--warning` "Dados de menores — Você é responsável pelo perfil e pelos dados deste menor. Saiba mais na Política de privacidade." (texto proposto, a confirmar; sem conteúdo jurídico). No perfil próprio (7) entram "Sair da família" (já existia) e "Excluir conta", cuja confirmação reforçada diz que a conta e os dados do usuário dentro da família também são excluídos. A legenda de privacidade do perfil de outro adulto agora diz que adultos veem e editam as informações uns dos outros (PQ-028); perfis de menores ficam com os responsáveis.
+13. **Barra do protótipo fora da tela** e marcadores "A confirmar" nela, para não poluir o desenho do app.
 
 ## A confirmar (decisões pendentes do responsável)
 
+**Decididas na revisão de 2026-12-07 (saíram desta lista):** PQ-020 (convite de 7 dias, uso único, "Você aparecerá como {nome}": IDF-P-01), PQ-021 (página `/invite/{token}` com lojas e "Continuar no navegador": IDF-P-02), PQ-022 (tela "Criar sua família": IDF-P-06), PQ-023 (uma família por conta: IDF-P-05), PQ-024 (só administradores convidam; promoção no perfil: IDF-P-03, IDF-P-08), PQ-025 (todo administrador é responsável pelos menores: IDF-P-07), PQ-026 (menor com conta: IDF-P-09), PQ-028 (adultos veem e editam as informações uns dos outros: IDF-P-12), PQ-030 (Sair da família e Excluir conta no perfil), PQ-040 (confirmação do assistente só por botão, 5 min) e PQ-060 (Cognito managed login em aba do navegador é aceitável). Os selos "A confirmar" dessas decisões foram retirados da barra do protótipo.
+
+
 | Pergunta | O que o protótipo desenha | Telas |
 |---|---|---|
-| IDF-P-01 | Convite de 7 dias, uso único; convidado vê "Você aparecerá como {nome}"; administrador corrige o nome antes do aceite | 5, 6, 10, 11 |
-| IDF-P-02 | Página web de fallback com loja + "Continuar no navegador"; convite recuperado após instalar quando possível | 10 |
-| IDF-P-03 | Promover/retirar papel no perfil; administrador pode rebaixar ou remover outro, desde que reste um | 7, 9, 11 `saidaBloqueada` |
 | IDF-P-04 | Desvincular a qualquer momento; conversão manual em adulto, só com conta vinculada | 8 |
-| IDF-P-05 | Uma família por conta; tela de aceite oferece sair da atual e aceitar | 11 |
-| IDF-P-06 | Tela "Criar sua família" para quem entra sem convite; família não é criada no login | 1, 2 |
-| IDF-P-07 | Todo administrador é responsável pelos menores; para quem não é responsável, a descrição do menor é só "Menor de idade" | 3 `membro`, 8 |
-| IDF-P-08 | Só administradores adicionam e veem pendentes | 3, 4 |
-| IDF-P-09 | Menor com conta vinculada tem permissões restritas (texto do aceite de vínculo) | 11 `vinculo` |
 | IDF-P-10 | Nome da família, padrão "Família de {primeiro nome}", editável por administrador | 2, 3 |
 | IDF-P-11 | O que acontece com os dados de quem sai/é removido (textos das confirmações reforçadas) | 7, 8, 11 |
-| IDF-P-12 | Dados de saúde de outro adulto não aparecem (legenda no perfil) | 7, 9 |
 | IDF-P-15 | Sem botão "Recusar" no aceite | 11 |
 | IDF-P-16 | Conta já em família não pode ser vinculada a perfil de menor | 11 `vinculoContaEmFamilia` |
 | IDF-P-17 | Web-app sem compartilhamento do sistema mostra "Copiar link" | 5 `web` |
 | — (texto) | Mensagem de convite indisponível **sem nome** de quem convidou ("Peça a quem enviou o link…"), para ser idêntica em todos os casos, inclusive token inexistente | 10, 11 |
 | — (texto) | Canal de suporte para conta bloqueada (FL-IDF-AUTH-01 E3) | 1 `bloqueada` |
+| PQ-051 (texto) | Texto do aviso ao marcar "É menor de idade" ("Você é responsável pelo perfil e pelos dados deste menor. Saiba mais na Política de privacidade.") e o destino do link: os termos de uso e a política de privacidade ainda serão definidos | 4 `menor` |
+| — (texto) | "Excluir conta": texto da confirmação reforçada e tratamento do único administrador/único adulto | 7 `confirmarExcluirConta` |
 | — (texto) | Textos novos sem mensagem sugerida no RF: Snackbars ("Convite pronto para Pedro…", "Link copiado.", "Perfil de Lia criado."), erro ao criar família, ajuda dos campos | 2, 3, 5, 8 |
 
 ## Perguntas em aberto

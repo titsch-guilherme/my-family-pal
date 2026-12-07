@@ -25,9 +25,9 @@ atualizado: 2026-12-07
 
 **Caminhos alternativos**
 - A1 — no passo 3, o usuário toca em "Cancelar": nada é executado; o assistente confirma que não fez a ação.
-- A2 — no passo 3, o usuário escreve em vez de tocar: o assistente lembra que é preciso tocar no botão [sugestão IA-P-02].
+- A2 — no passo 3, o usuário escreve em vez de tocar: o assistente lembra que é preciso tocar no botão (decidido em 2026-12-07, PQ-040).
 - A3 — no passo 3, o usuário pede para mudar algo ("na verdade, só o Pedro"): o resumo é refeito e volta ao passo 2.
-- A4 — antes do passo 3, passam 5 minutos ou chega outro pedido: a confirmação expira [sugestão IA-P-10].
+- A4 — antes do passo 3, passam 5 minutos ou chega outro pedido: a confirmação expira (decidido em 2026-12-07, PQ-040).
 
 **Erros**
 - E1 — no passo 5, o serviço recusa (permissão mudou, regra de negócio): nada é alterado; o assistente explica; auditoria registra a recusa.

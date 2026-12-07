@@ -125,7 +125,7 @@ class Component extends DCLogic {
       theme, themes, state,
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value }),
-      tbc: isWeb ? 'IDF-P-17, IDF-P-01' : 'IDF-P-01',
+      tbc: isWeb ? 'IDF-P-17' : '',
       isNative: state === 'nativo',
       isWeb,
       isCopied: state === 'webCopiado',

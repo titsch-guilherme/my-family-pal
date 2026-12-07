@@ -39,7 +39,7 @@ sequenceDiagram
 1. O app mostra o formulário com "Nome" e "É menor de idade" (desmarcada).
 2. O administrador digita o nome.
 3. O administrador toca em "Compartilhar convite".
-4. O app cria o convite (válido por 7 dias [sugestão IDF-P-01]) e o membro pendente.
+4. O app cria o convite (válido por 7 dias (decidido em 2026-12-07, PQ-020)) e o membro pendente.
 5. O app abre a folha de compartilhamento nativa com o texto e o link.
 6. O administrador escolhe o destino e envia pelo app escolhido.
 7. Ao voltar, o administrador vê o membro com o selo "Pendente" na tela Família.
@@ -66,7 +66,7 @@ sequenceDiagram
 2. O app consulta o convite e mostra a tela de aceite no estado correspondente (`FL-IDF-CONVITE-03`).
 
 **Caminhos alternativos**
-- A1 — no passo 1, app não instalado no celular: o navegador abre a página do convite com o resumo, o botão da loja da plataforma e "Continuar no navegador" [sugestão IDF-P-02].
+- A1 — no passo 1, app não instalado no celular: o navegador abre a página do convite com o resumo, o botão da loja da plataforma e "Continuar no navegador" (decidido em 2026-12-07, PQ-021).
   - A1.1 — o convidado instala o app: na primeira abertura, se a plataforma permitir recuperar o convite, o app mostra a tela de aceite; senão, mostra a introdução, que orienta a abrir o link de novo.
   - A1.2 — o convidado escolhe "Continuar no navegador": a tela de aceite abre no web-app (`my-family-pal.com/app`).
 - A2 — link aberto no computador: a página do convite abre no web-app diretamente.
@@ -91,7 +91,7 @@ sequenceDiagram
 **Caminhos alternativos**
 - A1 — no passo 1, o convidado já está conectado e sem família: o botão é "Aceitar convite"; pula o passo 3.
 - A2 — no passo 4, a conta já é membro desta família: mostra "Você já faz parte desta família"; o convite não é consumido.
-- A3 — no passo 4, a conta participa de outra família [sugestão IDF-P-05]: mostra a explicação e as opções. Se o convidado escolher sair e a saída for permitida (`FL-IDF-FAMILIA-04`), após confirmação reforçada ele sai da família atual e segue no passo 5. Se escolher manter, nada muda e o convite continua válido.
+- A3 — no passo 4, a conta participa de outra família (decidido em 2026-12-07, PQ-023): mostra a explicação e as opções. Se o convidado escolher sair e a saída for permitida (`FL-IDF-FAMILIA-04`), após confirmação reforçada ele sai da família atual e segue no passo 5. Se escolher manter, nada muda e o convite continua válido.
 - A4 — o convidado fecha a tela: nada muda; o convite segue válido até expirar.
 
 **Erros**

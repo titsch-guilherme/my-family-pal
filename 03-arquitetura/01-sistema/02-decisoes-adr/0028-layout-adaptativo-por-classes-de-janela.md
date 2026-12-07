@@ -1,9 +1,10 @@
 ---
 id: ADR-0028
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-07-initial-review (item 7), 99-temp/brief-iteracao-4 (decisão 8), 05-design/design-system/adaptatividade, 02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade]
 afeta: [app-android, app-ios, web-app, web-admin-app]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0028 — Layout adaptativo por classes de largura de janela

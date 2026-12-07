@@ -70,6 +70,15 @@ Benefício: **o mesmo artefato** de build é promovido de `dev` para `prod` ([`0
 ## 6. Segurança e qualidade de entrega
 
 - Response headers policy com HSTS, CSP por app, `nosniff`, `Referrer-Policy` e `frame-ancestors 'none'` ([`dominio-e-roteamento.md`](dominio-e-roteamento.md#10-cabeçalhos-de-segurança)).
+- **CSP estrita por app** (RNF-SEG-011, RNF-WEB-SEG-001): `default-src 'self'`, sem `unsafe-inline`/`unsafe-eval` em `script-src`. As únicas origens de terceiros liberadas são as do **Google Analytics 4** (decisão do responsável, [ADR-0012](../02-decisoes-adr/0012-monitoramento-mobile-e-web.md), evolução de 2026-12-07), iguais nos três frontends (`landing-page`, `web-app`, `web-admin-app`):
+
+  | Diretiva | Acrescenta, só para o GA4 |
+  |---|---|
+  | `script-src` | `https://www.googletagmanager.com` |
+  | `connect-src` | `https://*.google-analytics.com` (e `https://*.analytics.google.com` se a coleta regional do GA4 exigir — confirmar na implementação) |
+  | `img-src` | `https://*.google-analytics.com`, `https://www.googletagmanager.com` |
+
+  A CSP libera as origens, mas o script do GA4 (`gtag.js`, sem Google Tag Manager) **só é carregado depois do consentimento de cookies** (Consent Mode v2, padrão `denied`), nunca em sessão de menor e nunca com o token de convite na URL. Nenhum outro script de terceiros é permitido. Os endpoints do CloudWatch RUM em `us-east-1` (`dataplane.rum.us-east-1.amazonaws.com`, `cognito-identity.us-east-1.amazonaws.com`) e o domínio `auth.D` do Cognito entram em `connect-src` como origens AWS próprias. O ID de medição do GA4 vem do `config.json` (seção 5), separado por ambiente.
 - Sem SSR: a landing usa pré-renderização no build (SSG); se um dia precisar de SSR, avaliar Lambda Web Functions como origem (registrar ADR).
 - HTTP/2 e HTTP/3 ligados; IPv6 ligado.
 - Logs de acesso padrão do CloudFront opcionais, com retenção curta ([`08-observabilidade-e-feature-toggles`](../08-observabilidade-e-feature-toggles/README.md)).

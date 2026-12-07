@@ -24,9 +24,15 @@ Cenário: Adicionar menor
   E o app abre o perfil da Lia (RF-IDF-MEMBRO-002)
   E "Lia" aparece na tela Família com o selo "Menor" e a descrição "Menor de idade · gerenciado por você"
 
+Cenário: Aviso ao marcar menor de idade (proposto, decidido em 2026-12-07, PQ-051)
+  Dado que o administrador está no formulário "Adicionar membro" (o mesmo formulário de RF-IDF-CONVITE-001)
+  Quando ele marca "É menor de idade"
+  Então o app mostra um aviso (disclaimer) sobre o tratamento de dados de menores e a responsabilidade do adulto, com link para a Política de Privacidade
+  E o texto do aviso está a definir junto com os termos de uso e a política de privacidade
+
 Cenário: Sem permissão
   Dado que o usuário tem papel Membro
-  Então ele não tem acesso a "Adicionar" [sugestão IDF-P-08]
+  Então ele não tem acesso a "Adicionar" (decidido em 2026-12-07, PQ-024)
 ```
 
 ### RF-IDF-MEMBRO-002 — Perfil do menor
@@ -63,7 +69,7 @@ Cenário: Autonomia mantida com conta vinculada
   Então a alteração é aceita
 
 Cenário: Adulto que não é responsável
-  Dado que "Marina" tem papel Membro e não é responsável pela Lia [sugestão IDF-P-07]
+  Dado que "Marina" tem papel Membro e não é responsável pela Lia (decidido em 2026-12-07, PQ-025)
   Quando ela tenta alterar as metas da Lia
   Então a ação não está disponível
 ```
@@ -90,7 +96,7 @@ Cenário: Conta vinculada
   E o selo continua "Menor"
 ```
 
-### RF-IDF-MEMBRO-005 — Uso do app pelo menor com conta vinculada [sugestão IDF-P-09]
+### RF-IDF-MEMBRO-005 — Uso do app pelo menor com conta vinculada (decidido em 2026-12-07, PQ-026)
 
 **Como** menor com conta vinculada, **quero** ver meus dados e o cardápio da família e registrar meu progresso, **para** participar da rotina sem mexer no que meu responsável define.
 
@@ -160,11 +166,12 @@ Cenário: Sem transição automática
 Cenário: Administrador abre perfil de adulto
   Dado que o administrador abre o perfil de "Marina"
   Então vê avatar, nome, papel e status
+  E, como adulto, pode ver e editar as informações dele nos módulos de alimentação e saúde (metas, treinos, objetivos, progresso, medidas), sem pedir permissão (decidido em 2026-12-07, PQ-028 e PQ-144)
   E vê as ações "Tornar administrador" ou "Remover papel de administrador" e "Remover da família"
 
 Cenário: Usuário abre o próprio perfil
   Dado que o usuário abre o próprio perfil
-  Então vê nome, e-mail da conta Google, papel e as ações "Editar nome", "Sair da família" e "Sair da conta"
+  Então vê nome, e-mail da conta Google, papel e as ações "Editar nome", "Sair da família", "Sair da conta" e "Excluir conta" (decidido em 2026-12-07, PQ-030; `RF-IDF-AUTH-010`)
 ```
 
 ### RF-IDF-MEMBRO-009 — Editar nome de exibição

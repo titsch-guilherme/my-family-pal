@@ -1,33 +1,45 @@
 ---
 id: ADR-0002
-status: proposto
-deriva_de: [02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 02-requisitos-nao-funcionais/01-sistema/desempenho, 02-requisitos-nao-funcionais/01-sistema/custos]
+status: aprovado
+deriva_de: [00-visao/proposta-de-valor, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 02-requisitos-nao-funcionais/01-sistema/desempenho, 02-requisitos-nao-funcionais/01-sistema/custos]
 afeta: [api-agente, servicos-cqrs, codigo/infra, 06-integracoes]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07): aprovado com a mudança para us-east-1 (PQ-067)
 ---
 
 # ADR-0002 — Região AWS primária
 
 ## Contexto
-Todos os recursos regionais (compute, dados, identidade, eventos, LLM) precisam de uma região primária. O produto trata dados de saúde (dados pessoais sensíveis na LGPD), a documentação é em português e o público inicial provável é o Brasil (não confirmado). Alguns recursos de borda **obrigatoriamente** ficam em `us-east-1` (certificados ACM e web ACL do CloudFront, certificado do domínio próprio do Cognito).
+Todos os recursos regionais (compute, dados, identidade, eventos, LLM) precisam de uma região primária. Alguns recursos de borda **obrigatoriamente** ficam em `us-east-1` (certificados ACM e web ACL do CloudFront, certificado do domínio próprio do Cognito).
 
-## Decisão (proposta; **pergunta em aberto** para o responsável)
-Usar **`sa-east-1` (São Paulo)** como região primária para dados e compute, e **`us-east-1`** somente para recursos globais/edge obrigatórios. A SCP de regiões permite apenas essas duas. Não há multi-região ativa no início (RTO/RPO a definir no RNF de disponibilidade).
+A proposta original (iteração 05) recomendava `sa-east-1` (São Paulo) porque o público inicial provável era o Brasil. Na revisão de 2026-12-07 o responsável definiu:
+
+- **Mercado primário: EUA; Brasil secundário** (PQ-001). O responsável mora nos EUA.
+- **Região primária: `us-east-1`** (PQ-067, revisão deste ADR).
+- **Inferência do LLM na região primária por enquanto** (PQ-053).
+
+## Decisão
+Usar **`us-east-1` (N. Virginia)** como **única região** de dados, compute, identidade, eventos e edge em todas as contas de workload. A SCP `region-allowlist` permite apenas `us-east-1` (com `NotAction` para serviços globais). Não há multi-região ativa no início (RTO/RPO no RNF de disponibilidade).
+
+A inferência do LLM (Bedrock/AgentCore, se o ADR-0024 for confirmado) roda em `us-east-1`; perfis de inferência entre regiões só com decisão explícita (PQ-053).
 
 ## Alternativas consideradas
-| Critério | `sa-east-1` | `us-east-1` |
+| Critério | `us-east-1` (escolhida) | `sa-east-1` (proposta original) |
 |---|---|---|
-| Latência para usuários no Brasil | ~10-30 ms | ~110-150 ms por ida e volta (impacta API e streaming do assistente) |
-| Residência de dados / LGPD | Dados no Brasil; sem transferência internacional | Transferência internacional (art. 33) exige base legal, cláusulas e transparência na política de privacidade |
-| Preço | Mais caro (ex.: API Gateway HTTP API US$ 1,59/M vs US$ 1,00/M; Lambda, DynamoDB e CloudWatch também acima) | Mais barato |
-| Serviços e recursos novos | Chegam depois. Ex.: Lambda Web Functions ainda não disponível; AgentCore chegou em mai/2026, Runtime v2 ainda não listado | Primeiro a receber tudo |
-| Modelos no Bedrock | Catálogo menor; alguns modelos só via inferência entre regiões (o prompt, com possíveis dados de saúde, sai do país) | Catálogo mais amplo |
-| Operação | Edge em `us-east-1` de qualquer forma (duas regiões no IaC) | Uma região só |
+| Latência para o mercado primário (EUA) | Baixa na costa leste, ~60-80 ms na costa oeste | ~110-150 ms por ida e volta |
+| Latência para o Brasil (secundário) | ~110-150 ms por ida e volta (aceitável; edge do CloudFront ajuda nos estáticos) | ~10-30 ms |
+| Residência de dados | Dados nos EUA; para usuários brasileiros é transferência internacional (LGPD art. 33) | Dados no Brasil |
+| Preço | Mais barato (ex.: API Gateway HTTP API US$ 1,00/M vs US$ 1,59/M) | ~30-60% mais caro |
+| Serviços e recursos novos | Primeiro a receber (Lambda Web Functions, AgentCore Runtime v2, catálogo completo do Bedrock) | Chegam depois |
+| Operação | Uma região só (edge e workload juntos) | Duas regiões no IaC |
 
-Também considerada: `us-east-1` agora e migrar depois — rejeitada porque migrar dados e identidade (User Pool do Cognito não se move entre regiões; usuários teriam de ser migrados) é caro.
+Também considerada: `us-east-1` agora e `sa-east-1` depois para usuários brasileiros — fica para quando o Brasil justificar (multi-região ou célula por país), porque o User Pool do Cognito não se move entre regiões e a migração de dados e usuários é cara.
 
 ## Consequências
-- Com `sa-east-1`: menor latência e narrativa de conformidade mais simples; custo por requisição ~30-60% maior (irrelevante no volume inicial, onde o custo é dominado por tokens de LLM); alguns recursos novos ficam indisponíveis por meses.
-- A escolha do modelo de LLM precisa respeitar a residência: se o modelo desejado não estiver em `sa-east-1`, decidir explicitamente se a inferência entre regiões é aceitável (pergunta para [`06-integracoes`](../06-integracoes/README.md) e RNF de privacidade).
-- O IaC trata região como parâmetro por ambiente; trocar antes do lançamento é barato, depois não.
-- Perguntas em aberto: público-alvo geográfico; aceitação de inferência de LLM fora do Brasil.
+- **Uma região só:** edge (ACM, WAF do CloudFront) e workload ficam em `us-east-1`; o IaC continua tratando região como parâmetro por ambiente, mas o bootstrap do CDK é numa única região.
+- **Residência de dados nos EUA.** Para usuários brasileiros, o tratamento passa a ser **transferência internacional** na LGPD (art. 33): exige base legal, mecanismo de transferência (ex.: cláusulas-padrão) e transparência na política de privacidade — ver [`privacidade-e-conformidade`](../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md). Validação jurídica adiada (PQ-050).
+- **Menores:** por ser mercado primário, valem **COPPA** e leis estaduais dos EUA sobre dados de crianças e adolescentes, além do ECA/LGPD para o Brasil (PQ-147; ver RNF de privacidade).
+- **LLM:** sem inferência entre regiões por padrão; o modelo escolhido precisa estar disponível em `us-east-1` (catálogo mais amplo; risco baixo). Provedor ainda adiado (ADR-0024).
+- **Custo:** preços de tabela da documentação (cotados em `us-east-1`) passam a valer diretamente; sai a ressalva de "região mais cara".
+- **Latência no Brasil:** API e streaming do assistente ficam ~110-150 ms mais lentos para usuários brasileiros; se as metas do [RNF de desempenho](../../../02-requisitos-nao-funcionais/01-sistema/desempenho/README.md) não forem atendidas no Brasil, reavaliar (célula regional ou cache).
+- Perguntas respondidas: PQ-001 (público), PQ-053 (inferência na região primária), PQ-067 (região).

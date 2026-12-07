@@ -47,8 +47,8 @@ erDiagram
 
 | Entidade | Atributos principais | Observações |
 |---|---|---|
-| `UserAccount` (vínculo de conta) | `userId` (ULID interno), `cognitoSub`, `provider` (`google`), e-mail, nome de exibição, `createdAt`, `status` | Um por pessoa com login. O `userId` interno desacopla o domínio do `sub` do Cognito (troca de pool/ambiente não muda IDs de domínio) |
-| `Family` | `familyId`, `name`, `createdBy`, `createdAt`, `status` | Unidade de isolamento (tenant) |
+| `UserAccount` (vínculo de conta) | `userId` (ULID interno), `cognitoSub`, `provider` (`google`), e-mail, nome de exibição, `locale`, `unitSystem`, `createdAt`, `status` | Um por pessoa com login. O `userId` interno desacopla o domínio do `sub` do Cognito (troca de pool/ambiente não muda IDs de domínio) |
+| `Family` | `familyId`, `name`, `timeZone` (IANA, ex.: `America/New_York`), `createdBy`, `createdAt`, `status` | Unidade de isolamento (tenant). `timeZone` define o "dia" e a semana do cardápio (seção 6) |
 | `Member` | `memberId`, `familyId`, `displayName`, `kind` (`adult`/`minor`), `role` (`admin`/`member`; vazio quando `kind=minor`), `status` (`pending`/`active`/`removed`), `accountLink?` (menor: `none`/`pending`/`linked`), `userId?` | Espelha `RN-IDF-MEMBRO-001` (tipo, papel, status, conta Google). Membro existe sem conta (menor gerenciado, `status=active`). `userId` preenchido quando há conta vinculada |
 | `Guardianship` | `minorMemberId`, `guardianMemberId` | Quem gerencia o perfil do menor (autonomia total sobre o perfil) |
 | `Invite` | `inviteId`, `familyId`, `type` (`join`/`link`), `targetMemberId?`, `invitedName`, `tokenHash`, `createdBy`, `expiresAt`, `status`, `acceptedByUserId?` | Token nunca armazenado em claro. Para "compartilhar de novo" reutilizar o mesmo link (`RN-IDF-CONVITE-010`), o catálogo propõe guardar também o token cifrado com a CMK, lido só por `QRY-GetInviteShareLink` — pendente de decisão (ver `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md`) |
@@ -59,7 +59,7 @@ Papéis (`role`) e regras de autorização: [`03-arquitetura/01-sistema/05-segur
 
 | Entidade | Descrição |
 |---|---|
-| `FoodBase` | Catálogo base de alimentos (fonte externa importada/consultada; ver `03-arquitetura/01-sistema/06-integracoes`), com código de barras opcional e composição nutricional. Global, não pertence a família |
+| `FoodBase` | Catálogo base de alimentos (fonte externa importada/consultada; ver `03-arquitetura/01-sistema/06-integracoes`), com código de barras opcional e composição nutricional por 100 g em SI. Guarda `source` (`usda_fdc`, `open_food_facts`, `taco`, `tbca`), `sourceId`, mercado de origem (`US`, `BR`) e idioma do nome. Global, não pertence a família. EUA primeiro (PQ-147) |
 | `Food` | Alimento cadastrado pela família |
 | `Recipe` / `RecipeIngredient` | Receita do catálogo da família, ingredientes e porções; macros calculados |
 | `MacroTarget` | Meta de macronutrientes por membro (inclusive menor gerenciado) |
@@ -148,7 +148,7 @@ Menores: a LGPD (art. 14) exige tratamento no melhor interesse da criança/adole
 
 | Dado | Retenção proposta | Mecanismo |
 |---|---|---|
-| Dados de domínio | Enquanto a conta/família existir | Exclusão por `EVT-UserAccountDeleted` / `EVT-MemberRemoved` / `EVT-FamilyDeleted` (cada serviço apaga ou anonimiza o que é seu) |
+| Dados de domínio | Enquanto a conta/família existir | Exclusão por `EVT-UserAccountDeleted` / `EVT-MemberRemoved` / `EVT-FamilyDeleted` (cada serviço apaga ou anonimiza o que é seu). **Excluir conta apaga também os dados do usuário dentro da família** (PQ-030; fluxo no ADR-0015, evolução decidida) |
 | Convites | Até 30 dias após expirar/usar | TTL DynamoDB |
 | Eventos no outbox | 90 dias | TTL DynamoDB |
 | Arquivo de eventos (EventBridge Archive) | 30 dias | Retenção do archive |
@@ -157,10 +157,28 @@ Menores: a LGPD (art. 14) exige tratamento no melhor interesse da criança/adole
 | Backups PITR | 35 dias (janela máxima do PITR) | Exclusões propagam ao sair da janela — informar na política de privacidade |
 | Logs de aplicação | 30 dias (prod), 14 dias (dev), conforme `RNF-CUSTOS-007` e ADR-0014 | Retenção dos log groups (ver `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`) |
 
+## 6. Unidades, idioma e locale
+
+Decisão do responsável (PQ-147, PQ-001): **multi-idioma desde o início** e **unidade de medida configurável no app**; tudo é armazenado em unidades do SI e convertido só na apresentação. Idiomas iniciais: **`en-US`** (mercado primário) e **`pt-BR`**.
+
+| Tema | Regra (proposta de modelagem) |
+|---|---|
+| Unidade canônica | Cada grandeza tem **uma** unidade canônica do SI (ou múltiplo decimal), explícita no nome do campo: massa de alimento/porção em `g` (`amountG`), peso corporal em `kg` (`weightKg`), medidas corporais e altura em `cm` (`waistCm`), volume em `mL` (`volumeMl`), energia em `kJ` (`energyKj`; ver pergunta 7), distância em `m`, duração em `s`, temperatura em `°C` |
+| Contratos e eventos | Commands, queries e eventos trafegam **só valores canônicos** (números, sem string formatada). Nada de "2 lb" na API |
+| Conversão | Só na camada de apresentação de cada cliente (Android, iOS, `web-app`, `web-admin-app`), por um módulo `core` de formatação/unidades (ver [`09-modulos-e-camadas`](../09-modulos-e-camadas/README.md)); entrada do usuário em unidade local é convertida para SI antes do command. Arredondamento só na exibição |
+| Assistente | O `api-agente` também é apresentação: converte o que o usuário diz ("2 cups", "150 lb") para SI antes de chamar as ferramentas e responde na unidade e no idioma do usuário |
+| Preferências | `UserAccount.locale` (BCP 47: `en-US`, `pt-BR`) e `UserAccount.unitSystem` (`metric` / `us_customary`), padrão a partir do locale do dispositivo no primeiro login; guardadas no servidor para valer em todos os dispositivos e no assistente |
+| Datas e horas | Instantes em UTC (ISO 8601); dias do cardápio e da semana pela `Family.timeZone`; formatação de data, número e moeda pelo `locale` |
+| Textos da interface | Arquivos de tradução por plataforma (Android `strings.xml`, iOS String Catalogs, web por pacote de mensagens); nenhum texto de interface vem do servidor |
+| Mensagens do servidor | Erros (RFC 9457) com `type`/`code` estáveis; o cliente traduz. E-mails e notificações futuros usam o `locale` do destinatário |
+| Conteúdo do usuário e do catálogo | Receitas, nomes de alimentos da família e conversas ficam no idioma em que foram escritos (não traduzidos). O catálogo base guarda o idioma da fonte (pergunta 6 de `06-integracoes`) |
+
 ## Perguntas em aberto
 
 1. Como e quando registrar o consentimento do responsável para dados de menores e o consentimento para dados de saúde (texto, versão, revogação)?
 2. Prazos de retenção acima são aceitáveis do ponto de vista jurídico/LGPD? Há obrigação de guarda mínima de algum dado?
 3. O backoffice pode ver conversas do assistente para monitoramento (`01-requisitos-funcionais/05-backoffice/capacidades/monitoramento-do-assistente`)? Se sim, com que anonimização?
-4. Residência de dados: a região primária proposta é `sa-east-1` (ADR-0002). Há exigência de que dados de saúde nunca saiam do Brasil (afeta inferência do LLM entre regiões, ADR-0024)?
-5. Quando um membro sai da família, seus dados de saúde vão com ele, ficam com a família ou são apagados?
+4. ~~Residência de dados~~ — **respondida:** região primária `us-east-1` (PQ-067, ADR-0002); dados ficam nos EUA, e para usuários brasileiros há transferência internacional (LGPD art. 33; validação jurídica adiada, PQ-050). Inferência do LLM na região primária (PQ-053).
+5. Quando um membro sai da família (sem excluir a conta), seus dados de saúde vão com ele, ficam com a família ou são apagados? (Na exclusão de conta, são apagados — PQ-030.)
+6. As preferências de idioma e unidade ficam por usuário no servidor (proposta acima) ou só no dispositivo?
+7. Energia: armazenar em `kJ` (SI estrito, como pede a PQ-147) e exibir em kcal/"Calories", ou abrir exceção e guardar em `kcal` (unidade usada nos rótulos dos EUA e do Brasil e nas fontes)?

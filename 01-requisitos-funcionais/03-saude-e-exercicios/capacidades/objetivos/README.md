@@ -14,7 +14,7 @@ Cadastro dos **objetivos** de um membro: um resultado desejado, com valor inicia
 
 ## Atores
 
-Membro adulto e administrador (os próprios objetivos), responsável (objetivos do menor), menor com conta vinculada (só vê [sugestão IDF-P-09]), assistente.
+Membro adulto e administrador (os próprios objetivos), responsável (objetivos do menor), menor com conta vinculada (só vê (decidido em 2026-12-07, PQ-026)), assistente.
 
 ## Requisitos
 
@@ -41,4 +41,4 @@ Membro adulto e administrador (os próprios objetivos), responsável (objetivos 
 - Usa: `01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso` (valor atual).
 - **Dado sensível (saúde; menores):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 - RNF: `02-requisitos-nao-funcionais/01-sistema/internacionalizacao` (unidades).
-- Perguntas em aberto: `SAU-P-01`, `SAU-P-06`, `SAU-P-09` a `SAU-P-12` no [README do módulo](../../README.md#perguntas-em-aberto).
+- Perguntas em aberto: `SAU-P-06`, `SAU-P-10` a `SAU-P-12` (`SAU-P-01` e `SAU-P-09` decididas, PQ-028 e PQ-147) no [README do módulo](../../README.md#perguntas-em-aberto).

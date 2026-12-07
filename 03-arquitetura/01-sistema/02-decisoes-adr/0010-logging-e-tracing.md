@@ -1,9 +1,10 @@
 ---
 id: ADR-0010
-status: proposto
+status: aprovado
 deriva_de: [02-requisitos-nao-funcionais/01-sistema/observabilidade, 02-requisitos-nao-funcionais/01-sistema/custos]
 afeta: [servicos-cqrs, api-agente]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0010 — Logging estruturado e tracing distribuído

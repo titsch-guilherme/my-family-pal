@@ -64,7 +64,7 @@ Cenário: Não há outros meios de entrada
 Cenário: Login bem-sucedido
   Dado que o visitante está na tela de introdução
   Quando ele toca em "Continuar com Google"
-  E escolhe uma conta Google e autoriza o acesso na tela do Google
+  E escolhe uma conta Google e autoriza o acesso (em uma aba do navegador do sistema ou na tela do Google; decidido em 2026-12-07, PQ-060)
   Então o app cria a sessão do usuário
   E leva o usuário ao destino definido em RF-IDF-AUTH-005
 
@@ -89,11 +89,11 @@ Cenário: Primeiro login de uma conta Google
   E nenhuma família é criada automaticamente
 ```
 
-### RF-IDF-AUTH-005 — Destino após o login [sugestão IDF-P-06]
+### RF-IDF-AUTH-005 — Destino após o login (decidido em 2026-12-07, PQ-022)
 
 **Como** usuário que acabou de entrar, **quero** ir direto para o lugar certo, **para** não me perder logo no início.
 
-- Origem: pedido (iteração 3: "ao autenticar, o usuário entrará na área principal do app"); caso sem família é [sugestão IDF-P-06]. Regras: `RN-IDF-AUTH-004`, `RN-IDF-AUTH-005`.
+- Origem: pedido (iteração 3: "ao autenticar, o usuário entrará na área principal do app"); caso sem família é (decidido em 2026-12-07, PQ-022). Regras: `RN-IDF-AUTH-004`, `RN-IDF-AUTH-005`.
 
 ```gherkin
 Cenário: Usuário que já participa de uma família
@@ -189,4 +189,62 @@ Cenário: Acesso ao web-app sem sessão
 Cenário: Mesma regra de destino
   Dado que o visitante entrou com Google no web-app
   Então o destino segue RF-IDF-AUTH-005
+```
+
+### RF-IDF-AUTH-010 — Excluir conta
+
+**Como** usuário, **quero** excluir minha conta pelo meu perfil, **para** exercer meu direito de apagar meus dados.
+
+- Origem: (decidido em 2026-12-07, PQ-030). Regras: `RN-IDF-AUTH-010`. Comando: `CMD-DeleteUserAccount`. Status: proposto.
+- Componentes: app-android, app-ios, web-app, servico-identidade-familia.
+
+```gherkin
+Cenário: Itens no perfil
+  Dado que o usuário abre o próprio perfil
+  Então vê "Sair da família", "Sair da conta" e "Excluir conta"
+
+Cenário: Excluir conta
+  Dado que o usuário é adulto ativo e escolheu "Excluir conta"
+  Quando ele se reautentica e confirma na confirmação reforçada
+  Então a conta e os dados dele dentro da família são excluídos
+  E o conteúdo compartilhado que ele criou (ex.: receitas) permanece na família
+  E o app mostra a tela de introdução
+
+Cenário: Último administrador com outros adultos
+  Dado que o usuário é o único administrador e há outros adultos ativos
+  Quando ele escolhe "Excluir conta"
+  Então o app pede que ele promova outro administrador antes
+
+Cenário: Único adulto ativo
+  Dado que o usuário é o único adulto ativo
+  Quando ele escolhe "Excluir conta"
+  Então a confirmação reforçada diz que a família, os perfis de menores e os dados dela também serão excluídos
+
+Cenário: Menor com conta vinculada
+  Dado que o usuário é menor com conta vinculada
+  Então a opção "Excluir conta" não aparece
+```
+
+### RF-IDF-AUTH-011 — Aceitar Termos de Uso e Política de Privacidade no primeiro acesso
+
+**Como** produto, **quero** que o usuário aceite os Termos de Uso e a Política de Privacidade no primeiro acesso, **para** ter o consentimento registrado antes de tratar dados.
+
+- Origem: (decidido em 2026-12-07, PQ-051). Regras: `RN-IDF-AUTH-011`, `RN-IDF-AUTH-008`. Status: proposto. **Os textos dos termos e da política estão a definir.**
+- Componentes: app-android, app-ios, web-app, servico-identidade-familia.
+
+```gherkin
+Cenário: Primeiro acesso
+  Dado que o visitante entrou com Google pela primeira vez
+  Quando o app mostra os Termos de Uso e a Política de Privacidade, com links para ambos
+  E ele aceita
+  Então a versão aceita e a data são registradas e a conta é criada
+
+Cenário: Não aceita
+  Dado que o visitante não aceita os termos
+  Então a conta não é criada e ele volta à introdução
+
+Cenário: Nova versão dos termos
+  Dado que existe uma versão mais nova dos termos
+  Quando o usuário abre o app
+  Então ele precisa aceitar a nova versão para continuar
 ```

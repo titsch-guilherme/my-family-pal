@@ -1,9 +1,10 @@
 ---
 id: DS-COMP-NAVIGATIONRAIL
-status: rascunho
+status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/design-system/adaptatividade.md, 05-design/design-system/componentes/TabBar/README.md]
 afeta: [app-android, app-ios, web-app, web-admin-app]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # NavigationRail

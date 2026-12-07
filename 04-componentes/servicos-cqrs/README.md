@@ -46,6 +46,20 @@ Em cada lado (`command-side` ou `query-side`) do template ou de um serviço gera
 
 **Novo serviço:** em `codigo/servicos/servicos-cqrs`, `node scripts/new-service.ts <servico-nome> <slug>` (gera o código a partir do template, sem sobrescrever nada); depois copie a documentação de [`_template-servico/docs`](_template-servico/docs/README.md), que traz o passo a passo.
 
+## Qualidade, CI e ambiente local
+
+Decisões de 2026-12-07 ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md), [ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md); ADRs `proposto` até a revisão):
+
+| Item | Valor |
+|---|---|
+| Região AWS | `us-east-1` (primária; ADR-0002 aprovado com a mudança) |
+| Workflow de CI | `.github/workflows/ci-servicos.yml` (matriz por serviço) e `ci-contratos.yml`, com filtro de caminho em `codigo/servicos/servicos-cqrs/**` e `codigo/contratos/**` |
+| O que a CI roda | typecheck, testes (inclui arquitetura), build esbuild por função e validação/retrocompatibilidade dos contratos |
+| Template de PR | `.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md` (Definition of Done do componente; todo PR segue o template) |
+| Testado só localmente, com evidência no PR | execução local dos serviços; mudanças que atravessam vários serviços são testadas no ambiente local completo, com evidência no PR |
+| Ambiente local | `pnpm dev` por serviço (em memória) ou o ambiente local completo ([`codigo/ambiente-local`](../../codigo/ambiente-local/README.md), [ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)) para mudanças transversais em vários serviços sem depender do `dev` |
+| Região e runtime | `us-east-1`; verificar `nodejs26.x` na região antes do primeiro deploy (PQ-148) |
+
 ## URLs por ambiente
 
 | Ambiente | Acesso |

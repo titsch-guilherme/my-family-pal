@@ -1,9 +1,10 @@
 ---
 id: RNF-DISP
-status: proposto
+status: aprovado
 deriva_de: [00-visao, 02-requisitos-nao-funcionais/README]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 # disponibilidade-e-resiliencia
 
@@ -48,5 +49,5 @@ Todos; destaque para `servicos-cqrs` (idempotência, DLQ) e `api-agente` (depend
 ## Perguntas em aberto
 
 - 99,5% é aceitável para o negócio ou deve ser 99,9%?
-- Multi-região (DR) é necessário no futuro? Depende da escolha da região primária.
+- Multi-região (DR) é necessário no futuro? A região primária é `us-east-1` (PQ-067); a necessidade de DR em outra região (ex.: `us-west-2`) segue em aberto.
 - Quais funções devem funcionar offline nos apps?

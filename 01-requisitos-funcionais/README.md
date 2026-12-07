@@ -1,9 +1,10 @@
 ---
 id: RF-README
-status: rascunho
+status: aprovado
 deriva_de: [00-visao/README.md, 00-visao/roadmap/README.md]
 afeta: [02-requisitos-nao-funcionais, 03-arquitetura, 04-componentes, 06-qualidade]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # 01-requisitos-funcionais

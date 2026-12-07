@@ -8,6 +8,8 @@ atualizado: 2026-12-07
 
 # ADR-0024 — Provedor de LLM: Amazon Bedrock (proposto)
 
+> **Decisão adiada (2026-12-07):** retomar ao iniciar a implementação do `api-agente`; ver `09-memoria-multi-sessao/decisoes-adiadas.md`. O responsável aceitou só as **metas de custo do LLM** (PQ-038: meta US$ 1,00/família/mês, teto US$ 3,00 — RNF-CUSTOS-006) e decidiu que a **inferência fica na região primária `us-east-1` por enquanto** (PQ-053, [ADR-0002](0002-regiao-aws-primaria.md)). A escolha entre laço de agente próprio e framework (PQ-046) também foi adiada. Até lá, este ADR é só a proposta registrada.
+
 ## Contexto
 
 - O assistente é central (AI Native) e trata dados pessoais e, às vezes, de saúde.
@@ -29,6 +31,6 @@ Usar **Amazon Bedrock** na conta de cada ambiente, com acesso por **IAM** (sem c
 ## Consequências
 
 - (+) Dados ficam na conta/região; IAM por ambiente; custo por token sem custo fixo; vários fornecedores de modelo sem novo contrato.
-- (−) Disponibilidade de modelos varia por região; se a região primária for `sa-east-1`, pode ser preciso usar perfis de inferência entre regiões (dados processados fora do Brasil) — decidir junto com a região (`03-arquitetura/01-sistema/07-infraestrutura`) e privacidade.
+- (−) Disponibilidade de modelos varia por região. Com a região primária `us-east-1` ([ADR-0002](0002-regiao-aws-primaria.md)) o catálogo é o mais amplo; a inferência fica na região primária (PQ-053) e perfis de inferência entre regiões só entram com decisão explícita.
 - (−) Cotas de throughput por conta precisam ser acompanhadas e, se necessário, ampliadas.
-- Perguntas em aberto: modelo(s) inicial(is); região; aceitação de inferência entre regiões; orçamento por família.
+- Perguntas: modelo(s) inicial(is) e o próprio provedor (adiados com este ADR); região e inferência entre regiões respondidas (PQ-067, PQ-053: `us-east-1`); orçamento por família respondido (PQ-038).

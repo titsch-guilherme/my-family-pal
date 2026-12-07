@@ -1,9 +1,10 @@
 ---
 id: ARQ-DIAGRAMAS
-status: proposto
+status: aprovado
 deriva_de: [03-arquitetura/01-sistema/01-contexto-e-visao-geral]
 afeta: [03-arquitetura]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Diagramas

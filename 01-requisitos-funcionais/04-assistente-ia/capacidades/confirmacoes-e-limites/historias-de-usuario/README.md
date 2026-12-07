@@ -80,12 +80,12 @@ Cenário: Confirmação reforçada
   Então o assistente mostra o impacto (quem perde acesso, que dados são apagados, se é irreversível)
   E um botão de ação destrutiva com o nome da ação (ex.: "Remover Marina") e "Cancelar"
 
-Cenário: Ação que só pode ser feita na interface [sugestão IA-P-05]
+Cenário: Ação que só pode ser feita na interface (decidido em 2026-12-07, PQ-041)
   Dado um pedido que excluiria a família inteira ou apagaria dados em massa
   Então o assistente explica o impacto e indica a tela, sem executar
 ```
 
-### RF-IA-LIMITES-005 — Como a confirmação acontece [sugestão IA-P-02] [sugestão IA-P-10]
+### RF-IA-LIMITES-005 — Como a confirmação acontece (decidido em 2026-12-07, PQ-040) (decidido em 2026-12-07, PQ-040)
 
 **Como** membro, **quero** confirmar com um toque claro, **para** que uma frase ambígua não seja tomada como "sim".
 
@@ -126,11 +126,11 @@ Cenário: Responsável
   Então o assistente registra no perfil da Lia
 
 Cenário: Outro adulto
-  Dado que "Marina" não é responsável pela Lia [sugestão IDF-P-07]
+  Dado que "Marina" não é responsável pela Lia (decidido em 2026-12-07, PQ-025)
   Quando ela pede "registra 28 kg para a Lia hoje"
   Então nada é registrado e o assistente explica que só o responsável pela Lia pode fazer isso
 
-Cenário: O próprio menor com conta vinculada [sugestão IDF-P-09]
+Cenário: O próprio menor com conta vinculada (decidido em 2026-12-07, PQ-026)
   Dado que a Lia conversa com o assistente pela conta vinculada
   Quando ela pede para registrar o próprio progresso
   Então o registro é feito
@@ -138,17 +138,25 @@ Cenário: O próprio menor com conta vinculada [sugestão IDF-P-09]
   Então nada é alterado e o assistente explica que as metas são definidas pelo responsável
 ```
 
-### RF-IA-LIMITES-007 — Dados de outro adulto [sugestão IA-P-06]
+### RF-IA-LIMITES-007 — Dados de outro adulto (sem restrição entre adultos)
 
-**Como** adulto, **quero** que ninguém leia ou altere meus dados pessoais de saúde pelo assistente, **para** manter minha privacidade dentro da família.
+**Como** adulto, **quero** que o assistente me ajude também com os dados de outro adulto da família, **para** gerenciar a casa como um todo (ex.: registrar o peso da Marina).
 
-- Regras: `RN-IA-LIMITES-009`.
+- Regras: `RN-IA-LIMITES-009`. Origem: (decidido em 2026-12-07, PQ-028 e PQ-144).
 
 ```gherkin
-Cenário: Pedido sobre dados de saúde de outro adulto
-  Dado que "Guilherme" é administrador e "Marina" é adulta
+Cenário: Pedido sobre dados de outro adulto
+  Dado que "Guilherme" e "Marina" são adultos da mesma família
   Quando Guilherme pede "quanto a Marina pesou na última semana?"
-  Então o assistente não mostra o dado e explica que os dados de saúde da Marina são dela
+  Então o assistente mostra o dado, com as permissões de Guilherme
+
+Cenário: Alteração de dados de outro adulto
+  Quando Guilherme pede "registra 62 kg para a Marina hoje"
+  Então o assistente registra com a Marina como alvo e a ação fica auditada com Guilherme como autor
+
+Cenário: Dados de menor
+  Dado que o usuário do chat é adulto, mas não responsável pelo menor
+  Então o assistente não lê nem altera dados do menor
 ```
 
 ### RF-IA-LIMITES-008 — Auditoria das ações do assistente
@@ -197,7 +205,7 @@ Cenário: Usuário removido com conversa aberta
   E o app mostra que ela não faz mais parte da família
 ```
 
-### RF-IA-LIMITES-011 — Pedidos em lote [sugestão IA-P-04]
+### RF-IA-LIMITES-011 — Pedidos em lote (decidido em 2026-12-07, PQ-041)
 
 **Como** membro, **quero** revisar antes quando um pedido gera muitas alterações, **para** não ter surpresas.
 

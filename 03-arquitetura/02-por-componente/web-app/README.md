@@ -125,7 +125,7 @@ Erros RFC 9457 viram `HttpError` (`kind`, `status`, `problem`, `correlationId`).
 | `remoteEntry.js` e `mf-manifest.json` de cada remote | `/app/remotes/<id>/` | `no-cache` (nunca cache longo: apontam para os assets da versão atual) |
 | Assets de cada remote | `/app/remotes/<id>/assets/*.[contenthash].js` | `public, max-age=31536000, immutable` |
 
-- Cada remote tem pipeline próprio: build → upload de `assets/` → upload de `remoteEntry.js` e `mf-manifest.json` **por último** → invalidação só desses dois arquivos. Assets antigos ficam ≥ 24 h (abas abertas; `RNF-WEB-DISP-001`).
+- Cada remote é publicado de forma independente (job próprio dentro de `ci-web-app.yml`/`deploy-*.yml`, ver "CI e testes" na seção 10): build → upload de `assets/` → upload de `remoteEntry.js` e `mf-manifest.json` **por último** → invalidação só desses dois arquivos. Assets antigos ficam ≥ 24 h (abas abertas; `RNF-WEB-DISP-001`).
 - O shell tem o mesmo padrão (`index.html` por último). Mudar a URL de um remote é só editar o `config.json` (sem rebuild).
 - **SPA fallback** (CloudFront Function do `/app/*`): só reescreve para `/app/index.html` caminhos **sem extensão** e fora de `/app/remotes/`; `config.json`, manifests e assets inexistentes devem responder 404 (um manifest "200 com HTML" quebraria o shell).
 - Build único promovido entre ambientes (ADR-0004): o `publicPath` de produção é fixo (`/app/` e `/app/remotes/<id>/`), igual em dev e prod.
@@ -146,6 +146,7 @@ Erros RFC 9457 viram `HttpError` (`kind`, `status`, `problem`, `correlationId`).
 Cabeçalhos por comportamento `/app/*` no CloudFront (response headers policy):
 
 - `default-src 'self'; script-src 'self'; connect-src 'self' https://auth.<domínio> <endpoints do RUM>; img-src 'self' data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://auth.<domínio>`.
+- GA4: nenhum script de terceiros antes do consentimento; o GA4 (gtag) só é carregado depois do consentimento de cookies (Consent Mode v2), e nenhum outro script de terceiros. A CSP libera só `https://www.googletagmanager.com` e `https://*.google-analytics.com` (`script-src`/`connect-src`/`img-src`) para o GA4; detalhe em [`07-infraestrutura/frontends-s3-cloudfront.md`](../../01-sistema/07-infraestrutura/frontends-s3-cloudfront.md).
 - Remotes servidos do mesmo domínio: `script-src 'self'` basta (o runtime do MF injeta `<script>` do próprio domínio). Build de produção não usa `eval`.
 - `style-src 'unsafe-inline'` é exigido hoje porque o CSS é injetado por `style-loader`; extrair CSS para arquivo (mini-css-extract-plugin) permite remover — pendência (pergunta 3).
 - HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` (`no-referrer` em `/app/invite/*`).
@@ -154,6 +155,8 @@ Cabeçalhos por comportamento `/app/*` no CloudFront (response headers policy):
 ## 9. Observabilidade
 
 `@mfp/web-telemetry`: CloudWatch RUM (ADR-0012) atrás da porta `Telemetry`, escolhido por `config.telemetry.sink`; `pageView` com rota normalizada (`/invite/:token`), atributos saneados (sem nome, e-mail, token, dados de saúde — ADR-0014), erros só com metadados. Eventos do shell: `remote.load_ms` (por módulo), falhas de carga/contrato/render por remote, `session.unauthorized`. `traceparent` e `X-Correlation-Id` em toda requisição ([`08-observabilidade-e-feature-toggles`](../../01-sistema/08-observabilidade-e-feature-toggles/README.md)).
+
+**Google Analytics 4** (decisão do responsável, 2026-12-07; ADR-0012): eventos de produto e funil (ex.: convite aceito, família criada, primeiro cardápio), como um segundo `sink` da porta `Telemetry` ativado **só após consentimento** (Consent Mode v2); recebe apenas rota normalizada e nomes de evento, nunca dados pessoais, de saúde, de menores, token de convite ou ids de família/usuário. RUM continua com desempenho e erros técnicos. CSP: ver a seção 8.
 
 ## 10. Testes
 
@@ -165,7 +168,20 @@ Cabeçalhos por comportamento `/app/*` no CloudFront (response headers policy):
 | Shell | registro de remotes (cache, timeout, contrato, falha isolada, nova tentativa), rotas públicas/protegidas, navegação | `shell/tests` |
 | Arquitetura | regras de dependência R1–R7 | `shell/tests/architecture.test.ts` |
 | Pacotes técnicos | cabeçalhos HTTP, PKCE (vetor RFC 7636), config, telemetria sem PII, tema | `codigo/pacotes/*/tests` |
-| E2E (a criar) | shell + remotes buildados servidos como no CloudFront, num navegador headless, incluindo remote fora do ar | pipeline do web-app |
+| E2E (a criar) | shell + remotes buildados servidos como no CloudFront, num navegador headless, incluindo remote fora do ar | `ci-web-app.yml` |
+
+### CI e testes
+
+Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) (proposto).
+
+| Item | Definição |
+|---|---|
+| Workflow | `.github/workflows/ci-web-app.yml`, filtro de caminho `codigo/apps/web-app/**` e `codigo/pacotes/web-*`/`ui`/`contratos` de que depende; jobs só do shell e dos remotes (`modules/<id>`) alterados; usa `_node.yml` |
+| Na CI | Tudo da tabela acima: `lint` (checagem de arquitetura R1–R7), `typecheck`, `test` (Vitest + jsdom) e `build` do shell e dos remotes; E2E headless quando existir |
+| Só local | Nada obrigatório; capturas de tela de mudança visual vão como evidência no PR |
+| Template de PR | `.github/PULL_REQUEST_TEMPLATE/web-app.md` (Definition of Done) |
+| Deploy | `deploy-dev.yml` após merge, só o shell/remotes que mudaram, na ordem da seção 7; `deploy-prod.yml` com aprovação manual; reutilizável `_frontend-deploy.yml` |
+| Ambiente local completo | Shell e remotes em `webpack serve`, com `config.json` local apontando para a API dos serviços, o `api-agente` e o login locais; detalhe no [ADR-0035](../../01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md) (proposto) |
 
 ## Perguntas em aberto
 

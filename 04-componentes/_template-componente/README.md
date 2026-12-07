@@ -35,6 +35,17 @@ Responsabilidade em 2 a 3 linhas: o que o componente faz e o que não faz.
 
 Comandos essenciais (instalar, rodar local, testar, checagem de arquitetura, build), a partir de qual pasta. Passo a passo e troubleshooting no runbook.
 
+## Qualidade, CI e ambiente local
+
+| Item | Valor |
+|---|---|
+| Região AWS | `us-east-1` |
+| Workflow de CI | `.github/workflows/ci-<componente>.yml`, com filtro de caminho em `codigo/...` ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md)) |
+| O que a CI roda | Só o que não depende de Mac nem de emulador/simulador |
+| Template de PR | `.github/PULL_REQUEST_TEMPLATE/<componente>.md` |
+| Testado só localmente, com evidência no PR | (ex.: emulador/simulador; MCP do Xcode no iOS) |
+| Ambiente local | [`codigo/ambiente-local`](../../codigo/ambiente-local/README.md) ([ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)) |
+
 ## URLs por ambiente
 
 | Ambiente | Acesso |

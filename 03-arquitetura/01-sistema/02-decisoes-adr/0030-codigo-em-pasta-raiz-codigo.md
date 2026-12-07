@@ -1,9 +1,10 @@
 ---
 id: ADR-0030
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-07-001-initial-review.md (item 11), AGENTS.md]
 afeta: [04-componentes, codigo, 07-devops/ci-cd, AGENTS.md]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0030 — Código e testes em `codigo/`, documentação em `04-componentes`

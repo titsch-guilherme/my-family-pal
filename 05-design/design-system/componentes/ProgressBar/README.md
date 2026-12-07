@@ -1,9 +1,10 @@
 ---
 id: DS-COMP-PROGRESSBAR
-status: rascunho
+status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/backup-claude-artifacts/design-system/components/MealCard, 05-design/prototipos/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, web-admin-app]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ProgressBar (MacroBar e Spinner)

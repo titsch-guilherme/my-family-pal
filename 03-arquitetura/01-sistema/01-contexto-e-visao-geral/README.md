@@ -39,8 +39,9 @@ Os diagramas Mermaid abaixo são a versão textual e devem ser mantidos coerente
 | Google Play e Apple App Store | Distribuição dos apps; verificação de App Links / Universal Links | `03-arquitetura/01-sistema/06-integracoes` |
 | Mecanismo de share do OS | Envio do link de convite (WhatsApp, SMS, e-mail etc. escolhidos pelo usuário) | Sem integração de servidor |
 | Firebase | Crashlytics, analytics e (futuro) push nos apps mobile | `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`, `03-arquitetura/01-sistema/06-integracoes` |
-| Provedor de LLM (proposto: Amazon Bedrock) | Modelo de linguagem do assistente | ADR-0024 |
-| Base de alimentos e código de barras | Composição nutricional e busca por código de barras | Fonte em aberto (`03-arquitetura/01-sistema/06-integracoes`) |
+| Provedor de LLM (proposto: Amazon Bedrock) | Modelo de linguagem do assistente; inferência na região primária `us-east-1` (PQ-053) | ADR-0024 (proposto, **decisão adiada** para a implementação do `api-agente`) |
+| Google Analytics 4 | Analytics de produto e funil nos frontends web (landing, web-app, web-admin-app), carregado só após consentimento | ADR-0012 (evolução decidida), `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles` |
+| Base de alimentos e código de barras | Composição nutricional e busca por código de barras | Catálogo dos EUA primeiro (PQ-147): USDA FoodData Central + Open Food Facts; TACO/TBCA para o Brasil (secundária) — [`06-integracoes`](../06-integracoes/README.md) |
 
 ```mermaid
 flowchart LR
@@ -56,8 +57,9 @@ flowchart LR
   lojas[(Google Play /<br/>App Store)]
   share[(Share nativo do OS)]
   firebase[(Firebase)]
-  llm[(Provedor LLM<br/>Amazon Bedrock - proposto)]
-  alimentos[(Base de alimentos /<br/>código de barras)]
+  llm[(Provedor LLM<br/>Amazon Bedrock - proposto, adiado)]
+  alimentos[(Base de alimentos /<br/>código de barras<br/>USDA FDC, Open Food Facts)]
+  ga4[(Google Analytics 4<br/>web, após consentimento)]
 
   visitante -->|conhece o produto| mfp
   membro -->|usa apps, web e assistente| mfp
@@ -72,6 +74,7 @@ flowchart LR
   mfp -->|crash, analytics, push| firebase
   mfp -->|inferência| llm
   mfp -->|consulta nutricional| alimentos
+  mfp -.->|eventos de produto web| ga4
 ```
 
 ## 2. Containers (C4 nível 2)
@@ -109,10 +112,10 @@ Detalhes: [`03-arquitetura/01-sistema/05-seguranca-e-autenticacao`](../05-segura
 | Barramento de eventos | Amazon EventBridge (um barramento por ambiente) + EventBridge Pipes (outbox) | interno | Publica eventos de domínio |
 | Filas | Amazon SQS (uma fila por consumidor + DLQ) | interno | Entrega com retentativa para projeções e reações |
 | Armazenamento de arquivos | Amazon S3 privado | interno | Arquivos do usuário quando houver (ex.: imagens) |
-| LLM | Amazon Bedrock (+ Guardrails) — proposto | interno | Inferência do assistente |
+| LLM | Amazon Bedrock (+ Guardrails) — proposto, decisão adiada (ADR-0024) | interno | Inferência do assistente, em `us-east-1` |
 | Observabilidade | CloudWatch (logs, métricas, alarmes), X-Ray/OpenTelemetry, CloudTrail | interno | Ver `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles` |
 
-Onde roda cada serviço é analisado em [`03-arquitetura/01-sistema/07-infraestrutura/analise-compute-microsservicos.md`](../07-infraestrutura/analise-compute-microsservicos.md) (ADR-0006: serviços CQRS em Lambda arm64 + API Gateway HTTP API; ADR-0007: `api-agente` em AgentCore Runtime com plano B Lambda streaming). Este documento não repete a análise. Stack interna, módulos e versões de toolchain de cada container: [`09-modulos-e-camadas`](../09-modulos-e-camadas/README.md) (ADR-0031 a ADR-0034). Região primária proposta: `sa-east-1`, com `us-east-1` só para recursos de edge (ADR-0002).
+Onde roda cada serviço é analisado em [`03-arquitetura/01-sistema/07-infraestrutura/analise-compute-microsservicos.md`](../07-infraestrutura/analise-compute-microsservicos.md) (ADR-0006: serviços CQRS em Lambda arm64 + API Gateway HTTP API; ADR-0007: `api-agente` em AgentCore Runtime com plano B Lambda streaming). Este documento não repete a análise. Stack interna, módulos e versões de toolchain de cada container: [`09-modulos-e-camadas`](../09-modulos-e-camadas/README.md) (ADR-0031 a ADR-0034). Região: **`us-east-1`** para tudo — workload, dados, identidade, LLM e edge (ADR-0002, aprovado; PQ-067).
 
 ```mermaid
 flowchart TB
@@ -189,6 +192,10 @@ flowchart TB
 | Backoffice | `admin.my-family-pal.com` | `admin.dev.my-family-pal.com` |
 | Cognito | User Pools próprios, domínio `auth.my-family-pal.com` | User Pools próprios, domínio `auth.dev.my-family-pal.com` |
 | Apps mobile | Build de produção | Build variante `dev` apontando para `dev.` |
+| Região | `us-east-1` | `us-east-1` |
+| Acesso | Aberto | Só contas Google convidadas (allowlist no Cognito; WAF/allowlist de IP opcional) — PQ-073, ADR-0015 |
+| Orçamento (AWS Budgets) | US$ 50/mês | US$ 20/mês (PQ-068) |
+| Local | — | Ambiente local completo para desenvolvimento transversal, sem depender de `dev` ([ADR-0035](../02-decisoes-adr/0035-ambiente-local-completo.md)) |
 
 Contas compartilhadas (`mfp-management`, `mfp-security`, `mfp-shared`), rede, região e como adicionar `test.`/`performance-test.` estão em [`03-arquitetura/01-sistema/07-infraestrutura`](../07-infraestrutura/README.md).
 
@@ -204,5 +211,5 @@ Contas compartilhadas (`mfp-management`, `mfp-security`, `mfp-shared`), rede, re
 
 ## Perguntas em aberto
 
-1. Região primária `sa-east-1` (ADR-0002, proposto): confirmar disponibilidade dos modelos desejados no Bedrock nessa região ou aceitar inferência entre regiões (ADR-0024).
+1. ~~Região primária e inferência do LLM~~ — respondidas: `us-east-1` (PQ-067, ADR-0002) e inferência na região primária por enquanto (PQ-053); o provedor de LLM foi adiado (ADR-0024).
 2. Notificações push e e-mail transacional entram no MVP? Se sim, adicionam FCM/APNs e Amazon SES ao contexto.

@@ -48,15 +48,15 @@ Dado sensível: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformid
 **Erros**
 - E1 — o usuário não é responsável: a ação não é oferecida; se a chamada chegar ao serviço, é recusada (`RN-IDF-MEMBRO-013`).
 
-### FL-ALI-MACRO-03 — Delegar a gestão da meta a outro adulto [sugestão ALI-P-19]
+### FL-ALI-MACRO-03 — Adulto edita a meta de outro adulto (sem delegação)
 
-- Ator principal: membro adulto (dono da meta).
-- Requisitos: RF-ALI-MACRO-006.
+- Ator principal: membro adulto.
+- Requisitos: RF-ALI-MACRO-006. (decidido em 2026-12-07, PQ-028 e PQ-144)
 
 **Caminho feliz**
-1. Na tela de metas, o dono escolhe "Permitir que outro adulto gerencie".
-2. Seleciona o adulto e confirma.
-3. O adulto passa a ver e alterar a meta; cada alteração dele fica registrada com o autor.
+1. O adulto abre o perfil (ou a tela de metas) de outro adulto da família.
+2. Informa os valores e salva, como em `FL-ALI-MACRO-01`.
+3. A meta é atualizada e a versão registra o autor.
 
-**Alternativos**
-- A1 — a qualquer momento, o dono revoga; o acesso termina na hora.
+Não há etapa de consentimento nem revogação.
+

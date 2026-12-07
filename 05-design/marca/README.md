@@ -1,9 +1,10 @@
 ---
 id: DESIGN-MARCA
-status: rascunho
+status: aprovado
 deriva_de: [00-visao/proposta-de-valor, 05-design/backup-claude-artifacts/design-system/README, 99-temp/brief-iteracao-4 (decisão 1: domínio)]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, 05-design/design-system]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # marca
@@ -42,18 +43,35 @@ Feito para quem cuida da rotina da casa: alimentação, saúde e o assistente, n
 
 Base: "Fundamentos de conteúdo" do artefato de design system ([backup](../backup-claude-artifacts/design-system/README.md)).
 
-1. **Português do Brasil**, frases curtas.
+1. **Idiomas: en-US e pt-BR desde o início** (ver [`../design-system/internacionalizacao.md`](../design-system/internacionalizacao.md)); as regras abaixo valem para os dois (versão em inglês na seção seguinte). Em pt-BR: português do Brasil, frases curtas.
 2. **Imperativo nas ações:** "Salvar metas", "Compartilhar convite", "Adicionar à família". Nunca "Clique aqui" ou "OK".
 3. **Trate a pessoa por "você".** O assistente também fala com "você" e se refere aos membros pelo nome.
 4. **Nomes que a família usa:** "Jantar", "Treino A", "Meta de proteína", "Lia" — não "Refeição 3" ou "Usuário 4".
 5. **Sem emoji** como ornamento, em nenhum canal (app, notificação, mensagem de convite).
 6. **Estados sempre com palavra:** "Ativo", "Pendente", "Menor", "Aceito", "Falhou", "Rascunho". A cor nunca é o único sinal.
-7. **Números com unidade:** "620 kcal", "28 g de proteína", "54,2 kg". Vírgula decimal e datas no formato brasileiro ("6 de dezembro").
+7. **Números com unidade:** "620 kcal", "28 g de proteína", "54,2 kg". Formatos do idioma e da unidade de medida escolhida pela pessoa (métrico/imperial): em pt-BR, vírgula decimal e "6 de dezembro"; em en-US, ponto decimal e "December 6".
 8. **Erros dizem o que fazer:** "Falta o final do endereço, como .com." em vez de "E-mail inválido". Sem códigos técnicos.
 9. **Sem culpa nem pressão** em saúde e alimentação: "Você está 0,8 kg mais perto do objetivo", nunca "Você falhou na meta".
 10. **Privacidade dita com clareza** quando o assunto é saúde ou menores: "Só você e os administradores veem os dados da Lia."
 
+### Voice and tone (en-US)
+
+Guideline, not a full translation: the same personality in both languages. Strings are written natively in each language, never machine-translated word for word.
+
+1. **American English**, short sentences, plain words.
+2. **Imperative verbs on actions:** "Save goals", "Share invite", "Add to family". Never "Click here" or "OK".
+3. **Address people as "you".** The assistant also says "you" and uses members' first names.
+4. **Names the family uses:** "Dinner", "Workout A", "Protein goal", "Lia", not "Meal 3" or "User 4".
+5. **No emoji** as decoration, in any channel.
+6. **States always in words:** "Active", "Pending", "Minor", "Accepted", "Failed", "Draft". Color is never the only signal.
+7. **Numbers with units**, in the unit the person chose: "620 kcal", "28 g of protein", "119.5 lb" or "54.2 kg". Decimal point and "December 6".
+8. **Errors say what to do:** "The address is missing the ending, like .com." instead of "Invalid email". No technical codes.
+9. **No guilt or pressure** about health and food: "You're 0.8 lb closer to your goal", never "You missed your goal".
+10. **Say privacy plainly** for health or minors: "Only you and the administrators can see Lia's data."
+11. Tagline: "The family routine, all in one place." (provisional; "My Family Pal" is never translated.)
+
 ### Exemplos
+
 
 | Situação | Assim | Não assim |
 |---|---|---|
@@ -81,6 +99,6 @@ O tom específico do assistente está em [`../conversa-com-assistente/README.md`
 
 1. Logotipo e ícone do app definitivos: manter o símbolo "casa com coração" do protótipo ou encomendar um desenho? Quem desenha?
 2. Variante do logotipo sobre fundo escuro (`bg-app` escuro) e versão monocromática (ícone temático do Android, aparência tingida do iOS).
-3. Nome em outros idiomas: "My Family Pal" fica em inglês em todos os mercados? (ver [`02-requisitos-nao-funcionais/01-sistema/internacionalizacao`](../../02-requisitos-nao-funcionais/01-sistema/internacionalizacao/README.md)).
+3. ~~Nome em outros idiomas~~: o nome "My Family Pal" já é em inglês e não é traduzido (en-US é o mercado primário, PQ-001); falta só confirmar a tradução da assinatura (ver [`02-requisitos-nao-funcionais/01-sistema/internacionalizacao`](../../02-requisitos-nao-funcionais/01-sistema/internacionalizacao/README.md)).
 4. Registro de marca e verificação de disponibilidade do nome nas lojas (Google Play, App Store).
 5. A foto da cozinha (Ideal Home) é referência interna; trocar por foto própria ou licenciada antes de qualquer material público.

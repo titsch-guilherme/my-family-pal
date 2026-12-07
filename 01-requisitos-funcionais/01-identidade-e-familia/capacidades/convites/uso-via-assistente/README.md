@@ -14,7 +14,7 @@ O assistente cria e gerencia convites **com as permissões do usuário do chat**
 
 | Ferramenta | Tipo | O que faz | Quem pode usar | Confirmação | Requisitos |
 |---|---|---|---|---|---|
-| `create_invite` | command | Cria convite de adulto e membro pendente com o nome informado; devolve cartão com link, validade e botão "Compartilhar convite" | administrador [sugestão IDF-P-08] | nenhuma (o envio depende do toque do usuário) | RF-IDF-CONVITE-001, -002, -003 |
+| `create_invite` | command | Cria convite de adulto e membro pendente com o nome informado; devolve cartão com link, validade e botão "Compartilhar convite" | administrador (decidido em 2026-12-07, PQ-024) | nenhuma (o envio depende do toque do usuário) | RF-IDF-CONVITE-001, -002, -003 |
 | `list_pending_invites` | query | Lista membros pendentes e o estado de cada convite (válido até / expirado) | administrador | nenhuma | RF-IDF-CONVITE-003 |
 | `share_invite_again` | query + ação no dispositivo | Devolve cartão com o link válido de um pendente (`QRY-GetInviteShareLink`, proposta) e o botão que abre o compartilhamento nativo; não muda estado | administrador | nenhuma | RF-IDF-CONVITE-006 |
 | `renew_invite` | command | Gera novo link para pendente com convite expirado; invalida o anterior | administrador | nenhuma | RF-IDF-CONVITE-008 |

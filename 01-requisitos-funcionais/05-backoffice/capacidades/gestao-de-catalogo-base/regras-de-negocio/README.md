@@ -12,7 +12,7 @@ atualizado: 2026-12-07
 
 | ID | Regra | Origem | Requisitos |
 |---|---|---|---|
-| RN-BKO-CATBASE-001 | Só os papéis **Curador de catálogo** e **Administrador da plataforma** criam, editam, desativam, importam e revisam sugestões; o papel Suporte só consulta [sugestão BKO-P-01]. | [sugestão BKO-P-01] | todos |
+| RN-BKO-CATBASE-001 | Só os papéis **Curador de catálogo** e **Administrador da plataforma** criam, editam, desativam, importam e revisam sugestões; o papel Suporte só consulta [sugestão BKO-P-01; decisão adiada pelo responsável, PQ-063]. | [sugestão BKO-P-01; decisão adiada pelo responsável, PQ-063] | todos |
 | RN-BKO-CATBASE-002 | Um item do catálogo base tem os mesmos campos e validações de um alimento (`RN-ALI-ALIMENTO-004`, `-005`: nome 1 a 80, marca opcional, proteína, carboidrato, gordura, kcal por 100 g, porção padrão em g), mais **fonte** obrigatória (texto: de onde veio o dado) e estado. | derivado | RF-BKO-CATBASE-002 |
 | RN-BKO-CATBASE-003 | **Código de barras** (8 a 14 dígitos, `RN-ALI-ALIMENTO-006`) é único no catálogo base; duplicado é recusado com o item existente à vista. Nome e marca idênticos a outro item geram aviso, não bloqueio. | derivado | RF-BKO-CATBASE-002, -005 |
 | RN-BKO-CATBASE-004 | Editar um item **não** altera alimentos que as famílias já copiaram para o catálogo delas (`RN-ALI-ALIMENTO-003`). Receitas que usam o item base diretamente passam a refletir o novo valor; cardápios guardam instantâneo e não mudam (`RN-ALI-RECEITA-006`). Sem aprovação de segundo operador nesta fase. | [sugestão BKO-P-03] | RF-BKO-CATBASE-003 |

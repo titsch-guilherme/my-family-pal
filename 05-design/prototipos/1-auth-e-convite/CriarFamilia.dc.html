@@ -124,7 +124,7 @@ class Component extends DCLogic {
       theme, themes, state,
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value, name: undefined }),
-      tbc: 'IDF-P-06, IDF-P-10',
+      tbc: 'IDF-P-10',
       name,
       onName: (e) => this.setState({ name: e.target.value }),
       disabled: empty,

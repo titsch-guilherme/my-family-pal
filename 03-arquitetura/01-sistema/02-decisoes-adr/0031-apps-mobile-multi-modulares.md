@@ -75,7 +75,7 @@ Versões consolidadas por plataforma (casa única, inclui KSP, Hilt, Ktor e dema
 
 ### 5. Swift tools-version 6.2 como mínimo
 
-Os `Package.swift` declaram `// swift-tools-version: 6.2`, o **mínimo** que permite compilar e testar na máquina local (Xcode 26.0.1). O toolchain do projeto continua **6.4.3** (`.swift-version`), usado no CI. Consequência: até o toolchain local ser atualizado, manifests e código ficam restritos ao que o Swift 6.2 aceita. Subir o `swift-tools-version` para 6.4 é uma mudança de uma linha por manifesto, a fazer quando todas as máquinas tiverem o 6.4.3 (pergunta em aberto 3).
+Os `Package.swift` declaram `// swift-tools-version: 6.2`, o **mínimo** que permite compilar e testar na máquina local (Xcode 26.0.1). O toolchain do projeto continua **6.4.3** (`.swift-version`). **Nota (iteração 07, ADR-0036):** o iOS não compila mais na CI (sem runner macOS); build e testes rodam localmente com evidência no PR, e o MCP do Xcode exige Xcode 26.3+ (PQ-227). Consequência: até o toolchain local ser atualizado, manifests e código ficam restritos ao que o Swift 6.2 aceita. Subir o `swift-tools-version` para 6.4 é uma mudança de uma linha por manifesto, a fazer quando todas as máquinas tiverem o 6.4.3 (pergunta em aberto 3).
 
 ### 6. Projeto Xcode gerado por XcodeGen (decidido na fundação)
 

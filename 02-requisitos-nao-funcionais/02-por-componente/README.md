@@ -1,9 +1,10 @@
 ---
 id: RNF-COMPONENTES-INDICE
-status: proposto
+status: aprovado
 deriva_de: [02-requisitos-nao-funcionais/README, 02-requisitos-nao-funcionais/01-sistema/README]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 # 02-por-componente
 

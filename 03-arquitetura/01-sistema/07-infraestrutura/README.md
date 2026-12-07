@@ -1,9 +1,10 @@
 ---
 id: ARQ-INFRA
-status: proposto
+status: aprovado
 deriva_de: [00-visao, 02-requisitos-nao-funcionais/01-sistema/custos, 02-requisitos-nao-funcionais/01-sistema/escalabilidade, 02-requisitos-nao-funcionais/01-sistema/seguranca, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 98-prompt/2026-12-07-001-initial-review.md]
 afeta: [landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, 07-devops, codigo/infra]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # 07-infraestrutura — onde e como o My Family Pal roda
@@ -20,12 +21,12 @@ Esta pasta descreve a infraestrutura AWS compartilhada por todos os componentes:
 | [`escalabilidade-e-custos.md`](escalabilidade-e-custos.md) | Princípios serverless-first, catálogo de serviços por camada, custo ocioso estimado, custos fixos escondidos |
 | [`analise-compute-microsservicos.md`](analise-compute-microsservicos.md) | Análise comparativa de compute (serviços CQRS e `api-agente`), matriz ponderada, recomendação, gatilhos de revisão |
 
-## ADRs desta área (faixa 0001-0009, todos `proposto`)
+## ADRs desta área (faixa 0001-0009, todos `aprovado` em 2026-12-07)
 
 | ADR | Decisão proposta |
 |---|---|
 | [ADR-0001](../02-decisoes-adr/0001-estrategia-multi-conta-aws.md) | Multi-conta com AWS Organizations, guardrails (SCP/RCP), Identity Center, logs centralizados, segredos e KMS por conta |
-| [ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md) | Região primária: recomendação `sa-east-1` (pergunta em aberto) + `us-east-1` só para recursos globais |
+| [ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md) | Região primária **`us-east-1`** (decisão do responsável, PQ-067): única região, edge e workload juntos |
 | [ADR-0003](../02-decisoes-adr/0003-dominio-e-roteamento-por-path.md) | Domínio `my-family-pal.com`, uma distribuição CloudFront por ambiente com roteamento por path, `admin.` e `auth.` separados |
 | [ADR-0004](../02-decisoes-adr/0004-frontends-estaticos-s3-cloudfront.md) | Frontends web estáticos em S3 privado + CloudFront (OAC) com config em runtime |
 | [ADR-0005](../02-decisoes-adr/0005-serverless-first-e-rede-sem-vpc.md) | Serverless-first, custo ocioso ~zero e sem VPC por padrão |
@@ -43,13 +44,13 @@ flowchart LR
     M[Apps Android / iOS]
   end
 
-  subgraph Edge["Edge global (conta do ambiente, recursos em us-east-1)"]
+  subgraph Edge["Edge global (conta do ambiente, us-east-1)"]
     CF["CloudFront my-family-pal.com<br/>+ WAF"]
     CFA["CloudFront admin.my-family-pal.com<br/>+ WAF"]
     AUTH["Cognito managed login<br/>auth.my-family-pal.com"]
   end
 
-  subgraph Regiao["Conta mfp-prod, região primária"]
+  subgraph Regiao["Conta mfp-prod, região primária us-east-1"]
     S3L[(S3 landing)]
     S3W[(S3 web-app)]
     S3A[(S3 web-admin-app)]
@@ -60,7 +61,7 @@ flowchart LR
     EB["EventBridge + SQS"]
     DDB[(DynamoDB por serviço)]
     COG["Cognito User Pool<br/>(Google federado)"]
-    BR["Amazon Bedrock"]
+    BR["Amazon Bedrock<br/>(provedor adiado, ADR-0024)"]
   end
 
   B --> CF
@@ -83,8 +84,9 @@ flowchart LR
 
 | Camada | Escolha proposta | Detalhe |
 |---|---|---|
+| Orçamento | AWS Budgets por conta: `dev` US$ 20/mês, `prod` US$ 50/mês (PQ-068); custos fixos inevitáveis aceitos (PQ-069); dashboard de custos proposto | [`escalabilidade-e-custos.md`](escalabilidade-e-custos.md) |
 | Contas | `mfp-management`, `mfp-security`, `mfp-shared`, `mfp-dev`, `mfp-prod` em OUs `Security`, `Infrastructure`, `Workloads/NonProd`, `Workloads/Prod` | [`contas-e-isolamento.md`](contas-e-isolamento.md) |
-| Região | `sa-east-1` recomendada (pergunta em aberto); `us-east-1` para ACM/WAF do CloudFront | [ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md) |
+| Região | `us-east-1` para tudo (workload, dados, identidade, LLM e edge) | [ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md) |
 | DNS | Zona apex na `mfp-shared`; `dev.my-family-pal.com` delegada à `mfp-dev` | [`dominio-e-roteamento.md`](dominio-e-roteamento.md) |
 | Edge | CloudFront por ambiente, plano flat-rate Free como ponto de partida, WAF incluído | idem |
 | Frontends | S3 privado + OAC, SPA fallback só em `/app*` e no `admin.` | [`frontends-s3-cloudfront.md`](frontends-s3-cloudfront.md) |
@@ -98,9 +100,9 @@ flowchart LR
 
 ## Perguntas em aberto (consolidadas)
 
-1. **Região primária**: `sa-east-1` (recomendada) ou `us-east-1`? Ver [ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md).
-2. **Público-alvo geográfico**: o produto é só para o Brasil no início? Isso muda o peso de latência e de residência de dados.
-3. **Bedrock e residência de dados**: os modelos escolhidos precisam rodar na região primária, ou é aceitável inferência entre regiões (dados de saúde atravessando a fronteira)? Ver [`06-integracoes`](../06-integracoes/README.md).
-4. **Ambiente dev público ou restrito** (allowlist de IP no WAF ou somente usuários convidados no Cognito)?
-5. **Orçamento mensal** de infraestrutura por ambiente (para os alarmes do AWS Budgets e para o RNF de custos).
+1. ~~**Região primária**~~ — **respondida (PQ-067):** `us-east-1` ([ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md)).
+2. ~~**Público-alvo geográfico**~~ — **respondida (PQ-001):** EUA primário, Brasil secundário.
+3. ~~**Bedrock e residência de dados**~~ — **respondida (PQ-053):** inferência na região primária por enquanto; provedor de LLM adiado (ADR-0024).
+4. ~~**Ambiente dev público ou restrito**~~ — **respondida (PQ-073):** por enquanto só contas Google convidadas, com possibilidade de WAF/allowlist de IP; mecanismo em [ADR-0015](../02-decisoes-adr/0015-identidade-cognito-com-google-federado.md) e [`dominio-e-roteamento.md`](dominio-e-roteamento.md).
+5. ~~**Orçamento mensal**~~ — **respondida (PQ-068/PQ-069):** `dev` US$ 20/mês, `prod` US$ 50/mês; custos fixos inevitáveis aceitos ([`escalabilidade-e-custos.md`](escalabilidade-e-custos.md)).
 6. **AWS Control Tower**: usar desde o início ou só Organizations + IaC próprio (recomendado para custo)? Ver [ADR-0001](../02-decisoes-adr/0001-estrategia-multi-conta-aws.md).

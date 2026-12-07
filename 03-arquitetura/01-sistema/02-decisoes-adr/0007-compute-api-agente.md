@@ -1,9 +1,10 @@
 ---
 id: ADR-0007
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-07-001-initial-review.md (itens 4.1.2, 4.2 e 5), 02-requisitos-nao-funcionais/02-por-componente/api-agente, 02-requisitos-nao-funcionais/01-sistema/custos, 01-requisitos-funcionais/04-assistente-ia]
 afeta: [api-agente, web-app, app-android, app-ios, codigo/infra]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0007 — Compute do `api-agente`: Bedrock AgentCore Runtime, com Lambda streaming como plano B
@@ -21,11 +22,11 @@ O assistente conversa com respostas parciais (streaming), executa ferramentas CQ
 ## Alternativas consideradas
 | Opção | Nota (0-5) | Motivo |
 |---|---|---|
-| **AgentCore Runtime** | **4,35** | Escolhida (isolamento por sessão, WebSocket, sessões de até 8 h, custo zero ocioso, disponível em `sa-east-1`) |
+| **AgentCore Runtime** | **4,35** | Escolhida (isolamento por sessão, WebSocket, sessões de até 8 h, custo zero ocioso; disponível na região primária `us-east-1`, ADR-0002) |
 | Lambda + streaming via API Gateway REST | 4,16 | Plano B: madura e simples, mas sem WebSocket e com isolamento por ambiente de execução reutilizado |
 | Lambda + Function URL | 4,00 | OAC exige `x-amz-content-sha256` do cliente em `POST`; sem throttling gerenciado |
 | ECS Fargate | 3,76 | Custo fixo; processo compartilhado entre usuários |
-| Lambda Web Functions | 3,68 | Sem WebSocket, multi-concorrência no mesmo processo, fora de `sa-east-1` |
+| Lambda Web Functions | 3,68 | Sem WebSocket, multi-concorrência no mesmo processo (a avaliação original também citava a ausência em `sa-east-1`; com `us-east-1`, confirmar a disponibilidade lá) |
 
 ## Consequências
 - Mais fácil: isolamento forte entre conversas; caminho aberto para voz (WebSocket); observabilidade de agente integrada (OTel).

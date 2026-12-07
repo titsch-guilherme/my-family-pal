@@ -1,9 +1,10 @@
 ---
 id: DESIGN-CONVERSA-ASSISTENTE
-status: proposto
+status: aprovado
 deriva_de: [AGENTS.md (invariante 5 e regra 7), 01-requisitos-funcionais/04-assistente-ia, 03-arquitetura/01-sistema/02-decisoes-adr/0017-assistente-com-capacidades-do-usuario, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 05-design/prototipos/0-prototipo-inicial/Assistente.dc.html]
 afeta: [app-android, app-ios, web-app, api-agente]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # conversa-com-assistente
@@ -35,11 +36,18 @@ A lista definitiva de ferramentas e seus níveis de risco pertence aos requisito
 |---|---|---|
 | Leitura | "Qual o jantar de hoje?", "Quanto o Pedro pesou?" | Responde direto. |
 | Escrita simples, reversível, só da própria pessoa | Registrar o próprio peso, marcar refeição como feita | Executa e mostra cartão de resultado com "Desfazer". |
-| Escrita que afeta outros ou em lote | Gerar/alterar o cardápio da família, mudar metas de outro membro, criar convite | **ConfirmCard** antes de executar. |
-| Destrutiva ou sensível | Remover membro, apagar receita, excluir histórico de saúde, vincular conta | **ConfirmCard destrutivo** (borda e cabeçalho em `danger-fg`), botão "Remover" na variante perigo, nunca pré-selecionado. |
+| Escrita que afeta outros ou em lote | Gerar/alterar o cardápio da família, mudar metas de outro membro, criar convite | **ConfirmCard** antes de executar; lote > 5 alterações mostra a lista. |
+| Destrutiva ou sensível | Remover membro, apagar receita, excluir histórico de saúde, vincular conta | Exclusão **em massa** não é feita pelo assistente (só pela interface). Os demais usam o **ConfirmCard destrutivo** (borda e cabeçalho em `danger-fg`), botão "Remover" na variante perigo, nunca pré-selecionado. |
 | Qualquer escrita depois de ler conteúdo de terceiros no mesmo turno (ex.: receita colada de um site) | — | Sempre ConfirmCard (regra do [ADR-0017](../../03-arquitetura/01-sistema/02-decisoes-adr/0017-assistente-com-capacidades-do-usuario.md)). |
 
-O ConfirmCard é a interface de uma **`PendingAction`** do `api-agente`: o conteúdo vem da ação estruturada (não de texto livre do modelo), e "Confirmar" envia a decisão pelo identificador da ação. Ação expirada ou já resolvida aparece no estado "resolvido", sem botões.
+Decisões do responsável (PQ-040, PQ-041):
+
+- **Confirmação só por botão.** "Confirmar" e "Cancelar" no ConfirmCard são o único meio de decidir; responder "sim" em texto **não** confirma (o texto pode pedir ajuste: "não, só para a semana que vem").
+- **Validade:** a confirmação vale por **5 minutos** ou até um novo pedido da pessoa, o que vier primeiro; depois disso o cartão passa ao estado "resolvido/expirado", sem botões, com a opção de pedir de novo.
+- **Lote com mais de 5 alterações** pede confirmação com **lista** do que será alterado (rolável, com contagem: "7 alterações"); até 5 alterações, o ConfirmCard resume.
+- **Exclusão em massa só pela interface.** O assistente não executa; responde que isso só pode ser feito na tela correspondente e oferece o atalho ("Abrir Receitas").
+
+O ConfirmCard é a interface de uma **`PendingAction`** do `api-agente`: o conteúdo vem da ação estruturada (não de texto livre do modelo), e "Confirmar" envia a decisão pelo identificador da ação. Ação expirada (5 minutos), substituída por um novo pedido ou já resolvida aparece no estado "resolvido", sem botões.
 
 Anatomia mínima do ConfirmCard: cabeçalho ("Confirmação necessária"), título em verbo ("Remover Pedro da família"), detalhes (o quê, quem é afetado, quando), ator ("Em nome de: Guilherme (você)"), consequência quando irreversível ("Esta ação não pode ser desfeita."), ações "Confirmar"/"Cancelar" (ou o verbo específico).
 
@@ -63,6 +71,10 @@ Regras de *streaming*:
 - O leitor de tela não lê token a token: anuncie a resposta quando terminar (região `aria-live="polite"` atualizada no fim, ou por parágrafo). No iOS/Android, `accessibilityLiveRegion`/`UIAccessibility.post(notification: .announcement)` no fim.
 - A rolagem acompanha a resposta **só se** a pessoa estiver no fim da conversa; se ela rolou para cima, aparece "Novas mensagens" em vez de puxar a tela.
 - Mudança de layout (girar, dobrar, redimensionar) não interrompe nem reinicia a resposta (ver [`../design-system/adaptatividade.md`](../design-system/adaptatividade.md#43-continuidade-de-estado)).
+
+## 3.1 Histórico da conversa (PQ-039)
+
+O histórico é **por usuário**: só a própria pessoa vê as suas conversas (nem administradores). Fica guardado por **90 dias** e a pessoa pode **apagar** (uma conversa ou todas) pela interface, com confirmação simples. Menores com conta têm o mesmo comportamento, com as mesmas restrições da interface (PQ-026).
 
 ## 4. Composer
 
@@ -94,7 +106,7 @@ Regras de *streaming*:
 ## Perguntas em aberto
 
 1. Tabela final de níveis de risco por ferramenta (depende de `01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites`).
-2. Menores com conta Google vinculada podem usar o assistente? Com quais limites? (Sugestão `IA-P-03` / `RN-IDF-MEMBRO-007`: sim, com as mesmas restrições da interface; aguarda `IDF-P-09`.)
-3. Histórico de conversas: é privado de cada usuário (`RN-IA-CONVERSA-010`) e a retenção padrão proposta é de 90 dias (`RNF-PRIV-007`, a validar); falta decidir se o usuário pode desativar o histórico (privacidade; ver [`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md)).
+2. Menores com conta Google vinculada: decidido (PQ-026): usam o assistente com as mesmas restrições da interface (não alteram metas, não convidam, não saem).
+3. Histórico de conversas: decidido (PQ-039): por usuário, só ele vê, 90 dias, pode apagar. Falta decidir se o usuário pode também desativar o histórico (privacidade; ver [`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md)).
 4. Botão próprio de voz (gravação + transcrição) ou só o ditado do teclado?
 5. Painel de apoio do assistente em telas grandes (seção 5).

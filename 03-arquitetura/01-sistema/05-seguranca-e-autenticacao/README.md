@@ -22,13 +22,14 @@ ADRs: [ADR-0015](../02-decisoes-adr/0015-identidade-cognito-com-google-federado.
 | Item | Proposta |
 |---|---|
 | Provedor | **Amazon Cognito User Pool**, um por ambiente (`mfp-prod-users`, `mfp-dev-users`), na conta do ambiente |
-| Login | Somente **Google** como IdP federado (OIDC). Sem senha própria, sem cadastro por e-mail. Um cliente OAuth do Google por ambiente, com redirect `https://auth.<domínio-do-ambiente>/oauth2/idpresponse` |
+| Login | Somente **Google** como IdP federado (OIDC). Sem senha própria, sem cadastro por e-mail. Um cliente OAuth do Google por ambiente, com redirect `https://auth.<domínio-do-ambiente>/oauth2/idpresponse`. Managed login em aba do navegador aceito (PQ-060). Contas nativas com e-mail e senha e vínculo de contas: backlog (PQ-059), direção no [ADR-0015](../02-decisoes-adr/0015-identidade-cognito-com-google-federado.md#contas-nativas-e-vínculo-de-contas--direção-para-o-backlog-pq-059-não-implementado) |
 | Domínio | Login gerenciado do Cognito em domínio próprio: `auth.my-family-pal.com` (prod) e `auth.dev.my-family-pal.com` (dev). Certificado ACM em `us-east-1` |
 | Fluxo | OAuth 2.0 **Authorization Code + PKCE** em todos os clientes (clientes públicos, sem client secret) |
 | App clients | Um por plataforma: `android`, `ios`, `web-app`. Permite revogar, medir e ajustar callbacks por plataforma |
 | Callbacks | Web: `https://my-family-pal.com/app/auth/callback`. iOS: `ASWebAuthenticationSession` com callback HTTPS do domínio associado. Android: Custom Tabs (Auth Tab quando disponível) com redirect HTTPS verificado por App Link. Esquema customizado só como contingência (ver `02-por-componente/app-*`) |
 | Atributos | `email`, `name`, `picture` mapeados do Google. O `sub` do Cognito é a identidade técnica; o domínio usa `userId` próprio (ver `03-arquitetura/01-sistema/04-dados`) |
-| Plano do Cognito | Recurso de personalização do access token (pre-token generation v2) exige plano **Essentials** ou superior — confirmar custo por MAU em `02-requisitos-nao-funcionais/01-sistema/custos` |
+| Plano do Cognito | **Essentials** (aceito, PQ-061): necessário para personalizar o access token (pre-token generation v2). Custo por MAU em `02-requisitos-nao-funcionais/01-sistema/custos` |
+| Acesso ao `dev` | Só contas Google convidadas (PQ-073): gatilho Pre sign-up + revalidação no pre-token contra uma allowlist de e-mails (SSM Parameter Store, fora do repositório), ligado por configuração só em `dev`; allowlist de IP no WAF opcional. Ver [ADR-0015, evolução](../02-decisoes-adr/0015-identidade-cognito-com-google-federado.md#dev-só-com-contas-google-convidadas-proposto) |
 | Primeiro login | O cliente chama `CMD-RegisterUserAccount` (idempotente) logo após o primeiro token; sem família, segue para o fluxo de primeira família ou de aceite de convite |
 
 ### Tokens
@@ -61,7 +62,7 @@ Um gatilho Lambda de **pre-token generation (evento v2)**, mantido pelo `servico
 |---|---|---|
 | `mfp:uid` | `01JF8X...` | `userId` interno |
 | `mfp:memberships` | `01JF8Y...:admin` (lista curta, separada por espaço) | Famílias e papel em cada uma: `admin` (Administrador), `member` (Membro adulto) ou `minor` (Menor gerenciado com conta vinculada; derivado do tipo, não é papel). Nomes conforme `00-visao/glossario` e `RN-IDF-MEMBRO-001` |
-| `mfp:guardian_of` | `01JF8Z...` (lista de `memberId`) | Menores que o usuário gerencia |
+| `mfp:guardian_of` | `01JF8Z...` (lista de `memberId`) | Menores que o usuário gerencia (todo `admin` é responsável por todos os menores da família, PQ-025) |
 
 Regras:
 1. Claims são **dicas assinadas** para UI, roteamento e filtragem de ferramentas do assistente. **A autorização final usa os dados do próprio serviço** (projeção de membros), porque claims podem ficar desatualizadas por até a validade do token.
@@ -89,7 +90,19 @@ flowchart LR
 | API Gateway (autorizador JWT) | Token válido do User Pool certo, escopo da rota | Família, papel, propriedade |
 | Serviço (handler) | Pertença à família do recurso, papel, relação de responsável, regras de negócio | — (é a decisão final) |
 
-Matriz inicial de permissões (identidade-família): ver colunas "Quem pode" em [`catalogo-identidade-familia.md`](../03-cqrs-e-eventos/catalogo-identidade-familia.md). Alimentação e saúde: membro lê e escreve dados da família; dados individuais de saúde só pelo próprio membro, pelo responsável (menor) e — pergunta 4 — eventualmente por outros adultos com permissão.
+Matriz inicial de permissões (identidade-família): ver colunas "Quem pode" em [`catalogo-identidade-familia.md`](../03-cqrs-e-eventos/catalogo-identidade-familia.md). Para os dados dos membros (alimentação e saúde), decisão do responsável em 2026-12-07:
+
+| Quem age | Dados de um adulto da família (inclusive saúde e medidas) | Dados de um menor da família | Dados da família (cardápio, receitas) |
+|---|---|---|---|
+| Adulto ativo (`admin` ou `member`) | Vê e edita — os próprios e os de **qualquer outro adulto** (PQ-028, PQ-144; sem fluxo de consentimento entre adultos) | `admin`: vê e edita (é responsável, PQ-025). `member` não administrador: ver pergunta 7 | Conforme os RF de cada módulo |
+| Menor com conta vinculada (`minor`) | Não vê dados de saúde de outros membros | Vê os próprios dados e registra o próprio progresso; não altera metas, objetivos ou treinos (PQ-026) | Vê o cardápio |
+| Assistente | Exatamente as permissões de quem está no chat ([`assistente-com-capacidades-do-usuario.md`](assistente-com-capacidades-do-usuario.md)) | idem | idem |
+
+Implementação: o serviço confere na projeção local de membros que quem age e o dono do dado são membros ativos da **mesma família** e aplica a linha da tabela pelo tipo (`kind`) e papel; claims só ajudam a UI e a filtragem de ferramentas. Nenhuma regra de "adulto não vê dados de outro adulto" deve existir nos serviços.
+
+### Sair da família e excluir conta (PQ-030)
+
+O perfil do usuário tem **"Sair da família"** (`CMD-LeaveFamily`: a conta continua) e **"Excluir conta"** (`CMD-DeleteUserAccount`, com reautenticação recente; não exposto ao assistente). Excluir a conta faz a saída da família, exclui os dados do usuário **inclusive os que estavam na família** em todos os serviços (`EVT-UserAccountDeleted`, consumo idempotente) e remove o usuário do Cognito (`AdminDeleteUser`). Passo a passo no [ADR-0015, evolução](../02-decisoes-adr/0015-identidade-cognito-com-google-federado.md#exclusão-de-conta-proposto).
 
 Opção futura: centralizar políticas em **Amazon Verified Permissions** (Cedar) se a matriz crescer; até lá, políticas em código com testes por papel.
 
@@ -129,7 +142,7 @@ sequenceDiagram
 ```
 
 - O menor **não existe no Cognito** até vincular uma conta. Não há credencial, sessão ou token para ele; quem age sobre o perfil é sempre um responsável, com o próprio token.
-- Após o vínculo, o menor autentica com Google como qualquer usuário; a claim `mfp:memberships` traz `<familyId>:minor` (valor derivado de `kind=minor`; menor não tem papel administrativo, `RN-IDF-MEMBRO-001`). O que ele pode fazer sozinho segue a sugestão de `RN-IDF-MEMBRO-007` (`IDF-P-09`, pergunta 3): leitura dos próprios dados e registro de progresso próprio, inclusive pelo assistente; nada administrativo.
+- Após o vínculo, o menor autentica com Google como qualquer usuário; a claim `mfp:memberships` traz `<familyId>:minor` (valor derivado de `kind=minor`; menor não tem papel administrativo, `RN-IDF-MEMBRO-001`). O que ele pode fazer sozinho foi decidido (PQ-026, `RN-IDF-MEMBRO-007`): vê os próprios dados e o cardápio, registra o próprio progresso, inclusive pelo assistente; não altera metas, não convida, não sai da família.
 - A autonomia total do responsável é implementada por `Guardianship` + `mfp:guardian_of`, verificada no serviço.
 
 ## 5. Fronteiras de confiança
@@ -157,9 +170,12 @@ Diagrama: página 3 de [`../01-contexto-e-visao-geral/diagramas/arquitetura-macr
 
 ## Perguntas em aberto
 
-1. Plano do Cognito (Essentials) e custo por MAU estão aceitos? Sem ele, as claims de família só podem ir no ID token, o que é pior para as APIs.
-2. web-app: adotar o *token handler* (cookie `HttpOnly` para o refresh token) já no MVP ou aceitar novo login a cada recarga de página?
-3. O que um menor com conta vinculada pode fazer sozinho? Pode usar o assistente? (Sugestão registrada em `RN-IDF-MEMBRO-007` e `IA-P-03`: sim, com as mesmas restrições da interface; aguarda `IDF-P-09`.)
-4. Dados de saúde de um adulto são visíveis para os outros adultos da família? (Afeta autorização em `servico-saude`.)
-5. Quem são os usuários do backoffice e como entram (usuários no pool com MFA ou federação com IdP corporativo)?
+1. ~~Plano do Cognito (Essentials) e custo por MAU estão aceitos?~~ **Respondida (PQ-061, 2026-12-07):** Essentials aceito.
+2. (PQ-062) web-app: adotar o *token handler* (cookie `HttpOnly` para o refresh token) já no MVP ou aceitar novo login a cada recarga de página?
+3. ~~O que um menor com conta vinculada pode fazer sozinho? Pode usar o assistente?~~ **Respondida (PQ-026, 2026-12-07):** sim, com as mesmas restrições da interface (seção 2).
+4. ~~Dados de saúde de um adulto são visíveis para os outros adultos da família?~~ **Respondida (PQ-028/PQ-144, 2026-12-07):** sim, todos os adultos veem e editam os dados uns dos outros, inclusive medidas (seção 2).
+5. (PQ-063, adiada pelo responsável em 2026-12-07) Quem são os usuários do backoffice e como entram (usuários no pool com MFA ou federação com IdP corporativo)?
 6. O backoffice terá assistente próprio no futuro? Se sim, exige outro ADR (outro perfil de confiança).
+7. Um adulto com papel `member` (não administrador) vê e edita os dados de saúde dos **menores** da família? PQ-028 diz "menores com os responsáveis" e PQ-025 faz de todo `admin` responsável; para `member` a proposta é: vê o que o cardápio da família precisa (metas de macros), sem editar. (Pergunta nova.)
+8. Na exclusão de conta, o conteúdo **compartilhado** criado pelo usuário (ex.: receitas da família) também é excluído, ou permanece anonimizado como na saída da família (`RN-IDF-FAMILIA-011`)? A leitura literal de PQ-030 é excluir. (Pergunta nova.)
+9. `dev` com allowlist: quem mantém a lista de e-mails e a allowlist de IP no WAF entra já ou só se houver abuso? (Proposta: lista mantida pelo responsável; WAF só sob demanda.)

@@ -22,13 +22,13 @@ Como a identidade do usuário chega aos serviços (Amazon Cognito, repasse ou de
 | RF-IA-LIMITES-002 | Paridade com a interface | pedido (item 4.1.2) + AI Native | rascunho |
 | RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | pedido (item 4.1.2); invariante 4 | rascunho |
 | RF-IA-LIMITES-004 | Níveis de confirmação | `AGENTS.md` seção 7 | rascunho |
-| RF-IA-LIMITES-005 | Como a confirmação acontece | derivado; [sugestão IA-P-02], [sugestão IA-P-10] | rascunho |
+| RF-IA-LIMITES-005 | Como a confirmação acontece | derivado; (decidido em 2026-12-07, PQ-040), (decidido em 2026-12-07, PQ-040) | rascunho |
 | RF-IA-LIMITES-006 | Ações em nome de menor só pelo responsável | pedido (iteração 3) | rascunho |
-| RF-IA-LIMITES-007 | Dados de outro adulto | [sugestão IA-P-06] | rascunho |
+| RF-IA-LIMITES-007 | Dados de outro adulto (sem restrição entre adultos) | (decidido em 2026-12-07, PQ-028 e PQ-144) | rascunho |
 | RF-IA-LIMITES-008 | Auditoria das ações do assistente | pedido (brief: auditoria) | rascunho |
 | RF-IA-LIMITES-009 | Conteúdo não é instrução | `02-.../api-agente/seguranca-do-agente` | rascunho |
 | RF-IA-LIMITES-010 | Permissões atuais a cada pedido | pedido (item 4.1.2) | rascunho |
-| RF-IA-LIMITES-011 | Pedidos em lote | [sugestão IA-P-04] | rascunho |
+| RF-IA-LIMITES-011 | Pedidos em lote | (decidido em 2026-12-07, PQ-041) | rascunho |
 | RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | derivado | rascunho |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).

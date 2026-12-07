@@ -1,9 +1,10 @@
 ---
 id: ARQ-OBS-FLAGS
-status: proposto
+status: aprovado
 deriva_de: [ARQ-OBS, 02-requisitos-nao-funcionais/01-sistema/manutenibilidade]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Feature toggles
@@ -15,7 +16,7 @@ Decisão em [ADR-0013](../02-decisoes-adr/0013-feature-toggles.md). Comparativo 
 | Tipo | Vida | Exemplo | Quem muda |
 |---|---|---|---|
 | **Release** (liberação gradual) | Dias a semanas; **remover após 100%** | Novo cardápio semanal para 10% das famílias | Engenharia |
-| **Kill switch / operacional** | Longa (permanente, poucas) | Desligar uma ferramenta do assistente (ex.: `generate_weekly_menu`); limite de tokens | Engenharia/operação |
+| **Kill switch / operacional** | Longa (permanente, poucas) | Desligar uma ferramenta do assistente (ex.: `generate_weekly_menu`); limite de tokens; desligar o GA4 no `web-app`/`web-admin-app` (`telemetria.ga4.enabled`; na landing, ID de medição vazio na configuração de build) | Engenharia/operação |
 | **Experimento** | Semanas | Variante de onboarding | Produto |
 | **Permissão/plano** | Permanente | Recurso disponível por plano | **Não é flag**: é regra de negócio (autorização/entitlements nos serviços) |
 | **Config de build** (estática) | Por deploy | Landing page | Variável de ambiente/SSM |

@@ -1,9 +1,10 @@
 ---
 id: ADR-0005
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-07-001-initial-review.md (itens 4.1.1 e 4.2), 02-requisitos-nao-funcionais/01-sistema/custos, 02-requisitos-nao-funcionais/01-sistema/escalabilidade]
 afeta: [api-agente, servicos-cqrs, codigo/infra]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0005 — Serverless-first, custo ocioso ~zero e sem VPC por padrão

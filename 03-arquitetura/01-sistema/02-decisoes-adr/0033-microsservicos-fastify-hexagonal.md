@@ -84,7 +84,7 @@ Recomendação: **sim**. O `api-agente` usa Fastify 5.12.8 com as mesmas camadas
 
 ### 8. Runtime Node 26 na Lambda
 
-O runtime gerenciado **`nodejs26.x`** foi anunciado pela AWS em 2026-11-20 ([anúncio](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-nodejs-26/); prévia pública desde agosto/2026) para as regiões onde há Lambda (Event e Web Functions), com suporte previsto até abril de 2029; o anúncio não lista regiões. Mesmo assim, fica como **risco a verificar antes do primeiro deploy** em `sa-east-1`: (a) criar uma função `nodejs26.x` arm64 na conta `dev`; (b) confirmar a constante no AWS CDK usado (ou declarar `new Runtime('nodejs26.x', RuntimeFamily.NODEJS)`); (c) testar Powertools 2.37.0 no runtime.
+O runtime gerenciado **`nodejs26.x`** foi anunciado pela AWS em 2026-11-20 ([anúncio](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-nodejs-26/); prévia pública desde agosto/2026) para as regiões onde há Lambda (Event e Web Functions), com suporte previsto até abril de 2029; o anúncio não lista regiões. Mesmo assim, fica como **risco a verificar antes do primeiro deploy** na região primária `us-east-1` (ADR-0002; a AWS costuma lançar runtimes primeiro em `us-east-1`, o que reduz o risco): (a) criar uma função `nodejs26.x` arm64 na conta `dev`; (b) confirmar a constante no AWS CDK usado (ou declarar `new Runtime('nodejs26.x', RuntimeFamily.NODEJS)`); (c) testar Powertools 2.37.0 no runtime.
 
 - No runtime gerenciado, a AWS atualiza o patch/minor do Node 26 automaticamente; a versão em produção é "26.x", não exatamente 26.14.0. Para fixar, usar o *runtime management* em modo manual ou o plano B.
 - **Plano B:** **imagem de container Lambda** (arm64) com Node 26.14.0 fixado, no ECR da conta, mesma entrada `lambda.ts` (Runtime Interface Client). Custos: imagem para manter e varrer, cold start um pouco maior.
@@ -108,12 +108,12 @@ O runtime gerenciado **`nodejs26.x`** foi anunciado pela AWS em 2026-11-20 ([an�
 - (+) Mudar o compute (ex.: Lambda Web Functions, gatilho de revisão do ADR-0006) exige só outro `main/`: o app Fastify já é um servidor HTTP padrão.
 - (−) Cold start um pouco maior que handlers puros (inicializar Fastify e plugins): medir contra RNF-DESEMP-001/002 e manter plugins mínimos.
 - (−) A configuração do pino precisa reproduzir os campos que o Powertools Logger dava de graça; um teste de formato de log no `service-kit` vira obrigatório.
-- (−) Risco do runtime `nodejs26.x` em `sa-east-1` até a verificação acima.
+- (−) Risco (baixo) do runtime `nodejs26.x` em `us-east-1` até a verificação acima.
 - Documentos atualizados: [`padroes-obrigatorios.md`](../08-observabilidade-e-feature-toggles/padroes-obrigatorios.md) e [`08-observabilidade-e-feature-toggles/README.md`](../08-observabilidade-e-feature-toggles/README.md) (logger); arquitetura interna em `03-arquitetura/02-por-componente/servicos-cqrs` e `api-agente`.
 
 ## Perguntas em aberto
 
-1. `nodejs26.x` gerenciado em `sa-east-1`: confirmar na conta `dev` e decidir entre runtime gerenciado (patch automático) e imagem de container (versão exata).
+1. `nodejs26.x` gerenciado em `us-east-1`: confirmar na conta `dev` e decidir entre runtime gerenciado (patch automático) e imagem de container (versão exata).
 2. ~~Validação de entrada: schema de rota do Fastify (Ajv) a partir dos JSON Schema dos contratos, ou zod?~~ **Respondida na fundação:** Ajv + JSON Schema (seção 5).
 3. O `api-agente` adota Fastify (recomendação deste ADR) ou continua aberto à exceção em Python do ADR-0016?
 4. Formato de log da Lambda (texto × JSON nos *logging controls*) para não reembrulhar as linhas já em JSON do pino: confirmar no template.

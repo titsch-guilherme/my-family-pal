@@ -1,0 +1,80 @@
+---
+id: MEM-DECISOES-ADIADAS
+status: ativo
+deriva_de: [99-temp/my-family-pal-review (revisão do responsável, 2026-12-07), 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md, 08-governanca/backlog/perguntas-em-aberto.md]
+afeta: [AGENTS.md, 09-memoria-multi-sessao/RESUMO.md]
+atualizado: 2026-12-07
+---
+
+# Decisões adiadas e revisões pendentes
+
+Registro das decisões que o responsável **adiou de propósito** para tomar mais perto da implementação, e do que ainda **não foi revisado**. Cada entrada tem um **gatilho de retomada**: o momento em que a decisão passa a bloquear o trabalho.
+
+Este arquivo é memória de trabalho: aponta para onde a decisão será registrada (ADR, ata, RF, registro de perguntas), mas não decide nada.
+
+## Como usar
+
+1. **Antes de começar** um épico, um componente ou uma fase, procure aqui o gatilho correspondente (coluna "Retomar quando"). Use os gatilhos padronizados da tabela abaixo para buscar.
+2. Se houver entrada com o gatilho atingido, **leve a decisão ao responsável antes de implementar**, com o contexto e as opções já documentadas nos links. Não decida sozinho e não implemente "provisoriamente" o que depende dela.
+3. Quando o responsável decidir: registre a decisão no lugar indicado (ADR, ata, RF ou registro de perguntas), mude o **Estado** aqui para `decidido`, com data e link, e mantenha a linha. Ela sai na próxima consolidação do `RESUMO.md`.
+4. Se a decisão for adiada de novo, atualize o gatilho e anote a data.
+
+### Gatilhos padronizados
+
+| Gatilho | Quando acontece |
+|---|---|
+| `IMPL:api-agente` | Início da implementação do assistente (épico do assistente ou PoC do AgentCore, `08-governanca/pesquisas` PES-02) |
+| `IMPL:identidade` | Início da implementação de `servico-identidade-familia`, das telas de entrada e convite nos apps, ou do Cognito no IaC |
+| `IMPL:web-admin-app` | Início das funcionalidades do backoffice além da fundação, ou da criação do pool de identidade do backoffice no IaC |
+| `FASE-1` | Início da Fase 1 (alimentação) do roadmap ou de `servico-alimentacao` |
+| `FASE-2` | Início da Fase 2 (saúde) do roadmap ou de `servico-saude` |
+| `DADOS-REAIS` | Antes de coletar dados reais (saúde, menores) em `prod`: beta pública ou lançamento |
+| `LOJAS` | Antes da primeira submissão às lojas (teste externo no TestFlight, teste fechado no Google Play) |
+| `REVISAO` | Próxima rodada de revisão do responsável (página de revisão em `99-temp/revisao-my-family-pal.html`) |
+
+## 1. Decisões adiadas pelo responsável
+
+| ID | Item adiado | O que falta decidir | Onde está o contexto | Retomar quando | Registrar a decisão em | Estado |
+|---|---|---|---|---|---|---|
+| ADI-001 | **ADR-0024: provedor de LLM** (Amazon Bedrock proposto) | Provedor e modelos do assistente; residência da inferência (hoje: região primária `us-east-1`, PQ-053); relação com a PoC do AgentCore. As metas de custo do LLM já foram aceitas (PQ-038: US$ 1/família/mês, teto US$ 3) | `03-arquitetura/01-sistema/02-decisoes-adr/0024-provedor-llm-amazon-bedrock.md`; `03-arquitetura/01-sistema/06-integracoes`; PQ-038, PQ-053 | `IMPL:api-agente` | ADR-0024 (aprovar, substituir ou reescrever) | adiado (2026-12-07) |
+| ADI-002 | **PQ-046: laço de agente próprio × framework de agentes** | Laço próprio sobre a API Converse ou framework (e se um framework em Python justificaria exceção ao ADR-0016/0033) | Registro de perguntas, PQ-046; `03-arquitetura/02-por-componente/api-agente` | `IMPL:api-agente` (junto com ADI-001) | Novo ADR ou ADR-0024 | adiado (2026-12-07) |
+| ADI-003 | **Revisão do módulo 01: identidade e família** (RFs) | Aprovar os RFs do módulo. As decisões das PQ-020 a 026, 028, 030, 051, 059 e 060 já foram aplicadas nele | `01-requisitos-funcionais/01-identidade-e-familia/` | `IMPL:identidade` | Status dos RFs + ata | adiado (2026-12-07) |
+| ADI-004 | **Revisão do módulo 04: assistente de IA** (RFs) | Aprovar os RFs, o catálogo de ferramentas e os níveis de confirmação. PQ-039, 040 e 041 já aplicadas | `01-requisitos-funcionais/04-assistente-ia/` | `IMPL:api-agente` | Status dos RFs + ata | adiado (2026-12-07) |
+| ADI-005 | **Revisão do módulo 02: alimentação** (RFs) | Aprovar os RFs (catálogo de alimentos dos EUA, receitas, metas de macros, cardápio semanal, replicar refeição). PQ-145 e 147 já aplicadas; as perguntas ALI-P-* abertas entram nesta revisão | `01-requisitos-funcionais/02-alimentacao/` | `FASE-1` | Status dos RFs + ata | adiado (2026-12-07) |
+| ADI-006 | **Revisão do módulo 03: saúde e exercícios** (RFs) | Aprovar os RFs (treinos, objetivos, progresso); perguntas SAU-P-* abertas | `01-requisitos-funcionais/03-saude-e-exercicios/` | `FASE-2` | Status dos RFs + ata | adiado (2026-12-07) |
+| ADI-007 | **Revisão do módulo 05: backoffice** (RFs) | Aprovar os RFs (catálogo base, usuários e famílias, monitoramento do assistente, dashboard de custos da PQ-038); perguntas BKO-P-* abertas | `01-requisitos-funcionais/05-backoffice/` | `IMPL:web-admin-app` | Status dos RFs + ata | adiado (2026-12-07) |
+| ADI-008 | **PQ-063: administradores e IdP do backoffice** | Quem são os administradores iniciais; IdP (usuário e senha + MFA no pool, ou Google corporativo federado); papéis de operador; capacidade `gestao-de-operadores` | Registro, PQ-063; ADR-0015 (pool separado com MFA); `01-requisitos-funcionais/05-backoffice` (BKO-P-01) | `IMPL:web-admin-app` | ADR-0015 (evolução) + RF do backoffice | adiado (2026-12-07) |
+| ADI-009 | **PQ-050: validação jurídica de privacidade** | Validação por advogado das regras de dados de menores e de saúde. Com o mercado primário nos EUA (PQ-001) e os dados em `us-east-1` (PQ-067), o escopo passa a ser **COPPA e leis estaduais dos EUA**, mais a LGPD para usuários no Brasil (transferência internacional). Quem é o responsável por privacidade (DPO) e qual é o canal do titular | `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`; riscos; PQ-050, PQ-051 (termos e política) | `DADOS-REAIS` | RNF de privacidade + ata | adiado (2026-12-07) |
+| ADI-010 | **PQ-054: políticas de público infantil das lojas** | Se menores com conta vinculada enquadram o app nas políticas infantis do Google Play e da App Store, e se isso restringe analytics e SDKs (Firebase, GA4) | Registro, PQ-054; `03-arquitetura/01-sistema/06-integracoes`; ADR-0012 | `LOJAS` (e antes de ativar analytics nos apps) | RNF de privacidade e de componente + ADR-0012 | adiado (2026-12-07) |
+
+## 2. Revisões pendentes (ainda não revisadas pelo responsável)
+
+Não foram adiadas: foram produzidas depois da rodada de revisão ou ficaram fora dela. Entram na próxima rodada (`REVISAO`).
+
+| ID | O quê | Por que está pendente | Onde | Retomar quando |
+|---|---|---|---|---|
+| REV-001 | ADRs 0031–0034 (mobile multi-modular, web hexagonal com microfrontends, Fastify hexagonal, monorepo pnpm/Node 26) | Criados na iteração 06, depois da revisão | `03-arquitetura/01-sistema/02-decisoes-adr/` | `REVISAO` |
+| REV-002 | ADRs 0035 (ambiente local completo) e 0036 (workflows, templates de PR, testes locais) | Criados nesta iteração para incorporar o pedido de alterações em qualidade/CI | idem | `REVISAO` |
+| REV-003 | 20 escolhas técnicas da iteração 06 (três contrariam documentos) | Listadas na ata da iteração 06, seção 2 | `08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md` | `REVISAO` |
+| REV-004 | 72 documentos que você aprovou na versão da iteração 05 e que a iteração 06 alterou depois. Não foram marcados como `aprovado` | A aprovação valeu para o texto anterior | Lista no log da iteração 07 (`logs/2026-12-07-07-incorporacao-da-revisao.md`) | `REVISAO` |
+| REV-005 | Perguntas de prioridade Média e Baixa (PQ-001 a 147) e as PQ-148 a 197 da iteração 06 | A revisão cobriu só as 33 de prioridade Alta | Registro de perguntas, filtro por estado `aberta` | Pelo gatilho de cada uma (seção 3) ou `REVISAO` |
+
+## 3. Perguntas abertas por gatilho
+
+Gerado a partir de `08-governanca/backlog/perguntas-em-aberto.md` em 2026-12-07 (coluna "Bloqueia"). O registro é a fonte: confira o estado lá antes de usar esta lista.
+
+| Bloqueia | Gatilho de retomada | Alta | Média | Baixa |
+|---|---|---|---|---|
+| VIS-FASE-0 | Fase 0 — fundação (nuvem, identidade, apps, assistente mínimo) | PQ-148, PQ-180, PQ-182, PQ-188, PQ-191, PQ-199, PQ-204, PQ-215, PQ-221 | PQ-002, PQ-003, PQ-004, PQ-009, PQ-010, PQ-017, PQ-027, PQ-029, PQ-031, PQ-037, PQ-137, PQ-138, PQ-042, PQ-047, PQ-052, PQ-055, PQ-056, PQ-057, PQ-058, PQ-062, PQ-064, PQ-065, PQ-070, PQ-072, PQ-074, PQ-075, PQ-079, PQ-080, PQ-083, PQ-085, PQ-088, PQ-089, PQ-090, PQ-091, PQ-092, PQ-095, PQ-098, PQ-099, PQ-101, PQ-133, PQ-134, PQ-136, PQ-150, PQ-151, PQ-153, PQ-158, PQ-159, PQ-160, PQ-162, PQ-163, PQ-164, PQ-166, PQ-167, PQ-168, PQ-169, PQ-171, PQ-172, PQ-175, PQ-177, PQ-178, PQ-179, PQ-181, PQ-183, PQ-184, PQ-186, PQ-187, PQ-189, PQ-190, PQ-192, PQ-194, PQ-198, PQ-201, PQ-203, PQ-205, PQ-206, PQ-208, PQ-211, PQ-212, PQ-214, PQ-218, PQ-219, PQ-223, PQ-225, PQ-226, PQ-227, PQ-228, PQ-229, PQ-231 | PQ-006, PQ-016, PQ-032, PQ-033, PQ-034, PQ-035, PQ-036, PQ-139, PQ-044, PQ-049, PQ-140, PQ-066, PQ-071, PQ-076, PQ-077, PQ-081, PQ-082, PQ-142, PQ-086, PQ-087, PQ-093, PQ-094, PQ-096, PQ-097, PQ-100, PQ-102, PQ-103, PQ-104, PQ-135, PQ-152, PQ-154, PQ-155, PQ-157, PQ-165, PQ-170, PQ-173, PQ-193, PQ-195, PQ-196, PQ-209, PQ-213, PQ-216, PQ-217, PQ-222, PQ-224, PQ-230 |
+| VIS-FASE-1 | Fase 1 — alimentação (`FASE-1`) | — | PQ-141, PQ-149, PQ-200, PQ-207, PQ-210 | PQ-008, PQ-018, PQ-019, PQ-045, PQ-084, PQ-105, PQ-107, PQ-108, PQ-109, PQ-110, PQ-111, PQ-113, PQ-114, PQ-115, PQ-116, PQ-117, PQ-118, PQ-119, PQ-120, PQ-121, PQ-143, PQ-132, PQ-161, PQ-174, PQ-176, PQ-185, PQ-202, PQ-220 |
+| VIS-FASE-2 | Fase 2 — saúde (`FASE-2`) | — | — | PQ-124, PQ-125, PQ-126, PQ-127, PQ-128, PQ-129, PQ-130, PQ-131, PQ-156 |
+| VIS-FASE-3 | Antes da fase correspondente do roadmap | — | — | PQ-005, PQ-007, PQ-014, PQ-015, PQ-043 |
+| VIS-FASE-4 | Antes da fase correspondente do roadmap | — | — | PQ-012 |
+| VIS-FASE-5 | Antes da fase correspondente do roadmap | — | — | PQ-013 |
+| VIS-FASE-6 | Antes da fase correspondente do roadmap | — | — | PQ-011 |
+| — | Antes da fase correspondente do roadmap | — | — | PQ-197 |
+
+Total ainda aberto: **194 perguntas**. Destas, 15 estão `encaminhadas` (já têm proposta em RNF/ADR; aprovar a proposta fecha a pergunta): PQ-047, PQ-052, PQ-057, PQ-070, PQ-076, PQ-079, PQ-082, PQ-087, PQ-091, PQ-094, PQ-101, PQ-102, PQ-155, PQ-157, PQ-198.
+
+Regra prática: as de **Alta** da Fase 0 devem ser levadas ao responsável antes de iniciar o épico correspondente do backlog (`08-governanca/backlog/README.md`); as de Média/Baixa, no gatilho da fase ou na próxima rodada de revisão (`REVISAO`).
+

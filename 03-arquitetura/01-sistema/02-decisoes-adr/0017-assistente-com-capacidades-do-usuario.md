@@ -1,9 +1,10 @@
 ---
 id: ADR-0017
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 02-requisitos-nao-funcionais/01-sistema/seguranca, ADR-0015]
 afeta: [api-agente, servico-identidade-familia, servico-alimentacao, servico-saude, app-android, app-ios, web-app]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0017 — O assistente age com as capacidades do usuário (repasse do token no MVP)

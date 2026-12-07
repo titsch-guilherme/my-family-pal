@@ -82,6 +82,10 @@ Gerado e publicado pelo IaC (`/app/config.json`, `no-cache`). Alterar a URL de u
 
 (Alarmes a criar com o RUM/Synthetics — ADR-0012.)
 
+## Ambiente local e evidências de teste
+
+- Para mudanças que atravessam serviços, rode o ambiente local completo ([`codigo/ambiente-local`](../../../../codigo/ambiente-local/README.md), ADR-0035) em vez de depender do `dev`; anexe screenshots ao PR quando a tela mudar (ADR-0036).
+
 ## Troubleshooting
 
 | Sintoma | Causa provável | Diagnóstico | Correção |

@@ -34,7 +34,7 @@ Sem estimativas e sem datas. A coluna "Depende de" indica ordem lógica; "Bloque
 | Orçamentos (Budgets), detecção de anomalia e tags de custo por conta | RNF-CUSTOS-003/004/005 |
 | Registrar domínio/zona Route 53 `my-family-pal.com` na conta `mfp-shared` e delegar `dev.` | ADR-0003 |
 
-Bloqueado por: região primária, orçamento por ambiente, Control Tower sim/não, e-mails raiz, acesso a `prod` (ver PQ de infraestrutura na seção 6 do registro).
+Região primária (`us-east-1`) e orçamento (dev US$ 20, prod US$ 50) decididos em 2026-12-07. Bloqueado por: Control Tower sim/não, e-mails raiz, acesso a `prod` (ver PQ de infraestrutura na seção 6 do registro).
 
 ### EP-02 — Infraestrutura como código e pipeline
 
@@ -175,6 +175,79 @@ Bloqueado por: validação jurídica de LGPD, consentimento, retenção, políti
 
 PoC de AgentCore, base de alimentos e validação das hipóteses `VIS-HIP-01/05/06/07` da Fase 0: ver [`pesquisas`](../pesquisas/README.md).
 
+## Itens novos da revisão do responsável (iteração 07, 2026-12-07)
+
+Itens derivados das decisões de [`atas-e-decisoes/2026-12-07-revisao-do-responsavel.md`](../atas-e-decisoes/2026-12-07-revisao-do-responsavel.md). Sem estimativas. Origem em PQ respondidas ou ADRs 0035 e 0036 (`proposto`).
+
+### EP-14 — Autenticação com e-mail e senha (mitigação da Diretriz 4.8)
+
+| Item | Origem |
+|---|---|
+| Criar usuário com e-mail e senha (Cognito) em todas as plataformas | PQ-059; RISCO-001 |
+| Vincular conta Google a usuário existente | PQ-059 |
+| Criar senha para usuário autenticado via Google | PQ-059 |
+| Rever `RF-IDF-AUTH-003` ("login só Google") e as telas de login com o login equivalente | PQ-059; RISCO-001 |
+
+Depende de: EP-04. Se a App Store ainda exigir Sign in with Apple, abrir item para Apple como IdP.
+
+### EP-15 — Monitoramento de custos (AWS e LLM) e orçamentos
+
+| Item | Origem |
+|---|---|
+| Dashboard de custos AWS e LLM (no `web-admin-app` ou num app de infra, PQ-198) | PQ-038 |
+| Budgets: **dev US$ 20/mês e prod US$ 50/mês**, com alarmes e detecção de anomalia | PQ-068; RNF-CUSTOS-003 |
+| Conferir se o custo ocioso de `prod` cabe no orçamento (PQ-199) | PQ-068, PQ-069 |
+
+Depende de: EP-01, EP-10.
+
+### EP-16 — Internacionalização, unidades e catálogo dos EUA
+
+| Item | Origem |
+|---|---|
+| i18n en-US e pt-BR desde o início em todos os clientes (idioma e formatação) | PQ-147; PQ-001 |
+| Unidade de medida configurável, com armazenamento em SI e conversão só na apresentação | PQ-147 |
+| Catálogo de alimentos dos EUA (USDA FoodData Central, Open Food Facts), TACO/TBCA como secundária | PQ-147; PES-03; PQ-200 |
+
+Depende de: EP-07. Bloqueado por: fonte do catálogo dos EUA (PQ-200).
+
+### EP-17 — Perfil: sair da família, excluir conta e termos de uso
+
+| Item | Origem |
+|---|---|
+| Itens "Sair da família" e "Excluir conta" no perfil; ao excluir a conta, os dados do usuário na família também são excluídos | PQ-030 |
+| Termos de uso e política de privacidade (landing e apps) | PQ-051 |
+| Aviso (disclaimer) ao marcar que o novo membro é menor de idade | PQ-051 |
+
+Depende de: EP-05, EP-12. Relacionado: página pública de exclusão de conta (PQ-180).
+
+### EP-18 — Replicar/duplicar refeição ou cardápio
+
+| Item | Origem |
+|---|---|
+| Feature "replicar/duplicar" refeição ou cardápio anterior (ex.: a janta de ontem como almoço de hoje) | PQ-145 |
+
+Fase 1 (alimentação); sem tipo especial "sobra". Depende de: módulo de alimentação (revisão adiada).
+
+### EP-19 — Ambiente local completo e workflows do GitHub
+
+| Item | Origem |
+|---|---|
+| Subir todo o ambiente localmente para mudanças transversais sem depender do `dev` (`codigo/ambiente-local/`) | ADR-0035 |
+| Workflows de CI/CD (`.github/workflows/ci-<componente>.yml`, `deploy-dev.yml`, `deploy-prod.yml`, reutilizáveis `_*.yml`) | ADR-0036 |
+| Templates de PR por aplicação (`.github/PULL_REQUEST_TEMPLATE/<componente>.md`) com Definition of Done e evidências de testes de dispositivo | ADR-0036; RISCO-028 |
+| MCP do Xcode para testes locais de iOS | ADR-0036 |
+
+Depende de: EP-02 (a estrutura de pastas pode começar antes).
+
+### EP-20 — Analytics (GA4) com consentimento e restrição de `dev`
+
+| Item | Origem |
+|---|---|
+| Google Analytics 4 nos frontends web (landing, web-app, web-admin-app), com consentimento (PQ-201) | Revisão da observabilidade (2026-12-07); PQ-055 |
+| `dev` só com contas Google convidadas, com WAF/allowlist opcional | PQ-073 |
+
+Depende de: EP-03, EP-10. Bloqueado por: política de público infantil das lojas (PQ-054, adiada) para os apps.
+
 ## Fases 1 e 2 (ainda sem backlog)
 
 As capacidades de `01-requisitos-funcionais/02-alimentacao` (`VIS-FASE-1`) e `01-requisitos-funcionais/03-saude-e-exercicios` (`VIS-FASE-2`), e a gestão do catálogo base em `05-backoffice`, já estão escritas em `rascunho`, mas dependem das perguntas PQ-107 a PQ-136 (e de PQ-018, PQ-019, PQ-028) do [registro](perguntas-em-aberto.md). Os épicos dessas fases entram aqui quando as sugestões forem confirmadas e os contratos dos serviços `servico-alimentacao` e `servico-saude` estiverem no catálogo de `03-arquitetura/01-sistema/03-cqrs-e-eventos`.
@@ -186,6 +259,7 @@ EP-01 ─► EP-02 ─► EP-03 ─► EP-04 ─► EP-05 ─► EP-06
                      │              └──────► EP-09
                      ├─► EP-08       EP-04/05 ─► EP-07, EP-11
                      └─► EP-10       EP-12 e EP-13 em paralelo
+                                    EP-14 a EP-20 (iteração 07): ver a seção própria
 ```
 
 ## Perguntas em aberto

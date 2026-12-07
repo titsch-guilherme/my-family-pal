@@ -1,9 +1,10 @@
 ---
 id: DS-COMP-COMPOSER
-status: rascunho
+status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/prototipos/0-prototipo-inicial, 05-design/conversa-com-assistente/README, 01-requisitos-funcionais/04-assistente-ia]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Composer

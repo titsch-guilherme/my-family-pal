@@ -27,7 +27,7 @@ Operador com papel Suporte ou Administrador da plataforma; Auditor lê a trilha 
 | RF-BKO-USUARIO-005 | Bloquear e desbloquear família | [sugestão BKO-P-09] | rascunho |
 | RF-BKO-USUARIO-006 | Ações de suporte: revogar sessões e cancelar convite pendente | [sugestão BKO-P-05] | rascunho |
 | RF-BKO-USUARIO-007 | Trilha de auditoria das ações dos operadores | stub inicial ("auditoria de contas"); [sugestão BKO-P-10] | rascunho |
-| RF-BKO-USUARIO-008 | Apoiar pedidos de privacidade (exportação e exclusão) | `IDF-P-13`; [sugestão BKO-P-06] | rascunho |
+| RF-BKO-USUARIO-008 | Apoiar pedidos de privacidade (exportação e exclusão) | `IDF-P-13`; (decidido em 2026-12-07, PQ-030) | rascunho |
 
 ## Documentos
 

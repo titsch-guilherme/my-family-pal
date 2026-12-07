@@ -1,9 +1,10 @@
 ---
 id: ADR-0025
-status: proposto
+status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/design-system/plataformas, 02-requisitos-nao-funcionais/01-sistema/manutenibilidade, 02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0025 — Tokens como fonte única e geração para as plataformas com Style Dictionary

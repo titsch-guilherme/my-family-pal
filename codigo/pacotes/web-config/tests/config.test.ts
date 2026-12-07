@@ -16,7 +16,7 @@ const prod = {
   },
   remotes: { family: '/app/remotes/family/mf-manifest.json' },
   flags: { 'family.invites': true, 'menu.maxDays': 7 },
-  telemetry: { sink: 'rum', sampleRate: 0.2, rum: { applicationId: 'app-1', region: 'sa-east-1' } },
+  telemetry: { sink: 'rum', sampleRate: 0.2, rum: { applicationId: 'app-1', region: 'us-east-1' } },
 };
 
 describe('parseRuntimeConfig', () => {

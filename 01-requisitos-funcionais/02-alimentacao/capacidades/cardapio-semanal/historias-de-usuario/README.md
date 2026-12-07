@@ -56,7 +56,7 @@ Cenário: Sem receitas
 
 **Como** membro adulto, **quero** ver quanto das metas de cada pessoa o cardápio atende em cada dia, **para** saber se o plano é bom.
 
-- Origem: protótipo `Cardapio.dc.html` ("Metas atendidas no dia": Prot. 98% Carb. 97% Gord. 96% por membro); [sugestão ALI-P-03], [sugestão ALI-P-17]. Regras: `RN-ALI-CARDAPIO-005`, `RN-ALI-MACRO-006`.
+- Origem: protótipo `Cardapio.dc.html` ("Metas atendidas no dia": Prot. 98% Carb. 97% Gord. 96% por membro); [sugestão ALI-P-03]; (decidido em 2026-12-07, PQ-028). Regras: `RN-ALI-CARDAPIO-005`, `RN-ALI-MACRO-006`.
 
 ```gherkin
 Cenário: Cobertura do dia
@@ -67,7 +67,7 @@ Cenário: Cobertura do dia
 
 Cenário: Valores da meta não aparecem
   Dado que o usuário é "Guilherme" e "Marina" é adulta
-  Então ele vê a cobertura % de Marina, não a meta em gramas
+  Então ele vê a cobertura % de Marina; os gramas da meta dela também são visíveis a adultos (PQ-028)
 
 Cenário: Membro sem meta
   Dado que "Pedro" não tem meta
@@ -93,7 +93,7 @@ Cenário: Ajustar porção manualmente
 
 Cenário: Receita de categoria incompatível
   Quando o usuário escolhe uma receita "Lanche" para o jantar
-  Então o app avisa que a categoria não combina e pede confirmação (permitido) [sugestão ALI-P-01]
+  Então o app avisa que a categoria não combina e pede confirmação (permitido)
 ```
 
 ### RF-ALI-CARDAPIO-005 — Aprovar o cardápio
@@ -192,18 +192,37 @@ Cenário: Poucas receitas
   Então o app repete receitas acima do limite de variedade e avisa
 ```
 
-### RF-ALI-CARDAPIO-010 — Marcar uma refeição como sobra de outra [sugestão ALI-P-01]
+### RF-ALI-CARDAPIO-010 — Replicar (duplicar) uma refeição
 
-**Como** membro adulto, **quero** indicar que o almoço de hoje é a sobra do jantar de ontem, **para** cozinhar uma vez só.
+**Como** membro adulto, **quero** copiar a refeição de ontem (por exemplo, a janta) para outra refeição de hoje (por exemplo, o almoço), **para** cozinhar uma vez só e planejar mais rápido.
 
-- Origem: hipótese a validar (rotina familiar comum); [sugestão ALI-P-01]. Regras: `RN-ALI-CARDAPIO-012`.
+- Origem: (decidido em 2026-12-07, PQ-145). Regras: `RN-ALI-CARDAPIO-012`. Status: proposto (feature de backlog, a detalhar). Substitui o antigo tipo "sobra", que deixa de existir.
 
 ```gherkin
-Cenário: Sobra
+Cenário: Replicar uma refeição
   Dado que o jantar de segunda é "Frango ao curry com arroz integral"
-  Quando o usuário marca o almoço de terça como "sobra do jantar de segunda"
-  Então o almoço de terça usa a mesma receita e as mesmas porções
-  E a cobertura de terça considera essas porções
+  Quando o usuário escolhe "Replicar" no jantar de segunda e seleciona o almoço de terça como destino
+  Então o almoço de terça passa a ter a mesma receita e as mesmas porções, como uma refeição comum
+  E a cobertura de terça é recalculada com as metas vigentes
+
+Cenário: Cópia independente
+  Dado que o almoço de terça foi replicado do jantar de segunda
+  Quando o usuário altera ou remove o jantar de segunda
+  Então o almoço de terça não muda
+```
+
+### RF-ALI-CARDAPIO-012 — Replicar (duplicar) um cardápio semanal anterior
+
+**Como** membro adulto, **quero** copiar o cardápio de uma semana anterior para outra semana, **para** repetir uma semana que funcionou.
+
+- Origem: (decidido em 2026-12-07, PQ-145). Regras: `RN-ALI-CARDAPIO-012`, `RN-ALI-CARDAPIO-011`. Status: proposto (feature de backlog, a detalhar).
+
+```gherkin
+Cenário: Replicar a semana passada
+  Dado que existe cardápio da semana passada
+  Quando o usuário escolhe "Replicar cardápio" e seleciona a semana atual como destino
+  Então a semana atual recebe as refeições copiadas, em Rascunho, com cobertura recalculada
+  E, se a semana atual já tinha cardápio, o app pede confirmação simples antes de substituí-lo
 ```
 
 ### RF-ALI-CARDAPIO-011 — Consultar o cardápio de hoje

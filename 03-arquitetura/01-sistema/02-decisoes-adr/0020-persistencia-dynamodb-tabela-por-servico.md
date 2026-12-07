@@ -1,9 +1,10 @@
 ---
 id: ADR-0020
-status: proposto
+status: aprovado
 deriva_de: [02-requisitos-nao-funcionais/01-sistema/custos, 02-requisitos-nao-funcionais/01-sistema/escalabilidade, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, ADR-0019]
 afeta: [servicos-cqrs, api-agente, codigo/infra]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0020 — Persistência: DynamoDB on-demand, tabelas por serviço, estado atual + outbox, chave por família

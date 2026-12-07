@@ -1,9 +1,10 @@
 ---
 id: ADR-0018
-status: proposto
+status: aprovado
 deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas, 02-requisitos-nao-funcionais/01-sistema/compatibilidade, 02-requisitos-nao-funcionais/01-sistema/manutenibilidade]
 afeta: [servicos-cqrs, api-agente, app-android, app-ios, web-app, web-admin-app, codigo/contratos]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0018 — Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema

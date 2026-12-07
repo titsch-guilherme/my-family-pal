@@ -1,9 +1,10 @@
 ---
 id: VIS-PROPOSTA-DE-VALOR
-status: rascunho
+status: aprovado
 deriva_de: [00-visao/README.md, 98-prompt/2026-12-07-001-initial-review.md]
 afeta: [01-requisitos-funcionais, 02-requisitos-nao-funcionais, 05-design]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Proposta de valor
@@ -40,7 +41,7 @@ Os dois primeiros recortes do problema, escolhidos para começar:
 | Menores | Têm perfil gerenciado pelo responsável; podem ou não ter conta Google (Maya, VIS-PER-03) | Normalmente não usam o app no início; o responsável registra por eles |
 | Adolescentes com conta própria | Acompanham o próprio perfil, ainda gerenciado por um responsável (arquétipo Theo, VIS-PER-04) | Uso no próprio celular, com autonomia parcial |
 
-Detalhes em [`personas-e-jornadas`](../personas-e-jornadas/README.md). A família-alvo inicial é a do responsável pelo produto: dois adultos com metas calóricas bem diferentes (cerca de 2.800 kcal e 1.500 a 1.800 kcal) e uma criança de 2 anos e meio que come a mesma comida com restrições, moradores dos EUA e falantes de português. Esse perfil mostra que o valor do cardápio único está em **atender metas muito diferentes com a mesma refeição**. Quem mais o produto atende é pergunta em aberto (`VIS-PQ-01` em [`00-visao/README.md`](../README.md#perguntas-em-aberto)).
+Detalhes em [`personas-e-jornadas`](../personas-e-jornadas/README.md). A família-alvo inicial é a do responsável pelo produto: dois adultos com metas calóricas bem diferentes (cerca de 2.800 kcal e 1.500 a 1.800 kcal) e uma criança de 2 anos e meio que come a mesma comida com restrições, moradores dos EUA e falantes de português. Esse perfil mostra que o valor do cardápio único está em **atender metas muito diferentes com a mesma refeição**. O público-alvo são famílias com crianças que precisam de uma gestão mais ativa da casa, com EUA como mercado primário e Brasil como secundário, em inglês e português desde o início (`VIS-PQ-01` e `VIS-PQ-04`, respondidas em 2026-12-07; ver [`00-visao/README.md`](../README.md#perguntas-em-aberto)).
 
 ## 3. Proposta de valor em uma frase
 

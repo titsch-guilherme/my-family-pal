@@ -22,14 +22,15 @@ Administrador e membro adulto (geram, ajustam, aprovam [sugestão ALI-P-05]); to
 |---|---|---|---|
 | RF-ALI-CARDAPIO-001 | Ver o cardápio da semana | protótipo `Cardapio` | rascunho |
 | RF-ALI-CARDAPIO-002 | Gerar o cardápio da semana | pedido (iteração 1), protótipo `Assistente` | rascunho |
-| RF-ALI-CARDAPIO-003 | Ver a cobertura das metas por membro e por dia | protótipo `Cardapio`; [sugestão ALI-P-03], [sugestão ALI-P-17] | rascunho |
+| RF-ALI-CARDAPIO-003 | Ver a cobertura das metas por membro e por dia | protótipo `Cardapio`; [sugestão ALI-P-03]; (decidido em 2026-12-07, PQ-028) | rascunho |
 | RF-ALI-CARDAPIO-004 | Ajustar uma refeição | protótipo `Cardapio`; [sugestão ALI-P-05] | rascunho |
 | RF-ALI-CARDAPIO-005 | Aprovar o cardápio | protótipo `Cardapio` ("Aprovar cardápio da semana"); [sugestão ALI-P-05] | rascunho |
 | RF-ALI-CARDAPIO-006 | Gerar de novo, substituindo o cardápio existente | protótipo `Assistente`; derivado | rascunho |
 | RF-ALI-CARDAPIO-007 | Gerar com preferências pontuais | protótipo `Assistente` ("sem peixe"); [sugestão ALI-P-06] | rascunho |
 | RF-ALI-CARDAPIO-008 | Navegar entre semanas e consultar semanas passadas | derivado; [sugestão ALI-P-20] | rascunho |
 | RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | derivado; [sugestão ALI-P-07] | rascunho |
-| RF-ALI-CARDAPIO-010 | Marcar uma refeição como sobra de outra | hipótese a validar (rotina familiar comum); [sugestão ALI-P-01] | rascunho |
+| RF-ALI-CARDAPIO-010 | Replicar (duplicar) uma refeição de outro dia ou refeição | (decidido em 2026-12-07, PQ-145): entra como feature de backlog, substitui o antigo tipo "sobra" | proposto |
+| RF-ALI-CARDAPIO-012 | Replicar (duplicar) um cardápio semanal anterior | (decidido em 2026-12-07, PQ-145) | proposto |
 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | jornada `VIS-JOR-04` ("O que tem para o jantar hoje?") | rascunho |
 
 ## Documentos
@@ -46,4 +47,4 @@ Administrador e membro adulto (geram, ajustam, aprovam [sugestão ALI-P-05]); to
 - **Dado sensível:** a cobertura revela algo sobre metas de saúde: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (`RN-ALI-MACRO-006`).
 - RNF: `02-requisitos-nao-funcionais/01-sistema/desempenho` (tempo de geração), `02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs`.
 - Arquitetura: `03-arquitetura/01-sistema/03-cqrs-e-eventos` (contratos de geração e aprovação).
-- Perguntas em aberto: `ALI-P-01` a `ALI-P-08`, `ALI-P-17`, `ALI-P-20` no [README do módulo](../../README.md#perguntas-em-aberto).
+- Perguntas em aberto: `ALI-P-02` a `ALI-P-08`, `ALI-P-20` (`ALI-P-01` e `ALI-P-17`: decididas, PQ-145 e PQ-028) no [README do módulo](../../README.md#perguntas-em-aberto).

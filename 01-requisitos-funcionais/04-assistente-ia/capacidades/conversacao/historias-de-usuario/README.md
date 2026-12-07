@@ -154,7 +154,7 @@ Cenário: Pedido com várias ações e falha parcial
   Então o assistente informa quais foram concluídas e qual falhou
 ```
 
-### RF-IA-CONVERSA-009 — Histórico da conversa [sugestão IA-P-01]
+### RF-IA-CONVERSA-009 — Histórico da conversa (decidido em 2026-12-07, PQ-039)
 
 **Como** membro, **quero** ver minhas conversas anteriores, **para** retomar um pedido.
 
@@ -169,6 +169,10 @@ Cenário: Histórico privado
 Cenário: Apagar histórico
   Dado que a Marina escolhe apagar o histórico
   Então as conversas deixam de aparecer para ela e seguem a política de exclusão de privacidade
+
+Cenário: Retenção
+  Dado que uma conversa tem mais de 90 dias
+  Então ela é removida automaticamente do histórico
 ```
 
 ### RF-IA-CONVERSA-010 — Ações que dependem do dispositivo

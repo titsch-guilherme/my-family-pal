@@ -26,8 +26,8 @@ Cenário: Sem objetivos
   Então vê "Nenhum objetivo ainda" e a ação "Novo objetivo"
 
 Cenário: Outro adulto
-  Dado que o usuário é "Ana"
-  Então ela não vê os objetivos do Bruno [sugestão SAU-P-01]
+  Dado que o usuário é "Ana" e o Bruno é adulto da família
+  Então ela vê os objetivos do Bruno (decidido em 2026-12-07, PQ-028 e PQ-144)
 ```
 
 ### RF-SAU-OBJETIVO-002 — Criar objetivo
@@ -56,7 +56,7 @@ Cenário: Alvo igual ao valor atual
 
 Cenário: Menor com conta vinculada
   Dado que o usuário é menor com conta vinculada
-  Então "Novo objetivo" não é oferecido [sugestão IDF-P-09]
+  Então "Novo objetivo" não é oferecido (decidido em 2026-12-07, PQ-026)
 ```
 
 ### RF-SAU-OBJETIVO-003 — Ver andamento do objetivo

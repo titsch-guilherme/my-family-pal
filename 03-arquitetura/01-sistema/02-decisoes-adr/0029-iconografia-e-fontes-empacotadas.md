@@ -1,9 +1,10 @@
 ---
 id: ADR-0029
-status: proposto
+status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/backup-claude-artifacts/design-system/README, 05-design/design-system/plataformas]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0029 — Iconografia única (Lucide) e fontes empacotadas (DM Sans e Fraunces)

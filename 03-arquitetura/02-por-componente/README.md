@@ -1,9 +1,10 @@
 ---
 id: ARQ-POR-COMPONENTE
-status: proposto
+status: aprovado
 deriva_de: [03-arquitetura/README.md, 03-arquitetura/01-sistema/01-contexto-e-visao-geral]
 afeta: [landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Arquitetura por componente
@@ -21,3 +22,21 @@ Arquitetura interna de cada componente: stack, camadas/módulos, autenticação,
 | `servicos-cqrs` | [`servicos-cqrs/`](servicos-cqrs/README.md) | `04-componentes/servicos-cqrs/` | `codigo/servicos/servicos-cqrs/<servico>` | 0006, 0016, 0018, 0019, 0020 |
 
 Todos os componentes seguem os padrões obrigatórios de observabilidade em [`../01-sistema/08-observabilidade-e-feature-toggles/`](../01-sistema/08-observabilidade-e-feature-toggles/README.md).
+
+## CI, templates de PR e ambiente local
+
+Cada componente tem uma seção "CI e testes" no seu README. Convenção comum ([ADR-0036](../01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md), proposto):
+
+| Componente | Workflow de CI | Template de PR |
+|---|---|---|
+| `landing-page` | `ci-landing-page.yml` | `.github/PULL_REQUEST_TEMPLATE/landing-page.md` |
+| `web-app` | `ci-web-app.yml` | `.github/PULL_REQUEST_TEMPLATE/web-app.md` |
+| `web-admin-app` | `ci-web-admin-app.yml` | `.github/PULL_REQUEST_TEMPLATE/web-admin-app.md` |
+| `app-android` | `ci-app-android.yml` (lint + testes JVM + build, runner Linux, sem emulador) | `.github/PULL_REQUEST_TEMPLATE/app-android.md` |
+| `app-ios` | `ci-app-ios.yml` (só o que roda sem Mac) | `.github/PULL_REQUEST_TEMPLATE/app-ios.md` |
+| `api-agente` | `ci-api-agente.yml` | `.github/PULL_REQUEST_TEMPLATE/api-agente.md` |
+| `servicos-cqrs` | `ci-servicos.yml` (matriz por serviço) + `ci-contratos.yml` | `.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md` |
+
+- Workflows em `.github/workflows/`, com filtro de caminho em `codigo/...`; deploy por `deploy-dev.yml` (após merge, só o que mudou) e `deploy-prod.yml` (aprovação manual no environment `prod`); reutilizáveis `_node.yml`, `_cdk-deploy.yml`, `_frontend-deploy.yml`. Infra (`ci-infra.yml`) e docs (`ci-docs.yml`) não são componentes desta pasta.
+- Testes com emulador/simulador e builds de loja dos apps mobile **rodam só localmente** (Mac do desenvolvedor, no caso do iOS); as evidências (logs, screenshots, vídeos/relatórios) são anexadas ao PR.
+- Mudanças transversais são testadas no **ambiente local completo** ([ADR-0035](../01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md), proposto), sem depender de `dev`.

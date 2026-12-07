@@ -1,9 +1,10 @@
 ---
 id: GOV-README
-status: rascunho
+status: aprovado
 deriva_de: [AGENTS.md, 00-visao/roadmap/README.md]
 afeta: [todas as pastas]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # 08-governanca

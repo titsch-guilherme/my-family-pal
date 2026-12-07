@@ -1,9 +1,10 @@
 ---
 id: ARQ-ASSISTENTE-CAPACIDADES-DO-USUARIO
-status: proposto
+status: aprovado
 deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 03-arquitetura/01-sistema/05-seguranca-e-autenticacao]
 afeta: [api-agente, servico-identidade-familia, servico-alimentacao, servico-saude, web-app, app-android, app-ios]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Assistente com as capacidades do usuário
@@ -62,7 +63,7 @@ sequenceDiagram
 2. **Filtragem de ferramentas.** O catálogo de ferramentas é gerado dos schemas em `codigo/contratos/` (extensões `x-assistant.*`). A cada turno, o agente oferece ao modelo apenas: ferramentas com `exposed=true` ∩ escopos presentes no token ∩ regras por papel (ex.: `member` não recebe `ChangeMemberRole`). Isso reduz superfície e erros, mas **não é a barreira de segurança** — a barreira é o serviço.
 3. **Executor determinístico.** O modelo só *propõe* chamadas. O executor (código, não LLM) valida parâmetros contra o schema, fixa os parâmetros de contexto a partir do token e da família ativa da conversa, limita chamadas por turno e só chama o `/api` do próprio ambiente.
 4. **Chamada em nome do usuário.** O executor chama `/api` com o **access token do próprio usuário** (opção A da seção 4). Sem credencial de serviço com privilégio amplo.
-5. **Autorização final no serviço.** O serviço trata o agente como qualquer cliente: valida token e escopo (API Gateway) e decide com seus dados (pertença, papel, responsável). Um `403` volta ao modelo como resultado da ferramenta.
+5. **Autorização final no serviço.** O serviço trata o agente como qualquer cliente: valida token e escopo (API Gateway) e decide com seus dados (pertença, papel, responsável). Um `403` volta ao modelo como resultado da ferramenta. As regras são as da tabela de permissões em [`README.md` §2](README.md#2-autorização) (decisão de 2026-12-07): um adulto, e portanto o assistente dele, vê e edita os dados dos outros adultos da família, inclusive medidas (PQ-028/PQ-144); um menor com conta tem as restrições de PQ-026; nada além disso.
 6. **Confirmação de ações sensíveis.** Ferramentas com `x-assistant.confirmation` diferente de `none` (`simple`, `reinforced` ou `conditional`, conforme proposta em `03-arquitetura/01-sistema/03-cqrs-e-eventos/README.md` e níveis de `RF-IA-LIMITES-004`; ex.: exclusões, mudança de papel, saída da família, vínculo/desvínculo de conta, revogação, e qualquer escrita em dado de saúde de outro membro) viram `PendingAction` (hash de command + parâmetros, validade proposta 5 min). A confirmação é um **evento estruturado da UI** (botão, `pendingActionId`) em nova requisição autenticada — nunca texto interpretado pelo modelo. Regra adicional: qualquer escrita proposta **depois** de o turno ter lido conteúdo de terceiros (receitas, nomes, dados externos) exige confirmação, mesmo que a ferramenta normalmente não exija.
 7. **Defesa contra prompt injection.** Resultados de ferramentas e conteúdo de terceiros entram delimitados e marcados como dado; instruções de sistema fixas; Amazon Bedrock Guardrails (filtro de ataques de prompt e de conteúdo); nada disso é suficiente sozinho — a contenção real vem dos itens 2 a 6: mesmo um modelo totalmente manipulado só faz o que o usuário pode fazer, na família dele, com confirmação para o que é sensível.
 8. **Minimização.** O modelo recebe o mínimo necessário (IDs e campos pedidos); dados de saúde só quando a tarefa exige. O token nunca vai ao prompt, a logs ou ao armazenamento do agente; vive só na memória da requisição.
@@ -106,7 +107,7 @@ Para não travar essa evolução, desde já: serviços validam escopo por rota (
 
 ## Perguntas em aberto
 
-1. Lista final de ações sensíveis que exigem confirmação (proposta na seção 3, item 6) — validar com `01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites`.
-2. Confirmação por voz ou texto ("sim") é aceitável, ou só por botão na UI? A proposta é só por evento estruturado da UI.
+1. ~~Lista final de ações sensíveis que exigem confirmação~~ **Respondida (PQ-041, 2026-12-07):** proposta aceita; lote com mais de 5 alterações pede confirmação com lista; exclusão em massa só pela interface. A casa da lista é `01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites`.
+2. ~~Confirmação por voz ou texto ("sim") é aceitável, ou só por botão na UI?~~ **Respondida (PQ-040, 2026-12-07):** só por botão; vale até 5 min ou até novo pedido.
 3. O assistente fará ações agendadas/assíncronas no roadmap (lembretes, rotinas)? Se sim, a opção B entra antes.
-4. Cotas por usuário/família do assistente: o custo já tem teto proposto em `RNF-CUSTOS-006` e `RNF-AGENTE-CUSTOS-001` (tokens por turno, chamadas de ferramenta por turno, teto mensal por família); falta definir cota de mensagens por usuário e os valores finais (ligados ao modelo de monetização).
+4. Cotas por usuário/família do assistente: meta de US$ 1 e teto de US$ 3 por família/mês aceitos (PQ-038); o custo já tem teto proposto em `RNF-CUSTOS-006` e `RNF-AGENTE-CUSTOS-001` (tokens por turno, chamadas de ferramenta por turno, teto mensal por família); falta definir cota de mensagens por usuário e os valores finais (ligados ao modelo de monetização).

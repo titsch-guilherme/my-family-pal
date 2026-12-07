@@ -1,9 +1,10 @@
 ---
 id: GOV-PESQUISAS
-status: rascunho
+status: aprovado
 deriva_de: [00-visao/proposta-de-valor/README.md, 03-arquitetura/01-sistema/02-decisoes-adr/0007-compute-api-agente.md, 03-arquitetura/01-sistema/06-integracoes/README.md]
 afeta: [08-governanca/backlog, 03-arquitetura, 00-visao]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Pesquisas
@@ -16,7 +17,7 @@ Registro de pesquisas e provas de conceito (PoC) que reduzem incerteza antes de 
 |---|---|---|---|---|
 | PES-01 | Validação das hipóteses de produto `VIS-HIP-*` | Pesquisa com usuários | Metas de sucesso, ordem dos módulos, escopo | VIS-FASE-0 em diante |
 | PES-02 | PoC do Bedrock AgentCore Runtime | PoC técnica | ADR-0007 (alvo ou plano B), PQ-048 | VIS-FASE-0 |
-| PES-03 | Base de alimentos: TACO, TBCA, Open Food Facts | Análise de dados e licenças | Fonte do catálogo base (PQ-019, PQ-132) | VIS-FASE-1 |
+| PES-03 | Base de alimentos: USDA FoodData Central e Open Food Facts (EUA, prioridade); TACO e TBCA (Brasil, secundária) | Análise de dados e licenças | Fonte do catálogo base (PQ-019, PQ-132) | VIS-FASE-1 |
 | PES-04 | Viabilidade do deferred deep link e fluxo de convite sem app | PoC técnica | ADR-0023, `RF-IDF-CONVITE-004` | VIS-FASE-0 |
 | PES-05 | Modelos do Bedrock: disponibilidade por região, qualidade em pt-BR e custo | Benchmark | ADR-0024, ADR-0002, PQ-053 (residência) | VIS-FASE-0 |
 | PES-06 | UX do login Cognito (managed login) e Sign in with Apple | Protótipo e leitura de diretrizes | PQ-059 (Diretriz 4.8), PQ-060, ADR-0015 | VIS-FASE-0 |
@@ -61,14 +62,14 @@ Condiciona o ADR-0007 ("adoção condicionada a PoC com critérios de saída").
 
 Saída: aprovar ADR-0007 (alvo) ou ativar o plano B; responder "aceita-se o lock-in moderado do AgentCore?".
 
-## PES-03 — Base de alimentos (TACO, TBCA, Open Food Facts)
+## PES-03 — Base de alimentos (USDA FoodData Central, Open Food Facts; TACO e TBCA secundárias)
 
-Pergunta: qual fonte (ou combinação) forma o catálogo base de alimentos e de códigos de barras? Origem: `03-arquitetura/01-sistema/06-integracoes/README.md`; `ALI-P-12` e `BKO-P-02` (registro: PQ-019).
+Pergunta: qual fonte (ou combinação) forma o catálogo base de alimentos e de códigos de barras? **Prioridade (2026-12-07, PQ-147 e PQ-001): catálogo dos EUA primeiro** (USDA FoodData Central e Open Food Facts, que tem cobertura global e de produtos vendidos nos EUA); TACO e TBCA entram como fonte secundária quando o Brasil virar foco. Origem: `03-arquitetura/01-sistema/06-integracoes/README.md`; `ALI-P-12` e `BKO-P-02` (registro: PQ-019).
 
 | Critério | O que levantar |
 |---|---|
-| Cobertura | Quantidade de alimentos e de produtos com código de barras vendidos no Brasil; qualidade dos nutrientes (macros) |
-| Licença | TACO (uso e atribuição); TBCA (termos de uso); Open Food Facts (ODbL: atribuição e *share-alike* para bases derivadas) |
+| Cobertura | Quantidade de alimentos e de produtos com código de barras vendidos nos EUA (e, em segundo plano, no Brasil); unidades de medida (porções americanas, oz, cup) e conversão para SI (PQ-147); qualidade dos nutrientes (macros) |
+| Licença | USDA FoodData Central (domínio público, CC0); TACO (uso e atribuição); TBCA (termos de uso); Open Food Facts (ODbL: atribuição e *share-alike* para bases derivadas) |
 | Atualização | Frequência e forma de obtenção (dump, API) |
 | Qualidade | Amostra manual de produtos comuns; itens duplicados/incompletos |
 | Operação | Custo de hospedar a cópia local vs. consultar API externa; limites de uso |

@@ -27,8 +27,8 @@ Cenário: Sem treinos
   Então vê "Nenhum treino ainda" e a ação "Novo treino"
 
 Cenário: Outro adulto
-  Dado que o usuário é "Ana" e o treino é do "Bruno"
-  Então Ana não vê os treinos do Bruno [sugestão SAU-P-01]
+  Dado que o usuário é "Ana" e o treino é do "Bruno", ambos adultos da família
+  Então Ana vê os treinos do Bruno (decidido em 2026-12-07, PQ-028 e PQ-144)
 ```
 
 ### RF-SAU-TREINO-002 — Ver treino
@@ -65,7 +65,7 @@ Cenário: Treino sem exercícios
 
 Cenário: Menor com conta vinculada
   Dado que o usuário é menor com conta vinculada
-  Então "Novo treino" não é oferecido; o responsável cria o treino [sugestão IDF-P-09]
+  Então "Novo treino" não é oferecido; o responsável cria o treino (decidido em 2026-12-07, PQ-026)
 ```
 
 ### RF-SAU-TREINO-004 — Editar treino
@@ -133,7 +133,7 @@ Cenário: Sessão com ajustes
 
 Cenário: Menor com conta vinculada
   Dado que o usuário é menor com conta vinculada
-  Então ele pode registrar sessões dos próprios treinos [sugestão IDF-P-09]
+  Então ele pode registrar sessões dos próprios treinos (decidido em 2026-12-07, PQ-026)
 ```
 
 ### RF-SAU-TREINO-008 — Gerenciar os treinos de um menor
@@ -153,19 +153,16 @@ Cenário: Não responsável
   Então ele não acessa os treinos do menor
 ```
 
-### RF-SAU-TREINO-009 — Gerenciar treinos de outro adulto por delegação [sugestão SAU-P-02]
+### RF-SAU-TREINO-009 — Adulto vê e edita os treinos de outro adulto (sem delegação)
 
-**Como** adulto, **quero** permitir que outro adulto monte e edite meus treinos, **para** receber ajuda no planejamento.
+**Como** adulto, **quero** montar e editar os treinos de outro adulto da família, **para** ajudar no planejamento sem pedir permissão.
 
-- Origem: hipótese a validar (rotina familiar comum); [sugestão SAU-P-02]. Regras: `RN-SAU-TREINO-008`.
+- Origem: (decidido em 2026-12-07, PQ-028 e PQ-144). Regras: `RN-SAU-TREINO-002`, `RN-SAU-TREINO-008`.
 
 ```gherkin
-Cenário: Delegado
-  Dado que "Marina" concedeu a "Guilherme" a gestão dos seus treinos
+Cenário: Adulto edita o treino de outro adulto
+  Dado que "Marina" e "Guilherme" são adultos da mesma família
   Quando Guilherme cria um treino para Marina
   Então o treino aparece na lista de Marina com o registro de quem o criou
-
-Cenário: Revogação
-  Quando Marina revoga a delegação
-  Então Guilherme perde o acesso imediatamente, inclusive pelo assistente
+  E nenhuma concessão prévia é necessária
 ```

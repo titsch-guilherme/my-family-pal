@@ -44,6 +44,10 @@ Reapontar a publicação para o `dist/` anterior (versão anterior no S3 ou nova
 
 (Alarmes dependem da infraestrutura e do RUM, ainda não implementados.)
 
+## Ambiente local e evidências de teste
+
+- Para mudanças que atravessam serviços, rode o ambiente local completo ([`codigo/ambiente-local`](../../../../codigo/ambiente-local/README.md), ADR-0035) em vez de depender do `dev`; anexe screenshots ao PR quando a tela mudar (ADR-0036).
+
 ## Troubleshooting
 
 | Sintoma | Causa provável | Diagnóstico | Correção |

@@ -1,9 +1,10 @@
 ---
 id: COMP-SERVICOS-CQRS-CONTRATOS-COMPARTILHADOS
-status: rascunho
+status: aprovado
 deriva_de: [04-componentes/servicos-cqrs, 03-arquitetura/02-por-componente/servicos-cqrs]
 afeta: [servicos-cqrs]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # _contratos-compartilhados

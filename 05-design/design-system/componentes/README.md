@@ -1,9 +1,10 @@
 ---
 id: DS-COMPONENTES
-status: rascunho
+status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/backup-claude-artifacts/design-system/components, 05-design/prototipos/0-prototipo-inicial, 05-design/prototipos/1-auth-e-convite]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, 05-design/prototipos]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # componentes
@@ -83,6 +84,7 @@ Status: **rascunho** = documentado com prévia, ainda sem revisão do responsáv
 |---|---|---|---|
 | [Banner](Banner/README.md) | `mfp-banner` + `--info`, `--success`, `--warning`, `--danger`; `__icon`, `__content`, `__title`, `__body`, `__actions`, `__close` | protótipo 1 (nota do convite) | rascunho |
 | [Snackbar](Snackbar/README.md) | `mfp-snackbar`; `__icon`, `__text`, `__action`, `__close`; `mfp-snackbar-host` | novo | rascunho |
+| [ConsentBanner](ConsentBanner/README.md) | composição de `mfp-banner` (`role="region"`) + `mfp-button`; só nos frontends web (consentimento do GA4) | decisão do responsável (iteração 07) | proposto (especificação) |
 | [Sheet](Sheet/README.md) (inclui Dialog) | `mfp-scrim` (`--contained`); `mfp-sheet` + `--contained`, `--static`, `--side`; `__handle`, `__header`, `__title`, `__body`, `__actions`; `mfp-dialog`; `__icon`, `__title`, `__body`, `__actions` | protótipo 1 (compartilhar) | rascunho |
 
 ### Assistente

@@ -14,10 +14,10 @@ Dado de **saúde** e de **menor**: auditoria minimizada (`RN-IA-LIMITES-010`). A
 
 | Ferramenta | Tipo | O que faz | Quem pode usar | Confirmação | Requisitos |
 |---|---|---|---|---|---|
-| `record_progress` | command | Registra valor e data em um objetivo do membro-alvo | próprio; responsável (menor); menor com conta (o próprio) | nenhuma | RF-SAU-PROGRESSO-001, -005, -006 |
-| `get_progress_history` | query | Histórico e resumo (primeiro, último, variação) de um objetivo | próprio; responsável (menor); menor com conta (o próprio) | nenhuma | RF-SAU-PROGRESSO-002 |
-| `update_progress_entry` | command | Corrige valor, data ou nota de um registro | próprio adulto; responsável (menor) | nenhuma | RF-SAU-PROGRESSO-003 |
-| `delete_progress_entry` | command | Exclui um registro | próprio adulto; responsável (menor) | simples | RF-SAU-PROGRESSO-004 |
+| `record_progress` | command | Registra valor e data em um objetivo do membro-alvo | qualquer adulto (inclusive sobre outro adulto); responsável (menor); menor com conta (o próprio) | nenhuma | RF-SAU-PROGRESSO-001, -005, -006 |
+| `get_progress_history` | query | Histórico e resumo (primeiro, último, variação) de um objetivo | qualquer adulto (inclusive sobre outro adulto); responsável (menor); menor com conta (o próprio) | nenhuma | RF-SAU-PROGRESSO-002 |
+| `update_progress_entry` | command | Corrige valor, data ou nota de um registro | qualquer adulto (inclusive sobre outro adulto); responsável (menor) | nenhuma | RF-SAU-PROGRESSO-003 |
+| `delete_progress_entry` | command | Exclui um registro | qualquer adulto (inclusive sobre outro adulto); responsável (menor) | simples | RF-SAU-PROGRESSO-004 |
 
 ## Exemplos de pedidos
 
@@ -31,14 +31,14 @@ Dado de **saúde** e de **menor**: auditoria minimizada (`RN-IA-LIMITES-010`). A
 
 ## Permissões e limites
 
-- Menor com conta vinculada: `record_progress` e `get_progress_history` só dos próprios objetivos; não edita nem exclui [sugestão IDF-P-09].
+- Menor com conta vinculada: `record_progress` e `get_progress_history` só dos próprios objetivos; não edita nem exclui (decidido em 2026-12-07, PQ-026).
 - Se há mais de um objetivo compatível, o assistente pergunta em qual registrar; não adivinha.
 - Valores ambíguos ("pesei 77", "uns 77") ou datas duvidosas: o assistente pergunta antes de gravar.
 - O assistente não interpreta o progresso como diagnóstico nem dá recomendação de saúde.
 
 ## O que não é feito pelo assistente
 
-- Registrar progresso de outro adulto, mesmo sendo administrador (sem delegação).
+- Registrar progresso de um menor sem ser responsável.
 - Importar dados de balanças ou relógios [sugestão SAU-P-13].
 
 ## Critérios de aceite

@@ -148,11 +148,11 @@ Cenário: Imutabilidade
   Então nenhuma tela permite alterar ou apagar registros da trilha
 ```
 
-### RF-BKO-USUARIO-008 — Apoiar pedidos de privacidade (exportação e exclusão) [sugestão BKO-P-06]
+### RF-BKO-USUARIO-008 — Apoiar pedidos de privacidade (exportação e exclusão) (decidido em 2026-12-07, PQ-030)
 
 **Como** administrador da plataforma, **quero** registrar e executar pedidos de exportação e exclusão de dados de um titular, **para** cumprir a LGPD dentro do prazo.
 
-- Origem: `IDF-P-13`; [sugestão BKO-P-06]. Regras: `RN-BKO-USUARIO-008`. Fluxo: `FL-BKO-USUARIO-04`.
+- Origem: `IDF-P-13`; (decidido em 2026-12-07, PQ-030). Regras: `RN-BKO-USUARIO-008`. Fluxo: `FL-BKO-USUARIO-04`.
 
 ```gherkin
 Cenário: Exclusão

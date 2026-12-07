@@ -173,7 +173,7 @@ class Component extends DCLogic {
     const d = D[state];
     const renameValue = st.rename !== undefined ? st.rename : name;
     const renameEmpty = renameValue.trim().length === 0;
-    const tbcByLink = { semConta: 'IDF-P-07', vinculoPendente: 'IDF-P-01, IDF-P-07', vinculada: 'IDF-P-04, IDF-P-09' };
+    const tbcByLink = { semConta: '', vinculoPendente: '', vinculada: 'IDF-P-04' };
     return {
       theme, themes, state,
       states: defs.map(([id, label]) => ({ id, label })),

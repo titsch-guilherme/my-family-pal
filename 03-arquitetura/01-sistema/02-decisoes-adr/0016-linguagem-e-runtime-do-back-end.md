@@ -1,9 +1,10 @@
 ---
 id: ADR-0016
-status: proposto
+status: aprovado
 deriva_de: [02-requisitos-nao-funcionais/01-sistema/manutenibilidade, 02-requisitos-nao-funcionais/01-sistema/custos, 02-requisitos-nao-funcionais/01-sistema/desempenho]
 afeta: [servicos-cqrs, api-agente, web-app, web-admin-app, landing-page, codigo/contratos]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0016 — Linguagem e runtime do back-end: TypeScript em Node.js (arm64)

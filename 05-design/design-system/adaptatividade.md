@@ -1,12 +1,15 @@
 ---
 id: DS-ADAPTATIVIDADE
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-07-001-initial-review (itens 6 e 7), 05-design/design-system/README, 02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade, 02-requisitos-nao-funcionais/01-sistema/compatibilidade]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, 05-design/prototipos]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Adaptatividade: tema escuro, tablets, foldables, orientação e escala de texto
+
+Idioma, formatos e unidades (expansão de texto de ~30%) estão em [`internacionalizacao.md`](internacionalizacao.md).
 
 Como o My Family Pal se adapta ao **tema** do sistema, ao **tamanho da janela** (celular, foldable, tablet, desktop), à **postura** do aparelho dobrável, à **orientação** e ao **tamanho de fonte** escolhido pela pessoa. Vale para Android, iOS/iPadOS e web. A decisão estrutural está no [ADR-0028](../../03-arquitetura/01-sistema/02-decisoes-adr/0028-layout-adaptativo-por-classes-de-janela.md); os detalhes de cada plataforma estão em [`plataformas.md`](plataformas.md).
 

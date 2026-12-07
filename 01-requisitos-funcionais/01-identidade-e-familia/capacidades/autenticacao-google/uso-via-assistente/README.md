@@ -18,6 +18,7 @@ Nenhuma. A autenticação é **pré-condição** do assistente, não uma ação 
 |---|---|
 | Entrar com Google | Exige interação do usuário com a tela do Google; o assistente não recebe nem manipula credenciais. |
 | Sair da conta | Ação de dispositivo e de segurança. O assistente pode orientar onde fica a opção ("Perfil → Sair da conta"), mas não a executa. |
+| Excluir a conta | Ação irreversível sobre dados pessoais: só pela interface, com reautenticação e confirmação reforçada (`RN-IDF-AUTH-010`). O assistente explica onde fica ("Perfil → Excluir conta"), mas não executa (PQ-030, PQ-041). |
 | Trocar de conta ou agir como outro usuário | Proibido: o assistente nunca assume outra identidade (`RF-IA-LIMITES-001`). |
 
 ## Critérios de aceite

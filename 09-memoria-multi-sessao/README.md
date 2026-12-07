@@ -1,9 +1,10 @@
 ---
 id: MEM-README
-status: proposto
+status: aprovado
 deriva_de: [AGENTS.md]
 afeta: [AGENTS.md, README.md, 98-prompt]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # 09-memoria-multi-sessao
@@ -18,6 +19,7 @@ Esta pasta **não define o produto**. Ela registra o andamento. Em caso de confl
 09-memoria-multi-sessao/
 ├── README.md        estas regras
 ├── RESUMO.md        estado atual + índice de todas as iterações (sempre atualizado)
+├── decisoes-adiadas.md  decisões adiadas pelo responsável e revisões pendentes, com gatilho de retomada
 ├── _template-log.md modelo de log
 ├── logs/            logs "quentes" (dentro da janela de aging)
 │   └── AAAA-MM-DD-NN-tema.md
@@ -30,6 +32,7 @@ Esta pasta **não define o produto**. Ela registra o andamento. Em caso de confl
 | `98-prompt/AAAA-MM-DD-NNN-tema.md` | Prompt bruto da iteração, como o responsável escreveu. Arquivos com prefixo `[NOT-SENT]` são rascunhos ainda não enviados: **não use como fonte** | Responsável (ou a sessão, copiando o pedido) |
 | `logs/AAAA-MM-DD-NN-tema.md` | O que a iteração fez, decidiu e deixou pendente | A sessão que executou a iteração |
 | `RESUMO.md` | Visão consolidada: decisões vigentes, pendências abertas, índice de iterações | A sessão que executou a iteração, ao final |
+| `decisoes-adiadas.md` | Decisões que o responsável adiou para perto da implementação e itens ainda não revisados, cada um com um **gatilho de retomada** | A sessão que recebe a decisão de adiar; quem retoma atualiza o estado |
 
 ## Regras
 
@@ -47,7 +50,14 @@ Uma **iteração** é uma rodada de trabalho iniciada por um pedido do responsá
 1. Leia o `AGENTS.md`.
 2. Leia o `RESUMO.md` inteiro.
 3. Leia os **3 logs mais recentes** de `logs/`.
-4. Só abra `arquivo/` se precisar do histórico de um tema específico.
+4. Leia `decisoes-adiadas.md` e verifique se o trabalho pedido atinge algum **gatilho de retomada** (ex.: começar o `api-agente`, a Fase 1, a submissão às lojas). Se atingir, apresente a decisão pendente ao responsável **antes** de implementar.
+5. Só abra `arquivo/` se precisar do histórico de um tema específico.
+
+### 2.1 Decisões adiadas
+
+- Quando o responsável adiar uma decisão (numa revisão, numa resposta ou num ADR), registre em `decisoes-adiadas.md`: ID `ADI-NNN`, o que falta decidir, onde está o contexto, gatilho de retomada (use os gatilhos padronizados do arquivo ou crie um novo na tabela de gatilhos), onde a decisão será registrada e o estado.
+- Quando a decisão for tomada, marque `decidido (data, link)`; a linha sai do arquivo na próxima consolidação do `RESUMO.md`, e o histórico fica no git e na ata.
+- Itens produzidos depois de uma rodada de revisão entram como `REV-NNN` (revisões pendentes) com gatilho `REVISAO`.
 
 ### 3. Aging (envelhecimento)
 

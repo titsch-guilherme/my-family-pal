@@ -52,7 +52,7 @@ Cenário: Membro que não é responsável
 Cenário: Menor com conta vinculada
   Dado que "Theo" é menor com conta vinculada
   Quando tenta alterar a própria meta
-  Então a ação não é oferecida; só o responsável altera [sugestão IDF-P-09]
+  Então a ação não é oferecida; só o responsável altera (decidido em 2026-12-07, PQ-026)
 ```
 
 ### RF-ALI-MACRO-003 — Ver meta de macros
@@ -101,45 +101,40 @@ Cenário: Remoção
   E cardápios aprovados não mudam
 ```
 
-### RF-ALI-MACRO-006 — Meta de outro adulto por delegação [sugestão ALI-P-19]
+### RF-ALI-MACRO-006 — Adulto vê e edita a meta de outro adulto (sem delegação)
 
-**Como** adulto, **quero** permitir que outro adulto da família gerencie minha meta, **para** que ele planeje minha dieta.
+**Como** adulto, **quero** ver e editar a meta de macros de outro adulto da família, **para** planejar a dieta do meu cônjuge sem pedir permissão.
 
-- Origem: hipótese a validar (um adulto planeja a dieta do cônjuge); depende de decisão em `IDF-P-12`. Regras: `RN-ALI-MACRO-007`.
+- Origem: (decidido em 2026-12-07, PQ-028 e PQ-144). Regras: `RN-ALI-MACRO-003`, `RN-ALI-MACRO-007`.
 
 ```gherkin
-Cenário: Delegação concedida
-  Dado que "Marina" concedeu a "Guilherme" permissão para gerenciar sua meta de macros
-  Quando "Guilherme" altera a meta da Marina
-  Então a alteração é aceita e fica registrada como feita por "Guilherme"
+Cenário: Adulto edita a meta de outro adulto
+  Dado que "Marina" e "Guilherme" são adultos da mesma família
+  Quando "Guilherme" altera a meta de macros da Marina
+  Então a alteração é aceita sem consentimento ou delegação
+  E fica registrada como feita por "Guilherme" no histórico (RF-ALI-MACRO-008)
 
-Cenário: Sem delegação
-  Dado que "Marina" não concedeu permissão
-  Quando "Guilherme" tenta ver ou alterar os valores da meta dela
-  Então o acesso é negado
-
-Cenário: Revogação
-  Quando "Marina" revoga a delegação
-  Então "Guilherme" perde o acesso imediatamente, inclusive pelo assistente
+Cenário: Mesma regra no assistente
+  Dado que "Guilherme" pede ao assistente para alterar a meta da Marina
+  Então o assistente executa com as permissões de Guilherme, sem restrição entre adultos
 ```
 
-### RF-ALI-MACRO-007 — Visibilidade da meta entre membros [sugestão ALI-P-17]
+### RF-ALI-MACRO-007 — Visibilidade da meta entre membros
 
-**Como** membro adulto, **quero** que meus valores de meta não sejam vistos por outros adultos, **para** preservar meus dados de saúde, sem prejudicar o planejamento do cardápio.
+**Como** membro adulto, **quero** ver a meta dos outros adultos da família, **para** planejar o cardápio com todos.
 
-- Origem: `IDF-P-12`; [sugestão ALI-P-17]. Regras: `RN-ALI-MACRO-006`.
+- Origem: (decidido em 2026-12-07, PQ-028 e PQ-144). Regras: `RN-ALI-MACRO-006`.
 
 ```gherkin
-Cenário: Outros adultos veem só a cobertura
+Cenário: Adulto vê a meta de outro adulto
   Dado que "Marina" tem meta
-  Quando "Guilherme" abre o cardápio
-  Então vê "Marina" com a cobertura em % por macro
-  E não vê os gramas da meta dela
+  Quando "Guilherme" abre o perfil ou o cardápio
+  Então vê os gramas da meta da Marina e a cobertura em % por macro
 
 Cenário: Menor
   Dado que "Guilherme" é responsável pela "Lia"
-  Então ele vê os valores da meta da Lia
-  E um membro adulto que não é administrador vê só a cobertura da Lia
+  Então ele vê e edita os valores da meta da Lia
+  E um membro adulto que não é administrador não gerencia a meta da Lia, só vê a cobertura dela no cardápio
 ```
 
 ### RF-ALI-MACRO-008 — Histórico de alterações da meta [sugestão ALI-P-16]

@@ -76,7 +76,7 @@ Cenário: Correção
 
 Cenário: Menor com conta vinculada
   Dado que o usuário é menor com conta vinculada
-  Então ele não edita registros; o responsável edita [sugestão IDF-P-09]
+  Então ele não edita registros; o responsável edita (decidido em 2026-12-07, PQ-026)
 ```
 
 ### RF-SAU-PROGRESSO-004 — Excluir registro
@@ -116,7 +116,7 @@ Cenário: Vários objetivos compatíveis
 
 **Como** responsável, **quero** registrar o progresso do menor, e **como** menor com conta vinculada, **quero** registrar o meu próprio, **para** acompanhar sem depender de ninguém.
 
-- Origem: pedido (iteração 3); [sugestão IDF-P-09]. Regras: `RN-SAU-PROGRESSO-002`; `RN-IDF-MEMBRO-005`, `-007`.
+- Origem: pedido (iteração 3); (decidido em 2026-12-07, PQ-026). Regras: `RN-SAU-PROGRESSO-002`; `RN-IDF-MEMBRO-005`, `-007`.
 
 ```gherkin
 Cenário: Responsável registra

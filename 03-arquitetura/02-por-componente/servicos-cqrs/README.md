@@ -72,7 +72,7 @@ Regras (verificadas por `tests/architecture.test.ts` de cada lado):
 | `main/app.ts` | `buildApp(container)`: `createServiceApp` (service-kit) + registro das rotas do lado. Mesmo app em Lambda, local e testes |
 | `main/lambda.ts` | `awsLambdaFastify(app)` (`@fastify/aws-lambda` 6.4.2) para API Gateway HTTP API (payload v2). O app nasce uma vez por instância (cold start); as claims do autorizador JWT chegam ao plugin de autenticação por `request.awsLambda`. O projetor tem entrada própria (`projector-lambda.ts`, handler SQS com falhas parciais), sem Fastify |
 | `main/server.ts` | Execução local: `node --watch src/main/server.ts` (Node 26 remove os tipos; sem build). Autenticação de desenvolvimento por `x-dev-actor`, só fora de `prod` |
-| Empacotamento | esbuild: um bundle ESM por função (`pnpm build`), necessário porque os pacotes internos são TypeScript source-first e o Node não remove tipos em `node_modules`. O IaC pode usar `NodejsFunction`. Plano B se o runtime `nodejs26.x` não estiver disponível em `sa-east-1`: imagem de container Lambda arm64 com Node 26.14.0, mesma entrada (ADR-0033) |
+| Empacotamento | esbuild: um bundle ESM por função (`pnpm build`), necessário porque os pacotes internos são TypeScript source-first e o Node não remove tipos em `node_modules`. O IaC pode usar `NodejsFunction`. Plano B se o runtime `nodejs26.x` não estiver disponível em `us-east-1` (região primária, ADR-0002): imagem de container Lambda arm64 com Node 26.14.0, mesma entrada (ADR-0033) |
 | Configuração | Variáveis de ambiente definidas no IaC: `SERVICE_ENV`, `STORE`, `TABLE_NAME`, `PSEUDONYM_SECRET`, `SERVICE_VERSION`, `LOG_LEVEL` |
 
 ## Transporte, validação e idempotência
@@ -87,8 +87,8 @@ Regras (verificadas por `tests/architecture.test.ts` de cada lado):
 | Serviço | Particularidade |
 |---|---|
 | identidade-familia | Gatilho **pre-token generation** do Cognito (lê a projeção `UserMembershipsView`); `QRY-GetInvitePreview` é a única rota sem login (exceção a registrar no API Gateway e no WAF); agendamento de expiração de convites (EventBridge Scheduler ou TTL + Streams) |
-| alimentacao | Integração com a base de alimentos/código de barras (`03-arquitetura/01-sistema/06-integracoes`), cache no `FoodBase`; projeção de membros vinda de eventos de identidade; geração do cardápio possivelmente assíncrona e, se usar LLM, via chamada própria ao Bedrock (pergunta 2) |
-| saude | Tabelas com CMK; eventos sem valores de medidas (por referência); acesso a dados individuais restrito (pergunta em `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`) |
+| alimentacao | Integração com a base de alimentos/código de barras (`03-arquitetura/01-sistema/06-integracoes`: USDA FoodData Central e Open Food Facts primeiro, TACO/TBCA depois, PQ-147); quantidades em SI, conversão de unidades só na apresentação, cache no `FoodBase`; projeção de membros vinda de eventos de identidade; geração do cardápio possivelmente assíncrona e, se usar LLM, via chamada própria ao Bedrock (pergunta 2) |
+| saude | Tabelas com CMK; eventos sem valores de medidas (por referência); autorização por família: adultos veem e editam os dados uns dos outros, menores pelos responsáveis e por si mesmos (PQ-028/PQ-144; ver `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`); medidas em SI; exclusão de conta apaga os dados do usuário na família (PQ-030) |
 
 ## Comunicação
 
@@ -100,10 +100,23 @@ Regras (verificadas por `tests/architecture.test.ts` de cada lado):
 
 Logger **pino** (nativo do Fastify, ADR-0033 — ajusta o "Powertools Logger" do ADR-0010) configurado pelo `service-kit` com os campos obrigatórios de [`padroes-obrigatorios.md`](../../01-sistema/08-observabilidade-e-feature-toggles/padroes-obrigatorios.md): `service`, `side`, `env`, `version`, `trace_id`, `span_id`, `request_id`, `correlation_id`, `operation`, `outcome`/`error_code`, `actor_hash`/`family_hash` (HMAC; nunca o id em claro), com redação na origem e escrita síncrona em stdout. `traceparent` e `X-Correlation-Id` entram na requisição, voltam na resposta e vão para o envelope dos eventos (`correlationid`, `causationid`, `traceparent`). Métricas EMF e tracing com Powertools for TypeScript (Metrics/Tracer 2.37.0), alarmes de DLQ e de erro por função: ADR-0010, ADR-0011. Ver [`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`](../../01-sistema/08-observabilidade-e-feature-toggles/README.md).
 
+## CI e testes
+
+Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) (proposto).
+
+| Item | Definição |
+|---|---|
+| Workflow | `.github/workflows/ci-servicos.yml` com **matriz por serviço** (`servico-identidade-familia`, `servico-alimentacao`, `servico-saude`, mais o `_template-servico`), filtro de caminho `codigo/servicos/servicos-cqrs/**` e `codigo/pacotes/service-kit/**`; só os serviços alterados entram na matriz (mudança no `service-kit` roda todos). `ci-contratos.yml` valida `codigo/contratos/**` e roda os serviços que dependem do contrato alterado. Usa `_node.yml` |
+| Na CI | Tudo: checagem de arquitetura (`lint`), `typecheck`, testes de domínio/aplicação, testes HTTP com `app.inject` e adaptadores em memória, testes do adaptador DynamoDB contra DynamoDB local (container no runner), `build` (esbuild) |
+| Só local | Nada obrigatório |
+| Template de PR | `.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md` (Definition of Done: contrato no catálogo e em `codigo/contratos/`, idempotência, autorização, logs sem PII) |
+| Deploy | `deploy-dev.yml` após merge (só os serviços que mudaram) e `deploy-prod.yml` com aprovação manual no environment `prod`, via `_cdk-deploy.yml` |
+| Ambiente local completo | Cada serviço roda com `main/server.ts` (`STORE=memory` ou DynamoDB local), autenticação de desenvolvimento por `x-dev-actor`; eventos entre serviços e o login local seguem o [ADR-0035](../../01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md) (proposto) |
+
 ## Perguntas em aberto
 
 1. Novos módulos da visão de longo prazo (calendário, tarefas, finanças...) viram novos serviços ou cabem nos existentes? Critério proposto: um serviço por módulo de `01-requisitos-funcionais`.
 2. O planejamento do cardápio semanal usa otimização determinística, LLM ou ambos? Se usar LLM fora do `api-agente`, exige ADR (outro ponto de envio de dados ao modelo).
-3. O runtime gerenciado `nodejs26.x` está disponível em `sa-east-1` e com que versão de patch? Verificar antes do primeiro deploy; se não, usar imagem de container Lambda (plano B do ADR-0033).
+3. O runtime gerenciado `nodejs26.x` está disponível em `us-east-1` (região primária, ADR-0002) e com que versão de patch? Verificar antes do primeiro deploy; se não, usar imagem de container Lambda (plano B do ADR-0033).
 4. O gerador de tipos a partir dos schemas de `codigo/contratos` (ADR-0018) e o formato de publicação dos schemas (subpath exports de `@mfp/contracts`, `ServiceSlug` aberto para novos serviços) ainda não existem; o template mantém o schema ao lado da rota até lá.
 5. Powertools Metrics/Tracer (2.37.0) ainda não estão ligados no template; entram junto com o primeiro serviço real e a pilha de observabilidade.

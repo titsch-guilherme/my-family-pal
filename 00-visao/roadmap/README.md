@@ -1,9 +1,10 @@
 ---
 id: VIS-ROADMAP
-status: rascunho
+status: aprovado
 deriva_de: [00-visao/README.md, 00-visao/proposta-de-valor/README.md, 00-visao/personas-e-jornadas/README.md]
 afeta: [01-requisitos-funcionais, 08-governanca/backlog]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Roadmap
@@ -14,6 +15,7 @@ Fases do My Family Pal, do alicerce aos módulos de longo prazo. Cada fase tem o
 
 - Fases 0, 1 e 2: ordem **decidida** pelo responsável pelo produto.
 - Fases 3 em diante: módulos **decididos** como parte da visão de longo prazo; a **ordem é hipótese** (`VIS-HIP-08`, `VIS-PQ-09`) e será revista ao fim da fase 2.
+- Mercado e idioma (decidido em 2026-12-07, `VIS-PQ-01` e `VIS-PQ-04`): EUA primário e Brasil secundário; en-US e pt-BR desde a fase 0, com unidade de medida configurável e catálogo de alimentos dos EUA inicialmente.
 - Critérios de sucesso são qualitativos; as metas numéricas estão em aberto (`VIS-PQ-02`).
 
 ## Visão geral
@@ -40,7 +42,7 @@ Em todas as fases: o assistente ganha as ferramentas do módulo entregue (princ�
 | | |
 |---|---|
 | Objetivo | Permitir que uma família exista no produto: entrar, criar a família, trazer os membros e conversar com o assistente. Sustenta todos os módulos. |
-| Escopo | Introdução e login com Google; criação da família; convite por link compartilhado pelo celular; aceite; perfil gerenciado de menor com vínculo opcional de conta; papéis (membro, administrador, responsável); assistente com as ações desta fase; página comercial em `my-family-pal.com`; backoffice mínimo para operar usuários e famílias (proposta). |
+| Escopo | Introdução e login com Google (aceite de termos de uso e política de privacidade; excluir conta e sair da família no perfil); criação da família; convite por link compartilhado pelo celular; aceite; perfil gerenciado de menor com vínculo opcional de conta; papéis (membro, administrador, responsável); assistente com as ações desta fase; página comercial em `my-family-pal.com`; backoffice mínimo para operar usuários e famílias (proposta), com dashboard de custos (proposta, PQ-038); en-US e pt-BR desde o início. |
 | Personas e jornadas | VIS-PER-01 a 04; VIS-JOR-01, VIS-JOR-02, VIS-JOR-04 |
 | Critério de sucesso | Uma família consegue, sem ajuda: criar a família, convidar um adulto que aceita e entra, adicionar um menor sem conta e fazer pelo assistente as mesmas ações de família que faz nas telas. Nenhuma ação do assistente ultrapassa as permissões de quem pede. |
 | Hipóteses validadas aqui | VIS-HIP-01, VIS-HIP-05, VIS-HIP-06, VIS-HIP-07 |
@@ -68,7 +70,7 @@ Em todas as fases: o assistente ganha as ferramentas do módulo entregue (princ�
 | Critério de sucesso | Membros adultos registram progresso com regularidade, boa parte pelo assistente, e continuam usando o cardápio da fase 1. (Frequência e proporções a definir.) |
 | Hipóteses validadas aqui | VIS-HIP-04, VIS-HIP-09 (início) |
 | Módulo em `01` | `03-saude-e-exercicios` |
-| Dados sensíveis | Peso, medidas e objetivos: ver [`privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md). Visibilidade entre adultos em aberto (`VIS-PQ-06`). |
+| Dados sensíveis | Peso, medidas e objetivos: ver [`privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md). Adultos veem e editam as informações uns dos outros (decidido em 2026-12-07, PQ-028); menores ficam com os responsáveis. |
 
 ### VIS-FASE-3 — Organização da casa: calendário, tarefas, lembretes e tarefas domésticas *(ordem: hipótese)*
 

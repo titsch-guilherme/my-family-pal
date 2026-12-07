@@ -24,6 +24,11 @@ XCODEGEN=... scripts/generate-project.sh
 open MyFamilyPal.xcodeproj              # esquema MyFamilyPal-Dev (simulador)
 ```
 
+## Ambiente local e evidências de teste
+
+- **Testes com simulador rodam só localmente** (ADR-0036): use o MCP do Xcode (`claude mcp add --transport stdio xcode -- xcrun mcpbridge`) e anexe logs, screenshots ou vídeo ao PR. A CI não usa Mac.
+- Para apontar o app para um ambiente local completo, siga [`codigo/ambiente-local`](../../../../codigo/ambiente-local/README.md) (ADR-0035); o simulador alcança o host por `localhost`.
+
 ## Troubleshooting
 
 | Sintoma | Causa provável | Ação |

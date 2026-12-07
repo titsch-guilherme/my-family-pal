@@ -28,7 +28,7 @@ Carrega e valida o `config.json` de runtime (gerado pelo IaC por ambiente, `no-c
   },
   "remotes": { "family": "/app/remotes/family/mf-manifest.json" },
   "flags": { "family.invites": true },
-  "telemetry": { "sink": "rum", "sampleRate": 0.2, "rum": { "applicationId": "<id>", "region": "sa-east-1" } }
+  "telemetry": { "sink": "rum", "sampleRate": 0.2, "rum": { "applicationId": "<id>", "region": "us-east-1" } }
 }
 ```
 

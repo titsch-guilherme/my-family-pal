@@ -28,7 +28,7 @@ Usuário do chat, assistente.
 | RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | protótipo `Assistente` | rascunho |
 | RF-IA-CONVERSA-007 | Pedido fora do que o app faz ou não permitido | derivado | rascunho |
 | RF-IA-CONVERSA-008 | Falha ao executar | derivado | rascunho |
-| RF-IA-CONVERSA-009 | Histórico da conversa | [sugestão IA-P-01] | rascunho |
+| RF-IA-CONVERSA-009 | Histórico da conversa | (decidido em 2026-12-07, PQ-039) | rascunho |
 | RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | pedido (iteração 3: share nativo); protótipo ("Escanear um alimento") | rascunho |
 
 ## Documentos

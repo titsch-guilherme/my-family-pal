@@ -14,7 +14,7 @@ Meta **diária** de macronutrientes (proteína, carboidrato, gordura, em gramas)
 
 ## Atores
 
-Membro adulto (própria meta), responsável (meta do menor), menor com conta vinculada (só vê a própria [sugestão IDF-P-09]), assistente.
+Membro adulto (própria meta e meta de outros adultos, PQ-028), responsável (meta do menor), menor com conta vinculada (só vê a própria (decidido em 2026-12-07, PQ-026)), assistente.
 
 ## Requisitos
 
@@ -25,8 +25,8 @@ Membro adulto (própria meta), responsável (meta do menor), menor com conta vin
 | RF-ALI-MACRO-003 | Ver meta de macros | pedido (iteração 1) | rascunho |
 | RF-ALI-MACRO-004 | Alterar meta de macros | derivado; [sugestão ALI-P-16] | rascunho |
 | RF-ALI-MACRO-005 | Remover meta de macros | derivado | rascunho |
-| RF-ALI-MACRO-006 | Meta de outro adulto por delegação | [sugestão ALI-P-19] | rascunho |
-| RF-ALI-MACRO-007 | Visibilidade da meta entre membros | [sugestão ALI-P-17]; `IDF-P-12` | rascunho |
+| RF-ALI-MACRO-006 | Adulto vê e edita a meta de outro adulto (sem delegação) | (decidido em 2026-12-07, PQ-028 e PQ-144) | rascunho |
+| RF-ALI-MACRO-007 | Visibilidade da meta entre membros | (decidido em 2026-12-07, PQ-028 e PQ-144) | rascunho |
 | RF-ALI-MACRO-008 | Histórico de alterações da meta | [sugestão ALI-P-16] | rascunho |
 
 ## Documentos
@@ -41,4 +41,4 @@ Membro adulto (própria meta), responsável (meta do menor), menor com conta vin
 - Matriz de permissões e menor: `01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio` (`RN-IDF-MEMBRO-005`, `-007`, `-012`).
 - Design: o perfil do menor (`05-design/prototipos/1-auth-e-convite/Menor.dc.html`) traz o atalho "Metas diárias de macros". A tela de metas de macros não existe nos protótipos atuais (lacuna de design).
 - **Dado sensível (saúde; menores):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
-- Perguntas em aberto: `ALI-P-02`, `ALI-P-15`, `ALI-P-16`, `ALI-P-17`, `ALI-P-19` no [README do módulo](../../README.md#perguntas-em-aberto).
+- Perguntas em aberto: `ALI-P-02`, `ALI-P-15`, `ALI-P-16` (decididas: `ALI-P-17`, `ALI-P-19`, PQ-028) no [README do módulo](../../README.md#perguntas-em-aberto).

@@ -34,7 +34,7 @@ O assistente age com as permissões do usuário do chat (`RN-IA-LIMITES-001`); o
 
 ## Permissões e limites
 
-- Menor com conta vinculada: só `search_foods` e `get_food` [sugestão IDF-P-09]. A busca por código de barras é de membro adulto (`RF-ALI-ALIMENTO-002`), como na tabela acima.
+- Menor com conta vinculada: só `search_foods` e `get_food` (decidido em 2026-12-07, PQ-026). A busca por código de barras é de membro adulto (`RF-ALI-ALIMENTO-002`), como na tabela acima.
 - Itens do catálogo base não podem ser alterados pelo assistente (nem pela interface).
 - Valores informados pelo usuário são usados como ditos; o assistente não "completa" macros por estimativa sem avisar que é estimativa e pedir confirmação antes de salvar.
 

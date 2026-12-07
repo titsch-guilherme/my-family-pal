@@ -1,9 +1,10 @@
 ---
 id: ARQ-INFRA-DOMINIO
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-07-001-initial-review.md (itens 1, 3 e 4), 02-requisitos-nao-funcionais/01-sistema/seguranca, 02-requisitos-nao-funcionais/01-sistema/desempenho, 01-requisitos-funcionais/01-identidade-e-familia]
 afeta: [landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Domínio e roteamento
@@ -146,19 +147,19 @@ Uma web ACL por distribuição (escopo CloudFront, criada em `us-east-1` na cont
 | Rate limit por IP em `/api/*` | ex.: 1.000 req / 5 min | ex.: 300 req / 5 min |
 | Rate limit por IP em `/agent/*` (protege custo de LLM) | ex.: 100 req / 5 min | - |
 | Bot control (comum) | sim, com exceção para `/.well-known/*` | sim |
-| Geo/IP allowlist | não | a decidir |
+| Geo/IP allowlist | não em `prod`; em `dev`, IP set opcional (PQ-073, ADR-0015) | a decidir (PQ-064) |
 
 Os números são pontos de partida, ajustados com dados reais. Limite por IP não substitui cota por usuário no assistente (definida no RNF/arquitetura do `api-agente`).
 
 ## 10. Cabeçalhos de segurança
 
-Response headers policy por comportamento: `Strict-Transport-Security` (2 anos, `includeSubDomains`; `preload` só após decisão), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Content-Security-Policy` por app (definida com cada frontend), `frame-ancestors 'none'`. Em ambientes não produtivos, `X-Robots-Tag: noindex` em todas as respostas e `robots.txt` com `Disallow: /`.
+Response headers policy por comportamento: `Strict-Transport-Security` (2 anos, `includeSubDomains`; `preload` só após decisão), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Content-Security-Policy` por app (definida com cada frontend; origens liberadas para o GA4 em [`frontends-s3-cloudfront.md` §6](frontends-s3-cloudfront.md#6-segurança-e-qualidade-de-entrega)), `frame-ancestors 'none'`. Em ambientes não produtivos, `X-Robots-Tag: noindex` em todas as respostas e `robots.txt` com `Disallow: /`.
 
 ## Perguntas em aberto
 
 1. ~~`auth.admin.D` para o pool do backoffice ou um pool único com app clients separados?~~ Respondida pelo ADR-0015: pool separado para o backoffice.
 2. Backoffice com allowlist de IP/geografia?
-3. `dev` aberto à internet ou restrito (WAF/convite)?
+3. ~~`dev` aberto à internet ou restrito (WAF/convite)?~~ **Respondida (PQ-073, 2026-12-07):** por enquanto só contas Google convidadas, com possibilidade de WAF/allowlist de IP. Mecanismo (gatilho Pre sign-up + allowlist de e-mails, IP set opcional no WAF de `dev`) no [ADR-0015, evolução](../02-decisoes-adr/0015-identidade-cognito-com-google-federado.md#dev-só-com-contas-google-convidadas-proposto).
 4. HSTS `preload` e DNSSEC: quando ligar?
 5. Formato canônico das rotas `/api/<servico>/commands|queries/...`: definido em [`03-cqrs-e-eventos`](../03-cqrs-e-eventos/README.md).
 6. Os apps nativos chamam `D/api` e `D/agent` diretamente (proposto) — confirmar que não há necessidade de um host `api.` separado (ex.: para pinning de certificado).

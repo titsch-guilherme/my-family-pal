@@ -68,6 +68,21 @@ Sem offline. Cache só em memória (TanStack Query); termos de busca (que podem 
 
 CloudWatch RUM (ADR-0012; hoje `telemetry.sink` console/no-op, ver `@mfp/web-telemetry`) e auditoria de ações administrativas; ver [`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`](../../01-sistema/08-observabilidade-e-feature-toggles/README.md).
 
+**Google Analytics 4** (decisão do responsável, 2026-12-07; ADR-0012): uso das telas do backoffice; o GA4 (gtag) só é carregado depois do consentimento de cookies (Consent Mode v2), nenhum outro script de terceiros, a CSP libera só `https://www.googletagmanager.com` e `https://*.google-analytics.com` (`script-src`/`connect-src`/`img-src`) para o GA4; detalhe em [`07-infraestrutura/frontends-s3-cloudfront.md`](../../01-sistema/07-infraestrutura/frontends-s3-cloudfront.md); sem termos de busca, e-mails, ids de família/usuário ou qualquer dado de famílias. RUM continua com desempenho e erros técnicos.
+
+## CI e testes
+
+Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) (proposto).
+
+| Item | Definição |
+|---|---|
+| Workflow | `.github/workflows/ci-web-admin-app.yml`, filtro de caminho `codigo/apps/web-admin-app/**` e pacotes `@mfp/*` de que depende; usa `_node.yml` |
+| Na CI | `pnpm --filter @mfp/web-admin-app lint` (checagem de arquitetura), `typecheck`, `test` (Vitest) e `build` (Vite) |
+| Só local | Nada obrigatório; capturas de tela de mudança visual vão como evidência no PR |
+| Template de PR | `.github/PULL_REQUEST_TEMPLATE/web-admin-app.md` (Definition of Done) |
+| Deploy | `deploy-dev.yml` após merge (só se mudou) e `deploy-prod.yml` com aprovação manual, via `_frontend-deploy.yml` |
+| Ambiente local completo | `pnpm --filter @mfp/web-admin-app dev` apontando para a API administrativa e o login locais; detalhe no [ADR-0035](../../01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md) (proposto) |
+
 ## Perguntas em aberto
 
 1. Quais dados de famílias o backoffice pode ver (e com que anonimização), especialmente saúde, menores e conversas? (A ficha do esqueleto mostra só metadados e contagem de menores, conforme RN-BKO-USUARIO-002.)

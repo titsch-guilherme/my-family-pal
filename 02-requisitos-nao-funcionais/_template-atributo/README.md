@@ -1,9 +1,10 @@
 ---
 id: RNF-<ATRIBUTO>            # sistema: RNF-<ATRIBUTO>; componente: RNF-<COMPONENTE>-<ATRIBUTO>
-status: rascunho              # rascunho | proposto | aprovado | implementado | obsoleto
+status: aprovado              # rascunho | proposto | aprovado | implementado | obsoleto
 deriva_de: [00-visao/..., 01-requisitos-funcionais/...]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
-atualizado: AAAA-MM-DD
+atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 # <atributo>
 

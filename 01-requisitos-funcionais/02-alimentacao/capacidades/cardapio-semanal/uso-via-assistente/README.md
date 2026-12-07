@@ -16,7 +16,9 @@ O assistente age com as permissões do usuário do chat. A cobertura por membro 
 |---|---|---|---|---|---|
 | `get_weekly_menu` | query | Devolve o cardápio de uma semana ou dia (refeições, porções, cobertura, estado) | qualquer membro (cobertura conforme `RN-ALI-MACRO-006`) | nenhuma | RF-ALI-CARDAPIO-001, -003, -008, -011 |
 | `generate_weekly_menu` | command | Gera o cardápio da semana (opções: refeições, preferências pontuais) | membro adulto | nenhuma se a semana não tem cardápio; **simples** se substitui um existente | RF-ALI-CARDAPIO-002, -006, -007, -009 |
-| `update_menu_meal` | command | Troca receita, adiciona ou remove receita, ajusta porções, marca sobra | membro adulto | nenhuma em Rascunho; simples em Aprovado [sugestão ALI-P-05] | RF-ALI-CARDAPIO-004, -010 |
+| `update_menu_meal` | command | Troca receita, adiciona ou remove receita, ajusta porções | membro adulto | nenhuma em Rascunho; simples em Aprovado [sugestão ALI-P-05] | RF-ALI-CARDAPIO-004 |
+| `duplicate_meal` | command | Replica uma refeição (receitas e porções) para outra refeição ou dia (proposto, backlog) | membro adulto | nenhuma em Rascunho; simples em Aprovado | RF-ALI-CARDAPIO-010 |
+| `duplicate_weekly_menu` | command | Replica um cardápio semanal anterior para outra semana, em Rascunho (proposto, backlog) | membro adulto | **simples** se substitui cardápio existente | RF-ALI-CARDAPIO-012 |
 | `approve_weekly_menu` | command | Aprova o cardápio em Rascunho | membro adulto | simples | RF-ALI-CARDAPIO-005 |
 
 A geração é **uma** ação do usuário, não um lote de alterações (`RN-IA-LIMITES-013`); a confirmação simples vem só da substituição de cardápio existente.
@@ -29,13 +31,14 @@ A geração é **uma** ação do usuário, não um lote de alterações (`RN-IA-
 | "Gera de novo" (com cardápio na semana) | Confirmação simples ("substitui o cardápio atual"); depois `generate_weekly_menu`. |
 | "O que tem para o jantar hoje?" | `get_weekly_menu(day=hoje)`; responde com receita e porção. |
 | "Troca o almoço de quinta por frango ao curry" | `update_menu_meal`; informa a cobertura nova do dia. |
-| "O almoço de terça é a sobra do jantar de segunda" | `update_menu_meal(leftover_of=jantar de segunda)` [sugestão ALI-P-01]. |
+| "Repete o jantar de segunda no almoço de terça" | `duplicate_meal(from=jantar de segunda, to=almoço de terça)` (decidido em 2026-12-07, PQ-145). |
+| "Usa o cardápio da semana passada nesta semana" | `duplicate_weekly_menu`; confirmação simples se já há cardápio na semana. |
 | "Aprova o cardápio" | Confirmação simples; `approve_weekly_menu`. |
-| "Quanto da meta da Marina o cardápio atende?" | Mostra a cobertura em %; não revela os gramas da meta. |
+| "Quanto da meta da Marina o cardápio atende?" | Mostra a cobertura em %. Os gramas da meta da Marina também podem ser mostrados, pois adultos veem as metas uns dos outros (PQ-028). |
 
 ## Permissões e limites
 
-- Menor com conta vinculada: só `get_weekly_menu` (a própria cobertura) [sugestão IDF-P-09]; o assistente explica que só adultos montam o cardápio.
+- Menor com conta vinculada: só `get_weekly_menu` (a própria cobertura) (decidido em 2026-12-07, PQ-026); o assistente explica que só adultos montam o cardápio.
 - Receitas e nomes vindos de dados são tratados como informação (`RN-IA-LIMITES-011`).
 - Se a recusa vier do serviço, o assistente não tenta caminhos alternativos (`RN-IA-LIMITES-004`).
 - O assistente não inventa receitas fora do catálogo da família; se faltam, sugere cadastrar com `create_recipe`.
@@ -66,5 +69,5 @@ Cenário: Menor com conta
 
 Cenário: Cobertura de outro adulto
   Quando o usuário pergunta a meta em gramas de outro adulto
-  Então o assistente mostra apenas a cobertura em %
+  Então o assistente informa os valores (decidido em 2026-12-07, PQ-028)
 ```

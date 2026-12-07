@@ -1,14 +1,15 @@
 ---
 id: DEVOPS-IAC
-status: proposto
-deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0001-estrategia-multi-conta-aws.md, 03-arquitetura/01-sistema/07-infraestrutura]
-afeta: [codigo/infra, 07-devops/ci-cd, 07-devops/ambientes]
+status: aprovado
+deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0001-estrategia-multi-conta-aws.md, 03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md, 03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/07-infraestrutura, 02-requisitos-nao-funcionais/01-sistema/custos]
+afeta: [codigo/infra, codigo/ambiente-local, 07-devops/ci-cd, 07-devops/ambientes]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Infraestrutura como código
 
-Como a infraestrutura descrita em [`03-arquitetura/01-sistema/07-infraestrutura`](../../03-arquitetura/01-sistema/07-infraestrutura/README.md) é provisionada. Ferramenta: **AWS CDK v2 em TypeScript** ([ADR-0008](../../03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md)). Código em [`codigo/infra`](../../codigo/infra/README.md).
+Como a infraestrutura descrita em [`03-arquitetura/01-sistema/07-infraestrutura`](../../03-arquitetura/01-sistema/07-infraestrutura/README.md) é provisionada. Ferramenta: **AWS CDK v2 em TypeScript** ([ADR-0008](../../03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md); confirmada pelo responsável, PQ-106). Região única: **`us-east-1`** ([ADR-0002](../../03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md), PQ-067). Orçamentos: **`dev` US$ 20/mês, `prod` US$ 50/mês** (PQ-068, RNF-CUSTOS-009). Código em [`codigo/infra`](../../codigo/infra/README.md).
 
 ## 1. Princípios
 
@@ -33,19 +34,20 @@ codigo/infra/
 │   ├── dev.ts
 │   └── prod.ts                 (test.ts, performance-test.ts quando existirem)
 ├── lib/
-│   ├── org/                    OUs, contas, SCP, RCP, tag policy, Identity Center, administradores delegados
-│   ├── baseline/               StackSet aplicado a toda conta nova: provedor OIDC, roles mfp-ci-*, bootstrap CDK, S3 Block Public Access, budgets
+│   ├── org/                    OUs, contas, SCP (inclui region-allowlist: só us-east-1), RCP, tag policy, Identity Center,
+│   │                           administradores delegados, AWS Budgets por conta e Cost Anomaly Detection (na mfp-management)
+│   ├── baseline/               StackSet aplicado a toda conta nova: provedor OIDC, roles mfp-ci-*, bootstrap CDK, S3 Block Public Access
 │   ├── security/               bucket de log archive, CloudTrail organizacional, GuardDuty, Security Hub, Config
 │   ├── shared/                 zona apex, delegações NS, CAA, role mfp-dns-prod-writer
 │   ├── edge/                   certificados e web ACLs (us-east-1), distribuições CloudFront, CloudFront Functions, registros DNS
-│   ├── identity/               Cognito (pools, Google IdP, app clients, trigger pre-token), domínios auth.
+│   ├── identity/               Cognito (pools, Google IdP, app clients, gatilhos pre-token e pre sign-up com allowlist), domínios auth.
 │   ├── data/                   chave KMS do ambiente, bucket de arquivos de usuário
 │   ├── messaging/              barramento EventBridge do ambiente, arquivamento/replay
 │   ├── api/                    API Gateway HTTP API pública e administrativa, autorizadores, logs de acesso
 │   ├── services/               uma pasta por serviço CQRS: <servico>-data (tabelas) e <servico> (funções, rotas, assinaturas)
 │   ├── agent/                  api-agente (AgentCore Runtime ou Lambda + REST API streaming)
 │   ├── web/                    buckets dos frontends e config.json por ambiente
-│   ├── observability/          dashboards, alarmes, Synthetics, budgets (conteúdo definido em 08-observabilidade-e-feature-toggles)
+│   ├── observability/          dashboards (inclui "Custos"), alarmes, Synthetics (conteúdo definido em 08-observabilidade-e-feature-toggles)
 │   └── constructs/             CqrsServiceFunction, StaticSite, MfpTable, MfpQueue... (padrões reutilizáveis)
 ├── aspects/                    tags obrigatórias, retenção de logs, regras cdk-nag próprias
 └── test/                       testes de asserção e snapshot por pilha
@@ -60,54 +62,56 @@ O código das funções fica em `codigo/servicos/...` e `codigo/apps/...`; as pi
 export const dev: EnvConfig = {
   name: 'dev',
   account: '<id da conta mfp-dev>',
-  region: 'sa-east-1',            // ADR-0002 (pergunta em aberto)
-  edgeRegion: 'us-east-1',
+  region: 'us-east-1',            // ADR-0002 / PQ-067: região única, também a do edge
   domain: { apex: 'my-family-pal.com', envDomain: 'dev.my-family-pal.com', zone: 'delegated' },
   cloudfront: { pricingPlan: 'free' },
-  waf: { apiRateLimitPer5Min: 1000, agentRateLimitPer5Min: 100, adminAllowlist: [] },
+  auth: { restrictToAllowlist: true, allowlistParameter: '/mfp/dev/auth/allowed-emails' },  // PQ-073, ADR-0015
+  waf: { apiRateLimitPer5Min: 1000, agentRateLimitPer5Min: 100, adminAllowlist: [], ipAllowlist: [] },  // ipAllowlist opcional (PQ-073)
   data: { retainOnDelete: false, pointInTimeRecovery: false, deletionProtection: false },
-  observability: { logRetentionDays: 7, synthetics: false, securityHub: false },
+  observability: { logRetentionDays: 14, synthetics: false, securityHub: false },  // RNF-CUSTOS-007
   agent: { runtime: 'agentcore', reservedConcurrency: 5 },
   web: { noindex: true },
-  budgetMonthlyUsd: 20,
+  budget: { monthlyUsd: 20, alertsPercentActual: [50, 80, 100], alertsPercentForecast: [100] },  // PQ-068, RNF-CUSTOS-003/009
 };
 ```
 
-- `prod.ts` difere em `domain.envDomain = 'my-family-pal.com'`, `zone: 'apex-cross-account'`, retenção, PITR, proteção contra exclusão, Synthetics, Security Hub, `noindex: false` e orçamento.
+- `prod.ts` difere em `domain.envDomain = 'my-family-pal.com'`, `zone: 'apex-cross-account'`, `auth.restrictToAllowlist: false`, retenção (30 dias), PITR, proteção contra exclusão, Synthetics, Security Hub, `noindex: false` e `budget.monthlyUsd: 50`.
+- O valor de `budget` de cada ambiente é lido pela app `org`, que cria o AWS Budget da conta na `mfp-management` (uma fonte só para o valor).
+- O schema rejeita qualquer `region` diferente de `us-east-1` (abrir outra região exige ADR).
 - IDs de conta não são segredos e podem ficar no repositório; segredos nunca (ver [`contas-e-isolamento.md`](../../03-arquitetura/01-sistema/07-infraestrutura/contas-e-isolamento.md#6-segredos-e-configuração)).
 - O schema valida a configuração na síntese (ex.: `prod` não pode ter `retainOnDelete: false`).
 
 ## 4. Estado e bootstrap
 
 - **Estado**: cada pilha é uma stack do CloudFormation na conta/região de destino; não há arquivo de estado para proteger.
-- **Bootstrap do CDK**: em toda conta de workload, na região primária e em `us-east-1`, aplicado pelo StackSet de baseline (template do `cdk bootstrap` com confiança nas roles de CI daquela conta).
+- **Bootstrap do CDK**: em toda conta de workload, em `us-east-1` (região única), aplicado pelo StackSet de baseline (template do `cdk bootstrap` com confiança nas roles de CI daquela conta).
 - **Primeira vez (manual, uma única vez)**:
   1. Criar a conta `mfp-management` (root com MFA, alerta de faturamento), habilitar Organizations e IAM Identity Center; criar o usuário administrador no Identity Center.
   2. Com credenciais SSO locais: `cdk bootstrap` na `mfp-management` e `cdk deploy` da app `org` (cria OUs, contas, SCP/RCP em modo NonProd primeiro, administradores delegados e o StackSet de baseline).
   3. Implantar `security` e `shared`; apontar os servidores de nome do registrador do domínio para a zona Route 53 criada.
   4. Criar no GitHub os Environments `dev` e `prod` (revisores obrigatórios em `prod`).
-  5. Criar fora do CDK, por ambiente: cliente OAuth do Google, projeto Firebase, segredos (valores) nos recursos vazios criados pelo CDK.
+  5. Criar fora do CDK, por ambiente: cliente OAuth do Google, projeto Firebase, segredos (valores) nos recursos vazios criados pelo CDK e, em `dev`, a lista de e-mails convidados no parâmetro `/mfp/dev/auth/allowed-emails` (dado pessoal, nunca no repositório).
   6. A partir daqui, o pipeline implanta os ambientes ([`07-devops/ci-cd`](../ci-cd/README.md)).
 
 ## 5. Ordem de deploy e dependências
 
 Para um ambiente (cada linha é uma ou mais pilhas `mfp-<env>-<camada>`):
 
-| # | Pilha | Região | Depende de |
+| # | Pilha | Região (`us-east-1` em todas) | Depende de |
 |---|---|---|---|
 | 1 | `dns` (zona delegada ou registros no apex via role cruzada) | global | baseline, `shared` |
 | 2 | `edge-global` (certificados ACM, web ACLs) | us-east-1 | 1 (validação DNS) |
-| 3 | `data`, `messaging` | primária | - |
-| 4 | `identity` (pools, IdP Google, app clients; **sem** domínio próprio) | primária | 3 (chave KMS) |
-| 5 | `api` (HTTP APIs e autorizadores) | primária | 4 |
-| 6 | `svc-<servico>-data` e `svc-<servico>` | primária | 3, 5 |
-| 7 | `agent` | primária | 4, 5 |
-| 8 | `web` (buckets e `config.json`) | primária | 4 |
+| 3 | `data`, `messaging` | us-east-1 | - |
+| 4 | `identity` (pools, IdP Google, app clients; **sem** domínio próprio) | us-east-1 | 3 (chave KMS) |
+| 5 | `api` (HTTP APIs e autorizadores) | us-east-1 | 4 |
+| 6 | `svc-<servico>-data` e `svc-<servico>` | us-east-1 | 3, 5 |
+| 7 | `agent` | us-east-1 | 4, 5 |
+| 8 | `web` (buckets e `config.json`) | us-east-1 | 4 |
 | 9 | `edge` (distribuições, funções, registros ALIAS) | us-east-1 | 2, 5, 7, 8 |
-| 10 | `identity-domain` (domínios `auth.D` e `auth.admin.D`) | primária + us-east-1 | 9 (exige registro A do domínio pai) |
-| 11 | `observability` | primária + us-east-1 | todas |
+| 10 | `identity-domain` (domínios `auth.D` e `auth.admin.D`) | us-east-1 | 9 (exige registro A do domínio pai) |
+| 11 | `observability` | us-east-1 | todas |
 
-Referências entre regiões (certificado em us-east-1 usado pela distribuição; origens regionais) usam parâmetros SSM exportados por pilha, não `Fn::ImportValue` direto, para não travar atualizações.
+Com a região única (`us-east-1`), certificado, web ACL, distribuição e origens ficam na mesma região; a separação entre `edge-global` e `edge` continua por ciclo de vida. Referências entre pilhas usam parâmetros SSM exportados por pilha, não `Fn::ImportValue` direto, para não travar atualizações.
 
 ## 6. Convenções de nomes e tags
 
@@ -142,15 +146,16 @@ Demais nomes físicos: deixar o CDK gerar (permite substituição sem conflito).
 
 - **Testes**: asserções (`aws-cdk-lib/assertions`) para regras críticas (ex.: bucket nunca público, tabela de saúde com chave do cliente, log group com retenção) e snapshot por pilha.
 - **cdk-nag** (pacote AwsSolutions + regras próprias) quebra o build em violações não justificadas; supressões exigem motivo no código.
-- **`cdk diff`** em todo PR contra `dev` e `prod` (role `mfp-ci-plan`), publicado como comentário.
+- **`cdk diff`** em todo PR contra `dev` e `prod` (role `mfp-ci-plan`), publicado como comentário pelo `ci-infra.yml` ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md)).
+- **Ambiente local**: as definições de tabela e de assinatura de eventos usadas pelas pilhas de serviço são as mesmas lidas pelo bootstrap do [ambiente local](../../codigo/ambiente-local/README.md) ([ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md) §5), para os dois não divergirem.
 - **Drift**: detecção agendada semanal nas pilhas de `prod`; drift abre issue.
 - Versões do CDK fixadas; atualização mensal em PR próprio.
 
 ## 8. Promoção dev → prod
 
-1. Merge em `main` → `cdk synth` uma vez (todas as pilhas de `dev` e `prod`) → artefato `cdk.out` versionado no run.
-2. Deploy em `dev` com `mfp-ci-deploy` da `mfp-dev` → testes de fumaça/E2E.
-3. Aprovação manual no Environment `prod` mostrando o change set de cada pilha.
+1. Merge em `main` → `deploy-dev.yml` faz `cdk synth` uma vez (todas as pilhas de `dev` e `prod`) → artefato `cdk.out` guardado por SHA.
+2. Deploy em `dev` com `mfp-ci-deploy` da `mfp-dev` (`_cdk-deploy.yml`) → testes de fumaça/E2E (G2).
+3. `deploy-prod.yml`: aprovação manual no Environment `prod` mostrando o change set de cada pilha.
 4. Deploy em `prod` a partir do **mesmo** `cdk.out`.
 
 Detalhes do pipeline em [`07-devops/ci-cd`](../ci-cd/README.md).
@@ -164,6 +169,8 @@ Detalhes do pipeline em [`07-devops/ci-cd`](../ci-cd/README.md).
 | Projetos Firebase (por ambiente) | Firebase | Fora da AWS ([ADR-0012](../../03-arquitetura/01-sistema/02-decisoes-adr/0012-monitoramento-mobile-e-web.md)) |
 | GitHub (Environments, proteção de branch) | GitHub | Fora da AWS |
 | Contas nas lojas (Play Console, App Store Connect) | Lojas | Fora da AWS |
+| Valor da allowlist de e-mails de `dev` | Parâmetro SSM `/mfp/dev/auth/allowed-emails` (criado vazio pelo CDK) | Dado pessoal; muda sem deploy (PQ-073) |
+| Chaves de assinatura e envio às lojas | Máquina do desenvolvedor (keystore, Keychain) | Build de loja local ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md)) |
 
 Se esses recursos crescerem, avaliar OpenTofu só para eles (novo ADR).
 
@@ -171,4 +178,4 @@ Se esses recursos crescerem, avaliar OpenTofu só para eles (novo ADR).
 
 1. E-mails raiz das contas AWS (um alias por conta) e quem os recebe.
 2. Transferir o registro do domínio para o Route 53 Domains?
-3. Valores iniciais de orçamento por ambiente.
+3. ~~Valores iniciais de orçamento por ambiente.~~ Respondida (PQ-068): `dev` US$ 20/mês, `prod` US$ 50/mês.

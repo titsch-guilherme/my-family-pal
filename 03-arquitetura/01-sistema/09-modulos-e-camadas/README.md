@@ -24,7 +24,8 @@ Compartilhados dentro de cada plataforma; **não conhecem nenhum domínio**.
 | Authentication | `:core:auth` | `MFPAuth` | `@mfp/web-auth` | Sessão, tokens (Keystore / Keychain / memória), PKCE, refresh; expõe a porta de sessão (`SessionProvider`) |
 | Contracts | `:core:contracts` | `MFPContracts` | `@mfp/contracts` (`codigo/contratos`) | Tipos de command/query/evento, `ProblemDetails`, paths `/api/<slug>/v<major>/...` |
 | Storage | `:core:storage` | `MFPStorage` | — (sem dados sensíveis em storage no MVP web) | Cache local (Room + DataStore / SwiftData), limpeza no logout |
-| Telemetry | `:core:telemetry` | `MFPTelemetry` | `@mfp/web-telemetry` | Porta de telemetria; Firebase (mobile) / RUM (web) atrás de adaptador; sem dados pessoais (ADR-0014) |
+| Telemetry | `:core:telemetry` | `MFPTelemetry` | `@mfp/web-telemetry` | Porta de telemetria; Firebase (mobile) / CloudWatch RUM + Google Analytics 4 (web; GA4 só após consentimento, nunca em sessão de menor) atrás de adaptadores; sem dados pessoais (ADR-0012, ADR-0014) |
+| Localização e unidades (a criar) | `:core:locale` | `MFPLocale` | `@mfp/web-i18n` | Idioma (`en-US`, `pt-BR`), formatação de data/número pelo `locale` e conversão SI ↔ unidade de exibição pelo `unitSystem` do usuário; só usado pela camada de apresentação (`adapters` de entrada/UI). Os textos traduzidos ficam nos recursos de cada módulo (PQ-147; modelo em [`04-dados` §6](../04-dados/README.md#6-unidades-idioma-e-locale)) |
 | Config & flags | `:core:config` | `MFPConfig` | `@mfp/web-config` | Config por ambiente em runtime, feature flags (ADR-0013) |
 | Common | `:core:common` | `MFPCommon` | (cada pacote usa o próprio) | Result/erros de domínio, dispatchers, relógio e UUID abstraídos |
 | Testing | `:core:testing` | `MFPTesting` | (Vitest + utilitários locais) | Fakes das portas `core`, regras de teste de coroutines/concorrência |
@@ -97,6 +98,7 @@ src/
 | R4 | Só o módulo de composição (app / shell / `main/`) conhece todos os módulos e as implementações concretas |
 | R5 | Módulos `core` não dependem de módulos de domínio |
 | R6 | Commands geram `Idempotency-Key` por tentativa de ação do usuário; queries respeitam a consistência eventual ([`03-cqrs-e-eventos`](../03-cqrs-e-eventos/README.md)) |
+| R7 (proposta, PQ-147) | `domain`, `application`, contratos e eventos trabalham **só com valores em SI** (unidade canônica no nome do campo); conversão de unidade e formatação por idioma acontecem só na apresentação, via módulo de localização. Nenhum texto de interface fixo no código (sempre recurso traduzível) |
 
 ## 4. Como cada plataforma verifica as regras
 
@@ -108,7 +110,7 @@ Todas as verificações rodam no portão G1 (PR) de [`06-qualidade/estrategia-de
 | iOS | `scripts/verify.sh` (em `codigo/apps/app-ios`; depois roda `swift build`/`swift test` em todos os pacotes) | Script shell sobre os manifests e os fontes | R3–R5: o `Package.swift` de cada feature só declara `../../Core`, e `Core` não referencia features; R1–R2: `Domain/` e `Application/` sem `SwiftUI`, `UIKit`, `SwiftData`, `MFPNetworking`, `MFPStorage`, `MFPDesignSystem`, `URLSession` |
 | `web-app` | `pnpm --filter @mfp/web-app-shell lint` (em `codigo/`) | Teste Vitest `shell/tests/architecture.test.ts` sobre `tooling/check-architecture.ts` | R1–R5 por varredura de imports (módulo não importa outro módulo nem `@mfp/web-app-*`; `domain` sem fetch/DOM/storage; `application` só `domain`; saída não importa UI/`di`; shell não importa remotes estaticamente; pacotes `web-*`/`ui-web` não importam módulos) + `package.json` sem `@mfp/web-app-*` + pastas, `MODULE_IDS` e portas de dev coincidentes |
 | `web-admin-app` | `pnpm --filter @mfp/web-admin-app lint` | Teste Vitest `tests/architecture.test.ts` sobre `tooling/check-architecture.ts` | Mesmas regras com o layout `src/modules/<id>/`; `src/app` só importa módulos pelo `index.ts` |
-| `landing-page` | `pnpm --filter @mfp/landing-page lint` | Teste Vitest `tests/architecture.test.ts` sobre `scripts/check-architecture.ts` | Regras L1–L8: as mesmas camadas, `marketing` sem rede, sem `@mfp/web-auth`/`@mfp/web-runtime`, sem scripts de terceiros |
+| `landing-page` | `pnpm --filter @mfp/landing-page lint` | Teste Vitest `tests/architecture.test.ts` sobre `scripts/check-architecture.ts` | Regras L1–L8: as mesmas camadas, `marketing` sem rede, sem `@mfp/web-auth`/`@mfp/web-runtime`, **nenhum script de terceiros antes do consentimento**: o GA4 (gtag) só é carregado depois do consentimento de cookies, e nenhum outro script de terceiros (ADR-0012, evolução de 2026-12-07). *Ajuste de código pendente:* o check atual ainda proíbe qualquer script de terceiros |
 | Serviços (`_template-servico` e serviços gerados) | `pnpm test` no lado (`command-side`/`query-side`) | Teste Vitest `tests/architecture.test.ts` | `domain`/`application` sem `fastify`, `@aws-sdk/*`, `pino`; AWS SDK só em `adapters/outbound`; implementações concretas só em `main/` |
 | `api-agente` | — | A criar com o código (mesmo modelo dos serviços) | `api-agente` não declara nenhum serviço CQRS |
 | Todos os JS/TS | `pnpm install` (lockfile congelado no CI) | `node_modules` estrito do pnpm | Import de pacote não declarado falha na resolução |
@@ -239,3 +241,4 @@ Versões exatas em uso na fundação (2026-12-07; política de atualização em 
 3. `home` lê dados de vários serviços: portas próprias com queries de cada serviço (proposto) ou uma query de composição no back-end (ex.: `QRY-GetTodayDashboard`)?
 4. `assistant-monitoring` do backoffice: qual API (rota administrativa do `api-agente` ou serviço próprio de auditoria)?
 5. Swift tools-version 6.2 × toolchain 6.4.3 no CI (ADR-0031).
+6. Os módulos de localização e unidades (`:core:locale`, `MFPLocale`, `@mfp/web-i18n`) são novos (PQ-147): biblioteca de i18n na web (ex.: `Intl` nativo + mensagens próprias × biblioteca como FormatJS/i18next) a decidir na implementação, com versão registrada em §7.

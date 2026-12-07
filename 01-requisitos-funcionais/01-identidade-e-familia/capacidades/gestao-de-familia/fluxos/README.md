@@ -8,7 +8,7 @@ atualizado: 2026-12-07
 
 # fluxos — gestao-de-familia
 
-### FL-IDF-FAMILIA-01 — Criar a primeira família [sugestão IDF-P-06]
+### FL-IDF-FAMILIA-01 — Criar a primeira família (decidido em 2026-12-07, PQ-022)
 
 - Ator principal: usuário sem família.
 - Requisitos: RF-IDF-FAMILIA-001.
@@ -27,7 +27,7 @@ atualizado: 2026-12-07
 **Erros**
 - E1 — no passo 3, falha de rede: mensagem e opção de tentar de novo; nada é criado.
 
-### FL-IDF-FAMILIA-02 — Promover ou rebaixar administrador [sugestão IDF-P-03]
+### FL-IDF-FAMILIA-02 — Promover ou rebaixar administrador (decidido em 2026-12-07, PQ-024)
 
 - Ator principal: administrador.
 - Requisitos: RF-IDF-FAMILIA-004, -005.

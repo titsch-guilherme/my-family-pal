@@ -1,9 +1,10 @@
 ---
 id: ARQ-OBS-ALERTAS
-status: proposto
+status: aprovado
 deriva_de: [ARQ-OBS, 02-requisitos-nao-funcionais/01-sistema/observabilidade, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/desempenho]
 afeta: [servicos-cqrs, api-agente, app-android, app-ios, web-app, web-admin-app, landing-page]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Alertas iniciais e SLOs sugeridos
@@ -36,13 +37,13 @@ Com baixo volume, o orçamento de erro é estatisticamente instável: usar os SL
 | Crítico | Synthetics falhando | 2 execuções consecutivas falhas em landing, `/app`, `/api/health` ou `/agent/health` |
 | Crítico | DLQ com mensagens | `ApproximateNumberOfMessagesVisible` > 0 por 5 min em qualquer DLQ |
 | Crítico | DynamoDB throttling / erros de sistema | `ThrottledRequests` ou `SystemErrors` > 0 por 5 min |
-| Crítico | Orçamento | Budget real > 80% e previsão > 100% (por conta); Cost Anomaly Detection |
+| Crítico | Orçamento | AWS Budgets por conta (`dev` US$ 20/mês, `prod` US$ 50/mês; RNF-CUSTOS-009): alerta em 50% (informativo), 80% (alto) e 100% (crítico) do real e 100% do previsto (RNF-CUSTOS-003); Cost Anomaly Detection (RNF-CUSTOS-004) |
 | Alto | Lambda erros | `Errors` > 2% das invocações por 10 min por função |
 | Alto | Lambda throttles | `Throttles` > 0 por 5 min |
 | Alto | Idade de mensagem SQS | `ApproximateAgeOfOldestMessage` > 5 min (consumidores de projeção) |
 | Alto | EventBridge | `FailedInvocations` > 0 por 5 min |
 | Alto | Assistente: falha de ferramenta | `ToolCall outcome=error` > 10% por 15 min |
-| Alto | Assistente: custo LLM | `LlmEstimatedCostUsd` diário > limite configurado (e `AWS/Bedrock` throttling) |
+| Alto | Assistente: custo LLM | `LlmEstimatedCostUsd` diário > limite configurado; `FamiliesOverLlmCap` > 0 (famílias que atingiram o teto de US$ 3/mês, RNF-CUSTOS-006); `AWS/Bedrock` throttling |
 | Médio | Latência | p95 de queries > 1 s por 15 min; assistente primeiro token p95 > 6 s |
 | Médio | Cognito/Auth | Pico de falhas de login ou falha de Lambda de trigger (pre-token generation) |
 | Médio | WAF | Bloqueios > limite sugerido (ex.: 500/5 min) - sinal de ataque |
@@ -57,5 +58,33 @@ Ação padrão: cada alarme tem runbook em `04-componentes/<componente>/docs/run
 1. **Visão geral do ambiente**: disponibilidade e latência da API, 5xx, Synthetics, custo do dia, erros por função.
 2. **Assistente**: tokens, custo estimado, latência, ferramentas (sucesso/erro/negadas), confirmações, guardrails.
 3. **Mensageria e dados**: DLQs, idade de fila, EventBridge, DynamoDB, lag de projeção.
+4. **Custos** (proposta da seção 4): é o quarto dashboard da conta, ~US$ 3/mês em `prod`; em `dev` os widgets de custo entram no dashboard 1 para ficar dentro dos 3 gratuitos.
 
-Mobile e web usam os consoles Firebase e CloudWatch RUM respectivamente.
+Mobile e web usam os consoles Firebase e CloudWatch RUM (técnico) e GA4 (produto/funil, [ADR-0012](../02-decisoes-adr/0012-monitoramento-mobile-e-web.md#evolução-decidida-2026-12-07)).
+
+## 4. Dashboard de custos (proposta, PQ-038)
+
+O responsável pediu um dashboard para acompanhar custos, "na área de admin ou num app de infra" (PQ-038; requisito em RNF-CUSTOS-011 de [`custos`](../../../02-requisitos-nao-funcionais/01-sistema/custos/README.md)). **Proposta** em duas camadas; nenhuma cria componente novo.
+
+### 4.1 Camada 1 — agora (sem código de produto, só IaC)
+
+| Peça | Onde | O que mostra |
+|---|---|---|
+| **AWS Budgets** | Criados na conta `mfp-management` (pagadora), um por conta | Real × orçamento (`dev` US$ 20, `prod` US$ 50) e previsão do mês; alertas da seção 2 |
+| **Cost Explorer** + *cost allocation tags* `env` e `component` (RNF-CUSTOS-005) | `mfp-management`; acesso de leitura das contas membro ao próprio custo habilitado | Custo diário/mensal por conta, por serviço AWS e por componente; base para a camada 2 |
+| **Cost Anomaly Detection** | `mfp-management`, monitor por conta e por tag `component` | Picos (RNF-CUSTOS-004) |
+| **CloudWatch dashboard "Custos"** | `mfp-prod` (e widgets equivalentes no dashboard 1 de `dev`), região `us-east-1` | (a) `AWS/Billing` `EstimatedCharges` por serviço — métrica publicada só em `us-east-1` e na conta pagadora, lida por widget entre contas (CloudWatch cross-account); como a região primária é `us-east-1` ([ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md)), não há widget entre regiões; (b) custo do LLM do `api-agente` via EMF: `LlmTokens`, `LlmEstimatedCostUsd` por dia e acumulado no mês, **custo médio por família ativa** contra a meta (US$ 1) e o teto (US$ 3) de RNF-CUSTOS-006, `FamiliesOverLlmCap` e distribuição (p50/p95/máx.) do custo por família; (c) linhas de referência com o orçamento da conta |
+
+Custo por família sem violar a regra de cardinalidade ([`padroes-obrigatorios.md` §3](padroes-obrigatorios.md)): o `api-agente` já precisa de um contador de tokens/custo por família e mês para aplicar o teto (DynamoDB, [`04-dados`](../04-dados/README.md)); as métricas publicam só agregados (média, percentis, contagem acima de 80%/100% do teto), nunca `familyId` como dimensão. Investigar uma família específica é consulta administrativa (camada 2), não métrica.
+
+### 4.2 Camada 2 — quando o backoffice existir
+
+Visão **"Custos"** no `web-admin-app`, só para administradores da plataforma:
+
+- Rota administrativa `AdminGetCostSummary` (convenção `Admin<Nome>` da [API administrativa](../03-cqrs-e-eventos/README.md#22-rotas-administrativas-backoffice)) lê um **retrato diário** já pronto; a tela nunca chama a AWS direto.
+- O retrato é gerado por uma função agendada (EventBridge Scheduler, 1×/dia) na conta `mfp-prod`, que chama a **Cost Explorer API** da própria conta (US$ 0,01 por requisição — 1-5 chamadas/dia ≈ US$ 0,30-1,50/mês) e soma o consumo de LLM por família; grava em DynamoDB com TTL. Atualização diária atende RNF-CUSTOS-011.
+- Mostra: custo do mês por serviço/componente × orçamento, custo de LLM total e por família (lista das que passaram de 80% do teto, com identificação só no backoffice, que já é área autorizada), tendência de 30 dias.
+
+### 4.3 Por que não um "app de infra" separado agora
+
+Seria mais um frontend com autenticação, pipeline, hospedagem, RNF e runbook para mostrar dados que o console (camada 1) e o backoffice (camada 2) já cobrem; o backoffice já terá autenticação de administrador da plataforma (IdP do backoffice adiado, PQ-063). **Reavaliar** se pessoas fora do backoffice precisarem de visão consolidada de várias contas, ou se o número de fontes de custo (ex.: outro provedor de LLM, lojas, Google) crescer a ponto de exigir um painel dedicado.

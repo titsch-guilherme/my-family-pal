@@ -1,14 +1,15 @@
 ---
 id: VIS-PERSONAS-E-JORNADAS
-status: rascunho
+status: aprovado
 deriva_de: [00-visao/proposta-de-valor/README.md, 00-visao/glossario/README.md, 05-design/prototipos/1-auth-e-convite/README.md]
 afeta: [01-requisitos-funcionais, 05-design]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Personas e jornadas
 
-Quem usa o My Family Pal, em que momento e como. As três personas principais são a **família do responsável pelo produto** (Guilherme, Jessica e Maya), descritas a partir da rotina real deles; é a família-alvo inicial (`VIS-PQ-01`). Como são uma única família, elas precisam ser complementadas com entrevistas com outras famílias (`VIS-HIP-01`) antes de generalizar requisitos. Termos em [`glossario`](../glossario/README.md).
+Quem usa o My Family Pal, em que momento e como. As três personas principais são a **família do responsável pelo produto** (Guilherme, Jessica e Maya), descritas a partir da rotina real deles; é a família-alvo inicial e o primeiro caso real do público-alvo: famílias com crianças que precisam de uma gestão mais ativa, com EUA como mercado primário e Brasil como secundário (`VIS-PQ-01`, respondida em 2026-12-07). Como são uma única família, elas precisam ser complementadas com entrevistas com outras famílias (`VIS-HIP-01`) antes de generalizar requisitos. Termos em [`glossario`](../glossario/README.md).
 
 **Contexto da família:** moram nos EUA; o idioma da casa é o português; a Jessica apresenta o inglês à Maya aos poucos. O cardápio e o planejamento são **da família**, mas os objetivos de saúde são **de cada membro**, o que torna esta família um bom caso para o princípio VIS-PRI-02.
 
@@ -173,8 +174,8 @@ Regras de produto que valem para todos os cenários:
 | ID | Pergunta |
 |---|---|
 | VIS-PQ-17 | As personas cobrem o público inicial? Faltam perfis como avós, cuidadores, famílias com pais separados ou famílias em que a organização é dividida de outra forma? |
-| VIS-PQ-18 | O que um adolescente com conta vinculada pode alterar sozinho (ex.: registrar o próprio treino) e o que só o responsável altera? |
-| VIS-PQ-19 | Como é o fluxo da primeira família quando alguém entra com Google sem ter sido convidado (VIS-JOR-01, etapa 4)? |
+| VIS-PQ-18 | **Respondida (PQ-026, 2026-12-07):** o menor com conta vê os próprios dados e o cardápio e registra o próprio progresso; não altera metas, não convida e não sai da família; o assistente tem as mesmas restrições. |
+| VIS-PQ-19 | **Respondida (PQ-022, 2026-12-07):** quem entra sem convite vê a tela "Criar sua família"; o login não cria família automaticamente. |
 | VIS-PQ-20 | Pelo assistente, convidar alguém devolve o link para a pessoa compartilhar, ou o assistente pode abrir o compartilhamento diretamente? |
 
 ## Decisões do responsável pelo produto (2026-12-07)
@@ -186,4 +187,4 @@ Respostas às lacunas que as personas reais expuseram.
 | Gestão entre adultos (antes `VIS-PQ-23`) | Todos os membros adultos podem gerenciar a família como um todo. A Jessica pode adicionar informações sobre o Guilherme e ele sobre ela, sem delegação nem consentimento por escopo. Isso responde `VIS-PQ-06` para esta família. |
 | Sobras e preparo em lote (antes `VIS-PQ-24`) | Feature de backlog: copiar ou replicar uma refeição ou cardápio anterior (ex.: a janta de ontem como almoço de hoje). |
 | Restrições alimentares (antes `VIS-PQ-25`) | Sem restrições formais na geração do cardápio. O produto só emite **avisos** quando um alimento viola regras de boa alimentação (ultraprocessados, frituras, açúcar adicionado). |
-| Idioma, unidades e país (antes `VIS-PQ-26`) | Unidade de medida é configuração do app; internamente tudo em unidades internacionais, com conversão só na apresentação. Foco inicial no mercado americano: alimentos, cardápios e lei de dados de menores dos EUA. |
+| Idioma, unidades e país (antes `VIS-PQ-26`) | Multi-idioma desde o início (en-US e pt-BR), com internacionalização e controle de unidade de medida; unidade de medida é configuração do app; internamente tudo em unidades internacionais, com conversão só na apresentação. EUA mercado primário e Brasil secundário: catálogo de alimentos dos EUA inicialmente, cardápios e lei de dados de menores dos EUA. Decidido em 2026-12-07 (PQ-001, PQ-147). |

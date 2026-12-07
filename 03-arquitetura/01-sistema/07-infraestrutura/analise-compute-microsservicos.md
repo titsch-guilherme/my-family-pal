@@ -10,7 +10,7 @@ atualizado: 2026-12-07
 
 Item 5 do pedido: comparar as opções para rodar os microsserviços CQRS e o `api-agente`, com base nos requisitos do item 4 (contas por ambiente, serviços gerenciados, escalabilidade horizontal, custo tendendo a zero sem uso). Resultado: [ADR-0006](../02-decisoes-adr/0006-compute-servicos-cqrs-lambda.md) (serviços CQRS) e [ADR-0007](../02-decisoes-adr/0007-compute-api-agente.md) (assistente).
 
-Fatos de preço, limites e disponibilidade foram conferidos em 2026-12-07 nas fontes listadas no fim. Preços em `us-east-1`, salvo indicação; `sa-east-1` costuma ser mais cara.
+Fatos de preço, limites e disponibilidade foram conferidos em 2026-12-07 nas fontes listadas no fim. Preços em `us-east-1`, a região primária ([ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md)), salvo indicação.
 
 ## 1. Resumo da recomendação
 
@@ -45,7 +45,7 @@ Notas de 1 (ruim) a 5 (ótimo). Pontuação final = soma(nota × peso) / 100.
 |---|---|---|
 | **Lambda + API Gateway HTTP API** | Lambda: US$ 0,20/M req + US$ 0,0000133334/GB-s (arm64), cota gratuita de 1 M req e 400 mil GB-s/mês. HTTP API: US$ 1,00/M (US$ 1,59 em São Paulo). **Piso: US$ 0** | Timeout de integração do HTTP API 30 s; payload síncrono da Lambda 6 MB; autorizador JWT nativo (Cognito); timeout da Lambda (agora chamada *Event Function*) subiu para 30 min em nov/2026; streaming disponível em todas as regiões comerciais desde abr/2026 |
 | **Lambda + Function URL** | Só Lambda (URL sem custo). **Piso: US$ 0** | Suporta response streaming (até 200 MB). Atrás do CloudFront com OAC, `POST`/`PUT` exigem que o cliente envie `x-amz-content-sha256`; sem autorizador, throttling ou roteamento gerenciados |
-| **Lambda Web Functions** (lançado em 12/10/2026) | US$ 0,30/M req + CPU ativa + memória durante a vida do ambiente. **Piso: US$ 0** (escala a zero) | Servidor HTTP padrão (Node.js 24 arm64), até 128 req concorrentes por ambiente, streaming (SSE), timeout até 900 s, **sem WebSocket**; origem do CloudFront com OAC sem exigir hash do corpo. **Só em 5 regiões; não está em `sa-east-1`** |
+| **Lambda Web Functions** (lançado em 12/10/2026) | US$ 0,30/M req + CPU ativa + memória durante a vida do ambiente. **Piso: US$ 0** (escala a zero) | Servidor HTTP padrão (Node.js 24 arm64), até 128 req concorrentes por ambiente, streaming (SSE), timeout até 900 s, **sem WebSocket**; origem do CloudFront com OAC sem exigir hash do corpo. **Só em 5 regiões no lançamento; não estava em `sa-east-1`** (confirmar `us-east-1`, a região primária, antes de adotar) |
 | **Lambda Managed Instances** | EC2 + 15% de taxa de gestão + US$ 0,20/M req. **Piso: instâncias sempre ligadas** | Bom para carga alta e estável com Savings Plans; não atende "custo zero sem uso". Fica como opção de otimização futura |
 | **ECS Fargate + ALB** | arm64: ~US$ 0,03238/vCPU-h + US$ 0,00356/GB-h; ALB ~US$ 16/mês + LCU. **Piso: ~US$ 45-70/mês por serviço com 2 tarefas para alta disponibilidade** | Sem cold start; requer VPC (e NAT ou endpoints, ou IPv4 público por tarefa); escala em minutos |
 | **ECS Express Mode** (substituto indicado para App Runner) | Sem taxa própria; paga Fargate + ALB (compartilhável por até 25 serviços). **Piso: igual ao Fargate** | Não escala a zero; simplifica a configuração do Fargate |
@@ -125,14 +125,14 @@ Hipóteses: requisição média de 100 ms com 512 MB (arm64); Fargate arm64 com 
 Leituras:
 - No volume de referência (~300 mil req/mês no total), Lambda custa centavos; Fargate custaria ~US$ 50-70 por serviço, por ambiente.
 - O API Gateway é mais da metade do custo por requisição. Antes de migrar de compute, a primeira otimização em volume alto é trocar a porta de entrada (Function URL/Web Functions com OAC, ou ALB compartilhado via VPC origin do CloudFront).
-- Em `sa-east-1` o ponto de virada se desloca (API Gateway mais caro favorece containers um pouco antes).
+- Os pontos de virada acima já estão na região primária `us-east-1`; em `sa-east-1` (avaliada e descartada no ADR-0002) se deslocariam (API Gateway mais caro favoreceria containers um pouco antes).
 
 ### Gatilhos de revisão
 
 1. Um serviço passa de **~15 req/s em média** (ou ~40 M req/mês) por 3 meses seguidos, ou sua conta de Lambda + API Gateway passa de **~US$ 70/mês** por 3 meses.
 2. Latência p99 de cold start viola o RNF de desempenho mesmo após otimização (runtime leve, SnapStart, bundle menor).
 3. Necessidade de conexões persistentes (WebSocket) nos serviços CQRS.
-4. Lambda Web Functions chega à região primária: reavaliar para serviços com muitas requisições concorrentes de I/O (multi-concorrência reduz custo).
+4. Lambda Web Functions disponível e madura na região primária `us-east-1` (confirmar): reavaliar para serviços com muitas requisições concorrentes de I/O (multi-concorrência reduz custo).
 5. App Runner/ECS Express ou outra oferta passa a escalar a zero.
 6. Para o agente: PoC reprovada, mudança de preço do AgentCore, ou demanda de voz/tempo real.
 
@@ -157,7 +157,7 @@ CloudFront /agent/*  →  AgentCore Runtime (sessão por conversa)  →  Bedrock
 1. ~~Linguagem/runtime dos serviços CQRS e do `api-agente`~~: encaminhada — proposta de TypeScript/Node.js arm64 no [ADR-0016](../02-decisoes-adr/0016-linguagem-e-runtime-do-back-end.md), aguardando aprovação do responsável. Segue aberto apenas se o `api-agente` será exceção em Python (ver `03-arquitetura/02-por-componente/api-agente`).
 2. Aceita-se o *lock-in* moderado do AgentCore em troca do isolamento por sessão e do WebSocket? (decisão final após a PoC)
 3. Haverá interação por voz com o assistente no roadmap? Se sim, o peso de WebSocket aumenta.
-4. Região primária (afeta disponibilidade de Lambda Web Functions e Runtime v2 do AgentCore).
+4. ~~Região primária~~ — respondida (PQ-067): `us-east-1`; confirmar lá a disponibilidade de Lambda Web Functions e do Runtime v2 do AgentCore.
 
 ## Fontes (consultadas em 2026-12-07)
 

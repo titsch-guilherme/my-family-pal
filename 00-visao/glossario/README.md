@@ -1,9 +1,10 @@
 ---
 id: VIS-GLOSSARIO
-status: rascunho
+status: aprovado
 deriva_de: [00-visao/README.md, 00-visao/proposta-de-valor/README.md, 05-design/prototipos/1-auth-e-convite/README.md]
 afeta: [01-requisitos-funcionais, 02-requisitos-nao-funcionais, 03-arquitetura, 05-design, 04-componentes]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Glossário
@@ -20,14 +21,14 @@ Como ler:
 
 | Termo | Definição | Exemplo / observação | Evitar |
 |---|---|---|---|
-| **Família** (`Family`) | Grupo de pessoas que administram uma casa juntas no My Family Pal. É a unidade do produto: cardápio, calendário, tarefas e demais módulos pertencem à família. | "Família Silva", com dois adultos e duas crianças. Se uma pessoa pode estar em mais de uma família está em aberto (`VIS-PQ-07`). | Grupo, conta, casa (como sinônimo de família), household |
+| **Família** (`Family`) | Grupo de pessoas que administram uma casa juntas no My Family Pal. É a unidade do produto: cardápio, calendário, tarefas e demais módulos pertencem à família. | "Família Silva", com dois adultos e duas crianças. Nesta fase, uma conta pertence a uma só família (decidido em 2026-12-07, PQ-023); múltiplas famílias seguem em aberto para o futuro (`VIS-PQ-07`). | Grupo, conta, casa (como sinônimo de família), household |
 | **Membro** (`Member`) | Pessoa que faz parte de uma família. Tem um **tipo** (adulto ou menor gerenciado), um **papel** (só adultos), um **status** e seus próprios dados (metas, objetivos, progresso). Modelo completo em `RN-IDF-MEMBRO-001`. | Todo adulto entra como membro; menor entra como perfil gerenciado. | Usuário (quando se fala do papel na família), participante |
 | **Papel** (`role`) | O que um membro adulto pode fazer na família: **Administrador** ou **Membro**. Menor gerenciado não tem papel administrativo. Matriz de permissões em `01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio`. | Nos contratos e tokens: `admin` e `member`; o valor `minor` nos tokens vem do tipo do membro, não é papel. **Responsável** é uma relação com um menor, não um papel. | Perfil (como sinônimo de papel), nível de acesso |
 | **Status do membro** (`status`) | Situação do membro na família: **Pendente** (adulto convidado que ainda não aceitou), **Ativo** (adulto que aceitou ou criou a família; menor gerenciado desde o cadastro) ou **Removido** (não aparece mais na lista). | Nos contratos: `pending`, `active`, `removed`. O selo **Menor** na lista é um rótulo de tipo, não um status. | Inativo, convidado (como status) |
 | **Usuário** (`User`) | Pessoa que entra no produto com a própria conta Google. Todo usuário que está numa família é um membro; nem todo membro é usuário (menor sem conta). | Um menor sem conta Google é membro, mas não é usuário. | Cliente, login |
 | **Membro adulto** | Membro com a própria conta Google que entra na família criando-a ou aceitando um convite, e responde pelos próprios dados. | | Membro comum, membro normal |
 | **Administrador** (`Administrator`, papel `admin`) | Papel de membro adulto que pode gerenciar a família: convidar, remover membros, adicionar menores e mudar papéis. Quem cria a família é o primeiro administrador. | Como outro adulto vira administrador está em aberto (sugestão do protótipo: promover depois, no perfil do membro). | Dono, admin (na interface), master, membro principal, administrador da plataforma (que é papel de operador do backoffice) |
-| **Responsável** (`Guardian`) | Adulto da família que gerencia o perfil de um menor, com autonomia total sobre ele: metas, cardápio, treinos, objetivos e registros. | Quais adultos são responsáveis por um menor está em aberto (`VIS-PQ-14`); a sugestão registrada em `RN-IDF-MEMBRO-004` é: todos os administradores. Nos contratos, relação `Guardianship` (claim `mfp:guardian_of`). | Pai/mãe (como termo do sistema), tutor. Nos documentos de governança, "responsável pelo produto" é outra coisa: a pessoa que decide pelo projeto. |
+| **Responsável** (`Guardian`) | Adulto da família que gerencia o perfil de um menor, com autonomia total sobre ele: metas, cardápio, treinos, objetivos e registros. | Todos os administradores são responsáveis por todos os menores (decidido em 2026-12-07, PQ-025, resposta a `VIS-PQ-14`). Nos contratos, relação `Guardianship` (claim `mfp:guardian_of`). | Pai/mãe (como termo do sistema), tutor. Nos documentos de governança, "responsável pelo produto" é outra coisa: a pessoa que decide pelo projeto. |
 | **Menor gerenciado** / **Membro menor** / **Perfil gerenciado** (`ManagedProfile`; tipo `minor`) | Membro menor de idade, cadastrado por um responsável com nome e a marcação "é menor". Não precisa de conta Google. O responsável faz tudo por ele. | "Maya, 2 anos" aparece na família e no cardápio, mas não entra no app. | Dependente, filho (como termo do sistema), conta infantil |
 | **Vínculo de conta** (`AccountLink`) | Ligação opcional entre um perfil gerenciado e uma conta Google do próprio menor, feita por convite. Depois do vínculo, o menor pode entrar no app, e o perfil **continua gerenciado** pelo responsável. | Adolescente de 15 anos que passa a usar o app no próprio celular. Revogação e maioridade em aberto (`VIS-PQ-08`). | Migração de conta, conta própria do menor |
 | **Convite de vínculo** (`Invitation`, tipo `link`) | Convite criado pelo responsável para ligar uma conta Google a um perfil de menor sem conta. Ao ser aceito, cria o vínculo de conta; o perfil continua gerenciado (`RN-IDF-CONVITE-016`). | Diferente do convite de adulto (tipo `join`), que cria um membro pendente. | Convite de menor, convite infantil |
@@ -95,7 +96,7 @@ Como ler:
 | **Plano de estudo** (`StudyPlan`) | Organização das atividades de estudo de um membro (matérias, metas, sessões, prazos) e acompanhamento do avanço. | Público (filhos, adultos ou ambos) em aberto (`VIS-PQ-13`). | Grade, currículo |
 | **Sessão de estudo** | Bloco de tempo dedicado a um item do plano de estudo. | | |
 | **Finanças** (`Finance`) | Organização e acompanhamento do dinheiro da casa. **Dado sensível.** Não movimenta dinheiro. | | Banco, carteira |
-| **Orçamento** (`Budget`) | Limite planejado de gastos da família por categoria e período. | "Mercado: R$ 2.000 em dezembro." | Previsão |
+| **Orçamento** (`Budget`) | Limite planejado de gastos da família por categoria e período. | "Mercado: US$ 500 em dezembro." | Previsão |
 | **Lançamento** (`Transaction`) | Registro de dinheiro que entra (**entrada**) ou sai (**despesa**). | | Receita (para entrada de dinheiro), movimento |
 | **Entrada** / **Despesa** | Tipos de lançamento: dinheiro que entra e dinheiro que sai. | | Receita (conflita com receita culinária) |
 | **Vencimento** | Data em que uma conta deve ser paga; pode gerar lembrete e aparecer no calendário. | | |
@@ -104,6 +105,6 @@ Como ler:
 
 | ID | Pergunta |
 |---|---|
-| VIS-PQ-14 | Quem é o responsável por um menor: quem o adicionou, todos os administradores ou uma escolha explícita? |
+| VIS-PQ-14 | **Respondida (PQ-025, 2026-12-07):** todos os administradores são responsáveis por todos os menores. |
 | VIS-PQ-15 | Na interface, o papel aparece como "Administrador" ou outro nome (ex.: "Organizador")? |
 | VIS-PQ-16 | Lembrete é um módulo próprio ou um recurso comum usado por todos os módulos? |

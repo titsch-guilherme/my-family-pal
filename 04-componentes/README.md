@@ -19,7 +19,7 @@ Fichas operacionais de cada componente. **Esta pasta contém só documentação*
 
 Linke, não copie: uma informação tem uma casa. Decisões que afetam mais de um componente são ADRs em `03-arquitetura/01-sistema/02-decisoes-adr`. Versões exatas de toolchain e bibliotecas ficam só em [`09-modulos-e-camadas` §7](../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#7-versões-de-toolchain-por-plataforma); as fichas citam só as versões principais.
 
-Toda ficha segue as mesmas seções do modelo: Resumo (tipo, stack, módulos, dono, status), Requisitos de origem, Arquitetura/RNF/código, **Como rodar**, URLs por ambiente, Notas, Documentação local e Perguntas em aberto.
+Toda ficha segue as mesmas seções do modelo: Resumo (tipo, stack, módulos, dono, status), Requisitos de origem, Arquitetura/RNF/código, **Como rodar**, **Qualidade, CI e ambiente local** (região `us-east-1`, workflow `ci-<componente>.yml`, template de PR, o que é testado só localmente com evidência no PR e o ambiente local), URLs por ambiente, Notas, Documentação local e Perguntas em aberto.
 
 ## Componentes
 
@@ -32,5 +32,7 @@ Toda ficha segue as mesmas seções do modelo: Resumo (tipo, stack, módulos, do
 | [landing-page](landing-page/README.md) | React + Vite pré-renderizado (site comercial) | Conteúdo comercial, fallback de convites, `/.well-known/` | `my-family-pal.com` (`www` redireciona) | `dev.my-family-pal.com` | `codigo/apps/landing-page` | [RNF](../02-requisitos-nao-funcionais/02-por-componente/landing-page/README.md) | [Arq.](../03-arquitetura/02-por-componente/landing-page/README.md) |
 | [api-agente](api-agente/README.md) | Serviço isolado | Assistente de IA | `my-family-pal.com/agent` | `dev.my-family-pal.com/agent` | `codigo/servicos/api-agente` | [RNF](../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md) | [Arq.](../03-arquitetura/02-por-componente/api-agente/README.md) |
 | [servicos-cqrs](servicos-cqrs/README.md) | Microsserviços CQRS | API do sistema | `my-family-pal.com/api` | `dev.my-family-pal.com/api` | `codigo/servicos/servicos-cqrs` | [RNF](../02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs/README.md) | [Arq.](../03-arquitetura/02-por-componente/servicos-cqrs/README.md) |
+
+Região AWS primária: `us-east-1` ([ADR-0002](../03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md)). Workflows e templates de PR: `.github/` ([ADR-0036](../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md)); ambiente local completo: [`codigo/ambiente-local`](../codigo/ambiente-local/README.md) ([ADR-0035](../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)).
 
 Ambiente é parâmetro: `test.` e `performance-test.` entram sem retrabalho (ver `03-arquitetura/01-sistema/07-infraestrutura`).

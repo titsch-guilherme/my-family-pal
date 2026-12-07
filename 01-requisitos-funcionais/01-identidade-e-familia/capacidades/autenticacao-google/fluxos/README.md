@@ -20,7 +20,7 @@ flowchart TD
   E -- ok --> F{Participa de família?}
   C -- sim --> F
   F -- sim --> G[Início da família]
-  F -- não --> H["Criar sua família (sugestão IDF-P-06)"]
+  F -- não --> H["Criar sua família (PQ-022)"]
   H --> G
   L[Link de convite] --> M[Aceitar convite - ver convites]
   M --> E
@@ -37,10 +37,10 @@ flowchart TD
 1. O sistema operacional exibe a splash padrão.
 2. O app mostra a tela de introdução.
 3. O visitante toca em "Continuar com Google".
-4. O sistema abre a tela de escolha de conta do Google.
+4. O sistema abre o login do Google (aba do navegador do sistema ou tela do Google; aceito em PQ-060).
 5. O visitante escolhe a conta e autoriza.
-6. O app cria a conta do usuário (nome, e-mail, foto) e a sessão.
-7. Como o usuário não participa de família, o app mostra "Criar sua família" (`FL-IDF-FAMILIA-01`) [sugestão IDF-P-06].
+6. O app mostra os Termos de Uso e a Política de Privacidade (RF-IDF-AUTH-011, proposto); com o aceite, cria a conta do usuário (nome, e-mail, foto) e a sessão.
+7. Como o usuário não participa de família, o app mostra "Criar sua família" (`FL-IDF-FAMILIA-01`) (decidido em 2026-12-07, PQ-022).
 
 **Caminhos alternativos**
 - A1 — no passo 5, o visitante cancela: volta ao passo 2, sem mensagem de erro.
@@ -98,3 +98,26 @@ flowchart TD
 
 **Pós-condições**
 - Sessão encerrada no dispositivo atual; participação na família inalterada.
+
+### FL-IDF-AUTH-05 — Excluir conta (proposto)
+
+- Ator principal: adulto ativo.
+- Requisitos: RF-IDF-AUTH-010. Regras: `RN-IDF-AUTH-010`. (decidido em 2026-12-07, PQ-030)
+
+**Caminho feliz**
+1. O usuário abre o próprio perfil e escolhe "Excluir conta".
+2. O app explica o efeito (conta e dados dele dentro da família serão excluídos) e pede reautenticação.
+3. O usuário se reautentica e confirma na confirmação reforçada.
+4. O sistema exclui a conta e os dados do usuário na família (`CMD-DeleteUserAccount`) e encerra a sessão.
+5. O app mostra a introdução.
+
+**Caminhos alternativos**
+- A1 — no passo 1, o usuário é o último administrador com outros adultos ativos: o app pede que promova outro antes e oferece abrir a lista de membros.
+- A2 — no passo 2, o usuário é o único adulto ativo: o aviso inclui a exclusão da família, dos perfis de menores e dos dados dela.
+- A3 — o usuário cancela em qualquer passo: nada muda.
+
+**Erros**
+- E1 — falha na reautenticação ou sem conexão: mensagem de falha; nada é excluído.
+
+**Pós-condições**
+- Conta e dados pessoais do usuário excluídos; conteúdo compartilhado permanece na família; ação registrada para auditoria.

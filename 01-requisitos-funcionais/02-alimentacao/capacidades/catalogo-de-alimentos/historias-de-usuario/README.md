@@ -75,7 +75,7 @@ Cenário: Detalhes
   E vê a porção padrão em gramas, a origem e o código de barras, se houver
 
 Cenário: Menor com conta vinculada
-  Dado que o usuário é menor com conta vinculada [sugestão IDF-P-09]
+  Dado que o usuário é menor com conta vinculada (decidido em 2026-12-07, PQ-026)
   Então ele pode ver os detalhes, mas não vê ações de cadastro, edição ou exclusão
 ```
 

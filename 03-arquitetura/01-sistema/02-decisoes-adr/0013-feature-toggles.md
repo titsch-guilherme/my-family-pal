@@ -1,9 +1,10 @@
 ---
 id: ADR-0013
-status: proposto
+status: aprovado
 deriva_de: [02-requisitos-nao-funcionais/01-sistema/manutenibilidade, 02-requisitos-nao-funcionais/01-sistema/custos]
 afeta: [app-android, app-ios, web-app, web-admin-app, servicos-cqrs, api-agente]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0013 — Feature toggles

@@ -56,6 +56,7 @@ Todo erro retornado ao cliente inclui `trace_id` (sem detalhes internos) para su
 | Métricas CloudWatch | padrão (15 meses, agregação automática) | idem |
 | Trilhas de auditoria (CloudTrail org., Config) | conforme `mfp-security` | 1 ano (proposto; S3 com ciclo de vida; ver RNF de privacidade/conformidade) |
 | CloudWatch RUM | 30 dias | 30 dias |
+| GA4 (propriedade por ambiente) | 2 meses (mínimo do GA4) | 2 meses |
 
 Regras:
 - IaC cria **todo** log group com `retentionInDays`; um teste de política (cdk-nag/cfn-guard/Config rule) falha o pipeline se houver log group sem retenção.
@@ -81,6 +82,7 @@ Mesmo princípio vale para logs, spans, métricas, RUM, Crashlytics, Analytics e
 - Redação na origem: allowlist de campos no Logger (não blocklist); middleware que remove `Authorization`, `Cookie` e o corpo das requisições; CloudWatch Logs **Data Protection policies** (US$ 0,12/GB escaneado) como rede de proteção em prod, não como primeira linha.
 - Mobile: Crashlytics sem `setUserId` com e-mail; usar id pseudonimizado. Analytics: sem ID de publicidade, consentimento explícito (LGPD), eventos sem valores de saúde. Mensagens de exceção não podem embutir dados do usuário.
 - Web (RUM): desativar captura de URL com tokens/parâmetros sensíveis (`/invite/{token}` deve ser reduzida a `/invite/*` por regra de normalização de URL), sem gravação de sessão/replay.
+- Web (GA4, [ADR-0012](../02-decisoes-adr/0012-monitoramento-mobile-e-web.md#evolução-decidida-2026-12-07)): carregado só após consentimento (Consent Mode v2, padrão `denied`); eventos e parâmetros de uma allowlist tipada em `@mfp/web-telemetry`; sem User-ID nem ids pseudonimizados; `page_view` com a rota-modelo, sem query string; Google signals e compartilhamento de dados desligados; não carregado em sessão de menor.
 - Depuração do assistente: amostra de conversas para avaliação só com consentimento explícito e fora desta telemetria (ver `06-qualidade`; decisão em aberto no RF do assistente).
 
 ## 6. Métricas de negócio e do assistente (EMF)

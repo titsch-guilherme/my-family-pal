@@ -57,6 +57,16 @@
         </div>
       </div>
 
+      <sc-if value="{{minor}}">
+        <div class="mfp-banner mfp-banner--warning" role="note" id="aviso-menor">
+          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"></path><path d="M12 10v5M12 18v.5"></path></svg>
+          <div class="mfp-banner__content">
+            <p class="mfp-banner__title">Dados de menores</p>
+            <p class="mfp-banner__body">Você é responsável pelo perfil e pelos dados deste menor. Saiba mais na <a class="mfp-link" href="#politica-de-privacidade">Política de privacidade</a>.</p>
+          </div>
+        </div>
+      </sc-if>
+
       <button type="button" class="mfp-button mfp-button--primary mfp-button--lg mfp-button--block" disabled="{{disabled}}" aria-busy="{{busy}}" onClick="{{go}}">
         <sc-if value="{{isBusy}}"><span class="mfp-spinner" aria-hidden="true"></span></sc-if>
         <sc-if value="{{showShareIcon}}">
@@ -113,7 +123,7 @@ class Component extends DCLogic {
       theme, themes, state,
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value, name: undefined, minor: undefined }),
-      tbc: 'IDF-P-08',
+      tbc: 'PQ-051 (texto do aviso)',
       name,
       onName: (e) => this.setState({ name: e.target.value }),
       minor,

@@ -34,8 +34,8 @@ A lista de membros (`list_family_members`) está em `cadastro-de-membros`.
 ## Permissões e limites
 
 - As mesmas regras da interface valem aqui (`RN-IDF-FAMILIA-001` a `RN-IDF-FAMILIA-009`). O serviço recusa qualquer violação, e o assistente repassa a explicação ao usuário.
-- Saída que **excluiria a família** (único adulto ativo) não é executada pelo assistente: ele explica o impacto e indica o caminho na tela Perfil [sugestão IA-P-05].
-- Criar a primeira família não é feito pelo assistente nesta fase: o assistente fica dentro da área principal, que exige família [sugestão IDF-P-06].
+- Saída que **excluiria a família** (único adulto ativo) não é executada pelo assistente: ele explica o impacto e indica o caminho na tela Perfil (decidido em 2026-12-07, PQ-041).
+- Criar a primeira família não é feito pelo assistente nesta fase: o assistente fica dentro da área principal, que exige família (decidido em 2026-12-07, PQ-022).
 
 ## Critérios de aceite
 

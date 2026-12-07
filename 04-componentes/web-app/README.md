@@ -45,6 +45,21 @@ pnpm --filter @mfp/web-app-shell lint                    # regras de dependênci
 
 Portas, build de um remote, deploy independente, rollback e troubleshooting no [runbook](docs/runbook/README.md).
 
+## Qualidade, CI e ambiente local
+
+Decisões de 2026-12-07 ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md), [ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md); ADRs `proposto` até a revisão):
+
+| Item | Valor |
+|---|---|
+| Região AWS | `us-east-1` (primária; ADR-0002 aprovado com a mudança) |
+| Workflow de CI | `.github/workflows/ci-web-app.yml`, com filtro de caminho em `codigo/apps/web-app/**` e `codigo/pacotes/**` |
+| O que a CI roda | typecheck, testes, checagem de arquitetura e build do shell e dos remotes (sem navegador de dispositivo) |
+| Template de PR | `.github/PULL_REQUEST_TEMPLATE/web-app.md` (Definition of Done do componente; todo PR segue o template) |
+| Testado só localmente, com evidência no PR | verificação visual no navegador (e testes de ponta a ponta, se houver); anexar screenshots/relatório ao PR quando a tela mudar |
+| Ambiente local | ambiente completo (serviços, dados e frontends) em [`codigo/ambiente-local`](../../codigo/ambiente-local/README.md) ([ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)), para mudanças transversais sem depender do `dev` |
+| Analytics | Google Analytics 4 com consentimento (revisão da observabilidade, 2026-12-07; PQ-201) |
+| Idiomas e unidades | en-US e pt-BR desde o início; unidade configurável, dados em SI (PQ-147) |
+
 ## URLs por ambiente
 
 | Ambiente | Acesso | Remotes |

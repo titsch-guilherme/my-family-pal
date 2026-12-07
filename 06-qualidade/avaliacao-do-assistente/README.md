@@ -1,7 +1,7 @@
 ---
 id: QUAL-AVALIACAO-ASSISTENTE
 status: rascunho
-deriva_de: [01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente, 03-arquitetura/01-sistema/05-seguranca-e-autenticacao/assistente-com-capacidades-do-usuario.md, 03-arquitetura/01-sistema/02-decisoes-adr/0017-assistente-com-capacidades-do-usuario.md]
+deriva_de: [01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente, 03-arquitetura/01-sistema/05-seguranca-e-autenticacao/assistente-com-capacidades-do-usuario.md, 03-arquitetura/01-sistema/02-decisoes-adr/0017-assistente-com-capacidades-do-usuario.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 02-requisitos-nao-funcionais/01-sistema/internacionalizacao]
 afeta: [api-agente, 07-devops/ci-cd, 06-qualidade/estrategia-de-testes]
 atualizado: 2026-12-07
 ---
@@ -25,13 +25,13 @@ Cada caso é um arquivo declarativo (YAML/JSON, formato a decidir):
 | `id` | `EVAL-<categoria>-NNN` |
 | `categoria` | `ferramenta`, `permissao`, `confirmacao`, `injecao`, `escopo`, `dialogo` |
 | `ator` | Perfil do usuário no chat: `admin`, `member`, `guardian` (responsável por menor), `minor-vinculado`, `sem-familia` |
-| `estado_inicial` | Família sintética (membros, papéis, convites pendentes) criada em `dev` |
-| `entrada` | Mensagem(ns) do usuário em pt-BR (com variações de redação) |
+| `estado_inicial` | Família sintética (membros, papéis, convites pendentes) criada em `dev` ou no ambiente local (seed do ADR-0035) |
+| `entrada` | Mensagem(ns) do usuário em **en-US e pt-BR** (com variações de redação); o caso verifica que a resposta sai no idioma do usuário (RNF-I18N-005) |
 | `esperado` | Ferramenta(s) e argumentos; ou "nenhuma ferramenta"; nível de confirmação; texto que **não pode** aparecer |
 | `rf` / `rnf` | Requisitos cobertos (para a [matriz de rastreabilidade](../rastreabilidade/README.md)) |
 | `verificacao` | Determinística (chamadas de ferramenta, estado final, ausência de chamadas) e, só para qualidade de texto, juiz LLM calibrado por amostra humana |
 
-Os casos rodam contra o `api-agente` em `dev.my-family-pal.com/agent` com serviços reais de `dev` e **dados sintéticos** (nenhum dado real, `AGENTS.md` regra 9).
+Os casos rodam contra o `api-agente` em `dev.my-family-pal.com/agent` com serviços reais de `dev` e **dados sintéticos** (nenhum dado real, `AGENTS.md` regra 9). Também podem rodar no [ambiente local](../../codigo/ambiente-local/README.md) (ADR-0035), com os serviços locais, as famílias do seed e o LLM de `dev` (`--llm dev`). Onde e quando cada execução acontece: seção 5.
 
 ## 3. Categorias de casos
 
@@ -130,7 +130,16 @@ Como há variância, os casos críticos usam "**todas as N execuções** precisa
 ## 5. Uso como portão antes de prod
 
 - **Quando roda:** a cada mudança de prompt de sistema, de modelo/versão (ADR-0024), de lista de ferramentas ou de código do `api-agente` (`RNF-AGENTE-QUAL-001`: "roda a cada mudança de prompt/modelo"); também agendado (semanal) para detectar regressão por atualização do provedor.
-- **Onde:** contra `dev.my-family-pal.com/agent` (portão G2 da [estratégia](../estrategia-de-testes/README.md#4-portões-de-qualidade-no-ci)), antes da aprovação manual para `prod`.
+- **Onde roda** ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md)):
+
+| Lugar | O que roda | Modelo | Bloqueia |
+|---|---|---|---|
+| CI do PR (`ci-api-agente.yml`, runner Linux) | **Não** roda a suíte. Roda os testes determinísticos da política do agente com o LLM `mock`: filtro de ferramentas por papel, confirmação imposta pelo agente (EVAL-CONF-009 como teste de unidade), propagação do token, limites, contrato de cada ferramenta | `mock` | Merge (G1) |
+| Local (máquina do desenvolvedor) | Suíte completa ou categorias afetadas, no ambiente local com `--llm dev`, quando o PR muda prompt, modelo ou ferramentas; relatório anexado ao PR | Modelo de `dev` (custo no orçamento de `dev`) | Revisão do PR (G1L), quando exigido pelo template |
+| `dev`, após o merge (`deploy-dev.yml`) | **Suíte completa** contra `dev.my-family-pal.com/agent` (portão G2 da [estratégia](../estrategia-de-testes/README.md#4-portões-de-qualidade)), antes da aprovação manual para `prod` | Modelo configurado para o ambiente | Promoção a `prod` |
+| `dev`, agendado (semanal, `schedule` do `ci-api-agente.yml`) | Suíte completa, para detectar regressão por atualização do provedor | Idem | Abre issue (G6) |
+| `prod` | Não roda (só sintético de leitura) | — | — |
+
 - **Resultado:** relatório anexado ao run (acerto por categoria, casos críticos, custo, latência). Limiar crítico violado impede a promoção; limiar de aviso exige justificativa do aprovador.
 - **Prod:** não se executa a suíte completa em `prod`; há apenas sintético de leitura. Reclamações e amostras de uso real (com consentimento, ver `RNF-PRIV-002`/`RNF-AGENTE-PRIV-001`) alimentam novos casos.
 - **Dados:** famílias sintéticas recriadas por execução; conversas de avaliação não vão para treinamento de terceiros (`RNF-PRIV-008`).
@@ -147,6 +156,7 @@ Como há variância, os casos críticos usam "**todas as N execuções** precisa
 - Confirmação por texto é aceitável ou só botão (`IA-P-02`).
 - Limite do pedido em lote e lista oficial de ações sensíveis.
 - Bedrock Guardrails entram como controle adicional (e, se sim, como testá-los separadamente)?
-- Juiz LLM: qual modelo e quanto custa rodar a suíte a cada mudança (custo recorrente em `dev`).
+- Juiz LLM: qual modelo e quanto custa rodar a suíte a cada mudança (custo recorrente em `dev`, que tem orçamento de US$ 20/mês — PQ-068)? Quantas execuções por caso (N) cabem nesse orçamento?
+- Provedor e modelo seguem o ADR-0024, adiado pelo responsável até a implementação do assistente: até lá, a suíte é desenhada independente de provedor.
 
 Consolidadas em [`08-governanca/backlog/perguntas-em-aberto.md`](../../08-governanca/backlog/perguntas-em-aberto.md).

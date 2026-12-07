@@ -19,6 +19,7 @@ Design é suporte de nível 4: este material não cria requisitos, apenas dá fo
 | [`tokens/tokens.css`](tokens/tokens.css) | Os mesmos tokens como variáveis CSS (`--mfp-*`), com tema claro e escuro (automático ou por `data-theme` na raiz ou em qualquer trecho). |
 | [`componentes/`](componentes/README.md) | **Base de componentes**: 23 componentes com guia (`README.md`) e prévia claro/escuro (`preview.html`), mais o CSS de referência [`mfp-components.css`](componentes/mfp-components.css). |
 | [`adaptatividade.md`](adaptatividade.md) | Tema escuro (regras, elevação, imagens), classes de largura de janela, navegação barra → rail → gaveta, lista-detalhe, foldables, orientação, escala de fonte e alvos de toque. |
+| [`internacionalizacao.md`](internacionalizacao.md) | Diretrizes de i18n: en-US e pt-BR desde o início, expansão de texto (~30%), formatos locais, seletor de unidade (métrico/imperial), sem texto em imagens. |
 | [`plataformas.md`](plataformas.md) | Recomendações por plataforma: Android `minSdk 30` e Material 3 sem cor dinâmica, iOS 26 e Liquid Glass, web; edge-to-edge, splash, ícones, fontes empacotadas, iconografia. |
 | [`referencia-visual.html`](referencia-visual.html) | Página autocontida com as fotos de referência, paleta, papéis, exemplos, contraste e tipografia; alternância claro/escuro. Tem cópia embutida de `tokens.css` e `componentes/mfp-components.css` (sincronizada em 2026-12-07) para abrir com duplo clique; ao mudar os tokens, atualize a cópia. |
 | [`referencias/`](referencias/) | As duas fotos que originaram a paleta. |

@@ -44,6 +44,21 @@ A partir de `codigo/`, com Node 26.14.0 e pnpm 12:
 
 Para rodar contra um serviço local em vez dos fakes: desligue `dev.fakeAdapters` no `public/config.json` e use `VITE_ADMIN_API_PROXY=http://localhost:<porta> pnpm --filter @mfp/web-admin-app dev` (encaminha `/api` ao serviço). Mais no [runbook](docs/runbook/README.md).
 
+## Qualidade, CI e ambiente local
+
+Decisões de 2026-12-07 ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md), [ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md); ADRs `proposto` até a revisão):
+
+| Item | Valor |
+|---|---|
+| Região AWS | `us-east-1` (primária; ADR-0002 aprovado com a mudança) |
+| Workflow de CI | `.github/workflows/ci-web-admin-app.yml`, com filtro de caminho em `codigo/apps/web-admin-app/**` e `codigo/pacotes/**` |
+| O que a CI roda | typecheck, testes, checagem de arquitetura e build |
+| Template de PR | `.github/PULL_REQUEST_TEMPLATE/web-admin-app.md` (Definition of Done do componente; todo PR segue o template) |
+| Testado só localmente, com evidência no PR | verificação visual no navegador; anexar screenshots/relatório ao PR quando a tela mudar |
+| Ambiente local | ambiente completo (serviços, dados e frontends) em [`codigo/ambiente-local`](../../codigo/ambiente-local/README.md) ([ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)), para mudanças transversais sem depender do `dev` |
+| Analytics | Google Analytics 4 com consentimento (PQ-201; se o uso interno exige o banner: PQ-209) |
+| Dashboard de custos | AWS e LLM (PQ-038): no backoffice ou num app de infra (PQ-198) |
+
 ## URLs por ambiente
 
 | Ambiente | Acesso |

@@ -1,29 +1,33 @@
 ---
 id: ARQ-INTEGRACOES
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos, 01-requisitos-funcionais/04-assistente-ia, 05-design/prototipos/1-auth-e-convite, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade]
 afeta: [app-android, app-ios, web-app, landing-page, api-agente, servico-identidade-familia, servico-alimentacao, web-admin-app]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # Integrações com sistemas externos
 
 | Sistema | Para quê | Quem integra | Situação |
 |---|---|---|---|
-| Google (OIDC) | Login | Cognito (não os apps diretamente) | Proposto (ADR-0015) |
+| Google (OIDC) | Login | Cognito (não os apps diretamente) | Aprovado (ADR-0015); managed login aceito (PQ-060) |
 | Share nativo do OS | Enviar o link de convite | Apps e web-app (Web Share API) | Definido pelo protótipo |
 | App Links (Android) / Universal Links (iOS) | Abrir o convite direto no app | Apps + arquivos em `/.well-known/` | Proposto (ADR-0023) |
 | Deferred deep link | Convite quando o app não está instalado | Apps + página de fallback | Proposto (ADR-0023) |
 | Google Play / App Store | Distribuição, testes, assinatura | Pipelines mobile (`07-devops`) | — |
 | Firebase | Crashlytics, analytics, distribuição de testes, push (futuro) | Apps mobile | Critérios em `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles` |
-| Provedor de LLM | Assistente | `api-agente` | Proposto: Amazon Bedrock (ADR-0024); modelo e região em aberto |
-| Base de alimentos / código de barras | Composição nutricional, busca por código | `servico-alimentacao` | Em aberto (opções abaixo) |
+| Google Analytics 4 | Analytics de produto e funil nos frontends web (landing, web-app, web-admin-app) | Frontends web, pela porta de telemetria; só após consentimento | Decidido pelo responsável (ADR-0012, evolução de 2026-12-07); detalhe em `08-observabilidade-e-feature-toggles` |
+| Provedor de LLM | Assistente | `api-agente` | Proposto: Amazon Bedrock (ADR-0024, **decisão adiada** até a implementação do `api-agente`); inferência na região primária `us-east-1` (PQ-053) |
+| Base de alimentos / código de barras | Composição nutricional, busca por código | `servico-alimentacao` | Direção decidida (PQ-147): catálogo dos EUA primeiro — USDA FoodData Central e Open Food Facts; TACO/TBCA secundária (seção 5) |
 
 ## 1. Google (login via Cognito)
 
 - Os apps **não** usam o SDK de login do Google diretamente: abrem o login gerenciado do Cognito (`auth.my-family-pal.com`), que redireciona ao Google. Isso mantém um único emissor de tokens (Cognito) para `/api` e `/agent`.
 - Um projeto/cliente OAuth no Google Cloud por ambiente; escopos `openid email profile`; tela de consentimento com domínio `my-family-pal.com` verificado.
-- Trade-off aceito: a experiência é uma aba de navegador (Custom Tabs / `ASWebAuthenticationSession`) em vez do seletor nativo de conta. Alternativa (login nativo Google + troca do ID token do Google por tokens do Cognito) exigiria fluxo customizado no Cognito — avaliar só se a UX for rejeitada (pergunta 1).
+- Trade-off **aceito pelo responsável (PQ-060)**: a experiência é uma aba de navegador (Custom Tabs / `ASWebAuthenticationSession`) com o Cognito managed login, em vez do seletor nativo de conta. A alternativa (login nativo Google + troca do ID token por tokens do Cognito) fica descartada por ora.
+- `dev` aceita só contas Google convidadas (PQ-073); mecanismo no [ADR-0015](../02-decisoes-adr/0015-identidade-cognito-com-google-federado.md).
+- Backlog (PQ-059): usuários com e-mail e senha no Cognito, vincular conta Google a usuário existente e criar senha para usuário Google — direção arquitetural no ADR-0015 (evolução decidida).
 - Detalhes: [`03-arquitetura/01-sistema/05-seguranca-e-autenticacao`](../05-seguranca-e-autenticacao/README.md).
 
 ## 2. Convites: share nativo, links universais e deferred deep link
@@ -51,7 +55,7 @@ O Firebase Dynamic Links foi descontinuado (2025), então a proposta não depend
 flowchart TD
   A[Convidado toca no link /invite/token] --> B{App instalado?}
   B -->|sim| C[App abre na tela Aceitar convite]
-  B -->|não| D[Página de fallback /invite/token<br/>landing-page, sem scripts de terceiros]
+  B -->|não| D[Página de fallback /invite/token<br/>landing-page, sem terceiros antes do consentimento]
   D --> E{Plataforma}
   E -->|Android| F[Botão Play Store com referrer=invite token<br/>Play Install Referrer API entrega o token ao app no 1º uso]
   E -->|iOS| G[Botão App Store + 'Já instalei, abrir convite'<br/>que reabre o Universal Link]
@@ -71,7 +75,7 @@ flowchart TD
 | Produto | Uso proposto | Observação |
 |---|---|---|
 | Crashlytics | Falhas e ANRs dos apps | Sem PII nos logs customizados |
-| Analytics | Eventos de produto | Consentimento e minimização; sem dados de saúde; cuidado com usuários menores (pergunta 4) |
+| Analytics | Eventos de produto | Consentimento e minimização; sem dados de saúde; cuidado com usuários menores (pergunta 4). Taxonomia de eventos alinhada com o GA4 da web (mesmo produto Google Analytics) |
 | Remote Config | Possível fornecedor de feature toggles mobile | Decisão em `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles` |
 | App Distribution | Builds `dev` para testadores | Alternativa: trilha interna do Play e TestFlight |
 | Cloud Messaging (FCM) | Push (futuro: lembretes, convite aceito) | Para iOS, FCM entrega via APNs; exige chave APNs |
@@ -81,7 +85,7 @@ Um projeto Firebase por ambiente (`dev`, `prod`), configuração por build varia
 
 ## 4. Provedor de LLM
 
-Proposta: **Amazon Bedrock** ([ADR-0024](../02-decisoes-adr/0024-provedor-llm-amazon-bedrock.md)).
+Proposta: **Amazon Bedrock** ([ADR-0024](../02-decisoes-adr/0024-provedor-llm-amazon-bedrock.md)). **Decisão adiada (2026-12-07)** para o início da implementação do `api-agente`; já decidido: inferência na região primária `us-east-1` por enquanto (PQ-053) e metas de custo do LLM (PQ-038: US$ 1,00/família/mês, teto US$ 3,00).
 
 | Critério | Amazon Bedrock | API direta de um fornecedor de modelo | Outra nuvem (ex.: Vertex AI) |
 |---|---|---|---|
@@ -91,25 +95,29 @@ Proposta: **Amazon Bedrock** ([ADR-0024](../02-decisoes-adr/0024-provedor-llm-am
 | Guardrails | Amazon Bedrock Guardrails nativo | A construir | Nativos da plataforma |
 | Custo | Por token, sem custo fixo | Por token | Por token |
 | Observabilidade | CloudWatch nativo | A integrar | Outra plataforma |
-| Ressalva | Disponibilidade de modelos varia por região; perfis de inferência entre regiões movem dados entre regiões | Novo operador de dados (LGPD) | Segunda nuvem para operar |
+| Ressalva | Disponibilidade de modelos varia por região (`us-east-1` tem o catálogo mais amplo); perfis de inferência entre regiões movem dados entre regiões e não são usados por padrão (PQ-053) | Novo operador de dados (LGPD) | Segunda nuvem para operar |
 
 Regras de integração: o `api-agente` é o único que chama o LLM; o token do usuário nunca é enviado; dados sensíveis só quando a tarefa exige; custo por família medido.
 
 ## 5. Base de alimentos e código de barras
 
-| Opção | Conteúdo | Código de barras | Licença / acesso | Prós | Contras |
-|---|---|---|---|---|---|
-| Open Food Facts | Produtos industrializados, colaborativo, global | Sim (EAN/GTIN) | Base ODbL (compartilhamento pela mesma licença e atribuição); API gratuita com limites de taxa | Gratuito, cobertura de produtos brasileiros em crescimento | Qualidade e completude variáveis; obrigações da ODbL sobre bases derivadas |
-| TACO (NEPA/UNICAMP) | ~600 alimentos genéricos brasileiros | Não | Publicação aberta; uso com citação (confirmar termos) | Referência nacional para alimentos in natura | Sem marcas e sem código de barras; atualização antiga |
-| TBCA (USP/FoRC) | Milhares de alimentos brasileiros, inclusive preparações | Não | Termos de uso a verificar; sem API pública conhecida | Mais ampla que a TACO | Pode exigir acordo para importação |
-| USDA FoodData Central | Genéricos e produtos de marca (EUA) | Sim (GTIN/UPC, foco EUA) | Domínio público; API gratuita com chave | Licença simples | Pouca cobertura de produtos brasileiros |
-| APIs comerciais (ex.: FatSecret, Nutritionix, Edamam) | Grandes catálogos | Sim | Pagas, por volume | Cobertura e qualidade | Custo recorrente; termos de cache restritivos |
+**Direção decidida pelo responsável (PQ-147, PQ-001):** mercado primário EUA, Brasil secundário; o catálogo de alimentos considera **o catálogo dos EUA inicialmente**. A escolha detalhada (importação, cache, licenças) ainda não tem ADR — registrar um ao implementar o `servico-alimentacao`.
 
-Proposta para discutir (não decidida):
-1. **Genéricos**: importar TACO (e TBCA, se a licença permitir) para o `FoodBase` do `servico-alimentacao`, com curadoria pelo backoffice (`01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base`).
-2. **Código de barras**: consulta sob demanda ao Open Food Facts pelo `servico-alimentacao` (nunca pelo app direto), com cache no `FoodBase` respeitando a ODbL e atribuição na UI.
-3. **Lacunas**: o usuário completa/corrige criando um `Food` da família.
-4. Dados vindos de fontes externas são **não confiáveis** (fronteira TB8): validados e, quando lidos pelo assistente, tratados como dado (nunca como instrução).
+| Prioridade | Fonte | Conteúdo | Código de barras | Licença / acesso | Prós | Contras |
+|---|---|---|---|---|---|---|
+| **1 — primária (EUA)** | USDA FoodData Central | Genéricos (Foundation, SR Legacy, FNDDS) e produtos de marca (Branded Foods, EUA) | Sim (GTIN/UPC dos produtos de marca) | Domínio público (CC0); API gratuita com chave (api.data.gov) e download completo | Licença simples; referência oficial dos EUA; nutrientes por 100 g | Pouca cobertura de produtos brasileiros |
+| **1 — primária (código de barras)** | Open Food Facts | Produtos industrializados, colaborativo, global | Sim (EAN/GTIN) | Base ODbL (compartilhamento pela mesma licença e atribuição); API gratuita com limites de taxa | Gratuito; cobre lacunas do Branded Foods e produtos fora dos EUA | Qualidade e completude variáveis; obrigações da ODbL sobre bases derivadas |
+| 2 — secundária (Brasil) | TACO (NEPA/UNICAMP) | ~600 alimentos genéricos brasileiros | Não | Publicação aberta; uso com citação (confirmar termos) | Referência nacional para alimentos in natura | Sem marcas e sem código de barras; atualização antiga |
+| 2 — secundária (Brasil) | TBCA (USP/FoRC) | Milhares de alimentos brasileiros, inclusive preparações | Não | Termos de uso a verificar; sem API pública conhecida | Mais ampla que a TACO | Pode exigir acordo para importação |
+| Não recomendada no MVP | APIs comerciais (ex.: FatSecret, Nutritionix, Edamam) | Grandes catálogos | Sim | Pagas, por volume | Cobertura e qualidade | Custo recorrente; termos de cache restritivos |
+
+Proposta de integração (a confirmar em ADR na implementação):
+1. **Genéricos (EUA)**: importar os conjuntos genéricos do USDA FoodData Central para o `FoodBase` do `servico-alimentacao` (download periódico, não chamada por requisição), com curadoria pelo backoffice (`01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base`).
+2. **Código de barras**: consulta sob demanda pelo `servico-alimentacao` (nunca pelo app direto), primeiro no USDA Branded Foods importado e, se não achar, no Open Food Facts, com cache no `FoodBase` respeitando a ODbL e atribuição na UI.
+3. **Brasil (secundário)**: importar TACO (e TBCA, se a licença permitir) quando o mercado brasileiro entrar; o `FoodBase` guarda a fonte (`source`: `usda_fdc`, `open_food_facts`, `taco`, `tbca`, `family`) e o mercado de origem, e a busca prioriza as fontes do mercado do usuário.
+4. **Unidades e idioma**: nutrientes guardados por 100 g em unidades do SI (ver [`04-dados` §Unidades e locale](../04-dados/README.md#6-unidades-idioma-e-locale)); a conversão para unidades dos EUA (oz, lb, cups) é só de apresentação. Os nomes vêm no idioma da fonte (USDA em inglês, TACO/TBCA em português); tradução do catálogo base não está no escopo inicial (pergunta 6).
+5. **Lacunas**: o usuário completa/corrige criando um `Food` da família.
+6. Dados vindos de fontes externas são **não confiáveis** (fronteira TB8): validados e, quando lidos pelo assistente, tratados como dado (nunca como instrução).
 
 ## 6. Lojas (Google Play e App Store)
 
@@ -124,13 +132,14 @@ A exclusão de conta é atendida por `CMD-DeleteUserAccount` (app) e por uma pá
 
 ## 7. Outras integrações (fora do MVP, para registro)
 
-- **E-mail transacional** (Amazon SES) e **SMS**: não necessários para convites; avaliar para notificações.
+- **E-mail transacional** (Amazon SES) e **SMS**: não necessários para convites; avaliar para notificações. O backlog de usuários com e-mail e senha (PQ-059) passa a exigir SES para os e-mails de verificação e recuperação de senha do Cognito (ver ADR-0015, evolução decidida).
 - **Calendários, finanças etc.** (visão de longo prazo em `00-visao`): cada nova integração entra aqui com ADR.
 
 ## Perguntas em aberto
 
-1. A UX de login em aba de navegador (Cognito managed login → Google) é aceitável, ou o seletor nativo de contas Google é requisito?
-2. A diretriz 4.8 da App Store provavelmente exige uma alternativa ao login só com Google (ex.: Sign in with Apple). Isso conflita com "login só Google" dos requisitos: o responsável aceita Apple como segundo IdP federado no Cognito (só no iOS ou em todas as plataformas)? Verificar a regra vigente antes de publicar.
-3. Qual fonte de base de alimentos adotar, e as obrigações da ODbL (Open Food Facts) são aceitáveis para o negócio?
+1. ~~A UX de login em aba de navegador é aceitável?~~ — **respondida (PQ-060):** sim, Cognito managed login.
+2. A diretriz 4.8 da App Store provavelmente exige uma alternativa ao login só com Google (ex.: Sign in with Apple). **Resposta parcial (PQ-059):** o responsável pediu um item de backlog separado para login com e-mail e senha, vinculação de conta Google a usuário existente e criação de senha para usuário Google (mitigação); Sign in with Apple não foi decidido. Verificar a regra vigente antes de publicar.
+3. Fonte da base de alimentos — **direção respondida (PQ-147):** catálogo dos EUA primeiro (USDA FoodData Central + Open Food Facts). Continua aberto: as obrigações da ODbL (Open Food Facts) são aceitáveis para o negócio?
 4. Menores com conta vinculada usarão o app: isso enquadra o app nas políticas de público infantil do Google Play/App Store e restringe analytics?
-5. Provedor de LLM e modelo: Bedrock aceito? Quais modelos estão disponíveis na região escolhida?
+5. Provedor de LLM e modelo — **adiado** (ADR-0024) até a implementação do `api-agente`; região respondida (`us-east-1`, PQ-053/PQ-067).
+6. O catálogo base deve ser traduzido (nomes de alimentos do USDA em português para usuários pt-BR, e TACO/TBCA em inglês), ou fica no idioma da fonte com busca nos dois idiomas?

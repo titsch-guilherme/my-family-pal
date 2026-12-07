@@ -1,9 +1,10 @@
 ---
 id: DESIGN-README
-status: rascunho
+status: aprovado
 deriva_de: [AGENTS.md, 00-visao, 01-requisitos-funcionais, 02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # 05-design

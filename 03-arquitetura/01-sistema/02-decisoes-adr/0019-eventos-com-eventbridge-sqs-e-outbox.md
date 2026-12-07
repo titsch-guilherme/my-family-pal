@@ -1,9 +1,10 @@
 ---
 id: ADR-0019
-status: proposto
+status: aprovado
 deriva_de: [02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/escalabilidade, 02-requisitos-nao-funcionais/01-sistema/custos, ADR-0018]
 afeta: [servicos-cqrs, codigo/infra]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0019 — Eventos com EventBridge + SQS e outbox via DynamoDB Streams e EventBridge Pipes

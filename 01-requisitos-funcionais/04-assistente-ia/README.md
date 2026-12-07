@@ -8,6 +8,8 @@ atualizado: 2026-12-07
 
 # 04-assistente-ia
 
+> **Revisão do módulo adiada pelo responsável em 2026-12-07; revisitar perto da implementação — ver `09-memoria-multi-sessao/decisoes-adiadas.md`.** As decisões das perguntas em aberto (PQ) tomadas em 2026-12-07 foram aplicadas mesmo assim.
+
 Assistente de IA presente no app, capaz de operar por conversa todas as funcionalidades disponíveis na interface (premissa AI Native, invariante 5 do `AGENTS.md`).
 
 ## Visão do módulo
@@ -30,7 +32,7 @@ Ponto de acesso: a aba **Assistente** nos apps e no web-app. O serviço do assis
 
 | Ator | Papel no módulo |
 |---|---|
-| Usuário do chat | Qualquer membro conectado (administrador, membro adulto e, se confirmado, menor com conta vinculada [sugestão IDF-P-09]). Define a identidade e as permissões de tudo o que o assistente faz |
+| Usuário do chat | Qualquer membro conectado (administrador, membro adulto e menor com conta vinculada, com as mesmas restrições da interface (decidido em 2026-12-07, PQ-026)). Define a identidade e as permissões de tudo o que o assistente faz |
 | Responsável | Administrador que gerencia um menor; único que o assistente atende em ações sobre o menor |
 | Assistente | Agente de IA que interpreta o pedido e chama ferramentas em nome do usuário do chat |
 | Serviço de destino | Serviço que executa a ação e faz a autorização final (ver `03-arquitetura`) |
@@ -61,15 +63,15 @@ O assistente lê e escreve **dados de saúde** (peso, medidas, metas, treinos) e
 
 | # | Pergunta | Sugestão registrada | Afeta |
 |---|---|---|---|
-| IA-P-01 | O histórico de conversa é guardado? Por quanto tempo e quem vê? | Guardado por usuário, visível só para ele, com opção de apagar; retenção padrão de 90 dias proposta em `RNF-PRIV-007` (a validar pelo responsável) | `RF-IA-CONVERSA-009` |
-| IA-P-02 | A confirmação pode ser dada por texto ("sim") ou só por botão? | Só por botão na interface, para não depender da interpretação do modelo | `RF-IA-LIMITES-005` |
-| IA-P-03 | Menor com conta vinculada usa o assistente? | Sim, com as mesmas restrições da interface (ligado a `IDF-P-09`) | `RF-IA-CONVERSA-001`, `RF-IA-LIMITES-006` |
-| IA-P-04 | A partir de quantas alterações um pedido vira "em lote" e exige confirmação? | Mais de 5 alterações em um pedido → confirmação simples com a lista | `RF-IA-LIMITES-011` |
-| IA-P-05 | Ações que excluem a família inteira ou apagam dados em massa podem ser feitas pelo assistente? | Não; só pela interface. O assistente explica e indica a tela | `RF-IA-LIMITES-004` |
-| IA-P-06 | O assistente pode ler dados de saúde de outro adulto? | Não, alinhado a `IDF-P-12` | `RF-IA-LIMITES-007` |
+| IA-P-01 | O histórico de conversa é guardado? Por quanto tempo e quem vê? | **Decidido em 2026-12-07 (PQ-039):** Guardado por usuário, visível só para ele, com opção de apagar; retenção padrão de 90 dias proposta em `RNF-PRIV-007` (a validar pelo responsável) | `RF-IA-CONVERSA-009` |
+| IA-P-02 | A confirmação pode ser dada por texto ("sim") ou só por botão? | **Decidido em 2026-12-07 (PQ-040):** Só por botão na interface, para não depender da interpretação do modelo | `RF-IA-LIMITES-005` |
+| IA-P-03 | Menor com conta vinculada usa o assistente? | **Decidido em 2026-12-07 (PQ-026):** Sim, com as mesmas restrições da interface (PQ-026) | `RF-IA-CONVERSA-001`, `RF-IA-LIMITES-006` |
+| IA-P-04 | A partir de quantas alterações um pedido vira "em lote" e exige confirmação? | **Decidido em 2026-12-07 (PQ-041):** Mais de 5 alterações em um pedido → confirmação simples com a lista | `RF-IA-LIMITES-011` |
+| IA-P-05 | Ações que excluem a família inteira ou apagam dados em massa podem ser feitas pelo assistente? | **Decidido em 2026-12-07 (PQ-041):** Não; só pela interface. O assistente explica e indica a tela | `RF-IA-LIMITES-004` |
+| IA-P-06 | O assistente pode ler dados de saúde de outro adulto? | **Decidido em 2026-12-07 (PQ-028 e PQ-144):** sim; entre adultos não há restrição (menor só pelo responsável) | `RF-IA-LIMITES-007` |
 | IA-P-07 | O assistente pode iniciar conversas (lembretes, avisos)? | Fora desta fase | escopo |
 | IA-P-08 | Entradas por voz, foto e código de barras? | Código de barras pelo leitor do app, acionado por botão do assistente; voz e foto a decidir | `RF-IA-CONVERSA-010` |
-| IA-P-09 | Em que idiomas o assistente conversa na primeira fase? | Português do Brasil; ver `02-requisitos-nao-funcionais/01-sistema/internacionalizacao` | `RF-IA-CONVERSA-002` |
-| IA-P-10 | Por quanto tempo uma confirmação pendente vale? | Até 5 minutos ou até o usuário enviar outro pedido | `RF-IA-LIMITES-005` |
+| IA-P-09 | Em que idiomas o assistente conversa na primeira fase? | **Parcialmente decidido em 2026-12-07 (PQ-147):** o app é multi-idioma desde o início (en-US e pt-BR); o assistente segue o idioma do app (a confirmar); ver `02-requisitos-nao-funcionais/01-sistema/internacionalizacao` | `RF-IA-CONVERSA-002` |
+| IA-P-10 | Por quanto tempo uma confirmação pendente vale? | **Decidido em 2026-12-07 (PQ-040):** Até 5 minutos ou até o usuário enviar outro pedido | `RF-IA-LIMITES-005` |
 | IA-P-11 | Quem vê o registro de ações do assistente? | O usuário vê as ações feitas em seu nome; responsáveis veem ações sobre seus menores; o backoffice vê conforme `05-backoffice/capacidades/monitoramento-do-assistente` | `RF-IA-LIMITES-008` |
 | IA-P-12 | Operadores do backoffice usam o assistente? | Não; o assistente é só do app da família | escopo |

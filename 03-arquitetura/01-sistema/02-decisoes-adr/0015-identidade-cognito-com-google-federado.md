@@ -1,9 +1,10 @@
 ---
 id: ADR-0015
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google, 02-requisitos-nao-funcionais/01-sistema/seguranca, 02-requisitos-nao-funcionais/01-sistema/custos, 05-design/prototipos/1-auth-e-convite]
 afeta: [servico-identidade-familia, api-agente, app-android, app-ios, web-app, web-admin-app]
 atualizado: 2026-12-07
+aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # ADR-0015 — Identidade com Amazon Cognito, Google federado e claims de família
@@ -46,3 +47,42 @@ Detalhes: `03-arquitetura/01-sistema/05-seguranca-e-autenticacao/README.md`.
 - (−) Claims podem ficar desatualizadas por até 15 min: clientes renovam o token após mudanças de família/papel; serviços verificam pertença nos próprios dados.
 - (−) A App Store pode exigir uma alternativa de login (diretriz 4.8, ex.: Sign in with Apple) — se aceito, entra como segundo IdP no mesmo pool (ver `03-arquitetura/01-sistema/06-integracoes`).
 - Componentes: `servico-identidade-familia` ganha o gatilho de pre-token e `CMD-RegisterUserAccount`; apps implementam PKCE e armazenamento seguro; `web-app` usa token handler (proposto); IaC cria pools, domínios, resource servers e clientes por ambiente.
+
+## Evolução decidida (2026-12-07)
+
+Respostas do responsável na revisão da iteração 05. **Não mudam a decisão acima**; fecham pontos que ela deixava em aberto e registram direções futuras. Detalhes em [`05-seguranca-e-autenticacao/README.md`](../05-seguranca-e-autenticacao/README.md).
+
+| Tema | Decisão do responsável | Efeito na arquitetura |
+|---|---|---|
+| UX de login (PQ-060) | Cognito **managed login** em aba do navegador é aceitável | Mantém o item 1; seletor nativo de contas Google não é requisito |
+| Plano do Cognito (PQ-061) | Plano **Essentials** aceito | Claims de família no **access token** via pre-token generation v2 (item 3), como proposto; custo por MAU entra em `02-requisitos-nao-funcionais/01-sistema/custos` |
+| Acesso ao `dev` (PQ-073) | Por enquanto **só contas Google convidadas**, com possibilidade de WAF/allowlist de IP | Mecanismo proposto abaixo |
+| Permissões entre adultos (PQ-028, PQ-144) | Todos os adultos da família **veem e editam** os dados uns dos outros, inclusive medidas; menores ficam com os responsáveis | Autorização nos serviços: adulto ativo (`admin` ou `member`) da família pode ler/escrever dados de qualquer adulto da mesma família; nenhuma claim nova é necessária (`mfp:memberships` já traz o papel) |
+| Responsáveis e menores (PQ-025, PQ-026) | Todo administrador é responsável por todo menor; menor com conta vê os próprios dados e o cardápio, registra o próprio progresso, não altera metas, não convida, não sai | `mfp:guardian_of` = todos os menores da família para cada `admin`; o assistente herda as mesmas restrições (ADR-0017) |
+| Exclusão de conta (PQ-030) | O perfil tem **"Sair da família"** e **"Excluir conta"**; excluir a conta também exclui os dados do usuário dentro da família | Fluxo proposto abaixo |
+| Contas nativas e vínculo (PQ-059) | **Backlog separado** (não implementar agora): criar usuário com e-mail e senha, vincular conta Google a usuário existente, criar senha para usuário Google | Direção abaixo |
+
+### `dev` só com contas Google convidadas (proposto)
+
+1. **Allowlist no login.** No pool `mfp-dev-users`, um gatilho **Pre sign-up** rejeita o primeiro login federado (`PreSignUp_ExternalProvider`) cujo e-mail verificado pelo Google não esteja na allowlist. O gatilho de **pre-token generation** (já existente) revalida a allowlist a cada emissão de token, o que cobre a remoção de alguém da lista (fail closed).
+2. **Onde fica a lista.** Parâmetro do SSM Parameter Store (ex.: `/mfp/dev/auth/allowed-emails`, tier padrão, sem custo), mantido pelo responsável fora do repositório (e-mails são dados pessoais; AGENTS.md regra 9). Alternativa equivalente: tabela de convites de `dev` no `servico-identidade-familia`.
+3. **Ligado por ambiente.** Configuração de ambiente (ex.: `auth.restrictToAllowlist: true` em `codigo/infra/envs/dev`); em `prod` fica desligado, sem mudança de código (ver [`07-devops/ambientes`](../../../07-devops/ambientes/README.md)).
+4. **Opcional: allowlist de IP no WAF** da distribuição de `dev` (IP set), só se houver abuso ou varredura. Custo: incluído no plano flat-rate do CloudFront, quando usado; fora dele, ~US$ 5/mês por web ACL + US$ 1/mês por regra. Limitações: testadores com IP dinâmico ou rede móvel; o endpoint `execute-api` e o AgentCore são alcançáveis sem passar pelo WAF, mas continuam exigindo token de um usuário da allowlist ([`dominio-e-roteamento.md`](../07-infraestrutura/dominio-e-roteamento.md) §6 e §9).
+
+### Exclusão de conta (proposto)
+
+1. O usuário escolhe **"Excluir conta"** no perfil; a interface exige **reautenticação recente** (novo login no managed login; o serviço confere `auth_time` do token, proposta ≤ 5 min). Não é exposto ao assistente (`CMD-DeleteUserAccount` continua "não exposto").
+2. Se o usuário está numa família, o `servico-identidade-familia` executa antes a saída com as regras de `CMD-LeaveFamily` (o último administrador com outros adultos precisa promover alguém antes; se é o único adulto ativo, a família é excluída com `EVT-FamilyDeleted`).
+3. O serviço marca a conta como `deleting` (o gatilho de pre-token passa a negar tokens), encerra as sessões (`AdminUserGlobalSignOut`) e publica `EVT-UserAccountDeleted`.
+4. Cada serviço consome o evento de forma **idempotente** e exclui os dados do usuário, **inclusive os que ficaram na família** (alimentação, saúde e histórico de conversa do `api-agente`); falhas vão para DLQ com alarme. Registros de auditoria seguem a retenção de `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (pseudonimizados).
+5. Por fim, `AdminDeleteUser` remove o usuário do Cognito. O pedido fica registrado (data, conclusão, sem dado pessoal) para provar o prazo de `RNF-PRIV-006`.
+
+"Sair da família" (`CMD-LeaveFamily`) continua separado: a conta permanece e o usuário pode criar ou entrar em outra família.
+
+### Contas nativas e vínculo de contas — direção para o backlog (PQ-059, não implementado)
+
+- **Pool com IdP nativo + federado.** O mesmo User Pool passa a aceitar usuários nativos (e-mail e senha, com verificação de e-mail) além do Google. Exige envio de e-mail pelo Cognito via Amazon SES (o e-mail padrão do Cognito tem cota baixa), o que hoje não existe em [`06-integracoes`](../06-integracoes/README.md), e políticas de senha/MFA no RNF de segurança.
+- **Vincular Google a usuário existente.** No primeiro login com Google, o Pre sign-up (`PreSignUp_ExternalProvider`) encontra um usuário nativo com o mesmo e-mail **verificado** e chama `AdminLinkProviderForUser`, ligando a identidade Google ao usuário nativo; o login passa a devolver o mesmo `sub` e o mesmo `userId`.
+- **Criar senha para usuário Google.** Um usuário puramente federado não tem senha no Cognito. A senha exige criar um usuário nativo com o mesmo e-mail e vincular a ele a identidade Google; como o Cognito só vincula uma identidade federada que ainda não existe como usuário no pool, o usuário federado atual precisa ser recriado/removido no processo.
+- **Consequência para o modelo de dados:** o `userId` interno continua desacoplado do `sub` do Cognito (já é assim, `04-dados`); o `servico-identidade-familia` deve aceitar mais de uma identidade por `userId` e trocar o `sub` mapeado sem perder família nem dados.
+- **App Store (diretriz 4.8):** se conta própria com e-mail e senha basta como alternativa ao Google ou se Sign in with Apple continua necessário é questão separada, a verificar antes da submissão; não decidida aqui.
