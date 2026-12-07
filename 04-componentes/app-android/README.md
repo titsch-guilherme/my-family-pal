@@ -1,7 +1,7 @@
 ---
 id: COMP-app-android
 status: rascunho
-deriva_de: [03-arquitetura/02-por-componente/app-android, 02-requisitos-nao-funcionais/02-por-componente/app-android]
+deriva_de: [03-arquitetura/02-por-componente/app-android, 02-requisitos-nao-funcionais/02-por-componente/app-android, ADR-0031]
 afeta: [api-agente, servicos-cqrs]
 atualizado: 2026-12-07
 ---
@@ -15,7 +15,7 @@ Experiência nativa do My Family Pal no Android (celulares, tablets e foldables)
 | Item | Valor |
 |---|---|
 | Tipo | App nativo móvel |
-| Stack | Kotlin, Jetpack Compose; `minSdk 30` (Android 11); distribuído pela Google Play |
+| Stack | Kotlin 2.5.0, Jetpack Compose (BOM 2026.12.00, Material 3), Coroutines/Flow, Hilt (KSP), Navigation 3, Ktor Client (OkHttp) + kotlinx.serialization, Room, DataStore; AGP 9.5.3 / Gradle 9.9.3; `minSdk 30` (Android 11); `compileSdk` 37.1; distribuído pela Google Play |
 | Dono | A definir |
 | Status | rascunho |
 
@@ -29,6 +29,18 @@ Experiência nativa do My Family Pal no Android (celulares, tablets e foldables)
 - RNF: [`02-requisitos-nao-funcionais/02-por-componente/app-android`](../../02-requisitos-nao-funcionais/02-por-componente/app-android/README.md) (e os compartilhados em `02-requisitos-nao-funcionais/01-sistema`)
 - Arquitetura: [`03-arquitetura/02-por-componente/app-android`](../../03-arquitetura/02-por-componente/app-android/README.md)
 - Código: [`codigo/apps/app-android`](../../codigo/apps/app-android/README.md) (esta pasta só tem documentação)
+
+## Como rodar
+
+Multi-módulo (`:app`, `:core:*`, `:feature:*`; catálogo em [`03-arquitetura/01-sistema/09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md)). A partir de `codigo/apps/app-android`:
+
+```
+./gradlew assembleDevDebug            # APK dev
+./gradlew testDevDebugUnitTest testDebugUnitTest :core:common:test :core:contracts:test
+./gradlew verifyArchitecture          # regras de módulos e camadas
+```
+
+Passo a passo (SDK, flavors, deep link, troubleshooting) em [`docs/runbook`](docs/runbook/README.md). Estado da fundação: fluxo completo em `:feature:family` (porta, caso de uso, adaptador HTTP e fake, ViewModel, tela); demais módulos com estrutura de camadas e tela placeholder; autenticação (Cognito/PKCE), Firebase e fontes da marca ainda não implementados.
 
 ## URLs por ambiente
 

@@ -1,0 +1,53 @@
+package com.myfamilypal.app
+
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.myfamilypal.app.ui.MfpApp
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.MfpDeepLinks
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.NavEntryInstaller
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+
+@AndroidEntryPoint
+class MainActivity : ComponentActivity() {
+
+    /** Telas de todos os módulos feature, coletadas por multibinding Hilt. */
+    @Inject lateinit var entryInstallers: Set<@JvmSuppressWildcards NavEntryInstaller>
+
+    private var pendingDeepLink by mutableStateOf<MfpRoute?>(null)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        pendingDeepLink = parseDeepLink(intent)
+
+        setContent {
+            MfpTheme {
+                MfpApp(
+                    entryInstallers = entryInstallers,
+                    deepLink = pendingDeepLink,
+                    onDeepLinkConsumed = { pendingDeepLink = null },
+                )
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        pendingDeepLink = parseDeepLink(intent)
+    }
+
+    private fun parseDeepLink(intent: Intent?): MfpRoute? =
+        if (intent?.action == Intent.ACTION_VIEW) MfpDeepLinks.parse(intent.dataString) else null
+}
