@@ -1,0 +1,13 @@
+<!-- @dsCard group="Ações" height=110 subtitle="Primário rosé, secundário, contorno, foco e desativado" -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap"><style>
+body{margin:0;padding:16px;background:var(--bg-app);color:var(--text-primary);font:400 16px/1.5 var(--font-sans)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--radius-full);border:0;font:700 15px var(--font-sans);cursor:pointer}
+.p{background:var(--action-primary-bg);color:var(--action-primary-fg)}.ph{background:var(--action-primary-bg-hover);color:var(--action-primary-fg)}
+.s{background:var(--action-secondary-bg);color:var(--action-secondary-fg)}
+.o{background:transparent;color:var(--text-primary);border:1.5px solid var(--border-strong)}
+.d{background:var(--bg-subtle);color:var(--text-disabled);border:1.5px dashed var(--border-strong);cursor:not-allowed}
+.f{outline:2px solid var(--border-focus);outline-offset:2px}
+</style></head><body>
+<div class="row"><button class="btn p">Salvar metas</button><button class="btn ph">Hover</button><button class="btn s">Revisar</button><button class="btn o">Cancelar</button><button class="btn p f">Foco</button><button class="btn d" disabled>Indisponível</button></div>
+</body></html>
