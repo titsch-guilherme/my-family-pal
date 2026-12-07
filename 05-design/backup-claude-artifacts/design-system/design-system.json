@@ -1,0 +1,25 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-07T13:35:04Z"
+ },
+ "title": "My Family Pal",
+ "namespace": "MyFamilyPal",
+ "libraries": [],
+ "sections": {},
+ "groups": [],
+ "assetGroups": {},
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Guilherme",
+  "at": "2026-12-07T13:35:27Z",
+  "via": "Claude",
+  "note": "Rosé nas ações primárias; latão só para atenção"
+ }
+}

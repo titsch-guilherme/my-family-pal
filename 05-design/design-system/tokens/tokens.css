@@ -1,0 +1,268 @@
+/* My Family Pal — design tokens (rascunho). Gerado; edite a fonte, não este arquivo.
+   Fontes: DM Sans e Fraunces (SIL Open Font License 1.1). */
+
+:root {
+  /* Primitivos de cor */
+  /* salvia: Verde-sálvia/oliva dos armários da cozinha de referência; 700-900 = ripado escurecido (cor da marca) */
+  --mfp-color-salvia-50: #F1F3EA;
+  --mfp-color-salvia-100: #E1E6D3;
+  --mfp-color-salvia-200: #C8D0B0;
+  --mfp-color-salvia-300: #A9B38A;
+  --mfp-color-salvia-400: #8B966C;
+  --mfp-color-salvia-500: #7A8460;
+  --mfp-color-salvia-600: #5F6B48;
+  --mfp-color-salvia-700: #4A5539;
+  --mfp-color-salvia-800: #384129;
+  --mfp-color-salvia-900: #272E1D;
+  --mfp-color-salvia-950: #181D12;
+  /* abeto: Verde profundo do abeto da árvore de referência (sucesso e alimentação) */
+  --mfp-color-abeto-50: #EAF1EC;
+  --mfp-color-abeto-100: #D0E0D5;
+  --mfp-color-abeto-200: #A9C5B3;
+  --mfp-color-abeto-300: #7FA78F;
+  --mfp-color-abeto-400: #5B8A6F;
+  --mfp-color-abeto-500: #437158;
+  --mfp-color-abeto-600: #345C47;
+  --mfp-color-abeto-700: #274936;
+  --mfp-color-abeto-800: #1B3626;
+  --mfp-color-abeto-900: #112419;
+  --mfp-color-abeto-950: #0A160F;
+  /* rose: Rosé fosco das bolas da árvore; 600 é a cor das ações primárias */
+  --mfp-color-rose-50: #FBF1EF;
+  --mfp-color-rose-100: #F5DEDA;
+  --mfp-color-rose-200: #E9C3BC;
+  --mfp-color-rose-300: #D9A39B;
+  --mfp-color-rose-400: #C58680;
+  --mfp-color-rose-500: #AD6C6A;
+  --mfp-color-rose-600: #9A4A52;
+  --mfp-color-rose-700: #7D3844;
+  --mfp-color-rose-800: #5F2A33;
+  --mfp-color-rose-900: #421C23;
+  /* cereja: Vermelho funcional, fora das fotos de referência; só para erro */
+  --mfp-color-cereja-50: #FDEEEE;
+  --mfp-color-cereja-100: #F9D6D6;
+  --mfp-color-cereja-200: #F1AFAF;
+  --mfp-color-cereja-300: #E48484;
+  --mfp-color-cereja-400: #D25458;
+  --mfp-color-cereja-500: #BB343C;
+  --mfp-color-cereja-600: #A12630;
+  --mfp-color-cereja-700: #841E27;
+  --mfp-color-cereja-800: #65171E;
+  --mfp-color-cereja-900: #471015;
+  /* latao: Latão dos puxadores e champanhe das bolas facetadas; só para atenção */
+  --mfp-color-latao-50: #FAF5E6;
+  --mfp-color-latao-100: #F2E8C8;
+  --mfp-color-latao-200: #E6D49E;
+  --mfp-color-latao-300: #D6BC72;
+  --mfp-color-latao-400: #C2A453;
+  --mfp-color-latao-500: #A98C3C;
+  --mfp-color-latao-600: #86702F;
+  --mfp-color-latao-700: #665426;
+  --mfp-color-latao-800: #483B1B;
+  --mfp-color-latao-900: #2F2613;
+  /* nogueira: Madeira da bancada de nogueira (ilustrações e avatares) */
+  --mfp-color-nogueira-50: #F6EFE8;
+  --mfp-color-nogueira-100: #EADCCD;
+  --mfp-color-nogueira-200: #D6BEA6;
+  --mfp-color-nogueira-300: #C0A084;
+  --mfp-color-nogueira-400: #A88769;
+  --mfp-color-nogueira-500: #8D6D52;
+  --mfp-color-nogueira-600: #705440;
+  --mfp-color-nogueira-700: #55403A;
+  --mfp-color-nogueira-800: #3E2F25;
+  --mfp-color-nogueira-900: #2A2019;
+  /* porcelana: Azul dos potes de porcelana (informação, saúde, gordura) */
+  --mfp-color-porcelana-50: #EEF3F8;
+  --mfp-color-porcelana-100: #D8E3EF;
+  --mfp-color-porcelana-200: #B4C8DE;
+  --mfp-color-porcelana-300: #8EABCB;
+  --mfp-color-porcelana-400: #6D8FB5;
+  --mfp-color-porcelana-500: #52769D;
+  --mfp-color-porcelana-600: #3F5F85;
+  --mfp-color-porcelana-700: #324C6B;
+  --mfp-color-porcelana-800: #263A53;
+  --mfp-color-porcelana-900: #1A283A;
+  --mfp-color-porcelana-950: #111B28;
+  /* neutro: Neutros quentes: creme das paredes e do sofá, grafite do piso */
+  --mfp-color-neutro-0: #FFFFFF;
+  --mfp-color-neutro-50: #F8F5EE;
+  --mfp-color-neutro-100: #EFEBE0;
+  --mfp-color-neutro-200: #E2DDCF;
+  --mfp-color-neutro-300: #CBC6B6;
+  --mfp-color-neutro-400: #A29E8F;
+  --mfp-color-neutro-500: #7A7869;
+  --mfp-color-neutro-600: #5A5849;
+  --mfp-color-neutro-700: #444336;
+  --mfp-color-neutro-800: #2F2E25;
+  --mfp-color-neutro-900: #201F18;
+  --mfp-color-neutro-950: #14140F;
+
+  /* Tipografia */
+  --mfp-font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mfp-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --mfp-type-display-size: 38px; --mfp-type-display-line: 1.1; --mfp-type-display-weight: 600;
+  --mfp-type-h1-size: 28px; --mfp-type-h1-line: 1.15; --mfp-type-h1-weight: 600;
+  --mfp-type-h2-size: 22px; --mfp-type-h2-line: 1.2; --mfp-type-h2-weight: 600;
+  --mfp-type-h3-size: 20px; --mfp-type-h3-line: 1.25; --mfp-type-h3-weight: 600;
+  --mfp-type-title-size: 17px; --mfp-type-title-line: 1.3; --mfp-type-title-weight: 700;
+  --mfp-type-body-size: 16px; --mfp-type-body-line: 1.5; --mfp-type-body-weight: 400;
+  --mfp-type-body-sm-size: 14px; --mfp-type-body-sm-line: 1.45; --mfp-type-body-sm-weight: 400;
+  --mfp-type-label-size: 13px; --mfp-type-label-line: 1.3; --mfp-type-label-weight: 700;
+  --mfp-type-caption-size: 12px; --mfp-type-caption-line: 1.3; --mfp-type-caption-weight: 500;
+  --mfp-type-overline-size: 12px; --mfp-type-overline-line: 1.3; --mfp-type-overline-weight: 700;
+
+  /* Espaçamento, raios, tamanhos */
+  --mfp-space-1: 4px;
+  --mfp-space-2: 8px;
+  --mfp-space-3: 12px;
+  --mfp-space-4: 16px;
+  --mfp-space-5: 20px;
+  --mfp-space-6: 24px;
+  --mfp-space-8: 32px;
+  --mfp-space-10: 40px;
+  --mfp-space-12: 48px;
+  --mfp-space-16: 64px;
+  --mfp-radius-sm: 8px;
+  --mfp-radius-md: 12px;
+  --mfp-radius-lg: 16px;
+  --mfp-radius-xl: 20px;
+  --mfp-radius-2xl: 28px;
+  --mfp-radius-full: 999px;
+  --mfp-size-touch-min: 44px;
+  --mfp-size-control-md: 48px;
+  --mfp-size-control-lg: 54px;
+  --mfp-size-icon-md: 24px;
+  --mfp-size-tabbar: 52px;
+
+  /* Sombras e movimento */
+  --mfp-shadow-sm: 0px 1px 2px 0px rgba(32,31,24,0.08);
+  --mfp-shadow-md: 0px 4px 12px 0px rgba(32,31,24,0.12);
+  --mfp-shadow-fab: 0px 6px 16px 0px rgba(32,31,24,0.25);
+  --mfp-duration-fast: 120ms;
+  --mfp-duration-base: 200ms;
+  --mfp-duration-slow: 320ms;
+  --mfp-easing-standard: cubic-bezier(0.2,0,0,1);
+}
+
+/* Papéis semânticos — tema claro (padrão) */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --mfp-bg-app: var(--mfp-color-neutro-50);
+  --mfp-bg-surface: var(--mfp-color-neutro-0);
+  --mfp-bg-subtle: var(--mfp-color-neutro-100);
+  --mfp-bg-brand: var(--mfp-color-salvia-700);
+  --mfp-text-primary: var(--mfp-color-neutro-900);
+  --mfp-text-secondary: var(--mfp-color-neutro-600);
+  --mfp-text-disabled: var(--mfp-color-neutro-400);
+  --mfp-text-on-brand: var(--mfp-color-neutro-0);
+  --mfp-text-link: var(--mfp-color-porcelana-700);
+  --mfp-border-default: var(--mfp-color-neutro-200);
+  --mfp-border-strong: var(--mfp-color-neutro-300);
+  --mfp-border-focus: var(--mfp-color-salvia-700);
+  --mfp-action-primary-bg: var(--mfp-color-rose-600);
+  --mfp-action-primary-bg-hover: var(--mfp-color-rose-700);
+  --mfp-action-primary-bg-pressed: var(--mfp-color-rose-800);
+  --mfp-action-primary-fg: var(--mfp-color-neutro-0);
+  --mfp-action-secondary-bg: var(--mfp-color-rose-100);
+  --mfp-action-secondary-fg: var(--mfp-color-rose-800);
+  --mfp-success-bg: var(--mfp-color-abeto-50);
+  --mfp-success-fg: var(--mfp-color-abeto-700);
+  --mfp-warning-bg: var(--mfp-color-latao-50);
+  --mfp-warning-fg: var(--mfp-color-latao-700);
+  --mfp-danger-bg: var(--mfp-color-cereja-50);
+  --mfp-danger-fg: var(--mfp-color-cereja-700);
+  --mfp-info-bg: var(--mfp-color-porcelana-50);
+  --mfp-info-fg: var(--mfp-color-porcelana-700);
+  --mfp-module-alimentacao-bg: var(--mfp-color-salvia-100);
+  --mfp-module-alimentacao-fg: var(--mfp-color-salvia-800);
+  --mfp-module-saude-bg: var(--mfp-color-porcelana-50);
+  --mfp-module-saude-fg: var(--mfp-color-porcelana-700);
+  --mfp-module-assistente-bg: var(--mfp-color-abeto-100);
+  --mfp-module-assistente-fg: var(--mfp-color-abeto-700);
+  --mfp-macro-proteina: var(--mfp-color-salvia-600);
+  --mfp-macro-carboidrato: var(--mfp-color-nogueira-500);
+  --mfp-macro-gordura: var(--mfp-color-porcelana-500);
+}
+
+/* Tema escuro: automático pelo sistema, a menos que data-theme="light" */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --mfp-bg-app: var(--mfp-color-neutro-950);
+    --mfp-bg-surface: var(--mfp-color-neutro-900);
+    --mfp-bg-subtle: var(--mfp-color-neutro-800);
+    --mfp-bg-brand: var(--mfp-color-salvia-800);
+    --mfp-text-primary: var(--mfp-color-neutro-50);
+    --mfp-text-secondary: var(--mfp-color-neutro-400);
+    --mfp-text-disabled: var(--mfp-color-neutro-600);
+    --mfp-text-on-brand: var(--mfp-color-neutro-0);
+    --mfp-text-link: var(--mfp-color-porcelana-200);
+    --mfp-border-default: var(--mfp-color-neutro-700);
+    --mfp-border-strong: var(--mfp-color-neutro-600);
+    --mfp-border-focus: var(--mfp-color-salvia-300);
+    --mfp-action-primary-bg: var(--mfp-color-rose-300);
+    --mfp-action-primary-bg-hover: var(--mfp-color-rose-200);
+    --mfp-action-primary-bg-pressed: var(--mfp-color-rose-100);
+    --mfp-action-primary-fg: var(--mfp-color-rose-900);
+    --mfp-action-secondary-bg: var(--mfp-color-rose-900);
+    --mfp-action-secondary-fg: var(--mfp-color-rose-200);
+    --mfp-success-bg: var(--mfp-color-abeto-900);
+    --mfp-success-fg: var(--mfp-color-abeto-200);
+    --mfp-warning-bg: var(--mfp-color-latao-900);
+    --mfp-warning-fg: var(--mfp-color-latao-200);
+    --mfp-danger-bg: var(--mfp-color-cereja-900);
+    --mfp-danger-fg: var(--mfp-color-cereja-100);
+    --mfp-info-bg: var(--mfp-color-porcelana-900);
+    --mfp-info-fg: var(--mfp-color-porcelana-200);
+    --mfp-module-alimentacao-bg: var(--mfp-color-salvia-900);
+    --mfp-module-alimentacao-fg: var(--mfp-color-salvia-200);
+    --mfp-module-saude-bg: var(--mfp-color-porcelana-900);
+    --mfp-module-saude-fg: var(--mfp-color-porcelana-200);
+    --mfp-module-assistente-bg: var(--mfp-color-abeto-900);
+    --mfp-module-assistente-fg: var(--mfp-color-abeto-200);
+    --mfp-macro-proteina: var(--mfp-color-salvia-300);
+    --mfp-macro-carboidrato: var(--mfp-color-nogueira-300);
+    --mfp-macro-gordura: var(--mfp-color-porcelana-300);
+  }
+}
+
+/* Tema escuro: forçado */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --mfp-bg-app: var(--mfp-color-neutro-950);
+  --mfp-bg-surface: var(--mfp-color-neutro-900);
+  --mfp-bg-subtle: var(--mfp-color-neutro-800);
+  --mfp-bg-brand: var(--mfp-color-salvia-800);
+  --mfp-text-primary: var(--mfp-color-neutro-50);
+  --mfp-text-secondary: var(--mfp-color-neutro-400);
+  --mfp-text-disabled: var(--mfp-color-neutro-600);
+  --mfp-text-on-brand: var(--mfp-color-neutro-0);
+  --mfp-text-link: var(--mfp-color-porcelana-200);
+  --mfp-border-default: var(--mfp-color-neutro-700);
+  --mfp-border-strong: var(--mfp-color-neutro-600);
+  --mfp-border-focus: var(--mfp-color-salvia-300);
+  --mfp-action-primary-bg: var(--mfp-color-rose-300);
+  --mfp-action-primary-bg-hover: var(--mfp-color-rose-200);
+  --mfp-action-primary-bg-pressed: var(--mfp-color-rose-100);
+  --mfp-action-primary-fg: var(--mfp-color-rose-900);
+  --mfp-action-secondary-bg: var(--mfp-color-rose-900);
+  --mfp-action-secondary-fg: var(--mfp-color-rose-200);
+  --mfp-success-bg: var(--mfp-color-abeto-900);
+  --mfp-success-fg: var(--mfp-color-abeto-200);
+  --mfp-warning-bg: var(--mfp-color-latao-900);
+  --mfp-warning-fg: var(--mfp-color-latao-200);
+  --mfp-danger-bg: var(--mfp-color-cereja-900);
+  --mfp-danger-fg: var(--mfp-color-cereja-100);
+  --mfp-info-bg: var(--mfp-color-porcelana-900);
+  --mfp-info-fg: var(--mfp-color-porcelana-200);
+  --mfp-module-alimentacao-bg: var(--mfp-color-salvia-900);
+  --mfp-module-alimentacao-fg: var(--mfp-color-salvia-200);
+  --mfp-module-saude-bg: var(--mfp-color-porcelana-900);
+  --mfp-module-saude-fg: var(--mfp-color-porcelana-200);
+  --mfp-module-assistente-bg: var(--mfp-color-abeto-900);
+  --mfp-module-assistente-fg: var(--mfp-color-abeto-200);
+  --mfp-macro-proteina: var(--mfp-color-salvia-300);
+  --mfp-macro-carboidrato: var(--mfp-color-nogueira-300);
+  --mfp-macro-gordura: var(--mfp-color-porcelana-300);
+}

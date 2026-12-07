@@ -1,0 +1,9 @@
+<!-- @dsCard group="Formulários" height=240 subtitle="Campo de texto com ajuda e erro" -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap"><style>
+body{margin:0;padding:16px;background:var(--bg-app);color:var(--text-primary);font:400 16px/1.5 var(--font-sans)}
+.f{max-width:360px}label{display:block;font:700 13px var(--font-sans);margin-bottom:6px}
+input{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border-radius:var(--radius-md);border:1.5px solid var(--border-strong);background:var(--bg-surface);color:var(--text-primary);font:400 16px var(--font-sans)}
+input::placeholder{color:var(--text-secondary)}.err{border-color:var(--danger-fg)}.h{font:500 12px var(--font-sans);color:var(--text-secondary);margin-top:6px}.e{color:var(--danger-fg)}
+</style></head><body>
+<div class="f"><label for="a">E-mail do convidado</label><input id="a" type="email" placeholder="nome@gmail.com"><div class="h">A pessoa recebe o convite por e-mail.</div></div><div class="f" style="margin-top:16px"><label for="b">E-mail do convidado</label><input id="b" class="err" type="email" value="nome@gmail"><div class="h e">Falta o final do endereço, como .com.</div></div>
+</body></html>
