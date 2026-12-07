@@ -15,6 +15,7 @@ Como o My Family Pal é **entregue e operado**: ambientes, pipelines, infraestru
 | [`ambientes`](ambientes/README.md) | Matriz de ambientes (`local`, `dev`, `prod`, futuros `test`/`performance-test`), contas, domínios, dados, quem acessa, restrição do `dev`, orçamento, como adicionar um ambiente |
 | [`ci-cd`](ci-cd/README.md) | Estrutura de `.github/workflows` (`ci-<componente>.yml`, `deploy-dev.yml`, `deploy-prod.yml`, reutilizáveis `_*.yml`), pipelines por tipo de artefato, mobile local e promoção dev → prod |
 | [`infra-como-codigo`](infra-como-codigo/README.md) | AWS CDK: estrutura de `codigo/infra`, configuração por ambiente, bootstrap, ordem de deploy, nomes e tags |
+| [`dominio-e-dns`](dominio-e-dns/README.md) | Registro do domínio no GoDaddy, gestão com o CLI `gddy` (e a skill para agentes), fronteira com a zona Route 53 do IaC, regras de consentimento |
 | [`operacao`](operacao/README.md) | Monitoramento, dashboard de custos, incidentes, runbooks globais, backups e rotinas |
 
 Resumo das decisões (todas `proposto`): contas AWS por ambiente ([ADR-0001](../03-arquitetura/01-sistema/02-decisoes-adr/0001-estrategia-multi-conta-aws.md)), IaC com AWS CDK em TypeScript ([ADR-0008](../03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md)), CI/CD com GitHub Actions + OIDC e aprovação manual para prod ([ADR-0009](../03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md)).

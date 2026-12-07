@@ -22,6 +22,7 @@ Entrada: login com conta Google (por enquanto; e-mail e senha, vínculo de conta
 |---|---|
 | Domínio | `my-family-pal.com` é a referência para todos os documentos |
 | Mapa de domínio | `my-family-pal.com` e `www.` → landing-page; `/app` → web-app; `/api` → API dos microsserviços; `/agent` → assistente; `admin.my-family-pal.com` → backoffice |
+| Registrador e CLI | Registro de `my-family-pal.com` no **GoDaddy**, gerido com o CLI `gddy` e a skill `gddy:gddy` (plugin declarado em `.claude/settings.json`); zona DNS autoritativa no Route 53 via CDK. Detalhes e regras em `07-devops/dominio-e-dns` |
 | Ambientes | `prod` (`my-family-pal.com`) e `dev` (`dev.my-family-pal.com`); ambiente é parâmetro, para acrescentar `test.`/`performance-test.` depois |
 | Nuvem | AWS, contas separadas por ambiente, serviços gerenciados, escala horizontal, custo tendendo a zero sem uso |
 | Identidade | Amazon Cognito com Google federado; managed login em aba do navegador aceito; plano Essentials. Futuro (backlog): e-mail e senha, vincular conta Google e criar senha (PQ-059) |
@@ -249,7 +250,8 @@ atualizado: 2026-12-07
 9. **Mudanças pequenas e revisáveis:** uma mudança lógica por vez, com o que mudou e por quê.
 10. **Sem segredos no repositório:** credenciais, tokens e dados reais de usuários nunca entram nos arquivos.
 11. **Memória multi-sessão:** arquivos `98-prompt/[NOT-SENT]*` são rascunhos do responsável ainda não enviados; não os use como fonte. Ao terminar uma iteração, salve o prompt bruto em `98-prompt/AAAA-MM-DD-NNN-tema.md` (se ainda não estiver lá), escreva o log em `09-memoria-multi-sessao/logs/`, atualize o `RESUMO.md` e aplique as regras de aging (ver `09-memoria-multi-sessao/README.md`).
-12. **Trabalho com sub-agentes:** divida por pasta/escopo sem sobreposição de arquivos, reserve faixas de numeração (ADRs, IDs) por agente e faça uma revisão de consistência entre documentos ao final.
+12. **Domínio e DNS (GoDaddy):** use o `gddy` (skill `gddy:gddy`) conforme `07-devops/dominio-e-dns`. Rode `--dry-run` antes de escrever, peça confirmação explícita antes de compra, troca de servidores de nome, exclusão ou qualquer ação irreversível, não edite à mão registros que o CDK gerencia e nunca grave tokens (`GDDY_PAT`) no repositório.
+13. **Trabalho com sub-agentes:** divida por pasta/escopo sem sobreposição de arquivos, reserve faixas de numeração (ADRs, IDs) por agente e faça uma revisão de consistência entre documentos ao final.
 
 ## 8. Checklist antes de concluir qualquer tarefa
 

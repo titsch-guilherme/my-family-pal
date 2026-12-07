@@ -15,5 +15,16 @@
         ]
       }
     ]
+  },
+  "extraKnownMarketplaces": {
+    "godaddy": {
+      "source": {
+        "source": "github",
+        "repo": "godaddy/cli"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "gddy@godaddy": true
   }
 }
