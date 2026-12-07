@@ -1,7 +1,7 @@
 ---
 id: COMP-landing-page
 status: rascunho
-deriva_de: [03-arquitetura/02-por-componente/landing-page, 02-requisitos-nao-funcionais/02-por-componente/landing-page]
+deriva_de: [03-arquitetura/02-por-componente/landing-page, 02-requisitos-nao-funcionais/02-por-componente/landing-page, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0032]
 afeta: [web-app, app-android, app-ios]
 atualizado: 2026-12-07
 ---
@@ -15,9 +15,10 @@ Conteúdo comercial do produto. Também hospeda a página de fallback de convite
 | Item | Valor |
 |---|---|
 | Tipo | Frontend web (site comercial) — PROPOSTA |
-| Stack | React + Vite com pré-renderização (SEO); estáticos em S3 + CloudFront |
+| Stack | React 19.3.1 + Vite 8.4.1 + React Router 8.5.3, TypeScript 7.0.2, Node 26.14.0; pré-renderização estática por script próprio (SEO); estáticos em S3 + CloudFront |
+| Módulos | `marketing` (páginas) e `invite-fallback` (`/invite/:token`), hexagonais; catálogo em [`09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md) |
 | Dono | A definir |
-| Status | rascunho |
+| Status | rascunho (fundação de código criada na iteração 06) |
 
 ## Requisitos de origem
 
@@ -42,6 +43,10 @@ Novos ambientes (`test.`, `performance-test.`) seguem o mesmo padrão; ambiente 
 ## Notas
 
 Componente novo, **proposto** nesta iteração (decisão do responsável; detalhes pendentes de ADR em `03-arquitetura/01-sistema/02-decisoes-adr`). Comportamento default da distribuição CloudFront; os demais paths têm comportamentos próprios.
+
+## Operação local
+
+Em `codigo/` (Node 26.14.0, pnpm): `pnpm --filter @mfp/landing-page dev | build | preview | typecheck | test | lint`. O `build` gera `dist/` com um `index.html` por rota (`/`, `/recursos/`, `/privacidade/`, `/termos/`, `/invite/`), `404.html`, `sitemap.xml` e `robots.txt`. Detalhes: [`codigo/apps/landing-page/README.md`](../../codigo/apps/landing-page/README.md).
 
 ## Documentação local
 

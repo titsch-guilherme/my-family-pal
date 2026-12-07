@@ -1,7 +1,7 @@
 ---
 id: ARQ-COMP-LANDING-PAGE
 status: proposto
-deriva_de: [98-prompt/2026-12-07-001-initial-review.md, 00-visao/proposta-de-valor, ADR-0003, ADR-0004, ADR-0021, ADR-0023]
+deriva_de: [98-prompt/2026-12-07-001-initial-review.md, 00-visao/proposta-de-valor, ADR-0003, ADR-0004, ADR-0021, ADR-0023, ADR-0032, 03-arquitetura/01-sistema/09-modulos-e-camadas]
 afeta: [landing-page]
 atualizado: 2026-12-07
 ---
@@ -13,7 +13,7 @@ Página comercial do produto (novo componente, iteração 4), em React. Também 
 | Item | Definição |
 |---|---|
 | Endereço | `my-family-pal.com` (canônico); `www.my-family-pal.com` → 301 para o apex. Dev: `dev.my-family-pal.com` com `noindex` |
-| Stack | React + TypeScript + Vite com **pré-renderização estática** no build (HTML completo por rota; ex.: React Router em modo framework com `prerender` ou plugin SSG do Vite); hidratação mínima |
+| Stack | React 19.3.1 + TypeScript 7.0.2 + Vite 8.4.1 + React Router 8.5.3 (ADR-0021 mantido para a landing, ADR-0032) com **pré-renderização estática** no build: script próprio (`scripts/prerender.ts`) sobre o build SSR do Vite, `renderToString` + `StaticRouter` por rota, hidratação mínima (`hydrateRoot`) |
 | Hospedagem | S3 privado + comportamento padrão (`*`) da distribuição do apex (ADR-0003, ADR-0004) |
 | Código | `codigo/apps/landing-page` |
 
@@ -21,19 +21,22 @@ Página comercial do produto (novo componente, iteração 4), em React. Também 
 
 ```
 codigo/apps/landing-page/
-├── src/routes/        páginas (home, recursos, privacidade, termos, exclusão de conta, invite)
-├── src/components/    seções da landing com o design system web
-├── public/.well-known/ assetlinks.json e apple-app-site-association (gerados por ambiente no pipeline)
-└── content/           textos (i18n; pt-BR primeiro)
+├── src/app/                  rotas e SEO por página (pages.tsx), layout, composição (Providers) e runtime
+├── src/modules/marketing/    domain (conteúdo) + adapters/inbound/ui: início, recursos, privacidade, termos, 404
+├── src/modules/invite-fallback/  domain → application (porta InvitePreviewGateway + caso de uso) → adapters → di
+├── scripts/                  prerender, SEO (head/sitemap/robots) e checagem de arquitetura
+└── well-known-examples/      formato de assetlinks/AASA com placeholders (não servidos; os reais vêm do IaC)
 ```
+
+Módulos e camadas seguem o catálogo canônico em [`09-modulos-e-camadas`](../../01-sistema/09-modulos-e-camadas/README.md) (a landing só tem `marketing` e `invite-fallback`) e a decisão em [ADR-0032](../../01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md). Dependências entre camadas e módulos são verificadas por `pnpm --filter @mfp/landing-page lint` (regras L1 a L8). Pacotes técnicos reutilizados: `@mfp/ui`, `@mfp/web-navigation`, `@mfp/web-networking`, `@mfp/web-config`, `@mfp/web-telemetry`; sem `@mfp/web-auth` (não há sessão). Detalhes e comandos: [`codigo/apps/landing-page/README.md`](../../../codigo/apps/landing-page/README.md).
 
 ## Regras
 
 - **SEO**: HTML pré-renderizado, `<title>`/meta/Open Graph por página, `sitemap.xml`, `robots.txt` (bloqueia tudo fora de prod), dados estruturados (`SoftwareApplication`), URL canônica no apex.
 - **Desempenho**: JavaScript mínimo, imagens otimizadas, fontes auto-hospedadas (ADR-0029); metas em `02-requisitos-nao-funcionais/01-sistema/desempenho`.
 - **Prefixos reservados**: a landing não cria rotas em `/app`, `/api`, `/agent`; `/invite` e `/.well-known` são dela, mas com regras próprias (abaixo).
-- **`/invite/{token}`** (fallback do convite, ADR-0023): uma única página pré-renderizada (`/invite/index.html`, reescrita pela CloudFront Function); lê o token no cliente; **não** chama a API; oferece "abrir no app", lojas (Android com `referrer` para o Play Install Referrer) e "continuar na web" (`/app/invite/{token}`). Sem scripts de terceiros, `Referrer-Policy: no-referrer`, token removido de qualquer telemetria.
-- **`/.well-known/`**: `assetlinks.json` e `apple-app-site-association` gerados por ambiente (pacote/bundle e impressões de assinatura), `Content-Type: application/json`, sem redirecionamento.
+- **`/invite/{token}`** (fallback do convite, ADR-0023): uma única página pré-renderizada (`/invite/index.html`, reescrita pela CloudFront Function); o HTML é o estado "verificando" e **não contém token**. Depois da hidratação, o cliente lê o token, valida o formato (domain) e consulta **`QRY-GetInvitePreview`** (`GET /api/family/v1/queries/GetInvitePreview`, pública, limite de taxa no WAF, resposta idêntica para expirado/usado/cancelado/inexistente) por uma porta `InvitePreviewGateway` (adaptador HTTP e fake). Mostra a prévia e oferece "abrir no app", lojas (Android com `referrer` para o Play Install Referrer) e "continuar na web" (`/app/invite/{token}`). Sem scripts de terceiros, `Referrer-Policy: no-referrer`, token removido de qualquer telemetria (`toRouteTemplate`/`sanitizeUrl`).
+- **`/.well-known/`**: `assetlinks.json` e `apple-app-site-association` gerados por ambiente (pacote/bundle e impressões de assinatura) pelo deploy/IaC, **não** versionados com valores reais no app; `Content-Type: application/json`, sem redirecionamento.
 - **Lojas**: página pública de exclusão de conta exigida pelas lojas aponta para o fluxo autenticado no `web-app`.
 
 ## Autenticação
@@ -49,3 +52,5 @@ CloudWatch RUM com amostragem e sem PII (ADR-0012, ADR-0014). Analytics de marke
 1. Haverá analytics de marketing/consentimento de cookies na landing? Qual ferramenta?
 2. Conteúdo gerenciado por CMS ou textos versionados no repositório (proposta: repositório no início)?
 3. Idiomas da landing no lançamento?
+4. Formato real do token de convite e forma de enviá-lo a `GetInvitePreview` (query string aqui; token em URL pode aparecer em logs de acesso). Ids reais de Play Store e App Store.
+5. Resolvido nesta iteração: a página de convite **chama** a API pública (`QRY-GetInvitePreview`) no cliente, em vez de não chamar a API; o shell continua único e sem token.

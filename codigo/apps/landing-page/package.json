@@ -1,0 +1,37 @@
+{
+  "name": "@mfp/landing-page",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Landing page comercial pré-renderizada (HTML estático por rota), página de fallback de convites /invite/:token e /.well-known/.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.ts",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "vitest run tests/architecture.test.ts"
+  },
+  "dependencies": {
+    "@mfp/ui": "workspace:*",
+    "@mfp/web-config": "workspace:*",
+    "@mfp/web-navigation": "workspace:*",
+    "@mfp/web-networking": "workspace:*",
+    "@mfp/web-telemetry": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.3"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "jsdom": "31.0.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}
