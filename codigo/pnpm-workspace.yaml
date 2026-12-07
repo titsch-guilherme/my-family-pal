@@ -1,0 +1,11 @@
+# Workspace JS/TS do monorepo (ADR-0034). Apps nativos (Android/iOS) ficam fora: usam Gradle e SwiftPM.
+packages:
+  - contratos
+  - pacotes/*
+  - apps/web-app/shell
+  - apps/web-app/modules/*
+  - apps/web-admin-app
+  - apps/landing-page
+  - servicos/api-agente
+  - servicos/servicos-cqrs/*/command-side
+  - servicos/servicos-cqrs/*/query-side
