@@ -30,6 +30,9 @@ Decisões registradas como ADR (status `proposto`):
 | Alvo | `targetSdk`/`compileSdk` = o nível exigido pela Google Play na data de publicação (hoje ≥ 36, Android 16) | SDK do Xcode corrente (26.x ou superior) | — |
 | UI | Jetpack Compose + Material 3 (`androidx.compose.material3`, `material3-adaptive`) | SwiftUI (UIKit só onde a SwiftUI não cobrir) | React (web-app, web-admin-app, landing-page) |
 | Aparelhos | Celulares, foldables, tablets, ChromeOS | iPhone e iPad (universal — proposta) | Celular, tablet, desktop |
+| Módulo de design system no código | `:core:designsystem` | `MFPDesignSystem` | `@mfp/ui` (+ `@mfp/design-tokens`) |
+
+Nomes dos módulos conforme [`03-arquitetura/01-sistema/09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md) (ADR-0031, ADR-0032).
 
 A versão mínima do RNF de compatibilidade é do agente de RNF (ver [`02-requisitos-nao-funcionais/01-sistema/compatibilidade`](../../02-requisitos-nao-funcionais/01-sistema/compatibilidade/README.md)); este documento só deriva consequências de design.
 

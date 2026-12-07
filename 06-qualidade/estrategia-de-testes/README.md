@@ -1,14 +1,14 @@
 ---
 id: QUAL-ESTRATEGIA-TESTES
 status: rascunho
-deriva_de: [02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 07-devops/ci-cd/README.md]
+deriva_de: [02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/09-modulos-e-camadas/README.md, 07-devops/ci-cd/README.md]
 afeta: [codigo, 07-devops/ci-cd, 06-qualidade/rastreabilidade]
 atualizado: 2026-12-07
 ---
 
 # Estratégia de testes
 
-Define **o que** se testa em cada tipo de componente, **onde** cada teste roda e **quais portões** bloqueiam o avanço no pipeline. Ferramentas citadas como `(proposta)` são sugestões a validar; nenhuma está decidida em ADR. As ferramentas já decididas: GitHub Actions + OIDC (ADR-0009), AWS CDK (ADR-0008), TypeScript no back-end (ADR-0016), JSON Schema/CloudEvents para contratos (ADR-0018).
+Define **o que** se testa em cada tipo de componente, **onde** cada teste roda e **quais portões** bloqueiam o avanço no pipeline. Ferramentas citadas como `(proposta)` são sugestões a validar; nenhuma está decidida em ADR. As ferramentas já decididas: GitHub Actions + OIDC (ADR-0009), AWS CDK (ADR-0008), TypeScript no back-end (ADR-0016), JSON Schema/CloudEvents para contratos (ADR-0018). As ferramentas de teste por plataforma da tabela 2.0 seguem os ADR-0031 a ADR-0034 (também `proposto`).
 
 ## 1. Princípios
 
@@ -22,12 +22,24 @@ Define **o que** se testa em cada tipo de componente, **onde** cada teste roda e
 
 ## 2. Pirâmide por tipo de componente
 
+### 2.0 Resumo por plataforma
+
+| Nível | Android | iOS | Web (`web-app`, `web-admin-app`, `landing-page`) | Serviços CQRS e `api-agente` |
+|---|---|---|---|---|
+| Unidade (`domain`, `application`, ViewModel/model) | JUnit + kotlinx-coroutines-test + Turbine (fakes de `:core:testing`) | Swift Testing (`import Testing`, fakes de `MFPTesting`) | Vitest | Vitest (casos de uso sem Fastify) |
+| Adaptadores e UI | Compose UI test | Swift Testing + ViewInspector/snapshot (proposta) | Vitest + Testing Library | Vitest + `fastify.inject()` (rotas, erros RFC 9457, cabeçalhos); adaptadores DynamoDB com emulador/mocks |
+| Arquitetura (regras R1–R6 de [`09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras), RNF-MANUT-010) | Konsist ou checagem de dependências Gradle | Grafo de targets SwiftPM + imports por pasta | `package.json` dos remotes/pacotes + lint de imports por camada | Lint de imports por camada; serviço não depende de outro serviço |
+| Contrato | Cliente contra `codigo/contratos` | Idem | Cliente contra os schemas + **contrato de remotes MF** (2.2) | Provedor contra os schemas (2.5) |
+| Ponta a ponta | Compose/Espresso instrumentado | XCUITest | Playwright | Integração em `dev` |
+
+
 ### 2.1 Apps nativos (`app-android`, `app-ios`)
 
 | Camada | Android (Kotlin/Compose) | iOS (Swift/SwiftUI) | Estágio |
 |---|---|---|---|
-| Unidade (domínio, view models) | JUnit + MockK | XCTest / Swift Testing | PR |
+| Unidade (domínio, casos de uso, view models) | JUnit + kotlinx-coroutines-test + Turbine (fakes das portas; MockK só onde um fake não couber) | Swift Testing | PR |
 | Componentes de UI e tokens | Compose UI tests; snapshots (Paparazzi/Roborazzi, proposta) | Snapshot de SwiftUI (proposta) | PR |
+| Arquitetura (módulos e camadas) | Teste de arquitetura: `:feature:*` não depende de `:feature:*`; `domain`/`application` sem Android/Compose/Ktor/Room (ADR-0031) | Verificação do grafo SwiftPM e dos `import` por camada (ADR-0031) | PR |
 | Dark mode e escala de fonte | Snapshot por tema e escala máxima (RNF-USAB-003/005) | Idem, com Dynamic Type (RNF-IOS-USAB-002) | PR |
 | Tablet, foldable e janela | Snapshots por classe de largura (compact/medium/expanded) e posturas dobráveis (RNF-USAB-007, ADR-0028) | Snapshots iPhone/iPad, Split View/Slide Over | PR + release em dispositivo/emulador |
 | Contrato (cliente) | Cliente gerado/validado contra `codigo/contratos` | Idem | PR |
@@ -41,7 +53,10 @@ Define **o que** se testa em cada tipo de componente, **onde** cada teste roda e
 
 | Camada | Ferramenta (proposta) | Estágio |
 |---|---|---|
-| Unidade e componentes | Vitest + Testing Library | PR |
+| Unidade e componentes | Vitest + Testing Library (casos de uso testados sem React) | PR |
+| Arquitetura (módulos e camadas) | Remote/módulo não declara outro módulo de domínio; `domain`/`application` sem `react` nem `fetch` (ADR-0032) | PR |
+| **Contrato de remotes MF** (`web-app`) | Para cada remote: o build gera `mf-manifest.json`; o módulo de entrada exposto satisfaz o contrato de `@mfp/web-navigation` (rotas, item de navegação, `contractVersion` aceito pelo shell); as versões dos compartilhados singleton são as do lockfile (RNF-COMPAT-008) | PR do remote e do shell |
+| Remote isolado (`web-app`) | Fumaça em `dev` após deploy de um único remote: shell atual carrega o remote novo; falha de um remote não derruba os outros domínios | dev |
 | Contrato (cliente da API) | Validação das chamadas contra os schemas | PR |
 | Acessibilidade | axe-core em testes de componente e de página; Lighthouse CI (RNF-USAB-001, RNF-WEB-USAB-001) | PR |
 | Orçamento de bundle | Verificação de tamanho (<= 200 KB gzip na rota inicial, RNF-WEB-DESEMP-002) | PR |
@@ -58,7 +73,10 @@ Define **o que** se testa em cada tipo de componente, **onde** cada teste roda e
 | Camada | O que cobre | Estágio |
 |---|---|---|
 | Unidade de domínio | Agregados, regras `RN-*`, invariantes (ex.: nunca remover o último administrador). Meta de cobertura >= 70% (RNF-MANUT-005, em aberto) | PR |
+| Rotas HTTP com `fastify.inject()` (Vitest) | Validação de entrada, autorização por claims, `Idempotency-Key`, erros RFC 9457 com `trace_id`, propagação de `traceparent`/`X-Correlation-Id` | PR |
 | Handlers com DynamoDB local/emulado ou mocks da AWS SDK | Command-side, query-side, projeções, consumidores de evento | PR |
+| Arquitetura e formato de log | `domain`/`application` sem `fastify`, `@aws-sdk/*`, `pino` (ADR-0033); linha de log do `@mfp/service-kit` com todos os campos obrigatórios e sem campos proibidos ([padrões](../../03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/padroes-obrigatorios.md)) | PR |
+| Template de serviço | `_template-servico` passa por typecheck e testes como qualquer serviço (ADR-0034) | PR |
 | **Contrato** | Entradas e saídas dos handlers validadas contra `codigo/contratos` (ver 2.5) | PR |
 | Autorização | Matriz papel x contrato: cada CMD/QRY testado com os papéis `admin`, `member`, `minor`, com a relação de responsável (`guardian`, claim `mfp:guardian_of`), com token de outra família e sem token (RNF-CQRS-SEG-001, RNF-SEG-008) | PR e dev |
 | Idempotência e eventos | Mesmo command duas vezes; evento duplicado; falha com DLQ (RNF-CQRS-DISP-001/002, RNF-DISP-006) | dev |
@@ -70,7 +88,7 @@ Define **o que** se testa em cada tipo de componente, **onde** cada teste roda e
 
 ### 2.4 `api-agente`
 
-Testes tradicionais (unidade do laço do agente, filtro de ferramentas por permissão, propagação do token, limites de custo/iterações, streaming pela borda) seguem o padrão 2.3. A qualidade **do comportamento do modelo** é tratada em [`avaliacao-do-assistente`](../avaliacao-do-assistente/README.md), que é o portão específico para este componente. Testes de contrato do agente validam que **cada ferramenta** corresponde a um CMD/QRY publicado (`RF-IA-FERRAMENTAS-003`) e que o agente nunca chama dados diretamente (RNF-AGENTE-SEG-005).
+Testes tradicionais (unidade do laço do agente, filtro de ferramentas por permissão, propagação do token, limites de custo/iterações, streaming pela borda) seguem o padrão 2.3, com `fastify.inject()` em `/invocations` e `/ping` (ADR-0033). A qualidade **do comportamento do modelo** é tratada em [`avaliacao-do-assistente`](../avaliacao-do-assistente/README.md), que é o portão específico para este componente. Testes de contrato do agente validam que **cada ferramenta** corresponde a um CMD/QRY publicado (`RF-IA-FERRAMENTAS-003`) e que o agente nunca chama dados diretamente (RNF-AGENTE-SEG-005).
 
 ### 2.5 Contratos (`codigo/contratos/`)
 
@@ -134,7 +152,7 @@ Alinhados a [`07-devops/ci-cd`](../../07-devops/ci-cd/README.md) e ao ADR-0009 (
 
 | Portão | Posição | Critério para passar | Bloqueia |
 |---|---|---|---|
-| G1 — Pull request | Antes do merge | Lint e formatação; unidade; cobertura do domínio >= limiar; **contratos** (validade e retrocompatibilidade); `cdk synth` + `cdk-nag` + snapshot; gitleaks; dependências sem vulnerabilidade crítica; axe/Lighthouse CI nos web; snapshots de UI; tamanho de bundle/app | Merge |
+| G1 — Pull request | Antes do merge | Lint e formatação; unidade; **testes de arquitetura** (RNF-MANUT-010); **toolchain e lockfile** (RNF-MANUT-011); **contrato de remotes MF**; cobertura do domínio >= limiar; **contratos** (validade e retrocompatibilidade); `cdk synth` + `cdk-nag` + snapshot; gitleaks; dependências sem vulnerabilidade crítica; axe/Lighthouse CI nos web; snapshots de UI; tamanho de bundle/app | Merge |
 | G2 — Pós-deploy em `dev` | Após o merge | Fumaça; integração e autorização; E2E; segurança de borda; **avaliação do assistente** (limiares do [conjunto de avaliação](../avaliacao-do-assistente/README.md)); sintéticos | Promoção a `prod` |
 | G3 — Aprovação para `prod` | Antes do deploy em prod | G2 verde; matriz de rastreabilidade sem RF da entrega em `NI`; change set do CloudFormation revisado (GitHub Environment `prod`); checklist de privacidade quando há dado pessoal novo | Deploy em `prod` |
 | G4 — Deploy gradual em `prod` | Durante o deploy | Canário 10% por 5 a 10 min sem alarme de erro/latência | Rollback automático |

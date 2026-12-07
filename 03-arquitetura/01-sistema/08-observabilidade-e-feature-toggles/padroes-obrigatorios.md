@@ -8,11 +8,11 @@ atualizado: 2026-12-07
 
 # Padrões obrigatórios de telemetria
 
-Aplicam-se a todos os componentes. Decisões em [ADR-0010](../02-decisoes-adr/0010-logging-e-tracing.md), [ADR-0011](../02-decisoes-adr/0011-metricas-alertas-e-dashboards.md) e [ADR-0014](../02-decisoes-adr/0014-privacidade-retencao-e-amostragem-da-telemetria.md). Voltar para o [`README.md`](README.md).
+Aplicam-se a todos os componentes. Decisões em [ADR-0010](../02-decisoes-adr/0010-logging-e-tracing.md) (logger ajustado pelo [ADR-0033](../02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md)), [ADR-0011](../02-decisoes-adr/0011-metricas-alertas-e-dashboards.md) e [ADR-0014](../02-decisoes-adr/0014-privacidade-retencao-e-amostragem-da-telemetria.md). Voltar para o [`README.md`](README.md).
 
 ## 1. Logs estruturados em JSON
 
-- Uma linha = um objeto JSON. Biblioteca padrão nas Lambdas: Powertools Logger (TypeScript/Python conforme a linguagem do serviço; Kotlin/Java/.NET têm equivalentes).
+- Uma linha = um objeto JSON. Biblioteca padrão nos serviços CQRS e no `api-agente` (apps Fastify em Node 26): **pino**, o logger nativo do Fastify, configurado pelo `@mfp/service-kit` para emitir os campos abaixo (`message` como chave da mensagem, `level` em maiúsculas, `timestamp` ISO 8601), com escrita síncrona em stdout e `redact` de `Authorization`/`Cookie`/corpo ([ADR-0033](../02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md)). Lambdas sem Fastify (consumidores SQS, gatilhos do Cognito) usam a mesma configuração do `service-kit`. O Powertools Logger deixou de ser o padrão porque o Fastify já cria um logger por requisição; Powertools **Metrics** e **Tracer** continuam.
 - Campos obrigatórios:
 
 | Campo | Descrição |
@@ -102,7 +102,7 @@ Namespace `MyFamilyPal/<service>`; dimensões `env`, `service`, mais as indicada
 
 ## 7. Checklist por componente novo
 
-- [ ] Logger JSON configurado com campos obrigatórios; `retentionInDays` no IaC.
+- [ ] Logger JSON configurado com campos obrigatórios (pino via `@mfp/service-kit` no back-end, com teste de formato); `retentionInDays` no IaC.
 - [ ] `traceparent` aceito e propagado (entrada e saída).
 - [ ] Métricas nativas com alarmes mínimos (ver [`alertas-e-slos.md`](alertas-e-slos.md)).
 - [ ] Nenhum dado proibido nos campos (revisão de PR + teste automatizado de redação).

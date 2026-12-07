@@ -8,6 +8,8 @@ atualizado: 2026-12-07
 
 # ADR-0022 — Apps mobile nativos: Kotlin/Compose (minSdk 30) e Swift/SwiftUI (iOS 26), adaptativos
 
+> Complementado por [ADR-0031](0031-apps-mobile-multi-modulares.md) (módulos `core` + `feature`, camadas hexagonais, Kotlin 2.5.0 / Swift 6.4.3, Navigation 3, Ktor).
+
 ## Contexto
 
 - Invariante: Android em Kotlin, iOS em Swift.
@@ -22,7 +24,7 @@ atualizado: 2026-12-07
 | Versão mínima | `minSdk 30`; `targetSdk` sempre o exigido pela Play Store | iOS/iPadOS **26** |
 | Layout adaptativo | **Window size classes** (breakpoints do [ADR-0028](0028-layout-adaptativo-por-classes-de-janela.md)), `material3-adaptive` (navegação adaptativa, list-detail), Jetpack WindowManager para postura de foldables | Mesmas classes de largura (ADR-0028), `NavigationSplitView` no iPad, multitarefa (Split View/Stage Manager) |
 | Tema | Dark mode via tokens do design system; paleta da marca, sem cor dinâmica ([ADR-0027](0027-paleta-da-marca-sem-cor-dinamica-e-liquid-glass-no-chrome.md)) | Dark mode via tokens; Liquid Glass só na moldura do sistema (ADR-0027) |
-| Arquitetura | UDF/MVVM, módulos Gradle por feature, Hilt, Coroutines/Flow | UDF/MVVM com `@Observable`, Swift Concurrency, pacotes SPM locais por feature |
+| Arquitetura | UDF/MVVM, módulos Gradle `core` + `feature` (ADR-0031), Hilt, Coroutines/Flow | UDF/MVVM com `@Observable`, Swift Concurrency, pacotes SPM locais `core` + `feature` (ADR-0031) |
 | Login | Custom Tabs (Auth Tab quando disponível) + PKCE, redirect HTTPS verificado | `ASWebAuthenticationSession` + PKCE, callback HTTPS por domínio associado |
 | Tokens | Armazenamento cifrado com Android Keystore | Keychain |
 | Cache local | Room | SwiftData |
