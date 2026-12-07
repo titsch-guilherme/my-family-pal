@@ -8,6 +8,8 @@ atualizado: 2026-12-07
 
 # ADR-0006 — Compute dos serviços CQRS: AWS Lambda + API Gateway HTTP API
 
+> Complementado por [ADR-0033](0033-microsservicos-fastify-hexagonal.md) (um app Fastify hexagonal por lado, entrada Lambda via `@fastify/aws-lambda`, runtime Node 26).
+
 ## Contexto
 Os microsserviços CQRS (identidade e família, alimentação, saúde, e futuros) precisam escalar horizontalmente, ser gerenciados e custar ~zero sem uso, mantendo commands e queries separados (invariante 3). A análise completa, com matriz ponderada de 9 opções, está em [`analise-compute-microsservicos.md`](../07-infraestrutura/analise-compute-microsservicos.md).
 
@@ -32,5 +34,5 @@ Os microsserviços CQRS (identidade e família, alimentação, saúde, e futuros
 ## Consequências
 - Custo ~US$ 0 sem uso e ~US$ 1,87 por milhão de requisições (us-east-1); centavos no volume de referência.
 - Limites a respeitar: 30 s de integração no HTTP API (trabalho longo vira assíncrono), 6 MB de payload síncrono (uploads via URL pré-assinada), cota de concorrência por conta (pedir aumento antes do lançamento).
-- Cold start: runtime leve (TypeScript em Node.js, proposto no [ADR-0016](0016-linguagem-e-runtime-do-back-end.md)); SnapStart só se houver exceção em JVM; medir contra o RNF de desempenho.
+- Cold start: runtime leve (TypeScript em Node.js 26.14.0, propostos no [ADR-0016](0016-linguagem-e-runtime-do-back-end.md) e no [ADR-0034](0034-monorepo-js-pnpm-node-26.md)); SnapStart só se houver exceção em JVM; medir contra o RNF de desempenho.
 - `codigo/servicos/servicos-cqrs/<servico>/{command-side,query-side}` ([ADR-0030](0030-codigo-em-pasta-raiz-codigo.md)) mapeiam 1:1 para as funções.

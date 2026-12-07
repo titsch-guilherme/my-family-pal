@@ -80,11 +80,11 @@ flowchart LR
 
 | Container | Tecnologia | Endereço (prod) | Responsabilidade | Arquitetura |
 |---|---|---|---|---|
-| `landing-page` | React + Vite com pré-renderização, S3 + CloudFront | `my-family-pal.com` | Página comercial (SEO); fallback dos links de convite | [`03-arquitetura/02-por-componente/landing-page`](../../02-por-componente/landing-page/README.md) |
-| `web-app` | React + Vite (SPA), S3 + CloudFront | `my-family-pal.com/app` | Funcionalidades equivalentes aos apps; aceite de convite pela web | [`03-arquitetura/02-por-componente/web-app`](../../02-por-componente/web-app/README.md) |
-| `web-admin-app` | React + Vite (SPA), S3 + CloudFront | `admin.my-family-pal.com` | Backoffice | [`03-arquitetura/02-por-componente/web-admin-app`](../../02-por-componente/web-admin-app/README.md) |
-| `app-android` | Kotlin + Jetpack Compose, minSdk 30 | Google Play | App nativo (telefone, foldable, tablet) | [`03-arquitetura/02-por-componente/app-android`](../../02-por-componente/app-android/README.md) |
-| `app-ios` | Swift + SwiftUI, iOS 26+ | App Store | App nativo (iPhone, iPad) | [`03-arquitetura/02-por-componente/app-ios`](../../02-por-componente/app-ios/README.md) |
+| `landing-page` | React 19 + Vite com pré-renderização, S3 + CloudFront (ADR-0021) | `my-family-pal.com` | Página comercial (SEO); fallback dos links de convite | [`03-arquitetura/02-por-componente/landing-page`](../../02-por-componente/landing-page/README.md) |
+| `web-app` | React 19 (SPA) em microfrontends: shell + remotes por domínio com webpack 5 + Module Federation 2, S3 + CloudFront (ADR-0032) | `my-family-pal.com/app` | Funcionalidades equivalentes aos apps; aceite de convite pela web | [`03-arquitetura/02-por-componente/web-app`](../../02-por-componente/web-app/README.md) |
+| `web-admin-app` | React 19 + Vite (SPA), S3 + CloudFront (ADR-0021) | `admin.my-family-pal.com` | Backoffice | [`03-arquitetura/02-por-componente/web-admin-app`](../../02-por-componente/web-admin-app/README.md) |
+| `app-android` | Kotlin 2.5 + Jetpack Compose, multi-módulo (`core` + `feature`), minSdk 30 (ADR-0022, ADR-0031) | Google Play | App nativo (telefone, foldable, tablet) | [`03-arquitetura/02-por-componente/app-android`](../../02-por-componente/app-android/README.md) |
+| `app-ios` | Swift 6.4.3 + SwiftUI, pacotes SwiftPM `core` + `feature`, iOS 26+ (ADR-0022, ADR-0031) | App Store | App nativo (iPhone, iPad) | [`03-arquitetura/02-por-componente/app-ios`](../../02-por-componente/app-ios/README.md) |
 | Edge | CloudFront + AWS WAF + ACM | apex e `admin.` | TLS, cache, roteamento por path, proteção | `03-arquitetura/01-sistema/07-infraestrutura` |
 
 ### Identidade
@@ -102,17 +102,17 @@ Detalhes: [`03-arquitetura/01-sistema/05-seguranca-e-autenticacao`](../05-segura
 |---|---|---|---|
 | API Gateway (HTTP API) pública | Autorizador JWT do User Pool de clientes | `/api/*` | Porta de entrada dos commands e queries |
 | API Gateway (HTTP API) administrativa | Autorizador JWT do User Pool do backoffice | `admin.my-family-pal.com/api/*` | Rotas administrativas dos serviços (ADR-0003) |
-| `servico-identidade-familia` | Lambda command-side + query-side, DynamoDB | `/api/family/*` | Usuários, famílias, membros, menores, convites, vínculo de conta; gatilho de pre-token generation |
-| `servico-alimentacao` | Lambda command-side + query-side, DynamoDB | `/api/nutrition/*` | Alimentos, receitas, metas de macros, cardápio semanal |
-| `servico-saude` | Lambda command-side + query-side, DynamoDB | `/api/health/*` | Treinos, objetivos, progresso (dado sensível) |
-| `api-agente` | Alvo: Amazon Bedrock AgentCore Runtime (sessão isolada por conversa); plano B: Lambda com response streaming (ADR-0007, sujeito a PoC). DynamoDB próprio | `/agent/*` | Conversa, orquestração de ferramentas, confirmação de ações sensíveis, auditoria |
+| `servico-identidade-familia` | Lambda command-side + query-side (Fastify hexagonal, Node 26), DynamoDB | `/api/family/*` | Usuários, famílias, membros, menores, convites, vínculo de conta; gatilho de pre-token generation |
+| `servico-alimentacao` | Lambda command-side + query-side (Fastify hexagonal, Node 26), DynamoDB | `/api/nutrition/*` | Alimentos, receitas, metas de macros, cardápio semanal |
+| `servico-saude` | Lambda command-side + query-side (Fastify hexagonal, Node 26), DynamoDB | `/api/health/*` | Treinos, objetivos, progresso (dado sensível) |
+| `api-agente` | Alvo: Amazon Bedrock AgentCore Runtime (sessão isolada por conversa); plano B: Lambda com response streaming (ADR-0007, sujeito a PoC). Servidor Fastify hexagonal em Node 26 (ADR-0033). DynamoDB próprio | `/agent/*` | Conversa, orquestração de ferramentas, confirmação de ações sensíveis, auditoria |
 | Barramento de eventos | Amazon EventBridge (um barramento por ambiente) + EventBridge Pipes (outbox) | interno | Publica eventos de domínio |
 | Filas | Amazon SQS (uma fila por consumidor + DLQ) | interno | Entrega com retentativa para projeções e reações |
 | Armazenamento de arquivos | Amazon S3 privado | interno | Arquivos do usuário quando houver (ex.: imagens) |
 | LLM | Amazon Bedrock (+ Guardrails) — proposto | interno | Inferência do assistente |
 | Observabilidade | CloudWatch (logs, métricas, alarmes), X-Ray/OpenTelemetry, CloudTrail | interno | Ver `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles` |
 
-Onde roda cada serviço é analisado em [`03-arquitetura/01-sistema/07-infraestrutura/analise-compute-microsservicos.md`](../07-infraestrutura/analise-compute-microsservicos.md) (ADR-0006: serviços CQRS em Lambda arm64 + API Gateway HTTP API; ADR-0007: `api-agente` em AgentCore Runtime com plano B Lambda streaming). Este documento não repete a análise. Região primária proposta: `sa-east-1`, com `us-east-1` só para recursos de edge (ADR-0002).
+Onde roda cada serviço é analisado em [`03-arquitetura/01-sistema/07-infraestrutura/analise-compute-microsservicos.md`](../07-infraestrutura/analise-compute-microsservicos.md) (ADR-0006: serviços CQRS em Lambda arm64 + API Gateway HTTP API; ADR-0007: `api-agente` em AgentCore Runtime com plano B Lambda streaming). Este documento não repete a análise. Stack interna, módulos e versões de toolchain de cada container: [`09-modulos-e-camadas`](../09-modulos-e-camadas/README.md) (ADR-0031 a ADR-0034). Região primária proposta: `sa-east-1`, com `us-east-1` só para recursos de edge (ADR-0002).
 
 ```mermaid
 flowchart TB

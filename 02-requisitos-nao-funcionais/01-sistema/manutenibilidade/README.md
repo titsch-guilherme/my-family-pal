@@ -1,7 +1,7 @@
 ---
 id: RNF-MANUT
 status: proposto
-deriva_de: [00-visao, 02-requisitos-nao-funcionais/README]
+deriva_de: [00-visao, 02-requisitos-nao-funcionais/README, ADR-0031, ADR-0032, ADR-0033, ADR-0034]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
 atualizado: 2026-12-07
 ---
@@ -9,7 +9,7 @@ atualizado: 2026-12-07
 
 ## Descrição
 
-Facilidade de evoluir e operar o sistema com equipe pequena: toda infraestrutura como código, ambientes reproduzíveis e o ambiente tratado como parâmetro (`prod`, `dev`, depois `test.`, `performance-test.`). Código em `codigo/` (monorepo). Decisões de IaC em `03-arquitetura/01-sistema/07-infraestrutura/`.
+Facilidade de evoluir e operar o sistema com equipe pequena: toda infraestrutura como código, ambientes reproduzíveis e o ambiente tratado como parâmetro (`prod`, `dev`, depois `test.`, `performance-test.`). Código em `codigo/` (monorepo). Decisões de IaC em `03-arquitetura/01-sistema/07-infraestrutura/`. Clientes e serviços são divididos em módulos técnicos e de domínio com camadas hexagonais; o catálogo de módulos, as regras de dependência e as versões de toolchain de cada plataforma estão em [`03-arquitetura/01-sistema/09-modulos-e-camadas`](../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md) (ADR-0031 a ADR-0034).
 
 ## Requisitos
 
@@ -24,6 +24,10 @@ Facilidade de evoluir e operar o sistema com equipe pequena: toda infraestrutura
 | RNF-MANUT-007 | Dependências atualizadas e com varredura de vulnerabilidades | Idade/CVEs | Sem CVE crítico/alto > 14 dias; atualização automatizada (Dependabot/Renovate) | CI, varredura agendada | todos | proposto |
 | RNF-MANUT-008 | Documentação e runbooks atualizados | Cobertura | Cada componente com ficha e runbook em `04-componentes/<c>/docs`; revisão a cada mudança relevante | Revisão de PR | todos | proposto |
 | RNF-MANUT-009 | Feature toggles com ciclo de vida | Toggles obsoletos | Cada toggle com dono e data de remoção; sem toggle > 90 dias sem revisão | Relatório mensal | todos | proposto |
+| RNF-MANUT-010 | Regras de dependência entre módulos e camadas (R1–R6 de `09-modulos-e-camadas`) verificadas automaticamente | Violações no ramo principal | 0 violações; 100% dos módulos de domínio cobertos pelo teste de arquitetura da plataforma | Teste de arquitetura no portão G1 (Konsist/Gradle no Android, grafo SwiftPM + imports no iOS, `package.json` + lint de imports na web e nos serviços); PR com violação não faz merge | app-android, app-ios, web-app, web-admin-app, landing-page, servicos-cqrs, api-agente | proposto |
+| RNF-MANUT-011 | Toolchain e dependências fixadas e reprodutíveis | Versões flutuantes; divergência entre máquinas e CI | 0 dependências com faixa (`^`, `~`, `+`, `latest`); Node 26.14.0 em `.nvmrc` + `engines`; um único `codigo/pnpm-lock.yaml` com instalação congelada; Gradle wrapper + version catalog; `.swift-version` + `Package.resolved` | Verificação no CI (lint de `package.json` e do version catalog; `pnpm install --frozen-lockfile`; versão do Node/Swift/Gradle conferida no início do job) | todos | proposto |
+| RNF-MANUT-012 | Política de atualização de versões | Defasagem em relação à última versão estável | Patch/minor: PR automatizado e agrupado por ecossistema, no máximo 30 dias de defasagem; segurança: RNF-MANUT-007 (14 dias); major de Node, React, TypeScript, Fastify, webpack/Vite, pnpm, Kotlin, AGP/Gradle ou Swift: revisão do ADR correspondente (ADR-0031 a 0034) e atualização de `09-modulos-e-camadas` | Relatório mensal da ferramenta de atualização; revisão de PR | todos | proposto |
+| RNF-MANUT-013 | Novo módulo de domínio sem tocar outros domínios | Arquivos de outros módulos de domínio alterados ao criar um módulo | 0 (só composição — app/shell/`main` — e módulos `core` quando faltar contrato), seguindo a receita de `09-modulos-e-camadas` | Revisão do PR de criação do módulo + teste de arquitetura | app-android, app-ios, web-app, web-admin-app | proposto |
 
 ## Cenários de qualidade
 
@@ -34,7 +38,7 @@ Facilidade de evoluir e operar o sistema com equipe pequena: toda infraestrutura
 
 ## Estratégia de verificação
 
-Pipeline de IaC com plan/diff em PR, detecção de drift, criação periódica de ambiente efêmero, métricas DORA simplificadas.
+Pipeline de IaC com plan/diff em PR, detecção de drift, criação periódica de ambiente efêmero, métricas DORA simplificadas. Modularização e versões (RNF-MANUT-010 a 013): testes de arquitetura e verificações de toolchain no portão G1 ([`06-qualidade/estrategia-de-testes`](../../../06-qualidade/estrategia-de-testes/README.md)); jobs de CI em [`07-devops`](../../../07-devops/README.md).
 
 ## Componentes afetados
 
@@ -44,3 +48,4 @@ Pipeline de IaC com plan/diff em PR, detecção de drift, criação periódica d
 
 - Ferramenta de IaC (CDK, Terraform/OpenTofu, SST) depende de ADR de infraestrutura; os requisitos valem para qualquer uma.
 - Meta de cobertura de 70% é adequada para o estágio atual?
+- Ferramenta de atualização automática (Renovate ou Dependabot) e defasagem máxima de 30 dias para patch/minor (RNF-MANUT-012) são adequadas?
