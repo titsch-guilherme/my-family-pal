@@ -1,0 +1,51 @@
+import { createHmac } from 'node:crypto';
+import type { FastifyServerOptions } from 'fastify';
+import type { ServiceSide } from './context.ts';
+
+/** Allowlist-first: o access log só contém campos nomeados; a redação abaixo é a rede de proteção. */
+export const REDACT_PATHS: ReadonlyArray<string> = [
+  'req.headers.authorization',
+  'req.headers.cookie',
+  'headers.authorization',
+  'headers.cookie',
+  'authorization',
+  'cookie',
+  '*.authorization',
+  '*.cookie',
+  '*.password',
+  '*.token',
+  '*.accessToken',
+  '*.refreshToken',
+  '*.idToken',
+  '*.email',
+  '*.phone',
+  'body',
+  '*.body',
+];
+
+/** HMAC com segredo por ambiente: `actor_hash` / `family_hash` (padroes-obrigatorios, seção 1). */
+export const createPseudonymizer =
+  (secret: string) =>
+  (value: string): string =>
+    createHmac('sha256', secret).update(value).digest('hex').slice(0, 16);
+
+export interface LoggerConfig {
+  readonly service: string;
+  readonly side: ServiceSide;
+  readonly env: string;
+  readonly version: string;
+  readonly level: string;
+  readonly stream?: { write(message: string): void } | undefined;
+}
+
+export const buildLoggerOptions = (cfg: LoggerConfig): NonNullable<FastifyServerOptions['logger']> => {
+  const base = {
+    level: cfg.level,
+    messageKey: 'message',
+    base: { service: cfg.service, side: cfg.side, env: cfg.env, version: cfg.version },
+    timestamp: () => `,"timestamp":"${new Date().toISOString()}"`,
+    formatters: { level: (label: string) => ({ level: label.toUpperCase() }) },
+    redact: { paths: [...REDACT_PATHS], censor: '[REDACTED]' },
+  };
+  return cfg.stream ? { ...base, stream: cfg.stream } : base;
+};
