@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="family_title">Família</string>
+    <string name="family_retry">Tentar de novo</string>
+    <string name="family_role_admin">Responsável</string>
+    <string name="family_role_member">Membro</string>
+    <string name="family_kind_minor">Menor</string>
+    <string name="family_status_pending">Convite pendente</string>
+    <string name="family_error_network">Sem conexão. Verifique a internet e tente de novo.</string>
+    <string name="family_error_unauthorized">Sua sessão expirou. Entre novamente.</string>
+    <string name="family_error_forbidden">Você não tem permissão para ver isto.</string>
+    <string name="family_error_generic">Algo deu errado. Tente de novo em instantes.</string>
+    <string name="family_invite_title">Convite para a família</string>
+    <string name="family_invite_body">Abrimos o convite %1$s. A aceitação entra na próxima iteração.</string>
+    <string name="family_invite_close">Fechar</string>
+</resources>

@@ -1,7 +1,7 @@
 ---
 id: ARQ-COMP-APP-ANDROID
 status: proposto
-deriva_de: [AGENTS.md, 03-arquitetura/01-sistema/01-contexto-e-visao-geral, ADR-0015, ADR-0022, ADR-0023, ADR-0028]
+deriva_de: [AGENTS.md, 03-arquitetura/01-sistema/01-contexto-e-visao-geral, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0015, ADR-0022, ADR-0023, ADR-0028, ADR-0031]
 afeta: [app-android]
 atualizado: 2026-12-07
 ---
@@ -13,26 +13,52 @@ App nativo Android para telefones, **foldables** e **tablets**. Ficha operaciona
 | Item | Definição |
 |---|---|
 | Linguagem / UI | Kotlin + Jetpack Compose (Material 3), tematizado pelos tokens do design system (ADR-0025, ADR-0026, ADR-0027) |
-| Versões | `minSdk 30` (Android 11); `targetSdk` = o exigido pela Play Store; `compileSdk` mais recente |
+| Versões | `minSdk 30` (Android 11); `targetSdk` 37 e `compileSdk` 37.1 (exigido pelos AARs atuais do AndroidX; `targetSdk` deve seguir o exigido pela Play Store); Kotlin 2.5.0, AGP 9.5.3, Gradle 9.9.3, JDK 17+ |
 | Identificador | `com.myfamilypal.app` (prod), `com.myfamilypal.app.dev` (dev) — proposta |
 | Código | `codigo/apps/app-android` |
 
-## Camadas e módulos (Gradle)
+## Módulos e camadas (Gradle)
+
+Estrutura multi-modular em dois eixos, conforme o [ADR-0031](../../01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md) (detalha o ADR-0022). O catálogo canônico de módulos (todas as plataformas) está em [`03-arquitetura/01-sistema/09-modulos-e-camadas`](../../01-sistema/09-modulos-e-camadas/README.md); aqui só o que é específico do Android.
 
 ```
-:app                         Application, navegação raiz, injeção (Hilt), build variants (dev/prod)
-:core:designsystem           tema, tokens gerados, componentes Mfp*
-:core:network                cliente HTTP (OkHttp + Retrofit ou Ktor), interceptadores (auth, correlação, traceparent, Idempotency-Key)
-:core:contracts              tipos gerados de codigo/contratos
-:core:auth                   AppAuth/Custom Tabs + PKCE, armazenamento cifrado (Keystore), renovação
-:core:data                   Room (cache), DataStore (preferências), repositórios
-:core:telemetry              Crashlytics, Performance, analytics com consentimento
-:feature:onboarding          splash do sistema (SplashScreen API) + intro com "Continuar com Google"
-:feature:family              família, membros, convites, perfil de menor
-:feature:nutrition           alimentos, receitas, macros, cardápio
-:feature:health              treinos, objetivos, progresso
-:feature:assistant           chat com streaming, cartões de confirmação
+:app                  composition root: Application (Hilt), MainActivity, shell adaptativo, flavors dev/prod
+:core:{designsystem, networking, navigation, auth, contracts, storage, telemetry, config, common, testing}
+:feature:{account, family, home, foods, recipes, menu, workouts, goals, assistant}
+build-logic/          convention plugins (included build) + gradle/libs.versions.toml
 ```
+
+Dentro de cada `:feature:<x>` (pacote `com.myfamilypal.feature.<x>`): `domain` (entidades e portas) → `application` (casos de uso) → `adapters/outbound` (HTTP via `:core:networking` + `:core:contracts`, cache via `:core:storage`, fakes) e `adapters/inbound` (ViewModel + telas Compose) → `di` (módulo Hilt e registro das telas).
+
+Particularidades do Android:
+
+| Módulo | Implementação |
+|---|---|
+| `:core:networking` | Ktor `HttpClient` (engine OkHttp) com plugin que injeta `Authorization` (via `SessionProvider` de `:core:auth`), `X-Correlation-Id`, `traceparent` e `Idempotency-Key` (só em commands; chave por tentativa de ação); `application/problem+json` vira `ProblemDetails` e depois `MfpError` |
+| `:core:navigation` | Navigation 3: rotas `MfpRoute` (`NavKey` serializável, `sealed`) como contrato; cada feature contribui um `NavEntryInstaller` por multibinding Hilt; `MfpNavigator` (CompositionLocal) para navegar entre domínios; deep link `/invite/{token}` em `MfpDeepLinks` |
+| `:core:auth` | Porta `SessionProvider`; hoje só `InMemorySessionProvider` (placeholder); Cognito/AppAuth/Keystore entram atrás da porta |
+| `:core:storage` | `LocalCache` (Room) e `UserPreferences` (DataStore) |
+| `:core:config` | `AppConfig` (ambiente, `baseUrl`) montado pelo `:app` a partir do flavor; `FeatureFlags` |
+| `:core:designsystem` | `MfpTheme` (M3 claro/escuro com tokens, sem cor dinâmica), `MfpButton`, `MfpCard`; `MfpColors` é gerado de `tokens.json` (provisório até o Style Dictionary, ADR-0025) |
+| `:core:common`, `:core:contracts`, `:core:config` | JVM puro (`mfp.jvm.library`), sem Android |
+| `:app` | `NavigationSuiteScaffold` (barra no compact, rail em janelas maiores; breakpoints do ADR-0028 a refinar) + `NavDisplay`; flavors `dev` (`.dev`, `https://dev.my-family-pal.com`) e `prod` (`https://my-family-pal.com`) |
+
+### Regras de dependência (verificadas por `./gradlew verifyArchitecture`)
+
+1. `domain` não importa Android, Compose, Ktor, Hilt nem serialização; só `core:common` e o próprio `domain`.
+2. `application` depende só de `domain` (+ `core:common`).
+3. `:feature` depende só de `:core`, nunca de outro `:feature`; navegação entre domínios é por rotas de `:core:navigation`.
+4. Só o `:app` conhece todos os módulos.
+5. `:core` não depende de `:feature` (nem de `:app`).
+6. `adapters/inbound` não importa `adapters/outbound` (só `di` e o `:app` ligam as pontas).
+
+A verificação é uma task Gradle do `build-logic` (`mfp.architecture`), ligada ao `check`.
+
+### Estrutura de pastas e versões
+
+`codigo/apps/app-android/{app, core/<x>, feature/<x>, build-logic, gradle}`; ver o [README do código](../../../codigo/apps/app-android/README.md).
+
+Versões fixas em `gradle/libs.versions.toml`: Kotlin 2.5.0, AGP 9.5.3, Gradle 9.9.3, KSP 2.3.15, Hilt 2.61, Compose BOM 2026.12.00 (Material 3 1.5.0), Navigation 3 1.2.2, Lifecycle 2.11.1, Activity Compose 1.13.0, Ktor 3.6.2, kotlinx-serialization 1.13.0, kotlinx-coroutines 1.11.0, Room 2.8.5, DataStore 1.3.0, Turbine 1.2.1, JUnit 4.13.2.
 
 - Padrão UDF/MVVM: `ViewModel` expõe `StateFlow<UiState>`; telas Compose sem estado de negócio.
 - **Layout adaptativo**: `WindowSizeClass` + `material3-adaptive` (`NavigationSuiteScaffold` para barra/rail/gaveta; `ListDetailPaneScaffold` a partir de `expanded`), Jetpack WindowManager para postura de dobra (mesa/livro). Breakpoints do ADR-0028. Suporte a redimensionamento e multijanela (sem bloquear orientação).
@@ -66,6 +92,8 @@ App nativo Android para telefones, **foldables** e **tablets**. Ficha operaciona
 Firebase Crashlytics e Performance (ADR-0012); `traceparent` nas chamadas; nenhum dado pessoal/saúde em telemetria (ADR-0014). Flags exclusivas de mobile no Remote Config; demais via `/api/flags` (ADR-0013). Ver [`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`](../../01-sistema/08-observabilidade-e-feature-toggles/README.md).
 
 ## Perguntas em aberto
+
+0. (Fundação, iteração 06) `compileSdk` 37.1 é exigido pelos AARs atuais do AndroidX (Compose 1.13, hilt-navigation-compose 1.4): confirmar `targetSdk` 37 ou manter menor até a exigência da Play. O Hilt 2.61 não lê metadados do Kotlin 2.5: contornado forçando `kotlin-metadata-jvm` 2.5.0; revisar quando o Hilt suportar nativamente. O teste de arquitetura é uma task Gradle própria (sem Konsist, cuja versão estável 0.18 é anterior ao Kotlin 2.5): aceitar ou migrar para Konsist? DTOs de `:core:contracts` são manuais até a geração a partir de `codigo/contratos`.
 
 1. Registro de progresso/refeições offline (com sincronização posterior) é requisito?
 2. Push notifications entram no MVP (FCM)?
