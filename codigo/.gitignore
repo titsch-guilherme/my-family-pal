@@ -1,0 +1,17 @@
+# JS/TS
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+# Android / Gradle
+.gradle/
+.kotlin/
+local.properties
+apps/app-android/**/build/
+# iOS / SwiftPM / Xcode
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
