@@ -137,7 +137,7 @@ Preços: tabela pública consultada em 2026-12-07 (fontes na seção 6); estimat
 
 | Categoria | Recomendação inicial | Evolução / gatilho |
 |---|---|---|
-| Logging | **CloudWatch Logs** com JSON estruturado via **Powertools Logger**; retenção curta por log group (ver padrões) | Logs Insights suficiente; se exceder 50-100 GB/mês, reavaliar Infrequent Access/filtros |
+| Logging | **CloudWatch Logs** com JSON estruturado via **pino** (logger nativo do Fastify, com os campos obrigatórios; [ADR-0033](../02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md) — antes: Powertools Logger); retenção curta por log group (ver padrões) | Logs Insights suficiente; se exceder 50-100 GB/mês, reavaliar Infrequent Access/filtros |
 | Tracing | **Lambda Active Tracing + API Gateway tracing** (X-Ray como backend), instrumentação **OpenTelemetry** (ADOT layer) ou Powertools Tracer enquanto o suporte OTel nativo não amadurece; W3C `traceparent` como contrato entre componentes | Application Signals/Transaction Search quando SLOs automáticos forem necessários; Grafana Cloud/Honeycomb por OTLP se a depuração do agente exigir |
 | Métricas/alertas/dashboards | **CloudWatch** (Metrics nativas + EMF via Powertools Metrics, Alarms, Dashboards) + SNS + AWS Chatbot/e-mail; **AWS Budgets e Cost Anomaly Detection** | Managed Grafana só se > 5 pessoas precisarem de dashboards cruzando contas/fontes |
 | Disponibilidade sintética | **CloudWatch Synthetics** (poucos canaries, prod apenas, 5-15 min) | Aumentar cobertura por jornada crítica |
@@ -153,7 +153,7 @@ Preços: tabela pública consultada em 2026-12-07 (fontes na seção 6); estimat
 | iOS | Crashlytics (+ dSYM no CI), Performance, Analytics (consentimento), Remote Config, interceptor `URLSession` com `traceparent` |
 | web-app e web-admin-app | CloudWatch RUM + propagação de trace ao backend; flags via `/api/flags` |
 | landing-page | CloudWatch RUM com amostragem e sem cookies de rastreamento (ou apenas Synthetics + CloudFront); sem flags dinâmicas (usar configuração de build) |
-| api-agente e serviços CQRS (Lambda) | Powertools (Logger, Metrics, Tracer) + CloudWatch Logs/Metrics/Alarms + X-Ray/OTel + AppConfig |
+| api-agente e serviços CQRS (Lambda) | pino (logs, via `@mfp/service-kit`) + Powertools (Metrics, Tracer) + CloudWatch Logs/Metrics/Alarms + X-Ray/OTel + AppConfig |
 | Infraestrutura (EventBridge, SQS, DynamoDB, Cognito, CloudFront, WAF) | Métricas nativas + alarmes + CloudTrail (conta `mfp-security`) |
 
 ### 4.3 Custo total estimado (cenário de referência)

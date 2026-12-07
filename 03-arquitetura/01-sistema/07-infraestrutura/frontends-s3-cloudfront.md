@@ -1,21 +1,21 @@
 ---
 id: ARQ-INFRA-FRONTENDS
 status: proposto
-deriva_de: [98-prompt/2026-12-07-001-initial-review.md (item 4.3.4), 02-requisitos-nao-funcionais/01-sistema/custos, 02-requisitos-nao-funcionais/01-sistema/desempenho, 02-requisitos-nao-funcionais/01-sistema/seguranca]
+deriva_de: [98-prompt/2026-12-07-001-initial-review.md (item 4.3.4), ADR-0032, 02-requisitos-nao-funcionais/01-sistema/custos, 02-requisitos-nao-funcionais/01-sistema/desempenho, 02-requisitos-nao-funcionais/01-sistema/seguranca]
 afeta: [landing-page, web-app, web-admin-app, 07-devops/ci-cd, codigo/infra]
 atualizado: 2026-12-07
 ---
 
 # Frontends web serverless em S3 + CloudFront
 
-Landing, web-app e web-admin-app são aplicações React + Vite compiladas para arquivos estáticos, servidas por CloudFront a partir de buckets S3 privados. Não há servidor web. Decisão em [ADR-0004](../02-decisoes-adr/0004-frontends-estaticos-s3-cloudfront.md). Arquitetura interna de cada app: [`03-arquitetura/02-por-componente`](../../02-por-componente/).
+Landing, web-app e web-admin-app são aplicações React compiladas para arquivos estáticos (Vite na landing e no backoffice; webpack 5 + Module Federation no web-app, com shell e remotes por domínio — [ADR-0032](../02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md)), servidas por CloudFront a partir de buckets S3 privados. Não há servidor web. Decisão em [ADR-0004](../02-decisoes-adr/0004-frontends-estaticos-s3-cloudfront.md). Arquitetura interna de cada app: [`03-arquitetura/02-por-componente`](../../02-por-componente/).
 
 ## 1. Buckets
 
 | App | Bucket (por conta de ambiente) | Prefixo dentro do bucket | Distribuição | Path público |
 |---|---|---|---|---|
 | `landing-page` | `mfp-<env>-landing-site-<id da conta>` | raiz | principal (`D`) | `/` (default) |
-| `web-app` | `mfp-<env>-web-app-site-<id da conta>` | `app/` (Vite `base: '/app/'`) | principal (`D`) | `/app/*` |
+| `web-app` | `mfp-<env>-web-app-site-<id da conta>` | `app/` (shell, `publicPath` `/app/`) e `app/remotes/<id>/` (um prefixo por remote) | principal (`D`) | `/app/*` |
 | `web-admin-app` | `mfp-<env>-web-admin-site-<id da conta>` | raiz | backoffice (`admin.D`) | `/*` |
 
 Configuração comum dos buckets:
@@ -32,6 +32,7 @@ Configuração comum dos buckets:
 | Assets com hash no nome (`/assets/*.js`, `.css`, fontes, imagens) | `public, max-age=31536000, immutable` | Nome muda a cada build; cache eterno |
 | `index.html` (de cada app e das páginas pré-renderizadas da landing) | `no-cache` (revalida sempre; resposta 304 barata) | Aponta para os assets da versão atual |
 | `config.json` (config de runtime, ver seção 5) | `no-cache` | Muda por ambiente/deploy sem rebuild |
+| `mf-manifest.json` de cada remote do web-app (`/app/remotes/<id>/`) | `no-cache` | Aponta para os chunks da versão atual do remote; os demais arquivos do remote têm hash e são `immutable` |
 | `/.well-known/*` | `public, max-age=3600` e `Content-Type: application/json` | Lido pelos sistemas operacionais; não pode ter redirect |
 
 Políticas do CloudFront: `CachingOptimized` (gerenciada) nos comportamentos de S3, com compressão Brotli/Gzip. O `Cache-Control` do objeto define o TTL efetivo.
@@ -58,9 +59,11 @@ Invalidações: as primeiras 1.000 paths por mês são gratuitas; nunca invalida
 
 Rollback: republicar o `index.html` (e `config.json`) da versão anterior; os assets antigos ainda estão no bucket.
 
+Remotes do web-app (ADR-0032): cada remote tem deploy próprio, que só escreve em `app/remotes/<id>/` (assets com hash sem apagar os antigos, depois `mf-manifest.json` com `no-cache`) e invalida `/app/remotes/<id>/mf-manifest.json`. O shell não é republicado. Rollback de um remote = republicar o `mf-manifest.json` anterior. A SPA fallback não afeta os remotes (todos os arquivos têm extensão).
+
 ## 5. Build único, configuração em runtime
 
-Como API, assistente e web-app estão no **mesmo host**, as URLs da API são relativas (`/api`, `/agent`) e não mudam por ambiente. O que muda (ID do app client do Cognito, domínio `auth.D`, chaves públicas de RUM/analytics, ambiente) vai em `/app/config.json`, gerado pelo IaC de cada ambiente e lido pelo app na inicialização.
+Como API, assistente e web-app estão no **mesmo host**, as URLs da API são relativas (`/api`, `/agent`) e não mudam por ambiente. O que muda (ID do app client do Cognito, domínio `auth.D`, chaves públicas de RUM/analytics, ambiente, URLs dos `mf-manifest.json` dos remotes) vai em `/app/config.json`, gerado pelo IaC de cada ambiente e lido pelo app na inicialização.
 
 Benefício: **o mesmo artefato** de build é promovido de `dev` para `prod` ([`07-devops/ci-cd`](../../../07-devops/ci-cd/README.md#2-promoção-dev--prod)). Nenhum segredo vai em `config.json` (todo conteúdo é público).
 

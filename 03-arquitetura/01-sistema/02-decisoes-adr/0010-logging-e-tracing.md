@@ -8,11 +8,13 @@ atualizado: 2026-12-07
 
 # ADR-0010 — Logging estruturado e tracing distribuído
 
+> Ajustado por [ADR-0033](0033-microsservicos-fastify-hexagonal.md): nos serviços e no `api-agente` (Fastify), o "equivalente" ao Powertools Logger é o **pino** com os mesmos campos obrigatórios; Powertools Metrics e Tracer continuam.
+
 ## Contexto
 Backend serverless (Lambda, API Gateway, EventBridge, SQS) com custo tendendo a zero sem uso e prioridade a ferramentas nativas AWS. É preciso rastrear uma requisição do cliente ao `api-agente` e aos serviços CQRS, inclusive via eventos assíncronos. Os SDKs e o daemon do AWS X-Ray entraram em modo de manutenção (2026-02-25), com recomendação AWS de migrar para OpenTelemetry. Comparativo em [`../08-observabilidade-e-feature-toggles/README.md`](../08-observabilidade-e-feature-toggles/README.md).
 
 ## Decisão
-1. **Logging:** CloudWatch Logs com logs JSON (Powertools Logger ou equivalente) e campos obrigatórios (`trace_id`, `request_id`, `service`, `env`, ids pseudonimizados); retenção definida por IaC (ver ADR-0014).
+1. **Logging:** CloudWatch Logs com logs JSON (Powertools Logger ou equivalente — pino nos apps Fastify, ADR-0033) e campos obrigatórios (`trace_id`, `request_id`, `service`, `env`, ids pseudonimizados); retenção definida por IaC (ver ADR-0014).
 2. **Tracing:** Lambda Active Tracing e API Gateway tracing com **X-Ray como backend**; instrumentação por **OpenTelemetry (ADOT)** ou Powertools Tracer na fase inicial (sem usar o SDK X-Ray diretamente em código novo); contrato entre componentes: **W3C `traceparent`**, propagado também em eventos/mensagens e em toda chamada do `api-agente` às ferramentas CQRS.
 3. CloudWatch Application Signals e Transaction Search ficam **adiados** até haver necessidade de SLOs automáticos; Grafana Cloud/Honeycomb via OTLP são planos B.
 
