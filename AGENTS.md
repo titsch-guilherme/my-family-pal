@@ -27,7 +27,18 @@ Entrada: login com conta Google. Novos membros entram por um **link de convite**
 | Identidade | Amazon Cognito com Google federado |
 | Código | Todo código fica em `codigo/`; `04-componentes` só tem documentação (ADR-0030) |
 
-As propostas técnicas que detalham essas decisões estão nos ADRs 0001–0030 (`status: proposto`), indexados em `03-arquitetura/01-sistema/02-decisoes-adr/README.md`.
+As propostas técnicas que detalham essas decisões estão nos ADRs 0001–0034 (`status: proposto`), indexados em `03-arquitetura/01-sistema/02-decisoes-adr/README.md`.
+
+### Stack e arquitetura dos apps e serviços (iteração 06, ADRs 0031–0034, `proposto`)
+
+| Tema | Decisão | Onde |
+|---|---|---|
+| Módulos (todas as plataformas) | Dois eixos: módulos técnicos (`core`: design system, networking, navigation, auth, contracts, storage, telemetry, config, common, testing) e de domínio (`account`, `family`, `home`, `foods`, `recipes`, `menu`, `workouts`, `goals`, `assistant`); camadas hexagonais `domain` → `application` → `adapters` → `di`; domínio nunca depende de outro domínio | [`09-modulos-e-camadas`](03-arquitetura/01-sistema/09-modulos-e-camadas/README.md) (casa única do catálogo, das regras e das **versões**) |
+| Android | Kotlin 2.5, Compose, Coroutines, Hilt, Navigation 3, Ktor; Gradle multi-módulo (`:core:*`, `:feature:*`); regras checadas por `./gradlew verifyArchitecture` | ADR-0031 |
+| iOS | Swift 6.4.3, SwiftUI, Swift Concurrency; pacotes SwiftPM (`Packages/Core`, um por feature); projeto gerado por XcodeGen (não versionado); regras checadas por `scripts/verify.sh` | ADR-0031 |
+| Web | React 19.3.1, Node 26.14.0, hexagonal; `web-app` em microfrontends (webpack 5 + Module Federation 2: shell + um remote por domínio); `web-admin-app` e `landing-page` com Vite; pacotes `@mfp/web-*` e `@mfp/ui` | ADR-0032 |
+| Microsserviços | Fastify 5.12.8 em Node 26.14.0, hexagonal, Lambda via `@fastify/aws-lambda`; `@mfp/service-kit`; validação JSON Schema + Ajv; logger pino; template + `scripts/new-service.ts` | ADR-0033 |
+| Monorepo JS/TS | pnpm workspaces em `codigo/`, TypeScript 7, Vitest, versões exatas, lockfile único; `lint` = checagem de arquitetura (sem ESLint por causa do TS 7) | ADR-0034 |
 
 ## 2. Hierarquia (do macro ao micro)
 
@@ -79,8 +90,19 @@ myfamilypal/
 ├── 08-governanca/                 riscos, backlog e perguntas em aberto, atas e decisões, pesquisas
 ├── 09-memoria-multi-sessao/       log de cada iteração, resumo e regras de aging
 ├── 98-prompt/                     prompts brutos de cada iteração
-└── codigo/                        monorepo: apps/, servicos/, pacotes/, contratos/, infra/
+└── codigo/                        monorepo (ver codigo/README.md)
+    ├── package.json, pnpm-workspace.yaml, pnpm-lock.yaml, tsconfig.base.json, .nvmrc   workspace pnpm JS/TS (ADR-0034)
+    ├── apps/                      app-android (Gradle), app-ios (SwiftPM + XcodeGen), web-app (shell + modules/<id>
+    │                              + tooling), web-admin-app, landing-page
+    ├── pacotes/                   @mfp/web-{networking,auth,navigation,telemetry,config,runtime}, @mfp/ui (ui-web),
+    │                              @mfp/service-kit; design-tokens reservado (gerador ainda não existe)
+    ├── contratos/                 @mfp/contracts (núcleo TS) e, a publicar, JSON Schema por serviço
+    ├── servicos/                  servicos-cqrs/ (_template-servico, scripts/new-service.ts, servico-<nome>) e api-agente/
+    ├── infra/                     AWS CDK (a criar)
+    └── _template-componente/
 ```
+
+Design system no código: `@mfp/ui` (web), `:core:designsystem` (Android) e target `MFPDesignSystem` de `Packages/Core` (iOS); tokens vêm de `05-design/design-system/tokens/tokens.json`.
 
 Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page`, `api-agente` e `servicos-cqrs` (`servico-identidade-familia`, `servico-alimentacao`, `servico-saude`). O mesmo nome é usado em `02/02-por-componente`, `03/02-por-componente`, `04-componentes` e `codigo/`.
 
@@ -155,7 +177,11 @@ Quando a implementação revela algo que os níveis superiores não previam:
 
 **Novo componente:** crie a ficha a partir de `04-componentes/_template-componente`, a arquitetura em `03-arquitetura/02-por-componente/<c>`, os RNF em `02-requisitos-nao-funcionais/02-por-componente/<c>`, o código a partir de `codigo/_template-componente`; registre no mapa deste arquivo, em `03-arquitetura/01-sistema/01-contexto-e-visao-geral` (inclusive o diagrama draw.io) e no mapa de domínio se tiver URL.
 
-**Novo microsserviço:** como "novo componente", dentro de `servicos-cqrs`; publique os contratos no catálogo e em `codigo/contratos/`, ligue-o a um módulo de `01` e exponha ao `api-agente` apenas via contrato.
+**Novo microsserviço:** gere o código com `node scripts/new-service.ts <servico-nome> <slug>` em `codigo/servicos/servicos-cqrs` (copia o `_template-servico` sem sobrescrever nada; ADR-0033) e a documentação a partir de `04-componentes/servicos-cqrs/_template-servico/docs` (ficha em `04-componentes/servicos-cqrs/<servico>`); publique os contratos no catálogo de `03-arquitetura/01-sistema/03-cqrs-e-eventos` e em `codigo/contratos/`, ligue-o a um módulo de `01` e exponha ao `api-agente` apenas via contrato. Rotas de backoffice seguem a convenção `Admin<Nome>` na API administrativa (seção 2.2 do mesmo catálogo).
+
+**Novo módulo de domínio** (Android, iOS, `web-app`, `web-admin-app`): siga a receita de [`09-modulos-e-camadas` §6](03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#6-receita-criar-um-novo-módulo-de-domínio) — registre o módulo nas tabelas do catálogo antes do código, crie o módulo em cada plataforma sem tocar outros domínios e deixe as checagens de arquitetura verdes.
+
+**Nova dependência ou versão de toolchain:** versão exata (sem faixa), registrada na tabela de versões de [`09-modulos-e-camadas` §7](03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#7-versões-de-toolchain-por-plataforma) e, se for troca de major, revisão do ADR correspondente (RNF-MANUT-011/012). No JS/TS, um único `codigo/pnpm-lock.yaml`.
 
 **Novo ambiente** (ex.: `test.`): siga `07-devops/ambientes` — nova conta AWS em `Workloads`, novo arquivo de configuração em `codigo/infra/envs/`, delegação de subdomínio. Não deve exigir mudança de código.
 
@@ -224,6 +250,7 @@ atualizado: 2026-12-07
 - [ ] "Uso via assistente" preenchido para toda capacidade nova ou alterada?
 - [ ] RNF afetados revisados (sistema e componente)?
 - [ ] Rastreabilidade, READMEs e índice de ADRs atualizados?
+- [ ] Se mexeu em código: testes e checagens de arquitetura da plataforma verdes (comandos em `07-devops/README.md`, "Comandos de verificação") e versões novas registradas em `09-modulos-e-camadas` §7?
 - [ ] Perguntas novas registradas em `08-governanca/backlog/perguntas-em-aberto.md`?
 - [ ] Log da iteração e `RESUMO.md` atualizados em `09-memoria-multi-sessao`?
 - [ ] Nenhuma invariante violada?

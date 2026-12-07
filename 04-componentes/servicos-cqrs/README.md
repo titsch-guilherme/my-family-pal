@@ -1,7 +1,7 @@
 ---
 id: COMP-servicos-cqrs
 status: rascunho
-deriva_de: [03-arquitetura/02-por-componente/servicos-cqrs, 03-arquitetura/01-sistema/03-cqrs-e-eventos, ADR-0033]
+deriva_de: [03-arquitetura/02-por-componente/servicos-cqrs, 02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs, 03-arquitetura/01-sistema/03-cqrs-e-eventos, ADR-0006, ADR-0033]
 afeta: [app-android, app-ios, web-app, web-admin-app, api-agente]
 atualizado: 2026-12-07
 ---
@@ -14,23 +14,56 @@ Conjunto de microsserviços com separação entre commands (escrita) e queries (
 
 | Item | Valor |
 |---|---|
-| Stack | TypeScript 7.0.2 em Node 26.14.0, Fastify 5.12.8, arquitetura hexagonal, um app por lado (`command-side`, `query-side`); Lambda arm64 atrás do API Gateway HTTP API via `@fastify/aws-lambda` ([ADR-0033](../../03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), ADR-0006) |
-| Camadas | `domain` / `application` / `ports` / `adapters` (inbound: http, sqs; outbound: dynamodb, memory, outbox) / `main`; regras em [`09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md) |
-| Kit compartilhado | [`@mfp/service-kit`](../../codigo/pacotes/service-kit/README.md) |
-| Template | [`codigo/servicos/servicos-cqrs/_template-servico`](../../codigo/servicos/servicos-cqrs/_template-servico/README.md) |
+| Tipo | Conjunto de serviços (um por domínio) |
+| Stack | TypeScript 7 em Node 26.14.0, Fastify 5, arquitetura hexagonal, um app por lado (`command-side`, `query-side`); Lambda arm64 atrás do API Gateway HTTP API via `@fastify/aws-lambda`; validação por JSON Schema + Ajv; DynamoDB ([ADR-0033](../../03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), ADR-0006, ADR-0020). Versões exatas: [`09-modulos-e-camadas` §7](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#7-versões-de-toolchain-por-plataforma) |
+| Módulos | Camadas `domain` / `application` / `ports` / `adapters` (inbound: http, sqs; outbound: dynamodb, memory, outbox) / `main` ([`09-modulos-e-camadas` §3.2](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#32-serviços-command-side-e-query-side-e-api-agente)); kit compartilhado [`@mfp/service-kit`](../../codigo/pacotes/service-kit/README.md); template [`_template-servico`](../../codigo/servicos/servicos-cqrs/_template-servico/README.md) |
+| Dono | A definir |
+| Status | rascunho — template e `@mfp/service-kit` criados e verificados (iteração 06); os três serviços ainda não foram gerados |
 
-## Serviços
+### Serviços
 
-| Serviço | Módulo de RF | Ficha |
-|---|---|---|
-| servico-identidade-familia | 01 | [ficha](servico-identidade-familia/README.md) |
-| servico-alimentacao | 02 | [ficha](servico-alimentacao/README.md) |
-| servico-saude | 03 | [ficha](servico-saude/README.md) |
+| Serviço | Módulo de RF | Slug | Ficha |
+|---|---|---|---|
+| servico-identidade-familia | 01 | `family` | [ficha](servico-identidade-familia/README.md) |
+| servico-alimentacao | 02 | `nutrition` | [ficha](servico-alimentacao/README.md) |
+| servico-saude | 03 | `health` | [ficha](servico-saude/README.md) |
 
-## Onde está cada coisa
+## Requisitos de origem
 
-- Código: [`codigo/servicos/servicos-cqrs`](../../codigo/servicos/servicos-cqrs/README.md)
-- Contratos: catálogo documentado em `03-arquitetura/01-sistema/03-cqrs-e-eventos`; schemas máquina-legíveis em [`codigo/contratos`](../../codigo/contratos/README.md). Ver [_contratos-compartilhados](_contratos-compartilhados/README.md).
-- Arquitetura: `03-arquitetura/02-por-componente/servicos-cqrs`
-- RNF: `02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs`
-- Novo serviço: rode `node scripts/new-service.ts <servico-nome> <slug>` em `codigo/servicos/servicos-cqrs` (gera o código a partir do template) e copie a documentação de [`_template-servico/docs`](_template-servico/docs/README.md). Passo a passo na própria página.
+- RF: `01-requisitos-funcionais/01-identidade-e-familia`, `02-alimentacao`, `03-saude-e-exercicios` (e as rotas administrativas de `05-backoffice`)
+- RNF específicos do componente: latência, idempotência, consistência eventual, autorização, manutenibilidade (RNF-CQRS-MANUT-001/002), `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`
+
+## Arquitetura, RNF e código
+
+- RNF: [`02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs`](../../02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs/README.md)
+- Arquitetura: [`03-arquitetura/02-por-componente/servicos-cqrs`](../../03-arquitetura/02-por-componente/servicos-cqrs/README.md)
+- Contratos: catálogo em [`03-arquitetura/01-sistema/03-cqrs-e-eventos`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/README.md); schemas em [`codigo/contratos`](../../codigo/contratos/README.md); ver [_contratos-compartilhados](_contratos-compartilhados/README.md)
+- Código: [`codigo/servicos/servicos-cqrs`](../../codigo/servicos/servicos-cqrs/README.md) (esta pasta só tem documentação)
+
+## Como rodar
+
+Em cada lado (`command-side` ou `query-side`) do template ou de um serviço gerado, com `pnpm install` feito em `codigo/`: `pnpm dev` (servidor local, adaptadores em memória; command em `:3000`, query em `:3001`), `pnpm test` (inclui o teste de arquitetura), `pnpm typecheck`, `pnpm build` (bundle esbuild por função). Exemplo de chamada local e empacotamento Lambda: [`_template-servico`](../../codigo/servicos/servicos-cqrs/_template-servico/README.md).
+
+**Novo serviço:** em `codigo/servicos/servicos-cqrs`, `node scripts/new-service.ts <servico-nome> <slug>` (gera o código a partir do template, sem sobrescrever nada); depois copie a documentação de [`_template-servico/docs`](_template-servico/docs/README.md), que traz o passo a passo.
+
+## URLs por ambiente
+
+| Ambiente | Acesso |
+|---|---|
+| prod | `https://my-family-pal.com/api/<slug>/v<major>/...`; rotas administrativas em `https://admin.my-family-pal.com/api/...` |
+| dev | `https://dev.my-family-pal.com/api/<slug>/v<major>/...`; rotas administrativas em `https://admin.dev.my-family-pal.com/api/...` |
+
+Novos ambientes (`test.`, `performance-test.`) seguem o mesmo padrão; ambiente é parâmetro (ver `03-arquitetura/01-sistema/07-infraestrutura`).
+
+## Notas
+
+Invariante 3: commands e queries separados (pacotes e funções distintos). O `api-agente` só chega aos serviços por estes contratos, com o token do usuário (invariante 4). Comunicação entre serviços só por eventos.
+
+## Documentação local
+
+- Uma ficha por serviço (tabela acima); modelo de documentação em [`_template-servico/docs`](_template-servico/docs/README.md)
+- [`_contratos-compartilhados`](_contratos-compartilhados/README.md)
+
+## Perguntas em aberto
+
+Ver a seção "Perguntas em aberto" de [`03-arquitetura/02-por-componente/servicos-cqrs`](../../03-arquitetura/02-por-componente/servicos-cqrs/README.md), do [RNF do componente](../../02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs/README.md) e do [ADR-0033](../../03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md).

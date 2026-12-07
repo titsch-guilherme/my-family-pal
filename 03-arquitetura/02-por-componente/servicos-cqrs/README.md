@@ -19,7 +19,7 @@ Microsserviços de domínio com separação de commands e queries. Ficha operaci
 | Item | Definição |
 |---|---|
 | Compute | AWS Lambda arm64 atrás de API Gateway HTTP API (ADR-0006); análise em `03-arquitetura/01-sistema/07-infraestrutura/analise-compute-microsservicos.md` |
-| Linguagem e framework | TypeScript 7.0.2 em Node 26.14.0, **Fastify 5.12.8**, arquitetura **hexagonal**, uma app por lado; entrada Lambda por `@fastify/aws-lambda` 6.4.2 ([ADR-0033](../../01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), complementa ADR-0016). Camadas e regras de dependência: [`09-modulos-e-camadas`](../../01-sistema/09-modulos-e-camadas/README.md) |
+| Linguagem e framework | TypeScript 7.0.2 em Node 26.14.0, **Fastify 5.12.8**, arquitetura **hexagonal**, uma app por lado; entrada Lambda por `@fastify/aws-lambda` 6.4.2 ([ADR-0033](../../01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), complementa ADR-0016). Camadas e regras de dependência: [`09-modulos-e-camadas`](../../01-sistema/09-modulos-e-camadas/README.md). Casa única das versões: [`09-modulos-e-camadas` §7](../../01-sistema/09-modulos-e-camadas/README.md#7-versões-de-toolchain-por-plataforma). |
 | Kit compartilhado | [`@mfp/service-kit`](../../../codigo/pacotes/service-kit/README.md): factory do app, correlação/`traceparent`, autenticação por claims, erros RFC 9457, idempotência, logger pino |
 | Contratos | `codigo/contratos/<servico>/` (ADR-0018); catálogo em `03-arquitetura/01-sistema/03-cqrs-e-eventos/` |
 | Eventos | Outbox → DynamoDB Streams → EventBridge Pipes → barramento → SQS por consumidor (ADR-0019) |
@@ -61,7 +61,7 @@ Regras (verificadas por `tests/architecture.test.ts` de cada lado):
 - O AWS SDK v3 só existe em `adapters/outbound/dynamodb/`; só `main/` conhece adaptadores concretos.
 - Cada função tem **role IAM própria**: command escreve só na tabela `-write` do serviço; query/projetores leem/escrevem só a `-read`; ninguém acessa tabela de outro serviço.
 - Autorização em todo handler (pertença à família, papel, responsável), mesmo com o autorizador JWT na borda (ver `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`).
-- Rotas administrativas são funções separadas, ligadas à **API administrativa** (`admin.D/api`, ADR-0003), com `actor.type=admin` e motivo obrigatório.
+- Rotas administrativas são funções separadas, ligadas à **API administrativa** (`admin.D/api`, ADR-0003), com `actor.type=admin` e motivo obrigatório; nomes de operação prefixados por `Admin` (`/api/<slug>/v<major>/queries|commands/Admin<Nome>`), convenção em [`03-cqrs-e-eventos`, seção 2.2](../../01-sistema/03-cqrs-e-eventos/README.md#22-rotas-administrativas-backoffice).
 - Operações que passem do timeout de integração do HTTP API (30 s) viram assíncronas (command aceita, evento conclui) — candidato: `CMD-GenerateWeeklyMenu`.
 
 ## Composition root, execução local e Lambda

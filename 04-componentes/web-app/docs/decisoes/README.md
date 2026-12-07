@@ -16,4 +16,4 @@ Decisões locais de implementação que não afetam outros componentes. Decisõe
 | 2026-12-07 | Regras de dependência verificadas por um teste Vitest que varre imports (`tooling/check-architecture.ts`), não por ESLint | TypeScript 7 (nativo) ainda não expõe a API JS usada pelo typescript-eslint |
 | 2026-12-07 | Remotes usam o runtime do Module Federation fornecido pelo shell em produção (`externalRuntime`/`provideExternalRuntime`) | `remoteEntry.js` de ~29 KB para ~9 KB gzip por remote |
 | 2026-12-07 | Página standalone do remote só no build de development | Não publicar em produção uma página com sessão falsa e adaptadores fake |
-| 2026-12-07 | Pacote extra `@mfp/web-runtime` (bootstrap e providers comuns) | Mesmo bootstrap no shell, nos 9 remotes standalone, no web-admin-app e na landing-page |
+| 2026-12-07 | Pacote extra `@mfp/web-runtime` (bootstrap e providers comuns) | Mesmo bootstrap no shell, nos 9 remotes standalone e no web-admin-app (a landing-page acabou não usando: não tem sessão; ver `codigo/apps/landing-page`) |

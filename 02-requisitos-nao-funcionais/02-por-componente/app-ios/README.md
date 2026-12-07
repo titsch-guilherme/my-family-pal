@@ -21,6 +21,8 @@ App nativo Swift + SwiftUI. Herda os RNF de [`../../01-sistema/`](../../01-siste
 | RNF-IOS-SEG-001 | Tokens em Keychain; sem segredos no binário; App Attest (avaliar) | Revisão | 0 segredos no binário | Revisão | RNF-SEG-009 | proposto |
 | RNF-IOS-COMPAT-002 | Universal Links para convites (`my-family-pal.com/invite/{token}`) | Verificação | `apple-app-site-association` válido em `dev` e `prod` | Teste automatizado | RNF-COMPAT-004 | proposto |
 | RNF-IOS-PRIV-001 | Privacy manifest e rótulos de privacidade corretos; permissão de saúde (HealthKit, se usado) apenas com consentimento | Conformidade | 100% das declarações alinhadas ao inventário de dados | Revisão pré-envio | RNF-PRIV-001/002 | proposto |
+| RNF-IOS-MANUT-001 | Regras de módulos e camadas verificadas (manifest de feature só aponta para `../../Core`; `Core` não referencia features; `Domain`/`Application` sem `SwiftUI`, `UIKit`, `SwiftData`, `MFPNetworking`, `MFPStorage`, `MFPDesignSystem`, `URLSession`) | Violações | 0; todos os pacotes de `Packages/Features` cobertos | `scripts/verify.sh` no PR (também roda `swift build`/`swift test` de todos os pacotes) ([`09-modulos-e-camadas` §4](../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras)) | RNF-MANUT-010, RNF-MANUT-013 | proposto |
+| RNF-IOS-MANUT-002 | Projeto Xcode reprodutível | Arquivos de projeto editados à mão | 0: `MyFamilyPal.xcodeproj` gerado de `project.yml` por `scripts/generate-project.sh` (XcodeGen 2.49+) e não versionado; toolchain 6.4.3 em `.swift-version` | CI gera o projeto antes do `xcodebuild` | RNF-MANUT-011, RNF-COMPAT-007 | proposto |
 
 ## Perguntas em aberto
 

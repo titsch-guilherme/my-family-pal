@@ -21,6 +21,7 @@ Assistente de IA em `my-family-pal.com/agent`, isolado dos microsserviços (inva
 | RNF-AGENTE-ESCAL-001 | Stateless; estado da conversa em armazenamento gerenciado; suporta streaming pela borda (CloudFront) | Arquitetura | Sem afinidade de instância | Revisão | RNF-ESCAL-001 | proposto |
 | RNF-AGENTE-QUAL-001 | Qualidade e segurança do assistente avaliadas continuamente | Conjunto de avaliação | Suíte em `06-qualidade` com acerto de uso de ferramentas >= 90% e 0 falhas em casos de injeção; roda a cada mudança de prompt/modelo | CI de avaliação | | proposto |
 | RNF-AGENTE-I18N-001 | Responde em pt-BR por padrão | Idioma | Ver RNF-I18N-005 | Avaliação | RNF-I18N-005 | proposto |
+| RNF-AGENTE-MANUT-001 | Estrutura hexagonal e isolamento verificáveis (mesmas camadas dos serviços, ADR-0033; não declara pacote de nenhum serviço CQRS; `domain`/`application` sem Fastify, AWS SDK ou SDK do LLM) | Violações | 0 | Teste de arquitetura Vitest no `pnpm test` do pacote, **a criar com o código** (ainda não existe código do `api-agente`) ([`09-modulos-e-camadas` §4](../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras)) | RNF-MANUT-010 | proposto |
 
 ## Perguntas em aberto
 

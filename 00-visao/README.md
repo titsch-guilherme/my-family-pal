@@ -39,7 +39,7 @@ O produto está em **my-family-pal.com**, com aplicativos para Android e iOS e u
 
 ## Princípios do produto
 
-A versão completa, com justificativa, está em [`proposta-de-valor`](proposta-de-valor/README.md#princípios-do-produto).
+A versão completa, com justificativa, está em [`proposta-de-valor`](proposta-de-valor/README.md#4-princípios-do-produto).
 
 | ID | Princípio | Em uma linha |
 |---|---|---|

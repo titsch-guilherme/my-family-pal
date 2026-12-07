@@ -115,8 +115,9 @@ Ambas são open source e já aparecem no protótipo inicial. A página de refer�
 ## Como consumir
 
 - **Web:** importe `tokens/tokens.css` e, para protótipos, `componentes/mfp-components.css`. Para forçar um tema, use `data-theme="light"` ou `data-theme="dark"` no `<html>` (ou num trecho da página); sem o atributo, vale a preferência do sistema.
-- **Android e iOS:** tokens gerados a partir de `tokens/tokens.json` com Style Dictionary (proposta no [ADR-0025](../../03-arquitetura/01-sistema/02-decisoes-adr/0025-tokens-como-fonte-unica-e-geracao-com-style-dictionary.md)); mapeamento para o `ColorScheme` do Material 3 e para Color Sets do asset catalog em [`plataformas.md`](plataformas.md).
-- **Até o gerador existir:** `tokens.css` é mantido à mão; toda chave do JSON precisa ter variável CSS correspondente (conferido em 2026-12-07).
+- **Web (código):** os apps não importam `tokens.css` diretamente: importam `@mfp/ui/styles.css` (`codigo/pacotes/ui-web`), que faz `@import` de `tokens/tokens.css` e `componentes/mfp-components.css` desta pasta, sem cópia.
+- **Android e iOS:** alvo = tokens gerados a partir de `tokens/tokens.json` com Style Dictionary ([ADR-0025](../../03-arquitetura/01-sistema/02-decisoes-adr/0025-tokens-como-fonte-unica-e-geracao-com-style-dictionary.md)); mapeamento para o `ColorScheme` do Material 3 e para Color Sets do asset catalog em [`plataformas.md`](plataformas.md). Hoje os papéis estão **transcritos** em `:core:designsystem` (`MfpColorTokens.kt`) e em `MFPDesignSystem` (`Tokens.swift`).
+- **Até o gerador existir:** `tokens.css` é mantido à mão; toda chave do JSON precisa ter variável CSS correspondente (conferido em 2026-12-07), e uma mudança de token exige atualizar também as transcrições Android e iOS. Estado por plataforma, incluindo fontes (ainda não empacotadas, ADR-0029): [`plataformas.md`, seção 0](plataformas.md#0-consumo-dos-tokens-no-código-estado-atual).
 
 ## Mapeamento a partir do protótipo
 
