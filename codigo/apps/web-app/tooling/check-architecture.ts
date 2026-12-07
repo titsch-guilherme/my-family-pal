@@ -1,0 +1,156 @@
+// Checagem executável das regras de dependência do web-app (brief §3.3; README do web-app).
+// Roda via Vitest (`pnpm --filter @mfp/web-app-shell lint`) — sem ESLint porque o TypeScript 7 (nativo)
+// ainda não oferece a API JS que o typescript-eslint usa para analisar .ts/.tsx.
+//
+// Regras:
+//  R1 módulo de domínio não importa outro módulo de domínio (nem `@mfp/web-app-*`, nem caminho relativo fora da sua pasta);
+//  R2 `domain/` só importa `domain/` (sem React, HTTP, adapters, pacotes) e não usa fetch/DOM/storage;
+//  R3 `application/` só importa `domain/` e `application/`;
+//  R4 `adapters/outbound/` não importa UI (`adapters/inbound/`) nem `di/`;
+//  R5 o shell não importa remotes estaticamente (só via Module Federation em runtime);
+//  R6 pacotes técnicos (`pacotes/web-*`, `pacotes/ui-web`) não importam módulos de domínio;
+//  R7 package.json de remote não depende de outro `@mfp/web-app-*`; o do shell não depende de nenhum.
+
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import path from 'node:path';
+
+export interface SourceFile {
+  /** Caminho POSIX relativo à raiz analisada, ex.: `modules/family/src/domain/family-member.ts`. */
+  readonly path: string;
+  readonly content: string;
+}
+
+export interface Violation {
+  readonly rule: string;
+  readonly file: string;
+  readonly detail: string;
+}
+
+const IMPORT_PATTERNS = [
+  /\bimport\s+(?:type\s+)?[^'"]*?\bfrom\s*['"]([^'"]+)['"]/g,
+  /\bexport\s+(?:type\s+)?[^'"]*?\bfrom\s*['"]([^'"]+)['"]/g,
+  /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g,
+  /\bimport\s+['"]([^'"]+)['"]/g,
+  /\brequire\s*\(\s*['"]([^'"]+)['"]\s*\)/g,
+];
+
+const stripComments = (code: string) => code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+
+export function extractImports(content: string): string[] {
+  const code = stripComments(content);
+  const found = new Set<string>();
+  for (const pattern of IMPORT_PATTERNS) for (const match of code.matchAll(pattern)) if (match[1]) found.add(match[1]);
+  return [...found];
+}
+
+const DOMAIN_IO = /\b(fetch\s*\(|XMLHttpRequest|localStorage|sessionStorage|indexedDB|document\.|window\.)/;
+
+/** Aplica R1–R6 a arquivos de `shell/src`, `modules/<id>/src` e (com prefixo `pacotes/`) pacotes técnicos. */
+export function checkSources(files: readonly SourceFile[]): Violation[] {
+  const violations: Violation[] = [];
+  const add = (rule: string, file: string, detail: string) => violations.push({ rule, file, detail });
+
+  for (const file of files) {
+    const specs = extractImports(file.content);
+    const dir = path.posix.dirname(file.path);
+    const resolve = (spec: string) => path.posix.normalize(path.posix.join(dir, spec));
+    const moduleMatch = /^modules\/([^/]+)\/src\/(?:([^/]+)\/(?:([^/]+)\/)?)?/.exec(file.path);
+
+    if (file.path.startsWith('pacotes/')) {
+      for (const spec of specs) if (spec.startsWith('@mfp/web-app-')) add('R6', file.path, `pacote técnico importa ${spec}`);
+      continue;
+    }
+
+    if (file.path.startsWith('shell/')) {
+      for (const spec of specs) {
+        if (spec.startsWith('@mfp/web-app-')) add('R5', file.path, `shell importa remote estaticamente: ${spec}`);
+        if (spec.startsWith('.') && resolve(spec).startsWith('modules/')) add('R5', file.path, `shell importa ${spec}`);
+      }
+      continue;
+    }
+
+    if (!moduleMatch) continue;
+    const [, moduleId, layer, sublayer] = moduleMatch;
+    const moduleRoot = `modules/${moduleId}/`;
+    const srcRoot = `${moduleRoot}src/`;
+
+    for (const spec of specs) {
+      const relative = spec.startsWith('.');
+      const target = relative ? resolve(spec) : null;
+      if (spec.startsWith('@mfp/web-app-')) add('R1', file.path, `importa outro módulo: ${spec}`);
+      if (target && !target.startsWith(moduleRoot)) add('R1', file.path, `caminho sai do módulo: ${spec}`);
+
+      if (layer === 'domain') {
+        if (!relative) add('R2', file.path, `domain importa pacote: ${spec}`);
+        else if (target && !target.startsWith(`${srcRoot}domain/`)) add('R2', file.path, `domain importa fora de domain: ${spec}`);
+      }
+      if (layer === 'application') {
+        if (!relative) add('R3', file.path, `application importa pacote: ${spec}`);
+        else if (target && !target.startsWith(`${srcRoot}domain/`) && !target.startsWith(`${srcRoot}application/`)) {
+          add('R3', file.path, `application importa fora de domain/application: ${spec}`);
+        }
+      }
+      if (layer === 'adapters' && sublayer === 'outbound' && target) {
+        if (target.startsWith(`${srcRoot}adapters/inbound/`) || target.startsWith(`${srcRoot}di/`)) {
+          add('R4', file.path, `adapter de saída importa UI/DI: ${spec}`);
+        }
+      }
+    }
+    if (layer === 'domain' && DOMAIN_IO.test(stripComments(file.content))) add('R2', file.path, 'domain usa fetch/DOM/storage');
+  }
+  return violations;
+}
+
+/** R7: dependências declaradas nos package.json do shell e dos remotes. */
+export function checkManifests(manifests: ReadonlyArray<{ readonly path: string; readonly json: { name?: string; dependencies?: object; devDependencies?: object } }>): Violation[] {
+  const violations: Violation[] = [];
+  for (const { path: file, json } of manifests) {
+    const deps = Object.keys({ ...json.dependencies, ...json.devDependencies }).filter((d) => d.startsWith('@mfp/web-app-'));
+    for (const dep of deps) violations.push({ rule: 'R7', file, detail: `${json.name ?? '?'} depende de ${dep}` });
+  }
+  return violations;
+}
+
+const SOURCE_EXT = /\.(ts|tsx|mts|js|mjs)$/;
+
+function walk(root: string, dir: string, out: SourceFile[], prefix: string) {
+  for (const entry of readdirSync(dir)) {
+    if (entry === 'node_modules' || entry === 'dist') continue;
+    const full = path.join(dir, entry);
+    if (statSync(full).isDirectory()) walk(root, full, out, prefix);
+    else if (SOURCE_EXT.test(entry)) {
+      out.push({ path: prefix + path.relative(root, full).split(path.sep).join('/'), content: readFileSync(full, 'utf8') });
+    }
+  }
+}
+
+/** Lê `shell/src`, `modules/*\/src` (raiz = codigo/apps/web-app) e os pacotes técnicos web (raiz = codigo/pacotes). */
+export function collectSources(webAppDir: string, pacotesDir: string): SourceFile[] {
+  const files: SourceFile[] = [];
+  walk(webAppDir, path.join(webAppDir, 'shell', 'src'), files, '');
+  for (const id of listModuleDirs(webAppDir)) walk(webAppDir, path.join(webAppDir, 'modules', id, 'src'), files, '');
+  for (const pkg of readdirSync(pacotesDir)) {
+    if (!pkg.startsWith('web-') && pkg !== 'ui-web') continue;
+    const src = path.join(pacotesDir, pkg, 'src');
+    try {
+      statSync(src);
+    } catch {
+      continue;
+    }
+    walk(pacotesDir, src, files, 'pacotes/');
+  }
+  return files;
+}
+
+export function listModuleDirs(webAppDir: string): string[] {
+  const modulesDir = path.join(webAppDir, 'modules');
+  return readdirSync(modulesDir).filter((d) => statSync(path.join(modulesDir, d)).isDirectory()).sort();
+}
+
+export function collectManifests(webAppDir: string) {
+  const read = (p: string) => ({ path: path.relative(webAppDir, p), json: JSON.parse(readFileSync(p, 'utf8')) as Record<string, never> });
+  return [
+    read(path.join(webAppDir, 'shell', 'package.json')),
+    ...listModuleDirs(webAppDir).map((id) => read(path.join(webAppDir, 'modules', id, 'package.json'))),
+  ];
+}

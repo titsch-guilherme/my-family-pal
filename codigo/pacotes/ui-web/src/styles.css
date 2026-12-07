@@ -1,0 +1,13 @@
+/* @mfp/ui — folha global do design system web.
+   NÃO copia tokens nem componentes: importa as fontes únicas em 05-design (ADR-0025/ADR-0026).
+   Quando o gerador de @mfp/design-tokens existir, o primeiro @import passa a apontar para o CSS gerado.
+   Importe uma única vez, no app hospedeiro (shell do web-app, web-admin-app, landing-page). */
+@import "../../../../05-design/design-system/tokens/tokens.css";
+@import "../../../../05-design/design-system/componentes/mfp-components.css";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
