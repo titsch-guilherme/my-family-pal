@@ -14,7 +14,7 @@ Status possíveis: `proposto` → `aprovado` → (`substituido` | `obsoleto`). *
 
 ## Faixas reservadas (iteração 4)
 
-Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas.
+Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034. **Próximo número livre: ADR-0035.**
 
 | Faixa | Tema | Onde o detalhe mora |
 |---|---|---|
@@ -23,6 +23,7 @@ Para permitir escrita em paralelo, os números foram reservados por tema. Novos 
 | ADR-0015 a ADR-0024 | Arquitetura de sistema e componentes | `01`, `03`–`06` de `01-sistema/` e `02-por-componente/` |
 | ADR-0025 a ADR-0029 | Design system e plataformas visuais | `05-design/design-system/` |
 | ADR-0030 | Organização do repositório | `AGENTS.md`, `codigo/` |
+| ADR-0031 a ADR-0034 | Iteração 06 — stack e modularização (sem faixa reservada; sequência normal) | `03-arquitetura/01-sistema/09-modulos-e-camadas/`, `03-arquitetura/02-por-componente/` |
 
 ## Índice
 
@@ -61,7 +62,7 @@ Para permitir escrita em paralelo, os números foram reservados por tema. Novos 
 | [ADR-0018](0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) | Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema | `proposto` |
 | [ADR-0019](0019-eventos-com-eventbridge-sqs-e-outbox.md) | Eventos com EventBridge + SQS e outbox via DynamoDB Streams e EventBridge Pipes | `proposto` |
 | [ADR-0020](0020-persistencia-dynamodb-tabela-por-servico.md) | Persistência: DynamoDB on-demand, tabelas por serviço, estado atual + outbox, chave por família | `proposto` |
-| [ADR-0021](0021-frontends-web-em-react-com-vite.md) | Frontends web em React + Vite: SPAs e landing pré-renderizada | `proposto` |
+| [ADR-0021](0021-frontends-web-em-react-com-vite.md) | Frontends web em React + Vite: SPAs e landing pré-renderizada (linha do `web-app` substituída pelo ADR-0032) | `proposto` |
 | [ADR-0022](0022-mobile-nativo-versoes-minimas-e-layout-adaptativo.md) | Apps mobile nativos: Kotlin/Compose (minSdk 30) e Swift/SwiftUI (iOS 26), adaptativos | `proposto` |
 | [ADR-0023](0023-convites-por-link-universal-e-deferred-deep-link.md) | Convites por link universal, share nativo e deferred deep link sem terceiros | `proposto` |
 | [ADR-0024](0024-provedor-llm-amazon-bedrock.md) | Provedor de LLM: Amazon Bedrock (proposto) | `proposto` |
@@ -82,6 +83,17 @@ Para permitir escrita em paralelo, os números foram reservados por tema. Novos 
 |---|---|---|
 | [ADR-0030](0030-codigo-em-pasta-raiz-codigo.md) | Código e testes em `codigo/`, documentação em `04-componentes` | `proposto` |
 
+### Iteração 06 — stack e modularização
+
+Catálogo de módulos, camadas e versões de toolchain: [`09-modulos-e-camadas`](../09-modulos-e-camadas/README.md).
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0031](0031-apps-mobile-multi-modulares.md) | Apps mobile multi-modulares: módulos `core` + `feature`, camadas hexagonais; Kotlin 2.5 / Swift 6.4.3 | `proposto` |
+| [ADR-0032](0032-frontends-web-react-hexagonal-e-microfrontends.md) | Frontends web: React 19.3.1 em Node 26.14.0, hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2 | `proposto` |
+| [ADR-0033](0033-microsservicos-fastify-hexagonal.md) | Microsserviços: Fastify 5.12.8 em Node 26.14.0, hexagonal, em Lambda via `@fastify/aws-lambda`; template de serviço | `proposto` |
+| [ADR-0034](0034-monorepo-js-pnpm-node-26.md) | Monorepo JS/TS: pnpm workspaces em `codigo/`, Node 26.14.0 fixado, TypeScript 7, Vitest, versões exatas | `proposto` |
+
 ## Relações importantes entre ADRs
 
 | ADR | Depende de / relaciona-se com |
@@ -93,6 +105,10 @@ Para permitir escrita em paralelo, os números foram reservados por tema. Novos 
 | ADR-0023 (convites) | ADR-0003 (`/invite/*` e `/.well-known/*` no apex), ADR-0015 |
 | ADR-0024 (Bedrock) | ADR-0002 (região `sa-east-1` e disponibilidade de modelos) |
 | ADR-0016 (TypeScript) | ADR-0008 (CDK em TypeScript) |
+| ADR-0031 (mobile multi-modular) | **Detalha** ADR-0022 (linha "Arquitetura"); renomeia o módulo de design system do Android citado no ADR-0026 para `:core:designsystem`; ADR-0028 (navegação adaptativa) |
+| ADR-0032 (web e microfrontends) | **Substitui parcialmente** ADR-0021 (só a linha do `web-app`: Vite → webpack 5 + Module Federation 2; `web-admin-app` e `landing-page` seguem no ADR-0021); complementa ADR-0004 (cache e deploy dos remotes); depende de ADR-0034 |
+| ADR-0033 (Fastify hexagonal) | **Complementa** ADR-0006 (um app Fastify por lado) e ADR-0016 (framework e runtime Node 26); **ajusta** ADR-0010 (logger: pino com os campos obrigatórios no lugar do Powertools Logger); ADR-0007 (`api-agente` em Fastify, isolado); ADR-0018 (contratos e erros) |
+| ADR-0034 (monorepo JS/TS) | **Complementa** ADR-0016 (Node 26.14.0, workspace) e ADR-0030 (organização de `codigo/`); base de ADR-0032 e ADR-0033 |
 
 ## Decisões ainda sem ADR
 
@@ -106,6 +122,6 @@ Para permitir escrita em paralelo, os números foram reservados por tema. Novos 
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (a partir de ADR-0031).
+1. Pegue o próximo número livre (hoje **ADR-0035**).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

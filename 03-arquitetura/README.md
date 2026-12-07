@@ -49,7 +49,8 @@ A arquitetura é separada em **o que é compartilhado pelo sistema** (`01-sistem
 │   ├── 05-seguranca-e-autenticacao/       Cognito, autorização, assistente com capacidades do usuário, fronteiras
 │   ├── 06-integracoes/                    Google, links universais e convites, Firebase, LLM, base de alimentos, lojas
 │   ├── 07-infraestrutura/                 AWS multi-conta, rede, domínio e roteamento, ambientes, compute, custos
-│   └── 08-observabilidade-e-feature-toggles/
+│   ├── 08-observabilidade-e-feature-toggles/
+│   └── 09-modulos-e-camadas/              catálogo de módulos (core × domínio × plataforma), camadas, regras, toolchains
 └── 02-por-componente/                     arquitetura interna de cada componente
     ├── landing-page/   web-app/   web-admin-app/
     ├── app-android/    app-ios/
@@ -67,6 +68,7 @@ A arquitetura é separada em **o que é compartilhado pelo sistema** (`01-sistem
 | [`03-arquitetura/01-sistema/06-integracoes`](01-sistema/06-integracoes/README.md) | Sistemas externos e como cada um é usado |
 | [`03-arquitetura/01-sistema/07-infraestrutura`](01-sistema/07-infraestrutura/README.md) | Mantida pelo escopo de infraestrutura (ADR-0001 a ADR-0009) |
 | [`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`](01-sistema/08-observabilidade-e-feature-toggles/) | Mantida pelo escopo de observabilidade (ADR-0010 a ADR-0014) |
+| [`03-arquitetura/01-sistema/09-modulos-e-camadas`](01-sistema/09-modulos-e-camadas/README.md) | Casa única dos módulos técnicos e de domínio por plataforma, camadas hexagonais, regras de dependência e como verificá-las, receita de novo módulo, versões de toolchain (ADR-0031 a ADR-0034) |
 | [`02-por-componente/<componente>`](02-por-componente/) | Stack, camadas/módulos, autenticação, comunicação com o back-end, offline/cache, observabilidade, onde fica o código |
 
 ### Fronteira entre `03-arquitetura/02-por-componente/<c>` e `04-componentes/<c>`
@@ -95,6 +97,7 @@ Derivados das invariantes do `AGENTS.md` e das decisões do responsável (itera�
 11. **Clientes equivalentes:** Android (Kotlin), iOS (Swift) e `web-app` (React) consomem a mesma superfície de API e o mesmo assistente.
 12. **Backoffice separado:** o `web-admin-app` tem User Pool, domínio e perfil de acesso próprios; não compartilha credenciais com os clientes.
 13. **Dados sensíveis tratados como tal:** saúde, menores e conversas do assistente são dados sensíveis (ver `03-arquitetura/01-sistema/04-dados` e `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/`).
+14. **Módulos por domínio, camadas hexagonais:** clientes e serviços se dividem em módulos técnicos (`core`) e de domínio, com `domain`/`application`/`adapters` e regras de dependência verificadas no CI; um módulo de domínio nunca depende de outro ([`09-modulos-e-camadas`](01-sistema/09-modulos-e-camadas/README.md), ADR-0031 a ADR-0034).
 
 ## Mapa de domínio (produção)
 
@@ -162,13 +165,16 @@ Nada aqui está aprovado. "ADR proposto" significa que há uma proposta aguardan
 | Organização AWS, ambientes, domínio, IaC, compute | Contas, rede, roteamento, ferramenta de IaC, onde rodam os serviços | ADRs propostos (faixa ADR-0001 a ADR-0009) | `03-arquitetura/01-sistema/07-infraestrutura` |
 | Observabilidade e feature toggles | Logs, métricas, tracing, toggles com menor custo | ADRs propostos (faixa ADR-0010 a ADR-0014) | `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles` |
 | Identidade | Como o usuário autentica e como família/papel chegam ao token? | ADR-0015 proposto | `03-arquitetura/01-sistema/05-seguranca-e-autenticacao` |
-| Linguagem do back-end | Em que linguagem escrever serviços e agente? | ADR-0016 proposto | `03-arquitetura/02-por-componente/servicos-cqrs` |
+| Linguagem do back-end | Em que linguagem escrever serviços e agente? | ADR-0016 proposto (Node.js 26.14.0 pelo ADR-0034) | `03-arquitetura/02-por-componente/servicos-cqrs` |
 | Autenticação e escopo do agente | Como o agente age com as capacidades do usuário? | ADR-0017 proposto | `03-arquitetura/01-sistema/05-seguranca-e-autenticacao` |
 | Contratos CQRS | Formato de commands, queries e eventos; versionamento; idempotência | ADR-0018 proposto | `03-arquitetura/01-sistema/03-cqrs-e-eventos` |
 | Comunicação entre serviços e consistência | Como eventos trafegam e as projeções são atualizadas? | ADR-0019 proposto; atraso aceitável em `RNF-CQRS-CONS-001` (p95 <= 2 s) | `03-arquitetura/01-sistema/03-cqrs-e-eventos` |
 | Persistência | Event sourcing ou estado atual? Um banco por serviço? | ADR-0020 proposto | `03-arquitetura/01-sistema/04-dados` |
-| Frontends web | Stack e hospedagem de landing, web-app e backoffice | ADR-0021 proposto | `02-por-componente/` |
+| Frontends web | Stack e hospedagem de landing, web-app e backoffice | ADR-0021 proposto; linha do `web-app` substituída pelo ADR-0032 (webpack 5 + Module Federation, hexagonal) | `02-por-componente/`, `01-sistema/09-modulos-e-camadas` |
 | Mobile | Stack, versões mínimas, layout adaptativo | ADR-0022 proposto | `02-por-componente/app-*` |
+| Modularização dos apps mobile | Quais módulos técnicos e de domínio, camadas, regras de dependência, toolchain (Kotlin 2.5 / Swift 6.4.3) | ADR-0031 proposto | `01-sistema/09-modulos-e-camadas` |
+| Framework e estrutura dos microsserviços | Framework HTTP, camadas, template, logger, runtime Node 26 na Lambda | ADR-0033 proposto (Fastify hexagonal; risco `nodejs26.x` em `sa-east-1`) | `02-por-componente/servicos-cqrs`, `02-por-componente/api-agente` |
+| Monorepo JS/TS | Gerenciador de pacotes, versão do Node, TypeScript, testes, política de versões | ADR-0034 proposto (pnpm 12, Node 26.14.0, TS 7, versões exatas, lockfile único) | `01-sistema/09-modulos-e-camadas`, `07-devops` |
 | Convites | Como o link chega ao app (instalado ou não)? | ADR-0023 proposto | `03-arquitetura/01-sistema/06-integracoes` |
 | Provedor de LLM | Qual provedor, como isolar custos e dados enviados? | ADR-0024 proposto (modelo e região em aberto) | `03-arquitetura/01-sistema/06-integracoes` |
 | Dados de saúde e de menores | Classificação, criptografia, retenção, consentimento | Proposta em `03-arquitetura/01-sistema/04-dados`, alinhada a `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (ex.: conversas 90 dias, `RNF-PRIV-007`); retenção da auditoria e consentimento ainda em aberto | `03-arquitetura/01-sistema/04-dados` |

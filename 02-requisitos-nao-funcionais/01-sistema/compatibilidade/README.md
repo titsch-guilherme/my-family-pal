@@ -1,7 +1,7 @@
 ---
 id: RNF-COMPAT
 status: proposto
-deriva_de: [00-visao, 02-requisitos-nao-funcionais/README]
+deriva_de: [00-visao, 02-requisitos-nao-funcionais/README, ADR-0031, ADR-0032, ADR-0033, ADR-0034]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
 atualizado: 2026-12-07
 ---
@@ -9,7 +9,7 @@ atualizado: 2026-12-07
 
 ## Descrição
 
-Em quais plataformas, versões e dispositivos o My Family Pal precisa funcionar. Os apps são nativos (Kotlin/Jetpack Compose e Swift/SwiftUI); web e backoffice são React. Metas de versão são decisões do responsável (iteração 4); a cobertura de dispositivos é proposta.
+Em quais plataformas, versões e dispositivos o My Family Pal precisa funcionar. Os apps são nativos (Kotlin 2.5/Jetpack Compose e Swift 6.4.3/SwiftUI); web e backoffice são React 19.3.1; serviços e `api-agente` rodam em Node.js 26 (versões de toolchain em [`09-modulos-e-camadas`](../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#7-versões-de-toolchain-por-plataforma)). Metas de versão são decisões do responsável (iteração 4); a cobertura de dispositivos é proposta.
 
 ## Matriz de plataformas
 
@@ -31,31 +31,5 @@ Em quais plataformas, versões e dispositivos o My Family Pal precisa funcionar.
 | RNF-COMPAT-004 | Interface deve se adaptar a celular, tablet e dobrável sem perda de função | Janelas testadas | Compact/Medium/Expanded (Android window size classes); iPad com Split View e Stage Manager; dobrável nos estados aberto/fechado/meia-abertura | Testes de screenshot por classe de tamanho; revisão em dispositivo | app-android, app-ios | proposto |
 | RNF-COMPAT-005 | Contratos de API devem ser retrocompatíveis para versões de app ainda em uso | Versões de app suportadas simultaneamente | Backend aceita as 2 últimas versões principais dos apps; mudança quebrada exige nova versão do contrato | Testes de contrato (consumer-driven) no CI | servicos-cqrs, api-agente, apps | proposto |
 | RNF-COMPAT-006 | Usuários em versão não suportada devem receber orientação de atualização | Comportamento | Bloqueio gracioso com link para loja quando a versão estiver abaixo do mínimo configurável (feature toggle/remote config) | Teste manual por release | app-android, app-ios | proposto |
-
-## Cenários de qualidade
-
-### Cenário 1: dispositivo Android 11
-- Fonte: usuário com celular de entrada em Android 11.
-- Estímulo: instala e abre o app.
-- Resposta: todas as funções do MVP funcionam; recursos de APIs mais novas têm fallback.
-- Medida: RNF-COMPAT-001.
-
-### Cenário 2: tablet com janela redimensionada
-- Fonte: usuário de iPad usando Split View.
-- Estímulo: redimensiona a janela do app.
-- Resposta: layout se reorganiza sem perder estado nem corte de conteúdo.
-- Medida: RNF-COMPAT-004.
-
-## Estratégia de verificação
-
-Matriz de testes no CI (`codigo/`), dispositivos físicos de referência para release, `browserslist` e `minSdk` verificados por lint. Resultado registrado em `06-qualidade`.
-
-## Componentes afetados
-
-Todos os apps e frontends; backend pelo RNF-COMPAT-005. Específicos em [`../../02-por-componente/`](../../02-por-componente/README.md).
-
-## Perguntas em aberto
-
-- Haverá política formal de suporte a versões antigas de app (quantas versões)?
-- Suporte a Android sem Google Play Services (necessário para Crashlytics/login Google) está fora do escopo?
-- Navegadores no desktop: aceitar apenas N e N-1 ou também ESR do Firefox?
+| RNF-COMPAT-007 | O runtime de produção deve ter a mesma versão principal do toolchain de desenvolvimento e CI | Versão do runtime × `.nvmrc`/`.swift-version` | Serviços e `api-agente`: Node 26 em produção (`nodejs26.x` ou imagem de container com 26.14.0) e 26.14.0 no CI; iOS: CI compila com Swift 6.4.3 e os manifests aceitam no mínimo 6.2 (`swift-tools-version`); Android: Kotlin/AGP/Gradle do version catalog e wrapper | Verificação de versão no início de cada job de CI; teste de fumaça em `dev` registra a versão do runtime | servicos-cqrs, api-agente, app-ios, app-android | proposto |
+| RNF-COMPAT-008 | Shell e remotes do `web-app` implantados em momentos diferentes devem continuar funcionando juntos | Combinações shell × remote suportadas | Shell aceita a versão atual e a anterior do contrato de entrada dos remotes; bibliotecas singleton (`react`, `react-dom`, `react-router`, `@tanstack/react-query`, `@mfp/*`) na mesma versão em shell e remotes | Teste de contrato de cada remote no CI (contra o shell atual) e fumaça em `dev` após deploy de um remote isolado | web-app | proposto |

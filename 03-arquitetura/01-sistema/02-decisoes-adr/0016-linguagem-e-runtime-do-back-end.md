@@ -8,6 +8,8 @@ atualizado: 2026-12-07
 
 # ADR-0016 — Linguagem e runtime do back-end: TypeScript em Node.js (arm64)
 
+> Complementado por [ADR-0033](0033-microsservicos-fastify-hexagonal.md) (Fastify hexagonal, logger pino) e [ADR-0034](0034-monorepo-js-pnpm-node-26.md) (Node.js 26.14.0 fixado, workspace pnpm, TypeScript 7).
+
 ## Contexto
 
 - Serviços CQRS e `api-agente` rodam, na linha de base, em AWS Lambda (análise em `03-arquitetura/01-sistema/07-infraestrutura/analise-compute-microsservicos.md`). Cold start e custo por ms importam (custo tendendo a zero, escala horizontal).
@@ -17,7 +19,7 @@ atualizado: 2026-12-07
 
 ## Decisão
 
-Escrever os serviços CQRS e o `api-agente` em **TypeScript**, runtime **Node.js LTS** em **arm64** (Graviton), com **AWS Lambda Powertools for TypeScript** (logs estruturados, métricas, tracing, idempotência) e tipos gerados a partir de `codigo/contratos/`.
+Escrever os serviços CQRS e o `api-agente` em **TypeScript**, runtime **Node.js 26.14.0** (LTS; [ADR-0034](0034-monorepo-js-pnpm-node-26.md)) em **arm64** (Graviton), com **AWS Lambda Powertools for TypeScript** (métricas, tracing, idempotência; logs estruturados com pino, [ADR-0033](0033-microsservicos-fastify-hexagonal.md)) e tipos gerados a partir de `codigo/contratos/`.
 
 ## Alternativas consideradas
 
@@ -33,4 +35,4 @@ Escrever os serviços CQRS e o `api-agente` em **TypeScript**, runtime **Node.js
 - (+) Uma linguagem para back-end, web e (se escolhido em ADR de infraestrutura) IaC com CDK; tipos de contrato compartilhados.
 - (+) Cold start baixo em Lambda; bom suporte a response streaming para o agente.
 - (−) Se o framework de agente escolhido for melhor em Python, o `api-agente` pode ser exceção — exige novo ADR (ver pergunta em `03-arquitetura/02-por-componente/api-agente`).
-- Componentes: estrutura de monorepo TypeScript em `codigo/` (workspaces) a definir pelo escopo de componentes/devops.
+- Componentes: estrutura de monorepo TypeScript em `codigo/` (pnpm workspaces) definida no [ADR-0034](0034-monorepo-js-pnpm-node-26.md).

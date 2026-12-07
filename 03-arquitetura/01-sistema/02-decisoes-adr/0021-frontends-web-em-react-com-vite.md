@@ -8,6 +8,8 @@ atualizado: 2026-12-07
 
 # ADR-0021 — Frontends web em React + Vite: SPAs e landing pré-renderizada
 
+> **Linha do `web-app` substituída por [ADR-0032](0032-frontends-web-react-hexagonal-e-microfrontends.md)** (webpack 5 + Module Federation 2, shell + remotes por domínio). `landing-page` e `web-admin-app` continuam com Vite conforme este ADR; versões em [`09-modulos-e-camadas`](../09-modulos-e-camadas/README.md#7-versões-de-toolchain-por-plataforma).
+
 ## Contexto
 
 - Decisões do responsável: `web-admin-app` em React (invariante); `web-app` em **React "normal"** (SPA, não React Native) em `my-family-pal.com/app`; nova **landing-page** comercial em React em `my-family-pal.com` (e `www` → apex).
@@ -20,7 +22,7 @@ atualizado: 2026-12-07
 | Componente | Stack | Renderização | Hospedagem |
 |---|---|---|---|
 | `landing-page` | React + TypeScript + Vite | **Pré-renderização estática** no build (HTML por rota; ex.: React Router em modo framework com `prerender`, ou plugin SSG do Vite), hidratação mínima | Comportamento padrão `/` da distribuição do apex |
-| `web-app` | React + TypeScript + Vite | **SPA** com `base: /app/`; roteamento no cliente | Comportamento `/app/*` da distribuição do apex |
+| `web-app` | ~~React + TypeScript + Vite~~ → React + TypeScript + webpack 5 + Module Federation 2 (ADR-0032) | **SPA** sob `/app/` (shell + remotes em `/app/remotes/<id>/`); roteamento no cliente | Comportamento `/app/*` da distribuição do apex |
 | `web-admin-app` | React + TypeScript + Vite | SPA | Distribuição própria em `admin.` |
 
 Hospedagem (S3 privado + OAC, cache, SPA fallback por CloudFront Function): [ADR-0004](0004-frontends-estaticos-s3-cloudfront.md) — este ADR decide só a stack de aplicação.
@@ -39,7 +41,7 @@ Bibliotecas comuns propostas: React Router, TanStack Query (estado do servidor e
 
 ## Consequências
 
-- (+) Mesma stack nos três frontends; build estático; custo de hospedagem perto de zero.
+- (+) Mesma stack de aplicação nos três frontends (o bundler do `web-app` passou a ser webpack pelo ADR-0032); build estático; custo de hospedagem perto de zero.
 - (+) `/app`, `/api` e `/agent` no mesmo domínio: sem CORS para o web-app; cookies `SameSite=Strict` viáveis (token handler, ver `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`).
 - (−) CSP precisa ser específica por app (cabeçalhos por comportamento).
 - Componentes: arquitetura em `03-arquitetura/02-por-componente/{landing-page,web-app,web-admin-app}`; código em `codigo/apps/<c>`.

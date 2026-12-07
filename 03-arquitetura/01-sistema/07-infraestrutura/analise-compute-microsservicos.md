@@ -149,7 +149,7 @@ CloudFront /agent/*  →  AgentCore Runtime (sessão por conversa)  →  Bedrock
 
 - Formato das rotas e dos contratos: [`03-cqrs-e-eventos`](../03-cqrs-e-eventos/README.md). Arquitetura interna: [`02-por-componente/servicos-cqrs`](../../02-por-componente/servicos-cqrs/) e [`02-por-componente/api-agente`](../../02-por-componente/api-agente/).
 - Granularidade inicial: **uma função por lado por serviço** (roteamento interno por command/query). Separar um command específico em função própria só se ele precisar de memória, timeout ou permissão diferentes.
-- Runtime: arm64; linguagem proposta no [ADR-0016](../02-decisoes-adr/0016-linguagem-e-runtime-do-back-end.md): **TypeScript em Node.js LTS** (status `proposto`), que tem partida rápida sem SnapStart. SnapStart só entraria em jogo se uma exceção em JVM (Kotlin/Java) fosse aprovada por novo ADR.
+- Runtime: arm64; linguagem proposta no [ADR-0016](../02-decisoes-adr/0016-linguagem-e-runtime-do-back-end.md): **TypeScript em Node.js 26.14.0** (runtime `nodejs26.x` ou imagem de container, [ADR-0033](../02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md) e [ADR-0034](../02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md); status `proposto`), que tem partida rápida sem SnapStart. SnapStart só entraria em jogo se uma exceção em JVM (Kotlin/Java) fosse aprovada por novo ADR.
 - Concorrência reservada: teto no `api-agente` e nos consumidores de fila para proteger custo e dependências.
 
 ## Perguntas em aberto

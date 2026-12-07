@@ -43,7 +43,7 @@ flowchart LR
 
 | Etapa | Detalhe |
 |---|---|
-| Build | `codigo/apps/<app>/**`: instalar, lint, testes, build Vite (web-app com `base: '/app/'`), testes de acessibilidade básicos |
+| Build | `codigo/apps/<app>/**`: instalar (lockfile único, `--frozen-lockfile`), lint, testes, build (Vite na landing e no backoffice; webpack 5 + Module Federation no web-app, com um job por remote em `codigo/apps/web-app/modules/<id>` e deploy independente em `/app/remotes/<id>/` — [ADR-0032](../../03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md), [`07-devops`](../README.md#toolchains-fixados-e-jobs-de-ci-do-monorepo)), testes de acessibilidade básicos |
 | Artefato | `dist/` compactado, igual para todos os ambientes |
 | Deploy | Role `mfp-ci-deploy` da conta: (1) `s3 sync` dos assets com hash, `Cache-Control: immutable`, sem `--delete`; (2) `index.html` e arquivos sem hash com `no-cache`; (3) `config.json` vem do IaC do ambiente; (4) invalidação só dos arquivos sem hash |
 | Verificação | Synthetics/fumaça: `/`, `/app/`, `/.well-known/apple-app-site-association` retornam 200 com o tipo correto |
