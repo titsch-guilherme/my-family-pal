@@ -98,7 +98,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 
 | Item | Onde | Status |
 |---|---|---|
-| Capa (Cover) e símbolo provisório | [`../../marca/capa.html`](../../marca/capa.html) | rascunho |
+| Capa (Cover), símbolo e logotipo | [`../../marca/capa.html`](../../marca/capa.html), arquivos em [`../../marca/logotipo/`](../../marca/logotipo/) | símbolo decidido (2026-12-08); capa em rascunho |
 
 ## Componentes usados por tela
 
