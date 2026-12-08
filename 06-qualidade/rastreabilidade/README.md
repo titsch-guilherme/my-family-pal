@@ -1,14 +1,14 @@
 ---
 id: QUAL-RASTREABILIDADE
 status: rascunho
-deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
 afeta: [06-qualidade/estrategia-de-testes, 06-qualidade/validacoes, 07-devops/ci-cd, .github]
 atualizado: 2026-12-08
 ---
 
 # Rastreabilidade
 
-Matriz que liga **requisito → quem o implementa → contrato → qualidade exigida → decisão → tela → teste**. Cobre os módulos `01-identidade-e-familia`, `04-assistente-ia`, `02-alimentacao`, `03-saude-e-exercicios` e `05-backoffice`. Os três últimos ainda não têm catálogo de contratos: as linhas trazem placeholders `pendente (...)` e a ferramenta do assistente correspondente.
+Matriz que liga **requisito → quem o implementa → contrato → qualidade exigida → decisão → tela → teste**. Cobre os módulos `01-identidade-e-familia`, `04-assistente-ia`, `02-alimentacao`, `03-saude-e-exercicios`, `05-backoffice` e `06-landing-page`. Os três últimos ainda não têm catálogo de contratos: as linhas trazem placeholders `pendente (...)` e a ferramenta do assistente correspondente.
 
 ## Como ler e manter
 
@@ -283,6 +283,87 @@ Contratos: a **API administrativa** (`admin.my-family-pal.com/api/*`, ver `03-ar
 | RF-BKO-ASSIST-003 | Ver recusas e tentativas suspeitas | admin, agente | pendente (API admin → auditoria do `api-agente`) | RNF-AGENTE-SEG-006, RNF-AGENTE-SEG-011 | ADR-0010 | n/p | NI |
 | RF-BKO-ASSIST-004 | Revisão de qualidade por amostra [sugestão BKO-P-08] | admin, agente | pendente (API admin; acesso a conteúdo de conversa depende de BKO-P-08) | RNF-AGENTE-PRIV-001, RNF-PRIV-007, RNF-PRIV-013 | ADR-0014 | n/p | NI |
 | RF-BKO-ASSIST-005 | Acesso restrito e registro das consultas | admin | pendente (API admin; auditoria de operador) | RNF-PRIV-013, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0015 | n/p | NI |
+
+### 1.6 Landing page (`RF-LND-*`)
+
+Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md), todo `proposto` (iteração 2026-12-08). A landing é pública e sem login: **nenhuma linha tem ferramenta do assistente** e quase nenhuma tem contrato (a única chamada à API da landing é `QRY-GetInvitePreview`, da página de convite, que pertence a `RF-IDF-CONVITE-004`). Tela: nome da pasta em `05-design/telas/1-rascunho/landing-page/<Tela>/` (rascunho). A lista de espera é **hipótese** (PQ-009, PQ-232) e não tem contrato decidido.
+
+#### Página inicial (`pagina-inicial`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | land, web | — | RNF-LANDING-USAB-001, RNF-LANDING-I18N-001 | ADR-0003 | LandingInicio (cabeçalho em todas) | NI |
+| RF-LND-INICIO-002 | Proposta de valor e chamada principal (hero) | land | — | RNF-LANDING-DESEMP-001, RNF-LANDING-DESEMP-002 | ADR-0004, ADR-0027 | LandingInicio | NI |
+| RF-LND-INICIO-003 | Obter o app conforme o dispositivo [sugestão LND-P-07] | land, web | — | RNF-LANDING-USAB-001 | ADR-0003 | LandingInicio | NI |
+| RF-LND-INICIO-004 | Como funciona em 3 passos | land | — | RNF-LANDING-SEO-001 | — | LandingInicio | NI |
+| RF-LND-INICIO-005 | Módulos do produto | land | — | RNF-LANDING-SEO-001 | — | LandingInicio | NI |
+| RF-LND-INICIO-006 | Destaque do assistente AI Native | land | — | RNF-LANDING-SEO-001 | ADR-0017 | LandingInicio | NI |
+| RF-LND-INICIO-007 | Privacidade e menores | land | — | RNF-PRIV-011, RNF-PRIV-016 | — | LandingInicio | NI |
+| RF-LND-INICIO-008 | Em breve: módulos futuros [sugestão LND-P-06] | land | — | RNF-LANDING-SEO-001 | — | LandingInicio | NI |
+| RF-LND-INICIO-009 | Perguntas frequentes | land | — | RNF-LANDING-DESEMP-002, RNF-LANDING-USAB-001 | — | LandingInicio | NI |
+| RF-LND-INICIO-010 | Chamada final | land | — | RNF-LANDING-USAB-001 | — | LandingInicio | NI |
+| RF-LND-INICIO-011 | Rodapé | land | — | RNF-PRIV-011, RNF-PRIV-014 | — | LandingInicio (rodapé em todas) | NI |
+
+#### Recursos (`recursos`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-LND-RECURSOS-001 | Página de recursos com seções por módulo | land | — | RNF-LANDING-SEO-001, RNF-LANDING-DESEMP-001 | ADR-0032 | LandingRecursos | NI |
+| RF-LND-RECURSOS-002 | Seção Família e convites | land | — | RNF-LANDING-SEO-001 | — | LandingRecursos | NI |
+| RF-LND-RECURSOS-003 | Seção Alimentação | land | — | RNF-LANDING-SEO-001 | — | LandingRecursos | NI |
+| RF-LND-RECURSOS-004 | Seção Saúde e exercícios | land | — | RNF-LANDING-SEO-001 | — | LandingRecursos | NI |
+| RF-LND-RECURSOS-005 | Seção Assistente | land | — | RNF-LANDING-SEO-001 | ADR-0017 | LandingRecursos | NI |
+| RF-LND-RECURSOS-006 | Chamada para obter o app no fim da página | land, web | — | RNF-LANDING-USAB-001 | — | LandingRecursos | NI |
+
+#### Conteúdo legal (`conteudo-legal`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-LND-LEGAL-001 | Política de privacidade pública | land, and, ios, web | — | RNF-PRIV-011, RNF-PRIV-015, RNF-LANDING-SEO-001 | — | LandingPrivacidade | NI |
+| RF-LND-LEGAL-002 | Termos de uso públicos | land, and, ios, web | — | RNF-PRIV-011 | — | LandingPrivacidade (modelo) | NI |
+| RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | land, id-fam | — | RNF-PRIV-011, RNF-I18N-003 | — | LandingPrivacidade | NI |
+| RF-LND-LEGAL-004 | Página pública de exclusão de conta | land, web | — (exclusão por CMD-DeleteUserAccount no web-app, RF-IDF-AUTH-010) | RNF-PRIV-006, RNF-PRIV-012 | ADR-0015 | LandingExcluirConta | NI |
+| RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | land, and, ios, web | — | RNF-PRIV-011, RNF-LANDING-COMPAT-001 | ADR-0003 | n/p | NI |
+
+#### Consentimento de cookies (`consentimento-de-cookies`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-LND-COOKIES-001 | Aviso de cookies na primeira visita | land | — | RNF-PRIV-014, RNF-LANDING-PRIV-001 | ADR-0012 | LandingInicio (estado aviso) | NI |
+| RF-LND-COOKIES-002 | Aceitar ou recusar com o mesmo esforço | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado aviso) | NI |
+| RF-LND-COOKIES-003 | Medição só depois do consentimento | land | — | RNF-OBS-009, RNF-PRIV-008, RNF-LANDING-PRIV-001, RNF-LANDING-MANUT-001 | ADR-0012, ADR-0014, ADR-0023 | n/p | NI |
+| RF-LND-COOKIES-004 | Rever a escolha pelo rodapé | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (painel de preferências) | NI |
+| RF-LND-COOKIES-005 | Escolha lembrada e renovada [sugestão LND-P-10] | land, web | — | RNF-PRIV-014 | ADR-0012 | n/p | NI |
+| RF-LND-COOKIES-006 | Landing completa sem consentimento | land | — | RNF-PRIV-014, RNF-LANDING-ESCAL-001 | — | n/p | NI |
+
+#### Idioma e região (`idioma-e-regiao`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-LND-IDIOMA-001 | Todo o conteúdo em en-US e pt-BR | land | — | RNF-I18N-001, RNF-LANDING-I18N-001 | — | todas | NI |
+| RF-LND-IDIOMA-002 | Idioma da primeira visita [sugestão LND-P-02] | land | — | RNF-LANDING-I18N-001 | — | LandingInicio (estado sugestão de idioma) | NI |
+| RF-LND-IDIOMA-003 | Trocar o idioma na mesma página | land | — | RNF-LANDING-I18N-001 | — | todas (cabeçalho e rodapé) | NI |
+| RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores [sugestão LND-P-02] | land | — | RNF-LANDING-I18N-001, RNF-LANDING-SEO-001 | ADR-0003 | n/p | NI |
+| RF-LND-IDIOMA-005 | Idioma levado ao app [sugestão LND-P-02] | land, web | — | RNF-I18N-001 | — | n/p | NI |
+| RF-LND-IDIOMA-006 | Selos das lojas e formatos por idioma | land | — | RNF-I18N-003 | — | LandingInicio, LandingPrivacidade | NI |
+
+#### Lista de espera (`lista-de-espera`, hipótese)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-LND-ESPERA-001 | Modo lista de espera no lugar dos selos das lojas [sugestão LND-P-01] | land | — | RNF-LANDING-ESCAL-001 | ADR-0013 | LandingInicio (estado lista de espera) | NI |
+| RF-LND-ESPERA-002 | Inscrever o e-mail [sugestão LND-P-01] | land | pendente (PQ-232: contrato e serviço dono do dado) | RNF-PRIV-004, RNF-LANDING-PRIV-001 | pendente (PQ-232) | LandingInicio (estado lista de espera) | NI |
+| RF-LND-ESPERA-003 | Informar o uso do e-mail e registrar o consentimento [sugestão LND-P-01] | land | pendente (PQ-232) | RNF-PRIV-001, RNF-PRIV-004, RNF-PRIV-016 | pendente (PQ-232) | LandingInicio (estado lista de espera) | NI |
+| RF-LND-ESPERA-004 | Confirmar o e-mail [sugestão LND-P-01] | land | pendente (PQ-232) | RNF-PRIV-004 | pendente (PQ-232) | a definir | NI |
+| RF-LND-ESPERA-005 | Sair da lista [sugestão LND-P-01] | land | pendente (PQ-232) | RNF-PRIV-006 | pendente (PQ-232) | a definir | NI |
+| RF-LND-ESPERA-006 | Aviso de lançamento e fim do modo lista de espera [sugestão LND-P-01] | land | pendente (PQ-232) | RNF-PRIV-007 | pendente (PQ-232) | n/p (e-mail) | NI |
+
+#### Página não encontrada (`pagina-nao-encontrada`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-LND-INEXISTENTE-001 | Página 404 própria com caminhos de volta | land | — | RNF-LANDING-COMPAT-001, RNF-LANDING-SEO-001 | ADR-0003 | Landing404 | NI |
+| RF-LND-INEXISTENTE-002 | Endereços reservados não usam o 404 da landing | land, web | QRY-GetInvitePreview (na página de convite, RF-IDF-CONVITE-004) | RNF-LANDING-COMPAT-001 | ADR-0003, ADR-0023 | n/p | NI |
 
 ## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
 

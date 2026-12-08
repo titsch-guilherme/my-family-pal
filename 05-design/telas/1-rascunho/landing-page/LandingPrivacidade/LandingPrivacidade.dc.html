@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Landing: privacidade e termos (/privacidade/, /termos/)</title>
+<link rel="icon" href="../../../../marca/logotipo/favicon.svg" type="image/svg+xml">
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Fraunces:opsz,wght@9..144,600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+.proto.lp-root { width: 100%; min-height: 100vh; display: block; }
+.lp-page { display: flex; flex-direction: column; min-height: 100vh; }
+.lp-main { flex: 1; }
+.lp-main:focus { outline: none; }
+.lp-wrap { max-width: calc(var(--mfp-size-content-max) + 2 * var(--mfp-layout-margin-medium)); margin-inline: auto; padding-inline: var(--mfp-layout-margin-compact); box-sizing: border-box; }
+.lp-section { padding-block: var(--mfp-space-12); }
+.lp-h1 { margin: 0; font: 600 clamp(40px, 9vw, 76px)/1.02 var(--mfp-font-display); letter-spacing: -0.015em; text-wrap: balance; }
+.lp-h1--page { font-size: clamp(36px, 7vw, 56px); line-height: 1.06; }
+.lp-h2 { margin: 0; font: 600 clamp(30px, 5.4vw, 46px)/1.08 var(--mfp-font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.lp-h3 { margin: 0; font: var(--mfp-type-h3-weight) var(--mfp-type-h3-size)/var(--mfp-type-h3-line) var(--mfp-font-display); }
+.lp-lead { margin: 0; max-width: 34em; font: 400 18px/1.55 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.lp-body { margin: 0; max-width: 60ch; font: 400 16px/1.6 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.lp-strong { color: var(--mfp-text-primary); font-weight: 700; }
+@media (min-width: 600px) {
+  .lp-wrap { padding-inline: var(--mfp-layout-margin-medium); }
+}
+@media (min-width: 840px) {
+  .lp-section { padding-block: calc(var(--mfp-space-16) + var(--mfp-space-8)); }
+  .lp-lead { font-size: 20px; }
+}
+
+/* ConsentBanner (Banner + Button), fixo na base: compact = largura total; medium+ = cartão de até form-max */
+.lp-consent { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 45; max-height: calc(100vh - 24px); overflow-y: auto; border-radius: var(--mfp-radius-lg); }
+.lp-consent .mfp-banner { box-shadow: var(--mfp-shadow-overlay); background-color: var(--mfp-bg-surface-raised); background-image: linear-gradient(var(--_bg), var(--_bg)); }
+.lp-consent__prefs { display: flex; flex-direction: column; gap: var(--mfp-space-2); margin-top: var(--mfp-space-3); }
+.lp-consent__prefs .mfp-checkbox { align-items: flex-start; }
+@media (min-width: 600px) { .lp-consent { right: auto; left: 24px; bottom: 24px; width: min(var(--mfp-size-form-max), calc(100% - 48px)); } }
+
+/* Barra do protótipo (fora da página) */
+.lp-root .proto-dock--floating { width: min(340px, calc(100% - 32px)); }
+.lp-dock-pill { position: fixed; right: 16px; bottom: 16px; z-index: 50; }
+.lp-root:has(.lp-consent) .proto-dock--floating, .lp-root:has(.lp-consent) .lp-dock-pill { bottom: auto; top: 76px; }
+
+.lp-doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-8); padding-block: var(--mfp-space-10) var(--mfp-space-16); }
+.lp-doc__head { display: flex; flex-direction: column; gap: var(--mfp-space-4); max-width: 68ch; }
+.lp-doc__meta { margin: 0; font: 500 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.lp-toc__title { margin: 0 0 var(--mfp-space-2); font: 700 14px/1.3 var(--mfp-font-sans); }
+.lp-toc ol { margin: 0; padding: 0 0 0 1.4em; display: flex; flex-direction: column; font: 400 15px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.lp-toc li { padding-left: 4px; }
+.lp-toc a { display: inline-flex; align-items: center; min-height: var(--mfp-size-touch-min); color: var(--mfp-text-primary); text-decoration: none; }
+.lp-toc a:hover { text-decoration: underline; }
+.lp-toc--wide { display: none; }
+.lp-prose { max-width: 68ch; font: 400 17px/1.7 var(--mfp-font-sans); color: var(--mfp-text-primary); }
+.lp-prose section { scroll-margin-top: 84px; }
+.lp-prose section + section { margin-top: var(--mfp-space-10); }
+.lp-prose h2 { margin: 0 0 var(--mfp-space-3); font: var(--mfp-type-h2-weight) 26px/1.2 var(--mfp-font-display); }
+.lp-prose p { margin: 0; }
+.lp-prose p + p, .lp-prose ul + p, .lp-prose p + ul { margin-top: var(--mfp-space-4); }
+.lp-prose ul { margin: 0; padding-left: 1.3em; }
+.lp-prose li + li { margin-top: var(--mfp-space-2); }
+.lp-doc__aside .mfp-accordion__summary { font-size: 16px; }
+@media (min-width: 1040px) {
+  .lp-doc { grid-template-columns: 260px minmax(0, 1fr); column-gap: var(--mfp-space-16); padding-block: var(--mfp-space-16); }
+  .lp-doc__head { grid-column: 2; }
+  .lp-doc__aside { grid-column: 1; grid-row: 1 / span 2; }
+  .lp-doc__body { grid-column: 2; }
+  .lp-toc--wide { display: block; position: sticky; top: 88px; }
+  .lp-toc--compact { display: none; }
+}
+</style>
+</helmet>
+<div class="proto lp-root mfp-app" data-theme="{{theme}}" lang="{{htmlLang}}">
+  <div class="lp-page">
+  <a class="mfp-site-header__skip" href="#conteudo">{{c.skip}}</a>
+  <header class="mfp-site-header">
+    <div class="mfp-site-header__inner">
+      <a class="mfp-brand-logo mfp-site-header__brand" href="../LandingInicio/LandingInicio.dc.html" aria-label="{{c.homeAria}}">
+        <img class="mfp-brand-logo__light" src="../../../../marca/logotipo/logotipo-horizontal.svg" alt="" width="209" height="40">
+        <img class="mfp-brand-logo__dark" src="../../../../marca/logotipo/logotipo-horizontal-escuro.svg" alt="" width="209" height="40">
+      </a>
+      <nav class="mfp-site-header__nav" aria-label="{{c.navAria}}">
+        <ul class="mfp-site-header__list">
+          <sc-for list="{{c.nav}}" as="n"><li><a class="mfp-site-header__link" href="{{n.href}}" aria-current="{{n.current}}">{{n.label}}</a></li></sc-for>
+        </ul>
+      </nav>
+      <div class="mfp-site-header__actions">
+        <button type="button" class="mfp-site-header__link mfp-site-header__lang" lang="{{c.otherCode}}" aria-label="{{c.langAria}}" onClick="{{c.switchLang}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"></path></svg>{{c.otherLabel}}</button>
+        <sc-if value="{{c.showSignIn}}"><a class="mfp-button mfp-button--secondary mfp-button--sm" href="../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html">{{c.signIn}}</a></sc-if>
+        <button type="button" class="mfp-icon-button mfp-site-header__menu" aria-expanded="{{c.menuOpen}}" aria-controls="site-menu" aria-label="{{c.menuAria}}" onClick="{{c.toggleMenu}}"><sc-if value="{{c.menuIsOpen}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></sc-if><sc-if value="{{c.menuClosed}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if></button>
+      </div>
+    </div>
+    <sc-if value="{{c.menuIsOpen}}">
+      <div class="mfp-site-header__panel" id="site-menu">
+        <nav aria-label="{{c.navAria}}">
+          <ul class="mfp-site-header__list">
+            <sc-for list="{{c.nav}}" as="n"><li><a class="mfp-site-header__link" href="{{n.href}}" aria-current="{{n.current}}">{{n.label}}</a></li></sc-for>
+            <li><button type="button" class="mfp-site-header__link" lang="{{c.otherCode}}" aria-label="{{c.langAria}}" onClick="{{c.switchLang}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"></path></svg>{{c.otherLabel}}</button></li>
+          </ul>
+        </nav>
+      </div>
+    </sc-if>
+  </header>
+  <main class="lp-main" id="conteudo" tabindex="-1">
+
+    <div class="lp-wrap lp-doc">
+      <div class="lp-doc__head">
+        <h1 class="lp-h1 lp-h1--page">{{t.title}}</h1>
+        <p class="lp-doc__meta">{{t.meta}}</p>
+        <div class="mfp-banner mfp-banner--warning">
+          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></svg>
+          <div class="mfp-banner__content"><p class="mfp-banner__title">{{t.draftTitle}}</p><p class="mfp-banner__body">{{t.draftBody}}</p></div>
+        </div>
+        <p class="lp-lead">{{t.lead}}</p>
+      </div>
+      <aside class="lp-doc__aside">
+        <nav class="lp-toc lp-toc--wide" aria-labelledby="toc-t"><p class="lp-toc__title" id="toc-t">{{t.toc}}</p><ol><sc-for list="{{t.sections}}" as="s"><li><a href="{{s.href}}">{{s.title}}</a></li></sc-for></ol></nav>
+        <div class="mfp-accordion lp-toc lp-toc--compact">
+          <details class="mfp-accordion__item"><summary class="mfp-accordion__summary"><span>{{t.toc}}</span><span class="mfp-accordion__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+            <nav class="mfp-accordion__panel" aria-label="{{t.toc}}"><ol><sc-for list="{{t.sections}}" as="s"><li><a href="{{s.href}}">{{s.title}}</a></li></sc-for></ol></nav>
+          </details>
+        </div>
+      </aside>
+      <article class="lp-doc__body lp-prose" aria-label="{{t.title}}">
+        <sc-for list="{{t.sections}}" as="s">
+          <section id="{{s.id}}" aria-labelledby="{{s.hid}}">
+            <h2 id="{{s.hid}}">{{s.title}}</h2>
+            <sc-for list="{{s.paras}}" as="p"><p>{{p}}</p></sc-for>
+            <sc-if value="{{s.hasList}}"><ul><sc-for list="{{s.list}}" as="i"><li>{{i}}</li></sc-for></ul></sc-if>
+            <sc-if value="{{s.link}}"><p><a class="mfp-link" href="{{s.href2}}">{{s.link}}</a></p></sc-if>
+          </section>
+        </sc-for>
+      </article>
+    </div>
+  </main>
+  <footer class="mfp-site-footer">
+    <div class="mfp-site-footer__inner">
+      <div>
+        <a class="mfp-brand-logo mfp-site-footer__brand" href="../LandingInicio/LandingInicio.dc.html" aria-label="{{c.homeAria}}"><img src="../../../../marca/logotipo/logotipo-horizontal-escuro.svg" alt="" width="209" height="40"></a>
+        <p class="mfp-site-footer__tagline">{{c.tagline}}</p>
+      </div>
+      <div class="mfp-site-footer__cols">
+        <nav aria-labelledby="ft-prod"><p class="mfp-site-footer__title" id="ft-prod">{{c.fProduct}}</p>
+          <ul class="mfp-site-footer__list"><sc-for list="{{c.fProductLinks}}" as="l"><li><a class="mfp-site-footer__link" href="{{l.href}}" aria-current="{{l.current}}">{{l.label}}</a></li></sc-for></ul>
+        </nav>
+        <nav aria-labelledby="ft-legal"><p class="mfp-site-footer__title" id="ft-legal">{{c.fLegal}}</p>
+          <ul class="mfp-site-footer__list">
+            <sc-for list="{{c.fLegalLinks}}" as="l"><li><a class="mfp-site-footer__link" href="{{l.href}}" aria-current="{{l.current}}">{{l.label}}</a></li></sc-for>
+            <li><button type="button" class="mfp-site-footer__link" onClick="{{c.openConsent}}">{{c.fCookies}}</button></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="ft-lang"><p class="mfp-site-footer__title" id="ft-lang">{{c.fLang}}</p>
+          <ul class="mfp-site-footer__list"><sc-for list="{{c.langs}}" as="l"><li><button type="button" class="mfp-site-footer__link" lang="{{l.code}}" aria-current="{{l.current}}" onClick="{{l.pick}}">{{l.label}}</button></li></sc-for></ul>
+        </nav>
+      </div>
+      <p class="mfp-site-footer__legal">{{c.legal}}</p>
+    </div>
+  </footer>
+  </div>
+  <sc-if value="{{c.consentOpen}}">
+    <div class="lp-consent">
+      <section class="mfp-banner mfp-banner--info" role="region" aria-label="{{c.k.aria}}">
+        <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5zM8.5 13.5h.01M12 16.5h.01M15.5 14h.01M9 9h.01"></path></svg>
+        <div class="mfp-banner__content">
+          <p class="mfp-banner__title">{{c.k.title}}</p>
+          <p class="mfp-banner__body">{{c.k.body}} <a class="mfp-link" href="../LandingPrivacidade/LandingPrivacidade.dc.html">{{c.k.policy}}</a>.</p>
+          <sc-if value="{{c.consentPrefs}}">
+            <div class="lp-consent__prefs" role="group" aria-label="{{c.k.prefsAria}}">
+              <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" checked disabled><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{c.k.necTitle}}</span><span class="mfp-checkbox__description">{{c.k.necBody}}</span></span></label>
+              <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{c.k.anTitle}}</span><span class="mfp-checkbox__description">{{c.k.anBody}}</span></span></label>
+            </div>
+          </sc-if>
+          <div class="mfp-banner__actions">
+            <button type="button" class="mfp-button mfp-button--secondary mfp-button--sm" onClick="{{c.closeConsent}}">{{c.k.decline}}</button>
+            <sc-if value="{{c.consentNoPrefs}}"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" aria-expanded="false" onClick="{{c.showPrefs}}">{{c.k.prefs}}</button></sc-if>
+            <sc-if value="{{c.consentPrefs}}"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{c.closeConsent}}">{{c.k.save}}</button></sc-if>
+            <button type="button" class="mfp-button mfp-button--secondary mfp-button--sm" onClick="{{c.closeConsent}}">{{c.k.accept}}</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+  <sc-if value="{{dockOpen}}">
+  <div class="proto-dock proto-dock--floating" aria-label="Controles do protótipo (não fazem parte da página)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if><button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{hideDock}}">Ocultar</button></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{dockClosed}}"><button type="button" class="mfp-button mfp-button--outline mfp-button--sm lp-dock-pill" onClick="{{showDock}}">Protótipo</button></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const state = st.state || q.get('state') || 'privacidade';
+    const lang = st.lang || ((state === 'en-US' || q.get('lang') === 'en') ? 'en' : 'pt');
+    const en = lang === 'en';
+    const dockOpen = st.dock !== undefined ? st.dock : q.get('dock') !== '0';
+    const consentOpen = st.consent !== undefined ? st.consent : state === 'consentimento';
+    const menuOpen = !!st.menu;
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const setLang = (l) => () => this.setState({ lang: l, menu: false });
+    const P = {
+      inicio: '../LandingInicio/LandingInicio.dc.html',
+      recursos: '../LandingRecursos/LandingRecursos.dc.html',
+      privacidade: '../LandingPrivacidade/LandingPrivacidade.dc.html',
+      termos: '../LandingPrivacidade/LandingPrivacidade.dc.html?state=termos',
+      excluir: '../LandingExcluirConta/LandingExcluirConta.dc.html',
+      faq: '../LandingInicio/LandingInicio.dc.html#perguntas-frequentes',
+      app: '../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html'
+    };
+    const cur = (id) => (id === 'privacidade' ? 'page' : 'false');
+    const CT = en ? {
+      skip: 'Skip to content', homeAria: 'My Family Pal, home', navAria: 'Main', menuAria: menuOpen ? 'Close menu' : 'Open menu',
+      signIn: 'Sign in', otherLabel: 'Português', otherCode: 'pt-BR', langAria: 'Ver o site em português',
+      nav: [['recursos', 'Features'], ['privacidade', 'Privacy'], ['faq', 'FAQ']],
+      tagline: 'The family routine, all in one place.',
+      fProduct: 'Product', fLegal: 'Legal', fLang: 'Language', fCookies: 'Cookie preferences',
+      product: [['inicio', 'Home'], ['recursos', 'Features'], ['app', 'Open the web app']],
+      legalLinks: [['privacidade', 'Privacy Policy'], ['termos', 'Terms of Use'], ['excluir', 'Delete your account']],
+      legal: '© 2026 My Family Pal. My Family Pal helps families organize; it does not give medical or nutrition advice.',
+      k: { aria: 'Cookie consent', title: 'Cookies and usage analytics', body: 'We use Google Analytics to understand how the site is used and improve it. We only turn it on if you accept. Learn more in the', policy: 'Privacy Policy',
+        decline: 'Decline', prefs: 'Preferences', save: 'Save choices', accept: 'Accept', prefsAria: 'Cookie categories',
+        necTitle: 'Necessary', necBody: 'Keep the site working and remember this choice. Always on.', anTitle: 'Analytics (Google Analytics)', anBody: 'Counts visits and pages anonymously. Off unless you turn it on.' }
+    } : {
+      skip: 'Pular para o conteúdo', homeAria: 'My Family Pal, início', navAria: 'Principal', menuAria: menuOpen ? 'Fechar menu' : 'Abrir menu',
+      signIn: 'Entrar', otherLabel: 'English', otherCode: 'en-US', langAria: 'View the site in English',
+      nav: [['recursos', 'Recursos'], ['privacidade', 'Privacidade'], ['faq', 'Perguntas']],
+      tagline: 'A rotina da família, num só lugar.',
+      fProduct: 'Produto', fLegal: 'Legal', fLang: 'Idioma', fCookies: 'Preferências de cookies',
+      product: [['inicio', 'Início'], ['recursos', 'Recursos'], ['app', 'Abrir no navegador']],
+      legalLinks: [['privacidade', 'Política de privacidade'], ['termos', 'Termos de uso'], ['excluir', 'Excluir sua conta']],
+      legal: '© 2026 My Family Pal. O My Family Pal ajuda a família a se organizar; não faz orientação médica nem nutricional.',
+      k: { aria: 'Consentimento de cookies', title: 'Cookies e análise de uso', body: 'Usamos o Google Analytics para entender como o site é usado e melhorá-lo. Só ativamos se você aceitar. Saiba mais na', policy: 'Política de privacidade',
+        decline: 'Recusar', prefs: 'Preferências', save: 'Salvar escolhas', accept: 'Aceitar', prefsAria: 'Categorias de cookies',
+        necTitle: 'Necessários', necBody: 'Mantêm o site funcionando e guardam esta escolha. Sempre ativos.', anTitle: 'Análise (Google Analytics)', anBody: 'Conta visitas e páginas de forma anônima. Desligado, a menos que você ative.' }
+    };
+    const lk = (arr) => arr.map(([id, label]) => ({ label, href: P[id], current: cur(id) }));
+    const c = {
+      ...CT,
+      nav: lk(CT.nav), fProductLinks: lk(CT.product), fLegalLinks: lk(CT.legalLinks),
+      showSignIn: true,
+      menuOpen: String(menuOpen), menuIsOpen: menuOpen, menuClosed: !menuOpen, menuIcon: menuOpen ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16',
+      toggleMenu: () => this.setState({ menu: !menuOpen }),
+      switchLang: setLang(en ? 'pt' : 'en'),
+      langs: [['en', 'English', 'en-US'], ['pt', 'Português (Brasil)', 'pt-BR']].map(([id, label, code]) => ({ label, code, current: String(id === lang), pick: setLang(id) })),
+      consentOpen, consentPrefs: consentOpen && !!st.prefs, consentNoPrefs: consentOpen && !st.prefs,
+      openConsent: () => this.setState({ consent: true, prefs: false }),
+      closeConsent: () => this.setState({ consent: false, prefs: false }),
+      showPrefs: () => this.setState({ prefs: true })
+    };
+    const common = {
+      theme, themes, state, lang, en, c, htmlLang: en ? 'en-US' : 'pt-BR',
+      states: [['privacidade', 'Política de privacidade'], ['termos', 'Termos de uso (mesmo modelo)'], ['consentimento', 'Aviso de cookies aberto'], ['en-US', 'Em inglês (en-US)']].map(([id, label]) => ({ id, label })),
+      onState: (e) => { const v = e.target.value; this.setState({ state: v, consent: v === 'consentimento', prefs: false, lang: v === 'en-US' ? 'en' : (state === 'en-US' ? 'pt' : lang) }); },
+      dockOpen, dockClosed: !dockOpen,
+      hideDock: () => this.setState({ dock: false }), showDock: () => this.setState({ dock: true })
+    };
+
+    const TERMS = state === 'termos';
+    const S = (id, title, paras, list, link, href) => ({ id, hid: 'h-' + id, href: href || '', title, paras, list: list || [], hasList: !!(list && list.length), link: link || '' });
+    const priv = en ? {
+      title: 'Privacy Policy', toc: 'On this page', meta: 'Version 0.1 (draft). Effective December 8, 2026.',
+      draftTitle: 'Placeholder text', draftBody: 'This page shows the layout. The legal text is still being written and will be reviewed before launch.',
+      lead: 'This policy explains what My Family Pal collects, why, who can see it inside your family, and how to change your mind.',
+      sections: [
+        S('quem-somos', 'Who we are', ['My Family Pal is an app that helps families plan meals, track health and fitness, and get things done with an assistant. It is available on Android, iPhone and at my-family-pal.com/app.']),
+        S('dados-coletados', 'What we collect', ['We collect only what the app needs to work for your family:'], ['Your Google account name, email address and profile photo, used to sign you in.', 'What your family records: recipes, menus, goals, workouts, weight and measurements.', 'Messages you send to the assistant and the actions it takes for you.', 'Technical data such as device type and errors, to keep the app running.']),
+        S('como-usamos', 'How we use it', ['We use your data to provide the app to your family: to build the menu, show progress, and let the assistant act on your requests. We do not sell your data and we do not show ads based on it.']),
+        S('menores', 'Children’s data', ['A child’s profile is created and managed by the family’s administrators. A child does not need a Google account. Administrators are responsible for the information they enter about a child and can edit or delete it at any time.']),
+        S('saude', 'Health data', ['Goals, weight, measurements and workouts are sensitive. They are visible only inside your family: adults can see and edit each other’s information, and children’s data is managed by administrators. My Family Pal does not give medical or nutrition advice.']),
+        S('compartilhamento', 'Who we share with', ['We use service providers to run the app, such as cloud hosting, sign-in with Google and the language model behind the assistant. They process data only on our behalf. The final list of providers will be published here.']),
+        S('cookies', 'Cookies and analytics', ['The website uses necessary cookies to work and to remember your choice. Google Analytics is only turned on if you accept it in the cookie notice. You can change your choice at any time under Cookie preferences at the bottom of every page.']),
+        S('seus-direitos', 'Your rights and choices', ['You can see and correct your information in the app, download it, and delete your account. Depending on where you live, you may have other rights under local law.']),
+        S('exclusao', 'Account deletion and retention', ['When you delete your account, your account and your data inside the family are deleted. Some records may be kept for the time the law requires.'], null, 'How to delete your account', P.excluir),
+        S('contato', 'Contact and changes', ['Questions about privacy: privacy@my-family-pal.com. If we change this policy in a way that matters, we will tell you in the app before the change takes effect.'])
+      ]
+    } : {
+      title: 'Política de privacidade', toc: 'Nesta página', meta: 'Versão 0.1 (provisória). Vigente desde 8 de dezembro de 2026.',
+      draftTitle: 'Texto provisório', draftBody: 'Esta página mostra a forma. O texto jurídico ainda está sendo escrito e será revisado antes do lançamento.',
+      lead: 'Esta política explica o que o My Family Pal coleta, para quê, quem vê cada dado dentro da família e como mudar suas escolhas.',
+      sections: [
+        S('quem-somos', 'Quem somos', ['O My Family Pal é um app que ajuda a família a planejar a alimentação, acompanhar saúde e exercícios e resolver as coisas com um assistente. Está disponível para Android, iPhone e em my-family-pal.com/app.']),
+        S('dados-coletados', 'Que dados coletamos', ['Coletamos só o que o app precisa para funcionar para a sua família:'], ['Nome, e-mail e foto da sua conta Google, para você entrar.', 'O que a família registra: receitas, cardápios, metas, treinos, peso e medidas.', 'As mensagens que você manda ao assistente e as ações que ele faz por você.', 'Dados técnicos, como tipo de aparelho e erros, para manter o app funcionando.']),
+        S('como-usamos', 'Como usamos os dados', ['Usamos seus dados para oferecer o app à sua família: montar o cardápio, mostrar o progresso e deixar o assistente agir quando você pede. Não vendemos seus dados e não mostramos anúncios com base neles.']),
+        S('menores', 'Dados de menores', ['O perfil de uma criança é criado e cuidado pelos administradores da família. A criança não precisa de conta Google. Os administradores respondem pelas informações que registram sobre ela e podem editá-las ou apagá-las a qualquer momento.']),
+        S('saude', 'Dados de saúde', ['Metas, peso, medidas e treinos são dados sensíveis. Eles ficam visíveis só dentro da família: os adultos veem e editam as informações uns dos outros, e os dados das crianças ficam com os administradores. O My Family Pal não faz orientação médica nem nutricional.']),
+        S('compartilhamento', 'Com quem compartilhamos', ['Usamos fornecedores para operar o app, como hospedagem em nuvem, login com Google e o modelo de linguagem do assistente. Eles tratam os dados só em nosso nome. A lista final de fornecedores será publicada aqui.']),
+        S('cookies', 'Cookies e análise de uso', ['O site usa cookies necessários para funcionar e guardar a sua escolha. O Google Analytics só é ativado se você aceitar no aviso de cookies. Você muda a escolha quando quiser em Preferências de cookies, no rodapé de todas as páginas.']),
+        S('seus-direitos', 'Seus direitos e escolhas', ['Você pode ver e corrigir suas informações no app, baixar uma cópia e excluir a conta. Conforme o lugar onde você mora, a lei local pode garantir outros direitos.']),
+        S('exclusao', 'Exclusão da conta e retenção', ['Quando você exclui a conta, a conta e os seus dados dentro da família são excluídos. Alguns registros podem ser mantidos pelo prazo que a lei exigir.'], null, 'Como excluir a conta', P.excluir),
+        S('contato', 'Contato e mudanças nesta política', ['Dúvidas sobre privacidade: privacy@my-family-pal.com. Se mudarmos esta política de um jeito que importe, avisaremos no app antes de a mudança valer.'])
+      ]
+    };
+    const terms = en ? {
+      title: 'Terms of Use', toc: 'On this page', meta: 'Version 0.1 (draft). Effective December 8, 2026.',
+      draftTitle: 'Placeholder text', draftBody: 'This page shows the layout. The legal text is still being written and will be reviewed before launch.',
+      lead: 'These terms describe how you can use My Family Pal and what you can expect from us.',
+      sections: [
+        S('aceite', 'Accepting these terms', ['By signing in, you accept these terms and the Privacy Policy. If you don’t agree, don’t use the app.']),
+        S('conta', 'Your account and your family', ['You sign in with a Google account. Each account belongs to one family at a time. Administrators invite and manage members and are responsible for the children’s profiles they create.']),
+        S('assistente', 'Using the assistant', ['The assistant acts with your permissions and asks you to confirm before changing family data. Check its suggestions before relying on them.']),
+        S('nao-somos', 'What the app is not', ['My Family Pal organizes and tracks. It does not diagnose, prescribe diets or medication, or replace health professionals.']),
+        S('conteudo', 'Your content', ['Recipes, menus and records belong to your family. You give us permission to store and process them only to provide the app.']),
+        S('encerramento', 'Ending your use', ['You can delete your account at any time. We may suspend accounts that break these terms, and we will tell you why.'], null, 'How to delete your account', P.excluir),
+        S('contato-termos', 'Contact', ['Questions about these terms: hello@my-family-pal.com.'])
+      ]
+    } : {
+      title: 'Termos de uso', toc: 'Nesta página', meta: 'Versão 0.1 (provisória). Vigentes desde 8 de dezembro de 2026.',
+      draftTitle: 'Texto provisório', draftBody: 'Esta página mostra a forma. O texto jurídico ainda está sendo escrito e será revisado antes do lançamento.',
+      lead: 'Estes termos descrevem como você pode usar o My Family Pal e o que esperar de nós.',
+      sections: [
+        S('aceite', 'Aceite destes termos', ['Ao entrar, você aceita estes termos e a Política de privacidade. Se não concordar, não use o app.']),
+        S('conta', 'Sua conta e sua família', ['Você entra com uma conta Google. Cada conta participa de uma família por vez. Os administradores convidam e gerenciam os membros e respondem pelos perfis de crianças que criam.']),
+        S('assistente', 'Uso do assistente', ['O assistente age com as suas permissões e pede confirmação antes de mudar os dados da família. Confira as sugestões dele antes de confiar nelas.']),
+        S('nao-somos', 'O que o app não é', ['O My Family Pal organiza e acompanha. Não diagnostica, não prescreve dieta nem remédio e não substitui profissionais de saúde.']),
+        S('conteudo', 'Seu conteúdo', ['Receitas, cardápios e registros são da sua família. Você nos autoriza a guardá-los e tratá-los só para oferecer o app.']),
+        S('encerramento', 'Encerramento', ['Você pode excluir a conta quando quiser. Podemos suspender contas que descumpram estes termos, e diremos o motivo.'], null, 'Como excluir a conta', P.excluir),
+        S('contato-termos', 'Contato', ['Dúvidas sobre estes termos: hello@my-family-pal.com.'])
+      ]
+    };
+    const T = TERMS ? terms : priv;
+    T.sections = T.sections.map((s) => ({ ...s, href: '#' + s.id, linkHref: s.href }));
+    T.sections.forEach((s) => { s.href2 = s.linkHref; });
+    return { ...common, t: T, tbc: 'textos legais (PQ-051, LND-P-08), contato (LND-P-03)' };
+  }
+}
+</script>
+</body>
+</html>

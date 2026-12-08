@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SiteFooter — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.pv-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pv-narrow { max-width: 360px; }
+.pv{grid-template-columns:1fr}
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>SiteFooter (rascunho)</h1>
+  <p>Rodapé do site público sobre a faixa da marca: links legais, preferências de cookies e idioma.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div data-demo>
+      <div class="pv-group">
+        <h3>Rodapé sobre a faixa da marca (layout de uma coluna; em ≥ 840 a marca fica à esquerda das colunas)</h3>
+        <footer class="mfp-site-footer" style="border-radius:16px">
+          <div class="mfp-site-footer__inner" style="grid-template-columns:1fr;padding:32px 24px 24px">
+            <div><a class="mfp-brand-logo mfp-site-footer__brand" href="#" aria-label="My Family Pal, início"><img src="../../../../marca/logotipo/logotipo-horizontal-escuro.svg" alt="" width="209" height="40"></a><p class="mfp-site-footer__tagline">A rotina da família, num só lugar.</p></div>
+            <div class="mfp-site-footer__cols" style="grid-template-columns:1fr 1fr">
+              <nav aria-labelledby="pf-l"><p class="mfp-site-footer__title" id="pf-l">Legal</p><ul class="mfp-site-footer__list"><li><a class="mfp-site-footer__link" href="#" aria-current="page">Política de privacidade</a></li><li><a class="mfp-site-footer__link" href="#">Termos de uso</a></li><li><a class="mfp-site-footer__link" href="#">Excluir sua conta</a></li><li><button type="button" class="mfp-site-footer__link">Preferências de cookies</button></li></ul></nav>
+              <nav aria-labelledby="pf-i"><p class="mfp-site-footer__title" id="pf-i">Idioma</p><ul class="mfp-site-footer__list"><li><button type="button" class="mfp-site-footer__link" lang="en-US" aria-current="false">English</button></li><li><button type="button" class="mfp-site-footer__link is-focus" lang="pt-BR" aria-current="true">Português (Brasil)</button></li></ul></nav>
+            </div>
+            <p class="mfp-site-footer__legal">© 2026 My Family Pal.</p>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+  </section>
+</main>
+<script>
+/* Copia a demonstração do tema claro para o escuro: a marcação tem uma única fonte. */
+(function () {
+  var src = document.querySelector('[data-theme="light"] [data-demo]');
+  var dst = document.querySelector('[data-theme="dark"]');
+  if (!src || !dst) return;
+  var c = src.cloneNode(true);
+  c.querySelectorAll('[id]').forEach(function (e) { e.id += '-d'; });
+  c.querySelectorAll('[for]').forEach(function (e) { e.htmlFor += '-d'; });
+  c.querySelectorAll('input[name]').forEach(function (e) { e.name += '-d'; });
+  ['aria-labelledby', 'aria-describedby', 'aria-controls'].forEach(function (a) {
+    c.querySelectorAll('[' + a + ']').forEach(function (e) {
+      e.setAttribute(a, e.getAttribute(a).split(' ').map(function (x) { return x + '-d'; }).join(' '));
+    });
+  });
+  dst.appendChild(c);
+})();
+</script>
+</body>
+</html>

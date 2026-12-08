@@ -3,7 +3,7 @@ id: GOV-BACKLOG
 status: rascunho
 deriva_de: [00-visao/roadmap/README.md, 03-arquitetura/01-sistema/02-decisoes-adr/README.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 07-devops]
 afeta: [08-governanca/riscos, 06-qualidade/rastreabilidade]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # Backlog
@@ -117,8 +117,12 @@ Atualização (iteração 06): a **fundação de código** dos apps já existe e
 | `landing-page` React pré-renderizada (SSG), SEO técnico, CWV | ADR-0021, RNF-LANDING-* |
 | Política de privacidade e termos em pt-BR | RNF-PRIV-011 |
 | Analytics e consentimento de cookies (se adotados) | RNF-LANDING-PRIV-001 |
+| Requisitos funcionais da landing: página inicial, recursos, conteúdo legal (privacidade, termos, exclusão de conta), consentimento de cookies, idioma e região, lista de espera (hipótese), página não encontrada | [`01-requisitos-funcionais/06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md) (`RF-LND-*`, `proposto`) |
+| Telas e fluxo da landing | `05-design/telas/1-rascunho/landing-page/` (`LandingInicio`, `LandingRecursos`, `LandingPrivacidade`, `LandingExcluirConta`, `Landing404`) e `05-design/fluxos/1-rascunho/landing-page/01-visitante-ate-o-app/` |
 
-Depende de: EP-03. Bloqueado por: landing entra no lançamento ou antes (lista de espera), analytics, CMS vs repositório.
+Depende de: EP-03. Bloqueado por: landing entra no lançamento ou antes (lista de espera, PQ-009 e PQ-232), analytics, CMS vs repositório.
+
+Atualização (2026-12-08): o módulo de requisitos [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md) foi escrito (`proposto`, aguarda a revisão do responsável). Perguntas novas: PQ-232 (mecânica da lista de espera), PQ-233 (endereços por idioma), PQ-234 (contato público), PQ-235 (prova social), PQ-236 (seção "Em breve"), PQ-237 (destinos por aparelho); reaproveitadas: PQ-003, PQ-004, PQ-009, PQ-077, PQ-178 a PQ-180, PQ-201, PQ-205.
 
 Atualização (iteração 06): a fundação da `landing-page` (Vite com pré-renderização própria e fallback de convite) já existe em `codigo/apps/landing-page`; faltam ids das lojas, `.well-known` reais, página pública de exclusão de conta e cabeçalhos por ambiente (PQ-178, PQ-180 a PQ-182).
 

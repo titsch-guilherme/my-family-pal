@@ -94,6 +94,15 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | [ConfirmCard](2-em-revisao/ConfirmCard/README.md) | `mfp-confirm-card` + `--destructive`, `--resolved`; `__header`, `__title`, `__details`, `__actor`, `__actions` | ADR-0017 (`PendingAction`) | — |
 | [Composer](2-em-revisao/Composer/README.md) | `mfp-composer` + `--entry`; `__suggestions`, `__bar`, `__input`, `__context`, `__placeholder`, `__spark` | protótipo inicial (Assistente, Início) | — |
 
+### Site público (landing-page)
+
+| Componente | Classes principais | Origem | Situação |
+|---|---|---|---|
+| [SiteHeader](1-rascunho/SiteHeader/README.md) | `mfp-site-header`; `__skip`, `__inner`, `__brand`, `__nav`, `__list`, `__link` (`aria-current`), `__actions`, `__lang`, `__menu`, `__panel`; `mfp-brand-logo` (`__light`, `__dark`) | telas da landing-page (2026-12-08) | rascunho |
+| [SiteFooter](1-rascunho/SiteFooter/README.md) | `mfp-site-footer`; `__inner`, `__brand`, `__tagline`, `__cols`, `__title`, `__list`, `__link`, `__legal` | telas da landing-page | rascunho |
+| [StoreBadge](1-rascunho/StoreBadge/README.md) | `mfp-store-badges`; `mfp-store-badge`, `__icon`, `__small` (marcador do selo oficial) | `proto-store-badge` (ConviteWeb) | rascunho |
+| [Accordion](1-rascunho/Accordion/README.md) | `mfp-accordion`; `__item` (`<details>`), `__summary`, `__icon`, `__panel` | perguntas frequentes e sumário da landing | rascunho |
+
 ### Marca
 
 | Item | Onde | Status |

@@ -3,7 +3,7 @@ id: CAP-IA-FERRAMENTAS
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios]
 afeta: [api-agente, servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # catalogo-de-ferramentas
@@ -133,3 +133,7 @@ Observação: no protótipo inicial, o assistente registra o peso do Pedro a ped
 ## Catálogo — 05 Backoffice
 
 **Nenhuma ferramenta.** Operadores do backoffice não usam o assistente (`IA-P-12`); ver `01-requisitos-funcionais/05-backoffice/capacidades/*/uso-via-assistente`. O assistente da família só **lê** o catálogo base pelas ferramentas de alimentos acima.
+
+## Catálogo — 06 Landing page
+
+**Nenhuma ferramenta** (proposto em 2026-12-08). A landing é pública e sem login: não há usuário autenticado cujas capacidades o assistente possa herdar (`RF-IA-LIMITES-001`, ADR-0017), e ela não opera dados da família. Os exemplos do assistente publicados na landing precisam corresponder a ferramentas deste catálogo em produção (`RN-LND-INICIO-011`, `RN-LND-RECURSOS-005`); ver `01-requisitos-funcionais/06-landing-page/capacidades/*/uso-via-assistente`.

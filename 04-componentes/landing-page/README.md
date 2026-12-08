@@ -1,9 +1,9 @@
 ---
 id: COMP-landing-page
 status: rascunho
-deriva_de: [03-arquitetura/02-por-componente/landing-page, 02-requisitos-nao-funcionais/02-por-componente/landing-page, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0003, ADR-0021, ADR-0023, ADR-0032]
+deriva_de: [01-requisitos-funcionais/06-landing-page, 03-arquitetura/02-por-componente/landing-page, 02-requisitos-nao-funcionais/02-por-componente/landing-page, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0003, ADR-0021, ADR-0023, ADR-0032]
 afeta: [web-app, app-android, app-ios]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # landing-page
@@ -22,7 +22,7 @@ Conteúdo comercial do produto. Também hospeda a página de fallback de convite
 
 ## Requisitos de origem
 
-- RF: `00-visao/` (proposta de valor, personas) e `01-requisitos-funcionais/01-identidade-e-familia` (convites)
+- RF: [`01-requisitos-funcionais/06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md) (`RF-LND-*`, `proposto`: página inicial, recursos, conteúdo legal, consentimento de cookies, idioma e região, lista de espera como hipótese, página não encontrada); `01-requisitos-funcionais/01-identidade-e-familia` (convites: página `/invite/{token}`, `RF-IDF-CONVITE-004`); `00-visao/` (proposta de valor, personas, `VIS-JOR-01`)
 - RNF específicos do componente: desempenho (SEO e Core Web Vitals), usabilidade-e-acessibilidade, internacionalização, manutenibilidade (RNF-LANDING-MANUT-001), `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`
 
 ## Arquitetura, RNF e código
