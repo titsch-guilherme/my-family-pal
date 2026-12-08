@@ -26,12 +26,13 @@ O argumento é o módulo: `01-identidade-e-familia`, `identidade-e-familia`, `01
    - `X de Y` RFs prontos e a evolução em relação à auditoria anterior, se houver;
    - os 5 a 8 artefatos que mais destravam RFs (tabela "O que falta, por artefato"), separando **ausentes** (precisam ser criados) de **existentes aguardando aprovação**;
    - perguntas a confirmar e decisões adiadas que bloqueiam;
-   - itens alterados depois da última decisão (precisam de nova revisão).
-5. Sugira o próximo passo: em geral, uma rodada de revisão holística com `/revisar-requisito <modulo>`, começando pelos componentes (telas só são aprovadas com componentes aprovados; fluxos, com telas aprovadas).
+   - itens alterados depois da última decisão (precisam de nova revisão). Destaque as **aprovações invalidadas**: itens aprovados cujo conteúdo mudou deixam de contar como aprovados, mesmo com o documento ainda em `aprovado`.
+5. Se houver aprovações invalidadas, sugira primeiro `revisao_requisitos.py reabrir <modulo>`, que mostra o que volta para `proposto`/`2-em-revisao`, e o `--propagar` só com o OK do responsável (passos em `10-revisoes-de-requisitos/README.md`, "Item aprovado que muda"). Se algum desses RFs já tem registro em `06-qualidade/validacoes`, cite `validacao.py impacto <modulo>`.
+6. Sugira o próximo passo: em geral, uma rodada de revisão holística com `/revisar-requisito <modulo>`, começando pelos componentes (telas só são aprovadas com componentes aprovados; fluxos, com telas aprovadas).
 
 ## Regras
 
-- A auditoria não altera documentos fora de `10-revisoes-de-requisitos/`. Não mova designs nem mude status aqui.
+- A auditoria não altera documentos fora de `10-revisoes-de-requisitos/`. Não mova designs nem mude status aqui (para isso existe `reabrir --propagar`, com confirmação).
 - Uma auditoria por dia por módulo: rodar de novo no mesmo dia substitui a do dia.
 - Os HTMLs são gerados: não edite à mão; mude a fonte ou o script.
 - Se o pedido envolver mais de um módulo, rode uma auditoria por módulo.

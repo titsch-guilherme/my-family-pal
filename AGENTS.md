@@ -95,7 +95,8 @@ myfamilypal/
 │   └── servicos-cqrs/             um serviço por domínio
 ├── 05-design/                     design system, telas, fluxos, marca, conversa; componentes, telas e fluxos
 │                                  ficam em pastas de etapa: 1-rascunho → 2-em-revisao → 3-aprovado
-├── 06-qualidade/                  estratégia de testes, avaliação do assistente, rastreabilidade
+├── 06-qualidade/                  estratégia de testes, avaliação do assistente, rastreabilidade e
+│                                  validacoes/ (registro por RF/RNF: critério → teste → execução → evidência)
 ├── 07-devops/                     ambientes, ci-cd, infra como código, operação
 ├── 08-governanca/                 riscos, backlog e perguntas em aberto, atas e decisões, pesquisas
 ├── 09-memoria-multi-sessao/       log de cada iteração, resumo, decisões adiadas e regras de aging
@@ -131,7 +132,7 @@ Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page
 | `04-componentes` | Ficha do componente (responsabilidade, URLs, links para RF/RNF/arquitetura/código), decisões locais de implementação, runbook | Código (vai em `codigo/`); arquitetura do componente (vai em `03/02-por-componente`) |
 | `codigo` | Código, testes, schemas de contratos, IaC, pacotes compartilhados | Documentação de produto ou arquitetura |
 | `05-design` | Tokens, componentes visuais, telas, fluxos, marca (componentes, telas e fluxos na pasta da etapa: `1-rascunho`, `2-em-revisao`, `3-aprovado`) | Regras de negócio |
-| `06-qualidade` | Estratégia, conjuntos de avaliação, matriz de rastreabilidade | Testes de um componente específico (ficam em `codigo/<...>/tests`) |
+| `06-qualidade` | Estratégia, conjuntos de avaliação, matriz de rastreabilidade, registros de validação por requisito (`validacoes/<modulo>/<capacidade>/<RF>.md`: critério → teste → execução → link da evidência) | Testes de um componente específico (ficam em `codigo/<...>/tests`); binários de evidência (ficam no PR, ADR-0036) |
 | `07-devops` | Pipelines, ambientes, infra, runbooks globais | Runbook de um único componente (fica em `04-componentes/<c>/docs/runbook`) |
 | `08-governanca` | Riscos, backlog, registro de perguntas em aberto, atas, pesquisas | Qualquer requisito vigente |
 | `09-memoria-multi-sessao` | Log por iteração, resumo do estado atual | Requisitos ou decisões (só links para eles) |
@@ -153,7 +154,7 @@ O fluxo normal desce na hierarquia. Cada transição tem um critério de passage
 06-qualidade  (rastreabilidade atualizada) → 07-devops (entrega em dev, depois prod)
 ```
 
-`05-design` acompanha as etapas 01 a 04. **Só componentes, telas e fluxos em `3-aprovado/` podem ser implementados**; a etapa muda com `05-design/_ferramentas/design_status.py` (ciclo em `05-design/README.md`). Para revisar um módulo de uma vez (RF, perguntas, ADRs, componentes, telas e fluxos), use as skills `/auditar-requisito` e `/revisar-requisito` (`10-revisoes-de-requisitos/README.md`). `08-governanca` registra o que aconteceu em qualquer etapa. `09-memoria-multi-sessao` registra cada iteração de trabalho.
+`05-design` acompanha as etapas 01 a 04. **Só componentes, telas e fluxos em `3-aprovado/` podem ser implementados**; a etapa muda com `05-design/_ferramentas/design_status.py` (ciclo em `05-design/README.md`). Para revisar um módulo de uma vez (RF, perguntas, ADRs, componentes, telas e fluxos), use as skills `/auditar-requisito` e `/revisar-requisito` (`10-revisoes-de-requisitos/README.md`). Na outra ponta, para provar que o código atende cada RF implementado, use `/validar-requisito` (`06-qualidade/validacoes/README.md`). `08-governanca` registra o que aconteceu em qualquer etapa. `09-memoria-multi-sessao` registra cada iteração de trabalho.
 
 ### Critérios de passagem
 
@@ -163,8 +164,8 @@ O fluxo normal desce na hierarquia. Cada transição tem um critério de passage
 | Requisitos → Arquitetura | Histórias com critério de aceite; RNF com métrica; campo "uso via assistente" preenchido | ADR, contrato de command/query/evento, atualização do modelo de dados |
 | Design → Componentes | Componente, tela ou fluxo em `05-design/**/3-aprovado/` (tela exige componentes aprovados; fluxo exige telas aprovadas) | Implementação do design system e das telas em `codigo/` |
 | Arquitetura → Componentes | ADR com status `aprovado`; contrato no catálogo de `03-arquitetura/01-sistema/03-cqrs-e-eventos` e schema em `codigo/contratos/` | Ficha atualizada em `04-componentes/<c>`, depois código e testes em `codigo/` |
-| Componentes → Qualidade | Testes cobrem os critérios de aceite | Linha na matriz de `06-qualidade/rastreabilidade` |
-| Qualidade → DevOps | Rastreabilidade completa e RNF verificados | Pipeline/ambiente atualizado |
+| Componentes → Qualidade | Testes cobrem os critérios de aceite (cada cenário Gherkin ligado a um teste com execução aprovada) | Registro em `06-qualidade/validacoes/<modulo>/<capacidade>/<RF>.md` (`validacao.py novo`/`verificar`) e coluna "Teste" da matriz regerada (`validacao.py indice --matriz`) |
+| Qualidade → DevOps | Rastreabilidade completa (registros dos RF da entrega em `automatizado` ou acima, sem erro no `validacao.py verificar`) e RNF verificados | Pipeline/ambiente atualizado; nova execução no registro após o deploy (`verificado em dev`/`prod`) |
 
 ### Fluxo de retorno (feedback para cima)
 
@@ -175,6 +176,8 @@ Quando a implementação revela algo que os níveis superiores não previam:
 3. Após aprovação, desça a mudança pelo fluxo normal.
 4. Nunca resolva só no código e deixe a documentação superior desatualizada.
 
+**Mudança em algo já validado** (história, cenário, regra de negócio, contrato, tela, componente ou fluxo de um RF com registro em `06-qualidade/validacoes`): a mudança é feita na casa do artefato, e o registro fica **⚠ revalidar** sozinho, pelo hash. Se o item estava aprovado numa rodada de revisão, **a aprovação é invalidada** pelo mesmo hash: a auditoria deixa de contá-lo, e `revisao_requisitos.py reabrir <modulo> --propagar` (com o OK do responsável) volta o status (RF → `proposto`, design → `2-em-revisao`) para a próxima rodada. O PR da mudança cola a saída de `validacao.py impacto`. O PR de código reexecuta ou justifica cada critério afetado e fecha a rodada com `validacao.py revalidar`. Nada da validação anterior é apagado. Regras em `06-qualidade/validacoes/README.md` ("Revisitar a validação quando algo muda").
+
 ## 5. Receitas por tipo de mudança
 
 **Nova funcionalidade**
@@ -183,7 +186,7 @@ Quando a implementação revela algo que os níveis superiores não previam:
 3. Verifique RNF afetados em `02-requisitos-nao-funcionais/01-sistema` e em `02-por-componente`; crie ou ajuste.
 4. Se exigir novo contrato, abra ADR (se for decisão estrutural) e registre o contrato no catálogo de `03-arquitetura/01-sistema/03-cqrs-e-eventos` e o schema em `codigo/contratos/`.
 5. Atualize o catálogo de ferramentas do assistente em `01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas`.
-6. Implemente em `codigo/` e atualize a rastreabilidade.
+6. Crie o registro de validação do RF (`python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo <RF>`), implemente em `codigo/` com testes que citam o RF, registre as execuções e regere índice e matriz (`/validar-requisito`).
 
 **Novo requisito não funcional:** decida se é de sistema (`01-sistema/<atributo>`) ou de componente (`02-por-componente/<c>`); copie `_template-atributo`, defina métrica, meta e verificação, liste componentes afetados e atualize `06-qualidade`.
 
@@ -250,7 +253,7 @@ atualizado: 2026-12-07
 4. **Respeite a hierarquia:** não altere um nível superior para justificar uma mudança inferior sem registrar a proposta e obter aprovação.
 5. **Não invente requisitos:** se algo estiver ausente ou ambíguo, registre em `08-governanca/backlog/perguntas-em-aberto.md` e pergunte ao responsável.
 6. **Preserve as invariantes** da seção 1. Mudar uma delas exige ADR aprovado.
-7. **Mantenha a rastreabilidade:** toda entrega deve citar o RF/RNF de origem e atualizar `06-qualidade/rastreabilidade`.
+7. **Mantenha a rastreabilidade:** toda entrega deve citar o RF/RNF de origem e manter o **registro de validação** em `06-qualidade/validacoes/` (cada critério de aceite → teste → execução com SHA → run da CI ou PR com evidência). A coluna "Teste" da matriz de `06-qualidade/rastreabilidade` é gerada a partir dele (`validacao.py indice <modulo> --matriz`); não a edite à mão.
 8. **Segurança do agente:** o `api-agente` nunca acessa dados diretamente. Só usa as ferramentas expostas pelos contratos CQRS, com o token do usuário, e ações destrutivas ou sensíveis exigem confirmação (ver `01-requisitos-funcionais/04-assistente-ia` e ADR-0017).
 9. **Mudanças pequenas e revisáveis:** uma mudança lógica por vez, com o que mudou e por quê.
 10. **Sem segredos no repositório:** credenciais, tokens e dados reais de usuários nunca entram nos arquivos.
@@ -265,7 +268,7 @@ atualizado: 2026-12-07
 - [ ] Os níveis superiores continuam consistentes com o que foi feito?
 - [ ] "Uso via assistente" preenchido para toda capacidade nova ou alterada?
 - [ ] RNF afetados revisados (sistema e componente)?
-- [ ] Rastreabilidade, READMEs e índice de ADRs atualizados?
+- [ ] Rastreabilidade, READMEs e índice de ADRs atualizados? Se implementou ou testou um RF/RNF: registro em `06-qualidade/validacoes/` atualizado e `validacao.py verificar` sem erro? Se mudou história, regra, contrato, tela, componente ou fluxo: saída de `validacao.py impacto` no PR?
 - [ ] Se mexeu em código: testes e checagens de arquitetura da plataforma verdes (comandos em `07-devops/README.md`, "Comandos de verificação") e versões novas registradas em `09-modulos-e-camadas` §7?
 - [ ] Perguntas novas registradas em `08-governanca/backlog/perguntas-em-aberto.md`?
 - [ ] Log da iteração e `RESUMO.md` atualizados em `09-memoria-multi-sessao`? Decisões adiadas registradas em `decisoes-adiadas.md`?

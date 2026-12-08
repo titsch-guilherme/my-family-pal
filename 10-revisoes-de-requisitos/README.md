@@ -3,7 +3,7 @@ id: REV-README
 status: proposto
 deriva_de: [AGENTS.md, 01-requisitos-funcionais, 05-design/README.md, 06-qualidade/rastreabilidade, 98-prompt/2026-12-08-005-revisao-estruturada-requisitos.md]
 afeta: [01-requisitos-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design, .claude/skills]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # 10-revisoes-de-requisitos
@@ -25,6 +25,7 @@ As duas usam o mesmo script, só com a biblioteca padrão do Python:
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py auditar   <modulo>
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py revisar   <modulo> [--revisor "Nome"]
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar <modulo> <decisoes.json> [--propagar]
+python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir   <modulo> [--propagar]   # aprovados alterados depois
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py coletar   <modulo>   # inventário + auditoria em JSON
 ```
 
@@ -54,7 +55,7 @@ Sem nenhuma verificação em **falta** (os avisos não bloqueiam). Critérios do
 | Grupo | Verificação | Falta quando |
 |---|---|---|
 | Requisito | História com critérios de aceite | Sem seção ou sem Gherkin |
-| | Requisito aprovado | Status `rascunho`/`proposto` e sem aprovação numa rodada (ou rejeitado) |
+| | Requisito aprovado | Status `rascunho`/`proposto` e sem aprovação numa rodada (ou rejeitado), **ou aprovado e alterado depois** (a aprovação é invalidada mesmo que o documento ainda diga `aprovado`) |
 | | Sem sugestão a confirmar | O RF usa `[sugestão XXX-P-NN]` ainda não decidida |
 | | Uso via assistente | Documento vazio (invariante 5) |
 | Arquitetura | Linha na matriz | RF ausente de `06-qualidade/rastreabilidade` |
@@ -80,7 +81,20 @@ Avisos: RF sem regra de negócio, não citado no uso via assistente, RNF não en
    - perguntas em aberto, capacidades e o módulo ficam como ações **manuais** (ata, registro de perguntas, `decisoes-adiadas.md`), listadas na saída.
 6. Rode `auditar` de novo para fechar a rodada com a nova fotografia da prontidão.
 
-**Mudou depois da decisão?** Cada decisão guarda o hash do conteúdo revisado (sem front matter e sem o nome da pasta de etapa). Se o item mudar, a auditoria o lista em "Alterados depois da última decisão" e a próxima página de revisão mostra o aviso: a aprovação antiga não vale mais.
+## Item aprovado que muda: a aprovação é invalidada
+
+Cada decisão guarda o hash do conteúdo revisado (sem front matter e sem o nome da pasta de etapa). Mudar o **conteúdo** de um item aprovado (RF, ADR, componente, tela, fluxo, capacidade, pergunta) **invalida a aprovação**:
+
+1. **A auditoria deixa de contar o item como aprovado**, mesmo com o documento ainda em `aprovado` ou o design em `3-aprovado/`. O RF deixa de estar pronto para desenvolvimento, e o mesmo vale para os RFs que dependem da tela, do componente, do fluxo ou do ADR alterado. O item aparece em "Alterados depois da última decisão" com a marca **aprovação invalidada**.
+2. **`reabrir <modulo>`** lista os itens nessa situação e o que volta. Com a confirmação do responsável, **`reabrir <modulo> --propagar`** grava `invalidado` no histórico do item em `estado.json` (a aprovação antiga continua no histórico) e volta o status na casa do artefato:
+   - RF `aprovado`/`implementado` → `proposto` na tabela da capacidade;
+   - componente, tela ou fluxo em `3-aprovado/` → `2-em-revisao/` (`design_status.py`, regra 4 de `05-design/README.md`);
+   - ADR aprovado → ação manual: um ADR aprovado não é editado, então reverta a edição ou abra um ADR que o substitua;
+   - capacidade, módulo e pergunta → ações manuais listadas na saída.
+3. O item volta na **próxima rodada** (`revisar`), e a página mostra "aprovação invalidada" como última decisão. A nova aprovação é registrada e propagada como qualquer outra.
+4. **Validação:** o **mesmo hash** marca como **⚠ revalidar** os registros de [`06-qualidade/validacoes`](../06-qualidade/validacoes/README.md) que provaram o item. Reaprovar não revalida o código: a revalidação vem dos testes (`validacao.py revalidar`), no PR que implementa a mudança. A ordem é: mudança → `reabrir` → nova rodada → implementação → `revalidar`.
+
+Regras de negócio entram no hash da **capacidade**, não no do RF. Mudar uma RN invalida a aprovação da capacidade e deixa como ⚠ revalidar os RFs que a regra cita. O **mesmo hash** marca como **⚠ revalidar** os registros de [`06-qualidade/validacoes`](../06-qualidade/validacoes/README.md) que provaram aquele item. Reaprovar o item não revalida o código: a revalidação vem dos testes (`validacao.py revalidar`), no PR que implementa a mudança.
 
 ## Estrutura
 

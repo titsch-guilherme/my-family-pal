@@ -16,7 +16,13 @@ Uso (a partir da raiz do repositório; só biblioteca padrão):
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py auditar 01-identidade-e-familia
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py revisar 01-identidade-e-familia [--revisor "Nome"]
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar 01-identidade-e-familia <decisoes.json> [--propagar]
+    python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir 01-identidade-e-familia [--propagar]
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py coletar 01-identidade-e-familia   # JSON do inventário
+
+Um item aprovado numa rodada e alterado depois (hash diferente do aprovado) perde a
+aprovação: a auditoria deixa de contá-lo como aprovado, mesmo que o documento ainda
+diga `aprovado` ou que o design esteja em `3-aprovado/`. `reabrir --propagar` registra
+a invalidação no `estado.json` e volta o status na casa do artefato.
 
 O módulo pode ser informado como `01-identidade-e-familia`, `identidade-e-familia`,
 a sigla (`IDF`) ou o caminho da pasta.
@@ -46,6 +52,7 @@ CONTRATOS_DIR = "codigo/contratos"
 RNF_DIR = "02-requisitos-nao-funcionais"
 ADIADAS = "09-memoria-multi-sessao/decisoes-adiadas.md"
 DESIGN_STATUS = "05-design/_ferramentas/design_status.py"
+PASTA_VAL = "06-qualidade/validacoes"
 COMP_DIR = "05-design/design-system/componentes"
 TELA_DIR = "05-design/telas"
 FLUXO_DIR = "05-design/fluxos"
@@ -568,6 +575,18 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         s = sit.get(chave, {})
         return s.get("decisao") == "rejeitado" and not s.get("alterado")
 
+    def invalidada(chave: str) -> bool:
+        """Aprovado numa rodada e alterado depois (ou já reaberto): a aprovação não vale."""
+        s = sit.get(chave, {})
+        return (s.get("decisao") == "aprovado" and s.get("alterado")) or s.get("decisao") == "invalidado"
+
+    def motivo_inv(chave: str) -> str:
+        s = sit.get(chave, {})
+        if s.get("decisao") == "invalidado":
+            return f"aprovação invalidada em {s.get('data') or '?'} (alterado depois de aprovado); aguarda nova rodada de revisão"
+        return (f"aprovado em {s.get('rodada') or '?'} e alterado depois: aprovação invalidada; "
+                "`reabrir --propagar` volta o status")
+
     # bloqueios por artefato: chave -> {rotulo, tipo, situacao, rfs}
     bloqueios: dict[str, dict] = {}
 
@@ -609,6 +628,10 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         if rejeitado_rev(f"RF:{rid}"):
             ck("Requisito", "aprovado", "Requisito aprovado", FALHA, f"Rejeitado na rodada {sit[f'RF:{rid}']['rodada']}: {sit[f'RF:{rid}']['feedback']}")
             bloqueio(f"RF:{rid}", "RF", f"{rid} — {rf['titulo']}", "rejeitado (retrabalho)", rid)
+        elif invalidada(f"RF:{rid}"):
+            ck("Requisito", "aprovado", "Requisito aprovado", FALHA,
+               f"{motivo_inv(f'RF:{rid}')} (doc: `{rf['status_doc']}`).")
+            bloqueio(f"RF:{rid}", "RF", f"{rid} — {rf['titulo']}", "alterado depois da aprovação", rid)
         elif rf["status_doc"] in ("aprovado", "implementado"):
             ck("Requisito", "aprovado", "Requisito aprovado", OK, f"status `{rf['status_doc']}`")
         elif aprovado_rev(f"RF:{rid}"):
@@ -656,6 +679,9 @@ def auditar_inv(inv: dict, est: dict) -> dict:
                 if not a:
                     nao.append(f"{aid} (não encontrado)")
                     bloqueio(f"ADR:{aid}", "ADR", f"{aid} (arquivo não encontrado)", "ausente", rid, True)
+                elif invalidada(f"ADR:{aid}"):
+                    nao.append(f"{aid} (alterado depois da aprovação)")
+                    bloqueio(f"ADR:{aid}", "ADR", f"{aid} — {a['titulo']}", "alterado depois da aprovação", rid)
                 elif a["status_fm"] != "aprovado":
                     s = a["status_doc"]
                     if aprovado_rev(f"ADR:{aid}"):
@@ -716,10 +742,12 @@ def auditar_inv(inv: dict, est: dict) -> dict:
             nao_t, nao_c = [], []
             for tk in rf_telas:
                 t = itens[f"TELA:{tk}"]
-                if t["etapa"] != "3-aprovado":
+                if t["etapa"] != "3-aprovado" or invalidada(f"TELA:{tk}"):
                     s = t["status_doc"] + ("; aprovada na revisão, falta mover" if aprovado_rev(f"TELA:{tk}") else "")
                     if rejeitado_rev(f"TELA:{tk}"):
                         s = "rejeitada (retrabalho)"
+                    if invalidada(f"TELA:{tk}"):
+                        s = "alterada depois da aprovação"
                     nao_t.append(f"{t['nome']} ({s})")
                     bloqueio(f"TELA:{tk}", "TELA", f"Tela {t['nome']}", s, rid)
                 for c in t["componentes"]:
@@ -727,10 +755,12 @@ def auditar_inv(inv: dict, est: dict) -> dict:
                     if not cinfo:
                         nao_c.append(f"{c} (sem pasta)")
                         bloqueio(f"COMP:{c}", "COMP", f"Componente {c} (sem pasta)", "ausente", rid, True)
-                    elif cinfo["etapa"] != "3-aprovado":
+                    elif cinfo["etapa"] != "3-aprovado" or invalidada(f"COMP:{c}"):
                         s = cinfo["status_doc"] + ("; aprovado na revisão, falta mover" if aprovado_rev(f"COMP:{c}") else "")
                         if rejeitado_rev(f"COMP:{c}"):
                             s = "rejeitado (retrabalho)"
+                        if invalidada(f"COMP:{c}"):
+                            s = "alterado depois da aprovação"
                         if c not in [x.split(" ")[0] for x in nao_c]:
                             nao_c.append(f"{c} ({s})")
                         bloqueio(f"COMP:{c}", "COMP", f"Componente {c}", s, rid)
@@ -742,10 +772,16 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         elif not rf["fluxos"]:
             ck("Design", "fluxo", "Fluxo aprovado", AVISO, "Nenhum fluxo cita o RF.")
         else:
-            nao_f = [f"{itens[f'FLUXO:{fk}']['nome']} ({itens[f'FLUXO:{fk}']['status_doc']})" for fk in rf["fluxos"] if itens[f"FLUXO:{fk}"]["etapa"] != "3-aprovado"]
+            def fluxo_sit(fk: str) -> str:
+                return "alterado depois da aprovação" if invalidada(f"FLUXO:{fk}") else itens[f"FLUXO:{fk}"]["status_doc"]
+
+            def fluxo_ok(fk: str) -> bool:
+                return itens[f"FLUXO:{fk}"]["etapa"] == "3-aprovado" and not invalidada(f"FLUXO:{fk}")
+
+            nao_f = [f"{itens[f'FLUXO:{fk}']['nome']} ({fluxo_sit(fk)})" for fk in rf["fluxos"] if not fluxo_ok(fk)]
             for fk in rf["fluxos"]:
-                if itens[f"FLUXO:{fk}"]["etapa"] != "3-aprovado":
-                    bloqueio(f"FLUXO:{fk}", "FLUXO", f"Fluxo {itens[f'FLUXO:{fk}']['nome']}", itens[f"FLUXO:{fk}"]["status_doc"], rid)
+                if not fluxo_ok(fk):
+                    bloqueio(f"FLUXO:{fk}", "FLUXO", f"Fluxo {itens[f'FLUXO:{fk}']['nome']}", fluxo_sit(fk), rid)
             ck("Design", "fluxo", "Fluxo aprovado", AVISO if nao_f else OK, ", ".join(nao_f))
 
         falhas = sum(1 for c in cks if c["status"] == FALHA)
@@ -770,7 +806,10 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         t = v["tipo"]
         d = por_tipo.setdefault(t, {"total": 0, "aprovado": 0, "em_revisao": 0, "rascunho": 0, "rejeitado": 0, "rev_aprovado": 0})
         d["total"] += 1
-        if t in ("COMP", "TELA", "FLUXO"):
+        if invalidada(k):
+            d["em_revisao"] += 1
+            d["invalidado"] = d.get("invalidado", 0) + 1
+        elif t in ("COMP", "TELA", "FLUXO"):
             d[{"3-aprovado": "aprovado", "2-em-revisao": "em_revisao", "1-rascunho": "rascunho"}[v["etapa"]]] += 1
         elif t == "ADR":
             d["aprovado" if v["status_fm"] == "aprovado" else "em_revisao"] += 1
@@ -791,7 +830,8 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         for c in r["checks"]:
             if c["status"] == FALHA:
                 contagem_checks[c["rotulo"]] = contagem_checks.get(c["rotulo"], 0) + 1
-    alteradas = [{"chave": k, "tipo": v["tipo"], "id": v["id"], "titulo": v.get("titulo", ""), "decisao": sit[k]["decisao"], "rodada": sit[k]["rodada"]}
+    alteradas = [{"chave": k, "tipo": v["tipo"], "id": v["id"], "titulo": v.get("titulo", ""), "decisao": sit[k]["decisao"], "rodada": sit[k]["rodada"],
+                  "invalida_aprovacao": sit[k]["decisao"] == "aprovado"}
                  for k, v in itens.items() if sit[k]["decisao"] and sit[k]["alterado"]]
     return {
         "modulo": inv["modulo"], "titulo": inv["titulo"], "sigla": inv["sigla"], "data": hoje(), "gerado_em": agora(),
@@ -1105,7 +1145,8 @@ def html_auditoria(inv: dict, aud: dict, historico: list[dict], saida_dir: str) 
     if aud["alterados_desde_decisao"]:
         corpo.append("<h2>Alterados depois da última decisão</h2><p class='small muted'>O conteúdo mudou depois de aprovado ou rejeitado: precisa de nova revisão.</p><ul>")
         for a in aud["alterados_desde_decisao"]:
-            corpo.append(f"<li><strong>{esc(a['id'])}</strong> {esc(a['titulo'])} — {esc(a['decisao'])} na rodada {esc(a['rodada'])}</li>")
+            inv_txt = " — <strong>aprovação invalidada</strong> (`reabrir --propagar` volta o status; registros de validação ficam ⚠ revalidar)" if a.get("invalida_aprovacao") else ""
+            corpo.append(f"<li><strong>{esc(a['id'])}</strong> {esc(a['titulo'])} — {esc(a['decisao'])} na rodada {esc(a['rodada'])}{inv_txt}</li>")
         corpo.append("</ul>")
     if aud["avisos"]:
         corpo.append("<h2>Avisos da coleta</h2><ul>" + "".join(f"<li>{md_inline(a, {'fonte':'','saida':''})}</li>" for a in aud["avisos"]) + "</ul>")
@@ -1269,7 +1310,8 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
         s = v.get("revisao") or {}
         prev = ""
         if s.get("decisao"):
-            prev = (f'<div class="prev">Última decisão: <strong>{esc(s["decisao"])}</strong> na rodada {esc(s["rodada"])}'
+            rot_dec = "aprovação invalidada (conteúdo alterado depois de aprovado)" if s["decisao"] == "invalidado" else s["decisao"]
+            prev = (f'<div class="prev">Última decisão: <strong>{esc(rot_dec)}</strong> na rodada {esc(s["rodada"])}'
                     f'{" por " + esc(s.get("revisor")) if s.get("revisor") else ""} ({esc(s["data"])})'
                     f'{" — <strong>o conteúdo mudou desde então</strong>" if s["alterado"] else ""}'
                     f'{"<br>Feedback: " + esc(s["feedback"]) if s.get("feedback") else ""}</div>')
@@ -1519,6 +1561,10 @@ def cmd_auditar(a) -> None:
         print(f"  - [{b['tipo']}] {b['rotulo']} — {b['situacao']} ({len(b['rfs'])} RF){' [AUSENTE]' if b['ausente'] else ''}")
     if aud["falhas_por_check"]:
         print("Falhas por verificação: " + "; ".join(f"{k}: {v}" for k, v in sorted(aud["falhas_por_check"].items(), key=lambda x: -x[1])))
+    inval = [x for x in aud["alterados_desde_decisao"] if x.get("invalida_aprovacao")]
+    if inval:
+        print(f"Aprovações invalidadas (alterados depois de aprovados): {', '.join(x['id'] for x in inval)}")
+        print(f"  → `revisao_requisitos.py reabrir {mod}` mostra o que volta; `--propagar` aplica. Depois: `validacao.py impacto`.")
     if aud["adiadas"]:
         print("Decisões adiadas relacionadas: " + ", ".join(x["id"] for x in aud["adiadas"]))
     for av in aud["avisos"]:
@@ -1646,7 +1692,59 @@ def cmd_registrar(a) -> None:
     atualizar_readme_modulo(mod, inv, est2, aud)
 
 
-def propagacao(inv: dict, aprov: list[str], rej: list[str]) -> dict:
+def cmd_reabrir(a) -> None:
+    """Itens aprovados numa rodada e alterados depois: registra a invalidação e volta o status."""
+    mod, inv, est, aud = preparar(a.modulo)
+    alvo = [x["chave"] for x in aud["alterados_desde_decisao"] if x.get("invalida_aprovacao")]
+    if not alvo:
+        print("Nenhuma aprovação invalidada: nenhum item aprovado mudou depois da decisão.")
+        return
+    print(f"Aprovações invalidadas em {mod} (conteúdo alterado depois de aprovado):")
+    for k in alvo:
+        v, r = inv["itens"][k], est["itens"][k]
+        print(f"  - {TIPO_ROTULO[v['tipo']]} {v['id']}: aprovado em {r.get('rodada')} ({r.get('hash', '')[:8]} → {v['hash'][:8]})")
+    acoes = propagacao(inv, [], [], alvo)
+    validados = []
+    for k in alvo:
+        v = inv["itens"][k]
+        if v["tipo"] == "RF" and existe(f"{PASTA_VAL}/{mod}/{v['capacidade']}/{v['id']}.md"):
+            validados.append(v["id"])
+    if not a.propagar:
+        print("\nAo propagar (rode de novo com --propagar):")
+        print(f"  [auto]   estado.json: decisão `invalidado` no histórico de {len(alvo)} item(ns)")
+        for x in acoes["auto"]:
+            print("  [auto]   " + x[0])
+        for x in acoes["manual"]:
+            print("  [manual] " + x)
+    else:
+        data = hoje()
+        for k in alvo:
+            v, reg = inv["itens"][k], est["itens"][k]
+            reg.setdefault("historico", []).append({
+                "rodada": "", "data": data, "revisor": "", "decisao": "invalidado", "hash": v["hash"],
+                "feedback": f"conteúdo alterado depois da aprovação na rodada {reg.get('rodada')} ({reg.get('hash', '')[:8]} → {v['hash'][:8]})"})
+            reg.update({"decisao": "invalidado", "data": data, "hash": v["hash"],
+                        "feedback": f"aprovação de {reg.get('rodada')} invalidada por alteração"})
+        salvar_estado(mod, est)
+        print("\nPropagando:\n  ok    estado.json: decisão `invalidado` registrada")
+        for desc, fn in acoes["auto"]:
+            try:
+                fn()
+                print("  ok    " + desc)
+            except Exception as e:  # noqa: BLE001
+                print(f"  ERRO  {desc}: {e}")
+        for x in acoes["manual"]:
+            print("  [manual] " + x)
+        _, inv2, est2, aud2 = preparar(mod)
+        atualizar_readme_modulo(mod, inv2, est2, aud2)
+    print("\nPróximo passo: nova rodada de revisão (`revisar`) com estes itens.")
+    if validados:
+        print(f"RFs com registro de validação ({', '.join(validados)}): rode "
+              f"`python3 -I {PASTA_VAL}/_ferramentas/validacao.py impacto {mod}` e cole no PR; "
+              "a revalidação é feita no PR de código.")
+
+
+def propagacao(inv: dict, aprov: list[str], rej: list[str], invalidados: list[str] | None = None) -> dict:
     auto, manual = [], []
     itens = inv["itens"]
     mod_dir = f"{PASTA_RF}/{inv['modulo']}"
@@ -1725,6 +1823,22 @@ def propagacao(inv: dict, aprov: list[str], rej: list[str]) -> dict:
             auto.append((f"{v['id']}: status `aprovado` → `proposto` (rejeitado)", status_rf(v["id"], "proposto")))
         elif t == "ADR" and v["status_fm"] == "aprovado":
             manual.append(f"{v['id']} está aprovado e foi rejeitado: um ADR aprovado não é editado; abra um novo ADR que o substitua (03-arquitetura/README.md)")
+    for chave in invalidados or []:
+        v = itens[chave]
+        t = v["tipo"]
+        if t in ordem and v["etapa"] == "3-aprovado":
+            tipo = {"COMP": "componente", "TELA": "tela", "FLUXO": "fluxo"}[t]
+            auto.append((f"design_status.py mover {tipo} {v['id']} em-revisao (alterado depois de aprovado)", mover(tipo, v["id"], "em-revisao")))
+        elif t == "RF" and v["status_doc"] in ("aprovado", "implementado"):
+            auto.append((f"{v['id']}: status `{v['status_doc']}` → `proposto` (alterado depois de aprovado)", status_rf(v["id"], "proposto")))
+        elif t == "ADR" and v["status_fm"] == "aprovado":
+            manual.append(f"{v['id']} foi alterado depois de aprovado: um ADR aprovado não é editado. Reverta a edição ou abra um ADR que o substitua")
+        elif t == "CAP" and v["status_doc"] in ("aprovado", "implementado"):
+            manual.append(f"Capacidade {v['id']}: `status` do front matter de {v['fontes'][0]} → `proposto` (alterada depois de aprovada)")
+        elif t == "MOD":
+            manual.append(f"Módulo alterado depois de aprovado: `status` do README do módulo → `proposto`")
+        elif t == "PQ":
+            manual.append(f"{v['id']}: a sugestão aprovada mudou; registre de novo como a confirmar (README do módulo e perguntas-em-aberto.md)")
     return {"auto": auto, "manual": manual}
 
 
@@ -1754,6 +1868,10 @@ def main() -> None:
     s.add_argument("arquivo")
     s.add_argument("--propagar", action="store_true", help="aplica status aprovados nos documentos e move designs com design_status.py")
     s.set_defaults(f=cmd_registrar)
+    s = sub.add_parser("reabrir", help="lista itens aprovados e alterados depois; --propagar registra a invalidação e volta o status")
+    s.add_argument("modulo")
+    s.add_argument("--propagar", action="store_true", help="grava `invalidado` no estado.json e volta status (RF → proposto, design → em revisão)")
+    s.set_defaults(f=cmd_reabrir)
     s = sub.add_parser("coletar", help="imprime o inventário e a auditoria em JSON")
     s.add_argument("modulo")
     s.set_defaults(f=cmd_coletar)

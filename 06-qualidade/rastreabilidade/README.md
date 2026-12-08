@@ -2,8 +2,8 @@
 id: QUAL-RASTREABILIDADE
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
-afeta: [06-qualidade/estrategia-de-testes, 07-devops/ci-cd, .github]
-atualizado: 2026-12-07
+afeta: [06-qualidade/estrategia-de-testes, 06-qualidade/validacoes, 07-devops/ci-cd, .github]
+atualizado: 2026-12-08
 ---
 
 # Rastreabilidade
@@ -12,14 +12,14 @@ Matriz que liga **requisito → quem o implementa → contrato → qualidade exi
 
 ## Como ler e manter
 
-- **Status de teste** (última coluna): `NI` = não iniciado. A fundação de código (iteração 06, [seção 3](#3-fundações-de-componente-iteração-06)) tem testes de esqueleto e um fluxo de exemplo, mas nenhum cobre ainda os critérios de aceite de um RF; por isso nada passa de `NI`.
+- **Status de teste** (última coluna "Teste"): **gerada** a partir dos [registros de validação](../validacoes/README.md) por `validacao.py indice <modulo> --matriz`, no formato `<sigla> <cobertos>/<critérios>` seguido do link "registro" para o arquivo do RF, ex.: `AUT 6/6` → `../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-001.md`. Siglas: `NI` não iniciado, `EA` em andamento, `AUT` automatizado, `DEV` verificado em dev, `PROD` verificado em prod, `REG` regrediu; `⚠ revalidar (n)` = n artefatos da base validada (história, cenário, regra, contrato, tela, componente ou fluxo) mudaram depois da validação ([revisitar](../validacoes/README.md#revisitar-a-validação-quando-algo-muda)). `NI` = não iniciado. A fundação de código (iteração 06, [seção 3](#3-fundações-de-componente-iteração-06)) tem testes de esqueleto e um fluxo de exemplo, mas nenhum cobre ainda os critérios de aceite de um RF; por isso nada passa de `NI`.
 - **Contratos:** IDs de `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md` (rascunho); schemas em `codigo/contratos/`. `pendente (cat. ali)`, `pendente (cat. sau)` e `pendente (API admin)` = catálogo do serviço ainda não escrito. `—` = sem contrato (fluxo só de cliente ou de plataforma). `(lacuna)` = o RF ou a ferramenta do assistente pede algo que o catálogo ainda não tem.
 - **Componentes:** `and` = `app-android`, `ios` = `app-ios`, `web` = `web-app`, `id-fam` = serviço `identidade-família` (`servicos-cqrs`), `agente` = `api-agente`, `land` = `landing-page` (página `/invite/{token}`), `ali` = `servico-alimentacao`, `sau` = `servico-saude`, `admin` = `web-admin-app`, `apps` = `and, ios, web`.
 - **RNF:** IDs de `02-requisitos-nao-funcionais/`. RNF transversais a quase todas as linhas (`RNF-SEG-008`, `RNF-OBS-001`, `RNF-OBS-003`, `RNF-USAB-001`, `RNF-USAB-003`, `RNF-COMPAT-004`) valem para tudo e são citados só onde pesam mais.
 - **ADRs:** todos `proposto`. Os que valem para todas as linhas: ADR-0006 (Lambda), ADR-0016 (TypeScript), ADR-0018 (contratos), ADR-0020 (DynamoDB).
 - **Tela:** número, nome e estado (`?state=`) da tela em `05-design/telas/identidade-e-familia.md` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Menor, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/_arquivo/0-prototipo-inicial/`. `n/p` = não prototipada.
 
-Fluxo de uso: ao implementar um RF, preencher a coluna de teste com o caminho do teste em `codigo/`, **onde ele roda** e o PR que o introduziu, e subir o status. Formato da coluna "Teste": `CI: <caminho do teste>` para o que roda nos workflows `ci-<componente>.yml`; `Local: <caminho do teste> (PR #<n>)` para o que só roda na máquina do desenvolvedor (emulador/simulador, Mac, ambiente local), em que o PR guarda a evidência. Um RF pode ter as duas formas (ex.: `CI: .../FamilyViewModelTest.kt; Local: .../FamilyScreenTest.kt (PR #42)`).
+Fluxo de uso: ao implementar um RF, **não edite a coluna "Teste" à mão**. Crie o registro do RF em [`../validacoes/`](../validacoes/README.md) com `validacao.py novo <RF>`. Nele, cada cenário Gherkin aponta o teste em `codigo/`, onde ele roda (`CI <workflow>` ou `Local <dispositivo>`) e a execução, com o SHA, o resultado e o run da CI ou o `PR #<n>` com a evidência. Depois rode `validacao.py indice <modulo> --matriz` para atualizar esta coluna. Processo completo em [`validacoes` → Processo](../validacoes/README.md#processo-sempre-que-um-requisito-for-implementado-e-validado).
 
 ## Onde ficam as evidências
 
@@ -31,7 +31,7 @@ Fluxo de uso: ao implementar um RF, preencher a coluna de teste com o caminho do
 | Pós-deploy em `dev` (fumaça, integração, E2E, avaliação do assistente) | Execução do `deploy-dev.yml` do SHA (relatórios no resumo do run) | Portão G2; aprovador de `prod` |
 | Release de loja | Anexos do PR de release (versão/build, faixa interna/TestFlight, relatórios) | Responsável, antes da produção nas lojas (G5) |
 
-Evidências **não** são versionadas no repositório (binários, risco de dado pessoal, desatualização; [ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#7-evidências-no-pr)). A matriz guarda o **link para o PR**, que é o registro da verificação local.
+Os binários de evidência **não** são versionados no repositório (binários, risco de dado pessoal, desatualização; [ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#7-evidências-no-pr)). O que é versionado é o **registro de validação** de cada requisito ([`../validacoes/`](../validacoes/README.md)): critérios, testes, execuções com SHA e resumo do resultado, e o link para o run ou PR. A matriz aponta para o registro.
 
 ## 1. Matriz RF → teste
 

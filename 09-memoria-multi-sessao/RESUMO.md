@@ -50,6 +50,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 - **Perguntas ao responsável:** `08-governanca/backlog/perguntas-em-aberto.md`: 231 perguntas (PQ-001 a PQ-231). 33 respondidas e 6 adiadas; as demais seguem abertas ou encaminhadas e estão agrupadas por fase e prioridade em `decisoes-adiadas.md` §3. As 10 mais urgentes estão no topo do registro (PQ-148 `nodejs26.x` em `us-east-1`, PQ-191, PQ-180, PQ-182, PQ-188 …).
 - **Decisões adiadas:** `09-memoria-multi-sessao/decisoes-adiadas.md`. **Confira os gatilhos antes de começar qualquer componente, épico ou fase.**
 - **Código pendente da iteração 07:** check da landing aceitar GA4 pós-consentimento; criar `.github/workflows/*.yml`, scripts do ambiente local e `codigo/infra/envs/*`; alinhar as portas do ADR-0035.
+- **Validação:** todo RF implementado ganha registro em `06-qualidade/validacoes/` (`/validar-requisito`); falta ligar `validacao.py verificar` no `ci-docs` e gerar o status dos RNF a partir de `validacoes/rnf/` (iteração 13).
 - **Contratos:** catálogo CQRS completo só para identidade e família; faltam os de alimentação, saúde e da API do backoffice.
 - **Riscos:** `08-governanca/riscos/README.md` (28 riscos; críticos: Diretriz 4.8 da App Store; convite sem app instalado; novos da iteração 06: RISCO-021 a RISCO-026, como `nodejs26.x` no Lambda e microfrontends com dois bundlers).
 - **Código (iteração 06):** geradores de contratos e de tokens (DTOs e tokens ainda manuais), fontes DM Sans/Fraunces não empacotadas, Cognito real, ids das lojas e `.well-known`, página pública de exclusão de conta, shell do `web-app` acima de 200 KB gzip, núcleo comum do check de arquitetura web (3 cópias).
@@ -73,3 +74,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 10 | 2026-12-08 | Logotipo e ícone: "F na bola rosé" | [log](logs/2026-12-08-10-logotipo.md) | ativo |
 | 11 | 2026-12-07 | Gestão do domínio com o GoDaddy CLI e skill | [log](logs/2026-12-07-11-godaddy-cli.md) | ativo |
 | 12 | 2026-12-07 | Skills de auditoria e revisão holística de requisitos (`10-revisoes-de-requisitos`) | [log](logs/2026-12-07-12-revisao-holistica-de-requisitos.md) | ativo |
+| 13 | 2026-12-08 | Validação de requisitos implementados: registro por RF (critério → teste → execução → evidência) com base validada por hash e regras de revalidação quando requisito ou design mudam, em `06-qualidade/validacoes`, script e skill `validar-requisito` | [log](logs/2026-12-08-13-validacao-de-requisitos-implementados.md) | ativo |

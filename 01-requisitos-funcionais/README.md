@@ -3,7 +3,7 @@ id: RF-README
 status: aprovado
 deriva_de: [00-visao/README.md, 00-visao/roadmap/README.md]
 afeta: [02-requisitos-nao-funcionais, 03-arquitetura, 04-componentes, 06-qualidade]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -25,6 +25,19 @@ Regras:
 - Capacidades que tratam dados sensíveis (saúde, medicação, finanças, menores) apontam para [`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`](../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md).
 - Termos seguem o [`glossario`](../00-visao/glossario/README.md).
 - Novo módulo: copie [`_template-modulo`](_template-modulo/README.md) com o próximo número livre e registre-o na tabela abaixo.
+
+## Alterar um requisito já implementado ou validado
+
+Um RF com registro em [`06-qualidade/validacoes`](../06-qualidade/validacoes/README.md) foi provado contra uma **versão** da história, dos cenários, das regras, dos contratos e do design ligados a ele. Ao mudar qualquer um deles:
+
+1. **Altere na casa do artefato**, como sempre (história e Gherkin em `historias-de-usuario`, regra em `regras-de-negocio`). Mantenha o **título do cenário** quando só o conteúdo muda, porque o título é a chave do critério na validação. Renomear um cenário equivale a retirá-lo e criar outro.
+2. **Não apague cenário de RF implementado sem dizer por quê:** registre o motivo na história (ou na ata da rodada de revisão). O critério vai para "Critérios retirados" no registro, com a última prova.
+3. **Rode o impacto e cole a saída no PR:**
+   ```sh
+   python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py impacto <modulo>
+   ```
+4. **Se o RF estava `aprovado`, a aprovação é invalidada:** a auditoria deixa de contá-lo como aprovado, e o RF deixa de estar pronto para desenvolvimento. Rode `python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir <modulo>` e, com o OK do responsável, `--propagar` (status → `proposto`, histórico preservado em `estado.json`). O RF volta na próxima rodada de revisão ([`10-revisoes-de-requisitos`](../10-revisoes-de-requisitos/README.md#item-aprovado-que-muda-a-aprovação-é-invalidada)). O mesmo vale para a capacidade quando muda uma regra de negócio. A revalidação é feita no PR de código que implementa a mudança (`validacao.py revalidar`), e até lá o RF aparece como **⚠ revalidar** na matriz e não passa no portão G3.
+5. RF que deixa de existir: `obsoleto` na tabela da capacidade, e o registro de validação **fica** como prova histórica ([regras de revisitar](../06-qualidade/validacoes/README.md#revisitar-a-validação-quando-algo-muda)).
 
 ## Módulos atuais
 

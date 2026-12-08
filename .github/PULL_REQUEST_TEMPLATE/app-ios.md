@@ -36,7 +36,8 @@
 - [ ] Componentes de `MFPDesignSystem` e tokens de `05-design`
 
 **Rastreabilidade, documentação e segurança**
-- [ ] Linha(s) da matriz em `06-qualidade/rastreabilidade` atualizada(s) com o teste e este PR
+- [ ] Registro de validação de cada RF/RNF coberto em `06-qualidade/validacoes/` (critério → teste → execução com SHA → este PR/run), índice e matriz regerados com `validacao.py indice <modulo> --matriz`, `validacao.py verificar` sem erro — ou N/A
+- [ ] Mudou história, cenário, regra, contrato, tela, componente ou fluxo de RF já validado? Saída de `validacao.py impacto` colada abaixo e critérios afetados revalidados (`validacao.py revalidar`) — ou N/A
 - [ ] Capacidade nova ou alterada tem "uso via assistente" preenchido — ou N/A
 - [ ] Documentação afetada atualizada (`04-componentes/app-ios`, `03-arquitetura/02-por-componente/app-ios`), com front matter e `atualizado`
 - [ ] Nenhum segredo (certificados, perfis, chave do App Store Connect, `GoogleService-Info.plist` de prod) nem dado real em código, logs ou capturas

@@ -29,7 +29,8 @@
 - [ ] Respostas no idioma do usuário (en-US e pt-BR, RNF-I18N-005)
 
 **Rastreabilidade, documentação e segurança**
-- [ ] Linha(s) da matriz em `06-qualidade/rastreabilidade` atualizada(s)
+- [ ] Registro de validação de cada RF/RNF coberto em `06-qualidade/validacoes/` (critério → teste → execução com SHA → este PR/run), índice e matriz regerados com `validacao.py indice <modulo> --matriz`, `validacao.py verificar` sem erro — ou N/A
+- [ ] Mudou história, cenário, regra, contrato, tela, componente ou fluxo de RF já validado? Saída de `validacao.py impacto` colada abaixo e critérios afetados revalidados (`validacao.py revalidar`) — ou N/A
 - [ ] Documentação atualizada (`04-componentes/api-agente`, `03-arquitetura/02-por-componente/api-agente`, catálogo de ferramentas), com front matter e `atualizado`
 - [ ] Nenhum segredo, chave de provedor ou conversa real; logs sem conteúdo bruto de conversa (RNF-AGENTE-PRIV-001)
 
