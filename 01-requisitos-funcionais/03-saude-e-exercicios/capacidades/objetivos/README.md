@@ -14,7 +14,7 @@ Cadastro dos **objetivos** de um membro: um resultado desejado, com valor inicia
 
 ## Atores
 
-Membro adulto e administrador (os próprios objetivos), responsável (objetivos do menor), menor com conta vinculada (só vê (decidido em 2026-12-07, PQ-026)), assistente.
+Membro adulto e administrador (os próprios objetivos), responsável (objetivos do dependente), dependente com conta vinculada (só vê (decidido em 2026-12-07, PQ-026)), assistente.
 
 ## Requisitos
 
@@ -26,7 +26,7 @@ Membro adulto e administrador (os próprios objetivos), responsável (objetivos 
 | RF-SAU-OBJETIVO-004 | Editar objetivo | derivado | rascunho |
 | RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | derivado; [sugestão SAU-P-10] | rascunho |
 | RF-SAU-OBJETIVO-006 | Excluir objetivo | derivado; [sugestão SAU-P-12] | rascunho |
-| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um menor | pedido (iteração 3); [sugestão SAU-P-11] | rascunho |
+| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | pedido (iteração 3); [sugestão SAU-P-11] | rascunho |
 
 ## Documentos
 
@@ -39,6 +39,6 @@ Membro adulto e administrador (os próprios objetivos), responsável (objetivos 
 
 - Design: `05-design/_arquivo/0-prototipo-inicial/Objetivo.dc.html` (seletor de objetivo, cartão "Chegar a 78 kg", % concluído, "faltam 4,4 kg", gráfico, "Registrar progresso").
 - Usa: `01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso` (valor atual).
-- **Dado sensível (saúde; menores):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
+- **Dado sensível (saúde; dependentes):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 - RNF: `02-requisitos-nao-funcionais/01-sistema/internacionalizacao` (unidades).
 - Perguntas em aberto: `SAU-P-06`, `SAU-P-10` a `SAU-P-12` (`SAU-P-01` e `SAU-P-09` decididas, PQ-028 e PQ-147) no [README do módulo](../../README.md#perguntas-em-aberto).

@@ -15,7 +15,7 @@ sequenceDiagram
   participant OS as Folha de compartilhamento do OS
   actor Conv as Convidado
   participant Link as my-family-pal.com/invite/{token}
-  Adm->>App: Adicionar → Nome "Pedro" (não menor) → Compartilhar convite
+  Adm->>App: Adicionar → Nome "Pedro" (não dependente) → Compartilhar convite
   App->>App: cria convite + membro Pendente
   App->>OS: texto + link
   Adm->>OS: escolhe WhatsApp/SMS/e-mail/...
@@ -117,19 +117,19 @@ sequenceDiagram
 - A2 — "Cancelar convite": confirmação simples; o link fica indisponível e o membro sai da lista.
 - A3 — "Corrigir nome": o administrador altera o nome do pendente antes do aceite (`RN-IDF-MEMBRO-010`).
 
-### FL-IDF-CONVITE-05 — Vincular conta Google a um menor
+### FL-IDF-CONVITE-05 — Vincular conta Google a um dependente
 
-- Ator principal: responsável; depois, o menor.
+- Ator principal: responsável; depois, o dependente.
 - Requisitos: RF-IDF-CONVITE-014, RF-IDF-MEMBRO-004.
-- Pré-condições: perfil de menor sem conta vinculada.
+- Pré-condições: perfil de dependente sem conta vinculada.
 
 **Caminho feliz**
-1. No perfil do menor, o responsável toca em "Compartilhar convite de vínculo".
+1. No perfil do dependente, o responsável toca em "Compartilhar convite de vínculo".
 2. O app cria o convite de vínculo; o perfil mostra "Vínculo pendente"; a folha nativa abre.
-3. O menor (ou o responsável, no dispositivo do menor) abre o link e vê "Vincular sua conta Google ao perfil de {menor}".
+3. O dependente (ou o responsável, no dispositivo do dependente) abre o link e vê "Vincular sua conta Google ao perfil de {dependente}".
 4. Entra com uma conta Google sem família.
-5. O app liga a conta ao perfil; o perfil continua "Menor" e gerenciado.
-6. O dispositivo do menor mostra o Início com as permissões de menor.
+5. O app liga a conta ao perfil; o perfil continua "Dependente" e gerenciado.
+6. O dispositivo do dependente mostra o Início com as permissões de dependente.
 
 **Erros**
 - E1 — no passo 4, a conta já participa de família: o vínculo não é feito; mensagem orienta usar outra conta.

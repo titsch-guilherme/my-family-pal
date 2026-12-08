@@ -37,6 +37,6 @@ Operador com papel Auditor do assistente ou Administrador da plataforma (detalhe
 
 - Fonte dos dados: `01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites` (`RF-IA-LIMITES-008`, `RN-IA-LIMITES-010`, `IA-P-11`).
 - Avaliação do assistente: `06-qualidade` (conjuntos de avaliação).
-- **Dados sensíveis (saúde, menores) minimizados:** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`; `02-requisitos-nao-funcionais/01-sistema/observabilidade` (auditoria); `02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente`.
+- **Dados sensíveis (saúde, dependentes) minimizados:** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`; `02-requisitos-nao-funcionais/01-sistema/observabilidade` (auditoria); `02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente`.
 - Arquitetura: `03-arquitetura/02-por-componente/api-agente`, `03-arquitetura/02-por-componente/web-admin-app`.
 - Perguntas em aberto: `BKO-P-08`, `BKO-P-10`, `BKO-P-11` no [README do módulo](../../README.md#perguntas-em-aberto).

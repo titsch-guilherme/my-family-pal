@@ -14,7 +14,7 @@ Registro de **progresso** (peso, medidas, desempenho) de um membro **ligado a um
 
 ## Atores
 
-Membro adulto e administrador (o próprio progresso), responsável (progresso do menor), menor com conta vinculada (registra o **próprio** progresso (decidido em 2026-12-07, PQ-026)), assistente.
+Membro adulto e administrador (o próprio progresso), responsável (progresso do dependente), dependente com conta vinculada (registra o **próprio** progresso (decidido em 2026-12-07, PQ-026)), assistente.
 
 ## Requisitos
 
@@ -25,7 +25,7 @@ Membro adulto e administrador (o próprio progresso), responsável (progresso do
 | RF-SAU-PROGRESSO-003 | Editar registro | derivado | rascunho |
 | RF-SAU-PROGRESSO-004 | Excluir registro | derivado | rascunho |
 | RF-SAU-PROGRESSO-005 | Registrar medida quando não há objetivo | protótipo `Assistente`; [sugestão SAU-P-07] | rascunho |
-| RF-SAU-PROGRESSO-006 | Registrar progresso de um menor e do próprio menor com conta | pedido (iteração 3); (decidido em 2026-12-07, PQ-026) | rascunho |
+| RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | pedido (iteração 3); (decidido em 2026-12-07, PQ-026) | rascunho |
 
 ## Documentos
 
@@ -38,5 +38,5 @@ Membro adulto e administrador (o próprio progresso), responsável (progresso do
 
 - Design: `05-design/_arquivo/0-prototipo-inicial/Objetivo.dc.html` (gráfico de barras "8 semanas atrás — hoje", formulário "Registrar progresso": valor e data, "Salvar registro") e `Assistente.dc.html`.
 - Depende de: `01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos`.
-- **Dado sensível (saúde; menores):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
+- **Dado sensível (saúde; dependentes):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 - Perguntas em aberto: `SAU-P-07`, `SAU-P-08` (`SAU-P-01` e `SAU-P-09` decididas, PQ-028 e PQ-147) no [README do módulo](../../README.md#perguntas-em-aberto).

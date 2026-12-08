@@ -10,11 +10,11 @@ atualizado: 2026-12-07
 
 ## Resumo
 
-Cadastro dos **treinos** de um membro (exercícios com séries, repetições ou duração e carga), plano semanal (qual treino em qual dia) e registro das sessões realizadas. O responsável gerencia os treinos do menor. **Dado de saúde.**
+Cadastro dos **treinos** de um membro (exercícios com séries, repetições ou duração e carga), plano semanal (qual treino em qual dia) e registro das sessões realizadas. O responsável gerencia os treinos do dependente. **Dado de saúde.**
 
 ## Atores
 
-Membro adulto e administrador (os próprios treinos), responsável (treinos do menor), menor com conta vinculada (vê os próprios e registra sessões (decidido em 2026-12-07, PQ-026)), assistente.
+Membro adulto e administrador (os próprios treinos), responsável (treinos do dependente), dependente com conta vinculada (vê os próprios e registra sessões (decidido em 2026-12-07, PQ-026)), assistente.
 
 ## Requisitos
 
@@ -27,7 +27,7 @@ Membro adulto e administrador (os próprios treinos), responsável (treinos do m
 | RF-SAU-TREINO-005 | Excluir treino | derivado | rascunho |
 | RF-SAU-TREINO-006 | Plano semanal de treinos | protótipo `Saude`; [sugestão SAU-P-03] | rascunho |
 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | protótipo `Saude` ("Iniciar treino", "feito há 3 dias"); [sugestão SAU-P-04] | rascunho |
-| RF-SAU-TREINO-008 | Gerenciar os treinos de um menor | pedido (iteração 3) | rascunho |
+| RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | pedido (iteração 3) | rascunho |
 | RF-SAU-TREINO-009 | Adulto vê e edita os treinos de outro adulto (sem delegação) | (decidido em 2026-12-07, PQ-028 e PQ-144) | rascunho |
 
 ## Documentos
@@ -41,6 +41,6 @@ Membro adulto e administrador (os próprios treinos), responsável (treinos do m
 
 - Design: `05-design/_arquivo/0-prototipo-inicial/Saude.dc.html` (segmento Treinos: plano da semana A/B/C, próximo treino, exercícios, "Iniciar treino", "Editar", "Meus treinos", "Novo treino").
 - Matriz de permissões: `01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio`.
-- **Dado sensível (saúde; menores):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
+- **Dado sensível (saúde; dependentes):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 - Futuro: calendário e lembretes (`01-requisitos-funcionais/README.md`, módulos futuros).
 - Perguntas em aberto: `SAU-P-03` a `SAU-P-05` (`SAU-P-01` e `SAU-P-02` decididas, PQ-028) no [README do módulo](../../README.md#perguntas-em-aberto).

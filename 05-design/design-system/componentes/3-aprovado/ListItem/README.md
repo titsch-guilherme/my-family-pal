@@ -1,7 +1,7 @@
 ---
 id: DS-COMP-LISTITEM
 status: aprovado
-deriva_de: [05-design/design-system/README, 05-design/telas/2-em-revisao/identidade-e-familia/Familia/Familia.dc.html, 05-design/telas/2-em-revisao/identidade-e-familia/Menor/Menor.dc.html]
+deriva_de: [05-design/design-system/README, 05-design/telas/2-em-revisao/identidade-e-familia/Familia/Familia.dc.html, 05-design/telas/2-em-revisao/identidade-e-familia/Dependente/Dependente.dc.html]
 afeta: [app-android, app-ios, web-app, web-admin-app]
 atualizado: 2026-12-08
 aprovado_em: 2026-12-08
@@ -26,7 +26,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 4. **Trailing** `__trailing`: [Badge](../Badge/README.md), valor curto ou `__chevron` (20 px) quando a linha navega.
 5. **Contêiner de lista** `mfp-list` (cartões separados por 8 px) ou `mfp-list--divided` (um cartão com divisórias).
 
-**MemberRow:** `leading` = avatar com a inicial (tom `--tone-1..4` estável por membro), `title` = nome ("Guilherme (você)"), `meta` = "Conta Google · Administrador" / "Convite compartilhado · aguardando" / "Menor de idade · gerenciada por você", `trailing` = selo `Ativo` (success), `Pendente` (warning), `Menor` (info), `Falhou` (danger).
+**MemberRow:** `leading` = avatar com a inicial (tom `--tone-1..4` estável por membro), `title` = nome ("Guilherme (você)"), `meta` = "Conta Google · Administrador" / "Convite compartilhado · aguardando" / "Menor de idade · gerenciada por você", `trailing` = selo `Ativo` (success), `Pendente` (warning), `Dependente` (info), `Falhou` (danger).
 
 ## Variantes
 

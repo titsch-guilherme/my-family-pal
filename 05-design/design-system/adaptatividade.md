@@ -85,7 +85,7 @@ O iOS fala em *size classes* (`compact`/`regular`), que são mais grossas. Usamo
 | iPhone Pro Max/Plus paisagem | regular | 900–956 | `expanded` (altura `compact`) |
 | iPhone demais em paisagem | compact | 667–874 | `medium`/`expanded` pela largura (altura `compact`) |
 | iPad em Slide Over ou terço do Split View | compact | 320–507 | `compact` |
-| iPad metade do Split View | regular (ou compact nos menores) | 507–694 | `medium` |
+| iPad metade do Split View | regular (ou compact nos dependentes) | 507–694 | `medium` |
 | iPad retrato tela cheia | regular | 744–834 | `medium` |
 | iPad paisagem tela cheia | regular | 1133–1376 | `expanded`/`large` |
 | Janela livre do iPadOS 26 | regular/compact | qualquer | pela largura |

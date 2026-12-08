@@ -1,7 +1,7 @@
 ---
 id: DS-COMP-CARD
 status: aprovado
-deriva_de: [05-design/design-system/README, 05-design/_arquivo/0-prototipo-inicial/Main.dc.html, 05-design/telas/2-em-revisao/identidade-e-familia/Menor/Menor.dc.html]
+deriva_de: [05-design/design-system/README, 05-design/_arquivo/0-prototipo-inicial/Main.dc.html, 05-design/telas/2-em-revisao/identidade-e-familia/Dependente/Dependente.dc.html]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page]
 atualizado: 2026-12-08
 aprovado_em: 2026-12-08

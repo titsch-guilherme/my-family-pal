@@ -26,7 +26,7 @@ Usuário sem família (cria a primeira), administrador, membro adulto, assistent
 | RF-IDF-FAMILIA-004 | Promover membro a administrador | (decidido em 2026-12-07, PQ-024) | aprovado |
 | RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | (decidido em 2026-12-07, PQ-024) | aprovado |
 | RF-IDF-FAMILIA-006 | Remover membro adulto | derivado (gestão de membros) | aprovado |
-| RF-IDF-FAMILIA-007 | Remover perfil de menor | derivado; efeito nos dados é (decidido em 2026-12-08, PQ-029) | aprovado |
+| RF-IDF-FAMILIA-007 | Remover perfil de dependente | derivado; efeito nos dados é (decidido em 2026-12-08, PQ-029) | aprovado |
 | RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | derivado; (decidido em 2026-12-07, PQ-024 e PQ-030), (decidido em 2026-12-08, PQ-029) | aprovado |
 
 ## Documentos
@@ -39,5 +39,5 @@ Usuário sem família (cria a primeira), administrador, membro adulto, assistent
 ## Relações
 
 - Design: `05-design/telas/2-em-revisao/identidade-e-familia/Familia/Familia.dc.html`. A tela "Criar sua família" ainda não foi desenhada.
-- RNF: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (exclusão e retenção de dados de quem sai, é removido, ou de menor removido), `02-requisitos-nao-funcionais/01-sistema/seguranca` (perda de acesso imediata).
+- RNF: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (exclusão e retenção de dados de quem sai, é removido, ou de dependente removido), `02-requisitos-nao-funcionais/01-sistema/seguranca` (perda de acesso imediata).
 - Modelo de membro, papéis e matriz de permissões: `cadastro-de-membros` (`RN-IDF-MEMBRO-001`, `RN-IDF-MEMBRO-012`).

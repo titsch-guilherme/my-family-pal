@@ -63,8 +63,8 @@ describe('claims do autorizador JWT (API Gateway HTTP API) via @fastify/aws-lamb
     )) as { body: string };
     expect(JSON.parse(forged.body).familyId).toBeUndefined();
 
-    const single = (await handler(eventFor({ 'mfp:uid': 'u-1', 'mfp:memberships': 'fam-1:minor' }), context)) as { body: string };
-    expect(JSON.parse(single.body)).toMatchObject({ familyId: 'fam-1', roles: ['minor'] });
+    const single = (await handler(eventFor({ 'mfp:uid': 'u-1', 'mfp:memberships': 'fam-1:dependent' }), context)) as { body: string };
+    expect(JSON.parse(single.body)).toMatchObject({ familyId: 'fam-1', roles: ['dependent'] });
   });
 
   it('sem claims -> 401, e o header x-dev-actor nunca vale em prod', async () => {

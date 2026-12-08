@@ -10,7 +10,7 @@ atualizado: 2026-12-07
 
 ### FL-SAU-PROGRESSO-01 — Registrar progresso
 
-- Ator principal: dono do objetivo, responsável, ou menor com conta (o próprio).
+- Ator principal: dono do objetivo, responsável, ou dependente com conta (o próprio).
 - Requisitos: RF-SAU-PROGRESSO-001, -006.
 - Pré-condições: existe um objetivo ativo do membro-alvo; usuário na tela do objetivo (protótipo `Objetivo.dc.html`).
 

@@ -214,12 +214,12 @@ Cenário: Único administrador ou único adulto ativo
   Dado que o usuário é o único administrador ou o único adulto ativo da família
   Quando ele escolhe "Excluir conta"
   Então a confirmação reforçada diz que a família deixa de existir
-  E lista quem perde o acesso (outros adultos) e o que é excluído (perfis de menores, convites e dados da família)
+  E lista quem perde o acesso (outros adultos) e o que é excluído (perfis de dependentes, convites e dados da família)
   Quando ele confirma
   Então a conta e a família são excluídas
 
-Cenário: Menor com conta vinculada
-  Dado que o usuário é menor com conta vinculada
+Cenário: Dependente com conta vinculada
+  Dado que o usuário é dependente com conta vinculada
   Então a opção "Excluir conta" não aparece
 ```
 

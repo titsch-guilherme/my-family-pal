@@ -14,7 +14,7 @@ Módulo transversal: entrada no app, família, convites e membros. Sustenta todo
 
 ## Visão do módulo
 
-Permitir que uma pessoa entre no app com a conta Google em poucos toques, monte a própria família e traga os outros membros sem atrito: adultos recebem um **link de convite** compartilhado pelo mecanismo nativo do celular; crianças e adolescentes entram como **perfil de menor gerenciado**, sem precisar de conta. O responsável tem autonomia total sobre os perfis de menores. Tudo o que o módulo oferece pela interface também pode ser pedido ao assistente, dentro das permissões de quem pede.
+Permitir que uma pessoa entre no app com a conta Google em poucos toques, monte a própria família e traga os outros membros sem atrito: adultos recebem um **link de convite** compartilhado pelo mecanismo nativo do celular; crianças e adolescentes entram como **perfil de dependente**, sem precisar de conta. O responsável tem autonomia total sobre os perfis de dependentes. Tudo o que o módulo oferece pela interface também pode ser pedido ao assistente, dentro das permissões de quem pede.
 
 ## Escopo
 
@@ -24,7 +24,7 @@ Permitir que uma pessoa entre no app com a conta Google em poucos toques, monte 
 | Criação da primeira família | Participar de mais de uma família ao mesmo tempo (decidido em 2026-12-07, PQ-023) |
 | Convite de adulto por link, compartilhado pela folha nativa do sistema | Envio de e-mail, SMS ou WhatsApp pelo próprio app (o usuário escolhe o canal no sistema) |
 | Aceite do convite (válido, indisponível, já membro, membro de outra família) | Recusa explícita de convite (decidido em 2026-12-08, PQ-034) |
-| Perfil de menor gerenciado e vínculo opcional de conta Google | Controle parental do dispositivo, limite de tempo de tela |
+| Perfil de dependente e vínculo opcional de conta Google | Controle parental do dispositivo, limite de tempo de tela |
 | Papéis (administrador, membro), promoção, remoção e saída da família | Papéis personalizados ou permissões por funcionalidade |
 | Uso das funcionalidades pelo assistente | Gestão de usuários pelo backoffice (ver `01-requisitos-funcionais/05-backoffice`) |
 
@@ -36,32 +36,32 @@ Tecnologia (Amazon Cognito com Google como provedor federado, App Links/Universa
 |---|---|---|
 | Visitante | Pessoa sem sessão no app | Vê a introdução, entra com Google |
 | Convidado | Pessoa que recebeu um link de convite e ainda não entrou na família | Abre o link, vê o convite, aceita entrando com Google |
-| Administrador (responsável) | Membro adulto com papel de administrador. Quem cria a família é o primeiro | Convida adultos, adiciona e gerencia menores, promove, remove membros, renomeia a família |
+| Administrador (responsável) | Membro adulto com papel de administrador. Quem cria a família é o primeiro | Convida adultos, adiciona e gerencia dependentes, promove, remove membros, renomeia a família |
 | Membro adulto | Adulto com conta Google ativo na família, papel Membro | Usa os módulos, edita o próprio perfil, sai da família |
-| Membro menor gerenciado | Criança ou adolescente cadastrado por um administrador; pode não ter conta | Não opera o app sem conta. Com conta Google vinculada, usa o app com permissões restritas (decidido em 2026-12-07, PQ-026) |
+| Membro dependente | Criança ou adolescente cadastrado por um administrador; pode não ter conta | Não opera o app sem conta. Com conta Google vinculada, usa o app com permissões restritas (decidido em 2026-12-07, PQ-026) |
 | Assistente | Assistente de IA do app (ver `01-requisitos-funcionais/04-assistente-ia`) | Executa ações do módulo **em nome do usuário do chat, com as permissões dele** |
 
-"Responsável" é o adulto que gerencia um menor. Proposta: todo administrador da família é responsável por todos os menores (decidido em 2026-12-07, PQ-025).
+"Responsável" é o adulto que gerencia um dependente. Proposta: todo administrador da família é responsável por todos os dependentes (decidido em 2026-12-07, PQ-025).
 
 ## Capacidades
 
 | Capacidade | Resumo | Requisitos |
 |---|---|---|
 | [autenticacao-google](capacidades/autenticacao-google/README.md) | Splash, introdução, login com Google, sessão, sair da conta, excluir conta, termos de uso | `RF-IDF-AUTH-001` a `RF-IDF-AUTH-011` (010 e 011 propostos); backlog `BL-IDF-AUTH-01` a `-03` |
-| [convites](capacidades/convites/README.md) | Criar e compartilhar convite, link, aceite e seus estados, convite de vínculo de menor | `RF-IDF-CONVITE-001` a `RF-IDF-CONVITE-015` |
+| [convites](capacidades/convites/README.md) | Criar e compartilhar convite, link, aceite e seus estados, convite de vínculo de dependente | `RF-IDF-CONVITE-001` a `RF-IDF-CONVITE-015` |
 | [gestao-de-familia](capacidades/gestao-de-familia/README.md) | Primeira família, tela Família, nome, papéis, remoção, saída | `RF-IDF-FAMILIA-001` a `RF-IDF-FAMILIA-008` |
-| [cadastro-de-membros](capacidades/cadastro-de-membros/README.md) | Modelo do membro, menor gerenciado, vínculo de conta, perfil, matriz de permissões | `RF-IDF-MEMBRO-001` a `RF-IDF-MEMBRO-010` |
+| [cadastro-de-membros](capacidades/cadastro-de-membros/README.md) | Modelo do membro, dependente, vínculo de conta, perfil, matriz de permissões | `RF-IDF-MEMBRO-001` a `RF-IDF-MEMBRO-010` |
 
 ## Estados e termos do módulo
 
 | Termo | Definição curta | Casa da definição |
 |---|---|---|
 | Família | Grupo que compartilha cardápio, receitas e organização. Toda conta participa de no máximo uma (decidido em 2026-12-07, PQ-023) | `RN-IDF-FAMILIA-003` |
-| Membro | Pessoa dentro de uma família: adulto (com conta Google) ou menor gerenciado | `RN-IDF-MEMBRO-001` |
-| Papel | Administrador ou Membro. Menor não tem papel administrativo | `RN-IDF-MEMBRO-001` |
+| Membro | Pessoa dentro de uma família: adulto (com conta Google) ou dependente | `RN-IDF-MEMBRO-001` |
+| Papel | Administrador ou Membro. Dependente não tem papel administrativo | `RN-IDF-MEMBRO-001` |
 | Status do membro | **Pendente** (adulto convidado que ainda não aceitou), **Ativo**, **Removido** (não aparece na lista) | `RN-IDF-MEMBRO-001` |
-| Menor gerenciado | Perfil de menor de idade controlado pelo responsável, com ou sem conta Google vinculada. Exibido com o selo **Menor** | `RN-IDF-MEMBRO-001` |
-| Convite | Link de uso único que permite a um adulto entrar na família (ou vincular uma conta Google a um perfil de menor) | `RN-IDF-CONVITE-001` |
+| Dependente | Perfil de menor de idade controlado pelo responsável, com ou sem conta Google vinculada. Exibido com o selo **Dependente** | `RN-IDF-MEMBRO-001` |
+| Convite | Link de uso único que permite a um adulto entrar na família (ou vincular uma conta Google a um perfil de dependente) | `RN-IDF-CONVITE-001` |
 | Link de convite | `https://my-family-pal.com/invite/{token}` | `RN-IDF-CONVITE-006` |
 
 Os termos devem ser consolidados em `00-visao/glossario`.
@@ -70,14 +70,14 @@ Os termos devem ser consolidados em `00-visao/glossario`.
 
 - Visão: `00-visao/proposta-de-valor` (entrada sem atrito, família como unidade), `00-visao/roadmap` (fase 1).
 - Assistente: `01-requisitos-funcionais/04-assistente-ia` (catálogo de ferramentas e limites).
-- Módulos que usam o perfil do menor e a matriz de permissões: `01-requisitos-funcionais/02-alimentacao`, `01-requisitos-funcionais/03-saude-e-exercicios`.
-- RNF: `02-requisitos-nao-funcionais/01-sistema/seguranca` (sessão, token do convite), `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (menores, consentimento, exclusão), `02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade`, `02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente`.
+- Módulos que usam o perfil do dependente e a matriz de permissões: `01-requisitos-funcionais/02-alimentacao`, `01-requisitos-funcionais/03-saude-e-exercicios`.
+- RNF: `02-requisitos-nao-funcionais/01-sistema/seguranca` (sessão, token do convite), `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (dependentes, consentimento, exclusão), `02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade`, `02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente`.
 - Arquitetura: `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`, `03-arquitetura/01-sistema/07-infraestrutura` (domínio, links de convite).
-- Design: `05-design/telas/identidade-e-familia.md` (telas Login, Família, Convite, Compartilhar, AceitarConvite, Menor).
+- Design: `05-design/telas/identidade-e-familia.md` (telas Login, Família, Convite, Compartilhar, AceitarConvite, Dependente).
 
 ## Dados sensíveis
 
-O módulo trata **dados de menores** (nome e vínculo com a família; os dados de saúde e alimentação do menor ficam nos módulos 02 e 03) e dados pessoais de adultos (nome, e-mail e foto da conta Google). Requisitos de consentimento do responsável, minimização, retenção e exclusão ficam em `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
+O módulo trata **dados de dependentes** (nome e vínculo com a família; os dados de saúde e alimentação do dependente ficam nos módulos 02 e 03) e dados pessoais de adultos (nome, e-mail e foto da conta Google). Requisitos de consentimento do responsável, minimização, retenção e exclusão ficam em `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 
 ## Perguntas em aberto
 
@@ -91,15 +91,15 @@ Os itens 1 a 6 vêm dos "pontos em aberto" do protótipo `05-design/telas/identi
 | IDF-P-04 | Menor que passa a ter conta Google: o responsável pode revogar o vínculo? O que acontece na maioridade? | **Decidido em 2026-12-08 (revisão r01, PQ-027):** O responsável pode desvincular a qualquer momento. Como não se coleta data de nascimento, não há transição automática: o responsável converte o perfil em adulto manualmente | `RF-IDF-MEMBRO-006`, `RF-IDF-MEMBRO-007` |
 | IDF-P-05 | Convidado que já está em outra família entra nas duas ou precisa sair antes? | **Decidido em 2026-12-07 (PQ-023):** Uma família por conta nesta fase. A tela de aceite explica e oferece sair da família atual (respeitando as regras de saída) e então aceitar | `RF-IDF-CONVITE-013`, `RN-IDF-FAMILIA-003` |
 | IDF-P-06 | Quem entra com Google sem ter sido convidado cria a própria família? (tela desenhada no protótipo como `CriarFamilia`) | **Decidido em 2026-12-07 (PQ-022):** Sim, com uma tela "Criar sua família" que também orienta quem tem convite a abrir o link. A família não é criada automaticamente no login | `RF-IDF-FAMILIA-001`, `RN-IDF-AUTH-004` |
-| IDF-P-07 | Quem é o responsável por um menor: só quem o adicionou, todos os administradores ou adultos escolhidos? (ex.: mãe com papel Membro) | **Decidido em 2026-12-07 (PQ-025):** Todos os administradores da família são responsáveis por todos os menores; para quem não é responsável, a lista mostra só "Menor de idade" (`RN-IDF-MEMBRO-002`) | `RN-IDF-MEMBRO-004`, `RF-IDF-MEMBRO-003` |
-| IDF-P-08 | Um membro que não é administrador pode convidar adultos ou adicionar menores? | **Decidido em 2026-12-07 (PQ-024):** Não; só administradores | `RN-IDF-CONVITE-001`, `RN-IDF-MEMBRO-003` |
-| IDF-P-09 | O que um menor com conta vinculada pode fazer sozinho? Pode usar o assistente? Pode sair da família? | **Decidido em 2026-12-07 (PQ-026):** Ver os próprios dados e o cardápio da família e registrar o próprio progresso; não altera metas, não convida, não sai da família. Assistente com as mesmas restrições | `RF-IDF-MEMBRO-005`, `RN-IDF-MEMBRO-007` |
+| IDF-P-07 | Quem é o responsável por um dependente: só quem o adicionou, todos os administradores ou adultos escolhidos? (ex.: mãe com papel Membro) | **Decidido em 2026-12-07 (PQ-025):** Todos os administradores da família são responsáveis por todos os dependentes; para quem não é responsável, a lista mostra só "Menor de idade" (`RN-IDF-MEMBRO-002`) | `RN-IDF-MEMBRO-004`, `RF-IDF-MEMBRO-003` |
+| IDF-P-08 | Um membro que não é administrador pode convidar adultos ou adicionar dependentes? | **Decidido em 2026-12-07 (PQ-024):** Não; só administradores | `RN-IDF-CONVITE-001`, `RN-IDF-MEMBRO-003` |
+| IDF-P-09 | O que um dependente com conta vinculada pode fazer sozinho? Pode usar o assistente? Pode sair da família? | **Decidido em 2026-12-07 (PQ-026):** Ver os próprios dados e o cardápio da família e registrar o próprio progresso; não altera metas, não convida, não sai da família. Assistente com as mesmas restrições | `RF-IDF-MEMBRO-005`, `RN-IDF-MEMBRO-007` |
 | IDF-P-10 | A família tem um nome próprio? | **Decidido em 2026-12-08 (revisão r01, PQ-032):** Sim, padrão "Família de {primeiro nome de quem criou}", editável por administrador | `RF-IDF-FAMILIA-003` |
-| IDF-P-11 | O que acontece com os dados de quem sai ou é removido (metas, progresso, receitas criadas)? E com os dados de um menor removido? | **Decidido em 2026-12-08 (revisão r01, PQ-029):** Dados pessoais de saúde do membro deixam a família (exclusão ou exportação conforme política de privacidade); conteúdo compartilhado, como receitas, permanece na família. Menor removido: perfil e dados excluídos | `RN-IDF-FAMILIA-008`, `RN-IDF-FAMILIA-011` |
-| IDF-P-12 | Um administrador vê os dados de saúde (peso, medidas, progresso) de outro adulto? | **Decidido em 2026-12-07 (PQ-028, PQ-144):** sim; adultos veem **e editam** as informações uns dos outros (inclusive medidas), sem delegação; menores ficam com os responsáveis | `RN-IDF-MEMBRO-012`, módulos 02 e 03 |
+| IDF-P-11 | O que acontece com os dados de quem sai ou é removido (metas, progresso, receitas criadas)? E com os dados de um dependente removido? | **Decidido em 2026-12-08 (revisão r01, PQ-029):** Dados pessoais de saúde do membro deixam a família (exclusão ou exportação conforme política de privacidade); conteúdo compartilhado, como receitas, permanece na família. Dependente removido: perfil e dados excluídos | `RN-IDF-FAMILIA-008`, `RN-IDF-FAMILIA-011` |
+| IDF-P-12 | Um administrador vê os dados de saúde (peso, medidas, progresso) de outro adulto? | **Decidido em 2026-12-07 (PQ-028, PQ-144):** sim; adultos veem **e editam** as informações uns dos outros (inclusive medidas), sem delegação; dependentes ficam com os responsáveis | `RN-IDF-MEMBRO-012`, módulos 02 e 03 |
 | IDF-P-13 | Como funciona a exclusão da conta (direito do titular na LGPD)? | **Decidido em 2026-12-07 (PQ-030):** o perfil do usuário tem "Sair da família" e "Excluir conta"; ao excluir a conta, os dados do usuário dentro da família também são excluídos (`RF-IDF-AUTH-010`, `RN-IDF-AUTH-010`). Reautenticação e prazo: privacidade; no backoffice, só o administrador da plataforma, com confirmação reforçada (ver módulo 05) | `RF-IDF-AUTH-010`, `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` |
 | IDF-P-14 | Existe limite de membros por família? | **Decidido em 2026-12-08 (revisão r01, PQ-033):** Sem limite funcional; limites técnicos em RNF | `RF-IDF-CONVITE-002` |
 | IDF-P-15 | O convidado pode recusar o convite explicitamente? | **Decidido em 2026-12-08 (revisão r01, PQ-034):** Não; ele simplesmente não aceita e o convite expira | `RF-IDF-CONVITE-009` |
-| IDF-P-16 | Contas Google de menores (ex.: supervisionadas pelo Family Link) podem entrar como adultos? Há idade mínima para aceitar convite de adulto? | **Decidido em 2026-12-08 (revisão r01, PQ-031):** Contas de menores só entram como vínculo de um perfil de menor; a idade mínima é definida em privacidade | `RF-IDF-CONVITE-014`, privacidade |
+| IDF-P-16 | Contas Google de dependentes (ex.: supervisionadas pelo Family Link) podem entrar como adultos? Há idade mínima para aceitar convite de adulto? | **Decidido em 2026-12-08 (revisão r01, PQ-031):** Contas de dependentes só entram como vínculo de um perfil de dependente; a idade mínima é definida em privacidade | `RF-IDF-CONVITE-014`, privacidade |
 | IDF-P-17 | No web-app (sem folha de compartilhamento em muitos navegadores de computador), como o convite é compartilhado? | **Decidido em 2026-12-08 (revisão r01, PQ-035):** Usar o compartilhamento do sistema quando o navegador oferecer; senão, botão "Copiar link" | `RF-IDF-CONVITE-015` |
 | IDF-P-18 | A mensagem de convite indisponível pode citar quem convidou? (Citar o nome contradiz a regra de mensagem idêntica para todos os casos, já que o token inexistente não pode revelar nomes.) | **Decidido em 2026-12-08 (revisão r01, PQ-137):** Não: mensagem única sem nomes, "Peça a quem enviou o link para compartilhar um novo convite" (como no protótipo `1-auth-e-convite`) | `RF-IDF-CONVITE-011`, `RN-IDF-CONVITE-015` |

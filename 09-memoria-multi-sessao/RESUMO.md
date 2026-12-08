@@ -23,7 +23,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | Produto | Hub centralizador das atividades administrativas da casa; AI Native | it. 01, ampliado na 05 |
 | Clientes | Android Kotlin (minSdk 30), iOS Swift (iOS 26), web-app React, backoffice React, landing React | it. 02 e 05 |
 | Back-end | Microsserviços CQRS + `api-agente` isolada, que age com as capacidades do usuário | it. 02 e 05 |
-| Entrada | Login Google (via Cognito); convite por link no share nativo do OS; menor como perfil gerenciado | it. 04 e 05 |
+| Entrada | Login Google (via Cognito); convite por link no share nativo do OS; dependente como perfil gerenciado | it. 04 e 05 |
 | Domínio | `my-family-pal.com`: `/` landing, `/app`, `/api`, `/agent`, `admin.`; dev em `dev.my-family-pal.com` | it. 05 |
 | Nuvem | AWS multi-conta, serverless, custo ~0 sem uso | it. 05 |
 | Repositório | Docs em `00`–`09`; código em `codigo/` | it. 05 |
@@ -34,7 +34,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | Mercado e idiomas | EUA primário, Brasil secundário; famílias com crianças que pedem gestão ativa; en-US e pt-BR desde o início; unidade configurável (SI no armazenamento); catálogo de alimentos dos EUA primeiro | it. 07 |
 | Região e custos | `us-east-1` (inclusive inferência do LLM por enquanto); Budgets `dev` US$ 20 e `prod` US$ 50; custos fixos inevitáveis aceitos; LLM US$ 1 (meta) e US$ 3 (teto) por família/mês; dashboard de custos | it. 07 |
 | Identidade e acesso | Cognito managed login aceito; plano Essentials; `dev` só com contas Google convidadas; e-mail e senha + vincular Google no backlog (Diretriz 4.8) | it. 07 |
-| Família | Convite 7 dias e uso único; uma família por conta; só administradores convidam; todos os administradores são responsáveis pelos menores; adultos veem e editam tudo uns dos outros; perfil com "Sair da família" e "Excluir conta" (exclui também os dados na família); aviso ao adicionar menor; termos e política a definir | it. 07 |
+| Família | Convite 7 dias e uso único; uma família por conta; só administradores convidam; todos os administradores são responsáveis pelos dependentes; adultos veem e editam tudo uns dos outros; perfil com "Sair da família" e "Excluir conta" (exclui também os dados na família); aviso ao adicionar dependente; termos e política a definir | it. 07 |
 | Assistente | Confirmação só por botão (5 min); lote > 5 com lista; exclusão em massa só pela interface; histórico por usuário, 90 dias | it. 07 |
 | Qualidade e CI | Emulador/simulador e builds de loja só locais, com evidência no PR; template de PR por aplicação (Definition of Done); MCP do Xcode; ambiente local completo; GA4 com consentimento nos frontends web | it. 07 |
 | Cores do design system | Ações primárias em abeto (rosé virou acento afetivo `accent-*`); sucesso em sálvia; marca sálvia escura; latão só atenção; cereja só erro | it. 08 |
@@ -55,7 +55,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 - **Riscos:** `08-governanca/riscos/README.md` (28 riscos; críticos: Diretriz 4.8 da App Store; convite sem app instalado; novos da iteração 06: RISCO-021 a RISCO-026, como `nodejs26.x` no Lambda e microfrontends com dois bundlers).
 - **Código (iteração 06):** geradores de contratos e de tokens (DTOs e tokens ainda manuais), fontes DM Sans/Fraunces não empacotadas, Cognito real, ids das lojas e `.well-known`, página pública de exclusão de conta, shell do `web-app` acima de 200 KB gzip, núcleo comum do check de arquitetura web (3 cópias).
 - **Pesquisas:** PoC do AgentCore, base de alimentos, validação de hipóteses (`08-governanca/pesquisas`).
-- **Design:** visão do menor com conta vinculada; telas de alimentação e saúde com o novo design system; protótipo do backoffice.
+- **Design:** visão do dependente com conta vinculada; telas de alimentação e saúde com o novo design system; protótipo do backoffice.
 - **Diagrama draw.io:** conferir layout no diagrams.net.
 
 ## Índice de iterações

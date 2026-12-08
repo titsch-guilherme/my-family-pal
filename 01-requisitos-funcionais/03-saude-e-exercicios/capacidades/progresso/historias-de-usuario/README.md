@@ -74,8 +74,8 @@ Cenário: Correção
   Quando o dono altera para 82,4 kg
   Então o histórico e o valor atual são recalculados
 
-Cenário: Menor com conta vinculada
-  Dado que o usuário é menor com conta vinculada
+Cenário: Dependente com conta vinculada
+  Dado que o usuário é dependente com conta vinculada
   Então ele não edita registros; o responsável edita (decidido em 2026-12-07, PQ-026)
 ```
 
@@ -112,9 +112,9 @@ Cenário: Vários objetivos compatíveis
   Então o app pergunta em qual registrar
 ```
 
-### RF-SAU-PROGRESSO-006 — Registrar progresso de um menor e do próprio menor com conta
+### RF-SAU-PROGRESSO-006 — Registrar progresso de um dependente e do próprio dependente com conta
 
-**Como** responsável, **quero** registrar o progresso do menor, e **como** menor com conta vinculada, **quero** registrar o meu próprio, **para** acompanhar sem depender de ninguém.
+**Como** responsável, **quero** registrar o progresso do dependente, e **como** dependente com conta vinculada, **quero** registrar o meu próprio, **para** acompanhar sem depender de ninguém.
 
 - Origem: pedido (iteração 3); (decidido em 2026-12-07, PQ-026). Regras: `RN-SAU-PROGRESSO-002`; `RN-IDF-MEMBRO-005`, `-007`.
 
@@ -124,12 +124,12 @@ Cenário: Responsável registra
   Quando registra 54,2 kg para o objetivo do Pedro
   Então o registro é salvo, com Ana como autora
 
-Cenário: Menor com conta registra o próprio
+Cenário: Dependente com conta registra o próprio
   Dado que "Theo" tem conta vinculada
   Quando registra o próprio peso
   Então o registro é salvo, com Theo como autor
 
-Cenário: Menor não registra de outro
+Cenário: Dependente não registra de outro
   Quando Theo tenta registrar para outro membro
   Então o acesso é negado
 

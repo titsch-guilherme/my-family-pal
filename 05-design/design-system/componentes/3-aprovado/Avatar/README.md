@@ -59,7 +59,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 
 - Inicial sobre o tom (claro e escuro, pares invertidos): sálvia 8,41:1, porcelana 8,91:1, nogueira 9,53:1, abeto 9,55:1.
 - Avatar ao lado do nome escrito é decorativo: `aria-hidden="true"`. Avatar sozinho (pilha, porções) precisa de nome: `role="img"` + `aria-label`, ou o nome no rótulo do item.
-- Foto com `alt` = nome do membro. Fotos de menores: siga a política de privacidade (ver `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`); o padrão é inicial.
+- Foto com `alt` = nome do membro. Fotos de dependentes: siga a política de privacidade (ver `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`); o padrão é inicial.
 - Nunca diferencie membros só pela cor: a inicial ou o nome sempre acompanha.
 
 ## Tema escuro e telas grandes

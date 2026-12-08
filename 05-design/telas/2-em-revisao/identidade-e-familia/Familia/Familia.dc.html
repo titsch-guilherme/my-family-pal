@@ -146,7 +146,7 @@ class Component extends DCLogic {
 
     const ok = { badge: 'mfp-badge mfp-badge--success', chip: 'Ativo' };
     const wait = { badge: 'mfp-badge mfp-badge--warning', chip: 'Pendente' };
-    const kid = { badge: 'mfp-badge mfp-badge--info', chip: 'Menor' };
+    const kid = { badge: 'mfp-badge mfp-badge--info', chip: 'Dependente' };
     const av = (n) => 'mfp-avatar mfp-avatar--tone-' + n;
     const isMember = state === 'membro';
     const adminList = [
@@ -154,7 +154,7 @@ class Component extends DCLogic {
       { init: 'M', avatar: av(2), name: 'Marina', meta: 'Conta Google · Membro', href: '../PerfilAdulto/PerfilAdulto.dc.html?state=adminVeMembro', ...ok },
       { init: 'P', avatar: av(3), name: 'Pedro', meta: 'Convite compartilhado · aguardando', href: '../MembroPendente/MembroPendente.dc.html?state=valido', ...wait },
       { init: 'A', avatar: av(2), name: 'Ana', meta: 'Convite expirado · gere um novo', href: '../MembroPendente/MembroPendente.dc.html?state=expirado', ...wait },
-      { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade · gerenciado por você', href: '../Menor/Menor.dc.html?state=semConta', ...kid }
+      { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade · gerenciado por você', href: '../Dependente/Dependente.dc.html?state=semConta', ...kid }
     ];
     const memberList = [
       { init: 'M', avatar: av(2), name: 'Marina (você)', meta: 'Conta Google · Membro', href: '../PerfilAdulto/PerfilAdulto.dc.html?state=proprioMembro', ...ok },

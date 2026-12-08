@@ -79,7 +79,7 @@ sequenceDiagram
 
 **Erros**
 - E1 — pedido ambíguo (semana não clara): o assistente pergunta.
-- E2 — sem permissão (menor com conta): explica e não executa.
+- E2 — sem permissão (dependente com conta): explica e não executa.
 
 ### FL-ALI-CARDAPIO-04 — Consultar o cardápio de hoje
 

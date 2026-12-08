@@ -66,7 +66,7 @@ private fun MemberCard(member: FamilyMember) {
         val role = stringResource(if (member.role == MemberRole.Admin) R.string.family_role_admin else R.string.family_role_member)
         val detail = buildList {
             add(role)
-            if (member.kind == MemberKind.Minor) add(stringResource(R.string.family_kind_minor))
+            if (member.kind == MemberKind.Dependent) add(stringResource(R.string.family_kind_dependent))
             if (member.status == MemberStatus.Pending) add(stringResource(R.string.family_status_pending))
         }.joinToString(" · ")
         Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

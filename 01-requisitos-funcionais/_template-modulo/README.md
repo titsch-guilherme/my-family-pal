@@ -43,7 +43,7 @@ NN-nome-do-modulo/
 - Metas de desempenho, segurança e privacidade vão para `02-requisitos-nao-funcionais`; aqui só se aponta para elas.
 - Quando faltar informação, **não invente**: escreva a proposta como *sugestão* e registre em "Perguntas em aberto" do README do módulo.
 - Requisito derivado de sugestão ainda não confirmada leva a marca **[sugestão <SIGLA>-P-NN]** (sigla do módulo + número da pergunta em aberto, ex.: `IDF-P-03`).
-- Dados de saúde ou de menores: aponte para `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
+- Dados de saúde ou de dependentes: aponte para `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 - Toda capacidade nova ou alterada atualiza o catálogo em `01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas`.
 
 ---
@@ -84,7 +84,7 @@ Estados de entidades relevantes (ex.: Pendente, Ativo) e termos que devem ir par
 Outros módulos, RNF e documentos de arquitetura de que o módulo depende.
 
 ## Dados sensíveis
-Que dados de saúde ou de menores o módulo trata e o link para `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
+Que dados de saúde ou de dependentes o módulo trata e o link para `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 
 ## Perguntas em aberto
 | # | Pergunta | Sugestão registrada | Afeta |

@@ -39,13 +39,13 @@
       </div>
 
       <label class="mfp-checkbox mfp-checkbox--card">
-        <input class="mfp-checkbox__input" type="checkbox" id="menor" checked="{{minor}}" onChange="{{toggle}}">
+        <input class="mfp-checkbox__input" type="checkbox" id="dependente" checked="{{dependent}}" onChange="{{toggle}}">
         <span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
         <span class="mfp-checkbox__text"><span class="mfp-checkbox__label">É menor de idade</span><span class="mfp-checkbox__description">Você gerencia o perfil com total autonomia</span></span>
       </label>
 
       <div class="mfp-banner mfp-banner--info" aria-live="polite">
-        <sc-if value="{{minor}}">
+        <sc-if value="{{dependent}}">
           <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"></path></svg>
         </sc-if>
         <sc-if value="{{adult}}">
@@ -57,12 +57,12 @@
         </div>
       </div>
 
-      <sc-if value="{{minor}}">
-        <div class="mfp-banner mfp-banner--warning" role="note" id="aviso-menor">
+      <sc-if value="{{dependent}}">
+        <div class="mfp-banner mfp-banner--warning" role="note" id="aviso-dependente">
           <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"></path><path d="M12 10v5M12 18v.5"></path></svg>
           <div class="mfp-banner__content">
-            <p class="mfp-banner__title">Dados de menores</p>
-            <p class="mfp-banner__body">Você é responsável pelo perfil e pelos dados deste menor. Saiba mais na <a class="mfp-link" href="#politica-de-privacidade">Política de privacidade</a>.</p>
+            <p class="mfp-banner__title">Dados de dependentes</p>
+            <p class="mfp-banner__body">Você é responsável pelo perfil e pelos dados deste dependente. Saiba mais na <a class="mfp-link" href="#politica-de-privacidade">Política de privacidade</a>.</p>
           </div>
         </div>
       </sc-if>
@@ -104,45 +104,45 @@ class Component extends DCLogic {
     const defs = [
       ['vazio', 'Formulário vazio (botão desativado)'],
       ['adulto', 'Adulto preenchido (Pedro)'],
-      ['menor', 'Menor marcado (Lia)'],
+      ['dependente', 'Dependente marcado (Lia)'],
       ['enviando', 'Criando o convite'],
       ['erroAdulto', 'Falha de rede ao criar o convite'],
-      ['erroMenor', 'Falha de rede ao adicionar menor']
+      ['erroMenor', 'Falha de rede ao adicionar dependente']
     ];
     const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
       id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
     }));
-    const presetName = { vazio: '', adulto: 'Pedro', menor: 'Lia', enviando: 'Pedro', erroAdulto: 'Pedro', erroMenor: 'Lia' }[state] || '';
-    const presetMinor = state === 'menor' || state === 'erroMenor';
+    const presetName = { vazio: '', adulto: 'Pedro', dependente: 'Lia', enviando: 'Pedro', erroAdulto: 'Pedro', erroMenor: 'Lia' }[state] || '';
+    const presetDependent = state === 'dependente' || state === 'erroMenor';
     const name = st.name !== undefined ? st.name : presetName;
-    const minor = st.minor !== undefined ? st.minor : presetMinor;
+    const dependent = st.dependent !== undefined ? st.dependent : presetDependent;
     const empty = name.trim().length === 0;
     const busy = state === 'enviando';
     const isError = state === 'erroAdulto' || state === 'erroMenor';
     return {
       theme, themes, state,
       states: defs.map(([id, label]) => ({ id, label })),
-      onState: (e) => this.setState({ state: e.target.value, name: undefined, minor: undefined }),
+      onState: (e) => this.setState({ state: e.target.value, name: undefined, dependent: undefined }),
       tbc: 'PQ-051 (texto do aviso)',
       name,
       onName: (e) => this.setState({ name: e.target.value }),
-      minor,
-      adult: !minor,
-      toggle: () => this.setState({ minor: !minor }),
+      dependent,
+      adult: !dependent,
+      toggle: () => this.setState({ dependent: !dependent }),
       isError,
-      errorText: minor
+      errorText: dependent
         ? 'Não foi possível adicionar agora. Verifique a conexão e tente de novo.'
         : 'Não foi possível criar o convite. Verifique a conexão e tente de novo.',
-      noteTitle: minor ? 'Perfil gerenciado por você' : 'Convite pelo compartilhamento do celular',
-      noteBody: minor
+      noteTitle: dependent ? 'Perfil gerenciado por você' : 'Convite pelo compartilhamento do celular',
+      noteBody: dependent
         ? 'Não precisa de conta Google nem de convite. Se a criança ou adolescente tiver uma conta, você pode vincular depois, no perfil.'
         : 'Você escolhe no menu do próprio celular como enviar o link (WhatsApp, SMS, e-mail ou outro app). A pessoa entra com a conta Google dela.',
-      primaryLabel: busy ? 'Criando convite…' : (minor ? 'Adicionar à família' : 'Compartilhar convite'),
-      showShareIcon: !minor && !busy,
+      primaryLabel: busy ? 'Criando convite…' : (dependent ? 'Adicionar à família' : 'Compartilhar convite'),
+      showShareIcon: !dependent && !busy,
       isBusy: busy,
       busy: String(busy),
       disabled: empty,
-      go: () => { window.location.href = minor ? '../Menor/Menor.dc.html?state=criado' : '../Compartilhar/Compartilhar.dc.html?state=nativo'; }
+      go: () => { window.location.href = dependent ? '../Dependente/Dependente.dc.html?state=criado' : '../Compartilhar/Compartilhar.dc.html?state=nativo'; }
     };
   }
 }

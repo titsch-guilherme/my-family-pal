@@ -64,18 +64,18 @@ const boards = {
   1:  { file:'../telas/2-em-revisao/identidade-e-familia/Login/Login.dc.html',             x:0*PITCH, y:ROW_A, w:W, h:H, title:'1. Introdução e login Google' },
   2:  { file:'../telas/2-em-revisao/identidade-e-familia/CriarFamilia/CriarFamilia.dc.html',      x:1*PITCH, y:ROW_A, w:W, h:H, title:'2. Criar sua família', sub:'sem convite' },
   3:  { file:'../telas/2-em-revisao/identidade-e-familia/Familia/Familia.dc.html',           x:2*PITCH, y:ROW_A, w:W, h:H, title:'3. Família', sub:'gerenciar membros' },
-  4:  { file:'../telas/2-em-revisao/identidade-e-familia/Convite/Convite.dc.html',           x:3*PITCH, y:ROW_A, w:W, h:H, title:'4. Adicionar membro', sub:'adulto / menor' },
+  4:  { file:'../telas/2-em-revisao/identidade-e-familia/Convite/Convite.dc.html',           x:3*PITCH, y:ROW_A, w:W, h:H, title:'4. Adicionar membro', sub:'adulto / dependente' },
   5:  { file:'../telas/2-em-revisao/identidade-e-familia/Compartilhar/Compartilhar.dc.html',      x:4*PITCH, y:ROW_A, w:W, h:H, title:'5. Compartilhar convite', sub:'nativo / copiar link (web)' },
   7:  { file:'../telas/2-em-revisao/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html',      x:1*PITCH, y:ROW_B, w:W, h:H, title:'7. Perfil de adulto', sub:'papéis, remover, sair' },
   6:  { file:'../telas/2-em-revisao/identidade-e-familia/MembroPendente/MembroPendente.dc.html',    x:2*PITCH, y:ROW_B, w:W, h:H, title:'6. Membro pendente', sub:'convite' },
-  8:  { file:'../telas/2-em-revisao/identidade-e-familia/Menor/Menor.dc.html',             x:3*PITCH, y:ROW_B, w:W, h:H, title:'8. Perfil de menor gerenciado' },
+  8:  { file:'../telas/2-em-revisao/identidade-e-familia/Dependente/Dependente.dc.html',             x:3*PITCH, y:ROW_B, w:W, h:H, title:'8. Perfil de dependente' },
   9:  { file:'../telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html', x:4*PITCH, y:ROW_B, w:1024, h:768, title:'9. Família em tablet/foldable', sub:'variante da tela 3: rail + lista-detalhe' },
   10: { file:'../telas/2-em-revisao/identidade-e-familia/ConviteWeb/ConviteWeb.dc.html',        x:0*PITCH, y:ROW_C, w:W, h:H, title:'10. Link aberto sem o app', sub:'página web' },
   11: { file:'../telas/2-em-revisao/identidade-e-familia/AceitarConvite/AceitarConvite.dc.html',    x:1*PITCH, y:ROW_C, w:W, h:H, title:'11. Aceitar convite', sub:'todos os estados' },
 };
 const lanes = [
   { x:0,     y:ROW_A - 150, text:'Entrada, família e convite de quem convida', sub:'Login → criar família → gerenciar → adicionar membro → compartilhar' },
-  { x:PITCH, y:ROW_B - 150, text:'Gestão de membros e telas grandes', sub:'Pendente, adulto, menor e variante adaptativa' },
+  { x:PITCH, y:ROW_B - 150, text:'Gestão de membros e telas grandes', sub:'Pendente, adulto, dependente e variante adaptativa' },
   { x:0,     y:ROW_C - 150, text:'Quem recebe o convite', sub:'Link → página web (sem app) → aceitar' },
 ];
 // a/b = id da tela; as/bs = lado (r, l, t, b); alt = tracejada; loop = laço pela esquerda
@@ -87,7 +87,7 @@ const edges = [
   { a:3,  as:'b', b:6,  bs:'t', label:'toca em Pendente' },
   { a:3,  as:'b', b:7,  bs:'t', label:'toca em adulto ou em si', alt:true },
   { a:7,  as:'l', b:2,  bs:'l', label:'Sair da família', alt:true, loop:true },
-  { a:4,  as:'b', b:8,  bs:'t', label:'menor: Adicionar à família' },
+  { a:4,  as:'b', b:8,  bs:'t', label:'dependente: Adicionar à família' },
   { a:8,  as:'r', b:5,  bs:'b', label:'convite de vínculo' },
   { a:10, as:'r', b:11, bs:'l', label:'Continuar no navegador' },
 ];

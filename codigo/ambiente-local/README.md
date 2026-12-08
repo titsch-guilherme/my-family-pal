@@ -98,14 +98,14 @@ O gateway valida o token do emissor local (JWKS) e repassa as claims ao serviço
 
 | Persona | Situação |
 |---|---|
-| `admin-a1`, `admin-a2` | Administradores da família A (responsáveis por todos os menores) |
+| `admin-a1`, `admin-a2` | Administradores da família A (responsáveis por todos os dependentes) |
 | `membro-a` | Adulto membro da família A |
-| `menor-a-conta` | Menor com conta vinculada na família A |
+| `dependente-a-conta` | Dependente com conta vinculada na família A |
 | `admin-b` | Administrador da família B (isolamento entre famílias) |
 | `sem-familia` | Usuário sem família ("Criar sua família") |
 | `operador-<papel>` | Operadores do backoffice por papel |
 
-A família A também tem um menor gerenciado sem conta e um convite pendente. Tudo é **sintético**; nunca use dados reais nem copie dados de `dev`/`prod`.
+A família A também tem um dependente sem conta e um convite pendente. Tudo é **sintético**; nunca use dados reais nem copie dados de `dev`/`prod`.
 
 ## Uso em mudanças transversais
 

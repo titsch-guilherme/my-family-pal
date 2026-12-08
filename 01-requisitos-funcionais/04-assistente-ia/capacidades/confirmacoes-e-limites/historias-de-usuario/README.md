@@ -113,9 +113,9 @@ Cenário: Cancelar
   Então nada é alterado e o assistente confirma que não fez a ação
 ```
 
-### RF-IA-LIMITES-006 — Ações em nome de menor só pelo responsável
+### RF-IA-LIMITES-006 — Ações em nome de dependente só pelo responsável
 
-**Como** responsável, **quero** ser o único a agir sobre os dados do menor pelo assistente, **para** manter a gestão que tenho na interface.
+**Como** responsável, **quero** ser o único a agir sobre os dados do dependente pelo assistente, **para** manter a gestão que tenho na interface.
 
 - Origem: pedido (iteração 3). Regras: `RN-IA-LIMITES-008`; `RN-IDF-MEMBRO-004`, `RN-IDF-MEMBRO-005`.
 
@@ -130,7 +130,7 @@ Cenário: Outro adulto
   Quando ela pede "registra 28 kg para a Lia hoje"
   Então nada é registrado e o assistente explica que só o responsável pela Lia pode fazer isso
 
-Cenário: O próprio menor com conta vinculada (decidido em 2026-12-07, PQ-026)
+Cenário: O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-026)
   Dado que a Lia conversa com o assistente pela conta vinculada
   Quando ela pede para registrar o próprio progresso
   Então o registro é feito
@@ -154,9 +154,9 @@ Cenário: Alteração de dados de outro adulto
   Quando Guilherme pede "registra 62 kg para a Marina hoje"
   Então o assistente registra com a Marina como alvo e a ação fica auditada com Guilherme como autor
 
-Cenário: Dados de menor
-  Dado que o usuário do chat é adulto, mas não responsável pelo menor
-  Então o assistente não lê nem altera dados do menor
+Cenário: Dados de dependente
+  Dado que o usuário do chat é adulto, mas não responsável pelo dependente
+  Então o assistente não lê nem altera dados do dependente
 ```
 
 ### RF-IA-LIMITES-008 — Auditoria das ações do assistente

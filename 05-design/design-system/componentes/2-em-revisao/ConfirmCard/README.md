@@ -60,7 +60,7 @@ Princípios gerais em [`conversa-com-assistente`](../../../../conversa-com-assis
 
 - Borda `border-control` contra a superfície: 4,45 (claro) / 6,16 (escuro); na destrutiva, `danger-fg`: 9,56 / 12,29. Texto do autor sobre `bg-subtle`: 15+ (claro) / 12,54 (escuro).
 - O cartão é um `section` rotulado pelo título (`aria-labelledby`) e entra no `role="log"` da conversa; o anúncio inclui título e autor.
-- O autor é texto ("Em nome de: Guilherme (você)"), não só o avatar. Quando o assistente age por um menor gerenciado, o texto diz os dois: "Em nome de: Guilherme, para o perfil da Lia".
+- O autor é texto ("Em nome de: Guilherme (você)"), não só o avatar. Quando o assistente age por um dependente, o texto diz os dois: "Em nome de: Guilherme, para o perfil da Lia".
 - Os botões dizem o verbo da ação; nunca "OK" ou "Sim".
 
 ## Tema escuro e telas grandes

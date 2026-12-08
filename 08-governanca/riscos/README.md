@@ -17,7 +17,7 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 | ID | Risco | Prob. | Impacto | Exposição |
 |---|---|---|---|---|
 | RISCO-001 | Rejeição na App Store (Diretriz 4.8, login só Google); mitigação planejada: e-mail e senha | Média | Alta | Alta |
-| RISCO-002 | LGPD: dados de saúde e de menores | Média | Alta | Alta |
+| RISCO-002 | LGPD: dados de saúde e de dependentes | Média | Alta | Alta |
 | RISCO-003 | Inferência de LLM e dados fora do Brasil (transferência internacional) | Média | Alta | Alta |
 | RISCO-004 | Custo de LLM acima do previsto | Média | Alta | Alta |
 | RISCO-005 | Prompt injection e escalada de privilégio do assistente | Média | Alta | Alta |
@@ -28,7 +28,7 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 | RISCO-010 | Equipe pequena operando multi-conta | Alta | Média | Alta |
 | RISCO-011 | Decisões todas em `proposto` (nenhum ADR aprovado) | Alta | Média | Alta |
 | RISCO-012 | Região primária indefinida (**mitigado**: `us-east-1` decidida em 2026-12-07) | Baixa | Média | Baixa |
-| RISCO-013 | Menor com conta Google e políticas de público infantil | Média | Alta | Alta |
+| RISCO-013 | Dependente com conta Google e políticas de público infantil | Média | Alta | Alta |
 | RISCO-014 | Cognito: login em navegador e custo por MAU | Média | Média | Média |
 | RISCO-015 | Disponibilidade e qualidade da base de alimentos/licença ODbL | Média | Média | Média |
 | RISCO-016 | iOS 26 e `minSdk 30` limitam a base instalada | Média | Média | Média |
@@ -58,13 +58,13 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 | Origem | `03-arquitetura/01-sistema/06-integracoes/README.md` (pergunta 2); `03-arquitetura/02-por-componente/app-ios/README.md` (pergunta 1); índice de ADRs ("decisões ainda sem ADR") |
 | Perguntas | Diretriz 4.8 / Sign in with Apple |
 
-### RISCO-002 — LGPD: dados de saúde e de menores
+### RISCO-002 — LGPD: dados de saúde e de dependentes
 
 | | |
 |---|---|
-| Descrição | Peso, medidas, objetivos e (no futuro) medicação são dados sensíveis (LGPD art. 5 e 11); menores exigem consentimento específico do responsável (art. 14). Falhas de consentimento, retenção, exclusão ou acesso (inclusive do backoffice) geram risco regulatório e de confiança. As interpretações atuais não foram validadas juridicamente. |
+| Descrição | Peso, medidas, objetivos e (no futuro) medicação são dados sensíveis (LGPD art. 5 e 11); dependentes exigem consentimento específico do responsável (art. 14). Falhas de consentimento, retenção, exclusão ou acesso (inclusive do backoffice) geram risco regulatório e de confiança. As interpretações atuais não foram validadas juridicamente. |
 | Probabilidade / Impacto | Média / Alta |
-| Mitigação | Validação jurídica antes da Fase 0 (**adiada pelo responsável em 2026-12-07, PQ-050**: retomar antes do lançamento; ver RISCO-027); termos de uso, política de privacidade e aviso ao adicionar menor (PQ-051); consentimento versionado e revogável (`RNF-PRIV-002/003`); minimização; retenção por categoria com TTL; exclusão ponta a ponta testada; dados de saúde fora de telemetria e treino de terceiros (`RNF-PRIV-008`); designar DPO; plano de incidentes (`RNF-PRIV-010`). |
+| Mitigação | Validação jurídica antes da Fase 0 (**adiada pelo responsável em 2026-12-07, PQ-050**: retomar antes do lançamento; ver RISCO-027); termos de uso, política de privacidade e aviso ao adicionar dependente (PQ-051); consentimento versionado e revogável (`RNF-PRIV-002/003`); minimização; retenção por categoria com TTL; exclusão ponta a ponta testada; dados de saúde fora de telemetria e treino de terceiros (`RNF-PRIV-008`); designar DPO; plano de incidentes (`RNF-PRIV-010`). |
 | Dono | a definir |
 | Origem | `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md`; `03-arquitetura/01-sistema/04-dados/README.md` |
 | Perguntas | Validação jurídica, consentimento, retenção, dados de saúde entre adultos |
@@ -73,7 +73,7 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 
 | | |
 |---|---|
-| Descrição | Com a região primária `us-east-1` (decisão de 2026-12-07), dados de usuários brasileiros (mercado secundário) ficam fora do Brasil, e o mesmo vale para as conversas enviadas ao Bedrock (transferência internacional, LGPD art. 33). Se o modelo só estiver disponível por inferência entre regiões, dados de saúde e de menores atravessam a fronteira de novo. Decisão atual (PQ-053): inferência na região primária por enquanto. Ver também RISCO-027. |
+| Descrição | Com a região primária `us-east-1` (decisão de 2026-12-07), dados de usuários brasileiros (mercado secundário) ficam fora do Brasil, e o mesmo vale para as conversas enviadas ao Bedrock (transferência internacional, LGPD art. 33). Se o modelo só estiver disponível por inferência entre regiões, dados de saúde e de dependentes atravessam a fronteira de novo. Decisão atual (PQ-053): inferência na região primária por enquanto. Ver também RISCO-027. |
 | Probabilidade / Impacto | Média / Alta |
 | Mitigação | Verificar modelos disponíveis em `us-east-1` antes de escolher o modelo (ADR-0024 adiado); minimizar dados enviados ao modelo (ferramentas devolvem só o necessário); base legal e cláusulas contratuais; informar o usuário; aceitar ou recusar inferência entre regiões por decisão explícita do responsável. |
 | Dono | a definir |
@@ -100,7 +100,7 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 | Mitigação | Token do usuário (nunca credencial ampla) e autorização final no serviço (ADR-0017); ferramentas filtradas por permissão; confirmação imposta pelo `api-agente`, não pelo modelo; dados tratados como não confiáveis; filtros de saída; suíte de ataques versionada com **zero falhas** como portão ([`avaliacao-do-assistente`](../../06-qualidade/avaliacao-do-assistente/README.md)); red team antes do lançamento. |
 | Dono | a definir |
 | Origem | `RF-IA-LIMITES-001/003/009`; `RNF-AGENTE-SEG-006`; ADR-0017 |
-| Perguntas | Confirmação por botão, lista de ações sensíveis, menor e assistente |
+| Perguntas | Confirmação por botão, lista de ações sensíveis, dependente e assistente |
 
 ### RISCO-006 — Dependência do Bedrock AgentCore (PoC pendente)
 
@@ -179,16 +179,16 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 | Origem | ADR-0002 e 10 outros documentos listados no registro de perguntas |
 | Perguntas | Região AWS primária |
 
-### RISCO-013 — Menor com conta Google e políticas de público infantil
+### RISCO-013 — Dependente com conta Google e políticas de público infantil
 
 | | |
 |---|---|
-| Descrição | Se menores com conta vinculada usam o app, Google Play (Families) e App Store (Kids/privacidade) podem exigir restrições de SDKs, analytics e anúncios; contas Google de menores (Family Link) têm regras próprias. |
+| Descrição | Se dependentes com conta vinculada usam o app, Google Play (Families) e App Store (Kids/privacidade) podem exigir restrições de SDKs, analytics e anúncios; contas Google de dependentes (Family Link) têm regras próprias. |
 | Probabilidade / Impacto | Média / Alta |
-| Mitigação | Permissões do menor com conta decididas (PQ-026). **A revisão das políticas de público infantil das lojas foi adiada (PQ-054, 2026-12-07)**: retomar antes da submissão e antes de ligar analytics (GA4 nos frontends web exige consentimento; nenhum SDK de analytics para menores sem essa revisão); manter menor sem conta como padrão; coleta mínima. |
+| Mitigação | Permissões do dependente com conta decididas (PQ-026). **A revisão das políticas de público infantil das lojas foi adiada (PQ-054, 2026-12-07)**: retomar antes da submissão e antes de ligar analytics (GA4 nos frontends web exige consentimento; nenhum SDK de analytics para dependentes sem essa revisão); manter dependente sem conta como padrão; coleta mínima. |
 | Dono | a definir |
 | Origem | `03-arquitetura/01-sistema/06-integracoes/README.md` (pergunta 4); IDF-P-09, IDF-P-16 |
-| Perguntas | Menor com conta, políticas de público infantil |
+| Perguntas | Dependente com conta, políticas de público infantil |
 
 ### RISCO-014 — Cognito: login em navegador e custo por MAU
 
@@ -260,7 +260,7 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 
 | | |
 |---|---|
-| Descrição | Operadores do backoffice podem ver dados de saúde, de menores e conversas; vazamento interno ou acesso sem justificativa. |
+| Descrição | Operadores do backoffice podem ver dados de saúde, de dependentes e conversas; vazamento interno ou acesso sem justificativa. |
 | Probabilidade / Impacto | Baixa / Alta |
 | Mitigação | MFA obrigatório, papéis mínimos, dados de saúde ocultos por padrão, motivo registrado e trilha imutável (`RNF-ADMIN-PRIV-001`, `RNF-PRIV-013`); restrição de rede opcional; revisão periódica de acessos. |
 | Dono | a definir |
@@ -337,9 +337,9 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 
 | | |
 |---|---|
-| Descrição | Com a região primária `us-east-1` e o mercado primário nos EUA (PQ-001, PQ-067), (a) dados de usuários brasileiros são tratados fora do Brasil (transferência internacional, LGPD art. 33) e (b) menores nos EUA entram no escopo da **COPPA** e de leis estaduais (consentimento verificável do responsável, minimização, retenção). A validação jurídica foi **adiada** (PQ-050). |
+| Descrição | Com a região primária `us-east-1` e o mercado primário nos EUA (PQ-001, PQ-067), (a) dados de usuários brasileiros são tratados fora do Brasil (transferência internacional, LGPD art. 33) e (b) dependentes nos EUA entram no escopo da **COPPA** e de leis estaduais (consentimento verificável do responsável, minimização, retenção). A validação jurídica foi **adiada** (PQ-050). |
 | Probabilidade / Impacto | Média / Alta |
-| Mitigação | Retomar PQ-050 antes do lançamento (LGPD e COPPA); termos de uso, política de privacidade e aviso ao adicionar menor (PQ-051); consentimento do responsável versionado (`RNF-PRIV-002`); coleta mínima de dados de menores; exclusão de conta ponta a ponta (PQ-030); lançar primeiro só nos EUA se a validação não estiver pronta. |
+| Mitigação | Retomar PQ-050 antes do lançamento (LGPD e COPPA); termos de uso, política de privacidade e aviso ao adicionar dependente (PQ-051); consentimento do responsável versionado (`RNF-PRIV-002`); coleta mínima de dados de dependentes; exclusão de conta ponta a ponta (PQ-030); lançar primeiro só nos EUA se a validação não estiver pronta. |
 | Dono | a definir |
 | Origem | Revisão do responsável de 2026-12-07 (PQ-001, PQ-050, PQ-053, PQ-067); ADR-0002 |
 | Perguntas | PQ-050 (adiada), PQ-053 |

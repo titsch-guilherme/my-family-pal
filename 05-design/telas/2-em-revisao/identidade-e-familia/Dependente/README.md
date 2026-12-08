@@ -1,5 +1,5 @@
 ---
-id: TELA-IDF-MENOR
+id: TELA-IDF-DEPENDENTE
 status: proposto
 modulo: identidade-e-familia
 componentes: [Button, IconButton, Field, Badge, Avatar, ListItem, Card, TopBar, Snackbar, Sheet]
@@ -8,16 +8,16 @@ afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-08
 ---
 
-# 8. Perfil de menor gerenciado
+# 8. Perfil de dependente
 
-Protótipo: [`Menor.dc.html`](Menor.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)).
+Protótipo: [`Dependente.dc.html`](Dependente.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)).
 
 | | |
 |---|---|
 | Estados (`?state=`) | `criado`, `semConta`, `vinculoPendente`, `vinculada`, `confirmarCancelarVinculo`, `confirmarDesvincular`, `confirmarConverter`, `confirmarRemover`, `editarNome` |
 | Requisitos | RF-IDF-MEMBRO-001 a -004, -006, -007, -009; RF-IDF-CONVITE-014; RF-IDF-FAMILIA-007 |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Field](../../../../design-system/componentes/2-em-revisao/Field/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md) |
-| Classes usadas | `mfp-card`, `mfp-card__title--display`, `mfp-list--divided` + `mfp-list-item__icon--alimentacao|saude`, `mfp-badge` (Sem conta) / `--warning` (Vínculo pendente) / `--success` (Vinculada) / `--info` (Menor), `mfp-snackbar`, `mfp-dialog` |
+| Classes usadas | `mfp-card`, `mfp-card__title--display`, `mfp-list--divided` + `mfp-list-item__icon--alimentacao|saude`, `mfp-badge` (Sem conta) / `--warning` (Vínculo pendente) / `--success` (Vinculada) / `--info` (Dependente), `mfp-snackbar`, `mfp-dialog` |
 
 Visão do módulo, rastreabilidade e pontos a confirmar: [`identidade-e-familia.md`](../../../identidade-e-familia.md).
 

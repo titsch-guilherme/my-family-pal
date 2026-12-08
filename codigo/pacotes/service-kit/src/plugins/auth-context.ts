@@ -8,7 +8,7 @@ export const FAMILY_HEADER = 'x-family-id';
 export const CLAIM_UID = 'mfp:uid';
 export const CLAIM_MEMBERSHIPS = 'mfp:memberships';
 
-const ROLES: ReadonlySet<string> = new Set<FamilyRole>(['admin', 'member', 'minor']);
+const ROLES: ReadonlySet<string> = new Set<FamilyRole>(['admin', 'member', 'dependent']);
 const ACTOR_TYPES: ReadonlySet<string> = new Set<ActorType>(['user', 'assistant', 'admin', 'system']);
 
 interface LambdaBinding {

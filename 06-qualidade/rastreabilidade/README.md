@@ -17,7 +17,7 @@ Matriz que liga **requisito → quem o implementa → contrato → qualidade exi
 - **Componentes:** `and` = `app-android`, `ios` = `app-ios`, `web` = `web-app`, `id-fam` = serviço `identidade-família` (`servicos-cqrs`), `agente` = `api-agente`, `land` = `landing-page` (página `/invite/{token}`), `ali` = `servico-alimentacao`, `sau` = `servico-saude`, `admin` = `web-admin-app`, `apps` = `and, ios, web`.
 - **RNF:** IDs de `02-requisitos-nao-funcionais/`. RNF transversais a quase todas as linhas (`RNF-SEG-008`, `RNF-OBS-001`, `RNF-OBS-003`, `RNF-USAB-001`, `RNF-USAB-003`, `RNF-COMPAT-004`) valem para tudo e são citados só onde pesam mais.
 - **ADRs:** todos `proposto`. Os que valem para todas as linhas: ADR-0006 (Lambda), ADR-0016 (TypeScript), ADR-0018 (contratos), ADR-0020 (DynamoDB).
-- **Tela:** número, nome e estado (`?state=`) da tela em `05-design/telas/identidade-e-familia.md` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Menor, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/_arquivo/0-prototipo-inicial/`. `n/p` = não prototipada.
+- **Tela:** número, nome e estado (`?state=`) da tela em `05-design/telas/identidade-e-familia.md` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Dependente, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/_arquivo/0-prototipo-inicial/`. `n/p` = não prototipada.
 
 Fluxo de uso: ao implementar um RF, **não edite a coluna "Teste" à mão**. Crie o registro do RF em [`../validacoes/`](../validacoes/README.md) com `validacao.py novo <RF>`. Nele, cada cenário Gherkin aponta o teste em `codigo/`, onde ele roda (`CI <workflow>` ou `Local <dispositivo>`) e a execução, com o SHA, o resultado e o run da CI ou o `PR #<n>` com a evidência. Depois rode `validacao.py indice <modulo> --matriz` para atualizar esta coluna. Processo completo em [`validacoes` → Processo](../validacoes/README.md#processo-sempre-que-um-requisito-for-implementado-e-validado).
 
@@ -61,20 +61,20 @@ Os binários de evidência **não** são versionados no repositório (binários,
 | RF-IDF-FAMILIA-004 | Promover membro a administrador | and, ios, web, id-fam | CMD-ChangeMemberRole, EVT-MemberRoleChanged | RNF-CQRS-SEG-001, RNF-SEG-008 | ADR-0015 | 7 `adminVeMembro`, `confirmarPromover` | NI |
 | RF-IDF-FAMILIA-005 | Deixar de ser administrador | and, ios, web, id-fam | CMD-ChangeMemberRole, EVT-MemberRoleChanged | RNF-CQRS-SEG-001 | ADR-0015 | 7 `adminVeAdmin`, `proprioAdmin`, `confirmarRebaixar`, `proprioUltimoAdmin` | NI |
 | RF-IDF-FAMILIA-006 | Remover membro adulto | and, ios, web, id-fam | CMD-RemoveMember, EVT-MemberRemoved | RNF-PRIV-006, RNF-CQRS-PRIV-001 | ADR-0019 | 7 `confirmarRemover` | NI |
-| RF-IDF-FAMILIA-007 | Remover perfil de menor | and, ios, web, id-fam | CMD-RemoveMember, EVT-MemberRemoved | RNF-PRIV-003, RNF-PRIV-006 | ADR-0019 | 8 `confirmarRemover` | NI |
+| RF-IDF-FAMILIA-007 | Remover perfil de dependente | and, ios, web, id-fam | CMD-RemoveMember, EVT-MemberRemoved | RNF-PRIV-003, RNF-PRIV-006 | ADR-0019 | 8 `confirmarRemover` | NI |
 | RF-IDF-FAMILIA-008 | Sair da família | and, ios, web, id-fam | CMD-LeaveFamily, EVT-MemberLeft | RNF-PRIV-006, RNF-CQRS-PRIV-001 | ADR-0019 | 7 `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`; 2 `removido` | NI |
 
 #### Cadastro de membros (`cadastro-de-membros`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IDF-MEMBRO-001 | Adicionar menor gerenciado | and, ios, web, id-fam | CMD-AddManagedMinor, EVT-ManagedMinorAdded, EVT-MemberJoined | RNF-PRIV-003, RNF-PRIV-004 | ADR-0020 | 4 `menor` → 8 `criado` | NI |
-| RF-IDF-MEMBRO-002 | Perfil do menor | and, ios, web, id-fam | QRY-GetMemberProfile | RNF-PRIV-003 | ADR-0020 | 8 | NI |
-| RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do menor | id-fam, agente | CMD-UpdateMemberProfile (autorização `guardian`) | RNF-CQRS-SEG-001, RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | 8 (atalhos para as telas do protótipo 0) | NI |
-| RF-IDF-MEMBRO-004 | Conta Google opcional do menor | and, ios, id-fam | CMD-CreateAccountLinkInvite, EVT-AccountLinkedToMember | RNF-PRIV-003 | ADR-0015, ADR-0023 | 8 `semConta`, `vinculoPendente`, `vinculada` | NI |
-| RF-IDF-MEMBRO-005 | Uso do app pelo menor com conta vinculada | and, ios, id-fam, agente | autorização `minor` em todos os contratos | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | **Não desenhado** (depende de IDF-P-09 e das telas dos módulos 02/03) | NI |
-| RF-IDF-MEMBRO-006 | Desvincular conta Google do menor | and, ios, web, id-fam | CMD-UnlinkAccountFromMember, EVT-AccountUnlinkedFromMember | RNF-PRIV-003 | ADR-0015 | 8 `confirmarDesvincular` | NI |
-| RF-IDF-MEMBRO-007 | Converter perfil de menor em adulto | and, ios, web, id-fam | CMD-ConvertMinorToAdult, EVT-MinorConvertedToAdult | RNF-PRIV-003 | — | 8 `vinculada`, `confirmarConverter`; aviso em `semConta` | NI |
+| RF-IDF-MEMBRO-001 | Adicionar dependente | and, ios, web, id-fam | CMD-AddDependent, EVT-DependentAdded, EVT-MemberJoined | RNF-PRIV-003, RNF-PRIV-004 | ADR-0020 | 4 `dependente` → 8 `criado` | NI |
+| RF-IDF-MEMBRO-002 | Perfil do dependente | and, ios, web, id-fam | QRY-GetMemberProfile | RNF-PRIV-003 | ADR-0020 | 8 | NI |
+| RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do dependente | id-fam, agente | CMD-UpdateMemberProfile (autorização `guardian`) | RNF-CQRS-SEG-001, RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | 8 (atalhos para as telas do protótipo 0) | NI |
+| RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | and, ios, id-fam | CMD-CreateAccountLinkInvite, EVT-AccountLinkedToMember | RNF-PRIV-003 | ADR-0015, ADR-0023 | 8 `semConta`, `vinculoPendente`, `vinculada` | NI |
+| RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | and, ios, id-fam, agente | autorização `dependent` em todos os contratos | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | **Não desenhado** (depende de IDF-P-09 e das telas dos módulos 02/03) | NI |
+| RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | and, ios, web, id-fam | CMD-UnlinkAccountFromMember, EVT-AccountUnlinkedFromMember | RNF-PRIV-003 | ADR-0015 | 8 `confirmarDesvincular` | NI |
+| RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | and, ios, web, id-fam | CMD-ConvertDependentToAdult, EVT-DependentConvertedToAdult | RNF-PRIV-003 | — | 8 `vinculada`, `confirmarConverter`; aviso em `semConta` | NI |
 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | and, ios, web, id-fam | QRY-GetMemberProfile | RNF-PRIV-004 | ADR-0020 | 7 | NI |
 | RF-IDF-MEMBRO-009 | Editar nome de exibição | and, ios, web, id-fam | CMD-UpdateMemberProfile, EVT-MemberProfileUpdated | RNF-CQRS-SEG-001 | ADR-0018 | 7 `editarNome`; 8 `editarNome`; 6 `corrigirNome` | NI |
 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | id-fam, agente, apps | autorização em todos os CMD/QRY | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-004 | ADR-0017 | 3 `membro` (sem Adicionar, sem pendentes); 7 `membroVeOutro` (sem ações) | NI |
@@ -83,7 +83,7 @@ Os binários de evidência **não** são versionados no repositório (binários,
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IDF-CONVITE-001 | Adicionar membro: nome e "É menor de idade" | and, ios, web | CMD-CreateInvite ou CMD-AddManagedMinor | RNF-USAB-001 | ADR-0023 | 4 | NI |
+| RF-IDF-CONVITE-001 | Adicionar membro: nome e "É menor de idade" | and, ios, web | CMD-CreateInvite ou CMD-AddDependent | RNF-USAB-001 | ADR-0023 | 4 | NI |
 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | and, ios, id-fam | CMD-CreateInvite, EVT-InviteCreated | RNF-SEG-014 | ADR-0023 | 5 `nativo` | NI |
 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | and, ios, web, id-fam | QRY-ListFamilyMembers (`pending`), QRY-ListPendingInvites | RNF-CQRS-CONS-002 | ADR-0020 | 3 `admin`, `aposCompartilhar` | NI |
 | RF-IDF-CONVITE-004 | Abertura do link (app instalado, sem app, fallback web) | and, ios, land, id-fam | QRY-GetInvitePreview | RNF-ANDROID-COMPAT-002, RNF-IOS-COMPAT-002, RNF-LANDING-COMPAT-001, RNF-SEG-014 | ADR-0003, ADR-0023 | 10; 11 | NI |
@@ -96,7 +96,7 @@ Os binários de evidência **não** são versionados no repositório (binários,
 | RF-IDF-CONVITE-011 | Convite indisponível | and, ios, web, land | QRY-GetInvitePreview | RNF-SEG-014 | ADR-0023 | 11 `indisponivel`; 10 `indisponivel` | NI |
 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | id-fam, apps | CMD-AcceptInvite (idempotente) | RNF-CQRS-DISP-001 | ADR-0018 | 11 `jaMembro` | NI |
 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | and, ios, web, id-fam | CMD-LeaveFamily, CMD-AcceptInvite | RNF-PRIV-006 | ADR-0015 | 11 `outraFamilia`, `trocarConfirmar`, `trocarUnicoAdulto`, `saidaBloqueada` | NI |
-| RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de menor | and, ios, id-fam | CMD-CreateAccountLinkInvite, CMD-AcceptInvite, EVT-AccountLinkedToMember | RNF-PRIV-003, RNF-SEG-014 | ADR-0023 | 8 `semConta` → 5; 8 `vinculoPendente`; 11 `vinculo`, `vinculoContaEmFamilia` | NI |
+| RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | and, ios, id-fam | CMD-CreateAccountLinkInvite, CMD-AcceptInvite, EVT-AccountLinkedToMember | RNF-PRIV-003, RNF-SEG-014 | ADR-0023 | 8 `semConta` → 5; 8 `vinculoPendente`; 11 `vinculo`, `vinculoContaEmFamilia` | NI |
 | RF-IDF-CONVITE-015 | Compartilhar convite no web-app | web | CMD-CreateInvite | RNF-WEB-USAB-001 | ADR-0032, ADR-0023 | 5 `web`, `webCopiado` | NI |
 
 ### 1.2 Assistente (`RF-IA-*`)
@@ -123,7 +123,7 @@ Telas: o assistente não está no protótipo 1; há só o esboço `05-design/_ar
 | RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | id-fam | autorização no serviço | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-004 | ADR-0017 | — | NI |
 | RF-IA-LIMITES-004 | Níveis de confirmação | agente, apps | colunas "Assistente/Confirmação" do catálogo | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
 | RF-IA-LIMITES-005 | Como a confirmação acontece | agente, apps | evento estruturado da UI | RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
-| RF-IA-LIMITES-006 | Ações em nome de menor só pelo responsável | agente, id-fam | CMD com `guardian` | RNF-AGENTE-SEG-009, RNF-PRIV-003 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | agente, id-fam | CMD com `guardian` | RNF-AGENTE-SEG-009, RNF-PRIV-003 | ADR-0017 | — | NI |
 | RF-IA-LIMITES-007 | Dados de outro adulto | agente, serviços | QRY de saúde (módulos 02/03) | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | — | NI |
 | RF-IA-LIMITES-008 | Auditoria das ações do assistente | agente | QRY-ListMyAssistantActions (publicada pelo `api-agente`, proposta) | RNF-AGENTE-SEG-011, RNF-AGENTE-OBS-001, RNF-OBS-007 | ADR-0010, ADR-0014 | n/p | NI |
 | RF-IA-LIMITES-009 | Conteúdo não é instrução | agente | — | RNF-AGENTE-SEG-006 | ADR-0017 | — | NI |
@@ -180,7 +180,7 @@ Contratos: `servico-alimentacao` ainda **não tem catálogo** em `03-arquitetura
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
 | RF-ALI-MACRO-001 | Definir a própria meta de macros | and, ios, web, ali, agente | pendente (cat. ali); `set_member_macro_targets` | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018 | n/p | NI |
-| RF-ALI-MACRO-002 | Definir a meta de macros de um menor | and, ios, web, ali, agente | pendente (cat. ali); `set_member_macro_targets` (autorização `guardian`) | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
+| RF-ALI-MACRO-002 | Definir a meta de macros de um dependente | and, ios, web, ali, agente | pendente (cat. ali); `set_member_macro_targets` (autorização `guardian`) | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
 | RF-ALI-MACRO-003 | Ver meta de macros | and, ios, web, ali, agente | pendente (cat. ali); `get_member_macro_targets` | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | NI |
 | RF-ALI-MACRO-004 | Alterar meta de macros | and, ios, web, ali, agente | pendente (cat. ali); `set_member_macro_targets` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
 | RF-ALI-MACRO-005 | Remover meta de macros | and, ios, web, ali, agente | pendente (cat. ali); `delete_member_macro_targets` | RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | n/p | NI |
@@ -218,7 +218,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-OBJETIVO-004 | Editar objetivo | and, ios, web, sau, agente | pendente (cat. sau); `update_goal` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
 | RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo [sugestão SAU-P-10] | and, ios, web, sau, agente | pendente (cat. sau); `update_goal` (estado) | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
 | RF-SAU-OBJETIVO-006 | Excluir objetivo [sugestão SAU-P-12] | and, ios, web, sau, agente | pendente (cat. sau); `delete_goal` | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | n/p | NI |
-| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um menor | and, ios, web, sau, agente | pendente (cat. sau); ferramentas de objetivo com autorização `guardian` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
+| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | and, ios, web, sau, agente | pendente (cat. sau); ferramentas de objetivo com autorização `guardian` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
 
 #### Treinos (`treinos`)
 
@@ -231,7 +231,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-TREINO-005 | Excluir treino | and, ios, web, sau, agente | pendente (cat. sau); `delete_workout` | RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
 | RF-SAU-TREINO-006 | Plano semanal de treinos [sugestão SAU-P-03] | and, ios, web, sau, agente | pendente (cat. sau); `get_workout_schedule`, `set_workout_schedule` | RNF-CQRS-SEG-001 | ADR-0018 | P0 Saude | NI |
 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada [sugestão SAU-P-04] | and, ios, web, sau, agente | pendente (cat. sau); `log_workout_session` | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude | NI |
-| RF-SAU-TREINO-008 | Gerenciar os treinos de um menor | and, ios, web, sau, agente | pendente (cat. sau); ferramentas de treino com autorização `guardian` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
+| RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | and, ios, web, sau, agente | pendente (cat. sau); ferramentas de treino com autorização `guardian` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
 | RF-SAU-TREINO-009 | Gerenciar treinos de outro adulto por delegação [sugestão SAU-P-02] | sau, agente | pendente (cat. sau; depende de SAU-P-02) | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | NI |
 
 #### Progresso (`progresso`)
@@ -243,7 +243,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-PROGRESSO-003 | Editar registro | and, ios, web, sau, agente | pendente (cat. sau); `update_progress_entry` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
 | RF-SAU-PROGRESSO-004 | Excluir registro | and, ios, web, sau, agente | pendente (cat. sau); `delete_progress_entry` | RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | n/p | NI |
 | RF-SAU-PROGRESSO-005 | Registrar medida quando não há objetivo [sugestão SAU-P-07] | and, ios, web, sau, agente | pendente (cat. sau; depende de SAU-P-07); `record_progress` | RNF-PRIV-004 | — | P0 Assistente | NI |
-| RF-SAU-PROGRESSO-006 | Registrar progresso de um menor e do próprio menor com conta | and, ios, web, sau, agente | pendente (cat. sau); `record_progress` (autorização `guardian`/`minor`) | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | P0 Assistente | NI |
+| RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | and, ios, web, sau, agente | pendente (cat. sau); `record_progress` (autorização `guardian`/`dependent`) | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | P0 Assistente | NI |
 
 ### 1.5 Backoffice (`RF-BKO-*`)
 
@@ -330,7 +330,7 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-SEG-014 | Links de convite seguros | Teste funcional e de segurança | Integração em dev (entropia, expiração, uso único, enumeração) |
 | RNF-SEG-015 | Backoffice restrito | Teste de autorização | E2E em dev |
 | RNF-PRIV-001/004/007 | Inventário, minimização, retenção | Revisão por release; TTL | Checklist de release; teste de TTL em dev |
-| RNF-PRIV-002/003 | Consentimento; menores | Teste funcional e de autorização | E2E em dev + revisão jurídica |
+| RNF-PRIV-002/003 | Consentimento; dependentes | Teste funcional e de autorização | E2E em dev + revisão jurídica |
 | RNF-PRIV-005/006 | Exportação; exclusão | Teste ponta a ponta de exclusão; backups | E2E em dev, semestral em prod |
 | RNF-PRIV-008 | Sem saúde/chat em analytics ou treino de terceiros | Revisão de integrações | Manual por release |
 | RNF-PRIV-009 | Residência de dados | Região única `us-east-1` (ADR-0002, PQ-067) | Revisão de IaC; SCP `region-allowlist`; `cdk synth` em PR |
@@ -384,7 +384,7 @@ Validação combinada da integração: em `codigo/`, `pnpm install`, `pnpm -r ty
 
 ## Lacunas encontradas ao montar a matriz
 
-- Resolvidas na revisão de 2026-12-07 (contratos propostos em `catalogo-identidade-familia.md`): `CMD-ConvertMinorToAdult` (`RF-IDF-MEMBRO-007`), `QRY-GetInviteShareLink` (`RF-IDF-CONVITE-006`; depende de guardar o token cifrado, pergunta 1 do catálogo), `CMD-RenewInvite` (`RF-IDF-CONVITE-008`) e `QRY-ListMyAssistantActions` (`RF-IA-LIMITES-008`, query do `api-agente`, não do serviço de identidade).
+- Resolvidas na revisão de 2026-12-07 (contratos propostos em `catalogo-identidade-familia.md`): `CMD-ConvertDependentToAdult` (`RF-IDF-MEMBRO-007`), `QRY-GetInviteShareLink` (`RF-IDF-CONVITE-006`; depende de guardar o token cifrado, pergunta 1 do catálogo), `CMD-RenewInvite` (`RF-IDF-CONVITE-008`) e `QRY-ListMyAssistantActions` (`RF-IA-LIMITES-008`, query do `api-agente`, não do serviço de identidade).
 - `CMD-DeleteUserAccount` e `EVT-UserAccountDeleted` seguem **pendentes de RF** (`IDF-P-13` / `RNF-PRIV-006`); não têm linha na matriz até o RF existir.
 - `servico-alimentacao`, `servico-saude` e a API administrativa do backoffice **não têm catálogo de contratos**: 76 linhas (`RF-ALI-*`, `RF-SAU-*`, `RF-BKO-*`) estão com `pendente (...)`. Ao escrever cada catálogo em `03-arquitetura/01-sistema/03-cqrs-e-eventos/`, substituir o placeholder pelos IDs `CMD-`/`QRY-`/`EVT-`.
 - RFs marcados `[sugestão ...]` dependem de resposta do responsável à pergunta citada (ex.: `RF-ALI-MACRO-006`/`ALI-P-19`, `RF-SAU-TREINO-009`/`SAU-P-02`, `RF-BKO-ASSIST-004`/`BKO-P-08`); a linha existe para não perder rastreio, mas pode sair se a sugestão for recusada.

@@ -10,13 +10,13 @@ atualizado: 2026-12-08
 
 ## Resumo
 
-Um administrador traz um adulto para a família informando **apenas o nome** (com a caixa "É menor de idade" desmarcada). O app gera um **link de convite** e abre a **folha de compartilhamento nativa** do sistema: quem convida escolhe ali o canal (WhatsApp, SMS, e-mail ou qualquer outro app). O app não escolhe canal e não envia mensagens. O convidado abre o link, vê o convite e aceita entrando com a conta Google. O mesmo mecanismo vincula uma conta Google a um perfil de menor (convite de vínculo).
+Um administrador traz um adulto para a família informando **apenas o nome** (com a caixa "É menor de idade" desmarcada). O app gera um **link de convite** e abre a **folha de compartilhamento nativa** do sistema: quem convida escolhe ali o canal (WhatsApp, SMS, e-mail ou qualquer outro app). O app não escolhe canal e não envia mensagens. O convidado abre o link, vê o convite e aceita entrando com a conta Google. O mesmo mecanismo vincula uma conta Google a um perfil de dependente (convite de vínculo).
 
-Menores sem conta **não** recebem convite: são adicionados direto (ver `cadastro-de-membros`, `RF-IDF-MEMBRO-001`).
+Dependentes sem conta **não** recebem convite: são adicionados direto (ver `cadastro-de-membros`, `RF-IDF-MEMBRO-001`).
 
 ## Atores
 
-Administrador (quem convida), convidado, responsável pelo menor (convite de vínculo), assistente.
+Administrador (quem convida), convidado, responsável pelo dependente (convite de vínculo), assistente.
 
 ## Requisitos
 
@@ -35,7 +35,7 @@ Administrador (quem convida), convidado, responsável pelo menor (convite de ví
 | RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | protótipo `AceitarConvite` | aprovado |
 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | derivado | aprovado |
 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | (decidido em 2026-12-07, PQ-023) | aprovado |
-| RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de menor | protótipo `Menor` | aprovado |
+| RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | protótipo `Dependente` | aprovado |
 | RF-IDF-CONVITE-015 | Compartilhar convite no web-app | (decidido em 2026-12-08, PQ-035) | rascunho |
 
 ## Documentos
@@ -47,6 +47,6 @@ Administrador (quem convida), convidado, responsável pelo menor (convite de ví
 
 ## Relações
 
-- Design: `05-design/telas/identidade-e-familia.md` (`Convite`, `Compartilhar`, `AceitarConvite`, `Familia`, `Menor`).
-- RNF: `02-requisitos-nao-funcionais/01-sistema/seguranca` (token não adivinhável, limite de tentativas), `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (dados expostos na tela de aceite, menores).
+- Design: `05-design/telas/identidade-e-familia.md` (`Convite`, `Compartilhar`, `AceitarConvite`, `Familia`, `Dependente`).
+- RNF: `02-requisitos-nao-funcionais/01-sistema/seguranca` (token não adivinhável, limite de tentativas), `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (dados expostos na tela de aceite, dependentes).
 - Arquitetura: `03-arquitetura/01-sistema/07-infraestrutura` (rota `my-family-pal.com/invite/{token}`, `/.well-known/` para App Links e Universal Links), `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`.

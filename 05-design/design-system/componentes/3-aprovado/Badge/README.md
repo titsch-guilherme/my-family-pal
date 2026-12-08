@@ -9,7 +9,7 @@ aprovado_em: 2026-12-08
 
 # Badge
 
-Selo de **estado** ("Ativo", "Pendente", "Falhou", "Menor", "Rascunho") ou de **módulo** ("Alimentação", "Saúde", "Assistente"), com texto sempre visível. Não é interativo: se precisa de toque, é um [Chip](../../2-em-revisao/Chip/README.md).
+Selo de **estado** ("Ativo", "Pendente", "Falhou", "Dependente", "Rascunho") ou de **módulo** ("Alimentação", "Saúde", "Assistente"), com texto sempre visível. Não é interativo: se precisa de toque, é um [Chip](../../2-em-revisao/Chip/README.md).
 
 Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em [`../../mfp-components.css`](../../mfp-components.css).
 
@@ -32,11 +32,11 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 | Sucesso | `mfp-badge--success` | Ativo, Aceito, Meta atendida | `success-bg`, `success-fg` |
 | Atenção | `mfp-badge--warning` | Pendente, aguardando. **Único uso do latão** | `warning-bg`, `warning-fg` |
 | Erro | `mfp-badge--danger` | Falhou, Convite expirado | `danger-bg`, `danger-fg` |
-| Informação | `mfp-badge--info` | Menor, Gerenciada por você | `info-bg`, `info-fg` |
+| Informação | `mfp-badge--info` | Dependente, Gerenciada por você | `info-bg`, `info-fg` |
 | Módulo | `mfp-badge--module-alimentacao`, `--module-saude`, `--module-assistente` | Identificar o módulo de um item (resultado do assistente, busca global) | `module-*-bg`, `module-*-fg` |
 | Grande | `mfp-badge--lg` | Selos de módulo em cabeçalhos e na prévia | `radius-lg`, 14 px |
 
-Mapa dos estados de membro (protótipo 1): Ativo/Ativa → sucesso; Pendente → atenção; Menor → informação; Convite expirado → erro.
+Mapa dos estados de membro (protótipo 1): Ativo/Ativa → sucesso; Pendente → atenção; Dependente → informação; Convite expirado → erro.
 
 ## Estados
 

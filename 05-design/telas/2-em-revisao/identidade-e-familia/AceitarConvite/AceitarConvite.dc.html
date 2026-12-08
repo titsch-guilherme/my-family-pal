@@ -136,7 +136,7 @@ class Component extends DCLogic {
       ['trocarConfirmar', 'Outra família · confirmar troca'],
       ['trocarUnicoAdulto', 'Outra família · é o único adulto lá'],
       ['saidaBloqueada', 'Outra família · saída bloqueada (único administrador)'],
-      ['vinculo', 'Convite de vínculo de menor · válido'],
+      ['vinculo', 'Convite de vínculo de dependente · válido'],
       ['vinculoContaEmFamilia', 'Vínculo · conta já está em uma família'],
       ['erroRede', 'Sem conexão ao carregar']
     ];
@@ -196,7 +196,7 @@ class Component extends DCLogic {
       trocarUnicoAdulto: {
         ...otherFamily, buttons: [], showDialog: true,
         dialogTitle: 'Você é o único adulto da família Casa Silva',
-        dialogItems: ['Sair exclui a família Casa Silva, os perfis de menores, os convites pendentes e todos os dados.', 'Não dá para desfazer.', 'Depois, você entra na família de Guilherme como Membro.'],
+        dialogItems: ['Sair exclui a família Casa Silva, os perfis de dependentes, os convites pendentes e todos os dados.', 'Não dá para desfazer.', 'Depois, você entra na família de Guilherme como Membro.'],
         dialogConfirm: 'Excluir a Casa Silva e aceitar',
         tbc: 'IDF-P-11'
       },

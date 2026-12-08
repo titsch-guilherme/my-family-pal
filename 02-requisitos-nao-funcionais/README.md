@@ -36,7 +36,7 @@ Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page
 2. Um RNF de componente que restringe um de sistema deve citá-lo em `restringe: [RNF-...]` e explicar o motivo.
 3. Se houver conflito aparente, vale o de sistema até que ele seja alterado com status `proposto` e aprovado. Não resolva só no componente.
 4. Requisito sem equivalente no sistema (ex.: tamanho do app Android) é apenas do componente.
-5. Dados de saúde e de menores: qualquer RNF que os toque aponta para [`01-sistema/privacidade-e-conformidade`](01-sistema/privacidade-e-conformidade/README.md), que prevalece.
+5. Dados de saúde e de dependentes: qualquer RNF que os toque aponta para [`01-sistema/privacidade-e-conformidade`](01-sistema/privacidade-e-conformidade/README.md), que prevalece.
 
 ## Convenção de IDs
 
@@ -59,7 +59,7 @@ Códigos de atributo: `COMPAT`, `CUSTOS`, `DESEMP`, `DISP`, `ESCAL`, `I18N`, `MA
 | [internacionalizacao](01-sistema/internacionalizacao/README.md) | `RNF-I18N` | en-US e pt-BR no lançamento, unidades configuráveis |
 | [manutenibilidade](01-sistema/manutenibilidade/README.md) | `RNF-MANUT` | IaC, ambientes reprodutíveis |
 | [observabilidade](01-sistema/observabilidade/README.md) | `RNF-OBS` | Logs, traces, alertas |
-| [privacidade-e-conformidade](01-sistema/privacidade-e-conformidade/README.md) | `RNF-PRIV` | COPPA e leis estaduais dos EUA, LGPD, saúde, menores, cookies/GA4 |
+| [privacidade-e-conformidade](01-sistema/privacidade-e-conformidade/README.md) | `RNF-PRIV` | COPPA e leis estaduais dos EUA, LGPD, saúde, dependentes, cookies/GA4 |
 | [seguranca](01-sistema/seguranca/README.md) | `RNF-SEG` | Contas, privilégio, criptografia |
 | [usabilidade-e-acessibilidade](01-sistema/usabilidade-e-acessibilidade/README.md) | `RNF-USAB` | WCAG 2.2 AA, plataformas visuais |
 

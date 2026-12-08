@@ -63,8 +63,8 @@ Cenário: Treino sem exercícios
   Quando tenta salvar sem exercício
   Então o app recusa e pede ao menos um exercício
 
-Cenário: Menor com conta vinculada
-  Dado que o usuário é menor com conta vinculada
+Cenário: Dependente com conta vinculada
+  Dado que o usuário é dependente com conta vinculada
   Então "Novo treino" não é oferecido; o responsável cria o treino (decidido em 2026-12-07, PQ-026)
 ```
 
@@ -131,14 +131,14 @@ Cenário: Sessão com ajustes
   Quando o usuário informa que usou 65 kg no supino
   Então a sessão guarda a carga realizada, sem alterar o treino
 
-Cenário: Menor com conta vinculada
-  Dado que o usuário é menor com conta vinculada
+Cenário: Dependente com conta vinculada
+  Dado que o usuário é dependente com conta vinculada
   Então ele pode registrar sessões dos próprios treinos (decidido em 2026-12-07, PQ-026)
 ```
 
-### RF-SAU-TREINO-008 — Gerenciar os treinos de um menor
+### RF-SAU-TREINO-008 — Gerenciar os treinos de um dependente
 
-**Como** responsável, **quero** criar, editar e excluir treinos do menor, **para** gerenciá-lo com total autonomia.
+**Como** responsável, **quero** criar, editar e excluir treinos do dependente, **para** gerenciá-lo com total autonomia.
 
 - Origem: pedido (iteração 3). Regras: `RN-SAU-TREINO-002`; `RN-IDF-MEMBRO-005`.
 
@@ -150,7 +150,7 @@ Cenário: Responsável
 
 Cenário: Não responsável
   Dado que o usuário é membro adulto sem papel de administrador
-  Então ele não acessa os treinos do menor
+  Então ele não acessa os treinos do dependente
 ```
 
 ### RF-SAU-TREINO-009 — Adulto vê e edita os treinos de outro adulto (sem delegação)

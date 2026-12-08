@@ -8,7 +8,7 @@ atualizado: 2026-12-07
 
 # historias-de-usuario — monitoramento-do-assistente
 
-Dados de saúde e de menores aparecem **minimizados** (`RN-BKO-ASSIST-003`): `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
+Dados de saúde e de dependentes aparecem **minimizados** (`RN-BKO-ASSIST-003`): `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 
 ### RF-BKO-ASSIST-001 — Painel de uso e qualidade do assistente
 

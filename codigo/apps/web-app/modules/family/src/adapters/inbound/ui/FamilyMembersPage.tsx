@@ -10,8 +10,8 @@ function MemberRow(props: { readonly member: FamilyMember; readonly tone: number
   const badge =
     member.status === 'pending'
       ? { label: 'Convite pendente', className: 'mfp-badge mfp-badge--warning' }
-      : member.kind === 'minor'
-        ? { label: 'Menor', className: 'mfp-badge mfp-badge--info' }
+      : member.kind === 'dependent'
+        ? { label: 'Dependente', className: 'mfp-badge mfp-badge--info' }
         : { label: ROLE_LABEL[member.role ?? 'member'] ?? 'Membro', className: member.role === 'admin' ? 'mfp-badge mfp-badge--success' : 'mfp-badge' };
   return (
     <li className="mfp-list-item">

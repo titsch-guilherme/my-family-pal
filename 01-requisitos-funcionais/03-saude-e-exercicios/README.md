@@ -14,7 +14,7 @@ Módulo de saúde e exercícios (fase `VIS-FASE-2` do roadmap): treinos, objetiv
 
 ## Visão do módulo
 
-Dar a cada membro um lugar para seus **treinos** e **objetivos**, e um jeito rápido de **registrar o progresso** (peso, medidas, desempenho) ligado a cada objetivo, tudo ligado à rotina da família (pedido, primeira iteração: "cadastro de treinos, cadastro de objetivos e inserir progresso para um objetivo"). O responsável gerencia os dados do menor com autonomia total. Tudo o que existe nas telas também pode ser pedido ao assistente (`VIS-PRI-03`), dentro das permissões de quem pede.
+Dar a cada membro um lugar para seus **treinos** e **objetivos**, e um jeito rápido de **registrar o progresso** (peso, medidas, desempenho) ligado a cada objetivo, tudo ligado à rotina da família (pedido, primeira iteração: "cadastro de treinos, cadastro de objetivos e inserir progresso para um objetivo"). O responsável gerencia os dados do dependente com autonomia total. Tudo o que existe nas telas também pode ser pedido ao assistente (`VIS-PRI-03`), dentro das permissões de quem pede.
 
 ## Escopo
 
@@ -25,7 +25,7 @@ Dar a cada membro um lugar para seus **treinos** e **objetivos**, e um jeito rá
 | Registro de sessões de treino realizadas | Integração com relógios e apps de saúde (Apple Saúde, Health Connect) [sugestão SAU-P-13] |
 | Objetivos com valor inicial, valor-alvo e prazo opcional (peso, medidas, desempenho) | Fotos de progresso; cálculo de IMC, gordura corporal ou recomendações de saúde |
 | Registro e histórico de progresso por objetivo | Registro de peso sem objetivo [sugestão SAU-P-07] |
-| Gestão dos dados do menor pelo responsável | Delegação e consentimento entre adultos (não há: adultos veem e editam tudo uns dos outros) (decidido em 2026-12-07, PQ-028 e PQ-144) |
+| Gestão dos dados do dependente pelo responsável | Delegação e consentimento entre adultos (não há: adultos veem e editam tudo uns dos outros) (decidido em 2026-12-07, PQ-028 e PQ-144) |
 | Uso de todas as funcionalidades pelo assistente | Planos de treino gerados por IA [sugestão SAU-P-14]; metas de macros (módulo `02-alimentacao`) |
 
 ## Atores
@@ -33,16 +33,16 @@ Dar a cada membro um lugar para seus **treinos** e **objetivos**, e um jeito rá
 | Ator | Quem é | O que faz neste módulo |
 |---|---|---|
 | Membro adulto / Administrador | Adulto ativo | Gerencia os próprios treinos, objetivos e progresso e os de outros adultos da família (decidido em 2026-12-07, PQ-028 e PQ-144) |
-| Responsável | Administrador que gerencia um menor | Gerencia treinos, objetivos e progresso do menor, com autonomia total |
-| Menor com conta vinculada | Menor gerenciado que entra no app | Vê os próprios treinos e objetivos, registra o **próprio progresso** e sessões (decidido em 2026-12-07, PQ-026) |
+| Responsável | Administrador que gerencia um dependente | Gerencia treinos, objetivos e progresso do dependente, com autonomia total |
+| Dependente com conta vinculada | Dependente que entra no app | Vê os próprios treinos e objetivos, registra o **próprio progresso** e sessões (decidido em 2026-12-07, PQ-026) |
 | Assistente | Assistente de IA (`01-requisitos-funcionais/04-assistente-ia`) | Executa as ações do módulo **em nome do usuário do chat, com as permissões dele** |
 
 Complemento à matriz `RN-IDF-MEMBRO-012`:
 
-| Ação | Administrador | Membro adulto | Menor com conta vinculada |
+| Ação | Administrador | Membro adulto | Dependente com conta vinculada |
 |---|---|---|---|
 | Gerenciar os próprios treinos, objetivos e progresso | ✓ | ✓ | só ver; registrar progresso e sessões (PQ-026) |
-| Gerenciar treinos, objetivos e progresso de um **menor** | ✓ responsável | ✗ | ✗ |
+| Gerenciar treinos, objetivos e progresso de um **dependente** | ✓ responsável | ✗ | ✗ |
 | Ver e editar treinos, objetivos, progresso e medidas de outro **adulto** (sem delegação) | ✓ (PQ-028) | ✓ (PQ-028) | ✗ |
 | Usar o assistente com essas ações | ✓ | ✓ | com as mesmas restrições |
 
@@ -74,7 +74,7 @@ Termos já definidos em `00-visao/glossario` (seção 4): "meta" é reservado pa
 
 ## Dependências
 
-- Módulo `01-identidade-e-familia`: membros, menores, responsável, matriz de permissões.
+- Módulo `01-identidade-e-familia`: membros, dependentes, responsável, matriz de permissões.
 - Módulo `04-assistente-ia`: catálogo de ferramentas e confirmações (`RN-IA-LIMITES-005`, `-008`, `-009`).
 - Módulo `02-alimentacao`: independente; a recomposição corporal liga objetivos a metas de macros apenas pela pessoa que os usa.
 - RNF: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`, `internacionalizacao` (unidades), `usabilidade-e-acessibilidade`.
@@ -83,7 +83,7 @@ Termos já definidos em `00-visao/glossario` (seção 4): "meta" é reservado pa
 
 ## Dados sensíveis
 
-**Todos os dados do módulo são dados de saúde** (peso, medidas, objetivos, treinos) e, no caso de menores, também dados de menores. Adultos veem e editam os dados de saúde uns dos outros (decidido em 2026-12-07, PQ-028 e PQ-144); menores ficam com os responsáveis. Retenção, exportação e exclusão (ao sair da família ou excluir a conta), minimização nos registros de auditoria do assistente e o uso de dados por provedores de modelo seguem `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`. Nenhuma tela do backoffice exibe esses dados (`05-backoffice`).
+**Todos os dados do módulo são dados de saúde** (peso, medidas, objetivos, treinos) e, no caso de dependentes, também dados de dependentes. Adultos veem e editam os dados de saúde uns dos outros (decidido em 2026-12-07, PQ-028 e PQ-144); dependentes ficam com os responsáveis. Retenção, exportação e exclusão (ao sair da família ou excluir a conta), minimização nos registros de auditoria do assistente e o uso de dados por provedores de modelo seguem `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`. Nenhuma tela do backoffice exibe esses dados (`05-backoffice`).
 
 ## Perguntas em aberto
 
@@ -91,7 +91,7 @@ As linhas marcadas "Decidido em 2026-12-07" têm a resposta do responsável (rev
 
 | # | Pergunta | Sugestão registrada | Afeta |
 |---|---|---|---|
-| SAU-P-01 | Um adulto vê treinos, objetivos e progresso de outro adulto da família (inclusive administradores)? (`IDF-P-12`, `VIS-PQ-06`) | **Decidido em 2026-12-07 (PQ-028 e PQ-144):** sim, adultos veem **e editam** treinos, objetivos, progresso e medidas uns dos outros; menores com os responsáveis | `RN-SAU-TREINO-002`, `RN-SAU-OBJETIVO-002`, `RN-SAU-PROGRESSO-002` |
+| SAU-P-01 | Um adulto vê treinos, objetivos e progresso de outro adulto da família (inclusive administradores)? (`IDF-P-12`, `VIS-PQ-06`) | **Decidido em 2026-12-07 (PQ-028 e PQ-144):** sim, adultos veem **e editam** treinos, objetivos, progresso e medidas uns dos outros; dependentes com os responsáveis | `RN-SAU-TREINO-002`, `RN-SAU-OBJETIVO-002`, `RN-SAU-PROGRESSO-002` |
 | SAU-P-02 | Um adulto pode gerenciar treinos e objetivos de outro adulto (cenário plausível a validar: um adulto monta o plano de treino do cônjuge)? | **Decidido em 2026-12-07 (PQ-028 e PQ-144):** sem delegação; a edição entre adultos é direta e registrada com o autor | `RF-SAU-TREINO-009`, `RN-SAU-TREINO-008` |
 | SAU-P-03 | O plano semanal tem horário? Há lembretes? O protótipo mostra "Próximo treino · amanhã 18:00" | Plano por dia da semana com horário opcional; lembretes só quando o módulo de calendário/lembretes existir (fase 3) | `RF-SAU-TREINO-006`, `RN-SAU-TREINO-005` |
 | SAU-P-04 | O que o botão "Iniciar treino" faz: guia a execução, ou só registra que foi feito? | Nesta fase só registra a sessão (data, treino, duração e cargas opcionais); sem cronômetro guiado | `RF-SAU-TREINO-007`, `RN-SAU-TREINO-006` |
@@ -101,7 +101,7 @@ As linhas marcadas "Decidido em 2026-12-07" têm a resposta do responsável (rev
 | SAU-P-08 | Mais de um registro por dia no mesmo objetivo? | Permitido; o valor atual é o registro de data mais recente (em empate, o último criado) | `RN-SAU-PROGRESSO-003` |
 | SAU-P-09 | Unidades: o produto é em português, mas a família pode morar em país com unidades imperiais (lb, in) | **Decidido em 2026-12-07 (PQ-147):** unidade de medida é configuração do app (métrico ou imperial); armazenamento em unidades internacionais (kg, cm) e conversão só na apresentação | `RN-SAU-OBJETIVO-002`, `RN-SAU-PROGRESSO-001` |
 | SAU-P-10 | O objetivo é concluído sozinho ao atingir o alvo? | O app avisa e oferece concluir; o usuário decide. Alvo atingido sem conclusão não muda o estado | `RF-SAU-OBJETIVO-005`, `RN-SAU-OBJETIVO-005` |
-| SAU-P-11 | Há restrições para objetivos de peso de menores (ex.: perder peso)? | Sem restrição técnica; o responsável decide; exibir o aviso de que o app não substitui profissional de saúde. Decisão de produto e privacidade | `RF-SAU-OBJETIVO-007`, `RN-SAU-OBJETIVO-009` |
+| SAU-P-11 | Há restrições para objetivos de peso de dependentes (ex.: perder peso)? | Sem restrição técnica; o responsável decide; exibir o aviso de que o app não substitui profissional de saúde. Decisão de produto e privacidade | `RF-SAU-OBJETIVO-007`, `RN-SAU-OBJETIVO-009` |
 | SAU-P-12 | Excluir um objetivo apaga o histórico de progresso dele? Qual o nível de confirmação? | Apaga; a tela diz quantos registros serão apagados e oferece "Arquivar" como alternativa. Confirmação: simples se só houver o registro inicial, **reforçada** se houver outros registros (`RN-SAU-OBJETIVO-007`; já refletido no catálogo de ferramentas) | `RF-SAU-OBJETIVO-006`, `RN-SAU-OBJETIVO-007` |
 | SAU-P-13 | Integração com Apple Saúde / Health Connect e balanças inteligentes? | Fora desta fase | escopo |
 | SAU-P-14 | O assistente pode sugerir ou montar planos de treino? | Fora desta fase: ele só registra o que o usuário define | escopo |

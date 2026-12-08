@@ -17,14 +17,14 @@ Slug do serviço no path: `/api/family/v1/...`.
 
 ## Sujeitos usados nas colunas de autorização
 
-Nomes conforme `RN-IDF-MEMBRO-001` e `00-visao/glossario`: o membro tem **tipo** (`kind`: `adult`/`minor`), **papel** (`role`: `admin`/`member`; vazio quando `kind=minor`) e **status** (`pending`/`active`/`removed`). Ver `03-arquitetura/01-sistema/04-dados` e a claim `mfp:memberships` em `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`.
+Nomes conforme `RN-IDF-MEMBRO-001` e `00-visao/glossario`: o membro tem **tipo** (`kind`: `adult`/`dependent`), **papel** (`role`: `admin`/`member`; vazio quando `kind=dependent`) e **status** (`pending`/`active`/`removed`). Ver `03-arquitetura/01-sistema/04-dados` e a claim `mfp:memberships` em `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`.
 
 | Sujeito | Natureza | Termo do glossário | Significado |
 |---|---|---|---|
 | `admin` | Papel | Administrador | Adulto ativo com papel Administrador (quem criou a família ou foi promovido) |
 | `member` | Papel | Membro adulto | Adulto ativo com papel Membro |
-| `minor` | Derivado do tipo (`kind=minor`), **não é papel** | Menor gerenciado | Perfil de menor; só autentica se tiver conta Google vinculada, com as permissões restritas de `RN-IDF-MEMBRO-007` (decidido: PQ-026) |
-| `guardian` | Relação (`Guardianship`), não papel | Responsável | Adulto responsável por um perfil `minor`; todo `admin` é responsável por todos os menores (`RN-IDF-MEMBRO-004`; decidido: PQ-025) |
+| `dependent` | Derivado do tipo (`kind=dependent`), **não é papel** | Dependente | Perfil de dependente; só autentica se tiver conta Google vinculada, com as permissões restritas de `RN-IDF-MEMBRO-007` (decidido: PQ-026) |
+| `guardian` | Relação (`Guardianship`), não papel | Responsável | Adulto responsável por um perfil `dependent`; todo `admin` é responsável por todos os dependentes (`RN-IDF-MEMBRO-004`; decidido: PQ-025) |
 | `self` | Contexto | — | O próprio usuário autenticado |
 | `anon+token` | Contexto | — | Sem login, mas com token de convite válido |
 | `system` | Contexto | — | Processo interno (agendador), sem usuário |
@@ -38,32 +38,32 @@ Nomes conforme `RN-IDF-MEMBRO-001` e `00-visao/glossario`: o membro tem **tipo**
 | `CMD-RenameFamily` | `admin` (decidido em 2026-12-08, PQ-032) | `familyId`, `name` | `EVT-FamilyRenamed` | `rename_family` | RF-IDF-FAMILIA-003 |
 | `CMD-CreateInvite` | `admin` [sugestão IDF-P-08] | `familyId`, `invitedName` | `EVT-InviteCreated` (`type=join`; cria o membro pendente `targetMemberId`, `RN-IDF-CONVITE-004`) | `create_invite` (devolve o link; o envio é pelo share nativo) | RF-IDF-CONVITE-001 a -003 |
 | `CMD-RenewInvite` | `admin` | `familyId`, `memberId` (pendente com convite expirado) | `EVT-InviteCreated` (`type=join`, `replacesInviteId`) | `renew_invite` | RF-IDF-CONVITE-008 |
-| `CMD-AddManagedMinor` | `admin` [sugestão IDF-P-08] | `familyId`, `displayName` | `EVT-ManagedMinorAdded`, `EVT-MemberJoined` (`kind=minor`, `status=active`) | `add_minor_member` | RF-IDF-MEMBRO-001 |
-| `CMD-CreateAccountLinkInvite` | `guardian` do menor | `familyId`, `memberId` (menor sem conta) | `EVT-InviteCreated` (`type=link`) | `create_minor_link_invite` | RF-IDF-CONVITE-014 |
+| `CMD-AddDependent` | `admin` [sugestão IDF-P-08] | `familyId`, `displayName` | `EVT-DependentAdded`, `EVT-MemberJoined` (`kind=dependent`, `status=active`) | `add_dependent_member` | RF-IDF-MEMBRO-001 |
+| `CMD-CreateAccountLinkInvite` | `guardian` do dependente | `familyId`, `memberId` (dependente sem conta) | `EVT-InviteCreated` (`type=link`) | `create_dependent_link_invite` | RF-IDF-CONVITE-014 |
 | `CMD-AcceptInvite` | `self` autenticado com o token do convite | `inviteToken` | `EVT-InviteAccepted` + `EVT-MemberJoined` (join: pendente passa a `active`) ou `EVT-AccountLinkedToMember` (link) | não exposto (o aceite é do convidado, na tela) | RF-IDF-CONVITE-009 a -014 |
-| `CMD-RevokeInvite` | `admin` (join); `guardian` (link) | `familyId`, `inviteId` | `EVT-InviteRevoked` (no convite de adulto, o pendente é removido junto; no de vínculo, o menor volta a "Sem conta": `RN-IDF-CONVITE-011`) | `cancel_invite` | RF-IDF-CONVITE-007 |
+| `CMD-RevokeInvite` | `admin` (join); `guardian` (link) | `familyId`, `inviteId` | `EVT-InviteRevoked` (no convite de adulto, o pendente é removido junto; no de vínculo, o dependente volta a "Sem conta": `RN-IDF-CONVITE-011`) | `cancel_invite` | RF-IDF-CONVITE-007 |
 | `CMD-ExpireInvite` | `system` (agendador) | `inviteId` | `EVT-InviteExpired` | não exposto | RF-IDF-CONVITE-005 |
-| `CMD-UpdateMemberProfile` | `self`; `guardian` (menor); `admin` (pendente, antes do aceite) — `RN-IDF-MEMBRO-010` | `familyId`, `memberId`, `displayName` | `EVT-MemberProfileUpdated` | `update_member_name` | RF-IDF-MEMBRO-009 |
+| `CMD-UpdateMemberProfile` | `self`; `guardian` (dependente); `admin` (pendente, antes do aceite) — `RN-IDF-MEMBRO-010` | `familyId`, `memberId`, `displayName` | `EVT-MemberProfileUpdated` | `update_member_name` | RF-IDF-MEMBRO-009 |
 | `CMD-ChangeMemberRole` | `admin` (alvo: adulto ativo; nunca deixa a família sem `admin`) [sugestão IDF-P-03] | `familyId`, `memberId`, `role` (`admin`/`member`) | `EVT-MemberRoleChanged` | `promote_member_to_admin`, `revoke_admin_role` | RF-IDF-FAMILIA-004, -005 |
-| `CMD-RemoveMember` | `admin` (menor: `guardian`); não remove o último `admin` nem a si mesmo | `familyId`, `memberId` | `EVT-MemberRemoved` (alvo pendente: tratado como `CMD-RevokeInvite`, `RN-IDF-FAMILIA-006`) | `remove_member` | RF-IDF-FAMILIA-006, -007 |
-| `CMD-LeaveFamily` | `self` adulto ativo (não o último `admin` com outros adultos; `minor` não sai) | `familyId` | `EVT-MemberLeft`; se é o único adulto ativo, `EVT-FamilyDeleted` (`RN-IDF-FAMILIA-009`) | `leave_family` (só quando não exclui a família, [sugestão IA-P-05]) | RF-IDF-FAMILIA-008 |
-| `CMD-UnlinkAccountFromMember` | `guardian` do menor (decidido em 2026-12-08, PQ-027) | `familyId`, `memberId` | `EVT-AccountUnlinkedFromMember` | `unlink_minor_account` | RF-IDF-MEMBRO-006 |
-| `CMD-ConvertMinorToAdult` | `guardian` do menor; só com conta vinculada; irreversível (`RN-IDF-MEMBRO-009`) (decidido em 2026-12-08, PQ-027) | `familyId`, `memberId` | `EVT-MinorConvertedToAdult` (`kind=adult`, `role=member`, `status=active`); remove os `Guardianship` do membro | `convert_minor_to_adult` | RF-IDF-MEMBRO-007 |
+| `CMD-RemoveMember` | `admin` (dependente: `guardian`); não remove o último `admin` nem a si mesmo | `familyId`, `memberId` | `EVT-MemberRemoved` (alvo pendente: tratado como `CMD-RevokeInvite`, `RN-IDF-FAMILIA-006`) | `remove_member` | RF-IDF-FAMILIA-006, -007 |
+| `CMD-LeaveFamily` | `self` adulto ativo (não o último `admin` com outros adultos; `dependent` não sai) | `familyId` | `EVT-MemberLeft`; se é o único adulto ativo, `EVT-FamilyDeleted` (`RN-IDF-FAMILIA-009`) | `leave_family` (só quando não exclui a família, [sugestão IA-P-05]) | RF-IDF-FAMILIA-008 |
+| `CMD-UnlinkAccountFromMember` | `guardian` do dependente (decidido em 2026-12-08, PQ-027) | `familyId`, `memberId` | `EVT-AccountUnlinkedFromMember` | `unlink_dependent_account` | RF-IDF-MEMBRO-006 |
+| `CMD-ConvertDependentToAdult` | `guardian` do dependente; só com conta vinculada; irreversível (`RN-IDF-MEMBRO-009`) (decidido em 2026-12-08, PQ-027) | `familyId`, `memberId` | `EVT-DependentConvertedToAdult` (`kind=adult`, `role=member`, `status=active`); remove os `Guardianship` do membro | `convert_dependent_to_adult` | RF-IDF-MEMBRO-007 |
 | `CMD-DeleteUserAccount` | `self`, com reautenticação recente (`auth_time` do token) | — | `EVT-MemberLeft` (ou `EVT-FamilyDeleted`) se estiver numa família, depois `EVT-UserAccountDeleted` | não exposto (item "Excluir conta" do perfil) | `RF-IDF-AUTH-010`; PQ-030 (decidido); `RNF-PRIV-006`; RF a escrever no módulo 01 |
 
 Regras de domínio que o handler garante:
-- Convite: token aleatório de alta entropia (≥ 128 bits), guardado **como hash** para busca; uso único (`RN-IDF-CONVITE-008`); validade de 7 dias (`RN-IDF-CONVITE-007`, [sugestão IDF-P-01]); `invitedName` aparece para o convidado; no máximo um convite válido por pendente ou perfil de menor (`RN-IDF-CONVITE-009`).
+- Convite: token aleatório de alta entropia (≥ 128 bits), guardado **como hash** para busca; uso único (`RN-IDF-CONVITE-008`); validade de 7 dias (`RN-IDF-CONVITE-007`, [sugestão IDF-P-01]); `invitedName` aparece para o convidado; no máximo um convite válido por pendente ou perfil de dependente (`RN-IDF-CONVITE-009`).
 - `CMD-AcceptInvite` é idempotente por (`inviteId`, `sub`): aceitar de novo devolve o mesmo resultado; aceitar convite já usado por outra conta devolve erro `invite-already-used`. Conta que já participa de outra família recebe `already-in-family` e o cliente oferece sair antes (`RN-IDF-FAMILIA-003`, [sugestão IDF-P-05]).
-- Após `EVT-MemberJoined`, `EVT-MemberRoleChanged`, `EVT-AccountLinkedToMember` e `EVT-MinorConvertedToAdult`, o cliente força a renovação do token para receber as novas claims (ver `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`).
+- Após `EVT-MemberJoined`, `EVT-MemberRoleChanged`, `EVT-AccountLinkedToMember` e `EVT-DependentConvertedToAdult`, o cliente força a renovação do token para receber as novas claims (ver `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`).
 - Exclusão de conta (PQ-030, decidido em 2026-12-07): o perfil tem "Sair da família" (`CMD-LeaveFamily`, a conta continua) e "Excluir conta" (`CMD-DeleteUserAccount`). Excluir a conta aplica antes as regras de `CMD-LeaveFamily` (o último `admin` com outros adultos precisa promover alguém; o único adulto ativo exclui a família) e depois publica `EVT-UserAccountDeleted`; os dados do usuário **dentro da família** também são excluídos. Passo a passo (sessões encerradas, consumo idempotente, `AdminDeleteUser` no Cognito) no [ADR-0015, evolução](../02-decisoes-adr/0015-identidade-cognito-com-google-federado.md#exclusão-de-conta-proposto).
 
 ## Queries
 
 | ID | Quem pode | Retorna | Ferramenta do assistente | Requisitos |
 |---|---|---|---|---|
-| `QRY-GetMyContext` | `self` | Usuário, família e papel, perfis de menor sob sua responsabilidade | `get_current_user_context` (contexto inicial da conversa) | RF-IA-CONVERSA-003 |
+| `QRY-GetMyContext` | `self` | Usuário, família e papel, perfis de dependente sob sua responsabilidade | `get_current_user_context` (contexto inicial da conversa) | RF-IA-CONVERSA-003 |
 | `QRY-GetFamily` | membro da família | Nome, administradores, contagem de membros | `get_family` | RF-IDF-FAMILIA-002 |
-| `QRY-ListFamilyMembers` | membro da família (pendentes só para `admin`) | Membros com `kind`, `role` e `status` (`active`/`pending`; menor = `kind=minor`, `status=active`) | `list_family_members` | RF-IDF-FAMILIA-002 |
+| `QRY-ListFamilyMembers` | membro da família (pendentes só para `admin`) | Membros com `kind`, `role` e `status` (`active`/`pending`; dependente = `kind=dependent`, `status=active`) | `list_family_members` | RF-IDF-FAMILIA-002 |
 | `QRY-GetMemberProfile` | membro da família (conforme a matriz de `RN-IDF-MEMBRO-012`) | Perfil do membro; dados de saúde **não** fazem parte (ficam nos serviços de alimentação e saúde) | `get_member_profile` | RF-IDF-MEMBRO-002, -008 |
 | `QRY-ListPendingInvites` | `admin` | Convites abertos e expirados de pendentes (sem o token) | `list_pending_invites` | RF-IDF-CONVITE-003 |
 | `QRY-GetInviteShareLink` | `admin` (join); `guardian` (link) | O link **vigente** de um convite válido, para compartilhar de novo sem mudar a validade (`RN-IDF-CONVITE-010`) | `share_invite_again` (+ ação "Compartilhar" no dispositivo) | RF-IDF-CONVITE-006 |
@@ -74,7 +74,7 @@ Regras de domínio que o handler garante:
 
 ### Query fora deste serviço
 
-`list_my_assistant_actions` (`RF-IA-LIMITES-008`) lê a auditoria do assistente (`AgentAuditRecord`), que é dado próprio do `api-agente` (`03-arquitetura/01-sistema/04-dados`, `03-arquitetura/02-por-componente/api-agente`). Proposta: `QRY-ListMyAssistantActions`, publicada pelo `api-agente` em `GET /agent/v1/queries/ListMyAssistantActions`, filtrada pelo `sub` do token (o próprio usuário; responsáveis sobre ações em menores conforme `IA-P-11`). Não passa por `servico-identidade-familia`; o acesso do backoffice à auditoria é por query de admin dedicada (`01-requisitos-funcionais/05-backoffice/capacidades/monitoramento-do-assistente`).
+`list_my_assistant_actions` (`RF-IA-LIMITES-008`) lê a auditoria do assistente (`AgentAuditRecord`), que é dado próprio do `api-agente` (`03-arquitetura/01-sistema/04-dados`, `03-arquitetura/02-por-componente/api-agente`). Proposta: `QRY-ListMyAssistantActions`, publicada pelo `api-agente` em `GET /agent/v1/queries/ListMyAssistantActions`, filtrada pelo `sub` do token (o próprio usuário; responsáveis sobre ações em dependentes conforme `IA-P-11`). Não passa por `servico-identidade-familia`; o acesso do backoffice à auditoria é por query de admin dedicada (`01-requisitos-funcionais/05-backoffice/capacidades/monitoramento-do-assistente`).
 
 ## Eventos
 
@@ -87,11 +87,11 @@ Regras de domínio que o handler garante:
 | `EVT-InviteCreated` | Convite gerado ou renovado (no `join`, cria o membro pendente) | `inviteId`, `type` (`join`/`link`), `targetMemberId`, `invitedName`, `expiresAt`, `replacesInviteId?` | projeções; agendador de expiração |
 | `EVT-InviteAccepted` | Convite aceito | `inviteId`, `acceptedByUserId` | projeções |
 | `EVT-InviteRevoked` / `EVT-InviteExpired` | Cancelado / vencido | `inviteId` | projeções |
-| `EVT-ManagedMinorAdded` | Perfil de menor criado | `memberId`, `guardianMemberIds` | projeções |
-| `EVT-MemberJoined` | Membro passou a ativo (criador, aceite de convite, menor gerenciado criado) | `memberId`, `kind` (`adult`/`minor`), `role?`, `userId?` | alimentação, saúde (o `api-agente` não consome; usa queries) |
-| `EVT-AccountLinkedToMember` | Conta Google vinculada ao perfil do menor | `memberId`, `userId` | projeções; renovação de claims |
+| `EVT-DependentAdded` | Perfil de dependente criado | `memberId`, `guardianMemberIds` | projeções |
+| `EVT-MemberJoined` | Membro passou a ativo (criador, aceite de convite, dependente criado) | `memberId`, `kind` (`adult`/`dependent`), `role?`, `userId?` | alimentação, saúde (o `api-agente` não consome; usa queries) |
+| `EVT-AccountLinkedToMember` | Conta Google vinculada ao perfil do dependente | `memberId`, `userId` | projeções; renovação de claims |
 | `EVT-AccountUnlinkedFromMember` | Vínculo desfeito | `memberId` | projeções |
-| `EVT-MinorConvertedToAdult` | Perfil de menor convertido em adulto | `memberId`, `userId` | alimentação, saúde (o responsável deixa de ter acesso aos dados do membro) |
+| `EVT-DependentConvertedToAdult` | Perfil de dependente convertido em adulto | `memberId`, `userId` | alimentação, saúde (o responsável deixa de ter acesso aos dados do membro) |
 | `EVT-MemberProfileUpdated` | Perfil alterado | `memberId`, campos alterados (sem dados sensíveis) | projeções |
 | `EVT-MemberRoleChanged` | Papel alterado | `memberId`, `role` | projeções |
 | `EVT-MemberRemoved` / `EVT-MemberLeft` | Saída da família | `memberId`, `kind` | alimentação, saúde (excluem ou retiram da família os dados do membro conforme `RN-IDF-FAMILIA-008`/`-011`) |
@@ -99,7 +99,7 @@ Regras de domínio que o handler garante:
 
 ## Perguntas em aberto
 
-Decididas em 2026-12-07 (propostas aceitas): validade e uso único do convite (PQ-020, `IDF-P-01`), primeira família (PQ-022, `IDF-P-06`), uma família por conta (PQ-023, `IDF-P-05`), quem convida e promove (PQ-024, `IDF-P-08`/`IDF-P-03`), responsáveis por menores (PQ-025) e permissões do menor (PQ-026). Decididas em 2026-12-08 (revisão r01 do módulo 01): desvincular e converter em adulto (PQ-027, `IDF-P-04`), dados de quem sai (PQ-029, `IDF-P-11`), nome da família (PQ-032, `IDF-P-10`), contas Google de dependentes (PQ-031, `IDF-P-16`), compartilhar no web-app (PQ-035, `IDF-P-17`). Referência original das sugestões: `IDF-P-06` e `IDF-P-05` (primeira família; uma família por conta), `IDF-P-08` e `IDF-P-03` (quem convida e promove), `IDF-P-01` (7 dias, uso único; nome só alterado depois de entrar), `IDF-P-04` (desvincular e converter em adulto), `IDF-P-11` (dados de quem sai). Ver `01-requisitos-funcionais/01-identidade-e-familia/README.md`.
+Decididas em 2026-12-07 (propostas aceitas): validade e uso único do convite (PQ-020, `IDF-P-01`), primeira família (PQ-022, `IDF-P-06`), uma família por conta (PQ-023, `IDF-P-05`), quem convida e promove (PQ-024, `IDF-P-08`/`IDF-P-03`), responsáveis por dependentes (PQ-025) e permissões do dependente (PQ-026). Decididas em 2026-12-08 (revisão r01 do módulo 01): desvincular e converter em adulto (PQ-027, `IDF-P-04`), dados de quem sai (PQ-029, `IDF-P-11`), nome da família (PQ-032, `IDF-P-10`), contas Google de dependentes (PQ-031, `IDF-P-16`), compartilhar no web-app (PQ-035, `IDF-P-17`). Referência original das sugestões: `IDF-P-06` e `IDF-P-05` (primeira família; uma família por conta), `IDF-P-08` e `IDF-P-03` (quem convida e promove), `IDF-P-01` (7 dias, uso único; nome só alterado depois de entrar), `IDF-P-04` (desvincular e converter em adulto), `IDF-P-11` (dados de quem sai). Ver `01-requisitos-funcionais/01-identidade-e-familia/README.md`.
 
 1. **Recuperar o link para compartilhar de novo** (`RN-IDF-CONVITE-010` × token guardado só como hash): guardar o token cifrado com CMK (proposta), guardar só no cliente, ou mudar a regra para gerar um novo link a cada novo compartilhamento?
 2. ~~**Exclusão de conta:** `CMD-DeleteUserAccount` aguarda o RF de `IDF-P-13`.~~ **Respondida (PQ-030, 2026-12-07)**; RF escrito: `RF-IDF-AUTH-010`. Único administrador ou único adulto que exclui a conta exclui a família (`EVT-FamilyDeleted`, PQ-204, decidido). Adiado (PQ-215): decidir se conteúdo compartilhado criado pelo usuário (ex.: receitas) também é excluído (PQ-215; pergunta 8 de [`05-seguranca-e-autenticacao`](../05-seguranca-e-autenticacao/README.md#perguntas-em-aberto)).

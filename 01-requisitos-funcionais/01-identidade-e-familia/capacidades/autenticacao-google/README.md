@@ -14,7 +14,7 @@ Entrada no app: splash padrão do sistema, tela de introdução com um único bo
 
 ## Atores
 
-Visitante, convidado (quando o login parte da tela de aceite, ver `convites`), qualquer membro adulto ou menor com conta vinculada.
+Visitante, convidado (quando o login parte da tela de aceite, ver `convites`), qualquer membro adulto ou dependente com conta vinculada.
 
 ## Requisitos
 

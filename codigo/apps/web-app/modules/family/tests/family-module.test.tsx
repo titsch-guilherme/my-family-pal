@@ -35,7 +35,7 @@ describe('remote family', () => {
     expect(within(list).getAllByRole('listitem').map((li) => li.textContent)).toEqual([
       'MSMarina SouzaAdministrador',
       'BSBruno SouzaMembro',
-      'LLiaMenor',
+      'LLiaDependente',
       'RRafaConvite pendente',
     ]);
   });

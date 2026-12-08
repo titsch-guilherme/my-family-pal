@@ -8,7 +8,7 @@ atualizado: 2026-12-07
 
 # `@mfp/web-app-family` — Família
 
-Remote Module Federation do web-app: família, membros, menores e convites (`01-requisitos-funcionais/01-identidade-e-familia/capacidades/{gestao-de-familia,cadastro-de-membros,convites}`). É o **fluxo de exemplo ponta a ponta** da fundação.
+Remote Module Federation do web-app: família, membros, dependentes e convites (`01-requisitos-funcionais/01-identidade-e-familia/capacidades/{gestao-de-familia,cadastro-de-membros,convites}`). É o **fluxo de exemplo ponta a ponta** da fundação.
 
 | Camada | Arquivo | Papel |
 |---|---|---|

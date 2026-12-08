@@ -14,7 +14,7 @@ Banco de alimentos usado nas receitas: o **catálogo base** (pré-cadastrado e m
 
 ## Atores
 
-Administrador, membro adulto (cadastram e editam), menor com conta vinculada (só consulta), assistente. Operador mantém o catálogo base em `01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base`.
+Administrador, membro adulto (cadastram e editam), dependente com conta vinculada (só consulta), assistente. Operador mantém o catálogo base em `01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base`.
 
 ## Requisitos
 

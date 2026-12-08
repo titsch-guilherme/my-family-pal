@@ -73,7 +73,7 @@ Regras de *streaming*:
 
 ## 3.1 Histórico da conversa (PQ-039)
 
-O histórico é **por usuário**: só a própria pessoa vê as suas conversas (nem administradores). Fica guardado por **90 dias** e a pessoa pode **apagar** (uma conversa ou todas) pela interface, com confirmação simples. Menores com conta têm o mesmo comportamento, com as mesmas restrições da interface (PQ-026).
+O histórico é **por usuário**: só a própria pessoa vê as suas conversas (nem administradores). Fica guardado por **90 dias** e a pessoa pode **apagar** (uma conversa ou todas) pela interface, com confirmação simples. Dependentes com conta têm o mesmo comportamento, com as mesmas restrições da interface (PQ-026).
 
 ## 4. Composer
 
@@ -105,7 +105,7 @@ O histórico é **por usuário**: só a própria pessoa vê as suas conversas (n
 ## Perguntas em aberto
 
 1. Tabela final de níveis de risco por ferramenta (depende de `01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites`).
-2. Menores com conta Google vinculada: decidido (PQ-026): usam o assistente com as mesmas restrições da interface (não alteram metas, não convidam, não saem).
+2. Dependentes com conta Google vinculada: decidido (PQ-026): usam o assistente com as mesmas restrições da interface (não alteram metas, não convidam, não saem).
 3. Histórico de conversas: decidido (PQ-039): por usuário, só ele vê, 90 dias, pode apagar. Falta decidir se o usuário pode também desativar o histórico (privacidade; ver [`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md)).
 4. Botão próprio de voz (gravação + transcrição) ou só o ditado do teclado?
 5. Painel de apoio do assistente em telas grandes (seção 5).

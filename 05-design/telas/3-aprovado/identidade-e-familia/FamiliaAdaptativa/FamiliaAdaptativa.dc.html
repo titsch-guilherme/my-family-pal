@@ -116,7 +116,7 @@
                   </div>
                 </sc-if>
 
-                <sc-if value="{{d.isMinor}}">
+                <sc-if value="{{d.isDependent}}">
                   <section class="mfp-card">
                     <h3 class="mfp-card__title mfp-card__title--display">Você controla tudo</h3>
                     <p class="mfp-card__body">Metas de macros, cardápio, treinos, objetivos e registros de progresso de Lia são editados por você, sem precisar de conta.</p>
@@ -197,7 +197,7 @@ class Component extends DCLogic {
     const av = (n, size) => 'mfp-avatar mfp-avatar--tone-' + n + (size ? ' mfp-avatar--' + size : '');
     const ok = { badge: 'mfp-badge mfp-badge--success', chip: 'Ativo' };
     const wait = { badge: 'mfp-badge mfp-badge--warning', chip: 'Pendente' };
-    const kid = { badge: 'mfp-badge mfp-badge--info', chip: 'Menor' };
+    const kid = { badge: 'mfp-badge mfp-badge--info', chip: 'Dependente' };
     const btn = (v, label, href) => ({ cls: 'mfp-button ' + v, label, href });
     const M = [
       { id: 'guilherme', init: 'G', tone: 1, name: 'Guilherme (você)', meta: 'Conta Google · Administrador', ...ok,
@@ -214,15 +214,15 @@ class Component extends DCLogic {
         detail: { title: 'Ana', hasBanner: true, facts: [{ k: 'Situação', v: 'Expirou em 5 de dezembro' }],
           actions: [btn('mfp-button--primary', 'Gerar novo convite', '../../../2-em-revisao/identidade-e-familia/Compartilhar/Compartilhar.dc.html?state=nativo'), btn('mfp-button--outline', 'Corrigir nome', '../../../2-em-revisao/identidade-e-familia/MembroPendente/MembroPendente.dc.html?state=corrigirNome'), btn('mfp-button--danger', 'Cancelar convite', '../../../2-em-revisao/identidade-e-familia/MembroPendente/MembroPendente.dc.html?state=cancelar')] } },
       { id: 'lia', init: 'L', tone: 4, name: 'Lia', meta: 'Menor de idade · gerenciado por você', ...kid,
-        detail: { title: 'Lia', isMinor: true, facts: [{ k: 'Conta Google', v: 'Sem conta (opcional)' }],
-          actions: [btn('mfp-button--primary', 'Compartilhar convite de vínculo', '../../../2-em-revisao/identidade-e-familia/Compartilhar/Compartilhar.dc.html?state=nativo'), btn('mfp-button--outline', 'Editar nome', '../../../2-em-revisao/identidade-e-familia/Menor/Menor.dc.html?state=editarNome'), btn('mfp-button--danger', 'Remover da família', '../../../2-em-revisao/identidade-e-familia/Menor/Menor.dc.html?state=confirmarRemover')] } }
+        detail: { title: 'Lia', isDependent: true, facts: [{ k: 'Conta Google', v: 'Sem conta (opcional)' }],
+          actions: [btn('mfp-button--primary', 'Compartilhar convite de vínculo', '../../../2-em-revisao/identidade-e-familia/Compartilhar/Compartilhar.dc.html?state=nativo'), btn('mfp-button--outline', 'Editar nome', '../../../2-em-revisao/identidade-e-familia/Dependente/Dependente.dc.html?state=editarNome'), btn('mfp-button--danger', 'Remover da família', '../../../2-em-revisao/identidade-e-familia/Dependente/Dependente.dc.html?state=confirmarRemover')] } }
     ];
     const pick = (id) => () => this.setState({ sel: id, pane: 'detail' });
     const members = M.map((m) => ({ ...m, avatar: av(m.tone), current: m.id === sel ? 'true' : 'false', pick: pick(m.id) }));
     const cur = M.find((m) => m.id === sel);
     const d = cur ? {
       title: cur.detail.title, avatar: av(cur.tone, 'lg'), init: cur.init, name: cur.name, meta: cur.meta, badge: cur.badge, chip: cur.chip,
-      facts: cur.detail.facts, hasBanner: !!cur.detail.hasBanner, isMinor: !!cur.detail.isMinor,
+      facts: cur.detail.facts, hasBanner: !!cur.detail.hasBanner, isDependent: !!cur.detail.isDependent,
       actions: cur.detail.actions, privacy: cur.detail.privacy || ''
     } : { facts: [], actions: [] };
     const states = [['nenhum', 'Nenhum membro aberto']].concat(M.map((m) => [m.id, m.name])).map(([id, label]) => ({ id, label }));

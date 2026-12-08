@@ -28,7 +28,7 @@ Cenário: Botão principal para adulto
   Então o botão principal é "Compartilhar convite"
   E a nota explica que o link é enviado pelo menu de compartilhamento do celular e que a pessoa entra com a conta Google dela
 
-Cenário: Botão principal para menor
+Cenário: Botão principal para dependente
   Dado que a caixa "É menor de idade" está marcada
   Então o botão principal é "Adicionar à família"
   E a nota explica que o perfil é gerenciado por quem adiciona e não precisa de conta Google nem de convite
@@ -37,7 +37,7 @@ Cenário: Botão principal para menor
 Cenário: Aviso ao marcar "É menor de idade" (proposto, decidido em 2026-12-07, PQ-051)
   Dado que o administrador está no formulário
   Quando ele marca "É menor de idade"
-  Então o app mostra um aviso (disclaimer) sobre dados de menores e a responsabilidade do adulto, com link para a Política de Privacidade
+  Então o app mostra um aviso (disclaimer) sobre dados de dependentes e a responsabilidade do adulto, com link para a Política de Privacidade
   E o texto do aviso está a definir junto com os termos de uso e a política de privacidade
 
 Cenário: Nome obrigatório
@@ -302,15 +302,15 @@ Cenário: Saída bloqueada
   E o convite continua válido até expirar
 ```
 
-### RF-IDF-CONVITE-014 — Convite de vínculo de conta Google a perfil de menor
+### RF-IDF-CONVITE-014 — Convite de vínculo de conta Google a perfil de dependente
 
-**Como** responsável, **quero** enviar um convite para a conta Google do menor, **para** que ele entre com a própria conta enquanto eu continuo gerenciando o perfil.
+**Como** responsável, **quero** enviar um convite para a conta Google do dependente, **para** que ele entre com a própria conta enquanto eu continuo gerenciando o perfil.
 
-- Origem: protótipo `Menor.dc.html` ("Compartilhar convite de vínculo"). Regras: `RN-IDF-CONVITE-016`, `RN-IDF-MEMBRO-005`. Fluxo: `FL-IDF-CONVITE-05`.
+- Origem: protótipo `Dependente.dc.html` ("Compartilhar convite de vínculo"). Regras: `RN-IDF-CONVITE-016`, `RN-IDF-MEMBRO-005`. Fluxo: `FL-IDF-CONVITE-05`.
 
 ```gherkin
 Cenário: Criar convite de vínculo
-  Dado que o responsável está no perfil do menor "Lia" sem conta vinculada
+  Dado que o responsável está no perfil do dependente "Lia" sem conta vinculada
   Quando ele toca em "Compartilhar convite de vínculo"
   Então o app cria um convite de vínculo e abre a folha de compartilhamento nativa
   E o perfil mostra "Vínculo pendente"
@@ -320,8 +320,8 @@ Cenário: Aceitar convite de vínculo
   Então a tela de aceite mostra "Vincular sua conta Google ao perfil de Lia na família de {nome do responsável}"
   Quando a pessoa entra com uma conta Google que não participa de nenhuma família
   Então a conta fica vinculada ao perfil de "Lia"
-  E "Lia" continua com o selo "Menor" e gerenciada pelo responsável
-  E o app mostra o Início com as permissões de menor (RF-IDF-MEMBRO-005)
+  E "Lia" continua com o selo "Dependente" e gerenciada pelo responsável
+  E o app mostra o Início com as permissões de dependente (RF-IDF-MEMBRO-005)
 
 Cenário: Conta já participa de família
   Dado que a conta Google usada no aceite de vínculo já participa de uma família

@@ -37,7 +37,7 @@ Convidado toca em https://my-family-pal.com/invite/{token}
 | 3.3 | **Já é membro desta família** | EmptyState com ícone de sucesso: "Você já faz parte desta família"; ação "Ir para o início". O convite não é consumido. | EmptyState | `RF-IDF-CONVITE-012` |
 | 3.4 | **Membro de outra família** | Banner `--warning` explicando a regra de uma família por conta; ação secundária "Sair da família atual e aceitar" que abre Dialog de confirmação (ação destrutiva). | Banner, Button `--danger`, Sheet/Dialog | `RF-IDF-CONVITE-013` |
 | 3.5 | **Carregando** | Enquanto valida o token: ProgressBar indeterminada no topo; nada de conteúdo falso. | ProgressBar `--indeterminate` | `RF-IDF-CONVITE-004` |
-| 3.6 | **Vínculo de menor** | Variante de 3.1: "Vincule sua conta ao perfil de Lia na família de Guilherme"; deixa claro que o perfil continua gerenciado pelo responsável. | igual a 3.1 | `RF-IDF-CONVITE-014` |
+| 3.6 | **Vínculo de dependente** | Variante de 3.1: "Vincule sua conta ao perfil de Lia na família de Guilherme"; deixa claro que o perfil continua gerenciado pelo responsável. | igual a 3.1 | `RF-IDF-CONVITE-014` |
 
 Quem chega por convite **não** passa pela introdução (1.1): a tela 3 substitui a 1.1. O convite vale 7 dias e é de uso único; a conta já em outra família vê a oferta de sair da atual (uma família por conta, PQ-023).
 

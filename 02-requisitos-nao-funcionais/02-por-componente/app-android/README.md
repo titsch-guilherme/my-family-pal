@@ -7,7 +7,7 @@ atualizado: 2026-12-07
 ---
 # app-android
 
-App nativo Kotlin + Jetpack Compose. Herda todos os RNF de [`../../01-sistema/`](../../01-sistema/README.md); abaixo, os específicos ou mais restritivos. Dados de saúde/menores: [privacidade-e-conformidade](../../01-sistema/privacidade-e-conformidade/README.md).
+App nativo Kotlin + Jetpack Compose. Herda todos os RNF de [`../../01-sistema/`](../../01-sistema/README.md); abaixo, os específicos ou mais restritivos. Dados de saúde/dependentes: [privacidade-e-conformidade](../../01-sistema/privacidade-e-conformidade/README.md).
 
 | ID | Requisito | Métrica | Meta (proposta) | Verificação | restringe | Status |
 |---|---|---|---|---|---|---|

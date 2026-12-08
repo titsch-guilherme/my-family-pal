@@ -59,7 +59,7 @@ Registros: 0 de 35 RFs; a revalidar: 0.
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-ALI-MACRO-001 | Definir a própria meta de macros | não iniciado | — | — | — |
-| RF-ALI-MACRO-002 | Definir a meta de macros de um menor | não iniciado | — | — | — |
+| RF-ALI-MACRO-002 | Definir a meta de macros de um dependente | não iniciado | — | — | — |
 | RF-ALI-MACRO-003 | Ver meta de macros | não iniciado | — | — | — |
 | RF-ALI-MACRO-004 | Alterar meta de macros | não iniciado | — | — | — |
 | RF-ALI-MACRO-005 | Remover meta de macros | não iniciado | — | — | — |
