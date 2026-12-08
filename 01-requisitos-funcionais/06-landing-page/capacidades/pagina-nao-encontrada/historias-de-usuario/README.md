@@ -8,14 +8,14 @@ atualizado: 2026-12-08
 
 # historias-de-usuario — pagina-nao-encontrada
 
-Tela: `05-design/telas/1-rascunho/landing-page/Landing404/`.
+Tela: `05-design/telas/3-aprovado/landing-page/Landing404/`.
 
 ### RF-LND-INEXISTENTE-001 — Página 404 própria com caminhos de volta
 
 **Como** visitante que abriu um endereço errado, **quero** entender que a página não existe e ter caminhos para seguir, **para** não sair do site achando que ele está quebrado.
 
 - Origem: pedido (iteração 2026-12-08); `RNF-LANDING-COMPAT-001`. Regras: `RN-LND-INEXISTENTE-001`, `RN-LND-INEXISTENTE-002`. Fluxo: `FL-LND-INEXISTENTE-01`.
-- Tela: `05-design/telas/1-rascunho/landing-page/Landing404/`.
+- Tela: `05-design/telas/3-aprovado/landing-page/Landing404/`.
 - Componentes: landing-page.
 
 **Critérios de aceite**

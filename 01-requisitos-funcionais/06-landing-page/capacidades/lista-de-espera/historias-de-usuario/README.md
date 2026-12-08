@@ -8,14 +8,14 @@ atualizado: 2026-12-08
 
 # historias-de-usuario — lista-de-espera
 
-Hipótese: todos os requisitos dependem da PQ-009 e da PQ-232. Arquitetura proposta (sem decisão): [ADR-0037](../../../../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md) e contratos em [`catalogo-lista-de-espera.md`](../../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md). Tela: `05-design/telas/1-rascunho/landing-page/LandingInicio/` (estado "lista de espera"). Fluxo: `05-design/fluxos/1-rascunho/landing-page/01-visitante-ate-o-app/` (caminho alternativo).
+Hipótese: todos os requisitos dependem da PQ-009 e da PQ-232. Arquitetura proposta (sem decisão): [ADR-0037](../../../../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md) e contratos em [`catalogo-lista-de-espera.md`](../../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md). Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (estado "lista de espera"). Fluxo: `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/` (caminho alternativo).
 
 ### RF-LND-ESPERA-001 — Modo lista de espera no lugar dos selos das lojas [sugestão LND-P-01]
 
 **Como** equipe do produto, **quero** publicar a landing antes do app estar nas lojas, mostrando uma inscrição no lugar dos selos, **para** reunir famílias interessadas desde já.
 
 - Origem: [sugestão LND-P-01] (PQ-009, `VIS-PQ-22`). Regras: `RN-LND-ESPERA-001`, `RN-LND-ESPERA-002`. Fluxo: `FL-LND-ESPERA-01`.
-- Tela: `05-design/telas/1-rascunho/landing-page/LandingInicio/` (hero e chamada final no estado "lista de espera").
+- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (hero e chamada final no estado "lista de espera").
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -42,7 +42,7 @@ Cenário: Troca de modo sem mudar o conteúdo
 **Como** visitante interessado, **quero** deixar só o meu e-mail, **para** ser avisado do lançamento sem preencher cadastro.
 
 - Origem: [sugestão LND-P-01]. Regras: `RN-LND-ESPERA-003`, `RN-LND-ESPERA-005`, `RN-LND-ESPERA-009`. Fluxo: `FL-LND-ESPERA-01`.
-- Tela: `05-design/telas/1-rascunho/landing-page/LandingInicio/` (estados "lista de espera", "inscrição enviada" e "erro").
+- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (estados "lista de espera", "inscrição enviada" e "erro").
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -81,7 +81,7 @@ Cenário: Funciona sem consentimento de cookies
 **Como** visitante, **quero** saber para que o meu e-mail será usado antes de enviá-lo, **para** decidir com informação.
 
 - Origem: [sugestão LND-P-01]; `RNF-PRIV-004`, `RNF-PRIV-016`. Regras: `RN-LND-ESPERA-004`, `RN-LND-ESPERA-006`.
-- Tela: `05-design/telas/1-rascunho/landing-page/LandingInicio/` (texto junto ao campo).
+- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (texto junto ao campo).
 - Componentes: landing-page.
 
 **Critérios de aceite**

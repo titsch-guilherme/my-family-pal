@@ -22,12 +22,12 @@ Visitante, buscadores.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-LND-IDIOMA-001 | Todo o conteúdo em en-US e pt-BR | (decidido em 2026-12-07, PQ-147); `RNF-I18N-001` | proposto |
-| RF-LND-IDIOMA-002 | Idioma da primeira visita [sugestão LND-P-02] | [sugestão LND-P-02], [sugestão LND-P-12] | proposto |
-| RF-LND-IDIOMA-003 | Trocar o idioma na mesma página | pedido | proposto |
-| RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores [sugestão LND-P-02] | `RNF-LANDING-I18N-001`; [sugestão LND-P-02] | proposto |
-| RF-LND-IDIOMA-005 | Idioma levado ao app [sugestão LND-P-02] | [sugestão LND-P-02]; PQ-211 | proposto |
-| RF-LND-IDIOMA-006 | Selos das lojas e formatos por idioma | `RNF-I18N-003` | proposto |
+| RF-LND-IDIOMA-001 | Todo o conteúdo em en-US e pt-BR | (decidido em 2026-12-07, PQ-147); `RNF-I18N-001` | aprovado |
+| RF-LND-IDIOMA-002 | Idioma da primeira visita [sugestão LND-P-02] | [sugestão LND-P-02], [sugestão LND-P-12] | aprovado |
+| RF-LND-IDIOMA-003 | Trocar o idioma na mesma página | pedido | aprovado |
+| RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores [sugestão LND-P-02] | `RNF-LANDING-I18N-001`; [sugestão LND-P-02] | aprovado |
+| RF-LND-IDIOMA-005 | Idioma levado ao app [sugestão LND-P-02] | [sugestão LND-P-02]; PQ-211 | aprovado |
+| RF-LND-IDIOMA-006 | Selos das lojas e formatos por idioma | `RNF-I18N-003` | aprovado |
 
 ## Documentos
 

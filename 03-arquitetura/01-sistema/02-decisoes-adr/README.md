@@ -111,7 +111,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 | ADR | Título | Status |
 |---|---|---|
-| [ADR-0037](0037-lista-de-espera-da-landing.md) | Lista de espera da landing: serviço próprio e temporário (`servico-lista-de-espera`, slug `waitlist`), duplo opt-in com Amazon SES e retenção curta | `proposto` (condicional: só vale se a PQ-009 escolher lista de espera; parte de arquitetura da PQ-232) |
+| [ADR-0037](0037-lista-de-espera-da-landing.md) | Lista de espera da landing: serviço próprio e temporário (`servico-lista-de-espera`, slug `waitlist`), duplo opt-in com Amazon SES e retenção curta | `aprovado` (2026-12-08, revisão holística) |
 
 ## Relações importantes entre ADRs
 

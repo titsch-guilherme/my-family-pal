@@ -8,14 +8,14 @@ atualizado: 2026-12-08
 
 # historias-de-usuario — conteudo-legal
 
-Telas: `05-design/telas/1-rascunho/landing-page/LandingPrivacidade/` (Política de privacidade e, pelo mesmo modelo, Termos de uso) e `05-design/telas/1-rascunho/landing-page/LandingExcluirConta/`.
+Telas: `05-design/telas/3-aprovado/landing-page/LandingPrivacidade/` (Política de privacidade e, pelo mesmo modelo, Termos de uso) e `05-design/telas/3-aprovado/landing-page/LandingExcluirConta/`.
 
 ### RF-LND-LEGAL-001 — Política de privacidade pública
 
 **Como** visitante ou usuário, **quero** ler a Política de privacidade numa página pública, **para** saber que dados o produto trata, por quê e quais são os meus direitos, antes e depois de entrar.
 
 - Origem: `RNF-PRIV-011`; (decidido em 2026-12-07, PQ-051); texto final a definir, [sugestão LND-P-08]. Regras: `RN-LND-LEGAL-001` a `RN-LND-LEGAL-003`, `RN-LND-LEGAL-007`. Fluxo: `FL-LND-LEGAL-01`.
-- Tela: `05-design/telas/1-rascunho/landing-page/LandingPrivacidade/`.
+- Tela: `05-design/telas/3-aprovado/landing-page/LandingPrivacidade/`.
 - Componentes: landing-page; app-android, app-ios e web-app (linkam a página).
 
 **Critérios de aceite**
@@ -45,7 +45,7 @@ Cenário: Texto provisório não vai a prod [sugestão LND-P-08]
 **Como** visitante ou usuário, **quero** ler os Termos de uso numa página pública, **para** saber as regras de uso antes de aceitá-las no primeiro acesso.
 
 - Origem: `RNF-PRIV-011`; (decidido em 2026-12-07, PQ-051); texto final a definir, [sugestão LND-P-08]. Regras: `RN-LND-LEGAL-001` a `RN-LND-LEGAL-003`. Fluxo: `FL-LND-LEGAL-01`.
-- Tela: `05-design/telas/1-rascunho/landing-page/LandingPrivacidade/` (mesmo modelo de página).
+- Tela: `05-design/telas/3-aprovado/landing-page/LandingPrivacidade/` (mesmo modelo de página).
 - Componentes: landing-page; app-android, app-ios e web-app (linkam a página).
 
 **Critérios de aceite**
@@ -68,7 +68,7 @@ Cenário: Link do aceite no primeiro acesso
 **Como** usuário, **quero** saber qual versão dos textos legais está valendo e o que mudou, **para** entender o que estou aceitando quando o app pede um novo aceite.
 
 - Origem: `RF-IDF-AUTH-011` (nova versão exige novo aceite); `RN-IDF-AUTH-011`. Regras: `RN-LND-LEGAL-003`, `RN-LND-LEGAL-004`.
-- Tela: `05-design/telas/1-rascunho/landing-page/LandingPrivacidade/` (cabeçalho do texto).
+- Tela: `05-design/telas/3-aprovado/landing-page/LandingPrivacidade/` (cabeçalho do texto).
 - Componentes: landing-page, servico-identidade-familia (registra a versão aceita).
 
 **Critérios de aceite**
@@ -92,7 +92,7 @@ Cenário: Resumo das mudanças
 **Como** usuário que quer apagar os meus dados (inclusive quem já desinstalou o app), **quero** uma página pública que explique como excluir a conta e o que é excluído, **para** exercer o meu direito sem depender de reinstalar o app.
 
 - Origem: PQ-180 (exigência das lojas); `RF-IDF-AUTH-010`, `RN-IDF-AUTH-010` (decidido em 2026-12-07, PQ-030); [sugestão LND-P-13]; contato para quem não consegue entrar é [sugestão LND-P-03]. Regras: `RN-LND-LEGAL-005`, `RN-LND-LEGAL-006`, `RN-LND-LEGAL-008`. Fluxo: `FL-LND-LEGAL-02`.
-- Tela: `05-design/telas/1-rascunho/landing-page/LandingExcluirConta/`.
+- Tela: `05-design/telas/3-aprovado/landing-page/LandingExcluirConta/`.
 - Componentes: landing-page, web-app (onde a exclusão é feita no navegador).
 
 **Critérios de aceite**

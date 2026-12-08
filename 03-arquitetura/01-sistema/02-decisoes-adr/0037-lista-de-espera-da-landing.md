@@ -1,9 +1,10 @@
 ---
 id: ADR-0037
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/lista-de-espera, 08-governanca/backlog/perguntas-em-aberto.md (PQ-009, PQ-232), RNF-PRIV-001, RNF-PRIV-004, RNF-PRIV-006, RNF-PRIV-007, RNF-PRIV-016, RNF-LANDING-PRIV-001, RNF-LANDING-ESCAL-001, ADR-0003, ADR-0005, ADR-0006, ADR-0013, ADR-0014, ADR-0018, ADR-0019, ADR-0020, ADR-0023, ADR-0033]
 afeta: [landing-page, servicos-cqrs, servico-lista-de-espera, codigo/contratos, codigo/infra, 07-devops/dominio-e-dns]
 atualizado: 2026-12-08
+aprovado_em: 2026-12-08   # revisão holística (06-landing-page)
 ---
 
 # ADR-0037 — Lista de espera da landing: serviço próprio e temporário (`servico-lista-de-espera`), duplo opt-in com Amazon SES e retenção curta

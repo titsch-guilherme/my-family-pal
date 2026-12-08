@@ -22,17 +22,17 @@ Visitante, usuário existente (usa "Entrar"), equipe do produto (mantém o conte
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | pedido (iteração 2026-12-08) | proposto |
-| RF-LND-INICIO-002 | Proposta de valor e chamada principal (hero) | pedido; `00-visao/proposta-de-valor` | proposto |
-| RF-LND-INICIO-003 | Obter o app conforme o dispositivo [sugestão LND-P-07] | pedido; [sugestão LND-P-07], [sugestão LND-P-09] | proposto |
-| RF-LND-INICIO-004 | Como funciona em 3 passos | pedido; `VIS-JOR-01`, `VIS-JOR-02`, `VIS-JOR-03` | proposto |
-| RF-LND-INICIO-005 | Módulos do produto | pedido; `00-visao/roadmap` | proposto |
-| RF-LND-INICIO-006 | Destaque do assistente AI Native | pedido; `VIS-PRI-03` | proposto |
-| RF-LND-INICIO-007 | Privacidade e menores | pedido; `VIS-PRI-05` | proposto |
-| RF-LND-INICIO-008 | Em breve: módulos futuros [sugestão LND-P-06] | pedido; [sugestão LND-P-06] | proposto |
-| RF-LND-INICIO-009 | Perguntas frequentes | pedido; [sugestão LND-P-08] | proposto |
-| RF-LND-INICIO-010 | Chamada final | pedido | proposto |
-| RF-LND-INICIO-011 | Rodapé | pedido; [sugestão LND-P-03] | proposto |
+| RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | pedido (iteração 2026-12-08) | aprovado |
+| RF-LND-INICIO-002 | Proposta de valor e chamada principal (hero) | pedido; `00-visao/proposta-de-valor` | aprovado |
+| RF-LND-INICIO-003 | Obter o app conforme o dispositivo [sugestão LND-P-07] | pedido; [sugestão LND-P-07], [sugestão LND-P-09] | aprovado |
+| RF-LND-INICIO-004 | Como funciona em 3 passos | pedido; `VIS-JOR-01`, `VIS-JOR-02`, `VIS-JOR-03` | aprovado |
+| RF-LND-INICIO-005 | Módulos do produto | pedido; `00-visao/roadmap` | aprovado |
+| RF-LND-INICIO-006 | Destaque do assistente AI Native | pedido; `VIS-PRI-03` | aprovado |
+| RF-LND-INICIO-007 | Privacidade e menores | pedido; `VIS-PRI-05` | aprovado |
+| RF-LND-INICIO-008 | Em breve: módulos futuros [sugestão LND-P-06] | pedido; [sugestão LND-P-06] | aprovado |
+| RF-LND-INICIO-009 | Perguntas frequentes | pedido; [sugestão LND-P-08] | aprovado |
+| RF-LND-INICIO-010 | Chamada final | pedido | aprovado |
+| RF-LND-INICIO-011 | Rodapé | pedido; [sugestão LND-P-03] | aprovado |
 
 ## Documentos
 
@@ -43,7 +43,7 @@ Visitante, usuário existente (usa "Entrar"), equipe do produto (mantém o conte
 
 ## Relações
 
-- Design: tela `05-design/telas/1-rascunho/landing-page/LandingInicio/`; fluxo `05-design/fluxos/1-rascunho/landing-page/01-visitante-ate-o-app/`; marca e logotipo K3 em `05-design/marca`.
+- Design: tela `05-design/telas/3-aprovado/landing-page/LandingInicio/`; fluxo `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/`; marca e logotipo K3 em `05-design/marca`.
 - RNF: `RNF-LANDING-DESEMP-001`, `RNF-LANDING-DESEMP-002`, `RNF-LANDING-SEO-001`, `RNF-LANDING-USAB-001`, `RNF-LANDING-I18N-001` em [`02-requisitos-nao-funcionais/02-por-componente/landing-page`](../../../../02-requisitos-nao-funcionais/02-por-componente/landing-page/README.md).
 - Arquitetura: [`03-arquitetura/02-por-componente/landing-page`](../../../../03-arquitetura/02-por-componente/landing-page/README.md), ADR-0003, ADR-0004, ADR-0032.
 - Validação: `06-qualidade/validacoes/06-landing-page/pagina-inicial/` (um registro por RF implementado; mudança em RF, regra, tela ou fluxo já validado → `validacao.py impacto` e revalidação, ver `01-requisitos-funcionais/README.md`).

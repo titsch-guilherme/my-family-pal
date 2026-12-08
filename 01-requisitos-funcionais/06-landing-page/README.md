@@ -57,16 +57,16 @@ Mapa de rotas (endereços atuais em `codigo/apps/landing-page`; a forma por idio
 
 | Rota | Conteúdo | Capacidade | Tela (design) |
 |---|---|---|---|
-| `/` | Página inicial | `pagina-inicial` | `05-design/telas/1-rascunho/landing-page/LandingInicio/` |
-| `/recursos/` | Recursos | `recursos` | `05-design/telas/1-rascunho/landing-page/LandingRecursos/` |
-| `/privacidade/` | Política de privacidade | `conteudo-legal` | `05-design/telas/1-rascunho/landing-page/LandingPrivacidade/` |
+| `/` | Página inicial | `pagina-inicial` | `05-design/telas/3-aprovado/landing-page/LandingInicio/` |
+| `/recursos/` | Recursos | `recursos` | `05-design/telas/3-aprovado/landing-page/LandingRecursos/` |
+| `/privacidade/` | Política de privacidade | `conteudo-legal` | `05-design/telas/3-aprovado/landing-page/LandingPrivacidade/` |
 | `/termos/` | Termos de uso | `conteudo-legal` | `LandingPrivacidade` (mesmo modelo de página) |
-| `/excluir-conta/` | Exclusão de conta (página pública) | `conteudo-legal` | `05-design/telas/1-rascunho/landing-page/LandingExcluirConta/` |
-| qualquer outro endereço não reservado | 404 | `pagina-nao-encontrada` | `05-design/telas/1-rascunho/landing-page/Landing404/` |
+| `/excluir-conta/` | Exclusão de conta (página pública) | `conteudo-legal` | `05-design/telas/3-aprovado/landing-page/LandingExcluirConta/` |
+| qualquer outro endereço não reservado | 404 | `pagina-nao-encontrada` | `05-design/telas/3-aprovado/landing-page/Landing404/` |
 | `/invite/{token}` | Página de convite | casa em `01-identidade-e-familia/convites` (`RF-IDF-CONVITE-004`, ADR-0023) | telas de `identidade-e-familia` |
 | `/app`, `/api`, `/agent`, `/.well-known/` | Reservados a outros componentes (ADR-0003) | fora deste módulo | nenhuma |
 
-Fluxo de design do módulo: `05-design/fluxos/1-rascunho/landing-page/01-visitante-ate-o-app/` (`FL-LND-INICIO-01`).
+Fluxo de design do módulo: `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/` (`FL-LND-INICIO-01`).
 
 ## Restrições de design aplicáveis
 

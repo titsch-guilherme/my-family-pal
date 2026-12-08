@@ -12,7 +12,7 @@ aprovado_em: 2026-12-08
 Três indicadores da mesma família:
 
 - **ProgressBar linear:** quanto de algo foi feito ou atingido. Determinado (objetivo "62% concluído", treinos da semana) ou indeterminado (operação de duração desconhecida, como "Gerando o cardápio da semana…").
-- **MacroBar:** composição de nutrientes (proteína, carboidrato, gordura) que somam 100 %. Usada no [MealCard](../../2-em-revisao/MealCard/README.md) e nas metas do membro.
+- **MacroBar:** composição de nutrientes (proteína, carboidrato, gordura) que somam 100 %. Usada no [MealCard](../MealCard/README.md) e nas metas do membro.
 - **Spinner:** espera curta e localizada (dentro de botão, linha de status do assistente).
 
 Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em [`../../mfp-components.css`](../../mfp-components.css).

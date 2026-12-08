@@ -20,12 +20,12 @@ Visitante.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-LND-RECURSOS-001 | Página de recursos com seções por módulo | pedido (iteração 2026-12-08); código atual `/recursos/` | proposto |
-| RF-LND-RECURSOS-002 | Seção Família e convites | `01-identidade-e-familia` | proposto |
-| RF-LND-RECURSOS-003 | Seção Alimentação | `02-alimentacao`; `VIS-FASE-1` | proposto |
-| RF-LND-RECURSOS-004 | Seção Saúde e exercícios | `03-saude-e-exercicios`; `VIS-FASE-2` | proposto |
-| RF-LND-RECURSOS-005 | Seção Assistente | pedido; `04-assistente-ia`; `VIS-PRI-03` | proposto |
-| RF-LND-RECURSOS-006 | Chamada para obter o app no fim da página | pedido | proposto |
+| RF-LND-RECURSOS-001 | Página de recursos com seções por módulo | pedido (iteração 2026-12-08); código atual `/recursos/` | aprovado |
+| RF-LND-RECURSOS-002 | Seção Família e convites | `01-identidade-e-familia` | aprovado |
+| RF-LND-RECURSOS-003 | Seção Alimentação | `02-alimentacao`; `VIS-FASE-1` | aprovado |
+| RF-LND-RECURSOS-004 | Seção Saúde e exercícios | `03-saude-e-exercicios`; `VIS-FASE-2` | aprovado |
+| RF-LND-RECURSOS-005 | Seção Assistente | pedido; `04-assistente-ia`; `VIS-PRI-03` | aprovado |
+| RF-LND-RECURSOS-006 | Chamada para obter o app no fim da página | pedido | aprovado |
 
 ## Documentos
 
@@ -36,7 +36,7 @@ Visitante.
 
 ## Relações
 
-- Design: tela `05-design/telas/1-rascunho/landing-page/LandingRecursos/`; fluxo `05-design/fluxos/1-rascunho/landing-page/01-visitante-ate-o-app/`.
+- Design: tela `05-design/telas/3-aprovado/landing-page/LandingRecursos/`; fluxo `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/`.
 - RNF: `RNF-LANDING-DESEMP-001`, `RNF-LANDING-SEO-001`, `RNF-LANDING-USAB-001`, `RNF-LANDING-I18N-001`.
 - Arquitetura: [`03-arquitetura/02-por-componente/landing-page`](../../../../03-arquitetura/02-por-componente/landing-page/README.md).
 - Validação: `06-qualidade/validacoes/06-landing-page/recursos/`.

@@ -16,33 +16,33 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-08T15:31:55. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-08T22:08:28. Não edite à mão._
 
 ## Prontidão atual (2026-12-08)
 
-**0 de 42 RFs prontos para desenvolvimento (0.0%)**; 52 artefatos bloqueando.
+**0 de 42 RFs prontos para desenvolvimento (0.0%)**; 44 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 42 | 0 | 0 |
-| Pergunta em aberto | 13 | 0 | 0 |
-| ADR | 11 | 9 | 0 |
+| Requisito | 42 | 34 | 1 |
+| Pergunta em aberto | 13 | 13 | 0 |
+| ADR | 11 | 5 | 0 |
 | Componente | 20 | 0 | 0 |
 | Tela | 7 | 0 | 0 |
 | Fluxo | 3 | 0 | 0 |
 
 Principais bloqueios:
 
-- Componente Banner — em revisão (42 RF)
-- Componente Button — em revisão (42 RF)
-- Componente ConsentBanner — em revisão (42 RF)
-- Componente SiteFooter — rascunho (42 RF)
-- Componente SiteHeader — rascunho (42 RF)
-- Componente Checkbox — em revisão (36 RF)
-- Componente Badge — em revisão (35 RF)
-- Componente StoreBadge — rascunho (35 RF)
-- Componente Card — em revisão (34 RF)
-- Componente Avatar — em revisão (32 RF)
+- Componente Banner — alterado depois da aprovação (42 RF)
+- Componente Button — alterado depois da aprovação (42 RF)
+- Componente ConsentBanner — alterado depois da aprovação (42 RF)
+- Componente SiteFooter — alterado depois da aprovação (42 RF)
+- Componente SiteHeader — alterado depois da aprovação (42 RF)
+- Componente Checkbox — alterado depois da aprovação (36 RF)
+- Componente Badge — alterado depois da aprovação (35 RF)
+- Componente StoreBadge — alterado depois da aprovação (35 RF)
+- Componente Card — alterado depois da aprovação (34 RF)
+- Componente Avatar — alterado depois da aprovação (32 RF)
 
 ## Auditorias
 
@@ -54,6 +54,6 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-08-r01](revisoes/2026-12-08-r01/) | 2026-12-08 | — | — | — | — | — |
+| [2026-12-08-r01](revisoes/2026-12-08-r01/) | 2026-12-08 | 2026-12-08 | — | 102 | 2 | 0 |
 
 <!-- gerado:fim -->

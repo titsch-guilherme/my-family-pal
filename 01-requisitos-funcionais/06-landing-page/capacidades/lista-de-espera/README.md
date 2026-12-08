@@ -24,12 +24,12 @@ Visitante, pessoa na lista de espera, equipe do produto.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-LND-ESPERA-001 | Modo lista de espera no lugar dos selos das lojas [sugestão LND-P-01] | [sugestão LND-P-01] | proposto |
-| RF-LND-ESPERA-002 | Inscrever o e-mail [sugestão LND-P-01] | [sugestão LND-P-01] | proposto |
-| RF-LND-ESPERA-003 | Informar o uso do e-mail e registrar o consentimento [sugestão LND-P-01] | [sugestão LND-P-01]; `RNF-PRIV-004` | proposto |
-| RF-LND-ESPERA-004 | Confirmar o e-mail [sugestão LND-P-01] | [sugestão LND-P-01] | proposto |
-| RF-LND-ESPERA-005 | Sair da lista [sugestão LND-P-01] | [sugestão LND-P-01]; `RNF-PRIV-006` | proposto |
-| RF-LND-ESPERA-006 | Aviso de lançamento e fim do modo lista de espera [sugestão LND-P-01] | [sugestão LND-P-01]; `RNF-PRIV-007` | proposto |
+| RF-LND-ESPERA-001 | Modo lista de espera no lugar dos selos das lojas [sugestão LND-P-01] | [sugestão LND-P-01] | aprovado |
+| RF-LND-ESPERA-002 | Inscrever o e-mail [sugestão LND-P-01] | [sugestão LND-P-01] | aprovado |
+| RF-LND-ESPERA-003 | Informar o uso do e-mail e registrar o consentimento [sugestão LND-P-01] | [sugestão LND-P-01]; `RNF-PRIV-004` | aprovado |
+| RF-LND-ESPERA-004 | Confirmar o e-mail [sugestão LND-P-01] | [sugestão LND-P-01] | aprovado |
+| RF-LND-ESPERA-005 | Sair da lista [sugestão LND-P-01] | [sugestão LND-P-01]; `RNF-PRIV-006` | aprovado |
+| RF-LND-ESPERA-006 | Aviso de lançamento e fim do modo lista de espera [sugestão LND-P-01] | [sugestão LND-P-01]; `RNF-PRIV-007` | aprovado |
 
 ## Documentos
 
@@ -40,7 +40,7 @@ Visitante, pessoa na lista de espera, equipe do produto.
 
 ## Relações
 
-- Design: estado "lista de espera" do hero e da chamada final em `05-design/telas/1-rascunho/landing-page/LandingInicio/` (e da chamada final de `LandingRecursos`); caminho alternativo do fluxo `05-design/fluxos/1-rascunho/landing-page/01-visitante-ate-o-app/`.
+- Design: estado "lista de espera" do hero e da chamada final em `05-design/telas/3-aprovado/landing-page/LandingInicio/` (e da chamada final de `LandingRecursos`); caminho alternativo do fluxo `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/`.
 - RNF: `RNF-PRIV-001` (inventário), `RNF-PRIV-004` (minimização), `RNF-PRIV-006` (exclusão), `RNF-PRIV-007` (retenção), `RNF-PRIV-016` (COPPA), `RNF-LANDING-PRIV-001`, `RNF-LANDING-ESCAL-001` (a landing deixa de ter uma única chamada à API).
 - Arquitetura: **proposta, sem decisão** (PQ-232). [ADR-0037](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md) (`proposto`, condicional à PQ-009) recomenda um serviço próprio e temporário, `servico-lista-de-espera`, com envio pelo Amazon SES. Contratos propostos em [`catalogo-lista-de-espera.md`](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md) (`CMD-JoinWaitlist`, `CMD-ConfirmWaitlistEmail`, `CMD-LeaveWaitlist`, `CMD-StartWaitlistLaunchNotice` e eventos `EVT-Waitlist*`), schemas em `codigo/contratos/waitlist/`. Nada é implementado antes da aprovação do ADR e da decisão da PQ-009.
 - Validação: `06-qualidade/validacoes/06-landing-page/lista-de-espera/`.

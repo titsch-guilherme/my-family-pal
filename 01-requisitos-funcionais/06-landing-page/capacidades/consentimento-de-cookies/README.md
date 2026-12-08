@@ -20,12 +20,12 @@ Visitante.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-LND-COOKIES-001 | Aviso de cookies na primeira visita | `RNF-PRIV-014`; `RNF-LANDING-PRIV-001` | proposto |
-| RF-LND-COOKIES-002 | Aceitar ou recusar com o mesmo esforço | `RNF-PRIV-014` | proposto |
-| RF-LND-COOKIES-003 | Medição só depois do consentimento | `RNF-OBS-009`; `RNF-LANDING-PRIV-001`; decisão do responsável (GA4, 2026-12-07) | proposto |
-| RF-LND-COOKIES-004 | Rever a escolha pelo rodapé | pedido; `RNF-PRIV-014` (revogável) | proposto |
-| RF-LND-COOKIES-005 | Escolha lembrada e renovada [sugestão LND-P-10] | [sugestão LND-P-10] | proposto |
-| RF-LND-COOKIES-006 | Landing completa sem consentimento | `RNF-PRIV-014`; `RNF-LANDING-ESCAL-001` | proposto |
+| RF-LND-COOKIES-001 | Aviso de cookies na primeira visita | `RNF-PRIV-014`; `RNF-LANDING-PRIV-001` | aprovado |
+| RF-LND-COOKIES-002 | Aceitar ou recusar com o mesmo esforço | `RNF-PRIV-014` | aprovado |
+| RF-LND-COOKIES-003 | Medição só depois do consentimento | `RNF-OBS-009`; `RNF-LANDING-PRIV-001`; decisão do responsável (GA4, 2026-12-07) | aprovado |
+| RF-LND-COOKIES-004 | Rever a escolha pelo rodapé | pedido; `RNF-PRIV-014` (revogável) | aprovado |
+| RF-LND-COOKIES-005 | Escolha lembrada e renovada [sugestão LND-P-10] | [sugestão LND-P-10] | aprovado |
+| RF-LND-COOKIES-006 | Landing completa sem consentimento | `RNF-PRIV-014`; `RNF-LANDING-ESCAL-001` | aprovado |
 
 ## Documentos
 
@@ -36,7 +36,7 @@ Visitante.
 
 ## Relações
 
-- Design: o aviso e o painel de preferências aparecem sobre qualquer página; o estado de referência é desenhado em `05-design/telas/1-rascunho/landing-page/LandingInicio/` (estado do aviso de cookies a definir pelo design).
+- Design: o aviso e o painel de preferências aparecem sobre qualquer página; o estado de referência é desenhado em `05-design/telas/3-aprovado/landing-page/LandingInicio/` (estado do aviso de cookies a definir pelo design).
 - RNF: `RNF-PRIV-014`, `RNF-OBS-009`, `RNF-PRIV-008`, `RNF-LANDING-PRIV-001`, `RNF-LANDING-MANUT-001`, `RNF-LANDING-USAB-001`.
 - Arquitetura: [`03-arquitetura/02-por-componente/landing-page`](../../../../03-arquitetura/02-por-componente/landing-page/README.md) (GA4 com Consent Mode v2, CSP); ADR-0012, ADR-0014.
 - Validação: `06-qualidade/validacoes/06-landing-page/consentimento-de-cookies/`.
