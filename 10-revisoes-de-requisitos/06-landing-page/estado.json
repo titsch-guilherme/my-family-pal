@@ -1,6 +1,6 @@
 {
   "modulo": "06-landing-page",
-  "atualizado": "2026-12-08T22:33:14",
+  "atualizado": "2026-12-08T22:55:11",
   "itens": {
     "MOD:06-landing-page": {
       "tipo": "MOD",
@@ -14,14 +14,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4c12b2215ab3fce6"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "ae2b2d7ba7f93a99",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (4c12b221 → ae2b2d7b)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "4c12b2215ab3fce6"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "ae2b2d7ba7f93a99"
     },
     "CAP:consentimento-de-cookies": {
       "tipo": "CAP",
@@ -35,14 +43,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "be1bbbcb23342bba"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "f1e6d66210684d3e",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (be1bbbcb → f1e6d662)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "be1bbbcb23342bba"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "f1e6d66210684d3e"
     },
     "RF:RF-LND-COOKIES-001": {
       "tipo": "RF",
@@ -140,14 +156,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "67de027a44a6a577"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "939dacb479ac86d2",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (67de027a → 939dacb4)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "67de027a44a6a577"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "939dacb479ac86d2"
     },
     "RF:RF-LND-COOKIES-006": {
       "tipo": "RF",
@@ -203,14 +227,22 @@
           "decisao": "aprovado",
           "feedback": "O requisito deve ser agnostico a ambiente e deve funcionar no ambiente de dev. tambem",
           "hash": "afcb8e8c3b30c99a"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "6b4f585a75951161",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (afcb8e8c → 6b4f585a)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "O requisito deve ser agnostico a ambiente e deve funcionar no ambiente de dev. tambem",
-      "hash": "afcb8e8c3b30c99a"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "6b4f585a75951161"
     },
     "RF:RF-LND-LEGAL-002": {
       "tipo": "RF",
@@ -224,14 +256,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "788e4aeb8990270d"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "c0e0062a26e81ea0",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (788e4aeb → c0e0062a)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "788e4aeb8990270d"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "c0e0062a26e81ea0"
     },
     "RF:RF-LND-LEGAL-003": {
       "tipo": "RF",
@@ -308,14 +348,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b4622859502780f5"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "25f6a02569cda33b",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (b4622859 → 25f6a025)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "b4622859502780f5"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "25f6a02569cda33b"
     },
     "RF:RF-LND-IDIOMA-001": {
       "tipo": "RF",
@@ -350,14 +398,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4e571e829fe7fb06"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "bad94a70eb677483",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (4e571e82 → bad94a70)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "4e571e829fe7fb06"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "bad94a70eb677483"
     },
     "RF:RF-LND-IDIOMA-003": {
       "tipo": "RF",
@@ -371,14 +427,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d04d869ee739d6d6"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "5c47a529f0930373",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (d04d869e → 5c47a529)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "d04d869ee739d6d6"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "5c47a529f0930373"
     },
     "RF:RF-LND-IDIOMA-004": {
       "tipo": "RF",
@@ -392,14 +456,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "98fafed290a1cc0c"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "180fbc48a6fc6651",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (98fafed2 → 180fbc48)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "98fafed290a1cc0c"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "180fbc48a6fc6651"
     },
     "RF:RF-LND-IDIOMA-005": {
       "tipo": "RF",
@@ -413,14 +485,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2e58fcd7dc34d210"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "81ebade8fbb40591",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (2e58fcd7 → 81ebade8)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "2e58fcd7dc34d210"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "81ebade8fbb40591"
     },
     "RF:RF-LND-IDIOMA-006": {
       "tipo": "RF",
@@ -455,14 +535,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "855b7d3974c9d388"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "55dfec7c5315f9e0",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (855b7d39 → 55dfec7c)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "855b7d3974c9d388"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "55dfec7c5315f9e0"
     },
     "RF:RF-LND-ESPERA-001": {
       "tipo": "RF",
@@ -476,14 +564,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f8b5cd577574b924"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "756780315ca3e59d",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (f8b5cd57 → 75678031)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "f8b5cd577574b924"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "756780315ca3e59d"
     },
     "RF:RF-LND-ESPERA-002": {
       "tipo": "RF",
@@ -497,14 +593,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4b68780f54742381"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "f461dac89d0c0e7f",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (4b68780f → f461dac8)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "4b68780f54742381"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "f461dac89d0c0e7f"
     },
     "RF:RF-LND-ESPERA-003": {
       "tipo": "RF",
@@ -518,14 +622,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "38dd7ca2df3badb9"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "dc940bfe38a91176",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (38dd7ca2 → dc940bfe)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "38dd7ca2df3badb9"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "dc940bfe38a91176"
     },
     "RF:RF-LND-ESPERA-004": {
       "tipo": "RF",
@@ -539,14 +651,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "59bffb827c738ba1"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "4b4373b09d092cb8",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (59bffb82 → 4b4373b0)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "59bffb827c738ba1"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "4b4373b09d092cb8"
     },
     "RF:RF-LND-ESPERA-005": {
       "tipo": "RF",
@@ -560,14 +680,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ab6a4485d68dacb8"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "c9d4504804342bd9",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (ab6a4485 → c9d45048)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "ab6a4485d68dacb8"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "c9d4504804342bd9"
     },
     "RF:RF-LND-ESPERA-006": {
       "tipo": "RF",
@@ -581,14 +709,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "db59f860505aeddf"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "c08f91e8e2cb049c",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (db59f860 → c08f91e8)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "db59f860505aeddf"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "c08f91e8e2cb049c"
     },
     "CAP:pagina-inicial": {
       "tipo": "CAP",
@@ -602,14 +738,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "df7ad9536c2fec96"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "435163392ab67708",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (df7ad953 → 43516339)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "df7ad9536c2fec96"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "435163392ab67708"
     },
     "RF:RF-LND-INICIO-001": {
       "tipo": "RF",
@@ -644,14 +788,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b1ded8ce7767afaa"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "ac613592a2c687d2",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (b1ded8ce → ac613592)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "b1ded8ce7767afaa"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "ac613592a2c687d2"
     },
     "RF:RF-LND-INICIO-003": {
       "tipo": "RF",
@@ -665,14 +817,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "67faf45280d29273"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "10a0513f8b93676a",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (67faf452 → 10a0513f)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "67faf45280d29273"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "10a0513f8b93676a"
     },
     "RF:RF-LND-INICIO-004": {
       "tipo": "RF",
@@ -707,14 +867,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "70c71de33a3e27b2"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "261a336133f83cfb",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (70c71de3 → 261a3361)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "70c71de33a3e27b2"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "261a336133f83cfb"
     },
     "RF:RF-LND-INICIO-006": {
       "tipo": "RF",
@@ -728,14 +896,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "236c85f9ae14e31f"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "e366de8390bd1afd",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (236c85f9 → e366de83)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "236c85f9ae14e31f"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "e366de8390bd1afd"
     },
     "RF:RF-LND-INICIO-007": {
       "tipo": "RF",
@@ -749,14 +925,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9b648156bfd78bac"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "460d5e62ccd8634d",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (9b648156 → 460d5e62)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "9b648156bfd78bac"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "460d5e62ccd8634d"
     },
     "RF:RF-LND-INICIO-008": {
       "tipo": "RF",
@@ -770,14 +954,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "431bcd4d2417b5ea"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "2b0ebe94394e745b",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (431bcd4d → 2b0ebe94)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "431bcd4d2417b5ea"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "2b0ebe94394e745b"
     },
     "RF:RF-LND-INICIO-009": {
       "tipo": "RF",
@@ -791,14 +983,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d3cb6f505f38aa88"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "80f43af5cef1757a",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (d3cb6f50 → 80f43af5)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "d3cb6f505f38aa88"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "80f43af5cef1757a"
     },
     "RF:RF-LND-INICIO-010": {
       "tipo": "RF",
@@ -833,14 +1033,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4d6fb9407712cfe0"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "8858070683805ee8",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (4d6fb940 → 88580706)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "4d6fb9407712cfe0"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "8858070683805ee8"
     },
     "CAP:pagina-nao-encontrada": {
       "tipo": "CAP",
@@ -854,14 +1062,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cc29183d9cc423b7"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "51c908c3f19eb127",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (cc29183d → 51c908c3)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "cc29183d9cc423b7"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "51c908c3f19eb127"
     },
     "RF:RF-LND-INEXISTENTE-001": {
       "tipo": "RF",
@@ -875,14 +1091,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a01026899a4e254d"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "a6ec862eb01aa643",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (a0102689 → a6ec862e)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "a01026899a4e254d"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "a6ec862eb01aa643"
     },
     "RF:RF-LND-INEXISTENTE-002": {
       "tipo": "RF",
@@ -896,14 +1120,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "85456f6081756257"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "e69d17bfa0eaea7d",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (85456f60 → e69d17bf)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "85456f6081756257"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "e69d17bfa0eaea7d"
     },
     "CAP:recursos": {
       "tipo": "CAP",
@@ -917,14 +1149,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "41c97b6dafd453f4"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "96d0bdbd28f685e9",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (41c97b6d → 96d0bdbd)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "41c97b6dafd453f4"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "96d0bdbd28f685e9"
     },
     "RF:RF-LND-RECURSOS-001": {
       "tipo": "RF",
@@ -938,14 +1178,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8435f58431bda164"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "f103bc0e067dbb43",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (8435f584 → f103bc0e)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "8435f58431bda164"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "f103bc0e067dbb43"
     },
     "RF:RF-LND-RECURSOS-002": {
       "tipo": "RF",
@@ -959,14 +1207,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d4691eda4cb42bfe"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "8b9110cab4c0fe88",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (d4691eda → 8b9110ca)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "d4691eda4cb42bfe"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "8b9110cab4c0fe88"
     },
     "RF:RF-LND-RECURSOS-003": {
       "tipo": "RF",
@@ -980,14 +1236,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "01ae875a17791d14"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "5f067e5c3a1d939a",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (01ae875a → 5f067e5c)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "01ae875a17791d14"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "5f067e5c3a1d939a"
     },
     "RF:RF-LND-RECURSOS-004": {
       "tipo": "RF",
@@ -1001,14 +1265,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f3e437c3191103db"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "a2802bfc07d0edc3",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (f3e437c3 → a2802bfc)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "f3e437c3191103db"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "a2802bfc07d0edc3"
     },
     "RF:RF-LND-RECURSOS-005": {
       "tipo": "RF",
@@ -1022,14 +1294,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3c67253a682ae6b9"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "7c4c991d8c196eab",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (3c67253a → 7c4c991d)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "3c67253a682ae6b9"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "7c4c991d8c196eab"
     },
     "RF:RF-LND-RECURSOS-006": {
       "tipo": "RF",
@@ -1421,14 +1701,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6fa34f02081fae8f"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "b1e7c820d7d11bdc",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (6fa34f02 → b1e7c820)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "6fa34f02081fae8f"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "b1e7c820d7d11bdc"
     },
     "ADR:ADR-0015": {
       "tipo": "ADR",
@@ -1442,14 +1730,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e0b2cabdb636e533"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "49fa12e266df3efd",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (e0b2cabd → 49fa12e2)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "e0b2cabdb636e533"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "49fa12e266df3efd"
     },
     "ADR:ADR-0017": {
       "tipo": "ADR",
@@ -1484,14 +1780,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ff577bf9b370a638"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "7bfdd8d508d276e8",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (ff577bf9 → 7bfdd8d5)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "ff577bf9b370a638"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "7bfdd8d508d276e8"
     },
     "ADR:ADR-0027": {
       "tipo": "ADR",
@@ -1505,14 +1809,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ec582147ed147c93"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "d8fe10b8aa79eb88",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (ec582147 → d8fe10b8)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "ec582147ed147c93"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "d8fe10b8aa79eb88"
     },
     "ADR:ADR-0032": {
       "tipo": "ADR",
@@ -1526,14 +1838,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1c78fa796d4a6819"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "07d4d751f4d7dd6c",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (1c78fa79 → 07d4d751)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "1c78fa796d4a6819"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "07d4d751f4d7dd6c"
     },
     "ADR:ADR-0037": {
       "tipo": "ADR",
@@ -1547,14 +1867,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ea46bcc2c30dc3c3"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "6976f144790a762e",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (ea46bcc2 → 6976f144)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "ea46bcc2c30dc3c3"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "6976f144790a762e"
     },
     "COMP:Accordion": {
       "tipo": "COMP",
@@ -1568,14 +1896,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ad496f73d430c31c"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "630532d0a271b2d3",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (ad496f73 → 630532d0)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "ad496f73d430c31c"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "630532d0a271b2d3"
     },
     "COMP:Avatar": {
       "tipo": "COMP",
@@ -1589,14 +1925,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "61dc5e18bf545ee3"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "6401c9f0d21fa338",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (61dc5e18 → 6401c9f0)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "61dc5e18bf545ee3"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "6401c9f0d21fa338"
     },
     "COMP:Badge": {
       "tipo": "COMP",
@@ -1610,14 +1954,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "fd041e01b4ad14f4"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "ee6d5a9ea892e214",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (fd041e01 → ee6d5a9e)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "fd041e01b4ad14f4"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "ee6d5a9ea892e214"
     },
     "COMP:Banner": {
       "tipo": "COMP",
@@ -1631,14 +1983,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "457e6b2281477e77"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "ccded58ba9b878c6",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (457e6b22 → ccded58b)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "457e6b2281477e77"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "ccded58ba9b878c6"
     },
     "COMP:Button": {
       "tipo": "COMP",
@@ -1652,14 +2012,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "98f1238ae6817be4"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "14619664fcc3d575",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (98f1238a → 14619664)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "98f1238ae6817be4"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "14619664fcc3d575"
     },
     "COMP:Card": {
       "tipo": "COMP",
@@ -1673,14 +2041,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "311726f7ac67b563"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "b02205848c0fef54",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (311726f7 → b0220584)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "311726f7ac67b563"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "b02205848c0fef54"
     },
     "COMP:ChatBubble": {
       "tipo": "COMP",
@@ -1694,14 +2070,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "48d8f6c0ffce0774"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "67acb76a2d00f116",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (48d8f6c0 → 67acb76a)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "48d8f6c0ffce0774"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "67acb76a2d00f116"
     },
     "COMP:Checkbox": {
       "tipo": "COMP",
@@ -1715,14 +2099,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0994cc8eb9aad424"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "ea5728feccf3b51b",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (0994cc8e → ea5728fe)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "0994cc8eb9aad424"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "ea5728feccf3b51b"
     },
     "COMP:Chip": {
       "tipo": "COMP",
@@ -1736,14 +2128,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "18cac9a037047c87"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "e8dd6477845bc4e8",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (18cac9a0 → e8dd6477)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "18cac9a037047c87"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "e8dd6477845bc4e8"
     },
     "COMP:Composer": {
       "tipo": "COMP",
@@ -1757,14 +2157,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "60e7b1c8dce601f8"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "87b07821f778a31d",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (60e7b1c8 → 87b07821)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "60e7b1c8dce601f8"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "87b07821f778a31d"
     },
     "COMP:ConfirmCard": {
       "tipo": "COMP",
@@ -1778,14 +2186,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "256e86013b6100b9"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "ea39d622ca63897c",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (256e8601 → ea39d622)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "256e86013b6100b9"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "ea39d622ca63897c"
     },
     "COMP:ConsentBanner": {
       "tipo": "COMP",
@@ -1799,14 +2215,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "053684ed5b016a24"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "96b2177a2d454a24",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (053684ed → 96b2177a)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "053684ed5b016a24"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "96b2177a2d454a24"
     },
     "COMP:Field": {
       "tipo": "COMP",
@@ -1820,14 +2244,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6ed911f76040dd2c"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "d0756c9fa4bfc5eb",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (6ed911f7 → d0756c9f)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "6ed911f76040dd2c"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "d0756c9fa4bfc5eb"
     },
     "COMP:IconButton": {
       "tipo": "COMP",
@@ -1841,14 +2273,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c02c289aea4a4d1d"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "9f61e15a74322502",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (c02c289a → 9f61e15a)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "c02c289aea4a4d1d"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "9f61e15a74322502"
     },
     "COMP:ListItem": {
       "tipo": "COMP",
@@ -1862,14 +2302,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1cc6be51d3e88204"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "e28783b7588ad6d2",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (1cc6be51 → e28783b7)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "1cc6be51d3e88204"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "e28783b7588ad6d2"
     },
     "COMP:MealCard": {
       "tipo": "COMP",
@@ -1883,14 +2331,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "dc3462ce6ca7fb9d"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "9641d3c1801d0c47",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (dc3462ce → 9641d3c1)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "dc3462ce6ca7fb9d"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "9641d3c1801d0c47"
     },
     "COMP:ProgressBar": {
       "tipo": "COMP",
@@ -1904,14 +2360,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "947bfdeff0f7566c"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "0eee6fe36a1ffd6d",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (947bfdef → 0eee6fe3)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "947bfdeff0f7566c"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "0eee6fe36a1ffd6d"
     },
     "COMP:SiteFooter": {
       "tipo": "COMP",
@@ -1925,14 +2389,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4897ccc83e4c929f"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "71263947a27618fc",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (4897ccc8 → 71263947)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "4897ccc83e4c929f"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "71263947a27618fc"
     },
     "COMP:SiteHeader": {
       "tipo": "COMP",
@@ -1946,14 +2418,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6d1ccf894c9fc864"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "562c1669c8022c4b",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (6d1ccf89 → 562c1669)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "6d1ccf894c9fc864"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "562c1669c8022c4b"
     },
     "COMP:StoreBadge": {
       "tipo": "COMP",
@@ -1967,14 +2447,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "72f52f4f70ce6753"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "bd2addcb7f7bd39d",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (72f52f4f → bd2addcb)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "72f52f4f70ce6753"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "bd2addcb7f7bd39d"
     },
     "TELA:landing-page/EmailListaDeEspera": {
       "tipo": "TELA",
@@ -1988,14 +2476,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7a5a66d6c3146a32"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "0f671f11572e631d",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (7a5a66d6 → 0f671f11)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "7a5a66d6c3146a32"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "0f671f11572e631d"
     },
     "TELA:landing-page/Landing404": {
       "tipo": "TELA",
@@ -2009,14 +2505,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e58ebfe5e43f7622"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "d19552daa664503c",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (e58ebfe5 → d19552da)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "e58ebfe5e43f7622"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "d19552daa664503c"
     },
     "TELA:landing-page/LandingExcluirConta": {
       "tipo": "TELA",
@@ -2030,14 +2534,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "906fce311d59c575"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "df3d19e240f7468b",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (906fce31 → df3d19e2)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "906fce311d59c575"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "df3d19e240f7468b"
     },
     "TELA:landing-page/LandingInicio": {
       "tipo": "TELA",
@@ -2051,14 +2563,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "30478c6a23925a68"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "31f9e42945d3774f",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (30478c6a → 31f9e429)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "30478c6a23925a68"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "31f9e42945d3774f"
     },
     "TELA:landing-page/LandingListaDeEspera": {
       "tipo": "TELA",
@@ -2072,14 +2592,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ff57fee32def9662"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "64871ea4ea77c7f1",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (ff57fee3 → 64871ea4)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "ff57fee32def9662"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "64871ea4ea77c7f1"
     },
     "TELA:landing-page/LandingPrivacidade": {
       "tipo": "TELA",
@@ -2093,14 +2621,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "67660ba9e0704545"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "4b8f05e92d4adf3d",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (67660ba9 → 4b8f05e9)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "67660ba9e0704545"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "4b8f05e92d4adf3d"
     },
     "TELA:landing-page/LandingRecursos": {
       "tipo": "TELA",
@@ -2114,14 +2650,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7342df73887f34c5"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "41ddf95fb745f0e9",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (7342df73 → 41ddf95f)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "7342df73887f34c5"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "41ddf95fb745f0e9"
     },
     "FLUXO:landing-page/01-visitante-ate-o-app": {
       "tipo": "FLUXO",
@@ -2135,14 +2679,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cfaf35699d5ea128"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "18bd8944295ad770",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (cfaf3569 → 18bd8944)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "cfaf35699d5ea128"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "18bd8944295ad770"
     },
     "FLUXO:landing-page/02-cookies-e-idioma": {
       "tipo": "FLUXO",
@@ -2156,14 +2708,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e3700d6c5e341c27"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "297cd5582911f113",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (e3700d6c → 297cd558)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "e3700d6c5e341c27"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "297cd5582911f113"
     },
     "FLUXO:landing-page/03-lista-de-espera": {
       "tipo": "FLUXO",
@@ -2177,14 +2737,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "dd0dfe044f9f5496"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-08",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "7db37ef3d05c6532",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (dd0dfe04 → 7db37ef3)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
       "data": "2026-12-08",
       "revisor": "",
-      "feedback": "",
-      "hash": "dd0dfe044f9f5496"
+      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "hash": "7db37ef3d05c6532"
     }
   },
   "rodadas": [
@@ -2197,12 +2765,18 @@
       "aprovados": 102,
       "rejeitados": 2,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-08-r02",
+      "gerada_em": "2026-12-08T22:55:10",
+      "itens": 105,
+      "registrada_em": null
     }
   ],
   "auditorias": [
     {
       "data": "2026-12-08",
-      "gerado_em": "2026-12-08T22:33:14",
+      "gerado_em": "2026-12-08T22:55:11",
       "total_rf": 42,
       "prontos": 0,
       "percentual": 0.0,

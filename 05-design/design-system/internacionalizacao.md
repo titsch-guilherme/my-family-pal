@@ -55,7 +55,7 @@ Decisões do responsável (2026-12-07): **multi-idioma desde o início** (PQ-147
 
 ## 6. Aviso de cookies e termos
 
-O aviso de consentimento (GA4) e os links de Termos e Privacidade existem nos dois idiomas; ver [`ConsentBanner`](componentes/3-aprovado/ConsentBanner/README.md).
+O aviso de consentimento (GA4) e os links de Termos e Privacidade existem nos dois idiomas; ver [`ConsentBanner`](componentes/2-em-revisao/ConsentBanner/README.md).
 
 ## Perguntas em aberto
 

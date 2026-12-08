@@ -8,7 +8,7 @@ atualizado: 2026-12-08
 
 # historias-de-usuario — idioma-e-regiao
 
-Tela de referência: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (troca de idioma no cabeçalho e no rodapé, sugestão de idioma); vale para todas as telas de `05-design/telas/1-rascunho/landing-page/`.
+Tela de referência: `05-design/telas/2-em-revisao/landing-page/LandingInicio/` (troca de idioma no cabeçalho e no rodapé, sugestão de idioma); vale para todas as telas de `05-design/telas/1-rascunho/landing-page/`.
 
 ### RF-LND-IDIOMA-001 — Todo o conteúdo em en-US e pt-BR
 
@@ -38,7 +38,7 @@ Cenário: Nome e logotipo
 **Como** visitante que prefere português, **quero** ser avisado de que há versão em português, **para** não ter de procurar a troca de idioma.
 
 - Origem: (decidido em 2026-12-08, LND-P-02); idioma padrão en-US (decidido em 2026-12-08, LND-P-12). Regras: `RN-LND-IDIOMA-001`, `RN-LND-IDIOMA-004`, `RN-LND-IDIOMA-005`. Fluxo: `FL-LND-IDIOMA-01`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (estado com a sugestão de idioma).
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingInicio/` (estado com a sugestão de idioma).
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -145,7 +145,7 @@ Cenário: Usar no navegador em pt-BR
 **Como** visitante, **quero** selos das lojas e datas no formato do meu idioma, **para** reconhecer as lojas e ler as datas sem confusão.
 
 - Origem: `RNF-I18N-003`; regras de marca das lojas. Regras: `RN-LND-INICIO-004`, `RN-LND-IDIOMA-008`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/`, `LandingPrivacidade/`.
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingInicio/`, `LandingPrivacidade/`.
 - Componentes: landing-page.
 
 **Critérios de aceite**

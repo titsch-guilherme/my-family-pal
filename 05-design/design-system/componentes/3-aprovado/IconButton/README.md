@@ -31,7 +31,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 | Simples | `mfp-icon-button` | Ações na TopBar e dentro de cartões ("Mais opções") | `text-primary`, `state-hover`, `state-pressed` |
 | Contorno | `mfp-icon-button--outline` | Voltar no topo das telas; trocar receita no MealCard | `bg-surface`, `border-default` |
 | Tonal | `mfp-icon-button--tonal` | Ação secundária em destaque ("Gerar o cardápio novamente com o assistente") | `action-secondary-bg`, `action-secondary-fg` |
-| Cheio | `mfp-icon-button--filled` | Ação principal de um controle composto: "Enviar" no [Composer](../Composer/README.md) | `action-primary-*` |
+| Cheio | `mfp-icon-button--filled` | Ação principal de um controle composto: "Enviar" no [Composer](../../2-em-revisao/Composer/README.md) | `action-primary-*` |
 | Alternado | `aria-pressed="true"` em qualquer variante | Liga/desliga (favoritar receita) | `action-secondary-*` quando ligado |
 
 Tamanho `mfp-icon-button--lg` (48 px) para o envio do Composer e para telas de toque intenso.

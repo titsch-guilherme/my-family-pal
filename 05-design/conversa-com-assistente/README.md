@@ -12,13 +12,13 @@ Princípios de UX conversacional do assistente do My Family Pal. O assistente fa
 
 Este documento é de nível 4 (design): dá forma ao que os requisitos em [`01-requisitos-funcionais/04-assistente-ia`](../../01-requisitos-funcionais/04-assistente-ia/README.md) definem. Se algo aqui parecer regra de negócio nova, ela vale só depois de entrar lá.
 
-Componentes: [ChatBubble](../design-system/componentes/3-aprovado/ChatBubble/README.md), [ConfirmCard](../design-system/componentes/3-aprovado/ConfirmCard/README.md), [Composer](../design-system/componentes/3-aprovado/Composer/README.md), [Chip](../design-system/componentes/3-aprovado/Chip/README.md) (sugestões), [Snackbar](../design-system/componentes/3-aprovado/Snackbar/README.md).
+Componentes: [ChatBubble](../design-system/componentes/2-em-revisao/ChatBubble/README.md), [ConfirmCard](../design-system/componentes/2-em-revisao/ConfirmCard/README.md), [Composer](../design-system/componentes/2-em-revisao/Composer/README.md), [Chip](../design-system/componentes/2-em-revisao/Chip/README.md) (sugestões), [Snackbar](../design-system/componentes/3-aprovado/Snackbar/README.md).
 
 ## 1. Princípios
 
 | # | Princípio | Na interface |
 |---|---|---|
-| 1 | **Confirmar antes de agir** em ações que alteram dados de forma sensível ou destrutiva | O assistente não executa: mostra um [ConfirmCard](../design-system/componentes/3-aprovado/ConfirmCard/README.md) com o que vai acontecer, e só age depois de "Confirmar". |
+| 1 | **Confirmar antes de agir** em ações que alteram dados de forma sensível ou destrutiva | O assistente não executa: mostra um [ConfirmCard](../design-system/componentes/2-em-revisao/ConfirmCard/README.md) com o que vai acontecer, e só age depois de "Confirmar". |
 | 2 | **Mostrar em nome de quem age** | Toda ação mostra o ator: "Em nome de: Guilherme (você)". Quando a ação atinge outra pessoa (ex.: perfil da Lia), o alvo aparece separado do ator: "Para: Lia". |
 | 3 | **Nunca mais que a pessoa pode** | Se a pessoa não tem permissão, o assistente diz isso em linguagem simples e não oferece contorno ("Só administradores da família podem remover membros."). |
 | 4 | **Visível e interrompível** | Enquanto pensa, consulta ou escreve, o estado aparece; a pessoa pode **parar** a qualquer momento (botão de parar no Composer). |

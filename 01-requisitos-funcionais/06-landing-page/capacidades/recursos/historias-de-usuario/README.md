@@ -8,14 +8,14 @@ atualizado: 2026-12-08
 
 # historias-de-usuario — recursos
 
-Tela de todas as histórias desta capacidade: `05-design/telas/3-aprovado/landing-page/LandingRecursos/`. Fluxo: `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/`.
+Tela de todas as histórias desta capacidade: `05-design/telas/2-em-revisao/landing-page/LandingRecursos/`. Fluxo: `05-design/fluxos/2-em-revisao/landing-page/01-visitante-ate-o-app/`.
 
 ### RF-LND-RECURSOS-001 — Página de recursos com seções por módulo
 
 **Como** visitante, **quero** uma página com o detalhe de cada módulo, **para** entender o que o produto faz antes de instalar.
 
 - Origem: pedido (iteração 2026-12-08); rota já existente em `codigo/apps/landing-page`. Regras: `RN-LND-RECURSOS-001`, `RN-LND-RECURSOS-002`, `RN-LND-INICIO-003`. Fluxo: `FL-LND-RECURSOS-01`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingRecursos/`.
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingRecursos/`.
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -41,7 +41,7 @@ Cenário: Funcionalidade não lançada
 **Como** quem organiza a casa, **quero** saber como a família entra no produto, **para** ver que trazer todo mundo é simples.
 
 - Origem: `01-identidade-e-familia` (login com Google, convites, perfil de dependente, papéis). Regras: `RN-LND-RECURSOS-003`, `RN-LND-INICIO-010`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingRecursos/` (seção `#family`).
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingRecursos/` (seção `#family`).
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -60,7 +60,7 @@ Cenário: Conteúdo da seção
 **Como** quem planeja as refeições da casa, **quero** ver como o cardápio semanal funciona, **para** saber se ele atende pessoas com metas diferentes comendo a mesma comida.
 
 - Origem: [`02-alimentacao`](../../../../02-alimentacao/README.md); diferencial "planejamento para a família, não para o indivíduo" (`00-visao/proposta-de-valor`, seção 5). Regras: `RN-LND-RECURSOS-003`, `RN-LND-RECURSOS-004`, `RN-LND-INICIO-003`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingRecursos/` (seção `#nutrition`).
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingRecursos/` (seção `#nutrition`).
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -85,7 +85,7 @@ Cenário: Antes da fase 1
 **Como** adulto que treina, **quero** ver como registro treinos, objetivos e progresso, **para** saber se posso deixar de usar outro app.
 
 - Origem: [`03-saude-e-exercicios`](../../../../03-saude-e-exercicios/README.md). Regras: `RN-LND-RECURSOS-003`, `RN-LND-RECURSOS-004`, `RN-LND-INICIO-003`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingRecursos/` (seção `#health-and-fitness`).
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingRecursos/` (seção `#health-and-fitness`).
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -109,7 +109,7 @@ Cenário: Antes da fase 2
 **Como** visitante, **quero** ver exemplos concretos do que o assistente faz e dos limites dele, **para** entender o que significa um app AI Native.
 
 - Origem: pedido; [`04-assistente-ia`](../../../../04-assistente-ia/README.md). Regras: `RN-LND-RECURSOS-005`, `RN-LND-INICIO-011`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingRecursos/` (seção `#assistant`).
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingRecursos/` (seção `#assistant`).
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -136,7 +136,7 @@ Cenário: Idioma do assistente
 **Como** visitante convencido pelos recursos, **quero** obter o app sem voltar à página inicial, **para** começar logo.
 
 - Origem: pedido. Regras: `RN-LND-RECURSOS-006`, `RN-LND-INICIO-004`, `RN-LND-INICIO-005`, `RN-LND-ESPERA-001`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingRecursos/` (fim da página).
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingRecursos/` (fim da página).
 - Componentes: landing-page.
 
 **Critérios de aceite**

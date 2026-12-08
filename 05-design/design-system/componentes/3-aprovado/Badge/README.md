@@ -9,7 +9,7 @@ aprovado_em: 2026-12-08
 
 # Badge
 
-Selo de **estado** ("Ativo", "Pendente", "Falhou", "Dependente", "Rascunho") ou de **módulo** ("Alimentação", "Saúde", "Assistente"), com texto sempre visível. Não é interativo: se precisa de toque, é um [Chip](../Chip/README.md).
+Selo de **estado** ("Ativo", "Pendente", "Falhou", "Dependente", "Rascunho") ou de **módulo** ("Alimentação", "Saúde", "Assistente"), com texto sempre visível. Não é interativo: se precisa de toque, é um [Chip](../../2-em-revisao/Chip/README.md).
 
 Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em [`../../mfp-components.css`](../../mfp-components.css).
 

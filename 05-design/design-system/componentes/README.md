@@ -39,7 +39,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | [IconButton](3-aprovado/IconButton/README.md) | `mfp-icon-button` + `--outline`, `--tonal`, `--filled`, `--lg` | protótipos (voltar, trocar receita, enviar) | — |
 | [Fab](3-aprovado/Fab/README.md) | `mfp-fab` + `--icon`, `--floating` | protótipo (Nova receita, Novo treino) | — |
 | [ActionDock](3-aprovado/ActionDock/README.md) | `mfp-action-dock` + `--with-tabbar`, `--overlay` | revisão r01 (tela Família: ação primária no rodapé) | — |
-| [Chip](3-aprovado/Chip/README.md) | `mfp-chip` + `--suggestion`; `__icon`, `__check`; selecionado por `aria-pressed`/`aria-checked` | protótipo (filtros, sugestões do assistente) | — |
+| [Chip](2-em-revisao/Chip/README.md) | `mfp-chip` + `--suggestion`; `__icon`, `__check`; selecionado por `aria-pressed`/`aria-checked` | protótipo (filtros, sugestões do assistente) | — |
 
 ### Formulários
 
@@ -60,7 +60,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | [Avatar](3-aprovado/Avatar/README.md) | `mfp-avatar` + `--sm`, `--lg`, `--xl`, `--tone-1..4`, `--placeholder`, `--ring`; `mfp-avatar-stack` | protótipos (membros) | — |
 | [ListItem](3-aprovado/ListItem/README.md) (inclui MemberRow) | `mfp-list` + `--divided`; `mfp-list-item` + `--selected`, `--compact`, `--interactive`; `__leading`, `__content`, `__overline`, `__title`, `__meta`, `__trailing`, `__chevron`, `__icon` (`--alimentacao|saude|assistente`) | protótipos (Família, Início, Saúde) | — |
 | [Card](3-aprovado/Card/README.md) | `mfp-card` + `--filled`, `--elevated`, `--brand`, `--interactive`; `__header`, `__overline`, `__title` (`--display`), `__body`, `__actions` | protótipos | — |
-| [MealCard](3-aprovado/MealCard/README.md) | `mfp-meal-card` (com `mfp-card`); `__time`, `__name`, `__kcal`, `__action`, `__servings`, `__serving` | backup | — |
+| [MealCard](2-em-revisao/MealCard/README.md) | `mfp-meal-card` (com `mfp-card`); `__time`, `__name`, `__kcal`, `__action`, `__servings`, `__serving` | backup | — |
 | [ProgressBar](3-aprovado/ProgressBar/README.md) (inclui MacroBar e Spinner) | `mfp-progress` + `--lg`, `--saude`, `--assistente`, `--indeterminate`; `__fill`; `mfp-progress-label`; `mfp-macro-bar` + `__seg--proteina|carboidrato|gordura`; `mfp-macro-legend` + `__item--*`; `mfp-spinner` | backup (barra de nutrientes), protótipo (objetivo) | — |
 | [EmptyState](3-aprovado/EmptyState/README.md) | `mfp-empty-state`; `__illustration` (`--alimentacao|saude|assistente|success|danger`), `__title`, `__body`, `__actions` | protótipo 1 (convite indisponível) | — |
 | Chart (barras de progresso semanal) | — | protótipo inicial (Objetivo) | planejado |
@@ -84,25 +84,25 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 |---|---|---|---|
 | [Banner](3-aprovado/Banner/README.md) | `mfp-banner` + `--info`, `--success`, `--warning`, `--danger`; `__icon`, `__content`, `__title`, `__body`, `__actions`, `__close` | protótipo 1 (nota do convite) | — |
 | [Snackbar](3-aprovado/Snackbar/README.md) | `mfp-snackbar`; `__icon`, `__text`, `__action`, `__close`; `mfp-snackbar-host` | novo | — |
-| [ConsentBanner](3-aprovado/ConsentBanner/README.md) | composição de `mfp-banner` (`role="region"`) + `mfp-button`; só nos frontends web (consentimento do GA4) | decisão do responsável (iteração 07) | especificação |
+| [ConsentBanner](2-em-revisao/ConsentBanner/README.md) | composição de `mfp-banner` (`role="region"`) + `mfp-button`; só nos frontends web (consentimento do GA4) | decisão do responsável (iteração 07) | especificação |
 | [Sheet](3-aprovado/Sheet/README.md) (inclui Dialog) | `mfp-scrim` (`--contained`); `mfp-sheet` + `--contained`, `--static`, `--side`; `__handle`, `__header`, `__title`, `__body`, `__actions`; `mfp-dialog`; `__icon`, `__title`, `__body`, `__actions` | protótipo 1 (compartilhar) | — |
 
 ### Assistente
 
 | Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
-| [ChatBubble](3-aprovado/ChatBubble/README.md) | `mfp-chat`; `mfp-chat-bubble` + `--user`, `--assistant`, `--error`, `--streaming`; `__text`, `__meta`; `mfp-typing`; `mfp-chat-status`; `mfp-chat-result` (`__icon` `--saude`, `__content`, `__title`, `__meta`) | protótipo inicial (Assistente) | — |
-| [ConfirmCard](3-aprovado/ConfirmCard/README.md) | `mfp-confirm-card` + `--destructive`, `--resolved`; `__header`, `__title`, `__details`, `__actor`, `__actions` | ADR-0017 (`PendingAction`) | — |
-| [Composer](3-aprovado/Composer/README.md) | `mfp-composer` + `--entry`; `__suggestions`, `__bar`, `__input`, `__context`, `__placeholder`, `__spark` | protótipo inicial (Assistente, Início) | — |
+| [ChatBubble](2-em-revisao/ChatBubble/README.md) | `mfp-chat`; `mfp-chat-bubble` + `--user`, `--assistant`, `--error`, `--streaming`; `__text`, `__meta`; `mfp-typing`; `mfp-chat-status`; `mfp-chat-result` (`__icon` `--saude`, `__content`, `__title`, `__meta`) | protótipo inicial (Assistente) | — |
+| [ConfirmCard](2-em-revisao/ConfirmCard/README.md) | `mfp-confirm-card` + `--destructive`, `--resolved`; `__header`, `__title`, `__details`, `__actor`, `__actions` | ADR-0017 (`PendingAction`) | — |
+| [Composer](2-em-revisao/Composer/README.md) | `mfp-composer` + `--entry`; `__suggestions`, `__bar`, `__input`, `__context`, `__placeholder`, `__spark` | protótipo inicial (Assistente, Início) | — |
 
 ### Site público (landing-page)
 
 | Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
-| [SiteHeader](3-aprovado/SiteHeader/README.md) | `mfp-site-header`; `__skip`, `__inner`, `__brand`, `__nav`, `__list`, `__link` (`aria-current`), `__actions`, `__lang`, `__menu`, `__panel`; `mfp-brand-logo` (`__light`, `__dark`) | telas da landing-page (2026-12-08) | rascunho |
-| [SiteFooter](3-aprovado/SiteFooter/README.md) | `mfp-site-footer`; `__inner`, `__brand`, `__tagline`, `__cols`, `__title`, `__list`, `__link`, `__legal` | telas da landing-page | rascunho |
-| [StoreBadge](3-aprovado/StoreBadge/README.md) | `mfp-store-badges`; `mfp-store-badge`, `__icon`, `__small` (marcador do selo oficial) | `proto-store-badge` (ConviteWeb) | rascunho |
-| [Accordion](3-aprovado/Accordion/README.md) | `mfp-accordion`; `__item` (`<details>`), `__summary`, `__icon`, `__panel` | perguntas frequentes e sumário da landing | rascunho |
+| [SiteHeader](2-em-revisao/SiteHeader/README.md) | `mfp-site-header`; `__skip`, `__inner`, `__brand`, `__nav`, `__list`, `__link` (`aria-current`), `__actions`, `__lang`, `__menu`, `__panel`; `mfp-brand-logo` (`__light`, `__dark`) | telas da landing-page (2026-12-08) | rascunho |
+| [SiteFooter](2-em-revisao/SiteFooter/README.md) | `mfp-site-footer`; `__inner`, `__brand`, `__tagline`, `__cols`, `__title`, `__list`, `__link`, `__legal` | telas da landing-page | rascunho |
+| [StoreBadge](2-em-revisao/StoreBadge/README.md) | `mfp-store-badges`; `mfp-store-badge`, `__icon`, `__small` (marcador do selo oficial) | `proto-store-badge` (ConviteWeb) | rascunho |
+| [Accordion](2-em-revisao/Accordion/README.md) | `mfp-accordion`; `__item` (`<details>`), `__summary`, `__icon`, `__panel` | perguntas frequentes e sumário da landing | rascunho |
 
 ### Marca
 

@@ -23,3 +23,7 @@ atualizado: 2026-12-08
 ## Pendências
 
 Itens aprovados que mudaram perderam a aprovação e voltam na r02. ADR-0037 foi ajustado depois de aprovado (anotado no ADR e na ata). Pontos a confirmar em `05-design/telas/landing-page.md` (dock nas páginas de marketing, envio no dock, remetente `lista@`).
+
+## Rodada r02 gerada
+
+`reabrir 06-landing-page --propagar` voltou para `proposto` os RFs, capacidades e módulo alterados e para `2-em-revisao` os componentes da landing. Os componentes compartilhados aprovados no módulo 01 (Avatar, Badge, Banner, Button, Card, Checkbox, Field, IconButton, ListItem, ProgressBar) foram devolvidos a `3-aprovado`: o conteúdo é o mesmo aprovado na r02 do módulo 01 (só links relativos mudaram), e mantê-los em revisão quebrava as telas aprovadas do módulo 01. Rodada `10-revisoes-de-requisitos/06-landing-page/revisoes/2026-12-08-r02` gerada para o responsável.

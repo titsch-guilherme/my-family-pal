@@ -3,7 +3,7 @@
   "titulo": "06-landing-page",
   "sigla": "LND",
   "data": "2026-12-08",
-  "gerado_em": "2026-12-08T22:33:14",
+  "gerado_em": "2026-12-08T22:55:11",
   "total_rf": 42,
   "prontos": 0,
   "percentual": 0.0,
@@ -485,7 +485,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -715,7 +715,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -830,7 +830,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -1405,7 +1405,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -1520,7 +1520,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -1635,7 +1635,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -1750,7 +1750,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -1980,7 +1980,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -2095,7 +2095,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -2210,7 +2210,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -2325,7 +2325,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -2440,7 +2440,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -2555,7 +2555,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -2785,7 +2785,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -2900,7 +2900,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -3130,7 +3130,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -3245,7 +3245,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -3360,7 +3360,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -3475,7 +3475,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -3590,7 +3590,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -3820,7 +3820,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -3935,7 +3935,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -4050,7 +4050,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -4165,7 +4165,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -4280,7 +4280,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -4395,7 +4395,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -4510,7 +4510,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -4625,7 +4625,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
         },
         {
           "grupo": "Requisito",
@@ -6433,45 +6433,9 @@
       "tipo": "MOD",
       "id": "MOD-LND",
       "titulo": "06-landing-page",
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-COOKIES-005",
-      "tipo": "RF",
-      "id": "RF-LND-COOKIES-005",
-      "titulo": "Escolha lembrada e renovada",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CAP:consentimento-de-cookies",
-      "tipo": "CAP",
-      "id": "CAP-LND-COOKIES",
-      "titulo": "consentimento-de-cookies",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-LEGAL-001",
-      "tipo": "RF",
-      "id": "RF-LND-LEGAL-001",
-      "titulo": "Política de privacidade pública",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-LEGAL-002",
-      "tipo": "RF",
-      "id": "RF-LND-LEGAL-002",
-      "titulo": "Termos de uso públicos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
+      "invalida_aprovacao": false
     },
     {
       "chave": "RF:RF-LND-LEGAL-004",
@@ -6490,600 +6454,6 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-08-r01",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "RF:RF-LND-IDIOMA-002",
-      "tipo": "RF",
-      "id": "RF-LND-IDIOMA-002",
-      "titulo": "Idioma da primeira visita",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-IDIOMA-003",
-      "tipo": "RF",
-      "id": "RF-LND-IDIOMA-003",
-      "titulo": "Trocar o idioma na mesma página",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-IDIOMA-004",
-      "tipo": "RF",
-      "id": "RF-LND-IDIOMA-004",
-      "titulo": "Endereço por idioma e indicação aos buscadores",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-IDIOMA-005",
-      "tipo": "RF",
-      "id": "RF-LND-IDIOMA-005",
-      "titulo": "Idioma levado ao app",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CAP:idioma-e-regiao",
-      "tipo": "CAP",
-      "id": "CAP-LND-IDIOMA",
-      "titulo": "idioma-e-regiao",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-ESPERA-001",
-      "tipo": "RF",
-      "id": "RF-LND-ESPERA-001",
-      "titulo": "Modo lista de espera no lugar dos selos das lojas",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-ESPERA-002",
-      "tipo": "RF",
-      "id": "RF-LND-ESPERA-002",
-      "titulo": "Inscrever o e-mail",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-ESPERA-003",
-      "tipo": "RF",
-      "id": "RF-LND-ESPERA-003",
-      "titulo": "Informar o uso do e-mail e registrar o consentimento",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-ESPERA-004",
-      "tipo": "RF",
-      "id": "RF-LND-ESPERA-004",
-      "titulo": "Confirmar o e-mail",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-ESPERA-005",
-      "tipo": "RF",
-      "id": "RF-LND-ESPERA-005",
-      "titulo": "Sair da lista",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-ESPERA-006",
-      "tipo": "RF",
-      "id": "RF-LND-ESPERA-006",
-      "titulo": "Fim do modo lista de espera e retenção da inscrição",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CAP:lista-de-espera",
-      "tipo": "CAP",
-      "id": "CAP-LND-ESPERA",
-      "titulo": "lista-de-espera",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-INICIO-002",
-      "tipo": "RF",
-      "id": "RF-LND-INICIO-002",
-      "titulo": "Proposta de valor e chamada principal (hero)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-INICIO-003",
-      "tipo": "RF",
-      "id": "RF-LND-INICIO-003",
-      "titulo": "Obter o app conforme o dispositivo",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-INICIO-005",
-      "tipo": "RF",
-      "id": "RF-LND-INICIO-005",
-      "titulo": "Módulos do produto",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-INICIO-006",
-      "tipo": "RF",
-      "id": "RF-LND-INICIO-006",
-      "titulo": "Destaque do assistente AI Native",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-INICIO-007",
-      "tipo": "RF",
-      "id": "RF-LND-INICIO-007",
-      "titulo": "Privacidade e dependentes",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-INICIO-008",
-      "tipo": "RF",
-      "id": "RF-LND-INICIO-008",
-      "titulo": "Em breve: módulos futuros",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-INICIO-009",
-      "tipo": "RF",
-      "id": "RF-LND-INICIO-009",
-      "titulo": "Perguntas frequentes",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-INICIO-011",
-      "tipo": "RF",
-      "id": "RF-LND-INICIO-011",
-      "titulo": "Rodapé",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CAP:pagina-inicial",
-      "tipo": "CAP",
-      "id": "CAP-LND-INICIO",
-      "titulo": "pagina-inicial",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-INEXISTENTE-001",
-      "tipo": "RF",
-      "id": "RF-LND-INEXISTENTE-001",
-      "titulo": "Página 404 própria com caminhos de volta",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-INEXISTENTE-002",
-      "tipo": "RF",
-      "id": "RF-LND-INEXISTENTE-002",
-      "titulo": "Endereços reservados não usam o 404 da landing",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CAP:pagina-nao-encontrada",
-      "tipo": "CAP",
-      "id": "CAP-LND-INEXISTENTE",
-      "titulo": "pagina-nao-encontrada",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-RECURSOS-001",
-      "tipo": "RF",
-      "id": "RF-LND-RECURSOS-001",
-      "titulo": "Página de recursos com seções por módulo",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-RECURSOS-002",
-      "tipo": "RF",
-      "id": "RF-LND-RECURSOS-002",
-      "titulo": "Seção Família e convites",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-RECURSOS-003",
-      "tipo": "RF",
-      "id": "RF-LND-RECURSOS-003",
-      "titulo": "Seção Alimentação",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-RECURSOS-004",
-      "tipo": "RF",
-      "id": "RF-LND-RECURSOS-004",
-      "titulo": "Seção Saúde e exercícios",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-LND-RECURSOS-005",
-      "tipo": "RF",
-      "id": "RF-LND-RECURSOS-005",
-      "titulo": "Seção Assistente",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CAP:recursos",
-      "tipo": "CAP",
-      "id": "CAP-LND-RECURSOS",
-      "titulo": "recursos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:landing-page/EmailListaDeEspera",
-      "tipo": "TELA",
-      "id": "landing-page/EmailListaDeEspera",
-      "titulo": "E-mails da lista de espera (confirmação e aviso de lançamento)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:landing-page/Landing404",
-      "tipo": "TELA",
-      "id": "landing-page/Landing404",
-      "titulo": "Página não encontrada (404)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:landing-page/LandingExcluirConta",
-      "tipo": "TELA",
-      "id": "landing-page/LandingExcluirConta",
-      "titulo": "Excluir conta (`/delete-account/`)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:landing-page/LandingInicio",
-      "tipo": "TELA",
-      "id": "landing-page/LandingInicio",
-      "titulo": "Página inicial (`/`)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:landing-page/LandingListaDeEspera",
-      "tipo": "TELA",
-      "id": "landing-page/LandingListaDeEspera",
-      "titulo": "Lista de espera: confirmação e saída (`/waitlist/confirm`, `/waitlist/leave`)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:landing-page/LandingPrivacidade",
-      "tipo": "TELA",
-      "id": "landing-page/LandingPrivacidade",
-      "titulo": "Política de privacidade (`/privacy/`) e modelo dos Termos de uso (`/terms/`)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:landing-page/LandingRecursos",
-      "tipo": "TELA",
-      "id": "landing-page/LandingRecursos",
-      "titulo": "Recursos (`/features/`)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "FLUXO:landing-page/01-visitante-ate-o-app",
-      "tipo": "FLUXO",
-      "id": "landing-page/01-visitante-ate-o-app",
-      "titulo": "Fluxo 01. Visitante até o app",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "FLUXO:landing-page/02-cookies-e-idioma",
-      "tipo": "FLUXO",
-      "id": "landing-page/02-cookies-e-idioma",
-      "titulo": "Fluxo 02. Cookies, idioma e endereços",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "FLUXO:landing-page/03-lista-de-espera",
-      "tipo": "FLUXO",
-      "id": "landing-page/03-lista-de-espera",
-      "titulo": "Fluxo 03. Lista de espera",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:Accordion",
-      "tipo": "COMP",
-      "id": "Accordion",
-      "titulo": "Accordion",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:Avatar",
-      "tipo": "COMP",
-      "id": "Avatar",
-      "titulo": "Avatar",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:Badge",
-      "tipo": "COMP",
-      "id": "Badge",
-      "titulo": "Badge",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:Banner",
-      "tipo": "COMP",
-      "id": "Banner",
-      "titulo": "Banner",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:Button",
-      "tipo": "COMP",
-      "id": "Button",
-      "titulo": "Button",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:Card",
-      "tipo": "COMP",
-      "id": "Card",
-      "titulo": "Card",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:ChatBubble",
-      "tipo": "COMP",
-      "id": "ChatBubble",
-      "titulo": "ChatBubble",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:Checkbox",
-      "tipo": "COMP",
-      "id": "Checkbox",
-      "titulo": "Checkbox",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:Chip",
-      "tipo": "COMP",
-      "id": "Chip",
-      "titulo": "Chip",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:Composer",
-      "tipo": "COMP",
-      "id": "Composer",
-      "titulo": "Composer",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:ConfirmCard",
-      "tipo": "COMP",
-      "id": "ConfirmCard",
-      "titulo": "ConfirmCard",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:ConsentBanner",
-      "tipo": "COMP",
-      "id": "ConsentBanner",
-      "titulo": "ConsentBanner",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:Field",
-      "tipo": "COMP",
-      "id": "Field",
-      "titulo": "Field",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:IconButton",
-      "tipo": "COMP",
-      "id": "IconButton",
-      "titulo": "IconButton",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:ListItem",
-      "tipo": "COMP",
-      "id": "ListItem",
-      "titulo": "ListItem (e MemberRow)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:MealCard",
-      "tipo": "COMP",
-      "id": "MealCard",
-      "titulo": "MealCard",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:ProgressBar",
-      "tipo": "COMP",
-      "id": "ProgressBar",
-      "titulo": "ProgressBar (MacroBar e Spinner)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:SiteFooter",
-      "tipo": "COMP",
-      "id": "SiteFooter",
-      "titulo": "SiteFooter",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:SiteHeader",
-      "tipo": "COMP",
-      "id": "SiteHeader",
-      "titulo": "SiteHeader",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:StoreBadge",
-      "tipo": "COMP",
-      "id": "StoreBadge",
-      "titulo": "StoreBadge",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ADR:ADR-0014",
-      "tipo": "ADR",
-      "id": "ADR-0014",
-      "titulo": "Privacidade, retenção e amostragem da telemetria",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ADR:ADR-0015",
-      "tipo": "ADR",
-      "id": "ADR-0015",
-      "titulo": "Identidade com Amazon Cognito, Google federado e claims de família",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ADR:ADR-0023",
-      "tipo": "ADR",
-      "id": "ADR-0023",
-      "titulo": "Convites por link universal, share nativo e deferred deep link sem terceiros",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ADR:ADR-0027",
-      "tipo": "ADR",
-      "id": "ADR-0027",
-      "titulo": "Paleta da marca (sem cor dinâmica) e Liquid Glass só na moldura do iOS 26",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ADR:ADR-0032",
-      "tipo": "ADR",
-      "id": "ADR-0032",
-      "titulo": "Frontends web: React 19.3.1 em Node 26.14.0, arquitetura hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ADR:ADR-0037",
-      "tipo": "ADR",
-      "id": "ADR-0037",
-      "titulo": "Lista de espera da landing: serviço próprio (`servico-lista-de-espera`), duplo opt-in com Amazon SES e inscrição sem data de vencimento",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "invalida_aprovacao": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 ---
 id: MOD-LND
-status: aprovado
+status: proposto
 deriva_de: [00-visao/proposta-de-valor, 00-visao/personas-e-jornadas, 00-visao/roadmap, 00-visao/glossario, 04-componentes/landing-page, 02-requisitos-nao-funcionais/02-por-componente/landing-page, 03-arquitetura/02-por-componente/landing-page, 08-governanca/backlog]
 afeta: [landing-page, web-app, app-android, app-ios]
 atualizado: 2026-12-08
@@ -8,7 +8,7 @@ atualizado: 2026-12-08
 
 # 06-landing-page
 
-> **Módulo aprovado** na rodada `2026-12-08-r01` de `10-revisoes-de-requisitos/06-landing-page` (MOD-LND, 6 de 7 capacidades, 13 perguntas, ADRs, componentes, telas e fluxos). A capacidade `conteudo-legal` e o `RF-LND-LEGAL-004` foram rejeitados (URLs em inglês) e retrabalhados; o `RF-LND-LEGAL-001` foi ajustado a pedido do responsável (agnóstico de ambiente). Voltam na próxima rodada.
+> **Em revisão (rodada `2026-12-08-r02`).** A rodada `2026-12-08-r01` aprovou o módulo, mas o retrabalho pedido nela (URLs em inglês, decisões das perguntas, `RF-LND-LEGAL-001` agnóstico de ambiente) alterou itens aprovados; eles voltaram a `proposto` e estão na r02, em `10-revisoes-de-requisitos/06-landing-page`.
 
 Página comercial pública do My Family Pal em `https://my-family-pal.com/` (e `https://dev.my-family-pal.com/` em `dev`). Fase do roadmap: **VIS-FASE-0** ("página comercial em `my-family-pal.com`", [`roadmap`](../../00-visao/roadmap/README.md#vis-fase-0--fundação-identidade-família-e-assistente)). **URLs em inglês:** todas as rotas, slugs e âncoras são em inglês; en-US é o idioma primário e pt-BR o secundário, servido sob `/pt-br/` com os mesmos slugs (decisão do responsável na r01, regra HARD do [`AGENTS.md`](../../AGENTS.md) e `RNF-I18N-010`).
 
@@ -59,17 +59,17 @@ Mapa de rotas (en-US sem prefixo; pt-BR com o prefixo `/pt-br/` e os **mesmos** 
 
 | Rota | Conteúdo | Capacidade | Tela (design) |
 |---|---|---|---|
-| `/` | Página inicial | `pagina-inicial` | `05-design/telas/3-aprovado/landing-page/LandingInicio/` |
-| `/features/` | Recursos | `recursos` | `05-design/telas/3-aprovado/landing-page/LandingRecursos/` |
-| `/privacy/` | Política de privacidade | `conteudo-legal` | `05-design/telas/3-aprovado/landing-page/LandingPrivacidade/` |
+| `/` | Página inicial | `pagina-inicial` | `05-design/telas/2-em-revisao/landing-page/LandingInicio/` |
+| `/features/` | Recursos | `recursos` | `05-design/telas/2-em-revisao/landing-page/LandingRecursos/` |
+| `/privacy/` | Política de privacidade | `conteudo-legal` | `05-design/telas/2-em-revisao/landing-page/LandingPrivacidade/` |
 | `/terms/` | Termos de uso | `conteudo-legal` | `LandingPrivacidade` (mesmo modelo de página) |
-| `/delete-account/` | Exclusão de conta (página pública) | `conteudo-legal` | `05-design/telas/3-aprovado/landing-page/LandingExcluirConta/` |
-| qualquer outro endereço não reservado | 404 | `pagina-nao-encontrada` | `05-design/telas/3-aprovado/landing-page/Landing404/` |
-| `/waitlist/confirm`, `/waitlist/leave` | Confirmação e saída da lista de espera | `lista-de-espera` | `05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/` |
+| `/delete-account/` | Exclusão de conta (página pública) | `conteudo-legal` | `05-design/telas/2-em-revisao/landing-page/LandingExcluirConta/` |
+| qualquer outro endereço não reservado | 404 | `pagina-nao-encontrada` | `05-design/telas/2-em-revisao/landing-page/Landing404/` |
+| `/waitlist/confirm`, `/waitlist/leave` | Confirmação e saída da lista de espera | `lista-de-espera` | `05-design/telas/2-em-revisao/landing-page/LandingListaDeEspera/` |
 | `/invite/{token}` | Página de convite | casa em `01-identidade-e-familia/convites` (`RF-IDF-CONVITE-004`, ADR-0023) | telas de `identidade-e-familia` |
 | `/app`, `/api`, `/agent`, `/.well-known/` | Reservados a outros componentes (ADR-0003) | fora deste módulo | nenhuma |
 
-Fluxo de design do módulo: `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/` (`FL-LND-INICIO-01`).
+Fluxo de design do módulo: `05-design/fluxos/2-em-revisao/landing-page/01-visitante-ate-o-app/` (`FL-LND-INICIO-01`).
 
 ## Restrições de design aplicáveis
 
