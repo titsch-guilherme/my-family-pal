@@ -39,6 +39,6 @@ Membro adulto (própria meta e meta de outros adultos, PQ-028), responsável (me
 ## Relações
 
 - Matriz de permissões e dependente: `01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio` (`RN-IDF-MEMBRO-005`, `-007`, `-012`).
-- Design: o perfil do dependente (`05-design/telas/2-em-revisao/identidade-e-familia/Dependente/Dependente.dc.html`) traz o atalho "Metas diárias de macros". A tela de metas de macros não existe nos protótipos atuais (lacuna de design).
+- Design: o perfil do dependente (`05-design/telas/3-aprovado/identidade-e-familia/Dependente/Dependente.dc.html`) traz o atalho "Metas diárias de macros". A tela de metas de macros não existe nos protótipos atuais (lacuna de design).
 - **Dado sensível (saúde; dependentes):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 - Perguntas em aberto: `ALI-P-02`, `ALI-P-15`, `ALI-P-16` (decididas: `ALI-P-17`, `ALI-P-19`, PQ-028) no [README do módulo](../../README.md#perguntas-em-aberto).

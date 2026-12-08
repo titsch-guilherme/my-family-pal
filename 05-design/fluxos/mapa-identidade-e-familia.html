@@ -61,19 +61,19 @@
 // Coordenadas do mundo. Tamanhos seguem canvas-identidade-e-familia.json: 390×980 no celular, 1024×768 na adaptativa.
 const W = 390, H = 980, PITCH = 520, ROW_A = 0, ROW_B = 1280, ROW_C = 2560;
 const boards = {
-  1:  { file:'../telas/2-em-revisao/identidade-e-familia/Login/Login.dc.html',             x:0*PITCH, y:ROW_A, w:W, h:H, title:'1. Introdução e login Google' },
-  2:  { file:'../telas/2-em-revisao/identidade-e-familia/CriarFamilia/CriarFamilia.dc.html',      x:1*PITCH, y:ROW_A, w:W, h:H, title:'2. Criar sua família', sub:'sem convite' },
-  3:  { file:'../telas/2-em-revisao/identidade-e-familia/Familia/Familia.dc.html',           x:2*PITCH, y:ROW_A, w:W, h:H, title:'3. Família', sub:'gerenciar membros' },
-  4:  { file:'../telas/2-em-revisao/identidade-e-familia/Convite/Convite.dc.html',           x:3*PITCH, y:ROW_A, w:W, h:H, title:'4. Adicionar membro', sub:'adulto / dependente' },
-  5:  { file:'../telas/2-em-revisao/identidade-e-familia/Compartilhar/Compartilhar.dc.html',      x:4*PITCH, y:ROW_A, w:W, h:H, title:'5. Compartilhar convite', sub:'nativo / copiar link (web)' },
-  7:  { file:'../telas/2-em-revisao/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html',      x:1*PITCH, y:ROW_B, w:W, h:H, title:'7. Perfil de adulto', sub:'papéis, remover, sair' },
-  6:  { file:'../telas/2-em-revisao/identidade-e-familia/MembroPendente/MembroPendente.dc.html',    x:2*PITCH, y:ROW_B, w:W, h:H, title:'6. Membro pendente', sub:'convite' },
-  8:  { file:'../telas/2-em-revisao/identidade-e-familia/Dependente/Dependente.dc.html',             x:3*PITCH, y:ROW_B, w:W, h:H, title:'8. Perfil de dependente' },
-  9:  { file:'../telas/2-em-revisao/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html', x:4*PITCH, y:ROW_B, w:1024, h:768, title:'9. Família em tablet/foldable', sub:'variante da tela 3: rail + lista-detalhe' },
-  10: { file:'../telas/2-em-revisao/identidade-e-familia/ConviteWeb/ConviteWeb.dc.html',        x:0*PITCH, y:ROW_C, w:W, h:H, title:'10. Link aberto sem o app', sub:'página web' },
-  11: { file:'../telas/2-em-revisao/identidade-e-familia/AceitarConvite/AceitarConvite.dc.html',    x:1*PITCH, y:ROW_C, w:W, h:H, title:'11. Aceitar convite', sub:'todos os estados' },
-  12: { file:'../telas/2-em-revisao/identidade-e-familia/Termos/Termos.dc.html',            x:3*PITCH, y:ROW_C, w:W, h:H, title:'12. Termos de uso', sub:'primeiro acesso / nova versão' },
-  13: { file:'../telas/2-em-revisao/identidade-e-familia/InicioDependente/InicioDependente.dc.html', x:4*PITCH, y:ROW_C, w:W, h:H, title:'13. Início do dependente', sub:'conta vinculada' },
+  1:  { file:'../telas/3-aprovado/identidade-e-familia/Login/Login.dc.html',             x:0*PITCH, y:ROW_A, w:W, h:H, title:'1. Introdução e login Google' },
+  2:  { file:'../telas/3-aprovado/identidade-e-familia/CriarFamilia/CriarFamilia.dc.html',      x:1*PITCH, y:ROW_A, w:W, h:H, title:'2. Criar sua família', sub:'sem convite' },
+  3:  { file:'../telas/3-aprovado/identidade-e-familia/Familia/Familia.dc.html',           x:2*PITCH, y:ROW_A, w:W, h:H, title:'3. Família', sub:'gerenciar membros' },
+  4:  { file:'../telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html',           x:3*PITCH, y:ROW_A, w:W, h:H, title:'4. Adicionar membro', sub:'adulto / dependente' },
+  5:  { file:'../telas/3-aprovado/identidade-e-familia/Compartilhar/Compartilhar.dc.html',      x:4*PITCH, y:ROW_A, w:W, h:H, title:'5. Compartilhar convite', sub:'nativo / copiar link (web)' },
+  7:  { file:'../telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html',      x:1*PITCH, y:ROW_B, w:W, h:H, title:'7. Perfil de adulto', sub:'papéis, remover, sair' },
+  6:  { file:'../telas/3-aprovado/identidade-e-familia/MembroPendente/MembroPendente.dc.html',    x:2*PITCH, y:ROW_B, w:W, h:H, title:'6. Membro pendente', sub:'convite' },
+  8:  { file:'../telas/3-aprovado/identidade-e-familia/Dependente/Dependente.dc.html',             x:3*PITCH, y:ROW_B, w:W, h:H, title:'8. Perfil de dependente' },
+  9:  { file:'../telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html', x:4*PITCH, y:ROW_B, w:1024, h:768, title:'9. Família em tablet/foldable', sub:'variante da tela 3: rail + lista-detalhe' },
+  10: { file:'../telas/3-aprovado/identidade-e-familia/ConviteWeb/ConviteWeb.dc.html',        x:0*PITCH, y:ROW_C, w:W, h:H, title:'10. Link aberto sem o app', sub:'página web' },
+  11: { file:'../telas/3-aprovado/identidade-e-familia/AceitarConvite/AceitarConvite.dc.html',    x:1*PITCH, y:ROW_C, w:W, h:H, title:'11. Aceitar convite', sub:'todos os estados' },
+  12: { file:'../telas/3-aprovado/identidade-e-familia/Termos/Termos.dc.html',            x:3*PITCH, y:ROW_C, w:W, h:H, title:'12. Termos de uso', sub:'primeiro acesso / nova versão' },
+  13: { file:'../telas/3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html', x:4*PITCH, y:ROW_C, w:W, h:H, title:'13. Início do dependente', sub:'conta vinculada' },
 };
 const lanes = [
   { x:0,     y:ROW_A - 150, text:'Entrada, família e convite de quem convida', sub:'Login → criar família → gerenciar → adicionar membro → compartilhar' },

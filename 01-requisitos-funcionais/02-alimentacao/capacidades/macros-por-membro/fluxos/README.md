@@ -41,7 +41,7 @@ Dado sensível: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformid
 - Pré-condições: o usuário é administrador; existe o perfil do dependente.
 
 **Caminho feliz**
-1. No perfil do dependente (`05-design/telas/2-em-revisao/identidade-e-familia/Dependente/Dependente.dc.html`), toca em "Metas diárias de macros".
+1. No perfil do dependente (`05-design/telas/3-aprovado/identidade-e-familia/Dependente/Dependente.dc.html`), toca em "Metas diárias de macros".
 2. O app abre a tela de metas **do dependente** (identificado no topo).
 3. O responsável informa os valores e salva, como em `FL-ALI-MACRO-01`.
 

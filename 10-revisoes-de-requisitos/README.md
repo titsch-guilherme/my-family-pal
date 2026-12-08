@@ -26,6 +26,7 @@ python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py auditar 
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py revisar   <modulo> [--revisor "Nome"]
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar <modulo> <decisoes.json> [--propagar]
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir   <modulo> [--propagar]   # aprovados alterados depois
+python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py rebasear  <modulo> [--rev HEAD] [--aplicar]   # migra hashes registrados após mudar a normalização do hash (simula sem --aplicar)
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py coletar   <modulo>   # inventário + auditoria em JSON
 ```
 

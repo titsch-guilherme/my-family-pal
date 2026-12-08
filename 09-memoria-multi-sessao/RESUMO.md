@@ -13,7 +13,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 ## Onde estamos
 
 - **Fase:** documentação e desenho, com a **fundação de código criada** (iteração 06), antes da Fase 0 (fundação de nuvem) do roadmap (`00-visao/roadmap`). Em `codigo/` existem o workspace pnpm, `@mfp/contracts` mínimo, `@mfp/service-kit` e o template de microsserviço, os pacotes web, e a fundação de `app-android`, `app-ios`, `web-app` (microfrontends), `web-admin-app` e `landing-page`. Nada foi implantado na AWS; sem serviço de negócio, sem Cognito real.
-- **Documentos:** visão, RF (identidade/família e assistente detalhados; alimentação, saúde e backoffice em primeiro rascunho), RNF, arquitetura de sistema e por componente, design system com componentes, telas e fluxos de identidade e família em revisão (nenhum design aprovado em 2026-12-08; etapas em `05-design/README.md`).
+- **Documentos:** visão, RF (identidade/família e assistente detalhados; alimentação, saúde e backoffice em primeiro rascunho), RNF, arquitetura de sistema e por componente, design system com componentes, telas e fluxos de identidade e família aprovados na r02 de 2026-12-08 (17 componentes, 13 telas, 4 fluxos; etapas em `05-design/README.md`).
 - **Status:** revisão do responsável incorporada (iteração 07). **Aprovados:** ADRs 0001–0023 e 0025–0030 (0002 com `us-east-1`) e 89 documentos. **Adiados:** ADR-0024 e a revisão dos 5 módulos de RF, que continuam `rascunho`, mas já com as decisões das PQs aplicadas. **Aguardando revisão:** ADRs 0031–0036 e 72 documentos alterados pela iteração 06 depois da revisão. Veja `decisoes-adiadas.md`. Código validado na iteração 06: 194 testes JS em 22 pacotes, 24 testes Android + `verifyArchitecture`, testes Swift e `xcodebuild` Dev/Prod.
 
 ## Decisões vigentes do responsável
@@ -56,7 +56,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 - **Riscos:** `08-governanca/riscos/README.md` (28 riscos; críticos: Diretriz 4.8 da App Store; convite sem app instalado; novos da iteração 06: RISCO-021 a RISCO-026, como `nodejs26.x` no Lambda e microfrontends com dois bundlers).
 - **Código (iteração 06):** geradores de contratos e de tokens (DTOs e tokens ainda manuais), fontes DM Sans/Fraunces não empacotadas, Cognito real, ids das lojas e `.well-known`, página pública de exclusão de conta, shell do `web-app` acima de 200 KB gzip, núcleo comum do check de arquitetura web (3 cópias).
 - **Pesquisas:** PoC do AgentCore, base de alimentos, validação de hipóteses (`08-governanca/pesquisas`).
-- **Revisão do módulo 01:** rodada `2026-12-08-r02` aguardando o responsável (`10-revisoes-de-requisitos/01-identidade-e-familia`).
+- **Revisão do módulo 01:** rodada `2026-12-08-r02` registrada e propagada: 111 itens aprovados, 44/44 RFs prontos para desenvolvimento (`10-revisoes-de-requisitos/01-identidade-e-familia`). A ferramenta ganhou o comando `rebasear` e a normalização 2 do hash (iteração 15).
 - **Design:** telas de alimentação e saúde com o novo design system; protótipo do backoffice.
 - **Diagrama draw.io:** conferir layout no diagrams.net.
 
@@ -78,3 +78,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 12 | 2026-12-07 | Skills de auditoria e revisão holística de requisitos (`10-revisoes-de-requisitos`) | [log](logs/2026-12-07-12-revisao-holistica-de-requisitos.md) | ativo |
 | 13 | 2026-12-08 | Validação de requisitos implementados: registro por RF (critério → teste → execução → evidência) com base validada por hash e regras de revalidação quando requisito ou design mudam, em `06-qualidade/validacoes`, script e skill `validar-requisito` | [log](logs/2026-12-08-13-validacao-de-requisitos-implementados.md) | ativo |
 | 14 | 2026-12-08 | Revisão r01 do módulo 01 incorporada ("Dependente", ActionDock, quatro tamanhos de tela, telas Termos e Início do dependente, 42 schemas) e rodada final r02 | [log](logs/2026-12-08-14-revisao-final-identidade-e-familia.md) | ativo |
+| 15 | 2026-12-08 | Aprovação da r02 do módulo 01 e correção do hash (`rebasear`) | [log](logs/2026-12-08-15-aprovacao-r02-identidade-e-familia.md) | ativo |

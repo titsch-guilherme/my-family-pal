@@ -1,6 +1,6 @@
 ---
 id: CAP-IDF-AUTH
-status: proposto   # aprovada na r01 (2026-12-08) e alterada depois (retrabalho da r01); volta na r02
+status: aprovado   # aprovada na r02 (2026-12-08)
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, servico-identidade-familia]
 atualizado: 2026-12-08
@@ -21,15 +21,15 @@ Visitante, convidado (quando o login parte da tela de aceite, ver `convites`), q
 | ID | Título | Origem | Status |
 |---|---|---|---|
 | RF-IDF-AUTH-001 | Splash padrão do sistema operacional | pedido (iteração 3) | aprovado |
-| RF-IDF-AUTH-002 | Tela de introdução | pedido (iteração 3), protótipo `Login` | rascunho |
+| RF-IDF-AUTH-002 | Tela de introdução | pedido (iteração 3), protótipo `Login` | aprovado |
 | RF-IDF-AUTH-003 | Entrar com conta Google | pedido (iterações 1 e 3) | aprovado |
 | RF-IDF-AUTH-004 | Criação da conta no primeiro acesso | pedido (iteração 1) | aprovado |
 | RF-IDF-AUTH-005 | Destino após o login | pedido (iteração 3), (decidido em 2026-12-07, PQ-022) | aprovado |
 | RF-IDF-AUTH-006 | Sessão mantida entre aberturas | protótipo (fluxo Splash → Início) | aprovado |
 | RF-IDF-AUTH-007 | Login cancelado ou com falha | protótipo | aprovado |
 | RF-IDF-AUTH-008 | Sair da conta | necessário para troca de conta | aprovado |
-| RF-IDF-AUTH-009 | Login no web-app | pedido (segunda iteração: web-app com funcionalidades semelhantes) | rascunho |
-| RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | (decidido em 2026-12-07, PQ-030); `CMD-DeleteUserAccount` | proposto |
+| RF-IDF-AUTH-009 | Login no web-app | pedido (segunda iteração: web-app com funcionalidades semelhantes) | aprovado |
+| RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | (decidido em 2026-12-07, PQ-030); `CMD-DeleteUserAccount` | aprovado |
 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | (decidido em 2026-12-07, PQ-051: termos e política a definir) | aprovado |
 
 ## Backlog (capacidades futuras, sem RF detalhado)
@@ -53,6 +53,6 @@ A regra vigente da loja deve ser verificada antes da submissão. Se a verificaç
 
 ## Relações
 
-- Design: `05-design/telas/2-em-revisao/identidade-e-familia/Login/Login.dc.html`.
+- Design: `05-design/telas/3-aprovado/identidade-e-familia/Login/Login.dc.html`.
 - RNF: `02-requisitos-nao-funcionais/01-sistema/seguranca` (duração de sessão, revogação), `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (aceite de termos, dados da conta Google), `02-requisitos-nao-funcionais/01-sistema/desempenho` (tempo até a tela inicial).
 - Arquitetura: `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`.

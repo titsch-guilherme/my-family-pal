@@ -1,0 +1,30 @@
+---
+id: TELA-IDF-FAMILIA
+status: aprovado
+modulo: identidade-e-familia
+componentes: [Button, IconButton, Field, Badge, Avatar, ListItem, ProgressBar, TopBar, TabBar, Snackbar, Sheet, ActionDock, NavigationRail]
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
+afeta: [app-android, app-ios, web-app]
+atualizado: 2026-12-08
+aprovado_em: 2026-12-08
+---
+
+# 3. Família: lista de membros
+
+Protótipo: [`Familia.dc.html`](Familia.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)).
+
+| | |
+|---|---|
+| Estados (`?state=`) | `admin`, `membro`, `carregando`, `aposCompartilhar`, `renomear` |
+| Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): TabBar + ActionDock no celular; NavigationRail a partir do foldable, lista em coluna de até 560 px. A lista-detalhe completa de tablet e web está em [FamiliaAdaptativa](../FamiliaAdaptativa/README.md) |
+| Requisitos | RF-IDF-FAMILIA-002, -003; RF-IDF-CONVITE-003, -005 |
+| Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md) |
+| Classes usadas | `proto-shell`, `mfp-top-bar--large` (sobrelinha = nome da família), `mfp-icon-button` (renomear), `mfp-list` + `mfp-list-item` + `mfp-avatar--tone-*` + `mfp-badge--success|warning|info`, `mfp-progress--indeterminate`, `mfp-action-dock--with-tabbar` ("Adicionar membro"), `mfp-tab-bar`, `mfp-snackbar`, `mfp-dialog` + `mfp-field` |
+
+Visão do módulo, rastreabilidade e pontos a confirmar: [`identidade-e-familia.md`](../../../identidade-e-familia.md).
+
+## Critério para aprovar
+
+- Todos os componentes acima estão em `design-system/componentes/3-aprovado/`.
+- Os estados cobrem os requisitos citados, nos temas claro e escuro.
+- Os pontos "a confirmar" desta tela em `identidade-e-familia.md` foram decididos ou aceitos como estão.

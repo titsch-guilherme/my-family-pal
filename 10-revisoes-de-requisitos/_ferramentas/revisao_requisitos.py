@@ -38,6 +38,7 @@ import json
 import os
 import posixpath
 import re
+import shutil
 import subprocess
 import sys
 
@@ -123,9 +124,17 @@ def titulo_h1(corpo: str, padrao: str = "") -> str:
     return m.group(1).strip() if m else padrao
 
 
+NORMALIZACAO = 2  # 1 = original; 2 = ignora profundidade de `../` e o aviso de revisão do módulo
+
+
 def normalizar_para_hash(txt: str) -> str:
     _, corpo = separar_fm(txt)
     corpo = re.sub(r"(1-rascunho|2-em-revisao|3-aprovado)/", "", corpo)
+    if NORMALIZACAO >= 2:
+        # mover entre etapas muda a profundidade dos links (../X <-> ../../etapa/X); não é mudança de conteúdo
+        corpo = re.sub(r"(?:\.\./)+", "../", corpo)
+        # aviso de andamento da revisão no README do módulo é escrito pelo processo de revisão
+        corpo = re.sub(r"^> \*\*(?:Revisão do módulo em andamento|Módulo aprovado)\*\*.*$", "", corpo, flags=re.M)
     return re.sub(r"\s+", " ", corpo).strip()
 
 
@@ -1876,6 +1885,71 @@ def propagacao(inv: dict, aprov: list[str], rej: list[str], invalidados: list[st
     return {"auto": auto, "manual": manual}
 
 
+def cmd_rebasear(a) -> None:
+    """Migra hashes registrados do esquema 1 para o 2, tendo como referência a árvore de uma revisão git.
+
+    Um hash registrado só migra se, na revisão de referência, o item tinha exatamente esse hash no esquema 1
+    (ou seja, o registro corresponde ao conteúdo daquela árvore). Itens `invalidado` voltam à aprovação anterior
+    se o conteúdo atual é igual (no esquema 2) ao conteúdo aprovado.
+    """
+    global R, NORMALIZACAO
+    import tempfile
+    mod = resolver_modulo(a.modulo)
+    est = carregar_estado(mod)
+    raiz_real = R
+    tmp = tempfile.mkdtemp(prefix="rebase-")
+    try:
+        ar = subprocess.run(["git", "archive", a.rev], cwd=raiz_real, capture_output=True, check=True)
+        subprocess.run(["tar", "-x", "-C", tmp], input=ar.stdout, check=True)
+        R = tmp
+        NORMALIZACAO = 1
+        ref_old = {k: v["hash"] for k, v in coletar(mod)["itens"].items()}
+        NORMALIZACAO = 2
+        ref_new = {k: v["hash"] for k, v in coletar(mod)["itens"].items()}
+        R = raiz_real
+        atual = {k: v["hash"] for k, v in coletar(mod)["itens"].items()}
+    finally:
+        R = raiz_real
+        NORMALIZACAO = 2
+        shutil.rmtree(tmp, ignore_errors=True)
+    migrados = restaurados = fora_da_ref = 0
+    restantes = []
+    for k, reg in est["itens"].items():
+        if k not in ref_old:
+            continue
+        mapa = {ref_old[k]: ref_new[k]}
+        for h in reg.get("historico", []):
+            if h.get("hash") in mapa:
+                h["hash"] = mapa[h["hash"]]
+                migrados += 1
+        if reg.get("decisao") == "invalidado":
+            aprovs = [h for h in reg["historico"] if h.get("decisao") == "aprovado"]
+            ult = aprovs[-1] if aprovs else None
+            if ult and ult["hash"] == atual.get(k):
+                idx = reg["historico"].index(ult)
+                reg["historico"] = reg["historico"][: idx + 1]
+                reg.update({"decisao": "aprovado", "rodada": ult["rodada"], "data": ult["data"], "revisor": ult["revisor"],
+                            "feedback": ult.get("feedback", ""), "hash": ult["hash"]})
+                restaurados += 1
+            else:
+                restantes.append(k)
+        elif reg.get("hash") in mapa:
+            reg["hash"] = mapa[reg["hash"]]
+        elif reg.get("decisao") == "aprovado":
+            fora_da_ref += 1
+            restantes.append(k)
+    print(f"Referência: {a.rev}. Entradas de histórico migradas: {migrados}; aprovações restauradas: {restaurados}.")
+    if fora_da_ref:
+        print(f"Aprovados cujo hash não bate com a referência (não migrados): {fora_da_ref}")
+    for k in restantes:
+        print(f"  - continua pendente de nova revisão: {k}")
+    if a.aplicar:
+        salvar_estado(mod, est)
+        print("estado.json atualizado.")
+    else:
+        print("(simulação: nada foi gravado; use --aplicar)")
+
+
 def cmd_coletar(a) -> None:
     mod, inv, est, aud = preparar(a.modulo)
     inv = {k: v for k, v in inv.items() if not k.startswith("_")}
@@ -1906,6 +1980,11 @@ def main() -> None:
     s.add_argument("modulo")
     s.add_argument("--propagar", action="store_true", help="grava `invalidado` no estado.json e volta status (RF → proposto, design → em revisão)")
     s.set_defaults(f=cmd_reabrir)
+    s = sub.add_parser("rebasear", help="migra hashes registrados para a normalização atual, com uma revisão git como referência")
+    s.add_argument("modulo")
+    s.add_argument("--rev", default="HEAD", help="revisão git cuja árvore corresponde ao conteúdo aprovado (padrão: HEAD)")
+    s.add_argument("--aplicar", action="store_true")
+    s.set_defaults(f=cmd_rebasear)
     s = sub.add_parser("coletar", help="imprime o inventário e a auditoria em JSON")
     s.add_argument("modulo")
     s.set_defaults(f=cmd_coletar)

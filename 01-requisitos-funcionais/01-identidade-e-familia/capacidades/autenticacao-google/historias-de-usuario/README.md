@@ -37,7 +37,7 @@ Cenário: Fim da splash com sessão
 
 **Como** visitante, **quero** uma tela de introdução simples, com um único jeito de entrar, **para** começar sem precisar decidir nada.
 
-- Origem: pedido (iteração 3), protótipo `05-design/telas/2-em-revisao/identidade-e-familia/Login/Login.dc.html`. Regras: `RN-IDF-AUTH-001`, `RN-IDF-AUTH-008`. Fluxo: `FL-IDF-AUTH-01`.
+- Origem: pedido (iteração 3), protótipo `05-design/telas/3-aprovado/identidade-e-familia/Login/Login.dc.html`. Regras: `RN-IDF-AUTH-001`, `RN-IDF-AUTH-008`. Fluxo: `FL-IDF-AUTH-01`.
 - Componentes: app-android, app-ios, web-app.
 
 ```gherkin

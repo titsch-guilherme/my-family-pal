@@ -1,14 +1,14 @@
 ---
 id: MOD-IDF
-status: rascunho
+status: aprovado
 deriva_de: [00-visao/proposta-de-valor, 00-visao/personas-e-jornadas, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, landing-page, api-agente, servico-identidade-familia]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # 01-identidade-e-familia
 
-> **Revisão do módulo em andamento** em `10-revisoes-de-requisitos/01-identidade-e-familia` (rodada r01 registrada em 2026-12-08; rodada final r02 aguardando o responsável).
+> **Módulo aprovado** na rodada `2026-12-08-r02` de `10-revisoes-de-requisitos/01-identidade-e-familia` (44 RFs, 4 capacidades, perguntas em aberto, ADRs, componentes, telas e fluxos).
 
 Módulo transversal: entrada no app, família, convites e membros. Sustenta todos os outros módulos, porque todo dado do My Family Pal pertence a uma família e a um membro.
 

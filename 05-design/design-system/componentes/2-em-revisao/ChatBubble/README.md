@@ -49,9 +49,9 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 | Estado | Como aparece | Web |
 |---|---|---|
 | Padrão | Balão completo com hora | — |
-| Hover / pressionado | Balão não é clicável. Toque longo (mobile) ou menu de contexto (web) oferece "Copiar". Os botões do resultado seguem o [Button](../Button/README.md) | — |
+| Hover / pressionado | Balão não é clicável. Toque longo (mobile) ou menu de contexto (web) oferece "Copiar". Os botões do resultado seguem o [Button](../../3-aprovado/Button/README.md) | — |
 | Foco | Só nos elementos interativos dentro do balão (botão "Revisar", links) | `:focus-visible` |
-| Desativado | Não se aplica. Resultado de ação desfeita mostra o objeto com [Badge](../Badge/README.md) "Desfeito" e sem botão | — |
+| Desativado | Não se aplica. Resultado de ação desfeita mostra o objeto com [Badge](../../3-aprovado/Badge/README.md) "Desfeito" e sem botão | — |
 | Carregando | Digitando → status da ferramenta → streaming. A pessoa pode **parar** a qualquer momento pelo Composer | `aria-busy="true"` no balão em streaming |
 | Erro | Variante `--error`: o que falhou, se algo foi alterado ("Nada foi alterado") e o que fazer | `role="alert"` |
 

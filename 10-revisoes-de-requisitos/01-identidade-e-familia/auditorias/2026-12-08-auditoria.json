@@ -3,10 +3,10 @@
   "titulo": "01-identidade-e-familia",
   "sigla": "IDF",
   "data": "2026-12-08",
-  "gerado_em": "2026-12-08T20:41:18",
+  "gerado_em": "2026-12-08T17:02:35",
   "total_rf": 44,
-  "prontos": 3,
-  "percentual": 6.8,
+  "prontos": 44,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -115,12 +115,12 @@
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-entrada (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
       "falhas": 0,
-      "avisos": 1,
+      "avisos": 0,
       "pronto": true
     },
     {
@@ -139,8 +139,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -209,8 +209,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Login (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -223,20 +223,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Button (alterado depois da aprovação), Banner (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-entrada (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-AUTH-003",
@@ -324,8 +324,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Login (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -338,20 +338,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Button (alterado depois da aprovação), Banner (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-entrada (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-AUTH-004",
@@ -554,8 +554,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "CriarFamilia (em revisão), Login (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -568,20 +568,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "7 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-entrada (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-AUTH-006",
@@ -669,8 +669,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Login (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -683,20 +683,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Button (alterado depois da aprovação), Banner (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-entrada (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-AUTH-007",
@@ -784,8 +784,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Login (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -798,20 +798,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Button (alterado depois da aprovação), Banner (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-entrada (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 2,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
     },
     {
       "id": "RF-IDF-AUTH-008",
@@ -899,8 +899,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "CriarFamilia (em revisão), PerfilAdulto (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -913,20 +913,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "10 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-entrada (alterado depois da aprovação), 04-perfil-sair-e-excluir-conta (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-AUTH-009",
@@ -944,8 +944,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1014,8 +1014,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Login (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1028,20 +1028,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Button (alterado depois da aprovação), Banner (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-entrada (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-AUTH-010",
@@ -1059,8 +1059,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1129,8 +1129,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "PerfilAdulto (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1143,8 +1143,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "9 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1154,9 +1154,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-AUTH-011",
@@ -1244,8 +1244,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Termos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1258,20 +1258,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Button (alterado depois da aprovação), ListItem (alterado depois da aprovação), Banner (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-entrada (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-001",
@@ -1289,8 +1289,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1359,8 +1359,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Convite (em revisão), Dependente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1373,20 +1373,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "14 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-adicionar-membro-e-convidar (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-002",
@@ -1404,8 +1404,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1474,8 +1474,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Dependente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1488,20 +1488,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "10 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-adicionar-membro-e-convidar (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-003",
@@ -1519,8 +1519,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1614,9 +1614,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-004",
@@ -1634,8 +1634,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1704,8 +1704,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Dependente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1718,20 +1718,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "10 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-adicionar-membro-e-convidar (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-005",
@@ -1749,8 +1749,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1819,8 +1819,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioDependente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1833,8 +1833,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "12 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1844,9 +1844,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-006",
@@ -1864,8 +1864,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1934,8 +1934,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Dependente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1948,8 +1948,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "10 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1959,9 +1959,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-007",
@@ -1979,8 +1979,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -2049,8 +2049,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Dependente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2063,8 +2063,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "10 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2074,9 +2074,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-008",
@@ -2164,8 +2164,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "PerfilAdulto (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2178,20 +2178,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "9 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "04-perfil-sair-e-excluir-conta (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-009",
@@ -2209,8 +2209,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -2279,8 +2279,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Dependente (em revisão), MembroPendente (alterada depois da aprovação), PerfilAdulto (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2293,20 +2293,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "12 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "04-perfil-sair-e-excluir-conta (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-010",
@@ -2394,8 +2394,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "PerfilAdulto (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2408,20 +2408,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "9 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "04-perfil-sair-e-excluir-conta (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 2,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-001",
@@ -2439,8 +2439,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -2509,8 +2509,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Convite (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2523,20 +2523,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "11 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-adicionar-membro-e-convidar (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-002",
@@ -2554,8 +2554,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -2624,8 +2624,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Compartilhar (em revisão), Convite (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2638,20 +2638,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "13 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-adicionar-membro-e-convidar (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-003",
@@ -2669,8 +2669,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -2739,8 +2739,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Familia (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2753,20 +2753,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "11 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-adicionar-membro-e-convidar (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-004",
@@ -2784,8 +2784,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -2854,8 +2854,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AceitarConvite (em revisão), ConviteWeb (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2868,20 +2868,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Button (alterado depois da aprovação), Avatar (alterado depois da aprovação), ProgressBar (alterado depois da aprovação), EmptyState (alterado depois da aprovação), Banner (alterado depois da aprovação), Sheet (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-adicionar-membro-e-convidar (alterado depois da aprovação), 03-aceitar-convite (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-005",
@@ -3084,8 +3084,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "MembroPendente (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3098,20 +3098,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "10 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-adicionar-membro-e-convidar (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-007",
@@ -3199,8 +3199,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "MembroPendente (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3213,20 +3213,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "10 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-adicionar-membro-e-convidar (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-008",
@@ -3314,8 +3314,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "MembroPendente (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3328,20 +3328,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "10 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-adicionar-membro-e-convidar (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-009",
@@ -3359,8 +3359,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -3429,8 +3429,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AceitarConvite (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3443,20 +3443,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Button (alterado depois da aprovação), Avatar (alterado depois da aprovação), ProgressBar (alterado depois da aprovação), EmptyState (alterado depois da aprovação), Banner (alterado depois da aprovação), Sheet (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "03-aceitar-convite (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-010",
@@ -3544,8 +3544,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AceitarConvite (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3558,20 +3558,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Button (alterado depois da aprovação), Avatar (alterado depois da aprovação), ProgressBar (alterado depois da aprovação), EmptyState (alterado depois da aprovação), Banner (alterado depois da aprovação), Sheet (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "03-aceitar-convite (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 2,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-011",
@@ -3589,8 +3589,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -3659,8 +3659,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AceitarConvite (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3673,20 +3673,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Button (alterado depois da aprovação), Avatar (alterado depois da aprovação), ProgressBar (alterado depois da aprovação), EmptyState (alterado depois da aprovação), Banner (alterado depois da aprovação), Sheet (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "03-aceitar-convite (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-012",
@@ -3774,8 +3774,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AceitarConvite (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3788,20 +3788,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Button (alterado depois da aprovação), Avatar (alterado depois da aprovação), ProgressBar (alterado depois da aprovação), EmptyState (alterado depois da aprovação), Banner (alterado depois da aprovação), Sheet (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "03-aceitar-convite (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 2,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-013",
@@ -3889,8 +3889,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AceitarConvite (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3903,20 +3903,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Button (alterado depois da aprovação), Avatar (alterado depois da aprovação), ProgressBar (alterado depois da aprovação), EmptyState (alterado depois da aprovação), Banner (alterado depois da aprovação), Sheet (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "03-aceitar-convite (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 3,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 2,
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-014",
@@ -3934,8 +3934,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4004,8 +4004,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AceitarConvite (em revisão), Dependente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4018,20 +4018,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "13 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "03-aceitar-convite (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-015",
@@ -4049,8 +4049,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4119,8 +4119,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Compartilhar (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4133,8 +4133,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "10 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4144,9 +4144,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-FAMILIA-001",
@@ -4234,8 +4234,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "CriarFamilia (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4248,20 +4248,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "7 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-entrada (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 2,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
     },
     {
       "id": "RF-IDF-FAMILIA-002",
@@ -4279,8 +4279,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4349,8 +4349,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Familia (alterada depois da aprovação), FamiliaAdaptativa (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4363,20 +4363,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "14 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-adicionar-membro-e-convidar (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-FAMILIA-003",
@@ -4394,8 +4394,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4464,8 +4464,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "CriarFamilia (em revisão), Familia (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4478,8 +4478,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "12 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4489,9 +4489,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-FAMILIA-004",
@@ -4509,8 +4509,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4579,8 +4579,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "PerfilAdulto (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4593,20 +4593,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "9 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "04-perfil-sair-e-excluir-conta (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-FAMILIA-005",
@@ -4694,8 +4694,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "PerfilAdulto (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4708,20 +4708,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "9 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "04-perfil-sair-e-excluir-conta (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-FAMILIA-006",
@@ -4809,8 +4809,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "PerfilAdulto (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4823,20 +4823,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "9 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "04-perfil-sair-e-excluir-conta (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-FAMILIA-007",
@@ -4854,8 +4854,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4924,8 +4924,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Dependente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4938,20 +4938,20 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "10 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "04-perfil-sair-e-excluir-conta (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     },
     {
       "id": "RF-IDF-FAMILIA-008",
@@ -4969,8 +4969,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-08 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -5039,8 +5039,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "PerfilAdulto (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5053,1056 +5053,79 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "9 componentes não aprovados"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "04-perfil-sair-e-excluir-conta (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "COMP:Button",
-      "tipo": "COMP",
-      "rotulo": "Componente Button",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003",
-        "RF-IDF-AUTH-005",
-        "RF-IDF-AUTH-006",
-        "RF-IDF-AUTH-007",
-        "RF-IDF-AUTH-008",
-        "RF-IDF-AUTH-009",
-        "RF-IDF-AUTH-010",
-        "RF-IDF-AUTH-011",
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-002",
-        "RF-IDF-MEMBRO-004",
-        "RF-IDF-MEMBRO-005",
-        "RF-IDF-MEMBRO-006",
-        "RF-IDF-MEMBRO-007",
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-CONVITE-001",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-004",
-        "RF-IDF-CONVITE-006",
-        "RF-IDF-CONVITE-007",
-        "RF-IDF-CONVITE-008",
-        "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-010",
-        "RF-IDF-CONVITE-011",
-        "RF-IDF-CONVITE-012",
-        "RF-IDF-CONVITE-013",
-        "RF-IDF-CONVITE-014",
-        "RF-IDF-CONVITE-015",
-        "RF-IDF-FAMILIA-001",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-003",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-005",
-        "RF-IDF-FAMILIA-006",
-        "RF-IDF-FAMILIA-007",
-        "RF-IDF-FAMILIA-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:Avatar",
-      "tipo": "COMP",
-      "rotulo": "Componente Avatar",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-AUTH-005",
-        "RF-IDF-AUTH-008",
-        "RF-IDF-AUTH-010",
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-002",
-        "RF-IDF-MEMBRO-004",
-        "RF-IDF-MEMBRO-005",
-        "RF-IDF-MEMBRO-006",
-        "RF-IDF-MEMBRO-007",
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-CONVITE-001",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-004",
-        "RF-IDF-CONVITE-006",
-        "RF-IDF-CONVITE-007",
-        "RF-IDF-CONVITE-008",
-        "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-010",
-        "RF-IDF-CONVITE-011",
-        "RF-IDF-CONVITE-012",
-        "RF-IDF-CONVITE-013",
-        "RF-IDF-CONVITE-014",
-        "RF-IDF-CONVITE-015",
-        "RF-IDF-FAMILIA-001",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-003",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-005",
-        "RF-IDF-FAMILIA-006",
-        "RF-IDF-FAMILIA-007",
-        "RF-IDF-FAMILIA-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:Banner",
-      "tipo": "COMP",
-      "rotulo": "Componente Banner",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003",
-        "RF-IDF-AUTH-005",
-        "RF-IDF-AUTH-006",
-        "RF-IDF-AUTH-007",
-        "RF-IDF-AUTH-008",
-        "RF-IDF-AUTH-009",
-        "RF-IDF-AUTH-010",
-        "RF-IDF-AUTH-011",
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-005",
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-CONVITE-001",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-004",
-        "RF-IDF-CONVITE-006",
-        "RF-IDF-CONVITE-007",
-        "RF-IDF-CONVITE-008",
-        "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-010",
-        "RF-IDF-CONVITE-011",
-        "RF-IDF-CONVITE-012",
-        "RF-IDF-CONVITE-013",
-        "RF-IDF-CONVITE-014",
-        "RF-IDF-FAMILIA-001",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-003",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-005",
-        "RF-IDF-FAMILIA-006",
-        "RF-IDF-FAMILIA-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:Sheet",
-      "tipo": "COMP",
-      "rotulo": "Componente Sheet",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-AUTH-005",
-        "RF-IDF-AUTH-008",
-        "RF-IDF-AUTH-010",
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-002",
-        "RF-IDF-MEMBRO-004",
-        "RF-IDF-MEMBRO-006",
-        "RF-IDF-MEMBRO-007",
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-004",
-        "RF-IDF-CONVITE-006",
-        "RF-IDF-CONVITE-007",
-        "RF-IDF-CONVITE-008",
-        "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-010",
-        "RF-IDF-CONVITE-011",
-        "RF-IDF-CONVITE-012",
-        "RF-IDF-CONVITE-013",
-        "RF-IDF-CONVITE-014",
-        "RF-IDF-CONVITE-015",
-        "RF-IDF-FAMILIA-001",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-003",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-005",
-        "RF-IDF-FAMILIA-006",
-        "RF-IDF-FAMILIA-007",
-        "RF-IDF-FAMILIA-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:Field",
-      "tipo": "COMP",
-      "rotulo": "Componente Field",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-IDF-AUTH-005",
-        "RF-IDF-AUTH-008",
-        "RF-IDF-AUTH-010",
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-002",
-        "RF-IDF-MEMBRO-004",
-        "RF-IDF-MEMBRO-005",
-        "RF-IDF-MEMBRO-006",
-        "RF-IDF-MEMBRO-007",
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-CONVITE-001",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-006",
-        "RF-IDF-CONVITE-007",
-        "RF-IDF-CONVITE-008",
-        "RF-IDF-CONVITE-014",
-        "RF-IDF-CONVITE-015",
-        "RF-IDF-FAMILIA-001",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-003",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-005",
-        "RF-IDF-FAMILIA-006",
-        "RF-IDF-FAMILIA-007",
-        "RF-IDF-FAMILIA-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:IconButton",
-      "tipo": "COMP",
-      "rotulo": "Componente IconButton",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-AUTH-005",
-        "RF-IDF-AUTH-008",
-        "RF-IDF-AUTH-010",
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-002",
-        "RF-IDF-MEMBRO-004",
-        "RF-IDF-MEMBRO-005",
-        "RF-IDF-MEMBRO-006",
-        "RF-IDF-MEMBRO-007",
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-CONVITE-001",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-006",
-        "RF-IDF-CONVITE-007",
-        "RF-IDF-CONVITE-008",
-        "RF-IDF-CONVITE-014",
-        "RF-IDF-CONVITE-015",
-        "RF-IDF-FAMILIA-001",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-003",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-005",
-        "RF-IDF-FAMILIA-006",
-        "RF-IDF-FAMILIA-007",
-        "RF-IDF-FAMILIA-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:Badge",
-      "tipo": "COMP",
-      "rotulo": "Componente Badge",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-AUTH-008",
-        "RF-IDF-AUTH-010",
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-002",
-        "RF-IDF-MEMBRO-004",
-        "RF-IDF-MEMBRO-005",
-        "RF-IDF-MEMBRO-006",
-        "RF-IDF-MEMBRO-007",
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-CONVITE-001",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-006",
-        "RF-IDF-CONVITE-007",
-        "RF-IDF-CONVITE-008",
-        "RF-IDF-CONVITE-014",
-        "RF-IDF-CONVITE-015",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-003",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-005",
-        "RF-IDF-FAMILIA-006",
-        "RF-IDF-FAMILIA-007",
-        "RF-IDF-FAMILIA-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:TopBar",
-      "tipo": "COMP",
-      "rotulo": "Componente TopBar",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-AUTH-008",
-        "RF-IDF-AUTH-010",
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-002",
-        "RF-IDF-MEMBRO-004",
-        "RF-IDF-MEMBRO-005",
-        "RF-IDF-MEMBRO-006",
-        "RF-IDF-MEMBRO-007",
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-CONVITE-001",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-006",
-        "RF-IDF-CONVITE-007",
-        "RF-IDF-CONVITE-008",
-        "RF-IDF-CONVITE-014",
-        "RF-IDF-CONVITE-015",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-003",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-005",
-        "RF-IDF-FAMILIA-006",
-        "RF-IDF-FAMILIA-007",
-        "RF-IDF-FAMILIA-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:Card",
-      "tipo": "COMP",
-      "rotulo": "Componente Card",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-AUTH-008",
-        "RF-IDF-AUTH-010",
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-002",
-        "RF-IDF-MEMBRO-004",
-        "RF-IDF-MEMBRO-005",
-        "RF-IDF-MEMBRO-006",
-        "RF-IDF-MEMBRO-007",
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-CONVITE-006",
-        "RF-IDF-CONVITE-007",
-        "RF-IDF-CONVITE-008",
-        "RF-IDF-CONVITE-014",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-005",
-        "RF-IDF-FAMILIA-006",
-        "RF-IDF-FAMILIA-007",
-        "RF-IDF-FAMILIA-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:ListItem",
-      "tipo": "COMP",
-      "rotulo": "Componente ListItem",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-AUTH-011",
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-002",
-        "RF-IDF-MEMBRO-004",
-        "RF-IDF-MEMBRO-005",
-        "RF-IDF-MEMBRO-006",
-        "RF-IDF-MEMBRO-007",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-CONVITE-001",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-014",
-        "RF-IDF-CONVITE-015",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-003",
-        "RF-IDF-FAMILIA-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:ProgressBar",
-      "tipo": "COMP",
-      "rotulo": "Componente ProgressBar",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-AUTH-005",
-        "RF-IDF-AUTH-008",
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-CONVITE-001",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-004",
-        "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-010",
-        "RF-IDF-CONVITE-011",
-        "RF-IDF-CONVITE-012",
-        "RF-IDF-CONVITE-013",
-        "RF-IDF-CONVITE-014",
-        "RF-IDF-FAMILIA-001",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:Snackbar",
-      "tipo": "COMP",
-      "rotulo": "Componente Snackbar",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-002",
-        "RF-IDF-MEMBRO-004",
-        "RF-IDF-MEMBRO-005",
-        "RF-IDF-MEMBRO-006",
-        "RF-IDF-MEMBRO-007",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-014",
-        "RF-IDF-CONVITE-015",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-003",
-        "RF-IDF-FAMILIA-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:ActionDock",
-      "tipo": "COMP",
-      "rotulo": "Componente ActionDock",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-005",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-CONVITE-001",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-006",
-        "RF-IDF-CONVITE-007",
-        "RF-IDF-CONVITE-008",
-        "RF-IDF-CONVITE-015",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "FLUXO:identidade-e-familia/02-adicionar-membro-e-convidar",
-      "tipo": "FLUXO",
-      "rotulo": "Fluxo 02-adicionar-membro-e-convidar",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-002",
-        "RF-IDF-MEMBRO-004",
-        "RF-IDF-CONVITE-001",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-004",
-        "RF-IDF-CONVITE-006",
-        "RF-IDF-CONVITE-007",
-        "RF-IDF-CONVITE-008",
-        "RF-IDF-FAMILIA-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "FLUXO:identidade-e-familia/01-entrada",
-      "tipo": "FLUXO",
-      "rotulo": "Fluxo 01-entrada",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-AUTH-001",
-        "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003",
-        "RF-IDF-AUTH-005",
-        "RF-IDF-AUTH-006",
-        "RF-IDF-AUTH-007",
-        "RF-IDF-AUTH-008",
-        "RF-IDF-AUTH-009",
-        "RF-IDF-AUTH-011",
-        "RF-IDF-FAMILIA-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:EmptyState",
-      "tipo": "COMP",
-      "rotulo": "Componente EmptyState",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-MEMBRO-005",
-        "RF-IDF-CONVITE-004",
-        "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-010",
-        "RF-IDF-CONVITE-011",
-        "RF-IDF-CONVITE-012",
-        "RF-IDF-CONVITE-013",
-        "RF-IDF-CONVITE-014",
-        "RF-IDF-FAMILIA-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:identidade-e-familia/PerfilAdulto",
-      "tipo": "TELA",
-      "rotulo": "Tela PerfilAdulto",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-IDF-AUTH-008",
-        "RF-IDF-AUTH-010",
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-005",
-        "RF-IDF-FAMILIA-006",
-        "RF-IDF-FAMILIA-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "FLUXO:identidade-e-familia/04-perfil-sair-e-excluir-conta",
-      "tipo": "FLUXO",
-      "rotulo": "Fluxo 04-perfil-sair-e-excluir-conta",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-AUTH-008",
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-005",
-        "RF-IDF-FAMILIA-006",
-        "RF-IDF-FAMILIA-007",
-        "RF-IDF-FAMILIA-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:identidade-e-familia/Dependente",
-      "tipo": "TELA",
-      "rotulo": "Tela Dependente",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-002",
-        "RF-IDF-MEMBRO-004",
-        "RF-IDF-MEMBRO-006",
-        "RF-IDF-MEMBRO-007",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-CONVITE-014",
-        "RF-IDF-FAMILIA-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:identidade-e-familia/AceitarConvite",
-      "tipo": "TELA",
-      "rotulo": "Tela AceitarConvite",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-IDF-CONVITE-004",
-        "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-010",
-        "RF-IDF-CONVITE-011",
-        "RF-IDF-CONVITE-012",
-        "RF-IDF-CONVITE-013",
-        "RF-IDF-CONVITE-014"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "FLUXO:identidade-e-familia/03-aceitar-convite",
-      "tipo": "FLUXO",
-      "rotulo": "Fluxo 03-aceitar-convite",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-CONVITE-004",
-        "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-010",
-        "RF-IDF-CONVITE-011",
-        "RF-IDF-CONVITE-012",
-        "RF-IDF-CONVITE-013",
-        "RF-IDF-CONVITE-014"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:identidade-e-familia/Login",
-      "tipo": "TELA",
-      "rotulo": "Tela Login",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003",
-        "RF-IDF-AUTH-005",
-        "RF-IDF-AUTH-006",
-        "RF-IDF-AUTH-007",
-        "RF-IDF-AUTH-009"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RFCAP:convites",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade convites",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-IDF-CONVITE-001",
-        "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-004",
-        "RF-IDF-CONVITE-015"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "CONVITE-001 `rascunho`",
-        "CONVITE-003 `rascunho`",
-        "CONVITE-004 `rascunho`",
-        "CONVITE-015 `rascunho`"
-      ]
-    },
-    {
-      "chave": "TELA:identidade-e-familia/CriarFamilia",
-      "tipo": "TELA",
-      "rotulo": "Tela CriarFamilia",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-IDF-AUTH-005",
-        "RF-IDF-AUTH-008",
-        "RF-IDF-FAMILIA-001",
-        "RF-IDF-FAMILIA-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:identidade-e-familia/MembroPendente",
-      "tipo": "TELA",
-      "rotulo": "Tela MembroPendente",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-CONVITE-006",
-        "RF-IDF-CONVITE-007",
-        "RF-IDF-CONVITE-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:Checkbox",
-      "tipo": "COMP",
-      "rotulo": "Componente Checkbox",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-CONVITE-001",
-        "RF-IDF-CONVITE-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:identidade-e-familia/Convite",
-      "tipo": "TELA",
-      "rotulo": "Tela Convite",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-CONVITE-001",
-        "RF-IDF-CONVITE-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:identidade-e-familia/Familia",
-      "tipo": "TELA",
-      "rotulo": "Tela Familia",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-IDF-CONVITE-003",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RFCAP:autenticacao-google",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade autenticacao-google",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-009"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "AUTH-002 `rascunho`",
-        "AUTH-009 `rascunho`"
-      ]
-    },
-    {
-      "chave": "RFCAP:cadastro-de-membros",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade cadastro-de-membros",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-005"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "MEMBRO-001 `rascunho`",
-        "MEMBRO-005 `rascunho`"
-      ]
-    },
-    {
-      "chave": "TELA:identidade-e-familia/Compartilhar",
-      "tipo": "TELA",
-      "rotulo": "Tela Compartilhar",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-015"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-AUTH-010",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-AUTH-010 — Excluir conta (item \"Excluir conta\" no perfil)",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-AUTH-010"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-CONVITE-002",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-CONVITE-002 — Compartilhar convite pela folha nativa",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-CONVITE-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-CONVITE-009",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-CONVITE-009 — Tela de aceite: convite válido",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-CONVITE-009"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-CONVITE-011",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-CONVITE-011 — Convite indisponível (expirado, usado, cancelado ou inexistente)",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-CONVITE-011"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-CONVITE-014",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-CONVITE-014 — Convite de vínculo de conta Google a perfil de dependente",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-CONVITE-014"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-FAMILIA-002",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-FAMILIA-002 — Tela Família (gerenciar membros)",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-FAMILIA-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-FAMILIA-003",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-FAMILIA-003 — Nome da família",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-FAMILIA-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-FAMILIA-004",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-FAMILIA-004 — Promover membro a administrador",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-FAMILIA-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-FAMILIA-007",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-FAMILIA-007 — Remover perfil de dependente",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-FAMILIA-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-FAMILIA-008",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-FAMILIA-008 — Sair da família (item no perfil, ao lado de \"Excluir conta\", `RF-IDF-AUTH-010`)",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-FAMILIA-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-MEMBRO-002",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-MEMBRO-002 — Perfil do dependente",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-MEMBRO-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-MEMBRO-003",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-MEMBRO-003 — Autonomia total do responsável sobre os dados do dependente",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-MEMBRO-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-MEMBRO-004",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-MEMBRO-004 — Conta Google opcional do dependente",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-MEMBRO-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-MEMBRO-006",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-MEMBRO-006 — Desvincular conta Google do dependente",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-MEMBRO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-MEMBRO-007",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-MEMBRO-007 — Converter perfil de dependente em adulto",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-MEMBRO-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-IDF-MEMBRO-009",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-MEMBRO-009 — Editar nome de exibição",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-MEMBRO-009"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:identidade-e-familia/ConviteWeb",
-      "tipo": "TELA",
-      "rotulo": "Tela ConviteWeb",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-IDF-CONVITE-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:identidade-e-familia/FamiliaAdaptativa",
-      "tipo": "TELA",
-      "rotulo": "Tela FamiliaAdaptativa",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-IDF-FAMILIA-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:identidade-e-familia/InicioDependente",
-      "tipo": "TELA",
-      "rotulo": "Tela InicioDependente",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-IDF-MEMBRO-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:identidade-e-familia/Termos",
-      "tipo": "TELA",
-      "rotulo": "Tela Termos",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-IDF-AUTH-011"
-      ],
-      "ausente": false,
-      "detalhes": []
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 1
     },
     "PQ": {
       "total": 18,
-      "aprovado": 7,
-      "em_revisao": 11,
+      "aprovado": 18,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 6,
-      "invalidado": 11
+      "rev_aprovado": 18
     },
     "RF": {
       "total": 44,
-      "aprovado": 20,
-      "em_revisao": 16,
-      "rascunho": 8,
+      "aprovado": 44,
+      "em_revisao": 0,
+      "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 20,
-      "invalidado": 16
+      "rev_aprovado": 44
     },
     "CAP": {
       "total": 4,
-      "aprovado": 0,
-      "em_revisao": 4,
+      "aprovado": 4,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 4
+      "rev_aprovado": 4
     },
     "TELA": {
       "total": 13,
-      "aprovado": 0,
-      "em_revisao": 13,
+      "aprovado": 13,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 4
+      "rev_aprovado": 13
     },
     "FLUXO": {
       "total": 4,
-      "aprovado": 0,
-      "em_revisao": 4,
+      "aprovado": 4,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 4
+      "rev_aprovado": 4
     },
     "COMP": {
       "total": 17,
-      "aprovado": 2,
-      "em_revisao": 15,
+      "aprovado": 17,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 2,
-      "invalidado": 13
+      "rev_aprovado": 17
     },
     "ADR": {
       "total": 10,
@@ -6113,18 +5136,14 @@
       "rev_aprovado": 10
     }
   },
-  "falhas_por_check": {
-    "Requisito aprovado": 24,
-    "Telas aprovadas": 40,
-    "Componentes aprovados": 40
-  },
+  "falhas_por_check": {},
   "pqs_abertas": [],
   "adiadas": [
     {
       "id": "ADI-003",
       "item": "Revisão do módulo 01: identidade e família (RFs)",
       "falta": "Aprovar os RFs do módulo. As decisões das PQ-020 a 026, 028, 030, 051, 059 e 060 já foram aplicadas nele",
-      "estado": "retomado (2026-12-08): rodada r01 registrada, 36 de 44 RFs aprovados e PQs do módulo decididas; rodada final r02 aguardando o responsável (`10-revisoes-de-requisitos/01-identidade-e-familia`)",
+      "estado": "aprovado (2026-12-08): rodada r02 registrada com os 44 RFs e o módulo aprovados (`10-revisoes-de-requisitos/01-identidade-e-familia`)",
       "retomar": "`IMPL:identidade`"
     },
     {
@@ -6137,285 +5156,5 @@
   ],
   "avisos": [],
   "revisao_adiada": false,
-  "alterados_desde_decisao": [
-    {
-      "chave": "MOD:01-identidade-e-familia",
-      "tipo": "MOD",
-      "id": "MOD-IDF",
-      "titulo": "01-identidade-e-familia",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "PQ:IDF-P-10",
-      "tipo": "PQ",
-      "id": "IDF-P-10",
-      "titulo": "A família tem um nome próprio?",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "RF:RF-IDF-AUTH-002",
-      "tipo": "RF",
-      "id": "RF-IDF-AUTH-002",
-      "titulo": "Tela de introdução",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "RF:RF-IDF-AUTH-009",
-      "tipo": "RF",
-      "id": "RF-IDF-AUTH-009",
-      "titulo": "Login no web-app",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "RF:RF-IDF-MEMBRO-001",
-      "tipo": "RF",
-      "id": "RF-IDF-MEMBRO-001",
-      "titulo": "Adicionar dependente (com aviso ao marcar \"dependente\", proposto)",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "RF:RF-IDF-MEMBRO-005",
-      "tipo": "RF",
-      "id": "RF-IDF-MEMBRO-005",
-      "titulo": "Uso do app pelo dependente com conta vinculada",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "RF:RF-IDF-CONVITE-001",
-      "tipo": "RF",
-      "id": "RF-IDF-CONVITE-001",
-      "titulo": "Adicionar membro: nome e \"É dependente\" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "RF:RF-IDF-CONVITE-003",
-      "tipo": "RF",
-      "id": "RF-IDF-CONVITE-003",
-      "titulo": "Membro pendente após compartilhar",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "RF:RF-IDF-CONVITE-004",
-      "tipo": "RF",
-      "id": "RF-IDF-CONVITE-004",
-      "titulo": "Abertura do link (app instalado ou não)",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "RF:RF-IDF-CONVITE-015",
-      "tipo": "RF",
-      "id": "RF-IDF-CONVITE-015",
-      "titulo": "Compartilhar convite no web-app",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "TELA:identidade-e-familia/AceitarConvite",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/AceitarConvite",
-      "titulo": "11. Aceitar convite (app ou web-app)",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "TELA:identidade-e-familia/Compartilhar",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/Compartilhar",
-      "titulo": "5. Marcador da folha nativa; \"Copiar link\" no web-app",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "TELA:identidade-e-familia/Convite",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/Convite",
-      "titulo": "4. Adicionar membro (Nome + \"É dependente\")",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "TELA:identidade-e-familia/ConviteWeb",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/ConviteWeb",
-      "titulo": "10. `my-family-pal.com/invite/{token}` aberto sem o app",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "TELA:identidade-e-familia/CriarFamilia",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/CriarFamilia",
-      "titulo": "2. Criar sua família (quem entra sem convite)",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "TELA:identidade-e-familia/Familia",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/Familia",
-      "titulo": "3. Família: lista de membros",
-      "decisao": "invalidado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "TELA:identidade-e-familia/FamiliaAdaptativa",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/FamiliaAdaptativa",
-      "titulo": "9. Família adaptativa: TabBar → NavigationRail → lista-detalhe",
-      "decisao": "invalidado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "TELA:identidade-e-familia/Login",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/Login",
-      "titulo": "1. Introdução e login Google",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "TELA:identidade-e-familia/MembroPendente",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/MembroPendente",
-      "titulo": "6. Detalhe do membro pendente",
-      "decisao": "invalidado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "TELA:identidade-e-familia/PerfilAdulto",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/PerfilAdulto",
-      "titulo": "7. Perfil de adulto (de outro e o próprio)",
-      "decisao": "invalidado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "COMP:Badge",
-      "tipo": "COMP",
-      "id": "Badge",
-      "titulo": "Badge",
-      "decisao": "invalidado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "COMP:Banner",
-      "tipo": "COMP",
-      "id": "Banner",
-      "titulo": "Banner",
-      "decisao": "invalidado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "COMP:Button",
-      "tipo": "COMP",
-      "id": "Button",
-      "titulo": "Button",
-      "decisao": "invalidado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "COMP:Card",
-      "tipo": "COMP",
-      "id": "Card",
-      "titulo": "Card",
-      "decisao": "invalidado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "COMP:EmptyState",
-      "tipo": "COMP",
-      "id": "EmptyState",
-      "titulo": "EmptyState",
-      "decisao": "invalidado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "COMP:Field",
-      "tipo": "COMP",
-      "id": "Field",
-      "titulo": "Field",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "COMP:IconButton",
-      "tipo": "COMP",
-      "id": "IconButton",
-      "titulo": "IconButton",
-      "decisao": "invalidado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "COMP:ProgressBar",
-      "tipo": "COMP",
-      "id": "ProgressBar",
-      "titulo": "ProgressBar (MacroBar e Spinner)",
-      "decisao": "invalidado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "COMP:Sheet",
-      "tipo": "COMP",
-      "id": "Sheet",
-      "titulo": "Sheet (e Dialog)",
-      "decisao": "invalidado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "COMP:Snackbar",
-      "tipo": "COMP",
-      "id": "Snackbar",
-      "titulo": "Snackbar (toast)",
-      "decisao": "invalidado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "COMP:TopBar",
-      "tipo": "COMP",
-      "id": "TopBar",
-      "titulo": "TopBar (AppBar)",
-      "decisao": "invalidado",
-      "rodada": "2026-12-07-r01",
-      "invalida_aprovacao": false
-    }
-  ]
+  "alterados_desde_decisao": []
 }

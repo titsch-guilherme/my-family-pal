@@ -28,10 +28,10 @@ O `README.md` de cada fluxo lista, no front matter, as telas de que depende (`te
 
 | Fluxo | Módulo |
 |---|---|
-| [01. Entrada: splash, introdução, Google e início](2-em-revisao/identidade-e-familia/01-entrada/README.md) | Identidade e família |
-| [02. Adicionar membro e compartilhar convite](2-em-revisao/identidade-e-familia/02-adicionar-membro-e-convidar/README.md) | Identidade e família |
-| [03. Aceitar convite pelo link](2-em-revisao/identidade-e-familia/03-aceitar-convite/README.md) | Identidade e família |
-| [04. Perfil próprio: sair da família e excluir conta](2-em-revisao/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md) | Identidade e família |
+| [01. Entrada: splash, introdução, Google e início](3-aprovado/identidade-e-familia/01-entrada/README.md) | Identidade e família |
+| [02. Adicionar membro e compartilhar convite](3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md) | Identidade e família |
+| [03. Aceitar convite pelo link](3-aprovado/identidade-e-familia/03-aceitar-convite/README.md) | Identidade e família |
+| [04. Perfil próprio: sair da família e excluir conta](3-aprovado/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md) | Identidade e família |
 | Cardápio, receitas, alimentos, saúde, assistente (sem fluxo ainda; só o esboço do [protótipo inicial](../_arquivo/0-prototipo-inicial/README.md)) | Alimentação, Saúde, Assistente |
 
 A etapa de cada fluxo é a pasta onde ele está (aparece no próprio link). Para a lista sempre atual, rode `python3 -I 05-design/_ferramentas/design_status.py listar`.
