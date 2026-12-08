@@ -72,3 +72,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 09 | 2026-12-08 | Etapas de aprovação do design (rascunho, em revisão, aprovado) | [log](logs/2026-12-08-09-etapas-de-aprovacao-do-design.md) | ativo |
 | 10 | 2026-12-08 | Logotipo e ícone: "F na bola rosé" | [log](logs/2026-12-08-10-logotipo.md) | ativo |
 | 11 | 2026-12-07 | Gestão do domínio com o GoDaddy CLI e skill | [log](logs/2026-12-07-11-godaddy-cli.md) | ativo |
+| 12 | 2026-12-07 | Skills de auditoria e revisão holística de requisitos (`10-revisoes-de-requisitos`) | [log](logs/2026-12-07-12-revisao-holistica-de-requisitos.md) | ativo |

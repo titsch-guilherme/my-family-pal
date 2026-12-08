@@ -1,0 +1,6004 @@
+{
+  "modulo": "01-identidade-e-familia",
+  "titulo": "01-identidade-e-familia",
+  "sigla": "IDF",
+  "data": "2026-12-07",
+  "gerado_em": "2026-12-07T21:45:43",
+  "total_rf": 44,
+  "prontos": 0,
+  "percentual": 0.0,
+  "rfs": [
+    {
+      "id": "RF-IDF-AUTH-001",
+      "titulo": "Splash padrão do sistema operacional",
+      "capacidade": "autenticacao-google",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-AUTH-009"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0022"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-ANDROID-DESEMP-001, RNF-DESEMP-005, RNF-IOS-DESEMP-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Padrão do sistema"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-entrada (em revisão)"
+        }
+      ],
+      "falhas": 1,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-AUTH-002",
+      "titulo": "Tela de introdução",
+      "capacidade": "autenticacao-google",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-AUTH-001, RN-IDF-AUTH-008, RN-IDF-AUTH-011"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0022, ADR-0026"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-001, RNF-USAB-003"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Login"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Login (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "Button (em revisão), Avatar (em revisão), ProgressBar (em revisão), Banner (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-entrada (em revisão)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-AUTH-003",
+      "titulo": "Entrar com conta Google",
+      "capacidade": "autenticacao-google",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-AUTH-001, RN-IDF-AUTH-002, RN-IDF-AUTH-012"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-RegisterUserAccount, QRY-GetMyContext"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-RegisterUserAccount, QRY-GetMyContext"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-ANDROID-SEG-001, RNF-IOS-SEG-001, RNF-SEG-009"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Login"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Login (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "Button (em revisão), Avatar (em revisão), ProgressBar (em revisão), Banner (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-entrada (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-AUTH-004",
+      "titulo": "Criação da conta no primeiro acesso",
+      "capacidade": "autenticacao-google",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-AUTH-003, RN-IDF-AUTH-004"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0019"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-RegisterUserAccount, EVT-UserAccountRegistered"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-RegisterUserAccount, EVT-UserAccountRegistered"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-DISP-001, RNF-PRIV-004"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 2,
+      "avisos": 0,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-AUTH-005",
+      "titulo": "Destino após o login",
+      "capacidade": "autenticacao-google",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-AUTH-004, RN-IDF-AUTH-005"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetMyContext"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: QRY-GetMyContext"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-DESEMP-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "CriarFamilia, Login"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "CriarFamilia (em revisão), Login (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "7 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-entrada (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-AUTH-006",
+      "titulo": "Sessão mantida entre aberturas",
+      "capacidade": "autenticacao-google",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-AUTH-006"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-SEG-009"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Login"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Login (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "Button (em revisão), Avatar (em revisão), ProgressBar (em revisão), Banner (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-entrada (em revisão)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-AUTH-007",
+      "titulo": "Login cancelado ou com falha",
+      "capacidade": "autenticacao-google",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "aviso",
+          "detalhe": "Nenhuma RN aponta para este RF."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-011"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Login"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Login (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "Button (em revisão), Avatar (em revisão), ProgressBar (em revisão), Banner (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-entrada (em revisão)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-AUTH-008",
+      "titulo": "Sair da conta",
+      "capacidade": "autenticacao-google",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-AUTH-007"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-SEG-009"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "CriarFamilia, PerfilAdulto"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "CriarFamilia (em revisão), PerfilAdulto (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "10 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-entrada (em revisão), 04-perfil-sair-e-excluir-conta (em revisão)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-AUTH-009",
+      "titulo": "Login no web-app",
+      "capacidade": "autenticacao-google",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-AUTH-002"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0032 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetMyContext"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: QRY-GetMyContext"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-SEG-009, RNF-WEB-SEG-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Login"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Login (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "Button (em revisão), Avatar (em revisão), ProgressBar (em revisão), Banner (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-entrada (em revisão)"
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-AUTH-010",
+      "titulo": "Excluir conta (item \"Excluir conta\" no perfil)",
+      "capacidade": "autenticacao-google",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-AUTH-010"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "falha",
+          "detalhe": "06-qualidade/rastreabilidade/README.md"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: —"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-AUTH-011",
+      "titulo": "Aceitar Termos de Uso e Política de Privacidade no primeiro acesso",
+      "capacidade": "autenticacao-google",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-AUTH-011"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "falha",
+          "detalhe": "06-qualidade/rastreabilidade/README.md"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: —"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-MEMBRO-001",
+      "titulo": "Adicionar menor gerenciado (com aviso ao marcar \"menor de idade\", proposto)",
+      "capacidade": "cadastro-de-membros",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-MEMBRO-003"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0020"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-AddManagedMinor, EVT-ManagedMinorAdded, EVT-MemberJoined"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-AddManagedMinor, EVT-ManagedMinorAdded, EVT-MemberJoined"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-003, RNF-PRIV-004"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Convite, Menor"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Convite (em revisão), Menor (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "13 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-adicionar-membro-e-convidar (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-MEMBRO-002",
+      "titulo": "Perfil do menor",
+      "capacidade": "cadastro-de-membros",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-MEMBRO-005"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0020"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetMemberProfile"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: QRY-GetMemberProfile"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-003"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Menor"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Menor (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "10 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-adicionar-membro-e-convidar (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-MEMBRO-003",
+      "titulo": "Autonomia total do responsável sobre os dados do menor",
+      "capacidade": "cadastro-de-membros",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-MEMBRO-004, RN-IDF-MEMBRO-005"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0017"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-UpdateMemberProfile"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-UpdateMemberProfile"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-009, RNF-CQRS-SEG-001, RNF-PRIV-003"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 2,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-MEMBRO-004",
+      "titulo": "Conta Google opcional do menor",
+      "capacidade": "cadastro-de-membros",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-MEMBRO-005"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0023"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-CreateAccountLinkInvite, EVT-AccountLinkedToMember"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-CreateAccountLinkInvite, EVT-AccountLinkedToMember"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-003"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Menor"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Menor (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "10 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-adicionar-membro-e-convidar (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-MEMBRO-005",
+      "titulo": "Uso do app pelo menor com conta vinculada",
+      "capacidade": "cadastro-de-membros",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-MEMBRO-006, RN-IDF-MEMBRO-007"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0017"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-009, RNF-PRIV-003"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: **Não desenhado** (depende de IDF-P-09 e das telas dos módulos 02/03)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 2,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-MEMBRO-006",
+      "titulo": "Desvincular conta Google do menor",
+      "capacidade": "cadastro-de-membros",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "IDF-P-04"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-MEMBRO-008"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-UnlinkAccountFromMember, EVT-AccountUnlinkedFromMember"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-UnlinkAccountFromMember, EVT-AccountUnlinkedFromMember"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-003"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Menor"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Menor (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "10 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-MEMBRO-007",
+      "titulo": "Converter perfil de menor em adulto",
+      "capacidade": "cadastro-de-membros",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "IDF-P-04"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-MEMBRO-009"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-ConvertMinorToAdult, EVT-MinorConvertedToAdult"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-ConvertMinorToAdult, EVT-MinorConvertedToAdult"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-003"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Menor"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Menor (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "10 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-MEMBRO-008",
+      "titulo": "Perfil de membro adulto",
+      "capacidade": "cadastro-de-membros",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-MEMBRO-011"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0020"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetMemberProfile"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: QRY-GetMemberProfile"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-004"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "PerfilAdulto"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "PerfilAdulto (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "9 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "04-perfil-sair-e-excluir-conta (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-MEMBRO-009",
+      "titulo": "Editar nome de exibição",
+      "capacidade": "cadastro-de-membros",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-MEMBRO-010"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0018"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-UpdateMemberProfile, EVT-MemberProfileUpdated"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-UpdateMemberProfile, EVT-MemberProfileUpdated"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-SEG-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "MembroPendente, Menor, PerfilAdulto"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "MembroPendente (em revisão), Menor (em revisão), PerfilAdulto (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "11 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "04-perfil-sair-e-excluir-conta (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-MEMBRO-010",
+      "titulo": "Ações conforme papel, em todos os canais",
+      "capacidade": "cadastro-de-membros",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-MEMBRO-012, RN-IDF-MEMBRO-013"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0017"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-004, RNF-CQRS-SEG-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "PerfilAdulto"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "PerfilAdulto (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "9 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "04-perfil-sair-e-excluir-conta (em revisão)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-CONVITE-001",
+      "titulo": "Adicionar membro: nome e \"É menor de idade\" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)",
+      "capacidade": "convites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-CONVITE-001, RN-IDF-CONVITE-002, RN-IDF-CONVITE-003"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0023"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-AddManagedMinor, CMD-CreateInvite"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-AddManagedMinor, CMD-CreateInvite"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Convite"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Convite (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "7 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-adicionar-membro-e-convidar (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-CONVITE-002",
+      "titulo": "Compartilhar convite pela folha nativa",
+      "capacidade": "convites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-CONVITE-004, RN-IDF-CONVITE-005, RN-IDF-CONVITE-006"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0023"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-CreateInvite, EVT-InviteCreated"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-CreateInvite, EVT-InviteCreated"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-SEG-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Compartilhar, Convite"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Compartilhar (em revisão), Convite (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "9 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-adicionar-membro-e-convidar (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-CONVITE-003",
+      "titulo": "Membro pendente após compartilhar",
+      "capacidade": "convites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-CONVITE-004"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0020"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-ListFamilyMembers, QRY-ListPendingInvites"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: QRY-ListFamilyMembers, QRY-ListPendingInvites"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-CONS-002"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Familia"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Familia (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "11 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-adicionar-membro-e-convidar (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-CONVITE-004",
+      "titulo": "Abertura do link (app instalado ou não)",
+      "capacidade": "convites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-CONVITE-006, RN-IDF-CONVITE-018"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0003, ADR-0023"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetInvitePreview"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: QRY-GetInvitePreview"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-ANDROID-COMPAT-002, RNF-IOS-COMPAT-002, RNF-LANDING-COMPAT-001, RNF-SEG-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "AceitarConvite, ConviteWeb"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "AceitarConvite (em revisão), ConviteWeb (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "Button (em revisão), Avatar (em revisão), ProgressBar (em revisão), EmptyState (em revisão), Banner (em revisão), Sheet (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-adicionar-membro-e-convidar (em revisão), 03-aceitar-convite (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-CONVITE-005",
+      "titulo": "Validade e uso único do convite",
+      "capacidade": "convites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-CONVITE-007, RN-IDF-CONVITE-008"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0023"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "falha",
+          "detalhe": "EVT-InviteExpired"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-ExpireInvite, EVT-InviteExpired"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-SEG-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-CONVITE-006",
+      "titulo": "Compartilhar de novo um convite pendente",
+      "capacidade": "convites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-CONVITE-009, RN-IDF-CONVITE-010"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0023"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetInviteShareLink"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: QRY-GetInviteShareLink"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-SEG-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "MembroPendente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "MembroPendente (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "9 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-adicionar-membro-e-convidar (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-CONVITE-007",
+      "titulo": "Cancelar convite pendente",
+      "capacidade": "convites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-CONVITE-011"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0023"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-RevokeInvite, EVT-InviteRevoked"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-RevokeInvite, EVT-InviteRevoked"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-SEG-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "MembroPendente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "MembroPendente (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "9 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-adicionar-membro-e-convidar (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-CONVITE-008",
+      "titulo": "Gerar novo convite após expirar",
+      "capacidade": "convites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-CONVITE-009, RN-IDF-CONVITE-012"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0023"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-RenewInvite, EVT-InviteCreated"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-RenewInvite, EVT-InviteCreated"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-SEG-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "MembroPendente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "MembroPendente (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "9 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-adicionar-membro-e-convidar (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-CONVITE-009",
+      "titulo": "Tela de aceite: convite válido",
+      "capacidade": "convites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "IDF-P-15"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-CONVITE-015"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0023"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetInvitePreview"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: QRY-GetInvitePreview"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-004, RNF-SEG-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "AceitarConvite"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "AceitarConvite (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "Button (em revisão), Avatar (em revisão), ProgressBar (em revisão), EmptyState (em revisão), Banner (em revisão), Sheet (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "03-aceitar-convite (em revisão)"
+        }
+      ],
+      "falhas": 5,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-CONVITE-010",
+      "titulo": "Aceitar convite",
+      "capacidade": "convites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-CONVITE-013, RN-IDF-CONVITE-014"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0019"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-AcceptInvite, EVT-InviteAccepted, EVT-MemberJoined"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-AcceptInvite, EVT-InviteAccepted, EVT-MemberJoined"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-DISP-001, RNF-SEG-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "AceitarConvite"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "AceitarConvite (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "Button (em revisão), Avatar (em revisão), ProgressBar (em revisão), EmptyState (em revisão), Banner (em revisão), Sheet (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "03-aceitar-convite (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-CONVITE-011",
+      "titulo": "Convite indisponível (expirado, usado, cancelado ou inexistente)",
+      "capacidade": "convites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-CONVITE-015, RN-IDF-CONVITE-017"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0023"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetInvitePreview"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: QRY-GetInvitePreview"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-SEG-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "AceitarConvite"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "AceitarConvite (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "Button (em revisão), Avatar (em revisão), ProgressBar (em revisão), EmptyState (em revisão), Banner (em revisão), Sheet (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "03-aceitar-convite (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-CONVITE-012",
+      "titulo": "Convidado já é membro desta família",
+      "capacidade": "convites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-CONVITE-013"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0018"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-AcceptInvite"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-AcceptInvite"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-DISP-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "AceitarConvite"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "AceitarConvite (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "Button (em revisão), Avatar (em revisão), ProgressBar (em revisão), EmptyState (em revisão), Banner (em revisão), Sheet (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "03-aceitar-convite (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-CONVITE-013",
+      "titulo": "Convidado já é membro de outra família",
+      "capacidade": "convites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "aviso",
+          "detalhe": "Nenhuma RN aponta para este RF."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-AcceptInvite, CMD-LeaveFamily"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-AcceptInvite, CMD-LeaveFamily"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-006"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "AceitarConvite"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "AceitarConvite (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "Button (em revisão), Avatar (em revisão), ProgressBar (em revisão), EmptyState (em revisão), Banner (em revisão), Sheet (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "03-aceitar-convite (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 3,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-CONVITE-014",
+      "titulo": "Convite de vínculo de conta Google a perfil de menor",
+      "capacidade": "convites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-CONVITE-001, RN-IDF-CONVITE-016"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0023"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-AcceptInvite, CMD-CreateAccountLinkInvite, EVT-AccountLinkedToMember"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-AcceptInvite, CMD-CreateAccountLinkInvite, EVT-AccountLinkedToMember"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-003, RNF-SEG-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "AceitarConvite, Menor"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "AceitarConvite (em revisão), Menor (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "13 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "03-aceitar-convite (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-CONVITE-015",
+      "titulo": "Compartilhar convite no web-app",
+      "capacidade": "convites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "IDF-P-17"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-CONVITE-005"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0032 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-CreateInvite"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-CreateInvite"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-WEB-USAB-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Compartilhar"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Compartilhar (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "Button (em revisão), IconButton (em revisão), Field (em revisão), TopBar (em revisão), Snackbar (em revisão), Sheet (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 6,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-FAMILIA-001",
+      "titulo": "Criar a primeira família",
+      "capacidade": "gestao-de-familia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-FAMILIA-002, RN-IDF-FAMILIA-003, RN-IDF-FAMILIA-004"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0019"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-CreateFamily, EVT-FamilyCreated, EVT-MemberJoined"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-CreateFamily, EVT-FamilyCreated, EVT-MemberJoined"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-DISP-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "CriarFamilia"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "CriarFamilia (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "7 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-entrada (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-FAMILIA-002",
+      "titulo": "Tela Família (gerenciar membros)",
+      "capacidade": "gestao-de-familia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-FAMILIA-010"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0020"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetFamily, QRY-ListFamilyMembers, QRY-ListPendingInvites"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: QRY-GetFamily, QRY-ListFamilyMembers, QRY-ListPendingInvites"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-CONS-001, RNF-DESEMP-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Familia, FamiliaAdaptativa"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Familia (em revisão), FamiliaAdaptativa (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "16 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-adicionar-membro-e-convidar (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-FAMILIA-003",
+      "titulo": "Nome da família",
+      "capacidade": "gestao-de-familia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "IDF-P-10"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-FAMILIA-004"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0018"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-RenameFamily, EVT-FamilyRenamed"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-RenameFamily, EVT-FamilyRenamed"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-SEG-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "CriarFamilia, Familia"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "CriarFamilia (em revisão), Familia (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "12 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-FAMILIA-004",
+      "titulo": "Promover membro a administrador",
+      "capacidade": "gestao-de-familia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-FAMILIA-005"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-ChangeMemberRole, EVT-MemberRoleChanged"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-ChangeMemberRole, EVT-MemberRoleChanged"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-SEG-001, RNF-SEG-008"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "PerfilAdulto"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "PerfilAdulto (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "9 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "04-perfil-sair-e-excluir-conta (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-FAMILIA-005",
+      "titulo": "Deixar de ser administrador (rebaixar)",
+      "capacidade": "gestao-de-familia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-FAMILIA-001, RN-IDF-FAMILIA-005"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-ChangeMemberRole, EVT-MemberRoleChanged"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-ChangeMemberRole, EVT-MemberRoleChanged"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-SEG-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "PerfilAdulto"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "PerfilAdulto (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "9 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "04-perfil-sair-e-excluir-conta (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-FAMILIA-006",
+      "titulo": "Remover membro adulto",
+      "capacidade": "gestao-de-familia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-FAMILIA-001, RN-IDF-FAMILIA-006, RN-IDF-FAMILIA-007, RN-IDF-FAMILIA-011"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0019"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-RemoveMember, EVT-MemberRemoved"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-RemoveMember, EVT-MemberRemoved"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-PRIV-001, RNF-PRIV-006"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "PerfilAdulto"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "PerfilAdulto (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "9 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "04-perfil-sair-e-excluir-conta (em revisão)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-FAMILIA-007",
+      "titulo": "Remover perfil de menor",
+      "capacidade": "gestao-de-familia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "IDF-P-11"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-FAMILIA-006, RN-IDF-FAMILIA-008"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0019"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-RemoveMember, EVT-MemberRemoved"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-RemoveMember, EVT-MemberRemoved"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-003, RNF-PRIV-006"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Menor"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Menor (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "10 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "04-perfil-sair-e-excluir-conta (em revisão)"
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-FAMILIA-008",
+      "titulo": "Sair da família (item no perfil, ao lado de \"Excluir conta\", `RF-IDF-AUTH-010`)",
+      "capacidade": "gestao-de-familia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "IDF-P-11"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-FAMILIA-001, RN-IDF-FAMILIA-009, RN-IDF-FAMILIA-011"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0019"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "falha",
+          "detalhe": "EVT-MemberLeft"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "falha",
+          "detalhe": "Sem schema: CMD-LeaveFamily, EVT-MemberLeft"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-PRIV-001, RNF-PRIV-006"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "PerfilAdulto"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "PerfilAdulto (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "9 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "04-perfil-sair-e-excluir-conta (em revisão)"
+        }
+      ],
+      "falhas": 6,
+      "avisos": 1,
+      "pronto": false
+    }
+  ],
+  "bloqueios": [
+    {
+      "chave": "COMP:Button",
+      "tipo": "COMP",
+      "rotulo": "Componente Button",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-AUTH-009",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007",
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-CONVITE-009",
+        "RF-IDF-CONVITE-010",
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-012",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-CONVITE-015",
+        "RF-IDF-FAMILIA-001",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "SCHEMA",
+      "tipo": "SCHEMA",
+      "rotulo": "Schemas JSON dos contratos em `codigo/contratos/<servico>/`",
+      "situacao": "ausentes",
+      "rfs": [
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-004",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-009",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-003",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-005",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007",
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-CONVITE-009",
+        "RF-IDF-CONVITE-010",
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-012",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-CONVITE-015",
+        "RF-IDF-FAMILIA-001",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "ausente": true,
+      "detalhes": [
+        "CMD-RegisterUserAccount",
+        "QRY-GetMyContext",
+        "EVT-UserAccountRegistered",
+        "CMD-AddManagedMinor",
+        "EVT-ManagedMinorAdded",
+        "EVT-MemberJoined",
+        "QRY-GetMemberProfile",
+        "CMD-UpdateMemberProfile",
+        "CMD-CreateAccountLinkInvite",
+        "EVT-AccountLinkedToMember",
+        "CMD-UnlinkAccountFromMember",
+        "EVT-AccountUnlinkedFromMember",
+        "CMD-ConvertMinorToAdult",
+        "EVT-MinorConvertedToAdult",
+        "EVT-MemberProfileUpdated",
+        "CMD-CreateInvite",
+        "EVT-InviteCreated",
+        "QRY-ListFamilyMembers",
+        "QRY-ListPendingInvites",
+        "QRY-GetInvitePreview",
+        "CMD-ExpireInvite",
+        "EVT-InviteExpired",
+        "QRY-GetInviteShareLink",
+        "CMD-RevokeInvite",
+        "EVT-InviteRevoked",
+        "CMD-RenewInvite",
+        "CMD-AcceptInvite",
+        "EVT-InviteAccepted",
+        "CMD-LeaveFamily",
+        "CMD-CreateFamily",
+        "EVT-FamilyCreated",
+        "QRY-GetFamily",
+        "CMD-RenameFamily",
+        "EVT-FamilyRenamed",
+        "CMD-ChangeMemberRole",
+        "EVT-MemberRoleChanged",
+        "CMD-RemoveMember",
+        "EVT-MemberRemoved",
+        "EVT-MemberLeft"
+      ]
+    },
+    {
+      "chave": "COMP:Avatar",
+      "tipo": "COMP",
+      "rotulo": "Componente Avatar",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-AUTH-009",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007",
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-CONVITE-009",
+        "RF-IDF-CONVITE-010",
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-012",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-FAMILIA-001",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Sheet",
+      "tipo": "COMP",
+      "rotulo": "Componente Sheet",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007",
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-CONVITE-009",
+        "RF-IDF-CONVITE-010",
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-012",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-CONVITE-015",
+        "RF-IDF-FAMILIA-001",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Banner",
+      "tipo": "COMP",
+      "rotulo": "Componente Banner",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-AUTH-009",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007",
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-CONVITE-009",
+        "RF-IDF-CONVITE-010",
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-012",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-FAMILIA-001",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Field",
+      "tipo": "COMP",
+      "rotulo": "Componente Field",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007",
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-CONVITE-015",
+        "RF-IDF-FAMILIA-001",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:IconButton",
+      "tipo": "COMP",
+      "rotulo": "Componente IconButton",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007",
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-CONVITE-015",
+        "RF-IDF-FAMILIA-001",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:TopBar",
+      "tipo": "COMP",
+      "rotulo": "Componente TopBar",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-AUTH-008",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007",
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-CONVITE-015",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Badge",
+      "tipo": "COMP",
+      "rotulo": "Componente Badge",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-AUTH-008",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007",
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:ProgressBar",
+      "tipo": "COMP",
+      "rotulo": "Componente ProgressBar",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-AUTH-009",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-009",
+        "RF-IDF-CONVITE-010",
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-012",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-FAMILIA-001",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Card",
+      "tipo": "COMP",
+      "rotulo": "Componente Card",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-AUTH-008",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007",
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RFCAP:convites",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade convites",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-005",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007",
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-CONVITE-009",
+        "RF-IDF-CONVITE-010",
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-012",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-CONVITE-015"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "CONVITE-001 `rascunho`",
+        "CONVITE-002 `rascunho`",
+        "CONVITE-003 `rascunho`",
+        "CONVITE-004 `rascunho`",
+        "CONVITE-005 `rascunho`",
+        "CONVITE-006 `rascunho`",
+        "CONVITE-007 `rascunho`",
+        "CONVITE-008 `rascunho`",
+        "CONVITE-009 `rascunho`",
+        "CONVITE-010 `rascunho`",
+        "CONVITE-011 `rascunho`",
+        "CONVITE-012 `rascunho`",
+        "CONVITE-013 `rascunho`",
+        "CONVITE-014 `rascunho`",
+        "CONVITE-015 `rascunho`"
+      ]
+    },
+    {
+      "chave": "COMP:Snackbar",
+      "tipo": "COMP",
+      "rotulo": "Componente Snackbar",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-CONVITE-015",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003",
+        "RF-IDF-FAMILIA-007"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RFCAP:autenticacao-google",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade autenticacao-google",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-004",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-AUTH-009",
+        "RF-IDF-AUTH-010",
+        "RF-IDF-AUTH-011"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "AUTH-001 `rascunho`",
+        "AUTH-002 `rascunho`",
+        "AUTH-003 `rascunho`",
+        "AUTH-004 `rascunho`",
+        "AUTH-005 `rascunho`",
+        "AUTH-006 `rascunho`",
+        "AUTH-007 `rascunho`",
+        "AUTH-008 `rascunho`",
+        "AUTH-009 `rascunho`",
+        "AUTH-010 `proposto`",
+        "AUTH-011 `proposto`"
+      ]
+    },
+    {
+      "chave": "COMP:ListItem",
+      "tipo": "COMP",
+      "rotulo": "Componente ListItem",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003",
+        "RF-IDF-FAMILIA-007"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "FLUXO:identidade-e-familia/02-adicionar-membro-e-convidar",
+      "tipo": "FLUXO",
+      "rotulo": "Fluxo 02-adicionar-membro-e-convidar",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007",
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-FAMILIA-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RFCAP:cadastro-de-membros",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade cadastro-de-membros",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-003",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-005",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-MEMBRO-010"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "MEMBRO-001 `rascunho`",
+        "MEMBRO-002 `rascunho`",
+        "MEMBRO-003 `rascunho`",
+        "MEMBRO-004 `rascunho`",
+        "MEMBRO-005 `rascunho`",
+        "MEMBRO-006 `rascunho`",
+        "MEMBRO-007 `rascunho`",
+        "MEMBRO-008 `rascunho`",
+        "MEMBRO-009 `rascunho`",
+        "MEMBRO-010 `rascunho`"
+      ]
+    },
+    {
+      "chave": "FLUXO:identidade-e-familia/01-entrada",
+      "tipo": "FLUXO",
+      "rotulo": "Fluxo 01-entrada",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-AUTH-009",
+        "RF-IDF-FAMILIA-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "FLUXO:identidade-e-familia/04-perfil-sair-e-excluir-conta",
+      "tipo": "FLUXO",
+      "rotulo": "Fluxo 04-perfil-sair-e-excluir-conta",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-AUTH-008",
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RFCAP:gestao-de-familia",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade gestao-de-familia",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-IDF-FAMILIA-001",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "FAMILIA-001 `rascunho`",
+        "FAMILIA-002 `rascunho`",
+        "FAMILIA-003 `rascunho`",
+        "FAMILIA-004 `rascunho`",
+        "FAMILIA-005 `rascunho`",
+        "FAMILIA-006 `rascunho`",
+        "FAMILIA-007 `rascunho`",
+        "FAMILIA-008 `rascunho`"
+      ]
+    },
+    {
+      "chave": "COMP:EmptyState",
+      "tipo": "COMP",
+      "rotulo": "Componente EmptyState",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-009",
+        "RF-IDF-CONVITE-010",
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-012",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-FAMILIA-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:identidade-e-familia/Menor",
+      "tipo": "TELA",
+      "rotulo": "Tela Menor",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014",
+        "RF-IDF-FAMILIA-007"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:identidade-e-familia/PerfilAdulto",
+      "tipo": "TELA",
+      "rotulo": "Tela PerfilAdulto",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-AUTH-008",
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:identidade-e-familia/AceitarConvite",
+      "tipo": "TELA",
+      "rotulo": "Tela AceitarConvite",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-009",
+        "RF-IDF-CONVITE-010",
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-012",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "FLUXO:identidade-e-familia/03-aceitar-convite",
+      "tipo": "FLUXO",
+      "rotulo": "Fluxo 03-aceitar-convite",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-009",
+        "RF-IDF-CONVITE-010",
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-012",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:identidade-e-familia/Login",
+      "tipo": "TELA",
+      "rotulo": "Tela Login",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:identidade-e-familia/CriarFamilia",
+      "tipo": "TELA",
+      "rotulo": "Tela CriarFamilia",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-001",
+        "RF-IDF-FAMILIA-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:identidade-e-familia/MembroPendente",
+      "tipo": "TELA",
+      "rotulo": "Tela MembroPendente",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007",
+        "RF-IDF-CONVITE-008"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Checkbox",
+      "tipo": "COMP",
+      "rotulo": "Componente Checkbox",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:TabBar",
+      "tipo": "COMP",
+      "rotulo": "Componente TabBar",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:identidade-e-familia/Convite",
+      "tipo": "TELA",
+      "rotulo": "Tela Convite",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:identidade-e-familia/Familia",
+      "tipo": "TELA",
+      "rotulo": "Tela Familia",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-FAMILIA-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IDF-P-04",
+      "tipo": "PQ",
+      "rotulo": "IDF-P-04 — Menor que passa a ter conta Google: o responsável pode revogar o vínculo? O que acontece n",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-007"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IDF-P-11",
+      "tipo": "PQ",
+      "rotulo": "IDF-P-11 — O que acontece com os dados de quem sai ou é removido (metas, progresso, receitas criadas)",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "ADR:ADR-0032",
+      "tipo": "ADR",
+      "rotulo": "ADR-0032 — Frontends web: React 19.3.1 em Node 26.14.0, arquitetura hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2",
+      "situacao": "proposto",
+      "rfs": [
+        "RF-IDF-AUTH-009",
+        "RF-IDF-CONVITE-015"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:identidade-e-familia/Compartilhar",
+      "tipo": "TELA",
+      "rotulo": "Tela Compartilhar",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-015"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA-AUSENTE:autenticacao-google",
+      "tipo": "TELA",
+      "rotulo": "Telas da capacidade autenticacao-google (não desenhadas)",
+      "situacao": "ausentes",
+      "rfs": [
+        "RF-IDF-AUTH-010",
+        "RF-IDF-AUTH-011"
+      ],
+      "ausente": true,
+      "detalhes": [
+        "AUTH-010 Excluir conta (item \"Excluir conta\" no perfil)",
+        "AUTH-011 Aceitar Termos de Uso e Política de Privacidade no primeiro acesso"
+      ]
+    },
+    {
+      "chave": "PQ:IDF-P-10",
+      "tipo": "PQ",
+      "rotulo": "IDF-P-10 — A família tem um nome próprio?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IDF-FAMILIA-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IDF-P-14",
+      "tipo": "PQ",
+      "rotulo": "IDF-P-14 — Existe limite de membros por família?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IDF-CONVITE-002"
+      ],
+      "ausente": false
+    },
+    {
+      "chave": "PQ:IDF-P-15",
+      "tipo": "PQ",
+      "rotulo": "IDF-P-15 — O convidado pode recusar o convite explicitamente?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IDF-CONVITE-009"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IDF-P-16",
+      "tipo": "PQ",
+      "rotulo": "IDF-P-16 — Contas Google de menores (ex.: supervisionadas pelo Family Link) podem entrar como adultos",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IDF-CONVITE-014"
+      ],
+      "ausente": false
+    },
+    {
+      "chave": "PQ:IDF-P-17",
+      "tipo": "PQ",
+      "rotulo": "IDF-P-17 — No web-app (sem folha de compartilhamento em muitos navegadores de computador), como o con",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IDF-CONVITE-015"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IDF-P-18",
+      "tipo": "PQ",
+      "rotulo": "IDF-P-18 — A mensagem de convite indisponível pode citar quem convidou? (Citar o nome contradiz a reg",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "ausente": false
+    },
+    {
+      "chave": "MATRIZ:RF-IDF-AUTH-010",
+      "tipo": "MATRIZ",
+      "rotulo": "RF-IDF-AUTH-010: linha na matriz de rastreabilidade",
+      "situacao": "ausente",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "ausente": true,
+      "detalhes": []
+    },
+    {
+      "chave": "MATRIZ:RF-IDF-AUTH-011",
+      "tipo": "MATRIZ",
+      "rotulo": "RF-IDF-AUTH-011: linha na matriz de rastreabilidade",
+      "situacao": "ausente",
+      "rfs": [
+        "RF-IDF-AUTH-011"
+      ],
+      "ausente": true,
+      "detalhes": []
+    },
+    {
+      "chave": "CONTRATO:EVT-InviteExpired",
+      "tipo": "CONTRATO",
+      "rotulo": "EVT-InviteExpired (fora do catálogo)",
+      "situacao": "ausente",
+      "rfs": [
+        "RF-IDF-CONVITE-005"
+      ],
+      "ausente": true,
+      "detalhes": []
+    },
+    {
+      "chave": "CONTRATO:EVT-MemberLeft",
+      "tipo": "CONTRATO",
+      "rotulo": "EVT-MemberLeft (fora do catálogo)",
+      "situacao": "ausente",
+      "rfs": [
+        "RF-IDF-FAMILIA-008"
+      ],
+      "ausente": true,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Fab",
+      "tipo": "COMP",
+      "rotulo": "Componente Fab",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-FAMILIA-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:NavigationRail",
+      "tipo": "COMP",
+      "rotulo": "Componente NavigationRail",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-FAMILIA-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:identidade-e-familia/ConviteWeb",
+      "tipo": "TELA",
+      "rotulo": "Tela ConviteWeb",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-CONVITE-004"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:identidade-e-familia/FamiliaAdaptativa",
+      "tipo": "TELA",
+      "rotulo": "Tela FamiliaAdaptativa",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-FAMILIA-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA-AUSENTE:cadastro-de-membros",
+      "tipo": "TELA",
+      "rotulo": "Telas da capacidade cadastro-de-membros (não desenhadas)",
+      "situacao": "ausentes",
+      "rfs": [
+        "RF-IDF-MEMBRO-005"
+      ],
+      "ausente": true,
+      "detalhes": [
+        "MEMBRO-005 Uso do app pelo menor com conta vinculada"
+      ]
+    }
+  ],
+  "por_tipo": {
+    "MOD": {
+      "total": 1,
+      "aprovado": 0,
+      "em_revisao": 1,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "PQ": {
+      "total": 18,
+      "aprovado": 10,
+      "em_revisao": 8,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "RF": {
+      "total": 44,
+      "aprovado": 0,
+      "em_revisao": 2,
+      "rascunho": 42,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "CAP": {
+      "total": 4,
+      "aprovado": 0,
+      "em_revisao": 4,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "TELA": {
+      "total": 11,
+      "aprovado": 0,
+      "em_revisao": 11,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "FLUXO": {
+      "total": 4,
+      "aprovado": 0,
+      "em_revisao": 4,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "COMP": {
+      "total": 17,
+      "aprovado": 0,
+      "em_revisao": 17,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "ADR": {
+      "total": 10,
+      "aprovado": 9,
+      "em_revisao": 1,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    }
+  },
+  "falhas_por_check": {
+    "Requisito aprovado": 44,
+    "Telas aprovadas": 37,
+    "Componentes aprovados": 37,
+    "Schema em codigo/contratos": 35,
+    "ADRs aprovados": 2,
+    "Linha na matriz de rastreabilidade": 2,
+    "Tela desenhada": 3,
+    "Sem sugestão a confirmar": 7,
+    "Contratos no catálogo": 2
+  },
+  "pqs_abertas": [
+    {
+      "id": "IDF-P-04",
+      "titulo": "Menor que passa a ter conta Google: o responsável pode revogar o vínculo? O que acontece na maioridade?",
+      "sugestao": "O responsável pode desvincular a qualquer momento. Como não se coleta data de nascimento, não há transição automática: o responsável converte o perfil em adulto manualmente"
+    },
+    {
+      "id": "IDF-P-10",
+      "titulo": "A família tem um nome próprio?",
+      "sugestao": "Sim, padrão \"Família de {primeiro nome de quem criou}\", editável por administrador"
+    },
+    {
+      "id": "IDF-P-11",
+      "titulo": "O que acontece com os dados de quem sai ou é removido (metas, progresso, receitas criadas)? E com os dados de um menor removido?",
+      "sugestao": "Dados pessoais de saúde do membro deixam a família (exclusão ou exportação conforme política de privacidade); conteúdo compartilhado, como receitas, permanece na família. Menor removido: perfil e dados excluídos"
+    },
+    {
+      "id": "IDF-P-14",
+      "titulo": "Existe limite de membros por família?",
+      "sugestao": "Sem limite funcional; limites técnicos em RNF"
+    },
+    {
+      "id": "IDF-P-15",
+      "titulo": "O convidado pode recusar o convite explicitamente?",
+      "sugestao": "Não; ele simplesmente não aceita e o convite expira"
+    },
+    {
+      "id": "IDF-P-16",
+      "titulo": "Contas Google de menores (ex.: supervisionadas pelo Family Link) podem entrar como adultos? Há idade mínima para aceitar convite de adulto?",
+      "sugestao": "Contas de menores só entram como vínculo de um perfil de menor; a idade mínima é definida em privacidade"
+    },
+    {
+      "id": "IDF-P-17",
+      "titulo": "No web-app (sem folha de compartilhamento em muitos navegadores de computador), como o convite é compartilhado?",
+      "sugestao": "Usar o compartilhamento do sistema quando o navegador oferecer; senão, botão \"Copiar link\""
+    },
+    {
+      "id": "IDF-P-18",
+      "titulo": "A mensagem de convite indisponível pode citar quem convidou? (Citar o nome contradiz a regra de mensagem idêntica para todos os casos, já que o token inexistente não pode revelar nomes.)",
+      "sugestao": "Não: mensagem única sem nomes, \"Peça a quem enviou o link para compartilhar um novo convite\" (como no protótipo `1-auth-e-convite`)"
+    }
+  ],
+  "adiadas": [
+    {
+      "id": "ADI-003",
+      "item": "Revisão do módulo 01: identidade e família (RFs)",
+      "falta": "Aprovar os RFs do módulo. As decisões das PQ-020 a 026, 028, 030, 051, 059 e 060 já foram aplicadas nele",
+      "estado": "adiado (2026-12-07)",
+      "retomar": "`IMPL:identidade`"
+    },
+    {
+      "id": "ADI-008",
+      "item": "PQ-063: administradores e IdP do backoffice",
+      "falta": "Quem são os administradores iniciais; IdP (usuário e senha + MFA no pool, ou Google corporativo federado); papéis de operador; capacidade `gestao-de-operadores`",
+      "estado": "adiado (2026-12-07)",
+      "retomar": "`IMPL:web-admin-app`"
+    }
+  ],
+  "avisos": [],
+  "revisao_adiada": true,
+  "alterados_desde_decisao": []
+}

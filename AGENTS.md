@@ -60,6 +60,7 @@ Quanto menor o número do nível, maior a autoridade. Em caso de conflito, **o n
 | 3 | `04-componentes` (docs) e `codigo/` (implementação) | Como cada parte é implementada | Implementa o que os níveis acima definem |
 | 4 | `05-design`, `06-qualidade`, `07-devops` | Como se apresenta, se verifica e se entrega | Apoio transversal; deriva dos níveis 0 a 3 |
 | — | `08-governanca` | Como o projeto é conduzido | Registro; não define comportamento do produto |
+| — | `10-revisoes-de-requisitos` | O que foi auditado, aprovado ou rejeitado em cada rodada de revisão de um módulo | Registro; a decisão é propagada para a casa do artefato (`01`, `03`, `05`) |
 | — | `09-memoria-multi-sessao`, `98-prompt` | O que cada iteração fez e pediu | Memória de trabalho; nunca prevalece sobre `00`–`08` |
 
 Regras de hierarquia:
@@ -98,6 +99,7 @@ myfamilypal/
 ├── 07-devops/                     ambientes, ci-cd, infra como código, operação
 ├── 08-governanca/                 riscos, backlog e perguntas em aberto, atas e decisões, pesquisas
 ├── 09-memoria-multi-sessao/       log de cada iteração, resumo, decisões adiadas e regras de aging
+├── 10-revisoes-de-requisitos/     auditoria de prontidão e revisão holística por módulo (skills auditar/revisar-requisito)
 ├── 98-prompt/                     prompts brutos de cada iteração
 ├── .github/                       templates de PR por aplicação (Definition of Done) e workflows (ADR-0036)
 └── codigo/                        monorepo (ver codigo/README.md)
@@ -133,6 +135,7 @@ Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page
 | `07-devops` | Pipelines, ambientes, infra, runbooks globais | Runbook de um único componente (fica em `04-componentes/<c>/docs/runbook`) |
 | `08-governanca` | Riscos, backlog, registro de perguntas em aberto, atas, pesquisas | Qualquer requisito vigente |
 | `09-memoria-multi-sessao` | Log por iteração, resumo do estado atual | Requisitos ou decisões (só links para eles) |
+| `10-revisoes-de-requisitos` | Auditorias de prontidão, páginas e decisões das rodadas de revisão por módulo (`estado.json`, `resumo.md`) | Requisitos, ADRs ou design (só o registro das decisões sobre eles) |
 
 ## 4. Como o conteúdo progride entre pastas
 
@@ -150,7 +153,7 @@ O fluxo normal desce na hierarquia. Cada transição tem um critério de passage
 06-qualidade  (rastreabilidade atualizada) → 07-devops (entrega em dev, depois prod)
 ```
 
-`05-design` acompanha as etapas 01 a 04. **Só componentes, telas e fluxos em `3-aprovado/` podem ser implementados**; a etapa muda com `05-design/_ferramentas/design_status.py` (ciclo em `05-design/README.md`). `08-governanca` registra o que aconteceu em qualquer etapa. `09-memoria-multi-sessao` registra cada iteração de trabalho.
+`05-design` acompanha as etapas 01 a 04. **Só componentes, telas e fluxos em `3-aprovado/` podem ser implementados**; a etapa muda com `05-design/_ferramentas/design_status.py` (ciclo em `05-design/README.md`). Para revisar um módulo de uma vez (RF, perguntas, ADRs, componentes, telas e fluxos), use as skills `/auditar-requisito` e `/revisar-requisito` (`10-revisoes-de-requisitos/README.md`). `08-governanca` registra o que aconteceu em qualquer etapa. `09-memoria-multi-sessao` registra cada iteração de trabalho.
 
 ### Critérios de passagem
 

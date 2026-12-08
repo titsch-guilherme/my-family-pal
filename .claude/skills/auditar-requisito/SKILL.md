@@ -1,0 +1,37 @@
+---
+name: auditar-requisito
+description: Audita um módulo de requisitos funcionais do My Family Pal (pasta de 01-requisitos-funcionais, ex. 01-identidade-e-familia) e gera um HTML de rastreabilidade com o que falta, por RF e por artefato (histórias e Gherkin, aprovação do RF, perguntas em aberto, uso via assistente, matriz, ADRs, contratos e schemas, telas, componentes e fluxos do design system), para o módulo ficar disponível para desenvolvimento. Use quando pedirem auditoria, prontidão, "o que falta", gaps ou status de aprovação de um requisito ou módulo.
+---
+
+# Auditar requisito (prontidão para desenvolvimento)
+
+Gera a fotografia de **o que falta** para os RFs de um módulo ficarem prontos para desenvolvimento e guarda a evolução em `10-revisoes-de-requisitos/<modulo>/`. Processo completo, critérios e fontes: `10-revisoes-de-requisitos/README.md`.
+
+## Entrada
+
+O argumento é o módulo: `01-identidade-e-familia`, `identidade-e-familia`, `01`, `IDF` ou o caminho `01-requisitos-funcionais/<modulo>`. Sem argumento, pergunte qual módulo (liste as pastas de `01-requisitos-funcionais/`, sem `_template-modulo`).
+
+## Passos
+
+1. Na raiz do repositório, rode:
+   ```sh
+   python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py auditar <modulo>
+   ```
+   O script lê as fontes (capacidades, histórias, regras, uso via assistente, matriz de `06-qualidade/rastreabilidade`, ADRs, catálogo de contratos, `codigo/contratos`, telas/componentes/fluxos de `05-design` por etapa, `decisoes-adiadas.md` e o `estado.json` das revisões) e escreve:
+   - `10-revisoes-de-requisitos/<modulo>/auditorias/AAAA-MM-DD-auditoria.html` (e `.json`);
+   - a entrada da auditoria em `estado.json` e a seção gerada do `README.md` do módulo.
+2. Leia a saída do terminal (prontidão, principais bloqueios, falhas por verificação, decisões adiadas, avisos). Se precisar de detalhe, use `coletar <modulo>` (JSON) em vez de ler o HTML.
+3. Confira os avisos da coleta e ligações que pareçam erradas (ex.: tela que não cita um RF que desenha, RF sem linha na matriz). O erro está na **fonte**: aponte a correção, sem editar níveis superiores para "passar" na auditoria (`AGENTS.md` §2 e §7).
+4. Entregue ao usuário o caminho do HTML (link markdown) e um resumo curto:
+   - `X de Y` RFs prontos e a evolução em relação à auditoria anterior, se houver;
+   - os 5 a 8 artefatos que mais destravam RFs (tabela "O que falta, por artefato"), separando **ausentes** (precisam ser criados) de **existentes aguardando aprovação**;
+   - perguntas a confirmar e decisões adiadas que bloqueiam;
+   - itens alterados depois da última decisão (precisam de nova revisão).
+5. Sugira o próximo passo: em geral, uma rodada de revisão holística com `/revisar-requisito <modulo>`, começando pelos componentes (telas só são aprovadas com componentes aprovados; fluxos, com telas aprovadas).
+
+## Regras
+
+- A auditoria não altera documentos fora de `10-revisoes-de-requisitos/`. Não mova designs nem mude status aqui.
+- Uma auditoria por dia por módulo: rodar de novo no mesmo dia substitui a do dia.
+- Os HTMLs são gerados: não edite à mão; mude a fonte ou o script.
+- Se o pedido envolver mais de um módulo, rode uma auditoria por módulo.

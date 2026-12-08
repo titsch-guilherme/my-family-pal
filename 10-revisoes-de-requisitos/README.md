@@ -1,0 +1,109 @@
+---
+id: REV-README
+status: proposto
+deriva_de: [AGENTS.md, 01-requisitos-funcionais, 05-design/README.md, 06-qualidade/rastreabilidade, 98-prompt/2026-12-08-005-revisao-estruturada-requisitos.md]
+afeta: [01-requisitos-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design, .claude/skills]
+atualizado: 2026-12-07
+---
+
+# 10-revisoes-de-requisitos
+
+Registro das **auditorias de prontidão** e das **revisões holísticas** de cada módulo de requisitos funcionais. Guarda o histórico de quem aprovou ou rejeitou o quê, quando e com qual feedback, e mostra a evolução de cada módulo até ficar pronto para desenvolvimento.
+
+Nível na hierarquia: **registro** (como `08-governanca`). Esta pasta não define requisito, decisão nem design: só aponta para eles e guarda as decisões do responsável. A casa de cada artefato continua sendo a dele (`01`, `03`, `05`, `06`); ao aprovar, a decisão é **propagada** para lá.
+
+## As duas skills
+
+| Skill | Comando | O que gera |
+|---|---|---|
+| [`auditar-requisito`](../.claude/skills/auditar-requisito/SKILL.md) | `/auditar-requisito 01-identidade-e-familia` | `auditorias/AAAA-MM-DD-auditoria.html`: o que falta, por RF e por artefato, para o módulo ficar disponível para desenvolvimento |
+| [`revisar-requisito`](../.claude/skills/revisar-requisito/SKILL.md) | `/revisar-requisito 01-identidade-e-familia` | `revisoes/AAAA-MM-DD-rNN/revisao.html`: requisito, perguntas, ADRs, componentes, telas e fluxos numa só página, com aprovar / rejeitar / feedback por item; depois registra as decisões |
+
+As duas usam o mesmo script, só com a biblioteca padrão do Python:
+
+```sh
+python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py auditar   <modulo>
+python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py revisar   <modulo> [--revisor "Nome"]
+python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar <modulo> <decisoes.json> [--propagar]
+python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py coletar   <modulo>   # inventário + auditoria em JSON
+```
+
+`<modulo>` aceita `01-identidade-e-familia`, `identidade-e-familia`, `01` ou a sigla (`IDF`).
+
+## De onde vem cada ligação (nada é copiado à mão)
+
+| Ligação | Fonte |
+|---|---|
+| RFs, título, origem, status | Tabela "Requisitos" do `README.md` de cada capacidade |
+| História e critérios de aceite | `historias-de-usuario/README.md` (seção `### RF-…`, blocos `gherkin`) |
+| Regras de negócio do RF | Coluna "Requisitos" de `regras-de-negocio/README.md` |
+| Uso via assistente | `uso-via-assistente/README.md` da capacidade |
+| Perguntas em aberto e sugestões | Tabela "Perguntas em aberto" do módulo; marcas `[sugestão XXX-P-NN]` nos RFs |
+| ADRs, contratos, RNF de cada RF | Matriz de [`06-qualidade/rastreabilidade`](../06-qualidade/rastreabilidade/README.md); status do ADR no front matter e no índice |
+| Contratos no catálogo / schema | `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-*.md` / `codigo/contratos/<servico>/**/<Nome>.v<major>.json` |
+| Telas do RF e componentes da tela | Linha "Requisitos" e `componentes:` do `README.md` de cada tela em `05-design/telas/<etapa>/<modulo>/` |
+| Fluxos do RF | Linha "Requisitos" e `telas:` do fluxo em `05-design/fluxos/<etapa>/<modulo>/` |
+| Decisões adiadas | [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) |
+
+Se uma ligação aparece errada na auditoria, corrija a **fonte** (ex.: a linha "Requisitos" da tela ou a matriz) e rode de novo.
+
+## Quando um RF está pronto para desenvolvimento
+
+Sem nenhuma verificação em **falta** (os avisos não bloqueiam). Critérios do `AGENTS.md` §4 e do ciclo de `05-design/README.md`:
+
+| Grupo | Verificação | Falta quando |
+|---|---|---|
+| Requisito | História com critérios de aceite | Sem seção ou sem Gherkin |
+| | Requisito aprovado | Status `rascunho`/`proposto` e sem aprovação numa rodada (ou rejeitado) |
+| | Sem sugestão a confirmar | O RF usa `[sugestão XXX-P-NN]` ainda não decidida |
+| | Uso via assistente | Documento vazio (invariante 5) |
+| Arquitetura | Linha na matriz | RF ausente de `06-qualidade/rastreabilidade` |
+| | ADRs aprovados | Algum ADR da linha não está `aprovado` |
+| | Contratos no catálogo | `pendente`, `(lacuna)` ou contrato fora do catálogo |
+| | Schema em `codigo/contratos` | Contrato sem `<Nome>.v<major>.json` |
+| Design | Tela desenhada | RF com interface (and/ios/web/admin/land) sem tela que o cite |
+| | Telas aprovadas | Tela fora de `3-aprovado/` |
+| | Componentes aprovados | Componente de alguma tela fora de `3-aprovado/` |
+
+Avisos: RF sem regra de negócio, não citado no uso via assistente, RNF não encontrado, fluxo ausente ou não aprovado.
+
+## Ciclo de uma rodada de revisão
+
+1. `revisar` cria `revisoes/AAAA-MM-DD-rNN/revisao.html` e `itens.json` (o hash do conteúdo de cada item no momento da revisão).
+2. Sirva a raiz do repositório (`python3 -I -m http.server 8000`) e abra `http://localhost:8000/10-revisoes-de-requisitos/<modulo>/revisoes/<rodada>/revisao.html`. Pelo servidor, os protótipos das telas e as prévias dos componentes aparecem dentro da página.
+3. O responsável marca cada item como **Aprovar**, **Rejeitar (retrabalho)** ou **Pendente**, com feedback. As decisões ficam no navegador até clicar em **Exportar decisões** (`decisoes.json`).
+4. `registrar` grava o `decisoes.json` na pasta da rodada, atualiza `estado.json` (decisão atual + histórico de cada item) e escreve `resumo.md` (retrabalho, aprovados, comentários).
+5. Com a confirmação do responsável, `registrar --propagar` leva as aprovações às casas de cada artefato:
+   - RF aprovado → coluna Status da tabela da capacidade vira `aprovado` (rejeitado depois de aprovado volta a `proposto`);
+   - ADR aprovado → `status: aprovado` + `aprovado_em` no ADR e na linha do índice;
+   - componente, tela e fluxo aprovados → `05-design/_ferramentas/design_status.py mover … aprovado`, em ordem (componentes, telas, fluxos). O script recusa tela com componente não aprovado e fluxo com tela não aprovada; o erro é mostrado e o item fica para a próxima rodada. Design rejeitado depois de aprovado volta para `2-em-revisao`;
+   - perguntas em aberto, capacidades e o módulo ficam como ações **manuais** (ata, registro de perguntas, `decisoes-adiadas.md`), listadas na saída.
+6. Rode `auditar` de novo para fechar a rodada com a nova fotografia da prontidão.
+
+**Mudou depois da decisão?** Cada decisão guarda o hash do conteúdo revisado (sem front matter e sem o nome da pasta de etapa). Se o item mudar, a auditoria o lista em "Alterados depois da última decisão" e a próxima página de revisão mostra o aviso: a aprovação antiga não vale mais.
+
+## Estrutura
+
+```
+10-revisoes-de-requisitos/
+├── README.md                          este arquivo
+├── _ferramentas/revisao_requisitos.py coleta, auditoria, página de revisão, registro e propagação
+└── <modulo>/                          ex.: 01-identidade-e-familia
+    ├── README.md                      prontidão atual, auditorias e rodadas (seção gerada)
+    ├── estado.json                    decisão atual e histórico por item (RF, PQ, ADR, componente, tela, fluxo…)
+    ├── auditorias/AAAA-MM-DD-auditoria.{html,json}   uma por dia (a do mesmo dia é substituída)
+    └── revisoes/AAAA-MM-DD-rNN/
+        ├── revisao.html               página da rodada (fotografia; não é regerada)
+        ├── itens.json                 itens e hashes revisados
+        ├── decisoes.json              exportado da página
+        └── resumo.md                  resultado e retrabalho
+```
+
+Chaves dos itens em `estado.json`: `MOD:<modulo>`, `CAP:<capacidade>`, `RF:<id>`, `PQ:<id>`, `ADR:ADR-NNNN`, `COMP:<Componente>`, `TELA:<modulo>/<Tela>`, `FLUXO:<modulo>/<fluxo>`.
+
+## Módulos
+
+| Módulo | Situação |
+|---|---|
+| [`01-identidade-e-familia`](01-identidade-e-familia/README.md) | Auditoria inicial e rodada `r01` geradas em 2026-12-07 |
+| `02-alimentacao`, `03-saude-e-exercicios`, `04-assistente-ia`, `05-backoffice` | Sem auditoria ainda (a pasta é criada na primeira execução) |
