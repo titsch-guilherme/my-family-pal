@@ -176,7 +176,7 @@ Quando a implementação revela algo que os níveis superiores não previam:
 3. Após aprovação, desça a mudança pelo fluxo normal.
 4. Nunca resolva só no código e deixe a documentação superior desatualizada.
 
-**Mudança em algo já validado** (história, cenário, regra de negócio, contrato, tela, componente ou fluxo de um RF com registro em `06-qualidade/validacoes`): a mudança é feita na casa do artefato, e o registro fica **⚠ revalidar** sozinho, pelo hash. O PR da mudança cola a saída de `validacao.py impacto`. O PR de código reexecuta ou justifica cada critério afetado e fecha a rodada com `validacao.py revalidar`. Nada da validação anterior é apagado. Regras em `06-qualidade/validacoes/README.md` ("Revisitar a validação quando algo muda").
+**Mudança em algo já validado** (história, cenário, regra de negócio, contrato, tela, componente ou fluxo de um RF com registro em `06-qualidade/validacoes`): a mudança é feita na casa do artefato, e o registro fica **⚠ revalidar** sozinho, pelo hash. Se o item estava aprovado numa rodada de revisão, **a aprovação é invalidada** pelo mesmo hash: a auditoria deixa de contá-lo, e `revisao_requisitos.py reabrir <modulo> --propagar` (com o OK do responsável) volta o status (RF → `proposto`, design → `2-em-revisao`) para a próxima rodada. O PR da mudança cola a saída de `validacao.py impacto`. O PR de código reexecuta ou justifica cada critério afetado e fecha a rodada com `validacao.py revalidar`. Nada da validação anterior é apagado. Regras em `06-qualidade/validacoes/README.md` ("Revisitar a validação quando algo muda").
 
 ## 5. Receitas por tipo de mudança
 

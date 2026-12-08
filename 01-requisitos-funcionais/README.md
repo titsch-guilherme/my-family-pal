@@ -36,7 +36,7 @@ Um RF com registro em [`06-qualidade/validacoes`](../06-qualidade/validacoes/REA
    ```sh
    python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py impacto <modulo>
    ```
-4. Se o RF estava `aprovado`, a mudança passa por nova rodada de revisão ([`10-revisoes-de-requisitos`](../10-revisoes-de-requisitos/README.md): a decisão antiga deixa de valer pelo hash). A revalidação é feita no PR de código que implementa a mudança (`validacao.py revalidar`), e até lá o RF aparece como **⚠ revalidar** na matriz e não passa no portão G3.
+4. **Se o RF estava `aprovado`, a aprovação é invalidada:** a auditoria deixa de contá-lo como aprovado, e o RF deixa de estar pronto para desenvolvimento. Rode `python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir <modulo>` e, com o OK do responsável, `--propagar` (status → `proposto`, histórico preservado em `estado.json`). O RF volta na próxima rodada de revisão ([`10-revisoes-de-requisitos`](../10-revisoes-de-requisitos/README.md#item-aprovado-que-muda-a-aprovação-é-invalidada)). O mesmo vale para a capacidade quando muda uma regra de negócio. A revalidação é feita no PR de código que implementa a mudança (`validacao.py revalidar`), e até lá o RF aparece como **⚠ revalidar** na matriz e não passa no portão G3.
 5. RF que deixa de existir: `obsoleto` na tabela da capacidade, e o registro de validação **fica** como prova histórica ([regras de revisitar](../06-qualidade/validacoes/README.md#revisitar-a-validação-quando-algo-muda)).
 
 ## Módulos atuais

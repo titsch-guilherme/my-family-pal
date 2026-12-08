@@ -10,3 +10,7 @@ adicione issa informaçao na seçao de qualidade para que esse rastreio seja fei
 Pode usar a mesma Branch, um outro ponto a considerar, como as evidências de validação são reservadas quando um requisito é alterado, um componente do design system uma tela de um fluxo ...
 
 Definir as regras dentro da estruturas de requisitos para revisitar as evidências ao serem alterados, mantendo a rastreabilidade
+
+---
+
+Também considere as skill criadas no pr anterior, um requisito alterado tbm invalida os dias de requisitos aprovado

@@ -148,7 +148,7 @@ Uma validação vale para a **versão** dos artefatos que ela cobriu. O hash é 
 5. **Enquanto estiver ⚠ revalidar**, o RF não passa no portão **G3** (`verificar --estrito`). Em PRs comuns é só aviso, para não travar a evolução do design e dos requisitos.
 6. **Falha na reexecução** → `status_teste: regrediu` até passar de novo. A falha fica registrada na tabela 2.
 7. **RF obsoleto:** o registro fica, com `status: obsoleto` e o motivo em "Desvios". Ele não é apagado junto com o requisito, porque é a prova do que existiu.
-8. **Design que volta para revisão** (`05-design`, regra "mudou depois de aprovado") e **decisão de revisão invalidada** (`10-revisoes-de-requisitos`, "mudou depois da decisão") são a mesma mudança vista de outro lugar: o hash que reabre a aprovação é o mesmo que marca a validação.
+8. **Aprovação e validação caem juntas.** O hash que marca ⚠ revalidar aqui é o mesmo que invalida a aprovação do item em `10-revisoes-de-requisitos` ([item aprovado que muda](../../10-revisoes-de-requisitos/README.md#item-aprovado-que-muda-a-aprovação-é-invalidada)): o RF volta para `proposto` (`reabrir --propagar`), passa por nova rodada de revisão e só então é revalidado. Reaprovar não revalida, e revalidar não reaprova: são dois registros, um em `10-revisoes-de-requisitos/<modulo>/estado.json` e outro aqui.
 
 ## O que o `verificar` confere
 

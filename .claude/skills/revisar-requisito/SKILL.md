@@ -16,6 +16,7 @@ O módulo aceita `01-identidade-e-familia`, `identidade-e-familia`, `01`, `IDF` 
 
 ## Fase A — gerar a rodada
 
+0. Antes de gerar, rode `python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir <modulo>`. Se houver itens aprovados que mudaram depois, a aprovação deles não vale mais: mostre a lista e, com o OK do responsável, rode `reabrir <modulo> --propagar` (RF → `proposto`, design → `2-em-revisao`, `invalidado` no histórico) para que entrem nesta rodada já no status certo. Se algum desses RFs tem registro em `06-qualidade/validacoes`, rode `validacao.py impacto <modulo>` e informe os RFs que ficam ⚠ revalidar.
 1. Rode na raiz do repositório:
    ```sh
    python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py revisar <modulo> [--revisor "Nome"]
@@ -51,4 +52,6 @@ O módulo aceita `01-identidade-e-familia`, `identidade-e-familia`, `01`, `IDF` 
 
 - Nunca aprove, rejeite ou exporte decisões em nome do responsável; a página é dele.
 - Não edite `revisao.html`, `itens.json`, `decisoes.json` nem `estado.json` à mão: são o registro da rodada.
+- Aprovação vale para o conteúdo revisado. Item aprovado que muda tem a aprovação invalidada (auditoria e `reabrir`). Nunca restaure o status `aprovado` à mão: a reaprovação vem de uma nova rodada.
+- Reaprovar um RF não revalida o código: se ele tem registro de validação, a revalidação é feita no PR de código (`/validar-requisito`).
 - Ao final de uma rodada registrada, siga o `AGENTS.md` §7 (log da iteração em `09-memoria-multi-sessao/logs/`, `RESUMO.md`, rastreabilidade) se houve propagação.
