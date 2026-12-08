@@ -20,7 +20,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 | Filtro de **uma** opção sobre o mesmo conteúdo (objetivo exibido, período) | `mfp-segmented` com botões (`aria-pressed`) |
 | 5 ou mais opções, rótulos longos ou lista que rola (dias da semana, categorias) | `mfp-tabs` (`role="tablist"`) |
 | Filtros que se **combinam** (sem peixe + rápido) | [Chip](../Chip/README.md), não SegmentedControl |
-| Destinos principais do app | [TabBar](../TabBar/README.md) / [NavigationRail](../NavigationRail/README.md) |
+| Destinos principais do app | [TabBar](../../3-aprovado/TabBar/README.md) / [NavigationRail](../../3-aprovado/NavigationRail/README.md) |
 
 ## Anatomia
 

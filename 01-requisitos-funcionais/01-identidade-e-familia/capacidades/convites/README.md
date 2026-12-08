@@ -3,7 +3,7 @@ id: CAP-IDF-CONVITE
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, landing-page, api-agente, servico-identidade-familia]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # convites
@@ -23,19 +23,19 @@ Administrador (quem convida), convidado, responsável pelo menor (convite de ví
 | ID | Título | Origem | Status |
 |---|---|---|---|
 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É menor de idade" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | pedido (iteração 3), protótipo `Convite`; (decidido em 2026-12-07, PQ-051) | rascunho |
-| RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | pedido (iteração 3), protótipo `Compartilhar` | rascunho |
+| RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | pedido (iteração 3), protótipo `Compartilhar` | aprovado |
 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | protótipo `Familia` | rascunho |
 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | protótipo; (decidido em 2026-12-07, PQ-021) | rascunho |
-| RF-IDF-CONVITE-005 | Validade e uso único do convite | (decidido em 2026-12-07, PQ-020) | rascunho |
-| RF-IDF-CONVITE-006 | Compartilhar de novo um convite pendente | derivado de RF-IDF-CONVITE-003 | rascunho |
-| RF-IDF-CONVITE-007 | Cancelar convite pendente | derivado de RF-IDF-CONVITE-003 | rascunho |
-| RF-IDF-CONVITE-008 | Gerar novo convite após expirar | derivado de RF-IDF-CONVITE-005 | rascunho |
-| RF-IDF-CONVITE-009 | Tela de aceite: convite válido | protótipo `AceitarConvite` | rascunho |
-| RF-IDF-CONVITE-010 | Aceitar convite | protótipo `AceitarConvite` | rascunho |
-| RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | protótipo `AceitarConvite` | rascunho |
-| RF-IDF-CONVITE-012 | Convidado já é membro desta família | derivado | rascunho |
-| RF-IDF-CONVITE-013 | Convidado já é membro de outra família | (decidido em 2026-12-07, PQ-023) | rascunho |
-| RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de menor | protótipo `Menor` | rascunho |
+| RF-IDF-CONVITE-005 | Validade e uso único do convite | (decidido em 2026-12-07, PQ-020) | aprovado |
+| RF-IDF-CONVITE-006 | Compartilhar de novo um convite pendente | derivado de RF-IDF-CONVITE-003 | aprovado |
+| RF-IDF-CONVITE-007 | Cancelar convite pendente | derivado de RF-IDF-CONVITE-003 | aprovado |
+| RF-IDF-CONVITE-008 | Gerar novo convite após expirar | derivado de RF-IDF-CONVITE-005 | aprovado |
+| RF-IDF-CONVITE-009 | Tela de aceite: convite válido | protótipo `AceitarConvite` | aprovado |
+| RF-IDF-CONVITE-010 | Aceitar convite | protótipo `AceitarConvite` | aprovado |
+| RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | protótipo `AceitarConvite` | aprovado |
+| RF-IDF-CONVITE-012 | Convidado já é membro desta família | derivado | aprovado |
+| RF-IDF-CONVITE-013 | Convidado já é membro de outra família | (decidido em 2026-12-07, PQ-023) | aprovado |
+| RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de menor | protótipo `Menor` | aprovado |
 | RF-IDF-CONVITE-015 | Compartilhar convite no web-app | [sugestão IDF-P-17] | rascunho |
 
 ## Documentos

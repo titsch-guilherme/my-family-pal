@@ -16,7 +16,7 @@ Protótipo: [`Login.dc.html`](Login.dc.html) (abrir por um servidor local, ver [
 |---|---|
 | Estados (`?state=`) | `primeiro` (→ Criar sua família), `comFamilia` (→ Início), `carregando`, `erro`, `sessao`, `bloqueada` |
 | Requisitos | RF-IDF-AUTH-002 a -007, -009 |
-| Componentes do design system | [Button](../../../../design-system/componentes/2-em-revisao/Button/README.md), [Avatar](../../../../design-system/componentes/2-em-revisao/Avatar/README.md), [ProgressBar](../../../../design-system/componentes/2-em-revisao/ProgressBar/README.md), [Banner](../../../../design-system/componentes/2-em-revisao/Banner/README.md) |
+| Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md) |
 | Classes usadas | `mfp-button--google --lg --block` (+ `aria-busy` e `mfp-spinner`), `mfp-avatar-stack` + `mfp-avatar--tone-1..4`, `mfp-text-display`, `mfp-banner--danger|info|warning`, `mfp-link` |
 
 Visão do módulo, rastreabilidade e pontos a confirmar: [`identidade-e-familia.md`](../../../identidade-e-familia.md).

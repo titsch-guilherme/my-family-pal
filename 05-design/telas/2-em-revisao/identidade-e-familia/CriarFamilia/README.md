@@ -16,7 +16,7 @@ Protótipo: [`CriarFamilia.dc.html`](CriarFamilia.dc.html) (abrir por um servido
 |---|---|
 | Estados (`?state=`) | `padrao`, `vazio`, `criando`, `erro`, `removido`, `sairConta` |
 | Requisitos | RF-IDF-FAMILIA-001, -003; RF-IDF-AUTH-005, -008 |
-| Componentes do design system | [Button](../../../../design-system/componentes/2-em-revisao/Button/README.md), [IconButton](../../../../design-system/componentes/2-em-revisao/IconButton/README.md), [Field](../../../../design-system/componentes/2-em-revisao/Field/README.md), [Avatar](../../../../design-system/componentes/2-em-revisao/Avatar/README.md), [ProgressBar](../../../../design-system/componentes/2-em-revisao/ProgressBar/README.md), [Banner](../../../../design-system/componentes/2-em-revisao/Banner/README.md), [Sheet](../../../../design-system/componentes/2-em-revisao/Sheet/README.md) |
+| Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Field](../../../../design-system/componentes/2-em-revisao/Field/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md) |
 | Classes usadas | `mfp-field`, `mfp-banner--info|warning|danger`, `mfp-button--primary --lg --block` (desativado sem nome), `mfp-button--text`, `mfp-icon-button` + `mfp-avatar--sm`, `mfp-dialog` |
 
 Visão do módulo, rastreabilidade e pontos a confirmar: [`identidade-e-familia.md`](../../../identidade-e-familia.md).

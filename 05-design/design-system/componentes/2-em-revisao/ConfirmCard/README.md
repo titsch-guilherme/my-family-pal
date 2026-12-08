@@ -36,9 +36,9 @@ Princípios gerais em [`conversa-com-assistente`](../../../../conversa-com-assis
 
 | Variante | Classe | Uso | Botões |
 |---|---|---|---|
-| Comum | `mfp-confirm-card` | Criar, alterar ou registrar dados ("Trocar o jantar de quarta", "Registrar 54,2 kg para o Pedro") | [Button](../Button/README.md) `--primary` "Confirmar" + `--outline` "Cancelar" |
+| Comum | `mfp-confirm-card` | Criar, alterar ou registrar dados ("Trocar o jantar de quarta", "Registrar 54,2 kg para o Pedro") | [Button](../../3-aprovado/Button/README.md) `--primary` "Confirmar" + `--outline` "Cancelar" |
 | Destrutiva | `mfp-confirm-card--destructive` | Excluir, remover membro, cancelar convite: cabeçalho "Ação que não pode ser desfeita" em `danger-fg` | `--danger` com o verbo ("Excluir") + `--outline` "Cancelar" |
-| Resolvida | `mfp-confirm-card--resolved` | Depois da decisão, expirada ou resolvida em outro lugar | Sem botões; [Badge](../Badge/README.md) `--success` "Confirmado", neutro "Cancelado" ou "Expirado", com quem e quando |
+| Resolvida | `mfp-confirm-card--resolved` | Depois da decisão, expirada ou resolvida em outro lugar | Sem botões; [Badge](../../3-aprovado/Badge/README.md) `--success` "Confirmado", neutro "Cancelado" ou "Expirado", com quem e quando |
 
 ## Estados
 

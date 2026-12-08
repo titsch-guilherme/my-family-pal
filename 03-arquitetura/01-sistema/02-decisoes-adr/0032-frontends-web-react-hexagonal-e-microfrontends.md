@@ -1,9 +1,10 @@
 ---
 id: ADR-0032
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-07-003-apps-arch.md (itens 3, 3.1 e 6 do pedido), ADR-0021, ADR-0004, ADR-0003, ADR-0026, ADR-0031, ADR-0034, 02-requisitos-nao-funcionais/01-sistema/manutenibilidade, 02-requisitos-nao-funcionais/01-sistema/desempenho]
 afeta: [web-app, web-admin-app, landing-page, codigo/apps/web-app, codigo/pacotes, codigo/infra, 07-devops/ci-cd, 06-qualidade/estrategia-de-testes]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
+aprovado_em: 2026-12-08   # revisão holística (01-identidade-e-familia)
 ---
 
 # ADR-0032 — Frontends web: React 19.3.1 em Node 26.14.0, arquitetura hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2

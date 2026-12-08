@@ -49,7 +49,7 @@ Ajuda ou  (!) Erro: como corrigir ← mfp-field__help / mfp-field__error, 12 px
 | Foco | Borda e anel de 2 px `border-focus` | `:focus-visible` (`.is-focus`) |
 | Desativado | `bg-subtle`, texto `text-disabled`, borda tracejada `border-strong`. A ajuda diz por quê | `:disabled` |
 | Somente leitura | `bg-subtle`, borda `border-default`; texto continua `text-primary` e selecionável | `readonly` |
-| Carregando | Não há estado próprio. Validação remota mostra `mfp-spinner` no lugar de `mfp-field__trailing`; o envio carrega no [Button](../Button/README.md) | — |
+| Carregando | Não há estado próprio. Validação remota mostra `mfp-spinner` no lugar de `mfp-field__trailing`; o envio carrega no [Button](../../3-aprovado/Button/README.md) | — |
 | Erro | Borda `danger-fg`; mensagem `mfp-field__error` dizendo **como corrigir** ("Use um valor entre 800 e 6000 kcal") | `mfp-field--error` + `aria-invalid="true"` |
 
 Valide ao sair do campo (blur) ou ao enviar, nunca a cada tecla. No envio com erros, leve o foco ao primeiro campo com erro.
@@ -68,7 +68,7 @@ Valide ao sair do campo (blur) ou ao enviar, nunca a cada tecla. No envio com er
 
 ## Tema escuro e telas grandes
 
-- No escuro: fundo `neutro-900`, borda `neutro-400`, texto `neutro-50`. Dentro de [Sheet](../Sheet/README.md) (`bg-surface-raised`), o campo continua `bg-surface`, mais escuro que a folha: isso é intencional.
+- No escuro: fundo `neutro-900`, borda `neutro-400`, texto `neutro-50`. Dentro de [Sheet](../../3-aprovado/Sheet/README.md) (`bg-surface-raised`), o campo continua `bg-surface`, mais escuro que a folha: isso é intencional.
 - Formulários têm largura máxima `size-form-max` (560 px) em `medium` e maiores. `mfp-field-row` agrupa campos curtos em vez de esticar um campo pela tela toda.
 - No web-admin (telas densas) a altura continua 48 px; a densidade vem de colunas, não de campos menores.
 

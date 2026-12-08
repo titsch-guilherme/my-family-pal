@@ -16,7 +16,7 @@ Protótipo: [`Compartilhar.dc.html`](Compartilhar.dc.html) (abrir por um servido
 |---|---|
 | Estados (`?state=`) | `nativo`, `web`, `webCopiado` |
 | Requisitos | RF-IDF-CONVITE-002, -005, -015 |
-| Componentes do design system | [Button](../../../../design-system/componentes/2-em-revisao/Button/README.md), [IconButton](../../../../design-system/componentes/2-em-revisao/IconButton/README.md), [Field](../../../../design-system/componentes/2-em-revisao/Field/README.md), [TopBar](../../../../design-system/componentes/2-em-revisao/TopBar/README.md), [Snackbar](../../../../design-system/componentes/2-em-revisao/Snackbar/README.md), [Sheet](../../../../design-system/componentes/2-em-revisao/Sheet/README.md) |
+| Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Field](../../../../design-system/componentes/2-em-revisao/Field/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md) |
 | Classes usadas | `mfp-scrim--contained` + `mfp-sheet--contained` (marcador), `mfp-dialog` + `mfp-field` (readonly), `mfp-snackbar` |
 
 Visão do módulo, rastreabilidade e pontos a confirmar: [`identidade-e-familia.md`](../../../identidade-e-familia.md).

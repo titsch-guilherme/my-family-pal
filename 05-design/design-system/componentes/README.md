@@ -35,9 +35,9 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 
 | Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
-| [Button](2-em-revisao/Button/README.md) | `mfp-button` + `--primary`, `--secondary`, `--outline`, `--text`, `--danger`, `--google`, `--sm`, `--lg`, `--block`; `__icon`, `__google-logo` | backup | — |
-| [IconButton](2-em-revisao/IconButton/README.md) | `mfp-icon-button` + `--outline`, `--tonal`, `--filled`, `--lg` | protótipos (voltar, trocar receita, enviar) | — |
-| [Fab](2-em-revisao/Fab/README.md) | `mfp-fab` + `--icon`, `--floating` | protótipo (Nova receita, Novo treino) | — |
+| [Button](3-aprovado/Button/README.md) | `mfp-button` + `--primary`, `--secondary`, `--outline`, `--text`, `--danger`, `--google`, `--sm`, `--lg`, `--block`; `__icon`, `__google-logo` | backup | — |
+| [IconButton](3-aprovado/IconButton/README.md) | `mfp-icon-button` + `--outline`, `--tonal`, `--filled`, `--lg` | protótipos (voltar, trocar receita, enviar) | — |
+| [Fab](3-aprovado/Fab/README.md) | `mfp-fab` + `--icon`, `--floating` | protótipo (Nova receita, Novo treino) | — |
 | [Chip](2-em-revisao/Chip/README.md) | `mfp-chip` + `--suggestion`; `__icon`, `__check`; selecionado por `aria-pressed`/`aria-checked` | protótipo (filtros, sugestões do assistente) | — |
 
 ### Formulários
@@ -45,7 +45,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
 | [Field](2-em-revisao/Field/README.md) | `mfp-field` + `--error`, `--leading`; `__label`, `__optional`, `__control`, `__input`, `__leading`, `__trailing`, `__help`, `__error`; `mfp-field-row` | backup | — |
-| [Checkbox](2-em-revisao/Checkbox/README.md) | `mfp-checkbox` + `--card`, `--error`; `__input`, `__box`, `__text`, `__label`, `__description`, `__error` | protótipo 1 ("É menor de idade") | — |
+| [Checkbox](3-aprovado/Checkbox/README.md) | `mfp-checkbox` + `--card`, `--error`; `__input`, `__box`, `__text`, `__label`, `__description`, `__error` | protótipo 1 ("É menor de idade") | — |
 | SegmentedControl (ver Navegação) | | | |
 | Switch | — | Checkbox (alternância imediata) | planejado |
 | Select / Menu | (Field com `select`; menu de opções a definir) | protótipo inicial (Permissão) | planejado |
@@ -55,13 +55,13 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 
 | Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
-| [Badge](2-em-revisao/Badge/README.md) | `mfp-badge` + `--success`, `--warning`, `--danger`, `--info`, `--module-alimentacao|saude|assistente`, `--lg`; `__icon` | backup | — |
-| [Avatar](2-em-revisao/Avatar/README.md) | `mfp-avatar` + `--sm`, `--lg`, `--xl`, `--tone-1..4`, `--placeholder`, `--ring`; `mfp-avatar-stack` | protótipos (membros) | — |
-| [ListItem](2-em-revisao/ListItem/README.md) (inclui MemberRow) | `mfp-list` + `--divided`; `mfp-list-item` + `--selected`, `--compact`, `--interactive`; `__leading`, `__content`, `__overline`, `__title`, `__meta`, `__trailing`, `__chevron`, `__icon` (`--alimentacao|saude|assistente`) | protótipos (Família, Início, Saúde) | — |
-| [Card](2-em-revisao/Card/README.md) | `mfp-card` + `--filled`, `--elevated`, `--brand`, `--interactive`; `__header`, `__overline`, `__title` (`--display`), `__body`, `__actions` | protótipos | — |
+| [Badge](3-aprovado/Badge/README.md) | `mfp-badge` + `--success`, `--warning`, `--danger`, `--info`, `--module-alimentacao|saude|assistente`, `--lg`; `__icon` | backup | — |
+| [Avatar](3-aprovado/Avatar/README.md) | `mfp-avatar` + `--sm`, `--lg`, `--xl`, `--tone-1..4`, `--placeholder`, `--ring`; `mfp-avatar-stack` | protótipos (membros) | — |
+| [ListItem](3-aprovado/ListItem/README.md) (inclui MemberRow) | `mfp-list` + `--divided`; `mfp-list-item` + `--selected`, `--compact`, `--interactive`; `__leading`, `__content`, `__overline`, `__title`, `__meta`, `__trailing`, `__chevron`, `__icon` (`--alimentacao|saude|assistente`) | protótipos (Família, Início, Saúde) | — |
+| [Card](3-aprovado/Card/README.md) | `mfp-card` + `--filled`, `--elevated`, `--brand`, `--interactive`; `__header`, `__overline`, `__title` (`--display`), `__body`, `__actions` | protótipos | — |
 | [MealCard](2-em-revisao/MealCard/README.md) | `mfp-meal-card` (com `mfp-card`); `__time`, `__name`, `__kcal`, `__action`, `__servings`, `__serving` | backup | — |
-| [ProgressBar](2-em-revisao/ProgressBar/README.md) (inclui MacroBar e Spinner) | `mfp-progress` + `--lg`, `--saude`, `--assistente`, `--indeterminate`; `__fill`; `mfp-progress-label`; `mfp-macro-bar` + `__seg--proteina|carboidrato|gordura`; `mfp-macro-legend` + `__item--*`; `mfp-spinner` | backup (barra de nutrientes), protótipo (objetivo) | — |
-| [EmptyState](2-em-revisao/EmptyState/README.md) | `mfp-empty-state`; `__illustration` (`--alimentacao|saude|assistente|success|danger`), `__title`, `__body`, `__actions` | protótipo 1 (convite indisponível) | — |
+| [ProgressBar](3-aprovado/ProgressBar/README.md) (inclui MacroBar e Spinner) | `mfp-progress` + `--lg`, `--saude`, `--assistente`, `--indeterminate`; `__fill`; `mfp-progress-label`; `mfp-macro-bar` + `__seg--proteina|carboidrato|gordura`; `mfp-macro-legend` + `__item--*`; `mfp-spinner` | backup (barra de nutrientes), protótipo (objetivo) | — |
+| [EmptyState](3-aprovado/EmptyState/README.md) | `mfp-empty-state`; `__illustration` (`--alimentacao|saude|assistente|success|danger`), `__title`, `__body`, `__actions` | protótipo 1 (convite indisponível) | — |
 | Chart (barras de progresso semanal) | — | protótipo inicial (Objetivo) | planejado |
 | DayStrip (seletor de dia da semana) | — | protótipo inicial (Cardápio) | planejado |
 | Skeleton | — | carregamento de listas | planejado |
@@ -71,9 +71,9 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 
 | Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
-| [TopBar](2-em-revisao/TopBar/README.md) | `mfp-top-bar` + `--large`, `--scrolled`; `__titles`, `__overline`, `__title`, `__subtitle`, `__actions` | protótipos | — |
-| [TabBar](2-em-revisao/TabBar/README.md) | `mfp-tab-bar`; `__item` (`aria-current="page"`, `data-module`), `__icon`, `__badge` | backup | — |
-| [NavigationRail](2-em-revisao/NavigationRail/README.md) (inclui gaveta) | `mfp-nav-rail` + `--expanded`; `__header`, `__item`, `__icon`, `__badge`, `__footer` | novo (tablets/foldables) | — |
+| [TopBar](3-aprovado/TopBar/README.md) | `mfp-top-bar` + `--large`, `--scrolled`; `__titles`, `__overline`, `__title`, `__subtitle`, `__actions` | protótipos | — |
+| [TabBar](3-aprovado/TabBar/README.md) | `mfp-tab-bar`; `__item` (`aria-current="page"`, `data-module`), `__icon`, `__badge` | backup | — |
+| [NavigationRail](3-aprovado/NavigationRail/README.md) (inclui gaveta) | `mfp-nav-rail` + `--expanded`; `__header`, `__item`, `__icon`, `__badge`, `__footer` | novo (tablets/foldables) | — |
 | [SegmentedControl](2-em-revisao/SegmentedControl/README.md) (inclui Tabs) | `mfp-segmented` + `--inline`; `__item`; `mfp-tabs`, `__tab` | protótipo inicial (Cardápio/Receitas/Alimentos) | — |
 | Layout de tela | `mfp-app`, `mfp-screen`, `__body`, `__body--form`; `mfp-shell` (TabBar → rail em 600 px); `mfp-list-detail` (`__list`, `__detail`, `data-pane`) | novo | só no CSS ( ver [`../adaptatividade.md`](../adaptatividade.md)) |
 
@@ -81,10 +81,10 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 
 | Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
-| [Banner](2-em-revisao/Banner/README.md) | `mfp-banner` + `--info`, `--success`, `--warning`, `--danger`; `__icon`, `__content`, `__title`, `__body`, `__actions`, `__close` | protótipo 1 (nota do convite) | — |
-| [Snackbar](2-em-revisao/Snackbar/README.md) | `mfp-snackbar`; `__icon`, `__text`, `__action`, `__close`; `mfp-snackbar-host` | novo | — |
+| [Banner](3-aprovado/Banner/README.md) | `mfp-banner` + `--info`, `--success`, `--warning`, `--danger`; `__icon`, `__content`, `__title`, `__body`, `__actions`, `__close` | protótipo 1 (nota do convite) | — |
+| [Snackbar](3-aprovado/Snackbar/README.md) | `mfp-snackbar`; `__icon`, `__text`, `__action`, `__close`; `mfp-snackbar-host` | novo | — |
 | [ConsentBanner](2-em-revisao/ConsentBanner/README.md) | composição de `mfp-banner` (`role="region"`) + `mfp-button`; só nos frontends web (consentimento do GA4) | decisão do responsável (iteração 07) | especificação |
-| [Sheet](2-em-revisao/Sheet/README.md) (inclui Dialog) | `mfp-scrim` (`--contained`); `mfp-sheet` + `--contained`, `--static`, `--side`; `__handle`, `__header`, `__title`, `__body`, `__actions`; `mfp-dialog`; `__icon`, `__title`, `__body`, `__actions` | protótipo 1 (compartilhar) | — |
+| [Sheet](3-aprovado/Sheet/README.md) (inclui Dialog) | `mfp-scrim` (`--contained`); `mfp-sheet` + `--contained`, `--static`, `--side`; `__handle`, `__header`, `__title`, `__body`, `__actions`; `mfp-dialog`; `__icon`, `__title`, `__body`, `__actions` | protótipo 1 (compartilhar) | — |
 
 ### Assistente
 

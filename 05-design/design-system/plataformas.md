@@ -135,7 +135,7 @@ Como o mínimo é o 26, **não há caminho de compatibilidade** para o design pr
 
 - **Moldura (chrome) = sistema:** `TabView`, barras de navegação, toolbars, sheets, menus e alertas usam o material padrão do iOS 26, sem fundo próprio pintado por cima. O `tint` global do app é `action-primary-bg` (abeto), então o item ativo e os botões do sistema ficam abeto.
 - **Conteúdo = marca:** cartões, listas, campos, bolhas do assistente, botões de conteúdo usam os tokens (`bg-surface`, `action-primary-*`…). Não aplicar `.glassEffect()` em cartões ou listas.
-- Botões flutuantes sobre conteúdo (ex.: "Nova receita") podem usar `.buttonStyle(.glassProminent)` com `tint` abeto; botões dentro de formulários usam o nosso `ButtonStyle` (ver [Button](componentes/2-em-revisao/Button/README.md)).
+- Botões flutuantes sobre conteúdo (ex.: "Nova receita") podem usar `.buttonStyle(.glassProminent)` com `tint` abeto; botões dentro de formulários usam o nosso `ButtonStyle` (ver [Button](componentes/3-aprovado/Button/README.md)).
 - Texto sobre vidro é responsabilidade do sistema (ele ajusta contraste); não colocar texto nosso com cor fixa sobre vidro.
 
 ### 3.3 Cores e tipografia no SwiftUI

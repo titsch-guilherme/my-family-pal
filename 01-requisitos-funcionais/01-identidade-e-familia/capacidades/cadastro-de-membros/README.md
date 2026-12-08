@@ -3,7 +3,7 @@ id: CAP-IDF-MEMBRO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, api-agente, servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # cadastro-de-membros
@@ -21,15 +21,15 @@ Administrador (responsável pelos menores), membro adulto, membro menor gerencia
 | ID | Título | Origem | Status |
 |---|---|---|---|
 | RF-IDF-MEMBRO-001 | Adicionar menor gerenciado (com aviso ao marcar "menor de idade", proposto) | pedido (iteração 3), protótipo `Convite`; (decidido em 2026-12-07, PQ-051) | rascunho |
-| RF-IDF-MEMBRO-002 | Perfil do menor | protótipo `Menor` | rascunho |
-| RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do menor | pedido (iteração 3); (decidido em 2026-12-07, PQ-025) | rascunho |
-| RF-IDF-MEMBRO-004 | Conta Google opcional do menor | pedido (iteração 3), protótipo `Menor` | rascunho |
+| RF-IDF-MEMBRO-002 | Perfil do menor | protótipo `Menor` | aprovado |
+| RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do menor | pedido (iteração 3); (decidido em 2026-12-07, PQ-025) | aprovado |
+| RF-IDF-MEMBRO-004 | Conta Google opcional do menor | pedido (iteração 3), protótipo `Menor` | aprovado |
 | RF-IDF-MEMBRO-005 | Uso do app pelo menor com conta vinculada | (decidido em 2026-12-07, PQ-026) | rascunho |
-| RF-IDF-MEMBRO-006 | Desvincular conta Google do menor | [sugestão IDF-P-04] | rascunho |
-| RF-IDF-MEMBRO-007 | Converter perfil de menor em adulto | [sugestão IDF-P-04] | rascunho |
-| RF-IDF-MEMBRO-008 | Perfil de membro adulto | derivado | rascunho |
-| RF-IDF-MEMBRO-009 | Editar nome de exibição | derivado; (decidido em 2026-12-07, PQ-020) | rascunho |
-| RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | pedido (item 4.1.2) | rascunho |
+| RF-IDF-MEMBRO-006 | Desvincular conta Google do menor | [sugestão IDF-P-04] | aprovado |
+| RF-IDF-MEMBRO-007 | Converter perfil de menor em adulto | [sugestão IDF-P-04] | aprovado |
+| RF-IDF-MEMBRO-008 | Perfil de membro adulto | derivado | aprovado |
+| RF-IDF-MEMBRO-009 | Editar nome de exibição | derivado; (decidido em 2026-12-07, PQ-020) | aprovado |
+| RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | pedido (item 4.1.2) | aprovado |
 
 ## Documentos
 
