@@ -20,6 +20,7 @@ Este repositório concentra toda a informação do produto, do nível macro (vis
 | [`07-devops`](07-devops/README.md) | Ambientes, CI/CD, infraestrutura como código, operação |
 | [`08-governanca`](08-governanca/README.md) | Riscos, backlog, perguntas em aberto, atas, pesquisas |
 | [`09-memoria-multi-sessao`](09-memoria-multi-sessao/README.md) | Log de cada iteração de trabalho e resumo do estado atual |
+| [`10-revisoes-de-requisitos`](10-revisoes-de-requisitos/README.md) | O que falta para cada módulo ir para desenvolvimento e o histórico das revisões holísticas |
 | [`98-prompt`](98-prompt/) | Prompts brutos de cada iteração |
 | [`codigo`](codigo/README.md) | Monorepo: apps, serviços, pacotes, contratos, IaC |
 
