@@ -14,7 +14,7 @@ Cadastro dos **treinos** de um membro (exercícios com séries, repetições ou 
 
 ## Atores
 
-Membro adulto e administrador (os próprios treinos), responsável (treinos do dependente), dependente com conta vinculada (vê os próprios e registra sessões (decidido em 2026-12-07, PQ-026)), assistente.
+Membro adulto e administrador (os próprios treinos), responsável (treinos do dependente), dependente com conta vinculada (vê, altera os próprios e registra sessões (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08)), assistente.
 
 ## Requisitos
 

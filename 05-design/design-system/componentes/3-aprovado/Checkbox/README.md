@@ -9,7 +9,7 @@ aprovado_em: 2026-12-08
 
 # Checkbox
 
-Escolha liga/desliga independente. Tem duas formas: **em linha** (listas de opções, aceite de termos) e **em cartão**, quando a escolha muda o fluxo da tela, como "É menor de idade" em Adicionar membro (protótipo 1): marcado, o botão principal deixa de ser "Compartilhar convite" e vira "Adicionar à família".
+Escolha liga/desliga independente. Tem duas formas: **em linha** (listas de opções, aceite de termos) e **em cartão**, quando a escolha muda o fluxo da tela, como "É dependente" em Adicionar membro (protótipo 1): marcado, o botão principal deixa de ser "Compartilhar convite" e vira "Adicionar à família".
 
 Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em [`../../mfp-components.css`](../../mfp-components.css).
 
@@ -19,7 +19,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 [■✓]  Rótulo                       ← em linha: alvo mínimo 44 px de altura
       Descrição opcional
 ┌──────────────────────────────────┐
-│ [■✓]  É menor de idade           │ ← em cartão: a linha inteira é o alvo (64 px)
+│ [■✓]  É dependente               │ ← em cartão: a linha inteira é o alvo (64 px)
 │       Você gerencia o perfil...  │
 └──────────────────────────────────┘
 ```
@@ -33,7 +33,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 | Variante | Classe | Uso | Tokens |
 |---|---|---|---|
 | Em linha | `mfp-checkbox` | Opções em lista ("Sem peixe no cardápio"), aceite de termos | `border-control`, `action-primary-*` |
-| Em cartão | `mfp-checkbox--card` | Uma decisão que altera o resto do formulário ("É menor de idade") | `bg-surface`, `border-default`; marcado com borda `action-primary-bg` |
+| Em cartão | `mfp-checkbox--card` | Uma decisão que altera o resto do formulário ("É dependente") | `bg-surface`, `border-default`; marcado com borda `action-primary-bg` |
 | Com erro | `mfp-checkbox--error` | Marcação obrigatória não feita (aceite de termos) | `danger-fg` |
 
 Para ligar/desligar uma configuração com efeito imediato (notificações), use um interruptor (Switch, planejado), não checkbox.
@@ -59,7 +59,7 @@ Para ligar/desligar uma configuração com efeito imediato (notificações), use
 
 - Contorno da caixa desmarcada (3:1): `border-control` 4,45:1 (claro, sobre superfície) e 6,16:1 (escuro). Caixa marcada contra a superfície: 7,59:1 (claro) e 6,16:1 (escuro). Check sobre a caixa: 7,59:1 e 6,07:1.
 - O protótipo usava `button role="checkbox"`; a referência passa a usar `input type="checkbox"` nativo dentro do `label`, que dá teclado (Espaço), leitura e toque sem código extra.
-- Rótulo afirmativo e curto ("É menor de idade"), nunca negação dupla.
+- Rótulo afirmativo e curto ("É dependente"), nunca negação dupla.
 - Quando marcar muda outras partes da tela (texto do botão, aviso), a mudança vem **depois** do checkbox na ordem de leitura e é anunciada (região viva educada no aviso).
 - Em grupo, use `fieldset` + `legend`.
 
@@ -77,4 +77,4 @@ Para ligar/desligar uma configuração com efeito imediato (notificações), use
 | Em cartão | `OutlinedCard` com `Modifier.toggleable(...)` contendo o `Checkbox` e os textos; borda `action-primary-bg` quando marcado | `Toggle` com `.toggleStyle(.mfpCheckboxCard)` dentro de um `Button`-like container; `accessibilityAddTraits(.isToggle)` | `variant="card"` → `mfp-checkbox--card` |
 | Erro | `supportingText` abaixo + `semantics { error("...") }` | Texto de erro abaixo + `.accessibilityHint` | `mfp-checkbox--error` + `aria-invalid` |
 
-No iOS, "É menor de idade" também pode ser um `Toggle` padrão (interruptor) dentro de um `Form`; a decisão de usar caixa ou interruptor fica registrada como pergunta em aberto do design system.
+No iOS, "É dependente" também pode ser um `Toggle` padrão (interruptor) dentro de um `Form`; a decisão de usar caixa ou interruptor fica registrada como pergunta em aberto do design system.

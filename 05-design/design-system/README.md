@@ -147,4 +147,4 @@ Ambas são open source e já aparecem no protótipo inicial. A página de refer�
 - App iOS universal (iPhone + iPad) desde o lançamento.
 - Confirmar o uso da foto da cozinha (Ideal Home) apenas como referência interna; trocar por uma foto própria ou licenciada se o material for publicado.
 - Definir escala/densidade de tipografia para o web-admin (telas densas).
-- No iOS, "É menor de idade" como checkbox (como no protótipo) ou `Toggle` (padrão da plataforma para opções binárias)?
+- No iOS, "É dependente" como checkbox (como no protótipo) ou `Toggle` (padrão da plataforma para opções binárias)?

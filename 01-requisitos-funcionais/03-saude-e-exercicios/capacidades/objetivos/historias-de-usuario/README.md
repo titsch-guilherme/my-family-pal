@@ -56,7 +56,7 @@ Cenário: Alvo igual ao valor atual
 
 Cenário: Dependente com conta vinculada
   Dado que o usuário é dependente com conta vinculada
-  Então "Novo objetivo" não é oferecido (decidido em 2026-12-07, PQ-026)
+  Então "Novo objetivo" é oferecido só para o próprio perfil (revisto em 2026-12-08, revisão r01)
 ```
 
 ### RF-SAU-OBJETIVO-003 — Ver andamento do objetivo
@@ -154,5 +154,5 @@ Cenário: Aviso de saúde
 
 Cenário: Dependente com conta vinculada
   Dado que "Theo" tem conta vinculada
-  Então ele vê os objetivos dele, mas não os altera
+  Então ele vê e altera os objetivos dele (revisto em 2026-12-08, revisão r01)
 ```

@@ -34,14 +34,14 @@ Dar a cada membro um lugar para seus **treinos** e **objetivos**, e um jeito rá
 |---|---|---|
 | Membro adulto / Administrador | Adulto ativo | Gerencia os próprios treinos, objetivos e progresso e os de outros adultos da família (decidido em 2026-12-07, PQ-028 e PQ-144) |
 | Responsável | Administrador que gerencia um dependente | Gerencia treinos, objetivos e progresso do dependente, com autonomia total |
-| Dependente com conta vinculada | Dependente que entra no app | Vê os próprios treinos e objetivos, registra o **próprio progresso** e sessões (decidido em 2026-12-07, PQ-026) |
+| Dependente com conta vinculada | Dependente que entra no app | Vê e altera os próprios treinos e objetivos, registra o **próprio progresso** e sessões (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08) |
 | Assistente | Assistente de IA (`01-requisitos-funcionais/04-assistente-ia`) | Executa as ações do módulo **em nome do usuário do chat, com as permissões dele** |
 
 Complemento à matriz `RN-IDF-MEMBRO-012`:
 
 | Ação | Administrador | Membro adulto | Dependente com conta vinculada |
 |---|---|---|---|
-| Gerenciar os próprios treinos, objetivos e progresso | ✓ | ✓ | só ver; registrar progresso e sessões (PQ-026) |
+| Gerenciar os próprios treinos, objetivos e progresso | ✓ | ✓ | ✓ os próprios (PQ-026, revisto em 2026-12-08); progresso já registrado não é editado nem excluído pelo dependente |
 | Gerenciar treinos, objetivos e progresso de um **dependente** | ✓ responsável | ✗ | ✗ |
 | Ver e editar treinos, objetivos, progresso e medidas de outro **adulto** (sem delegação) | ✓ (PQ-028) | ✓ (PQ-028) | ✗ |
 | Usar o assistente com essas ações | ✓ | ✓ | com as mesmas restrições |

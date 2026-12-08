@@ -65,7 +65,7 @@ Cenário: Treino sem exercícios
 
 Cenário: Dependente com conta vinculada
   Dado que o usuário é dependente com conta vinculada
-  Então "Novo treino" não é oferecido; o responsável cria o treino (decidido em 2026-12-07, PQ-026)
+  Então "Novo treino" é oferecido só para o próprio perfil (revisto em 2026-12-08, revisão r01)
 ```
 
 ### RF-SAU-TREINO-004 — Editar treino

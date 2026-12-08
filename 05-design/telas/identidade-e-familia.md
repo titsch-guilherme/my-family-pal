@@ -35,7 +35,7 @@ Cada tela fica na pasta da sua etapa (`1-rascunho`, `2-em-revisao` ou `3-aprovad
 | 1 | [Login](2-em-revisao/identidade-e-familia/Login/README.md) | Introdução e login Google | `primeiro` (→ Criar sua família), `comFamilia` (→ Início), `carregando`, `erro`, `sessao`, `bloqueada` | RF-IDF-AUTH-002 a -007, -009 |
 | 2 | [CriarFamilia](2-em-revisao/identidade-e-familia/CriarFamilia/README.md) | **Nova.** Criar sua família (quem entra sem convite) | `padrao`, `vazio`, `criando`, `erro`, `removido`, `sairConta` | RF-IDF-FAMILIA-001, -003; RF-IDF-AUTH-005, -008 |
 | 3 | [Familia](2-em-revisao/identidade-e-familia/Familia/README.md) | Família: lista de membros | `admin`, `membro`, `carregando`, `aposCompartilhar`, `renomear` | RF-IDF-FAMILIA-002, -003; RF-IDF-CONVITE-003, -005 |
-| 4 | [Convite](2-em-revisao/identidade-e-familia/Convite/README.md) | Adicionar membro (Nome + "É menor de idade") | `vazio`, `adulto`, `dependente` (com **aviso de dados de dependentes**), `enviando`, `erroAdulto`, `erroMenor` | RF-IDF-CONVITE-001, -002; RF-IDF-MEMBRO-001; PQ-051 |
+| 4 | [Convite](2-em-revisao/identidade-e-familia/Convite/README.md) | Adicionar membro (Nome + "É dependente") | `vazio`, `adulto`, `dependente` (com **aviso de dados de dependentes**), `enviando`, `erroAdulto`, `erroMenor` | RF-IDF-CONVITE-001, -002; RF-IDF-MEMBRO-001; PQ-051 |
 | 5 | [Compartilhar](2-em-revisao/identidade-e-familia/Compartilhar/README.md) | Marcador da folha nativa; "Copiar link" no web-app | `nativo`, `web`, `webCopiado` | RF-IDF-CONVITE-002, -005, -015 |
 | 6 | [MembroPendente](2-em-revisao/identidade-e-familia/MembroPendente/README.md) | **Nova.** Detalhe do membro pendente | `valido`, `expirado`, `cancelar`, `corrigirNome` | RF-IDF-CONVITE-005 a -008; RF-IDF-MEMBRO-009 |
 | 7 | [PerfilAdulto](2-em-revisao/identidade-e-familia/PerfilAdulto/README.md) | **Nova.** Perfil de adulto (de outro e o próprio) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `confirmarExcluirConta` (**novo**), `editarNome` | RF-IDF-FAMILIA-004 a -006, -008; RF-IDF-MEMBRO-008 a -010; RF-IDF-AUTH-008; PQ-030 |
@@ -97,7 +97,7 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 | RF-IDF-AUTH-007 Falha/cancelamento | 1 `carregando`, `erro`; FL-IDF-AUTH-01 E3 em 1 `bloqueada` |
 | RF-IDF-AUTH-008 Sair da conta | 7 `confirmarSairConta`; 2 `sairConta` |
 | PQ-030 Excluir conta (e dados do usuário na família) | 7 `proprio*` (botão "Excluir conta"), `confirmarExcluirConta` (confirmação reforçada) |
-| PQ-051 Aviso ao marcar menor de idade | 4 `dependente`, `erroMenor` (Banner `--warning` com link para a Política de privacidade; texto a confirmar) |
+| PQ-051 Aviso ao marcar "É dependente" | 4 `dependente`, `erroMenor` (Banner `--warning` com link para a Política de privacidade; texto a confirmar) |
 | RF-IDF-AUTH-009 Login no web-app | Mesma tela 1, sem splash |
 | RF-IDF-CONVITE-001 Adicionar membro | 4 |
 | RF-IDF-CONVITE-002 Folha nativa | 5 `nativo` |
@@ -152,7 +152,7 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 ## Decisões de design desta versão
 
 1. **Cores só por papel semântico.** Ação primária abeto (`action-primary-*`; era rosé até 2026-12-07, a tela herda pelos tokens), marca sálvia (símbolo), avatares `--tone-1..4` (a Lia saiu do latão), contornos de campo e checkbox em `border-control`, latão só no selo "Pendente" e em avisos, cereja só em erro e ação destrutiva.
-2. **"É menor de idade"** é `mfp-checkbox--card` com `<input type="checkbox">` nativo (o rótulo inteiro é o alvo).
+2. **"É dependente"** é `mfp-checkbox--card` com `<input type="checkbox">` nativo (o rótulo inteiro é o alvo).
 3. **Link do convite** em todo lugar: `my-family-pal.com/invite/{token}` (decisão do responsável).
 4. **Selos e textos** seguem os RFs e o glossário: "Administrador"/"Membro" na descrição, selos **Ativo**, **Pendente** e **Dependente** (o "Ativa" da versão anterior virou "Ativo"). Membro pendente com convite vencido mostra "Convite expirado · gere um novo".
 5. **Nome obrigatório desativa o botão principal** (RF-IDF-CONVITE-001), com o texto de ajuda "Obrigatório. Até 60 caracteres." sempre visível.
@@ -162,7 +162,7 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 9. **Página web do convite** (tela 10): mostra só o que a tela de aceite mostra (quem convidou, nome da família, nome do convidado), o selo da loja da plataforma (marcador; o selo oficial segue as regras de marca da Apple e do Google), "Continuar no navegador" (abre a tela 11 no web-app) e a orientação de tocar no link de novo após instalar.
 10. **Tema:** cada tela segue `prefers-color-scheme` e aceita `data-theme`. Elevação no escuro por superfície (`bg-surface-raised`) e borda nos cartões da ilustração da introdução.
 11. **Adaptatividade (tela 9):** a mesma tela em três larguras — `compact` (< 600) com TabBar e um painel; `medium` (600–839) com NavigationRail e um painel (detalhe empilhado com botão voltar); `expanded` (≥ 840) com rail e lista-detalhe (lista de 360 + perfil). A ação "Adicionar" vai para o FAB no topo do rail a partir de 600.
-12. **Aviso de dependente (PQ-051) e exclusão de conta (PQ-030)** (iteração 07): ao marcar "É menor de idade" na tela 4 aparece um Banner `--warning` "Dados de dependentes — Você é responsável pelo perfil e pelos dados deste dependente. Saiba mais na Política de privacidade." (texto proposto, a confirmar; sem conteúdo jurídico). No perfil próprio (7) entram "Sair da família" (já existia) e "Excluir conta", cuja confirmação reforçada diz que a conta e os dados do usuário dentro da família também são excluídos. A legenda de privacidade do perfil de outro adulto agora diz que adultos veem e editam as informações uns dos outros (PQ-028); perfis de dependentes ficam com os responsáveis.
+12. **Aviso de dependente (PQ-051) e exclusão de conta (PQ-030)** (iteração 07): ao marcar "É dependente" na tela 4 aparece um Banner `--warning` "Dados de dependentes — Você é responsável pelo perfil e pelos dados deste dependente. Saiba mais na Política de privacidade." (texto proposto, a confirmar; sem conteúdo jurídico). No perfil próprio (7) entram "Sair da família" (já existia) e "Excluir conta", cuja confirmação reforçada diz que a conta e os dados do usuário dentro da família também são excluídos. A legenda de privacidade do perfil de outro adulto agora diz que adultos veem e editam as informações uns dos outros (PQ-028); perfis de dependentes ficam com os responsáveis.
 13. **Barra do protótipo fora da tela** e marcadores "A confirmar" nela, para não poluir o desenho do app.
 
 ## A confirmar (decisões pendentes do responsável)
@@ -180,7 +180,7 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 | IDF-P-17 | Web-app sem compartilhamento do sistema mostra "Copiar link" | 5 `web` |
 | — (texto) | Mensagem de convite indisponível **sem nome** de quem convidou ("Peça a quem enviou o link…"), para ser idêntica em todos os casos, inclusive token inexistente | 10, 11 |
 | — (texto) | Canal de suporte para conta bloqueada (FL-IDF-AUTH-01 E3) | 1 `bloqueada` |
-| PQ-051 (texto) | Texto do aviso ao marcar "É menor de idade" ("Você é responsável pelo perfil e pelos dados deste dependente. Saiba mais na Política de privacidade.") e o destino do link: os termos de uso e a política de privacidade ainda serão definidos | 4 `dependente` |
+| PQ-051 (texto) | Texto do aviso ao marcar "É dependente" ("Você é responsável pelo perfil e pelos dados deste dependente. Saiba mais na Política de privacidade.") e o destino do link: os termos de uso e a política de privacidade ainda serão definidos | 4 `dependente` |
 | — (texto) | "Excluir conta": texto da confirmação reforçada e tratamento do único administrador/único adulto | 7 `confirmarExcluirConta` |
 | — (texto) | Textos novos sem mensagem sugerida no RF: Snackbars ("Convite pronto para Pedro…", "Link copiado.", "Perfil de Lia criado."), erro ao criar família, ajuda dos campos | 2, 3, 5, 8 |
 
@@ -190,4 +190,4 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 2. O que o dependente com conta vinculada vê ao entrar (RF-IDF-MEMBRO-005) fica para quando os módulos 02 e 03 tiverem telas por perfil.
 3. A sugestão "Adicionar membros" no Início logo após criar a família (RF-IDF-FAMILIA-001) não está desenhada: o Início é do protótipo 0, que não foi alterado.
 4. Introdução em duas colunas no `medium`+ (descrita no fluxo `01-entrada`) ainda não foi prototipada; só a Família tem variante adaptativa.
-5. No iOS, "É menor de idade" como checkbox (como aqui) ou `Toggle`? (pergunta do design system).
+5. No iOS, "É dependente" como checkbox (como aqui) ou `Toggle`? (pergunta do design system).

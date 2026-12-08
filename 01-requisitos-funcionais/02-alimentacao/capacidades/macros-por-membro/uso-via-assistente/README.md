@@ -33,7 +33,7 @@ Não há delegação: um adulto usa as mesmas ferramentas sobre a meta de outro 
 ## Permissões e limites
 
 - Sem membro-alvo explícito, o alvo é o próprio usuário. Nomes ambíguos: o assistente pergunta qual membro.
-- Dependente com conta vinculada: só `get_member_macro_targets` da própria meta; `set_` e `delete_` não são oferecidos (decidido em 2026-12-07, PQ-026).
+- Dependente com conta vinculada: `get_member_macro_targets`, `set_` e `delete_` só da própria meta (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08).
 - Adultos veem e alteram a meta de outros adultos (decidido em 2026-12-07, PQ-028).
 - O assistente não sugere nem calcula metas ("quanto uma criança deveria comer") como recomendação nutricional; explica que não substitui profissional de saúde [sugestão ALI-P-15].
 

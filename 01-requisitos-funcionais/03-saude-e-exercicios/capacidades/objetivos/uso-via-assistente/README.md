@@ -33,7 +33,7 @@ Dado de **saúde** e de **dependente**: auditoria minimizada (`RN-IA-LIMITES-010
 
 ## Permissões e limites
 
-- Dependente com conta vinculada: só `list_goals` e `get_goal` dos próprios objetivos (decidido em 2026-12-07, PQ-026).
+- Dependente com conta vinculada: as ferramentas de objetivos só sobre os próprios objetivos (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08: pode criar e alterar).
 - Adultos veem e alteram objetivos de outros adultos (decidido em 2026-12-07, PQ-028 e PQ-144).
 - Para dependentes, o assistente repete o aviso de que não substitui profissional de saúde na criação [sugestão SAU-P-11] e não dá recomendações de saúde.
 

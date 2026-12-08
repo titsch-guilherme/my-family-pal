@@ -51,8 +51,8 @@ Cenário: Membro que não é responsável
 
 Cenário: Dependente com conta vinculada
   Dado que "Theo" é dependente com conta vinculada
-  Quando tenta alterar a própria meta
-  Então a ação não é oferecida; só o responsável altera (decidido em 2026-12-07, PQ-026)
+  Quando altera a própria meta
+  Então a meta é salva e o responsável vê a alteração com autor e data (revisto em 2026-12-08, revisão r01)
 ```
 
 ### RF-ALI-MACRO-003 — Ver meta de macros

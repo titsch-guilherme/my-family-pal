@@ -35,7 +35,7 @@ Tecnologia (cálculo do cardápio, base do catálogo, leitura de código de barr
 |---|---|---|
 | Administrador | Membro adulto com papel de administrador; responsável pelos dependentes | Tudo o que o membro adulto faz, mais a gestão das metas dos dependentes (como responsável) |
 | Membro adulto | Adulto ativo da família | Cadastra alimentos e receitas, planeja e aprova o cardápio [sugestão ALI-P-05], gerencia a própria meta de macros |
-| Dependente com conta vinculada | Dependente que entra no app | Consulta o cardápio, receitas e alimentos; vê a própria meta (decidido em 2026-12-07, PQ-026) |
+| Dependente com conta vinculada | Dependente que entra no app | Consulta o cardápio, receitas e alimentos; vê e altera a própria meta (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08) |
 | Responsável | Administrador que gerencia um dependente | Define e altera a meta de macros do dependente |
 | Operador | Equipe do produto (backoffice) | Cuida do catálogo base (outro módulo) |
 | Assistente | Assistente de IA (ver `01-requisitos-funcionais/04-assistente-ia`) | Executa as ações do módulo **em nome do usuário do chat, com as permissões dele** |
@@ -47,7 +47,7 @@ Permissões gerais: matriz em `01-requisitos-funcionais/01-identidade-e-familia/
 | Ver cardápio, receitas e alimentos | ✓ | ✓ | ✓ (PQ-026) |
 | Criar, editar e excluir receita e alimento próprio | ✓ | ✓ | ✗ |
 | Gerar, ajustar e aprovar o cardápio | ✓ | ✓ (s ALI-P-05) | ✗ |
-| Ver e definir a **própria** meta de macros | ✓ | ✓ | ver ✓, definir ✗ (PQ-026) |
+| Ver e definir a **própria** meta de macros | ✓ | ✓ | ✓ (PQ-026, revisto em 2026-12-08) |
 | Ver e definir a meta de macros de um **dependente** | ✓ responsável | ✗ | ✗ |
 | Ver o valor da meta de outro **adulto** | ✓ (PQ-028) | ✓ (PQ-028) | ✗ |
 | Ver a cobertura (%) das metas de cada membro no cardápio | ✓ | ✓ | só a própria |

@@ -14,7 +14,7 @@ Cadastro dos **objetivos** de um membro: um resultado desejado, com valor inicia
 
 ## Atores
 
-Membro adulto e administrador (os próprios objetivos), responsável (objetivos do dependente), dependente com conta vinculada (só vê (decidido em 2026-12-07, PQ-026)), assistente.
+Membro adulto e administrador (os próprios objetivos), responsável (objetivos do dependente), dependente com conta vinculada (vê e altera os próprios (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08)), assistente.
 
 ## Requisitos
 

@@ -14,7 +14,7 @@ sequenceDiagram
   participant App as App (quem convida)
   participant OS as Folha de compartilhamento do OS
   actor Conv as Convidado
-  participant Link as my-family-pal.com/invite/{token}
+  participant Link as {domínio do ambiente}/invite/{token}
   Adm->>App: Adicionar → Nome "Pedro" (não dependente) → Compartilhar convite
   App->>App: cria convite + membro Pendente
   App->>OS: texto + link
@@ -36,7 +36,7 @@ sequenceDiagram
 - Gatilho: toca em "Adicionar".
 
 **Caminho feliz**
-1. O app mostra o formulário com "Nome" e "É menor de idade" (desmarcada).
+1. O app mostra o formulário com "Nome" e "É dependente" (desmarcada).
 2. O administrador digita o nome.
 3. O administrador toca em "Compartilhar convite".
 4. O app cria o convite (válido por 7 dias (decidido em 2026-12-07, PQ-020)) e o membro pendente.
@@ -45,7 +45,7 @@ sequenceDiagram
 7. Ao voltar, o administrador vê o membro com o selo "Pendente" na tela Família.
 
 **Caminhos alternativos**
-- A1 — no passo 2, o administrador marca "É menor de idade": o botão vira "Adicionar à família" e o fluxo segue `FL-IDF-MEMBRO-01`.
+- A1 — no passo 2, o administrador marca "É dependente": o botão vira "Adicionar à família" e o fluxo segue `FL-IDF-MEMBRO-01`.
 - A2 — no passo 6, o administrador fecha a folha sem enviar: o membro continua "Pendente"; o convite pode ser compartilhado de novo (`FL-IDF-CONVITE-04`).
 - A3 — no web-app sem compartilhamento do sistema: no passo 5, o app mostra o link com "Copiar link" (decidido em 2026-12-08, PQ-035).
 
@@ -62,13 +62,13 @@ sequenceDiagram
 - Gatilho: toca no link recebido.
 
 **Caminho feliz (app instalado)**
-1. O sistema operacional reconhece o link de `my-family-pal.com/invite/` e abre o app.
+1. O sistema operacional reconhece o link de `{domínio do ambiente}/invite/` (`my-family-pal.com` em prod, `dev.my-family-pal.com` em dev) e abre o app.
 2. O app consulta o convite e mostra a tela de aceite no estado correspondente (`FL-IDF-CONVITE-03`).
 
 **Caminhos alternativos**
 - A1 — no passo 1, app não instalado no celular: o navegador abre a página do convite com o resumo, o botão da loja da plataforma e "Continuar no navegador" (decidido em 2026-12-07, PQ-021).
   - A1.1 — o convidado instala o app: na primeira abertura, se a plataforma permitir recuperar o convite, o app mostra a tela de aceite; senão, mostra a introdução, que orienta a abrir o link de novo.
-  - A1.2 — o convidado escolhe "Continuar no navegador": a tela de aceite abre no web-app (`my-family-pal.com/app`).
+  - A1.2 — o convidado escolhe "Continuar no navegador": a tela de aceite abre no web-app do mesmo ambiente (`{domínio do ambiente}/app`).
 - A2 — link aberto no computador: a página do convite abre no web-app diretamente.
 
 **Erros**

@@ -100,7 +100,7 @@ Cada etapa indica o que a pessoa faz, o que o produto oferece e o que pode dar e
 
 | # | Etapa | Quem | O que acontece |
 |---|---|---|---|
-| 1 | Adicionar membro | Guilherme | Na área da família, informa só o nome ("Jessica") e deixa desmarcado "é menor de idade" |
+| 1 | Adicionar membro | Guilherme | Na área da família, informa só o nome ("Jessica") e deixa desmarcado "é dependente" |
 | 2 | Compartilhar | Guilherme | O app abre o compartilhamento nativo do celular; ele escolhe o canal (mensagem, e-mail, outro). A Jessica aparece como **pendente** |
 | 3 | Abrir o link | Jessica | Toca no link de convite de `my-family-pal.com`; vai para o app ou, se não tiver, para a loja ou web (caminho em aberto) |
 | 4 | Aceitar | Jessica | Vê o convite da família, aceita e entra com Google. Não passa pela tela de introdução |
@@ -112,7 +112,7 @@ Situações de exceção: link expirado ou já usado (tela de aceite mostra o es
 
 | # | Etapa | Quem | O que acontece |
 |---|---|---|---|
-| 1 | Adicionar dependente | Guilherme | Informa o nome e marca "é menor de idade". O botão muda de "compartilhar convite" para "adicionar à família" |
+| 1 | Adicionar dependente | Guilherme | Informa o nome e marca "é dependente". O botão muda de "compartilhar convite" para "adicionar à família" |
 | 2 | Perfil criado | Guilherme | A Maya aparece com o rótulo **dependente**; o Guilherme é responsável e gerencia tudo por ela |
 
 **c) Menor que passa a ter conta (Theo, arquétipo)**
@@ -174,7 +174,7 @@ Regras de produto que valem para todos os cenários:
 | ID | Pergunta |
 |---|---|
 | VIS-PQ-17 | As personas cobrem o público inicial? Faltam perfis como avós, cuidadores, famílias com pais separados ou famílias em que a organização é dividida de outra forma? |
-| VIS-PQ-18 | **Respondida (PQ-026, 2026-12-07):** o dependente com conta vê os próprios dados e o cardápio e registra o próprio progresso; não altera metas, não convida e não sai da família; o assistente tem as mesmas restrições. |
+| VIS-PQ-18 | **Respondida (PQ-026, 2026-12-07):** o dependente com conta vê os próprios dados e o cardápio e registra o próprio progresso; não convida e não sai da família; o assistente tem as mesmas restrições. Revisto em 2026-12-08 (revisão r01 do módulo 01): também altera as próprias metas, objetivos e treinos. |
 | VIS-PQ-19 | **Respondida (PQ-022, 2026-12-07):** quem entra sem convite vê a tela "Criar sua família"; o login não cria família automaticamente. |
 | VIS-PQ-20 | Pelo assistente, convidar alguém devolve o link para a pessoa compartilhar, ou o assistente pode abrir o compartilhamento diretamente? |
 

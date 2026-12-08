@@ -45,7 +45,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
 | [Field](2-em-revisao/Field/README.md) | `mfp-field` + `--error`, `--leading`; `__label`, `__optional`, `__control`, `__input`, `__leading`, `__trailing`, `__help`, `__error`; `mfp-field-row` | backup | — |
-| [Checkbox](3-aprovado/Checkbox/README.md) | `mfp-checkbox` + `--card`, `--error`; `__input`, `__box`, `__text`, `__label`, `__description`, `__error` | protótipo 1 ("É menor de idade") | — |
+| [Checkbox](3-aprovado/Checkbox/README.md) | `mfp-checkbox` + `--card`, `--error`; `__input`, `__box`, `__text`, `__label`, `__description`, `__error` | protótipo 1 ("É dependente") | — |
 | SegmentedControl (ver Navegação) | | | |
 | Switch | — | Checkbox (alternância imediata) | planejado |
 | Select / Menu | (Field com `select`; menu de opções a definir) | protótipo inicial (Permissão) | planejado |

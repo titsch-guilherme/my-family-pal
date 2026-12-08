@@ -18,7 +18,7 @@ atualizado: 2026-12-08
 
 
 ```
-[Família]──"Adicionar"──▶[Adicionar membro: Nome + ☐ É menor de idade]
+[Família]──"Adicionar"──▶[Adicionar membro: Nome + ☐ É dependente]
                                │
           ┌────────────────────┴─────────────────────┐
           │ adulto (☐)                               │ dependente (☑)
@@ -35,7 +35,7 @@ atualizado: 2026-12-08
 | # | Tela | O que mostra | Componentes | Requisito |
 |---|---|---|---|---|
 | 2.1 | **Família** | TopBar grande "Família" com ação "Adicionar" (**só para administradores**, PQ-024); texto de apoio; lista de membros com avatar, nome, papel/origem e selo de estado: **Ativo** (`success`), **Pendente** (`warning` — atenção: aguardando aceite), **Dependente** (`info`). A pessoa logada aparece como "Guilherme (você)". | TopBar `--large`, Button `--secondary --sm` ou IconButton, ListItem (MemberRow) + Avatar + Badge, TabBar | `RF-IDF-FAMILIA-002`, `RF-IDF-CONVITE-003` |
-| 2.2 | **Adicionar membro** | Campo **Nome** ("Como a família vai ver"); **Checkbox em cartão** "É menor de idade" com descrição "Você gerencia o perfil com total autonomia"; ao marcar, aparece um **aviso (Banner `--warning`)** sobre dados de dependentes e a responsabilidade de quem adiciona, com link para a Política de privacidade (PQ-051; texto a confirmar); Banner explicativo que muda com o checkbox; botão primário que muda de rótulo. | TopBar (voltar), Field, Checkbox `--card`, Banner `--info`, Button `--primary --lg --block`, Button `--text` | `RF-IDF-CONVITE-001`, `RF-IDF-MEMBRO-001` |
+| 2.2 | **Adicionar membro** | Campo **Nome** ("Como a família vai ver"); **Checkbox em cartão** "É dependente" com descrição "Você gerencia o perfil com total autonomia"; ao marcar, aparece um **aviso (Banner `--warning`)** sobre dados de dependentes e a responsabilidade de quem adiciona, com link para a Política de privacidade (PQ-051; texto a confirmar); Banner explicativo que muda com o checkbox; botão primário que muda de rótulo. | TopBar (voltar), Field, Checkbox `--card`, Banner `--info`, Button `--primary --lg --block`, Button `--text` | `RF-IDF-CONVITE-001`, `RF-IDF-MEMBRO-001` |
 | 2.2a | — adulto (☐) | Banner: "Convite pelo compartilhamento do celular — Você escolhe no menu do próprio celular como enviar o link (WhatsApp, SMS, e-mail ou outro app)." Botão: **"Compartilhar convite"** com ícone de compartilhar do sistema. | | `RF-IDF-CONVITE-002` |
 | 2.2b | — dependente (☑) | Banner: "Perfil gerenciado por você — Não precisa de conta Google nem de convite…". Botão: **"Adicionar à família"**; link de texto "Já tem conta Google? Vincular depois". | | `RF-IDF-MEMBRO-001`, `004` |
 | 2.3 | **Folha nativa** | Android Sharesheet / `ShareLink` (iOS) / Web Share ou "Copiar link" (web). Conteúdo: texto curto + link `https://my-family-pal.com/invite/{token}`. **Não é desenhada pelo app**; no iPad abre como *popover* ancorado no botão. | — | `RF-IDF-CONVITE-002`, `015` |

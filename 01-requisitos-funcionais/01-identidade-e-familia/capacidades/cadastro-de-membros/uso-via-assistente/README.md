@@ -40,7 +40,7 @@ Não há ferramenta para excluir conta (`delete_account` é só pela interface, 
 
 - Nomes ambíguos (dois membros "Pedro"): o assistente pergunta qual, mostrando papel/selo, antes de agir.
 - O assistente só devolve dados de perfil que o usuário veria na tela; não revela e-mail de outro adulto a quem não é administrador.
-- Dependente com conta vinculada usando o assistente: só consultas dos próprios dados e registro do próprio progresso (decidido em 2026-12-07, PQ-026).
+- Dependente com conta vinculada usando o assistente: consultas dos próprios dados, registro do próprio progresso e alteração das próprias metas, objetivos e treinos (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08, revisão r01). Nada sobre outros membros nem ações de família.
 
 ## Critérios de aceite
 
@@ -56,9 +56,15 @@ Cenário: Não responsável tenta agir em nome do dependente
   Então nenhuma alteração é feita
   E o assistente explica que só o responsável pela Lia pode fazer isso
 
-Cenário: Dependente com conta tenta alterar a própria meta
+Cenário: Dependente com conta altera a própria meta (revisto em 2026-12-08)
   Dado que o usuário do chat é a Lia, dependente com conta vinculada
   Quando ela pede "aumenta minha meta de carboidratos"
+  Então o assistente segue a confirmação da ferramenta e altera só a meta da Lia
+  E a alteração fica registrada com a Lia como autora
+
+Cenário: Dependente com conta tenta alterar a meta de outro membro
+  Dado que o usuário do chat é a Lia, dependente com conta vinculada
+  Quando ela pede "aumenta a meta de proteína do papai"
   Então nenhuma alteração é feita
-  E o assistente explica que as metas são definidas pelo responsável
+  E o assistente explica que ela só altera os próprios dados
 ```

@@ -83,7 +83,7 @@ Os binários de evidência **não** são versionados no repositório (binários,
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IDF-CONVITE-001 | Adicionar membro: nome e "É menor de idade" | and, ios, web | CMD-CreateInvite ou CMD-AddDependent | RNF-USAB-001 | ADR-0023 | 4 | NI |
+| RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" | and, ios, web | CMD-CreateInvite ou CMD-AddDependent | RNF-USAB-001 | ADR-0023 | 4 | NI |
 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | and, ios, id-fam | CMD-CreateInvite, EVT-InviteCreated | RNF-SEG-014 | ADR-0023 | 5 `nativo` | NI |
 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | and, ios, web, id-fam | QRY-ListFamilyMembers (`pending`), QRY-ListPendingInvites | RNF-CQRS-CONS-002 | ADR-0020 | 3 `admin`, `aposCompartilhar` | NI |
 | RF-IDF-CONVITE-004 | Abertura do link (app instalado, sem app, fallback web) | and, ios, land, id-fam | QRY-GetInvitePreview | RNF-ANDROID-COMPAT-002, RNF-IOS-COMPAT-002, RNF-LANDING-COMPAT-001, RNF-SEG-014 | ADR-0003, ADR-0023 | 10; 11 | NI |

@@ -20,7 +20,7 @@ Administrador (responsável pelos dependentes), membro adulto, membro dependente
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IDF-MEMBRO-001 | Adicionar dependente (com aviso ao marcar "menor de idade", proposto) | pedido (iteração 3), protótipo `Convite`; (decidido em 2026-12-07, PQ-051) | rascunho |
+| RF-IDF-MEMBRO-001 | Adicionar dependente (com aviso ao marcar "dependente", proposto) | pedido (iteração 3), protótipo `Convite`; (decidido em 2026-12-07, PQ-051) | rascunho |
 | RF-IDF-MEMBRO-002 | Perfil do dependente | protótipo `Dependente` | aprovado |
 | RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do dependente | pedido (iteração 3); (decidido em 2026-12-07, PQ-025) | aprovado |
 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | pedido (iteração 3), protótipo `Dependente` | aprovado |

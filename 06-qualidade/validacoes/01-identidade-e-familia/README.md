@@ -32,7 +32,7 @@ Registros: 0 de 44 RFs; a revalidar: 0.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-IDF-MEMBRO-001 | Adicionar dependente (com aviso ao marcar "menor de idade", proposto) | não iniciado | — | — | — |
+| RF-IDF-MEMBRO-001 | Adicionar dependente (com aviso ao marcar "dependente", proposto) | não iniciado | — | — | — |
 | RF-IDF-MEMBRO-002 | Perfil do dependente | não iniciado | — | — | — |
 | RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do dependente | não iniciado | — | — | — |
 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | não iniciado | — | — | — |
@@ -47,7 +47,7 @@ Registros: 0 de 44 RFs; a revalidar: 0.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-IDF-CONVITE-001 | Adicionar membro: nome e "É menor de idade" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | não iniciado | — | — | — |
+| RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | não iniciado | — | — | — |
 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | não iniciado | — | — | — |
 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | não iniciado | — | — | — |
 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | não iniciado | — | — | — |

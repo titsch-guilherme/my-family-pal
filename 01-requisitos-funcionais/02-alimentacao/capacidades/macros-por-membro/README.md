@@ -14,7 +14,7 @@ Meta **diária** de macronutrientes (proteína, carboidrato, gordura, em gramas)
 
 ## Atores
 
-Membro adulto (própria meta e meta de outros adultos, PQ-028), responsável (meta do dependente), dependente com conta vinculada (só vê a própria (decidido em 2026-12-07, PQ-026)), assistente.
+Membro adulto (própria meta e meta de outros adultos, PQ-028), responsável (meta do dependente), dependente com conta vinculada (vê e altera a própria (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08)), assistente.
 
 ## Requisitos
 

@@ -19,14 +19,14 @@ atualizado: 2026-12-07
 ```gherkin
 Cenário: Adicionar dependente
   Dado que o administrador está no formulário "Adicionar membro"
-  Quando ele digita "Lia", marca "É menor de idade" e toca em "Adicionar à família"
+  Quando ele digita "Lia", marca "É dependente" e toca em "Adicionar à família"
   Então o perfil "Lia" é criado imediatamente, sem convite e sem conta Google
   E o app abre o perfil da Lia (RF-IDF-MEMBRO-002)
   E "Lia" aparece na tela Família com o selo "Dependente" e a descrição "Menor de idade · gerenciado por você"
 
-Cenário: Aviso ao marcar menor de idade (proposto, decidido em 2026-12-07, PQ-051)
+Cenário: Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051)
   Dado que o administrador está no formulário "Adicionar membro" (o mesmo formulário de RF-IDF-CONVITE-001)
-  Quando ele marca "É menor de idade"
+  Quando ele marca "É dependente"
   Então o app mostra um aviso (disclaimer) sobre o tratamento de dados de dependentes e a responsabilidade do adulto, com link para a Política de Privacidade
   E o texto do aviso está a definir junto com os termos de uso e a política de privacidade
 
@@ -96,11 +96,12 @@ Cenário: Conta vinculada
   E o selo continua "Dependente"
 ```
 
-### RF-IDF-MEMBRO-005 — Uso do app pelo dependente com conta vinculada (decidido em 2026-12-07, PQ-026)
+### RF-IDF-MEMBRO-005 — Uso do app pelo dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08)
 
-**Como** dependente com conta vinculada, **quero** ver meus dados e o cardápio da família e registrar meu progresso, **para** participar da rotina sem mexer no que meu responsável define.
+**Como** dependente com conta vinculada, **quero** ver meus dados e o cardápio da família, registrar meu progresso e ajustar minhas metas, objetivos e treinos, **para** cuidar da minha própria rotina junto com meu responsável.
 
-- Regras: `RN-IDF-MEMBRO-006`, `RN-IDF-MEMBRO-007`.
+- Regras: `RN-IDF-MEMBRO-005`, `RN-IDF-MEMBRO-006`, `RN-IDF-MEMBRO-007`.
+- Revisão r01 (2026-12-08): o dependente com conta vinculada passa a **poder alterar as próprias metas, objetivos e treinos** (antes só o responsável). O responsável continua com autonomia total sobre os mesmos dados (`RN-IDF-MEMBRO-005`): os dois podem alterar, a última alteração vale e o histórico guarda quem alterou. O que continua proibido ao dependente: dados de outros membros, ações de família (convidar, adicionar, remover, papéis, renomear, sair) e editar ou excluir registros de progresso já feitos (`RN-SAU-PROGRESSO-006`).
 
 ```gherkin
 Cenário: O que o dependente vê
@@ -111,8 +112,19 @@ Cenário: O que o dependente vê
 Cenário: O que o dependente faz
   Dado que a Lia entrou com a conta vinculada
   Então ela pode registrar o próprio progresso
-  E não pode alterar metas, objetivos ou treinos
+  E pode alterar metas, objetivos ou treinos
+  E as alterações valem só para o próprio perfil e ficam no histórico com ela como autora
   E não pode convidar, adicionar, remover membros nem sair da família
+
+Cenário: Responsável e dependente alteram o mesmo dado
+  Dado que a Lia alterou a própria meta de macros
+  Quando o responsável abre o perfil da Lia
+  Então ele vê a meta atual, quem fez a última alteração e quando
+  E pode alterá-la de novo (autonomia total, RN-IDF-MEMBRO-005)
+
+Cenário: Dependente não altera dados de outros membros
+  Dado que a Lia entrou com a conta vinculada
+  Então ela não vê nem altera metas, objetivos ou treinos de outros membros
 ```
 
 ### RF-IDF-MEMBRO-006 — Desvincular conta Google do dependente (decidido em 2026-12-08, PQ-027)

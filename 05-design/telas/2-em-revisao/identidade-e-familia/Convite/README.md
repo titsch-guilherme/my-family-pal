@@ -8,7 +8,7 @@ afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-08
 ---
 
-# 4. Adicionar membro (Nome + "É menor de idade")
+# 4. Adicionar membro (Nome + "É dependente")
 
 Protótipo: [`Convite.dc.html`](Convite.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)).
 

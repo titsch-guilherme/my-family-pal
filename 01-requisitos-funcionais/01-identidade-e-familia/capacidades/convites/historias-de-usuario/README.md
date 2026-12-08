@@ -10,9 +10,9 @@ atualizado: 2026-12-07
 
 ## Criar e compartilhar
 
-### RF-IDF-CONVITE-001 — Adicionar membro: nome e "É menor de idade"
+### RF-IDF-CONVITE-001 — Adicionar membro: nome e "É dependente"
 
-**Como** administrador, **quero** adicionar um membro informando só o nome e se é menor de idade, **para** trazer alguém para a família sem preencher cadastro.
+**Como** administrador, **quero** adicionar um membro informando só o nome e se é dependente (menor de idade), **para** trazer alguém para a família sem preencher cadastro.
 
 - Origem: pedido (iteração 3), protótipo `Convite.dc.html`. Regras: `RN-IDF-CONVITE-001`, `RN-IDF-CONVITE-002`. Fluxo: `FL-IDF-CONVITE-01`.
 
@@ -20,23 +20,23 @@ atualizado: 2026-12-07
 Cenário: Formulário de adicionar membro
   Dado que o administrador está na tela Família
   Quando ele toca em "Adicionar"
-  Então ele vê o campo "Nome" e a caixa "É menor de idade", desmarcada
+  Então ele vê o campo "Nome" e a caixa "É dependente", desmarcada
   E não há campos de e-mail, telefone, papel ou canal de envio
 
 Cenário: Botão principal para adulto
-  Dado que a caixa "É menor de idade" está desmarcada
+  Dado que a caixa "É dependente" está desmarcada
   Então o botão principal é "Compartilhar convite"
   E a nota explica que o link é enviado pelo menu de compartilhamento do celular e que a pessoa entra com a conta Google dela
 
 Cenário: Botão principal para dependente
-  Dado que a caixa "É menor de idade" está marcada
+  Dado que a caixa "É dependente" está marcada
   Então o botão principal é "Adicionar à família"
   E a nota explica que o perfil é gerenciado por quem adiciona e não precisa de conta Google nem de convite
   E o fluxo segue RF-IDF-MEMBRO-001
 
-Cenário: Aviso ao marcar "É menor de idade" (proposto, decidido em 2026-12-07, PQ-051)
+Cenário: Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051)
   Dado que o administrador está no formulário
-  Quando ele marca "É menor de idade"
+  Quando ele marca "É dependente"
   Então o app mostra um aviso (disclaimer) sobre dados de dependentes e a responsabilidade do adulto, com link para a Política de Privacidade
   E o texto do aviso está a definir junto com os termos de uso e a política de privacidade
 
@@ -57,11 +57,11 @@ Cenário: Membro sem permissão
 
 ```gherkin
 Cenário: Abrir a folha de compartilhamento
-  Dado que o administrador preencheu o nome "Pedro" sem marcar "É menor de idade"
+  Dado que o administrador preencheu o nome "Pedro" sem marcar "É dependente"
   Quando ele toca em "Compartilhar convite"
   Então o app cria o convite e o membro pendente "Pedro"
   E abre a folha de compartilhamento nativa do Android ou do iOS
-  E a folha recebe uma mensagem com o nome de quem convida, o nome da família e o link https://my-family-pal.com/invite/{token}
+  E a folha recebe uma mensagem com o nome de quem convida, o nome da família e o link {domínio do ambiente}/invite/{token} (ambiente em que o convite foi criado)
 
 Cenário: O app não escolhe canal
   Dado que a folha de compartilhamento está aberta
@@ -86,6 +86,7 @@ Cenário: Membro pendente aparece na lista
   Dado que o administrador tocou em "Compartilhar convite" para "Pedro"
   Quando ele volta à tela Família
   Então "Pedro" aparece com o selo "Pendente" e a descrição "Convite compartilhado · aguardando"
+  E o convite pode ser compartilhado de novo (RF-IDF-CONVITE-006)
 
 Cenário: Folha de compartilhamento fechada sem enviar
   Dado que o administrador abriu a folha de compartilhamento
@@ -98,18 +99,19 @@ Cenário: Folha de compartilhamento fechada sem enviar
 
 **Como** convidado, **quero** que o link abra o app se eu já o tiver, ou me leve a instalá-lo ou a usar a versão web, **para** chegar ao convite sem me perder.
 
-- Origem: protótipo (fluxo "toca no link → app (ou loja)"); comportamento sem app é (decidido em 2026-12-07, PQ-021). Regras: `RN-IDF-CONVITE-006`, `RN-IDF-CONVITE-018`. Fluxo: `FL-IDF-CONVITE-02`.
+- Origem: protótipo (fluxo "toca no link → app (ou loja)"); comportamento sem app é (decidido em 2026-12-07, PQ-021); revisão r01 (2026-12-08): o requisito vale para qualquer ambiente.
+- `{domínio do ambiente}` é `my-family-pal.com` em `prod` e `dev.my-family-pal.com` em `dev` (`RN-IDF-CONVITE-006`, `07-devops/ambientes`). Cada ambiente tem o próprio app (identificador próprio, `com.myfamilypal.app` e `com.myfamilypal.app.dev`, e associação de domínio própria, ADR-0023; ver `03-arquitetura/02-por-componente/app-android` e `app-ios`), então um link nunca abre o app de outro ambiente. Regras: `RN-IDF-CONVITE-006`, `RN-IDF-CONVITE-018`. Fluxo: `FL-IDF-CONVITE-02`.
 
 ```gherkin
 Cenário: App instalado
   Dado que o convidado tem o app instalado no Android ou no iOS
-  Quando ele toca no link https://my-family-pal.com/invite/{token}
+  Quando ele toca no link {domínio do ambiente}/invite/{token}
   Então o app abre direto na tela de aceite do convite (RF-IDF-CONVITE-009)
 
 Cenário: App não instalado em celular
   Dado que o convidado não tem o app instalado
   Quando ele toca no link
-  Então o navegador abre a página do convite em my-family-pal.com/invite/{token}
+  Então o navegador abre a página do convite em {domínio do ambiente}/invite/{token}
   E a página mostra o convite, o botão da loja da plataforma (Google Play ou App Store) e "Continuar no navegador"
 
 Cenário: Convite preservado após instalar (decidido em 2026-12-07, PQ-021)
@@ -117,6 +119,23 @@ Cenário: Convite preservado após instalar (decidido em 2026-12-07, PQ-021)
   Quando ele abre o app pela primeira vez
   Então, se a plataforma permitir recuperar o convite, o app mostra a tela de aceite em vez da introdução
   E, se não permitir, a introdução orienta a abrir o link de novo
+
+Esquema do Cenário: O link funciona em qualquer ambiente
+  Dado que o convite foi criado no ambiente <ambiente>
+  Quando o convidado abre o link <link>
+  Então o link abre o app (ou a página do convite) do mesmo ambiente
+  E o convite é aceito no ambiente em que foi criado
+
+  Exemplos:
+    | ambiente | link                                        |
+    | prod     | https://my-family-pal.com/invite/{token}     |
+    | dev      | https://dev.my-family-pal.com/invite/{token} |
+
+Cenário: App de outro ambiente instalado
+  Dado que o convidado tem instalado só o app de um ambiente diferente do convite (ex.: app de produção e link de dev)
+  Quando ele toca no link
+  Então o link não abre o app do outro ambiente
+  E o navegador mostra a página do convite do ambiente do link
 
 Cenário: Continuar no navegador ou link aberto no computador
   Dado que o convidado escolheu "Continuar no navegador" ou abriu o link em um computador
@@ -344,5 +363,19 @@ Cenário: Navegador com compartilhamento do sistema
 Cenário: Navegador sem compartilhamento do sistema
   Dado que o navegador não oferece o compartilhamento do sistema
   Quando o administrador toca em "Compartilhar convite"
-  Então o app mostra o link com o botão "Copiar link" e confirma quando o link é copiado
+  Então o app mostra o link com o botão "Copiar link"
+
+Cenário: Feedback visual ao copiar o link
+  Dado que o app mostra o link com "Copiar link"
+  Quando o administrador toca em "Copiar link"
+  Então o link vai para a área de transferência
+  E o botão troca, por 2 segundos, o ícone para um "✓" e o rótulo para "Link copiado"
+  E aparece um Snackbar "Link copiado. Cole na conversa com {nome}."
+  E leitores de tela anunciam "Link copiado"
+  E depois de 2 segundos o botão volta a "Copiar link" e pode ser usado de novo
+
+Cenário: Falha ao copiar
+  Dado que o navegador bloqueou o acesso à área de transferência
+  Quando o administrador toca em "Copiar link"
+  Então o app seleciona o texto do link e mostra "Não foi possível copiar. Selecione o link e copie manualmente."
 ```

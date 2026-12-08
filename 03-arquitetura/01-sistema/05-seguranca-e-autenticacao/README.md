@@ -95,7 +95,7 @@ Matriz inicial de permissões (identidade-família): ver colunas "Quem pode" em 
 | Quem age | Dados de um adulto da família (inclusive saúde e medidas) | Dados de um dependente da família | Dados da família (cardápio, receitas) |
 |---|---|---|---|
 | Adulto ativo (`admin` ou `member`) | Vê e edita — os próprios e os de **qualquer outro adulto** (PQ-028, PQ-144; sem fluxo de consentimento entre adultos) | `admin`: vê e edita (é responsável, PQ-025). `member` não administrador: ver pergunta 7 | Conforme os RF de cada módulo |
-| Dependente com conta vinculada (`dependent`) | Não vê dados de saúde de outros membros | Vê os próprios dados e registra o próprio progresso; não altera metas, objetivos ou treinos (PQ-026) | Vê o cardápio |
+| Dependente com conta vinculada (`dependent`) | Não vê dados de saúde de outros membros | Vê os próprios dados, registra o próprio progresso e altera as próprias metas, objetivos e treinos (PQ-026, revisto em 2026-12-08) | Vê o cardápio |
 | Assistente | Exatamente as permissões de quem está no chat ([`assistente-com-capacidades-do-usuario.md`](assistente-com-capacidades-do-usuario.md)) | idem | idem |
 
 Implementação: o serviço confere na projeção local de membros que quem age e o dono do dado são membros ativos da **mesma família** e aplica a linha da tabela pelo tipo (`kind`) e papel; claims só ajudam a UI e a filtragem de ferramentas. Nenhuma regra de "adulto não vê dados de outro adulto" deve existir nos serviços.

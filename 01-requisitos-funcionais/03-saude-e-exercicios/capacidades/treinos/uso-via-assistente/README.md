@@ -36,7 +36,7 @@ Dado de **saúde** e de **dependente**: auditoria minimizada (`RN-IA-LIMITES-010
 
 ## Permissões e limites
 
-- Dependente com conta vinculada: só consultas dos próprios treinos e `log_workout_session` (decidido em 2026-12-07, PQ-026).
+- Dependente com conta vinculada: as ferramentas de treino só sobre os próprios treinos, inclusive criar e alterar, e `log_workout_session` (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08).
 - Nomes ambíguos: pergunta qual membro.
 - O assistente não cria planos de treino por conta própria nem dá recomendação de saúde [sugestão SAU-P-14]; registra o que o usuário define.
 

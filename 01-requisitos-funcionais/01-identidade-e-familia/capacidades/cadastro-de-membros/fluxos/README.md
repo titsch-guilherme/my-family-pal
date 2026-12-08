@@ -16,7 +16,7 @@ atualizado: 2026-12-07
 
 **Caminho feliz**
 1. Toca em "Adicionar".
-2. Digita o nome e marca "É menor de idade"; o botão vira "Adicionar à família" e a nota explica o perfil gerenciado.
+2. Digita o nome e marca "É dependente"; o botão vira "Adicionar à família" e a nota explica o perfil gerenciado.
 3. Toca em "Adicionar à família".
 4. O app cria o perfil e abre o perfil do dependente.
 5. Opcional: o responsável segue para metas, objetivos ou treinos do dependente, ou para o vínculo de conta (`FL-IDF-CONVITE-05`).

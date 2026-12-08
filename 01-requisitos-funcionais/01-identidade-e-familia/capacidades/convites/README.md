@@ -10,7 +10,7 @@ atualizado: 2026-12-08
 
 ## Resumo
 
-Um administrador traz um adulto para a família informando **apenas o nome** (com a caixa "É menor de idade" desmarcada). O app gera um **link de convite** e abre a **folha de compartilhamento nativa** do sistema: quem convida escolhe ali o canal (WhatsApp, SMS, e-mail ou qualquer outro app). O app não escolhe canal e não envia mensagens. O convidado abre o link, vê o convite e aceita entrando com a conta Google. O mesmo mecanismo vincula uma conta Google a um perfil de dependente (convite de vínculo).
+Um administrador traz um adulto para a família informando **apenas o nome** (com a caixa "É dependente" desmarcada). O app gera um **link de convite** e abre a **folha de compartilhamento nativa** do sistema: quem convida escolhe ali o canal (WhatsApp, SMS, e-mail ou qualquer outro app). O app não escolhe canal e não envia mensagens. O convidado abre o link, vê o convite e aceita entrando com a conta Google. O mesmo mecanismo vincula uma conta Google a um perfil de dependente (convite de vínculo).
 
 Dependentes sem conta **não** recebem convite: são adicionados direto (ver `cadastro-de-membros`, `RF-IDF-MEMBRO-001`).
 
@@ -22,7 +22,7 @@ Administrador (quem convida), convidado, responsável pelo dependente (convite d
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IDF-CONVITE-001 | Adicionar membro: nome e "É menor de idade" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | pedido (iteração 3), protótipo `Convite`; (decidido em 2026-12-07, PQ-051) | rascunho |
+| RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | pedido (iteração 3), protótipo `Convite`; (decidido em 2026-12-07, PQ-051) | rascunho |
 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | pedido (iteração 3), protótipo `Compartilhar` | aprovado |
 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | protótipo `Familia` | rascunho |
 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | protótipo; (decidido em 2026-12-07, PQ-021) | rascunho |

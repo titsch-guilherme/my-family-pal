@@ -130,12 +130,12 @@ Cenário: Outro adulto
   Quando ela pede "registra 28 kg para a Lia hoje"
   Então nada é registrado e o assistente explica que só o responsável pela Lia pode fazer isso
 
-Cenário: O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-026)
+Cenário: O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08)
   Dado que a Lia conversa com o assistente pela conta vinculada
   Quando ela pede para registrar o próprio progresso
   Então o registro é feito
   Quando ela pede para alterar as próprias metas
-  Então nada é alterado e o assistente explica que as metas são definidas pelo responsável
+  Então a alteração é feita só no perfil dela, com a confirmação da ferramenta
 ```
 
 ### RF-IA-LIMITES-007 — Dados de outro adulto (sem restrição entre adultos)

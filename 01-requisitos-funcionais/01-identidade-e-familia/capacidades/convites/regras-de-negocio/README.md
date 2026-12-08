@@ -13,8 +13,8 @@ atualizado: 2026-12-07
 | ID | Regra | Origem | Requisitos |
 |---|---|---|---|
 | RN-IDF-CONVITE-001 | Convite é um link que permite **(a)** a um adulto entrar na família como membro, ou **(b)** vincular uma conta Google a um perfil de dependente (convite de vínculo). Só administradores criam, compartilham, cancelam e renovam convites de adulto; convites de vínculo são criados pelo responsável pelo dependente. | protótipo; (decidido em 2026-12-07, PQ-024) | RF-IDF-CONVITE-001, -014 |
-| RN-IDF-CONVITE-002 | O formulário tem apenas **Nome** (obrigatório, 1 a 60 caracteres após remover espaços nas pontas) e a caixa **É menor de idade** (desmarcada por padrão). Não se pede e-mail, telefone, papel nem canal. Nomes repetidos na família são permitidos. | pedido (iteração 3); limite de 60 é sugestão | RF-IDF-CONVITE-001 |
-| RN-IDF-CONVITE-003 | Com "É menor de idade" marcado, não há convite: o perfil de dependente é criado na hora (`RN-IDF-MEMBRO-003`). | pedido (iteração 3) | RF-IDF-CONVITE-001 |
+| RN-IDF-CONVITE-002 | O formulário tem apenas **Nome** (obrigatório, 1 a 60 caracteres após remover espaços nas pontas) e a caixa **É dependente** (desmarcada por padrão; dependente = membro sem maioridade legal). Não se pede e-mail, telefone, papel nem canal. Nomes repetidos na família são permitidos. | pedido (iteração 3); limite de 60 é sugestão | RF-IDF-CONVITE-001 |
+| RN-IDF-CONVITE-003 | Com "É dependente" marcado, não há convite: o perfil de dependente é criado na hora (`RN-IDF-MEMBRO-003`). | pedido (iteração 3) | RF-IDF-CONVITE-001 |
 | RN-IDF-CONVITE-004 | Ao tocar "Compartilhar convite", o convite e o membro **Pendente** (papel Membro, nome digitado) são criados antes de abrir a folha de compartilhamento, e permanecem mesmo que a folha seja fechada sem envio. Motivo: o sistema operacional não informa de forma confiável se a mensagem foi enviada. | protótipo | RF-IDF-CONVITE-002, -003 |
 | RN-IDF-CONVITE-005 | O app entrega ao mecanismo de compartilhamento do sistema um texto e o link; o usuário escolhe o destino. O app nunca envia mensagens, e-mails ou SMS por conta própria e não pede acesso aos contatos. | pedido (iteração 3) | RF-IDF-CONVITE-002, -015 |
 | RN-IDF-CONVITE-006 | O link tem o formato `https://my-family-pal.com/invite/{token}` em produção (`https://dev.my-family-pal.com/invite/{token}` em dev). O token é opaco, aleatório, não adivinhável e não contém dados pessoais nem da família. Requisitos de entropia e de limite de tentativas: `02-requisitos-nao-funcionais/01-sistema/seguranca`. | decisão do responsável (domínio) | RF-IDF-CONVITE-002, -004 |
@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Situação | Mensagem (sugerida) |
 |---|---|
-| Texto enviado na folha de compartilhamento | "{Quem convida} convidou você para a família no My Family Pal. Toque para entrar: https://my-family-pal.com/invite/{token}" |
+| Texto enviado na folha de compartilhamento | "{Quem convida} convidou você para a família no My Family Pal. Toque para entrar: https://{domínio do ambiente}/invite/{token}" |
 | Resumo ao compartilhar | "Convite para a família de {quem convida} · vale por 7 dias" |
 | Membro pendente | "Convite compartilhado · aguardando" |
 | Convite expirado (lista) | "Convite expirado · gere um novo" |
