@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/LeaveFamily.v1.json",
+  "title": "LeaveFamily",
+  "description": "O próprio adulto sai da família (exclui a família se for o único adulto ativo).",
+  "x-contract": {
+    "id": "CMD-LeaveFamily",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/LeaveFamily",
+    "authorization": "self adulto ativo",
+    "events": [
+      "EVT-MemberLeft",
+      "EVT-FamilyDeleted"
+    ],
+    "requirements": [
+      "RF-IDF-FAMILIA-008",
+      "RF-IDF-CONVITE-013"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "leave_family",
+    "confirmation": "reinforced",
+    "description": "O usuário sai da família. Não disponível quando a saída exclui a família."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId"
+  ]
+}

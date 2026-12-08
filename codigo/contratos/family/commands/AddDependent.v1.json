@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/AddDependent.v1.json",
+  "title": "AddDependent",
+  "description": "Cria o perfil de um dependente (membro sem maioridade legal), ativo e sem conta.",
+  "x-contract": {
+    "id": "CMD-AddDependent",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/AddDependent",
+    "authorization": "admin",
+    "events": [
+      "EVT-DependentAdded",
+      "EVT-MemberJoined"
+    ],
+    "requirements": [
+      "RF-IDF-MEMBRO-001"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "add_dependent_member",
+    "confirmation": "none",
+    "description": "Adiciona um dependente (criança ou adolescente) à família, sem conta própria."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 60 caracteres, sem espaços nas pontas."
+    }
+  },
+  "required": [
+    "familyId",
+    "displayName"
+  ]
+}

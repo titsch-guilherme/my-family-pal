@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/CreateFamily.v1.json",
+  "title": "CreateFamily",
+  "description": "Cria a primeira família do usuário.",
+  "x-contract": {
+    "id": "CMD-CreateFamily",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/CreateFamily",
+    "authorization": "self sem família",
+    "events": [
+      "EVT-FamilyCreated",
+      "EVT-MemberJoined"
+    ],
+    "requirements": [
+      "RF-IDF-FAMILIA-001"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 60 caracteres, sem espaços nas pontas."
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

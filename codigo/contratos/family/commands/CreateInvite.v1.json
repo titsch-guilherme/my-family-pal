@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/CreateInvite.v1.json",
+  "title": "CreateInvite",
+  "description": "Cria o convite de adulto e o membro pendente; devolve o link para o compartilhamento nativo.",
+  "x-contract": {
+    "id": "CMD-CreateInvite",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/CreateInvite",
+    "authorization": "admin",
+    "events": [
+      "EVT-InviteCreated"
+    ],
+    "requirements": [
+      "RF-IDF-CONVITE-001",
+      "RF-IDF-CONVITE-002",
+      "RF-IDF-CONVITE-003",
+      "RF-IDF-CONVITE-015"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "create_invite",
+    "confirmation": "none",
+    "description": "Cria um convite para um adulto entrar na família e devolve o link. O envio é feito pelo compartilhamento do dispositivo."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "invitedName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 60 caracteres, sem espaços nas pontas."
+    }
+  },
+  "required": [
+    "familyId",
+    "invitedName"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/RemoveMember.v1.json",
+  "title": "RemoveMember",
+  "description": "Remove um membro da família.",
+  "x-contract": {
+    "id": "CMD-RemoveMember",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/RemoveMember",
+    "authorization": "admin (dependente: guardian); não remove o último admin nem a si mesmo",
+    "events": [
+      "EVT-MemberRemoved"
+    ],
+    "requirements": [
+      "RF-IDF-FAMILIA-006",
+      "RF-IDF-FAMILIA-007"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "remove_member",
+    "confirmation": "reinforced",
+    "description": "Remove um membro da família. Ação sensível, com confirmação reforçada."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId"
+  ]
+}

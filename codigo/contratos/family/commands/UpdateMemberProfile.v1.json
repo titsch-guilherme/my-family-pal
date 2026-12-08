@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/UpdateMemberProfile.v1.json",
+  "title": "UpdateMemberProfile",
+  "description": "Altera o nome de exibição de um membro.",
+  "x-contract": {
+    "id": "CMD-UpdateMemberProfile",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/UpdateMemberProfile",
+    "authorization": "self; guardian (dependente); admin (pendente)",
+    "events": [
+      "EVT-MemberProfileUpdated"
+    ],
+    "requirements": [
+      "RF-IDF-MEMBRO-003",
+      "RF-IDF-MEMBRO-009"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "update_member_name",
+    "confirmation": "none",
+    "description": "Altera o nome de exibição de um membro, conforme as permissões do usuário."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 60 caracteres, sem espaços nas pontas."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "displayName"
+  ]
+}

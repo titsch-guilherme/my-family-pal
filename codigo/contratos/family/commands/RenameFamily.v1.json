@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/RenameFamily.v1.json",
+  "title": "RenameFamily",
+  "description": "Altera o nome da família.",
+  "x-contract": {
+    "id": "CMD-RenameFamily",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/RenameFamily",
+    "authorization": "admin",
+    "events": [
+      "EVT-FamilyRenamed"
+    ],
+    "requirements": [
+      "RF-IDF-FAMILIA-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "rename_family",
+    "confirmation": "simple",
+    "description": "Renomeia a família do usuário. Só administradores."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 60 caracteres, sem espaços nas pontas."
+    }
+  },
+  "required": [
+    "familyId",
+    "name"
+  ]
+}
