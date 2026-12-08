@@ -1,0 +1,843 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "06-landing-page",
+  "rodada": "2026-12-08-r01",
+  "gerado_em": "2026-12-08T15:31:55",
+  "exportado_em": "2026-12-08T21:48:56.801Z",
+  "revisor": "",
+  "comentario_geral": "",
+  "itens": {
+    "MOD:06-landing-page": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4c12b2215ab3fce6",
+      "tipo": "MOD",
+      "id": "MOD-LND",
+      "titulo": "06-landing-page"
+    },
+    "CAP:consentimento-de-cookies": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "be1bbbcb23342bba",
+      "tipo": "CAP",
+      "id": "CAP-LND-COOKIES",
+      "titulo": "consentimento-de-cookies"
+    },
+    "RF:RF-LND-COOKIES-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b5730ff6d704a8a0",
+      "tipo": "RF",
+      "id": "RF-LND-COOKIES-001",
+      "titulo": "Aviso de cookies na primeira visita"
+    },
+    "RF:RF-LND-COOKIES-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0a81308d4d7d8b46",
+      "tipo": "RF",
+      "id": "RF-LND-COOKIES-002",
+      "titulo": "Aceitar ou recusar com o mesmo esforço"
+    },
+    "RF:RF-LND-COOKIES-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "385d5400014ef690",
+      "tipo": "RF",
+      "id": "RF-LND-COOKIES-003",
+      "titulo": "Medição só depois do consentimento"
+    },
+    "RF:RF-LND-COOKIES-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "aa724f430e049775",
+      "tipo": "RF",
+      "id": "RF-LND-COOKIES-004",
+      "titulo": "Rever a escolha pelo rodapé"
+    },
+    "RF:RF-LND-COOKIES-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "67de027a44a6a577",
+      "tipo": "RF",
+      "id": "RF-LND-COOKIES-005",
+      "titulo": "Escolha lembrada e renovada [sugestão LND-P-10]"
+    },
+    "RF:RF-LND-COOKIES-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "188958008fc17047",
+      "tipo": "RF",
+      "id": "RF-LND-COOKIES-006",
+      "titulo": "Landing completa sem consentimento"
+    },
+    "CAP:conteudo-legal": {
+      "decisao": "rejeitado",
+      "feedback": "todas as URLS devem ser em inglês, fazer ripple effect dessa decisao por todos os requisitos",
+      "hash": "c6d6664757f37bdb",
+      "tipo": "CAP",
+      "id": "CAP-LND-LEGAL",
+      "titulo": "conteudo-legal"
+    },
+    "RF:RF-LND-LEGAL-001": {
+      "decisao": "aprovado",
+      "feedback": "O requisito deve ser agnostico a ambiente e deve funcionar no ambiente de dev. tambem",
+      "hash": "afcb8e8c3b30c99a",
+      "tipo": "RF",
+      "id": "RF-LND-LEGAL-001",
+      "titulo": "Política de privacidade pública"
+    },
+    "RF:RF-LND-LEGAL-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "788e4aeb8990270d",
+      "tipo": "RF",
+      "id": "RF-LND-LEGAL-002",
+      "titulo": "Termos de uso públicos"
+    },
+    "RF:RF-LND-LEGAL-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "439bed4a31bd3067",
+      "tipo": "RF",
+      "id": "RF-LND-LEGAL-003",
+      "titulo": "Versão e data de vigência dos textos legais"
+    },
+    "RF:RF-LND-LEGAL-004": {
+      "decisao": "rejeitado",
+      "feedback": "URLs são em ingles, portugues é apenas um dos idiomas de apresentação e o secundário na app, revisar guides de requisitos e design para garantir isso, EUA é o target primario\nDefinir como requisito HARD para o codigo, todo o código deve ser gerado em ingles",
+      "hash": "fe6a5de595f2b1aa",
+      "tipo": "RF",
+      "id": "RF-LND-LEGAL-004",
+      "titulo": "Página pública de exclusão de conta"
+    },
+    "RF:RF-LND-LEGAL-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "65d78f13e5cb9ece",
+      "tipo": "RF",
+      "id": "RF-LND-LEGAL-005",
+      "titulo": "Endereços legais estáveis para apps e lojas"
+    },
+    "CAP:idioma-e-regiao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b4622859502780f5",
+      "tipo": "CAP",
+      "id": "CAP-LND-IDIOMA",
+      "titulo": "idioma-e-regiao"
+    },
+    "RF:RF-LND-IDIOMA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1c358a1bba644fa6",
+      "tipo": "RF",
+      "id": "RF-LND-IDIOMA-001",
+      "titulo": "Todo o conteúdo em en-US e pt-BR"
+    },
+    "RF:RF-LND-IDIOMA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4e571e829fe7fb06",
+      "tipo": "RF",
+      "id": "RF-LND-IDIOMA-002",
+      "titulo": "Idioma da primeira visita [sugestão LND-P-02]"
+    },
+    "RF:RF-LND-IDIOMA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d04d869ee739d6d6",
+      "tipo": "RF",
+      "id": "RF-LND-IDIOMA-003",
+      "titulo": "Trocar o idioma na mesma página"
+    },
+    "RF:RF-LND-IDIOMA-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "98fafed290a1cc0c",
+      "tipo": "RF",
+      "id": "RF-LND-IDIOMA-004",
+      "titulo": "Endereço por idioma e indicação aos buscadores [sugestão LND-P-02]"
+    },
+    "RF:RF-LND-IDIOMA-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2e58fcd7dc34d210",
+      "tipo": "RF",
+      "id": "RF-LND-IDIOMA-005",
+      "titulo": "Idioma levado ao app [sugestão LND-P-02]"
+    },
+    "RF:RF-LND-IDIOMA-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f998c7f9acaf6d8d",
+      "tipo": "RF",
+      "id": "RF-LND-IDIOMA-006",
+      "titulo": "Selos das lojas e formatos por idioma"
+    },
+    "CAP:lista-de-espera": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "855b7d3974c9d388",
+      "tipo": "CAP",
+      "id": "CAP-LND-ESPERA",
+      "titulo": "lista-de-espera"
+    },
+    "RF:RF-LND-ESPERA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f8b5cd577574b924",
+      "tipo": "RF",
+      "id": "RF-LND-ESPERA-001",
+      "titulo": "Modo lista de espera no lugar dos selos das lojas [sugestão LND-P-01]"
+    },
+    "RF:RF-LND-ESPERA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4b68780f54742381",
+      "tipo": "RF",
+      "id": "RF-LND-ESPERA-002",
+      "titulo": "Inscrever o e-mail [sugestão LND-P-01]"
+    },
+    "RF:RF-LND-ESPERA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "38dd7ca2df3badb9",
+      "tipo": "RF",
+      "id": "RF-LND-ESPERA-003",
+      "titulo": "Informar o uso do e-mail e registrar o consentimento [sugestão LND-P-01]"
+    },
+    "RF:RF-LND-ESPERA-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "59bffb827c738ba1",
+      "tipo": "RF",
+      "id": "RF-LND-ESPERA-004",
+      "titulo": "Confirmar o e-mail [sugestão LND-P-01]"
+    },
+    "RF:RF-LND-ESPERA-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ab6a4485d68dacb8",
+      "tipo": "RF",
+      "id": "RF-LND-ESPERA-005",
+      "titulo": "Sair da lista [sugestão LND-P-01]"
+    },
+    "RF:RF-LND-ESPERA-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "db59f860505aeddf",
+      "tipo": "RF",
+      "id": "RF-LND-ESPERA-006",
+      "titulo": "Aviso de lançamento e fim do modo lista de espera [sugestão LND-P-01]"
+    },
+    "CAP:pagina-inicial": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "df7ad9536c2fec96",
+      "tipo": "CAP",
+      "id": "CAP-LND-INICIO",
+      "titulo": "pagina-inicial"
+    },
+    "RF:RF-LND-INICIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bb7dd30388c27d1c",
+      "tipo": "RF",
+      "id": "RF-LND-INICIO-001",
+      "titulo": "Cabeçalho: logotipo, navegação, idioma e \"Entrar\""
+    },
+    "RF:RF-LND-INICIO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b1ded8ce7767afaa",
+      "tipo": "RF",
+      "id": "RF-LND-INICIO-002",
+      "titulo": "Proposta de valor e chamada principal (hero)"
+    },
+    "RF:RF-LND-INICIO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "67faf45280d29273",
+      "tipo": "RF",
+      "id": "RF-LND-INICIO-003",
+      "titulo": "Obter o app conforme o dispositivo [sugestão LND-P-07]"
+    },
+    "RF:RF-LND-INICIO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b93cc21a5471e03b",
+      "tipo": "RF",
+      "id": "RF-LND-INICIO-004",
+      "titulo": "Como funciona em 3 passos"
+    },
+    "RF:RF-LND-INICIO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "70c71de33a3e27b2",
+      "tipo": "RF",
+      "id": "RF-LND-INICIO-005",
+      "titulo": "Módulos do produto"
+    },
+    "RF:RF-LND-INICIO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "236c85f9ae14e31f",
+      "tipo": "RF",
+      "id": "RF-LND-INICIO-006",
+      "titulo": "Destaque do assistente AI Native"
+    },
+    "RF:RF-LND-INICIO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9b648156bfd78bac",
+      "tipo": "RF",
+      "id": "RF-LND-INICIO-007",
+      "titulo": "Privacidade e menores"
+    },
+    "RF:RF-LND-INICIO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "431bcd4d2417b5ea",
+      "tipo": "RF",
+      "id": "RF-LND-INICIO-008",
+      "titulo": "Em breve: módulos futuros [sugestão LND-P-06]"
+    },
+    "RF:RF-LND-INICIO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d3cb6f505f38aa88",
+      "tipo": "RF",
+      "id": "RF-LND-INICIO-009",
+      "titulo": "Perguntas frequentes"
+    },
+    "RF:RF-LND-INICIO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b29b966fd853169c",
+      "tipo": "RF",
+      "id": "RF-LND-INICIO-010",
+      "titulo": "Chamada final"
+    },
+    "RF:RF-LND-INICIO-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4d6fb9407712cfe0",
+      "tipo": "RF",
+      "id": "RF-LND-INICIO-011",
+      "titulo": "Rodapé"
+    },
+    "CAP:pagina-nao-encontrada": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cc29183d9cc423b7",
+      "tipo": "CAP",
+      "id": "CAP-LND-INEXISTENTE",
+      "titulo": "pagina-nao-encontrada"
+    },
+    "RF:RF-LND-INEXISTENTE-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a01026899a4e254d",
+      "tipo": "RF",
+      "id": "RF-LND-INEXISTENTE-001",
+      "titulo": "Página 404 própria com caminhos de volta"
+    },
+    "RF:RF-LND-INEXISTENTE-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "85456f6081756257",
+      "tipo": "RF",
+      "id": "RF-LND-INEXISTENTE-002",
+      "titulo": "Endereços reservados não usam o 404 da landing"
+    },
+    "CAP:recursos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "41c97b6dafd453f4",
+      "tipo": "CAP",
+      "id": "CAP-LND-RECURSOS",
+      "titulo": "recursos"
+    },
+    "RF:RF-LND-RECURSOS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8435f58431bda164",
+      "tipo": "RF",
+      "id": "RF-LND-RECURSOS-001",
+      "titulo": "Página de recursos com seções por módulo"
+    },
+    "RF:RF-LND-RECURSOS-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d4691eda4cb42bfe",
+      "tipo": "RF",
+      "id": "RF-LND-RECURSOS-002",
+      "titulo": "Seção Família e convites"
+    },
+    "RF:RF-LND-RECURSOS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "01ae875a17791d14",
+      "tipo": "RF",
+      "id": "RF-LND-RECURSOS-003",
+      "titulo": "Seção Alimentação"
+    },
+    "RF:RF-LND-RECURSOS-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f3e437c3191103db",
+      "tipo": "RF",
+      "id": "RF-LND-RECURSOS-004",
+      "titulo": "Seção Saúde e exercícios"
+    },
+    "RF:RF-LND-RECURSOS-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3c67253a682ae6b9",
+      "tipo": "RF",
+      "id": "RF-LND-RECURSOS-005",
+      "titulo": "Seção Assistente"
+    },
+    "RF:RF-LND-RECURSOS-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "631bab9dec5721e6",
+      "tipo": "RF",
+      "id": "RF-LND-RECURSOS-006",
+      "titulo": "Chamada para obter o app no fim da página"
+    },
+    "PQ:LND-P-01": {
+      "decisao": "aprovado",
+      "feedback": "ela entra antes no modo lista de espera, ela será o primeiro artefato a ser lançado \nDefinir modo de storage, seguindo as definicoes atuais de arquitetura, sem data de vencimento, e aviso de lançamento a ser definido por requisito futuro",
+      "hash": "bc9dd5d061945015",
+      "tipo": "PQ",
+      "id": "LND-P-01",
+      "titulo": "A landing entra no lançamento ou antes, com lista de espera? Se houver lista, o que ela coleta, onde guarda, por quanto tempo e como avisa o lançamento?"
+    },
+    "PQ:LND-P-02": {
+      "decisao": "aprovado",
+      "feedback": "seguir sugestao",
+      "hash": "dc5e7ee3783cf65c",
+      "tipo": "PQ",
+      "id": "LND-P-02",
+      "titulo": "Como ficam os endereços por idioma (prefixo, slugs traduzidos) e como se escolhe o idioma da primeira visita?"
+    },
+    "PQ:LND-P-03": {
+      "decisao": "aprovado",
+      "feedback": "definir email como support@my-family-pal.com",
+      "hash": "dd4403bd35a88779",
+      "tipo": "PQ",
+      "id": "LND-P-03",
+      "titulo": "Que contato público a landing oferece (suporte, privacidade, quem não consegue entrar para excluir a conta)?"
+    },
+    "PQ:LND-P-04": {
+      "decisao": "aprovado",
+      "feedback": "seguir sugestão",
+      "hash": "292fd95faaa19e04",
+      "tipo": "PQ",
+      "id": "LND-P-04",
+      "titulo": "Há prova social (depoimentos, avaliações, número de famílias) antes de haver usuários?"
+    },
+    "PQ:LND-P-05": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7a875e4a860b31ae",
+      "tipo": "PQ",
+      "id": "LND-P-05",
+      "titulo": "A landing fala de preço ou de plano gratuito?"
+    },
+    "PQ:LND-P-06": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3860248647575f77",
+      "tipo": "PQ",
+      "id": "LND-P-06",
+      "titulo": "A seção \"Em breve\" mostra quais módulos futuros e com que linguagem, já que a ordem depois da fase 2 é hipótese (`VIS-PQ-09`)?"
+    },
+    "PQ:LND-P-07": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ef4f028e29c813ef",
+      "tipo": "PQ",
+      "id": "LND-P-07",
+      "titulo": "Quais destinos a chamada principal oferece em cada dispositivo? \"Usar no navegador\" aparece no celular?"
+    },
+    "PQ:LND-P-08": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "93981b3ef08ce616",
+      "tipo": "PQ",
+      "id": "LND-P-08",
+      "titulo": "Textos finais de marketing, perguntas frequentes, privacidade e termos; publicar em `prod` só a versão final?"
+    },
+    "PQ:LND-P-09": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d33143c2bc1df959",
+      "tipo": "PQ",
+      "id": "LND-P-09",
+      "titulo": "Ids reais das fichas na Google Play e na App Store"
+    },
+    "PQ:LND-P-10": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1fdff0e52c44db3a",
+      "tipo": "PQ",
+      "id": "LND-P-10",
+      "titulo": "Ferramenta de consentimento, validade da escolha e se a escolha vale também para o `web-app` na mesma origem"
+    },
+    "PQ:LND-P-11": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c06273cddeb161b8",
+      "tipo": "PQ",
+      "id": "LND-P-11",
+      "titulo": "Conteúdo em CMS ou versionado no repositório?"
+    },
+    "PQ:LND-P-12": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c4653974462946e0",
+      "tipo": "PQ",
+      "id": "LND-P-12",
+      "titulo": "Idioma padrão da landing e nome \"My Family Pal\" em outros mercados"
+    },
+    "PQ:LND-P-13": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c02d579defaf0847",
+      "tipo": "PQ",
+      "id": "LND-P-13",
+      "titulo": "Página pública de exclusão de conta exigida pelas lojas"
+    },
+    "ADR:ADR-0003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f56601d9edb581ee",
+      "tipo": "ADR",
+      "id": "ADR-0003",
+      "titulo": "Domínio `my-family-pal.com` e roteamento por path no CloudFront"
+    },
+    "ADR:ADR-0004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6f4d9f3908108dd3",
+      "tipo": "ADR",
+      "id": "ADR-0004",
+      "titulo": "Frontends web estáticos em S3 privado + CloudFront"
+    },
+    "ADR:ADR-0012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8c279373f4af30ba",
+      "tipo": "ADR",
+      "id": "ADR-0012",
+      "titulo": "Monitoramento de mobile e frontends web"
+    },
+    "ADR:ADR-0013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f11f46951750b552",
+      "tipo": "ADR",
+      "id": "ADR-0013",
+      "titulo": "Feature toggles"
+    },
+    "ADR:ADR-0014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6fa34f02081fae8f",
+      "tipo": "ADR",
+      "id": "ADR-0014",
+      "titulo": "Privacidade, retenção e amostragem da telemetria"
+    },
+    "ADR:ADR-0015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e0b2cabdb636e533",
+      "tipo": "ADR",
+      "id": "ADR-0015",
+      "titulo": "Identidade com Amazon Cognito, Google federado e claims de família"
+    },
+    "ADR:ADR-0017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8cf4ba2b1949b3f1",
+      "tipo": "ADR",
+      "id": "ADR-0017",
+      "titulo": "O assistente age com as capacidades do usuário (repasse do token no MVP)"
+    },
+    "ADR:ADR-0023": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ff577bf9b370a638",
+      "tipo": "ADR",
+      "id": "ADR-0023",
+      "titulo": "Convites por link universal, share nativo e deferred deep link sem terceiros"
+    },
+    "ADR:ADR-0027": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ec582147ed147c93",
+      "tipo": "ADR",
+      "id": "ADR-0027",
+      "titulo": "Paleta da marca (sem cor dinâmica) e Liquid Glass só na moldura do iOS 26"
+    },
+    "ADR:ADR-0032": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1c78fa796d4a6819",
+      "tipo": "ADR",
+      "id": "ADR-0032",
+      "titulo": "Frontends web: React 19.3.1 em Node 26.14.0, arquitetura hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2"
+    },
+    "ADR:ADR-0037": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ea46bcc2c30dc3c3",
+      "tipo": "ADR",
+      "id": "ADR-0037",
+      "titulo": "Lista de espera da landing: serviço próprio e temporário (`servico-lista-de-espera`), duplo opt-in com Amazon SES e retenção curta"
+    },
+    "COMP:Accordion": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ad496f73d430c31c",
+      "tipo": "COMP",
+      "id": "Accordion",
+      "titulo": "Accordion"
+    },
+    "COMP:Avatar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "61dc5e18bf545ee3",
+      "tipo": "COMP",
+      "id": "Avatar",
+      "titulo": "Avatar"
+    },
+    "COMP:Badge": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fd041e01b4ad14f4",
+      "tipo": "COMP",
+      "id": "Badge",
+      "titulo": "Badge"
+    },
+    "COMP:Banner": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "457e6b2281477e77",
+      "tipo": "COMP",
+      "id": "Banner",
+      "titulo": "Banner"
+    },
+    "COMP:Button": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "98f1238ae6817be4",
+      "tipo": "COMP",
+      "id": "Button",
+      "titulo": "Button"
+    },
+    "COMP:Card": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "311726f7ac67b563",
+      "tipo": "COMP",
+      "id": "Card",
+      "titulo": "Card"
+    },
+    "COMP:ChatBubble": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "48d8f6c0ffce0774",
+      "tipo": "COMP",
+      "id": "ChatBubble",
+      "titulo": "ChatBubble"
+    },
+    "COMP:Checkbox": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0994cc8eb9aad424",
+      "tipo": "COMP",
+      "id": "Checkbox",
+      "titulo": "Checkbox"
+    },
+    "COMP:Chip": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "18cac9a037047c87",
+      "tipo": "COMP",
+      "id": "Chip",
+      "titulo": "Chip"
+    },
+    "COMP:Composer": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "60e7b1c8dce601f8",
+      "tipo": "COMP",
+      "id": "Composer",
+      "titulo": "Composer"
+    },
+    "COMP:ConfirmCard": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "256e86013b6100b9",
+      "tipo": "COMP",
+      "id": "ConfirmCard",
+      "titulo": "ConfirmCard"
+    },
+    "COMP:ConsentBanner": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "053684ed5b016a24",
+      "tipo": "COMP",
+      "id": "ConsentBanner",
+      "titulo": "ConsentBanner"
+    },
+    "COMP:Field": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6ed911f76040dd2c",
+      "tipo": "COMP",
+      "id": "Field",
+      "titulo": "Field"
+    },
+    "COMP:IconButton": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c02c289aea4a4d1d",
+      "tipo": "COMP",
+      "id": "IconButton",
+      "titulo": "IconButton"
+    },
+    "COMP:ListItem": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1cc6be51d3e88204",
+      "tipo": "COMP",
+      "id": "ListItem",
+      "titulo": "ListItem (e MemberRow)"
+    },
+    "COMP:MealCard": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dc3462ce6ca7fb9d",
+      "tipo": "COMP",
+      "id": "MealCard",
+      "titulo": "MealCard"
+    },
+    "COMP:ProgressBar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "947bfdeff0f7566c",
+      "tipo": "COMP",
+      "id": "ProgressBar",
+      "titulo": "ProgressBar (MacroBar e Spinner)"
+    },
+    "COMP:SiteFooter": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4897ccc83e4c929f",
+      "tipo": "COMP",
+      "id": "SiteFooter",
+      "titulo": "SiteFooter"
+    },
+    "COMP:SiteHeader": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6d1ccf894c9fc864",
+      "tipo": "COMP",
+      "id": "SiteHeader",
+      "titulo": "SiteHeader"
+    },
+    "COMP:StoreBadge": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "72f52f4f70ce6753",
+      "tipo": "COMP",
+      "id": "StoreBadge",
+      "titulo": "StoreBadge"
+    },
+    "TELA:landing-page/EmailListaDeEspera": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7a5a66d6c3146a32",
+      "tipo": "TELA",
+      "id": "landing-page/EmailListaDeEspera",
+      "titulo": "E-mails da lista de espera (confirmação e aviso de lançamento)"
+    },
+    "TELA:landing-page/Landing404": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e58ebfe5e43f7622",
+      "tipo": "TELA",
+      "id": "landing-page/Landing404",
+      "titulo": "Página não encontrada (404)"
+    },
+    "TELA:landing-page/LandingExcluirConta": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "906fce311d59c575",
+      "tipo": "TELA",
+      "id": "landing-page/LandingExcluirConta",
+      "titulo": "Excluir conta (`/excluir-conta/`)"
+    },
+    "TELA:landing-page/LandingInicio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "30478c6a23925a68",
+      "tipo": "TELA",
+      "id": "landing-page/LandingInicio",
+      "titulo": "Página inicial (`/`)"
+    },
+    "TELA:landing-page/LandingListaDeEspera": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ff57fee32def9662",
+      "tipo": "TELA",
+      "id": "landing-page/LandingListaDeEspera",
+      "titulo": "Lista de espera: confirmação e saída (`/waitlist/confirm`, `/waitlist/leave`)"
+    },
+    "TELA:landing-page/LandingPrivacidade": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "67660ba9e0704545",
+      "tipo": "TELA",
+      "id": "landing-page/LandingPrivacidade",
+      "titulo": "Política de privacidade (`/privacidade/`) e modelo dos Termos de uso (`/termos/`)"
+    },
+    "TELA:landing-page/LandingRecursos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7342df73887f34c5",
+      "tipo": "TELA",
+      "id": "landing-page/LandingRecursos",
+      "titulo": "Recursos (`/recursos/`)"
+    },
+    "FLUXO:landing-page/01-visitante-ate-o-app": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cfaf35699d5ea128",
+      "tipo": "FLUXO",
+      "id": "landing-page/01-visitante-ate-o-app",
+      "titulo": "Fluxo 01. Visitante até o app"
+    },
+    "FLUXO:landing-page/02-cookies-e-idioma": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e3700d6c5e341c27",
+      "tipo": "FLUXO",
+      "id": "landing-page/02-cookies-e-idioma",
+      "titulo": "Fluxo 02. Cookies, idioma e endereços"
+    },
+    "FLUXO:landing-page/03-lista-de-espera": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dd0dfe044f9f5496",
+      "tipo": "FLUXO",
+      "id": "landing-page/03-lista-de-espera",
+      "titulo": "Fluxo 03. Lista de espera"
+    }
+  }
+}

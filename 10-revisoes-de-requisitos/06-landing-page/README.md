@@ -16,7 +16,7 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-08T18:27:06. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-08T15:31:55. Não edite à mão._
 
 ## Prontidão atual (2026-12-08)
 
@@ -49,5 +49,11 @@ Principais bloqueios:
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
 | 2026-12-08 | 0 / 42 | 0.0% | 52 | [2026-12-08-auditoria.html](auditorias/2026-12-08-auditoria.html) |
+
+## Rodadas de revisão
+
+| Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
+|---|---|---|---|---|---|---|
+| [2026-12-08-r01](revisoes/2026-12-08-r01/) | 2026-12-08 | — | — | — | — | — |
 
 <!-- gerado:fim -->

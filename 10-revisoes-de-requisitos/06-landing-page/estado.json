@@ -1,8 +1,15 @@
 {
   "modulo": "06-landing-page",
-  "atualizado": "2026-12-08T18:27:06",
+  "atualizado": "2026-12-08T15:31:55",
   "itens": {},
-  "rodadas": [],
+  "rodadas": [
+    {
+      "rodada": "2026-12-08-r01",
+      "gerada_em": "2026-12-08T15:31:55",
+      "itens": 104,
+      "registrada_em": null
+    }
+  ],
   "auditorias": [
     {
       "data": "2026-12-08",
