@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/waitlist/events/WaitlistEntryRemoved.v1.json",
+  "title": "EVT-WaitlistEntryRemoved",
+  "description": "Inscrição excluída por saída da lista, bounce ou reclamação. Este schema descreve o campo data; o envelope é o CloudEvents 1.0 do catálogo (type = mfp.waitlist.WaitlistEntryRemoved.v1, sem familyid). Nunca carrega o e-mail.",
+  "type": "object",
+  "required": [
+    "entryId",
+    "reason"
+  ],
+  "properties": {
+    "entryId": {
+      "type": "string",
+      "description": "Id da inscrição (ULID). Nunca exposto ao visitante.",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "reason": {
+      "enum": [
+        "left",
+        "bounced",
+        "complained"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-contract": {
+    "id": "EVT-WaitlistEntryRemoved",
+    "kind": "event",
+    "type": "mfp.waitlist.WaitlistEntryRemoved.v1",
+    "requirements": [
+      "RF-LND-ESPERA-005"
+    ],
+    "catalog": "03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md",
+    "status": "proposto"
+  }
+}

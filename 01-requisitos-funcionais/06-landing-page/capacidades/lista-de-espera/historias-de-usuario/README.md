@@ -8,7 +8,7 @@ atualizado: 2026-12-08
 
 # historias-de-usuario — lista-de-espera
 
-Hipótese: todos os requisitos dependem da PQ-009 e da PQ-232. Tela: `05-design/telas/1-rascunho/landing-page/LandingInicio/` (estado "lista de espera"). Fluxo: `05-design/fluxos/1-rascunho/landing-page/01-visitante-ate-o-app/` (caminho alternativo).
+Hipótese: todos os requisitos dependem da PQ-009 e da PQ-232. Arquitetura proposta (sem decisão): [ADR-0037](../../../../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md) e contratos em [`catalogo-lista-de-espera.md`](../../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md). Tela: `05-design/telas/1-rascunho/landing-page/LandingInicio/` (estado "lista de espera"). Fluxo: `05-design/fluxos/1-rascunho/landing-page/01-visitante-ate-o-app/` (caminho alternativo).
 
 ### RF-LND-ESPERA-001 — Modo lista de espera no lugar dos selos das lojas [sugestão LND-P-01]
 

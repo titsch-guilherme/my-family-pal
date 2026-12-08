@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/DeleteUserAccount.v1.json",
+  "title": "CMD-DeleteUserAccount",
+  "description": "Exclui a conta do próprio usuário autenticado e os dados dele dentro da família (RF-IDF-AUTH-010, RN-IDF-AUTH-010; PQ-030 e PQ-204 decididas; RNF-PRIV-006). O corpo é vazio: o usuário vem do token. Exige reautenticação recente (claim auth_time do token); sem ela, 403. Menor com conta vinculada não pode excluir a conta (403). Antes de publicar EVT-UserAccountDeleted, aplica as regras de saída da família (EVT-MemberLeft, ou EVT-FamilyDeleted quando a família deixa de existir, RN-IDF-AUTH-010). Também é o destino da página pública de exclusão de conta da landing (RF-LND-LEGAL-004), que leva ao fluxo autenticado do web-app.",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-contract": {
+    "id": "CMD-DeleteUserAccount",
+    "kind": "command",
+    "route": "POST /api/family/v1/commands/DeleteUserAccount",
+    "auth": "self, com reautenticação recente (auth_time)",
+    "events": [
+      "EVT-MemberLeft",
+      "EVT-FamilyDeleted",
+      "EVT-UserAccountDeleted"
+    ],
+    "requirements": [
+      "RF-IDF-AUTH-010",
+      "RF-LND-LEGAL-004"
+    ],
+    "catalog": "03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md",
+    "status": "proposto"
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "reinforced",
+    "description": "Não exposto ao assistente: a exclusão de conta é feita só pela interface, em Perfil > Excluir conta, com reautenticação e confirmação reforçada (RN-IDF-AUTH-010). Se o usuário pedir no chat, o assistente explica onde fazer."
+  },
+  "$defs": {
+    "Response": {
+      "type": "object",
+      "description": "Resposta 200: envelope CommandAccepted de @mfp/contracts. A exclusão dos dados nos demais serviços segue de forma assíncrona e idempotente a partir de EVT-UserAccountDeleted.",
+      "required": [
+        "commandId",
+        "status"
+      ],
+      "properties": {
+        "commandId": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "accepted"
+          ]
+        },
+        "aggregateId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

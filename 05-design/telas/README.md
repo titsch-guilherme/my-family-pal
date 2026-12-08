@@ -28,7 +28,7 @@ O front matter do `README.md` de cada tela lista os componentes usados (`compone
 | Módulo | Índice | Telas |
 |---|---|---|
 | Identidade e família | [`identidade-e-familia.md`](identidade-e-familia.md) | 11 telas |
-| Landing-page (`my-family-pal.com`) | [`landing-page.md`](landing-page.md) | 5 telas, em `1-rascunho` |
+| Landing-page (`my-family-pal.com`) | [`landing-page.md`](landing-page.md) | 7 telas (incluindo os e-mails da lista de espera), em `1-rascunho` |
 | Início, Alimentação, Saúde, Assistente | — | Ainda não desenhadas com o design system; esboço no [protótipo inicial arquivado](../_arquivo/0-prototipo-inicial/README.md) |
 
 ## Como abrir

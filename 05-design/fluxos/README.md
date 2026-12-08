@@ -33,6 +33,8 @@ O `README.md` de cada fluxo lista, no front matter, as telas de que depende (`te
 | [03. Aceitar convite pelo link](2-em-revisao/identidade-e-familia/03-aceitar-convite/README.md) | Identidade e família |
 | [04. Perfil próprio: sair da família e excluir conta](2-em-revisao/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md) | Identidade e família |
 | [01. Visitante até o app](1-rascunho/landing-page/01-visitante-ate-o-app/README.md) (rascunho) | Landing-page |
+| [02. Cookies, idioma e endereços](1-rascunho/landing-page/02-cookies-e-idioma/README.md) (rascunho) | Landing-page |
+| [03. Lista de espera](1-rascunho/landing-page/03-lista-de-espera/README.md) (rascunho) | Landing-page |
 | Cardápio, receitas, alimentos, saúde, assistente (sem fluxo ainda; só o esboço do [protótipo inicial](../_arquivo/0-prototipo-inicial/README.md)) | Alimentação, Saúde, Assistente |
 
 A etapa de cada fluxo é a pasta onde ele está (aparece no próprio link). Para a lista sempre atual, rode `python3 -I 05-design/_ferramentas/design_status.py listar`.

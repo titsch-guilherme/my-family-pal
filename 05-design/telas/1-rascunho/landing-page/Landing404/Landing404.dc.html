@@ -60,6 +60,14 @@
 .lp-404__art span:nth-child(3) { grid-column: 1 / -1; background: var(--mfp-color-nogueira-500); }
 .lp-404__art i { position: absolute; width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--mfp-color-rose-300); right: 14%; bottom: 46%; }
 .lp-404 .lp-cta { display: flex; flex-wrap: wrap; gap: var(--mfp-space-3); }
+/* Anotação do protótipo (não faz parte da página): rotas reservadas que nunca chegam a este 404 (RF-LND-INEXISTENTE-002) */
+.lp-proto-note { margin-bottom: var(--mfp-space-16); padding: var(--mfp-space-4) var(--mfp-space-5); border: 2px dashed var(--mfp-border-control); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-subtle); color: var(--mfp-text-primary); font: 400 14px/1.5 var(--mfp-font-sans); }
+.lp-proto-note__title { margin: 0 0 4px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.lp-proto-note p { margin: 0 0 var(--mfp-space-3); max-width: 72ch; }
+.lp-proto-note ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-2); }
+.lp-proto-note li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding-top: var(--mfp-space-2); border-top: 1px solid var(--mfp-border-default); }
+.lp-proto-note code { font: 600 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+@media (min-width: 840px) { .lp-proto-note li { grid-template-columns: 220px minmax(0, 1fr); gap: var(--mfp-space-4); } }
 @media (min-width: 840px) { .lp-404 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-block: var(--mfp-space-16) calc(var(--mfp-space-16) * 2); } }
 </style>
 </helmet>
@@ -109,6 +117,17 @@
       </div>
       <div class="lp-404__art" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
     </div>
+    <sc-if value="{{showReserved}}">
+      <div class="lp-wrap">
+        <aside class="lp-proto-note" aria-label="Anotação do protótipo">
+          <p class="lp-proto-note__title">Anotação do protótipo (não faz parte da página)</p>
+          <p>Estes endereços nunca mostram este 404 (RF-LND-INEXISTENTE-002, RN-LND-INEXISTENTE-003). Também não têm versão por idioma (RN-LND-IDIOMA-003).</p>
+          <ul>
+            <sc-for list="{{reserved}}" as="r"><li><code>{{r.path}}</code><span>{{r.dest}} <sc-if value="{{r.href}}"><a class="mfp-link" href="{{r.href}}">{{r.link}}</a></sc-if></span></li></sc-for>
+          </ul>
+        </aside>
+      </div>
+    </sc-if>
   </main>
   <footer class="mfp-site-footer">
     <div class="mfp-site-footer__inner">
@@ -213,7 +232,7 @@ class Component extends DCLogic {
       legalLinks: [['privacidade', 'Privacy Policy'], ['termos', 'Terms of Use'], ['excluir', 'Delete your account']],
       legal: '© 2026 My Family Pal. My Family Pal helps families organize; it does not give medical or nutrition advice.',
       k: { aria: 'Cookie consent', title: 'Cookies and usage analytics', body: 'We use Google Analytics to understand how the site is used and improve it. We only turn it on if you accept. Learn more in the', policy: 'Privacy Policy',
-        decline: 'Decline', prefs: 'Preferences', save: 'Save choices', accept: 'Accept', prefsAria: 'Cookie categories',
+        decline: 'Decline', prefs: 'Customize', save: 'Save choices', accept: 'Accept', prefsAria: 'Cookie categories',
         necTitle: 'Necessary', necBody: 'Keep the site working and remember this choice. Always on.', anTitle: 'Analytics (Google Analytics)', anBody: 'Counts visits and pages anonymously. Off unless you turn it on.' }
     } : {
       skip: 'Pular para o conteúdo', homeAria: 'My Family Pal, início', navAria: 'Principal', menuAria: menuOpen ? 'Fechar menu' : 'Abrir menu',
@@ -225,7 +244,7 @@ class Component extends DCLogic {
       legalLinks: [['privacidade', 'Política de privacidade'], ['termos', 'Termos de uso'], ['excluir', 'Excluir sua conta']],
       legal: '© 2026 My Family Pal. O My Family Pal ajuda a família a se organizar; não faz orientação médica nem nutricional.',
       k: { aria: 'Consentimento de cookies', title: 'Cookies e análise de uso', body: 'Usamos o Google Analytics para entender como o site é usado e melhorá-lo. Só ativamos se você aceitar. Saiba mais na', policy: 'Política de privacidade',
-        decline: 'Recusar', prefs: 'Preferências', save: 'Salvar escolhas', accept: 'Aceitar', prefsAria: 'Categorias de cookies',
+        decline: 'Recusar', prefs: 'Personalizar', save: 'Salvar escolhas', accept: 'Aceitar', prefsAria: 'Categorias de cookies',
         necTitle: 'Necessários', necBody: 'Mantêm o site funcionando e guardam esta escolha. Sempre ativos.', anTitle: 'Análise (Google Analytics)', anBody: 'Conta visitas e páginas de forma anônima. Desligado, a menos que você ative.' }
     };
     const lk = (arr) => arr.map(([id, label]) => ({ label, href: P[id], current: cur(id) }));
@@ -244,7 +263,7 @@ class Component extends DCLogic {
     };
     const common = {
       theme, themes, state, lang, en, c, htmlLang: en ? 'en-US' : 'pt-BR',
-      states: [['padrao', 'Padrão (pt-BR)'], ['en-US', 'Em inglês (en-US)']].map(([id, label]) => ({ id, label })),
+      states: [['padrao', 'Padrão (pt-BR)'], ['en-US', 'Em inglês (en-US)'], ['rotas-reservadas', 'Anotação: rotas reservadas sem 404']].map(([id, label]) => ({ id, label })),
       onState: (e) => { const v = e.target.value; this.setState({ state: v, consent: v === 'consentimento', prefs: false, lang: v === 'en-US' ? 'en' : (state === 'en-US' ? 'pt' : lang) }); },
       dockOpen, dockClosed: !dockOpen,
       hideDock: () => this.setState({ dock: false }), showDock: () => this.setState({ dock: true })
@@ -257,7 +276,15 @@ class Component extends DCLogic {
       code: 'Erro 404', title: 'Esta página não está aqui.', lead: 'O endereço pode ter mudado ou estar incompleto.',
       invite: 'Recebeu um convite? Abra o link completo da mensagem que chegou para você. Links de convite começam com my-family-pal.com/invite/.', home: 'Ir para o início', features: 'Ver os recursos'
     };
-    return { ...common, t: T, tbc: '' };
+    const reserved = [
+      ['/invite/{token}', 'Página de convite, mesmo com token inválido ou vencido.', 'Ver ConviteWeb', '../../../2-em-revisao/identidade-e-familia/ConviteWeb/ConviteWeb.dc.html'],
+      ['/app e /app/*', 'Web-app; ele trata as próprias rotas inexistentes.', 'Ver Login', '../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html'],
+      ['/api/*', 'API; responde com erro próprio, sem página HTML da landing.'],
+      ['/agent/*', 'Endpoint do agente (assistente); erro próprio.'],
+      ['/.well-known/*', 'Arquivos de verificação (App Links, Universal Links); ausência responde sem a página da landing.'],
+      ['/privacidade/, /termos/, /excluir-conta/', 'Endereços legais estáveis; se um mudar, o antigo redireciona de forma permanente para o novo (RF-LND-LEGAL-005).']
+    ].map(([path, dest, link, href]) => ({ path, dest, link: link || '', href: href || '' }));
+    return { ...common, t: T, tbc: state === 'rotas-reservadas' ? 'rotas e destinos (ADR-0003, ADR-0023)' : '', showReserved: state === 'rotas-reservadas', reserved };
   }
 }
 </script>

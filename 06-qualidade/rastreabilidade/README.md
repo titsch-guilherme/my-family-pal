@@ -1,7 +1,7 @@
 ---
 id: QUAL-RASTREABILIDADE
 status: rascunho
-deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
 afeta: [06-qualidade/estrategia-de-testes, 06-qualidade/validacoes, 07-devops/ci-cd, .github]
 atualizado: 2026-12-08
 ---
@@ -14,7 +14,7 @@ Matriz que liga **requisito → quem o implementa → contrato → qualidade exi
 
 - **Status de teste** (última coluna "Teste"): **gerada** a partir dos [registros de validação](../validacoes/README.md) por `validacao.py indice <modulo> --matriz`, no formato `<sigla> <cobertos>/<critérios>` seguido do link "registro" para o arquivo do RF, ex.: `AUT 6/6` → `../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-001.md`. Siglas: `NI` não iniciado, `EA` em andamento, `AUT` automatizado, `DEV` verificado em dev, `PROD` verificado em prod, `REG` regrediu; `⚠ revalidar (n)` = n artefatos da base validada (história, cenário, regra, contrato, tela, componente ou fluxo) mudaram depois da validação ([revisitar](../validacoes/README.md#revisitar-a-validação-quando-algo-muda)). `NI` = não iniciado. A fundação de código (iteração 06, [seção 3](#3-fundações-de-componente-iteração-06)) tem testes de esqueleto e um fluxo de exemplo, mas nenhum cobre ainda os critérios de aceite de um RF; por isso nada passa de `NI`.
 - **Contratos:** IDs de `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md` (rascunho); schemas em `codigo/contratos/`. `pendente (cat. ali)`, `pendente (cat. sau)` e `pendente (API admin)` = catálogo do serviço ainda não escrito. `—` = sem contrato (fluxo só de cliente ou de plataforma). `(lacuna)` = o RF ou a ferramenta do assistente pede algo que o catálogo ainda não tem.
-- **Componentes:** `and` = `app-android`, `ios` = `app-ios`, `web` = `web-app`, `id-fam` = serviço `identidade-família` (`servicos-cqrs`), `agente` = `api-agente`, `land` = `landing-page` (página `/invite/{token}`), `ali` = `servico-alimentacao`, `sau` = `servico-saude`, `admin` = `web-admin-app`, `apps` = `and, ios, web`.
+- **Componentes:** `and` = `app-android`, `ios` = `app-ios`, `web` = `web-app`, `id-fam` = serviço `identidade-família` (`servicos-cqrs`), `agente` = `api-agente`, `land` = `landing-page` (página `/invite/{token}`), `espera` = `servico-lista-de-espera` (proposto no ADR-0037, condicional à PQ-009), `ali` = `servico-alimentacao`, `sau` = `servico-saude`, `admin` = `web-admin-app`, `apps` = `and, ios, web`.
 - **RNF:** IDs de `02-requisitos-nao-funcionais/`. RNF transversais a quase todas as linhas (`RNF-SEG-008`, `RNF-OBS-001`, `RNF-OBS-003`, `RNF-USAB-001`, `RNF-USAB-003`, `RNF-COMPAT-004`) valem para tudo e são citados só onde pesam mais.
 - **ADRs:** todos `proposto`. Os que valem para todas as linhas: ADR-0006 (Lambda), ADR-0016 (TypeScript), ADR-0018 (contratos), ADR-0020 (DynamoDB).
 - **Tela:** número, nome e estado (`?state=`) da tela em `05-design/telas/identidade-e-familia.md` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Menor, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/_arquivo/0-prototipo-inicial/`. `n/p` = não prototipada.
@@ -286,7 +286,7 @@ Contratos: a **API administrativa** (`admin.my-family-pal.com/api/*`, ver `03-ar
 
 ### 1.6 Landing page (`RF-LND-*`)
 
-Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md), todo `proposto` (iteração 2026-12-08). A landing é pública e sem login: **nenhuma linha tem ferramenta do assistente** e quase nenhuma tem contrato (a única chamada à API da landing é `QRY-GetInvitePreview`, da página de convite, que pertence a `RF-IDF-CONVITE-004`). Tela: nome da pasta em `05-design/telas/1-rascunho/landing-page/<Tela>/` (rascunho). A lista de espera é **hipótese** (PQ-009, PQ-232) e não tem contrato decidido.
+Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md), todo `proposto` (iteração 2026-12-08). A landing é pública e sem login: **nenhuma linha tem ferramenta do assistente** e quase nenhuma tem contrato (a única chamada à API da landing é `QRY-GetInvitePreview`, da página de convite, que pertence a `RF-IDF-CONVITE-004`). Tela: nome da pasta em `05-design/telas/1-rascunho/landing-page/<Tela>/` (rascunho). A lista de espera é **hipótese** (PQ-009, PQ-232): os contratos propostos estão no [`catalogo-lista-de-espera.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md) e no [ADR-0037](../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md) (`proposto`, condicional à PQ-009), com schemas em `codigo/contratos/waitlist/`.
 
 #### Página inicial (`pagina-inicial`)
 
@@ -331,20 +331,20 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 |---|---|---|---|---|---|---|---|
 | RF-LND-COOKIES-001 | Aviso de cookies na primeira visita | land | — | RNF-PRIV-014, RNF-LANDING-PRIV-001 | ADR-0012 | LandingInicio (estado aviso) | NI |
 | RF-LND-COOKIES-002 | Aceitar ou recusar com o mesmo esforço | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado aviso) | NI |
-| RF-LND-COOKIES-003 | Medição só depois do consentimento | land | — | RNF-OBS-009, RNF-PRIV-008, RNF-LANDING-PRIV-001, RNF-LANDING-MANUT-001 | ADR-0012, ADR-0014, ADR-0023 | n/p | NI |
+| RF-LND-COOKIES-003 | Medição só depois do consentimento | land | — | RNF-OBS-009, RNF-PRIV-008, RNF-LANDING-PRIV-001, RNF-LANDING-MANUT-001 | ADR-0012, ADR-0014, ADR-0023 | LandingInicio (estado recusado) | NI |
 | RF-LND-COOKIES-004 | Rever a escolha pelo rodapé | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (painel de preferências) | NI |
-| RF-LND-COOKIES-005 | Escolha lembrada e renovada [sugestão LND-P-10] | land, web | — | RNF-PRIV-014 | ADR-0012 | n/p | NI |
-| RF-LND-COOKIES-006 | Landing completa sem consentimento | land | — | RNF-PRIV-014, RNF-LANDING-ESCAL-001 | — | n/p | NI |
+| RF-LND-COOKIES-005 | Escolha lembrada e renovada [sugestão LND-P-10] | land, web | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado preferencias) | NI |
+| RF-LND-COOKIES-006 | Landing completa sem consentimento | land | — | RNF-PRIV-014, RNF-LANDING-ESCAL-001 | — | LandingInicio (estado recusado) | NI |
 
 #### Idioma e região (`idioma-e-regiao`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
 | RF-LND-IDIOMA-001 | Todo o conteúdo em en-US e pt-BR | land | — | RNF-I18N-001, RNF-LANDING-I18N-001 | — | todas | NI |
-| RF-LND-IDIOMA-002 | Idioma da primeira visita [sugestão LND-P-02] | land | — | RNF-LANDING-I18N-001 | — | LandingInicio (estado sugestão de idioma) | NI |
+| RF-LND-IDIOMA-002 | Idioma da primeira visita [sugestão LND-P-02] | land | — | RNF-LANDING-I18N-001 | — | LandingInicio (estado sugestao-idioma) | NI |
 | RF-LND-IDIOMA-003 | Trocar o idioma na mesma página | land | — | RNF-LANDING-I18N-001 | — | todas (cabeçalho e rodapé) | NI |
-| RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores [sugestão LND-P-02] | land | — | RNF-LANDING-I18N-001, RNF-LANDING-SEO-001 | ADR-0003 | n/p | NI |
-| RF-LND-IDIOMA-005 | Idioma levado ao app [sugestão LND-P-02] | land, web | — | RNF-I18N-001 | — | n/p | NI |
+| RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores [sugestão LND-P-02] | land | — | RNF-LANDING-I18N-001, RNF-LANDING-SEO-001 | ADR-0003 | LandingInicio | NI |
+| RF-LND-IDIOMA-005 | Idioma levado ao app [sugestão LND-P-02] | land, web | — | RNF-I18N-001 | — | LandingInicio | NI |
 | RF-LND-IDIOMA-006 | Selos das lojas e formatos por idioma | land | — | RNF-I18N-003 | — | LandingInicio, LandingPrivacidade | NI |
 
 #### Lista de espera (`lista-de-espera`, hipótese)
@@ -352,18 +352,18 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
 | RF-LND-ESPERA-001 | Modo lista de espera no lugar dos selos das lojas [sugestão LND-P-01] | land | — | RNF-LANDING-ESCAL-001 | ADR-0013 | LandingInicio (estado lista de espera) | NI |
-| RF-LND-ESPERA-002 | Inscrever o e-mail [sugestão LND-P-01] | land | pendente (PQ-232: contrato e serviço dono do dado) | RNF-PRIV-004, RNF-LANDING-PRIV-001 | pendente (PQ-232) | LandingInicio (estado lista de espera) | NI |
-| RF-LND-ESPERA-003 | Informar o uso do e-mail e registrar o consentimento [sugestão LND-P-01] | land | pendente (PQ-232) | RNF-PRIV-001, RNF-PRIV-004, RNF-PRIV-016 | pendente (PQ-232) | LandingInicio (estado lista de espera) | NI |
-| RF-LND-ESPERA-004 | Confirmar o e-mail [sugestão LND-P-01] | land | pendente (PQ-232) | RNF-PRIV-004 | pendente (PQ-232) | a definir | NI |
-| RF-LND-ESPERA-005 | Sair da lista [sugestão LND-P-01] | land | pendente (PQ-232) | RNF-PRIV-006 | pendente (PQ-232) | a definir | NI |
-| RF-LND-ESPERA-006 | Aviso de lançamento e fim do modo lista de espera [sugestão LND-P-01] | land | pendente (PQ-232) | RNF-PRIV-007 | pendente (PQ-232) | n/p (e-mail) | NI |
+| RF-LND-ESPERA-002 | Inscrever o e-mail [sugestão LND-P-01] | land, espera | CMD-JoinWaitlist, EVT-WaitlistSignupRequested (proposto, catálogo `servico-lista-de-espera`; PQ-232) | RNF-PRIV-004, RNF-LANDING-PRIV-001 | ADR-0037 (proposto; condicional à PQ-009) | LandingInicio (estado lista de espera) | NI |
+| RF-LND-ESPERA-003 | Informar o uso do e-mail e registrar o consentimento [sugestão LND-P-01] | land, espera | CMD-JoinWaitlist, CMD-ConfirmWaitlistEmail, EVT-WaitlistSignupConfirmed (proposto; PQ-232) | RNF-PRIV-001, RNF-PRIV-004, RNF-PRIV-016 | ADR-0037 (proposto; condicional à PQ-009) | LandingInicio (estado lista de espera) | NI |
+| RF-LND-ESPERA-004 | Confirmar o e-mail [sugestão LND-P-01] | land, espera | CMD-ConfirmWaitlistEmail, EVT-WaitlistSignupRequested, EVT-WaitlistSignupConfirmed (proposto; PQ-232) | RNF-PRIV-004 | ADR-0037 (proposto; condicional à PQ-009) | LandingListaDeEspera | NI |
+| RF-LND-ESPERA-005 | Sair da lista [sugestão LND-P-01] | land, espera | CMD-LeaveWaitlist, EVT-WaitlistEntryRemoved (proposto; PQ-232) | RNF-PRIV-006 | ADR-0037 (proposto; condicional à PQ-009) | LandingListaDeEspera | NI |
+| RF-LND-ESPERA-006 | Aviso de lançamento e fim do modo lista de espera [sugestão LND-P-01] | land, espera | CMD-StartWaitlistLaunchNotice, EVT-WaitlistLaunchNoticeStarted, EVT-WaitlistLaunchNoticeSent (proposto; PQ-232) | RNF-PRIV-007 | ADR-0037 (proposto; condicional à PQ-009) | EmailListaDeEspera | NI |
 
 #### Página não encontrada (`pagina-nao-encontrada`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
 | RF-LND-INEXISTENTE-001 | Página 404 própria com caminhos de volta | land | — | RNF-LANDING-COMPAT-001, RNF-LANDING-SEO-001 | ADR-0003 | Landing404 | NI |
-| RF-LND-INEXISTENTE-002 | Endereços reservados não usam o 404 da landing | land, web | QRY-GetInvitePreview (na página de convite, RF-IDF-CONVITE-004) | RNF-LANDING-COMPAT-001 | ADR-0003, ADR-0023 | n/p | NI |
+| RF-LND-INEXISTENTE-002 | Endereços reservados não usam o 404 da landing | land, web | QRY-GetInvitePreview (na página de convite, RF-IDF-CONVITE-004) | RNF-LANDING-COMPAT-001 | ADR-0003, ADR-0023 | Landing404 | NI |
 
 ## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
 

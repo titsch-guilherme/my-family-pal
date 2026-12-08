@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/waitlist/events/WaitlistSignupRequested.v1.json",
+  "title": "EVT-WaitlistSignupRequested",
+  "description": "Inscrição nova, ou pendente que pediu o link de novo; a reação do serviço envia o e-mail de confirmação (SES). Este schema descreve o campo data; o envelope é o CloudEvents 1.0 do catálogo (type = mfp.waitlist.WaitlistSignupRequested.v1, sem familyid). Nunca carrega o e-mail.",
+  "type": "object",
+  "required": [
+    "entryId",
+    "locale",
+    "confirmationExpiresAt"
+  ],
+  "properties": {
+    "entryId": {
+      "type": "string",
+      "description": "Id da inscrição (ULID). Nunca exposto ao visitante.",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "locale": {
+      "enum": [
+        "en-US",
+        "pt-BR"
+      ]
+    },
+    "confirmationExpiresAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false,
+  "x-contract": {
+    "id": "EVT-WaitlistSignupRequested",
+    "kind": "event",
+    "type": "mfp.waitlist.WaitlistSignupRequested.v1",
+    "requirements": [
+      "RF-LND-ESPERA-002",
+      "RF-LND-ESPERA-004"
+    ],
+    "catalog": "03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md",
+    "status": "proposto"
+  }
+}

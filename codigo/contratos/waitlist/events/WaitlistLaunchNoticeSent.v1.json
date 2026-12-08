@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/waitlist/events/WaitlistLaunchNoticeSent.v1.json",
+  "title": "EVT-WaitlistLaunchNoticeSent",
+  "description": "Aviso de lançamento enviado a uma inscrição (envio único por inscrição). Este schema descreve o campo data; o envelope é o CloudEvents 1.0 do catálogo (type = mfp.waitlist.WaitlistLaunchNoticeSent.v1, sem familyid). Nunca carrega o e-mail.",
+  "type": "object",
+  "required": [
+    "entryId",
+    "locale",
+    "sentAt",
+    "retentionUntil"
+  ],
+  "properties": {
+    "entryId": {
+      "type": "string",
+      "description": "Id da inscrição (ULID). Nunca exposto ao visitante.",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "locale": {
+      "enum": [
+        "en-US",
+        "pt-BR"
+      ]
+    },
+    "sentAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "retentionUntil": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data em que o TTL apaga a inscrição (sugestão: 30 dias depois do aviso, PQ-232)."
+    }
+  },
+  "additionalProperties": false,
+  "x-contract": {
+    "id": "EVT-WaitlistLaunchNoticeSent",
+    "kind": "event",
+    "type": "mfp.waitlist.WaitlistLaunchNoticeSent.v1",
+    "requirements": [
+      "RF-LND-ESPERA-006"
+    ],
+    "catalog": "03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md",
+    "status": "proposto"
+  }
+}

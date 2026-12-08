@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/waitlist/commands/LeaveWaitlist.v1.json",
+  "title": "CMD-LeaveWaitlist",
+  "description": "Sai da lista pelo link \"Sair da lista\" presente em todo e-mail, sem login nem confirmação adicional; o e-mail é apagado na hora (RF-LND-ESPERA-005; RN-LND-ESPERA-007; RNF-PRIV-006; ADR-0037). Token desconhecido ou já usado devolve o mesmo sucesso. Também executado por system em bounce ou reclamação do SES e pela rota de saída em um clique (List-Unsubscribe-Post, RFC 8058).",
+  "type": "object",
+  "required": [
+    "token"
+  ],
+  "properties": {
+    "token": {
+      "type": "string",
+      "description": "Token do link enviado pela lista (fragmento #t=... lido pela landing). Aleatório, ≥ 128 bits, URL-safe; guardado no serviço só como hash e nunca registrado em log.",
+      "pattern": "^[A-Za-z0-9_-]{22,128}$"
+    }
+  },
+  "additionalProperties": false,
+  "x-contract": {
+    "id": "CMD-LeaveWaitlist",
+    "kind": "command",
+    "route": "POST /api/waitlist/v1/commands/LeaveWaitlist",
+    "auth": "anon+token (token de saída); system (bounce/reclamação)",
+    "events": [
+      "EVT-WaitlistEntryRemoved"
+    ],
+    "requirements": [
+      "RF-LND-ESPERA-005"
+    ],
+    "catalog": "03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md",
+    "status": "proposto"
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto: a lista de espera atende pessoas sem conta, antes do lançamento; o assistente não inscreve, consulta nem altera a lista (uso-via-assistente de CAP-LND-ESPERA)."
+  },
+  "$defs": {
+    "Response": {
+      "type": "object",
+      "description": "Resposta 200: envelope CommandAccepted de @mfp/contracts. status completed em todos os casos (inclusive token desconhecido ou já usado).",
+      "required": [
+        "commandId",
+        "status"
+      ],
+      "properties": {
+        "commandId": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "accepted"
+          ]
+        },
+        "aggregateId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/waitlist/commands/JoinWaitlist.v1.json",
+  "title": "CMD-JoinWaitlist",
+  "description": "Inscreve um e-mail na lista de espera da landing (RF-LND-ESPERA-002, RF-LND-ESPERA-003; RN-LND-ESPERA-003, -005, -009; ADR-0037, proposto e condicional à PQ-009). A resposta é sempre a mesma para e-mail novo, pendente ou já confirmado. Lista fechada: 422 waitlist-closed.",
+  "type": "object",
+  "required": [
+    "email",
+    "locale",
+    "consentTextVersion"
+  ],
+  "properties": {
+    "email": {
+      "type": "string",
+      "format": "email",
+      "minLength": 3,
+      "maxLength": 254,
+      "description": "Único dado pessoal pedido. Normalizado (minúsculas, sem espaços) antes do hash de busca."
+    },
+    "locale": {
+      "enum": [
+        "en-US",
+        "pt-BR"
+      ],
+      "description": "Idioma da página em que a pessoa se inscreveu; define o idioma dos e-mails."
+    },
+    "consentTextVersion": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,32}$",
+      "description": "Versão do texto exibido junto ao campo (RF-LND-ESPERA-003)."
+    }
+  },
+  "additionalProperties": false,
+  "x-contract": {
+    "id": "CMD-JoinWaitlist",
+    "kind": "command",
+    "route": "POST /api/waitlist/v1/commands/JoinWaitlist",
+    "auth": "anon (rota pública, limite de taxa no WAF e por e-mail)",
+    "events": [
+      "EVT-WaitlistSignupRequested"
+    ],
+    "requirements": [
+      "RF-LND-ESPERA-002",
+      "RF-LND-ESPERA-003"
+    ],
+    "catalog": "03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md",
+    "status": "proposto"
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto: a lista de espera atende pessoas sem conta, antes do lançamento; o assistente não inscreve, consulta nem altera a lista (uso-via-assistente de CAP-LND-ESPERA)."
+  },
+  "$defs": {
+    "Response": {
+      "type": "object",
+      "description": "Resposta 200 idêntica em todos os casos aceitos: CommandAccepted com status accepted, sem aggregateId nem result (anti-enumeração, RN-LND-ESPERA-009).",
+      "required": [
+        "commandId",
+        "status"
+      ],
+      "properties": {
+        "commandId": {
+          "type": "string"
+        },
+        "status": {
+          "const": "accepted"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

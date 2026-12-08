@@ -1,0 +1,27 @@
+{
+  "modulo": "06-landing-page",
+  "atualizado": "2026-12-08T16:14:17",
+  "itens": {},
+  "rodadas": [],
+  "auditorias": [
+    {
+      "data": "2026-12-08",
+      "gerado_em": "2026-12-08T16:14:17",
+      "total_rf": 42,
+      "prontos": 0,
+      "percentual": 0.0,
+      "bloqueios": 52,
+      "arquivo": "2026-12-08-auditoria.html",
+      "aprovados": {
+        "MOD": 0,
+        "PQ": 0,
+        "RF": 0,
+        "CAP": 0,
+        "TELA": 0,
+        "FLUXO": 0,
+        "COMP": 0,
+        "ADR": 9
+      }
+    }
+  ]
+}

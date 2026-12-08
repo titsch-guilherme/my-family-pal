@@ -118,7 +118,7 @@ Atualização (iteração 06): a **fundação de código** dos apps já existe e
 | Política de privacidade e termos em pt-BR | RNF-PRIV-011 |
 | Analytics e consentimento de cookies (se adotados) | RNF-LANDING-PRIV-001 |
 | Requisitos funcionais da landing: página inicial, recursos, conteúdo legal (privacidade, termos, exclusão de conta), consentimento de cookies, idioma e região, lista de espera (hipótese), página não encontrada | [`01-requisitos-funcionais/06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md) (`RF-LND-*`, `proposto`) |
-| Telas e fluxo da landing | `05-design/telas/1-rascunho/landing-page/` (`LandingInicio`, `LandingRecursos`, `LandingPrivacidade`, `LandingExcluirConta`, `Landing404`) e `05-design/fluxos/1-rascunho/landing-page/01-visitante-ate-o-app/` |
+| Telas e fluxo da landing | `05-design/telas/1-rascunho/landing-page/` (`LandingInicio`, `LandingRecursos`, `LandingPrivacidade`, `LandingExcluirConta`, `Landing404`, `LandingListaDeEspera`, `EmailListaDeEspera`) e `05-design/fluxos/1-rascunho/landing-page/` (`01-visitante-ate-o-app`, `02-cookies-e-idioma`, `03-lista-de-espera`); contratos propostos da lista de espera no [ADR-0037](../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md) |
 
 Depende de: EP-03. Bloqueado por: landing entra no lançamento ou antes (lista de espera, PQ-009 e PQ-232), analytics, CMS vs repositório.
 

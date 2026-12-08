@@ -244,7 +244,7 @@ class Component extends DCLogic {
       legalLinks: [['privacidade', 'Privacy Policy'], ['termos', 'Terms of Use'], ['excluir', 'Delete your account']],
       legal: '© 2026 My Family Pal. My Family Pal helps families organize; it does not give medical or nutrition advice.',
       k: { aria: 'Cookie consent', title: 'Cookies and usage analytics', body: 'We use Google Analytics to understand how the site is used and improve it. We only turn it on if you accept. Learn more in the', policy: 'Privacy Policy',
-        decline: 'Decline', prefs: 'Preferences', save: 'Save choices', accept: 'Accept', prefsAria: 'Cookie categories',
+        decline: 'Decline', prefs: 'Customize', save: 'Save choices', accept: 'Accept', prefsAria: 'Cookie categories',
         necTitle: 'Necessary', necBody: 'Keep the site working and remember this choice. Always on.', anTitle: 'Analytics (Google Analytics)', anBody: 'Counts visits and pages anonymously. Off unless you turn it on.' }
     } : {
       skip: 'Pular para o conteúdo', homeAria: 'My Family Pal, início', navAria: 'Principal', menuAria: menuOpen ? 'Fechar menu' : 'Abrir menu',
@@ -256,7 +256,7 @@ class Component extends DCLogic {
       legalLinks: [['privacidade', 'Política de privacidade'], ['termos', 'Termos de uso'], ['excluir', 'Excluir sua conta']],
       legal: '© 2026 My Family Pal. O My Family Pal ajuda a família a se organizar; não faz orientação médica nem nutricional.',
       k: { aria: 'Consentimento de cookies', title: 'Cookies e análise de uso', body: 'Usamos o Google Analytics para entender como o site é usado e melhorá-lo. Só ativamos se você aceitar. Saiba mais na', policy: 'Política de privacidade',
-        decline: 'Recusar', prefs: 'Preferências', save: 'Salvar escolhas', accept: 'Aceitar', prefsAria: 'Categorias de cookies',
+        decline: 'Recusar', prefs: 'Personalizar', save: 'Salvar escolhas', accept: 'Aceitar', prefsAria: 'Categorias de cookies',
         necTitle: 'Necessários', necBody: 'Mantêm o site funcionando e guardam esta escolha. Sempre ativos.', anTitle: 'Análise (Google Analytics)', anBody: 'Conta visitas e páginas de forma anônima. Desligado, a menos que você ative.' }
     };
     const lk = (arr) => arr.map(([id, label]) => ({ label, href: P[id], current: cur(id) }));
@@ -295,6 +295,7 @@ class Component extends DCLogic {
         S('saude', 'Health data', ['Goals, weight, measurements and workouts are sensitive. They are visible only inside your family: adults can see and edit each other’s information, and children’s data is managed by administrators. My Family Pal does not give medical or nutrition advice.']),
         S('compartilhamento', 'Who we share with', ['We use service providers to run the app, such as cloud hosting, sign-in with Google and the language model behind the assistant. They process data only on our behalf. The final list of providers will be published here.']),
         S('cookies', 'Cookies and analytics', ['The website uses necessary cookies to work and to remember your choice. Google Analytics is only turned on if you accept it in the cookie notice. You can change your choice at any time under Cookie preferences at the bottom of every page.']),
+        S('lista-de-espera', 'Waitlist (before launch)', ['If you join the waitlist, we keep only your email and the language of the page, to send a single email when the app launches. Your sign-up counts only after you confirm it from the link we send (valid for 7 days). Every email has a “Leave the list” link that deletes your address right away, without signing in. The list is for adults and is deleted after the launch email, within the period set before launch.']),
         S('seus-direitos', 'Your rights and choices', ['You can see and correct your information in the app, download it, and delete your account. Depending on where you live, you may have other rights under local law.']),
         S('exclusao', 'Account deletion and retention', ['When you delete your account, your account and your data inside the family are deleted. Some records may be kept for the time the law requires.'], null, 'How to delete your account', P.excluir),
         S('contato', 'Contact and changes', ['Questions about privacy: privacy@my-family-pal.com. If we change this policy in a way that matters, we will tell you in the app before the change takes effect.'])
@@ -311,6 +312,7 @@ class Component extends DCLogic {
         S('saude', 'Dados de saúde', ['Metas, peso, medidas e treinos são dados sensíveis. Eles ficam visíveis só dentro da família: os adultos veem e editam as informações uns dos outros, e os dados das crianças ficam com os administradores. O My Family Pal não faz orientação médica nem nutricional.']),
         S('compartilhamento', 'Com quem compartilhamos', ['Usamos fornecedores para operar o app, como hospedagem em nuvem, login com Google e o modelo de linguagem do assistente. Eles tratam os dados só em nosso nome. A lista final de fornecedores será publicada aqui.']),
         S('cookies', 'Cookies e análise de uso', ['O site usa cookies necessários para funcionar e guardar a sua escolha. O Google Analytics só é ativado se você aceitar no aviso de cookies. Você muda a escolha quando quiser em Preferências de cookies, no rodapé de todas as páginas.']),
+        S('lista-de-espera', 'Lista de espera (antes do lançamento)', ['Se você entrar na lista de espera, guardamos só o seu e-mail e o idioma da página, para enviar um único e-mail quando o app for lançado. A inscrição só vale depois que você confirma pelo link que enviamos (válido por 7 dias). Todo e-mail tem o link “Sair da lista”, que apaga o seu endereço na hora, sem login. A lista é para pessoas adultas e é apagada depois do aviso de lançamento, no prazo definido antes do lançamento.']),
         S('seus-direitos', 'Seus direitos e escolhas', ['Você pode ver e corrigir suas informações no app, baixar uma cópia e excluir a conta. Conforme o lugar onde você mora, a lei local pode garantir outros direitos.']),
         S('exclusao', 'Exclusão da conta e retenção', ['Quando você exclui a conta, a conta e os seus dados dentro da família são excluídos. Alguns registros podem ser mantidos pelo prazo que a lei exigir.'], null, 'Como excluir a conta', P.excluir),
         S('contato', 'Contato e mudanças nesta política', ['Dúvidas sobre privacidade: privacy@my-family-pal.com. Se mudarmos esta política de um jeito que importe, avisaremos no app antes de a mudança valer.'])

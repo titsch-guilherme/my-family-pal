@@ -49,6 +49,22 @@
 .lp-root .proto-dock--floating { width: min(340px, calc(100% - 32px)); }
 .lp-dock-pill { position: fixed; right: 16px; bottom: 16px; z-index: 50; }
 .lp-root:has(.lp-consent) .proto-dock--floating, .lp-root:has(.lp-consent) .lp-dock-pill { bottom: auto; top: 76px; }
+.lp-dock-notes { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; margin: 0; padding-top: 6px; border-top: 1px dashed var(--mfp-border-control); font: 500 11.5px/1.35 var(--mfp-font-sans); }
+.lp-dock-notes dt { font-weight: 700; color: var(--mfp-text-primary); }
+.lp-dock-notes dd { margin: 0; overflow-wrap: anywhere; }
+.lp-dock-notes code { font: 500 11px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* Painel de preferências (rever a escolha pelo rodapé): mesmo lugar e mesmo Banner do aviso */
+.lp-consent__current { margin: var(--mfp-space-2) 0 0; padding: 8px 10px; border-radius: var(--mfp-radius-md); background: var(--mfp-bg-surface-raised); font: 400 13px/1.45 var(--mfp-font-sans); color: var(--mfp-text-primary); }
+.lp-consent__current strong { font-weight: 700; }
+.lp-consent__close { margin: -6px -8px 0 auto; flex: none; }
+
+/* Sugestão de idioma: faixa discreta abaixo do cabeçalho, no fluxo da página (não cobre o hero e não redireciona) */
+.lp-langhint { background: var(--mfp-bg-subtle); border-bottom: 1px solid var(--mfp-border-default); }
+.lp-langhint__inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mfp-space-2) var(--mfp-space-3); padding-block: 10px; }
+.lp-langhint__inner > svg { width: 20px; height: 20px; flex: none; color: var(--mfp-text-secondary); }
+.lp-langhint__text { margin: 0; flex: 1 1 160px; font: 500 15px/1.4 var(--mfp-font-sans); color: var(--mfp-text-primary); }
+.lp-langhint__actions { display: flex; flex-wrap: wrap; gap: var(--mfp-space-2); }
 
 /* Hero: texto à esquerda; à direita a parede de armários (ilustração de marca, primitivos de propósito, como marca/capa.html) */
 .lp-hero { padding-block: var(--mfp-space-8) var(--mfp-space-12); overflow-x: clip; }
@@ -173,7 +189,7 @@
       </nav>
       <div class="mfp-site-header__actions">
         <button type="button" class="mfp-site-header__link mfp-site-header__lang" lang="{{c.otherCode}}" aria-label="{{c.langAria}}" onClick="{{c.switchLang}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"></path></svg>{{c.otherLabel}}</button>
-        <sc-if value="{{c.showSignIn}}"><a class="mfp-button mfp-button--secondary mfp-button--sm" href="../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html">{{c.signIn}}</a></sc-if>
+        <sc-if value="{{c.showSignIn}}"><a class="mfp-button mfp-button--secondary mfp-button--sm" href="{{c.appHref}}" data-app-lang="{{htmlLang}}">{{c.signIn}}</a></sc-if>
         <button type="button" class="mfp-icon-button mfp-site-header__menu" aria-expanded="{{c.menuOpen}}" aria-controls="site-menu" aria-label="{{c.menuAria}}" onClick="{{c.toggleMenu}}"><sc-if value="{{c.menuIsOpen}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></sc-if><sc-if value="{{c.menuClosed}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if></button>
       </div>
     </div>
@@ -188,6 +204,18 @@
       </div>
     </sc-if>
   </header>
+  <sc-if value="{{langHint}}">
+    <div class="lp-langhint" role="region" aria-label="Sugestão de idioma" lang="pt-BR">
+      <div class="lp-wrap lp-langhint__inner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"></path></svg>
+        <p class="lp-langhint__text">Ver em português?</p>
+        <div class="lp-langhint__actions">
+          <button type="button" class="mfp-button mfp-button--secondary mfp-button--sm" onClick="{{hintAccept}}">Ver em português</button>
+          <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{hintDismiss}}">Continuar em inglês</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
   <main class="lp-main" id="conteudo" tabindex="-1">
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"></path></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"></path></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7a13 13 0 0 1-2.6 3.7M6.1 6.1C4.2 7.4 3 9.4 2.5 12c1 2.5 4.5 7 9.5 7a9.6 9.6 0 0 0 4.2-.9"></path></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></symbol><symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5l-7-7a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7zM7 10l7 7"></path></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"></path></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l2-3h11l2 3M16 13.5h2"></path></symbol></svg>
@@ -203,7 +231,7 @@
             <a class="mfp-store-badge" href="#" aria-label="{{t.store.playAria}}"><svg class="mfp-store-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5v17l9-8.5zM5 3.5l11.5 6.4L14 12M5 20.5l11.5-6.4L14 12M16.5 9.9 20 12l-3.5 2.1"></path></svg><span><span class="mfp-store-badge__small">{{t.store.playSmall}}</span>Google Play</span></a>
             <a class="mfp-store-badge" href="#" aria-label="{{t.store.appAria}}"><svg class="mfp-store-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-1-2.5 1-4 2.5-4 .2 1.6-1 3.6-2.5 4zM7.5 8c1.6 0 2.6.8 4.5.8S15 8 16.5 8c1.3 0 2.7.7 3.5 2-3 1.7-2.6 6 .5 7-.7 2-2 4-3.6 4-1.3 0-1.8-.8-3.4-.8s-2.2.8-3.4.8C8 21 4 15.7 4 12.3 4 9.6 5.6 8 7.5 8z"></path></svg><span><span class="mfp-store-badge__small">{{t.store.appSmall}}</span>App Store</span></a>
           </div>
-          <a class="mfp-button mfp-button--primary mfp-button--lg" href="../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html">{{t.hero.web}}</a>
+          <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{c.appHref}}" data-app-lang="{{htmlLang}}">{{t.hero.web}}</a>
             </div>
             <p class="lp-hero__note">{{t.hero.note}}</p>
           </sc-if>
@@ -386,7 +414,7 @@
             <a class="mfp-store-badge" href="#" aria-label="{{t.store.playAria}}"><svg class="mfp-store-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5v17l9-8.5zM5 3.5l11.5 6.4L14 12M5 20.5l11.5-6.4L14 12M16.5 9.9 20 12l-3.5 2.1"></path></svg><span><span class="mfp-store-badge__small">{{t.store.playSmall}}</span>Google Play</span></a>
             <a class="mfp-store-badge" href="#" aria-label="{{t.store.appAria}}"><svg class="mfp-store-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-1-2.5 1-4 2.5-4 .2 1.6-1 3.6-2.5 4zM7.5 8c1.6 0 2.6.8 4.5.8S15 8 16.5 8c1.3 0 2.7.7 3.5 2-3 1.7-2.6 6 .5 7-.7 2-2 4-3.6 4-1.3 0-1.8-.8-3.4-.8s-2.2.8-3.4.8C8 21 4 15.7 4 12.3 4 9.6 5.6 8 7.5 8z"></path></svg><span><span class="mfp-store-badge__small">{{t.store.appSmall}}</span>App Store</span></a>
           </div>
-          <a class="mfp-button mfp-button--primary mfp-button--lg" href="../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html">{{t.hero.web}}</a>
+          <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{c.appHref}}" data-app-lang="{{htmlLang}}">{{t.hero.web}}</a>
           </div></sc-if>
           <sc-if value="{{prelaunch}}">
         <sc-if value="{{wlForm}}">
@@ -425,7 +453,7 @@
         <nav aria-labelledby="ft-legal"><p class="mfp-site-footer__title" id="ft-legal">{{c.fLegal}}</p>
           <ul class="mfp-site-footer__list">
             <sc-for list="{{c.fLegalLinks}}" as="l"><li><a class="mfp-site-footer__link" href="{{l.href}}" aria-current="{{l.current}}">{{l.label}}</a></li></sc-for>
-            <li><button type="button" class="mfp-site-footer__link" onClick="{{c.openConsent}}">{{c.fCookies}}</button></li>
+            <li><button type="button" class="mfp-site-footer__link" aria-haspopup="dialog" onClick="{{c.openPanel}}">{{c.fCookies}}</button></li>
           </ul>
         </nav>
         <nav aria-labelledby="ft-lang"><p class="mfp-site-footer__title" id="ft-lang">{{c.fLang}}</p>
@@ -446,14 +474,37 @@
           <sc-if value="{{c.consentPrefs}}">
             <div class="lp-consent__prefs" role="group" aria-label="{{c.k.prefsAria}}">
               <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" checked disabled><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{c.k.necTitle}}</span><span class="mfp-checkbox__description">{{c.k.necBody}}</span></span></label>
-              <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{c.k.anTitle}}</span><span class="mfp-checkbox__description">{{c.k.anBody}}</span></span></label>
+              <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" checked="{{c.anOn}}" onChange="{{c.toggleAn}}"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{c.k.anTitle}}</span><span class="mfp-checkbox__description">{{c.k.anBody}}</span></span></label>
             </div>
           </sc-if>
           <div class="mfp-banner__actions">
-            <button type="button" class="mfp-button mfp-button--secondary mfp-button--sm" onClick="{{c.closeConsent}}">{{c.k.decline}}</button>
+            <button type="button" class="mfp-button mfp-button--secondary mfp-button--sm" onClick="{{c.decline}}">{{c.k.decline}}</button>
             <sc-if value="{{c.consentNoPrefs}}"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" aria-expanded="false" onClick="{{c.showPrefs}}">{{c.k.prefs}}</button></sc-if>
-            <sc-if value="{{c.consentPrefs}}"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{c.closeConsent}}">{{c.k.save}}</button></sc-if>
-            <button type="button" class="mfp-button mfp-button--secondary mfp-button--sm" onClick="{{c.closeConsent}}">{{c.k.accept}}</button>
+            <sc-if value="{{c.consentPrefs}}"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{c.saveFirst}}">{{c.k.save}}</button></sc-if>
+            <button type="button" class="mfp-button mfp-button--secondary mfp-button--sm" onClick="{{c.accept}}">{{c.k.accept}}</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+  <sc-if value="{{c.panelOpen}}">
+    <div class="lp-consent">
+      <section class="mfp-banner mfp-banner--info" role="dialog" aria-modal="false" aria-labelledby="cp-t">
+        <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5zM8.5 13.5h.01M12 16.5h.01M15.5 14h.01M9 9h.01"></path></svg>
+        <div class="mfp-banner__content">
+          <div style="display:flex;align-items:flex-start;gap:8px">
+            <p class="mfp-banner__title" id="cp-t">{{c.k.panelTitle}}</p>
+            <button type="button" class="mfp-icon-button lp-consent__close" aria-label="{{c.k.close}}" onClick="{{c.closePanel}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+          </div>
+          <p class="lp-consent__current" role="status"><strong>{{c.k.currentLabel}}</strong> {{c.currentText}}</p>
+          <div class="lp-consent__prefs" role="group" aria-label="{{c.k.prefsAria}}">
+            <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" checked disabled><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{c.k.necTitle}}</span><span class="mfp-checkbox__description">{{c.k.necBody}}</span></span></label>
+            <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" checked="{{c.anOn}}" onChange="{{c.toggleAn}}"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{c.k.anTitle}}</span><span class="mfp-checkbox__description">{{c.k.anBody}}</span></span></label>
+          </div>
+          <p class="mfp-banner__body" style="margin-top:8px">{{c.k.validity}} <a class="mfp-link" href="../LandingPrivacidade/LandingPrivacidade.dc.html#cookies">{{c.k.policy}}</a>.</p>
+          <div class="mfp-banner__actions">
+            <button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{c.closePanel}}">{{c.k.cancel}}</button>
+            <button type="button" class="mfp-button mfp-button--primary mfp-button--sm" onClick="{{c.savePanel}}">{{c.k.save}}</button>
           </div>
         </div>
       </section>
@@ -474,6 +525,12 @@
         <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
       </div>
     </div>
+    <dl class="lp-dock-notes">
+      <dt>Endereço</dt><dd><code>{{notes.url}}</code></dd>
+      <dt>hreflang</dt><dd><code>en-US /</code> · <code>pt-BR /pt-br/</code> · <code>x-default /</code></dd>
+      <dt>Ao app</dt><dd>"{{c.signIn}}" e "{{t.hero.web}}" abrem <code>{{notes.app}}</code></dd>
+      <dt>Medição</dt><dd>{{notes.measure}}</dd>
+    </dl>
   </div>
   </sc-if>
   <sc-if value="{{dockClosed}}"><button type="button" class="mfp-button mfp-button--outline mfp-button--sm lp-dock-pill" onClick="{{showDock}}">Protótipo</button></sc-if>
@@ -486,10 +543,14 @@ class Component extends DCLogic {
     const st = this.state || {};
     const theme = st.theme || q.get('theme') || 'system';
     const state = st.state || q.get('state') || 'padrao';
-    const lang = st.lang || ((state === 'en-US' || q.get('lang') === 'en') ? 'en' : 'pt');
+    const lang = st.lang || ((state === 'en-US' || state === 'sugestao-idioma' || q.get('lang') === 'en') ? 'en' : 'pt');
     const en = lang === 'en';
     const dockOpen = st.dock !== undefined ? st.dock : q.get('dock') !== '0';
     const consentOpen = st.consent !== undefined ? st.consent : state === 'consentimento';
+    const panelOpen = st.panel !== undefined ? st.panel : state === 'preferencias';
+    // Escolha de cookies (RN-LND-COOKIES-003): sem escolha | aceito | recusado
+    const choice = st.choice || (state === 'preferencias' ? 'aceito' : state === 'recusado' ? 'recusado' : 'sem');
+    const anOn = st.an !== undefined ? st.an : choice === 'aceito';
     const menuOpen = !!st.menu;
     const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
       id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
@@ -502,7 +563,7 @@ class Component extends DCLogic {
       termos: '../LandingPrivacidade/LandingPrivacidade.dc.html?state=termos',
       excluir: '../LandingExcluirConta/LandingExcluirConta.dc.html',
       faq: '../LandingInicio/LandingInicio.dc.html#perguntas-frequentes',
-      app: '../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html'
+      app: '../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html?lang=' + (en ? 'en-US' : 'pt-BR')
     };
     const cur = (id) => (id === 'inicio' ? 'page' : 'false');
     const CT = en ? {
@@ -515,7 +576,10 @@ class Component extends DCLogic {
       legalLinks: [['privacidade', 'Privacy Policy'], ['termos', 'Terms of Use'], ['excluir', 'Delete your account']],
       legal: '© 2026 My Family Pal. My Family Pal helps families organize; it does not give medical or nutrition advice.',
       k: { aria: 'Cookie consent', title: 'Cookies and usage analytics', body: 'We use Google Analytics to understand how the site is used and improve it. We only turn it on if you accept. Learn more in the', policy: 'Privacy Policy',
-        decline: 'Decline', prefs: 'Preferences', save: 'Save choices', accept: 'Accept', prefsAria: 'Cookie categories',
+        decline: 'Decline', prefs: 'Customize', save: 'Save choices', accept: 'Accept', prefsAria: 'Cookie categories',
+        panelTitle: 'Cookie preferences', close: 'Close without saving', cancel: 'Cancel', currentLabel: 'Your current choice:',
+        cur: { aceito: 'analytics accepted on December 8, 2026.', recusado: 'analytics declined on December 8, 2026.', sem: 'no choice yet. Analytics stays off.' },
+        validity: 'We remember your choice for 12 months in this browser, here and in the web app at my-family-pal.com/app. Turning analytics off deletes its cookies. Learn more in the',
         necTitle: 'Necessary', necBody: 'Keep the site working and remember this choice. Always on.', anTitle: 'Analytics (Google Analytics)', anBody: 'Counts visits and pages anonymously. Off unless you turn it on.' }
     } : {
       skip: 'Pular para o conteúdo', homeAria: 'My Family Pal, início', navAria: 'Principal', menuAria: menuOpen ? 'Fechar menu' : 'Abrir menu',
@@ -527,27 +591,38 @@ class Component extends DCLogic {
       legalLinks: [['privacidade', 'Política de privacidade'], ['termos', 'Termos de uso'], ['excluir', 'Excluir sua conta']],
       legal: '© 2026 My Family Pal. O My Family Pal ajuda a família a se organizar; não faz orientação médica nem nutricional.',
       k: { aria: 'Consentimento de cookies', title: 'Cookies e análise de uso', body: 'Usamos o Google Analytics para entender como o site é usado e melhorá-lo. Só ativamos se você aceitar. Saiba mais na', policy: 'Política de privacidade',
-        decline: 'Recusar', prefs: 'Preferências', save: 'Salvar escolhas', accept: 'Aceitar', prefsAria: 'Categorias de cookies',
+        decline: 'Recusar', prefs: 'Personalizar', save: 'Salvar escolhas', accept: 'Aceitar', prefsAria: 'Categorias de cookies',
+        panelTitle: 'Preferências de cookies', close: 'Fechar sem salvar', cancel: 'Cancelar', currentLabel: 'Sua escolha atual:',
+        cur: { aceito: 'análise aceita em 8 de dezembro de 2026.', recusado: 'análise recusada em 8 de dezembro de 2026.', sem: 'nenhuma escolha ainda. A análise fica desligada.' },
+        validity: 'Guardamos sua escolha por 12 meses neste navegador, aqui e no app em my-family-pal.com/app. Desligar a análise apaga os cookies dela. Saiba mais na',
         necTitle: 'Necessários', necBody: 'Mantêm o site funcionando e guardam esta escolha. Sempre ativos.', anTitle: 'Análise (Google Analytics)', anBody: 'Conta visitas e páginas de forma anônima. Desligado, a menos que você ative.' }
     };
     const lk = (arr) => arr.map(([id, label]) => ({ label, href: P[id], current: cur(id) }));
     const c = {
       ...CT,
       nav: lk(CT.nav), fProductLinks: lk(CT.product), fLegalLinks: lk(CT.legalLinks),
-      showSignIn: state !== 'pre-lancamento',
+      showSignIn: true, appHref: P.app,
       menuOpen: String(menuOpen), menuIsOpen: menuOpen, menuClosed: !menuOpen, menuIcon: menuOpen ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16',
       toggleMenu: () => this.setState({ menu: !menuOpen }),
       switchLang: setLang(en ? 'pt' : 'en'),
       langs: [['en', 'English', 'en-US'], ['pt', 'Português (Brasil)', 'pt-BR']].map(([id, label, code]) => ({ label, code, current: String(id === lang), pick: setLang(id) })),
       consentOpen, consentPrefs: consentOpen && !!st.prefs, consentNoPrefs: consentOpen && !st.prefs,
-      openConsent: () => this.setState({ consent: true, prefs: false }),
+      openConsent: () => this.setState({ consent: true, prefs: false, panel: false }),
       closeConsent: () => this.setState({ consent: false, prefs: false }),
-      showPrefs: () => this.setState({ prefs: true })
+      showPrefs: () => this.setState({ prefs: true }),
+      decline: () => this.setState({ consent: false, prefs: false, choice: 'recusado', an: false }),
+      accept: () => this.setState({ consent: false, prefs: false, choice: 'aceito', an: true }),
+      saveFirst: () => this.setState({ consent: false, prefs: false, choice: anOn ? 'aceito' : 'recusado' }),
+      panelOpen, anOn, currentText: CT.k.cur[choice],
+      toggleAn: () => this.setState({ an: !anOn }),
+      openPanel: () => this.setState({ panel: true, consent: false, prefs: false, an: choice === 'aceito', menu: false }),
+      closePanel: () => this.setState({ panel: false, an: choice === 'aceito' }),
+      savePanel: () => this.setState({ panel: false, choice: anOn ? 'aceito' : 'recusado' })
     };
     const common = {
       theme, themes, state, lang, en, c, htmlLang: en ? 'en-US' : 'pt-BR',
-      states: [['padrao', 'Padrão (apps nas lojas)'], ['pre-lancamento', 'Pré-lançamento: lista de espera'], ['consentimento', 'Aviso de cookies aberto'], ['en-US', 'Em inglês (en-US)']].map(([id, label]) => ({ id, label })),
-      onState: (e) => { const v = e.target.value; this.setState({ state: v, consent: v === 'consentimento', prefs: false, lang: v === 'en-US' ? 'en' : (state === 'en-US' ? 'pt' : lang) }); },
+      states: [['padrao', 'Padrão (apps nas lojas)'], ['pre-lancamento', 'Pré-lançamento: lista de espera'], ['consentimento', 'Aviso de cookies aberto'], ['preferencias', 'Preferências de cookies (rever pelo rodapé)'], ['recusado', 'Cookies recusados: página completa, sem medição'], ['sugestao-idioma', 'Sugestão de idioma (navegador em português)'], ['en-US', 'Em inglês (en-US)']].map(([id, label]) => ({ id, label })),
+      onState: (e) => { const v = e.target.value; const toEn = v === 'en-US' || v === 'sugestao-idioma'; this.setState({ state: v, consent: v === 'consentimento', panel: v === 'preferencias', prefs: false, choice: undefined, an: undefined, hintDone: false, wl: false, lang: toEn ? 'en' : 'pt' }); },
       dockOpen, dockClosed: !dockOpen,
       hideDock: () => this.setState({ dock: false }), showDock: () => this.setState({ dock: true })
     };
@@ -560,7 +635,7 @@ class Component extends DCLogic {
       hero: { title: 'The family routine, all in one place.', lead: "Plan one weekly menu that works for everyone, keep track of each person's workouts and goals, and ask the assistant to do what you'd do on screen. Made for families with kids.", web: 'Use in your browser', note: 'Sign in with your Google account. Kids don’t need an account.', artAlt: 'Example from the menu: chicken curry for Thursday dinner, with a serving size for each person in the family.' },
       store: { playSmall: 'Get it on', appSmall: 'Download on the', playAria: 'Get My Family Pal on Google Play', appAria: 'Download My Family Pal on the App Store' },
       meal: { time: 'Thursday dinner', name: 'Chicken curry with brown rice', kcal: '620 kcal per serving', servings: [['G', 1, 'Guilherme 1.5'], ['M', 2, 'Marina 1'], ['L', 4, 'Lia 0.5']] },
-      wl: { badge: 'Coming soon to Android and iPhone', aria: 'Waitlist', label: 'Your email', ph: 'you@example.com', submit: 'Join the waitlist', help: 'We only use it to tell you when we launch. You can leave the list anytime.', doneTitle: 'Check your email', doneBody: 'If this address isn’t on the list yet, we sent a confirmation link. Your sign-up counts once you confirm.' },
+      wl: { badge: 'Coming soon to Android and iPhone', aria: 'Waitlist', label: 'Your email', ph: 'you@example.com', submit: 'Notify me', help: 'We only use it to tell you when we launch. You can leave the list anytime.', doneTitle: 'Check your email', doneBodyFor: 'We sent a confirmation link to {email}. Your sign-up counts once you open it, within 7 days.', doneBody: 'If this address isn’t on the list yet, we sent a confirmation link. Your sign-up counts once you confirm.' },
       steps: { title: 'Get started in three steps', items: [
         ['Sign in with Google', 'No sign-up form and no new password. Create your family and give it a name.'],
         ['Invite with a link', 'Share the invite in the messaging app you already use. For kids, a name is enough: you manage their profile.'],
@@ -596,7 +671,7 @@ class Component extends DCLogic {
       hero: { title: 'A rotina da família, num só lugar.', lead: 'Planeje um cardápio da semana que sirva para todos, acompanhe os treinos e objetivos de cada um e peça ao assistente o que você faria nas telas. Feito para famílias com crianças.', web: 'Usar no navegador', note: 'Entre com sua conta Google. Crianças não precisam de conta.', artAlt: 'Exemplo do cardápio: frango ao curry no jantar de quinta, com a porção de cada pessoa da família.' },
       store: { playSmall: 'Disponível no', appSmall: 'Baixar na', playAria: 'Baixar o My Family Pal no Google Play', appAria: 'Baixar o My Family Pal na App Store' },
       meal: { time: 'Jantar de quinta', name: 'Frango ao curry com arroz integral', kcal: '620 kcal por porção', servings: [['G', 1, 'Guilherme 1,5'], ['M', 2, 'Marina 1'], ['L', 4, 'Lia 0,5']] },
-      wl: { badge: 'Em breve para Android e iPhone', aria: 'Lista de espera', label: 'Seu e-mail', ph: 'voce@exemplo.com', submit: 'Entrar na lista de espera', help: 'Só usamos para avisar do lançamento. Você sai da lista quando quiser.', doneTitle: 'Confira seu e-mail', doneBody: 'Se o endereço ainda não estiver na lista, enviamos um link de confirmação. A inscrição vale depois que você confirmar.' },
+      wl: { badge: 'Em breve para Android e iPhone', aria: 'Lista de espera', label: 'Seu e-mail', ph: 'voce@exemplo.com', submit: 'Quero ser avisado', help: 'Só usamos para avisar do lançamento. Você sai da lista quando quiser.', doneTitle: 'Confira seu e-mail', doneBodyFor: 'Enviamos um link de confirmação para {email}. A inscrição vale depois que você abrir o link, em até 7 dias.', doneBody: 'Se o endereço ainda não estiver na lista, enviamos um link de confirmação. A inscrição vale depois que você confirmar.' },
       steps: { title: 'Comece em três passos', items: [
         ['Entre com o Google', 'Sem formulário de cadastro e sem senha nova. Você cria a família e dá um nome a ela.'],
         ['Convide pelo link', 'Compartilhe o convite pelo app de mensagens que vocês já usam. Para as crianças, basta o nome: o perfil fica com você.'],
@@ -640,12 +715,22 @@ class Component extends DCLogic {
     if (en) { Object.assign(T.mod.food, { more: 'More about meals', href: R + '?state=en-US#meals' }); Object.assign(T.mod.health, { more: 'More about health and fitness', href: R + '?state=en-US#health' }); Object.assign(T.mod.ai, { more: 'More about the assistant', href: R + '?state=en-US#assistant' }); }
     else { Object.assign(T.mod.food, { more: 'Saiba mais sobre Alimentação', href: R + '#alimentacao' }); Object.assign(T.mod.health, { more: 'Saiba mais sobre Saúde e exercícios', href: R + '#saude' }); Object.assign(T.mod.ai, { more: 'Saiba mais sobre o Assistente', href: R + '#assistente' }); }
     if (PRE) { T.final.title = T.final.preTitle; T.final.lead = T.final.preLead; }
-    const tbcMap = { 'padrao': 'selos e ids das lojas (LND-P-09), textos (LND-P-08)', 'pre-lancamento': 'lista de espera (LND-P-01)', 'consentimento': 'texto do aviso, LND-P-10', 'en-US': 'textos em inglês' };
+    if (st.wlEmail) T.wl.doneBody = T.wl.doneBodyFor.replace('{email}', st.wlEmail);
+    // Notas do protótipo: endereço por idioma (RF-LND-IDIOMA-004), idioma levado ao app (RF-LND-IDIOMA-005), medição (RF-LND-COOKIES-003, -006)
+    const notes = {
+      url: state === 'sugestao-idioma' && en ? 'my-family-pal.com/ (sem idioma no endereço; navegador em português)' : (en ? 'my-family-pal.com/' : 'my-family-pal.com/pt-br/'),
+      app: '/app/?lang=' + (en ? 'en-US' : 'pt-BR'),
+      measure: choice === 'aceito' ? 'ligada (aceito): GA4 carregado a partir desta escolha' : choice === 'recusado' ? 'desligada (recusado): nenhum script, cookie ou requisição do GA4' : 'desligada (sem escolha): nada do GA4 antes da resposta'
+    };
+    const langHint = state === 'sugestao-idioma' && en && !st.hintDone;
+    const tbcMap = { 'padrao': 'selos e ids das lojas (LND-P-09), textos (LND-P-08)', 'pre-lancamento': 'lista de espera (LND-P-01)', 'consentimento': 'texto do aviso, LND-P-10', 'preferencias': 'validade de 12 meses e escolha comum com o web-app (LND-P-10)', 'recusado': 'LND-P-10', 'sugestao-idioma': 'sugestão e endereços por idioma (LND-P-02)', 'en-US': 'textos em inglês' };
     return {
-      ...common, t: T,
+      ...common, t: T, notes, langHint,
+      hintAccept: () => this.setState({ lang: 'pt', hintDone: true }),
+      hintDismiss: () => this.setState({ hintDone: true }),
       live: !PRE, prelaunch: PRE,
       wlForm: PRE && !st.wl, wlDone: PRE && !!st.wl,
-      wlSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ wl: true }); },
+      wlSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); const inp = e && e.target && e.target.querySelector ? e.target.querySelector('input') : null; this.setState({ wl: true, wlEmail: (inp && inp.value) || '' }); },
       tbc: tbcMap[state] || ''
     };
   }

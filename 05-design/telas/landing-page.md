@@ -8,7 +8,7 @@ atualizado: 2026-12-08
 
 # Telas da landing-page (`my-family-pal.com`)
 
-Protótipo navegável do site comercial do módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md): página inicial, recursos, textos legais, exclusão de conta e 404. Desenhado com os tokens (`--mfp-*`), as classes `mfp-*` do [design system](../design-system/README.md) e o logotipo oficial K3 de [`marca/logotipo/`](../marca/logotipo/), em tema claro e escuro e em todas as larguras (é web: celular, tablet e desktop largo).
+Protótipo navegável do site comercial do módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md): página inicial, recursos, textos legais, exclusão de conta, 404 e, se houver lista de espera (hipótese LND-P-01), a página de confirmação e saída e os dois e-mails da lista. Desenhado com os tokens (`--mfp-*`), as classes `mfp-*` do [design system](../design-system/README.md) e o logotipo oficial K3 de [`marca/logotipo/`](../marca/logotipo/), em tema claro e escuro e em todas as larguras (é web: celular, tablet e desktop largo).
 
 Design é nível 4: o protótipo **não cria requisitos**. Onde o requisito está marcado como **[sugestão LND-P-NN]**, a tela desenha a sugestão e o item aparece abaixo como **a confirmar**. Todas as telas estão em `1-rascunho`.
 
@@ -42,17 +42,21 @@ A marca nasceu de uma cozinha (armários verde-sálvia ripados, bancada de nogue
 
 | # | Tela (pasta) | Rota | Estados (`?state=`) | Requisitos |
 |---|---|---|---|---|
-| 1 | [LandingInicio](1-rascunho/landing-page/LandingInicio/README.md) | `/` | `padrao`, `pre-lancamento`, `consentimento`, `en-US` | RF-LND-INICIO-001 a -011; RF-LND-ESPERA-001 a -003; RF-LND-COOKIES-001, -002, -004; RF-LND-IDIOMA-001, -003, -006 |
+| 1 | [LandingInicio](1-rascunho/landing-page/LandingInicio/README.md) | `/` | `padrao`, `pre-lancamento`, `consentimento`, `preferencias`, `recusado`, `sugestao-idioma`, `en-US` | RF-LND-INICIO-001 a -011; RF-LND-ESPERA-001 a -003; RF-LND-COOKIES-001 a -006; RF-LND-IDIOMA-001 a -006 |
 | 2 | [LandingRecursos](1-rascunho/landing-page/LandingRecursos/README.md) | `/recursos/` | `padrao`, `consentimento`, `en-US` | RF-LND-RECURSOS-001 a -006 |
 | 3 | [LandingPrivacidade](1-rascunho/landing-page/LandingPrivacidade/README.md) | `/privacidade/` e `/termos/` | `privacidade`, `termos`, `consentimento`, `en-US` | RF-LND-LEGAL-001 a -003, -005 |
 | 4 | [LandingExcluirConta](1-rascunho/landing-page/LandingExcluirConta/README.md) | `/excluir-conta/` | `padrao`, `consentimento`, `en-US` | RF-LND-LEGAL-004, -005 |
-| 5 | [Landing404](1-rascunho/landing-page/Landing404/README.md) | qualquer endereço não reservado | `padrao`, `en-US` | RF-LND-INEXISTENTE-001 |
+| 5 | [Landing404](1-rascunho/landing-page/Landing404/README.md) | qualquer endereço não reservado | `padrao`, `en-US`, `rotas-reservadas` | RF-LND-INEXISTENTE-001, -002 |
+| 6 | [LandingListaDeEspera](1-rascunho/landing-page/LandingListaDeEspera/README.md) | `/waitlist/confirm`, `/waitlist/leave` (só com lista de espera) | `confirmado`, `link-expirado`, `erro`, `saiu-da-lista`, `lancado`, `en-US` | RF-LND-ESPERA-004, -005; -002, -003, -006 |
+| 7 | [EmailListaDeEspera](1-rascunho/landing-page/EmailListaDeEspera/README.md) | e-mail (fora do site) | `confirmacao`, `aviso-lancamento`, `en-US` | RF-LND-ESPERA-004 a -006 |
 
 A página `/invite/{token}` é da landing na infraestrutura, mas o desenho é a tela [ConviteWeb](2-em-revisao/identidade-e-familia/ConviteWeb/README.md) de identidade e família (`RF-IDF-CONVITE-004`). Não foi redesenhada aqui; quando ela for revisada, vale trocar a marca provisória dela (`proto-brand`) pelo logotipo oficial e pelo [SiteFooter](../design-system/componentes/1-rascunho/SiteFooter/README.md).
 
-## Fluxo
+## Fluxos
 
-[`01-visitante-ate-o-app`](../fluxos/1-rascunho/landing-page/01-visitante-ate-o-app/README.md): visitante chega, lê, baixa o app ou entra em `/app`; o caminho do convite só é referenciado.
+- [`01-visitante-ate-o-app`](../fluxos/1-rascunho/landing-page/01-visitante-ate-o-app/README.md): visitante chega, lê, baixa o app ou entra em `/app`; o caminho do convite só é referenciado.
+- [`02-cookies-e-idioma`](../fluxos/1-rascunho/landing-page/02-cookies-e-idioma/README.md): primeira escolha e revisão dos cookies, recusa, validade; sugestão, troca e endereços por idioma, idioma levado ao app; endereços legais estáveis, 404 e rotas reservadas.
+- [`03-lista-de-espera`](../fluxos/1-rascunho/landing-page/03-lista-de-espera/README.md): inscrição, e-mail de confirmação, confirmação ou link vencido, saída da lista e aviso de lançamento (hipótese LND-P-01).
 
 ## Rastreabilidade (requisito → tela e estado)
 
@@ -74,16 +78,22 @@ A página `/invite/{token}` é da landing na infraestrutura, mas o desenho é a 
 | RF-LND-LEGAL-002 Termos de uso | 3 `termos` |
 | RF-LND-LEGAL-003 Versão e vigência | 3, linha abaixo do título |
 | RF-LND-LEGAL-004 Exclusão de conta | 4 |
-| RF-LND-LEGAL-005 Endereços estáveis | Rotas da tabela acima; âncoras iguais nos dois idiomas |
+| RF-LND-LEGAL-005 Endereços estáveis | Rotas da tabela acima; âncoras iguais nos dois idiomas; redirecionamento permanente na anotação de 5 `rotas-reservadas`; fluxo 02 |
 | RF-LND-COOKIES-001, -002 Aviso e mesmo esforço | `consentimento` em 1 a 4 |
-| RF-LND-COOKIES-003, -005, -006 | Comportamento, sem tela (o protótipo não carrega GA4) |
-| RF-LND-COOKIES-004 Rever pelo rodapé | "Preferências de cookies" no rodapé de todas as telas |
+| RF-LND-COOKIES-003, -006 Medição só com consentimento; landing completa sem ele | 1 `recusado` (página completa, sem aviso) e nota "Medição" da barra do protótipo (o protótipo não carrega GA4) |
+| RF-LND-COOKIES-005 Escolha lembrada e renovada | 1 `preferencias` (escolha atual com a data, validade de 12 meses, vale também em `/app`) |
+| RF-LND-COOKIES-004 Rever pelo rodapé | "Preferências de cookies" no rodapé de todas as telas; painel em 1 `preferencias` |
 | RF-LND-IDIOMA-001, -003 | Botão de idioma no cabeçalho e no rodapé; estado `en-US` |
-| RF-LND-IDIOMA-002, -004, -005 | Comportamento e endereços; sem tela (LND-P-02) |
+| RF-LND-IDIOMA-002 Idioma da primeira visita | 1 `sugestao-idioma` (en-US com a faixa "Ver em português?", sem redirecionar) |
+| RF-LND-IDIOMA-004 Endereço por idioma | 1, nota "Endereço" e `hreflang` da barra do protótipo (`/` e `/pt-br/`); rotas reservadas sem prefixo em 5 `rotas-reservadas` |
+| RF-LND-IDIOMA-005 Idioma levado ao app | 1, "Entrar" e "Usar no navegador" abrem `/app/?lang=` com o idioma da página (nota "Ao app") |
 | RF-LND-IDIOMA-006 Selos por idioma | StoreBadge com texto do idioma ("Disponível no" / "Get it on") |
 | RF-LND-ESPERA-001 a -003 | 1 `pre-lancamento` (formulário e resposta) |
-| RF-LND-ESPERA-004 a -006 | E-mails de confirmação, saída e aviso: fora da landing, não desenhados |
+| RF-LND-ESPERA-004 Confirmar o e-mail | 7 `confirmacao`; 6 `confirmado`, `link-expirado` (`erro` ao inscrever de novo) |
+| RF-LND-ESPERA-005 Sair da lista | "Sair da lista" e saída em um clique em 7; 6 `saiu-da-lista` |
+| RF-LND-ESPERA-006 Aviso de lançamento | 7 `aviso-lancamento`; 6 `lancado` (link aberto depois do lançamento) |
 | RF-LND-INEXISTENTE-001 | 5 |
+| RF-LND-INEXISTENTE-002 Rotas reservadas sem 404 | 5 `rotas-reservadas` (anotação do protótipo: `/invite/`, `/app`, `/api`, `/agent`, `/.well-known/`, endereços legais) |
 
 ## Componentes usados
 
@@ -94,6 +104,8 @@ A página `/invite/{token}` é da landing na infraestrutura, mas o desenho é a 
 | 3 LandingPrivacidade | SiteHeader, SiteFooter, Accordion; Banner, ConsentBanner, Button, Checkbox |
 | 4 LandingExcluirConta | SiteHeader, SiteFooter; Button, Banner, Card, ConsentBanner, Checkbox |
 | 5 Landing404 | SiteHeader, SiteFooter; Button, ConsentBanner, Banner, Checkbox |
+| 6 LandingListaDeEspera | SiteHeader, SiteFooter, StoreBadge; Button, Badge, Banner, Field, ConsentBanner, Checkbox |
+| 7 EmailListaDeEspera | SiteHeader (só o logotipo), StoreBadge; Button, Badge |
 
 Componentes novos, em [`design-system/componentes/1-rascunho/`](../design-system/componentes/1-rascunho/README.md), com classes na seção "Site público" de [`mfp-components.css`](../design-system/componentes/mfp-components.css): [SiteHeader](../design-system/componentes/1-rascunho/SiteHeader/README.md) (inclui `mfp-brand-logo`, o logotipo oficial com troca por tema), [SiteFooter](../design-system/componentes/1-rascunho/SiteFooter/README.md), [StoreBadge](../design-system/componentes/1-rascunho/StoreBadge/README.md) (promove o `proto-store-badge` do protótipo de convite) e [Accordion](../design-system/componentes/1-rascunho/Accordion/README.md).
 
@@ -113,15 +125,16 @@ Componentes novos, em [`design-system/componentes/1-rascunho/`](../design-system
 
 | Pergunta | O que o protótipo desenha | Telas |
 |---|---|---|
-| LND-P-01 Lista de espera | Estado `pre-lancamento`: e-mail + "Entrar na lista de espera", resposta "Confira seu e-mail" (duplo opt-in); "Entrar" some do cabeçalho | 1 |
-| LND-P-02 Endereços e idioma | Troca por botão na mesma página; âncoras iguais nos dois idiomas; atalhos de Recursos com nomes por idioma | Todas |
+| LND-P-01 Lista de espera | Estado `pre-lancamento`: e-mail + "Quero ser avisado", resposta "Confira seu e-mail" (duplo opt-in); "Entrar" continua no cabeçalho. Página de confirmação e saída (6) e e-mails (7) | 1, 6, 7 |
+| PQ-232 Lista de espera | Link de confirmação de 7 dias; lista apagada até 30 dias depois do aviso; remetente `lista@my-family-pal.com` | 6, 7 |
+| LND-P-02 Endereços e idioma | Troca por botão na mesma página; âncoras iguais nos dois idiomas; atalhos de Recursos com nomes por idioma; en-US em `/` e pt-BR em `/pt-br/`; faixa "Ver em português?" sem redirecionar; `/app/?lang=` | Todas; 1 `sugestao-idioma` |
 | LND-P-03 Contato público | `hello@` e `privacy@my-family-pal.com` como marcadores | 1, 3, 4 |
 | LND-P-05 Preço | Nenhuma menção a preço | 1 |
 | LND-P-06 Em breve | Quatro módulos do roadmap, sem ordem, com a frase "A ordem ainda está em definição" | 1 |
 | LND-P-07 Destino por dispositivo | Só a ordem do computador; no Android/iPhone, a loja da plataforma em destaque e "Usar no navegador" como secundária ainda não desenhados | 1, 2 |
 | LND-P-08 Textos | Todos os textos são provisórios, nos dois idiomas | Todas |
 | LND-P-09 Ids das lojas | Selos são marcadores (`href="#"`) | 1, 2 |
-| LND-P-10 Consentimento | Categorias Necessários e Análise; validade e compartilhamento com o web-app não aparecem na tela | Todas |
+| LND-P-10 Consentimento | Categorias Necessários e Análise; no painel (1 `preferencias`), escolha atual com a data, validade de 12 meses e a mesma escolha no web-app em `/app` | Todas; 1 `preferencias` |
 | — (backlog) | "A janta de hoje vira o almoço de amanhã" e o exemplo de sobras no assistente: aproveitamento de sobras é feature de backlog (proposta de valor, seção 1). Pela fidelidade à fase (RN-LND-INICIO-003), sai do texto se não estiver liberada | 1 |
 | — (fase) | A página inicial mostra Alimentação e Saúde como disponíveis (estado-alvo). Até as fases 1 e 2 irem para produção, essas seções viram "Em breve" (RN-LND-INICIO-003) | 1, 2 |
 | — (texto) | Tradução da assinatura ("The family routine, all in one place.") e do título do hero | 1, rodapé |

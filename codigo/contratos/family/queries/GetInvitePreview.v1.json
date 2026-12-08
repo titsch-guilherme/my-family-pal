@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/queries/GetInvitePreview.v1.json",
+  "title": "QRY-GetInvitePreview",
+  "description": "Prévia pública de um convite antes do aceite (RF-IDF-CONVITE-009, RF-IDF-CONVITE-011; RN-IDF-CONVITE-015; ADR-0023). Única query sem login: rota pública com limite de taxa no WAF. Usada pela página /invite/{token} da landing (RF-LND-INEXISTENTE-002) e pelo web-app. Parâmetros na query string; este schema valida os parâmetros e $defs.Response descreve a resposta.",
+  "type": "object",
+  "required": [
+    "token"
+  ],
+  "properties": {
+    "token": {
+      "type": "string",
+      "description": "Token do convite como veio no link. Formato provisório (premissa da landing, pergunta 4 de 02-por-componente/landing-page): opaco, URL-safe, 16 a 128 caracteres. Nunca registrado em log nem em telemetria.",
+      "pattern": "^[A-Za-z0-9_-]{16,128}$"
+    }
+  },
+  "additionalProperties": false,
+  "x-contract": {
+    "id": "QRY-GetInvitePreview",
+    "kind": "query",
+    "route": "GET /api/family/v1/queries/GetInvitePreview?token=...",
+    "auth": "anon+token (sem Authorization)",
+    "requirements": [
+      "RF-IDF-CONVITE-009",
+      "RF-IDF-CONVITE-011",
+      "RF-LND-INEXISTENTE-002"
+    ],
+    "catalog": "03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md",
+    "status": "proposto"
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto: é a prévia para quem ainda não entrou, antes do aceite do convite."
+  },
+  "$defs": {
+    "Response": {
+      "description": "Resposta 200. Token expirado, usado, cancelado ou inexistente recebem a MESMA resposta (state = unavailable), sem nome de pessoa nem de família (RN-IDF-CONVITE-015). Nenhum outro dado da família é devolvido.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "state",
+            "familyName",
+            "inviterFirstName"
+          ],
+          "properties": {
+            "state": {
+              "const": "valid"
+            },
+            "familyName": {
+              "type": "string",
+              "minLength": 1
+            },
+            "inviterFirstName": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Só o primeiro nome de quem convidou."
+            },
+            "invitedName": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Nome digitado por quem convidou; aparece como \"Você aparecerá como {nome}\" (PQ-020)."
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "state"
+          ],
+          "properties": {
+            "state": {
+              "const": "unavailable"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

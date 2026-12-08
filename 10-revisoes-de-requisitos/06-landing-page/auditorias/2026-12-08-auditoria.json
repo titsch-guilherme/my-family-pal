@@ -1,0 +1,6131 @@
+{
+  "modulo": "06-landing-page",
+  "titulo": "06-landing-page",
+  "sigla": "LND",
+  "data": "2026-12-08",
+  "gerado_em": "2026-12-08T16:14:17",
+  "total_rf": 42,
+  "prontos": 0,
+  "percentual": 0.0,
+  "rfs": [
+    {
+      "id": "RF-LND-COOKIES-001",
+      "titulo": "Aviso de cookies na primeira visita",
+      "capacidade": "consentimento-de-cookies",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-COOKIES-001, RN-LND-COOKIES-002, RN-LND-COOKIES-004"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0012"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-PRIV-001, RNF-PRIV-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho), 02-cookies-e-idioma (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-COOKIES-002",
+      "titulo": "Aceitar ou recusar com o mesmo esforço",
+      "capacidade": "consentimento-de-cookies",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-COOKIES-001, RN-LND-COOKIES-003, RN-LND-COOKIES-004"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0012"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho), 02-cookies-e-idioma (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-COOKIES-003",
+      "titulo": "Medição só depois do consentimento",
+      "capacidade": "consentimento-de-cookies",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-COOKIES-002, RN-LND-COOKIES-003, RN-LND-COOKIES-006"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0012, ADR-0014, ADR-0023"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-MANUT-001, RNF-LANDING-PRIV-001, RNF-OBS-009, RNF-PRIV-008"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho), 02-cookies-e-idioma (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-COOKIES-004",
+      "titulo": "Rever a escolha pelo rodapé",
+      "capacidade": "consentimento-de-cookies",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-COOKIES-005"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0012"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho), 02-cookies-e-idioma (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-COOKIES-005",
+      "titulo": "Escolha lembrada e renovada [sugestão LND-P-10]",
+      "capacidade": "consentimento-de-cookies",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-10"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-COOKIES-007, RN-LND-COOKIES-008"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0012"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-cookies-e-idioma (rascunho)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-COOKIES-006",
+      "titulo": "Landing completa sem consentimento",
+      "capacidade": "consentimento-de-cookies",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-COOKIES-004"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-ESCAL-001, RNF-PRIV-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-cookies-e-idioma (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-LEGAL-001",
+      "titulo": "Política de privacidade pública",
+      "capacidade": "conteudo-legal",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-08"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-LEGAL-001, RN-LND-LEGAL-002, RN-LND-LEGAL-003, RN-LND-LEGAL-007"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-SEO-001, RNF-PRIV-011, RNF-PRIV-015"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingPrivacidade"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingPrivacidade (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "7 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-LEGAL-002",
+      "titulo": "Termos de uso públicos",
+      "capacidade": "conteudo-legal",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-08"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-LEGAL-001, RN-LND-LEGAL-002, RN-LND-LEGAL-003"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-011"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingPrivacidade"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingPrivacidade (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "7 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-LEGAL-003",
+      "titulo": "Versão e data de vigência dos textos legais",
+      "capacidade": "conteudo-legal",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-LEGAL-003, RN-LND-LEGAL-004"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-I18N-003, RNF-PRIV-011"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingPrivacidade"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingPrivacidade (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "7 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-LEGAL-004",
+      "titulo": "Página pública de exclusão de conta",
+      "capacidade": "conteudo-legal",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-03, LND-P-13"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-LEGAL-005, RN-LND-LEGAL-006, RN-LND-LEGAL-008"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-DeleteUserAccount"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-006, RNF-PRIV-012"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingExcluirConta"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingExcluirConta (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "7 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-LEGAL-005",
+      "titulo": "Endereços legais estáveis para apps e lojas",
+      "capacidade": "conteudo-legal",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-LEGAL-006"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0003"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-COMPAT-001, RNF-PRIV-011"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingExcluirConta, LandingPrivacidade"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingExcluirConta (rascunho), LandingPrivacidade (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "8 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-cookies-e-idioma (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-IDIOMA-001",
+      "titulo": "Todo o conteúdo em en-US e pt-BR",
+      "capacidade": "idioma-e-regiao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-IDIOMA-001, RN-LND-IDIOMA-008"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-I18N-001, RNF-LANDING-I18N-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho), 02-cookies-e-idioma (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-IDIOMA-002",
+      "titulo": "Idioma da primeira visita [sugestão LND-P-02]",
+      "capacidade": "idioma-e-regiao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-02, LND-P-12"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-IDIOMA-001, RN-LND-IDIOMA-004, RN-LND-IDIOMA-005"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-I18N-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-cookies-e-idioma (rascunho)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-IDIOMA-003",
+      "titulo": "Trocar o idioma na mesma página",
+      "capacidade": "idioma-e-regiao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-IDIOMA-005, RN-LND-IDIOMA-006"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-I18N-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho), 02-cookies-e-idioma (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-IDIOMA-004",
+      "titulo": "Endereço por idioma e indicação aos buscadores [sugestão LND-P-02]",
+      "capacidade": "idioma-e-regiao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-02"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-IDIOMA-002, RN-LND-IDIOMA-003"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0003"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-I18N-001, RNF-LANDING-SEO-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-cookies-e-idioma (rascunho)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-IDIOMA-005",
+      "titulo": "Idioma levado ao app [sugestão LND-P-02]",
+      "capacidade": "idioma-e-regiao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-02"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-IDIOMA-007"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-I18N-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-cookies-e-idioma (rascunho)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-IDIOMA-006",
+      "titulo": "Selos das lojas e formatos por idioma",
+      "capacidade": "idioma-e-regiao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-IDIOMA-008"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-I18N-003"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-cookies-e-idioma (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-ESPERA-001",
+      "titulo": "Modo lista de espera no lugar dos selos das lojas [sugestão LND-P-01]",
+      "capacidade": "lista-de-espera",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-01"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-ESPERA-001, RN-LND-ESPERA-002"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0013"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-ESCAL-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho), 03-lista-de-espera (rascunho)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-ESPERA-002",
+      "titulo": "Inscrever o e-mail [sugestão LND-P-01]",
+      "capacidade": "lista-de-espera",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-01"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-ESPERA-003, RN-LND-ESPERA-005, RN-LND-ESPERA-009"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0037 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-JoinWaitlist, EVT-WaitlistSignupRequested"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-PRIV-001, RNF-PRIV-004"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio, LandingListaDeEspera"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho), LandingListaDeEspera (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho), 03-lista-de-espera (rascunho)"
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-ESPERA-003",
+      "titulo": "Informar o uso do e-mail e registrar o consentimento [sugestão LND-P-01]",
+      "capacidade": "lista-de-espera",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-01"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-ESPERA-003, RN-LND-ESPERA-004, RN-LND-ESPERA-006"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0037 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-ConfirmWaitlistEmail, CMD-JoinWaitlist, EVT-WaitlistSignupConfirmed"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-001, RNF-PRIV-004, RNF-PRIV-016"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "EmailListaDeEspera, LandingInicio, LandingListaDeEspera"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "EmailListaDeEspera (rascunho), LandingInicio (rascunho), LandingListaDeEspera (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho), 03-lista-de-espera (rascunho)"
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-ESPERA-004",
+      "titulo": "Confirmar o e-mail [sugestão LND-P-01]",
+      "capacidade": "lista-de-espera",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-01"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-ESPERA-005"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0037 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-ConfirmWaitlistEmail, EVT-WaitlistSignupConfirmed, EVT-WaitlistSignupRequested"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-004"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "EmailListaDeEspera, LandingListaDeEspera"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "EmailListaDeEspera (rascunho), LandingListaDeEspera (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "9 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "03-lista-de-espera (rascunho)"
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-ESPERA-005",
+      "titulo": "Sair da lista [sugestão LND-P-01]",
+      "capacidade": "lista-de-espera",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-01"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-ESPERA-007"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0037 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-LeaveWaitlist, EVT-WaitlistEntryRemoved"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-006"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "EmailListaDeEspera, LandingListaDeEspera"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "EmailListaDeEspera (rascunho), LandingListaDeEspera (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "9 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "03-lista-de-espera (rascunho)"
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-ESPERA-006",
+      "titulo": "Aviso de lançamento e fim do modo lista de espera [sugestão LND-P-01]",
+      "capacidade": "lista-de-espera",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-01"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-ESPERA-006, RN-LND-ESPERA-008"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0037 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-StartWaitlistLaunchNotice, EVT-WaitlistLaunchNoticeSent, EVT-WaitlistLaunchNoticeStarted"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-007"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "EmailListaDeEspera, LandingListaDeEspera"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "EmailListaDeEspera (rascunho), LandingListaDeEspera (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "9 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "03-lista-de-espera (rascunho)"
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-INICIO-001",
+      "titulo": "Cabeçalho: logotipo, navegação, idioma e \"Entrar\"",
+      "capacidade": "pagina-inicial",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-INICIO-001, RN-LND-INICIO-002, RN-LND-INICIO-006, RN-LND-INICIO-015"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0003"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-I18N-001, RNF-LANDING-USAB-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio, LandingRecursos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho), LandingRecursos (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-INICIO-002",
+      "titulo": "Proposta de valor e chamada principal (hero)",
+      "capacidade": "pagina-inicial",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-INICIO-001, RN-LND-INICIO-003, RN-LND-INICIO-007, RN-LND-INICIO-008, RN-LND-INICIO-010"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0004, ADR-0027"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-DESEMP-001, RNF-LANDING-DESEMP-002"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-INICIO-003",
+      "titulo": "Obter o app conforme o dispositivo [sugestão LND-P-07]",
+      "capacidade": "pagina-inicial",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-07, LND-P-09"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-INICIO-002, RN-LND-INICIO-004, RN-LND-INICIO-005"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0003"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-USAB-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-INICIO-004",
+      "titulo": "Como funciona em 3 passos",
+      "capacidade": "pagina-inicial",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-INICIO-003, RN-LND-INICIO-010"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-SEO-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-INICIO-005",
+      "titulo": "Módulos do produto",
+      "capacidade": "pagina-inicial",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-INICIO-003, RN-LND-INICIO-010"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-SEO-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-INICIO-006",
+      "titulo": "Destaque do assistente AI Native",
+      "capacidade": "pagina-inicial",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-INICIO-003, RN-LND-INICIO-011"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0017"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-SEO-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-INICIO-007",
+      "titulo": "Privacidade e menores",
+      "capacidade": "pagina-inicial",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-INICIO-012"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-011, RNF-PRIV-016"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-INICIO-008",
+      "titulo": "Em breve: módulos futuros [sugestão LND-P-06]",
+      "capacidade": "pagina-inicial",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-06"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-INICIO-003"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-SEO-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-INICIO-009",
+      "titulo": "Perguntas frequentes",
+      "capacidade": "pagina-inicial",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-08"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-INICIO-009, RN-LND-INICIO-013"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-DESEMP-002, RNF-LANDING-USAB-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-INICIO-010",
+      "titulo": "Chamada final",
+      "capacidade": "pagina-inicial",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-INICIO-004, RN-LND-INICIO-005, RN-LND-INICIO-007"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-USAB-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-INICIO-011",
+      "titulo": "Rodapé",
+      "capacidade": "pagina-inicial",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "LND-P-03"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-INICIO-014"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-PRIV-011, RNF-PRIV-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingInicio, LandingRecursos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingInicio (rascunho), LandingRecursos (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "20 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-INEXISTENTE-001",
+      "titulo": "Página 404 própria com caminhos de volta",
+      "capacidade": "pagina-nao-encontrada",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-INEXISTENTE-001, RN-LND-INEXISTENTE-002"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0003"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-COMPAT-001, RNF-LANDING-SEO-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Landing404"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Landing404 (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "SiteHeader (rascunho), SiteFooter (rascunho), Button (em revisão), ConsentBanner (em revisão), Banner (em revisão), Checkbox (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho), 02-cookies-e-idioma (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-INEXISTENTE-002",
+      "titulo": "Endereços reservados não usam o 404 da landing",
+      "capacidade": "pagina-nao-encontrada",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-INEXISTENTE-003"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0003, ADR-0023"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetInvitePreview"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-COMPAT-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Landing404"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Landing404 (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "SiteHeader (rascunho), SiteFooter (rascunho), Button (em revisão), ConsentBanner (em revisão), Banner (em revisão), Checkbox (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "02-cookies-e-idioma (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-RECURSOS-001",
+      "titulo": "Página de recursos com seções por módulo",
+      "capacidade": "recursos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-RECURSOS-001, RN-LND-RECURSOS-002"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0032 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-DESEMP-001, RNF-LANDING-SEO-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingRecursos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingRecursos (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "15 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-RECURSOS-002",
+      "titulo": "Seção Família e convites",
+      "capacidade": "recursos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-RECURSOS-003"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-SEO-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingRecursos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingRecursos (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "15 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-RECURSOS-003",
+      "titulo": "Seção Alimentação",
+      "capacidade": "recursos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-RECURSOS-003, RN-LND-RECURSOS-004"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-SEO-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingRecursos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingRecursos (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "15 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-RECURSOS-004",
+      "titulo": "Seção Saúde e exercícios",
+      "capacidade": "recursos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-RECURSOS-003, RN-LND-RECURSOS-004"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-SEO-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingRecursos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingRecursos (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "15 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-RECURSOS-005",
+      "titulo": "Seção Assistente",
+      "capacidade": "recursos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-RECURSOS-005"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0017"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-SEO-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingRecursos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingRecursos (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "15 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-LND-RECURSOS-006",
+      "titulo": "Chamada para obter o app no fim da página",
+      "capacidade": "recursos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-LND-RECURSOS-006"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-LANDING-USAB-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "LandingRecursos"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "LandingRecursos (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "15 componentes não aprovados"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "01-visitante-ate-o-app (rascunho)"
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    }
+  ],
+  "bloqueios": [
+    {
+      "chave": "COMP:Banner",
+      "tipo": "COMP",
+      "rotulo": "Componente Banner",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-002",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-INEXISTENTE-001",
+        "RF-LND-INEXISTENTE-002",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Button",
+      "tipo": "COMP",
+      "rotulo": "Componente Button",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-002",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-INEXISTENTE-001",
+        "RF-LND-INEXISTENTE-002",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:ConsentBanner",
+      "tipo": "COMP",
+      "rotulo": "Componente ConsentBanner",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-002",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-INEXISTENTE-001",
+        "RF-LND-INEXISTENTE-002",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:SiteFooter",
+      "tipo": "COMP",
+      "rotulo": "Componente SiteFooter",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-002",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-INEXISTENTE-001",
+        "RF-LND-INEXISTENTE-002",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:SiteHeader",
+      "tipo": "COMP",
+      "rotulo": "Componente SiteHeader",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-002",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-INEXISTENTE-001",
+        "RF-LND-INEXISTENTE-002",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Checkbox",
+      "tipo": "COMP",
+      "rotulo": "Componente Checkbox",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-002",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-INEXISTENTE-001",
+        "RF-LND-INEXISTENTE-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Badge",
+      "tipo": "COMP",
+      "rotulo": "Componente Badge",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:StoreBadge",
+      "tipo": "COMP",
+      "rotulo": "Componente StoreBadge",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Card",
+      "tipo": "COMP",
+      "rotulo": "Componente Card",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Avatar",
+      "tipo": "COMP",
+      "rotulo": "Componente Avatar",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:ChatBubble",
+      "tipo": "COMP",
+      "rotulo": "Componente ChatBubble",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Chip",
+      "tipo": "COMP",
+      "rotulo": "Componente Chip",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:IconButton",
+      "tipo": "COMP",
+      "rotulo": "Componente IconButton",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:ListItem",
+      "tipo": "COMP",
+      "rotulo": "Componente ListItem",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:MealCard",
+      "tipo": "COMP",
+      "rotulo": "Componente MealCard",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:ProgressBar",
+      "tipo": "COMP",
+      "rotulo": "Componente ProgressBar",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "FLUXO:landing-page/01-visitante-ate-o-app",
+      "tipo": "FLUXO",
+      "rotulo": "Fluxo 01-visitante-ate-o-app",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-002",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-004",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-INEXISTENTE-001",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Accordion",
+      "tipo": "COMP",
+      "rotulo": "Componente Accordion",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-002",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Field",
+      "tipo": "COMP",
+      "rotulo": "Componente Field",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:Composer",
+      "tipo": "COMP",
+      "rotulo": "Componente Composer",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:ConfirmCard",
+      "tipo": "COMP",
+      "rotulo": "Componente ConfirmCard",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:landing-page/LandingInicio",
+      "tipo": "TELA",
+      "rotulo": "Tela LandingInicio",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "FLUXO:landing-page/02-cookies-e-idioma",
+      "tipo": "FLUXO",
+      "rotulo": "Fluxo 02-cookies-e-idioma",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006",
+        "RF-LND-LEGAL-005",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-INEXISTENTE-001",
+        "RF-LND-INEXISTENTE-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RFCAP:pagina-inicial",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade pagina-inicial",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "INICIO-001 `proposto`",
+        "INICIO-002 `proposto`",
+        "INICIO-003 `proposto`",
+        "INICIO-004 `proposto`",
+        "INICIO-005 `proposto`",
+        "INICIO-006 `proposto`",
+        "INICIO-007 `proposto`",
+        "INICIO-008 `proposto`",
+        "INICIO-009 `proposto`",
+        "INICIO-010 `proposto`",
+        "INICIO-011 `proposto`"
+      ]
+    },
+    {
+      "chave": "TELA:landing-page/LandingRecursos",
+      "tipo": "TELA",
+      "rotulo": "Tela LandingRecursos",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-011",
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:LND-P-01",
+      "tipo": "PQ",
+      "rotulo": "LND-P-01 — A landing entra no lançamento ou antes, com lista de espera? Se houver lista, o que ela co",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006",
+        "RF-LND-INICIO-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RFCAP:consentimento-de-cookies",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade consentimento-de-cookies",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002",
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005",
+        "RF-LND-COOKIES-006"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "COOKIES-001 `proposto`",
+        "COOKIES-002 `proposto`",
+        "COOKIES-003 `proposto`",
+        "COOKIES-004 `proposto`",
+        "COOKIES-005 `proposto`",
+        "COOKIES-006 `proposto`"
+      ]
+    },
+    {
+      "chave": "RFCAP:idioma-e-regiao",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade idioma-e-regiao",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005",
+        "RF-LND-IDIOMA-006"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "IDIOMA-001 `proposto`",
+        "IDIOMA-002 `proposto`",
+        "IDIOMA-003 `proposto`",
+        "IDIOMA-004 `proposto`",
+        "IDIOMA-005 `proposto`",
+        "IDIOMA-006 `proposto`"
+      ]
+    },
+    {
+      "chave": "RFCAP:lista-de-espera",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade lista-de-espera",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "ESPERA-001 `proposto`",
+        "ESPERA-002 `proposto`",
+        "ESPERA-003 `proposto`",
+        "ESPERA-004 `proposto`",
+        "ESPERA-005 `proposto`",
+        "ESPERA-006 `proposto`"
+      ]
+    },
+    {
+      "chave": "RFCAP:recursos",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade recursos",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "RECURSOS-001 `proposto`",
+        "RECURSOS-002 `proposto`",
+        "RECURSOS-003 `proposto`",
+        "RECURSOS-004 `proposto`",
+        "RECURSOS-005 `proposto`",
+        "RECURSOS-006 `proposto`"
+      ]
+    },
+    {
+      "chave": "FLUXO:landing-page/03-lista-de-espera",
+      "tipo": "FLUXO",
+      "rotulo": "Fluxo 03-lista-de-espera",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RFCAP:conteudo-legal",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade conteudo-legal",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-002",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "LEGAL-001 `proposto`",
+        "LEGAL-002 `proposto`",
+        "LEGAL-003 `proposto`",
+        "LEGAL-004 `proposto`",
+        "LEGAL-005 `proposto`"
+      ]
+    },
+    {
+      "chave": "ADR:ADR-0037",
+      "tipo": "ADR",
+      "rotulo": "ADR-0037 — Lista de espera da landing: serviço próprio e temporário (`servico-lista-de-espera`), duplo opt-in com Amazon SES e retenção curta",
+      "situacao": "proposto",
+      "rfs": [
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:landing-page/LandingListaDeEspera",
+      "tipo": "TELA",
+      "rotulo": "Tela LandingListaDeEspera",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:landing-page/EmailListaDeEspera",
+      "tipo": "TELA",
+      "rotulo": "Tela EmailListaDeEspera",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-LND-ESPERA-003",
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-005",
+        "RF-LND-ESPERA-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:landing-page/LandingPrivacidade",
+      "tipo": "TELA",
+      "rotulo": "Tela LandingPrivacidade",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-002",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:LND-P-02",
+      "tipo": "PQ",
+      "rotulo": "LND-P-02 — Como ficam os endereços por idioma (prefixo, slugs traduzidos) e como se escolhe o idioma ",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-LND-IDIOMA-002",
+        "RF-LND-IDIOMA-004",
+        "RF-LND-IDIOMA-005"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:LND-P-08",
+      "tipo": "PQ",
+      "rotulo": "LND-P-08 — Textos finais de marketing, perguntas frequentes, privacidade e termos; publicar em `prod`",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-002",
+        "RF-LND-INICIO-009"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:LND-P-03",
+      "tipo": "PQ",
+      "rotulo": "LND-P-03 — Que contato público a landing oferece (suporte, privacidade, quem não consegue entrar para",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-LND-LEGAL-004",
+        "RF-LND-INICIO-011"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RFCAP:pagina-nao-encontrada",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade pagina-nao-encontrada",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-LND-INEXISTENTE-001",
+        "RF-LND-INEXISTENTE-002"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "INEXISTENTE-001 `proposto`",
+        "INEXISTENTE-002 `proposto`"
+      ]
+    },
+    {
+      "chave": "TELA:landing-page/Landing404",
+      "tipo": "TELA",
+      "rotulo": "Tela Landing404",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-LND-INEXISTENTE-001",
+        "RF-LND-INEXISTENTE-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:landing-page/LandingExcluirConta",
+      "tipo": "TELA",
+      "rotulo": "Tela LandingExcluirConta",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:LND-P-05",
+      "tipo": "PQ",
+      "rotulo": "LND-P-05 — A landing fala de preço ou de plano gratuito?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-LND-INICIO-009"
+      ],
+      "ausente": false
+    },
+    {
+      "chave": "PQ:LND-P-06",
+      "tipo": "PQ",
+      "rotulo": "LND-P-06 — A seção \"Em breve\" mostra quais módulos futuros e com que linguagem, já que a ordem depois",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-LND-INICIO-008"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:LND-P-07",
+      "tipo": "PQ",
+      "rotulo": "LND-P-07 — Quais destinos a chamada principal oferece em cada dispositivo? \"Usar no navegador\" aparec",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-LND-INICIO-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:LND-P-09",
+      "tipo": "PQ",
+      "rotulo": "LND-P-09 — Ids reais das fichas na Google Play e na App Store",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-LND-INICIO-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:LND-P-10",
+      "tipo": "PQ",
+      "rotulo": "LND-P-10 — Ferramenta de consentimento, validade da escolha e se a escolha vale também para o `web-ap",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-LND-COOKIES-005"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:LND-P-12",
+      "tipo": "PQ",
+      "rotulo": "LND-P-12 — Idioma padrão da landing e nome \"My Family Pal\" em outros mercados",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-LND-IDIOMA-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:LND-P-13",
+      "tipo": "PQ",
+      "rotulo": "LND-P-13 — Página pública de exclusão de conta exigida pelas lojas",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-LND-LEGAL-004"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "ADR:ADR-0032",
+      "tipo": "ADR",
+      "rotulo": "ADR-0032 — Frontends web: React 19.3.1 em Node 26.14.0, arquitetura hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2",
+      "situacao": "proposto",
+      "rfs": [
+        "RF-LND-RECURSOS-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:LND-P-04",
+      "tipo": "PQ",
+      "rotulo": "LND-P-04 — Há prova social (depoimentos, avaliações, número de famílias) antes de haver usuários?",
+      "situacao": "a confirmar",
+      "rfs": [],
+      "ausente": false
+    },
+    {
+      "chave": "PQ:LND-P-11",
+      "tipo": "PQ",
+      "rotulo": "LND-P-11 — Conteúdo em CMS ou versionado no repositório?",
+      "situacao": "a confirmar",
+      "rfs": [],
+      "ausente": false
+    }
+  ],
+  "por_tipo": {
+    "MOD": {
+      "total": 1,
+      "aprovado": 0,
+      "em_revisao": 1,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "PQ": {
+      "total": 13,
+      "aprovado": 0,
+      "em_revisao": 13,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "RF": {
+      "total": 42,
+      "aprovado": 0,
+      "em_revisao": 42,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "CAP": {
+      "total": 7,
+      "aprovado": 0,
+      "em_revisao": 7,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "TELA": {
+      "total": 7,
+      "aprovado": 0,
+      "em_revisao": 0,
+      "rascunho": 7,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "FLUXO": {
+      "total": 3,
+      "aprovado": 0,
+      "em_revisao": 0,
+      "rascunho": 3,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "COMP": {
+      "total": 20,
+      "aprovado": 0,
+      "em_revisao": 16,
+      "rascunho": 4,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "ADR": {
+      "total": 11,
+      "aprovado": 9,
+      "em_revisao": 2,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    }
+  },
+  "falhas_por_check": {
+    "Requisito aprovado": 42,
+    "Telas aprovadas": 42,
+    "Componentes aprovados": 42,
+    "Sem sugestão a confirmar": 17,
+    "ADRs aprovados": 6
+  },
+  "pqs_abertas": [
+    {
+      "id": "LND-P-01",
+      "titulo": "A landing entra no lançamento ou antes, com lista de espera? Se houver lista, o que ela coleta, onde guarda, por quanto tempo e como avisa o lançamento?",
+      "sugestao": "Lista de espera só se as lojas não estiverem prontas quando a landing for ao ar; só e-mail, com confirmação por link, uso único para o aviso de lançamento e exclusão depois (PQ-009, PQ-232)"
+    },
+    {
+      "id": "LND-P-02",
+      "titulo": "Como ficam os endereços por idioma (prefixo, slugs traduzidos) e como se escolhe o idioma da primeira visita?",
+      "sugestao": "en-US sem prefixo e pt-BR sob `/pt-br/`; sem redirecionamento automático, com sugestão discreta de trocar quando o navegador prefere o outro idioma; escolha manual lembrada (PQ-233)"
+    },
+    {
+      "id": "LND-P-03",
+      "titulo": "Que contato público a landing oferece (suporte, privacidade, quem não consegue entrar para excluir a conta)?",
+      "sugestao": "Um endereço de e-mail de suporte no rodapé e na página de exclusão de conta; o canal do titular de dados segue PQ-050 (PQ-234)"
+    },
+    {
+      "id": "LND-P-04",
+      "titulo": "Há prova social (depoimentos, avaliações, número de famílias) antes de haver usuários?",
+      "sugestao": "Não: a seção só existe quando houver fonte real e autorização de quem aparece (PQ-235)"
+    },
+    {
+      "id": "LND-P-05",
+      "titulo": "A landing fala de preço ou de plano gratuito?",
+      "sugestao": "Não até o modelo de negócio ser decidido (PQ-003); a pergunta frequente sobre preço fica fora"
+    },
+    {
+      "id": "LND-P-06",
+      "titulo": "A seção \"Em breve\" mostra quais módulos futuros e com que linguagem, já que a ordem depois da fase 2 é hipótese (`VIS-PQ-09`)?",
+      "sugestao": "Mostrar os módulos de longo prazo do roadmap como \"em breve\", sem data e sem ordem (PQ-236)"
+    },
+    {
+      "id": "LND-P-07",
+      "titulo": "Quais destinos a chamada principal oferece em cada dispositivo? \"Usar no navegador\" aparece no celular?",
+      "sugestao": "Android: Google Play em destaque; iPhone e iPad: App Store; computador: os dois selos e \"Usar no navegador\"; \"Usar no navegador\" disponível em todos como opção secundária (PQ-237)"
+    },
+    {
+      "id": "LND-P-08",
+      "titulo": "Textos finais de marketing, perguntas frequentes, privacidade e termos; publicar em `prod` só a versão final?",
+      "sugestao": "Textos a definir pelo responsável; `prod` só recebe a versão final aprovada, o provisório fica em `dev` (PQ-179, PQ-205)"
+    },
+    {
+      "id": "LND-P-09",
+      "titulo": "Ids reais das fichas na Google Play e na App Store",
+      "sugestao": "Sem ids, os selos não aparecem e vale o modo lista de espera ou \"Usar no navegador\" (PQ-178)"
+    },
+    {
+      "id": "LND-P-10",
+      "titulo": "Ferramenta de consentimento, validade da escolha e se a escolha vale também para o `web-app` na mesma origem",
+      "sugestao": "Aviso próprio, escolha válida por 12 meses, compartilhada com o `web-app` em `my-family-pal.com` (PQ-201)"
+    },
+    {
+      "id": "LND-P-11",
+      "titulo": "Conteúdo em CMS ou versionado no repositório?",
+      "sugestao": "Repositório (PQ-077)"
+    },
+    {
+      "id": "LND-P-12",
+      "titulo": "Idioma padrão da landing e nome \"My Family Pal\" em outros mercados",
+      "sugestao": "en-US padrão; nome e logotipo não traduzidos (PQ-004)"
+    },
+    {
+      "id": "LND-P-13",
+      "titulo": "Página pública de exclusão de conta exigida pelas lojas",
+      "sugestao": "Página informativa que leva ao fluxo autenticado de `RF-IDF-AUTH-010` (PQ-180)"
+    }
+  ],
+  "adiadas": [
+    {
+      "id": "ADI-008",
+      "item": "PQ-063: administradores e IdP do backoffice",
+      "falta": "Quem são os administradores iniciais; IdP (usuário e senha + MFA no pool, ou Google corporativo federado); papéis de operador; capacidade `gestao-de-operadores`",
+      "estado": "adiado (2026-12-07)",
+      "retomar": "`IMPL:web-admin-app`"
+    },
+    {
+      "id": "ADI-010",
+      "item": "PQ-054: políticas de público infantil das lojas",
+      "falta": "Se menores com conta vinculada enquadram o app nas políticas infantis do Google Play e da App Store, e se isso restringe analytics e SDKs (Firebase, GA4)",
+      "estado": "adiado (2026-12-07)",
+      "retomar": ""
+    }
+  ],
+  "avisos": [],
+  "revisao_adiada": false,
+  "alterados_desde_decisao": []
+}

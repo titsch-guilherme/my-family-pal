@@ -19,7 +19,7 @@ atualizado: 2026-12-08
 
 ```
 Visitante abre my-family-pal.com (busca, indicação, link)
-   └─▶ [LandingInicio] ── aviso de cookies na base (estado `consentimento`) ── Recusar | Preferências | Aceitar
+   └─▶ [LandingInicio] ── aviso de cookies na base (estado `consentimento`) ── Recusar | Personalizar | Aceitar
           │  (a página funciona com o aviso aberto; nada de GA4 sem escolha)
           ├─ lê: hero → Como funciona → Módulos → Assistente → Privacidade → Em breve → Perguntas
           │      ├─ "Saiba mais sobre <módulo>" ──▶ [LandingRecursos #módulo] ──▶ mesmos destinos no fim
@@ -28,7 +28,7 @@ Visitante abre my-family-pal.com (busca, indicação, link)
           ├─ modo lançamento:
           │      ├─ selo Google Play / App Store ──▶ ficha da loja ──▶ instala ──▶ app (Login)
           │      └─ "Usar no navegador" (primária no computador) ──▶ /app ──▶ [Login] Continuar com Google
-          ├─ modo lista de espera (`pre-lancamento`): e-mail ──"Entrar na lista de espera"──▶ "Confira seu e-mail"
+          ├─ modo lista de espera (`pre-lancamento`): e-mail ──"Quero ser avisado"──▶ "Confira seu e-mail"   (resto no fluxo 03)
           ├─ troca o idioma (cabeçalho ou rodapé) ──▶ mesma página no outro idioma
           └─ "Entrar" (cabeçalho, qualquer página) ──▶ /app ──▶ sessão retomada ou [Login]   (FL-LND-INICIO-02)
 
@@ -41,16 +41,18 @@ Convite (só referência; fluxo próprio em identidade e família):
 
 | # | Passo | Tela e estado | Componentes | Requisito |
 |---|---|---|---|---|
-| 1 | Primeira visita: aviso de cookies na base, sem bloquear a leitura; "Recusar" e "Aceitar" com o mesmo peso | LandingInicio `consentimento` | ConsentBanner (Banner + Button `--secondary`), Checkbox em Preferências | RF-LND-COOKIES-001, -002 |
+| 1 | Primeira visita: aviso de cookies na base, sem bloquear a leitura; "Recusar" e "Aceitar" com o mesmo peso | LandingInicio `consentimento` | ConsentBanner (Banner + Button `--secondary`), Checkbox em Personalizar | RF-LND-COOKIES-001, -002 |
 | 2 | Leitura da página: proposta de valor, três passos, módulos com amostras reais, conversa com o assistente, privacidade e menores, em breve, perguntas | LandingInicio `padrao` | SiteHeader, MealCard, ProgressBar, Composer, ChatBubble, ConfirmCard, ListItem, Badge, Accordion | RF-LND-INICIO-002 a -009 |
 | 3a | Baixar o app: selo da loja | LandingInicio `padrao` (hero ou chamada final) | StoreBadge | RF-LND-INICIO-003, RF-LND-IDIOMA-006 |
 | 3b | Usar no navegador: `/app`, login com Google | LandingInicio → [Login](../../../../telas/2-em-revisao/identidade-e-familia/Login/README.md) | Button `--primary --lg` | RF-LND-INICIO-003; RF-IDF-AUTH-009 |
 | 3c | Lista de espera (hipótese LND-P-01): e-mail e resposta única | LandingInicio `pre-lancamento` | Field, Button `--primary`, Banner `--success` | RF-LND-ESPERA-001 a -003 |
 | 4 | Saber mais de um módulo e voltar ao passo 3 | LandingRecursos | Chip (atalhos), MealCard, ProgressBar, ChatBubble, ListItem, StoreBadge | RF-LND-RECURSOS-001 a -006 |
 | 5 | Ler política, termos ou como excluir a conta | LandingPrivacidade `privacidade`/`termos`; LandingExcluirConta | Accordion (sumário no celular), Banner `--warning`, Card | RF-LND-LEGAL-001 a -004 |
-| 6 | Rever cookies a qualquer momento | Rodapé de qualquer tela → aviso aberto de novo | SiteFooter, ConsentBanner | RF-LND-COOKIES-004 |
+| 6 | Rever cookies a qualquer momento (detalhe no fluxo 02) | Rodapé de qualquer tela → LandingInicio `preferencias` | SiteFooter, ConsentBanner | RF-LND-COOKIES-004 |
 | 7 | Trocar de idioma | Qualquer tela; estado `en-US` | SiteHeader (`__lang`), SiteFooter | RF-LND-IDIOMA-001, -003 |
 | 8 | Endereço inexistente | Landing404 | Button `--primary`/`--outline` | RF-LND-INEXISTENTE-001 |
+
+Continuações: [`02-cookies-e-idioma`](../02-cookies-e-idioma/README.md) (rever a escolha de cookies, recusa, sugestão e endereços por idioma, rotas reservadas) e [`03-lista-de-espera`](../03-lista-de-espera/README.md) (inscrição, e-mails, confirmação, saída e lançamento).
 
 ## Desvios e erros
 

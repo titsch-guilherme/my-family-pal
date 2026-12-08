@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/waitlist/events/WaitlistSignupConfirmed.v1.json",
+  "title": "EVT-WaitlistSignupConfirmed",
+  "description": "Inscrição confirmada pelo link no prazo; registra o consentimento. Este schema descreve o campo data; o envelope é o CloudEvents 1.0 do catálogo (type = mfp.waitlist.WaitlistSignupConfirmed.v1, sem familyid). Nunca carrega o e-mail.",
+  "type": "object",
+  "required": [
+    "entryId",
+    "locale",
+    "consentTextVersion",
+    "confirmedAt"
+  ],
+  "properties": {
+    "entryId": {
+      "type": "string",
+      "description": "Id da inscrição (ULID). Nunca exposto ao visitante.",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "locale": {
+      "enum": [
+        "en-US",
+        "pt-BR"
+      ]
+    },
+    "consentTextVersion": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,32}$"
+    },
+    "confirmedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false,
+  "x-contract": {
+    "id": "EVT-WaitlistSignupConfirmed",
+    "kind": "event",
+    "type": "mfp.waitlist.WaitlistSignupConfirmed.v1",
+    "requirements": [
+      "RF-LND-ESPERA-003",
+      "RF-LND-ESPERA-004"
+    ],
+    "catalog": "03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md",
+    "status": "proposto"
+  }
+}

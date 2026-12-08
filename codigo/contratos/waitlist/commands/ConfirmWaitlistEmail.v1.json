@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/waitlist/commands/ConfirmWaitlistEmail.v1.json",
+  "title": "CMD-ConfirmWaitlistEmail",
+  "description": "Confirma a inscrição pelo link enviado ao e-mail (duplo opt-in, validade de 7 dias) e registra o consentimento: data, idioma e versão do texto (RF-LND-ESPERA-003, RF-LND-ESPERA-004; RN-LND-ESPERA-005; ADR-0037). Repetir devolve o mesmo sucesso. Token vencido, desconhecido ou de inscrição apagada: 422 waitlist-link-unavailable.",
+  "type": "object",
+  "required": [
+    "token"
+  ],
+  "properties": {
+    "token": {
+      "type": "string",
+      "description": "Token do link enviado pela lista (fragmento #t=... lido pela landing). Aleatório, ≥ 128 bits, URL-safe; guardado no serviço só como hash e nunca registrado em log.",
+      "pattern": "^[A-Za-z0-9_-]{22,128}$"
+    }
+  },
+  "additionalProperties": false,
+  "x-contract": {
+    "id": "CMD-ConfirmWaitlistEmail",
+    "kind": "command",
+    "route": "POST /api/waitlist/v1/commands/ConfirmWaitlistEmail",
+    "auth": "anon+token (token de confirmação)",
+    "events": [
+      "EVT-WaitlistSignupConfirmed"
+    ],
+    "requirements": [
+      "RF-LND-ESPERA-003",
+      "RF-LND-ESPERA-004"
+    ],
+    "catalog": "03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md",
+    "status": "proposto"
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto: a lista de espera atende pessoas sem conta, antes do lançamento; o assistente não inscreve, consulta nem altera a lista (uso-via-assistente de CAP-LND-ESPERA)."
+  },
+  "$defs": {
+    "Response": {
+      "type": "object",
+      "description": "Resposta 200: envelope CommandAccepted de @mfp/contracts. status completed; sem dado pessoal na resposta.",
+      "required": [
+        "commandId",
+        "status"
+      ],
+      "properties": {
+        "commandId": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "accepted"
+          ]
+        },
+        "aggregateId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
