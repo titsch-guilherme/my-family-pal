@@ -16,17 +16,19 @@ atualizado: 2026-12-08
 |---|---|
 | `11-especificacoes/` (nova) | Pasta entre a revisão (`10`) e o código: uma spec por RF e componente em `<modulo>/<capacidade>/<RF>/<componente>.md`, visão do RF, fila por componente (`_por-componente/`), índice do módulo e specs do design system por plataforma (`00-design-system/<Componente>/<plataforma>.md`) |
 | `11-especificacoes/_ferramentas/especificacao.py` | `gerar`, `verificar` e `status`. Reaproveita o coletor da revisão e a base da validação (mesmo hash); preserva notas manuais, status e responsável; base alterada → histórico e `a atualizar` |
-| `11-especificacoes/01-identidade-e-familia` | 145 specs para os 44 RFs aprovados (serviço, Android, iOS, web e landing), 51 specs de design system (17 componentes × 3 plataformas), todas `pronta` e `a fazer`. `config.json` com a ordem das capacidades, o módulo de domínio por RF e os pré-requisitos (gerar o serviço; criar o código da `api-agente`) |
+| `11-especificacoes/01-identidade-e-familia` | 145 specs para os 44 RFs aprovados (serviço, Android, iOS, web e landing), 51 specs de design system (17 componentes × 3 plataformas), todas `pronta` e `a fazer`. `config.json` com a ordem das capacidades, o módulo de domínio por RF e os pré-requisitos (gerar o serviço) |
 | `AGENTS.md`, `README.md`, `04-componentes`, `06-qualidade/validacoes`, `10-revisoes-de-requisitos` | Nova pasta no mapa e na hierarquia (nível 3, derivada), critérios de passagem Revisão → Especificação → Código, receita e checklist |
 
 ## Decisões e achados
 
-- `api-agente` entra na spec de um RF quando uma ferramenta de `uso-via-assistente` cita o RF (invariante 5), mesmo que a matriz não liste `agente` na coluna "Componentes". A matriz ficou desatualizada nesse ponto; não foi editada aqui para não conflitar com a branch da landing page.
+- Decisão do responsável (2026-12-08): o assistente tem requisitos funcionais próprios (`04-assistente-ia`) e cronograma próprio, desacoplado da interface. A `api-agente` só ganha specs dos `RF-IA-*` (`MODULO_DEDICADO` no script); as linhas `agente` da matriz em RFs de outros módulos são ignoradas. O módulo 04 ainda está em rascunho, sem specs.
+- Escolha da estrutura: pasta nova `11-especificacoes` (card de decisão), em vez de specs dentro de `04-componentes/<c>`.
 - O contrato é a costura: clientes e assistente implementam contra o fake; só a integração ou o E2E do RF espera o serviço.
 - Ainda não há registros de validação: o primeiro PR de código de cada RF cria o registro com todos os componentes.
 
 ## Próximos passos
 
 - Ligar `especificacao.py verificar` no `ci-docs`, junto com `validacao.py verificar`.
-- Gerar o `servico-identidade-familia` e o esqueleto da `api-agente` (pré-requisitos das filas).
+- Gerar o `servico-identidade-familia` (pré-requisito da fila do serviço).
+- Revisar o módulo `04-assistente-ia` para gerar as specs da `api-agente`.
 - Implementar pelas filas, em paralelo por componente.
