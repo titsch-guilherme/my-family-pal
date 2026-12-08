@@ -1,7 +1,7 @@
 ---
 id: VIS-GLOSSARIO
 status: aprovado
-deriva_de: [00-visao/README.md, 00-visao/proposta-de-valor/README.md, 05-design/prototipos/1-auth-e-convite/README.md]
+deriva_de: [00-visao/README.md, 00-visao/proposta-de-valor/README.md, 05-design/telas/identidade-e-familia.md]
 afeta: [01-requisitos-funcionais, 02-requisitos-nao-funcionais, 03-arquitetura, 05-design, 04-componentes]
 atualizado: 2026-12-07
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)

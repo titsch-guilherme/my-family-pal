@@ -27,7 +27,7 @@ Requisitos funcionais da capacidade. Cada requisito é uma história de usuário
 
 **Como** <ator>, **quero** <ação>, **para** <benefício>.
 
-- Origem: pedido (iteração N) / protótipo `05-design/prototipos/...` / [sugestão <SIGLA>-P-NN]
+- Origem: pedido (iteração N) / protótipo `05-design/telas/<etapa>/<modulo>/<Tela>` / [sugestão <SIGLA>-P-NN]
 - Regras: `RN-<SIGLA>-<CAP>-001`
 - Fluxo: `FL-<SIGLA>-<CAP>-01`
 - Componentes: app-android, app-ios, web-app

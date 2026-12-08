@@ -171,7 +171,7 @@ Verificação: testes de contrato no CI comparam o schema novo com o publicado e
 
 | Serviço | Catálogo | Situação |
 |---|---|---|
-| `servico-identidade-familia` | [`catalogo-identidade-familia.md`](catalogo-identidade-familia.md) | Inicial (rascunho), derivado do protótipo `05-design/prototipos/1-auth-e-convite` e dos RF do módulo 01; inclui a query do `api-agente` para a auditoria (`QRY-ListMyAssistantActions`) |
+| `servico-identidade-familia` | [`catalogo-identidade-familia.md`](catalogo-identidade-familia.md) | Inicial (rascunho), derivado do protótipo `05-design/telas/identidade-e-familia.md` e dos RF do módulo 01; inclui a query do `api-agente` para a auditoria (`QRY-ListMyAssistantActions`) |
 | `servico-alimentacao` | — | **Pendente.** Os RF do módulo `01-requisitos-funcionais/02-alimentacao` e as ferramentas do assistente já estão escritos (`01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas`, seção 02). Cada ferramenta terá um command ou query correspondente (`RN-IA-FERRAMENTAS-003`), com nome provisório igual ao da ferramenta em PascalCase (ex.: `generate_weekly_menu` → `CMD-GenerateWeeklyMenu`, `search_foods` → `QRY-SearchFoods`), além dos eventos e consumidores de `EVT-MemberJoined`/`EVT-MemberRemoved`/`EVT-FamilyDeleted` |
 | `servico-saude` | — | **Pendente.** Mesma regra, a partir de `01-requisitos-funcionais/03-saude-e-exercicios` (seção 03 do catálogo de ferramentas). Eventos de progresso sem valores de medidas no payload (por referência) |
 

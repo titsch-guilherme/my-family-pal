@@ -1,7 +1,7 @@
 ---
 id: QUAL-RASTREABILIDADE
 status: rascunho
-deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/prototipos/1-auth-e-convite, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
 afeta: [06-qualidade/estrategia-de-testes, 07-devops/ci-cd, .github]
 atualizado: 2026-12-07
 ---
@@ -17,7 +17,7 @@ Matriz que liga **requisito → quem o implementa → contrato → qualidade exi
 - **Componentes:** `and` = `app-android`, `ios` = `app-ios`, `web` = `web-app`, `id-fam` = serviço `identidade-família` (`servicos-cqrs`), `agente` = `api-agente`, `land` = `landing-page` (página `/invite/{token}`), `ali` = `servico-alimentacao`, `sau` = `servico-saude`, `admin` = `web-admin-app`, `apps` = `and, ios, web`.
 - **RNF:** IDs de `02-requisitos-nao-funcionais/`. RNF transversais a quase todas as linhas (`RNF-SEG-008`, `RNF-OBS-001`, `RNF-OBS-003`, `RNF-USAB-001`, `RNF-USAB-003`, `RNF-COMPAT-004`) valem para tudo e são citados só onde pesam mais.
 - **ADRs:** todos `proposto`. Os que valem para todas as linhas: ADR-0006 (Lambda), ADR-0016 (TypeScript), ADR-0018 (contratos), ADR-0020 (DynamoDB).
-- **Tela:** número, nome e estado (`?state=`) da tela em `05-design/prototipos/1-auth-e-convite` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Menor, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/prototipos/0-prototipo-inicial/`. `n/p` = não prototipada.
+- **Tela:** número, nome e estado (`?state=`) da tela em `05-design/telas/identidade-e-familia.md` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Menor, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/_arquivo/0-prototipo-inicial/`. `n/p` = não prototipada.
 
 Fluxo de uso: ao implementar um RF, preencher a coluna de teste com o caminho do teste em `codigo/`, **onde ele roda** e o PR que o introduziu, e subir o status. Formato da coluna "Teste": `CI: <caminho do teste>` para o que roda nos workflows `ci-<componente>.yml`; `Local: <caminho do teste> (PR #<n>)` para o que só roda na máquina do desenvolvedor (emulador/simulador, Mac, ambiente local), em que o PR guarda a evidência. Um RF pode ter as duas formas (ex.: `CI: .../FamilyViewModelTest.kt; Local: .../FamilyScreenTest.kt (PR #42)`).
 
@@ -101,7 +101,7 @@ Evidências **não** são versionadas no repositório (binários, risco de dado 
 
 ### 1.2 Assistente (`RF-IA-*`)
 
-Telas: o assistente não está no protótipo 1; há só o esboço `05-design/prototipos/0-prototipo-inicial/Assistente.dc.html` (protótipo inicial) e as diretrizes de [`05-design/conversa-com-assistente`](../../05-design/conversa-com-assistente/README.md). Por isso `n/p` abaixo.
+Telas: o assistente não está no protótipo 1; há só o esboço `05-design/_arquivo/0-prototipo-inicial/Assistente.dc.html` (protótipo inicial) e as diretrizes de [`05-design/conversa-com-assistente`](../../05-design/conversa-com-assistente/README.md). Por isso `n/p` abaixo.
 
 #### Catálogo de ferramentas (`catalogo-de-ferramentas`)
 
@@ -148,7 +148,7 @@ Telas: o assistente não está no protótipo 1; há só o esboço `05-design/pro
 
 ### 1.3 Alimentação (`RF-ALI-*`)
 
-Contratos: `servico-alimentacao` ainda **não tem catálogo** em `03-arquitetura/01-sistema/03-cqrs-e-eventos/` (marcado como pendente na seção 8 do `README.md` dessa pasta). A coluna traz `pendente (cat. ali)` e a ferramenta do assistente correspondente (`01-requisitos-funcionais/02-alimentacao/capacidades/*/uso-via-assistente`), que vira CMD/QRY quando o catálogo for escrito. Tela: arquivo do protótipo inicial em `05-design/prototipos/0-prototipo-inicial/` (`P0 <arquivo>`), citado na origem do RF; `n/p` = não prototipada. `ali` = `servico-alimentacao`.
+Contratos: `servico-alimentacao` ainda **não tem catálogo** em `03-arquitetura/01-sistema/03-cqrs-e-eventos/` (marcado como pendente na seção 8 do `README.md` dessa pasta). A coluna traz `pendente (cat. ali)` e a ferramenta do assistente correspondente (`01-requisitos-funcionais/02-alimentacao/capacidades/*/uso-via-assistente`), que vira CMD/QRY quando o catálogo for escrito. Tela: arquivo do protótipo inicial em `05-design/_arquivo/0-prototipo-inicial/` (`P0 <arquivo>`), citado na origem do RF; `n/p` = não prototipada. `ali` = `servico-alimentacao`.
 
 #### Catálogo de alimentos (`catalogo-de-alimentos`)
 

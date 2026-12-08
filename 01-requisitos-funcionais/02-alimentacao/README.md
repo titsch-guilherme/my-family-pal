@@ -1,7 +1,7 @@
 ---
 id: MOD-ALI
 status: rascunho
-deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/prototipos/0-prototipo-inicial]
+deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao, web-admin-app]
 atualizado: 2026-12-07
 ---
@@ -89,7 +89,7 @@ Termos já definidos em `00-visao/glossario` (seção 3).
 - Módulo `05-backoffice`: curadoria do catálogo base (`gestao-de-catalogo-base`).
 - RNF: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`, `desempenho` (geração do cardápio), `usabilidade-e-acessibilidade`, `02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs`.
 - Arquitetura: `03-arquitetura/01-sistema/03-cqrs-e-eventos`, `03-arquitetura/01-sistema/06-integracoes` (fonte do catálogo base).
-- Design: `05-design/prototipos/0-prototipo-inicial` (telas `Cardapio`, `Receitas`, `Alimento`, `Assistente`).
+- Design: `05-design/_arquivo/0-prototipo-inicial` (telas `Cardapio`, `Receitas`, `Alimento`, `Assistente`).
 
 ## Dados sensíveis
 

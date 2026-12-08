@@ -15,7 +15,7 @@ Este repositório concentra toda a informação do produto, do nível macro (vis
 | [`02-requisitos-nao-funcionais`](02-requisitos-nao-funcionais/README.md) | Com que qualidade (`01-sistema/` compartilhado, `02-por-componente/` específico) |
 | [`03-arquitetura`](03-arquitetura/README.md) | Como é construído (`01-sistema/` com ADRs e diagrama draw.io, `02-por-componente/`) |
 | [`04-componentes`](04-componentes/README.md) | Ficha de cada componente (só documentação) |
-| [`05-design`](05-design/README.md) | Design system (tokens + componentes), fluxos, protótipos, marca |
+| [`05-design`](05-design/README.md) | Design system, telas, fluxos e marca; o que está em `3-aprovado/` pode ser implementado |
 | [`06-qualidade`](06-qualidade/README.md) | Estratégia de testes, avaliação do assistente, rastreabilidade |
 | [`07-devops`](07-devops/README.md) | Ambientes, CI/CD, infraestrutura como código, operação |
 | [`08-governanca`](08-governanca/README.md) | Riscos, backlog, perguntas em aberto, atas, pesquisas |

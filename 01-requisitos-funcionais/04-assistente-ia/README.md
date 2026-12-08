@@ -53,7 +53,7 @@ Papéis e matriz de permissões: `01-requisitos-funcionais/01-identidade-e-famil
 - Módulos operados: `01-requisitos-funcionais/01-identidade-e-familia`, `01-requisitos-funcionais/02-alimentacao`, `01-requisitos-funcionais/03-saude-e-exercicios`.
 - RNF: `02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente`, `02-requisitos-nao-funcionais/01-sistema/seguranca`, `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`, `02-requisitos-nao-funcionais/01-sistema/observabilidade` (auditoria), `02-requisitos-nao-funcionais/01-sistema/desempenho` (tempo de resposta).
 - Arquitetura: `03-arquitetura/02-por-componente/api-agente`, `03-arquitetura/01-sistema/05-seguranca-e-autenticacao` (como a identidade do usuário chega aos serviços), `03-arquitetura/01-sistema/03-cqrs-e-eventos` (contratos).
-- Design: `05-design/conversa-com-assistente`, `05-design/prototipos/0-prototipo-inicial/Assistente.dc.html`.
+- Design: `05-design/conversa-com-assistente`, `05-design/_arquivo/0-prototipo-inicial/Assistente.dc.html`.
 
 ## Dados sensíveis
 

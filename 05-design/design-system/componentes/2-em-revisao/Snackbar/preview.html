@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snackbar — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.pv-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pv-narrow { max-width: 360px; }
+.pv-frame { position: relative; overflow: hidden; height: 440px; border: 1px solid var(--mfp-border-default); border-radius: 16px; background: var(--mfp-bg-app); }
+.pv-frame__content { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.pv-frame--snack { height: 300px; }
+.pv-snack { position: absolute; left: 12px; right: 12px; bottom: 80px; }
+.pv-tabs { position: absolute; left: 0; right: 0; bottom: 0; }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>Snackbar</h1>
+  <p>Mensagem curta e temporária sobre o que acabou de acontecer, com no máximo uma ação.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div data-demo>
+      <div class="pv-group">
+        <h3>Variantes</h3>
+        <div class="mfp-stack">
+        <div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">Registro salvo: 54,2 kg para o Pedro.</p></div>
+        <div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">Convite compartilhado.</p><button class="mfp-snackbar__action" type="button">Desfazer</button></div>
+        <div class="mfp-snackbar" role="status"><svg class="mfp-snackbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><p class="mfp-snackbar__text">Não foi possível salvar as metas. Verifique a conexão.</p><button class="mfp-snackbar__action" type="button">Tentar de novo</button><button class="mfp-icon-button mfp-snackbar__close" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">Cardápio aprovado.</p><button class="mfp-snackbar__action is-focus" type="button">Ver</button></div>
+        </div>
+      </div>
+      <div class="pv-group">
+        <h3>Posição em compact: acima da barra inferior</h3>
+        <div class="pv-frame pv-frame--snack">
+          <div class="pv-frame__content" aria-hidden="true">
+            <p class="mfp-text-h2">Família</p>
+            <p class="mfp-text-body-sm mfp-text-secondary">Pedro aparece como Pendente até aceitar.</p>
+          </div>
+          <div class="pv-snack"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">Convite compartilhado.</p><button class="mfp-snackbar__action" type="button">Desfazer</button></div></div>
+          <nav class="mfp-tab-bar pv-tabs" aria-label="Navegação principal"><a class="mfp-tab-bar__item" href="#"><span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Início</a><a class="mfp-tab-bar__item" href="#"><span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5"/></svg></span>Alimentação</a><a class="mfp-tab-bar__item" href="#"><span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>Saúde</a><a class="mfp-tab-bar__item" href="#"><span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>Assistente</a><a class="mfp-tab-bar__item" href="#" aria-current="page"><span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6"/></svg></span>Família</a></nav>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+  </section>
+</main>
+<script>
+/* Copia a demonstração do tema claro para o escuro: a marcação tem uma única fonte. */
+(function () {
+  var src = document.querySelector('[data-theme="light"] [data-demo]');
+  var dst = document.querySelector('[data-theme="dark"]');
+  if (!src || !dst) return;
+  var c = src.cloneNode(true);
+  c.querySelectorAll('[id]').forEach(function (e) { e.id += '-d'; });
+  c.querySelectorAll('[for]').forEach(function (e) { e.htmlFor += '-d'; });
+  c.querySelectorAll('input[name]').forEach(function (e) { e.name += '-d'; });
+  ['aria-labelledby', 'aria-describedby', 'aria-controls'].forEach(function (a) {
+    c.querySelectorAll('[' + a + ']').forEach(function (e) {
+      e.setAttribute(a, e.getAttribute(a).split(' ').map(function (x) { return x + '-d'; }).join(' '));
+    });
+  });
+  dst.appendChild(c);
+})();
+</script>
+</body>
+</html>

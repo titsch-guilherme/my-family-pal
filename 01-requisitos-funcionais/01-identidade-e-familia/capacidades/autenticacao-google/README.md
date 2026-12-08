@@ -1,7 +1,7 @@
 ---
 id: CAP-IDF-AUTH
 status: rascunho
-deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/prototipos/1-auth-e-convite]
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, servico-identidade-familia]
 atualizado: 2026-12-07
 ---
@@ -53,6 +53,6 @@ A regra vigente da loja deve ser verificada antes da submissão. Se a verificaç
 
 ## Relações
 
-- Design: `05-design/prototipos/1-auth-e-convite/Login.dc.html`.
+- Design: `05-design/telas/2-em-revisao/identidade-e-familia/Login/Login.dc.html`.
 - RNF: `02-requisitos-nao-funcionais/01-sistema/seguranca` (duração de sessão, revogação), `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (aceite de termos, dados da conta Google), `02-requisitos-nao-funcionais/01-sistema/desempenho` (tempo até a tela inicial).
 - Arquitetura: `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`.

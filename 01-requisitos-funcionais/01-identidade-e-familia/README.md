@@ -1,7 +1,7 @@
 ---
 id: MOD-IDF
 status: rascunho
-deriva_de: [00-visao/proposta-de-valor, 00-visao/personas-e-jornadas, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/prototipos/1-auth-e-convite]
+deriva_de: [00-visao/proposta-de-valor, 00-visao/personas-e-jornadas, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, landing-page, api-agente, servico-identidade-familia]
 atualizado: 2026-12-07
 ---
@@ -73,7 +73,7 @@ Os termos devem ser consolidados em `00-visao/glossario`.
 - Módulos que usam o perfil do menor e a matriz de permissões: `01-requisitos-funcionais/02-alimentacao`, `01-requisitos-funcionais/03-saude-e-exercicios`.
 - RNF: `02-requisitos-nao-funcionais/01-sistema/seguranca` (sessão, token do convite), `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (menores, consentimento, exclusão), `02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade`, `02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente`.
 - Arquitetura: `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`, `03-arquitetura/01-sistema/07-infraestrutura` (domínio, links de convite).
-- Design: `05-design/prototipos/1-auth-e-convite` (telas Login, Família, Convite, Compartilhar, AceitarConvite, Menor).
+- Design: `05-design/telas/identidade-e-familia.md` (telas Login, Família, Convite, Compartilhar, AceitarConvite, Menor).
 
 ## Dados sensíveis
 
@@ -81,7 +81,7 @@ O módulo trata **dados de menores** (nome e vínculo com a família; os dados d
 
 ## Perguntas em aberto
 
-Os itens 1 a 6 vêm dos "pontos em aberto" do protótipo `05-design/prototipos/1-auth-e-convite`. As linhas marcadas "Decidido em 2026-12-07" têm a resposta do responsável (revisão da iteração 07). As demais não estão decididas: as sugestões foram usadas nos requisitos marcados com **[sugestão IDF-P-NN]** e precisam de confirmação do responsável pelo produto.
+Os itens 1 a 6 vêm dos "pontos em aberto" do protótipo `05-design/telas/identidade-e-familia.md`. As linhas marcadas "Decidido em 2026-12-07" têm a resposta do responsável (revisão da iteração 07). As demais não estão decididas: as sugestões foram usadas nos requisitos marcados com **[sugestão IDF-P-NN]** e precisam de confirmação do responsável pelo produto.
 
 | # | Pergunta | Sugestão registrada | Afeta |
 |---|---|---|---|

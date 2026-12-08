@@ -1,10 +1,9 @@
 ---
 id: DESIGN-MARCA
-status: aprovado
-deriva_de: [00-visao/proposta-de-valor, 05-design/backup-claude-artifacts/design-system/README, 99-temp/brief-iteracao-4 (decisão 1: domínio)]
+status: proposto
+deriva_de: [00-visao/proposta-de-valor, 05-design/_arquivo/backup-claude-artifacts/design-system/README, 99-temp/brief-iteracao-4 (decisão 1: domínio)]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, 05-design/design-system]
-atualizado: 2026-12-07
-aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
+atualizado: 2026-12-08
 ---
 
 # marca
@@ -41,7 +40,7 @@ Feito para quem cuida da rotina da casa: alimentação, saúde e o assistente, n
 
 ## Tom de voz
 
-Base: "Fundamentos de conteúdo" do artefato de design system ([backup](../backup-claude-artifacts/design-system/README.md)).
+Base: "Fundamentos de conteúdo" do artefato de design system ([backup](../_arquivo/backup-claude-artifacts/design-system/README.md)).
 
 1. **Idiomas: en-US e pt-BR desde o início** (ver [`../design-system/internacionalizacao.md`](../design-system/internacionalizacao.md)); as regras abaixo valem para os dois (versão em inglês na seção seguinte). Em pt-BR: português do Brasil, frases curtas.
 2. **Imperativo nas ações:** "Salvar metas", "Compartilhar convite", "Adicionar à família". Nunca "Clique aqui" ou "OK".

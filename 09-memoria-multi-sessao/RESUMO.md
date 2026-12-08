@@ -13,7 +13,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 ## Onde estamos
 
 - **Fase:** documentação e desenho, com a **fundação de código criada** (iteração 06), antes da Fase 0 (fundação de nuvem) do roadmap (`00-visao/roadmap`). Em `codigo/` existem o workspace pnpm, `@mfp/contracts` mínimo, `@mfp/service-kit` e o template de microsserviço, os pacotes web, e a fundação de `app-android`, `app-ios`, `web-app` (microfrontends), `web-admin-app` e `landing-page`. Nada foi implantado na AWS; sem serviço de negócio, sem Cognito real.
-- **Documentos:** visão, RF (identidade/família e assistente detalhados; alimentação, saúde e backoffice em primeiro rascunho), RNF, arquitetura de sistema e por componente, design system com componentes e protótipo 1 com tokens.
+- **Documentos:** visão, RF (identidade/família e assistente detalhados; alimentação, saúde e backoffice em primeiro rascunho), RNF, arquitetura de sistema e por componente, design system com componentes, telas e fluxos de identidade e família em revisão (nenhum design aprovado em 2026-12-08; etapas em `05-design/README.md`).
 - **Status:** revisão do responsável incorporada (iteração 07). **Aprovados:** ADRs 0001–0023 e 0025–0030 (0002 com `us-east-1`) e 89 documentos. **Adiados:** ADR-0024 e a revisão dos 5 módulos de RF, que continuam `rascunho`, mas já com as decisões das PQs aplicadas. **Aguardando revisão:** ADRs 0031–0036 e 72 documentos alterados pela iteração 06 depois da revisão. Veja `decisoes-adiadas.md`. Código validado na iteração 06: 194 testes JS em 22 pacotes, 24 testes Android + `verifyArchitecture`, testes Swift e `xcodebuild` Dev/Prod.
 
 ## Decisões vigentes do responsável
@@ -68,3 +68,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 06 | 2026-12-07 | Arquitetura modular dos apps, frontends, microsserviços e fundação de código | [log](logs/2026-12-07-06-arquitetura-apps-e-fundacao.md) | ativo |
 | 07 | 2026-12-07 | Incorporação da revisão do responsável; decisões adiadas com gatilho | [log](logs/2026-12-07-07-incorporacao-da-revisao.md) | ativo |
 | 08 | 2026-12-07 | Cor das ações primárias: de rosé para abeto | [log](logs/2026-12-07-08-cor-acoes-primarias.md) | ativo |
+| 09 | 2026-12-08 | Etapas de aprovação do design (rascunho, em revisão, aprovado) | [log](logs/2026-12-08-09-etapas-de-aprovacao-do-design.md) | ativo |

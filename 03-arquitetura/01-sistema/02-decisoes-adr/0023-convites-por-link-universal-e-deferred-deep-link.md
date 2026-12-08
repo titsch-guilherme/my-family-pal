@@ -1,7 +1,7 @@
 ---
 id: ADR-0023
 status: aprovado
-deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites, 05-design/prototipos/1-auth-e-convite, 02-requisitos-nao-funcionais/01-sistema/seguranca]
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites, 05-design/telas/identidade-e-familia.md, 02-requisitos-nao-funcionais/01-sistema/seguranca]
 afeta: [app-android, app-ios, web-app, landing-page, servico-identidade-familia, codigo/infra]
 atualizado: 2026-12-07
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)

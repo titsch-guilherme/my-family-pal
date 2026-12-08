@@ -1,15 +1,14 @@
 ---
 id: DS-COMPONENTES
-status: aprovado
-deriva_de: [05-design/design-system/README, 05-design/backup-claude-artifacts/design-system/components, 05-design/prototipos/0-prototipo-inicial, 05-design/prototipos/1-auth-e-convite]
-afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, 05-design/prototipos]
-atualizado: 2026-12-07
-aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
+status: proposto
+deriva_de: [05-design/design-system/README, 05-design/_arquivo/backup-claude-artifacts/design-system/components, 05-design/_arquivo/0-prototipo-inicial, 05-design/telas/identidade-e-familia.md]
+afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, 05-design/telas]
+atualizado: 2026-12-08
 ---
 
 # componentes
 
-Catálogo de componentes do design system. Cada pasta tem um `README.md` (propósito, anatomia, variantes, estados, tokens, acessibilidade, tema escuro e telas grandes, mapeamento para Compose/SwiftUI/React) e um `preview.html` autocontido que mostra as variantes **nos temas claro e escuro lado a lado**.
+Catálogo de componentes do design system. Cada componente é uma pasta dentro da etapa em que está: `1-rascunho/`, `2-em-revisao/` ou `3-aprovado/`. **Só os de `3-aprovado/` podem ser implementados.** O ciclo está em [`../../README.md`](../../README.md#ciclo-de-aprovação). Cada pasta de componente tem um `README.md` (propósito, anatomia, variantes, estados, tokens, acessibilidade, tema escuro e telas grandes, mapeamento para Compose/SwiftUI/React) e um `preview.html` autocontido que mostra as variantes **nos temas claro e escuro lado a lado**.
 
 - **CSS de referência:** [`mfp-components.css`](mfp-components.css) — todas as classes `mfp-*` em um arquivo. Depende de [`../tokens/tokens.css`](../tokens/tokens.css). É a base para os protótipos HTML e para a biblioteca web `@mfp/ui` ([ADR-0026](../../../03-arquitetura/01-sistema/02-decisoes-adr/0026-componentes-nativos-tematizados-por-plataforma.md)).
 - **Como abrir as prévias:** abra o `preview.html` direto no navegador (não precisa de servidor). As fontes vêm do Google Fonts só por conveniência.
@@ -30,23 +29,23 @@ Catálogo de componentes do design system. Cada pasta tem um `README.md` (propó
 
 ## Índice
 
-Status: **rascunho** = documentado com prévia, ainda sem revisão do responsável; **planejado** = identificado nos protótipos/requisitos, sem documentação.
+A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/…`). **Planejado** = identificado nas telas ou nos requisitos, ainda sem pasta. Lista sempre atual: `python3 -I 05-design/_ferramentas/design_status.py listar`.
 
 ### Ações
 
-| Componente | Classes principais | Origem | Status |
+| Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
-| [Button](Button/README.md) | `mfp-button` + `--primary`, `--secondary`, `--outline`, `--text`, `--danger`, `--google`, `--sm`, `--lg`, `--block`; `__icon`, `__google-logo` | backup | rascunho |
-| [IconButton](IconButton/README.md) | `mfp-icon-button` + `--outline`, `--tonal`, `--filled`, `--lg` | protótipos (voltar, trocar receita, enviar) | rascunho |
-| [Fab](Fab/README.md) | `mfp-fab` + `--icon`, `--floating` | protótipo (Nova receita, Novo treino) | rascunho |
-| [Chip](Chip/README.md) | `mfp-chip` + `--suggestion`; `__icon`, `__check`; selecionado por `aria-pressed`/`aria-checked` | protótipo (filtros, sugestões do assistente) | rascunho |
+| [Button](2-em-revisao/Button/README.md) | `mfp-button` + `--primary`, `--secondary`, `--outline`, `--text`, `--danger`, `--google`, `--sm`, `--lg`, `--block`; `__icon`, `__google-logo` | backup | — |
+| [IconButton](2-em-revisao/IconButton/README.md) | `mfp-icon-button` + `--outline`, `--tonal`, `--filled`, `--lg` | protótipos (voltar, trocar receita, enviar) | — |
+| [Fab](2-em-revisao/Fab/README.md) | `mfp-fab` + `--icon`, `--floating` | protótipo (Nova receita, Novo treino) | — |
+| [Chip](2-em-revisao/Chip/README.md) | `mfp-chip` + `--suggestion`; `__icon`, `__check`; selecionado por `aria-pressed`/`aria-checked` | protótipo (filtros, sugestões do assistente) | — |
 
 ### Formulários
 
-| Componente | Classes principais | Origem | Status |
+| Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
-| [Field](Field/README.md) | `mfp-field` + `--error`, `--leading`; `__label`, `__optional`, `__control`, `__input`, `__leading`, `__trailing`, `__help`, `__error`; `mfp-field-row` | backup | rascunho |
-| [Checkbox](Checkbox/README.md) | `mfp-checkbox` + `--card`, `--error`; `__input`, `__box`, `__text`, `__label`, `__description`, `__error` | protótipo 1 ("É menor de idade") | rascunho |
+| [Field](2-em-revisao/Field/README.md) | `mfp-field` + `--error`, `--leading`; `__label`, `__optional`, `__control`, `__input`, `__leading`, `__trailing`, `__help`, `__error`; `mfp-field-row` | backup | — |
+| [Checkbox](2-em-revisao/Checkbox/README.md) | `mfp-checkbox` + `--card`, `--error`; `__input`, `__box`, `__text`, `__label`, `__description`, `__error` | protótipo 1 ("É menor de idade") | — |
 | SegmentedControl (ver Navegação) | | | |
 | Switch | — | Checkbox (alternância imediata) | planejado |
 | Select / Menu | (Field com `select`; menu de opções a definir) | protótipo inicial (Permissão) | planejado |
@@ -54,15 +53,15 @@ Status: **rascunho** = documentado com prévia, ainda sem revisão do responsáv
 
 ### Conteúdo e dados
 
-| Componente | Classes principais | Origem | Status |
+| Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
-| [Badge](Badge/README.md) | `mfp-badge` + `--success`, `--warning`, `--danger`, `--info`, `--module-alimentacao|saude|assistente`, `--lg`; `__icon` | backup | rascunho |
-| [Avatar](Avatar/README.md) | `mfp-avatar` + `--sm`, `--lg`, `--xl`, `--tone-1..4`, `--placeholder`, `--ring`; `mfp-avatar-stack` | protótipos (membros) | rascunho |
-| [ListItem](ListItem/README.md) (inclui MemberRow) | `mfp-list` + `--divided`; `mfp-list-item` + `--selected`, `--compact`, `--interactive`; `__leading`, `__content`, `__overline`, `__title`, `__meta`, `__trailing`, `__chevron`, `__icon` (`--alimentacao|saude|assistente`) | protótipos (Família, Início, Saúde) | rascunho |
-| [Card](Card/README.md) | `mfp-card` + `--filled`, `--elevated`, `--brand`, `--interactive`; `__header`, `__overline`, `__title` (`--display`), `__body`, `__actions` | protótipos | rascunho |
-| [MealCard](MealCard/README.md) | `mfp-meal-card` (com `mfp-card`); `__time`, `__name`, `__kcal`, `__action`, `__servings`, `__serving` | backup | rascunho |
-| [ProgressBar](ProgressBar/README.md) (inclui MacroBar e Spinner) | `mfp-progress` + `--lg`, `--saude`, `--assistente`, `--indeterminate`; `__fill`; `mfp-progress-label`; `mfp-macro-bar` + `__seg--proteina|carboidrato|gordura`; `mfp-macro-legend` + `__item--*`; `mfp-spinner` | backup (barra de nutrientes), protótipo (objetivo) | rascunho |
-| [EmptyState](EmptyState/README.md) | `mfp-empty-state`; `__illustration` (`--alimentacao|saude|assistente|success|danger`), `__title`, `__body`, `__actions` | protótipo 1 (convite indisponível) | rascunho |
+| [Badge](2-em-revisao/Badge/README.md) | `mfp-badge` + `--success`, `--warning`, `--danger`, `--info`, `--module-alimentacao|saude|assistente`, `--lg`; `__icon` | backup | — |
+| [Avatar](2-em-revisao/Avatar/README.md) | `mfp-avatar` + `--sm`, `--lg`, `--xl`, `--tone-1..4`, `--placeholder`, `--ring`; `mfp-avatar-stack` | protótipos (membros) | — |
+| [ListItem](2-em-revisao/ListItem/README.md) (inclui MemberRow) | `mfp-list` + `--divided`; `mfp-list-item` + `--selected`, `--compact`, `--interactive`; `__leading`, `__content`, `__overline`, `__title`, `__meta`, `__trailing`, `__chevron`, `__icon` (`--alimentacao|saude|assistente`) | protótipos (Família, Início, Saúde) | — |
+| [Card](2-em-revisao/Card/README.md) | `mfp-card` + `--filled`, `--elevated`, `--brand`, `--interactive`; `__header`, `__overline`, `__title` (`--display`), `__body`, `__actions` | protótipos | — |
+| [MealCard](2-em-revisao/MealCard/README.md) | `mfp-meal-card` (com `mfp-card`); `__time`, `__name`, `__kcal`, `__action`, `__servings`, `__serving` | backup | — |
+| [ProgressBar](2-em-revisao/ProgressBar/README.md) (inclui MacroBar e Spinner) | `mfp-progress` + `--lg`, `--saude`, `--assistente`, `--indeterminate`; `__fill`; `mfp-progress-label`; `mfp-macro-bar` + `__seg--proteina|carboidrato|gordura`; `mfp-macro-legend` + `__item--*`; `mfp-spinner` | backup (barra de nutrientes), protótipo (objetivo) | — |
+| [EmptyState](2-em-revisao/EmptyState/README.md) | `mfp-empty-state`; `__illustration` (`--alimentacao|saude|assistente|success|danger`), `__title`, `__body`, `__actions` | protótipo 1 (convite indisponível) | — |
 | Chart (barras de progresso semanal) | — | protótipo inicial (Objetivo) | planejado |
 | DayStrip (seletor de dia da semana) | — | protótipo inicial (Cardápio) | planejado |
 | Skeleton | — | carregamento de listas | planejado |
@@ -70,30 +69,30 @@ Status: **rascunho** = documentado com prévia, ainda sem revisão do responsáv
 
 ### Navegação
 
-| Componente | Classes principais | Origem | Status |
+| Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
-| [TopBar](TopBar/README.md) | `mfp-top-bar` + `--large`, `--scrolled`; `__titles`, `__overline`, `__title`, `__subtitle`, `__actions` | protótipos | rascunho |
-| [TabBar](TabBar/README.md) | `mfp-tab-bar`; `__item` (`aria-current="page"`, `data-module`), `__icon`, `__badge` | backup | rascunho |
-| [NavigationRail](NavigationRail/README.md) (inclui gaveta) | `mfp-nav-rail` + `--expanded`; `__header`, `__item`, `__icon`, `__badge`, `__footer` | novo (tablets/foldables) | rascunho |
-| [SegmentedControl](SegmentedControl/README.md) (inclui Tabs) | `mfp-segmented` + `--inline`; `__item`; `mfp-tabs`, `__tab` | protótipo inicial (Cardápio/Receitas/Alimentos) | rascunho |
-| Layout de tela | `mfp-app`, `mfp-screen`, `__body`, `__body--form`; `mfp-shell` (TabBar → rail em 600 px); `mfp-list-detail` (`__list`, `__detail`, `data-pane`) | novo | rascunho (só no CSS; ver [`../adaptatividade.md`](../adaptatividade.md)) |
+| [TopBar](2-em-revisao/TopBar/README.md) | `mfp-top-bar` + `--large`, `--scrolled`; `__titles`, `__overline`, `__title`, `__subtitle`, `__actions` | protótipos | — |
+| [TabBar](2-em-revisao/TabBar/README.md) | `mfp-tab-bar`; `__item` (`aria-current="page"`, `data-module`), `__icon`, `__badge` | backup | — |
+| [NavigationRail](2-em-revisao/NavigationRail/README.md) (inclui gaveta) | `mfp-nav-rail` + `--expanded`; `__header`, `__item`, `__icon`, `__badge`, `__footer` | novo (tablets/foldables) | — |
+| [SegmentedControl](2-em-revisao/SegmentedControl/README.md) (inclui Tabs) | `mfp-segmented` + `--inline`; `__item`; `mfp-tabs`, `__tab` | protótipo inicial (Cardápio/Receitas/Alimentos) | — |
+| Layout de tela | `mfp-app`, `mfp-screen`, `__body`, `__body--form`; `mfp-shell` (TabBar → rail em 600 px); `mfp-list-detail` (`__list`, `__detail`, `data-pane`) | novo | só no CSS ( ver [`../adaptatividade.md`](../adaptatividade.md)) |
 
 ### Feedback e sobreposições
 
-| Componente | Classes principais | Origem | Status |
+| Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
-| [Banner](Banner/README.md) | `mfp-banner` + `--info`, `--success`, `--warning`, `--danger`; `__icon`, `__content`, `__title`, `__body`, `__actions`, `__close` | protótipo 1 (nota do convite) | rascunho |
-| [Snackbar](Snackbar/README.md) | `mfp-snackbar`; `__icon`, `__text`, `__action`, `__close`; `mfp-snackbar-host` | novo | rascunho |
-| [ConsentBanner](ConsentBanner/README.md) | composição de `mfp-banner` (`role="region"`) + `mfp-button`; só nos frontends web (consentimento do GA4) | decisão do responsável (iteração 07) | proposto (especificação) |
-| [Sheet](Sheet/README.md) (inclui Dialog) | `mfp-scrim` (`--contained`); `mfp-sheet` + `--contained`, `--static`, `--side`; `__handle`, `__header`, `__title`, `__body`, `__actions`; `mfp-dialog`; `__icon`, `__title`, `__body`, `__actions` | protótipo 1 (compartilhar) | rascunho |
+| [Banner](2-em-revisao/Banner/README.md) | `mfp-banner` + `--info`, `--success`, `--warning`, `--danger`; `__icon`, `__content`, `__title`, `__body`, `__actions`, `__close` | protótipo 1 (nota do convite) | — |
+| [Snackbar](2-em-revisao/Snackbar/README.md) | `mfp-snackbar`; `__icon`, `__text`, `__action`, `__close`; `mfp-snackbar-host` | novo | — |
+| [ConsentBanner](2-em-revisao/ConsentBanner/README.md) | composição de `mfp-banner` (`role="region"`) + `mfp-button`; só nos frontends web (consentimento do GA4) | decisão do responsável (iteração 07) | especificação |
+| [Sheet](2-em-revisao/Sheet/README.md) (inclui Dialog) | `mfp-scrim` (`--contained`); `mfp-sheet` + `--contained`, `--static`, `--side`; `__handle`, `__header`, `__title`, `__body`, `__actions`; `mfp-dialog`; `__icon`, `__title`, `__body`, `__actions` | protótipo 1 (compartilhar) | — |
 
 ### Assistente
 
-| Componente | Classes principais | Origem | Status |
+| Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
-| [ChatBubble](ChatBubble/README.md) | `mfp-chat`; `mfp-chat-bubble` + `--user`, `--assistant`, `--error`, `--streaming`; `__text`, `__meta`; `mfp-typing`; `mfp-chat-status`; `mfp-chat-result` (`__icon` `--saude`, `__content`, `__title`, `__meta`) | protótipo inicial (Assistente) | rascunho |
-| [ConfirmCard](ConfirmCard/README.md) | `mfp-confirm-card` + `--destructive`, `--resolved`; `__header`, `__title`, `__details`, `__actor`, `__actions` | ADR-0017 (`PendingAction`) | rascunho |
-| [Composer](Composer/README.md) | `mfp-composer` + `--entry`; `__suggestions`, `__bar`, `__input`, `__context`, `__placeholder`, `__spark` | protótipo inicial (Assistente, Início) | rascunho |
+| [ChatBubble](2-em-revisao/ChatBubble/README.md) | `mfp-chat`; `mfp-chat-bubble` + `--user`, `--assistant`, `--error`, `--streaming`; `__text`, `__meta`; `mfp-typing`; `mfp-chat-status`; `mfp-chat-result` (`__icon` `--saude`, `__content`, `__title`, `__meta`) | protótipo inicial (Assistente) | — |
+| [ConfirmCard](2-em-revisao/ConfirmCard/README.md) | `mfp-confirm-card` + `--destructive`, `--resolved`; `__header`, `__title`, `__details`, `__actor`, `__actions` | ADR-0017 (`PendingAction`) | — |
+| [Composer](2-em-revisao/Composer/README.md) | `mfp-composer` + `--entry`; `__suggestions`, `__bar`, `__input`, `__context`, `__placeholder`, `__spark` | protótipo inicial (Assistente, Início) | — |
 
 ### Marca
 
@@ -101,17 +100,8 @@ Status: **rascunho** = documentado com prévia, ainda sem revisão do responsáv
 |---|---|---|
 | Capa (Cover) e símbolo provisório | [`../../marca/capa.html`](../../marca/capa.html) | rascunho |
 
-## Componentes usados por tela do protótipo 1 (auth e convite)
+## Componentes usados por tela
 
-Referência para quem atualizar [`../../prototipos/1-auth-e-convite`](../../prototipos/1-auth-e-convite/README.md):
-
-| Tela | Componentes |
-|---|---|
-| Login (introdução) | `mfp-button--google --lg --block`, `mfp-avatar-stack`, `mfp-card` (cartões da ilustração), `mfp-text-display`, `mfp-link` |
-| Família | `mfp-top-bar--large` + `mfp-button--secondary --sm` (Adicionar), `mfp-list` + `mfp-list-item` + `mfp-avatar--tone-*` + `mfp-badge--success|warning|info`, `mfp-tab-bar` (ou `mfp-nav-rail` em `medium`+), `mfp-snackbar` |
-| Adicionar membro | `mfp-top-bar` + `mfp-icon-button--outline` (voltar), `mfp-field`, `mfp-checkbox--card`, `mfp-banner--info`, `mfp-button--primary --lg --block`, `mfp-button--text` |
-| Compartilhar | marcador da folha nativa: `mfp-scrim--contained` + `mfp-sheet--contained` (só para indicar; a folha real é do sistema) |
-| Aceitar convite | `mfp-avatar--xl` + `mfp-avatar--placeholder`, `mfp-button--google --lg --block`, `mfp-empty-state` (indisponível), `mfp-progress--indeterminate` (validando) |
-| Menor | `mfp-top-bar`, `mfp-card` + `mfp-avatar--lg` + `mfp-badge--info`, `mfp-list-item` (atalhos), `mfp-button--primary` |
+Cada tela lista os componentes de que depende no front matter do próprio `README.md` (`componentes: [...]`), por exemplo [`Login`](../../telas/2-em-revisao/identidade-e-familia/Login/README.md). Uma tela só pode ser aprovada depois desses componentes.
 
 Observações para o protótipo: o avatar amarelo (latão) da Lia deve passar para um dos tons `--tone-1..4`; botões primários passam a abeto (`action-primary-*`, revisado em 2026-12-07); bordas de campos usam `border-control`; o link do convite é `my-family-pal.com/invite/{token}` (o protótipo `1-auth-e-convite` atualizado em 2026-12-07 já usa esse formato; vale como checklist para os próximos protótipos).

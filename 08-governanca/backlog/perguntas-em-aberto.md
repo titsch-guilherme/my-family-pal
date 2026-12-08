@@ -30,8 +30,8 @@ Consolida **todas** as perguntas em aberto encontradas nas pastas `00` a `07` em
 | `ARQ-S/<pasta> #n` | `03-arquitetura/01-sistema/<pasta>/` (README ou o arquivo indicado) |
 | `ARQ-C/<componente> #n` | `03-arquitetura/02-por-componente/<componente>/README.md` |
 | `CAT #n` | `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md` |
-| `PROTO #n` | "Pontos em aberto" de `05-design/prototipos/1-auth-e-convite/README.md` |
-| `DES/<doc> #n` | `05-design/...` (`ds` = design-system/README, `plat` = design-system/plataformas, `adapt` = design-system/adaptatividade, `marca`, `fluxos` = fluxos-e-wireframes, `conversa` = conversa-com-assistente) |
+| `PROTO #n` | "Pontos em aberto" de `05-design/telas/identidade-e-familia.md` |
+| `DES/<doc> #n` | `05-design/...` (`ds` = design-system/README, `plat` = design-system/plataformas, `adapt` = design-system/adaptatividade, `marca`, `fluxos` = fluxos/README e fluxos/<etapa>/<modulo>/<fluxo>, `conversa` = conversa-com-assistente) |
 | `OPS/<pasta> #n` | `07-devops/<pasta>/README.md` |
 
 ## As 10 mais urgentes

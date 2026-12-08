@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Composer — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.pv-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pv-narrow { max-width: 360px; }
+.pv-box { border: 1px dashed var(--mfp-border-default); border-radius: 16px; }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>Composer</h1>
+  <p>Caixa de mensagem do assistente: sugestões, envio, parar resposta e em nome de quem ele age.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div data-demo>
+      <div class="pv-group">
+        <h3>Vazio, com sugestões (enviar desativado)</h3>
+        <div class="mfp-composer pv-box">
+          <div class="mfp-composer__suggestions" aria-label="Sugestões"><button class="mfp-chip mfp-chip--suggestion" type="button"><svg class="mfp-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Montar o cardápio da semana</button><button class="mfp-chip mfp-chip--suggestion" type="button"><svg class="mfp-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Registrar peso</button><button class="mfp-chip mfp-chip--suggestion" type="button"><svg class="mfp-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Treino de hoje</button><button class="mfp-chip mfp-chip--suggestion" type="button"><svg class="mfp-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Metas da Lia</button></div>
+          <div class="mfp-composer__bar">
+            <label class="mfp-visually-hidden" for="cmp-1">Mensagem para o assistente</label>
+            <textarea class="mfp-composer__input" id="cmp-1" rows="1" enterkeyhint="send" aria-describedby="cmp-ctx-1" placeholder="Peça algo ou pergunte…"></textarea>
+            <button class="mfp-icon-button mfp-icon-button--filled" type="button" aria-label="Enviar mensagem" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+          </div>
+          <p class="mfp-composer__context" id="cmp-ctx-1"><span class="mfp-avatar mfp-avatar--tone-1" aria-hidden="true">G</span>Agindo como Guilherme · pede confirmação antes de alterar dados</p>
+        </div>
+      </div>
+      <div class="pv-group">
+        <h3>Com texto e foco (enviar ativo)</h3>
+        <div class="mfp-composer pv-box">
+          
+          <div class="mfp-composer__bar is-focus">
+            <label class="mfp-visually-hidden" for="cmp-2">Mensagem para o assistente</label>
+            <textarea class="mfp-composer__input" id="cmp-2" rows="2" enterkeyhint="send" aria-describedby="cmp-ctx-2" placeholder="Peça algo ou pergunte…">Registra que o Pedro pesou 54,2 kg hoje</textarea>
+            <button class="mfp-icon-button mfp-icon-button--filled" type="button" aria-label="Enviar mensagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+          </div>
+          <p class="mfp-composer__context" id="cmp-ctx-2"><span class="mfp-avatar mfp-avatar--tone-1" aria-hidden="true">G</span>Agindo como Guilherme · pede confirmação antes de alterar dados</p>
+        </div>
+      </div>
+      <div class="pv-group">
+        <h3>Durante a resposta (botão parar no lugar de enviar)</h3>
+        <div class="mfp-composer pv-box">
+          
+          <div class="mfp-composer__bar">
+            <label class="mfp-visually-hidden" for="cmp-3">Mensagem para o assistente</label>
+            <textarea class="mfp-composer__input" id="cmp-3" rows="1" enterkeyhint="send" aria-describedby="cmp-ctx-3" placeholder="Peça algo ou pergunte…"></textarea>
+            <button class="mfp-icon-button mfp-icon-button--outline" type="button" aria-label="Parar resposta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button>
+          </div>
+          <p class="mfp-composer__context" id="cmp-ctx-3"><span class="mfp-avatar mfp-avatar--tone-1" aria-hidden="true">G</span>Agindo como Guilherme · pede confirmação antes de alterar dados</p>
+        </div>
+      </div>
+      <div class="pv-group">
+        <h3>Atalho na tela Início (--entry)</h3>
+        <div class="mfp-composer mfp-composer--entry pv-box">
+          <a class="mfp-composer__bar" href="#">
+            <svg class="mfp-composer__spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
+            <span class="mfp-composer__placeholder">Peça algo ao assistente…</span>
+            <span class="mfp-icon-button mfp-icon-button--filled" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+  </section>
+</main>
+<script>
+/* Copia a demonstração do tema claro para o escuro: a marcação tem uma única fonte. */
+(function () {
+  var src = document.querySelector('[data-theme="light"] [data-demo]');
+  var dst = document.querySelector('[data-theme="dark"]');
+  if (!src || !dst) return;
+  var c = src.cloneNode(true);
+  c.querySelectorAll('[id]').forEach(function (e) { e.id += '-d'; });
+  c.querySelectorAll('[for]').forEach(function (e) { e.htmlFor += '-d'; });
+  c.querySelectorAll('input[name]').forEach(function (e) { e.name += '-d'; });
+  ['aria-labelledby', 'aria-describedby', 'aria-controls'].forEach(function (a) {
+    c.querySelectorAll('[' + a + ']').forEach(function (e) {
+      e.setAttribute(a, e.getAttribute(a).split(' ').map(function (x) { return x + '-d'; }).join(' '));
+    });
+  });
+  dst.appendChild(c);
+})();
+</script>
+</body>
+</html>

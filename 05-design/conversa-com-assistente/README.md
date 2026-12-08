@@ -1,10 +1,9 @@
 ---
 id: DESIGN-CONVERSA-ASSISTENTE
-status: aprovado
-deriva_de: [AGENTS.md (invariante 5 e regra 7), 01-requisitos-funcionais/04-assistente-ia, 03-arquitetura/01-sistema/02-decisoes-adr/0017-assistente-com-capacidades-do-usuario, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 05-design/prototipos/0-prototipo-inicial/Assistente.dc.html]
+status: proposto
+deriva_de: [AGENTS.md (invariante 5 e regra 7), 01-requisitos-funcionais/04-assistente-ia, 03-arquitetura/01-sistema/02-decisoes-adr/0017-assistente-com-capacidades-do-usuario, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 05-design/_arquivo/0-prototipo-inicial/Assistente.dc.html]
 afeta: [app-android, app-ios, web-app, api-agente]
-atualizado: 2026-12-07
-aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
+atualizado: 2026-12-08
 ---
 
 # conversa-com-assistente
@@ -13,13 +12,13 @@ Princípios de UX conversacional do assistente do My Family Pal. O assistente fa
 
 Este documento é de nível 4 (design): dá forma ao que os requisitos em [`01-requisitos-funcionais/04-assistente-ia`](../../01-requisitos-funcionais/04-assistente-ia/README.md) definem. Se algo aqui parecer regra de negócio nova, ela vale só depois de entrar lá.
 
-Componentes: [ChatBubble](../design-system/componentes/ChatBubble/README.md), [ConfirmCard](../design-system/componentes/ConfirmCard/README.md), [Composer](../design-system/componentes/Composer/README.md), [Chip](../design-system/componentes/Chip/README.md) (sugestões), [Snackbar](../design-system/componentes/Snackbar/README.md).
+Componentes: [ChatBubble](../design-system/componentes/2-em-revisao/ChatBubble/README.md), [ConfirmCard](../design-system/componentes/2-em-revisao/ConfirmCard/README.md), [Composer](../design-system/componentes/2-em-revisao/Composer/README.md), [Chip](../design-system/componentes/2-em-revisao/Chip/README.md) (sugestões), [Snackbar](../design-system/componentes/2-em-revisao/Snackbar/README.md).
 
 ## 1. Princípios
 
 | # | Princípio | Na interface |
 |---|---|---|
-| 1 | **Confirmar antes de agir** em ações que alteram dados de forma sensível ou destrutiva | O assistente não executa: mostra um [ConfirmCard](../design-system/componentes/ConfirmCard/README.md) com o que vai acontecer, e só age depois de "Confirmar". |
+| 1 | **Confirmar antes de agir** em ações que alteram dados de forma sensível ou destrutiva | O assistente não executa: mostra um [ConfirmCard](../design-system/componentes/2-em-revisao/ConfirmCard/README.md) com o que vai acontecer, e só age depois de "Confirmar". |
 | 2 | **Mostrar em nome de quem age** | Toda ação mostra o ator: "Em nome de: Guilherme (você)". Quando a ação atinge outra pessoa (ex.: perfil da Lia), o alvo aparece separado do ator: "Para: Lia". |
 | 3 | **Nunca mais que a pessoa pode** | Se a pessoa não tem permissão, o assistente diz isso em linguagem simples e não oferece contorno ("Só administradores da família podem remover membros."). |
 | 4 | **Visível e interrompível** | Enquanto pensa, consulta ou escreve, o estado aparece; a pessoa pode **parar** a qualquer momento (botão de parar no Composer). |
@@ -55,7 +54,7 @@ Anatomia mínima do ConfirmCard: cabeçalho ("Confirmação necessária"), títu
 
 | Estado | O que a pessoa vê | Componente |
 |---|---|---|
-| Vazio (primeiro uso) | Explicação curta do que o assistente faz + 3 a 4 sugestões tocáveis | [EmptyState](../design-system/componentes/EmptyState/README.md) + chips de sugestão |
+| Vazio (primeiro uso) | Explicação curta do que o assistente faz + 3 a 4 sugestões tocáveis | [EmptyState](../design-system/componentes/2-em-revisao/EmptyState/README.md) + chips de sugestão |
 | Enviando | Mensagem da pessoa aparece na hora (otimista); se falhar, ganha "Não enviada · Tentar de novo" | ChatBubble `--user` |
 | Pensando | Indicador de digitação (três pontos) na posição da próxima resposta | `.mfp-typing` |
 | Usando ferramenta | Linha de status com o que está fazendo, em linguagem do usuário: "Consultando receitas da família…", "Calculando metas de macros…" (nunca o nome técnico da ferramenta) | `.mfp-chat-status` + spinner |
@@ -64,7 +63,7 @@ Anatomia mínima do ConfirmCard: cabeçalho ("Confirmação necessária"), títu
 | Concluído | Resposta + cartão de resultado com "Revisar" e meta "Feito em nome de Guilherme · 19:42" | `.mfp-chat-result`, `__meta` |
 | Parado pela pessoa | Resposta parcial fica marcada "Interrompida"; nenhuma ação pendente é executada | ChatBubble |
 | Erro | Bolha de erro com causa simples e ação ("Tentar de novo"); sem detalhes técnicos | ChatBubble `--error` |
-| Sem conexão | Banner no topo da conversa; mensagens ficam na fila e mostram "Aguardando conexão" | [Banner](../design-system/componentes/Banner/README.md) `--warning` |
+| Sem conexão | Banner no topo da conversa; mensagens ficam na fila e mostram "Aguardando conexão" | [Banner](../design-system/componentes/2-em-revisao/Banner/README.md) `--warning` |
 | Sem permissão | Resposta normal explicando o limite (princípio 3) | ChatBubble `--assistant` |
 
 Regras de *streaming*:
