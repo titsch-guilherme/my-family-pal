@@ -39,10 +39,10 @@ As fotos têm balanço quente e baixa saturação; por isso a sálvia foi levada
 ## Regras de uso
 
 1. As telas usam **papéis semânticos** (`--mfp-action-primary-bg`, `--mfp-text-secondary`…), nunca os primitivos diretamente. É assim que o tema escuro funciona sem retrabalho.
-2. **Ações primárias são rosé:** `rose.600` (`#9A4A52`) nos botões, com texto branco (6,04:1). `action-secondary-*` usa o tom claro da mesma rampa. Um botão primário por vista. Seleção (chip, segmento, checkbox marcado) também usa a família rosé.
+2. **Ações primárias são abeto:** `abeto.600` (`#345C47`) nos botões, com texto branco (7,59:1). `action-secondary-*` usa o tom claro da mesma rampa. Um botão primário por vista. Seleção (chip, segmento, checkbox marcado) também usa a família abeto. Revisado em 2026-12-07: o rosé nos botões lia como alerta ou ação sem volta, por estar perto do vermelho de erro. **O rosé virou acento afetivo:** `accent-bg`/`accent-fg` (`rose.100`/`rose.800`; no escuro `rose.900`/`rose.200`) para favoritas, meta atingida e celebrações. Nunca em botão, erro, aviso ou avatar.
 3. **A cor da marca é salvia.700** (`#4A5539`), em faixas e identidade. `salvia.500` (`#7A8460`) tem 3,96:1 sobre branco, então serve só para ilustração e elementos grandes, nunca para texto.
-4. **O latão (amarelo) é só para atenção:** `warning-bg` e `warning-fg`. Não use em botões, enfeites, avatares ou nutrientes. Erro usa `cereja` (`danger-*`), nunca o rosé, que é a cor das ações. Ação destrutiva confirmada usa o par `danger-*` (botão `--danger`).
-5. Alimentação usa sálvia, Saúde usa porcelana, Assistente usa abeto. Nutrientes: proteína sálvia, carboidrato nogueira, gordura porcelana. Avatares usam `avatar-1..4` (sálvia, porcelana, nogueira, abeto), escolhidos pelo id do membro.
+4. **O latão (amarelo) é só para atenção:** `warning-bg` e `warning-fg`. Não use em botões, enfeites, avatares ou nutrientes. Erro usa `cereja` (`danger-*`), nunca o rosé (acento) nem o abeto (ação). Ação destrutiva confirmada usa o par `danger-*` (botão `--danger`).
+5. Alimentação usa sálvia, Saúde usa porcelana, Assistente usa abeto (a mesma rampa das ações: o assistente é o caminho para agir). Sucesso usa sálvia (`success-*`), para não se confundir com o botão primário. Nutrientes: proteína sálvia, carboidrato nogueira, gordura porcelana. Avatares usam `avatar-1..4` (sálvia, porcelana, nogueira, abeto), escolhidos pelo id do membro.
 6. A cor nunca é o único sinal: estados também levam texto ou ícone.
 7. **Contornos de controles** (campo, checkbox, Composer) usam `border-control` (≥ 3:1); `border-default`/`border-strong` são só divisórias e contornos decorativos.
 8. **Elevação:** no claro, sombra; no escuro, superfície mais clara (`bg-surface-raised`) e sombra como reforço. Ver [`adaptatividade.md`](adaptatividade.md#12-elevação-no-escuro).
@@ -54,6 +54,7 @@ As fotos têm balanço quente e baixa saturação; por isso a sálvia foi levada
 | Grupo | Tokens | Para quê |
 |---|---|---|
 | Papéis (claro/escuro) | `bg-surface-raised`, `bg-inverse`, `text-inverse`, `action-inverse`, `border-control`, `scrim`, `state-hover`, `state-pressed`, `progress-fill`, `progress-track`, `avatar-1..4-bg/fg`, `shadow-raised`, `shadow-overlay` | Elevação no escuro, Snackbar, contorno de controles com 3:1, camadas de interação, progresso, avatares sem latão/rosé |
+| Papéis (claro/escuro) | `accent-bg`, `accent-fg` | Rosé como acento afetivo, fora dos botões |
 | `size` | `touch-comfortable`, `control-sm`, `icon-sm/lg`, `avatar-sm/md/lg/xl`, `top-bar`, `nav-rail`, `nav-drawer`, `list-pane`, `dialog-max`, `sheet-max`, `form-max`, `content-max` | Componentes e layout adaptativo |
 | `breakpoint` | `compact` 0, `medium` 600, `expanded` 840, `large` 1200, `xlarge` 1600 | Classes de largura de janela (Material 3) |
 | `layout` | `columns`, `margin`, `gutter` por classe; `pane-gap` | Grade e painéis |
@@ -61,7 +62,7 @@ As fotos têm balanço quente e baixa saturação; por isso a sálvia foi levada
 
 ## Contraste (WCAG 2.2)
 
-Texto: mínimo 4,5:1. Gráficos e componentes de interface: 3:1. Valores recalculados em 2026-12-07 a partir de `tokens.json` (os valores anteriores de "Botão primário" eram do tempo em que a ação era verde; a linha "Botão de destaque (latão)" saiu porque latão não é usado em botões). Todos passam nos dois temas.
+Texto: mínimo 4,5:1. Gráficos e componentes de interface: 3:1. Valores recalculados em 2026-12-07 a partir de `tokens.json`, depois da troca da ação de rosé para abeto e do sucesso de abeto para sálvia (os valores anteriores de "Botão primário" eram do tempo em que a ação era verde; a linha "Botão de destaque (latão)" saiu porque latão não é usado em botões). Todos passam nos dois temas.
 
 | Par | Mín. | Claro | Escuro |
 |---|---:|---:|---:|
@@ -73,13 +74,14 @@ Texto: mínimo 4,5:1. Gráficos e componentes de interface: 3:1. Valores recalcu
 | Texto secundário sobre superfície elevada | 4.5 | 7.18 | 5.09 |
 | Texto secundário sobre `bg-subtle` | 4.5 | 6.02 | 5.09 |
 | Link sobre fundo do app | 4.5 | 8.10 | 10.78 |
-| Botão primário | 4.5 | 6.04 | 6.79 |
-| Botão primário em hover | 4.5 | 8.33 | 9.14 |
-| Botão primário pressionado | 4.5 | 11.26 | 11.49 |
-| Botão secundário (e chip/segmento selecionado) | 4.5 | 8.76 | 9.14 |
-| Botão de texto sobre fundo do app | 4.5 | 10.34 | 11.43 |
+| Botão primário | 4.5 | 7.59 | 6.07 |
+| Botão primário em hover | 4.5 | 10.04 | 8.78 |
+| Botão primário pressionado | 4.5 | 13.11 | 11.86 |
+| Botão secundário (e chip/segmento selecionado) | 4.5 | 9.55 | 8.78 |
+| Acento (favorita, conquista) | 4.5 | 8.76 | 9.14 |
+| Botão de texto sobre fundo do app | 4.5 | 12.04 | 9.96 |
 | Texto sobre marca (faixa sálvia, bolha do usuário) | 4.5 | 7.93 | 10.73 |
-| Sucesso | 4.5 | 8.74 | 8.78 |
+| Sucesso | 4.5 | 7.08 | 8.77 |
 | Aviso | 4.5 | 6.73 | 10.14 |
 | Erro | 4.5 | 8.49 | 11.54 |
 | Erro sobre superfície (mensagem de campo) | 4.5 | 9.56 | 12.29 |
@@ -88,14 +90,14 @@ Texto: mínimo 4,5:1. Gráficos e componentes de interface: 3:1. Valores recalcu
 | Módulo Saúde | 4.5 | 7.90 | 8.70 |
 | Assistente | 4.5 | 7.31 | 8.78 |
 | Snackbar: texto | 4.5 | 15.18 | 13.88 |
-| Snackbar: ação | 4.5 | 7.60 | 6.99 |
+| Snackbar: ação | 4.5 | 6.16 | 6.37 |
 | Avatares (tons 1 a 4) | 4.5 | 8.41–9.55 | 8.41–9.55 |
-| Texto principal sobre faixas de aviso/erro/sucesso/informação (Banner) | 4.5 | ≥ 14.40 | ≥ 13.69 |
+| Texto principal sobre faixas de aviso/erro/sucesso/informação (Banner) | 4.5 | ≥ 14.40 | ≥ 12.90 |
 | Foco (anel) sobre fundo do app — UI | 3 | 7.28 | 8.36 |
 | Foco (anel) sobre superfície elevada — UI | 3 | 7.93 | 6.18 |
 | Contorno de controle sobre superfície — UI | 3 | 4.45 | 6.16 |
 | Contorno de controle sobre fundo do app — UI | 3 | 4.09 | 6.88 |
-| Checkbox marcado sobre superfície — UI | 3 | 6.04 | 7.60 |
+| Checkbox marcado sobre superfície — UI | 3 | 7.59 | 6.16 |
 | Barra de progresso sobre trilho — UI | 3 | 4.79 | 6.18 |
 | Barra de proteína sobre superfície — UI | 3 | 5.70 | 7.48 |
 | Barra de carboidrato sobre superfície — UI | 3 | 4.73 | 6.77 |
@@ -124,7 +126,7 @@ Ambas são open source e já aparecem no protótipo inicial. A página de refer�
 
 | Cor no protótipo | Token |
 |---|---|
-| `#2F6B4F` | salvia.700 (marca); os botões primários passam a rose.600 |
+| `#2F6B4F` | salvia.700 (marca); os botões primários passam a abeto.600 |
 | `#FBF7F0` | neutro.50 |
 | `#1F2A24` | neutro.900 |
 | `#5B665F` | neutro.600 |
@@ -138,7 +140,7 @@ Ambas são open source e já aparecem no protótipo inicial. A página de refer�
 
 ## Questões em aberto
 
-- Aprovar o rosé como cor das ações primárias e a sálvia escura como cor da marca; no protótipo as duas funções eram do verde `#2F6B4F`.
+- Aprovar o abeto como cor das ações primárias (substituiu o rosé em 2026-12-07), o rosé como acento e a sálvia escura como cor da marca; no protótipo as duas funções eram do verde `#2F6B4F`.
 - Aprovar a `cereja` como vermelho de erro (e do botão de ação destrutiva), que não vem das fotos.
 - Aprovar os ADRs 0025 a 0029 (geração de tokens, componentes nativos, sem cor dinâmica + Liquid Glass na moldura, layout adaptativo, Lucide + fontes empacotadas).
 - Seletor de tema no app ("Sistema", "Claro", "Escuro") ou só seguir o sistema.

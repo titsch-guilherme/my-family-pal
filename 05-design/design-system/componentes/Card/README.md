@@ -41,7 +41,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 | Marca | `mfp-card--brand` | Destaque da semana no Início ("O rascunho do cardápio está pronto"); um por tela | `bg-brand`, `text-on-brand`, `radius-2xl` |
 | Interativo | `<a class="mfp-card">`, `<button class="mfp-card">` ou `mfp-card--interactive` | O cartão inteiro leva a outra tela ("Próxima refeição") | `state-hover`, `state-pressed` |
 
-Dentro do cartão de marca, o `mfp-button--secondary` passa a usar `bg-surface` + `text-primary` (regra já na folha), porque o rosé claro sobre sálvia perde força.
+Dentro do cartão de marca, o `mfp-button--secondary` passa a usar `bg-surface` + `text-primary` (regra já na folha), porque o abeto claro sobre sálvia perde força.
 
 ## Estados
 

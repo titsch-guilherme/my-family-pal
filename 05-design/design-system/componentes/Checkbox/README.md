@@ -57,7 +57,7 @@ Para ligar/desligar uma configuração com efeito imediato (notificações), use
 
 ## Acessibilidade
 
-- Contorno da caixa desmarcada (3:1): `border-control` 4,45:1 (claro, sobre superfície) e 6,16:1 (escuro). Caixa marcada contra a superfície: 6,04:1 (claro) e 7,60:1 (escuro). Check sobre a caixa: 6,04:1 e 6,79:1.
+- Contorno da caixa desmarcada (3:1): `border-control` 4,45:1 (claro, sobre superfície) e 6,16:1 (escuro). Caixa marcada contra a superfície: 7,59:1 (claro) e 6,16:1 (escuro). Check sobre a caixa: 7,59:1 e 6,07:1.
 - O protótipo usava `button role="checkbox"`; a referência passa a usar `input type="checkbox"` nativo dentro do `label`, que dá teclado (Espaço), leitura e toque sem código extra.
 - Rótulo afirmativo e curto ("É menor de idade"), nunca negação dupla.
 - Quando marcar muda outras partes da tela (texto do botão, aviso), a mudança vem **depois** do checkbox na ordem de leitura e é anunciada (região viva educada no aviso).
@@ -65,7 +65,7 @@ Para ligar/desligar uma configuração com efeito imediato (notificações), use
 
 ## Tema escuro e telas grandes
 
-- No escuro: caixa vazia com borda `neutro-400` sobre `neutro-900`; marcada `rose-300` com check `rose-900`.
+- No escuro: caixa vazia com borda `neutro-400` sobre `neutro-900`; marcada `abeto-300` com check `abeto-900`.
 - O cartão acompanha a largura do formulário (`size-form-max`); em telas grandes não estica além disso.
 - Com fonte grande, a descrição quebra linha e a caixa fica alinhada à primeira linha do rótulo.
 

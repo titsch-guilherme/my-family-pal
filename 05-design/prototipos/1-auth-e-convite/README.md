@@ -150,7 +150,7 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 
 ## Decisões de design desta versão
 
-1. **Cores só por papel semântico.** Ação primária rosé (`action-primary-*`), marca sálvia (símbolo), avatares `--tone-1..4` (a Lia saiu do latão), contornos de campo e checkbox em `border-control`, latão só no selo "Pendente" e em avisos, cereja só em erro e ação destrutiva.
+1. **Cores só por papel semântico.** Ação primária abeto (`action-primary-*`; era rosé até 2026-12-07, a tela herda pelos tokens), marca sálvia (símbolo), avatares `--tone-1..4` (a Lia saiu do latão), contornos de campo e checkbox em `border-control`, latão só no selo "Pendente" e em avisos, cereja só em erro e ação destrutiva.
 2. **"É menor de idade"** é `mfp-checkbox--card` com `<input type="checkbox">` nativo (o rótulo inteiro é o alvo).
 3. **Link do convite** em todo lugar: `my-family-pal.com/invite/{token}` (decisão do responsável).
 4. **Selos e textos** seguem os RFs e o glossário: "Administrador"/"Membro" na descrição, selos **Ativo**, **Pendente** e **Menor** (o "Ativa" da versão anterior virou "Ativo"). Membro pendente com convite vencido mostra "Convite expirado · gere um novo".

@@ -55,14 +55,14 @@ Tamanho `mfp-icon-button--lg` (48 px) para o envio do Composer e para telas de t
 ## Acessibilidade
 
 - O ícone precisa de 3:1 contra o fundo (WCAG 1.4.11): `text-primary` sobre `bg-surface` tem 16,53:1 (claro) e 15,18:1 (escuro). A borda `border-default` do contorno é decorativa; o ícone é o que identifica o controle.
-- Cheio: ícone `action-primary-fg` sobre `action-primary-bg` = 6,04:1 (claro) e 6,79:1 (escuro). Tonal: 8,76:1 e 9,14:1.
+- Cheio: ícone `action-primary-fg` sobre `action-primary-bg` = 7,59:1 (claro) e 6,07:1 (escuro). Tonal: 9,55:1 e 8,78:1.
 - `aria-label` obrigatório e específico ("Trocar receita do jantar", não "Trocar"). Em listas, inclua o item no rótulo.
 - Alternado usa `aria-pressed`; o rótulo não muda entre ligado e desligado.
 - Mostre o rótulo também como dica (tooltip) no web com ponteiro e no iPad com cursor.
 
 ## Tema escuro e telas grandes
 
-- No escuro o contorno fica com `bg-surface` (`neutro-900`) e borda `neutro-700`; o cheio vira `rose-300` com ícone `rose-900`.
+- No escuro o contorno fica com `bg-surface` (`neutro-900`) e borda `neutro-700`; o cheio vira `abeto-300` com ícone `abeto-900`.
 - Em `expanded`, ações que eram só ícone na TopBar podem ganhar texto (virar Button `--text`) quando houver espaço; mantenha o mesmo rótulo.
 - Com ponteiro (web, iPad com trackpad), o alvo visual continua 44 px; não reduza.
 

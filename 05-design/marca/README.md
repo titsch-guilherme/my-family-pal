@@ -88,7 +88,8 @@ O tom específico do assistente está em [`../conversa-com-assistente/README.md`
 | Elemento | Regra | Onde |
 |---|---|---|
 | Cor da marca | Sálvia escura `salvia-700` (`#4A5539`) em faixas e identidade (`bg-brand`, texto `text-on-brand`) | [design system](../design-system/README.md#regras-de-uso) |
-| Cor das ações | Rosé `rose-600` (claro) / `rose-300` (escuro). Não é cor da marca. | idem |
+| Cor das ações | Abeto `abeto-600` (claro) / `abeto-300` (escuro). Não é cor da marca. Até 2026-12-07 era rosé. | idem |
+| Acento | Rosé `accent-*` (`rose-100`/`rose-800`; no escuro `rose-900`/`rose-200`) para favoritas e conquistas; nunca em botão | idem |
 | Tipografia | Fraunces 600 no nome e nos títulos; DM Sans no resto (SIL OFL 1.1) | idem |
 | Símbolo | **Provisório:** casa com coração em traço de 2 px sobre quadrado arredondado `bg-brand` (do protótipo). | [`capa.html`](capa.html) |
 | Logotipo | Símbolo + "My Family Pal" em Fraunces 600. **Provisório.** | [`capa.html`](capa.html) |

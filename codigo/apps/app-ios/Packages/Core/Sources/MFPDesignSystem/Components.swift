@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Botão primário de conteúdo (rosé). Liquid Glass fica só no chrome do sistema (ADR-0027).
+/// Botão primário de conteúdo (abeto). Liquid Glass fica só no chrome do sistema (ADR-0027).
 public struct MfpPrimaryButtonStyle: ButtonStyle {
     public init() {}
     public func makeBody(configuration: Configuration) -> some View {

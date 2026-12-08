@@ -54,7 +54,7 @@ Mapa dos estados de membro (protótipo 1): Ativo/Ativa → sucesso; Pendente →
 
 ## Acessibilidade
 
-- Contraste do texto (claro / escuro): sucesso 8,74 / 8,78; atenção 6,73 / 10,14; erro 7,51 / 11,49; informação 7,90 / 8,70; neutro 6,02 / 5,09; Alimentação 8,41 / 8,77; Saúde 7,90 / 8,70; Assistente 6,48 / 9,14. Todos acima de 4,5:1.
+- Contraste do texto (claro / escuro): sucesso 7,08 / 8,77; atenção 6,73 / 10,14; erro 7,51 / 11,49; informação 7,90 / 8,70; neutro 6,02 / 5,09; Alimentação 8,41 / 8,77; Saúde 7,90 / 8,70; Assistente 6,48 / 9,14. Todos acima de 4,5:1.
 - A cor nunca é o único sinal: o texto diz o estado. Ícone é reforço, nunca substituto.
 - O texto do selo entra no rótulo acessível da linha ("Pedro, convite pendente").
 - Não trunque: se não couber, quebre a linha do item, não o selo.

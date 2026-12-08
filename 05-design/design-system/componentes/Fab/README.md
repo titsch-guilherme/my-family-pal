@@ -9,7 +9,7 @@ aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 
 # Fab
 
-Botão flutuante para **criar o item principal da tela**: "Nova receita" em Receitas, "Novo treino" em Saúde. É rosé porque é uma ação primária; por isso, na tela que tem Fab, não use outro Button primário.
+Botão flutuante para **criar o item principal da tela**: "Nova receita" em Receitas, "Novo treino" em Saúde. É abeto porque é uma ação primária; por isso, na tela que tem Fab, não use outro Button primário.
 
 Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em [`../mfp-components.css`](../mfp-components.css).
 
@@ -49,14 +49,14 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 
 ## Acessibilidade
 
-- Texto e ícone sobre o fundo: 6,04:1 (claro) e 6,79:1 (escuro).
+- Texto e ícone sobre o fundo: 7,59:1 (claro) e 6,07:1 (escuro).
 - O Fab vem **depois** do conteúdo principal na ordem de foco e de leitura, mesmo aparecendo por cima dele.
 - Não deixe o Fab cobrir o último item da lista: reserve espaço inferior (56 px + 16 px) no fim da rolagem.
 - No `--icon`, `aria-label` com o verbo e o objeto: "Novo treino".
 
 ## Tema escuro e telas grandes
 
-- No escuro: `rose-300` com texto `rose-900`. A sombra `shadow-raised` fica mais densa (preto 48 %), mas o contraste com o fundo vem da própria cor.
+- No escuro: `abeto-300` com texto `abeto-900`. A sombra `shadow-raised` fica mais densa (preto 48 %), mas o contraste com o fundo vem da própria cor.
 - Em `medium` e maiores, o Fab **sai do canto e vai para o topo da [NavigationRail](../NavigationRail/README.md)** (`mfp-nav-rail__header`) ou vira Button primário na TopBar da tela. Não existe Fab flutuante com rail visível.
 - Em lista-detalhe (`expanded`), a ação de criar fica no painel da lista.
 

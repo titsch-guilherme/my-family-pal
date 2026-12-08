@@ -38,7 +38,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 | Anel | `mfp-avatar--ring` | "Você" na lista; membro em foco | `border-focus`, `bg-app` |
 | Pilha | `mfp-avatar-stack` | Família inteira em pouco espaço (introdução, aceitar convite) | sobreposição de 22 %, aro `bg-app` (troque com `--mfp-avatar-stack-ring` sobre outra superfície) |
 
-**Regra do tom:** o tom é **determinístico pelo id do membro** (por exemplo, `tone = (hash(memberId) mod 4) + 1`), igual em todas as plataformas e telas; não muda quando o nome muda. Nunca use rosé (ação), latão (atenção) ou cereja (erro) em avatar: no protótipo a Lia aparecia em amarelo, o que passa a ser proibido.
+**Regra do tom:** o tom é **determinístico pelo id do membro** (por exemplo, `tone = (hash(memberId) mod 4) + 1`), igual em todas as plataformas e telas; não muda quando o nome muda. Nunca use rosé (acento), latão (atenção) ou cereja (erro) em avatar: no protótipo a Lia aparecia em amarelo, o que passa a ser proibido.
 
 ## Estados
 
