@@ -21,6 +21,7 @@ Este repositório concentra toda a informação do produto, do nível macro (vis
 | [`08-governanca`](08-governanca/README.md) | Riscos, backlog, perguntas em aberto, atas, pesquisas |
 | [`09-memoria-multi-sessao`](09-memoria-multi-sessao/README.md) | Log de cada iteração de trabalho e resumo do estado atual |
 | [`10-revisoes-de-requisitos`](10-revisoes-de-requisitos/README.md) | O que falta para cada módulo ir para desenvolvimento e o histórico das revisões holísticas |
+| [`11-especificacoes`](11-especificacoes/README.md) | Como cada RF aprovado vira código em cada componente: uma spec por RF e componente, com fila por componente para implementar em paralelo |
 | [`98-prompt`](98-prompt/) | Prompts brutos de cada iteração |
 | [`codigo`](codigo/README.md) | Monorepo: apps, serviços, pacotes, contratos, IaC |
 

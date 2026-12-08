@@ -1,0 +1,111 @@
+---
+id: ESP-RF-IDF-AUTH-007-app-ios
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-IDF-AUTH-007
+componente: app-ios
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
+afeta: [app-ios]
+base: eaa89fcbfe2e4803
+atualizado: 2026-12-08
+---
+
+# RF-IDF-AUTH-007 · app-ios — Login cancelado ou com falha
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-IDF-AUTH-007](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario/README.md#rf-idf-auth-007--login-cancelado-ou-com-falha) · capacidade `autenticacao-google` · visão do RF: [README](README.md) · fila: [_por-componente/app-ios.md](../../_por-componente/app-ios.md)
+
+> Como visitante, quero saber o que aconteceu quando o login não dá certo, para tentar de novo.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-08-r02 (2026-12-08) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | Login |
+| Componentes do design system em `3-aprovado` | ✅ | 2 componentes |
+| Fluxos em `3-aprovado` | ✅ | 01-entrada |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `MFPFeatureAccount` em `codigo/apps/app-ios/Packages/Features/Account/` (já existe na fundação).
+- **Camadas:** `Sources/MFPFeatureAccount/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
+
+## 3. Contratos
+
+Sem contrato próprio. Matriz: —.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Login](../../../../05-design/telas/3-aprovado/identidade-e-familia/Login/README.md) | `primeiro`, `comFamilia`, `carregando`, `erro`, `sessao`, `bloqueada`, `devRestrito` | compact, medium, expanded, large | [Login.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Login/Login.dc.html) | 3-aprovado |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+
+**Fluxos:** [01-entrada](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/01-entrada/README.md).
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+Nenhuma regra de negócio cita este RF.
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-USAB-011](../../../../02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0015](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Usuário cancela a tela do Google | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth007Tests.swift` |
+| C02 Falha de rede ou do provedor | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth007Tests.swift` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-AUTH-007] <título do cenário>`, para `grep -r RF-IDF-AUTH-007 codigo/` achar todos.
+
+- **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-007.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-AUTH-007 --componentes and,ios`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-IDF-AUTH-007` | `e5bc9b765db9be4f` |
+| Cenário | `Falha de rede ou do provedor` | `01f778e0b72421ee` |
+| Cenário | `Usuário cancela a tela do Google` | `f1b3f76599939cb2` |
+| Tela | `identidade-e-familia/Login` | `72aeb84c9da191ae` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-08 | criada | gerada a partir do RF aprovado |
