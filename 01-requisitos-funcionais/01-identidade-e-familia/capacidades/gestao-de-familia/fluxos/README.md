@@ -43,12 +43,12 @@ atualizado: 2026-12-07
 
 ### FL-IDF-FAMILIA-03 — Remover membro
 
-- Ator principal: administrador (responsável, no caso de menor).
+- Ator principal: administrador (responsável, no caso de dependente).
 - Requisitos: RF-IDF-FAMILIA-006, -007.
 
 **Caminho feliz**
 1. O administrador abre o perfil do membro e escolhe "Remover da família".
-2. O app mostra confirmação reforçada com o impacto (perda de acesso; destino dos dados; irreversível para menor).
+2. O app mostra confirmação reforçada com o impacto (perda de acesso; destino dos dados; irreversível para dependente).
 3. O administrador confirma.
 4. O membro sai da lista; o acesso dele termina na próxima requisição; o evento é registrado.
 

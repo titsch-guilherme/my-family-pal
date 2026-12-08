@@ -61,7 +61,7 @@ public struct CommandAccepted: Codable, Equatable, Sendable {
 public struct FamilyMemberDTO: Codable, Equatable, Sendable {
     public let memberId: String
     public let displayName: String
-    /// `admin` | `adult` | `minor`
+    /// `admin` | `adult` | `dependent`
     public let role: String
     public init(memberId: String, displayName: String, role: String) {
         self.memberId = memberId; self.displayName = displayName; self.role = role

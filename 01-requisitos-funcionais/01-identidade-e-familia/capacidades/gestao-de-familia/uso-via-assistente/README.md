@@ -16,7 +16,7 @@ atualizado: 2026-12-07
 | `rename_family` | command | Altera o nome da família | administrador | simples | RF-IDF-FAMILIA-003 |
 | `promote_member_to_admin` | command | Torna um adulto ativo administrador | administrador | simples | RF-IDF-FAMILIA-004 |
 | `revoke_admin_role` | command | Retira o papel de administrador (de outro ou de si) | administrador | simples | RF-IDF-FAMILIA-005 |
-| `remove_member` | command | Remove adulto ativo ou perfil de menor | administrador (responsável, no caso de menor) | reforçada | RF-IDF-FAMILIA-006, -007 |
+| `remove_member` | command | Remove adulto ativo ou perfil de dependente | administrador (responsável, no caso de dependente) | reforçada | RF-IDF-FAMILIA-006, -007 |
 | `leave_family` | command | O próprio usuário sai da família | adulto ativo | reforçada | RF-IDF-FAMILIA-008 |
 
 A lista de membros (`list_family_members`) está em `cadastro-de-membros`.

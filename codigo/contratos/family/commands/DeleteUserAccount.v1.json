@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/DeleteUserAccount.v1.json",
+  "title": "DeleteUserAccount",
+  "description": "Exclui a conta do próprio usuário (exige reautenticação recente).",
+  "x-contract": {
+    "id": "CMD-DeleteUserAccount",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/DeleteUserAccount",
+    "authorization": "self com auth_time recente",
+    "events": [
+      "EVT-MemberLeft",
+      "EVT-FamilyDeleted",
+      "EVT-UserAccountDeleted"
+    ],
+    "requirements": [
+      "RF-IDF-AUTH-010"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {},
+  "required": []
+}

@@ -43,7 +43,7 @@ Cenário: Geração
   E mostra a cobertura de cada membro (RF-ALI-CARDAPIO-003)
 
 Cenário: Sem permissão
-  Dado que o usuário é menor com conta vinculada
+  Dado que o usuário é dependente com conta vinculada
   Então "Gerar cardápio" não é oferecido
 
 Cenário: Sem receitas

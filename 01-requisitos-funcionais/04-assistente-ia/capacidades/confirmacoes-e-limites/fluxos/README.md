@@ -44,5 +44,5 @@ atualizado: 2026-12-07
 3. O assistente explica que o usuário não pode fazer isso e, quando útil, quem pode (ex.: "os administradores da família").
 
 **Caminhos alternativos**
-- A1 — no passo 2, a ferramenta está visível, mas o membro-alvo não é permitido (ex.: menor de quem ele não é responsável): o assistente não chama a ferramenta e explica.
+- A1 — no passo 2, a ferramenta está visível, mas o membro-alvo não é permitido (ex.: dependente de quem ele não é responsável): o assistente não chama a ferramenta e explica.
 - A2 — a ferramenta foi chamada e o serviço recusou: segue `FL-IA-LIMITES-01`, E1.

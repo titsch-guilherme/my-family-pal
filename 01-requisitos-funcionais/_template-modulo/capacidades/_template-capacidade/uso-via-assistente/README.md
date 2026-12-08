@@ -26,7 +26,7 @@ Como a capacidade é usada pelo assistente (premissa AI Native, invariante 5 do 
 
 | Ferramenta | Tipo | O que faz | Quem pode usar | Confirmação | Requisitos |
 |---|---|---|---|---|---|
-| `verb_object` | command / query | ... | administrador / qualquer membro / responsável pelo menor | nenhuma / simples / reforçada | RF-... |
+| `verb_object` | command / query | ... | administrador / qualquer membro / responsável pelo dependente | nenhuma / simples / reforçada | RF-... |
 
 ## Exemplos de pedidos
 
@@ -36,7 +36,7 @@ Como a capacidade é usada pelo assistente (premissa AI Native, invariante 5 do 
 
 ## Permissões e limites
 - Quem não tem permissão: a ferramenta não aparece para o assistente; se o pedido vier mesmo assim, ele explica que o usuário não pode fazer isso e onde pedir.
-- Ações sobre outro membro ou menor: ...
+- Ações sobre outro membro ou dependente: ...
 
 ## O que não é feito pelo assistente
 - ... (motivo)

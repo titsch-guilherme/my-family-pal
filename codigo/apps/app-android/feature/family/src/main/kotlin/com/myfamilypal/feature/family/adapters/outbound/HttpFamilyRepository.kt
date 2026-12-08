@@ -24,7 +24,7 @@ class HttpFamilyRepository @Inject constructor(private val api: ApiClient) : Fam
 internal fun FamilyMemberDto.toDomain() = FamilyMember(
     id = id,
     displayName = displayName,
-    kind = if (kind == "minor") MemberKind.Minor else MemberKind.Adult,
+    kind = if (kind == "dependent") MemberKind.Dependent else MemberKind.Adult,
     role = if (role == "admin") MemberRole.Admin else MemberRole.Member,
     status = if (status == "pending") MemberStatus.Pending else MemberStatus.Active,
 )

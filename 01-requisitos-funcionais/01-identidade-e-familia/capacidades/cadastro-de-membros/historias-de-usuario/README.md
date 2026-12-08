@@ -8,26 +8,26 @@ atualizado: 2026-12-07
 
 # historias-de-usuario — cadastro-de-membros
 
-## Menor gerenciado
+## Dependente
 
-### RF-IDF-MEMBRO-001 — Adicionar menor gerenciado
+### RF-IDF-MEMBRO-001 — Adicionar dependente
 
 **Como** administrador, **quero** adicionar uma criança ou adolescente informando só o nome, **para** planejar refeições e acompanhar a saúde dele sem que ele precise de conta.
 
 - Origem: pedido (iteração 3), protótipo `Convite.dc.html` (caixa marcada). Regras: `RN-IDF-MEMBRO-003`, `RN-IDF-CONVITE-002`. Fluxo: `FL-IDF-MEMBRO-01`.
 
 ```gherkin
-Cenário: Adicionar menor
+Cenário: Adicionar dependente
   Dado que o administrador está no formulário "Adicionar membro"
-  Quando ele digita "Lia", marca "É menor de idade" e toca em "Adicionar à família"
+  Quando ele digita "Lia", marca "É dependente" e toca em "Adicionar à família"
   Então o perfil "Lia" é criado imediatamente, sem convite e sem conta Google
   E o app abre o perfil da Lia (RF-IDF-MEMBRO-002)
-  E "Lia" aparece na tela Família com o selo "Menor" e a descrição "Menor de idade · gerenciado por você"
+  E "Lia" aparece na tela Família com o selo "Dependente" e a descrição "Menor de idade · gerenciado por você"
 
-Cenário: Aviso ao marcar menor de idade (proposto, decidido em 2026-12-07, PQ-051)
+Cenário: Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051)
   Dado que o administrador está no formulário "Adicionar membro" (o mesmo formulário de RF-IDF-CONVITE-001)
-  Quando ele marca "É menor de idade"
-  Então o app mostra um aviso (disclaimer) sobre o tratamento de dados de menores e a responsabilidade do adulto, com link para a Política de Privacidade
+  Quando ele marca "É dependente"
+  Então o app mostra um aviso (disclaimer) sobre o tratamento de dados de dependentes e a responsabilidade do adulto, com link para a Política de Privacidade
   E o texto do aviso está a definir junto com os termos de uso e a política de privacidade
 
 Cenário: Sem permissão
@@ -35,30 +35,30 @@ Cenário: Sem permissão
   Então ele não tem acesso a "Adicionar" (decidido em 2026-12-07, PQ-024)
 ```
 
-### RF-IDF-MEMBRO-002 — Perfil do menor
+### RF-IDF-MEMBRO-002 — Perfil do dependente
 
-**Como** responsável, **quero** um perfil do menor com atalhos para tudo o que gerencio, **para** cuidar dos dados dele num só lugar.
+**Como** responsável, **quero** um perfil do dependente com atalhos para tudo o que gerencio, **para** cuidar dos dados dele num só lugar.
 
-- Origem: protótipo `Menor.dc.html`. Regras: `RN-IDF-MEMBRO-005`.
+- Origem: protótipo `Dependente.dc.html`. Regras: `RN-IDF-MEMBRO-005`.
 
 ```gherkin
 Cenário: Conteúdo do perfil
   Dado que o responsável abre o perfil de "Lia"
-  Então vê avatar, nome, "Menor de idade · gerenciado por você" e o selo "Menor"
+  Então vê avatar, nome, "Menor de idade · gerenciado por você" e o selo "Dependente"
   E vê o aviso "Você controla tudo": metas de macros, cardápio, treinos, objetivos e registros de progresso da Lia são editados por você, sem precisar da conta dela
   E vê atalhos para "Metas diárias de macros", "Objetivos e progresso" e "Treinos"
   E vê a seção "Conta Google (opcional)" com o estado do vínculo (RF-IDF-MEMBRO-004)
   E vê as ações "Editar nome" e "Remover da família"
 ```
 
-### RF-IDF-MEMBRO-003 — Autonomia total do responsável sobre os dados do menor
+### RF-IDF-MEMBRO-003 — Autonomia total do responsável sobre os dados do dependente
 
-**Como** responsável, **quero** criar, alterar e excluir qualquer dado do menor em qualquer módulo, **para** gerenciá-lo com total autonomia.
+**Como** responsável, **quero** criar, alterar e excluir qualquer dado do dependente em qualquer módulo, **para** gerenciá-lo com total autonomia.
 
-- Origem: pedido (iteração 3: "o membro principal deve conseguir gerenciar um membro minor com total autonomia"). Regras: `RN-IDF-MEMBRO-004`, `RN-IDF-MEMBRO-005`.
+- Origem: pedido (iteração 3: "o membro principal deve conseguir gerenciar um membro dependent com total autonomia"). Regras: `RN-IDF-MEMBRO-004`, `RN-IDF-MEMBRO-005`.
 
 ```gherkin
-Cenário: Editar dados do menor em outro módulo
+Cenário: Editar dados do dependente em outro módulo
   Dado que "Guilherme" é responsável pela "Lia"
   Quando ele altera as metas de macros da Lia no módulo de alimentação
   Então a alteração é salva sem qualquer aprovação da Lia
@@ -74,11 +74,11 @@ Cenário: Adulto que não é responsável
   Então a ação não está disponível
 ```
 
-### RF-IDF-MEMBRO-004 — Conta Google opcional do menor
+### RF-IDF-MEMBRO-004 — Conta Google opcional do dependente
 
-**Como** responsável, **quero** poder vincular uma conta Google ao perfil do menor quando ele tiver uma, **para** que ele use o app com a própria conta sem perder minha gestão.
+**Como** responsável, **quero** poder vincular uma conta Google ao perfil do dependente quando ele tiver uma, **para** que ele use o app com a própria conta sem perder minha gestão.
 
-- Origem: pedido (iteração 3: "nesse caso o uso da conta google é opcional"), protótipo `Menor.dc.html`. Regras: `RN-IDF-MEMBRO-001`, `RN-IDF-CONVITE-016`. Fluxo: `FL-IDF-CONVITE-05`.
+- Origem: pedido (iteração 3: "nesse caso o uso da conta google é opcional"), protótipo `Dependente.dc.html`. Regras: `RN-IDF-MEMBRO-001`, `RN-IDF-CONVITE-016`. Fluxo: `FL-IDF-CONVITE-05`.
 
 ```gherkin
 Cenário: Perfil sem conta
@@ -93,31 +93,43 @@ Cenário: Vínculo pendente
 Cenário: Conta vinculada
   Dado que a Lia aceitou o convite de vínculo
   Então a seção mostra o e-mail da conta vinculada e a ação "Desvincular" (RF-IDF-MEMBRO-006)
-  E o selo continua "Menor"
+  E o selo continua "Dependente"
 ```
 
-### RF-IDF-MEMBRO-005 — Uso do app pelo menor com conta vinculada (decidido em 2026-12-07, PQ-026)
+### RF-IDF-MEMBRO-005 — Uso do app pelo dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08)
 
-**Como** menor com conta vinculada, **quero** ver meus dados e o cardápio da família e registrar meu progresso, **para** participar da rotina sem mexer no que meu responsável define.
+**Como** dependente com conta vinculada, **quero** ver meus dados e o cardápio da família, registrar meu progresso e ajustar minhas metas, objetivos e treinos, **para** cuidar da minha própria rotina junto com meu responsável.
 
-- Regras: `RN-IDF-MEMBRO-006`, `RN-IDF-MEMBRO-007`.
+- Regras: `RN-IDF-MEMBRO-005`, `RN-IDF-MEMBRO-006`, `RN-IDF-MEMBRO-007`.
+- Revisão r01 (2026-12-08): o dependente com conta vinculada passa a **poder alterar as próprias metas, objetivos e treinos** (antes só o responsável). O responsável continua com autonomia total sobre os mesmos dados (`RN-IDF-MEMBRO-005`): os dois podem alterar, a última alteração vale e o histórico guarda quem alterou. O que continua proibido ao dependente: dados de outros membros, ações de família (convidar, adicionar, remover, papéis, renomear, sair) e editar ou excluir registros de progresso já feitos (`RN-SAU-PROGRESSO-006`).
 
 ```gherkin
-Cenário: O que o menor vê
+Cenário: O que o dependente vê
   Dado que a Lia entrou com a conta vinculada
   Então ela vê o Início, o cardápio da família, as próprias metas, objetivos, treinos e progresso
   E não vê dados de saúde de outros membros
 
-Cenário: O que o menor faz
+Cenário: O que o dependente faz
   Dado que a Lia entrou com a conta vinculada
   Então ela pode registrar o próprio progresso
-  E não pode alterar metas, objetivos ou treinos
+  E pode alterar metas, objetivos ou treinos
+  E as alterações valem só para o próprio perfil e ficam no histórico com ela como autora
   E não pode convidar, adicionar, remover membros nem sair da família
+
+Cenário: Responsável e dependente alteram o mesmo dado
+  Dado que a Lia alterou a própria meta de macros
+  Quando o responsável abre o perfil da Lia
+  Então ele vê a meta atual, quem fez a última alteração e quando
+  E pode alterá-la de novo (autonomia total, RN-IDF-MEMBRO-005)
+
+Cenário: Dependente não altera dados de outros membros
+  Dado que a Lia entrou com a conta vinculada
+  Então ela não vê nem altera metas, objetivos ou treinos de outros membros
 ```
 
-### RF-IDF-MEMBRO-006 — Desvincular conta Google do menor [sugestão IDF-P-04]
+### RF-IDF-MEMBRO-006 — Desvincular conta Google do dependente (decidido em 2026-12-08, PQ-027)
 
-**Como** responsável, **quero** desvincular a conta Google do menor, **para** retirar o acesso dele ao app quando eu julgar necessário.
+**Como** responsável, **quero** desvincular a conta Google do dependente, **para** retirar o acesso dele ao app quando eu julgar necessário.
 
 - Regras: `RN-IDF-MEMBRO-008`. Fluxo: `FL-IDF-MEMBRO-03`.
 
@@ -130,9 +142,9 @@ Cenário: Desvincular
   E a seção volta a "Sem conta", com a opção de novo convite de vínculo
 ```
 
-### RF-IDF-MEMBRO-007 — Converter perfil de menor em adulto [sugestão IDF-P-04]
+### RF-IDF-MEMBRO-007 — Converter perfil de dependente em adulto (decidido em 2026-12-08, PQ-027)
 
-**Como** responsável, **quero** converter o perfil do menor em adulto quando ele atingir a maioridade, **para** que ele passe a controlar os próprios dados.
+**Como** responsável, **quero** converter o perfil do dependente em adulto quando ele atingir a maioridade, **para** que ele passe a controlar os próprios dados.
 
 - Regras: `RN-IDF-MEMBRO-009`. Fluxo: `FL-IDF-MEMBRO-03`.
 
@@ -151,7 +163,7 @@ Cenário: Sem conta vinculada
 
 Cenário: Sem transição automática
   Dado que o app não guarda data de nascimento
-  Então nenhum perfil de menor é convertido automaticamente
+  Então nenhum perfil de dependente é convertido automaticamente
 ```
 
 ## Perfil e permissões
@@ -176,7 +188,7 @@ Cenário: Usuário abre o próprio perfil
 
 ### RF-IDF-MEMBRO-009 — Editar nome de exibição
 
-**Como** membro, **quero** ajustar o nome com que apareço na família, **para** corrigir o nome digitado no convite. **Como** responsável, quero editar o nome do menor.
+**Como** membro, **quero** ajustar o nome com que apareço na família, **para** corrigir o nome digitado no convite. **Como** responsável, quero editar o nome do dependente.
 
 - Regras: `RN-IDF-MEMBRO-010`. Fluxo: `FL-IDF-MEMBRO-04`.
 

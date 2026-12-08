@@ -8,7 +8,7 @@ atualizado: 2026-12-07
 
 # historias-de-usuario — macros-por-membro
 
-Todos os requisitos tratam **dado de saúde** (e de menor): ver `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
+Todos os requisitos tratam **dado de saúde** (e de dependente): ver `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 
 ### RF-ALI-MACRO-001 — Definir a própria meta de macros
 
@@ -33,11 +33,11 @@ Cenário: Valor inválido
   Então o app não salva e indica o erro
 ```
 
-### RF-ALI-MACRO-002 — Definir a meta de macros de um menor
+### RF-ALI-MACRO-002 — Definir a meta de macros de um dependente
 
-**Como** responsável, **quero** definir e gerenciar a meta de um menor, **para** que ele esteja no planejamento do cardápio.
+**Como** responsável, **quero** definir e gerenciar a meta de um dependente, **para** que ele esteja no planejamento do cardápio.
 
-- Origem: pedido (iterações 1 e 3: gestão do menor com total autonomia). Regras: `RN-ALI-MACRO-003`, `-004`; `RN-IDF-MEMBRO-005`. Fluxo: `FL-ALI-MACRO-02`.
+- Origem: pedido (iterações 1 e 3: gestão do dependente com total autonomia). Regras: `RN-ALI-MACRO-003`, `-004`; `RN-IDF-MEMBRO-005`. Fluxo: `FL-ALI-MACRO-02`.
 
 ```gherkin
 Cenário: Responsável define a meta
@@ -49,15 +49,15 @@ Cenário: Membro que não é responsável
   Dado que "Carlos" é membro adulto sem papel de administrador
   Então ele não vê a ação de definir meta da Lia
 
-Cenário: Menor com conta vinculada
-  Dado que "Theo" é menor com conta vinculada
-  Quando tenta alterar a própria meta
-  Então a ação não é oferecida; só o responsável altera (decidido em 2026-12-07, PQ-026)
+Cenário: Dependente com conta vinculada
+  Dado que "Theo" é dependente com conta vinculada
+  Quando altera a própria meta
+  Então a meta é salva e o responsável vê a alteração com autor e data (revisto em 2026-12-08, revisão r01)
 ```
 
 ### RF-ALI-MACRO-003 — Ver meta de macros
 
-**Como** membro, **quero** ver a minha meta (ou, sendo responsável, a do menor), **para** conferir o que está configurado.
+**Como** membro, **quero** ver a minha meta (ou, sendo responsável, a do dependente), **para** conferir o que está configurado.
 
 - Origem: pedido (iteração 1). Regras: `RN-ALI-MACRO-003`, `-006`.
 
@@ -131,7 +131,7 @@ Cenário: Adulto vê a meta de outro adulto
   Quando "Guilherme" abre o perfil ou o cardápio
   Então vê os gramas da meta da Marina e a cobertura em % por macro
 
-Cenário: Menor
+Cenário: Dependente
   Dado que "Guilherme" é responsável pela "Lia"
   Então ele vê e edita os valores da meta da Lia
   E um membro adulto que não é administrador não gerencia a meta da Lia, só vê a cobertura dela no cardápio

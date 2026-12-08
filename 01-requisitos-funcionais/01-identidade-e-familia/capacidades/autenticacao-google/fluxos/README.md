@@ -113,7 +113,7 @@ flowchart TD
 
 **Caminhos alternativos**
 - A1 — no passo 1, o usuário é o último administrador com outros adultos ativos: o app pede que promova outro antes e oferece abrir a lista de membros.
-- A2 — no passo 2, o usuário é o único adulto ativo: o aviso inclui a exclusão da família, dos perfis de menores e dos dados dela.
+- A2 — no passo 2, o usuário é o único adulto ativo: o aviso inclui a exclusão da família, dos perfis de dependentes e dos dados dela.
 - A3 — o usuário cancela em qualquer passo: nada muda.
 
 **Erros**

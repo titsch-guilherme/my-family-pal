@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/RenewInvite.v1.json",
+  "title": "RenewInvite",
+  "description": "Gera um novo convite para um pendente com convite expirado.",
+  "x-contract": {
+    "id": "CMD-RenewInvite",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/RenewInvite",
+    "authorization": "admin",
+    "events": [
+      "EVT-InviteCreated"
+    ],
+    "requirements": [
+      "RF-IDF-CONVITE-008"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "renew_invite",
+    "confirmation": "none",
+    "description": "Gera um novo link de convite para um membro pendente cujo convite expirou."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId"
+  ]
+}

@@ -28,7 +28,7 @@
 - [ ] Rota administrativa segue `Admin<Nome>` — ou N/A
 
 **Autorização e dados**
-- [ ] Matriz papel × contrato testada (`admin`, `member`, `minor`, `guardian`, outra família, sem token) (RNF-CQRS-SEG-001, RNF-SEG-008)
+- [ ] Matriz papel × contrato testada (`admin`, `member`, `dependent`, `guardian`, outra família, sem token) (RNF-CQRS-SEG-001, RNF-SEG-008)
 - [ ] Idempotência (`Idempotency-Key`) e comando repetido testados (RNF-CQRS-DISP-001)
 - [ ] Dados pessoais/saúde: retenção, exclusão e exportação consideradas (RNF-PRIV-005/006/007); logs sem PII (RNF-OBS-003)
 - [ ] Datas em UTC ISO 8601; medidas armazenadas em SI (RNF-I18N-007/008) — ou N/A

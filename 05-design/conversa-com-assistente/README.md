@@ -12,7 +12,7 @@ Princípios de UX conversacional do assistente do My Family Pal. O assistente fa
 
 Este documento é de nível 4 (design): dá forma ao que os requisitos em [`01-requisitos-funcionais/04-assistente-ia`](../../01-requisitos-funcionais/04-assistente-ia/README.md) definem. Se algo aqui parecer regra de negócio nova, ela vale só depois de entrar lá.
 
-Componentes: [ChatBubble](../design-system/componentes/2-em-revisao/ChatBubble/README.md), [ConfirmCard](../design-system/componentes/2-em-revisao/ConfirmCard/README.md), [Composer](../design-system/componentes/2-em-revisao/Composer/README.md), [Chip](../design-system/componentes/2-em-revisao/Chip/README.md) (sugestões), [Snackbar](../design-system/componentes/2-em-revisao/Snackbar/README.md).
+Componentes: [ChatBubble](../design-system/componentes/2-em-revisao/ChatBubble/README.md), [ConfirmCard](../design-system/componentes/2-em-revisao/ConfirmCard/README.md), [Composer](../design-system/componentes/2-em-revisao/Composer/README.md), [Chip](../design-system/componentes/2-em-revisao/Chip/README.md) (sugestões), [Snackbar](../design-system/componentes/3-aprovado/Snackbar/README.md).
 
 ## 1. Princípios
 
@@ -54,7 +54,7 @@ Anatomia mínima do ConfirmCard: cabeçalho ("Confirmação necessária"), títu
 
 | Estado | O que a pessoa vê | Componente |
 |---|---|---|
-| Vazio (primeiro uso) | Explicação curta do que o assistente faz + 3 a 4 sugestões tocáveis | [EmptyState](../design-system/componentes/2-em-revisao/EmptyState/README.md) + chips de sugestão |
+| Vazio (primeiro uso) | Explicação curta do que o assistente faz + 3 a 4 sugestões tocáveis | [EmptyState](../design-system/componentes/3-aprovado/EmptyState/README.md) + chips de sugestão |
 | Enviando | Mensagem da pessoa aparece na hora (otimista); se falhar, ganha "Não enviada · Tentar de novo" | ChatBubble `--user` |
 | Pensando | Indicador de digitação (três pontos) na posição da próxima resposta | `.mfp-typing` |
 | Usando ferramenta | Linha de status com o que está fazendo, em linguagem do usuário: "Consultando receitas da família…", "Calculando metas de macros…" (nunca o nome técnico da ferramenta) | `.mfp-chat-status` + spinner |
@@ -63,7 +63,7 @@ Anatomia mínima do ConfirmCard: cabeçalho ("Confirmação necessária"), títu
 | Concluído | Resposta + cartão de resultado com "Revisar" e meta "Feito em nome de Guilherme · 19:42" | `.mfp-chat-result`, `__meta` |
 | Parado pela pessoa | Resposta parcial fica marcada "Interrompida"; nenhuma ação pendente é executada | ChatBubble |
 | Erro | Bolha de erro com causa simples e ação ("Tentar de novo"); sem detalhes técnicos | ChatBubble `--error` |
-| Sem conexão | Banner no topo da conversa; mensagens ficam na fila e mostram "Aguardando conexão" | [Banner](../design-system/componentes/2-em-revisao/Banner/README.md) `--warning` |
+| Sem conexão | Banner no topo da conversa; mensagens ficam na fila e mostram "Aguardando conexão" | [Banner](../design-system/componentes/3-aprovado/Banner/README.md) `--warning` |
 | Sem permissão | Resposta normal explicando o limite (princípio 3) | ChatBubble `--assistant` |
 
 Regras de *streaming*:
@@ -73,7 +73,7 @@ Regras de *streaming*:
 
 ## 3.1 Histórico da conversa (PQ-039)
 
-O histórico é **por usuário**: só a própria pessoa vê as suas conversas (nem administradores). Fica guardado por **90 dias** e a pessoa pode **apagar** (uma conversa ou todas) pela interface, com confirmação simples. Menores com conta têm o mesmo comportamento, com as mesmas restrições da interface (PQ-026).
+O histórico é **por usuário**: só a própria pessoa vê as suas conversas (nem administradores). Fica guardado por **90 dias** e a pessoa pode **apagar** (uma conversa ou todas) pela interface, com confirmação simples. Dependentes com conta têm o mesmo comportamento, com as mesmas restrições da interface (PQ-026).
 
 ## 4. Composer
 
@@ -105,7 +105,7 @@ O histórico é **por usuário**: só a própria pessoa vê as suas conversas (n
 ## Perguntas em aberto
 
 1. Tabela final de níveis de risco por ferramenta (depende de `01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites`).
-2. Menores com conta Google vinculada: decidido (PQ-026): usam o assistente com as mesmas restrições da interface (não alteram metas, não convidam, não saem).
+2. Dependentes com conta Google vinculada: decidido (PQ-026): usam o assistente com as mesmas restrições da interface (não alteram metas, não convidam, não saem).
 3. Histórico de conversas: decidido (PQ-039): por usuário, só ele vê, 90 dias, pode apagar. Falta decidir se o usuário pode também desativar o histórico (privacidade; ver [`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md)).
 4. Botão próprio de voz (gravação + transcrição) ou só o ditado do teclado?
 5. Painel de apoio do assistente em telas grandes (seção 5).

@@ -10,9 +10,9 @@ atualizado: 2026-12-07
 
 ### FL-SAU-TREINO-01 — Ver treinos e o plano da semana
 
-- Ator principal: membro (o dono; ou responsável pelo menor).
+- Ator principal: membro (o dono; ou responsável pelo dependente).
 - Requisitos: RF-SAU-TREINO-001, -002, -006, -008.
-- Pré-condições: aba Saúde, segmento "Treinos" (protótipo `Saude.dc.html`). Para menor, parte do perfil do menor.
+- Pré-condições: aba Saúde, segmento "Treinos" (protótipo `Saude.dc.html`). Para dependente, parte do perfil do dependente.
 
 **Caminho feliz**
 1. O app mostra a faixa da semana (Seg a Dom, com a letra do treino de cada dia) e o "Próximo treino" com os exercícios.
@@ -44,7 +44,7 @@ atualizado: 2026-12-07
 
 ### FL-SAU-TREINO-03 — Fazer e registrar uma sessão
 
-- Ator principal: membro (o próprio, inclusive menor com conta).
+- Ator principal: membro (o próprio, inclusive dependente com conta).
 - Requisitos: RF-SAU-TREINO-007.
 - Gatilho: toca em "Iniciar treino" [sugestão SAU-P-04].
 

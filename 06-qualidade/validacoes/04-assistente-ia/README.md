@@ -32,7 +32,7 @@ Registros: 0 de 28 RFs; a revalidar: 0.
 | RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | não iniciado | — | — | — |
 | RF-IA-LIMITES-004 | Níveis de confirmação | não iniciado | — | — | — |
 | RF-IA-LIMITES-005 | Como a confirmação acontece | não iniciado | — | — | — |
-| RF-IA-LIMITES-006 | Ações em nome de menor só pelo responsável | não iniciado | — | — | — |
+| RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | não iniciado | — | — | — |
 | RF-IA-LIMITES-007 | Dados de outro adulto (sem restrição entre adultos) | não iniciado | — | — | — |
 | RF-IA-LIMITES-008 | Auditoria das ações do assistente | não iniciado | — | — | — |
 | RF-IA-LIMITES-009 | Conteúdo não é instrução | não iniciado | — | — | — |

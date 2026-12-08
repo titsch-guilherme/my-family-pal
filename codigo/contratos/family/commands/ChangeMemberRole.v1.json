@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/ChangeMemberRole.v1.json",
+  "title": "ChangeMemberRole",
+  "description": "Promove ou retira o papel de administrador de um adulto ativo.",
+  "x-contract": {
+    "id": "CMD-ChangeMemberRole",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/ChangeMemberRole",
+    "authorization": "admin (nunca deixa a família sem admin)",
+    "events": [
+      "EVT-MemberRoleChanged"
+    ],
+    "requirements": [
+      "RF-IDF-FAMILIA-004",
+      "RF-IDF-FAMILIA-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "promote_member_to_admin | revoke_admin_role",
+    "confirmation": "simple",
+    "description": "Muda o papel de um adulto ativo entre administrador e membro."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "member"
+      ]
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "role"
+  ]
+}

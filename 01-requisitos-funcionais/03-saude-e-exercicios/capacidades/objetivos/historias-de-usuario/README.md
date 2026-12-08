@@ -54,9 +54,9 @@ Cenário: Alvo igual ao valor atual
   Quando o alvo é igual ao valor inicial
   Então o app recusa e explica que o alvo precisa ser diferente
 
-Cenário: Menor com conta vinculada
-  Dado que o usuário é menor com conta vinculada
-  Então "Novo objetivo" não é oferecido (decidido em 2026-12-07, PQ-026)
+Cenário: Dependente com conta vinculada
+  Dado que o usuário é dependente com conta vinculada
+  Então "Novo objetivo" é oferecido só para o próprio perfil (revisto em 2026-12-08, revisão r01)
 ```
 
 ### RF-SAU-OBJETIVO-003 — Ver andamento do objetivo
@@ -136,9 +136,9 @@ Cenário: Objetivo com histórico
   E exige confirmação reforçada
 ```
 
-### RF-SAU-OBJETIVO-007 — Gerenciar os objetivos de um menor
+### RF-SAU-OBJETIVO-007 — Gerenciar os objetivos de um dependente
 
-**Como** responsável, **quero** criar, editar e excluir os objetivos do menor, **para** gerenciá-lo com total autonomia.
+**Como** responsável, **quero** criar, editar e excluir os objetivos do dependente, **para** gerenciá-lo com total autonomia.
 
 - Origem: pedido (iteração 3); [sugestão SAU-P-11]. Regras: `RN-SAU-OBJETIVO-002`, `-009`; `RN-IDF-MEMBRO-005`.
 
@@ -149,10 +149,10 @@ Cenário: Responsável cria o objetivo
   Então o objetivo é criado para o Pedro, sem aprovação dele
 
 Cenário: Aviso de saúde
-  Quando o objetivo é de um menor
+  Quando o objetivo é de um dependente
   Então o app mostra o aviso de que não substitui profissional de saúde [sugestão SAU-P-11]
 
-Cenário: Menor com conta vinculada
+Cenário: Dependente com conta vinculada
   Dado que "Theo" tem conta vinculada
-  Então ele vê os objetivos dele, mas não os altera
+  Então ele vê e altera os objetivos dele (revisto em 2026-12-08, revisão r01)
 ```

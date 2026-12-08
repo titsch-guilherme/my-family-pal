@@ -55,7 +55,7 @@ Cenário: Sem atalho de dados
 ```gherkin
 Cenário: Membro não vê ferramentas de administrador
   Dado que o usuário do chat tem papel Membro
-  Então as ferramentas create_invite, cancel_invite, remove_member, promote_member_to_admin e add_minor_member não são oferecidas ao assistente na conversa
+  Então as ferramentas create_invite, cancel_invite, remove_member, promote_member_to_admin e add_dependent_member não são oferecidas ao assistente na conversa
 
 Cenário: Mudança de papel durante a conversa
   Dado que o usuário foi promovido a administrador durante a conversa

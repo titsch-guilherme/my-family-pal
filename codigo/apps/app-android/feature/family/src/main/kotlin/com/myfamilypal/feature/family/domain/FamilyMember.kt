@@ -1,6 +1,6 @@
 package com.myfamilypal.feature.family.domain
 
-enum class MemberKind { Adult, Minor }
+enum class MemberKind { Adult, Dependent }
 
 enum class MemberRole { Admin, Member }
 

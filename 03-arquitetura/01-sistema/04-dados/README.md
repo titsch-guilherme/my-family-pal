@@ -10,7 +10,7 @@ atualizado: 2026-12-07
 
 Modelo conceitual, dono de cada dado, estratégia de persistência, isolamento por família, classificação e retenção.
 
-> Dados de saúde e de menores são **sensíveis**. Todo tratamento segue `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/`.
+> Dados de saúde e de dependentes são **sensíveis**. Todo tratamento segue `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/`.
 
 Decisão de persistência: [ADR-0020](../02-decisoes-adr/0020-persistencia-dynamodb-tabela-por-servico.md). Eventos e projeções: [`03-arquitetura/01-sistema/03-cqrs-e-eventos`](../03-cqrs-e-eventos/README.md).
 
@@ -22,7 +22,7 @@ erDiagram
   FAMILY ||--|{ MEMBER : tem
   FAMILY ||--o{ INVITE : emite
   MEMBER ||--o{ GUARDIANSHIP : "é responsável"
-  MEMBER ||--o| GUARDIANSHIP : "é gerenciado (menor)"
+  MEMBER ||--o| GUARDIANSHIP : "é gerenciado (dependente)"
   INVITE }o--o| MEMBER : "vincula conta a (type=link)"
 
   FAMILY ||--o{ RECIPE : "catálogo da família"
@@ -49,8 +49,8 @@ erDiagram
 |---|---|---|
 | `UserAccount` (vínculo de conta) | `userId` (ULID interno), `cognitoSub`, `provider` (`google`), e-mail, nome de exibição, `locale`, `unitSystem`, `createdAt`, `status` | Um por pessoa com login. O `userId` interno desacopla o domínio do `sub` do Cognito (troca de pool/ambiente não muda IDs de domínio) |
 | `Family` | `familyId`, `name`, `timeZone` (IANA, ex.: `America/New_York`), `createdBy`, `createdAt`, `status` | Unidade de isolamento (tenant). `timeZone` define o "dia" e a semana do cardápio (seção 6) |
-| `Member` | `memberId`, `familyId`, `displayName`, `kind` (`adult`/`minor`), `role` (`admin`/`member`; vazio quando `kind=minor`), `status` (`pending`/`active`/`removed`), `accountLink?` (menor: `none`/`pending`/`linked`), `userId?` | Espelha `RN-IDF-MEMBRO-001` (tipo, papel, status, conta Google). Membro existe sem conta (menor gerenciado, `status=active`). `userId` preenchido quando há conta vinculada |
-| `Guardianship` | `minorMemberId`, `guardianMemberId` | Quem gerencia o perfil do menor (autonomia total sobre o perfil) |
+| `Member` | `memberId`, `familyId`, `displayName`, `kind` (`adult`/`dependent`), `role` (`admin`/`member`; vazio quando `kind=dependent`), `status` (`pending`/`active`/`removed`), `accountLink?` (dependente: `none`/`pending`/`linked`), `userId?` | Espelha `RN-IDF-MEMBRO-001` (tipo, papel, status, conta Google). Membro existe sem conta (dependente, `status=active`). `userId` preenchido quando há conta vinculada |
+| `Guardianship` | `dependentMemberId`, `guardianMemberId` | Quem gerencia o perfil do dependente (autonomia total sobre o perfil) |
 | `Invite` | `inviteId`, `familyId`, `type` (`join`/`link`), `targetMemberId?`, `invitedName`, `tokenHash`, `createdBy`, `expiresAt`, `status`, `acceptedByUserId?` | Token nunca armazenado em claro. Para "compartilhar de novo" reutilizar o mesmo link (`RN-IDF-CONVITE-010`), o catálogo propõe guardar também o token cifrado com a CMK, lido só por `QRY-GetInviteShareLink` — pendente de decisão (ver `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md`) |
 
 Papéis (`role`) e regras de autorização: [`03-arquitetura/01-sistema/05-seguranca-e-autenticacao`](../05-seguranca-e-autenticacao/README.md). Os nomes devem coincidir com o glossário (`00-visao/glossario`).
@@ -62,7 +62,7 @@ Papéis (`role`) e regras de autorização: [`03-arquitetura/01-sistema/05-segur
 | `FoodBase` | Catálogo base de alimentos (fonte externa importada/consultada; ver `03-arquitetura/01-sistema/06-integracoes`), com código de barras opcional e composição nutricional por 100 g em SI. Guarda `source` (`usda_fdc`, `open_food_facts`, `taco`, `tbca`), `sourceId`, mercado de origem (`US`, `BR`) e idioma do nome. Global, não pertence a família. EUA primeiro (PQ-147) |
 | `Food` | Alimento cadastrado pela família |
 | `Recipe` / `RecipeIngredient` | Receita do catálogo da família, ingredientes e porções; macros calculados |
-| `MacroTarget` | Meta de macronutrientes por membro (inclusive menor gerenciado) |
+| `MacroTarget` | Meta de macronutrientes por membro (inclusive dependente) |
 | `WeeklyMenu` / `MenuMeal` | Cardápio semanal único da família e suas refeições |
 | Projeção `FamilyMembersView` | Cópia mínima dos membros (de eventos do serviço de identidade) para planejar o cardápio |
 
@@ -88,7 +88,7 @@ O `api-agente` **não** guarda cópia de dados de domínio; consulta os serviço
 
 | Dado | Dono (único que escreve) | Quem lê | Como lê |
 |---|---|---|---|
-| Conta, família, membro, menor, convite, papel | `servico-identidade-familia` | Clientes, `api-agente`, outros serviços | Queries; outros serviços por projeção própria via eventos |
+| Conta, família, membro, dependente, convite, papel | `servico-identidade-familia` | Clientes, `api-agente`, outros serviços | Queries; outros serviços por projeção própria via eventos |
 | Claims de família/papel no token | `servico-identidade-familia` (gatilho pre-token generation) | Cognito → clientes e serviços | Token |
 | Alimentos, receitas, metas de macros, cardápio | `servico-alimentacao` | Clientes, `api-agente` | Queries |
 | Catálogo base de alimentos | `servico-alimentacao` (curadoria pelo backoffice) | Clientes, `api-agente` | Queries |
@@ -108,7 +108,7 @@ Regra: **nenhum serviço lê a tabela de outro**. Precisa do dado? Consome event
 | Estado vs event sourcing | **Estado atual + eventos de saída (outbox)**. Não é event sourcing: o estado do agregado é a fonte da verdade; os eventos ficam retidos para publicação, replay de projeções e auditoria |
 | Publicação | DynamoDB Streams da tabela de escrita → EventBridge Pipes (filtra itens de evento) → barramento do ambiente (ADR-0019) |
 | Backups | Point-in-time recovery (PITR) ligado nas tabelas de escrita e na do agente; projeções podem ser reconstruídas por replay |
-| Criptografia | Em repouso sempre. Chave KMS gerenciada pelo cliente (CMK) por serviço nas tabelas com dados sensíveis (`saude`, `identidade-familia` — menores —, `api-agente`); chave gerenciada pela AWS nas demais. Em trânsito: TLS |
+| Criptografia | Em repouso sempre. Chave KMS gerenciada pelo cliente (CMK) por serviço nas tabelas com dados sensíveis (`saude`, `identidade-familia` — dependentes —, `api-agente`); chave gerenciada pela AWS nas demais. Em trânsito: TLS |
 | Arquivos | S3 privado, bucket por ambiente, prefixo por família (`families/<familyId>/...`), criptografia SSE-KMS, acesso só por URL pré-assinada emitida pelo serviço dono |
 | Alternativa relacional | Aurora Serverless v2 (PostgreSQL) só quando um serviço precisar de consultas relacionais/analíticas que a modelagem DynamoDB não atenda — exige ADR próprio (custo mínimo maior que zero) |
 | Busca textual | Não prevista no MVP. Se necessária (ex.: busca de alimentos por nome em grande catálogo), avaliar em ADR (ex.: índice em DynamoDB com prefixos, OpenSearch Serverless — custo mínimo relevante) |
@@ -121,7 +121,7 @@ Exemplo para `mfp-<env>-identidade-familia-write`:
 |---|---|---|---|
 | Família | `FAMILY#<familyId>` | `META` | — |
 | Membro | `FAMILY#<familyId>` | `MEMBER#<memberId>` | `USER#<userId>` / `FAMILY#<familyId>` (famílias de um usuário) |
-| Responsável | `FAMILY#<familyId>` | `GUARDIAN#<minorId>#<guardianId>` | — |
+| Responsável | `FAMILY#<familyId>` | `GUARDIAN#<dependentId>#<guardianId>` | — |
 | Convite | `FAMILY#<familyId>` | `INVITE#<inviteId>` | `INVITETOKEN#<tokenHash>` / `INVITE` |
 | Conta | `USER#<userId>` | `META` | `SUB#<cognitoSub>` / `USER` |
 | Evento (outbox) | `FAMILY#<familyId>` | `EVENT#<ulid>` | — (TTL) |
@@ -140,9 +140,9 @@ Regras de isolamento:
 | Pública | Conteúdo da landing, catálogo base de alimentos | Sem restrição |
 | Interna | Métricas agregadas, configurações, feature toggles | Só equipe |
 | Pessoal (PII) | Nome, e-mail, conta Google, nome de convidado, receitas e cardápio da família | Acesso restrito à família; fora de logs (mascarar); exportável e apagável (LGPD) |
-| **Sensível** | Dados de saúde (metas corporais, peso, medidas, treinos, progresso, metas de macros), **qualquer dado de menor**, conversas com o assistente | Tudo de PII + CMK, nunca em payload de evento além do necessário (por referência), nunca em logs, nunca enviado ao LLM além do necessário à tarefa, consentimento explícito (a definir em RNF), acesso do backoffice só com justificativa e auditoria |
+| **Sensível** | Dados de saúde (metas corporais, peso, medidas, treinos, progresso, metas de macros), **qualquer dado de dependente**, conversas com o assistente | Tudo de PII + CMK, nunca em payload de evento além do necessário (por referência), nunca em logs, nunca enviado ao LLM além do necessário à tarefa, consentimento explícito (a definir em RNF), acesso do backoffice só com justificativa e auditoria |
 
-Menores: a LGPD (art. 14) exige tratamento no melhor interesse da criança/adolescente e consentimento específico de pelo menos um dos pais ou responsável. O fluxo de `CMD-AddManagedMinor` deve registrar esse consentimento (pergunta 1).
+Dependentes: a LGPD (art. 14) exige tratamento no melhor interesse da criança/adolescente e consentimento específico de pelo menos um dos pais ou responsável. O fluxo de `CMD-AddDependent` deve registrar esse consentimento (pergunta 1).
 
 ## 5. Retenção (proposta — precisa de validação jurídica e RNF)
 
@@ -175,7 +175,7 @@ Decisão do responsável (PQ-147, PQ-001): **multi-idioma desde o início** e **
 
 ## Perguntas em aberto
 
-1. Como e quando registrar o consentimento do responsável para dados de menores e o consentimento para dados de saúde (texto, versão, revogação)?
+1. Como e quando registrar o consentimento do responsável para dados de dependentes e o consentimento para dados de saúde (texto, versão, revogação)?
 2. Prazos de retenção acima são aceitáveis do ponto de vista jurídico/LGPD? Há obrigação de guarda mínima de algum dado?
 3. O backoffice pode ver conversas do assistente para monitoramento (`01-requisitos-funcionais/05-backoffice/capacidades/monitoramento-do-assistente`)? Se sim, com que anonimização?
 4. ~~Residência de dados~~ — **respondida:** região primária `us-east-1` (PQ-067, ADR-0002); dados ficam nos EUA, e para usuários brasileiros há transferência internacional (LGPD art. 33; validação jurídica adiada, PQ-050). Inferência do LLM na região primária (PQ-053).

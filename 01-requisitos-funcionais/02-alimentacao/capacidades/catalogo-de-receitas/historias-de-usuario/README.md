@@ -41,7 +41,7 @@ Cenário: Detalhe
   Então vê categoria, tempo de preparo, porções, a lista de ingredientes com quantidades e o modo de preparo
   E vê calorias e macros por porção (RF-ALI-RECEITA-006)
 
-Cenário: Menor com conta vinculada
+Cenário: Dependente com conta vinculada
   Então ele vê a receita, sem as ações de editar e excluir (decidido em 2026-12-07, PQ-026)
 ```
 
@@ -69,7 +69,7 @@ Cenário: Ingrediente inexistente
   Então o app oferece "Cadastrar alimento" sem perder a receita em edição (RF-ALI-ALIMENTO-005)
 
 Cenário: Sem permissão
-  Dado que o usuário é menor com conta vinculada
+  Dado que o usuário é dependente com conta vinculada
   Então "Nova receita" não é oferecido
 ```
 

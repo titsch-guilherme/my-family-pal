@@ -241,6 +241,10 @@ select.mfp-field__input { appearance: none; -webkit-appearance: none; padding-ri
 .mfp-dialog .mfp-field__input[readonly],
 .mfp-sheet .mfp-field__input[readonly] { background: transparent; border-color: var(--mfp-border-default); }
 .mfp-field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--mfp-space-3); }
+/* Unidade de medida dentro do campo (texto real, traduzido e anunciado junto do rótulo) */
+.mfp-field__unit { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font: 500 16px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); pointer-events: none; }
+.mfp-field--unit .mfp-field__input { padding-right: 56px; text-align: end; font-variant-numeric: tabular-nums; }
+.mfp-field__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--mfp-space-2); }
 
 /* ---------------------------------------------------------------- Checkbox */
 
@@ -732,4 +736,18 @@ a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { backg
   .mfp-button, .mfp-chip, .mfp-segmented__item, .mfp-icon-button, .mfp-list-item, .mfp-card { border: 1px solid ButtonText; }
   .mfp-checkbox__input:checked + .mfp-checkbox__box { background: Highlight; border-color: Highlight; }
   .mfp-tab-bar__item[aria-current="page"], .mfp-nav-rail__item[aria-current="page"] { outline: 2px solid Highlight; }
+}
+
+/* ActionDock: ação primária da tela fixa no rodapé, sempre visível e ao alcance do polegar (revisão r01, 2026-12-08) */
+.mfp-action-dock {
+  position: relative; z-index: 5; flex: none; display: flex; justify-content: center; gap: var(--mfp-space-3);
+  padding: var(--mfp-space-3) var(--mfp-space-4) calc(var(--mfp-space-3) + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--mfp-bg-app) 72%, color-mix(in srgb, var(--mfp-bg-app) 0%, transparent));
+}
+.mfp-action-dock > .mfp-button { flex: 1; box-shadow: var(--mfp-shadow-raised); }
+.mfp-action-dock--with-tabbar { padding-bottom: var(--mfp-space-3); }
+.mfp-action-dock--overlay { position: absolute; left: 0; right: 0; bottom: 0; }
+@media (min-width: 600px) {
+  .mfp-action-dock { justify-content: flex-end; padding-inline: var(--mfp-space-6); }
+  .mfp-action-dock > .mfp-button { flex: none; min-width: 220px; }
 }

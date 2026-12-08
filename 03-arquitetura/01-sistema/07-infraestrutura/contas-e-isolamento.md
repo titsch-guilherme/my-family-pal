@@ -157,7 +157,7 @@ Resumo (decisão e análise completa em [ADR-0002](../02-decisoes-adr/0002-regia
 | `mfp-shared` | `us-east-1` | Zona Route 53 do apex (global), artefatos compartilhados |
 | `mfp-dev` / `mfp-prod` | `us-east-1` | Workload completo do ambiente e edge |
 
-A proposta anterior (`sa-east-1` como primária, `us-east-1` só para o edge) foi substituída; a comparação fica no [ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md). Consequências de conformidade (dados nos EUA, transferência internacional na LGPD para usuários brasileiros, COPPA para menores) estão no mesmo ADR e no RNF de privacidade.
+A proposta anterior (`sa-east-1` como primária, `us-east-1` só para o edge) foi substituída; a comparação fica no [ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md). Consequências de conformidade (dados nos EUA, transferência internacional na LGPD para usuários brasileiros, COPPA para dependentes) estão no mesmo ADR e no RNF de privacidade.
 
 ## Perguntas em aberto
 

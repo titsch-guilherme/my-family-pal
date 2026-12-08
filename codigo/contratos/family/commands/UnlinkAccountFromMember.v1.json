@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/UnlinkAccountFromMember.v1.json",
+  "title": "UnlinkAccountFromMember",
+  "description": "Desfaz o vínculo da conta Google de um dependente.",
+  "x-contract": {
+    "id": "CMD-UnlinkAccountFromMember",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/UnlinkAccountFromMember",
+    "authorization": "guardian do dependente",
+    "events": [
+      "EVT-AccountUnlinkedFromMember"
+    ],
+    "requirements": [
+      "RF-IDF-MEMBRO-006"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "unlink_dependent_account",
+    "confirmation": "simple",
+    "description": "Desvincula a conta Google do dependente; o perfil continua."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId"
+  ]
+}

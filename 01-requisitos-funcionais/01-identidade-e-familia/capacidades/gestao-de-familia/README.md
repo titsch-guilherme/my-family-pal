@@ -1,9 +1,9 @@
 ---
 id: CAP-IDF-FAMILIA
-status: rascunho
+status: aprovado   # aprovada na r02 (2026-12-08)
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, api-agente, servico-identidade-familia]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # gestao-de-familia
@@ -20,14 +20,14 @@ Usuário sem família (cria a primeira), administrador, membro adulto, assistent
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IDF-FAMILIA-001 | Criar a primeira família | (decidido em 2026-12-07, PQ-022) | rascunho |
-| RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | pedido (iteração 3), protótipo `Familia` | rascunho |
-| RF-IDF-FAMILIA-003 | Nome da família | [sugestão IDF-P-10] | rascunho |
-| RF-IDF-FAMILIA-004 | Promover membro a administrador | (decidido em 2026-12-07, PQ-024) | rascunho |
-| RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | (decidido em 2026-12-07, PQ-024) | rascunho |
-| RF-IDF-FAMILIA-006 | Remover membro adulto | derivado (gestão de membros) | rascunho |
-| RF-IDF-FAMILIA-007 | Remover perfil de menor | derivado; efeito nos dados é [sugestão IDF-P-11] | rascunho |
-| RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | derivado; (decidido em 2026-12-07, PQ-024 e PQ-030), [sugestão IDF-P-11] | rascunho |
+| RF-IDF-FAMILIA-001 | Criar a primeira família | (decidido em 2026-12-07, PQ-022) | aprovado |
+| RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | pedido (iteração 3), protótipo `Familia` | aprovado |
+| RF-IDF-FAMILIA-003 | Nome da família | (decidido em 2026-12-08, PQ-032) | aprovado |
+| RF-IDF-FAMILIA-004 | Promover membro a administrador | (decidido em 2026-12-07, PQ-024) | aprovado |
+| RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | (decidido em 2026-12-07, PQ-024) | aprovado |
+| RF-IDF-FAMILIA-006 | Remover membro adulto | derivado (gestão de membros) | aprovado |
+| RF-IDF-FAMILIA-007 | Remover perfil de dependente | derivado; efeito nos dados é (decidido em 2026-12-08, PQ-029) | aprovado |
+| RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | derivado; (decidido em 2026-12-07, PQ-024 e PQ-030), (decidido em 2026-12-08, PQ-029) | aprovado |
 
 ## Documentos
 
@@ -38,6 +38,6 @@ Usuário sem família (cria a primeira), administrador, membro adulto, assistent
 
 ## Relações
 
-- Design: `05-design/telas/2-em-revisao/identidade-e-familia/Familia/Familia.dc.html`. A tela "Criar sua família" ainda não foi desenhada.
-- RNF: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (exclusão e retenção de dados de quem sai, é removido, ou de menor removido), `02-requisitos-nao-funcionais/01-sistema/seguranca` (perda de acesso imediata).
+- Design: `05-design/telas/3-aprovado/identidade-e-familia/Familia/Familia.dc.html`. A tela "Criar sua família" ainda não foi desenhada.
+- RNF: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (exclusão e retenção de dados de quem sai, é removido, ou de dependente removido), `02-requisitos-nao-funcionais/01-sistema/seguranca` (perda de acesso imediata).
 - Modelo de membro, papéis e matriz de permissões: `cadastro-de-membros` (`RN-IDF-MEMBRO-001`, `RN-IDF-MEMBRO-012`).

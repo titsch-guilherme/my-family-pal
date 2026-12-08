@@ -93,7 +93,7 @@ Catálogo de módulos, camadas e versões de toolchain: [`09-modulos-e-camadas`]
 | ADR | Título | Status |
 |---|---|---|
 | [ADR-0031](0031-apps-mobile-multi-modulares.md) | Apps mobile multi-modulares: módulos `core` + `feature`, camadas hexagonais; Kotlin 2.5 / Swift 6.4.3 | `proposto` — aguardando revisão |
-| [ADR-0032](0032-frontends-web-react-hexagonal-e-microfrontends.md) | Frontends web: React 19.3.1 em Node 26.14.0, hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2 | `proposto` — aguardando revisão |
+| [ADR-0032](0032-frontends-web-react-hexagonal-e-microfrontends.md) | Frontends web: React 19.3.1 em Node 26.14.0, hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2 | `aprovado` (2026-12-08, revisão holística) |
 | [ADR-0033](0033-microsservicos-fastify-hexagonal.md) | Microsserviços: Fastify 5.12.8 em Node 26.14.0, hexagonal, em Lambda via `@fastify/aws-lambda`; template de serviço | `proposto` — aguardando revisão |
 | [ADR-0034](0034-monorepo-js-pnpm-node-26.md) | Monorepo JS/TS: pnpm workspaces em `codigo/`, Node 26.14.0 fixado, TypeScript 7, Vitest, versões exatas | `proposto` — aguardando revisão |
 

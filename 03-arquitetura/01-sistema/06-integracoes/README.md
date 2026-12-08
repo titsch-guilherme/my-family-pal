@@ -32,7 +32,7 @@ aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 
 ## 2. Convites: share nativo, links universais e deferred deep link
 
-Fluxo do protótipo (`05-design/telas/identidade-e-familia.md`): quem convida informa nome (e se é menor); o app gera o link e abre a folha de compartilhamento do OS; o usuário escolhe o canal (WhatsApp, SMS, e-mail...). **Não há integração de servidor com provedores de SMS, WhatsApp ou e-mail** para convites.
+Fluxo do protótipo (`05-design/telas/identidade-e-familia.md`): quem convida informa nome (e se é dependente); o app gera o link e abre a folha de compartilhamento do OS; o usuário escolhe o canal (WhatsApp, SMS, e-mail...). **Não há integração de servidor com provedores de SMS, WhatsApp ou e-mail** para convites.
 
 ### Link
 
@@ -75,7 +75,7 @@ flowchart TD
 | Produto | Uso proposto | Observação |
 |---|---|---|
 | Crashlytics | Falhas e ANRs dos apps | Sem PII nos logs customizados |
-| Analytics | Eventos de produto | Consentimento e minimização; sem dados de saúde; cuidado com usuários menores (pergunta 4). Taxonomia de eventos alinhada com o GA4 da web (mesmo produto Google Analytics) |
+| Analytics | Eventos de produto | Consentimento e minimização; sem dados de saúde; cuidado com usuários dependentes (pergunta 4). Taxonomia de eventos alinhada com o GA4 da web (mesmo produto Google Analytics) |
 | Remote Config | Possível fornecedor de feature toggles mobile | Decisão em `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles` |
 | App Distribution | Builds `dev` para testadores | Alternativa: trilha interna do Play e TestFlight |
 | Cloud Messaging (FCM) | Push (futuro: lembretes, convite aceito) | Para iOS, FCM entrega via APNs; exige chave APNs |
@@ -126,7 +126,7 @@ Proposta de integração (a confirmar em ADR na implementação):
 | Identificador (proposta) | `com.myfamilypal.app` (dev: `.dev`) | `com.myfamilypal.app` (dev: `.dev`) |
 | Assinatura | Play App Signing (impressão vai no `assetlinks.json`) | Certificados do Apple Developer Program |
 | Testes | Trilhas interna/fechada | TestFlight |
-| Requisitos que afetam a arquitetura | Seção de segurança de dados; exclusão de conta no app **e** por link web; políticas para apps com menores (pergunta 4) | Rótulos de privacidade; exclusão de conta no app; diretriz 4.8: app com login exclusivo por conta de terceiro (Google) deve oferecer também uma opção de login equivalente com proteção de privacidade (ex.: Sign in with Apple) — **risco de rejeição**, verificar a regra vigente (pergunta 2) |
+| Requisitos que afetam a arquitetura | Seção de segurança de dados; exclusão de conta no app **e** por link web; políticas para apps com dependentes (pergunta 4) | Rótulos de privacidade; exclusão de conta no app; diretriz 4.8: app com login exclusivo por conta de terceiro (Google) deve oferecer também uma opção de login equivalente com proteção de privacidade (ex.: Sign in with Apple) — **risco de rejeição**, verificar a regra vigente (pergunta 2) |
 
 A exclusão de conta é atendida por `CMD-DeleteUserAccount` (app) e por uma página web autenticada no `web-app`.
 
@@ -140,6 +140,6 @@ A exclusão de conta é atendida por `CMD-DeleteUserAccount` (app) e por uma pá
 1. ~~A UX de login em aba de navegador é aceitável?~~ — **respondida (PQ-060):** sim, Cognito managed login.
 2. A diretriz 4.8 da App Store provavelmente exige uma alternativa ao login só com Google (ex.: Sign in with Apple). **Resposta parcial (PQ-059):** o responsável pediu um item de backlog separado para login com e-mail e senha, vinculação de conta Google a usuário existente e criação de senha para usuário Google (mitigação); Sign in with Apple não foi decidido. Verificar a regra vigente antes de publicar.
 3. Fonte da base de alimentos — **direção respondida (PQ-147):** catálogo dos EUA primeiro (USDA FoodData Central + Open Food Facts). Continua aberto: as obrigações da ODbL (Open Food Facts) são aceitáveis para o negócio?
-4. Menores com conta vinculada usarão o app: isso enquadra o app nas políticas de público infantil do Google Play/App Store e restringe analytics?
+4. Dependentes com conta vinculada usarão o app: isso enquadra o app nas políticas de público infantil do Google Play/App Store e restringe analytics?
 5. Provedor de LLM e modelo — **adiado** (ADR-0024) até a implementação do `api-agente`; região respondida (`us-east-1`, PQ-053/PQ-067).
 6. O catálogo base deve ser traduzido (nomes de alimentos do USDA em português para usuários pt-BR, e TACO/TBCA em inglês), ou fica no idioma da fonte com busca nos dois idiomas?

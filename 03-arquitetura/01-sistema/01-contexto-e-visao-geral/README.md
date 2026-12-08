@@ -26,8 +26,8 @@ Os diagramas Mermaid abaixo são a versão textual e devem ser mantidos coerente
 |---|---|---|
 | Visitante | Pessoa conhecendo o produto | Landing page em `my-family-pal.com` |
 | Membro adulto da família | Usuário autenticado com conta Google | Apps Android/iOS, `web-app` em `/app`, assistente |
-| Administrador da família | Membro adulto com permissão de gerir a família (convidar, gerenciar menores, promover) | Mesmos canais do membro |
-| Menor (perfil gerenciado) | Membro sem login próprio; gerido pelo responsável. Pode vincular conta Google depois | Indiretamente, pelo responsável; após vínculo, pelos apps |
+| Administrador da família | Membro adulto com permissão de gerir a família (convidar, gerenciar dependentes, promover) | Mesmos canais do membro |
+| Dependente (perfil gerenciado) | Membro sem login próprio; gerido pelo responsável. Pode vincular conta Google depois | Indiretamente, pelo responsável; após vínculo, pelos apps |
 | Convidado | Pessoa que recebeu um link de convite | Abre `my-family-pal.com/invite/{token}` → app ou web |
 | Administrador do backoffice | Equipe que opera o produto | `web-admin-app` em `admin.my-family-pal.com` |
 
@@ -47,7 +47,7 @@ Os diagramas Mermaid abaixo são a versão textual e devem ser mantidos coerente
 flowchart LR
   visitante([Visitante])
   membro([Membro adulto /<br/>administrador da família])
-  menor([Menor - perfil gerenciado<br/>sem login])
+  dependente([Dependente - perfil gerenciado<br/>sem login])
   convidado([Convidado])
   backoffice([Administrador do backoffice])
 
@@ -63,7 +63,7 @@ flowchart LR
 
   visitante -->|conhece o produto| mfp
   membro -->|usa apps, web e assistente| mfp
-  membro -. gerencia .-> menor
+  membro -. gerencia .-> dependente
   convidado -->|abre link de convite| mfp
   backoffice -->|opera e modera| mfp
   membro -->|compartilha convite| share
@@ -105,7 +105,7 @@ Detalhes: [`03-arquitetura/01-sistema/05-seguranca-e-autenticacao`](../05-segura
 |---|---|---|---|
 | API Gateway (HTTP API) pública | Autorizador JWT do User Pool de clientes | `/api/*` | Porta de entrada dos commands e queries |
 | API Gateway (HTTP API) administrativa | Autorizador JWT do User Pool do backoffice | `admin.my-family-pal.com/api/*` | Rotas administrativas dos serviços (ADR-0003) |
-| `servico-identidade-familia` | Lambda command-side + query-side (Fastify hexagonal, Node 26), DynamoDB | `/api/family/*` | Usuários, famílias, membros, menores, convites, vínculo de conta; gatilho de pre-token generation |
+| `servico-identidade-familia` | Lambda command-side + query-side (Fastify hexagonal, Node 26), DynamoDB | `/api/family/*` | Usuários, famílias, membros, dependentes, convites, vínculo de conta; gatilho de pre-token generation |
 | `servico-alimentacao` | Lambda command-side + query-side (Fastify hexagonal, Node 26), DynamoDB | `/api/nutrition/*` | Alimentos, receitas, metas de macros, cardápio semanal |
 | `servico-saude` | Lambda command-side + query-side (Fastify hexagonal, Node 26), DynamoDB | `/api/health/*` | Treinos, objetivos, progresso (dado sensível) |
 | `api-agente` | Alvo: Amazon Bedrock AgentCore Runtime (sessão isolada por conversa); plano B: Lambda com response streaming (ADR-0007, sujeito a PoC). Servidor Fastify hexagonal em Node 26 (ADR-0033). DynamoDB próprio | `/agent/*` | Conversa, orquestração de ferramentas, confirmação de ações sensíveis, auditoria |

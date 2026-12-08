@@ -39,6 +39,6 @@ Operador com papel Suporte ou Administrador da plataforma; Auditor lê a trilha 
 ## Relações
 
 - Modelo de família, membro, convite e estados: `01-requisitos-funcionais/01-identidade-e-familia` (`RN-IDF-MEMBRO-001`, `RN-IDF-CONVITE-*`).
-- **Dados pessoais e de menores:** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`; acesso de operadores: `02-requisitos-nao-funcionais/01-sistema/seguranca`.
+- **Dados pessoais e de dependentes:** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`; acesso de operadores: `02-requisitos-nao-funcionais/01-sistema/seguranca`.
 - Arquitetura: `03-arquitetura/01-sistema/05-seguranca-e-autenticacao` (revogação de sessões no Cognito, usuários bloqueados).
 - Perguntas em aberto: `BKO-P-01`, `BKO-P-05` a `BKO-P-07`, `BKO-P-09`, `BKO-P-10`, `BKO-P-12` no [README do módulo](../../README.md#perguntas-em-aberto).

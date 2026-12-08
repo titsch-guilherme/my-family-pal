@@ -49,7 +49,7 @@ Notas de 1 (ruim) a 5 (ótimo). Pontuação final = soma(nota × peso) / 100.
 | **Lambda Managed Instances** | EC2 + 15% de taxa de gestão + US$ 0,20/M req. **Piso: instâncias sempre ligadas** | Bom para carga alta e estável com Savings Plans; não atende "custo zero sem uso". Fica como opção de otimização futura |
 | **ECS Fargate + ALB** | arm64: ~US$ 0,03238/vCPU-h + US$ 0,00356/GB-h; ALB ~US$ 16/mês + LCU. **Piso: ~US$ 45-70/mês por serviço com 2 tarefas para alta disponibilidade** | Sem cold start; requer VPC (e NAT ou endpoints, ou IPv4 público por tarefa); escala em minutos |
 | **ECS Express Mode** (substituto indicado para App Runner) | Sem taxa própria; paga Fargate + ALB (compartilhável por até 25 serviços). **Piso: igual ao Fargate** | Não escala a zero; simplifica a configuração do Fargate |
-| **Fargate Spot** | Até ~70% de desconto sobre Fargate. **Piso: igual ao Fargate, menor** | Tarefas podem ser interrompidas com 2 min de aviso; não serve como única capacidade de produção |
+| **Fargate Spot** | Até ~70% de desconto sobre Fargate. **Piso: igual ao Fargate, dependente** | Tarefas podem ser interrompidas com 2 min de aviso; não serve como única capacidade de produção |
 | **App Runner** | Por vCPU/GB provisionados. **Piso: > 0** | **Fechado para novos clientes desde 30/04/2026**; sem novas funcionalidades. **Eliminado** |
 | **EKS (+ Fargate ou Karpenter)** | US$ 0,10/h por cluster (~US$ 73/mês; US$ 438 em suporte estendido) + nós. **Piso: ~US$ 73/mês + nós** | Máxima portabilidade, mas operação de Kubernetes para um time de 1 pessoa |
 | **Lightsail containers** | A partir de US$ 7/mês por nó (nano). **Piso: US$ 7/mês por serviço** | Escala manual por número de nós; integração limitada com IAM/VPC/observabilidade |
@@ -93,7 +93,7 @@ Justificativa das notas que decidem:
 Justificativa das notas que decidem:
 - **C6 (streaming/WebSocket)**: todas as opções fazem streaming de texto (SSE/chunked). Só AgentCore e Fargate oferecem **WebSocket bidirecional**, útil para voz e interrupção do assistente no futuro.
 - **C7**: AgentCore mantém sessões de até 8 h; Lambda via API Gateway REST com streaming permite até 15 min por requisição (timeout ocioso de 5 min no endpoint regional), suficiente para um turno de conversa, não para uma sessão longa.
-- **C8**: AgentCore isola **cada sessão em uma microVM própria** e valida o JWT do Cognito na entrada; isso reforça a invariante de isolamento do `api-agente` e a regra de agir só com as capacidades do usuário (o token do usuário é repassado às ferramentas CQRS). Lambda isola por ambiente de execução, que é reutilizado sequencialmente por usuários diferentes (exige disciplina para não vazar estado entre invocações). Web Functions processa vários usuários no mesmo processo ao mesmo tempo (nota menor).
+- **C8**: AgentCore isola **cada sessão em uma microVM própria** e valida o JWT do Cognito na entrada; isso reforça a invariante de isolamento do `api-agente` e a regra de agir só com as capacidades do usuário (o token do usuário é repassado às ferramentas CQRS). Lambda isola por ambiente de execução, que é reutilizado sequencialmente por usuários diferentes (exige disciplina para não vazar estado entre invocações). Web Functions processa vários usuários no mesmo processo ao mesmo tempo (nota dependente).
 - **C5**: o início de sessão no AgentCore cria uma microVM; a latência precisa ser medida na PoC.
 - **C11 e C12**: AgentCore é específico da AWS e mais novo (GA em out/2025). Mitigação: o agente é escrito como um **container/servidor HTTP padrão** (contrato `/invocations` + `/ping` na porta 8080), que também roda em Lambda com Lambda Web Adapter (modo streaming). Assim o plano B não exige reescrita.
 - **Custo por turno** (ordem de grandeza): turno de 30 s com ~2 s de CPU efetiva e 1 GB. AgentCore ≈ US$ 0,0004-0,0008 (memória cobrada durante a sessão); Lambda 1 GB × 30 s ≈ US$ 0,0004 + API Gateway. Em ambos, o custo de compute é **uma ordem de grandeza menor que os tokens do LLM** do mesmo turno (tipicamente US$ 0,005-0,03), por isso C2 pesa pouco.
@@ -130,7 +130,7 @@ Leituras:
 ### Gatilhos de revisão
 
 1. Um serviço passa de **~15 req/s em média** (ou ~40 M req/mês) por 3 meses seguidos, ou sua conta de Lambda + API Gateway passa de **~US$ 70/mês** por 3 meses.
-2. Latência p99 de cold start viola o RNF de desempenho mesmo após otimização (runtime leve, SnapStart, bundle menor).
+2. Latência p99 de cold start viola o RNF de desempenho mesmo após otimização (runtime leve, SnapStart, bundle dependente).
 3. Necessidade de conexões persistentes (WebSocket) nos serviços CQRS.
 4. Lambda Web Functions disponível e madura na região primária `us-east-1` (confirmar): reavaliar para serviços com muitas requisições concorrentes de I/O (multi-concorrência reduz custo).
 5. App Runner/ECS Express ou outra oferta passa a escalar a zero.

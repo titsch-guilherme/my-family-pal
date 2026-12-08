@@ -16,7 +16,7 @@ Funcionalidades do **web-admin-app**, o backoffice em React usado pela equipe do
 
 Dar à equipe do produto as ferramentas mínimas para manter o produto saudável: curar o **catálogo base de alimentos** que todas as famílias usam, apoiar usuários e famílias no **suporte** (inclusive bloquear contas) e **monitorar o assistente** (uso, qualidade e ações auditadas). O backoffice é **independente do app da família**: tem identidade, usuários, papéis e domínio próprios. **Não é para a família** e **não é o administrador de família** (esse é um papel do app, ver `00-visao/glossario`): quem usa o backoffice é o **operador**.
 
-Princípio de privacidade: o operador trabalha com **metadados e agregados**. Dados de saúde (metas, treinos, objetivos, progresso) e conteúdo de menores **não são exibidos** no backoffice (`RN-BKO-USUARIO-002`).
+Princípio de privacidade: o operador trabalha com **metadados e agregados**. Dados de saúde (metas, treinos, objetivos, progresso) e conteúdo de dependentes **não são exibidos** no backoffice (`RN-BKO-USUARIO-002`).
 
 ## Escopo
 
@@ -89,7 +89,7 @@ Decidido em 2026-12-07 (PQ-038): além da meta de custo de LLM (US$ 1,00/famíli
 
 ## Dados sensíveis
 
-O backoffice acessa **dados pessoais** (nome, e-mail da conta Google, identificadores) e **registros de auditoria** que referenciam ações sobre dados de saúde e de menores. Regras: acesso mínimo por papel, motivo registrado para consultas individuais, mascaramento de dados de saúde e de menores, trilha imutável e retenção: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` e `seguranca`.
+O backoffice acessa **dados pessoais** (nome, e-mail da conta Google, identificadores) e **registros de auditoria** que referenciam ações sobre dados de saúde e de dependentes. Regras: acesso mínimo por papel, motivo registrado para consultas individuais, mascaramento de dados de saúde e de dependentes, trilha imutável e retenção: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` e `seguranca`.
 
 ## Perguntas em aberto
 
@@ -103,7 +103,7 @@ As linhas marcadas "Decidido em 2026-12-07" têm a resposta do responsável (rev
 | BKO-P-04 | Sugestões de produtos das famílias chegam à curadoria? | Sim, em fila "Sugestões de produtos", sem identificar a família | `RF-BKO-CATBASE-006`, `RN-BKO-CATBASE-007` |
 | BKO-P-05 | Quais ações de suporte são permitidas? | Bloquear e desbloquear usuário, revogar sessões, cancelar convite pendente. Sem impersonation e sem editar dados da família | `RF-BKO-USUARIO-004`, `-006`, `RN-BKO-USUARIO-006` |
 | BKO-P-06 | O backoffice executa pedidos de privacidade (exportar e excluir dados, direitos do titular na LGPD)? | **Decidido em 2026-12-07 (PQ-030):** sim, só o administrador da plataforma, com confirmação reforçada e prazo registrado; o usuário também pode excluir a própria conta pelo app (`RF-IDF-AUTH-010`); fluxo definido em privacidade (`IDF-P-13`) | `RF-BKO-USUARIO-008`, `RN-BKO-USUARIO-008` |
-| BKO-P-07 | O que o operador vê de uma conta e de uma família? | Metadados: identificador, nome, e-mail, datas, estados, papéis, contagens por tipo de membro, convites pendentes. Menores só como "Menor" + identificador. Nada de saúde | `RF-BKO-USUARIO-002`, `-003`, `RN-BKO-USUARIO-002` |
+| BKO-P-07 | O que o operador vê de uma conta e de uma família? | Metadados: identificador, nome, e-mail, datas, estados, papéis, contagens por tipo de membro, convites pendentes. Dependentes só como "Dependente" + identificador. Nada de saúde | `RF-BKO-USUARIO-002`, `-003`, `RN-BKO-USUARIO-002` |
 | BKO-P-08 | O operador pode ler conversas do assistente para avaliar qualidade? | Não. Só registros de auditoria minimizados. Revisão de conteúdo de conversas só com consentimento do usuário, em fase futura | `RF-BKO-ASSIST-004`, `RN-BKO-ASSIST-003` |
 | BKO-P-09 | Bloquear uma família é necessário e o que acontece com os membros? | Sim, para abuso; membros adultos perdem o acesso, dados preservados, papéis intactos; sempre com motivo | `RF-BKO-USUARIO-005`, `RN-BKO-USUARIO-005` |
 | BKO-P-10 | Retenção da trilha de auditoria dos operadores e da auditoria do assistente | Definir em privacidade e observabilidade; sugestão de 12 meses | `RN-BKO-USUARIO-007`, `RN-BKO-ASSIST-008` |

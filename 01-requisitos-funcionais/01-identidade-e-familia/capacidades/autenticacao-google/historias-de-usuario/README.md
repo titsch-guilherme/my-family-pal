@@ -35,18 +35,19 @@ Cenário: Fim da splash com sessão
 
 ### RF-IDF-AUTH-002 — Tela de introdução
 
-**Como** visitante, **quero** uma tela simples que explique o app e tenha um único jeito de entrar, **para** começar sem precisar decidir nada.
+**Como** visitante, **quero** uma tela de introdução simples, com um único jeito de entrar, **para** começar sem precisar decidir nada.
 
-- Origem: pedido (iteração 3), protótipo `05-design/telas/2-em-revisao/identidade-e-familia/Login/Login.dc.html`. Regras: `RN-IDF-AUTH-001`, `RN-IDF-AUTH-008`. Fluxo: `FL-IDF-AUTH-01`.
+- Origem: pedido (iteração 3), protótipo `05-design/telas/3-aprovado/identidade-e-familia/Login/Login.dc.html`. Regras: `RN-IDF-AUTH-001`, `RN-IDF-AUTH-008`. Fluxo: `FL-IDF-AUTH-01`.
 - Componentes: app-android, app-ios, web-app.
 
 ```gherkin
 Cenário: Conteúdo da introdução
   Dado que o visitante está na tela de introdução
-  Então ele vê o nome My Family Pal, uma frase que resume a proposta e uma prévia ilustrativa do app
+  Então ele vê o logotipo e o nome My Family Pal
   E vê um único botão de ação, "Continuar com Google"
-  E vê a orientação "Recebeu um convite? Abra o link que a pessoa enviou e ele leva você direto para a família."
+  E vê uma orientação curta para quem recebeu um convite entrar pelo link recebido
   E vê que, ao continuar, concorda com os Termos de Uso e a Política de Privacidade, com links para ambos
+  E a tela não traz textos de apresentação do produto além desses (o texto exato é do design)
 
 Cenário: Não há outros meios de entrada
   Dado que o visitante está na tela de introdução
@@ -176,15 +177,28 @@ Cenário: Sair da conta não é sair da família
 
 ### RF-IDF-AUTH-009 — Login no web-app
 
-**Como** usuário, **quero** entrar no web-app em `my-family-pal.com/app` com a mesma conta Google, **para** usar o app no computador.
+**Como** usuário, **quero** entrar no web-app em `{domínio do ambiente}/app` com a mesma conta Google, **para** usar o app no computador.
 
-- Origem: segunda iteração (web-app com funcionalidades semelhantes). Regras: `RN-IDF-AUTH-002`.
+- Origem: segunda iteração (web-app com funcionalidades semelhantes); revisão r01 (2026-12-08): o requisito vale para qualquer ambiente. Regras: `RN-IDF-AUTH-002`.
+- `{domínio do ambiente}` é o domínio do ambiente em que o web-app está publicado: `my-family-pal.com` em `prod` e `dev.my-family-pal.com` em `dev` (mapa de domínio e ambientes em `07-devops/ambientes`). O comportamento é o mesmo em todos os ambientes; no `dev`, só contas Google convidadas conseguem entrar (allowlist do ambiente).
 - Componentes: web-app.
 
 ```gherkin
-Cenário: Acesso ao web-app sem sessão
-  Dado que o visitante abre my-family-pal.com/app sem sessão
+Esquema do Cenário: Acesso ao web-app sem sessão em qualquer ambiente
+  Dado que o visitante abre <endereço> sem sessão
   Então ele vê a mesma introdução do app (sem splash) com "Continuar com Google"
+  E, ao entrar, a sessão é criada no próprio ambiente (<ambiente>), sem redirecionar para outro domínio
+
+  Exemplos:
+    | ambiente | endereço                          |
+    | prod     | https://my-family-pal.com/app     |
+    | dev      | https://dev.my-family-pal.com/app |
+
+Cenário: Conta não convidada no ambiente dev
+  Dado que o ambiente é dev
+  E a conta Google do visitante não está na lista de contas convidadas do ambiente
+  Quando ele tenta entrar com Google
+  Então o acesso é negado com uma mensagem de ambiente restrito, sem criar conta
 
 Cenário: Mesma regra de destino
   Dado que o visitante entrou com Google no web-app
@@ -214,12 +228,12 @@ Cenário: Único administrador ou único adulto ativo
   Dado que o usuário é o único administrador ou o único adulto ativo da família
   Quando ele escolhe "Excluir conta"
   Então a confirmação reforçada diz que a família deixa de existir
-  E lista quem perde o acesso (outros adultos) e o que é excluído (perfis de menores, convites e dados da família)
+  E lista quem perde o acesso (outros adultos) e o que é excluído (perfis de dependentes, convites e dados da família)
   Quando ele confirma
   Então a conta e a família são excluídas
 
-Cenário: Menor com conta vinculada
-  Dado que o usuário é menor com conta vinculada
+Cenário: Dependente com conta vinculada
+  Dado que o usuário é dependente com conta vinculada
   Então a opção "Excluir conta" não aparece
 ```
 

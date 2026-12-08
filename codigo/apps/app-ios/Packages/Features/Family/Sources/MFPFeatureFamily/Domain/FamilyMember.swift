@@ -2,7 +2,7 @@ import Foundation
 
 /// Domínio: regras puras e portas de saída. Sem UI, HTTP ou persistência.
 public enum FamilyRole: String, Equatable, Sendable {
-    case admin, adult, minor
+    case admin, adult, dependent
 }
 
 public struct FamilyMember: Equatable, Identifiable, Sendable {
@@ -14,7 +14,7 @@ public struct FamilyMember: Equatable, Identifiable, Sendable {
         self.id = id; self.displayName = displayName; self.role = role
     }
 
-    public var isMinor: Bool { role == .minor }
+    public var isDependent: Bool { role == .dependent }
 }
 
 public enum FamilyFailure: Error, Equatable, Sendable {

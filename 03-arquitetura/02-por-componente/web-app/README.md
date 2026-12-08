@@ -150,13 +150,13 @@ Cabeçalhos por comportamento `/app/*` no CloudFront (response headers policy):
 - Remotes servidos do mesmo domínio: `script-src 'self'` basta (o runtime do MF injeta `<script>` do próprio domínio). Build de produção não usa `eval`.
 - `style-src 'unsafe-inline'` é exigido hoje porque o CSS é injetado por `style-loader`; extrair CSS para arquivo (mini-css-extract-plugin) permite remover — pendência (pergunta 3).
 - HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` (`no-referrer` em `/app/invite/*`).
-- Nada sensível em `localStorage`/`IndexedDB`; dados de saúde e de menores só em memória (cache do TanStack Query), conforme [`privacidade-e-conformidade`](../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md).
+- Nada sensível em `localStorage`/`IndexedDB`; dados de saúde e de dependentes só em memória (cache do TanStack Query), conforme [`privacidade-e-conformidade`](../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md).
 
 ## 9. Observabilidade
 
 `@mfp/web-telemetry`: CloudWatch RUM (ADR-0012) atrás da porta `Telemetry`, escolhido por `config.telemetry.sink`; `pageView` com rota normalizada (`/invite/:token`), atributos saneados (sem nome, e-mail, token, dados de saúde — ADR-0014), erros só com metadados. Eventos do shell: `remote.load_ms` (por módulo), falhas de carga/contrato/render por remote, `session.unauthorized`. `traceparent` e `X-Correlation-Id` em toda requisição ([`08-observabilidade-e-feature-toggles`](../../01-sistema/08-observabilidade-e-feature-toggles/README.md)).
 
-**Google Analytics 4** (decisão do responsável, 2026-12-07; ADR-0012): eventos de produto e funil (ex.: convite aceito, família criada, primeiro cardápio), como um segundo `sink` da porta `Telemetry` ativado **só após consentimento** (Consent Mode v2); recebe apenas rota normalizada e nomes de evento, nunca dados pessoais, de saúde, de menores, token de convite ou ids de família/usuário. RUM continua com desempenho e erros técnicos. CSP: ver a seção 8.
+**Google Analytics 4** (decisão do responsável, 2026-12-07; ADR-0012): eventos de produto e funil (ex.: convite aceito, família criada, primeiro cardápio), como um segundo `sink` da porta `Telemetry` ativado **só após consentimento** (Consent Mode v2); recebe apenas rota normalizada e nomes de evento, nunca dados pessoais, de saúde, de dependentes, token de convite ou ids de família/usuário. RUM continua com desempenho e erros técnicos. CSP: ver a seção 8.
 
 ## 10. Testes
 

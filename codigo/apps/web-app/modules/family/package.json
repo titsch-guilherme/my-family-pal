@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Remote do web-app: família, membros, menores e convites (RF 01-identidade-e-familia).",
+  "description": "Remote do web-app: família, membros, dependentes e convites (RF 01-identidade-e-familia).",
   "scripts": {
     "dev": "webpack serve --mode development",
     "build": "webpack --mode production",

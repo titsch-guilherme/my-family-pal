@@ -9,7 +9,7 @@ aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 
 # servico-identidade-familia
 
-Famílias, membros, convites (módulo 01). Identidade de login é do Cognito; este serviço guarda famílias, papéis e perfis, incluindo menores sem conta Google.
+Famílias, membros, convites (módulo 01). Identidade de login é do Cognito; este serviço guarda famílias, papéis e perfis, incluindo dependentes sem conta Google.
 
 | Item | Valor |
 |---|---|

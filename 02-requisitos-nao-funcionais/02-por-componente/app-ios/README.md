@@ -7,7 +7,7 @@ atualizado: 2026-12-07
 ---
 # app-ios
 
-App nativo Swift + SwiftUI. Herda os RNF de [`../../01-sistema/`](../../01-sistema/README.md). Dados de saúde/menores: [privacidade-e-conformidade](../../01-sistema/privacidade-e-conformidade/README.md).
+App nativo Swift + SwiftUI. Herda os RNF de [`../../01-sistema/`](../../01-sistema/README.md). Dados de saúde/dependentes: [privacidade-e-conformidade](../../01-sistema/privacidade-e-conformidade/README.md).
 
 | ID | Requisito | Métrica | Meta (proposta) | Verificação | restringe | Status |
 |---|---|---|---|---|---|---|

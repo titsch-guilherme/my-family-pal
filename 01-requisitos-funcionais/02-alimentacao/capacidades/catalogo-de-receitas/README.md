@@ -14,7 +14,7 @@ Catálogo de receitas da família: cada receita tem categoria, tempo de preparo,
 
 ## Atores
 
-Administrador e membro adulto (criam, editam, excluem), menor com conta vinculada (só consulta), assistente.
+Administrador e membro adulto (criam, editam, excluem), dependente com conta vinculada (só consulta), assistente.
 
 ## Requisitos
 

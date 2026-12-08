@@ -17,7 +17,7 @@ function FamilyRow(props: { readonly family: FamilyRecord }) {
       <span className="mfp-list-item__content">
         <span className="mfp-list-item__title">{family.name}</span>
         <span className="mfp-list-item__subtitle">
-          {family.id} · {memberCountOf(family)} membros ({family.minorCount} menores) · {family.pendingInviteCount} convites pendentes
+          {family.id} · {memberCountOf(family)} membros ({family.dependentCount} dependentes) · {family.pendingInviteCount} convites pendentes
         </span>
       </span>
       <span className="mfp-list-item__trailing">

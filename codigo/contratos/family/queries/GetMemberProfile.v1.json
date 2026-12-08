@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/queries/GetMemberProfile.v1.json",
+  "title": "GetMemberProfile",
+  "description": "Perfil de um membro (sem dados de saúde).",
+  "x-contract": {
+    "id": "QRY-GetMemberProfile",
+    "service": "family",
+    "route": "GET /api/family/v1/queries/GetMemberProfile",
+    "authorization": "membro da família, conforme RN-IDF-MEMBRO-012",
+    "requirements": [
+      "RF-IDF-MEMBRO-002",
+      "RF-IDF-MEMBRO-008"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "get_member_profile",
+    "confirmation": "none",
+    "description": "Devolve o perfil de um membro; dados de saúde ficam nos serviços de alimentação e saúde."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 60 caracteres, sem espaços nas pontas."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "adult",
+            "dependent"
+          ]
+        },
+        "role": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "admin",
+                "member"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "null para dependente."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "active",
+            "removed"
+          ]
+        },
+        "hasLinkedAccount": {
+          "type": "boolean"
+        },
+        "isGuardianOf": {
+          "type": "boolean",
+          "description": "O usuário é responsável por este dependente."
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "email",
+          "description": "Só para administradores e o próprio adulto."
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "guardians": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Identificador opaco (ULID)."
+          }
+        }
+      },
+      "required": [
+        "memberId",
+        "displayName",
+        "kind",
+        "role",
+        "status"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

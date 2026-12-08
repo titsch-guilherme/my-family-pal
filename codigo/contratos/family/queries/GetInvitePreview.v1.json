@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/queries/GetInvitePreview.v1.json",
+  "title": "GetInvitePreview",
+  "description": "Resumo público do convite; a mesma resposta para expirado, usado, cancelado ou inexistente.",
+  "x-contract": {
+    "id": "QRY-GetInvitePreview",
+    "service": "family",
+    "route": "GET /api/family/v1/queries/GetInvitePreview",
+    "authorization": "anon+token (rota pública com limite de taxa)",
+    "requirements": [
+      "RF-IDF-CONVITE-004",
+      "RF-IDF-CONVITE-009",
+      "RF-IDF-CONVITE-011"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inviteToken": {
+          "type": "string",
+          "minLength": 22,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "inviteToken"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "valid"
+            },
+            "type": {
+              "enum": [
+                "join",
+                "link"
+              ]
+            },
+            "familyName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "pattern": "^\\S(.*\\S)?$",
+              "description": "1 a 60 caracteres, sem espaços nas pontas."
+            },
+            "inviterFirstName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "pattern": "^\\S(.*\\S)?$",
+              "description": "1 a 60 caracteres, sem espaços nas pontas."
+            },
+            "invitedName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "pattern": "^\\S(.*\\S)?$",
+              "description": "1 a 60 caracteres, sem espaços nas pontas."
+            }
+          },
+          "required": [
+            "state",
+            "type",
+            "familyName",
+            "inviterFirstName",
+            "invitedName"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "const": "unavailable"
+            }
+          },
+          "required": [
+            "state"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

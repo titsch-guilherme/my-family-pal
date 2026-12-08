@@ -8,7 +8,7 @@ atualizado: 2026-12-07
 
 # regras-de-negocio — objetivos
 
-Dado de saúde (e de menor): `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
+Dado de saúde (e de dependente): `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 
 ## Regras
 
@@ -21,8 +21,8 @@ Dado de saúde (e de menor): `02-requisitos-nao-funcionais/01-sistema/privacidad
 | RN-SAU-OBJETIVO-005 | **Estados:** Ativo, Concluído, Arquivado (tabela abaixo). Ao atingir o alvo, o app **avisa e oferece** concluir; não muda sozinho. | [sugestão SAU-P-10] | RF-SAU-OBJETIVO-005 |
 | RN-SAU-OBJETIVO-006 | Editar o alvo, o prazo ou o título recalcula o andamento e não altera o histórico. Editar o valor inicial não é permitido (corrija editando o primeiro registro: `RF-SAU-PROGRESSO-003`). | derivado | RF-SAU-OBJETIVO-004 |
 | RN-SAU-OBJETIVO-007 | **Excluir** apaga o objetivo e todos os seus registros de progresso, de forma irreversível. A tela informa quantos registros serão apagados e oferece "Arquivar". Confirmação **simples** se só houver o registro inicial; **reforçada** se houver outros registros. | [sugestão SAU-P-12]; `RN-IA-LIMITES-005` | RF-SAU-OBJETIVO-006 |
-| RN-SAU-OBJETIVO-008 | **Quem vê e altera:** o próprio membro adulto; o responsável, no caso de menor (autonomia total). Menor com conta vinculada vê os próprios objetivos e registra progresso, não cria nem edita. Todo adulto vê e altera objetivos, progresso e medidas de outro adulto, sem delegação (`RN-SAU-TREINO-008`). | pedido (iteração 3); (decidido em 2026-12-07, PQ-028 e PQ-144) | todos |
-| RN-SAU-OBJETIVO-009 | Em objetivos de menores, a primeira criação e a edição exibem o aviso de que o app não substitui orientação de profissional de saúde. Sem outras restrições técnicas. | [sugestão SAU-P-11] | RF-SAU-OBJETIVO-007 |
+| RN-SAU-OBJETIVO-008 | **Quem vê e altera:** o próprio membro adulto; o responsável, no caso de dependente (autonomia total). Dependente com conta vinculada vê, cria e edita os próprios objetivos e registra progresso (revisto em 2026-12-08, revisão r01). Todo adulto vê e altera objetivos, progresso e medidas de outro adulto, sem delegação (`RN-SAU-TREINO-008`). | pedido (iteração 3); (decidido em 2026-12-07, PQ-028 e PQ-144) | todos |
+| RN-SAU-OBJETIVO-009 | Em objetivos de dependentes, a primeira criação e a edição exibem o aviso de que o app não substitui orientação de profissional de saúde. Sem outras restrições técnicas. | [sugestão SAU-P-11] | RF-SAU-OBJETIVO-007 |
 
 ## Estados
 
@@ -50,4 +50,4 @@ stateDiagram-v2
 | Alvo igual ao inicial | "O alvo precisa ser diferente do valor atual." |
 | Alvo atingido | "Você atingiu o objetivo. Quer concluí-lo?" |
 | Excluir com histórico | "Os {n} registros deste objetivo também serão apagados e não dá para desfazer. Quer arquivar?" |
-| Objetivo de menor | "O My Family Pal não substitui orientação de médico ou nutricionista." |
+| Objetivo de dependente | "O My Family Pal não substitui orientação de médico ou nutricionista." |

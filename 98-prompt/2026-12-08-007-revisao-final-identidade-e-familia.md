@@ -1,0 +1,3 @@
+Revise a branch feature/revisao-requisitos-01-identidade-e-familia tanto o arquivo 10-revisoes-de-requisitos/01-identidade-e-familia/auditorias/2026-12-07-auditoria.json quanto o arquivo /Users/gcastro/projects/my-family-pal/10-revisoes-de-requisitos/01-identidade-e-familia/revisoes/2026-12-07-r01/decisoes.json. Complete tudo que está pendente na auditoria e tambem incorpore todas as decisoes tomadas em na primeira revisão, e gere uma nova auditoria e revisão dentro da mesma branch para uma revisão final
+
+<!-- Durante o trabalho, o responsável escolheu "Manter a sugestão" para a pergunta IDF-P-10 (rejeitada sem comentário na r01): a família tem nome próprio, padrão "Família de {primeiro nome}", editável por administradores (PQ-032). -->

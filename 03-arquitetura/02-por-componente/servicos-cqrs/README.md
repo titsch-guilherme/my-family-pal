@@ -12,7 +12,7 @@ Microsserviços de domínio com separação de commands e queries. Ficha operaci
 
 | Serviço | Módulo de origem | Slug no path | Dados principais |
 |---|---|---|---|
-| `servico-identidade-familia` | `01-requisitos-funcionais/01-identidade-e-familia` | `/api/family/` | Conta, família, membro, menor, convite; gatilho de pre-token generation |
+| `servico-identidade-familia` | `01-requisitos-funcionais/01-identidade-e-familia` | `/api/family/` | Conta, família, membro, dependente, convite; gatilho de pre-token generation |
 | `servico-alimentacao` | `01-requisitos-funcionais/02-alimentacao` | `/api/nutrition/` | Alimentos, catálogo base, receitas, metas de macros, cardápio |
 | `servico-saude` | `01-requisitos-funcionais/03-saude-e-exercicios` | `/api/health/` | Treinos, objetivos, progresso (**sensível**) |
 
@@ -88,7 +88,7 @@ Regras (verificadas por `tests/architecture.test.ts` de cada lado):
 |---|---|
 | identidade-familia | Gatilho **pre-token generation** do Cognito (lê a projeção `UserMembershipsView`); `QRY-GetInvitePreview` é a única rota sem login (exceção a registrar no API Gateway e no WAF); agendamento de expiração de convites (EventBridge Scheduler ou TTL + Streams) |
 | alimentacao | Integração com a base de alimentos/código de barras (`03-arquitetura/01-sistema/06-integracoes`: USDA FoodData Central e Open Food Facts primeiro, TACO/TBCA depois, PQ-147); quantidades em SI, conversão de unidades só na apresentação, cache no `FoodBase`; projeção de membros vinda de eventos de identidade; geração do cardápio possivelmente assíncrona e, se usar LLM, via chamada própria ao Bedrock (pergunta 2) |
-| saude | Tabelas com CMK; eventos sem valores de medidas (por referência); autorização por família: adultos veem e editam os dados uns dos outros, menores pelos responsáveis e por si mesmos (PQ-028/PQ-144; ver `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`); medidas em SI; exclusão de conta apaga os dados do usuário na família (PQ-030) |
+| saude | Tabelas com CMK; eventos sem valores de medidas (por referência); autorização por família: adultos veem e editam os dados uns dos outros, dependentes pelos responsáveis e por si mesmos (PQ-028/PQ-144; ver `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`); medidas em SI; exclusão de conta apaga os dados do usuário na família (PQ-030) |
 
 ## Comunicação
 

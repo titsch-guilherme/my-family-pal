@@ -20,7 +20,7 @@ export const FEATURES: readonly Feature[] = [
   {
     id: 'familia',
     title: 'A família é a unidade',
-    summary: 'Crie a família, convide por um link compartilhado pelo próprio celular e inclua menores com perfil gerenciado pelo responsável.',
+    summary: 'Crie a família, convide por um link compartilhado pelo próprio celular e inclua dependentes com perfil gerenciado pelo responsável.',
   },
   {
     id: 'alimentacao',
@@ -44,7 +44,7 @@ export const FEATURES: readonly Feature[] = [
 
 export const PRINCIPLES: readonly string[] = [
   'Entrada sem atrito: login com conta Google e convite por link.',
-  'Cuidado com o que é sensível: saúde e dados de menores têm proteção reforçada.',
+  'Cuidado com o que é sensível: saúde e dados de dependentes têm proteção reforçada.',
   'Quem organiza não carrega tudo sozinho: o trabalho da casa é distribuído entre os membros.',
 ];
 
@@ -55,12 +55,12 @@ export interface LegalSection {
 
 export const PRIVACY_SECTIONS: readonly LegalSection[] = [
   { heading: 'O que coletamos', body: 'Texto provisório. A política definitiva será redigida com apoio jurídico (LGPD e COPPA quando aplicável).' },
-  { heading: 'Dados de saúde e de menores', body: 'Texto provisório. Esses dados recebem proteção reforçada e só são visíveis a quem a família autorizar.' },
+  { heading: 'Dados de saúde e de dependentes', body: 'Texto provisório. Esses dados recebem proteção reforçada e só são visíveis a quem a família autorizar.' },
   { heading: 'Seus direitos', body: 'Texto provisório. Você poderá solicitar acesso, correção e exclusão dos seus dados e da sua conta.' },
 ];
 
 export const TERMS_SECTIONS: readonly LegalSection[] = [
   { heading: 'Uso do serviço', body: 'Texto provisório. Os termos definitivos serão publicados antes do lançamento.' },
-  { heading: 'Contas e famílias', body: 'Texto provisório. O acesso é por conta Google; menores têm perfil gerenciado por um responsável.' },
+  { heading: 'Contas e famílias', body: 'Texto provisório. O acesso é por conta Google; dependentes têm perfil gerenciado por um responsável.' },
   { heading: 'Limites', body: 'Texto provisório. O produto não substitui orientação de profissionais de saúde.' },
 ];

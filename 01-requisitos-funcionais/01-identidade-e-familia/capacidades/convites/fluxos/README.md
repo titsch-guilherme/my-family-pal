@@ -14,8 +14,8 @@ sequenceDiagram
   participant App as App (quem convida)
   participant OS as Folha de compartilhamento do OS
   actor Conv as Convidado
-  participant Link as my-family-pal.com/invite/{token}
-  Adm->>App: Adicionar → Nome "Pedro" (não menor) → Compartilhar convite
+  participant Link as {domínio do ambiente}/invite/{token}
+  Adm->>App: Adicionar → Nome "Pedro" (não dependente) → Compartilhar convite
   App->>App: cria convite + membro Pendente
   App->>OS: texto + link
   Adm->>OS: escolhe WhatsApp/SMS/e-mail/...
@@ -36,7 +36,7 @@ sequenceDiagram
 - Gatilho: toca em "Adicionar".
 
 **Caminho feliz**
-1. O app mostra o formulário com "Nome" e "É menor de idade" (desmarcada).
+1. O app mostra o formulário com "Nome" e "É dependente" (desmarcada).
 2. O administrador digita o nome.
 3. O administrador toca em "Compartilhar convite".
 4. O app cria o convite (válido por 7 dias (decidido em 2026-12-07, PQ-020)) e o membro pendente.
@@ -45,9 +45,9 @@ sequenceDiagram
 7. Ao voltar, o administrador vê o membro com o selo "Pendente" na tela Família.
 
 **Caminhos alternativos**
-- A1 — no passo 2, o administrador marca "É menor de idade": o botão vira "Adicionar à família" e o fluxo segue `FL-IDF-MEMBRO-01`.
+- A1 — no passo 2, o administrador marca "É dependente": o botão vira "Adicionar à família" e o fluxo segue `FL-IDF-MEMBRO-01`.
 - A2 — no passo 6, o administrador fecha a folha sem enviar: o membro continua "Pendente"; o convite pode ser compartilhado de novo (`FL-IDF-CONVITE-04`).
-- A3 — no web-app sem compartilhamento do sistema: no passo 5, o app mostra o link com "Copiar link" [sugestão IDF-P-17].
+- A3 — no web-app sem compartilhamento do sistema: no passo 5, o app mostra o link com "Copiar link" (decidido em 2026-12-08, PQ-035).
 
 **Erros**
 - E1 — no passo 4, falha de rede: mensagem de erro; formulário preservado; nada é criado.
@@ -62,13 +62,13 @@ sequenceDiagram
 - Gatilho: toca no link recebido.
 
 **Caminho feliz (app instalado)**
-1. O sistema operacional reconhece o link de `my-family-pal.com/invite/` e abre o app.
+1. O sistema operacional reconhece o link de `{domínio do ambiente}/invite/` (`my-family-pal.com` em prod, `dev.my-family-pal.com` em dev) e abre o app.
 2. O app consulta o convite e mostra a tela de aceite no estado correspondente (`FL-IDF-CONVITE-03`).
 
 **Caminhos alternativos**
 - A1 — no passo 1, app não instalado no celular: o navegador abre a página do convite com o resumo, o botão da loja da plataforma e "Continuar no navegador" (decidido em 2026-12-07, PQ-021).
   - A1.1 — o convidado instala o app: na primeira abertura, se a plataforma permitir recuperar o convite, o app mostra a tela de aceite; senão, mostra a introdução, que orienta a abrir o link de novo.
-  - A1.2 — o convidado escolhe "Continuar no navegador": a tela de aceite abre no web-app (`my-family-pal.com/app`).
+  - A1.2 — o convidado escolhe "Continuar no navegador": a tela de aceite abre no web-app do mesmo ambiente (`{domínio do ambiente}/app`).
 - A2 — link aberto no computador: a página do convite abre no web-app diretamente.
 
 **Erros**
@@ -117,19 +117,19 @@ sequenceDiagram
 - A2 — "Cancelar convite": confirmação simples; o link fica indisponível e o membro sai da lista.
 - A3 — "Corrigir nome": o administrador altera o nome do pendente antes do aceite (`RN-IDF-MEMBRO-010`).
 
-### FL-IDF-CONVITE-05 — Vincular conta Google a um menor
+### FL-IDF-CONVITE-05 — Vincular conta Google a um dependente
 
-- Ator principal: responsável; depois, o menor.
+- Ator principal: responsável; depois, o dependente.
 - Requisitos: RF-IDF-CONVITE-014, RF-IDF-MEMBRO-004.
-- Pré-condições: perfil de menor sem conta vinculada.
+- Pré-condições: perfil de dependente sem conta vinculada.
 
 **Caminho feliz**
-1. No perfil do menor, o responsável toca em "Compartilhar convite de vínculo".
+1. No perfil do dependente, o responsável toca em "Compartilhar convite de vínculo".
 2. O app cria o convite de vínculo; o perfil mostra "Vínculo pendente"; a folha nativa abre.
-3. O menor (ou o responsável, no dispositivo do menor) abre o link e vê "Vincular sua conta Google ao perfil de {menor}".
+3. O dependente (ou o responsável, no dispositivo do dependente) abre o link e vê "Vincular sua conta Google ao perfil de {dependente}".
 4. Entra com uma conta Google sem família.
-5. O app liga a conta ao perfil; o perfil continua "Menor" e gerenciado.
-6. O dispositivo do menor mostra o Início com as permissões de menor.
+5. O app liga a conta ao perfil; o perfil continua "Dependente" e gerenciado.
+6. O dispositivo do dependente mostra o Início com as permissões de dependente.
 
 **Erros**
 - E1 — no passo 4, a conta já participa de família: o vínculo não é feito; mensagem orienta usar outra conta.

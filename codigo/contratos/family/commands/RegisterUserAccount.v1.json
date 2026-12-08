@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/RegisterUserAccount.v1.json",
+  "title": "RegisterUserAccount",
+  "description": "Registra a conta do usuário no primeiro login (dados vêm do token).",
+  "x-contract": {
+    "id": "CMD-RegisterUserAccount",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/RegisterUserAccount",
+    "authorization": "self (primeiro login)",
+    "events": [
+      "EVT-UserAccountRegistered"
+    ],
+    "requirements": [
+      "RF-IDF-AUTH-003",
+      "RF-IDF-AUTH-004"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {},
+  "required": []
+}

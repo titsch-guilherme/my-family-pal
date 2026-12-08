@@ -26,6 +26,7 @@ python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py auditar 
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py revisar   <modulo> [--revisor "Nome"]
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar <modulo> <decisoes.json> [--propagar]
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir   <modulo> [--propagar]   # aprovados alterados depois
+python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py rebasear  <modulo> [--rev HEAD] [--aplicar]   # migra hashes registrados após mudar a normalização do hash (simula sem --aplicar)
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py coletar   <modulo>   # inventário + auditoria em JSON
 ```
 
@@ -65,13 +66,14 @@ Sem nenhuma verificação em **falta** (os avisos não bloqueiam). Critérios do
 | Design | Tela desenhada | RF com interface (and/ios/web/admin/land) sem tela que o cite |
 | | Telas aprovadas | Tela fora de `3-aprovado/` |
 | | Componentes aprovados | Componente de alguma tela fora de `3-aprovado/` |
+| | Layouts por tamanho de tela | Alguma tela do RF não declara, na linha "Tamanhos de tela" do README, os quatro tamanhos de referência (`compact` celular, `medium` foldable, `expanded` tablet, `large` web; [`adaptatividade.md` §3.6](../05-design/design-system/adaptatividade.md)) |
 
 Avisos: RF sem regra de negócio, não citado no uso via assistente, RNF não encontrado, fluxo ausente ou não aprovado.
 
 ## Ciclo de uma rodada de revisão
 
 1. `revisar` cria `revisoes/AAAA-MM-DD-rNN/revisao.html` e `itens.json` (o hash do conteúdo de cada item no momento da revisão).
-2. Sirva a raiz do repositório (`python3 -I -m http.server 8000`) e abra `http://localhost:8000/10-revisoes-de-requisitos/<modulo>/revisoes/<rodada>/revisao.html`. Pelo servidor, os protótipos das telas e as prévias dos componentes aparecem dentro da página.
+2. Sirva a raiz do repositório (`python3 -I -m http.server 8000`) e abra `http://localhost:8000/10-revisoes-de-requisitos/<modulo>/revisoes/<rodada>/revisao.html`. Pelo servidor, os protótipos das telas e as prévias dos componentes aparecem dentro da página. Cada protótipo de tela tem um seletor de **tamanho de tela** (Celular 390, Foldable 673, Tablet 1024, Web 1440): o quadro ganha a largura de referência, é reduzido para caber na página e o protótipo recebe `?size=`; tamanho marcado com ⚠ não está declarado no README da tela.
 3. O responsável marca cada item como **Aprovar**, **Rejeitar (retrabalho)** ou **Pendente**, com feedback. As decisões ficam no navegador até clicar em **Exportar decisões** (`decisoes.json`).
 4. `registrar` grava o `decisoes.json` na pasta da rodada, atualiza `estado.json` (decisão atual + histórico de cada item) e escreve `resumo.md` (retrabalho, aprovados, comentários).
 5. Com a confirmação do responsável, `registrar --propagar` leva as aprovações às casas de cada artefato:

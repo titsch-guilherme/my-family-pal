@@ -26,7 +26,7 @@ O front matter do `README.md` de cada tela lista os componentes usados (`compone
 
 | Módulo | Índice | Telas |
 |---|---|---|
-| Identidade e família | [`identidade-e-familia.md`](identidade-e-familia.md) | 11 telas |
+| Identidade e família | [`identidade-e-familia.md`](identidade-e-familia.md) | 13 telas |
 | Início, Alimentação, Saúde, Assistente | — | Ainda não desenhadas com o design system; esboço no [protótipo inicial arquivado](../_arquivo/0-prototipo-inicial/README.md) |
 
 ## Como abrir
@@ -38,6 +38,6 @@ cd 05-design                      # a partir da raiz do repositório
 python3 -I -m http.server 8000
 ```
 
-Depois abra, por exemplo, `http://localhost:8000/telas/2-em-revisao/identidade-e-familia/Login/Login.dc.html`, ou o mapa de todas as telas do módulo em `http://localhost:8000/fluxos/mapa-identidade-e-familia.html`. Os parâmetros `?state=<id>&theme=system|light|dark` abrem a tela num estado e tema.
+Depois abra, por exemplo, `http://localhost:8000/telas/2-em-revisao/identidade-e-familia/Login/Login.dc.html`, ou o mapa de todas as telas do módulo em `http://localhost:8000/fluxos/mapa-identidade-e-familia.html`. Os parâmetros `?state=<id>&theme=system|light|dark&size=compact|medium|expanded|large` abrem a tela num estado, tema e tamanho de tela.
 
 Os links entre telas são relativos e o script [`design_status.py`](../_ferramentas/design_status.py) os corrige quando uma tela muda de etapa.

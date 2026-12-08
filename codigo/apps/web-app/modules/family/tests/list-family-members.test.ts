@@ -6,7 +6,7 @@ import { createListFamilyMembers } from '../src/application/list-family-members.
 import { initialsOf } from '../src/domain/family-member.ts';
 
 describe('caso de uso listFamilyMembers', () => {
-  it('ordena admin → adultos → menores → pendentes e conta pendências', async () => {
+  it('ordena admin → adultos → dependentes → pendentes e conta pendências', async () => {
     const list = createListFamilyMembers({ repository: createFakeFamilyRepository(SAMPLE_MEMBERS, 0) });
     const view = await list();
     expect(view.members.map((m) => m.displayName)).toEqual(['Marina Souza', 'Bruno Souza', 'Lia', 'Rafa']);
@@ -30,7 +30,7 @@ describe('adaptador HTTP de FamilyRepository', () => {
         const data = {
           items: [
             { memberId: 'a', displayName: 'Ana', kind: 'adult', role: 'admin', status: 'active' },
-            { memberId: 'b', displayName: 'Bia', kind: 'minor', role: 'member', status: 'active' },
+            { memberId: 'b', displayName: 'Bia', kind: 'dependent', role: 'member', status: 'active' },
             { memberId: 'c', displayName: 'Caio', kind: 'adult', status: 'pending' },
           ],
         };
@@ -42,7 +42,7 @@ describe('adaptador HTTP de FamilyRepository', () => {
     expect(requests[0]).toMatchObject({ method: 'GET', path: '/api/family/v1/queries/ListFamilyMembers' });
     expect(members).toEqual([
       { id: 'a', displayName: 'Ana', kind: 'adult', role: 'admin', status: 'active' },
-      { id: 'b', displayName: 'Bia', kind: 'minor', role: null, status: 'active' },
+      { id: 'b', displayName: 'Bia', kind: 'dependent', role: null, status: 'active' },
       { id: 'c', displayName: 'Caio', kind: 'adult', role: 'member', status: 'pending' },
     ]);
   });

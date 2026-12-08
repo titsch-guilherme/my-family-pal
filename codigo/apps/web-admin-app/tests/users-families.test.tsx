@@ -77,7 +77,7 @@ describe('módulo users-families', () => {
     const wrap = setup({}, async (input) => {
       calls.push(String(input));
       return Response.json({
-        items: [{ familyId: 'fam_abc123', name: 'Família Teste', status: 'blocked', adultCount: 1, minorCount: 0, pendingInviteCount: 0, createdAt: '2026-01-01T00:00:00Z' }],
+        items: [{ familyId: 'fam_abc123', name: 'Família Teste', status: 'blocked', adultCount: 1, dependentCount: 0, pendingInviteCount: 0, createdAt: '2026-01-01T00:00:00Z' }],
       });
     });
     render(wrap(<UsersFamiliesDependenciesProvider><FamiliesPage /></UsersFamiliesDependenciesProvider>));

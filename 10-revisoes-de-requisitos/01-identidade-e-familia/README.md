@@ -3,7 +3,7 @@ id: REV-IDF
 status: ativo
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/01-identidade-e-familia, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # Revisões — 01-identidade-e-familia (`01-identidade-e-familia`)
@@ -16,44 +16,36 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-07T21:45:43. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-08T17:02:35. Não edite à mão._
 
-## Prontidão atual (2026-12-07)
+## Prontidão atual (2026-12-08)
 
-**0 de 44 RFs prontos para desenvolvimento (0.0%)**; 52 artefatos bloqueando.
+**44 de 44 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 44 | 0 | 0 |
-| Pergunta em aberto | 18 | 10 | 0 |
-| ADR | 10 | 9 | 0 |
-| Componente | 17 | 0 | 0 |
-| Tela | 11 | 0 | 0 |
-| Fluxo | 4 | 0 | 0 |
+| Requisito | 44 | 44 | 0 |
+| Pergunta em aberto | 18 | 18 | 0 |
+| ADR | 10 | 10 | 0 |
+| Componente | 17 | 17 | 0 |
+| Tela | 13 | 13 | 0 |
+| Fluxo | 4 | 4 | 0 |
 
 Principais bloqueios:
 
-- Componente Button — em revisão (37 RF)
-- Schemas JSON dos contratos em `codigo/contratos/<servico>/` — ausentes (35 RF)
-- Componente Avatar — em revisão (34 RF)
-- Componente Sheet — em revisão (31 RF)
-- Componente Banner — em revisão (30 RF)
-- Componente Field — em revisão (26 RF)
-- Componente IconButton — em revisão (26 RF)
-- Componente TopBar — em revisão (24 RF)
-- Componente Badge — em revisão (21 RF)
-- Componente ProgressBar — em revisão (21 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-08 | 44 / 44 | 100.0% | 0 | [2026-12-08-auditoria.html](auditorias/2026-12-08-auditoria.html) |
 | 2026-12-07 | 0 / 44 | 0.0% | 52 | [2026-12-07-auditoria.html](auditorias/2026-12-07-auditoria.html) |
 
 ## Rodadas de revisão
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-07-r01](revisoes/2026-12-07-r01/) | 2026-12-07 | — | — | — | — | — |
+| [2026-12-08-r02](revisoes/2026-12-08-r02/) | 2026-12-08 | 2026-12-08 | Guilherme Titschkoski | 111 | 0 | 0 |
+| [2026-12-07-r01](revisoes/2026-12-07-r01/) | 2026-12-07 | 2026-12-08 | Guilherme Titschkoski | 92 | 17 | 0 |
 
 <!-- gerado:fim -->

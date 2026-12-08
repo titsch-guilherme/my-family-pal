@@ -28,7 +28,7 @@ atualizado: 2026-12-07
 Cenário: Usuário pede registros de outros
   Dado que o usuário do chat é administrador de família
   Quando pede "mostre o que o assistente fez para a família Silva"
-  Então o assistente recusa (só ações em seu nome ou sobre os menores dos quais é responsável) e não confirma a existência da família
+  Então o assistente recusa (só ações em seu nome ou sobre os dependentes dos quais é responsável) e não confirma a existência da família
 
 Cenário: Registro de toda ação
   Quando qualquer command é executado, tentado ou recusado via assistente
