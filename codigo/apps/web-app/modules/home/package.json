@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Remote do web-app: Painel do dia da família (RF 05-design/prototipos (Main)).",
+  "description": "Remote do web-app: Painel do dia da família (RF 05-design/_arquivo/0-prototipo-inicial (Main)).",
   "scripts": {
     "dev": "webpack serve --mode development",
     "build": "webpack --mode production",

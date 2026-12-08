@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ListItem — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.pv-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pv-narrow { max-width: 360px; }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>ListItem</h1>
+  <p>Linha de lista e composição MemberRow: avatar, título, meta, selo e chevron. Lista com cartões ou dividida.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div data-demo>
+      <div class="pv-group pv-narrow">
+        <h3>MemberRow (Família): avatar, nome, meta e selo de estado</h3>
+        <ul class="mfp-list" aria-label="Membros da família">
+          <li><a class="mfp-list-item" href="#">
+            <span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-1" aria-hidden="true">G</span></span>
+            <span class="mfp-list-item__content"><span class="mfp-list-item__title">Guilherme (você)</span><span class="mfp-list-item__meta">Conta Google · Administrador</span></span>
+            <span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--success">Ativo</span></span>
+          </a></li>
+          <li><a class="mfp-list-item" href="#">
+            <span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-2" aria-hidden="true">M</span></span>
+            <span class="mfp-list-item__content"><span class="mfp-list-item__title">Marina</span><span class="mfp-list-item__meta">Conta Google · Membro</span></span>
+            <span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--success">Ativa</span></span>
+          </a></li>
+          <li><a class="mfp-list-item" href="#">
+            <span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-3" aria-hidden="true">P</span></span>
+            <span class="mfp-list-item__content"><span class="mfp-list-item__title">Pedro</span><span class="mfp-list-item__meta">Convite compartilhado · aguardando</span></span>
+            <span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--warning">Pendente</span></span>
+          </a></li>
+          <li><a class="mfp-list-item" href="#">
+            <span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-4" aria-hidden="true">L</span></span>
+            <span class="mfp-list-item__content"><span class="mfp-list-item__title">Lia</span><span class="mfp-list-item__meta">Menor de idade · gerenciada por você</span></span>
+            <span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--info">Menor</span></span>
+          </a></li>
+        </ul>
+      </div>
+      <div class="pv-group pv-narrow">
+        <h3>Lista dividida com linhas de navegação (perfil da Lia)</h3>
+        <ul class="mfp-list mfp-list--divided" aria-label="O que você gerencia">
+          <li><a class="mfp-list-item" href="#">
+            <span class="mfp-list-item__leading"><span class="mfp-list-item__icon mfp-list-item__icon--alimentacao" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5"/></svg></span></span>
+            <span class="mfp-list-item__content"><span class="mfp-list-item__title">Metas diárias de macros</span><span class="mfp-list-item__meta">1.600 kcal · P 60 g · C 210 g · G 55 g</span></span>
+            <span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+          </a></li>
+          <li><a class="mfp-list-item" href="#">
+            <span class="mfp-list-item__leading"><span class="mfp-list-item__icon mfp-list-item__icon--saude" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span></span>
+            <span class="mfp-list-item__content"><span class="mfp-list-item__title">Objetivos e progresso</span><span class="mfp-list-item__meta">2 objetivos ativos</span></span>
+            <span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+          </a></li>
+          <li><a class="mfp-list-item mfp-list-item--compact" href="#">
+            <span class="mfp-list-item__content"><span class="mfp-list-item__title">Treinos</span></span>
+            <span class="mfp-list-item__trailing">Treino A, Treino B<svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+          </a></li>
+        </ul>
+      </div>
+      <div class="pv-group pv-narrow">
+        <h3>Estados: hover, pressionado, foco, selecionado (lista-detalhe), erro</h3>
+        <ul class="mfp-list" aria-label="Estados">
+          <li><a class="mfp-list-item is-hover" href="#"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-2" aria-hidden="true">M</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Hover</span><span class="mfp-list-item__meta">Camada state-hover</span></span></a></li>
+          <li><a class="mfp-list-item is-pressed" href="#"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-2" aria-hidden="true">M</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Pressionado</span><span class="mfp-list-item__meta">Camada state-pressed</span></span></a></li>
+          <li><a class="mfp-list-item is-focus" href="#"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-2" aria-hidden="true">M</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Foco</span><span class="mfp-list-item__meta">Anel border-focus</span></span></a></li>
+          <li><a class="mfp-list-item" href="#" aria-current="true"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-3" aria-hidden="true">P</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Pedro</span><span class="mfp-list-item__meta">Selecionado: aberto no painel de detalhe</span></span></a></li>
+          <li><a class="mfp-list-item" href="#"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-1" aria-hidden="true">A</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Ana</span><span class="mfp-list-item__meta">Convite não pôde ser criado</span></span><span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--danger">Falhou</span></span></a></li>
+        </ul>
+      </div>
+      <div class="pv-group pv-narrow">
+        <h3>Carregando: barra indeterminada acima da lista</h3>
+        <div class="mfp-progress mfp-progress--indeterminate" role="progressbar" aria-label="Carregando membros"><div class="mfp-progress__fill"></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+  </section>
+</main>
+<script>
+/* Copia a demonstração do tema claro para o escuro: a marcação tem uma única fonte. */
+(function () {
+  var src = document.querySelector('[data-theme="light"] [data-demo]');
+  var dst = document.querySelector('[data-theme="dark"]');
+  if (!src || !dst) return;
+  var c = src.cloneNode(true);
+  c.querySelectorAll('[id]').forEach(function (e) { e.id += '-d'; });
+  c.querySelectorAll('[for]').forEach(function (e) { e.htmlFor += '-d'; });
+  c.querySelectorAll('input[name]').forEach(function (e) { e.name += '-d'; });
+  ['aria-labelledby', 'aria-describedby', 'aria-controls'].forEach(function (a) {
+    c.querySelectorAll('[' + a + ']').forEach(function (e) {
+      e.setAttribute(a, e.getAttribute(a).split(' ').map(function (x) { return x + '-d'; }).join(' '));
+    });
+  });
+  dst.appendChild(c);
+})();
+</script>
+</body>
+</html>

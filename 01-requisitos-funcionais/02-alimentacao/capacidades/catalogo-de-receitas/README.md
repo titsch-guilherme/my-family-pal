@@ -1,7 +1,7 @@
 ---
 id: CAP-ALI-RECEITA
 status: rascunho
-deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/prototipos/0-prototipo-inicial]
+deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
 atualizado: 2026-12-07
 ---
@@ -36,7 +36,7 @@ Administrador e membro adulto (criam, editam, excluem), menor com conta vinculad
 
 ## Relações
 
-- Design: `05-design/prototipos/0-prototipo-inicial/Receitas.dc.html` (aba Receitas).
+- Design: `05-design/_arquivo/0-prototipo-inicial/Receitas.dc.html` (aba Receitas).
 - Depende de: `01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos` (ingredientes).
 - Usada por: `01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal`.
 - RNF: `02-requisitos-nao-funcionais/01-sistema/desempenho`, `usabilidade-e-acessibilidade`.

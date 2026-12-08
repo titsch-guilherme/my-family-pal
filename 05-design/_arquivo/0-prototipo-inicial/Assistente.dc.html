@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assistente</title>
+<script src="../../telas/_compartilhado/_runtime/react.js"></script>
+<script src="../../telas/_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../telas/_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2F6B4F;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FBF7F0;color:#1F2A24;font-family:'DM Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+  <header style="padding:20px 20px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #E8E1D3">
+    <span style="width:44px;height:44px;border-radius:50%;background:#2F6B4F;color:#fff;display:flex;align-items:center;justify-content:center;flex:none">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"></path></svg>
+    </span>
+    <div>
+      <h1 style="margin:0;font-family:'Fraunces',serif;font-weight:600;font-size:22px">Assistente</h1>
+      <p style="margin:0;font-size:13px;color:#5B665F">Faz tudo o que o app faz, por conversa</p>
+    </div>
+  </header>
+
+  <main style="flex:1;min-height:0;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px">
+    <div style="align-self:flex-end;max-width:80%;box-sizing:border-box;padding:12px 16px;border-radius:20px 20px 6px 20px;background:#2F6B4F;color:#fff;font-size:15px;line-height:1.45">Monta o cardápio da semana que vem, sem peixe e com o jantar de quarta mais leve.</div>
+
+    <div style="align-self:flex-start;max-width:88%;box-sizing:border-box;padding:12px 16px;border-radius:20px 20px 20px 6px;background:#fff;border:1px solid #E8E1D3;font-size:15px;line-height:1.45">
+      <p style="margin:0">Pronto. Usei 14 receitas do catálogo, sem peixe, e deixei a quarta à noite com a sopa de legumes. As metas de Guilherme, Marina e Pedro ficaram entre 94% e 102%.</p>
+      <div style="margin-top:12px;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#F4EFE4">
+        <span style="width:40px;height:40px;border-radius:10px;background:#E2EEE5;color:#2F6B4F;display:flex;align-items:center;justify-content:center;flex:none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5"></path></svg>
+        </span>
+        <span style="flex:1;min-width:0"><span style="display:block;font-weight:700;font-size:14px">Cardápio de 7 a 13 dez</span><span style="display:block;font-size:13px;color:#5B665F">Rascunho</span></span>
+        <a href="Cardapio.dc.html" style="display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;background:#2F6B4F;color:#fff;font-size:14px;font-weight:700">Revisar</a>
+      </div>
+    </div>
+
+    <div style="align-self:flex-end;max-width:80%;box-sizing:border-box;padding:12px 16px;border-radius:20px 20px 6px 20px;background:#2F6B4F;color:#fff;font-size:15px;line-height:1.45">Registra que o Pedro pesou 54,2 kg hoje.</div>
+
+    <div style="align-self:flex-start;max-width:88%;box-sizing:border-box;padding:12px 16px;border-radius:20px 20px 20px 6px;background:#fff;border:1px solid #E8E1D3;font-size:15px;line-height:1.45">
+      <p style="margin:0">Registrado: 54,2 kg para o Pedro, em 6 de dezembro. Ele está 0,8 kg mais perto do objetivo de ganho de massa.</p>
+    </div>
+  </main>
+
+  <div style="display:flex;gap:8px;padding:0 20px 10px;overflow-x:auto">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+      <button style="flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:1.5px solid #CFC7B6;background:#fff;color:#1F2A24;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer">{{c}}</button>
+    </sc-for>
+  </div>
+
+  <div style="padding:0 20px 10px">
+    <div style="display:flex;align-items:center;gap:8px;min-height:52px;box-sizing:border-box;padding:0 8px 0 18px;border-radius:26px;background:#fff;border:1.5px solid #2F6B4F">
+      <label for="msg" style="position:absolute;left:-9999px">Mensagem para o assistente</label>
+      <input id="msg" type="text" placeholder="Peça algo ou pergunte…" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-family:inherit;font-size:16px;color:#1F2A24">
+      <button aria-label="Enviar mensagem" style="width:40px;height:40px;border-radius:50%;border:none;background:#2F6B4F;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav aria-label="Navegação principal" style="display:flex;background:#fff;border-top:1px solid #E8E1D3;padding:6px 4px 14px">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+      <a href="{{t.href}}" style="flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:{{t.color}};font-weight:{{t.weight}}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{t.sw}}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+        <span>{{t.label}}</span>
+      </a>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const food = 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5';
+    const active = 'ai';
+    const tabs = [
+      { id: 'home', label: 'Início', href: 'Main.dc.html', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', href: 'Cardapio.dc.html', icon: food },
+      { id: 'health', label: 'Saúde', href: 'Saude.dc.html', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', href: 'Assistente.dc.html', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z' },
+      { id: 'family', label: 'Família', href: 'Familia.dc.html', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, color: t.id === active ? '#2F6B4F' : '#5B665F', weight: t.id === active ? 700 : 500, sw: t.id === active ? 2.4 : 1.8 }));
+    const chips = ['Criar uma receita', 'Escanear um alimento', 'Criar um treino', 'Convidar alguém'];
+    return { tabs, chips };
+  }
+}
+</script>
+</body>
+</html>

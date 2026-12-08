@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TopBar — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.pv-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pv-narrow { max-width: 360px; }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>TopBar</h1>
+  <p>Barra superior: voltar, título (Fraunces), subtítulo ou data, ações à direita. Padrão, grande e rolada.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div data-demo>
+      <div class="pv-group">
+        <h3>Padrão: voltar + título (Adicionar membro)</h3>
+        <header class="mfp-top-bar">
+          <a class="mfp-icon-button mfp-icon-button--outline" href="#" aria-label="Voltar para Família"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+          <div class="mfp-top-bar__titles"><h1 class="mfp-top-bar__title">Adicionar membro</h1></div>
+        </header>
+      </div>
+      <div class="pv-group">
+        <h3>Título grande com ação (Família)</h3>
+        <header class="mfp-top-bar mfp-top-bar--large">
+          <div class="mfp-top-bar__titles"><h1 class="mfp-top-bar__title">Família</h1></div>
+          <div class="mfp-top-bar__actions">
+            <a class="mfp-button mfp-button--primary mfp-button--sm" href="#">
+              <svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Adicionar
+            </a>
+          </div>
+        </header>
+      </div>
+      <div class="pv-group">
+        <h3>Início: data em overline + saudação + avatar do perfil</h3>
+        <header class="mfp-top-bar mfp-top-bar--large">
+          <div class="mfp-top-bar__titles">
+            <p class="mfp-top-bar__overline">Domingo, 6 de dezembro</p>
+            <h1 class="mfp-top-bar__title">Boa tarde, Guilherme</h1>
+          </div>
+          <div class="mfp-top-bar__actions">
+            <a class="mfp-icon-button" href="#" aria-label="Perfil e família"><span class="mfp-avatar mfp-avatar--tone-1" aria-hidden="true">G</span></a>
+          </div>
+        </header>
+      </div>
+      <div class="pv-group">
+        <h3>Com subtítulo e ação em ícone, rolado (Assistente)</h3>
+        <header class="mfp-top-bar mfp-top-bar--scrolled">
+          <div class="mfp-top-bar__titles">
+            <h1 class="mfp-top-bar__title">Assistente</h1>
+            <p class="mfp-top-bar__subtitle">Faz tudo o que o app faz, por conversa</p>
+          </div>
+          <div class="mfp-top-bar__actions">
+            <button class="mfp-icon-button" type="button" aria-label="Nova conversa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+          </div>
+        </header>
+      </div>
+      <div class="pv-group">
+        <h3>Estados da ação: hover, pressionado, foco</h3>
+        <header class="mfp-top-bar">
+          <a class="mfp-icon-button mfp-icon-button--outline is-hover" href="#" aria-label="Voltar (hover)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+          <a class="mfp-icon-button mfp-icon-button--outline is-pressed" href="#" aria-label="Voltar (pressionado)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+          <a class="mfp-icon-button mfp-icon-button--outline is-focus" href="#" aria-label="Voltar (foco)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+          <div class="mfp-top-bar__titles"><h1 class="mfp-top-bar__title">Lia</h1></div>
+        </header>
+      </div>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+  </section>
+</main>
+<script>
+/* Copia a demonstração do tema claro para o escuro: a marcação tem uma única fonte. */
+(function () {
+  var src = document.querySelector('[data-theme="light"] [data-demo]');
+  var dst = document.querySelector('[data-theme="dark"]');
+  if (!src || !dst) return;
+  var c = src.cloneNode(true);
+  c.querySelectorAll('[id]').forEach(function (e) { e.id += '-d'; });
+  c.querySelectorAll('[for]').forEach(function (e) { e.htmlFor += '-d'; });
+  c.querySelectorAll('input[name]').forEach(function (e) { e.name += '-d'; });
+  ['aria-labelledby', 'aria-describedby', 'aria-controls'].forEach(function (a) {
+    c.querySelectorAll('[' + a + ']').forEach(function (e) {
+      e.setAttribute(a, e.getAttribute(a).split(' ').map(function (x) { return x + '-d'; }).join(' '));
+    });
+  });
+  dst.appendChild(c);
+})();
+</script>
+</body>
+</html>

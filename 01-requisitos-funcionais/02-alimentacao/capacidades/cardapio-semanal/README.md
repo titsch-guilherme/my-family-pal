@@ -1,7 +1,7 @@
 ---
 id: CAP-ALI-CARDAPIO
 status: rascunho
-deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/prototipos/0-prototipo-inicial]
+deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
 atualizado: 2026-12-07
 ---
@@ -42,7 +42,7 @@ Administrador e membro adulto (geram, ajustam, aprovam [sugestão ALI-P-05]); to
 
 ## Relações
 
-- Design: `05-design/prototipos/0-prototipo-inicial/Cardapio.dc.html` (aba Cardápio: dias Seg a Dom, refeições com horário, kcal por porção, porções por membro, "Metas atendidas no dia", selo Rascunho, "Aprovar cardápio da semana") e `Assistente.dc.html`.
+- Design: `05-design/_arquivo/0-prototipo-inicial/Cardapio.dc.html` (aba Cardápio: dias Seg a Dom, refeições com horário, kcal por porção, porções por membro, "Metas atendidas no dia", selo Rascunho, "Aprovar cardápio da semana") e `Assistente.dc.html`.
 - Depende de: `catalogo-de-receitas`, `macros-por-membro`, `01-requisitos-funcionais/01-identidade-e-familia` (membros).
 - **Dado sensível:** a cobertura revela algo sobre metas de saúde: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (`RN-ALI-MACRO-006`).
 - RNF: `02-requisitos-nao-funcionais/01-sistema/desempenho` (tempo de geração), `02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs`.

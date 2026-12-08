@@ -11,7 +11,7 @@
 - RF:
 - RNF (sistema e `02-por-componente/app-ios`):
 - ADR:
-- Tela/protótipo (`05-design`):
+- Tela/fluxo aprovado (`05-design/telas/3-aprovado/...` ou `05-design/fluxos/3-aprovado/...`):
 
 ## Definition of Done
 

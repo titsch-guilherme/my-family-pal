@@ -132,7 +132,7 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 | Probabilidade / Impacto | Alta / Alta |
 | Mitigação | Página `my-family-pal.com/invite/{token}` com lojas e "Continuar no navegador" (web-app) como caminho garantido; recuperação pós-instalação como melhoria (portapapéis/referrer, quando permitido); App Links e Universal Links verificados em release; testes E2E do fluxo sem app (jornada 3 da estratégia de testes); medir taxa de aceite. |
 | Dono | a definir |
-| Origem | ADR-0023; `RF-IDF-CONVITE-004`; `05-design/prototipos/1-auth-e-convite/README.md` (ponto 2) |
+| Origem | ADR-0023; `RF-IDF-CONVITE-004`; `05-design/telas/identidade-e-familia.md` (ponto 2) |
 | Perguntas | Convite sem app instalado, validade do convite |
 
 ### RISCO-009 — Lock-in AWS

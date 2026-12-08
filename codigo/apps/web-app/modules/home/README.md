@@ -8,7 +8,7 @@ atualizado: 2026-12-07
 
 # `@mfp/web-app-home` — Início
 
-Remote Module Federation do web-app. Painel do dia da família. Origem: `01-requisitos-funcionais/05-design/prototipos (Main)`.
+Remote Module Federation do web-app. Painel do dia da família. Origem: `05-design/_arquivo/0-prototipo-inicial (Main)`.
 
 **Estado:** esqueleto — camadas criadas, um caso de uso (`listDayHighlights`) com adaptador fake e uma página placeholder. O adaptador HTTP entra quando o contrato existir em `codigo/contratos`.
 

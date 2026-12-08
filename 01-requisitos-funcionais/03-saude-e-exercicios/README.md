@@ -1,7 +1,7 @@
 ---
 id: MOD-SAU
 status: rascunho
-deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/prototipos/0-prototipo-inicial]
+deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
 atualizado: 2026-12-07
 ---
@@ -79,7 +79,7 @@ Termos já definidos em `00-visao/glossario` (seção 4): "meta" é reservado pa
 - Módulo `02-alimentacao`: independente; a recomposição corporal liga objetivos a metas de macros apenas pela pessoa que os usa.
 - RNF: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`, `internacionalizacao` (unidades), `usabilidade-e-acessibilidade`.
 - Arquitetura: `03-arquitetura/01-sistema/03-cqrs-e-eventos`, `03-arquitetura/01-sistema/04-dados` (dados sensíveis).
-- Design: `05-design/prototipos/0-prototipo-inicial` (telas `Saude` (Treinos), `Objetivo`, `Assistente`).
+- Design: `05-design/_arquivo/0-prototipo-inicial` (telas `Saude` (Treinos), `Objetivo`, `Assistente`).
 
 ## Dados sensíveis
 

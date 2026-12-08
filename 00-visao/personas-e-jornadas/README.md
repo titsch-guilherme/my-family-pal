@@ -1,7 +1,7 @@
 ---
 id: VIS-PERSONAS-E-JORNADAS
 status: aprovado
-deriva_de: [00-visao/proposta-de-valor/README.md, 00-visao/glossario/README.md, 05-design/prototipos/1-auth-e-convite/README.md]
+deriva_de: [00-visao/proposta-de-valor/README.md, 00-visao/glossario/README.md, 05-design/telas/identidade-e-familia.md]
 afeta: [01-requisitos-funcionais, 05-design]
 atualizado: 2026-12-07
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
@@ -76,7 +76,7 @@ Não é um membro da família do responsável pelo produto. Existe para cobrir o
 
 ## 2. Jornadas
 
-Cada etapa indica o que a pessoa faz, o que o produto oferece e o que pode dar errado. As telas correspondentes estão nos protótipos em `05-design/prototipos/` e os requisitos em `01-requisitos-funcionais`.
+Cada etapa indica o que a pessoa faz, o que o produto oferece e o que pode dar errado. As telas correspondentes estão nos protótipos em `05-design/telas` e os requisitos em `01-requisitos-funcionais`.
 
 ### VIS-JOR-01 — Primeira família
 
@@ -94,7 +94,7 @@ Cada etapa indica o que a pessoa faz, o que o produto oferece e o que pode dar e
 
 ### VIS-JOR-02 — Convite e aceite
 
-**Personas:** Guilherme, Jessica, Maya e, para o vínculo de conta, Theo. **Fase:** 0. **Requisitos:** `01-requisitos-funcionais/01-identidade-e-familia` (convites, cadastro de membros). **Protótipo:** `05-design/prototipos/1-auth-e-convite`.
+**Personas:** Guilherme, Jessica, Maya e, para o vínculo de conta, Theo. **Fase:** 0. **Requisitos:** `01-requisitos-funcionais/01-identidade-e-familia` (convites, cadastro de membros). **Protótipo:** `05-design/telas/identidade-e-familia.md`.
 
 **a) Adulto (Jessica)**
 

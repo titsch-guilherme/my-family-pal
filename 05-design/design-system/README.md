@@ -1,8 +1,8 @@
 ---
 id: DS-README
 status: rascunho
-deriva_de: [00-visao/proposta-de-valor, 05-design/prototipos/0-prototipo-inicial, 05-design/backup-claude-artifacts/design-system, 98-prompt/2026-12-07-001-initial-review (itens 6, 7 e 8)]
-afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, 05-design/prototipos, 05-design/marca]
+deriva_de: [00-visao/proposta-de-valor, 05-design/_arquivo/0-prototipo-inicial, 05-design/_arquivo/backup-claude-artifacts/design-system, 98-prompt/2026-12-07-001-initial-review (itens 6, 7 e 8)]
+afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, 05-design/telas, 05-design/marca]
 atualizado: 2026-12-07
 ---
 

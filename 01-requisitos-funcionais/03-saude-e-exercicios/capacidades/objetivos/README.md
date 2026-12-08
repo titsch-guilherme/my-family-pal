@@ -1,7 +1,7 @@
 ---
 id: CAP-SAU-OBJETIVO
 status: rascunho
-deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/prototipos/0-prototipo-inicial]
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
 atualizado: 2026-12-07
 ---
@@ -37,7 +37,7 @@ Membro adulto e administrador (os próprios objetivos), responsável (objetivos 
 
 ## Relações
 
-- Design: `05-design/prototipos/0-prototipo-inicial/Objetivo.dc.html` (seletor de objetivo, cartão "Chegar a 78 kg", % concluído, "faltam 4,4 kg", gráfico, "Registrar progresso").
+- Design: `05-design/_arquivo/0-prototipo-inicial/Objetivo.dc.html` (seletor de objetivo, cartão "Chegar a 78 kg", % concluído, "faltam 4,4 kg", gráfico, "Registrar progresso").
 - Usa: `01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso` (valor atual).
 - **Dado sensível (saúde; menores):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 - RNF: `02-requisitos-nao-funcionais/01-sistema/internacionalizacao` (unidades).

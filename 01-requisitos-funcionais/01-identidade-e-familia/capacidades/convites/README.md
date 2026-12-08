@@ -1,7 +1,7 @@
 ---
 id: CAP-IDF-CONVITE
 status: rascunho
-deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/prototipos/1-auth-e-convite]
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, landing-page, api-agente, servico-identidade-familia]
 atualizado: 2026-12-07
 ---
@@ -47,6 +47,6 @@ Administrador (quem convida), convidado, responsável pelo menor (convite de ví
 
 ## Relações
 
-- Design: `05-design/prototipos/1-auth-e-convite/` (`Convite`, `Compartilhar`, `AceitarConvite`, `Familia`, `Menor`).
+- Design: `05-design/telas/identidade-e-familia.md` (`Convite`, `Compartilhar`, `AceitarConvite`, `Familia`, `Menor`).
 - RNF: `02-requisitos-nao-funcionais/01-sistema/seguranca` (token não adivinhável, limite de tentativas), `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (dados expostos na tela de aceite, menores).
 - Arquitetura: `03-arquitetura/01-sistema/07-infraestrutura` (rota `my-family-pal.com/invite/{token}`, `/.well-known/` para App Links e Universal Links), `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`.

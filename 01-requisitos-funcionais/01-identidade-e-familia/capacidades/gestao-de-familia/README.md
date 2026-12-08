@@ -1,7 +1,7 @@
 ---
 id: CAP-IDF-FAMILIA
 status: rascunho
-deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/prototipos/1-auth-e-convite]
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, api-agente, servico-identidade-familia]
 atualizado: 2026-12-07
 ---
@@ -38,6 +38,6 @@ Usuário sem família (cria a primeira), administrador, membro adulto, assistent
 
 ## Relações
 
-- Design: `05-design/prototipos/1-auth-e-convite/Familia.dc.html`. A tela "Criar sua família" ainda não foi desenhada.
+- Design: `05-design/telas/2-em-revisao/identidade-e-familia/Familia/Familia.dc.html`. A tela "Criar sua família" ainda não foi desenhada.
 - RNF: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (exclusão e retenção de dados de quem sai, é removido, ou de menor removido), `02-requisitos-nao-funcionais/01-sistema/seguranca` (perda de acesso imediata).
 - Modelo de membro, papéis e matriz de permissões: `cadastro-de-membros` (`RN-IDF-MEMBRO-001`, `RN-IDF-MEMBRO-012`).

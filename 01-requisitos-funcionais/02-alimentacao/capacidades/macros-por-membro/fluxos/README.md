@@ -41,7 +41,7 @@ Dado sensível: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformid
 - Pré-condições: o usuário é administrador; existe o perfil do menor.
 
 **Caminho feliz**
-1. No perfil do menor (`05-design/prototipos/1-auth-e-convite/Menor.dc.html`), toca em "Metas diárias de macros".
+1. No perfil do menor (`05-design/telas/2-em-revisao/identidade-e-familia/Menor/Menor.dc.html`), toca em "Metas diárias de macros".
 2. O app abre a tela de metas **do menor** (identificado no topo).
 3. O responsável informa os valores e salva, como em `FL-ALI-MACRO-01`.
 
