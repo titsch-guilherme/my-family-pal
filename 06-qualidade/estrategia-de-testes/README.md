@@ -2,8 +2,8 @@
 id: QUAL-ESTRATEGIA-TESTES
 status: rascunho
 deriva_de: [02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/09-modulos-e-camadas/README.md, 07-devops/ci-cd/README.md]
-afeta: [codigo, .github, codigo/ambiente-local, 07-devops/ci-cd, 06-qualidade/rastreabilidade]
-atualizado: 2026-12-07
+afeta: [codigo, .github, codigo/ambiente-local, 07-devops/ci-cd, 06-qualidade/rastreabilidade, 06-qualidade/validacoes]
+atualizado: 2026-12-08
 ---
 
 # Estratégia de testes
@@ -20,7 +20,7 @@ Define **o que** se testa em cada tipo de componente, **onde** cada teste roda (
 4. **Ambiente é parâmetro:** testes E2E recebem a URL base (`dev.my-family-pal.com`, `my-family-pal.com`, futuros `test.`/`performance-test.`) por variável, sem código específico de ambiente (RNF-MANUT-002).
 5. **Segurança e acessibilidade são testes, não revisões:** rodam no CI sempre que possível.
 6. **Dados de teste sintéticos:** nunca dados reais de usuários, nunca dados de saúde reais (`AGENTS.md`, regra 9).
-7. **Rastreabilidade:** todo teste que cobre um critério de aceite referencia o RF (nome do teste ou anotação) e entra na [matriz](../rastreabilidade/README.md).
+7. **Rastreabilidade:** todo teste que cobre um critério de aceite referencia o RF (nome do teste ou anotação, ex.: `[RF-IDF-CONVITE-001] Nome obrigatório`) e entra no [registro de validação](../validacoes/README.md) do RF, de onde a [matriz](../rastreabilidade/README.md) é gerada.
 8. **CI sem Mac nem dispositivo:** runner Linux; nada de macOS, emulador ou simulador na CI. O que depende disso roda localmente e deixa **evidência no PR** (seção 3.2).
 9. **Definition of Done no PR:** o template da aplicação ([`.github/PULL_REQUEST_TEMPLATE/`](../../.github/PULL_REQUEST_TEMPLATE/)) lista os testes obrigatórios; o revisor não aprova sem ele preenchido (seção 3.3).
 10. **Local antes de `dev`:** mudança transversal é provada no [ambiente local](../../codigo/ambiente-local/README.md) antes do merge; o `dev` confirma o que só a AWS real mostra (ADR-0035, seção 7).
@@ -178,7 +178,7 @@ Regra completa: [ADR-0036 §7](../../03-arquitetura/01-sistema/02-decisoes-adr/0
 | Avaliação do assistente com `--llm dev` | Relatório da suíte (acerto por categoria, casos críticos, custo, latência) |
 | Build de loja | Versão/build, confirmação da faixa interna/TestFlight, mapeamento/dSYM enviado |
 
-Toda evidência traz o **SHA testado** e as versões das ferramentas, usa só dados sintéticos e fica **anexada ao PR** (não é versionada). Commit novo que altere o app exige evidência nova. A matriz de [rastreabilidade](../rastreabilidade/README.md#onde-ficam-as-evidências) aponta para o PR.
+Toda evidência traz o **SHA testado** e as versões das ferramentas, usa só dados sintéticos e fica **anexada ao PR** (não é versionada). Commit novo que altere o app exige evidência nova. Cada rodada vira uma linha de execução no [registro de validação](../validacoes/README.md) do RF, com o SHA, o resumo do resultado e o link para o PR. A [matriz](../rastreabilidade/README.md#onde-ficam-as-evidências) aponta para o registro.
 
 ### 3.3 Definition of Done: templates de PR
 
@@ -193,14 +193,14 @@ Alinhados a [`07-devops/ci-cd`](../../07-devops/ci-cd/README.md), ao ADR-0009 e 
 | G1 — Pull request (CI) | Antes do merge | Job `resultado` verde em todos os `ci-<componente>.yml` afetados: unidade; **testes de arquitetura** (RNF-MANUT-010); **toolchain e lockfile** (RNF-MANUT-011); **contrato de remotes MF**; cobertura do domínio >= limiar; **contratos** (validade e retrocompatibilidade); adaptadores contra DynamoDB Local; `cdk synth` + `cdk-nag` + snapshot; gitleaks; dependências sem vulnerabilidade crítica; axe/Lighthouse CI nos web; capturas de UI na JVM (Android); tamanho de bundle; links e front matter (`ci-docs`) | Merge |
 | G1L — Pull request (local) | Antes do merge | Template da aplicação preenchido (Definition of Done) e **evidências anexadas**: instrumentados Android (API 30 e atual), testes iOS no simulador (iOS 26 e atual; MCP do Xcode ou `xcodebuild`), acessibilidade/dark mode/tablet quando há UI, fluxo transversal no ambiente local quando aplicável (RNF-MANUT-014) | Aprovação do revisor |
 | G2 — Pós-deploy em `dev` | Após o merge (`deploy-dev.yml`) | Fumaça; integração e autorização; E2E web; segurança de borda; **avaliação do assistente** com o modelo real (limiares do [conjunto de avaliação](../avaliacao-do-assistente/README.md)); sintéticos | Promoção a `prod` |
-| G3 — Aprovação para `prod` | Antes do deploy em prod (`deploy-prod.yml`) | G2 verde no mesmo SHA; matriz de rastreabilidade sem RF da entrega em `NI`; change set do CloudFormation revisado (GitHub Environment `prod`); checklist de privacidade quando há dado pessoal novo | Deploy em `prod` |
+| G3 — Aprovação para `prod` | Antes do deploy em prod (`deploy-prod.yml`) | G2 verde no mesmo SHA; todo RF da entrega com [registro de validação](../validacoes/README.md) em `verificado em dev` (nenhum em `NI`, `EA`, `REG` ou `⚠ revalidar`) e `validacao.py verificar --estrito` sem erro; change set do CloudFormation revisado (GitHub Environment `prod`); checklist de privacidade quando há dado pessoal novo | Deploy em `prod` |
 | G4 — Deploy gradual em `prod` | Durante o deploy | Canário 10% por 5 a 10 min sem alarme de erro/latência | Rollback automático |
 | G5 — Release de loja (local) | PR de release mobile | Instrumentados em API 30 e atual e iOS 26 e atual; macrobenchmark/XCTest metrics dentro da meta; acessibilidade manual; App Links/Universal Links verificados em `dev`; rótulos de privacidade; build assinado enviado à faixa interna/TestFlight — tudo com **evidência no PR de release** | Envio à produção das lojas |
 | G6 — Agendado | Semanal/mensal | Drift de IaC; varredura de vulnerabilidades; avaliação do assistente em `dev`; teste de ambiente ocioso (custo); revisão de alertas | Abre issue; não bloqueia deploy |
 
 ## 5. Estrutura de testes no repositório (proposta)
 
-Testes de um componente em `codigo/<tipo>/<componente>/tests/`; testes compartilhados (contrato entre componentes, E2E, avaliação do assistente) em um pacote `codigo/` próprio, a definir em [`codigo/README.md`](../../codigo/README.md); dados sintéticos e personas do ambiente local em `codigo/ambiente-local/seed/` (ADR-0035), reaproveitados pelos E2E. Evidências de testes locais **não** entram no repositório (ficam no PR). Este documento não cria código.
+Testes de um componente em `codigo/<tipo>/<componente>/tests/`; testes compartilhados (contrato entre componentes, E2E, avaliação do assistente) em um pacote `codigo/` próprio, a definir em [`codigo/README.md`](../../codigo/README.md); dados sintéticos e personas do ambiente local em `codigo/ambiente-local/seed/` (ADR-0035), reaproveitados pelos E2E. Os binários de evidência dos testes locais **não** entram no repositório (ficam no PR); o registro em texto de cada validação fica em [`06-qualidade/validacoes/<modulo>/<capacidade>/<RF>.md`](../validacoes/README.md). Este documento não cria código.
 
 ## Perguntas em aberto
 

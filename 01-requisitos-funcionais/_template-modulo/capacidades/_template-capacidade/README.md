@@ -53,4 +53,5 @@ Quais atores do módulo usam a capacidade.
 - Design: `05-design/...`
 - RNF: `02-requisitos-nao-funcionais/...`
 - Arquitetura: `03-arquitetura/...`
+- Validação: `06-qualidade/validacoes/NN-modulo/<capacidade>/` (um registro por RF implementado; mudança em RF, regra, contrato, tela, componente ou fluxo já validado → `validacao.py impacto` e revalidação, ver `01-requisitos-funcionais/README.md`)
 ~~~

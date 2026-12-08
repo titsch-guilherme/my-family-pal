@@ -3,7 +3,7 @@ id: REV-README
 status: proposto
 deriva_de: [AGENTS.md, 01-requisitos-funcionais, 05-design/README.md, 06-qualidade/rastreabilidade, 98-prompt/2026-12-08-005-revisao-estruturada-requisitos.md]
 afeta: [01-requisitos-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design, .claude/skills]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # 10-revisoes-de-requisitos
@@ -80,7 +80,7 @@ Avisos: RF sem regra de negócio, não citado no uso via assistente, RNF não en
    - perguntas em aberto, capacidades e o módulo ficam como ações **manuais** (ata, registro de perguntas, `decisoes-adiadas.md`), listadas na saída.
 6. Rode `auditar` de novo para fechar a rodada com a nova fotografia da prontidão.
 
-**Mudou depois da decisão?** Cada decisão guarda o hash do conteúdo revisado (sem front matter e sem o nome da pasta de etapa). Se o item mudar, a auditoria o lista em "Alterados depois da última decisão" e a próxima página de revisão mostra o aviso: a aprovação antiga não vale mais.
+**Mudou depois da decisão?** Cada decisão guarda o hash do conteúdo revisado (sem front matter e sem o nome da pasta de etapa). Se o item mudar, a auditoria o lista em "Alterados depois da última decisão" e a próxima página de revisão mostra o aviso: a aprovação antiga não vale mais. O **mesmo hash** marca como **⚠ revalidar** os registros de [`06-qualidade/validacoes`](../06-qualidade/validacoes/README.md) que provaram aquele item. Reaprovar o item não revalida o código: a revalidação vem dos testes (`validacao.py revalidar`), no PR que implementa a mudança.
 
 ## Estrutura
 

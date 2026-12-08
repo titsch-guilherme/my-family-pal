@@ -17,7 +17,8 @@
 - [ ] Front matter em todo documento novo ou alterado (`id`, `status`, `deriva_de`, `afeta`, `atualizado`); status de documento novo = `proposto` (ou `rascunho`)
 - [ ] Links relativos válidos; informação com **uma casa** (linkar em vez de copiar)
 - [ ] READMEs das pastas afetadas e índice de ADRs atualizados
-- [ ] Rastreabilidade (`06-qualidade/rastreabilidade`) atualizada se RF, RNF ou contrato mudou
+- [ ] Rastreabilidade (`06-qualidade/rastreabilidade`) atualizada se RF, RNF ou contrato mudou; se a história de um RF já validado mudou, registro em `06-qualidade/validacoes/` marcado para revalidação (`validacao.py verificar` aponta)
+- [ ] Mudou história, cenário, regra, contrato, tela, componente ou fluxo de RF já validado? Saída de `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py impacto` colada na descrição (os RFs ficam ⚠ revalidar até o PR de código) — ou N/A
 - [ ] Perguntas novas registradas em `08-governanca/backlog/perguntas-em-aberto.md`
 - [ ] Capacidade nova ou alterada tem "uso via assistente" — ou N/A
 - [ ] Dados sensíveis apontam para `privacidade-e-conformidade` — ou N/A

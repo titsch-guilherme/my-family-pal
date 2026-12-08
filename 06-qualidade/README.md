@@ -3,24 +3,26 @@ id: QUAL-README
 status: rascunho
 deriva_de: [00-visao, 01-requisitos-funcionais, 02-requisitos-nao-funcionais, 03-arquitetura, 04-componentes, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md]
 afeta: [07-devops, codigo, .github]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # 06-qualidade
 
-Como o projeto **prova** que o que foi especificado foi construído: estratégia de testes, avaliação do assistente de IA e a matriz que liga requisito a teste. Esta pasta é nível 4 (apoio transversal): não define comportamento, apenas o verifica. Testes de **um** componente ficam no `tests/` dele (em `codigo/`); aqui ficam a estratégia comum, os conjuntos de avaliação compartilhados e a rastreabilidade.
+Como o projeto **prova** que o que foi especificado foi construído: estratégia de testes, avaliação do assistente de IA, a matriz que liga requisito a teste e os **registros de validação** que guardam, por requisito, o teste, a execução e a evidência. Esta pasta é nível 4 (apoio transversal): não define comportamento, apenas o verifica. Testes de **um** componente ficam no `tests/` dele (em `codigo/`); aqui ficam a estratégia comum, os conjuntos de avaliação compartilhados e a rastreabilidade.
 
 ## Subpastas
 
 | Pasta | Conteúdo | Liga-se a |
 |---|---|---|
-| [`rastreabilidade/`](rastreabilidade/README.md) | Matriz RF → capacidade → componentes → contratos → RNF → ADR → tela → status de teste; tabela RNF → forma de verificação → pipeline | `01` (RF), `02` (RNF), `03` (ADR, contratos), `05-design` (telas) |
+| [`validacoes/`](validacoes/README.md) | **Um registro por RF/RNF implementado**: cada critério de aceite (cenário Gherkin) → teste em `codigo/` → execuções (SHA, CI/local/`dev`/`prod`, resultado) → evidência (run da CI ou PR). Pastas por módulo e capacidade, índice gerado por módulo, script `validacao.py` e skill `/validar-requisito` | `01` (histórias), `codigo/` (testes), PRs e runs da CI, matriz |
+| [`rastreabilidade/`](rastreabilidade/README.md) | Matriz RF → capacidade → componentes → contratos → RNF → ADR → tela → status de teste (gerado a partir de `validacoes/`); tabela RNF → forma de verificação → pipeline | `01` (RF), `02` (RNF), `03` (ADR, contratos), `05-design` (telas) |
 | [`estrategia-de-testes/`](estrategia-de-testes/README.md) | Pirâmide por tipo de componente, **o que roda na CI × localmente** (emulador/simulador, Mac, ambiente local), evidências no PR, Definition of Done pelos templates de PR, portões de qualidade | `04-componentes`, `codigo/`, [`07-devops/ci-cd`](../07-devops/ci-cd/README.md), ADR-0009, ADR-0035, ADR-0036 |
 | [`avaliacao-do-assistente/`](avaliacao-do-assistente/README.md) | Conjunto de avaliação do assistente (ferramentas, permissões, confirmação, prompt injection), métricas e limiares | `01-requisitos-funcionais/04-assistente-ia`, `02/02-por-componente/api-agente` |
 
 ## Como se liga ao resto do repositório
 
-- **`01` (RF):** cada critério de aceite (Dado/Quando/Então) vira pelo menos um caso de teste; a linha da matriz cita o RF.
+- **`01` (RF):** cada critério de aceite (Dado/Quando/Então) vira pelo menos um caso de teste, ligado a ele no [registro de validação](validacoes/README.md) do RF; a linha da matriz cita o RF e aponta o registro.
+- **`10-revisoes-de-requisitos`:** a revisão prova que o RF está pronto para desenvolvimento; `validacoes/` prova que o código o atende. As duas leem as mesmas histórias.
 - **`02` (RNF):** cada RNF tem "forma de verificação" na própria ficha; a segunda tabela da rastreabilidade a transforma em ferramenta e estágio de pipeline.
 - **`03` (arquitetura):** contratos CQRS (JSON Schema em `codigo/contratos/`) são a base dos testes de contrato; ADRs determinam o que verificar (ex.: IaC com `cdk-nag`, ADR-0008).
 - **`04` (componentes):** os testes executáveis vivem em `codigo/apps/<app>/`, `codigo/servicos/<servico>/` e `codigo/infra/` (ADR-0030).
@@ -30,8 +32,9 @@ Como o projeto **prova** que o que foi especificado foi construído: estratégia
 
 ## Regras
 
-1. Toda entrega de código atualiza a matriz de rastreabilidade (`AGENTS.md`, regra 6).
-2. Status de teste: `não iniciado` (`NI` na matriz) → `em andamento` → `automatizado` → `verificado em prod`. Hoje **tudo está não iniciado** (não há código). A matriz cobre os cinco módulos de `01` (`RF-IDF`, `RF-ALI`, `RF-SAU`, `RF-IA`, `RF-BKO`).
-3. **Testes com emulador/simulador, tudo que exige Mac/Xcode e builds de loja rodam localmente**; a CI roda só o que não depende de Mac nem de emulador/simulador. A evidência dos testes locais é **anexada ao PR** (decisão do responsável, 2026-12-07; ADR-0036).
+1. **Todo requisito implementado tem registro de validação** em [`validacoes/`](validacoes/README.md), criado com `validacao.py novo <RF>` antes de codar e atualizado a cada execução. Ele entra no mesmo PR do código, junto com o índice do módulo e a coluna "Teste" da matriz (`validacao.py indice <modulo> --matriz`), e o `validacao.py verificar` deve sair sem erro. Não basta atualizar a matriz à mão (`AGENTS.md` §7, regra 7).
+1a. **Mudou o que foi validado, revisita.** O registro guarda o hash de cada artefato provado (história, cenários, regras, contratos, telas, componentes, fluxos). Qualquer mudança de conteúdo deixa o RF **⚠ revalidar**. O PR da mudança cola a saída de `validacao.py impacto`, e o PR de código reexecuta ou justifica cada critério afetado e fecha a rodada com `validacao.py revalidar`. Execuções e critérios antigos nunca são apagados ([regras](validacoes/README.md#revisitar-a-validação-quando-algo-muda)).
+2. Status de teste: `não iniciado` (`NI` na matriz) → `em andamento` (`EA`) → `automatizado` (`AUT`) → `verificado em dev` (`DEV`) → `verificado em prod` (`PROD`); `regrediu` (`REG`) quando uma execução posterior falha. Critério de cada um em [`validacoes/`](validacoes/README.md#status-de-teste). Hoje **tudo está não iniciado** (não há código). A matriz cobre os cinco módulos de `01` (`RF-IDF`, `RF-ALI`, `RF-SAU`, `RF-IA`, `RF-BKO`).
+3. **Testes com emulador/simulador, tudo que exige Mac/Xcode e builds de loja rodam localmente**; a CI roda só o que não depende de Mac nem de emulador/simulador. A evidência dos testes locais é **anexada ao PR** (decisão do responsável, 2026-12-07; ADR-0036); o registro de validação guarda o resumo em texto e o link para o PR, nunca os binários.
 4. Todo PR usa o template da aplicação ([`.github/PULL_REQUEST_TEMPLATE/`](../.github/PULL_REQUEST_TEMPLATE/)) como Definition of Done.
 5. Os documentos desta pasta são `rascunho`; limiares numéricos refletem os RNF `proposto` e mudam com eles.

@@ -84,6 +84,7 @@ componentes ──aprovados──▶ telas ──aprovadas──▶ fluxos
 2. **Tela** só pode ser aprovada quando todos os componentes do seu `componentes: [...]` estiverem em `3-aprovado/`.
 3. **Fluxo** só pode ser aprovado quando todas as telas do seu `telas: [...]` estiverem em `3-aprovado/`.
 4. **Mudou depois de aprovado, volta para `2-em-revisao/`.** O script avisa quais telas e fluxos aprovados dependem do item.
+5. **Mudou algo já implementado e validado?** Os registros de [`06-qualidade/validacoes`](../06-qualidade/validacoes/README.md) guardam o hash de cada tela, componente e fluxo que provaram. Mudar o **conteúdo** de um deles marca **⚠ revalidar** nos RFs que dependem dele: os da tela, das telas que usam o componente e do fluxo. Mudar só a **etapa** (`design_status.py mover`) não marca nada. No PR da mudança, rode `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py impacto` e cole a saída. Os critérios de interface desses RFs são reexecutados no PR de código, com `validacao.py revalidar`.
 
 Para mudar a etapa, use o script (a partir da raiz do repositório). Ele faz `git mv`, atualiza `status`, `atualizado` e `aprovado_em` e corrige os links que apontam para o item em todo o repositório (menos nos registros históricos de `09-memoria-multi-sessao/logs`, `98-prompt` e atas):
 

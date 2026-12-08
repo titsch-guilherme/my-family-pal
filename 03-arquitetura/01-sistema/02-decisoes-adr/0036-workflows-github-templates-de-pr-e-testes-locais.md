@@ -118,7 +118,7 @@ Tarefas agendadas usam `schedule:` dentro dos workflows existentes: drift de `pr
 | Frescor | Novo commit que altere código do app depois da evidência exige nova evidência (ou justificativa no PR de que não afeta) |
 | Dados | Só dados sintéticos do seed (ADR-0035); nenhum token, e-mail real, segredo ou dado pessoal em captura ou log |
 | Revisão | O revisor confere a seção de evidências antes de aprovar; sem evidência obrigatória, o PR não é aprovado |
-| Rastreabilidade | O PR é o registro da verificação local; a matriz de [`06-qualidade/rastreabilidade`](../../../06-qualidade/rastreabilidade/README.md) aponta para o teste e para o PR com a evidência |
+| Rastreabilidade | O PR guarda a evidência bruta da verificação local. O [registro de validação](../../../06-qualidade/validacoes/README.md) do RF (texto, versionado) liga critério → teste → execução (SHA, resultado) → PR/run, e a matriz de [`06-qualidade/rastreabilidade`](../../../06-qualidade/rastreabilidade/README.md) aponta para o registro (complemento de 2026-12-08: só texto e links; binários continuam fora do repositório) |
 
 ### 8. iOS local: MCP do Xcode
 

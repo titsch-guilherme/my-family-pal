@@ -39,7 +39,8 @@
 ## Definition of Done (mínimo comum)
 
 - [ ] Testes novos ou ajustados para o que mudou; CI verde
-- [ ] Rastreabilidade atualizada em `06-qualidade/rastreabilidade` (RF → teste → PR de evidência)
+- [ ] Rastreabilidade: registro de validação em `06-qualidade/validacoes/` (RF → critério → teste → execução → PR de evidência), matriz regerada e `validacao.py verificar` sem erro
+- [ ] Mudou história, cenário, regra, contrato, tela, componente ou fluxo de RF já validado? Saída de `validacao.py impacto` colada abaixo e critérios afetados revalidados (`validacao.py revalidar`) — ou N/A
 - [ ] Documentação atualizada no nível certo, com front matter (`id`, `status`, `deriva_de`, `afeta`, `atualizado`)
 - [ ] Nenhum segredo, token ou dado real de usuário (código, logs, capturas)
 - [ ] Testes locais exigidos pela aplicação executados e **evidência anexada** abaixo
