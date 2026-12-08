@@ -8,3 +8,7 @@ In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the re
 
 If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
 <!-- CODEGRAPH_END -->
+
+## GoDaddy (domínio e DNS)
+
+O registro de `my-family-pal.com` está no GoDaddy e é gerido com o CLI `gddy` (skill `gddy:gddy`, plugin declarado em `.claude/settings.json`). Antes de qualquer operação de domínio ou DNS, leia `07-devops/dominio-e-dns/README.md`. Regras essenciais: `--dry-run` antes de escrever; confirmação explícita do responsável antes de compra, troca de servidores de nome, exclusão ou ação irreversível; registros DNS de ambiente pertencem ao CDK (Route 53), não se edita à mão; nenhum token (`GDDY_PAT`) no repositório.

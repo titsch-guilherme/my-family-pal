@@ -88,7 +88,7 @@ export const dev: EnvConfig = {
 - **Primeira vez (manual, uma única vez)**:
   1. Criar a conta `mfp-management` (root com MFA, alerta de faturamento), habilitar Organizations e IAM Identity Center; criar o usuário administrador no Identity Center.
   2. Com credenciais SSO locais: `cdk bootstrap` na `mfp-management` e `cdk deploy` da app `org` (cria OUs, contas, SCP/RCP em modo NonProd primeiro, administradores delegados e o StackSet de baseline).
-  3. Implantar `security` e `shared`; apontar os servidores de nome do registrador do domínio para a zona Route 53 criada.
+  3. Implantar `security` e `shared`; apontar os servidores de nome do registrador do domínio (GoDaddy) para a zona Route 53 criada, com `gddy domain nameserver set` ([`dominio-e-dns`](../dominio-e-dns/README.md)).
   4. Criar no GitHub os Environments `dev` e `prod` (revisores obrigatórios em `prod`).
   5. Criar fora do CDK, por ambiente: cliente OAuth do Google, projeto Firebase, segredos (valores) nos recursos vazios criados pelo CDK e, em `dev`, a lista de e-mails convidados no parâmetro `/mfp/dev/auth/allowed-emails` (dado pessoal, nunca no repositório).
   6. A partir daqui, o pipeline implanta os ambientes ([`07-devops/ci-cd`](../ci-cd/README.md)).
@@ -164,7 +164,7 @@ Detalhes do pipeline em [`07-devops/ci-cd`](../ci-cd/README.md).
 
 | Recurso | Onde fica | Por quê |
 |---|---|---|
-| Registro do domínio `my-family-pal.com` | Registrador atual | Só os servidores de nome apontam para o Route 53 (pergunta: transferir o registro para o Route 53?) |
+| Registro do domínio `my-family-pal.com` | GoDaddy ([`dominio-e-dns`](../dominio-e-dns/README.md)) | Só os servidores de nome apontam para o Route 53 (pergunta: transferir o registro para o Route 53?) |
 | Cliente OAuth do Google (por ambiente) | Google Cloud Console | Fora da AWS |
 | Projetos Firebase (por ambiente) | Firebase | Fora da AWS ([ADR-0012](../../03-arquitetura/01-sistema/02-decisoes-adr/0012-monitoramento-mobile-e-web.md)) |
 | GitHub (Environments, proteção de branch) | GitHub | Fora da AWS |
