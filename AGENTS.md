@@ -6,7 +6,7 @@ Guia para pessoas e agentes de IA que trabalham neste repositório. Leia este ar
 
 **My Family Pal** (`my-family-pal.com`): hub centralizador das atividades administrativas de uma casa, para que a família não precise passar por várias fontes. Público: famílias com crianças que pedem gestão ativa; EUA como mercado primário e Brasil como secundário. Começa por **alimentação** e **saúde/exercícios**; no longo prazo inclui calendário, tarefas e lembretes, tarefas domésticas (chores), medicação, plano de estudo e finanças (ver `00-visao/roadmap`). É **AI Native**: todas as funcionalidades podem ser usadas pelo assistente, sempre com as permissões de quem está no chat.
 
-Entrada: login com conta Google (por enquanto; e-mail e senha, vínculo de conta Google e criação de senha estão no backlog — PQ-059, mitigação da Diretriz 4.8 da App Store). Novos membros entram por um **link de convite** compartilhado pelo mecanismo nativo de compartilhamento do sistema operacional (o app não escolhe o canal). Um membro **menor** pode ser um perfil gerenciado pelo responsável, sem conta Google.
+Entrada: login com conta Google (por enquanto; e-mail e senha, vínculo de conta Google e criação de senha estão no backlog — PQ-059, mitigação da Diretriz 4.8 da App Store). Novos membros entram por um **link de convite** compartilhado pelo mecanismo nativo de compartilhamento do sistema operacional (o app não escolhe o canal). Um membro **dependente** pode ser um perfil gerenciado pelo responsável, sem conta Google.
 
 ### Invariantes (não mudam sem um ADR aprovado)
 
@@ -32,7 +32,7 @@ Entrada: login com conta Google (por enquanto; e-mail e senha, vínculo de conta
 | Ambiente `dev` | Só contas Google convidadas (WAF/allowlist possível) |
 | IaC | AWS CDK (TypeScript) |
 | Testes e CI | Testes com emulador/simulador e builds de loja rodam **localmente**, com **evidência anexada ao PR**; a CI roda só o que não depende de Mac/emulador. Template de PR por aplicação = Definition of Done. iOS local com o MCP do Xcode. Ambiente local completo para mudanças transversais (ADR-0035, ADR-0036) |
-| Permissões entre adultos | Todos os adultos da família veem e editam as informações uns dos outros; menores ficam com os responsáveis (todos os administradores) |
+| Permissões entre adultos | Todos os adultos da família veem e editam as informações uns dos outros; dependentes ficam com os responsáveis (todos os administradores) |
 | Código | Todo código fica em `codigo/`; `04-componentes` só tem documentação (ADR-0030) |
 
 ADRs **aprovados** pelo responsável em 2026-12-07: 0001–0023 e 0025–0030 (0002 com a região `us-east-1`). **Adiado:** ADR-0024 (provedor de LLM). **Aguardando revisão:** 0031–0036. Índice em `03-arquitetura/01-sistema/02-decisoes-adr/README.md`; adiados e pendências com gatilho de retomada em `09-memoria-multi-sessao/decisoes-adiadas.md`.
@@ -244,7 +244,7 @@ atualizado: 2026-12-07
 - Prefixos numéricos indicam ordem relevante; pastas iniciadas por `_` são modelos ou itens compartilhados.
 - Escreva a documentação em português; identificadores, nomes de código e contratos em inglês ou no padrão da linguagem do componente.
 - URLs de exemplo usam o domínio real: `https://my-family-pal.com/...` (prod) e `https://dev.my-family-pal.com/...` (dev).
-- **Dados sensíveis:** saúde, medicação, finanças e dados de menores. Qualquer documento que os trate deve apontar para `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
+- **Dados sensíveis:** saúde, medicação, finanças e dados de dependentes. Qualquer documento que os trate deve apontar para `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 
 ## 7. Regras para agentes de IA
 

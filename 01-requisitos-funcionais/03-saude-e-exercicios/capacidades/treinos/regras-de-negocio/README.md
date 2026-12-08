@@ -8,14 +8,14 @@ atualizado: 2026-12-07
 
 # regras-de-negocio — treinos
 
-Dado de saúde (e de menor): `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
+Dado de saúde (e de dependente): `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 
 ## Regras
 
 | ID | Regra | Origem | Requisitos |
 |---|---|---|---|
 | RN-SAU-TREINO-001 | Um **treino** pertence a **um membro**. Tem nome (1 a 60 caracteres, obrigatório; ex.: "Treino A — Peito e tríceps"), duração estimada em minutos (opcional, 1 a 300) e uma lista ordenada de exercícios (1 a 50). | protótipo; pedido (iteração 1) | RF-SAU-TREINO-001, -003 |
-| RN-SAU-TREINO-002 | **Quem vê e altera:** o próprio membro adulto; o responsável, no caso de menor (autonomia total, `RN-IDF-MEMBRO-005`). Menor com conta vinculada vê os próprios treinos e registra sessões, mas não cria, edita nem exclui (decidido em 2026-12-07, PQ-026). Todo adulto (administrador ou membro) vê e altera os treinos de outro adulto, sem delegação (decidido em 2026-12-07, PQ-028 e PQ-144). | pedido (iteração 3); (decidido em 2026-12-07, PQ-028 e PQ-144) | RF-SAU-TREINO-001, -008 |
+| RN-SAU-TREINO-002 | **Quem vê e altera:** o próprio membro adulto; o responsável, no caso de dependente (autonomia total, `RN-IDF-MEMBRO-005`). Dependente com conta vinculada vê, cria, edita e exclui os próprios treinos e registra sessões (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08, revisão r01). Todo adulto (administrador ou membro) vê e altera os treinos de outro adulto, sem delegação (decidido em 2026-12-07, PQ-028 e PQ-144). | pedido (iteração 3); (decidido em 2026-12-07, PQ-028 e PQ-144) | RF-SAU-TREINO-001, -008 |
 | RN-SAU-TREINO-003 | Um **exercício** tem nome livre (1 a 80), séries (1 a 20) e **repetições (1 a 200) ou duração** (em segundos, 1 a 7200), e carga opcional em kg como valor interno (0 a 999, uma casa decimal), exibida na unidade configurada no app (PQ-147). Não há biblioteca de exercícios nesta fase. | protótipo; glossário ("séries, repetições ou duração"); [sugestão SAU-P-05], [sugestão SAU-P-09] | RF-SAU-TREINO-002, -003 |
 | RN-SAU-TREINO-004 | Um treino precisa de ao menos um exercício para ser salvo. Nomes de treino podem repetir. | derivado | RF-SAU-TREINO-003, -004 |
 | RN-SAU-TREINO-005 | **Plano semanal:** cada dia da semana tem zero ou um treino atribuído (dos treinos do próprio membro); o mesmo treino pode ocupar mais de um dia. Horário opcional por dia. O "próximo treino" é o próximo dia com treino, a partir de agora. Sem lembretes nesta fase. | protótipo; [sugestão SAU-P-03] | RF-SAU-TREINO-006 |

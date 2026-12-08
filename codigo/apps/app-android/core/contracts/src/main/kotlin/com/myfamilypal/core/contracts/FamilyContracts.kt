@@ -16,7 +16,7 @@ data class ListFamilyMembersResponse(val members: List<FamilyMemberDto> = emptyL
 data class FamilyMemberDto(
     val id: String,
     val displayName: String,
-    /** `adult` | `minor` */
+    /** `adult` | `dependent` */
     val kind: String,
     /** `admin` | `member` */
     val role: String,

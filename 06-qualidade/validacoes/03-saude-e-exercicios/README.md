@@ -22,7 +22,7 @@ Registros: 0 de 22 RFs; a revalidar: 0.
 | RF-SAU-OBJETIVO-004 | Editar objetivo | não iniciado | — | — | — |
 | RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | não iniciado | — | — | — |
 | RF-SAU-OBJETIVO-006 | Excluir objetivo | não iniciado | — | — | — |
-| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um menor | não iniciado | — | — | — |
+| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | não iniciado | — | — | — |
 
 ### `progresso`
 
@@ -33,7 +33,7 @@ Registros: 0 de 22 RFs; a revalidar: 0.
 | RF-SAU-PROGRESSO-003 | Editar registro | não iniciado | — | — | — |
 | RF-SAU-PROGRESSO-004 | Excluir registro | não iniciado | — | — | — |
 | RF-SAU-PROGRESSO-005 | Registrar medida quando não há objetivo | não iniciado | — | — | — |
-| RF-SAU-PROGRESSO-006 | Registrar progresso de um menor e do próprio menor com conta | não iniciado | — | — | — |
+| RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | não iniciado | — | — | — |
 
 ### `treinos`
 
@@ -46,5 +46,5 @@ Registros: 0 de 22 RFs; a revalidar: 0.
 | RF-SAU-TREINO-005 | Excluir treino | não iniciado | — | — | — |
 | RF-SAU-TREINO-006 | Plano semanal de treinos | não iniciado | — | — | — |
 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | não iniciado | — | — | — |
-| RF-SAU-TREINO-008 | Gerenciar os treinos de um menor | não iniciado | — | — | — |
+| RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | não iniciado | — | — | — |
 | RF-SAU-TREINO-009 | Adulto vê e edita os treinos de outro adulto (sem delegação) | não iniciado | — | — | — |

@@ -93,3 +93,108 @@ a { color: inherit; }
 .proto-facts dd { margin: 0; overflow-wrap: anywhere; }
 
 .proto-section-title { margin: 8px 0 0; }
+
+/* ===================================================================================
+   Protótipo adaptativo (revisão r01, 2026-12-08): a mesma tela em 4 tamanhos de referência.
+   A moldura (.proto-screen) é um container; o layout usa @container com os limites 600/840/1200
+   (05-design/design-system/adaptatividade.md, 3.6). ?size=compact|medium|expanded|large.
+   =================================================================================== */
+.proto--adaptive { width: max-content; --proto-w: 390px; --proto-h: 844px; }
+.proto--adaptive[data-size="medium"] { --proto-w: 673px; --proto-h: 841px; }
+.proto--adaptive[data-size="expanded"] { --proto-w: 1024px; --proto-h: 768px; }
+.proto--adaptive[data-size="large"] { --proto-w: 1440px; --proto-h: 900px; }
+.proto--adaptive .proto-screen { width: var(--proto-w); height: var(--proto-h); container: proto / inline-size; }
+.proto--adaptive .proto-dock { width: var(--proto-w); height: auto; }
+.proto--adaptive[data-size="compact"] .proto-dock .proto-dock__label { width: 56px; }
+
+/* Ilustração da marca (blocos da capa, 05-design/marca/capa.html); primitivos de propósito: é ilustração */
+.proto-art { position: relative; overflow: hidden; border-radius: var(--mfp-radius-2xl); background: var(--mfp-bg-app); border: 1px solid var(--mfp-border-default); }
+.proto-art svg { display: block; width: 100%; height: 100%; }
+.proto-art .a { fill: var(--mfp-color-salvia-700); } .proto-art .b { fill: var(--mfp-color-rose-400); } .proto-art .c { fill: var(--mfp-color-abeto-500); }
+.proto-art .n { fill: var(--mfp-color-nogueira-500); } .proto-art .e { fill: var(--mfp-bg-subtle); } .proto-art .d { fill: var(--mfp-color-rose-300); }
+
+/* Logotipo oficial (símbolo K3 sobre bg-brand) */
+.proto-logo { display: inline-flex; align-items: center; gap: 12px; font: 600 22px/1 var(--mfp-font-display); color: var(--mfp-text-primary); }
+.proto-logo__symbol { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--mfp-bg-brand); flex: none; }
+.proto-logo__symbol img { width: 62%; height: 62%; }
+.proto-wordmark { margin: 0; font: 600 44px/.95 var(--mfp-font-display); color: var(--mfp-text-primary); }
+
+/* Telas de entrada (Login, Termos, CriarFamilia, AceitarConvite, ConviteWeb): 1 coluna → cartão centrado → marca + formulário */
+.proto-entry { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.proto-entry__art { display: none; }
+.proto-entry__pane { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between; gap: var(--mfp-space-4); padding: 36px 24px 32px; }
+.proto-entry__top, .proto-entry__bottom { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+.proto-entry__inline-art { height: 220px; }
+@container proto (min-width: 600px) {
+  .proto-entry__pane { width: 100%; max-width: var(--mfp-size-form-max, 560px); margin: 0 auto; justify-content: center; gap: var(--mfp-space-8, 40px); padding: 48px 32px; }
+  .proto-entry__inline-art { height: 260px; }
+}
+@container proto (min-width: 840px) {
+  .proto-entry { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .proto-entry__art { display: block; padding: 24px; }
+  .proto-entry__art .proto-art { height: 100%; }
+  .proto-entry__inline-art { display: none; }
+  .proto-entry__pane { max-width: 480px; }
+}
+@container proto (min-width: 1200px) {
+  .proto-entry { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .proto-entry__pane { max-width: 520px; }
+}
+
+/* Telas internas: TabBar (compact) → NavigationRail (≥ 600) → rail expandido (≥ 1200) */
+.proto-shell { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.proto-shell > .mfp-nav-rail { display: none; }
+.proto-shell__main { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+.proto-shell__body { flex: 1; min-height: 0; overflow-y: auto; }
+.proto-shell .mfp-tab-bar { flex: none; }
+.proto-rail-only-large { display: none !important; }
+@container proto (min-width: 600px) {
+  .proto-shell { grid-template-columns: var(--mfp-size-nav-rail, 80px) minmax(0, 1fr); }
+  .proto-shell > .mfp-nav-rail.proto-rail-compact { display: flex; }
+  .proto-shell .mfp-tab-bar { display: none; }
+  .proto-shell .mfp-action-dock { justify-content: flex-end; padding-inline: var(--mfp-space-6); }
+  .proto-shell .mfp-action-dock > .mfp-button { flex: none; min-width: 220px; }
+  .proto-only-compact { display: none !important; }
+}
+@container proto (min-width: 1200px) {
+  .proto-shell { grid-template-columns: var(--mfp-size-nav-drawer, 320px) minmax(0, 1fr); }
+  .proto-shell > .mfp-nav-rail.proto-rail-compact { display: none; }
+  .proto-shell > .mfp-nav-rail.proto-rail-expanded { display: flex; }
+}
+.proto-only-wide { display: none !important; }
+@container proto (min-width: 600px) { .proto-only-wide { display: revert !important; } }
+@container proto (min-width: 600px) {
+  .proto-entry .mfp-action-dock, .proto-screen > .mfp-action-dock { justify-content: flex-end; }
+}
+
+/* Lista-detalhe dentro da moldura (Convite em expanded: Família à esquerda, formulário à direita) */
+.proto-ld { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; flex: 1; }
+.proto-ld__list { display: none; }
+@container proto (min-width: 840px) {
+  .proto-ld { grid-template-columns: var(--mfp-size-list-pane, 360px) minmax(0, 1fr); }
+  .proto-ld__list { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; border-right: 1px solid var(--mfp-border-default); padding: 8px 16px; }
+  .proto-only-not-expanded { display: none !important; }
+}
+.proto-ld__detail { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.proto-form-col { width: 100%; }
+@container proto (min-width: 600px) { .proto-form-col { max-width: var(--mfp-size-form-max, 560px); margin-inline: auto; } }
+
+/* Diálogo de compartilhar (web e tablet) e folha nativa (celular) */
+.proto-share-wide { display: none; }
+@container proto (min-width: 840px) {
+  .proto-share-wide { display: grid; }
+  .proto-share-compact { display: none !important; }
+}
+
+/* ActionDock no tamanho compacto do protótipo: a regra @media do componente usa a viewport
+   do navegador, então o protótipo força o layout compacto pela largura do contêiner. */
+@container proto (max-width: 599px) {
+  .mfp-action-dock { justify-content: center; padding-inline: var(--mfp-space-4); }
+  .mfp-action-dock > .mfp-button { flex: 1; min-width: 0; }
+}
+
+/* Tela de detalhe aberta sozinha (perfil, convite pendente): coluna centralizada a partir do foldable.
+   No app, em tablet e web, o mesmo conteúdo aparece no painel de detalhe da lista-detalhe (FamiliaAdaptativa). */
+@container proto (min-width: 600px) {
+  .proto-center { padding-inline: max(var(--mfp-space-6), calc((100% - 720px) / 2)); }
+}

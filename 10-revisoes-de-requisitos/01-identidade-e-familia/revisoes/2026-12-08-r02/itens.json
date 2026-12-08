@@ -1,0 +1,784 @@
+{
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-08-r02",
+  "gerado_em": "2026-12-08T20:41:24",
+  "itens": {
+    "MOD:01-identidade-e-familia": {
+      "tipo": "MOD",
+      "id": "MOD-IDF",
+      "titulo": "01-identidade-e-familia",
+      "hash": "d9e854aab41b2e37",
+      "status_doc": "rascunho"
+    },
+    "PQ:IDF-P-01": {
+      "tipo": "PQ",
+      "id": "IDF-P-01",
+      "titulo": "Qual a validade e quantos usos tem o link? O nome digitado por quem convida aparece para o convidado e pode ser alterado por ele?",
+      "hash": "de4b9f5b9df70a80",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-02": {
+      "tipo": "PQ",
+      "id": "IDF-P-02",
+      "titulo": "Link aberto sem o app instalado: deep link adiado (guardar o convite pela loja) ou página web de fallback?",
+      "hash": "bf8276977389b82d",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-03": {
+      "tipo": "PQ",
+      "id": "IDF-P-03",
+      "titulo": "Sem a escolha \"Membro/Administrador\" no convite, como alguém vira administrador? Um administrador pode rebaixar ou remover outro?",
+      "hash": "7b31a55a42228981",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-04": {
+      "tipo": "PQ",
+      "id": "IDF-P-04",
+      "titulo": "Menor que passa a ter conta Google: o responsável pode revogar o vínculo? O que acontece na maioridade?",
+      "hash": "09081c80a75682f9",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-05": {
+      "tipo": "PQ",
+      "id": "IDF-P-05",
+      "titulo": "Convidado que já está em outra família entra nas duas ou precisa sair antes?",
+      "hash": "ccfa29e74fa19507",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-06": {
+      "tipo": "PQ",
+      "id": "IDF-P-06",
+      "titulo": "Quem entra com Google sem ter sido convidado cria a própria família? (tela desenhada no protótipo como `CriarFamilia`)",
+      "hash": "12e488db5251fd0d",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-07": {
+      "tipo": "PQ",
+      "id": "IDF-P-07",
+      "titulo": "Quem é o responsável por um dependente: só quem o adicionou, todos os administradores ou adultos escolhidos? (ex.: mãe com papel Membro)",
+      "hash": "05b3c4a82fee1cfd",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-08": {
+      "tipo": "PQ",
+      "id": "IDF-P-08",
+      "titulo": "Um membro que não é administrador pode convidar adultos ou adicionar dependentes?",
+      "hash": "17c79872dc39d3dc",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-09": {
+      "tipo": "PQ",
+      "id": "IDF-P-09",
+      "titulo": "O que um dependente com conta vinculada pode fazer sozinho? Pode usar o assistente? Pode sair da família?",
+      "hash": "f687dd432c4e170b",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-10": {
+      "tipo": "PQ",
+      "id": "IDF-P-10",
+      "titulo": "A família tem um nome próprio?",
+      "hash": "89bd76acc910c07d",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-11": {
+      "tipo": "PQ",
+      "id": "IDF-P-11",
+      "titulo": "O que acontece com os dados de quem sai ou é removido (metas, progresso, receitas criadas)? E com os dados de um dependente removido?",
+      "hash": "09f9c5dead191a21",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-12": {
+      "tipo": "PQ",
+      "id": "IDF-P-12",
+      "titulo": "Um administrador vê os dados de saúde (peso, medidas, progresso) de outro adulto?",
+      "hash": "b396a09221f6719b",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-13": {
+      "tipo": "PQ",
+      "id": "IDF-P-13",
+      "titulo": "Como funciona a exclusão da conta (direito do titular na LGPD)?",
+      "hash": "a90852d1e5ed0892",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-14": {
+      "tipo": "PQ",
+      "id": "IDF-P-14",
+      "titulo": "Existe limite de membros por família?",
+      "hash": "13d0f4492f0ec8ea",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-15": {
+      "tipo": "PQ",
+      "id": "IDF-P-15",
+      "titulo": "O convidado pode recusar o convite explicitamente?",
+      "hash": "755b5da14620aef8",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-16": {
+      "tipo": "PQ",
+      "id": "IDF-P-16",
+      "titulo": "Contas Google de dependentes (ex.: supervisionadas pelo Family Link) podem entrar como adultos? Há idade mínima para aceitar convite de adulto?",
+      "hash": "cd2c34d8ec5c02a4",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-17": {
+      "tipo": "PQ",
+      "id": "IDF-P-17",
+      "titulo": "No web-app (sem folha de compartilhamento em muitos navegadores de computador), como o convite é compartilhado?",
+      "hash": "eb16b0243ecbd795",
+      "status_doc": "decidido"
+    },
+    "PQ:IDF-P-18": {
+      "tipo": "PQ",
+      "id": "IDF-P-18",
+      "titulo": "A mensagem de convite indisponível pode citar quem convidou? (Citar o nome contradiz a regra de mensagem idêntica para todos os casos, já que o token inexistente não pode revelar nomes.)",
+      "hash": "89ba522f7d48c188",
+      "status_doc": "decidido"
+    },
+    "RF:RF-IDF-AUTH-001": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-001",
+      "titulo": "Splash padrão do sistema operacional",
+      "hash": "90bd0286c8bcfaf5",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-AUTH-002": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-002",
+      "titulo": "Tela de introdução",
+      "hash": "dd5e2c8772e5934b",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-IDF-AUTH-003": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-003",
+      "titulo": "Entrar com conta Google",
+      "hash": "7411c37ac71f9249",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-AUTH-004": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-004",
+      "titulo": "Criação da conta no primeiro acesso",
+      "hash": "704910ceb929cc00",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-AUTH-005": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-005",
+      "titulo": "Destino após o login",
+      "hash": "69bf446bd7007475",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-AUTH-006": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-006",
+      "titulo": "Sessão mantida entre aberturas",
+      "hash": "b6374b6eac51d1c1",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-AUTH-007": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-007",
+      "titulo": "Login cancelado ou com falha",
+      "hash": "c3a1a2038f3537bf",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-AUTH-008": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-008",
+      "titulo": "Sair da conta",
+      "hash": "893c5f4731f325cd",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-AUTH-009": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-009",
+      "titulo": "Login no web-app",
+      "hash": "e0ef766bc9da4473",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-IDF-AUTH-010": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-010",
+      "titulo": "Excluir conta (item \"Excluir conta\" no perfil)",
+      "hash": "a3395759c6777e9f",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-AUTH-011": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-011",
+      "titulo": "Aceitar Termos de Uso e Política de Privacidade no primeiro acesso",
+      "hash": "be6fce651af8aab6",
+      "status_doc": "aprovado"
+    },
+    "CAP:autenticacao-google": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-AUTH",
+      "titulo": "autenticacao-google",
+      "hash": "85c963a619fb237c",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-MEMBRO-001": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-001",
+      "titulo": "Adicionar dependente (com aviso ao marcar \"dependente\", proposto)",
+      "hash": "63eefa82d1df2f02",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-IDF-MEMBRO-002": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-002",
+      "titulo": "Perfil do dependente",
+      "hash": "c8501626f1def4e9",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-MEMBRO-003": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-003",
+      "titulo": "Autonomia total do responsável sobre os dados do dependente",
+      "hash": "3c484e31660ca556",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-MEMBRO-004": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-004",
+      "titulo": "Conta Google opcional do dependente",
+      "hash": "29326104c78e8a25",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-MEMBRO-005": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-005",
+      "titulo": "Uso do app pelo dependente com conta vinculada",
+      "hash": "00366a0ecdf9eaef",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-IDF-MEMBRO-006": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-006",
+      "titulo": "Desvincular conta Google do dependente",
+      "hash": "598ccdf43462b1cb",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-MEMBRO-007": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-007",
+      "titulo": "Converter perfil de dependente em adulto",
+      "hash": "1198f131cb5bb909",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-MEMBRO-008": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-008",
+      "titulo": "Perfil de membro adulto",
+      "hash": "1b36f8b35a260417",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-MEMBRO-009": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-009",
+      "titulo": "Editar nome de exibição",
+      "hash": "ab379d2b12269178",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-MEMBRO-010": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-010",
+      "titulo": "Ações conforme papel, em todos os canais",
+      "hash": "9f995a00b703dcc2",
+      "status_doc": "aprovado"
+    },
+    "CAP:cadastro-de-membros": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-MEMBRO",
+      "titulo": "cadastro-de-membros",
+      "hash": "b97080950066eb05",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-CONVITE-001": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-001",
+      "titulo": "Adicionar membro: nome e \"É dependente\" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)",
+      "hash": "76c770d35b6df464",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-IDF-CONVITE-002": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-002",
+      "titulo": "Compartilhar convite pela folha nativa",
+      "hash": "70f25ba67e199c4c",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-CONVITE-003": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-003",
+      "titulo": "Membro pendente após compartilhar",
+      "hash": "afe073fc46dd1bc7",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-IDF-CONVITE-004": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-004",
+      "titulo": "Abertura do link (app instalado ou não)",
+      "hash": "9fafb291f4777a71",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-IDF-CONVITE-005": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-005",
+      "titulo": "Validade e uso único do convite",
+      "hash": "b2731c84ce1e4a0e",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-CONVITE-006": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-006",
+      "titulo": "Compartilhar de novo um convite pendente",
+      "hash": "c873ca473dd553bd",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-CONVITE-007": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-007",
+      "titulo": "Cancelar convite pendente",
+      "hash": "aa8a96eb73fbaad8",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-CONVITE-008": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-008",
+      "titulo": "Gerar novo convite após expirar",
+      "hash": "77ad186a06ed8e04",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-CONVITE-009": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-009",
+      "titulo": "Tela de aceite: convite válido",
+      "hash": "5b2c6477431605d4",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-CONVITE-010": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-010",
+      "titulo": "Aceitar convite",
+      "hash": "cb72813e4bdabef1",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-CONVITE-011": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-011",
+      "titulo": "Convite indisponível (expirado, usado, cancelado ou inexistente)",
+      "hash": "45d5393d0b0d717f",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-CONVITE-012": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-012",
+      "titulo": "Convidado já é membro desta família",
+      "hash": "b52d45869f4bab82",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-CONVITE-013": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-013",
+      "titulo": "Convidado já é membro de outra família",
+      "hash": "4f1e765ed5786f58",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-CONVITE-014": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-014",
+      "titulo": "Convite de vínculo de conta Google a perfil de dependente",
+      "hash": "2d3affcc89ac0d87",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-CONVITE-015": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-015",
+      "titulo": "Compartilhar convite no web-app",
+      "hash": "963772ffc40c0887",
+      "status_doc": "rascunho"
+    },
+    "CAP:convites": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-CONVITE",
+      "titulo": "convites",
+      "hash": "51293feac1175e22",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-FAMILIA-001": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-001",
+      "titulo": "Criar a primeira família",
+      "hash": "4f9836560aef912a",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-FAMILIA-002": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-002",
+      "titulo": "Tela Família (gerenciar membros)",
+      "hash": "aceee69be662467e",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-FAMILIA-003": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-003",
+      "titulo": "Nome da família",
+      "hash": "aad9e31a5b813d15",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-FAMILIA-004": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-004",
+      "titulo": "Promover membro a administrador",
+      "hash": "d19ad08fea0d77c8",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-FAMILIA-005": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-005",
+      "titulo": "Deixar de ser administrador (rebaixar)",
+      "hash": "0c05ec1e179069c8",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-FAMILIA-006": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-006",
+      "titulo": "Remover membro adulto",
+      "hash": "1f73b0ff5b8ddaac",
+      "status_doc": "aprovado"
+    },
+    "RF:RF-IDF-FAMILIA-007": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-007",
+      "titulo": "Remover perfil de dependente",
+      "hash": "1cd8dd722e264637",
+      "status_doc": "proposto"
+    },
+    "RF:RF-IDF-FAMILIA-008": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-008",
+      "titulo": "Sair da família (item no perfil, ao lado de \"Excluir conta\", `RF-IDF-AUTH-010`)",
+      "hash": "119ecb71f477d9e7",
+      "status_doc": "proposto"
+    },
+    "CAP:gestao-de-familia": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-FAMILIA",
+      "titulo": "gestao-de-familia",
+      "hash": "127b804372679cbe",
+      "status_doc": "proposto"
+    },
+    "TELA:identidade-e-familia/AceitarConvite": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/AceitarConvite",
+      "titulo": "11. Aceitar convite (app ou web-app)",
+      "hash": "f7cc5c3675e66030",
+      "status_doc": "em revisão"
+    },
+    "TELA:identidade-e-familia/Compartilhar": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Compartilhar",
+      "titulo": "5. Marcador da folha nativa; \"Copiar link\" no web-app",
+      "hash": "0ad60d1e5fc78c44",
+      "status_doc": "em revisão"
+    },
+    "TELA:identidade-e-familia/Convite": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Convite",
+      "titulo": "4. Adicionar membro (Nome + \"É dependente\")",
+      "hash": "d9d47c16ff7d0e2a",
+      "status_doc": "em revisão"
+    },
+    "TELA:identidade-e-familia/ConviteWeb": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/ConviteWeb",
+      "titulo": "10. `my-family-pal.com/invite/{token}` aberto sem o app",
+      "hash": "acf0908fbe6a37cf",
+      "status_doc": "em revisão"
+    },
+    "TELA:identidade-e-familia/CriarFamilia": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/CriarFamilia",
+      "titulo": "2. Criar sua família (quem entra sem convite)",
+      "hash": "79035951be9b59cd",
+      "status_doc": "em revisão"
+    },
+    "TELA:identidade-e-familia/Dependente": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Dependente",
+      "titulo": "8. Perfil de dependente",
+      "hash": "d6ae5e867f752469",
+      "status_doc": "em revisão"
+    },
+    "TELA:identidade-e-familia/Familia": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Familia",
+      "titulo": "3. Família: lista de membros",
+      "hash": "ff125a6d6ecb4dea",
+      "status_doc": "em revisão"
+    },
+    "TELA:identidade-e-familia/FamiliaAdaptativa": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/FamiliaAdaptativa",
+      "titulo": "9. Família adaptativa: TabBar → NavigationRail → lista-detalhe",
+      "hash": "4ab44841788f082e",
+      "status_doc": "em revisão"
+    },
+    "TELA:identidade-e-familia/InicioDependente": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/InicioDependente",
+      "titulo": "13. Início do dependente com conta vinculada",
+      "hash": "b2fc5ee78cfe26b7",
+      "status_doc": "em revisão"
+    },
+    "TELA:identidade-e-familia/Login": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Login",
+      "titulo": "1. Introdução e login Google",
+      "hash": "5267c61bc5a21052",
+      "status_doc": "em revisão"
+    },
+    "TELA:identidade-e-familia/MembroPendente": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/MembroPendente",
+      "titulo": "6. Detalhe do membro pendente",
+      "hash": "ae9d4a2cf1e6fb0c",
+      "status_doc": "em revisão"
+    },
+    "TELA:identidade-e-familia/PerfilAdulto": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/PerfilAdulto",
+      "titulo": "7. Perfil de adulto (de outro e o próprio)",
+      "hash": "a41f33de48d8bb31",
+      "status_doc": "em revisão"
+    },
+    "TELA:identidade-e-familia/Termos": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Termos",
+      "titulo": "12. Termos de Uso e Política de Privacidade",
+      "hash": "34310d1e4d477139",
+      "status_doc": "em revisão"
+    },
+    "FLUXO:identidade-e-familia/01-entrada": {
+      "tipo": "FLUXO",
+      "id": "identidade-e-familia/01-entrada",
+      "titulo": "Fluxo 01. Entrada: splash, introdução, Google e início",
+      "hash": "ddae4fd07e4b3e57",
+      "status_doc": "em revisão"
+    },
+    "FLUXO:identidade-e-familia/02-adicionar-membro-e-convidar": {
+      "tipo": "FLUXO",
+      "id": "identidade-e-familia/02-adicionar-membro-e-convidar",
+      "titulo": "Fluxo 02. Adicionar membro e compartilhar convite",
+      "hash": "35f89fe1b0b292cc",
+      "status_doc": "em revisão"
+    },
+    "FLUXO:identidade-e-familia/03-aceitar-convite": {
+      "tipo": "FLUXO",
+      "id": "identidade-e-familia/03-aceitar-convite",
+      "titulo": "Fluxo 03. Aceitar convite pelo link",
+      "hash": "8c1b2a05f763989b",
+      "status_doc": "em revisão"
+    },
+    "FLUXO:identidade-e-familia/04-perfil-sair-e-excluir-conta": {
+      "tipo": "FLUXO",
+      "id": "identidade-e-familia/04-perfil-sair-e-excluir-conta",
+      "titulo": "Fluxo 04. Perfil próprio: sair da família e excluir conta",
+      "hash": "a5518e6b9028cea0",
+      "status_doc": "em revisão"
+    },
+    "COMP:ActionDock": {
+      "tipo": "COMP",
+      "id": "ActionDock",
+      "titulo": "ActionDock",
+      "hash": "b71b0fcf756562f4",
+      "status_doc": "em revisão"
+    },
+    "COMP:Avatar": {
+      "tipo": "COMP",
+      "id": "Avatar",
+      "titulo": "Avatar",
+      "hash": "db2b0c38676113fb",
+      "status_doc": "em revisão"
+    },
+    "COMP:Badge": {
+      "tipo": "COMP",
+      "id": "Badge",
+      "titulo": "Badge",
+      "hash": "056fbba7296def62",
+      "status_doc": "em revisão"
+    },
+    "COMP:Banner": {
+      "tipo": "COMP",
+      "id": "Banner",
+      "titulo": "Banner",
+      "hash": "457e6b2281477e77",
+      "status_doc": "em revisão"
+    },
+    "COMP:Button": {
+      "tipo": "COMP",
+      "id": "Button",
+      "titulo": "Button",
+      "hash": "98f1238ae6817be4",
+      "status_doc": "em revisão"
+    },
+    "COMP:Card": {
+      "tipo": "COMP",
+      "id": "Card",
+      "titulo": "Card",
+      "hash": "311726f7ac67b563",
+      "status_doc": "em revisão"
+    },
+    "COMP:Checkbox": {
+      "tipo": "COMP",
+      "id": "Checkbox",
+      "titulo": "Checkbox",
+      "hash": "ea79391081aac32a",
+      "status_doc": "em revisão"
+    },
+    "COMP:EmptyState": {
+      "tipo": "COMP",
+      "id": "EmptyState",
+      "titulo": "EmptyState",
+      "hash": "71b7750ca1e5381c",
+      "status_doc": "em revisão"
+    },
+    "COMP:Field": {
+      "tipo": "COMP",
+      "id": "Field",
+      "titulo": "Field",
+      "hash": "5adcd1c6113511de",
+      "status_doc": "em revisão"
+    },
+    "COMP:IconButton": {
+      "tipo": "COMP",
+      "id": "IconButton",
+      "titulo": "IconButton",
+      "hash": "c02c289aea4a4d1d",
+      "status_doc": "em revisão"
+    },
+    "COMP:ListItem": {
+      "tipo": "COMP",
+      "id": "ListItem",
+      "titulo": "ListItem (e MemberRow)",
+      "hash": "d83828645810b241",
+      "status_doc": "em revisão"
+    },
+    "COMP:NavigationRail": {
+      "tipo": "COMP",
+      "id": "NavigationRail",
+      "titulo": "NavigationRail",
+      "hash": "4f92fc5efcff3002",
+      "status_doc": "aprovado"
+    },
+    "COMP:ProgressBar": {
+      "tipo": "COMP",
+      "id": "ProgressBar",
+      "titulo": "ProgressBar (MacroBar e Spinner)",
+      "hash": "947bfdeff0f7566c",
+      "status_doc": "em revisão"
+    },
+    "COMP:Sheet": {
+      "tipo": "COMP",
+      "id": "Sheet",
+      "titulo": "Sheet (e Dialog)",
+      "hash": "b2f4ade6fbf56ae8",
+      "status_doc": "em revisão"
+    },
+    "COMP:Snackbar": {
+      "tipo": "COMP",
+      "id": "Snackbar",
+      "titulo": "Snackbar (toast)",
+      "hash": "0c148bc7508618e0",
+      "status_doc": "em revisão"
+    },
+    "COMP:TabBar": {
+      "tipo": "COMP",
+      "id": "TabBar",
+      "titulo": "TabBar",
+      "hash": "bf777ddf67971644",
+      "status_doc": "aprovado"
+    },
+    "COMP:TopBar": {
+      "tipo": "COMP",
+      "id": "TopBar",
+      "titulo": "TopBar (AppBar)",
+      "hash": "01a8b166b21b7ee0",
+      "status_doc": "em revisão"
+    },
+    "ADR:ADR-0003": {
+      "tipo": "ADR",
+      "id": "ADR-0003",
+      "titulo": "Domínio `my-family-pal.com` e roteamento por path no CloudFront",
+      "hash": "f56601d9edb581ee",
+      "status_doc": "aprovado"
+    },
+    "ADR:ADR-0015": {
+      "tipo": "ADR",
+      "id": "ADR-0015",
+      "titulo": "Identidade com Amazon Cognito, Google federado e claims de família",
+      "hash": "e0b2cabdb636e533",
+      "status_doc": "aprovado"
+    },
+    "ADR:ADR-0017": {
+      "tipo": "ADR",
+      "id": "ADR-0017",
+      "titulo": "O assistente age com as capacidades do usuário (repasse do token no MVP)",
+      "hash": "8cf4ba2b1949b3f1",
+      "status_doc": "aprovado"
+    },
+    "ADR:ADR-0018": {
+      "tipo": "ADR",
+      "id": "ADR-0018",
+      "titulo": "Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema",
+      "hash": "c9a5e832254b1b6c",
+      "status_doc": "aprovado"
+    },
+    "ADR:ADR-0019": {
+      "tipo": "ADR",
+      "id": "ADR-0019",
+      "titulo": "Eventos com EventBridge + SQS e outbox via DynamoDB Streams e EventBridge Pipes",
+      "hash": "3445c5f3111ef1b6",
+      "status_doc": "aprovado"
+    },
+    "ADR:ADR-0020": {
+      "tipo": "ADR",
+      "id": "ADR-0020",
+      "titulo": "Persistência: DynamoDB on-demand, tabelas por serviço, estado atual + outbox, chave por família",
+      "hash": "d9ce57425f441f86",
+      "status_doc": "aprovado"
+    },
+    "ADR:ADR-0022": {
+      "tipo": "ADR",
+      "id": "ADR-0022",
+      "titulo": "Apps mobile nativos: Kotlin/Compose (minSdk 30) e Swift/SwiftUI (iOS 26), adaptativos",
+      "hash": "58ce35aa93eecab0",
+      "status_doc": "aprovado"
+    },
+    "ADR:ADR-0023": {
+      "tipo": "ADR",
+      "id": "ADR-0023",
+      "titulo": "Convites por link universal, share nativo e deferred deep link sem terceiros",
+      "hash": "ff577bf9b370a638",
+      "status_doc": "aprovado"
+    },
+    "ADR:ADR-0026": {
+      "tipo": "ADR",
+      "id": "ADR-0026",
+      "titulo": "Componentes nativos de cada plataforma, tematizados pelos tokens",
+      "hash": "e7536d6602448f31",
+      "status_doc": "aprovado"
+    },
+    "ADR:ADR-0032": {
+      "tipo": "ADR",
+      "id": "ADR-0032",
+      "titulo": "Frontends web: React 19.3.1 em Node 26.14.0, arquitetura hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2",
+      "hash": "1c78fa796d4a6819",
+      "status_doc": "aprovado"
+    }
+  }
+}

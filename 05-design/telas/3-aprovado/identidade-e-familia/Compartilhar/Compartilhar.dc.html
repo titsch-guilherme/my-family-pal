@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Compartilhar convite</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+.share-summary { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: var(--mfp-radius-lg); border: 1px solid var(--mfp-border-default); }
+.share-summary__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--mfp-radius-md); background: var(--mfp-bg-brand); color: var(--mfp-text-on-brand); flex: none; }
+.share-summary__icon svg { width: 22px; height: 22px; }
+.share-message { margin: 0; padding: 12px 14px; border-left: 3px solid var(--mfp-border-control); font: 400 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-primary); overflow-wrap: anywhere; }
+.share-native { border: 1.5px dashed var(--mfp-border-control); border-radius: var(--mfp-radius-lg); padding: 20px 16px; text-align: center; font: 400 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.share-native strong { color: var(--mfp-text-primary); }
+.share-bg { padding: 0 0 16px; opacity: .9; }
+.share-sheet-wrap { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; }
+.share-sheet-wrap > .mfp-sheet { position: relative; z-index: 31; }
+@container proto (min-width: 600px) {
+  /* iPad e tablets Android: a folha do sistema aparece como popover ou folha centralizada */
+  .share-sheet-wrap { justify-content: center; align-items: center; }
+  .share-sheet-wrap > .mfp-sheet { width: 440px; border-radius: var(--mfp-radius-2xl); }
+}
+.share-copy[data-copied="true"] { background: var(--mfp-bg-success, var(--mfp-color-salvia-700)); }
+.share-link { display: flex; gap: 8px; align-items: flex-end; }
+.share-link .mfp-field { flex: 1; min-width: 0; }
+.share-dialog { width: min(480px, calc(100% - 32px)); }
+.share-bg__form { opacity: .9; }
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+   <div class="proto-shell" aria-hidden="true">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main">
+      <div class="proto-ld">
+        <aside class="proto-ld__list" aria-label="Membros da família">
+          <p class="mfp-text-label mfp-text-secondary" style="margin:8px 0">Família de Guilherme</p>
+          <ul class="mfp-list">
+            <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-1" aria-hidden="true">G</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Guilherme (você)</span><span class="mfp-list-item__meta">Conta Google · Administrador</span></span></div></li>
+            <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-2" aria-hidden="true">M</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Marina</span><span class="mfp-list-item__meta">Conta Google · Membro</span></span></div></li>
+            <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-4" aria-hidden="true">L</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Lia</span><span class="mfp-list-item__meta">Menor de idade · gerenciado por você</span></span><span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--info">Dependente</span></span></div></li>
+            <li><div class="mfp-list-item mfp-list-item--selected" aria-current="true"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--placeholder" aria-hidden="true">+</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Novo membro</span><span class="mfp-list-item__meta">Preenchendo à direita</span></span></div></li>
+          </ul>
+        </aside>
+        <section class="proto-ld__detail share-bg__form">
+          <header class="mfp-top-bar">
+            <span class="mfp-icon-button mfp-icon-button--outline proto-only-not-expanded"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></span>
+            <div class="mfp-top-bar__titles"><p class="mfp-top-bar__title">Adicionar membro</p></div>
+          </header>
+          <div class="mfp-screen__body proto-shell__body"><div class="proto-form-col">
+            <div class="mfp-field"><span class="mfp-field__label">Nome</span><span class="mfp-field__input" style="display:flex;align-items:center">Pedro</span></div>
+          </div></div>
+          <div class="mfp-action-dock"><span class="mfp-button mfp-button--primary mfp-button--lg">Compartilhar convite</span></div>
+        </section>
+      </div>
+    </div>
+   </div>
+
+    <sc-if value="{{isNative}}">
+     <div class="share-sheet-wrap">
+      <div class="mfp-scrim mfp-scrim--contained"></div>
+      <section class="mfp-sheet" aria-label="Folha de compartilhamento do sistema (Android e iOS)">
+        <span class="mfp-sheet__handle" aria-hidden="true"></span>
+        <div class="share-summary">
+          <span class="share-summary__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></span>
+          <span style="flex:1;min-width:0">
+            <span class="mfp-text-title" style="display:block;font-size:15px">Convite para a família de Guilherme · vale por 7 dias</span>
+            <span class="mfp-text-body-sm mfp-text-secondary" style="display:block">my-family-pal.com/invite/k7Q2xR…</span>
+          </span>
+        </div>
+        <div>
+          <p class="mfp-text-overline mfp-text-secondary">Texto que o app entrega ao sistema</p>
+          <p class="share-message" style="margin-top:6px">Guilherme convidou você para a família no My Family Pal. Toque para entrar: https://my-family-pal.com/invite/k7Q2xR…</p>
+        </div>
+        <div class="share-native">
+          Aqui aparece a folha de compartilhamento nativa do Android ou do iOS (no iPad, um popover ancorado no botão), com os apps que a pessoa tem instalados.<br><strong>Não é desenhada pelo app.</strong>
+        </div>
+        <div class="mfp-sheet__actions">
+          <a class="mfp-button mfp-button--outline mfp-button--block" href="{{doneHref}}">Simular: enviado (volta à Família)</a>
+          <a class="mfp-button mfp-button--text mfp-button--block" href="{{doneHref}}">Simular: folha fechada sem enviar</a>
+        </div>
+      </section>
+     </div>
+    </sc-if>
+
+    <sc-if value="{{isWeb}}">
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained"></div>
+        <section class="mfp-dialog share-dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-b">
+          <h2 class="mfp-dialog__title" id="dlg-t">Compartilhar convite</h2>
+          <p class="mfp-dialog__body" id="dlg-b">Copie o link e envie para Pedro pelo app que preferir. Vale por 7 dias e só pode ser usado uma vez.</p>
+          <div class="{{fieldClass}}">
+            <label class="mfp-field__label" for="link">Link do convite</label>
+            <input class="mfp-field__input" id="link" type="text" readonly value="https://my-family-pal.com/invite/k7Q2xR…" aria-invalid="{{copyFailed}}">
+            <sc-if value="{{isCopyFail}}"><p class="mfp-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Não foi possível copiar. Selecione o link e copie manualmente.</p></sc-if>
+          </div>
+          <div class="mfp-dialog__actions">
+            <a class="mfp-button mfp-button--text" href="{{doneHref}}">Fechar</a>
+            <button type="button" class="mfp-button mfp-button--primary share-copy" data-copied="{{copied}}" aria-live="polite" onClick="{{copy}}">
+              <sc-if value="{{isCopied}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+              <sc-if value="{{notCopied}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></sc-if>
+              {{copyLabel}}
+            </button>
+          </div>
+        </section>
+      </div>
+      <sc-if value="{{isCopied}}">
+        <div class="proto-snackbar proto-snackbar--no-tabbar" style="z-index:45">
+          <div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">Link copiado. Cole na conversa com Pedro.</p></div>
+        </div>
+      </sc-if>
+    </sc-if>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const base = '../../../../_arquivo/0-prototipo-inicial/';
+    const tabs = [
+      { id: 'home', label: 'Início', href: base + 'Main.dc.html', module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', href: base + 'Cardapio.dc.html', module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
+      { id: 'health', label: 'Saúde', href: base + 'Saude.dc.html', module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
+      { id: 'family', label: 'Família', href: keep('../Familia/Familia.dc.html'), module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, current: t.id === 'family' ? 'page' : 'false' }));
+    const state = st.state || q.get('state') || 'nativo';
+    const defs = [
+      ['nativo', 'Android / iOS: folha nativa (marcador; popover no tablet)'],
+      ['web', 'Web-app sem compartilhamento do sistema'],
+      ['webCopiado', 'Web-app: link copiado (botão "✓ Link copiado" por 2 s + Snackbar)'],
+      ['webErroCopiar', 'Web-app: navegador bloqueou a cópia']
+    ];
+    const isWeb = state.indexOf('web') === 0;
+    const copiedNow = state === 'webCopiado';
+    const fail = state === 'webErroCopiar';
+    return {
+      theme, themes, size, sizes, state, tabs,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      tbc: '',
+      doneHref: keep('../Familia/Familia.dc.html?state=aposCompartilhar'),
+      isNative: state === 'nativo',
+      isWeb,
+      isCopied: copiedNow,
+      notCopied: !copiedNow,
+      copied: String(copiedNow),
+      copyLabel: copiedNow ? 'Link copiado' : 'Copiar link',
+      isCopyFail: fail,
+      fieldClass: fail ? 'mfp-field mfp-field--error' : 'mfp-field',
+      copyFailed: String(fail),
+      copy: () => {
+        if (copiedNow) return;
+        this.setState({ state: 'webCopiado' });
+        clearTimeout(this._t);
+        this._t = setTimeout(() => this.setState({ state: 'web' }), 2000);
+      }
+    };
+
+  }
+}
+</script>
+</body>
+</html>

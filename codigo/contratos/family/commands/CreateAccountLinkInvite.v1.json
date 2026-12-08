@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/CreateAccountLinkInvite.v1.json",
+  "title": "CreateAccountLinkInvite",
+  "description": "Cria o convite de vínculo de conta Google para um dependente sem conta.",
+  "x-contract": {
+    "id": "CMD-CreateAccountLinkInvite",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/CreateAccountLinkInvite",
+    "authorization": "guardian do dependente",
+    "events": [
+      "EVT-InviteCreated"
+    ],
+    "requirements": [
+      "RF-IDF-MEMBRO-004",
+      "RF-IDF-CONVITE-014"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "create_dependent_link_invite",
+    "confirmation": "none",
+    "description": "Cria o link para vincular a conta Google do dependente ao perfil dele."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId"
+  ]
+}

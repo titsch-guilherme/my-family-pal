@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/queries/ListFamilyMembers.v1.json",
+  "title": "ListFamilyMembers",
+  "description": "Membros da família (pendentes só para admin).",
+  "x-contract": {
+    "id": "QRY-ListFamilyMembers",
+    "service": "family",
+    "route": "GET /api/family/v1/queries/ListFamilyMembers",
+    "authorization": "membro da família",
+    "requirements": [
+      "RF-IDF-FAMILIA-002",
+      "RF-IDF-CONVITE-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "list_family_members",
+    "confirmation": "none",
+    "description": "Lista os membros da família com tipo, papel e status."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "nextToken": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 50
+        }
+      },
+      "required": [
+        "familyId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "memberId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "displayName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 60 caracteres, sem espaços nas pontas."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "adult",
+                  "dependent"
+                ]
+              },
+              "role": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "admin",
+                      "member"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "null para dependente."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "active",
+                  "removed"
+                ]
+              },
+              "hasLinkedAccount": {
+                "type": "boolean"
+              },
+              "isGuardianOf": {
+                "type": "boolean",
+                "description": "O usuário é responsável por este dependente."
+              }
+            },
+            "required": [
+              "memberId",
+              "displayName",
+              "kind",
+              "role",
+              "status"
+            ]
+          }
+        },
+        "nextToken": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/queries/ListPendingInvites.v1.json",
+  "title": "ListPendingInvites",
+  "description": "Convites abertos e expirados de pendentes (sem o token).",
+  "x-contract": {
+    "id": "QRY-ListPendingInvites",
+    "service": "family",
+    "route": "GET /api/family/v1/queries/ListPendingInvites",
+    "authorization": "admin",
+    "requirements": [
+      "RF-IDF-CONVITE-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "list_pending_invites",
+    "confirmation": "none",
+    "description": "Lista os convites pendentes da família."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        }
+      },
+      "required": [
+        "familyId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "inviteId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "type": {
+                "enum": [
+                  "join",
+                  "link"
+                ]
+              },
+              "targetMemberId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "invitedName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 60 caracteres, sem espaços nas pontas."
+              },
+              "state": {
+                "enum": [
+                  "open",
+                  "expired"
+                ]
+              },
+              "expiresAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "inviteId",
+              "type",
+              "targetMemberId",
+              "invitedName",
+              "state",
+              "expiresAt"
+            ]
+          }
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

@@ -28,10 +28,10 @@ O `README.md` de cada fluxo lista, no front matter, as telas de que depende (`te
 
 | Fluxo | Módulo |
 |---|---|
-| [01. Entrada: splash, introdução, Google e início](2-em-revisao/identidade-e-familia/01-entrada/README.md) | Identidade e família |
-| [02. Adicionar membro e compartilhar convite](2-em-revisao/identidade-e-familia/02-adicionar-membro-e-convidar/README.md) | Identidade e família |
-| [03. Aceitar convite pelo link](2-em-revisao/identidade-e-familia/03-aceitar-convite/README.md) | Identidade e família |
-| [04. Perfil próprio: sair da família e excluir conta](2-em-revisao/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md) | Identidade e família |
+| [01. Entrada: splash, introdução, Google e início](3-aprovado/identidade-e-familia/01-entrada/README.md) | Identidade e família |
+| [02. Adicionar membro e compartilhar convite](3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md) | Identidade e família |
+| [03. Aceitar convite pelo link](3-aprovado/identidade-e-familia/03-aceitar-convite/README.md) | Identidade e família |
+| [04. Perfil próprio: sair da família e excluir conta](3-aprovado/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md) | Identidade e família |
 | [01. Visitante até o app](1-rascunho/landing-page/01-visitante-ate-o-app/README.md) (rascunho) | Landing-page |
 | [02. Cookies, idioma e endereços](1-rascunho/landing-page/02-cookies-e-idioma/README.md) (rascunho) | Landing-page |
 | [03. Lista de espera](1-rascunho/landing-page/03-lista-de-espera/README.md) (rascunho) | Landing-page |
@@ -39,12 +39,12 @@ O `README.md` de cada fluxo lista, no front matter, as telas de que depende (`te
 
 A etapa de cada fluxo é a pasta onde ele está (aparece no próprio link). Para a lista sempre atual, rode `python3 -I 05-design/_ferramentas/design_status.py listar`.
 
-**Decisões do responsável incorporadas (2026-12-07):** PQ-020 convite de 7 dias, uso único, "Você aparecerá como {nome}" (editável depois no perfil); PQ-021 página `my-family-pal.com/invite/{token}` com lojas e "Continuar no navegador" e recuperação do convite após instalar; PQ-022 quem entra sem convite vê "Criar sua família" (login não cria família); PQ-023 uma família por conta nesta fase (o aceite oferece sair da atual); PQ-024 só administradores convidam e adicionam menores (promoção depois, no perfil; rebaixar/remover enquanto restar um administrador); PQ-025 todos os administradores são responsáveis por todos os menores; PQ-026 menor com conta vê os próprios dados e o cardápio e registra o próprio progresso, sem alterar metas, convidar ou sair; PQ-028 adultos veem e editam as informações uns dos outros (inclusive medidas); PQ-030 no perfil próprio, "Sair da família" e "Excluir conta" (excluir remove também os dados do usuário na família); PQ-051 disclaimer ao marcar "É menor de idade" e termos/política de privacidade a definir; PQ-060 **login pelo Cognito managed login em aba do navegador é aceito** (1.2).
+**Decisões do responsável incorporadas (2026-12-07):** PQ-020 convite de 7 dias, uso único, "Você aparecerá como {nome}" (editável depois no perfil); PQ-021 página `my-family-pal.com/invite/{token}` com lojas e "Continuar no navegador" e recuperação do convite após instalar; PQ-022 quem entra sem convite vê "Criar sua família" (login não cria família); PQ-023 uma família por conta nesta fase (o aceite oferece sair da atual); PQ-024 só administradores convidam e adicionam dependentes (promoção depois, no perfil; rebaixar/remover enquanto restar um administrador); PQ-025 todos os administradores são responsáveis por todos os dependentes; PQ-026 dependente com conta vê os próprios dados e o cardápio e registra o próprio progresso, sem alterar metas, convidar ou sair; PQ-028 adultos veem e editam as informações uns dos outros (inclusive medidas); PQ-030 no perfil próprio, "Sair da família" e "Excluir conta" (excluir remove também os dados do usuário na família); PQ-051 disclaimer ao marcar "É dependente" e termos/política de privacidade a definir; PQ-060 **login pelo Cognito managed login em aba do navegador é aceito** (1.2).
 
 ## Perguntas em aberto
 
-0. "Excluir conta" do único administrador (ou do único adulto, que exclui a família): bloquear até passar o papel, como em "Sair da família", ou permitir e excluir a família? O protótipo desenha só a confirmação geral. (nova pergunta)
-1. Texto da mensagem que acompanha o link no compartilhamento (proposta: "Guilherme convidou você para a família no My Family Pal: https://my-family-pal.com/invite/{token}"). Pertence aos requisitos de convite.
+0. ~~"Excluir conta" do único administrador ou do único adulto~~ **resolvida (RF-IDF-AUTH-010):** permite e exclui a família, com confirmação reforçada que lista quem perde o acesso e o que é excluído (`PerfilAdulto?state=confirmarExcluirContaUnico`).
+1. Texto da mensagem que acompanha o link no compartilhamento (proposta: "Guilherme convidou você para a família no My Family Pal: https://{domínio do ambiente}/invite/{token}"). Pertence aos requisitos de convite.
 2. Pré-visualização do link (Open Graph) da página `/invite/{token}`: mostrar nome de quem convidou? (privacidade: o token não pode vazar dados além do nome de exibição).
 3. ~~Desenho da tela "Criar sua família" (1.4) e do perfil de membro adulto~~ — prototipados em `CriarFamilia` e `PerfilAdulto` (telas de identidade e família).
 4. Fluxos de Alimentação, Saúde e Assistente a partir do protótipo inicial: documentar aqui na próxima iteração.

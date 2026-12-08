@@ -25,19 +25,8 @@ contratos/
 - Extensões `x-assistant.*` em cada command/query: `exposed`, `tool`, `confirmation` (`none`/`simple`/`reinforced`/`conditional`, proposta) e `description`. O catálogo de ferramentas do assistente é gerado a partir delas e deve bater com `01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas`.
 - Versionamento: mudança aditiva na mesma major; quebra = nova major publicada em paralelo (`RNF-COMPAT-005`, `RNF-CQRS-MANUT-001`).
 - Validação: cada schema citado na coluna "Contratos" da matriz entra na base validada dos RFs ([`06-qualidade/validacoes`](../../06-qualidade/validacoes/README.md)). Alterar o schema marca esses RFs como **⚠ revalidar**: no PR, rode `validacao.py impacto` e revalide todos os critérios deles.
-- Formato de cada arquivo (JSON Schema draft 2020-12, `$id` em `https://my-family-pal.com/contracts/<servico>/<tipo>/<Nome>.v<major>.json`):
-  - **command**: o schema valida o corpo do `POST`; a resposta fica em `$defs.Response` (envelope `CommandAccepted`);
-  - **query**: o schema valida os parâmetros (query string); a resposta fica em `$defs.Response`;
-  - **evento**: o schema valida o campo `data` do envelope CloudEvents (o envelope é o de `@mfp/contracts` e do catálogo);
-  - `x-contract` (descritivo: id do catálogo, rota, quem pode chamar, eventos, RF e status) e `x-assistant` (commands e queries).
-- Schemas publicados até agora (todos `proposto`, escritos à mão a partir do catálogo; nenhum código os consome ainda):
-
-| Serviço | Arquivo | Catálogo |
-|---|---|---|
-| `family` | `commands/DeleteUserAccount.v1.json`, `queries/GetInvitePreview.v1.json` | [`catalogo-identidade-familia.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
-| `waitlist` | `commands/{JoinWaitlist,ConfirmWaitlistEmail,LeaveWaitlist,StartWaitlistLaunchNotice}.v1.json`, `events/{WaitlistSignupRequested,WaitlistSignupConfirmed,WaitlistEntryRemoved,WaitlistLaunchNoticeStarted,WaitlistLaunchNoticeSent}.v1.json` | [`catalogo-lista-de-espera.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md) (condicional à PQ-009, [ADR-0037](../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md)) |
-
-- Os demais contratos de `servico-identidade-familia` ainda não têm schema; os catálogos de `servico-alimentacao` e `servico-saude` estão pendentes.
+- Schemas publicados: [`family/`](family/README.md) (`servico-identidade-familia`, 42 contratos, 2026-12-08). Os de `servico-alimentacao` e `servico-saude` estão pendentes.
+- Lista de espera da landing (proposta, ADR-0037, depende de PQ-009 e PQ-232): `waitlist/` com `commands/{JoinWaitlist,ConfirmWaitlistEmail,LeaveWaitlist,StartWaitlistLaunchNotice}.v1.json` e `events/{WaitlistSignupRequested,WaitlistSignupConfirmed,WaitlistEntryRemoved,WaitlistLaunchNoticeStarted,WaitlistLaunchNoticeSent}.v1.json`; catálogo em [`catalogo-lista-de-espera.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md).
 
 ## Estado atual: pacote `@mfp/contracts` (iteração 06)
 

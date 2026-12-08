@@ -106,7 +106,7 @@ Convenção proposta na fundação do `web-admin-app` (iteração 06); os contra
 | Nome | Fato no passado, em inglês: `FamilyCreated`, `MemberJoined`. ID: `EVT-MemberJoined` |
 | Tipo completo | `mfp.<servico>.<EventName>.v<major>` — ex.: `mfp.family.MemberJoined.v1` |
 | Dono | Só o serviço dono do agregado publica eventos dele |
-| Conteúdo | Fatos necessários aos consumidores conhecidos, **sem dados sensíveis desnecessários** (dados de saúde e de menores trafegam por referência sempre que possível) |
+| Conteúdo | Fatos necessários aos consumidores conhecidos, **sem dados sensíveis desnecessários** (dados de saúde e de dependentes trafegam por referência sempre que possível) |
 | Entrega | Pelo menos uma vez (at-least-once), sem ordem global garantida; ordem por agregado verificável por `aggregateVersion` |
 | Retenção | Eventos ficam na tabela de escrita (outbox) com TTL (proposta: 90 dias) e no arquivo do EventBridge (proposta: 30 dias, para replay); ver `03-arquitetura/01-sistema/04-dados` |
 

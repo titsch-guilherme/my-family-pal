@@ -46,7 +46,7 @@ Legenda: **L** = logs, **M** = métricas, **T** = traces, **E** = erros/crash, *
 |---|---|---|
 | `app-android` | E crash e ANR (por versão/dispositivo); P startup, tela, rede (HTTP); M eventos de produto mínimos (sem dado de saúde); F | Firebase Crashlytics, Performance Monitoring, Analytics (consentimento), Remote Config; `traceparent` injetado no cliente HTTP |
 | `app-ios` | Idem Android (crash, hang, startup, rede) | Firebase Crashlytics (dSYM no CI), Performance, Analytics, Remote Config |
-| `web-app` (`/app`) | E erros JS; P Web Vitals (LCP, INP, CLS), carga, XHR/fetch; T propagação de trace ao backend; F; M eventos de produto/funil (com consentimento, sem dado pessoal/de saúde; não carregado em sessão de menor) | CloudWatch RUM (SDK web) com X-Ray habilitado; GA4 (consentimento); flags via endpoint do backend |
+| `web-app` (`/app`) | E erros JS; P Web Vitals (LCP, INP, CLS), carga, XHR/fetch; T propagação de trace ao backend; F; M eventos de produto/funil (com consentimento, sem dado pessoal/de saúde; não carregado em sessão de dependente) | CloudWatch RUM (SDK web) com X-Ray habilitado; GA4 (consentimento); flags via endpoint do backend |
 | `web-admin-app` (`admin.`) | E erros JS; P básico; M uso das telas (eventos mínimos); auditoria de ações (vem do backend, não do RUM nem do GA4) | CloudWatch RUM (amostragem baixa); GA4 em fluxo separado, eventos mínimos (ver perguntas); log de auditoria nos serviços |
 | `landing-page` (`/`) | P Web Vitals (impacta SEO), E erros JS; S disponibilidade; M aquisição e conversão (origem/campanha, CTA, lojas) | CloudWatch RUM (sem cookies; amostragem) + Synthetics/health check; **GA4** só após consentimento (Consent Mode v2, padrão `denied`) |
 | `api-agente` | L estruturado por turno de conversa (sem conteúdo bruto, ver padrões); M tokens de entrada/saída, custo estimado, latência até o primeiro token, duração do turno, chamadas de ferramenta (sucesso/falha/negadas), taxa de confirmação (aceitas/recusadas/expiradas), recusas de guardrail; T trace do turno com spans por chamada ao LLM e por ferramenta; correlação com serviços | Powertools Logger/Metrics (EMF) + Lambda Active Tracing/OTel; métricas do Bedrock (`AWS/Bedrock`) como fonte de verdade de tokens |
@@ -105,7 +105,7 @@ Preços: tabela pública consultada em 2026-12-07 (fontes na seção 6); estimat
 |---|---|---|---|---|---|
 | **CloudWatch RUM** | US$ 1 por 100 mil eventos; teste de 1 milhão de eventos (única vez). Cenário: 20 mil sessões × ~15 eventos ≈ 300 mil eventos ≈ US$ 3/mês com 100% de amostragem | Sim (app monitor por IaC, Cognito Identity Pool/credencial anônima) | B-M | M | Erros JS, Web Vitals, jornadas, integração com X-Ray para correlacionar com backend; SPA estática serve bem |
 | **CloudWatch Synthetics** | ver 3.3 | Sim | M | M | Disponibilidade e jornada de login simplificada (sem Google real) |
-| **Google Analytics 4** (produto/funil) | GA4 padrão: gratuito (GA4 360 é pago, não necessário) | Não (Google) | B | M | Aquisição, funil e uso de funcionalidades; **não** mede desempenho técnico (papel do RUM). Consent Mode v2, sem dados pessoais/de saúde, sem User-ID, fora de sessões de menores ([ADR-0012](../02-decisoes-adr/0012-monitoramento-mobile-e-web.md#evolução-decidida-2026-12-07)) |
+| **Google Analytics 4** (produto/funil) | GA4 padrão: gratuito (GA4 360 é pago, não necessário) | Não (Google) | B | M | Aquisição, funil e uso de funcionalidades; **não** mede desempenho técnico (papel do RUM). Consent Mode v2, sem dados pessoais/de saúde, sem User-ID, fora de sessões de dependentes ([ADR-0012](../02-decisoes-adr/0012-monitoramento-mobile-e-web.md#evolução-decidida-2026-12-07)) |
 | Sentry (web/mobile) | Developer: gratuito, 1 usuário, 5 mil erros/mês, sem alertas de terceiros; Team: ~US$ 26-29/mês | Não | B | M | Melhor DX para erros e source maps; opcional se RUM for insuficiente |
 | Datadog RUM / Honeycomb | Pagos (verificar) | Não | M | A | Referência |
 
@@ -152,7 +152,7 @@ Preços: tabela pública consultada em 2026-12-07 (fontes na seção 6); estimat
 |---|---|
 | Android | Crashlytics, Performance, Analytics (consentimento), Remote Config, interceptor HTTP com `traceparent` |
 | iOS | Crashlytics (+ dSYM no CI), Performance, Analytics (consentimento), Remote Config, interceptor `URLSession` com `traceparent` |
-| web-app e web-admin-app | CloudWatch RUM + propagação de trace ao backend; GA4 com consentimento (adaptador em `@mfp/web-telemetry`; não carregado em sessão de menor; admin com eventos mínimos); flags via `/api/flags` |
+| web-app e web-admin-app | CloudWatch RUM + propagação de trace ao backend; GA4 com consentimento (adaptador em `@mfp/web-telemetry`; não carregado em sessão de dependente; admin com eventos mínimos); flags via `/api/flags` |
 | landing-page | CloudWatch RUM com amostragem e sem cookies; GA4 só após consentimento (banner); sem flags dinâmicas (ID de medição na configuração de build) |
 | api-agente e serviços CQRS (Lambda) | pino (logs, via `@mfp/service-kit`) + Powertools (Metrics, Tracer) + CloudWatch Logs/Metrics/Alarms + X-Ray/OTel + AppConfig |
 | Infraestrutura (EventBridge, SQS, DynamoDB, Cognito, CloudFront, WAF) | Métricas nativas + alarmes + CloudTrail (conta `mfp-security`) |

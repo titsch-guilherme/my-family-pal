@@ -14,7 +14,7 @@ atualizado: 2026-12-07
 
 ## Atores
 
-Administrador e membro adulto (geram, ajustam, aprovam [sugestão ALI-P-05]); todos os membros consultam (menor com conta vinculada só vê); assistente.
+Administrador e membro adulto (geram, ajustam, aprovam [sugestão ALI-P-05]); todos os membros consultam (dependente com conta vinculada só vê); assistente.
 
 ## Requisitos
 

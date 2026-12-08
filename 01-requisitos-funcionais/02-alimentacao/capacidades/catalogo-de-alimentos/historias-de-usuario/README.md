@@ -74,8 +74,8 @@ Cenário: Detalhes
   Então vê "Valores por 100 g": 61 kcal, 3,5 g de proteína, 4,7 g de carboidrato, 3,3 g de gordura
   E vê a porção padrão em gramas, a origem e o código de barras, se houver
 
-Cenário: Menor com conta vinculada
-  Dado que o usuário é menor com conta vinculada (decidido em 2026-12-07, PQ-026)
+Cenário: Dependente com conta vinculada
+  Dado que o usuário é dependente com conta vinculada (decidido em 2026-12-07, PQ-026)
   Então ele pode ver os detalhes, mas não vê ações de cadastro, edição ou exclusão
 ```
 

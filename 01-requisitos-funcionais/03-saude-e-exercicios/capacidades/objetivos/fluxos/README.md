@@ -10,7 +10,7 @@ atualizado: 2026-12-07
 
 ### FL-SAU-OBJETIVO-01 — Acompanhar um objetivo
 
-- Ator principal: membro (o dono; ou responsável pelo menor).
+- Ator principal: membro (o dono; ou responsável pelo dependente).
 - Requisitos: RF-SAU-OBJETIVO-001, -003.
 - Pré-condições: aba Saúde, segmento "Objetivos" (protótipo `Objetivo.dc.html`).
 

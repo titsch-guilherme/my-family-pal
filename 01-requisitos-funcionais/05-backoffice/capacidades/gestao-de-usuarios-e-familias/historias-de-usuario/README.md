@@ -8,7 +8,7 @@ atualizado: 2026-12-07
 
 # historias-de-usuario — gestao-de-usuarios-e-familias
 
-Dados pessoais e de menores: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
+Dados pessoais e de dependentes: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 
 ### RF-BKO-USUARIO-001 — Buscar usuários e famílias
 
@@ -44,7 +44,7 @@ Cenário: Ficha
   Quando o operador abre a ficha de uma família
   Então vê identificador, nome da família, data de criação, estado (Ativa ou Bloqueada)
   E a lista de adultos (nome de exibição, e-mail, papel, estado: Ativo ou Pendente)
-  E a contagem de menores gerenciados, sem nomes
+  E a contagem de dependentes, sem nomes
   E os convites pendentes (estado, data de criação e validade), sem o link
 
 Cenário: Dados que nunca aparecem
@@ -62,9 +62,9 @@ Cenário: Ficha
   Quando o operador abre a ficha de um usuário
   Então vê identificador, nome, e-mail da conta Google, data de criação, último acesso, estado (Ativo ou Bloqueado) e a família com o papel
 
-Cenário: Conta vinculada a menor
-  Dado um usuário que é menor com conta vinculada
-  Então a ficha o identifica só como "Conta vinculada a perfil de menor" e mostra o estado, sem outros dados do menor
+Cenário: Conta vinculada a dependente
+  Dado um usuário que é dependente com conta vinculada
+  Então a ficha o identifica só como "Conta vinculada a perfil de dependente" e mostra o estado, sem outros dados do dependente
 ```
 
 ### RF-BKO-USUARIO-004 — Bloquear e desbloquear usuário

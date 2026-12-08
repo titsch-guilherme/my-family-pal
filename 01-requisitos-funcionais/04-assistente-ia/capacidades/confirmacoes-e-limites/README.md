@@ -10,7 +10,7 @@ atualizado: 2026-12-07
 
 ## Resumo
 
-Guardrails do assistente. Requisito central (pedido, item 4.1.2): **o assistente executa ações com as capacidades do usuário autenticado no chat, nunca mais do que ele pode fazer pela interface.** A capacidade define: identidade delegada, paridade com a interface, autorização final pelo serviço, níveis de confirmação, regras para menores e para dados de outros adultos, auditoria, tratamento de instruções embutidas em dados e limites de lote.
+Guardrails do assistente. Requisito central (pedido, item 4.1.2): **o assistente executa ações com as capacidades do usuário autenticado no chat, nunca mais do que ele pode fazer pela interface.** A capacidade define: identidade delegada, paridade com a interface, autorização final pelo serviço, níveis de confirmação, regras para dependentes e para dados de outros adultos, auditoria, tratamento de instruções embutidas em dados e limites de lote.
 
 Como a identidade do usuário chega aos serviços (Amazon Cognito, repasse ou derivação de token) é decisão de `03-arquitetura/01-sistema/05-seguranca-e-autenticacao` e `03-arquitetura/02-por-componente/api-agente`; aqui só o comportamento.
 
@@ -23,7 +23,7 @@ Como a identidade do usuário chega aos serviços (Amazon Cognito, repasse ou de
 | RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | pedido (item 4.1.2); invariante 4 | rascunho |
 | RF-IA-LIMITES-004 | Níveis de confirmação | `AGENTS.md` seção 7 | rascunho |
 | RF-IA-LIMITES-005 | Como a confirmação acontece | derivado; (decidido em 2026-12-07, PQ-040), (decidido em 2026-12-07, PQ-040) | rascunho |
-| RF-IA-LIMITES-006 | Ações em nome de menor só pelo responsável | pedido (iteração 3) | rascunho |
+| RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | pedido (iteração 3) | rascunho |
 | RF-IA-LIMITES-007 | Dados de outro adulto (sem restrição entre adultos) | (decidido em 2026-12-07, PQ-028 e PQ-144) | rascunho |
 | RF-IA-LIMITES-008 | Auditoria das ações do assistente | pedido (brief: auditoria) | rascunho |
 | RF-IA-LIMITES-009 | Conteúdo não é instrução | `02-.../api-agente/seguranca-do-agente` | rascunho |
@@ -36,5 +36,5 @@ Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-n
 ## Relações
 
 - Matriz de permissões: `01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio` (`RN-IDF-MEMBRO-012`).
-- RNF: `02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente` (injeção de instruções, escopo de ferramentas), `02-requisitos-nao-funcionais/01-sistema/seguranca`, `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (saúde, menores, minimização no registro de auditoria), `02-requisitos-nao-funcionais/01-sistema/observabilidade`.
+- RNF: `02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente` (injeção de instruções, escopo de ferramentas), `02-requisitos-nao-funcionais/01-sistema/seguranca`, `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (saúde, dependentes, minimização no registro de auditoria), `02-requisitos-nao-funcionais/01-sistema/observabilidade`.
 - Backoffice: `01-requisitos-funcionais/05-backoffice/capacidades/monitoramento-do-assistente`.

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/queries/GetInviteShareLink.v1.json",
+  "title": "GetInviteShareLink",
+  "description": "Link vigente de um convite válido, para compartilhar de novo sem mudar a validade.",
+  "x-contract": {
+    "id": "QRY-GetInviteShareLink",
+    "service": "family",
+    "route": "GET /api/family/v1/queries/GetInviteShareLink",
+    "authorization": "admin (join); guardian (link)",
+    "requirements": [
+      "RF-IDF-CONVITE-006"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "share_invite_again",
+    "confirmation": "none",
+    "description": "Devolve o link vigente de um convite para compartilhar de novo."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "inviteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        }
+      },
+      "required": [
+        "familyId",
+        "inviteId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inviteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://(dev\\.)?my-family-pal\\.com/invite/[A-Za-z0-9_-]+$",
+          "description": "Link no domínio do ambiente (prod ou dev)."
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "inviteId",
+        "url",
+        "expiresAt"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

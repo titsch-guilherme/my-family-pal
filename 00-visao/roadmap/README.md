@@ -21,7 +21,7 @@ Fases do My Family Pal, do alicerce aos módulos de longo prazo. Cada fase tem o
 ## Visão geral
 
 ```
-Fase 0  Fundação ─ identidade, família, convites, menores, assistente
+Fase 0  Fundação ─ identidade, família, convites, dependentes, assistente
    │
 Fase 1  Alimentação ─ cardápio semanal único, receitas, alimentos, metas de macros
    │
@@ -42,9 +42,9 @@ Em todas as fases: o assistente ganha as ferramentas do módulo entregue (princ�
 | | |
 |---|---|
 | Objetivo | Permitir que uma família exista no produto: entrar, criar a família, trazer os membros e conversar com o assistente. Sustenta todos os módulos. |
-| Escopo | Introdução e login com Google (aceite de termos de uso e política de privacidade; excluir conta e sair da família no perfil); criação da família; convite por link compartilhado pelo celular; aceite; perfil gerenciado de menor com vínculo opcional de conta; papéis (membro, administrador, responsável); assistente com as ações desta fase; página comercial em `my-family-pal.com`; backoffice mínimo para operar usuários e famílias (proposta), com dashboard de custos (proposta, PQ-038); en-US e pt-BR desde o início. |
+| Escopo | Introdução e login com Google (aceite de termos de uso e política de privacidade; excluir conta e sair da família no perfil); criação da família; convite por link compartilhado pelo celular; aceite; perfil gerenciado de dependente com vínculo opcional de conta; papéis (membro, administrador, responsável); assistente com as ações desta fase; página comercial em `my-family-pal.com`; backoffice mínimo para operar usuários e famílias (proposta), com dashboard de custos (proposta, PQ-038); en-US e pt-BR desde o início. |
 | Personas e jornadas | VIS-PER-01 a 04; VIS-JOR-01, VIS-JOR-02, VIS-JOR-04 |
-| Critério de sucesso | Uma família consegue, sem ajuda: criar a família, convidar um adulto que aceita e entra, adicionar um menor sem conta e fazer pelo assistente as mesmas ações de família que faz nas telas. Nenhuma ação do assistente ultrapassa as permissões de quem pede. |
+| Critério de sucesso | Uma família consegue, sem ajuda: criar a família, convidar um adulto que aceita e entra, adicionar um dependente sem conta e fazer pelo assistente as mesmas ações de família que faz nas telas. Nenhuma ação do assistente ultrapassa as permissões de quem pede. |
 | Hipóteses validadas aqui | VIS-HIP-01, VIS-HIP-05, VIS-HIP-06, VIS-HIP-07 |
 | Módulos em `01` | `01-identidade-e-familia`, `04-assistente-ia`, `05-backoffice` |
 
@@ -53,7 +53,7 @@ Em todas as fases: o assistente ganha as ferramentas do módulo entregue (princ�
 | | |
 |---|---|
 | Objetivo | Tirar da cabeça de quem organiza o trabalho de planejar o que a família come na semana. |
-| Escopo | Catálogo de receitas da família; catálogo de alimentos com catálogo base e busca por código de barras; metas de macros por membro (inclusive para menores, definidas pelo responsável); cardápio semanal único que usa as receitas da família e busca atender as metas de todos os membros com meta; tudo também pelo assistente. |
+| Escopo | Catálogo de receitas da família; catálogo de alimentos com catálogo base e busca por código de barras; metas de macros por membro (inclusive para dependentes, definidas pelo responsável); cardápio semanal único que usa as receitas da família e busca atender as metas de todos os membros com meta; tudo também pelo assistente. |
 | Personas e jornadas | VIS-PER-01, VIS-PER-02, VIS-PER-03; VIS-JOR-03 (planejamento e refeições), VIS-JOR-04 |
 | Critério de sucesso | Famílias geram e usam o cardápio semanal por várias semanas seguidas, e a maioria das refeições planejadas vem do catálogo de receitas da família. (Número de semanas e proporções a definir.) |
 | Hipóteses validadas aqui | VIS-HIP-02, VIS-HIP-03 |
@@ -70,7 +70,7 @@ Em todas as fases: o assistente ganha as ferramentas do módulo entregue (princ�
 | Critério de sucesso | Membros adultos registram progresso com regularidade, boa parte pelo assistente, e continuam usando o cardápio da fase 1. (Frequência e proporções a definir.) |
 | Hipóteses validadas aqui | VIS-HIP-04, VIS-HIP-09 (início) |
 | Módulo em `01` | `03-saude-e-exercicios` |
-| Dados sensíveis | Peso, medidas e objetivos: ver [`privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md). Adultos veem e editam as informações uns dos outros (decidido em 2026-12-07, PQ-028); menores ficam com os responsáveis. |
+| Dados sensíveis | Peso, medidas e objetivos: ver [`privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md). Adultos veem e editam as informações uns dos outros (decidido em 2026-12-07, PQ-028); dependentes ficam com os responsáveis. |
 
 ### VIS-FASE-3 — Organização da casa: calendário, tarefas, lembretes e tarefas domésticas *(ordem: hipótese)*
 
@@ -86,7 +86,7 @@ Em todas as fases: o assistente ganha as ferramentas do módulo entregue (princ�
 
 | | |
 |---|---|
-| Objetivo | Ninguém da família esquece um remédio, e o responsável acompanha os remédios dos menores. |
+| Objetivo | Ninguém da família esquece um remédio, e o responsável acompanha os remédios dos dependentes. |
 | Escopo (a especificar) | Medicações por membro com dose e horários; lembretes; registro de tomadas; acompanhamento pelo responsável. O produto não prescreve. |
 | Critério de sucesso (proposta) | Famílias que usam o módulo registram as tomadas com regularidade e relatam menos esquecimentos. |
 | Dados sensíveis | Dado de saúde de alta sensibilidade: ver [`privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md). |
@@ -98,7 +98,7 @@ Em todas as fases: o assistente ganha as ferramentas do módulo entregue (princ�
 | | |
 |---|---|
 | Objetivo | Organizar e acompanhar a rotina de estudo dos membros. |
-| Escopo (a especificar) | Plano de estudo por membro com matérias, metas e sessões; sessões no calendário; acompanhamento pelo responsável no caso de menores. |
+| Escopo (a especificar) | Plano de estudo por membro com matérias, metas e sessões; sessões no calendário; acompanhamento pelo responsável no caso de dependentes. |
 | Critério de sucesso (proposta) | Membros com plano cumprem as sessões planejadas e o responsável acompanha sem precisar de outra ferramenta. |
 | Decisão pendente | Público (filhos, adultos ou ambos) em aberto (`VIS-PQ-13`). |
 | Módulo em `01` (planejado) | `plano-de-estudo` |

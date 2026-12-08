@@ -17,7 +17,7 @@ class FakeFamilyRepository(
         val sampleMembers = listOf(
             FamilyMember("m-1", "Marina", MemberKind.Adult, MemberRole.Admin, MemberStatus.Active),
             FamilyMember("m-2", "Caio", MemberKind.Adult, MemberRole.Member, MemberStatus.Pending),
-            FamilyMember("m-3", "Alice", MemberKind.Minor, MemberRole.Member, MemberStatus.Active),
+            FamilyMember("m-3", "Alice", MemberKind.Dependent, MemberRole.Member, MemberStatus.Active),
         )
     }
 }

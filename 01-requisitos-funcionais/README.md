@@ -22,7 +22,7 @@ aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 Regras:
 
 - Toda capacidade preenche **uso via assistente** (princípio AI Native, `VIS-PRI-03`).
-- Capacidades que tratam dados sensíveis (saúde, medicação, finanças, menores) apontam para [`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`](../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md).
+- Capacidades que tratam dados sensíveis (saúde, medicação, finanças, dependentes) apontam para [`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`](../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md).
 - Termos seguem o [`glossario`](../00-visao/glossario/README.md).
 - Novo módulo: copie [`_template-modulo`](_template-modulo/README.md) com o próximo número livre e registre-o na tabela abaixo.
 
@@ -43,7 +43,7 @@ Um RF com registro em [`06-qualidade/validacoes`](../06-qualidade/validacoes/REA
 
 | Pasta | Módulo | Capacidades | Fase do roadmap |
 |---|---|---|---|
-| [`01-identidade-e-familia`](01-identidade-e-familia/README.md) | Identidade e família (transversal) | autenticação Google, gestão de família, cadastro de membros (inclui perfil gerenciado de menor), convites | VIS-FASE-0 |
+| [`01-identidade-e-familia`](01-identidade-e-familia/README.md) | Identidade e família (transversal) | autenticação Google, gestão de família, cadastro de membros (inclui perfil gerenciado de dependente), convites | VIS-FASE-0 |
 | [`02-alimentacao`](02-alimentacao/README.md) | Alimentação | cardápio semanal, catálogo de receitas, catálogo de alimentos, macros por membro | VIS-FASE-1 |
 | [`03-saude-e-exercicios`](03-saude-e-exercicios/README.md) | Saúde e exercícios | treinos, objetivos, progresso | VIS-FASE-2 |
 | [`04-assistente-ia`](04-assistente-ia/README.md) | Assistente (transversal) | conversação, catálogo de ferramentas, confirmações e limites | VIS-FASE-0 em diante |
@@ -60,7 +60,7 @@ Fazem parte da visão de longo prazo (hub centralizador da casa). **Ainda sem pa
 | `tarefas-e-lembretes` | Tarefas pontuais com responsável e prazo; lembretes | VIS-FASE-3 | Não |
 | `tarefas-domesticas` | Tarefas domésticas (chores) recorrentes com rodízio entre membros | VIS-FASE-3 | Não |
 | `medicacao` | Medicações por membro, horários, lembretes e registro de tomadas | VIS-FASE-4 | Sim (saúde) |
-| `plano-de-estudo` | Plano de estudo por membro, sessões e acompanhamento | VIS-FASE-5 | Sim, quando de menor |
+| `plano-de-estudo` | Plano de estudo por membro, sessões e acompanhamento | VIS-FASE-5 | Sim, quando de dependente |
 | `financas` | Orçamento da casa, entradas, despesas e vencimentos | VIS-FASE-6 | Sim (financeiro) |
 
 Se calendário, tarefas e lembretes serão módulos separados ou um só, e se lembrete é um recurso comum a todos os módulos, está em aberto (`VIS-PQ-16` em [`00-visao/glossario`](../00-visao/glossario/README.md#perguntas-em-aberto)).

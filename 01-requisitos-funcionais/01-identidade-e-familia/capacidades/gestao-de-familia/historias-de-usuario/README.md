@@ -51,22 +51,22 @@ Cenário: Lista vista por um administrador
     | ele mesmo           | Conta Google · Administrador            | Ativo    |
     | adulto ativo        | Conta Google · Membro (ou Administrador)| Ativo    |
     | adulto convidado    | Convite compartilhado · aguardando      | Pendente |
-    | menor gerenciado    | Menor de idade · gerenciado por você    | Menor    |
+    | dependente    | Menor de idade · gerenciado por você    | Dependente    |
   E o próprio usuário aparece primeiro, com "(você)" após o nome
 
 Cenário: Lista vista por um membro sem papel de administrador
   Dado que o usuário tem papel Membro
   Quando ele abre a aba Família
-  Então vê a lista de membros ativos e menores
+  Então vê a lista de membros ativos e dependentes
   E não vê o botão "Adicionar", membros pendentes nem ações de gestão (decidido em 2026-12-07, PQ-024)
 
 Cenário: Abrir um membro
   Dado que o administrador está na tela Família
   Quando ele toca em um membro
-  Então abre o perfil do membro (RF-IDF-MEMBRO-008), o perfil do menor (RF-IDF-MEMBRO-002) ou o convite pendente (FL-IDF-CONVITE-04)
+  Então abre o perfil do membro (RF-IDF-MEMBRO-008), o perfil do dependente (RF-IDF-MEMBRO-002) ou o convite pendente (FL-IDF-CONVITE-04)
 ```
 
-### RF-IDF-FAMILIA-003 — Nome da família [sugestão IDF-P-10]
+### RF-IDF-FAMILIA-003 — Nome da família (decidido em 2026-12-08, PQ-032)
 
 **Como** administrador, **quero** dar um nome à família, **para** que convites e telas mostrem um nome que todos reconhecem.
 
@@ -98,7 +98,7 @@ Cenário: Promover adulto ativo
   E "Marina" passa a ver as ações de administrador na próxima interação
 
 Cenário: Alvo inválido
-  Dado que o membro é menor ou está "Pendente"
+  Dado que o membro é dependente ou está "Pendente"
   Então a opção "Tornar administrador" não aparece
 ```
 
@@ -149,19 +149,19 @@ Cenário: Membro pendente
   Então a ação equivalente é "Cancelar convite" (RF-IDF-CONVITE-007)
 ```
 
-### RF-IDF-FAMILIA-007 — Remover perfil de menor
+### RF-IDF-FAMILIA-007 — Remover perfil de dependente
 
-**Como** responsável, **quero** remover o perfil de um menor, **para** tirar da família alguém que não deve mais estar nela.
+**Como** responsável, **quero** remover o perfil de um dependente, **para** tirar da família alguém que não deve mais estar nela.
 
 - Regras: `RN-IDF-FAMILIA-008`. Fluxo: `FL-IDF-FAMILIA-03`.
 
 ```gherkin
-Cenário: Remover menor
-  Dado que o responsável abriu o perfil do menor "Lia"
+Cenário: Remover dependente
+  Dado que o responsável abriu o perfil do dependente "Lia"
   Quando ele escolhe "Remover da família"
-  Então vê uma confirmação reforçada que diz que o perfil e os dados da Lia (metas, objetivos, progresso, treinos) serão excluídos e que a ação não pode ser desfeita [sugestão IDF-P-11]
+  Então vê uma confirmação reforçada que diz que o perfil e os dados da Lia (metas, objetivos, progresso, treinos) serão excluídos e que a ação não pode ser desfeita (decidido em 2026-12-08, PQ-029)
   Quando ele confirma
-  Então o perfil sai da lista e os dados do menor deixam de existir para a família
+  Então o perfil sai da lista e os dados do dependente deixam de existir para a família
   E, se havia conta Google vinculada, essa conta perde o acesso
 ```
 
@@ -185,14 +185,14 @@ Cenário: Último administrador com outros adultos (decidido em 2026-12-07, PQ-0
   Então o app explica que ele precisa tornar outro adulto administrador antes
   E oferece abrir a lista de membros para isso
 
-Cenário: Único adulto ativo [sugestão IDF-P-11]
+Cenário: Único adulto ativo (decidido em 2026-12-08, PQ-029)
   Dado que o usuário é o único adulto ativo da família
   Quando ele escolhe "Sair da família"
-  Então a confirmação reforçada explica que a família será excluída, com os perfis de menores, convites pendentes e dados da família
+  Então a confirmação reforçada explica que a família será excluída, com os perfis de dependentes, convites pendentes e dados da família
   Quando ele confirma
   Então a família é excluída e o app mostra a tela "Criar sua família"
 
-Cenário: Menor com conta vinculada (decidido em 2026-12-07, PQ-026)
-  Dado que o usuário é um menor com conta vinculada
+Cenário: Dependente com conta vinculada (decidido em 2026-12-07, PQ-026)
+  Dado que o usuário é um dependente com conta vinculada
   Então a opção "Sair da família" não aparece; só o responsável pode removê-lo
 ```

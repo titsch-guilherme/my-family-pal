@@ -14,7 +14,7 @@ O assistente age com as permissões do usuário do chat (`RN-IA-LIMITES-001`); o
 
 | Ferramenta | Tipo | O que faz | Quem pode usar | Confirmação | Requisitos |
 |---|---|---|---|---|---|
-| `search_foods` | query | Busca alimentos por nome nos catálogos base e da família | qualquer membro (menor com conta: só consulta) | nenhuma | RF-ALI-ALIMENTO-001, -003 |
+| `search_foods` | query | Busca alimentos por nome nos catálogos base e da família | qualquer membro (dependente com conta: só consulta) | nenhuma | RF-ALI-ALIMENTO-001, -003 |
 | `get_food` | query | Detalhes de um alimento (valores por 100 g, porção, origem) | qualquer membro | nenhuma | RF-ALI-ALIMENTO-003 |
 | `lookup_food_by_barcode` | query | Procura um alimento por código de barras digitado ou ditado | membro adulto | nenhuma | RF-ALI-ALIMENTO-002, -008 |
 | `add_food_to_family_catalog` | command | Adiciona item do catálogo base ao catálogo da família | membro adulto | nenhuma | RF-ALI-ALIMENTO-004 |
@@ -34,7 +34,7 @@ O assistente age com as permissões do usuário do chat (`RN-IA-LIMITES-001`); o
 
 ## Permissões e limites
 
-- Menor com conta vinculada: só `search_foods` e `get_food` (decidido em 2026-12-07, PQ-026). A busca por código de barras é de membro adulto (`RF-ALI-ALIMENTO-002`), como na tabela acima.
+- Dependente com conta vinculada: só `search_foods` e `get_food` (decidido em 2026-12-07, PQ-026). A busca por código de barras é de membro adulto (`RF-ALI-ALIMENTO-002`), como na tabela acima.
 - Itens do catálogo base não podem ser alterados pelo assistente (nem pela interface).
 - Valores informados pelo usuário são usados como ditos; o assistente não "completa" macros por estimativa sem avisar que é estimativa e pedir confirmação antes de salvar.
 
@@ -56,8 +56,8 @@ Cenário: Exclusão pede confirmação
   Então o assistente mostra o resumo com "Confirmar" e "Cancelar"
   E só chama delete_food após o toque em "Confirmar"
 
-Cenário: Menor com conta não cadastra
-  Dado que o usuário do chat é menor com conta vinculada
+Cenário: Dependente com conta não cadastra
+  Dado que o usuário do chat é dependente com conta vinculada
   Quando pede "cadastra um alimento"
   Então o assistente explica que só adultos cadastram alimentos
 ```

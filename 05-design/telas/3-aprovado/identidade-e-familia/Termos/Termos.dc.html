@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Termos de Uso e Política de Privacidade</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+.termos-doc { display: flex; flex-direction: column; gap: 0; }
+.termos-placeholder { border: 1.5px dashed var(--mfp-border-control); border-radius: var(--mfp-radius-lg); padding: 14px 16px; font: 400 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+    <div class="proto-entry">
+      <div class="proto-entry__art"><div class="proto-art"><svg viewBox="0 0 480 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="a" x="0" y="-28" width="200" height="212" rx="28"/><rect class="b" x="208" y="16" width="128" height="128" rx="64"/><rect class="c" x="344" y="0" width="136" height="176" rx="28"/><rect class="n" x="0" y="192" width="200" height="108" rx="28"/><rect class="e" x="208" y="152" width="272" height="148" rx="28"/><g class="d"><circle cx="240" cy="184" r="12"/><circle cx="272" cy="184" r="12"/><circle cx="304" cy="184" r="12"/><circle cx="336" cy="184" r="12"/><circle cx="368" cy="184" r="12"/><circle cx="400" cy="184" r="12"/><circle cx="432" cy="184" r="12"/><circle cx="240" cy="216" r="12"/><circle cx="272" cy="216" r="12"/><circle cx="304" cy="216" r="12"/><circle cx="336" cy="216" r="12"/><circle cx="368" cy="216" r="12"/><circle cx="400" cy="216" r="12"/><circle cx="432" cy="216" r="12"/><circle cx="240" cy="248" r="12"/><circle cx="272" cy="248" r="12"/><circle cx="304" cy="248" r="12"/><circle cx="336" cy="248" r="12"/><circle cx="368" cy="248" r="12"/><circle cx="400" cy="248" r="12"/><circle cx="432" cy="248" r="12"/></g></svg></div></div>
+      <div class="proto-entry__pane">
+        <div class="proto-entry__top">
+          <span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span>
+          <sc-if value="{{isRefused}}">
+            <div class="mfp-banner mfp-banner--warning" role="status">
+              <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
+              <div class="mfp-banner__content"><p class="mfp-banner__title">Conta não criada</p><p class="mfp-banner__body">Sem aceitar os termos, não dá para usar o app. Você pode entrar de novo quando quiser.</p></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{showTerms}}">
+            <div>
+              <p class="mfp-text-label mfp-text-secondary">{{overline}}</p>
+              <h1 class="mfp-text-h1" style="margin-top:6px">{{title}}</h1>
+              <p class="mfp-text-body mfp-text-secondary" style="margin-top:10px">{{lead}}</p>
+            </div>
+            <ul class="mfp-list mfp-list--divided termos-doc" aria-label="Documentos">
+              <li><a class="mfp-list-item" href="#termos-de-uso"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Termos de Uso</span><span class="mfp-list-item__meta">{{termsMeta}}</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li>
+              <li><a class="mfp-list-item" href="#politica-de-privacidade"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Política de Privacidade</span><span class="mfp-list-item__meta">{{policyMeta}}</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li>
+            </ul>
+            <p class="termos-placeholder">Os textos dos termos e da política estão a definir (PQ-051). Cada link abre o documento completo; o app registra a versão aceita e a data.</p>
+          </sc-if>
+        </div>
+        <div class="proto-entry__bottom">
+          <sc-if value="{{showTerms}}">
+            <a class="mfp-button mfp-button--primary mfp-button--lg mfp-button--block" href="{{acceptHref}}">{{acceptLabel}}</a>
+            <a class="mfp-button mfp-button--text mfp-button--block" href="{{refuseHref}}">{{refuseLabel}}</a>
+          </sc-if>
+          <sc-if value="{{isRefused}}">
+            <a class="mfp-button mfp-button--primary mfp-button--lg mfp-button--block" href="{{loginHref}}">Voltar ao início</a>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const state = st.state || q.get('state') || 'primeiroAcesso';
+    const defs = [
+      ['primeiroAcesso', 'Primeiro acesso (antes de criar a conta)'],
+      ['novaVersao', 'Nova versão dos termos (usuário com conta)'],
+      ['recusou', 'Não aceitou (conta não criada)']
+    ];
+    const nova = state === 'novaVersao';
+    return {
+      theme, themes, size, sizes, state,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      tbc: 'PQ-051 (textos dos termos e da política)',
+      showTerms: state !== 'recusou',
+      isRefused: state === 'recusou',
+      overline: nova ? 'Olá de novo, Guilherme' : 'Olá, Guilherme',
+      title: nova ? 'Os termos mudaram' : 'Antes de começar',
+      lead: nova
+        ? 'Atualizamos os Termos de Uso e a Política de Privacidade. Para continuar usando o app, aceite a nova versão.'
+        : 'Para criar sua conta, leia e aceite os Termos de Uso e a Política de Privacidade.',
+      termsMeta: nova ? 'Versão 2 · o que mudou está no início' : 'Versão 1',
+      policyMeta: nova ? 'Versão 2 · o que mudou está no início' : 'Versão 1',
+      acceptLabel: nova ? 'Aceitar e continuar' : 'Aceitar e criar conta',
+      refuseLabel: nova ? 'Agora não (sair da conta)' : 'Não aceito',
+      acceptHref: nova ? keep('../../../../_arquivo/0-prototipo-inicial/Main.dc.html') : keep('../CriarFamilia/CriarFamilia.dc.html'),
+      refuseHref: nova ? keep('../Login/Login.dc.html?state=primeiro') : keep('Termos.dc.html?state=recusou'),
+      loginHref: keep('../Login/Login.dc.html?state=primeiro')
+    };
+
+  }
+}
+</script>
+</body>
+</html>

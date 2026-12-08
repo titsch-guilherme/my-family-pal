@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Aceitar convite</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+.accept-hero { display: flex; flex-direction: column; gap: var(--mfp-space-5); text-align: center; }
+.accept-hero .mfp-avatar-stack { align-self: center; }
+.accept-hero .mfp-avatar--xl { font-size: 28px; }
+.accept-loading { position: absolute; left: 0; right: 0; top: 0; }
+.accept-loading .mfp-progress { border-radius: 0; height: 4px; }
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+    <div class="proto-entry">
+      <div class="proto-entry__art"><div class="proto-art"><svg viewBox="0 0 480 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="a" x="0" y="-28" width="200" height="212" rx="28"/><rect class="b" x="208" y="16" width="128" height="128" rx="64"/><rect class="c" x="344" y="0" width="136" height="176" rx="28"/><rect class="n" x="0" y="192" width="200" height="108" rx="28"/><rect class="e" x="208" y="152" width="272" height="148" rx="28"/><g class="d"><circle cx="240" cy="184" r="12"/><circle cx="272" cy="184" r="12"/><circle cx="304" cy="184" r="12"/><circle cx="336" cy="184" r="12"/><circle cx="368" cy="184" r="12"/><circle cx="400" cy="184" r="12"/><circle cx="432" cy="184" r="12"/><circle cx="240" cy="216" r="12"/><circle cx="272" cy="216" r="12"/><circle cx="304" cy="216" r="12"/><circle cx="336" cy="216" r="12"/><circle cx="368" cy="216" r="12"/><circle cx="400" cy="216" r="12"/><circle cx="432" cy="216" r="12"/><circle cx="240" cy="248" r="12"/><circle cx="272" cy="248" r="12"/><circle cx="304" cy="248" r="12"/><circle cx="336" cy="248" r="12"/><circle cx="368" cy="248" r="12"/><circle cx="400" cy="248" r="12"/><circle cx="432" cy="248" r="12"/></g></svg></div></div>
+      <div class="proto-entry__pane">
+    <sc-if value="{{isLoading}}">
+      <div class="accept-loading"><div class="mfp-progress mfp-progress--indeterminate" role="progressbar" aria-label="Carregando o convite"><div class="mfp-progress__fill"></div></div></div>
+    </sc-if>
+
+    <div class="proto-brand proto-brand--logo">
+      <span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span>
+    </div>
+
+    <div class="mfp-stack" style="--mfp-stack-gap:var(--mfp-space-5)">
+      <sc-if value="{{showInvite}}">
+        <div class="accept-hero">
+          <span class="mfp-avatar-stack" aria-hidden="true">
+            <span class="mfp-avatar mfp-avatar--xl mfp-avatar--tone-1">G</span>
+            <span class="{{guestAvatar}}">{{guestInit}}</span>
+          </span>
+          <div>
+            <p class="mfp-text-label mfp-text-secondary">{{overline}}</p>
+            <h1 class="mfp-text-h1" style="margin-top:6px;font-size:30px">{{title}}</h1>
+            <p class="mfp-text-body mfp-text-secondary" style="margin-top:12px">{{lead}} <strong style="color:var(--mfp-text-primary)">{{guestName}}</strong>{{leadEnd}}</p>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{showEmpty}}">
+        <section class="mfp-empty-state" aria-labelledby="es-t" style="padding:var(--mfp-space-6) 0">
+          <div class="{{emptyIllu}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{emptyIcon}}"></path></svg></div>
+          <h1 class="mfp-empty-state__title" id="es-t">{{emptyTitle}}</h1>
+          <p class="mfp-empty-state__body">{{emptyBody}}</p>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{showBanner}}">
+        <div class="{{bannerClass}}" role="status">
+          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
+          <div class="mfp-banner__content">
+            <p class="mfp-banner__title">{{bannerTitle}}</p>
+            <p class="mfp-banner__body">{{bannerBody}}</p>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div class="mfp-stack">
+      <sc-for list="{{buttons}}" as="b">
+        <sc-if value="{{b.isLink}}">
+          <a class="{{b.cls}}" href="{{b.href}}">
+            <sc-if value="{{b.google}}"><svg class="mfp-button__google-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg></sc-if>
+            {{b.label}}
+          </a>
+        </sc-if>
+        <sc-if value="{{b.isAction}}">
+          <button type="button" class="{{b.cls}}" onClick="{{b.act}}">{{b.label}}</button>
+        </sc-if>
+      </sc-for>
+      <sc-if value="{{showLegal}}">
+        <p class="mfp-text-caption mfp-text-secondary" style="text-align:center;line-height:1.5">Ao continuar, você concorda com os <a class="mfp-link" href="#">Termos de Uso</a> e com a <a class="mfp-link" href="#">Política de Privacidade</a>.</p>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{showDialog}}">
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained"></div>
+        <section class="mfp-dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t">
+          <svg class="mfp-dialog__icon" style="color:var(--mfp-danger-fg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M21 3v18"></path></svg>
+          <h2 class="mfp-dialog__title" id="dlg-t">{{dialogTitle}}</h2>
+          <ul class="proto-consequences">
+            <sc-for list="{{dialogItems}}" as="d"><li>{{d}}</li></sc-for>
+          </ul>
+          <div class="mfp-dialog__actions">
+            <button type="button" class="mfp-button mfp-button--text" onClick="{{backToOther}}">Voltar</button>
+            <a class="mfp-button mfp-button--danger" href="../../../../_arquivo/0-prototipo-inicial/Main.dc.html">{{dialogConfirm}}</a>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+      </div>
+    </div>
+  </div>
+
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const state = st.state || q.get('state') || 'valido';
+    const defs = [
+      ['carregando', 'Carregando o convite'],
+      ['valido', 'Válido · sem sessão'],
+      ['validoConectado', 'Válido · já conectado e sem família'],
+      ['indisponivel', 'Indisponível (expirado, usado, cancelado, inexistente)'],
+      ['jaMembro', 'Já é membro desta família'],
+      ['outraFamilia', 'Membro de outra família'],
+      ['trocarConfirmar', 'Outra família · confirmar troca'],
+      ['trocarUnicoAdulto', 'Outra família · é o único adulto lá'],
+      ['saidaBloqueada', 'Outra família · saída bloqueada (único administrador)'],
+      ['vinculo', 'Convite de vínculo de dependente · válido'],
+      ['vinculoContaEmFamilia', 'Vínculo · conta já está em uma família'],
+      ['erroRede', 'Sem conexão ao carregar']
+    ];
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const home = '../../../../_arquivo/0-prototipo-inicial/Main.dc.html';
+    const L = (cls, label, href, google) => ({ cls: 'mfp-button ' + cls + ' mfp-button--block', label, href, isLink: true, isAction: false, google: !!google });
+    const A = (cls, label, act) => ({ cls: 'mfp-button ' + cls + ' mfp-button--block', label, act, isLink: false, isAction: true, google: false });
+    const google = (label, href) => L('mfp-button--google mfp-button--lg', label, href, true);
+    const go = (s) => () => this.setState({ state: s });
+
+    const invite = {
+      showInvite: true, guestAvatar: 'mfp-avatar mfp-avatar--xl mfp-avatar--placeholder', guestInit: '?',
+      overline: 'Convite de Guilherme', title: 'Entre na família de Guilherme',
+      lead: 'Você aparecerá como', guestName: 'Pedro', leadEnd: '. Entre com sua conta Google para planejar refeições e acompanhar treinos junto com a família.'
+    };
+    const otherFamily = {
+      ...invite, leadEnd: '.', showBanner: true, bannerClass: 'mfp-banner mfp-banner--warning',
+      bannerTitle: 'Você já participa da família Casa Silva',
+      bannerBody: 'Para entrar nesta, é preciso sair da atual. Cada conta participa de uma família por vez.'
+    };
+    const swapItems = [
+      'Você perde o acesso ao cardápio, às metas e aos registros da família Casa Silva.',
+      'Seus dados pessoais (metas, objetivos, progresso, treinos) deixam a família Casa Silva; as receitas que você criou continuam lá.',
+      'Você entra na família de Guilherme como Membro, com o nome Pedro.',
+      'Para voltar à Casa Silva, você precisará de um novo convite.'
+    ];
+    const V = {
+      carregando: { isLoading: true, buttons: [] },
+      valido: { ...invite, showLegal: true, buttons: [google('Entrar com Google e aceitar', home)] },
+      validoConectado: { ...invite, buttons: [L('mfp-button--primary mfp-button--lg', 'Aceitar convite', home)] },
+      indisponivel: {
+        showEmpty: true, emptyIllu: 'mfp-empty-state__illustration mfp-empty-state__illustration--danger',
+        emptyIcon: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1M4 4l16 16',
+        emptyTitle: 'Este convite não está mais disponível',
+        emptyBody: 'Ele expirou ou já foi usado. Peça a quem enviou o link para compartilhar um novo convite.',
+        buttons: [L('mfp-button--outline mfp-button--lg', 'Ir para o início do app', '../Login/Login.dc.html')]
+      },
+      jaMembro: {
+        showEmpty: true, emptyIllu: 'mfp-empty-state__illustration mfp-empty-state__illustration--success',
+        emptyIcon: 'M20 6 9 17l-5-5', emptyTitle: 'Você já faz parte desta família',
+        emptyBody: 'Nada mudou na sua conta. Continue de onde parou.',
+        buttons: [L('mfp-button--primary mfp-button--lg', 'Ir para o início', home)]
+      },
+      outraFamilia: {
+        ...otherFamily,
+        buttons: [A('mfp-button--danger mfp-button--lg', 'Sair da família atual e aceitar', go('trocarConfirmar')), L('mfp-button--outline mfp-button--lg', 'Manter minha família', home)],
+        tbc: ''
+      },
+      trocarConfirmar: {
+        ...otherFamily, buttons: [], showDialog: true,
+        dialogTitle: 'Sair da família Casa Silva e entrar na família de Guilherme?', dialogItems: swapItems, dialogConfirm: 'Sair e aceitar'
+      },
+      trocarUnicoAdulto: {
+        ...otherFamily, buttons: [], showDialog: true,
+        dialogTitle: 'Você é o único adulto da família Casa Silva',
+        dialogItems: ['Sair exclui a família Casa Silva, os perfis de dependentes, os convites pendentes e todos os dados.', 'Não dá para desfazer.', 'Depois, você entra na família de Guilherme como Membro.'],
+        dialogConfirm: 'Excluir a Casa Silva e aceitar'
+      },
+      saidaBloqueada: {
+        ...invite, leadEnd: '.', showBanner: true, bannerClass: 'mfp-banner mfp-banner--warning',
+        bannerTitle: 'Antes de sair, escolha outro administrador',
+        bannerBody: 'Você é o único administrador da família Casa Silva. Torne outro adulto administrador e abra este link de novo. O convite continua válido até expirar.',
+        buttons: [L('mfp-button--secondary mfp-button--lg', 'Abrir a lista de membros', '../Familia/Familia.dc.html'), L('mfp-button--outline mfp-button--lg', 'Manter minha família', home)],
+        tbc: ''
+      },
+      vinculo: {
+        showInvite: true, guestAvatar: 'mfp-avatar mfp-avatar--xl mfp-avatar--tone-4', guestInit: 'L',
+        overline: 'Convite de vínculo de Guilherme', title: 'Vincular sua conta Google ao perfil de Lia',
+        lead: 'Na família de Guilherme, você aparece como', guestName: 'Lia',
+        leadEnd: '. Depois do vínculo, você entra com a sua conta, e quem é responsável por você na família continua cuidando do seu perfil.',
+        showLegal: true, buttons: [google('Entrar com Google e vincular', home)]
+      },
+      vinculoContaEmFamilia: {
+        showEmpty: true, emptyIllu: 'mfp-empty-state__illustration',
+        emptyIcon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M17 8l4 4M21 8l-4 4',
+        emptyTitle: 'Esta conta já está em uma família',
+        emptyBody: 'Para vincular ao perfil de Lia, entre com outra conta Google ou peça ajuda a quem enviou o convite.',
+        buttons: [google('Entrar com outra conta Google', home), L('mfp-button--text', 'Ir para o início do app', '../Login/Login.dc.html')]
+      },
+      erroRede: {
+        showEmpty: true, emptyIllu: 'mfp-empty-state__illustration',
+        emptyIcon: 'M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18',
+        emptyTitle: 'Não foi possível carregar o convite',
+        emptyBody: 'Verifique a conexão e tente de novo.',
+        buttons: [A('mfp-button--primary mfp-button--lg', 'Tentar de novo', go('valido'))]
+      }
+    };
+    const v = V[state] || V.valido;
+    return {
+      theme, themes, size, sizes, state,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      tbc: v.tbc || '',
+      isLoading: !!v.isLoading,
+      showInvite: !!v.showInvite, guestAvatar: v.guestAvatar || '', guestInit: v.guestInit || '',
+      overline: v.overline || '', title: v.title || '', lead: v.lead || '', guestName: v.guestName || '', leadEnd: v.leadEnd || '',
+      showEmpty: !!v.showEmpty, emptyIllu: v.emptyIllu || '', emptyIcon: v.emptyIcon || '', emptyTitle: v.emptyTitle || '', emptyBody: v.emptyBody || '',
+      showBanner: !!v.showBanner, bannerClass: v.bannerClass || '', bannerTitle: v.bannerTitle || '', bannerBody: v.bannerBody || '',
+      buttons: v.buttons || [],
+      showLegal: !!v.showLegal,
+      showDialog: !!v.showDialog, dialogTitle: v.dialogTitle || '', dialogItems: v.dialogItems || [], dialogConfirm: v.dialogConfirm || '',
+      backToOther: go('outraFamilia')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -10,7 +10,7 @@ aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 
 ## Descrição
 
-O produto é usado por famílias inteiras, incluindo pessoas idosas e menores, em celular, tablet, dobrável e web. Acessibilidade é requisito, não extra. O design system (`05-design/design-system`) concretiza estes requisitos em tokens e componentes. Suporte a dark mode, foldables e tablets é decisão da iteração 4.
+O produto é usado por famílias inteiras, incluindo pessoas idosas e dependentes, em celular, tablet, dobrável e web. Acessibilidade é requisito, não extra. O design system (`05-design/design-system`) concretiza estes requisitos em tokens e componentes. Suporte a dark mode, foldables e tablets é decisão da iteração 4.
 
 ## Requisitos
 

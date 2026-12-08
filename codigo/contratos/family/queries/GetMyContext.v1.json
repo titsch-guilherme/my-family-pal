@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/queries/GetMyContext.v1.json",
+  "title": "GetMyContext",
+  "description": "Contexto do usuário: conta, família, papel e dependentes sob sua responsabilidade.",
+  "x-contract": {
+    "id": "QRY-GetMyContext",
+    "service": "family",
+    "route": "GET /api/family/v1/queries/GetMyContext",
+    "authorization": "self",
+    "requirements": [
+      "RF-IDF-AUTH-003",
+      "RF-IDF-AUTH-005",
+      "RF-IDF-AUTH-009",
+      "RF-IA-CONVERSA-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "get_current_user_context",
+    "confirmation": "none",
+    "description": "Devolve o usuário do chat, a família, o papel e os dependentes sob responsabilidade dele."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 60 caracteres, sem espaços nas pontas."
+        },
+        "family": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "familyId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Identificador opaco (ULID)."
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60,
+                  "pattern": "^\\S(.*\\S)?$",
+                  "description": "1 a 60 caracteres, sem espaços nas pontas."
+                },
+                "memberId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Identificador opaco (ULID)."
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "adult",
+                    "dependent"
+                  ]
+                },
+                "role": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "admin",
+                        "member"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "familyId",
+                "name",
+                "memberId",
+                "kind",
+                "role"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "guardianOf": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Identificador opaco (ULID)."
+          }
+        },
+        "termsAcceptedVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "family",
+        "guardianOf"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

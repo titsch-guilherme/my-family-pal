@@ -10,6 +10,6 @@ public struct FakeFamilyRepository: FamilyRepository {
     public static let sample: [FamilyMember] = [
         FamilyMember(id: "m2", displayName: "Bruno", role: .adult),
         FamilyMember(id: "m1", displayName: "Ana", role: .admin),
-        FamilyMember(id: "m3", displayName: "Clara", role: .minor),
+        FamilyMember(id: "m3", displayName: "Clara", role: .dependent),
     ]
 }

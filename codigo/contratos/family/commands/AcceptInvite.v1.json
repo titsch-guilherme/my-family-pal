@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/AcceptInvite.v1.json",
+  "title": "AcceptInvite",
+  "description": "Aceita um convite (entrar na família ou vincular a conta a um dependente).",
+  "x-contract": {
+    "id": "CMD-AcceptInvite",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/AcceptInvite",
+    "authorization": "self autenticado com o token",
+    "events": [
+      "EVT-InviteAccepted",
+      "EVT-MemberJoined",
+      "EVT-AccountLinkedToMember"
+    ],
+    "requirements": [
+      "RF-IDF-CONVITE-010",
+      "RF-IDF-CONVITE-012",
+      "RF-IDF-CONVITE-013",
+      "RF-IDF-CONVITE-014"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "inviteToken": {
+      "type": "string",
+      "minLength": 22,
+      "maxLength": 128,
+      "description": "Token opaco do link de convite (nunca registrado em log)."
+    }
+  },
+  "required": [
+    "inviteToken"
+  ]
+}

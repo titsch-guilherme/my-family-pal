@@ -13,7 +13,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 ## Onde estamos
 
 - **Fase:** documentação e desenho, com a **fundação de código criada** (iteração 06), antes da Fase 0 (fundação de nuvem) do roadmap (`00-visao/roadmap`). Em `codigo/` existem o workspace pnpm, `@mfp/contracts` mínimo, `@mfp/service-kit` e o template de microsserviço, os pacotes web, e a fundação de `app-android`, `app-ios`, `web-app` (microfrontends), `web-admin-app` e `landing-page`. Nada foi implantado na AWS; sem serviço de negócio, sem Cognito real.
-- **Documentos:** visão, RF (identidade/família e assistente detalhados; alimentação, saúde e backoffice em primeiro rascunho), RNF, arquitetura de sistema e por componente, design system com componentes, telas e fluxos de identidade e família em revisão (nenhum design aprovado em 2026-12-08; etapas em `05-design/README.md`).
+- **Documentos:** visão, RF (identidade/família e assistente detalhados; alimentação, saúde e backoffice em primeiro rascunho), RNF, arquitetura de sistema e por componente, design system com componentes, telas e fluxos de identidade e família aprovados na r02 de 2026-12-08 (17 componentes, 13 telas, 4 fluxos; etapas em `05-design/README.md`).
 - **Status:** revisão do responsável incorporada (iteração 07). **Aprovados:** ADRs 0001–0023 e 0025–0030 (0002 com `us-east-1`) e 89 documentos. **Adiados:** ADR-0024 e a revisão dos 5 módulos de RF, que continuam `rascunho`, mas já com as decisões das PQs aplicadas. **Aguardando revisão:** ADRs 0031–0036 e 72 documentos alterados pela iteração 06 depois da revisão. Veja `decisoes-adiadas.md`. Código validado na iteração 06: 194 testes JS em 22 pacotes, 24 testes Android + `verifyArchitecture`, testes Swift e `xcodebuild` Dev/Prod.
 
 ## Decisões vigentes do responsável
@@ -23,7 +23,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | Produto | Hub centralizador das atividades administrativas da casa; AI Native | it. 01, ampliado na 05 |
 | Clientes | Android Kotlin (minSdk 30), iOS Swift (iOS 26), web-app React, backoffice React, landing React | it. 02 e 05 |
 | Back-end | Microsserviços CQRS + `api-agente` isolada, que age com as capacidades do usuário | it. 02 e 05 |
-| Entrada | Login Google (via Cognito); convite por link no share nativo do OS; menor como perfil gerenciado | it. 04 e 05 |
+| Entrada | Login Google (via Cognito); convite por link no share nativo do OS; dependente como perfil gerenciado | it. 04 e 05 |
 | Domínio | `my-family-pal.com`: `/` landing, `/app`, `/api`, `/agent`, `admin.`; dev em `dev.my-family-pal.com` | it. 05 |
 | Nuvem | AWS multi-conta, serverless, custo ~0 sem uso | it. 05 |
 | Repositório | Docs em `00`–`09`; código em `codigo/` | it. 05 |
@@ -34,11 +34,12 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | Mercado e idiomas | EUA primário, Brasil secundário; famílias com crianças que pedem gestão ativa; en-US e pt-BR desde o início; unidade configurável (SI no armazenamento); catálogo de alimentos dos EUA primeiro | it. 07 |
 | Região e custos | `us-east-1` (inclusive inferência do LLM por enquanto); Budgets `dev` US$ 20 e `prod` US$ 50; custos fixos inevitáveis aceitos; LLM US$ 1 (meta) e US$ 3 (teto) por família/mês; dashboard de custos | it. 07 |
 | Identidade e acesso | Cognito managed login aceito; plano Essentials; `dev` só com contas Google convidadas; e-mail e senha + vincular Google no backlog (Diretriz 4.8) | it. 07 |
-| Família | Convite 7 dias e uso único; uma família por conta; só administradores convidam; todos os administradores são responsáveis pelos menores; adultos veem e editam tudo uns dos outros; perfil com "Sair da família" e "Excluir conta" (exclui também os dados na família); aviso ao adicionar menor; termos e política a definir | it. 07 |
+| Família | Convite 7 dias e uso único; uma família por conta; só administradores convidam; todos os administradores são responsáveis pelos dependentes; adultos veem e editam tudo uns dos outros; perfil com "Sair da família" e "Excluir conta" (exclui também os dados na família); aviso ao adicionar dependente; termos e política a definir | it. 07 |
 | Assistente | Confirmação só por botão (5 min); lote > 5 com lista; exclusão em massa só pela interface; histórico por usuário, 90 dias | it. 07 |
 | Qualidade e CI | Emulador/simulador e builds de loja só locais, com evidência no PR; template de PR por aplicação (Definition of Done); MCP do Xcode; ambiente local completo; GA4 com consentimento nos frontends web | it. 07 |
 | Cores do design system | Ações primárias em abeto (rosé virou acento afetivo `accent-*`); sucesso em sálvia; marca sálvia escura; latão só atenção; cereja só erro | it. 08 |
 | Logotipo e ícone | Símbolo "F na bola rosé" (K3): F em Fraunces sálvia escura num disco rosé, sobre quadrado `salvia-700`; arquivos em `05-design/marca/logotipo` | it. 10 |
+| Módulo 01 (r01) | "Dependente" (`Dependent`) no lugar de "Menor"; ação primária no ActionDock fixo no rodapé; toda tela em quatro tamanhos (celular, foldable, tablet, web); dependente com conta altera as próprias metas, objetivos e treinos | it. 14 |
 
 ## Propostas aguardando aprovação
 
@@ -55,7 +56,8 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 - **Riscos:** `08-governanca/riscos/README.md` (28 riscos; críticos: Diretriz 4.8 da App Store; convite sem app instalado; novos da iteração 06: RISCO-021 a RISCO-026, como `nodejs26.x` no Lambda e microfrontends com dois bundlers).
 - **Código (iteração 06):** geradores de contratos e de tokens (DTOs e tokens ainda manuais), fontes DM Sans/Fraunces não empacotadas, Cognito real, ids das lojas e `.well-known`, página pública de exclusão de conta, shell do `web-app` acima de 200 KB gzip, núcleo comum do check de arquitetura web (3 cópias).
 - **Pesquisas:** PoC do AgentCore, base de alimentos, validação de hipóteses (`08-governanca/pesquisas`).
-- **Design:** visão do menor com conta vinculada; telas de alimentação e saúde com o novo design system; protótipo do backoffice.
+- **Revisão do módulo 01:** rodada `2026-12-08-r02` registrada e propagada: 111 itens aprovados, 44/44 RFs prontos para desenvolvimento (`10-revisoes-de-requisitos/01-identidade-e-familia`). A ferramenta ganhou o comando `rebasear` e a normalização 2 do hash (iteração 15).
+- **Design:** telas de alimentação e saúde com o novo design system; protótipo do backoffice.
 - **Diagrama draw.io:** conferir layout no diagrams.net.
 
 ## Índice de iterações
@@ -75,4 +77,6 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 11 | 2026-12-07 | Gestão do domínio com o GoDaddy CLI e skill | [log](logs/2026-12-07-11-godaddy-cli.md) | ativo |
 | 12 | 2026-12-07 | Skills de auditoria e revisão holística de requisitos (`10-revisoes-de-requisitos`) | [log](logs/2026-12-07-12-revisao-holistica-de-requisitos.md) | ativo |
 | 13 | 2026-12-08 | Validação de requisitos implementados: registro por RF (critério → teste → execução → evidência) com base validada por hash e regras de revalidação quando requisito ou design mudam, em `06-qualidade/validacoes`, script e skill `validar-requisito` | [log](logs/2026-12-08-13-validacao-de-requisitos-implementados.md) | ativo |
-| 14 | 2026-12-08 | Requisitos (módulo `06-landing-page`) e design em rascunho da landing page | [log](logs/2026-12-08-14-landing-page.md) | ativo |
+| 14 | 2026-12-08 | Revisão r01 do módulo 01 incorporada ("Dependente", ActionDock, quatro tamanhos de tela, telas Termos e Início do dependente, 42 schemas) e rodada final r02 | [log](logs/2026-12-08-14-revisao-final-identidade-e-familia.md) | ativo |
+| 15 | 2026-12-08 | Aprovação da r02 do módulo 01 e correção do hash (`rebasear`) | [log](logs/2026-12-08-15-aprovacao-r02-identidade-e-familia.md) | ativo |
+| 16 | 2026-12-08 | Requisitos (módulo `06-landing-page`) e design em rascunho da landing page | [log](logs/2026-12-08-16-landing-page.md) | ativo |

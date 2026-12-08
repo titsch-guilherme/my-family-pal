@@ -106,7 +106,7 @@ Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github
 
 ## Perguntas em aberto
 
-0. (Fundação, iteração 06) `compileSdk` 37.1 é exigido pelos AARs atuais do AndroidX (Compose 1.13, hilt-navigation-compose 1.4): confirmar `targetSdk` 37 ou manter menor até a exigência da Play. O Hilt 2.61 não lê metadados do Kotlin 2.5: contornado forçando `kotlin-metadata-jvm` 2.5.0; revisar quando o Hilt suportar nativamente. O teste de arquitetura é uma task Gradle própria (sem Konsist, cuja versão estável 0.18 é anterior ao Kotlin 2.5): aceitar ou migrar para Konsist? DTOs de `:core:contracts` são manuais até a geração a partir de `codigo/contratos`.
+0. (Fundação, iteração 06) `compileSdk` 37.1 é exigido pelos AARs atuais do AndroidX (Compose 1.13, hilt-navigation-compose 1.4): confirmar `targetSdk` 37 ou manter dependente até a exigência da Play. O Hilt 2.61 não lê metadados do Kotlin 2.5: contornado forçando `kotlin-metadata-jvm` 2.5.0; revisar quando o Hilt suportar nativamente. O teste de arquitetura é uma task Gradle própria (sem Konsist, cuja versão estável 0.18 é anterior ao Kotlin 2.5): aceitar ou migrar para Konsist? DTOs de `:core:contracts` são manuais até a geração a partir de `codigo/contratos`.
 
 1. Registro de progresso/refeições offline (com sincronização posterior) é requisito?
 2. Push notifications entram no MVP (FCM)?

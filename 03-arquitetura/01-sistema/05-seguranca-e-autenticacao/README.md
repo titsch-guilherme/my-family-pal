@@ -8,11 +8,11 @@ atualizado: 2026-12-07
 
 # Segurança e autenticação
 
-Quem confia em quem: identidade com Amazon Cognito e Google, claims de família/papel, autorização nos serviços, backoffice separado, menor sem conta e como o **assistente age com as capacidades do usuário que está no chat**.
+Quem confia em quem: identidade com Amazon Cognito e Google, claims de família/papel, autorização nos serviços, backoffice separado, dependente sem conta e como o **assistente age com as capacidades do usuário que está no chat**.
 
 | Documento | Conteúdo |
 |---|---|
-| `README.md` | Identidade, tokens, autorização, backoffice, menor, fronteiras de confiança (este arquivo) |
+| `README.md` | Identidade, tokens, autorização, backoffice, dependente, fronteiras de confiança (este arquivo) |
 | [`assistente-com-capacidades-do-usuario.md`](assistente-com-capacidades-do-usuario.md) | Como o `api-agente` incorpora as capacidades do usuário: validação, filtragem de ferramentas, delegação do token (opções comparadas), confirmação, prompt injection, auditoria |
 
 ADRs: [ADR-0015](../02-decisoes-adr/0015-identidade-cognito-com-google-federado.md) (identidade), [ADR-0017](../02-decisoes-adr/0017-assistente-com-capacidades-do-usuario.md) (assistente). Rede, WAF e contas: `03-arquitetura/01-sistema/07-infraestrutura/`.
@@ -61,8 +61,8 @@ Um gatilho Lambda de **pre-token generation (evento v2)**, mantido pelo `servico
 | Claim | Exemplo | Uso |
 |---|---|---|
 | `mfp:uid` | `01JF8X...` | `userId` interno |
-| `mfp:memberships` | `01JF8Y...:admin` (lista curta, separada por espaço) | Famílias e papel em cada uma: `admin` (Administrador), `member` (Membro adulto) ou `minor` (Menor gerenciado com conta vinculada; derivado do tipo, não é papel). Nomes conforme `00-visao/glossario` e `RN-IDF-MEMBRO-001` |
-| `mfp:guardian_of` | `01JF8Z...` (lista de `memberId`) | Menores que o usuário gerencia (todo `admin` é responsável por todos os menores da família, PQ-025) |
+| `mfp:memberships` | `01JF8Y...:admin` (lista curta, separada por espaço) | Famílias e papel em cada uma: `admin` (Administrador), `member` (Membro adulto) ou `dependent` (Dependente com conta vinculada; derivado do tipo, não é papel). Nomes conforme `00-visao/glossario` e `RN-IDF-MEMBRO-001` |
+| `mfp:guardian_of` | `01JF8Z...` (lista de `memberId`) | Menores que o usuário gerencia (todo `admin` é responsável por todos os dependentes da família, PQ-025) |
 
 Regras:
 1. Claims são **dicas assinadas** para UI, roteamento e filtragem de ferramentas do assistente. **A autorização final usa os dados do próprio serviço** (projeção de membros), porque claims podem ficar desatualizadas por até a validade do token.
@@ -92,10 +92,10 @@ flowchart LR
 
 Matriz inicial de permissões (identidade-família): ver colunas "Quem pode" em [`catalogo-identidade-familia.md`](../03-cqrs-e-eventos/catalogo-identidade-familia.md). Para os dados dos membros (alimentação e saúde), decisão do responsável em 2026-12-07:
 
-| Quem age | Dados de um adulto da família (inclusive saúde e medidas) | Dados de um menor da família | Dados da família (cardápio, receitas) |
+| Quem age | Dados de um adulto da família (inclusive saúde e medidas) | Dados de um dependente da família | Dados da família (cardápio, receitas) |
 |---|---|---|---|
 | Adulto ativo (`admin` ou `member`) | Vê e edita — os próprios e os de **qualquer outro adulto** (PQ-028, PQ-144; sem fluxo de consentimento entre adultos) | `admin`: vê e edita (é responsável, PQ-025). `member` não administrador: ver pergunta 7 | Conforme os RF de cada módulo |
-| Menor com conta vinculada (`minor`) | Não vê dados de saúde de outros membros | Vê os próprios dados e registra o próprio progresso; não altera metas, objetivos ou treinos (PQ-026) | Vê o cardápio |
+| Dependente com conta vinculada (`dependent`) | Não vê dados de saúde de outros membros | Vê os próprios dados, registra o próprio progresso e altera as próprias metas, objetivos e treinos (PQ-026, revisto em 2026-12-08) | Vê o cardápio |
 | Assistente | Exatamente as permissões de quem está no chat ([`assistente-com-capacidades-do-usuario.md`](assistente-com-capacidades-do-usuario.md)) | idem | idem |
 
 Implementação: o serviço confere na projeção local de membros que quem age e o dono do dado são membros ativos da **mesma família** e aplica a linha da tabela pelo tipo (`kind`) e papel; claims só ajudam a UI e a filtragem de ferramentas. Nenhuma regra de "adulto não vê dados de outro adulto" deve existir nos serviços.
@@ -119,18 +119,18 @@ Opção futura: centralizar políticas em **Amazon Verified Permissions** (Cedar
 | Auditoria | Toda ação de operador gera registro com `actor.type=admin` (operador do backoffice, não o papel `admin` da família) e motivo; acesso a dados de família exige justificativa |
 | Assistente | O backoffice não usa o `api-agente` (pergunta 6) |
 
-## 4. Menor sem conta (perfil gerenciado) e vínculo posterior
+## 4. Dependente sem conta (perfil gerenciado) e vínculo posterior
 
 ```mermaid
 sequenceDiagram
   autonumber
   participant R as Responsável (admin)
   participant S as servico-identidade-familia
-  participant M as Menor
+  participant M as Dependente
   participant C as Cognito + Google
 
-  R->>S: CMD-AddManagedMinor (nome)
-  S-->>R: Member(kind=minor, status=active, sem userId)
+  R->>S: CMD-AddDependent (nome)
+  S-->>R: Member(kind=dependent, status=active, sem userId)
   Note over R,S: Responsável opera o perfil com o próprio token (guardian_of)
   R->>S: CMD-CreateAccountLinkInvite (memberId)
   S-->>R: link /invite/{token} (type=link)
@@ -138,11 +138,11 @@ sequenceDiagram
   M->>C: login Google (após abrir o link)
   C-->>M: tokens (novo usuário Cognito)
   M->>S: CMD-AcceptInvite (token)
-  S-->>M: EVT-AccountLinkedToMember (userId vinculado, continua minor e gerenciado)
+  S-->>M: EVT-AccountLinkedToMember (userId vinculado, continua dependent e gerenciado)
 ```
 
-- O menor **não existe no Cognito** até vincular uma conta. Não há credencial, sessão ou token para ele; quem age sobre o perfil é sempre um responsável, com o próprio token.
-- Após o vínculo, o menor autentica com Google como qualquer usuário; a claim `mfp:memberships` traz `<familyId>:minor` (valor derivado de `kind=minor`; menor não tem papel administrativo, `RN-IDF-MEMBRO-001`). O que ele pode fazer sozinho foi decidido (PQ-026, `RN-IDF-MEMBRO-007`): vê os próprios dados e o cardápio, registra o próprio progresso, inclusive pelo assistente; não altera metas, não convida, não sai da família.
+- O dependente **não existe no Cognito** até vincular uma conta. Não há credencial, sessão ou token para ele; quem age sobre o perfil é sempre um responsável, com o próprio token.
+- Após o vínculo, o dependente autentica com Google como qualquer usuário; a claim `mfp:memberships` traz `<familyId>:dependent` (valor derivado de `kind=dependent`; dependente não tem papel administrativo, `RN-IDF-MEMBRO-001`). O que ele pode fazer sozinho foi decidido (PQ-026, `RN-IDF-MEMBRO-007`): vê os próprios dados e o cardápio, registra o próprio progresso, inclusive pelo assistente; não altera metas, não convida, não sai da família.
 - A autonomia total do responsável é implementada por `Guardianship` + `mfp:guardian_of`, verificada no serviço.
 
 ## 5. Fronteiras de confiança
@@ -172,10 +172,10 @@ Diagrama: página 3 de [`../01-contexto-e-visao-geral/diagramas/arquitetura-macr
 
 1. ~~Plano do Cognito (Essentials) e custo por MAU estão aceitos?~~ **Respondida (PQ-061, 2026-12-07):** Essentials aceito.
 2. (PQ-062) web-app: adotar o *token handler* (cookie `HttpOnly` para o refresh token) já no MVP ou aceitar novo login a cada recarga de página?
-3. ~~O que um menor com conta vinculada pode fazer sozinho? Pode usar o assistente?~~ **Respondida (PQ-026, 2026-12-07):** sim, com as mesmas restrições da interface (seção 2).
+3. ~~O que um dependente com conta vinculada pode fazer sozinho? Pode usar o assistente?~~ **Respondida (PQ-026, 2026-12-07):** sim, com as mesmas restrições da interface (seção 2).
 4. ~~Dados de saúde de um adulto são visíveis para os outros adultos da família?~~ **Respondida (PQ-028/PQ-144, 2026-12-07):** sim, todos os adultos veem e editam os dados uns dos outros, inclusive medidas (seção 2).
 5. (PQ-063, adiada pelo responsável em 2026-12-07) Quem são os usuários do backoffice e como entram (usuários no pool com MFA ou federação com IdP corporativo)?
 6. O backoffice terá assistente próprio no futuro? Se sim, exige outro ADR (outro perfil de confiança).
-7. Um adulto com papel `member` (não administrador) vê e edita os dados de saúde dos **menores** da família? PQ-028 diz "menores com os responsáveis" e PQ-025 faz de todo `admin` responsável; para `member` a proposta é: vê o que o cardápio da família precisa (metas de macros), sem editar. (Pergunta nova.)
+7. Um adulto com papel `member` (não administrador) vê e edita os dados de saúde dos **dependentes** da família? PQ-028 diz "dependentes com os responsáveis" e PQ-025 faz de todo `admin` responsável; para `member` a proposta é: vê o que o cardápio da família precisa (metas de macros), sem editar. (Pergunta nova.)
 8. Na exclusão de conta, o conteúdo **compartilhado** criado pelo usuário (ex.: receitas da família) também é excluído, ou permanece anonimizado como na saída da família (`RN-IDF-FAMILIA-011`)? A leitura literal de PQ-030 é excluir. (Pergunta nova.)
 9. `dev` com allowlist: quem mantém a lista de e-mails e a allowlist de IP no WAF entra já ou só se houver abuso? (Proposta: lista mantida pelo responsável; WAF só sob demanda.)

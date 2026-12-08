@@ -48,11 +48,11 @@ Base: "Fundamentos de conteúdo" do artefato de design system ([backup](../_arqu
 3. **Trate a pessoa por "você".** O assistente também fala com "você" e se refere aos membros pelo nome.
 4. **Nomes que a família usa:** "Jantar", "Treino A", "Meta de proteína", "Lia" — não "Refeição 3" ou "Usuário 4".
 5. **Sem emoji** como ornamento, em nenhum canal (app, notificação, mensagem de convite).
-6. **Estados sempre com palavra:** "Ativo", "Pendente", "Menor", "Aceito", "Falhou", "Rascunho". A cor nunca é o único sinal.
+6. **Estados sempre com palavra:** "Ativo", "Pendente", "Dependente", "Aceito", "Falhou", "Rascunho". A cor nunca é o único sinal.
 7. **Números com unidade:** "620 kcal", "28 g de proteína", "54,2 kg". Formatos do idioma e da unidade de medida escolhida pela pessoa (métrico/imperial): em pt-BR, vírgula decimal e "6 de dezembro"; em en-US, ponto decimal e "December 6".
 8. **Erros dizem o que fazer:** "Falta o final do endereço, como .com." em vez de "E-mail inválido". Sem códigos técnicos.
 9. **Sem culpa nem pressão** em saúde e alimentação: "Você está 0,8 kg mais perto do objetivo", nunca "Você falhou na meta".
-10. **Privacidade dita com clareza** quando o assunto é saúde ou menores: "Só você e os administradores veem os dados da Lia."
+10. **Privacidade dita com clareza** quando o assunto é saúde ou dependentes: "Só você e os administradores veem os dados da Lia."
 
 ### Voice and tone (en-US)
 
@@ -63,11 +63,11 @@ Guideline, not a full translation: the same personality in both languages. Strin
 3. **Address people as "you".** The assistant also says "you" and uses members' first names.
 4. **Names the family uses:** "Dinner", "Workout A", "Protein goal", "Lia", not "Meal 3" or "User 4".
 5. **No emoji** as decoration, in any channel.
-6. **States always in words:** "Active", "Pending", "Minor", "Accepted", "Failed", "Draft". Color is never the only signal.
+6. **States always in words:** "Active", "Pending", "Dependent", "Accepted", "Failed", "Draft". Color is never the only signal.
 7. **Numbers with units**, in the unit the person chose: "620 kcal", "28 g of protein", "119.5 lb" or "54.2 kg". Decimal point and "December 6".
 8. **Errors say what to do:** "The address is missing the ending, like .com." instead of "Invalid email". No technical codes.
 9. **No guilt or pressure** about health and food: "You're 0.8 lb closer to your goal", never "You missed your goal".
-10. **Say privacy plainly** for health or minors: "Only you and the administrators can see Lia's data."
+10. **Say privacy plainly** for health or dependents: "Only you and the administrators can see Lia's data."
 11. Tagline: "The family routine, all in one place." (provisional; "My Family Pal" is never translated.)
 
 ### Exemplos

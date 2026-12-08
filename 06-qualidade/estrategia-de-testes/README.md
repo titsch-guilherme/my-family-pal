@@ -88,7 +88,7 @@ Coluna **Onde**: `CI` = workflow `ci-app-android`/`ci-app-ios` em runner Linux; 
 | Arquitetura e formato de log | `domain`/`application` sem `fastify`, `@aws-sdk/*`, `pino` (ADR-0033); linha de log do `@mfp/service-kit` com todos os campos obrigatórios e sem campos proibidos ([padrões](../../03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/padroes-obrigatorios.md)) | PR |
 | Template de serviço | `_template-servico` passa por typecheck e testes como qualquer serviço (ADR-0034) | PR |
 | **Contrato** | Entradas e saídas dos handlers validadas contra `codigo/contratos` (ver 2.5) | PR |
-| Autorização | Matriz papel x contrato: cada CMD/QRY testado com os papéis `admin`, `member`, `minor`, com a relação de responsável (`guardian`, claim `mfp:guardian_of`), com token de outra família e sem token (RNF-CQRS-SEG-001, RNF-SEG-008) | PR e dev |
+| Autorização | Matriz papel x contrato: cada CMD/QRY testado com os papéis `admin`, `member`, `dependent`, com a relação de responsável (`guardian`, claim `mfp:guardian_of`), com token de outra família e sem token (RNF-CQRS-SEG-001, RNF-SEG-008) | PR e dev |
 | Idempotência e eventos | Mesmo command duas vezes; evento duplicado; falha com DLQ (RNF-CQRS-DISP-001/002, RNF-DISP-006) | Local (funcional, ambiente local) e dev (semântica real de SQS/EventBridge) |
 | Consistência eventual | Atraso command → query medido (p95 <= 2 s, RNF-CQRS-CONS-001) | dev |
 | Fluxo entre serviços no ambiente local | Command → evento → projeção → query entre serviços, com o gateway local e as personas do seed (ADR-0035) | Local (mudança transversal, evidência no PR) |
@@ -137,7 +137,7 @@ Varredura de segredos (gitleaks), dependências (Dependabot/Renovate + auditoria
 | `prod` | `my-family-pal.com` (`/app`, `/api`, `/agent`, `admin.my-family-pal.com`) | **Somente** fumaça e sintéticos de leitura (CloudWatch Synthetics): rotas estáticas, `/.well-known/*`, saúde da API, login de conta de teste dedicada; sem criar dados reais de famílias | Contínuo (SLO) e após deploy |
 | Futuros `test.`, `performance-test.` | `test.my-family-pal.com` etc. | `performance-test` receberia carga (k6) em escala; `test` receberia E2E pesado sem competir com `dev` | Sem retrabalho: só novo parâmetro |
 
-Jornadas E2E mínimas da Fase 0 (todas derivadas dos RF): (1) primeiro login e criação de família; (2) convidar adulto, compartilhar link, aceitar em outro dispositivo/conta; (3) abrir link sem app instalado (fallback web e lojas); (4) adicionar menor sem conta e vincular conta depois; (5) promover/rebaixar administrador e sair da família; (6) mesmas ações pelo assistente, incluindo confirmação; (7) backoffice: buscar família e ver ação auditada.
+Jornadas E2E mínimas da Fase 0 (todas derivadas dos RF): (1) primeiro login e criação de família; (2) convidar adulto, compartilhar link, aceitar em outro dispositivo/conta; (3) abrir link sem app instalado (fallback web e lojas); (4) adicionar dependente sem conta e vincular conta depois; (5) promover/rebaixar administrador e sair da família; (6) mesmas ações pelo assistente, incluindo confirmação; (7) backoffice: buscar família e ver ação auditada.
 
 ### 2.8 Acessibilidade, dark mode, foldable/tablet, desempenho
 

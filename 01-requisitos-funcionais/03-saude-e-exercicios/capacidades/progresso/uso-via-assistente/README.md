@@ -8,16 +8,16 @@ atualizado: 2026-12-07
 
 # uso-via-assistente — progresso
 
-Dado de **saúde** e de **menor**: auditoria minimizada (`RN-IA-LIMITES-010`). Ações sobre menor só pelo responsável (`RN-IA-LIMITES-008`); o menor com conta vinculada age só sobre si. Entre adultos, só o próprio (`RN-IA-LIMITES-009`). Toda ferramenta recebe um membro-alvo (padrão: o próprio usuário).
+Dado de **saúde** e de **dependente**: auditoria minimizada (`RN-IA-LIMITES-010`). Ações sobre dependente só pelo responsável (`RN-IA-LIMITES-008`); o dependente com conta vinculada age só sobre si. Entre adultos, só o próprio (`RN-IA-LIMITES-009`). Toda ferramenta recebe um membro-alvo (padrão: o próprio usuário).
 
 ## Ferramentas
 
 | Ferramenta | Tipo | O que faz | Quem pode usar | Confirmação | Requisitos |
 |---|---|---|---|---|---|
-| `record_progress` | command | Registra valor e data em um objetivo do membro-alvo | qualquer adulto (inclusive sobre outro adulto); responsável (menor); menor com conta (o próprio) | nenhuma | RF-SAU-PROGRESSO-001, -005, -006 |
-| `get_progress_history` | query | Histórico e resumo (primeiro, último, variação) de um objetivo | qualquer adulto (inclusive sobre outro adulto); responsável (menor); menor com conta (o próprio) | nenhuma | RF-SAU-PROGRESSO-002 |
-| `update_progress_entry` | command | Corrige valor, data ou nota de um registro | qualquer adulto (inclusive sobre outro adulto); responsável (menor) | nenhuma | RF-SAU-PROGRESSO-003 |
-| `delete_progress_entry` | command | Exclui um registro | qualquer adulto (inclusive sobre outro adulto); responsável (menor) | simples | RF-SAU-PROGRESSO-004 |
+| `record_progress` | command | Registra valor e data em um objetivo do membro-alvo | qualquer adulto (inclusive sobre outro adulto); responsável (dependente); dependente com conta (o próprio) | nenhuma | RF-SAU-PROGRESSO-001, -005, -006 |
+| `get_progress_history` | query | Histórico e resumo (primeiro, último, variação) de um objetivo | qualquer adulto (inclusive sobre outro adulto); responsável (dependente); dependente com conta (o próprio) | nenhuma | RF-SAU-PROGRESSO-002 |
+| `update_progress_entry` | command | Corrige valor, data ou nota de um registro | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | nenhuma | RF-SAU-PROGRESSO-003 |
+| `delete_progress_entry` | command | Exclui um registro | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | simples | RF-SAU-PROGRESSO-004 |
 
 ## Exemplos de pedidos
 
@@ -31,14 +31,14 @@ Dado de **saúde** e de **menor**: auditoria minimizada (`RN-IA-LIMITES-010`). A
 
 ## Permissões e limites
 
-- Menor com conta vinculada: `record_progress` e `get_progress_history` só dos próprios objetivos; não edita nem exclui (decidido em 2026-12-07, PQ-026).
+- Dependente com conta vinculada: `record_progress` e `get_progress_history` só dos próprios objetivos; não edita nem exclui (decidido em 2026-12-07, PQ-026).
 - Se há mais de um objetivo compatível, o assistente pergunta em qual registrar; não adivinha.
 - Valores ambíguos ("pesei 77", "uns 77") ou datas duvidosas: o assistente pergunta antes de gravar.
 - O assistente não interpreta o progresso como diagnóstico nem dá recomendação de saúde.
 
 ## O que não é feito pelo assistente
 
-- Registrar progresso de um menor sem ser responsável.
+- Registrar progresso de um dependente sem ser responsável.
 - Importar dados de balanças ou relógios [sugestão SAU-P-13].
 
 ## Critérios de aceite
@@ -49,7 +49,7 @@ Cenário: Registro rápido
   Quando diz "pesei 77,4 kg hoje"
   Então o assistente chama record_progress sem confirmação e responde com o novo andamento
 
-Cenário: Em nome do menor
+Cenário: Em nome do dependente
   Dado que o usuário do chat é responsável pelo Pedro
   Quando diz "registra que o Pedro pesou 54,2 kg hoje"
   Então o assistente registra o progresso com o Pedro como alvo

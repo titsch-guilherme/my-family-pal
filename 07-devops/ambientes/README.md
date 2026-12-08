@@ -65,7 +65,7 @@ Remover: desligar o Environment, destruir as pilhas (as com dados exigem confirm
 
 ## 4. Regras de dados entre ambientes
 
-- **Nunca copiar dados de produção para outros ambientes** (dados de saúde e de menores; LGPD). Reprodução de problemas usa dados sintéticos ou anonimização formal aprovada.
+- **Nunca copiar dados de produção para outros ambientes** (dados de saúde e de dependentes; LGPD). Reprodução de problemas usa dados sintéticos ou anonimização formal aprovada.
 - Ambientes não produtivos usam geradores de dados de teste mantidos em `codigo/` (responsabilidade de `06-qualidade`).
 - Chaves, segredos, clientes OAuth e projetos Firebase são **exclusivos de cada ambiente**.
 - O ambiente `local` usa **só** o seed sintético de `codigo/ambiente-local/seed/`; nunca importa dados de `dev` ou `prod`, e as evidências anexadas aos PRs mostram só esses dados.

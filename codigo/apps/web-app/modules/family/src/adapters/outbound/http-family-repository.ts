@@ -9,7 +9,7 @@ export interface ListFamilyMembersDto {
   readonly items: ReadonlyArray<{
     readonly memberId: string;
     readonly displayName: string;
-    readonly kind: 'adult' | 'minor';
+    readonly kind: 'adult' | 'dependent';
     readonly role?: 'admin' | 'member' | null;
     readonly status: 'active' | 'pending';
   }>;
@@ -28,7 +28,7 @@ export function createHttpFamilyRepository(http: HttpClient): FamilyRepository {
           id: item.memberId,
           displayName: item.displayName,
           kind: item.kind,
-          role: item.kind === 'minor' ? null : (item.role ?? 'member'),
+          role: item.kind === 'dependent' ? null : (item.role ?? 'member'),
           status: item.status,
         }),
       );

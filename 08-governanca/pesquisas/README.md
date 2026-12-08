@@ -23,8 +23,8 @@ Registro de pesquisas e provas de conceito (PoC) que reduzem incerteza antes de 
 | PES-06 | UX do login Cognito (managed login) e Sign in with Apple | Protótipo e leitura de diretrizes | PQ-059 (Diretriz 4.8), PQ-060, ADR-0015 | VIS-FASE-0 |
 | PES-07 | Custos fixos reais de uma conta AWS ociosa (5 contas) | Medição | `RNF-CUSTOS-001`, orçamento por ambiente | VIS-FASE-0 |
 | PES-08 | Maturidade do OpenFeature com AppConfig e Remote Config | PoC curta | ADR-0013 | VIS-FASE-0 |
-| PES-09 | Políticas de público infantil (Google Play Families, App Store) | Pesquisa documental | PQ-054 (menores com conta) | VIS-FASE-0 |
-| PES-10 | LGPD: dados de saúde e de menores | Consulta jurídica | Consentimento, retenção, DPO (PQ-050, PQ-051, PQ-052) | VIS-FASE-0 |
+| PES-09 | Políticas de público infantil (Google Play Families, App Store) | Pesquisa documental | PQ-054 (dependentes com conta) | VIS-FASE-0 |
+| PES-10 | LGPD: dados de saúde e de dependentes | Consulta jurídica | Consentimento, retenção, DPO (PQ-050, PQ-051, PQ-052) | VIS-FASE-0 |
 
 ## PES-01 — Validação das hipóteses `VIS-HIP-*`
 
@@ -38,7 +38,7 @@ Fonte: [`00-visao/proposta-de-valor/README.md`](../../00-visao/proposta-de-valor
 | VIS-HIP-04 | Adultos registram progresso se for rápido (assistente) | 2 | Registros via assistente vs telas |
 | VIS-HIP-05 | O assistente serve para ações, não só perguntas | 0 a 2 | Proporção de ações concluídas via assistente |
 | VIS-HIP-06 | Convite por link compartilhado pelo celular gera mais adesão que canal fixo | 0 | Taxa de aceite dos convites |
-| VIS-HIP-07 | Perfis gerenciados de menores atendem famílias com crianças | 0 | Proporção de famílias com perfil gerenciado; suporte |
+| VIS-HIP-07 | Perfis gerenciados de dependentes atendem famílias com crianças | 0 | Proporção de famílias com perfil gerenciado; suporte |
 | VIS-HIP-08 | Calendário/tarefas/lembretes/domésticas são os próximos módulos de maior valor | pós-fase 2 | Pesquisa com famílias ativas |
 | VIS-HIP-09 | Famílias confiam no produto para saúde, medicação e finanças | 2 em diante | Pesquisa de confiança; adesão aos módulos sensíveis |
 

@@ -13,7 +13,7 @@ export interface AdminSearchFamiliesDto {
     readonly name: string;
     readonly status: 'active' | 'blocked';
     readonly adultCount: number;
-    readonly minorCount: number;
+    readonly dependentCount: number;
     readonly pendingInviteCount: number;
     readonly createdAt: string;
     readonly adminEmails?: readonly string[];
@@ -35,7 +35,7 @@ export function createHttpFamilyDirectory(http: HttpClient): FamilyDirectory {
           name: item.name,
           status: item.status,
           adultCount: item.adultCount,
-          minorCount: item.minorCount,
+          dependentCount: item.dependentCount,
           pendingInviteCount: item.pendingInviteCount,
           createdAt: item.createdAt,
           adminEmails: item.adminEmails ?? [],

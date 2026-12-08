@@ -45,34 +45,34 @@ Quem usa o My Family Pal, em que momento e como. As três personas principais s�
 | Módulos de maior valor | Saúde e exercícios e alimentação agora; tarefas domésticas, medicação e calendário no longo prazo. |
 | Dados sensíveis | Peso, medidas, objetivos e, no futuro, medicação. O Guilherme, como adulto da família, pode vê-los e registrar informações sobre ela, e ela sobre ele. |
 
-### VIS-PER-03 — Maya, filha de 2 anos e 6 meses (menor gerenciada)
+### VIS-PER-03 — Maya, filha de 2 anos e 6 meses (dependente gerenciada)
 
 | | |
 |---|---|
 | Quem é | Menina de 2 anos e 6 meses. Está passando pelo processo de desfralde. Mora nos EUA e fala apenas português; o inglês está sendo apresentado aos poucos pela Jessica. |
-| Papel na família | **Membro menor** com **perfil gerenciado**; o Guilherme e a Jessica são responsáveis. Não tem conta Google. |
+| Papel na família | **Membro dependente** com **perfil gerenciado**; o Guilherme e a Jessica são responsáveis. Não tem conta Google. |
 | Alimentação | Segue o cardápio da casa. Regra da família: reduzir ao mínimo possível ultraprocessados, frituras e alimentos com açúcar adicionado (o produto avisa, não bloqueia, quando um alimento foge dessas regras, ver [decisões](#decisões-do-responsável-pelo-produto-2026-12-07)). |
 | Objetivos (pelos olhos dos responsáveis) | Comer bem sem um prato separado; no futuro, ter o desfralde, a rotina de estudo de idiomas e consultas acompanhados. |
 | Frustrações (dos responsáveis) | Preparar uma refeição para a criança e outra para os adultos; não ter como garantir que o cardápio respeite as restrições dela; produtos que exigem conta para criança. |
 | Como usa | Não usa diretamente. Os responsáveis fazem tudo por ela, com autonomia total. |
 | Como usa o assistente | Indiretamente: "A Maya pode comer isso?"; "Monte o cardápio sem fritura e sem açúcar adicionado para a Maya". |
 | Módulos de maior valor | Alimentação (porção e restrições); no longo prazo, calendário (consultas), tarefas e plano de estudo. |
-| Dados sensíveis | Todos os dados de menor são sensíveis (ver [`privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md)). A família está nos EUA, então vale a lei americana de dados de menores (foco de mercado inicial). |
+| Dados sensíveis | Todos os dados de dependente são sensíveis (ver [`privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md)). A família está nos EUA, então vale a lei americana de dados de dependentes (foco de mercado inicial). |
 
 ### VIS-PER-04 — Theo, adolescente com conta própria (arquétipo complementar)
 
-Não é um membro da família do responsável pelo produto. Existe para cobrir o **vínculo de conta** de um menor com celular (VIS-JOR-02c) e as perguntas `VIS-PQ-08` e `VIS-PQ-18`, até que haja uma família real com adolescente para entrevistar. A Maya poderá ocupar esse lugar daqui a anos.
+Não é um membro da família do responsável pelo produto. Existe para cobrir o **vínculo de conta** de um dependente com celular (VIS-JOR-02c) e as perguntas `VIS-PQ-08` e `VIS-PQ-18`, até que haja uma família real com adolescente para entrevistar. A Maya poderá ocupar esse lugar daqui a anos.
 
 | | |
 |---|---|
 | Quem é | 15 anos, filho de uma família fictícia, com celular e conta Google. |
-| Papel na família | **Membro menor** com perfil gerenciado e **vínculo de conta**: entra no app, mas o responsável continua responsável. |
+| Papel na família | **Membro dependente** com perfil gerenciado e **vínculo de conta**: entra no app, mas o responsável continua responsável. |
 | Objetivos | Ver o que vai comer, acompanhar o próprio treino; no futuro, ver as tarefas domésticas e o plano de estudo. |
 | Frustrações | Ser tratado como criança pequena; ter que pedir aos pais para ver informações simples. |
 | Como usa | No próprio celular, uso pontual. O que ele pode alterar sozinho e o que só o responsável altera está em aberto (`VIS-PQ-18`). |
 | Como usa o assistente | "Quais são minhas tarefas hoje?" (futuro); "Registrei o treino de pernas". |
 | Módulos de maior valor | Saúde e exercícios; no futuro, tarefas domésticas e plano de estudo. |
-| Dados sensíveis | Dados de menor; transição para a maioridade em aberto (`VIS-PQ-08`). |
+| Dados sensíveis | Dados de dependente; transição para a maioridade em aberto (`VIS-PQ-08`). |
 
 ## 2. Jornadas
 
@@ -100,7 +100,7 @@ Cada etapa indica o que a pessoa faz, o que o produto oferece e o que pode dar e
 
 | # | Etapa | Quem | O que acontece |
 |---|---|---|---|
-| 1 | Adicionar membro | Guilherme | Na área da família, informa só o nome ("Jessica") e deixa desmarcado "é menor de idade" |
+| 1 | Adicionar membro | Guilherme | Na área da família, informa só o nome ("Jessica") e deixa desmarcado "é dependente" |
 | 2 | Compartilhar | Guilherme | O app abre o compartilhamento nativo do celular; ele escolhe o canal (mensagem, e-mail, outro). A Jessica aparece como **pendente** |
 | 3 | Abrir o link | Jessica | Toca no link de convite de `my-family-pal.com`; vai para o app ou, se não tiver, para a loja ou web (caminho em aberto) |
 | 4 | Aceitar | Jessica | Vê o convite da família, aceita e entra com Google. Não passa pela tela de introdução |
@@ -108,12 +108,12 @@ Cada etapa indica o que a pessoa faz, o que o produto oferece e o que pode dar e
 
 Situações de exceção: link expirado ou já usado (tela de aceite mostra o estado e orienta a pedir outro convite); convidado já em outra família (em aberto, `VIS-PQ-07`).
 
-**b) Menor sem conta (Maya)**
+**b) Dependente sem conta (Maya)**
 
 | # | Etapa | Quem | O que acontece |
 |---|---|---|---|
-| 1 | Adicionar menor | Guilherme | Informa o nome e marca "é menor de idade". O botão muda de "compartilhar convite" para "adicionar à família" |
-| 2 | Perfil criado | Guilherme | A Maya aparece com o rótulo **menor**; o Guilherme é responsável e gerencia tudo por ela |
+| 1 | Adicionar dependente | Guilherme | Informa o nome e marca "é dependente". O botão muda de "compartilhar convite" para "adicionar à família" |
+| 2 | Perfil criado | Guilherme | A Maya aparece com o rótulo **dependente**; o Guilherme é responsável e gerencia tudo por ela |
 
 **c) Menor que passa a ter conta (Theo, arquétipo)**
 
@@ -152,7 +152,7 @@ Regras de produto que valem para todos os cenários:
 
 - O assistente pode fazer **tudo** o que existe nas telas (princípio VIS-PRI-03).
 - Ele age **com as permissões de quem está conversando**: o que a pessoa não pode fazer nas telas, ele também não faz por ela.
-- Antes de **ações sensíveis** (remover, apagar, mexer em dados sensíveis ou de menores), pede **confirmação**.
+- Antes de **ações sensíveis** (remover, apagar, mexer em dados sensíveis ou de dependentes), pede **confirmação**.
 - Quando faltar informação, pergunta em vez de adivinhar.
 
 | Cenário | Quem pede | Exemplo de pedido | Comportamento esperado |
@@ -160,7 +160,7 @@ Regras de produto que valem para todos os cenários:
 | Planejar | Guilherme | "Monte o cardápio da semana com as receitas de sempre, sem peixe na segunda." | Gera a proposta, mostra o resumo e aplica após o aceite |
 | Consultar | Jessica | "O que tem para o jantar hoje, e quanto eu sirvo?" | Responde a partir do cardápio da família, com a porção dela |
 | Registrar | Jessica | "Pesei 68,4 kg hoje." | Registra o progresso no objetivo de peso dela |
-| Gerenciar menor | Guilherme | "Defina a meta de proteína da Maya em 30 g." | Executa porque o Guilherme é responsável pela Maya |
+| Gerenciar dependente | Guilherme | "Defina a meta de proteína da Maya em 30 g." | Executa porque o Guilherme é responsável pela Maya |
 | Gerenciar outro adulto | Guilherme | "Monte o treino A da Jessica." | Executa: todo adulto gerencia a família como um todo, inclusive a dieta e os treinos de outro adulto |
 | Limite de permissão | Theo (arquétipo) | "Remova a Jessica da família." | Recusa e explica que ele não tem essa permissão |
 | Ação sensível | Guilherme | "Apague o último registro de peso da Maya." | Pede confirmação antes de apagar |
@@ -174,7 +174,7 @@ Regras de produto que valem para todos os cenários:
 | ID | Pergunta |
 |---|---|
 | VIS-PQ-17 | As personas cobrem o público inicial? Faltam perfis como avós, cuidadores, famílias com pais separados ou famílias em que a organização é dividida de outra forma? |
-| VIS-PQ-18 | **Respondida (PQ-026, 2026-12-07):** o menor com conta vê os próprios dados e o cardápio e registra o próprio progresso; não altera metas, não convida e não sai da família; o assistente tem as mesmas restrições. |
+| VIS-PQ-18 | **Respondida (PQ-026, 2026-12-07):** o dependente com conta vê os próprios dados e o cardápio e registra o próprio progresso; não convida e não sai da família; o assistente tem as mesmas restrições. Revisto em 2026-12-08 (revisão r01 do módulo 01): também altera as próprias metas, objetivos e treinos. |
 | VIS-PQ-19 | **Respondida (PQ-022, 2026-12-07):** quem entra sem convite vê a tela "Criar sua família"; o login não cria família automaticamente. |
 | VIS-PQ-20 | Pelo assistente, convidar alguém devolve o link para a pessoa compartilhar, ou o assistente pode abrir o compartilhamento diretamente? |
 
@@ -187,4 +187,4 @@ Respostas às lacunas que as personas reais expuseram.
 | Gestão entre adultos (antes `VIS-PQ-23`) | Todos os membros adultos podem gerenciar a família como um todo. A Jessica pode adicionar informações sobre o Guilherme e ele sobre ela, sem delegação nem consentimento por escopo. Isso responde `VIS-PQ-06` para esta família. |
 | Sobras e preparo em lote (antes `VIS-PQ-24`) | Feature de backlog: copiar ou replicar uma refeição ou cardápio anterior (ex.: a janta de ontem como almoço de hoje). |
 | Restrições alimentares (antes `VIS-PQ-25`) | Sem restrições formais na geração do cardápio. O produto só emite **avisos** quando um alimento viola regras de boa alimentação (ultraprocessados, frituras, açúcar adicionado). |
-| Idioma, unidades e país (antes `VIS-PQ-26`) | Multi-idioma desde o início (en-US e pt-BR), com internacionalização e controle de unidade de medida; unidade de medida é configuração do app; internamente tudo em unidades internacionais, com conversão só na apresentação. EUA mercado primário e Brasil secundário: catálogo de alimentos dos EUA inicialmente, cardápios e lei de dados de menores dos EUA. Decidido em 2026-12-07 (PQ-001, PQ-147). |
+| Idioma, unidades e país (antes `VIS-PQ-26`) | Multi-idioma desde o início (en-US e pt-BR), com internacionalização e controle de unidade de medida; unidade de medida é configuração do app; internamente tudo em unidades internacionais, com conversão só na apresentação. EUA mercado primário e Brasil secundário: catálogo de alimentos dos EUA inicialmente, cardápios e lei de dados de dependentes dos EUA. Decidido em 2026-12-07 (PQ-001, PQ-147). |

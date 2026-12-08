@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/events/FamilyCreated.v1.json",
+  "title": "FamilyCreated",
+  "description": "Família criada. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-FamilyCreated",
+    "service": "family",
+    "type": "mfp.family.FamilyCreated.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "servico-alimentacao",
+      "servico-saude"
+    ],
+    "requirements": [
+      "RF-IDF-FAMILIA-001"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 60 caracteres, sem espaços nas pontas."
+    },
+    "createdBy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "name",
+    "createdBy"
+  ]
+}

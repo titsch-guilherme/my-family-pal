@@ -78,11 +78,11 @@ Depende de: EP-01/02/03. Bloqueado por: Diretriz 4.8, plano Cognito, UX de login
 | Esqueleto do serviço: command-side, query-side, projeções, outbox, consumidores (Lambda arm64, DynamoDB, EventBridge, SQS) | ADR-0006, ADR-0016, ADR-0019, ADR-0020 |
 | Contratos de `catalogo-identidade-familia.md` publicados em `codigo/contratos/` (CMD/QRY/EVT) | ADR-0018 |
 | Família e membros: `RF-IDF-FAMILIA-001..008`, `RF-IDF-MEMBRO-001..010` | `capacidades/gestao-de-familia`, `capacidades/cadastro-de-membros` |
-| Autorização por papel (`admin`, `member`, `minor`, `guardian`) em todo command/query | RNF-CQRS-SEG-001, RNF-SEG-008 |
+| Autorização por papel (`admin`, `member`, `dependent`, `guardian`) em todo command/query | RNF-CQRS-SEG-001, RNF-SEG-008 |
 | Exclusão e exportação por família/titular propagadas | RNF-CQRS-PRIV-001, RNF-PRIV-005/006 |
-| Lacunas de contrato: converter menor em adulto, reemitir/compartilhar convite, auditoria do assistente | Ver "Lacunas" na [rastreabilidade](../../06-qualidade/rastreabilidade/README.md) |
+| Lacunas de contrato: converter dependente em adulto, reemitir/compartilhar convite, auditoria do assistente | Ver "Lacunas" na [rastreabilidade](../../06-qualidade/rastreabilidade/README.md) |
 
-Depende de: EP-02. Bloqueado por: múltiplas famílias, quem convida, responsável pelo menor, saúde entre adultos, dados de quem sai, consentimento/LGPD.
+Depende de: EP-02. Bloqueado por: múltiplas famílias, quem convida, responsável pelo dependente, saúde entre adultos, dados de quem sai, consentimento/LGPD.
 
 ### EP-06 — Convites
 
@@ -100,7 +100,7 @@ Depende de: EP-03, EP-05. Bloqueado por: validade/uso do convite, convite sem ap
 
 | Item | Origem |
 |---|---|
-| `app-android` (Kotlin, Compose, `minSdk 30`): splash, introdução, login, navegação, tela Família, convite, perfil do menor | ADR-0022, RNF-ANDROID-* |
+| `app-android` (Kotlin, Compose, `minSdk 30`): splash, introdução, login, navegação, tela Família, convite, perfil do dependente | ADR-0022, RNF-ANDROID-* |
 | `app-ios` (Swift, SwiftUI, iOS 26): idem | ADR-0022, RNF-IOS-* |
 | `web-app` (React + Vite, `base: /app/`): login, família, convite, assistente | ADR-0021, RNF-WEB-* |
 | Design system gerado de tokens (Style Dictionary), dark mode, foldable/tablet | ADR-0025 a ADR-0029, `05-design/design-system` |
@@ -138,7 +138,7 @@ Atualização (iteração 06): a fundação da `landing-page` (Vite com pré-ren
 | Conversa, histórico, resultado com cartão/atalho | `RF-IA-CONVERSA-001..010` |
 | Conjunto de avaliação como portão | [`avaliacao-do-assistente`](../../06-qualidade/avaliacao-do-assistente/README.md) |
 
-Depende de: EP-04, EP-05. Bloqueado por: região/inferência do Bedrock, modelo e orçamento, confirmação só por botão, histórico, menor com conta, resultado da PoC.
+Depende de: EP-04, EP-05. Bloqueado por: região/inferência do Bedrock, modelo e orçamento, confirmação só por botão, histórico, dependente com conta, resultado da PoC.
 
 ### EP-10 — Observabilidade, feature toggles e operação
 
@@ -167,7 +167,7 @@ Depende de: EP-04, EP-05. Bloqueado por: administradores iniciais, IdP e papéis
 
 | Item | Origem |
 |---|---|
-| Consentimento (responsável por menores; dados de saúde; assistente) com versão e revogação | RNF-PRIV-002/003 |
+| Consentimento (responsável por dependentes; dados de saúde; assistente) com versão e revogação | RNF-PRIV-002/003 |
 | Política de retenção por categoria implementada (TTL) | RNF-PRIV-007 |
 | Exclusão de conta e exportação | RNF-PRIV-005/006, `CMD-DeleteUserAccount` (contrato pendente de RF: `IDF-P-13`, PQ-030) |
 | Rótulos de privacidade das lojas, política para público infantil | RNF-IOS-PRIV-001 |

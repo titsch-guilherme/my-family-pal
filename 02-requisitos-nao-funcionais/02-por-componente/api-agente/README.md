@@ -7,7 +7,7 @@ atualizado: 2026-12-07
 ---
 # api-agente
 
-Assistente de IA em `my-family-pal.com/agent`, isolado dos microsserviços (invariante 4). Orquestra ferramentas expostas por contratos CQRS, com a identidade do usuário (Cognito). Segurança detalhada em [`seguranca-do-agente/`](seguranca-do-agente/README.md). Dados de saúde, menores e conversas: [privacidade-e-conformidade](../../01-sistema/privacidade-e-conformidade/README.md).
+Assistente de IA em `my-family-pal.com/agent`, isolado dos microsserviços (invariante 4). Orquestra ferramentas expostas por contratos CQRS, com a identidade do usuário (Cognito). Segurança detalhada em [`seguranca-do-agente/`](seguranca-do-agente/README.md). Dados de saúde, dependentes e conversas: [privacidade-e-conformidade](../../01-sistema/privacidade-e-conformidade/README.md).
 
 | ID | Requisito | Métrica | Meta (proposta) | Verificação | restringe | Status |
 |---|---|---|---|---|---|---|

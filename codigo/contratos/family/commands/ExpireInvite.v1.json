@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/ExpireInvite.v1.json",
+  "title": "ExpireInvite",
+  "description": "Marca um convite como expirado (agendador).",
+  "x-contract": {
+    "id": "CMD-ExpireInvite",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/ExpireInvite",
+    "authorization": "system",
+    "events": [
+      "EVT-InviteExpired"
+    ],
+    "requirements": [
+      "RF-IDF-CONVITE-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "inviteId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "inviteId"
+  ]
+}

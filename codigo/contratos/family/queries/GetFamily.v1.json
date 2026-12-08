@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/queries/GetFamily.v1.json",
+  "title": "GetFamily",
+  "description": "Nome, administradores e contagem de membros.",
+  "x-contract": {
+    "id": "QRY-GetFamily",
+    "service": "family",
+    "route": "GET /api/family/v1/queries/GetFamily",
+    "authorization": "membro da família",
+    "requirements": [
+      "RF-IDF-FAMILIA-002"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "get_family",
+    "confirmation": "none",
+    "description": "Devolve os dados da família."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        }
+      },
+      "required": [
+        "familyId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 60 caracteres, sem espaços nas pontas."
+        },
+        "adminMemberIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Identificador opaco (ULID)."
+          }
+        },
+        "activeMemberCount": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "familyId",
+        "name",
+        "adminMemberIds",
+        "activeMemberCount"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

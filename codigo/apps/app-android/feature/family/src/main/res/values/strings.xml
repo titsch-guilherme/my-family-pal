@@ -4,7 +4,7 @@
     <string name="family_retry">Tentar de novo</string>
     <string name="family_role_admin">Responsável</string>
     <string name="family_role_member">Membro</string>
-    <string name="family_kind_minor">Menor</string>
+    <string name="family_kind_dependent">Dependente</string>
     <string name="family_status_pending">Convite pendente</string>
     <string name="family_error_network">Sem conexão. Verifique a internet e tente de novo.</string>
     <string name="family_error_unauthorized">Sua sessão expirou. Entre novamente.</string>

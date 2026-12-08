@@ -19,14 +19,14 @@ O assistente cria e gerencia convites **com as permissões do usuário do chat**
 | `share_invite_again` | query + ação no dispositivo | Devolve cartão com o link válido de um pendente (`QRY-GetInviteShareLink`, proposta) e o botão que abre o compartilhamento nativo; não muda estado | administrador | nenhuma | RF-IDF-CONVITE-006 |
 | `renew_invite` | command | Gera novo link para pendente com convite expirado; invalida o anterior | administrador | nenhuma | RF-IDF-CONVITE-008 |
 | `cancel_invite` | command | Cancela o convite e remove o membro pendente | administrador | simples | RF-IDF-CONVITE-007 |
-| `create_minor_link_invite` | command | Cria convite de vínculo para perfil de menor sem conta; devolve cartão com botão de compartilhar | responsável pelo menor | nenhuma | RF-IDF-CONVITE-014 |
+| `create_dependent_link_invite` | command | Cria convite de vínculo para perfil de dependente sem conta; devolve cartão com botão de compartilhar | responsável pelo dependente | nenhuma | RF-IDF-CONVITE-014 |
 
 ## Exemplos de pedidos
 
 | Pedido do usuário | Comportamento esperado |
 |---|---|
 | "Convida o Pedro para a família" | Administrador: chama `create_invite(name="Pedro")`; responde "Criei o convite do Pedro (vale por 7 dias). Toque em Compartilhar para escolher como enviar." com o cartão. Membro: explica que só administradores convidam e quem são eles. |
-| "Adiciona a Lia, ela tem 8 anos" | Entende que é menor e usa `add_minor_member` (ver `cadastro-de-membros`), não `create_invite`. Se a idade não estiver clara, pergunta "A Lia é menor de idade?". |
+| "Adiciona a Lia, ela tem 8 anos" | Entende que é dependente e usa `add_dependent_member` (ver `cadastro-de-membros`), não `create_invite`. Se a idade não estiver clara, pergunta "A Lia é menor de idade?". |
 | "Manda o convite do Pedro por WhatsApp" | Explica que o canal é escolhido no menu de compartilhamento do celular e entrega o cartão com o botão. Não envia mensagem. |
 | "Quem ainda não aceitou o convite?" | `list_pending_invites`; lista nomes e validade. |
 | "Cancela o convite do Pedro" | Mostra confirmação simples ("Cancelar o convite de Pedro? O link deixa de funcionar."); só chama `cancel_invite` após o botão Confirmar. |

@@ -30,6 +30,6 @@ atualizado: 2026-12-07
 
 **Caminho feliz**
 1. Chega um pedido do usuário do chat.
-2. O assistente obtém o contexto atual (família, papel, menores sob responsabilidade).
+2. O assistente obtém o contexto atual (família, papel, dependentes sob responsabilidade).
 3. Seleciona do catálogo só as ferramentas permitidas a esse contexto.
 4. Usa essas ferramentas para atender o pedido (`FL-IA-CONVERSA-01`).

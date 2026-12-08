@@ -18,7 +18,7 @@ public struct FamilyView: View {
                             Text(Self.label(for: member.role)).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary)
                         }
                         Spacer()
-                        if member.isMinor { Image(systemName: "figure.child").foregroundStyle(MfpColor.textSecondary) }
+                        if member.isDependent { Image(systemName: "figure.child").foregroundStyle(MfpColor.textSecondary) }
                     }
                     .listRowBackground(MfpColor.bgSurface)
                 }
@@ -41,7 +41,7 @@ public struct FamilyView: View {
         switch role {
         case .admin: "Administrador"
         case .adult: "Adulto"
-        case .minor: "Menor"
+        case .dependent: "Dependente"
         }
     }
 

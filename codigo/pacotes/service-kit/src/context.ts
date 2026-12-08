@@ -3,7 +3,7 @@ import type { IdempotencyStore } from './idempotency.ts';
 
 export type ServiceSide = 'command' | 'query';
 export type ActorType = 'user' | 'assistant' | 'admin' | 'system';
-export type FamilyRole = 'admin' | 'member' | 'minor';
+export type FamilyRole = 'admin' | 'member' | 'dependent';
 
 /** Quem está agindo, derivado das claims do autorizador JWT (dicas assinadas; a decisão final é do serviço). */
 export interface Actor {

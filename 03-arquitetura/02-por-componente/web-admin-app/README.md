@@ -85,7 +85,7 @@ Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github
 
 ## Perguntas em aberto
 
-1. Quais dados de famílias o backoffice pode ver (e com que anonimização), especialmente saúde, menores e conversas? (A ficha do esqueleto mostra só metadados e contagem de menores, conforme RN-BKO-USUARIO-002.)
+1. Quais dados de famílias o backoffice pode ver (e com que anonimização), especialmente saúde, dependentes e conversas? (A ficha do esqueleto mostra só metadados e contagem de dependentes, conforme RN-BKO-USUARIO-002.)
 2. Allowlist de IP para `admin.`?
 3. `NavItem.moduleId` e `NavIcon` de `@mfp/web-navigation` são fechados nos ids do web-app: generalizar para `FeatureModule<TId>` com `NavItem<TId>` (proposta ao pacote) ou manter o `navEntry` local do backoffice?
 4. Autorização por grupo do Cognito na UI (claim `cognito:groups`): onde ler (token de acesso ou de identidade) e como esconder rotas por papel antes da API administrativa existir?
