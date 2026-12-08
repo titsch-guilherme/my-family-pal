@@ -100,8 +100,8 @@ Regra no SwiftUI: `horizontalSizeClass == .compact` → layout `compact`; com `.
 
 | Classe | Componente | Observações |
 |---|---|---|
-| `compact` | [TabBar](componentes/3-aprovado/TabBar/README.md) com 5 destinos (Início, Alimentação, Saúde, Assistente, Família) | Ação principal da tela em FAB ou no rodapé |
-| `medium`, `expanded` | [NavigationRail](componentes/3-aprovado/NavigationRail/README.md) (80 px), mesmos 5 destinos | FAB vai para o topo do rail |
+| `compact` | [TabBar](componentes/3-aprovado/TabBar/README.md) com 5 destinos (Início, Alimentação, Saúde, Assistente, Família) | Ação principal da tela no [ActionDock](componentes/2-em-revisao/ActionDock/README.md), acima da TabBar (FAB só para "criar item" em listas longas de conteúdo) |
+| `medium`, `expanded` | [NavigationRail](componentes/3-aprovado/NavigationRail/README.md) (80 px), mesmos 5 destinos | A ação principal continua no ActionDock, no rodapé do painel de conteúdo, alinhada ao fim (revisão r01, 2026-12-08); o FAB de "criar item" pode ir para o topo do rail |
 | `large`, `xlarge` | NavigationRail `--expanded` (gaveta permanente, 320 px) | Rótulos ao lado dos ícones; pode listar subseções (Cardápio, Receitas, Alimentos) |
 
 - Android: `NavigationSuiteScaffold` faz a troca automaticamente; iOS: `TabView` com `.tabViewStyle(.sidebarAdaptable)` (vira barra lateral no iPad); web: `.mfp-shell` em [`mfp-components.css`](componentes/mfp-components.css).
@@ -115,7 +115,7 @@ Usado onde há coleção + item: **Família** (membros → perfil), **Receitas**
 | Classe | Comportamento |
 |---|---|
 | `compact`, `medium` | Um painel. Tocar no item empilha o detalhe; voltar retorna à lista com a rolagem preservada. |
-| `expanded`+ | Dois painéis: lista com largura fixa `size-list-pane` (360) + detalhe flexível, separados por `layout-pane-gap` (24). O item aberto fica marcado (`ListItem` selecionado). Sem item escolhido, o detalhe mostra um [EmptyState](componentes/3-aprovado/EmptyState/README.md) curto ("Escolha um membro"). |
+| `expanded`+ | Dois painéis: lista com largura fixa `size-list-pane` (360) + detalhe flexível, separados por `layout-pane-gap` (24). O item aberto fica marcado (`ListItem` selecionado). Sem item escolhido, o detalhe mostra um [EmptyState](componentes/2-em-revisao/EmptyState/README.md) curto ("Escolha um membro"). |
 
 - Android: `ListDetailPaneScaffold` (material3-adaptive). iOS: `NavigationSplitView` (duas colunas). Web: `.mfp-list-detail`.
 - Ao passar de dois painéis para um (girar, dobrar, redimensionar), **mostre o painel que estava em foco** — se havia detalhe aberto, ele continua aberto.
@@ -127,7 +127,7 @@ Em `expanded`+ o **Assistente** pode abrir como painel de apoio ao lado da tela 
 ### 3.4 Formulários, sheets e diálogos
 
 - Formulários (Adicionar membro, Metas, Registrar progresso) ocupam uma coluna com largura máxima `size-form-max` (560), centrada em `medium`+. Campos curtos podem ficar lado a lado (`.mfp-field-row`).
-- [Sheet](componentes/3-aprovado/Sheet/README.md): folha inferior em `compact`; em `medium`+ vira **Dialog** centrado (até `size-dialog-max`) ou **folha lateral** (filtros, detalhes secundários).
+- [Sheet](componentes/2-em-revisao/Sheet/README.md): folha inferior em `compact`; em `medium`+ vira **Dialog** centrado (até `size-dialog-max`) ou **folha lateral** (filtros, detalhes secundários).
 - A folha de compartilhamento do convite é a **nativa** do sistema (Android Sharesheet, `ShareLink`/`UIActivityViewController`, Web Share API); no iPad ela abre como *popover* ancorado no botão.
 
 ### 3.5 Densidade em telas grandes
@@ -135,6 +135,23 @@ Em `expanded`+ o **Assistente** pode abrir como painel de apoio ao lado da tela 
 - Não estique cartões e linhas por toda a largura: limite o conteúdo a `size-content-max` (1040) por painel e use grade (`layout.columns`) para cartões (2 colunas em `medium`, 3 em `expanded`).
 - Tipografia não aumenta com a tela; aumenta o espaço e o número de painéis.
 - Teclado físico e mouse/trackpad (tablet, web): todo componente interativo tem hover (`state-hover`) e foco visível; atalhos principais (nova receita, enviar mensagem com Enter, Shift+Enter quebra linha).
+
+### 3.6 Variações por tamanho de tela nos protótipos
+
+Pedido do responsável na revisão r01 do módulo 01 (2026-12-08): cada tela é desenhada e revisada em **quatro tamanhos de referência**, que cobrem as classes de largura da seção 2.
+
+| Referência | Classe | Janela usada no protótipo e na revisão | O que muda, em geral |
+|---|---|---|---|
+| Celular | `compact` | 390 × 844 | Uma coluna, TabBar, ActionDock com botão de largura total |
+| Foldable aberto | `medium` | 673 × 841 (retrato) | NavigationRail; formulário centrado com até 560; ActionDock alinhado ao fim |
+| Tablet | `expanded` | 1024 × 768 (paisagem) | Rail; dois painéis (lista-detalhe ou marca + formulário nas telas de entrada); diálogo centrado no lugar de folha inferior |
+| Web | `large` | 1440 × 900 | Rail expandido (gaveta) nas telas internas; telas de entrada em dois painéis com a ilustração da marca; conteúdo limitado a `size-content-max` |
+
+Regras:
+
+1. O protótipo `.dc.html` é **fluido** (`proto--adaptive`): ocupa a janela e usa media queries com os limites 600 / 840 / 1200. A barra do protótipo tem o seletor **Tamanho** (Celular, Foldable, Tablet, Web), que mostra a tela na moldura do tamanho escolhido; `?size=compact|medium|expanded|large` abre direto num tamanho.
+2. O README de cada tela tem a linha **"Tamanhos de tela"** com os tamanhos cobertos e, se um tamanho for coberto por outro protótipo (ex.: o detalhe de um membro em `expanded` é o painel de [FamiliaAdaptativa](../telas/2-em-revisao/identidade-e-familia/FamiliaAdaptativa/README.md)), o link para ele.
+3. A auditoria (`10-revisoes-de-requisitos`) acusa tela sem os quatro tamanhos, e a página de revisão mostra cada tela nos quatro tamanhos, lado a lado ou pelo seletor.
 
 ---
 
@@ -183,7 +200,7 @@ Aparelhos de referência para teste (sem exclusividade): Pixel Fold / Pixel 9 Pr
 - Regras de layout:
   1. Nada de altura fixa em contêiner de texto: use **altura mínima** (todos os componentes já usam `min-height`).
   2. Rótulos quebram linha; não truncam em botões e campos. Títulos de lista podem truncar em uma linha **só** se o texto completo aparecer no detalhe.
-  3. Em tamanhos de acessibilidade, linhas horizontais viram verticais: o selo do [ListItem](componentes/3-aprovado/ListItem/README.md) desce para baixo do título; botões lado a lado empilham; a legenda do MacroBar vira lista.
+  3. Em tamanhos de acessibilidade, linhas horizontais viram verticais: o selo do [ListItem](componentes/2-em-revisao/ListItem/README.md) desce para baixo do título; botões lado a lado empilham; a legenda do MacroBar vira lista.
   4. Títulos em Fraunces (`display`, `h1`) crescem menos que o corpo: ancorar em `.largeTitle`/`.title` no iOS e limitar a escala a 1,5× no Android (`TextStyle` com tamanho calculado por `LocalDensity.fontScale`).
   5. Rótulos da TabBar não crescem além de 1,3×; no iOS, segurar o item mostra o *Large Content Viewer* (comportamento padrão do `TabView`).
 

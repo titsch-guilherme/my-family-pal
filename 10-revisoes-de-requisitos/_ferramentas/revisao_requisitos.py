@@ -410,13 +410,15 @@ def coletar(mod: str) -> dict:
             p = f"{TELA_DIR}/{etapa}/{slug}/{nome}"
             txt = ler(f"{p}/README.md")
             fm, corpo = separar_fm(txt)
-            req, estados = "", []
+            req, estados, tamanhos = "", [], []
             for cab, linhas, _ in tabelas(corpo):
                 for c in linhas:
                     if len(c) > 1 and c[0].lower().startswith("requisitos"):
                         req = c[1]
                     if len(c) > 1 and c[0].lower().startswith("estados"):
                         estados = re.findall(r"`(\w+)`", c[1])
+                    if len(c) > 1 and c[0].lower().startswith("tamanhos de tela"):
+                        tamanhos = [z for z in TAMANHOS if re.search(rf"`{z}`", c[1])]
             protos = sorted(glob.glob(os.path.join(R, p, "*.dc.html")))
             proto_txt = "".join(ler(os.path.relpath(x, R)) for x in protos)
             chave = f"{slug}/{nome}"
@@ -425,7 +427,7 @@ def coletar(mod: str) -> dict:
                 "status_doc": ROTULO_ETAPA[etapa], "pasta": p, "componentes": fm.get("componentes", []),
                 "rfs": sorted(x for x in expandir_ids(req) if x.startswith("RF-")), "requisitos_txt": req,
                 "pqs": sorted(set(re.findall(r"\b(?:PQ-\d{3}|[A-Z]+-P-\d+)\b", req))),
-                "estados": estados, "prototipo": os.path.relpath(protos[0], R) if protos else "",
+                "estados": estados, "tamanhos": tamanhos, "prototipo": os.path.relpath(protos[0], R) if protos else "",
                 "fontes": [f"{p}/README.md"], "hash": hash_de(txt, proto_txt),
             }
             todos_textos_mod += corpo
@@ -559,6 +561,11 @@ def situacao_revisao(item: dict, est: dict, chave: str) -> dict:
 # ---------------------------------------------------------------- auditoria
 
 OK, AVISO, FALHA, NA = "ok", "aviso", "falha", "na"
+
+
+# Tamanhos de referência das telas (05-design/design-system/adaptatividade.md §3.6): id → (rótulo, largura, altura)
+TAMANHOS = {"compact": ("Celular", 390, 844), "medium": ("Foldable", 673, 841),
+            "expanded": ("Tablet", 1024, 768), "large": ("Web", 1440, 900)}
 
 
 def auditar_inv(inv: dict, est: dict) -> dict:
@@ -730,12 +737,14 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         if not tem_ui or (padrao_so and not rf_telas):
             ck("Design", "tela", "Tela desenhada", NA, "Sem interface própria" if not tem_ui else "Padrão do sistema")
             ck("Design", "tela_aprovada", "Telas aprovadas", NA)
+            ck("Design", "tamanhos", "Layouts por tamanho de tela", NA)
             ck("Design", "componentes", "Componentes aprovados", NA)
         elif not rf_telas:
             ck("Design", "tela", "Tela desenhada", FALHA, f"Nenhuma tela em {TELA_DIR}/<etapa>/{inv['slug']}/ cita o RF. Matriz: {tela_txt or '—'}")
             bloqueio(f"TELA-AUSENTE:{rf['capacidade']}", "TELA", f"Telas da capacidade {rf['capacidade']} (não desenhadas)", "ausentes", rid, True,
                      detalhe=f"{rid.split('-', 2)[-1]} {rf['titulo']}")
             ck("Design", "tela_aprovada", "Telas aprovadas", NA)
+            ck("Design", "tamanhos", "Layouts por tamanho de tela", NA)
             ck("Design", "componentes", "Componentes aprovados", NA)
         else:
             ck("Design", "tela", "Tela desenhada", OK, ", ".join(t.split("/")[-1] for t in rf_telas))
@@ -765,6 +774,13 @@ def auditar_inv(inv: dict, est: dict) -> dict:
                             nao_c.append(f"{c} ({s})")
                         bloqueio(f"COMP:{c}", "COMP", f"Componente {c}", s, rid)
             ck("Design", "tela_aprovada", "Telas aprovadas", FALHA if nao_t else OK, ", ".join(nao_t))
+            sem_tam = []
+            for tk in rf_telas:
+                falta = [TAMANHOS[z][0] for z in TAMANHOS if z not in itens[f"TELA:{tk}"].get("tamanhos", [])]
+                if falta:
+                    sem_tam.append(f"{tk.split('/')[-1]} (falta {', '.join(falta)})")
+            ck("Design", "tamanhos", "Layouts por tamanho de tela", FALHA if sem_tam else OK,
+               "; ".join(sem_tam) if sem_tam else "celular, foldable, tablet e web declarados em todas as telas")
             ck("Design", "componentes", "Componentes aprovados", FALHA if nao_c else OK,
                ", ".join(nao_c) if len(nao_c) <= 6 else f"{len(nao_c)} componentes não aprovados")
         if not tem_ui:
@@ -1187,6 +1203,7 @@ section.item>header h3{margin:0;font-size:16px}
 .prev{font-size:12.5px;color:var(--muted)}
 .frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin-top:6px}
 .frame iframe{width:100%;height:1000px;border:0;display:block}.frame.comp iframe{height:640px}
+.frame.proto{background:var(--bg,#f6f6f6);overflow:hidden}.frame.proto iframe{transform-origin:0 0;width:390px;height:1104px}
 .states{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.states button{padding:2px 10px;font-size:12.5px}.states button.on{background:var(--brand-soft);border-color:var(--brand)}
 .hide{display:none!important}
 @media (max-width:900px){.layout{grid-template-columns:1fr}nav.side{position:static;height:auto}}
@@ -1265,12 +1282,24 @@ document.getElementById('bimp').addEventListener('change', async e => {
   rev.value = st.revisor; cg.value = st.comentario_geral;
 });
 document.getElementById('blimpar').addEventListener('click', () => { if (confirm('Apagar todas as decisões desta rodada salvas no navegador?')) { st = {revisor: st.revisor, comentario_geral: '', itens: {}}; itens.forEach(aplicar); salvar(); cg.value=''; }});
+const comSize = (url, fr) => { const box = fr.parentElement; if (!box.classList.contains('proto')) return url;
+  return url + (url.indexOf('?') < 0 ? '?' : '&') + 'size=' + (box.dataset.size || 'compact'); };
+const ajustar = (fr) => { const box = fr.parentElement; if (!box.classList.contains('proto')) return;
+  const w = +(box.dataset.w || 390), h = +(box.dataset.h || 844) + 260, sc = Math.min(1, box.clientWidth / w);
+  fr.style.width = w + 'px'; fr.style.height = h + 'px'; fr.style.transform = 'scale(' + sc + ')'; box.style.height = (h * sc) + 'px'; };
 document.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => {
-  const fr = b.closest('.ibody').querySelector('iframe'); fr.src = b.dataset.src;
+  const fr = b.closest('.ibody').querySelector('iframe'); fr.src = comSize(b.dataset.src, fr); fr.dataset.cur = b.dataset.src;
   b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
 }));
+document.querySelectorAll('[data-size]').forEach(b => { if (b.tagName !== 'BUTTON') return; b.addEventListener('click', () => {
+  const fr = b.closest('.ibody').querySelector('iframe'), box = fr.parentElement;
+  box.dataset.size = b.dataset.size; box.dataset.w = b.dataset.w; box.dataset.h = b.dataset.h;
+  fr.src = comSize(fr.dataset.cur || fr.dataset.base, fr); ajustar(fr);
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+}); });
+window.addEventListener('resize', () => document.querySelectorAll('.frame.proto iframe').forEach(ajustar));
 document.querySelectorAll('details.lazy').forEach(d => d.addEventListener('toggle', () => {
-  const fr = d.querySelector('iframe'); if (d.open && fr && !fr.src) fr.src = fr.dataset.src;
+  const fr = d.querySelector('iframe'); if (d.open && fr && !fr.src) { fr.src = fr.dataset.src; ajustar(fr); }
 }));
 """
 
@@ -1405,9 +1434,14 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
         if t.get("prototipo"):
             src = rel_link(t["prototipo"], saida_dir)
             estados = "".join(f'<button data-src="{esc(src)}?state={esc(e)}">{esc(e)}</button>' for e in t["estados"])
+            decl = t.get("tamanhos", [])
+            tams = "".join(f'<button data-size="{z}" data-w="{w}" data-h="{h}"{" class=on" if z == "compact" else ""}'
+                           f'{"" if z in decl else " title=\"Tamanho não declarado no README da tela\""}>{rot}{"" if z in decl else " ⚠"}</button>'
+                           for z, (rot, w, h) in TAMANHOS.items())
             frame = (f'<details class="lazy" open><summary>Protótipo navegável</summary><div class="states">{estados}'
-                     f'<a class="pill na" href="{esc(src)}" target="_blank">abrir em nova aba</a></div><div class="frame">'
-                     f'<iframe loading="lazy" data-src="{esc(src)}" title="Protótipo {esc(t["nome"])}"></iframe></div></details>')
+                     f'<a class="pill na" href="{esc(src)}" target="_blank">abrir em nova aba</a></div>'
+                     f'<div class="states sizes"><span class="small muted">Tamanho de tela:</span>{tams}</div><div class="frame proto" data-size="compact">'
+                     f'<iframe loading="lazy" data-src="{esc(src)}?size=compact" data-base="{esc(src)}" title="Protótipo {esc(t["nome"])}"></iframe></div></details>')
         comps = "".join(chip(f"COMP:{c}", c, "ok" if inv["comps_todos"].get(c, {}).get("etapa") == "3-aprovado" else "aviso") for c in t["componentes"])
         corpo = (f'<div class="small muted">Requisitos: {esc(t["requisitos_txt"])}</div><div class="rel">'
                  + "".join(chip(f"RF:{r}", r.split("-", 2)[-1]) for r in t["rfs"]) + "</div>"

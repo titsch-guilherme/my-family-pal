@@ -267,7 +267,7 @@ Cenário: Convite expira entre a abertura e o aceite
 
 **Como** convidado, **quero** saber quando um convite não vale mais e o que fazer, **para** pedir um novo.
 
-- Origem: protótipo (estado `indisponivel` das telas `AceitarConvite` e `ConviteWeb`). Regras: `RN-IDF-CONVITE-015`, `RN-IDF-CONVITE-017`. Texto sem nome de pessoa [sugestão, alinhada ao protótipo; pergunta `IDF-P-18`].
+- Origem: protótipo (estado `indisponivel` das telas `AceitarConvite` e `ConviteWeb`). Regras: `RN-IDF-CONVITE-015`, `RN-IDF-CONVITE-017`. Texto sem nome de pessoa (decidido em 2026-12-08, PQ-137).
 
 ```gherkin
 Cenário: Convite expirado, usado, cancelado ou inexistente

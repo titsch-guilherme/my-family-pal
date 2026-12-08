@@ -39,6 +39,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | Qualidade e CI | Emulador/simulador e builds de loja só locais, com evidência no PR; template de PR por aplicação (Definition of Done); MCP do Xcode; ambiente local completo; GA4 com consentimento nos frontends web | it. 07 |
 | Cores do design system | Ações primárias em abeto (rosé virou acento afetivo `accent-*`); sucesso em sálvia; marca sálvia escura; latão só atenção; cereja só erro | it. 08 |
 | Logotipo e ícone | Símbolo "F na bola rosé" (K3): F em Fraunces sálvia escura num disco rosé, sobre quadrado `salvia-700`; arquivos em `05-design/marca/logotipo` | it. 10 |
+| Módulo 01 (r01) | "Dependente" (`Dependent`) no lugar de "Menor"; ação primária no ActionDock fixo no rodapé; toda tela em quatro tamanhos (celular, foldable, tablet, web); dependente com conta altera as próprias metas, objetivos e treinos | it. 14 |
 
 ## Propostas aguardando aprovação
 
@@ -55,7 +56,8 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 - **Riscos:** `08-governanca/riscos/README.md` (28 riscos; críticos: Diretriz 4.8 da App Store; convite sem app instalado; novos da iteração 06: RISCO-021 a RISCO-026, como `nodejs26.x` no Lambda e microfrontends com dois bundlers).
 - **Código (iteração 06):** geradores de contratos e de tokens (DTOs e tokens ainda manuais), fontes DM Sans/Fraunces não empacotadas, Cognito real, ids das lojas e `.well-known`, página pública de exclusão de conta, shell do `web-app` acima de 200 KB gzip, núcleo comum do check de arquitetura web (3 cópias).
 - **Pesquisas:** PoC do AgentCore, base de alimentos, validação de hipóteses (`08-governanca/pesquisas`).
-- **Design:** visão do dependente com conta vinculada; telas de alimentação e saúde com o novo design system; protótipo do backoffice.
+- **Revisão do módulo 01:** rodada `2026-12-08-r02` aguardando o responsável (`10-revisoes-de-requisitos/01-identidade-e-familia`).
+- **Design:** telas de alimentação e saúde com o novo design system; protótipo do backoffice.
 - **Diagrama draw.io:** conferir layout no diagrams.net.
 
 ## Índice de iterações
@@ -75,3 +77,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 11 | 2026-12-07 | Gestão do domínio com o GoDaddy CLI e skill | [log](logs/2026-12-07-11-godaddy-cli.md) | ativo |
 | 12 | 2026-12-07 | Skills de auditoria e revisão holística de requisitos (`10-revisoes-de-requisitos`) | [log](logs/2026-12-07-12-revisao-holistica-de-requisitos.md) | ativo |
 | 13 | 2026-12-08 | Validação de requisitos implementados: registro por RF (critério → teste → execução → evidência) com base validada por hash e regras de revalidação quando requisito ou design mudam, em `06-qualidade/validacoes`, script e skill `validar-requisito` | [log](logs/2026-12-08-13-validacao-de-requisitos-implementados.md) | ativo |
+| 14 | 2026-12-08 | Revisão r01 do módulo 01 incorporada ("Dependente", ActionDock, quatro tamanhos de tela, telas Termos e Início do dependente, 42 schemas) e rodada final r02 | [log](logs/2026-12-08-14-revisao-final-identidade-e-familia.md) | ativo |

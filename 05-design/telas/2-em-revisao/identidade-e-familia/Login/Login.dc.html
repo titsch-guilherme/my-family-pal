@@ -15,74 +15,60 @@
 <link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
 <link rel="stylesheet" href="../../../_compartilhado/proto.css">
 <style>
-.login-art { position: relative; height: 210px; border-radius: var(--mfp-radius-2xl); background: var(--mfp-bg-subtle); overflow: hidden; }
-.login-art__chip { position: absolute; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--mfp-radius-xl); background: var(--mfp-bg-surface-raised); box-shadow: var(--mfp-shadow-sm); border: 1px solid var(--mfp-border-default); font: 500 14px/1.2 var(--mfp-font-sans); }
-.login-art__dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-.login-art__stack { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; --mfp-avatar-stack-ring: var(--mfp-bg-subtle); }
+.login-lockup { display: flex; flex-direction: column; gap: var(--mfp-space-3); }
+.login-hint { margin: 0; text-align: center; }
+@container proto (min-width: 840px) { .login-lockup { gap: var(--mfp-space-4); } .login-lockup .proto-wordmark { font-size: 56px; } }
 </style>
 </helmet>
-<div class="proto" data-theme="{{theme}}">
-  <div class="mfp-app proto-screen proto-screen--padded">
-    <div class="proto-brand">
-      <span class="proto-brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"></path><path d="M12 17.5c-2.2-1.5-3-2.6-3-3.8a1.8 1.8 0 0 1 3-1.2 1.8 1.8 0 0 1 3 1.2c0 1.2-.8 2.3-3 3.8z"></path></svg></span>
-      <span class="proto-brand__name">My Family Pal</span>
-    </div>
-
-    <div>
-      <div class="login-art" aria-hidden="true">
-        <div class="login-art__chip" style="left:18px;top:20px"><span class="login-art__dot" style="background:var(--mfp-module-alimentacao-fg)"></span>Jantar · 19:30</div>
-        <div class="login-art__chip" style="right:16px;top:66px"><span class="login-art__dot" style="background:var(--mfp-success-fg)"></span>Metas de macros atendidas</div>
-        <div class="login-art__chip" style="left:36px;top:112px"><span class="login-art__dot" style="background:var(--mfp-module-saude-fg)"></span>Treino A amanhã</div>
-        <div class="login-art__stack">
-          <span class="mfp-avatar-stack">
-            <span class="mfp-avatar mfp-avatar--tone-1">G</span>
-            <span class="mfp-avatar mfp-avatar--tone-2">M</span>
-            <span class="mfp-avatar mfp-avatar--tone-3">P</span>
-            <span class="mfp-avatar mfp-avatar--tone-4">L</span>
-          </span>
-        </div>
-      </div>
-      <h1 class="mfp-text-display" style="margin-top:24px">A rotina da família, num só lugar.</h1>
-      <p class="mfp-text-body mfp-text-secondary" style="margin-top:12px">Planeje as refeições de todos, acompanhe a saúde de cada um e peça ao assistente o que precisar.</p>
-    </div>
-
-    <div class="mfp-stack">
-      <sc-if value="{{isError}}">
-        <div class="mfp-banner mfp-banner--danger" role="alert">
-          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
-          <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Não foi possível entrar agora. Verifique a conexão e tente de novo.</p></div>
-        </div>
-      </sc-if>
-      <sc-if value="{{isSession}}">
-        <div class="mfp-banner mfp-banner--info" role="status">
-          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-          <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Sua sessão terminou. Entre de novo para continuar.</p></div>
-        </div>
-      </sc-if>
-      <sc-if value="{{isBlocked}}">
-        <div class="mfp-banner mfp-banner--warning" role="alert">
-          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
-          <div class="mfp-banner__content">
-            <p class="mfp-banner__title">Acesso indisponível</p>
-            <p class="mfp-banner__body">Esta conta está bloqueada. Fale com o suporte do My Family Pal para pedir ajuda.</p>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+    <div class="proto-entry">
+      <div class="proto-entry__art"><div class="proto-art"><svg viewBox="0 0 480 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="a" x="0" y="-28" width="200" height="212" rx="28"/><rect class="b" x="208" y="16" width="128" height="128" rx="64"/><rect class="c" x="344" y="0" width="136" height="176" rx="28"/><rect class="n" x="0" y="192" width="200" height="108" rx="28"/><rect class="e" x="208" y="152" width="272" height="148" rx="28"/><g class="d"><circle cx="240" cy="184" r="12"/><circle cx="272" cy="184" r="12"/><circle cx="304" cy="184" r="12"/><circle cx="336" cy="184" r="12"/><circle cx="368" cy="184" r="12"/><circle cx="400" cy="184" r="12"/><circle cx="432" cy="184" r="12"/><circle cx="240" cy="216" r="12"/><circle cx="272" cy="216" r="12"/><circle cx="304" cy="216" r="12"/><circle cx="336" cy="216" r="12"/><circle cx="368" cy="216" r="12"/><circle cx="400" cy="216" r="12"/><circle cx="432" cy="216" r="12"/><circle cx="240" cy="248" r="12"/><circle cx="272" cy="248" r="12"/><circle cx="304" cy="248" r="12"/><circle cx="336" cy="248" r="12"/><circle cx="368" cy="248" r="12"/><circle cx="400" cy="248" r="12"/><circle cx="432" cy="248" r="12"/></g></svg></div></div>
+      <div class="proto-entry__pane">
+        <div class="proto-entry__top">
+          <div class="proto-art proto-entry__inline-art"><svg viewBox="0 0 480 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="a" x="0" y="-28" width="200" height="212" rx="28"/><rect class="b" x="208" y="16" width="128" height="128" rx="64"/><rect class="c" x="344" y="0" width="136" height="176" rx="28"/><rect class="n" x="0" y="192" width="200" height="108" rx="28"/><rect class="e" x="208" y="152" width="272" height="148" rx="28"/><g class="d"><circle cx="240" cy="184" r="12"/><circle cx="272" cy="184" r="12"/><circle cx="304" cy="184" r="12"/><circle cx="336" cy="184" r="12"/><circle cx="368" cy="184" r="12"/><circle cx="400" cy="184" r="12"/><circle cx="432" cy="184" r="12"/><circle cx="240" cy="216" r="12"/><circle cx="272" cy="216" r="12"/><circle cx="304" cy="216" r="12"/><circle cx="336" cy="216" r="12"/><circle cx="368" cy="216" r="12"/><circle cx="400" cy="216" r="12"/><circle cx="432" cy="216" r="12"/><circle cx="240" cy="248" r="12"/><circle cx="272" cy="248" r="12"/><circle cx="304" cy="248" r="12"/><circle cx="336" cy="248" r="12"/><circle cx="368" cy="248" r="12"/><circle cx="400" cy="248" r="12"/><circle cx="432" cy="248" r="12"/></g></svg></div>
+          <div class="login-lockup">
+            <span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span></span>
+            <h1 class="proto-wordmark">My Family Pal</h1>
           </div>
         </div>
-      </sc-if>
 
-      <sc-if value="{{isLoading}}">
-        <a class="mfp-button mfp-button--google mfp-button--lg mfp-button--block" href="#" aria-busy="true" aria-disabled="false">
-          <span class="mfp-spinner" aria-hidden="true"></span>
-          Entrando…
-        </a>
-      </sc-if>
-      <sc-if value="{{notLoading}}">
-        <a class="mfp-button mfp-button--google mfp-button--lg mfp-button--block" href="{{googleHref}}">
-          <svg class="mfp-button__google-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg>
-          Continuar com Google
-        </a>
-      </sc-if>
-      <p class="mfp-text-body-sm mfp-text-secondary" style="text-align:center">Recebeu um convite? Abra o link que a pessoa enviou e ele leva você direto para a família.</p>
-      <p class="mfp-text-caption mfp-text-secondary" style="text-align:center;line-height:1.5">Ao continuar, você concorda com os <a class="mfp-link" href="#">Termos de Uso</a> e com a <a class="mfp-link" href="#">Política de Privacidade</a>.</p>
+        <div class="proto-entry__bottom">
+          <sc-if value="{{isError}}">
+            <div class="mfp-banner mfp-banner--danger" role="alert">
+              <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
+              <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Não foi possível entrar. Tente de novo.</p></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{isSession}}">
+            <div class="mfp-banner mfp-banner--info" role="status">
+              <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+              <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Sua sessão terminou. Entre de novo.</p></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{isBlocked}}">
+            <div class="mfp-banner mfp-banner--warning" role="alert">
+              <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+              <div class="mfp-banner__content"><p class="mfp-banner__title">Conta bloqueada</p><p class="mfp-banner__body">Fale com o suporte do My Family Pal.</p></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{isDev}}">
+            <div class="mfp-banner mfp-banner--warning" role="alert">
+              <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+              <div class="mfp-banner__content"><p class="mfp-banner__title">Ambiente restrito</p><p class="mfp-banner__body">Esta conta não foi convidada para o ambiente de desenvolvimento.</p></div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{isLoading}}">
+            <a class="mfp-button mfp-button--google mfp-button--lg mfp-button--block" href="#" aria-busy="true" aria-disabled="false"><span class="mfp-spinner" aria-hidden="true"></span>Entrando…</a>
+          </sc-if>
+          <sc-if value="{{notLoading}}">
+            <a class="mfp-button mfp-button--google mfp-button--lg mfp-button--block" href="{{googleHref}}"><svg class="mfp-button__google-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg>Continuar com Google</a>
+          </sc-if>
+          <p class="mfp-text-body-sm mfp-text-secondary login-hint">Tem um convite? Abra o link recebido.</p>
+          <p class="mfp-text-caption mfp-text-secondary login-hint" style="line-height:1.5">Ao continuar, você concorda com os <a class="mfp-link" href="#">Termos de Uso</a> e a <a class="mfp-link" href="#">Política de Privacidade</a>.</p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -100,38 +86,51 @@
         <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
       </div>
     </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
 class Component extends DCLogic {
   renderVals() {
     const q = new URLSearchParams(window.location.search);
     const st = this.state || {};
     const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
     const state = st.state || q.get('state') || 'primeiro';
     const defs = [
-      ['primeiro', 'Padrão · primeiro acesso (→ Criar sua família)'],
+      ['primeiro', 'Padrão · primeiro acesso (→ Termos → Criar sua família)'],
       ['comFamilia', 'Padrão · conta com família (→ Início)'],
       ['carregando', 'Entrando (aguardando o Google)'],
       ['erro', 'Falha de login (rede ou provedor)'],
       ['sessao', 'Sessão terminou'],
-      ['bloqueada', 'Conta bloqueada pelo backoffice']
+      ['bloqueada', 'Conta bloqueada pelo backoffice'],
+      ['devRestrito', 'Ambiente dev · conta não convidada (RF-IDF-AUTH-009)']
     ];
-    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
-      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
-    }));
     return {
-      theme, themes, state,
+      theme, themes, size, sizes, state,
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value }),
       isError: state === 'erro',
       isSession: state === 'sessao',
       isBlocked: state === 'bloqueada',
+      isDev: state === 'devRestrito',
       isLoading: state === 'carregando',
       notLoading: state !== 'carregando',
-      tbc: ({ primeiro: '', bloqueada: 'canal de suporte' })[state] || '',
-      googleHref: state === 'comFamilia' || state === 'sessao' ? '../../../../_arquivo/0-prototipo-inicial/Main.dc.html' : '../CriarFamilia/CriarFamilia.dc.html'
+      tbc: ({ bloqueada: 'canal de suporte' })[state] || '',
+      googleHref: keep(state === 'comFamilia' || state === 'sessao' ? '../../../../_arquivo/0-prototipo-inicial/Main.dc.html' : '../Termos/Termos.dc.html?state=primeiroAcesso')
     };
   }
 }

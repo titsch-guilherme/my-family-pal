@@ -40,8 +40,8 @@ A etapa de cada fluxo é a pasta onde ele está (aparece no próprio link). Para
 
 ## Perguntas em aberto
 
-0. "Excluir conta" do único administrador (ou do único adulto, que exclui a família): bloquear até passar o papel, como em "Sair da família", ou permitir e excluir a família? O protótipo desenha só a confirmação geral. (nova pergunta)
-1. Texto da mensagem que acompanha o link no compartilhamento (proposta: "Guilherme convidou você para a família no My Family Pal: https://my-family-pal.com/invite/{token}"). Pertence aos requisitos de convite.
+0. ~~"Excluir conta" do único administrador ou do único adulto~~ **resolvida (RF-IDF-AUTH-010):** permite e exclui a família, com confirmação reforçada que lista quem perde o acesso e o que é excluído (`PerfilAdulto?state=confirmarExcluirContaUnico`).
+1. Texto da mensagem que acompanha o link no compartilhamento (proposta: "Guilherme convidou você para a família no My Family Pal: https://{domínio do ambiente}/invite/{token}"). Pertence aos requisitos de convite.
 2. Pré-visualização do link (Open Graph) da página `/invite/{token}`: mostrar nome de quem convidou? (privacidade: o token não pode vazar dados além do nome de exibição).
 3. ~~Desenho da tela "Criar sua família" (1.4) e do perfil de membro adulto~~ — prototipados em `CriarFamilia` e `PerfilAdulto` (telas de identidade e família).
 4. Fluxos de Alimentação, Saúde e Assistente a partir do protótipo inicial: documentar aqui na próxima iteração.

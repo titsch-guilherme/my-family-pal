@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Início do dependente</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+.ini-grid { display: grid; gap: var(--mfp-space-4); grid-template-columns: minmax(0, 1fr); }
+@container proto (min-width: 840px) { .ini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ini-macros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.ini-macro { border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-md); padding: 10px; }
+.ini-macro strong { display: block; font: 600 18px/1.2 var(--mfp-font-sans); color: var(--mfp-text-primary); }
+.ini-macro span { font: 400 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+   <div class="proto-shell">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main">
+      <header class="mfp-top-bar mfp-top-bar--large proto-center">
+        <sc-if value="{{hasBack}}">
+          <a class="mfp-icon-button mfp-icon-button--outline" href="{{backHref}}" aria-label="Voltar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+          </a>
+        </sc-if>
+        <div class="mfp-top-bar__titles">
+          <p class="mfp-top-bar__overline">{{overline}}</p>
+          <h1 class="mfp-top-bar__title">{{title}}</h1>
+        </div>
+        <div class="mfp-top-bar__actions"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-4" aria-label="Lia (você)">L</span></div>
+      </header>
+
+      <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
+        <sc-if value="{{isInicio}}">
+          <div class="ini-grid">
+            <section class="mfp-card">
+              <h2 class="mfp-card__title mfp-card__title--display">Minhas metas de hoje</h2>
+              <div class="ini-macros">
+                <div class="ini-macro"><strong>1.900</strong><span>kcal</span></div>
+                <div class="ini-macro"><strong>95 g</strong><span>proteína</span></div>
+                <div class="ini-macro"><strong>240 g</strong><span>carboidrato</span></div>
+              </div>
+              <p class="mfp-text-caption mfp-text-secondary" style="margin-top:10px">Última alteração: Guilherme, 5 de dezembro</p>
+              <a class="mfp-button mfp-button--outline mfp-button--sm" style="margin-top:12px" href="{{editHref}}">Ajustar metas</a>
+            </section>
+            <section class="mfp-card">
+              <h2 class="mfp-card__title mfp-card__title--display">Cardápio de hoje</h2>
+              <ul class="mfp-list mfp-list--divided" style="margin-top:8px">
+                <li><div class="mfp-list-item mfp-list-item--compact"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Almoço</span><span class="mfp-list-item__meta">Arroz, feijão, frango grelhado e salada</span></span></div></li>
+                <li><div class="mfp-list-item mfp-list-item--compact"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Jantar</span><span class="mfp-list-item__meta">Omelete de legumes</span></span></div></li>
+              </ul>
+            </section>
+            <section class="mfp-card">
+              <h2 class="mfp-card__title mfp-card__title--display">Meus objetivos e treinos</h2>
+              <ul class="mfp-list mfp-list--divided" style="margin-top:8px">
+                <li><a class="mfp-list-item mfp-list-item--compact" href="{{editHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Objetivo: ganhar resistência</span><span class="mfp-list-item__meta">Você pode ajustar</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li>
+                <li><a class="mfp-list-item mfp-list-item--compact" href="{{editHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Treino: natação, 3× por semana</span><span class="mfp-list-item__meta">Você pode ajustar</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li>
+              </ul>
+            </section>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isFamilia}}">
+          <p class="mfp-text-body-sm mfp-text-secondary">Quem gerencia a família são os administradores. Você vê só os nomes dos membros.</p>
+          <ul class="mfp-list" aria-label="Membros da família">
+            <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-1" aria-hidden="true">G</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Guilherme</span><span class="mfp-list-item__meta">Administrador · seu responsável</span></span></div></li>
+            <li><a class="mfp-list-item" href="{{otherHref}}"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-2" aria-hidden="true">M</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Marina</span><span class="mfp-list-item__meta">Membro</span></span></a></li>
+            <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-4" aria-hidden="true">L</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Lia (você)</span><span class="mfp-list-item__meta">Dependente · conta vinculada</span></span><span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--info">Dependente</span></span></div></li>
+          </ul>
+        </sc-if>
+
+        <sc-if value="{{isEdit}}">
+          <div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-4)">
+            <div class="mfp-banner mfp-banner--info">
+              <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.5"></path></svg>
+              <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Guilherme também pode alterar suas metas. Vale a última alteração, e o histórico mostra quem mudou.</p></div>
+            </div>
+            <div class="mfp-field mfp-field--unit">
+              <label class="mfp-field__label" for="kcal">Calorias por dia</label>
+              <div class="mfp-field__control"><input class="mfp-field__input" id="kcal" type="text" inputmode="numeric" value="1.900"><span class="mfp-field__unit">kcal</span></div>
+            </div>
+            <div class="mfp-field mfp-field--unit">
+              <label class="mfp-field__label" for="prot">Proteína por dia</label>
+              <div class="mfp-field__control"><input class="mfp-field__input" id="prot" type="text" inputmode="decimal" value="95"><span class="mfp-field__unit">g</span></div>
+            </div>
+            <div class="mfp-field mfp-field--unit">
+              <label class="mfp-field__label" for="carb">Carboidrato por dia</label>
+              <div class="mfp-field__control"><input class="mfp-field__input" id="carb" type="text" inputmode="decimal" value="240"><span class="mfp-field__unit">g</span></div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isDenied}}">
+          <section class="mfp-empty-state" aria-labelledby="es-t">
+            <div class="mfp-empty-state__illustration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
+            <h2 class="mfp-empty-state__title" id="es-t">Perfil de outro membro</h2>
+            <p class="mfp-empty-state__body">Você vê e altera só os seus dados. Metas, objetivos e treinos de Marina não aparecem para você.</p>
+          </section>
+        </sc-if>
+      </main>
+
+      <sc-if value="{{isEdit}}">
+        <div class="mfp-action-dock" role="group" aria-label="Ação principal">
+          <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{saveHref}}">Salvar metas</a>
+        </div>
+      </sc-if>
+      <sc-if value="{{showTabs}}">
+      <nav class="mfp-tab-bar" aria-label="Navegação principal">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+          <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+            <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+            <span>{{t.label}}</span>
+          </a>
+        </sc-for>
+      </nav>
+      </sc-if>
+    </div>
+   </div>
+    <sc-if value="{{isSaved}}">
+      <div class="proto-snackbar"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">Metas salvas. Guilherme vê a alteração no seu perfil.</p></div></div>
+    </sc-if>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const state = st.state || q.get('state') || 'inicio';
+    const defs = [
+      ['inicio', 'Início da Lia (dependente com conta vinculada)'],
+      ['salvo', 'Depois de salvar as metas (Snackbar)'],
+      ['familia', 'Aba Família: só leitura, sem ações de família'],
+      ['editarMeta', 'Ajustar as próprias metas (RF-IDF-MEMBRO-005)'],
+      ['semPermissao', 'Tentou abrir o perfil de outro membro']
+    ];
+    const self = (s) => keep('InicioDependente.dc.html?state=' + s);
+    const isFam = state === 'familia' || state === 'semPermissao';
+    const base = '../../../../_arquivo/0-prototipo-inicial/';
+    const tabs = [
+      { id: 'home', label: 'Início', href: self('inicio'), module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', href: base + 'Cardapio.dc.html', module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
+      { id: 'health', label: 'Saúde', href: base + 'Saude.dc.html', module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
+      { id: 'family', label: 'Família', href: self('familia'), module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, current: t.id === (isFam ? 'family' : 'home') ? 'page' : 'false' }));
+    const edit = state === 'editarMeta';
+    return {
+      theme, themes, size, sizes, state, tabs,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      tbc: '',
+      isInicio: state === 'inicio' || state === 'salvo',
+      isSaved: state === 'salvo',
+      isFamilia: state === 'familia',
+      isEdit: edit,
+      isDenied: state === 'semPermissao',
+      showTabs: !edit,
+      hasBack: edit || state === 'semPermissao',
+      backHref: edit ? self('inicio') : self('familia'),
+      overline: isFam ? 'Família de Guilherme' : (edit ? 'Lia' : 'Olá, Lia'),
+      title: edit ? 'Minhas metas' : (isFam ? (state === 'semPermissao' ? 'Marina' : 'Família') : 'Início'),
+      editHref: self('editarMeta'),
+      saveHref: self('salvo'),
+      otherHref: self('semPermissao')
+    };
+
+  }
+}
+</script>
+</body>
+</html>

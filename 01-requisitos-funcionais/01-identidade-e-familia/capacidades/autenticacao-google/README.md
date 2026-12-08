@@ -1,6 +1,6 @@
 ---
 id: CAP-IDF-AUTH
-status: aprovado   # revisão r01 (2026-12-08)
+status: proposto   # aprovada na r01 (2026-12-08) e alterada depois (retrabalho da r01); volta na r02
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, servico-identidade-familia]
 atualizado: 2026-12-08
@@ -29,7 +29,7 @@ Visitante, convidado (quando o login parte da tela de aceite, ver `convites`), q
 | RF-IDF-AUTH-007 | Login cancelado ou com falha | protótipo | aprovado |
 | RF-IDF-AUTH-008 | Sair da conta | necessário para troca de conta | aprovado |
 | RF-IDF-AUTH-009 | Login no web-app | pedido (segunda iteração: web-app com funcionalidades semelhantes) | rascunho |
-| RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | (decidido em 2026-12-07, PQ-030); `CMD-DeleteUserAccount` | aprovado |
+| RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | (decidido em 2026-12-07, PQ-030); `CMD-DeleteUserAccount` | proposto |
 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | (decidido em 2026-12-07, PQ-051: termos e política a definir) | aprovado |
 
 ## Backlog (capacidades futuras, sem RF detalhado)

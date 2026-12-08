@@ -17,7 +17,7 @@ atualizado: 2026-12-08
 | Requisitos | RF-IDF-FAMILIA-004 a 008, RF-IDF-MEMBRO-008 a 010, RF-IDF-AUTH-008, PQ-030 |
 
 
-No "Seu perfil" (protótipo `PerfilAdulto`, estados `proprio*`): **Editar nome**, **Sair da família** (confirmação reforçada), **Sair da conta** (neste dispositivo, confirmação simples) e **Excluir conta** (botão `--danger`). **Excluir conta** abre um Dialog reforçado que explica que a conta **e os dados do usuário dentro da família também serão excluídos**, que a pessoa sai da família e que não dá para desfazer; verbo no botão: "Excluir minha conta". Quem é o único administrador precisa passar o papel antes de sair (regra da família); o tratamento de "Excluir conta" nesse caso é a pergunta 0 em [`fluxos/README.md`](../../../README.md#perguntas-em-aberto).
+No "Seu perfil" (protótipo `PerfilAdulto`, estados `proprio*`): **Editar nome**, **Sair da família** (confirmação reforçada), **Sair da conta** (neste dispositivo, confirmação simples) e **Excluir conta** (botão `--danger`). **Excluir conta** abre um Dialog reforçado que explica que a conta **e os dados do usuário dentro da família também serão excluídos**, que a pessoa sai da família e que não dá para desfazer; verbo no botão: "Excluir minha conta". Quem é o único administrador precisa passar o papel antes de sair (regra da família). Em "Excluir conta", o único administrador ou único adulto ativo vê a confirmação reforçada `confirmarExcluirContaUnico`: a família deixa de existir, quem perde o acesso e o que é excluído (`RF-IDF-AUTH-010`).
 
 ## Critério para aprovar
 

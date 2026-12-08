@@ -22,15 +22,17 @@
 .accept-loading .mfp-progress { border-radius: 0; height: 4px; }
 </style>
 </helmet>
-<div class="proto" data-theme="{{theme}}">
-  <div class="mfp-app proto-screen proto-screen--padded">
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+    <div class="proto-entry">
+      <div class="proto-entry__art"><div class="proto-art"><svg viewBox="0 0 480 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="a" x="0" y="-28" width="200" height="212" rx="28"/><rect class="b" x="208" y="16" width="128" height="128" rx="64"/><rect class="c" x="344" y="0" width="136" height="176" rx="28"/><rect class="n" x="0" y="192" width="200" height="108" rx="28"/><rect class="e" x="208" y="152" width="272" height="148" rx="28"/><g class="d"><circle cx="240" cy="184" r="12"/><circle cx="272" cy="184" r="12"/><circle cx="304" cy="184" r="12"/><circle cx="336" cy="184" r="12"/><circle cx="368" cy="184" r="12"/><circle cx="400" cy="184" r="12"/><circle cx="432" cy="184" r="12"/><circle cx="240" cy="216" r="12"/><circle cx="272" cy="216" r="12"/><circle cx="304" cy="216" r="12"/><circle cx="336" cy="216" r="12"/><circle cx="368" cy="216" r="12"/><circle cx="400" cy="216" r="12"/><circle cx="432" cy="216" r="12"/><circle cx="240" cy="248" r="12"/><circle cx="272" cy="248" r="12"/><circle cx="304" cy="248" r="12"/><circle cx="336" cy="248" r="12"/><circle cx="368" cy="248" r="12"/><circle cx="400" cy="248" r="12"/><circle cx="432" cy="248" r="12"/></g></svg></div></div>
+      <div class="proto-entry__pane">
     <sc-if value="{{isLoading}}">
       <div class="accept-loading"><div class="mfp-progress mfp-progress--indeterminate" role="progressbar" aria-label="Carregando o convite"><div class="mfp-progress__fill"></div></div></div>
     </sc-if>
 
-    <div class="proto-brand">
-      <span class="proto-brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"></path><path d="M12 17.5c-2.2-1.5-3-2.6-3-3.8a1.8 1.8 0 0 1 3-1.2 1.8 1.8 0 0 1 3 1.2c0 1.2-.8 2.3-3 3.8z"></path></svg></span>
-      <span class="proto-brand__name">My Family Pal</span>
+    <div class="proto-brand proto-brand--logo">
+      <span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span>
     </div>
 
     <div class="mfp-stack" style="--mfp-stack-gap:var(--mfp-space-5)">
@@ -100,6 +102,8 @@
         </section>
       </div>
     </sc-if>
+      </div>
+    </div>
   </div>
 
   <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
@@ -116,6 +120,12 @@
         <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
       </div>
     </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
   </div>
 </div>
 </x-dc>
@@ -125,6 +135,10 @@ class Component extends DCLogic {
     const q = new URLSearchParams(window.location.search);
     const st = this.state || {};
     const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
     const state = st.state || q.get('state') || 'valido';
     const defs = [
       ['carregando', 'Carregando o convite'],
@@ -167,15 +181,14 @@ class Component extends DCLogic {
     ];
     const V = {
       carregando: { isLoading: true, buttons: [] },
-      valido: { ...invite, showLegal: true, buttons: [google('Entrar com Google e aceitar', home)], tbc: 'IDF-P-15' },
-      validoConectado: { ...invite, leadEnd: '.', buttons: [L('mfp-button--primary mfp-button--lg', 'Aceitar convite', home)], tbc: 'IDF-P-15' },
+      valido: { ...invite, showLegal: true, buttons: [google('Entrar com Google e aceitar', home)] },
+      validoConectado: { ...invite, buttons: [L('mfp-button--primary mfp-button--lg', 'Aceitar convite', home)] },
       indisponivel: {
         showEmpty: true, emptyIllu: 'mfp-empty-state__illustration mfp-empty-state__illustration--danger',
         emptyIcon: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1M4 4l16 16',
         emptyTitle: 'Este convite não está mais disponível',
         emptyBody: 'Ele expirou ou já foi usado. Peça a quem enviou o link para compartilhar um novo convite.',
-        buttons: [L('mfp-button--outline mfp-button--lg', 'Ir para o início do app', '../Login/Login.dc.html')],
-        tbc: 'texto sem nome'
+        buttons: [L('mfp-button--outline mfp-button--lg', 'Ir para o início do app', '../Login/Login.dc.html')]
       },
       jaMembro: {
         showEmpty: true, emptyIllu: 'mfp-empty-state__illustration mfp-empty-state__illustration--success',
@@ -190,15 +203,13 @@ class Component extends DCLogic {
       },
       trocarConfirmar: {
         ...otherFamily, buttons: [], showDialog: true,
-        dialogTitle: 'Sair da família Casa Silva e entrar na família de Guilherme?', dialogItems: swapItems, dialogConfirm: 'Sair e aceitar',
-        tbc: 'IDF-P-11'
+        dialogTitle: 'Sair da família Casa Silva e entrar na família de Guilherme?', dialogItems: swapItems, dialogConfirm: 'Sair e aceitar'
       },
       trocarUnicoAdulto: {
         ...otherFamily, buttons: [], showDialog: true,
         dialogTitle: 'Você é o único adulto da família Casa Silva',
         dialogItems: ['Sair exclui a família Casa Silva, os perfis de dependentes, os convites pendentes e todos os dados.', 'Não dá para desfazer.', 'Depois, você entra na família de Guilherme como Membro.'],
-        dialogConfirm: 'Excluir a Casa Silva e aceitar',
-        tbc: 'IDF-P-11'
+        dialogConfirm: 'Excluir a Casa Silva e aceitar'
       },
       saidaBloqueada: {
         ...invite, leadEnd: '.', showBanner: true, bannerClass: 'mfp-banner mfp-banner--warning',
@@ -212,16 +223,14 @@ class Component extends DCLogic {
         overline: 'Convite de vínculo de Guilherme', title: 'Vincular sua conta Google ao perfil de Lia',
         lead: 'Na família de Guilherme, você aparece como', guestName: 'Lia',
         leadEnd: '. Depois do vínculo, você entra com a sua conta, e quem é responsável por você na família continua cuidando do seu perfil.',
-        showLegal: true, buttons: [google('Entrar com Google e vincular', home)],
-        tbc: 'IDF-P-16'
+        showLegal: true, buttons: [google('Entrar com Google e vincular', home)]
       },
       vinculoContaEmFamilia: {
         showEmpty: true, emptyIllu: 'mfp-empty-state__illustration',
         emptyIcon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M17 8l4 4M21 8l-4 4',
         emptyTitle: 'Esta conta já está em uma família',
         emptyBody: 'Para vincular ao perfil de Lia, entre com outra conta Google ou peça ajuda a quem enviou o convite.',
-        buttons: [google('Entrar com outra conta Google', home), L('mfp-button--text', 'Ir para o início do app', '../Login/Login.dc.html')],
-        tbc: 'IDF-P-16'
+        buttons: [google('Entrar com outra conta Google', home), L('mfp-button--text', 'Ir para o início do app', '../Login/Login.dc.html')]
       },
       erroRede: {
         showEmpty: true, emptyIllu: 'mfp-empty-state__illustration',
@@ -233,7 +242,7 @@ class Component extends DCLogic {
     };
     const v = V[state] || V.valido;
     return {
-      theme, themes, state,
+      theme, themes, size, sizes, state,
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value }),
       tbc: v.tbc || '',

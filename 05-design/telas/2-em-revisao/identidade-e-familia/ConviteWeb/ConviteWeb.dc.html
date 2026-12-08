@@ -15,22 +15,24 @@
 <link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
 <link rel="stylesheet" href="../../../_compartilhado/proto.css">
 <style>
-.web-page { flex: 1; min-height: 0; overflow-y: auto; padding: 28px 24px 28px; display: flex; flex-direction: column; gap: var(--mfp-space-6); }
+.web-page { flex: 1; min-height: 0; overflow-y: auto; padding: 28px 24px 28px; display: flex; flex-direction: column; gap: var(--mfp-space-6); justify-content: flex-start; }
+@container proto (min-width: 600px) { .web-page { justify-content: center; } }
 .web-hero { display: flex; flex-direction: column; gap: var(--mfp-space-4); text-align: center; }
 .web-hero .mfp-avatar-stack { align-self: center; }
 .web-hero .mfp-avatar--xl { font-size: 28px; }
 </style>
 </helmet>
-<div class="proto" data-theme="{{theme}}">
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
   <div class="mfp-app proto-screen">
     <div class="proto-browser-bar" aria-label="Barra do navegador (simulada)">
       <span class="proto-browser-bar__url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span>my-family-pal.com/invite/{{token}}…</span></span>
     </div>
 
-    <div class="web-page">
-      <div class="proto-brand" style="justify-content:center">
-        <span class="proto-brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"></path><path d="M12 17.5c-2.2-1.5-3-2.6-3-3.8a1.8 1.8 0 0 1 3-1.2 1.8 1.8 0 0 1 3 1.2c0 1.2-.8 2.3-3 3.8z"></path></svg></span>
-        <span class="proto-brand__name">My Family Pal</span>
+    <div class="proto-entry">
+      <div class="proto-entry__art"><div class="proto-art"><svg viewBox="0 0 480 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="a" x="0" y="-28" width="200" height="212" rx="28"/><rect class="b" x="208" y="16" width="128" height="128" rx="64"/><rect class="c" x="344" y="0" width="136" height="176" rx="28"/><rect class="n" x="0" y="192" width="200" height="108" rx="28"/><rect class="e" x="208" y="152" width="272" height="148" rx="28"/><g class="d"><circle cx="240" cy="184" r="12"/><circle cx="272" cy="184" r="12"/><circle cx="304" cy="184" r="12"/><circle cx="336" cy="184" r="12"/><circle cx="368" cy="184" r="12"/><circle cx="400" cy="184" r="12"/><circle cx="432" cy="184" r="12"/><circle cx="240" cy="216" r="12"/><circle cx="272" cy="216" r="12"/><circle cx="304" cy="216" r="12"/><circle cx="336" cy="216" r="12"/><circle cx="368" cy="216" r="12"/><circle cx="400" cy="216" r="12"/><circle cx="432" cy="216" r="12"/><circle cx="240" cy="248" r="12"/><circle cx="272" cy="248" r="12"/><circle cx="304" cy="248" r="12"/><circle cx="336" cy="248" r="12"/><circle cx="368" cy="248" r="12"/><circle cx="400" cy="248" r="12"/><circle cx="432" cy="248" r="12"/></g></svg></div></div>
+      <div class="web-page proto-entry__pane">
+      <div class="proto-brand proto-brand--logo" style="justify-content:center">
+        <span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span>
       </div>
 
       <sc-if value="{{valid}}">
@@ -74,6 +76,7 @@
 
       <p class="mfp-text-caption mfp-text-secondary" style="text-align:center;margin-top:auto;line-height:1.5"><a class="mfp-link" href="#">Termos de Uso</a> · <a class="mfp-link" href="#">Política de Privacidade</a></p>
     </div>
+    </div>
   </div>
 
   <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
@@ -90,6 +93,12 @@
         <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
       </div>
     </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
   </div>
 </div>
 </x-dc>
@@ -99,6 +108,10 @@ class Component extends DCLogic {
     const q = new URLSearchParams(window.location.search);
     const st = this.state || {};
     const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
     const state = st.state || q.get('state') || 'android';
     const defs = [
       ['android', 'Celular Android sem o app'],
@@ -110,7 +123,7 @@ class Component extends DCLogic {
     }));
     const ios = state === 'ios';
     return {
-      theme, themes, state,
+      theme, themes, size, sizes, state,
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value }),
       tbc: state === 'indisponivel' ? '': '',

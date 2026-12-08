@@ -15,68 +15,104 @@
 <link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
 <link rel="stylesheet" href="../../../_compartilhado/proto.css">
 </helmet>
-<div class="proto" data-theme="{{theme}}">
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
   <div class="mfp-app proto-screen">
-    <header class="mfp-top-bar">
-      <a class="mfp-icon-button mfp-icon-button--outline" href="../Familia/Familia.dc.html" aria-label="Voltar para Família">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
-      </a>
-      <div class="mfp-top-bar__titles"><h1 class="mfp-top-bar__title">Adicionar membro</h1></div>
-    </header>
+   <div class="proto-shell">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main">
+      <div class="proto-ld">
+        <aside class="proto-ld__list" aria-label="Membros da família">
+          <p class="mfp-text-label mfp-text-secondary" style="margin:8px 0">Família de Guilherme</p>
+          <ul class="mfp-list">
+            <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-1" aria-hidden="true">G</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Guilherme (você)</span><span class="mfp-list-item__meta">Conta Google · Administrador</span></span></div></li>
+            <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-2" aria-hidden="true">M</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Marina</span><span class="mfp-list-item__meta">Conta Google · Membro</span></span></div></li>
+            <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-4" aria-hidden="true">L</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Lia</span><span class="mfp-list-item__meta">Menor de idade · gerenciado por você</span></span><span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--info">Dependente</span></span></div></li>
+            <li><div class="mfp-list-item mfp-list-item--selected" aria-current="true"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--placeholder" aria-hidden="true">+</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Novo membro</span><span class="mfp-list-item__meta">Preenchendo à direita</span></span></div></li>
+          </ul>
+        </aside>
+        <section class="proto-ld__detail">
+          <header class="mfp-top-bar">
+            <a class="mfp-icon-button mfp-icon-button--outline proto-only-not-expanded" href="{{backHref}}" aria-label="Voltar para Família">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+            </a>
+            <div class="mfp-top-bar__titles"><h1 class="mfp-top-bar__title">Adicionar membro</h1></div>
+          </header>
+          <main class="mfp-screen__body mfp-screen__body--form proto-shell__body">
+           <div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-5)">
+          <sc-if value="{{isError}}">
+            <div class="mfp-banner mfp-banner--danger" role="alert">
+              <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
+              <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">{{errorText}}</p></div>
+            </div>
+          </sc-if>
 
-    <main class="mfp-screen__body mfp-screen__body--form" style="gap:var(--mfp-space-5)">
-      <sc-if value="{{isError}}">
-        <div class="mfp-banner mfp-banner--danger" role="alert">
-          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
-          <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">{{errorText}}</p></div>
-        </div>
-      </sc-if>
-
-      <div class="mfp-field">
-        <label class="mfp-field__label" for="nome">Nome</label>
-        <input class="mfp-field__input" id="nome" type="text" maxlength="60" placeholder="Como a família vai ver" value="{{name}}" onChange="{{onName}}" aria-describedby="nome-h" autocomplete="off">
-        <p class="mfp-field__help" id="nome-h">Obrigatório. Até 60 caracteres.</p>
-      </div>
-
-      <label class="mfp-checkbox mfp-checkbox--card">
-        <input class="mfp-checkbox__input" type="checkbox" id="dependente" checked="{{dependent}}" onChange="{{toggle}}">
-        <span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-        <span class="mfp-checkbox__text"><span class="mfp-checkbox__label">É dependente</span><span class="mfp-checkbox__description">Menor de idade; você gerencia o perfil com total autonomia</span></span>
-      </label>
-
-      <div class="mfp-banner mfp-banner--info" aria-live="polite">
-        <sc-if value="{{dependent}}">
-          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"></path></svg>
-        </sc-if>
-        <sc-if value="{{adult}}">
-          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg>
-        </sc-if>
-        <div class="mfp-banner__content">
-          <p class="mfp-banner__title">{{noteTitle}}</p>
-          <p class="mfp-banner__body">{{noteBody}}</p>
-        </div>
-      </div>
-
-      <sc-if value="{{dependent}}">
-        <div class="mfp-banner mfp-banner--warning" role="note" id="aviso-dependente">
-          <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"></path><path d="M12 10v5M12 18v.5"></path></svg>
-          <div class="mfp-banner__content">
-            <p class="mfp-banner__title">Dados de dependentes</p>
-            <p class="mfp-banner__body">Você é responsável pelo perfil e pelos dados deste dependente. Saiba mais na <a class="mfp-link" href="#politica-de-privacidade">Política de privacidade</a>.</p>
+          <div class="mfp-field">
+            <label class="mfp-field__label" for="nome">Nome</label>
+            <input class="mfp-field__input" id="nome" type="text" maxlength="60" placeholder="Como a família vai ver" value="{{name}}" onChange="{{onName}}" aria-describedby="nome-h" autocomplete="off">
+            <p class="mfp-field__help" id="nome-h">Obrigatório. Até 60 caracteres.</p>
           </div>
-        </div>
-      </sc-if>
 
-      <button type="button" class="mfp-button mfp-button--primary mfp-button--lg mfp-button--block" disabled="{{disabled}}" aria-busy="{{busy}}" onClick="{{go}}">
-        <sc-if value="{{isBusy}}"><span class="mfp-spinner" aria-hidden="true"></span></sc-if>
-        <sc-if value="{{showShareIcon}}">
-          <svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg>
-        </sc-if>
-        {{primaryLabel}}
+          <label class="mfp-checkbox mfp-checkbox--card">
+            <input class="mfp-checkbox__input" type="checkbox" id="dependente" checked="{{dependent}}" onChange="{{toggle}}">
+            <span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+            <span class="mfp-checkbox__text"><span class="mfp-checkbox__label">É dependente</span><span class="mfp-checkbox__description">Menor de idade; você gerencia o perfil com total autonomia</span></span>
+          </label>
+
+          <div class="mfp-banner mfp-banner--info" aria-live="polite">
+            <sc-if value="{{dependent}}">
+              <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"></path></svg>
+            </sc-if>
+            <sc-if value="{{adult}}">
+              <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg>
+            </sc-if>
+            <div class="mfp-banner__content">
+              <p class="mfp-banner__title">{{noteTitle}}</p>
+              <p class="mfp-banner__body">{{noteBody}}</p>
+            </div>
+          </div>
+
+          <sc-if value="{{dependent}}">
+            <div class="mfp-banner mfp-banner--warning" role="note" id="aviso-dependente">
+              <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"></path><path d="M12 10v5M12 18v.5"></path></svg>
+              <div class="mfp-banner__content">
+                <p class="mfp-banner__title">Dados de dependentes</p>
+                <p class="mfp-banner__body">Você é responsável pelo perfil e pelos dados deste dependente. Saiba mais na <a class="mfp-link" href="#politica-de-privacidade">Política de privacidade</a>.</p>
+              </div>
+            </div>
+          </sc-if>
+
+           </div>
+          </main>
+          <div class="mfp-action-dock" role="group" aria-label="Ação principal">
+          <button type="button" class="mfp-button mfp-button--primary mfp-button--lg mfp-button--lg " disabled="{{disabled}}" aria-busy="{{busy}}" onClick="{{go}}">
+          <sc-if value="{{isBusy}}"><span class="mfp-spinner" aria-hidden="true"></span></sc-if>
+          <sc-if value="{{showShareIcon}}">
+            <svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg>
+          </sc-if>
+          {{primaryLabel}}
       </button>
-    </main>
+          </div>
+        </section>
+      </div>
+    </div>
+   </div>
   </div>
-
   <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
     <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
     <div class="proto-dock__row">
@@ -91,15 +127,37 @@
         <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
       </div>
     </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
 class Component extends DCLogic {
   renderVals() {
     const q = new URLSearchParams(window.location.search);
     const st = this.state || {};
     const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const base = '../../../../_arquivo/0-prototipo-inicial/';
+    const tabs = [
+      { id: 'home', label: 'Início', href: base + 'Main.dc.html', module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', href: base + 'Cardapio.dc.html', module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
+      { id: 'health', label: 'Saúde', href: base + 'Saude.dc.html', module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
+      { id: 'family', label: 'Família', href: keep('../Familia/Familia.dc.html'), module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, current: t.id === 'family' ? 'page' : 'false' }));
     const state = st.state || q.get('state') || 'vazio';
     const defs = [
       ['vazio', 'Formulário vazio (botão desativado)'],
@@ -109,9 +167,6 @@ class Component extends DCLogic {
       ['erroAdulto', 'Falha de rede ao criar o convite'],
       ['erroMenor', 'Falha de rede ao adicionar dependente']
     ];
-    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
-      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
-    }));
     const presetName = { vazio: '', adulto: 'Pedro', dependente: 'Lia', enviando: 'Pedro', erroAdulto: 'Pedro', erroMenor: 'Lia' }[state] || '';
     const presetDependent = state === 'dependente' || state === 'erroMenor';
     const name = st.name !== undefined ? st.name : presetName;
@@ -120,7 +175,8 @@ class Component extends DCLogic {
     const busy = state === 'enviando';
     const isError = state === 'erroAdulto' || state === 'erroMenor';
     return {
-      theme, themes, state,
+      theme, themes, size, sizes, state, tabs,
+      backHref: keep('../Familia/Familia.dc.html'),
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value, name: undefined, dependent: undefined }),
       tbc: 'PQ-051 (texto do aviso)',
@@ -142,8 +198,9 @@ class Component extends DCLogic {
       isBusy: busy,
       busy: String(busy),
       disabled: empty,
-      go: () => { window.location.href = dependent ? '../Dependente/Dependente.dc.html?state=criado' : '../Compartilhar/Compartilhar.dc.html?state=nativo'; }
+      go: () => { window.location.href = dependent ? keep('../Dependente/Dependente.dc.html?state=criado') : keep('../Compartilhar/Compartilhar.dc.html?state=nativo'); }
     };
+
   }
 }
 </script>

@@ -25,7 +25,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 1. **Sugestões** (`mfp-composer__suggestions`): [Chip](../Chip/README.md) `--suggestion`; somem depois da primeira mensagem ou viram respostas rápidas do contexto.
 2. **Barra** (`mfp-composer__bar`): pílula de 52 px, borda `border-control`, cresce até 5 linhas (144 px) e depois rola.
 3. **Campo** (`mfp-composer__input`): `textarea`, 16 px (sem zoom no iOS), rótulo oculto "Mensagem para o assistente".
-4. **Enviar**: [IconButton](../../3-aprovado/IconButton/README.md) `--filled` (abeto). Durante a resposta vira **Parar** (`--outline`, ícone quadrado).
+4. **Enviar**: [IconButton](../IconButton/README.md) `--filled` (abeto). Durante a resposta vira **Parar** (`--outline`, ícone quadrado).
 5. **Contexto** (`mfp-composer__context`): avatar 20 px + "Agindo como <pessoa> · pede confirmação antes de alterar dados".
 
 ## Variantes
@@ -45,7 +45,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 | Foco | Borda e anel `border-focus` em volta da barra inteira | `:focus-within` (`.is-focus` na prévia) |
 | Desativado | Sem conexão ou sem permissão de uso do assistente: campo desativado e linha de contexto explica o motivo | `disabled` no `textarea` |
 | Carregando (resposta em andamento) | Enviar vira **Parar**; o campo continua editável para a próxima mensagem; Parar interrompe o streaming e mantém o que já chegou, marcado "Interrompido" | `aria-label="Parar resposta"` |
-| Erro | Mensagem não enviada: o texto **permanece no campo** e um [ChatBubble](../ChatBubble/README.md) `--error` ou [Snackbar](../../3-aprovado/Snackbar/README.md) oferece "Tentar de novo" | `role="alert"` |
+| Erro | Mensagem não enviada: o texto **permanece no campo** e um [ChatBubble](../ChatBubble/README.md) `--error` ou [Snackbar](../Snackbar/README.md) oferece "Tentar de novo" | `role="alert"` |
 
 ## Tokens usados
 

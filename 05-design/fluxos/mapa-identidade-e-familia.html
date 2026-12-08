@@ -69,20 +69,23 @@ const boards = {
   7:  { file:'../telas/2-em-revisao/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html',      x:1*PITCH, y:ROW_B, w:W, h:H, title:'7. Perfil de adulto', sub:'papéis, remover, sair' },
   6:  { file:'../telas/2-em-revisao/identidade-e-familia/MembroPendente/MembroPendente.dc.html',    x:2*PITCH, y:ROW_B, w:W, h:H, title:'6. Membro pendente', sub:'convite' },
   8:  { file:'../telas/2-em-revisao/identidade-e-familia/Dependente/Dependente.dc.html',             x:3*PITCH, y:ROW_B, w:W, h:H, title:'8. Perfil de dependente' },
-  9:  { file:'../telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html', x:4*PITCH, y:ROW_B, w:1024, h:768, title:'9. Família em tablet/foldable', sub:'variante da tela 3: rail + lista-detalhe' },
+  9:  { file:'../telas/2-em-revisao/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html', x:4*PITCH, y:ROW_B, w:1024, h:768, title:'9. Família em tablet/foldable', sub:'variante da tela 3: rail + lista-detalhe' },
   10: { file:'../telas/2-em-revisao/identidade-e-familia/ConviteWeb/ConviteWeb.dc.html',        x:0*PITCH, y:ROW_C, w:W, h:H, title:'10. Link aberto sem o app', sub:'página web' },
   11: { file:'../telas/2-em-revisao/identidade-e-familia/AceitarConvite/AceitarConvite.dc.html',    x:1*PITCH, y:ROW_C, w:W, h:H, title:'11. Aceitar convite', sub:'todos os estados' },
+  12: { file:'../telas/2-em-revisao/identidade-e-familia/Termos/Termos.dc.html',            x:3*PITCH, y:ROW_C, w:W, h:H, title:'12. Termos de uso', sub:'primeiro acesso / nova versão' },
+  13: { file:'../telas/2-em-revisao/identidade-e-familia/InicioDependente/InicioDependente.dc.html', x:4*PITCH, y:ROW_C, w:W, h:H, title:'13. Início do dependente', sub:'conta vinculada' },
 };
 const lanes = [
   { x:0,     y:ROW_A - 150, text:'Entrada, família e convite de quem convida', sub:'Login → criar família → gerenciar → adicionar membro → compartilhar' },
   { x:PITCH, y:ROW_B - 150, text:'Gestão de membros e telas grandes', sub:'Pendente, adulto, dependente e variante adaptativa' },
   { x:0,     y:ROW_C - 150, text:'Quem recebe o convite', sub:'Link → página web (sem app) → aceitar' },
+  { x:3*PITCH, y:ROW_C - 150, text:'Termos e dependente', sub:'Aceite dos termos no primeiro acesso; Início do dependente com conta' },
 ];
 // a/b = id da tela; as/bs = lado (r, l, t, b); alt = tracejada; loop = laço pela esquerda
 const edges = [
-  { a:1,  as:'r', b:2,  bs:'l', label:'primeiro acesso' },
+  { a:1,  as:'r', b:2,  bs:'l', label:'primeiro acesso (após Termos, tela 12)' },
   { a:2,  as:'r', b:3,  bs:'l', label:'Criar família' },
-  { a:3,  as:'r', b:4,  bs:'l', label:'Adicionar' },
+  { a:3,  as:'r', b:4,  bs:'l', label:'Adicionar membro' },
   { a:4,  as:'r', b:5,  bs:'l', label:'adulto: Compartilhar convite' },
   { a:3,  as:'b', b:6,  bs:'t', label:'toca em Pendente' },
   { a:3,  as:'b', b:7,  bs:'t', label:'toca em adulto ou em si', alt:true },

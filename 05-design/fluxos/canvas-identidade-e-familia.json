@@ -8,7 +8,7 @@
     { "file": "../telas/2-em-revisao/identidade-e-familia/MembroPendente/MembroPendente.dc.html", "x": 0, "y": 1400, "w": 390, "h": 980, "title": "6. Membro pendente (convite)", "is_interactive": true },
     { "file": "../telas/2-em-revisao/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html", "x": 470, "y": 1400, "w": 390, "h": 980, "title": "7. Perfil de adulto (papéis, remover, sair)", "is_interactive": true },
     { "file": "../telas/2-em-revisao/identidade-e-familia/Dependente/Dependente.dc.html", "x": 940, "y": 1400, "w": 390, "h": 980, "title": "8. Perfil de dependente", "is_interactive": true },
-    { "file": "../telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html", "x": 1410, "y": 1400, "w": 1024, "h": 768, "title": "9. Família em tablet/foldable (rail + lista-detalhe)", "is_interactive": true },
+    { "file": "../telas/2-em-revisao/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html", "x": 1410, "y": 1400, "w": 1024, "h": 768, "title": "9. Família em tablet/foldable (rail + lista-detalhe)", "is_interactive": true },
     { "file": "../telas/2-em-revisao/identidade-e-familia/ConviteWeb/ConviteWeb.dc.html", "x": 0, "y": 2800, "w": 390, "h": 980, "title": "10. Link aberto sem o app (página web)", "is_interactive": true },
     { "file": "../telas/2-em-revisao/identidade-e-familia/AceitarConvite/AceitarConvite.dc.html", "x": 470, "y": 2800, "w": 390, "h": 980, "title": "11. Aceitar convite (todos os estados)", "is_interactive": true }
   ],

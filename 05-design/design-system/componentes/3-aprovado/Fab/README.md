@@ -39,7 +39,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 | Hover | `action-primary-bg-hover` | `:hover` (`.is-hover`) |
 | Pressionado | `action-primary-bg-pressed` | `:active` (`.is-pressed`) |
 | Foco | Anel de 2 px `border-focus` | `:focus-visible` (`.is-focus`) |
-| Desativado | Não se aplica: se a criação não é possível, **esconda** o Fab e explique no conteúdo (por exemplo, num [EmptyState](../EmptyState/README.md)) | — |
+| Desativado | Não se aplica: se a criação não é possível, **esconda** o Fab e explique no conteúdo (por exemplo, num [EmptyState](../../2-em-revisao/EmptyState/README.md)) | — |
 | Carregando | Não se aplica: o Fab abre uma tela ou folha; o carregamento acontece nela | — |
 | Erro | Não se aplica | — |
 

@@ -15,8 +15,9 @@ Protótipo: [`ConviteWeb.dc.html`](ConviteWeb.dc.html) (abrir por um servidor lo
 | | |
 |---|---|
 | Estados (`?state=`) | `android`, `ios`, `indisponivel` |
+| Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): página web de entrada (`proto-entry`); no computador, a arte fica ao lado e o botão de abrir o app vira instrução para abrir no celular |
 | Requisitos | RF-IDF-CONVITE-004 |
-| Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md) |
+| Componentes do design system | [Button](../../../../design-system/componentes/2-em-revisao/Button/README.md), [Avatar](../../../../design-system/componentes/2-em-revisao/Avatar/README.md), [EmptyState](../../../../design-system/componentes/2-em-revisao/EmptyState/README.md), [Banner](../../../../design-system/componentes/2-em-revisao/Banner/README.md) |
 | Classes usadas | `mfp-avatar--xl` + `--placeholder`, `mfp-button--outline`, `mfp-banner--info`, `mfp-empty-state` |
 
 Visão do módulo, rastreabilidade e pontos a confirmar: [`identidade-e-familia.md`](../../../identidade-e-familia.md).

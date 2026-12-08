@@ -8,7 +8,7 @@ atualizado: 2026-12-08
 
 # MealCard
 
-Cartão de uma refeição do cardápio semanal: horário, nome da receita, calorias por porção, barra de nutrientes com legenda e, no cardápio da família, as porções de cada membro. Composição de [Card](../../3-aprovado/Card/README.md) + MacroBar ([ProgressBar](../../3-aprovado/ProgressBar/README.md)) + [Avatar](../../3-aprovado/Avatar/README.md) + [IconButton](../../3-aprovado/IconButton/README.md).
+Cartão de uma refeição do cardápio semanal: horário, nome da receita, calorias por porção, barra de nutrientes com legenda e, no cardápio da família, as porções de cada membro. Composição de [Card](../Card/README.md) + MacroBar ([ProgressBar](../ProgressBar/README.md)) + [Avatar](../Avatar/README.md) + [IconButton](../IconButton/README.md).
 
 Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em [`../../mfp-components.css`](../../mfp-components.css).
 
@@ -43,8 +43,8 @@ Quem usa fornece: horário e nome da refeição, nome da receita, kcal por porç
 | Hover / pressionado | Só no botão de troca (o cartão em si não é link; o nome pode ser link para a receita) | `:hover`, `:active` no `mfp-icon-button` |
 | Foco | Anel `border-focus` no botão de troca ou no link do nome | `:focus-visible` (`.is-focus`) |
 | Desativado | Não se aplica: sem permissão, o botão de troca não aparece | — |
-| Carregando | O cartão não tem esqueleto: enquanto o cardápio é gerado/trocado, mostre uma [ProgressBar](../../3-aprovado/ProgressBar/README.md) indeterminada no topo da lista (e `aria-busy="true"` na lista) | — |
-| Erro | Meta não atendida ou falha ao trocar: [Banner](../../3-aprovado/Banner/README.md) acima dos cartões do dia (`warning` para meta abaixo de 90 %, `danger` para falha). O cartão não muda de cor | — |
+| Carregando | O cartão não tem esqueleto: enquanto o cardápio é gerado/trocado, mostre uma [ProgressBar](../ProgressBar/README.md) indeterminada no topo da lista (e `aria-busy="true"` na lista) | — |
+| Erro | Meta não atendida ou falha ao trocar: [Banner](../Banner/README.md) acima dos cartões do dia (`warning` para meta abaixo de 90 %, `danger` para falha). O cartão não muda de cor | — |
 
 ## Tokens usados
 
@@ -67,7 +67,7 @@ Quem usa fornece: horário e nome da refeição, nome da receita, kcal por porç
 
 | Parte | Jetpack Compose (Material 3) | SwiftUI (iOS 26) | React (web) |
 |---|---|---|---|
-| Cartão | `OutlinedCard` (ver [Card](../../3-aprovado/Card/README.md)) com `Row { Column(weight 1f); IconButton }` | `VStack` com `.mfpCard()`; `HStack` + `Button` de troca | `<MealCard meal macros servings onSwap>` → `.mfp-card.mfp-meal-card` |
+| Cartão | `OutlinedCard` (ver [Card](../Card/README.md)) com `Row { Column(weight 1f); IconButton }` | `VStack` com `.mfpCard()`; `HStack` + `Button` de troca | `<MealCard meal macros servings onSwap>` → `.mfp-card.mfp-meal-card` |
 | Barra de nutrientes | `Row(Modifier.height(12.dp).clip(RoundedCornerShape(6.dp)), horizontalArrangement = spacedBy(2.dp))` com `Box(Modifier.weight(pct))` por macro; `semantics { contentDescription = … }` | `HStack(spacing: 2)` de `Rectangle().fill(.mfpMacroProteina).frame(width: geo.size.width * pct)`; `.accessibilityElement(children: .ignore).accessibilityLabel(…)` | `.mfp-macro-bar` + `--mfp-macro-value` |
 | Porções | `FlowRow` de `AssistChip`-like com avatar 24 dp | `ViewThatFits`/`Layout` em fluxo com `Label` + avatar | `.mfp-meal-card__servings` |
 | Troca | `IconButton` com ícone Lucide `arrow-up-down` | `Button { } label: { Image("arrow-up-down") }.accessibilityLabel(…)` | `.mfp-icon-button` |

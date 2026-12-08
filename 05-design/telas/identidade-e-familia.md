@@ -32,19 +32,23 @@ Cada tela fica na pasta da sua etapa (`1-rascunho`, `2-em-revisao` ou `3-aprovad
 
 | # | Tela (pasta) | Descrição | Estados (`?state=`) | Requisitos |
 |---|---|---|---|---|
-| 1 | [Login](2-em-revisao/identidade-e-familia/Login/README.md) | Introdução e login Google | `primeiro` (→ Criar sua família), `comFamilia` (→ Início), `carregando`, `erro`, `sessao`, `bloqueada` | RF-IDF-AUTH-002 a -007, -009 |
+| 1 | [Login](2-em-revisao/identidade-e-familia/Login/README.md) | Introdução e login Google (refeita na r01: padrão da capa da marca, logotipo oficial, menos texto) | `primeiro` (→ Termos → Criar sua família), `comFamilia` (→ Início), `carregando`, `erro`, `sessao`, `bloqueada`, `devRestrito` | RF-IDF-AUTH-002 a -007, -009 |
 | 2 | [CriarFamilia](2-em-revisao/identidade-e-familia/CriarFamilia/README.md) | **Nova.** Criar sua família (quem entra sem convite) | `padrao`, `vazio`, `criando`, `erro`, `removido`, `sairConta` | RF-IDF-FAMILIA-001, -003; RF-IDF-AUTH-005, -008 |
 | 3 | [Familia](2-em-revisao/identidade-e-familia/Familia/README.md) | Família: lista de membros | `admin`, `membro`, `carregando`, `aposCompartilhar`, `renomear` | RF-IDF-FAMILIA-002, -003; RF-IDF-CONVITE-003, -005 |
 | 4 | [Convite](2-em-revisao/identidade-e-familia/Convite/README.md) | Adicionar membro (Nome + "É dependente") | `vazio`, `adulto`, `dependente` (com **aviso de dados de dependentes**), `enviando`, `erroAdulto`, `erroMenor` | RF-IDF-CONVITE-001, -002; RF-IDF-MEMBRO-001; PQ-051 |
-| 5 | [Compartilhar](2-em-revisao/identidade-e-familia/Compartilhar/README.md) | Marcador da folha nativa; "Copiar link" no web-app | `nativo`, `web`, `webCopiado` | RF-IDF-CONVITE-002, -005, -015 |
+| 5 | [Compartilhar](2-em-revisao/identidade-e-familia/Compartilhar/README.md) | Marcador da folha nativa; "Copiar link" no web-app, com feedback ao copiar | `nativo`, `web`, `webCopiado`, `webErroCopiar` | RF-IDF-CONVITE-002, -005, -015 |
 | 6 | [MembroPendente](2-em-revisao/identidade-e-familia/MembroPendente/README.md) | **Nova.** Detalhe do membro pendente | `valido`, `expirado`, `cancelar`, `corrigirNome` | RF-IDF-CONVITE-005 a -008; RF-IDF-MEMBRO-009 |
-| 7 | [PerfilAdulto](2-em-revisao/identidade-e-familia/PerfilAdulto/README.md) | **Nova.** Perfil de adulto (de outro e o próprio) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `confirmarExcluirConta` (**novo**), `editarNome` | RF-IDF-FAMILIA-004 a -006, -008; RF-IDF-MEMBRO-008 a -010; RF-IDF-AUTH-008; PQ-030 |
+| 7 | [PerfilAdulto](2-em-revisao/identidade-e-familia/PerfilAdulto/README.md) | **Nova.** Perfil de adulto (de outro e o próprio) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `confirmarExcluirConta`, `confirmarExcluirContaUnico`, `editarNome` | RF-IDF-FAMILIA-004 a -006, -008; RF-IDF-MEMBRO-008 a -010; RF-IDF-AUTH-008, -010; PQ-030 |
 | 8 | [Dependente](2-em-revisao/identidade-e-familia/Dependente/README.md) | Perfil de dependente | `criado`, `semConta`, `vinculoPendente`, `vinculada`, `confirmarCancelarVinculo`, `confirmarDesvincular`, `confirmarConverter`, `confirmarRemover`, `editarNome` | RF-IDF-MEMBRO-001 a -004, -006, -007, -009; RF-IDF-CONVITE-014; RF-IDF-FAMILIA-007 |
-| 9 | [FamiliaAdaptativa](3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md) | **Nova.** Família adaptativa: TabBar → NavigationRail → lista-detalhe | `nenhum`, `guilherme`, `marina`, `pedro`, `ana`, `lia` (+ `&pane=detail`) | RF-IDF-FAMILIA-002 (telas grandes) |
+| 9 | [FamiliaAdaptativa](2-em-revisao/identidade-e-familia/FamiliaAdaptativa/README.md) | **Nova.** Família adaptativa: TabBar → NavigationRail → lista-detalhe | `nenhum`, `guilherme`, `marina`, `pedro`, `ana`, `lia` (+ `&pane=detail`) | RF-IDF-FAMILIA-002 (telas grandes) |
 | 10 | [ConviteWeb](2-em-revisao/identidade-e-familia/ConviteWeb/README.md) | **Nova.** `my-family-pal.com/invite/{token}` aberto sem o app | `android`, `ios`, `indisponivel` | RF-IDF-CONVITE-004 |
 | 11 | [AceitarConvite](2-em-revisao/identidade-e-familia/AceitarConvite/README.md) | Aceitar convite (app ou web-app) | `carregando`, `valido`, `validoConectado`, `indisponivel`, `jaMembro`, `outraFamilia`, `trocarConfirmar`, `trocarUnicoAdulto`, `saidaBloqueada`, `vinculo`, `vinculoContaEmFamilia`, `erroRede` | RF-IDF-CONVITE-004, -009 a -014 |
+| 12 | [Termos](2-em-revisao/identidade-e-familia/Termos/README.md) | **Nova (r01).** Aceite dos Termos de Uso e da Política de Privacidade | `primeiroAcesso`, `novaVersao`, `recusou` | RF-IDF-AUTH-011 |
+| 13 | [InicioDependente](2-em-revisao/identidade-e-familia/InicioDependente/README.md) | **Nova (r01).** Início do dependente com conta vinculada | `inicio`, `salvo`, `familia`, `editarMeta`, `semPermissao` | RF-IDF-MEMBRO-005 |
 
 Não desenhadas (de propósito): a **splash** (padrão do sistema, RF-IDF-AUTH-001), a **tela de escolha de conta do Google** (do sistema/Cognito) e a **folha de compartilhamento real** (do sistema; a tela 5 é só um marcador).
+
+Todas as telas acima são desenhadas nos quatro tamanhos de referência (celular `compact`, foldable `medium`, tablet `expanded` e web `large`; seletor "Tamanho" na barra do protótipo ou `?size=`). A linha "Tamanhos de tela" do README de cada tela diz como o layout muda (regra 12 do [design system](../design-system/README.md)).
 
 ## Fluxo
 
@@ -57,7 +61,10 @@ flowchart TD
   G -- ok --> F{Participa de família?}
   C -- sim --> F
   F -- sim --> I[Início - protótipo 0]
-  F -- não --> CF[2 Criar sua família]
+  F -- não, primeiro acesso --> TE[12 Termos]
+  TE -- Aceitar e criar conta --> CF[2 Criar sua família]
+  TE -- Não aceito --> L
+  F -- não, conta já existe --> CF
   CF -- Criar família --> I
   I --> FA[3 Família]
   FA -- Adicionar --> AD[4 Adicionar membro]
@@ -70,6 +77,7 @@ flowchart TD
   FA -- toca em adulto ou em si --> PA[7 Perfil de adulto]
   PA -- Sair da família --> CF
   PA -- Sair da conta --> L
+  F -- dependente com conta vinculada --> ID[13 Início do dependente]
 
   K[Convidado toca no link my-family-pal.com/invite/token] --> APP{App instalado?}
   APP -- sim --> AC[11 Aceitar convite]
@@ -96,6 +104,9 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 | RF-IDF-AUTH-006 Sessão | 1 `sessao` |
 | RF-IDF-AUTH-007 Falha/cancelamento | 1 `carregando`, `erro`; FL-IDF-AUTH-01 E3 em 1 `bloqueada` |
 | RF-IDF-AUTH-008 Sair da conta | 7 `confirmarSairConta`; 2 `sairConta` |
+| RF-IDF-AUTH-010 Excluir conta | 7 `confirmarExcluirConta`, `confirmarExcluirContaUnico` |
+| RF-IDF-AUTH-011 Aceitar termos | 12 `primeiroAcesso`, `novaVersao`, `recusou` |
+| RF-IDF-MEMBRO-005 Uso pelo dependente com conta | 13 `inicio`, `familia`, `editarMeta`, `semPermissao` |
 | PQ-030 Excluir conta (e dados do usuário na família) | 7 `proprio*` (botão "Excluir conta"), `confirmarExcluirConta` (confirmação reforçada) |
 | PQ-051 Aviso ao marcar "É dependente" | 4 `dependente`, `erroMenor` (Banner `--warning` com link para a Política de privacidade; texto a confirmar) |
 | RF-IDF-AUTH-009 Login no web-app | Mesma tela 1, sem splash |
@@ -137,23 +148,25 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 
 | Tela | Componentes (`mfp-*`) |
 |---|---|
-| 1 Login | `mfp-button--google --lg --block` (+ `aria-busy` e `mfp-spinner`), `mfp-avatar-stack` + `mfp-avatar--tone-1..4`, `mfp-text-display`, `mfp-banner--danger|info|warning`, `mfp-link` |
+| 1 Login | `proto-entry` (arte da capa ao lado a partir de 600 px), logotipo oficial, `mfp-button--google --lg --block` (+ `aria-busy` e `mfp-spinner`), `mfp-banner--danger|info|warning`, `mfp-link` |
 | 2 Criar sua família | `mfp-field`, `mfp-banner--info|warning|danger`, `mfp-button--primary --lg --block` (desativado sem nome), `mfp-button--text`, `mfp-icon-button` + `mfp-avatar--sm`, `mfp-dialog` |
-| 3 Família | `mfp-top-bar--large` (sobrelinha = nome da família), `mfp-icon-button`, `mfp-button--secondary --sm`, `mfp-list` + `mfp-list-item` + `mfp-avatar--tone-*` + `mfp-badge--success|warning|info`, `mfp-progress--indeterminate`, `mfp-tab-bar`, `mfp-snackbar`, `mfp-dialog` + `mfp-field` |
-| 4 Adicionar membro | `mfp-top-bar` + `mfp-icon-button--outline`, `mfp-screen__body--form`, `mfp-field`, `mfp-checkbox--card` (input nativo), `mfp-banner--info|warning|danger` (warning = aviso de dependente), `mfp-link`, `mfp-button--primary --lg --block` |
-| 5 Compartilhar | `mfp-scrim--contained` + `mfp-sheet--contained` (marcador), `mfp-dialog` + `mfp-field` (readonly), `mfp-snackbar` |
-| 6 Membro pendente | `mfp-card` + `mfp-avatar--lg` + `mfp-badge--warning`, `mfp-banner--warning`, `mfp-button--primary|outline|danger`, `mfp-dialog` |
+| 3 Família | `mfp-top-bar--large` (sobrelinha = nome da família), `mfp-icon-button`, `mfp-action-dock--with-tabbar` ("Adicionar membro"), `mfp-list` + `mfp-list-item` + `mfp-avatar--tone-*` + `mfp-badge--success|warning|info`, `mfp-progress--indeterminate`, `mfp-tab-bar`, `mfp-snackbar`, `mfp-dialog` + `mfp-field` |
+| 4 Adicionar membro | `proto-shell` + `proto-ld` (lista-detalhe ≥ 840), `mfp-top-bar` + `mfp-icon-button--outline`, `mfp-screen__body--form`, `mfp-field`, `mfp-checkbox--card` (input nativo), `mfp-banner--info|warning|danger` (warning = aviso de dependente), `mfp-link`, `mfp-action-dock` + `mfp-button--primary --lg` |
+| 5 Compartilhar | `mfp-scrim--contained` + `mfp-sheet` (marcador; popover ≥ 600), `mfp-dialog` + `mfp-field` (readonly; `--error` na falha), "✓ Link copiado" por 2 s, `mfp-snackbar` |
+| 6 Membro pendente | `mfp-card` + `mfp-avatar--lg` + `mfp-badge--warning`, `mfp-banner--warning`, `mfp-action-dock` (Compartilhar / Gerar novo convite), `mfp-button--outline|danger`, `mfp-dialog` |
 | 7 Perfil de adulto | `mfp-card`, `mfp-badge--success`, `mfp-banner--info`, `mfp-button--secondary|outline|danger|text` (inclui "Excluir conta"), `mfp-dialog` (simples e reforçado) |
 | 8 Dependente | `mfp-card`, `mfp-card__title--display`, `mfp-list--divided` + `mfp-list-item__icon--alimentacao|saude`, `mfp-badge` (Sem conta) / `--warning` (Vínculo pendente) / `--success` (Vinculada) / `--info` (Dependente), `mfp-snackbar`, `mfp-dialog` |
-| 9 Família adaptativa | `mfp-shell` (TabBar < 600; `mfp-nav-rail` + `mfp-fab--icon` ≥ 600), `mfp-list-detail` (`data-pane`), `mfp-list-item[aria-current]`, `mfp-empty-state` ("Escolha um membro") |
+| 9 Família adaptativa | `mfp-shell` (TabBar < 600; `mfp-nav-rail` ≥ 600), `mfp-action-dock--with-tabbar` ("Adicionar membro"), `mfp-list-detail` (`data-pane`), `mfp-list-item[aria-current]`, `mfp-empty-state` ("Escolha um membro") |
 | 10 Página web do convite | `mfp-avatar--xl` + `--placeholder`, `mfp-button--outline`, `mfp-banner--info`, `mfp-empty-state` |
 | 11 Aceitar convite | `mfp-avatar--xl` + `--placeholder`, `mfp-button--google|primary|secondary|outline|danger`, `mfp-empty-state` (`--danger|--success`), `mfp-banner--warning`, `mfp-progress--indeterminate`, `mfp-dialog` |
+| 12 Termos | `proto-entry`, `mfp-list--divided` (um item por documento, com a versão), `mfp-button--primary --lg --block`, `mfp-button--text`, `mfp-banner--warning` |
+| 13 Início do dependente | `proto-shell`, `mfp-card` (duas colunas ≥ 840), `mfp-field--unit`, `mfp-banner--info`, `mfp-action-dock` ("Salvar metas"), `mfp-empty-state`, `mfp-snackbar` |
 
 ## Decisões de design desta versão
 
 1. **Cores só por papel semântico.** Ação primária abeto (`action-primary-*`; era rosé até 2026-12-07, a tela herda pelos tokens), marca sálvia (símbolo), avatares `--tone-1..4` (a Lia saiu do latão), contornos de campo e checkbox em `border-control`, latão só no selo "Pendente" e em avisos, cereja só em erro e ação destrutiva.
 2. **"É dependente"** é `mfp-checkbox--card` com `<input type="checkbox">` nativo (o rótulo inteiro é o alvo).
-3. **Link do convite** em todo lugar: `my-family-pal.com/invite/{token}` (decisão do responsável).
+3. **Link do convite** em todo lugar: `https://{domínio do ambiente}/invite/{token}` (`my-family-pal.com` em produção e o domínio de dev em desenvolvimento; os protótipos mostram o de produção).
 4. **Selos e textos** seguem os RFs e o glossário: "Administrador"/"Membro" na descrição, selos **Ativo**, **Pendente** e **Dependente** (o "Ativa" da versão anterior virou "Ativo"). Membro pendente com convite vencido mostra "Convite expirado · gere um novo".
 5. **Nome obrigatório desativa o botão principal** (RF-IDF-CONVITE-001), com o texto de ajuda "Obrigatório. Até 60 caracteres." sempre visível.
 6. **Membro pendente abre uma tela de detalhe** (não uma folha), para o mesmo conteúdo servir de painel de detalhe no tablet.
@@ -161,33 +174,29 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 8. **Texto neutro em gênero** nas telas genéricas (o app não coleta gênero): "Tornar administrador", "membro adulto ativo", "Perfil de Lia criado".
 9. **Página web do convite** (tela 10): mostra só o que a tela de aceite mostra (quem convidou, nome da família, nome do convidado), o selo da loja da plataforma (marcador; o selo oficial segue as regras de marca da Apple e do Google), "Continuar no navegador" (abre a tela 11 no web-app) e a orientação de tocar no link de novo após instalar.
 10. **Tema:** cada tela segue `prefers-color-scheme` e aceita `data-theme`. Elevação no escuro por superfície (`bg-surface-raised`) e borda nos cartões da ilustração da introdução.
-11. **Adaptatividade (tela 9):** a mesma tela em três larguras — `compact` (< 600) com TabBar e um painel; `medium` (600–839) com NavigationRail e um painel (detalhe empilhado com botão voltar); `expanded` (≥ 840) com rail e lista-detalhe (lista de 360 + perfil). A ação "Adicionar" vai para o FAB no topo do rail a partir de 600.
+11. **Adaptatividade (tela 9):** a mesma tela em três larguras — `compact` (< 600) com TabBar e um painel; `medium` (600–839) com NavigationRail e um painel (detalhe empilhado com botão voltar); `expanded` (≥ 840) com rail e lista-detalhe (lista de 360 + perfil). A ação "Adicionar membro" fica no ActionDock do rodapé em todos os tamanhos (revisão r01, 2026-12-08; antes era FAB no topo do rail).
 12. **Aviso de dependente (PQ-051) e exclusão de conta (PQ-030)** (iteração 07): ao marcar "É dependente" na tela 4 aparece um Banner `--warning` "Dados de dependentes — Você é responsável pelo perfil e pelos dados deste dependente. Saiba mais na Política de privacidade." (texto proposto, a confirmar; sem conteúdo jurídico). No perfil próprio (7) entram "Sair da família" (já existia) e "Excluir conta", cuja confirmação reforçada diz que a conta e os dados do usuário dentro da família também são excluídos. A legenda de privacidade do perfil de outro adulto agora diz que adultos veem e editam as informações uns dos outros (PQ-028); perfis de dependentes ficam com os responsáveis.
-13. **Barra do protótipo fora da tela** e marcadores "A confirmar" nela, para não poluir o desenho do app.
+13. **Revisão r01 (2026-12-08):** ação primária de toda tela no ActionDock, fixo no rodapé e sempre visível (Família, Adicionar membro, Membro pendente, Início do dependente); quatro tamanhos de tela por protótipo; Login refeito com o padrão da capa da marca e o logotipo oficial, sem tagline nem prévia ilustrativa e com a dica curta "Tem um convite? Abra o link recebido."; `validoConectado` do aceite com o mesmo texto de `valido`; "Copiar link" com feedback visual ("✓ Link copiado" por 2 s, Snackbar e anúncio para leitores de tela); termo "Menor" trocado por "Dependente".
+14. **Barra do protótipo fora da tela** e marcadores "A confirmar" nela, para não poluir o desenho do app.
 
 ## A confirmar (decisões pendentes do responsável)
+
+**Decididas na revisão r01 de 2026-12-08 (saíram desta lista):** IDF-P-04 (PQ-027), IDF-P-10 (PQ-032), IDF-P-11 (PQ-029), IDF-P-14 (PQ-033), IDF-P-15 (PQ-034), IDF-P-16 (PQ-031), IDF-P-17 (PQ-035) e IDF-P-18 (PQ-137).
 
 **Decididas na revisão de 2026-12-07 (saíram desta lista):** PQ-020 (convite de 7 dias, uso único, "Você aparecerá como {nome}": IDF-P-01), PQ-021 (página `/invite/{token}` com lojas e "Continuar no navegador": IDF-P-02), PQ-022 (tela "Criar sua família": IDF-P-06), PQ-023 (uma família por conta: IDF-P-05), PQ-024 (só administradores convidam; promoção no perfil: IDF-P-03, IDF-P-08), PQ-025 (todo administrador é responsável pelos dependentes: IDF-P-07), PQ-026 (dependente com conta: IDF-P-09), PQ-028 (adultos veem e editam as informações uns dos outros: IDF-P-12), PQ-030 (Sair da família e Excluir conta no perfil), PQ-040 (confirmação do assistente só por botão, 5 min) e PQ-060 (Cognito managed login em aba do navegador é aceitável). Os selos "A confirmar" dessas decisões foram retirados da barra do protótipo.
 
 
 | Pergunta | O que o protótipo desenha | Telas |
 |---|---|---|
-| IDF-P-04 | Desvincular a qualquer momento; conversão manual em adulto, só com conta vinculada | 8 |
-| IDF-P-10 | Nome da família, padrão "Família de {primeiro nome}", editável por administrador | 2, 3 |
-| IDF-P-11 | O que acontece com os dados de quem sai/é removido (textos das confirmações reforçadas) | 7, 8, 11 |
-| IDF-P-15 | Sem botão "Recusar" no aceite | 11 |
-| IDF-P-16 | Conta já em família não pode ser vinculada a perfil de dependente | 11 `vinculoContaEmFamilia` |
-| IDF-P-17 | Web-app sem compartilhamento do sistema mostra "Copiar link" | 5 `web` |
-| — (texto) | Mensagem de convite indisponível **sem nome** de quem convidou ("Peça a quem enviou o link…"), para ser idêntica em todos os casos, inclusive token inexistente | 10, 11 |
 | — (texto) | Canal de suporte para conta bloqueada (FL-IDF-AUTH-01 E3) | 1 `bloqueada` |
 | PQ-051 (texto) | Texto do aviso ao marcar "É dependente" ("Você é responsável pelo perfil e pelos dados deste dependente. Saiba mais na Política de privacidade.") e o destino do link: os termos de uso e a política de privacidade ainda serão definidos | 4 `dependente` |
-| — (texto) | "Excluir conta": texto da confirmação reforçada e tratamento do único administrador/único adulto | 7 `confirmarExcluirConta` |
+| — (texto) | "Excluir conta": texto da confirmação reforçada (o tratamento do único administrador/único adulto segue o RF-IDF-AUTH-010) | 7 `confirmarExcluirConta`, `confirmarExcluirContaUnico` |
+| PQ-051 (texto) | Textos dos Termos de Uso e da Política de Privacidade | 12 |
 | — (texto) | Textos novos sem mensagem sugerida no RF: Snackbars ("Convite pronto para Pedro…", "Link copiado.", "Perfil de Lia criado."), erro ao criar família, ajuda dos campos | 2, 3, 5, 8 |
 
 ## Perguntas em aberto
 
 1. A tela 11 no web-app e a tela 10 são o mesmo componente (web-app em `/app`) ou a página `/invite/{token}` pertence à landing-page? O desenho funciona nos dois casos. **Proposta em `03-arquitetura`:** a página pertence à landing-page (ADR-0003 e ADR-0023), aguardando aprovação (ver também a pergunta 2 de [`../fluxos/README.md`](../fluxos/README.md#perguntas-em-aberto) sobre Open Graph).
-2. O que o dependente com conta vinculada vê ao entrar (RF-IDF-MEMBRO-005) fica para quando os módulos 02 e 03 tiverem telas por perfil.
+2. O Início do dependente (tela 13) mostra metas, cardápio, objetivos e treinos como exemplo; o desenho detalhado dessas áreas fica com os módulos 02 e 03.
 3. A sugestão "Adicionar membros" no Início logo após criar a família (RF-IDF-FAMILIA-001) não está desenhada: o Início é do protótipo 0, que não foi alterado.
-4. Introdução em duas colunas no `medium`+ (descrita no fluxo `01-entrada`) ainda não foi prototipada; só a Família tem variante adaptativa.
-5. No iOS, "É dependente" como checkbox (como aqui) ou `Toggle`? (pergunta do design system).
+4. No iOS, "É dependente" como checkbox (como aqui) ou `Toggle`? (pergunta do design system).
