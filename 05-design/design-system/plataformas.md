@@ -3,7 +3,7 @@ id: DS-PLATAFORMAS
 status: proposto
 deriva_de: [98-prompt/2026-12-07-initial-review (itens 6 e 7), 99-temp/brief-iteracao-4 (decisão 7), 05-design/design-system/README, 05-design/design-system/adaptatividade, 03-arquitetura/01-sistema/09-modulos-e-camadas]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # Recomendações de design por plataforma
@@ -187,7 +187,15 @@ Depois da splash vem a tela de introdução com "Continuar com Google" (ver [`..
 | iOS 26 | Ícone em camadas feito no Icon Composer, com aparências padrão, escura, clara e tingida. |
 | Web | `favicon.svg` (com `prefers-color-scheme`), `apple-touch-icon` 180 px, ícones 192/512 *maskable* no manifest. |
 
-O desenho do ícone ainda não existe: ver [`../marca/README.md`](../marca/README.md#perguntas-em-aberto).
+Desenho: símbolo "F na bola rosé" (ver [`../marca/README.md`](../marca/README.md#logotipo); arquivos em [`../marca/logotipo/`](../marca/logotipo/)).
+
+| Plataforma | Como montar |
+|---|---|
+| Android | *Background*: cor `salvia-700` (`#4A5539`, já é `ic_launcher_background`). *Foreground*: disco `rose-300` com cerca de 50 dp de diâmetro, centrado (dentro da área segura de 66 dp), com o F `salvia-800`. *Monochrome*: o símbolo em uma cor (anel + F, [`simbolo-uma-cor.svg`](../marca/logotipo/simbolo-uma-cor.svg)). Splash: o mesmo *foreground*. |
+| iOS 26 | Icon Composer com três camadas: fundo `salvia-700`, disco rosé, F. Escuro: fundo `#1F241A`. Tingido: anel + F, gerado a partir da versão em uma cor. |
+| Web | [`favicon.svg`](../marca/logotipo/favicon.svg) pronto; `apple-touch-icon` e ícones do manifest exportados de [`icone-app.svg`](../marca/logotipo/icone-app.svg) (o símbolo ocupa 62%, dentro da zona segura de 80% do *maskable*). |
+
+No código, o ícone do Android ainda é o placeholder (bola `rose-600` sem letra, `ic_launcher_foreground.xml`); trocar quando o ícone entrar numa entrega de código.
 
 ### 5.3 Fontes empacotadas
 

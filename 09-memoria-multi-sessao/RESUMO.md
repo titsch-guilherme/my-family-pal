@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # Resumo do estado do projeto
@@ -38,6 +38,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | Assistente | Confirmação só por botão (5 min); lote > 5 com lista; exclusão em massa só pela interface; histórico por usuário, 90 dias | it. 07 |
 | Qualidade e CI | Emulador/simulador e builds de loja só locais, com evidência no PR; template de PR por aplicação (Definition of Done); MCP do Xcode; ambiente local completo; GA4 com consentimento nos frontends web | it. 07 |
 | Cores do design system | Ações primárias em abeto (rosé virou acento afetivo `accent-*`); sucesso em sálvia; marca sálvia escura; latão só atenção; cereja só erro | it. 08 |
+| Logotipo e ícone | Símbolo "F na bola rosé" (K3): F em Fraunces sálvia escura num disco rosé, sobre quadrado `salvia-700`; arquivos em `05-design/marca/logotipo` | it. 10 |
 
 ## Propostas aguardando aprovação
 
@@ -69,3 +70,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 07 | 2026-12-07 | Incorporação da revisão do responsável; decisões adiadas com gatilho | [log](logs/2026-12-07-07-incorporacao-da-revisao.md) | ativo |
 | 08 | 2026-12-07 | Cor das ações primárias: de rosé para abeto | [log](logs/2026-12-07-08-cor-acoes-primarias.md) | ativo |
 | 09 | 2026-12-08 | Etapas de aprovação do design (rascunho, em revisão, aprovado) | [log](logs/2026-12-08-09-etapas-de-aprovacao-do-design.md) | ativo |
+| 10 | 2026-12-08 | Logotipo e ícone: "F na bola rosé" | [log](logs/2026-12-08-10-logotipo.md) | ativo |

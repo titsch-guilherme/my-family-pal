@@ -3,7 +3,7 @@ id: GOV-PERGUNTAS-EM-ABERTO
 status: rascunho
 deriva_de: [00-visao/roadmap/README.md, 01-requisitos-funcionais, 02-requisitos-nao-funcionais, 03-arquitetura, 05-design, 07-devops, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md]
 afeta: [08-governanca/backlog, todas as pastas 00 a 07]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # Registro consolidado de perguntas em aberto
@@ -208,7 +208,7 @@ Seguem de perto: PQ-204 (excluir conta do único administrador; nova, Alta), PQ-
 | PQ-095 | Dispositivos de referência (Android, iPhone/iPad) para benchmarks; tamanho-alvo do app (30 MB realista?); aparelhos-alvo de foldable/tablet (físicos ou nuvem) | RNF-C/app-android #1; RNF-S/desempenho #1; DES/adapt #4 | VIS-FASE-0 | Média |
 | PQ-096 | Densidade/escala tipográfica do web-admin (telas de tabela) | DES/ds; DES/adapt #5 | VIS-FASE-0 | Baixa |
 | PQ-097 | iOS: "É menor de idade" como checkbox (protótipo) ou `Toggle` (padrão da plataforma)? | DES/ds | VIS-FASE-0 | Baixa |
-| PQ-098 | Logotipo e ícone definitivos (manter "casa com coração" ou encomendar), variante em fundo escuro e monocromática, registro de marca e disponibilidade do nome nas lojas, foto da cozinha (referência interna) | DES/marca #1, #2, #4, #5; DES/ds | VIS-FASE-0 | Média |
+| PQ-098 | **[respondida em parte — logotipo e ícone: opção K3, "F na bola rosé", com variantes escura e em uma cor em `05-design/marca/logotipo`. Decidido em 2026-12-08 pelo responsável. Seguem abertos: registro de marca, disponibilidade do nome nas lojas e foto da cozinha.]** Logotipo e ícone definitivos (manter "casa com coração" ou encomendar), variante em fundo escuro e monocromática, registro de marca e disponibilidade do nome nas lojas, foto da cozinha (referência interna) | DES/marca #1, #2, #4, #5; DES/ds | VIS-FASE-0 | Média |
 | PQ-099 | Fluxos de Alimentação/Saúde/Assistente ainda não documentados nem prototipados com o novo design system ("Criar sua família" e perfil de membro adulto já foram prototipados no `1-auth-e-convite`) | DES/fluxos #3, #4 | VIS-FASE-0 | Média |
 | PQ-100 | `referencia-visual.html` usar o `tokens.css` externo (hoje com cópia embutida desatualizada) | DES/ds | VIS-FASE-0 | Baixa |
 

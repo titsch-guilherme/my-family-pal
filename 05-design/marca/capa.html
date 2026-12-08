@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Capa e símbolo — My Family Pal</title>
+<title>Capa, símbolo e logotipo — My Family Pal</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
 <link rel="stylesheet" href="../design-system/tokens/tokens.css">
 <style>
@@ -21,10 +21,12 @@ body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mf
 .txt p { margin: 14px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 .marks { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; margin-top: 24px; }
 .symbol { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: var(--mfp-bg-brand); color: var(--mfp-text-on-brand); }
-.symbol svg { width: 36px; height: 36px; }
+.symbol img { width: 62%; height: 62%; }
 .lockup { display: inline-flex; align-items: center; gap: 12px; font: 600 26px/1 var(--mfp-font-display); }
 .lockup .symbol { width: 44px; height: 44px; border-radius: 12px; }
-.lockup .symbol svg { width: 24px; height: 24px; }
+.lockup .symbol { border-radius: 10px; }
+.mono { width: 44px; height: 44px; }
+[data-theme="dark"] .mono { filter: invert(1); }
 .note { margin: 16px 0 0; font: 400 13px/1.45 var(--mfp-font-sans); color: var(--mfp-text-secondary); max-width: 640px; }
 </style>
 </head>
@@ -46,15 +48,14 @@ body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mf
       <div class="txt"><h1>My Family Pal</h1><p>A rotina da família, num só lugar.</p></div>
     </div>
     <div class="marks">
-      <span class="symbol" role="img" aria-label="Símbolo provisório do My Family Pal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M12 17.5c-2.2-1.5-3-2.6-3-3.8a1.8 1.8 0 0 1 3-1.2 1.8 1.8 0 0 1 3 1.2c0 1.2-.8 2.3-3 3.8z"/></svg>
-      </span>
+      <span class="symbol" role="img" aria-label="Símbolo do My Family Pal"><img src="logotipo/simbolo.svg" alt=""></span>
       <span class="lockup">
-        <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M12 17.5c-2.2-1.5-3-2.6-3-3.8a1.8 1.8 0 0 1 3-1.2 1.8 1.8 0 0 1 3 1.2c0 1.2-.8 2.3-3 3.8z"/></svg></span>
+        <span class="symbol" aria-hidden="true"><img src="logotipo/simbolo.svg" alt=""></span>
         My Family Pal
       </span>
+      <img class="mono" src="logotipo/simbolo-uma-cor.svg" alt="Símbolo em uma cor">
     </div>
-    <p class="note">Símbolo provisório (casa com coração, do protótipo) sobre <code>bg-brand</code>. O logotipo definitivo e o ícone do app ainda não foram desenhados.</p>
+    <p class="note">Símbolo "F na bola rosé" (opção K3, 2026-12-08) sobre <code>bg-brand</code>, logotipo e versão em uma cor. Regras de construção em <code>README.md</code>, seção Logotipo; arquivos em <code>logotipo/</code>.</p>
   </div>
 </section>
 <section class="theme" data-theme="dark" aria-label="Tema escuro"><h2>Tema escuro</h2></section>

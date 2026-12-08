@@ -50,7 +50,7 @@ Consequências:
 |---|---|
 | Ilustrações do app (Login, estados vazios) | Desenhadas com tokens (papéis), então trocam sozinhas. Sem fundo branco embutido em PNG/SVG. |
 | Fotos de receita e de perfil | Não aplicar filtro nem escurecer. Cantos com `radius-lg`; sobre foto, texto só com véu (`scrim`) por baixo. |
-| Logotipo | Versão sobre `bg-brand` (texto `text-on-brand`) funciona nos dois temas. Versão "sobre fundo do app" precisa de variante escura (pergunta em [`../marca/README.md`](../marca/README.md)). |
+| Logotipo | O símbolo sempre vai sobre o quadrado `bg-brand`, então funciona nos dois temas. Com o nome ao lado, use [`logotipo-horizontal.svg`](../marca/logotipo/logotipo-horizontal.svg) no claro e [`logotipo-horizontal-escuro.svg`](../marca/logotipo/logotipo-horizontal-escuro.svg) no escuro (nome em `neutro-50`). Regras em [`../marca/README.md`](../marca/README.md#logotipo). |
 | Ícones | Herdam a cor do texto (`currentColor`): `text-secondary` em repouso, `text-primary` ativo. |
 | Gráficos (macros, progresso) | Usam `macro-*` e `progress-*`, que já têm valores próprios no escuro (todos ≥ 3:1 contra o trilho). |
 | Botão Google | Variante neutra: fundo `bg-surface`, borda `text-primary`, logotipo "G" colorido sem alteração (regra da marca Google). |
