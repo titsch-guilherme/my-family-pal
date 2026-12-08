@@ -1,6 +1,6 @@
 ---
 id: CAP-IDF-FAMILIA
-status: rascunho
+status: aprovado   # revisão r01 (2026-12-08)
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, api-agente, servico-identidade-familia]
 atualizado: 2026-12-08
@@ -22,12 +22,12 @@ Usuário sem família (cria a primeira), administrador, membro adulto, assistent
 |---|---|---|---|
 | RF-IDF-FAMILIA-001 | Criar a primeira família | (decidido em 2026-12-07, PQ-022) | aprovado |
 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | pedido (iteração 3), protótipo `Familia` | aprovado |
-| RF-IDF-FAMILIA-003 | Nome da família | [sugestão IDF-P-10] | aprovado |
+| RF-IDF-FAMILIA-003 | Nome da família | (decidido em 2026-12-08, PQ-032) | aprovado |
 | RF-IDF-FAMILIA-004 | Promover membro a administrador | (decidido em 2026-12-07, PQ-024) | aprovado |
 | RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | (decidido em 2026-12-07, PQ-024) | aprovado |
 | RF-IDF-FAMILIA-006 | Remover membro adulto | derivado (gestão de membros) | aprovado |
-| RF-IDF-FAMILIA-007 | Remover perfil de menor | derivado; efeito nos dados é [sugestão IDF-P-11] | aprovado |
-| RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | derivado; (decidido em 2026-12-07, PQ-024 e PQ-030), [sugestão IDF-P-11] | aprovado |
+| RF-IDF-FAMILIA-007 | Remover perfil de menor | derivado; efeito nos dados é (decidido em 2026-12-08, PQ-029) | aprovado |
+| RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | derivado; (decidido em 2026-12-07, PQ-024 e PQ-030), (decidido em 2026-12-08, PQ-029) | aprovado |
 
 ## Documentos
 

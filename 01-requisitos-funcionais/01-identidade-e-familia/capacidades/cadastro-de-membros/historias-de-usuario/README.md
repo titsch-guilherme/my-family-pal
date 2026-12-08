@@ -115,7 +115,7 @@ Cenário: O que o menor faz
   E não pode convidar, adicionar, remover membros nem sair da família
 ```
 
-### RF-IDF-MEMBRO-006 — Desvincular conta Google do menor [sugestão IDF-P-04]
+### RF-IDF-MEMBRO-006 — Desvincular conta Google do menor (decidido em 2026-12-08, PQ-027)
 
 **Como** responsável, **quero** desvincular a conta Google do menor, **para** retirar o acesso dele ao app quando eu julgar necessário.
 
@@ -130,7 +130,7 @@ Cenário: Desvincular
   E a seção volta a "Sem conta", com a opção de novo convite de vínculo
 ```
 
-### RF-IDF-MEMBRO-007 — Converter perfil de menor em adulto [sugestão IDF-P-04]
+### RF-IDF-MEMBRO-007 — Converter perfil de menor em adulto (decidido em 2026-12-08, PQ-027)
 
 **Como** responsável, **quero** converter o perfil do menor em adulto quando ele atingir a maioridade, **para** que ele passe a controlar os próprios dados.
 

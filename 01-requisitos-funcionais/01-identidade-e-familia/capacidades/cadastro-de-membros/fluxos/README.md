@@ -37,7 +37,7 @@ atualizado: 2026-12-07
 2. O app abre a tela do módulo correspondente já filtrada para o menor.
 3. O responsável cria, altera ou exclui dados; as regras de cada módulo se aplicam, sem aprovação do menor.
 
-### FL-IDF-MEMBRO-03 — Desvincular conta ou converter menor em adulto [sugestão IDF-P-04]
+### FL-IDF-MEMBRO-03 — Desvincular conta ou converter menor em adulto (decidido em 2026-12-08, PQ-027)
 
 - Ator principal: responsável.
 - Requisitos: RF-IDF-MEMBRO-006, RF-IDF-MEMBRO-007.

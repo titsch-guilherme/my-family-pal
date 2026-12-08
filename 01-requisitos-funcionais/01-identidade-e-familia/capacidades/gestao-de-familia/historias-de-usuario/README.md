@@ -66,7 +66,7 @@ Cenário: Abrir um membro
   Então abre o perfil do membro (RF-IDF-MEMBRO-008), o perfil do menor (RF-IDF-MEMBRO-002) ou o convite pendente (FL-IDF-CONVITE-04)
 ```
 
-### RF-IDF-FAMILIA-003 — Nome da família [sugestão IDF-P-10]
+### RF-IDF-FAMILIA-003 — Nome da família (decidido em 2026-12-08, PQ-032)
 
 **Como** administrador, **quero** dar um nome à família, **para** que convites e telas mostrem um nome que todos reconhecem.
 
@@ -159,7 +159,7 @@ Cenário: Membro pendente
 Cenário: Remover menor
   Dado que o responsável abriu o perfil do menor "Lia"
   Quando ele escolhe "Remover da família"
-  Então vê uma confirmação reforçada que diz que o perfil e os dados da Lia (metas, objetivos, progresso, treinos) serão excluídos e que a ação não pode ser desfeita [sugestão IDF-P-11]
+  Então vê uma confirmação reforçada que diz que o perfil e os dados da Lia (metas, objetivos, progresso, treinos) serão excluídos e que a ação não pode ser desfeita (decidido em 2026-12-08, PQ-029)
   Quando ele confirma
   Então o perfil sai da lista e os dados do menor deixam de existir para a família
   E, se havia conta Google vinculada, essa conta perde o acesso
@@ -185,7 +185,7 @@ Cenário: Último administrador com outros adultos (decidido em 2026-12-07, PQ-0
   Então o app explica que ele precisa tornar outro adulto administrador antes
   E oferece abrir a lista de membros para isso
 
-Cenário: Único adulto ativo [sugestão IDF-P-11]
+Cenário: Único adulto ativo (decidido em 2026-12-08, PQ-029)
   Dado que o usuário é o único adulto ativo da família
   Quando ele escolhe "Sair da família"
   Então a confirmação reforçada explica que a família será excluída, com os perfis de menores, convites pendentes e dados da família

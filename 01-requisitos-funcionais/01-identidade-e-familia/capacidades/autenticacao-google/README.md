@@ -1,6 +1,6 @@
 ---
 id: CAP-IDF-AUTH
-status: rascunho
+status: aprovado   # revisão r01 (2026-12-08)
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, servico-identidade-familia]
 atualizado: 2026-12-08

@@ -1,6 +1,6 @@
 ---
 id: CAP-IDF-CONVITE
-status: rascunho
+status: aprovado   # revisão r01 (2026-12-08)
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, landing-page, api-agente, servico-identidade-familia]
 atualizado: 2026-12-08
@@ -36,7 +36,7 @@ Administrador (quem convida), convidado, responsável pelo menor (convite de ví
 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | derivado | aprovado |
 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | (decidido em 2026-12-07, PQ-023) | aprovado |
 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de menor | protótipo `Menor` | aprovado |
-| RF-IDF-CONVITE-015 | Compartilhar convite no web-app | [sugestão IDF-P-17] | rascunho |
+| RF-IDF-CONVITE-015 | Compartilhar convite no web-app | (decidido em 2026-12-08, PQ-035) | rascunho |
 
 ## Documentos
 

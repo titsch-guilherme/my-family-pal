@@ -47,7 +47,7 @@ sequenceDiagram
 **Caminhos alternativos**
 - A1 — no passo 2, o administrador marca "É menor de idade": o botão vira "Adicionar à família" e o fluxo segue `FL-IDF-MEMBRO-01`.
 - A2 — no passo 6, o administrador fecha a folha sem enviar: o membro continua "Pendente"; o convite pode ser compartilhado de novo (`FL-IDF-CONVITE-04`).
-- A3 — no web-app sem compartilhamento do sistema: no passo 5, o app mostra o link com "Copiar link" [sugestão IDF-P-17].
+- A3 — no web-app sem compartilhamento do sistema: no passo 5, o app mostra o link com "Copiar link" (decidido em 2026-12-08, PQ-035).
 
 **Erros**
 - E1 — no passo 4, falha de rede: mensagem de erro; formulário preservado; nada é criado.

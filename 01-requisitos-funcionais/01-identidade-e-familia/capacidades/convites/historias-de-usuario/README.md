@@ -211,7 +211,7 @@ Cenário: Convite válido
   E vê que, ao continuar, concorda com os Termos de Uso e a Política de Privacidade
   E não vê nenhum outro dado da família (membros, cardápio, saúde)
 
-Cenário: Sem recusa explícita [sugestão IDF-P-15]
+Cenário: Sem recusa explícita (decidido em 2026-12-08, PQ-034)
   Dado que o convidado está na tela de aceite
   Então não há botão "Recusar"; ele pode apenas fechar a tela
 ```
@@ -329,7 +329,7 @@ Cenário: Conta já participa de família
   E a tela explica que essa conta já está em uma família e que é preciso usar outra conta ou pedir ajuda ao responsável
 ```
 
-### RF-IDF-CONVITE-015 — Compartilhar convite no web-app [sugestão IDF-P-17]
+### RF-IDF-CONVITE-015 — Compartilhar convite no web-app (decidido em 2026-12-08, PQ-035)
 
 **Como** administrador usando o web-app, **quero** compartilhar o convite mesmo no computador, **para** não depender do celular.
 
