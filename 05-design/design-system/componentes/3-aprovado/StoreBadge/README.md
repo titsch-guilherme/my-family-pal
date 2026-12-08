@@ -8,7 +8,7 @@ aprovado_em: 2026-12-08
 ---
 # StoreBadge
 
-Marcador dos **selos oficiais** das lojas ("Disponível no Google Play", "Baixar na App Store"). Promove a moldura `proto-store-badge` do protótipo de convite ([ConviteWeb](../../../../telas/2-em-revisao/identidade-e-familia/ConviteWeb/README.md)) a componente, porque a landing usa o par em várias páginas. **Rascunho.**
+Marcador dos **selos oficiais** das lojas ("Disponível no Google Play", "Baixar na App Store"). Promove a moldura `proto-store-badge` do protótipo de convite ([ConviteWeb](../../../../telas/3-aprovado/identidade-e-familia/ConviteWeb/README.md)) a componente, porque a landing usa o par em várias páginas. **Rascunho.**
 
 Prévia: [`preview.html`](preview.html). Classes `mfp-store-badges` (grupo) e `mfp-store-badge` (`__icon`, `__small`).
 
@@ -22,7 +22,7 @@ Em produção, **o selo é a arte oficial** de cada loja (Google Play badge e "D
 
 ## Estados
 
-Padrão, hover (camada de 12% de `text-inverse`), foco (anel global). Sem estado desativado: se a loja ainda não tem o app, o selo não aparece (ver o estado `pre-lancamento` da [LandingInicio](../../../../telas/3-aprovado/landing-page/LandingInicio/README.md)).
+Padrão, hover (camada de 12% de `text-inverse`), foco (anel global). Sem estado desativado: se a loja ainda não tem o app, o selo não aparece (ver o estado `lista-de-espera`, padrão, da [LandingInicio](../../../../telas/3-aprovado/landing-page/LandingInicio/README.md)).
 
 ## Tokens usados
 

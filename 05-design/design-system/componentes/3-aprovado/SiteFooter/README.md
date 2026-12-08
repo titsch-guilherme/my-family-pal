@@ -16,7 +16,7 @@ Prévia: [`preview.html`](preview.html). Classes em [`../../mfp-components.css`]
 
 1. **Marca:** `logotipo-horizontal-escuro.svg` (nome claro) nos dois temas, porque o fundo é sempre escuro; assinatura em Fraunces ("A rotina da família, num só lugar." / "The family routine, all in one place.").
 2. **Colunas** (`__cols`): Produto, Legal, Idioma. Cada uma é um `<nav aria-labelledby>`.
-3. **Legal:** Política de privacidade, Termos de uso, Excluir sua conta e o botão **Preferências de cookies**, que reabre o [ConsentBanner](../ConsentBanner/README.md).
+3. **Legal:** Política de privacidade (`/privacy/`), Termos de uso (`/terms/`), Excluir sua conta (`/delete-account/`), com o prefixo `/pt-br/` em pt-BR e os mesmos caminhos em inglês, e o botão **Preferências de cookies**, que reabre o [ConsentBanner](../ConsentBanner/README.md).
 4. **Idioma:** os dois idiomas pelo nome, com `lang` e `aria-current="true"` no atual.
 5. **Linha legal** (`__legal`): direitos e a frase "não faz orientação médica nem nutricional".
 

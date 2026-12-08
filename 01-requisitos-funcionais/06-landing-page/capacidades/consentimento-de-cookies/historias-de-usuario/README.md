@@ -126,11 +126,11 @@ Cenário: Dar o consentimento depois
   Então a medição passa a ser carregada
 ```
 
-### RF-LND-COOKIES-005 — Escolha lembrada e renovada [sugestão LND-P-10]
+### RF-LND-COOKIES-005 — Escolha lembrada e renovada
 
 **Como** visitante, **quero** que a minha escolha seja lembrada, **para** não responder a cada visita.
 
-- Origem: [sugestão LND-P-10] (validade e compartilhamento com o `web-app` em aberto na PQ-201). Regras: `RN-LND-COOKIES-007`, `RN-LND-COOKIES-008`.
+- Origem: (decidido em 2026-12-08, LND-P-10) (validade de 12 meses e escolha compartilhada com o `web-app`, PQ-201). Regras: `RN-LND-COOKIES-007`, `RN-LND-COOKIES-008`.
 - Tela: nenhuma específica.
 - Componentes: landing-page, web-app.
 

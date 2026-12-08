@@ -59,7 +59,7 @@ export function buildRobots(origin: string = DEFAULT_SITE_ORIGIN): string {
   return `User-agent: *\nAllow: /\nDisallow: /invite/\nDisallow: /app/\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`;
 }
 
-/** Caminho do arquivo de saída: `/recursos/` → `recursos/index.html`; `/` → `index.html`; `null` → `404.html`. */
+/** Caminho do arquivo de saída: `/features/` → `features/index.html`; `/` → `index.html`; `null` → `404.html`. */
 export function outputFile(prerender: string | null): string {
   if (prerender === null) return '404.html';
   return `${prerender.replace(/^\/+/, '')}index.html`;

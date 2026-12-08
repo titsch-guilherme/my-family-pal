@@ -1,6 +1,6 @@
 ---
 id: CAP-LND-COOKIES
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/06-landing-page, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 02-requisitos-nao-funcionais/02-por-componente/landing-page]
 afeta: [landing-page, web-app]
 atualizado: 2026-12-08
@@ -10,7 +10,7 @@ atualizado: 2026-12-08
 
 ## Resumo
 
-Na primeira visita, a landing pergunta ao visitante se ele aceita a medição de uso (Google Analytics 4). Nada que não seja essencial é carregado antes da resposta, recusar é tão fácil quanto aceitar e a escolha pode ser revista a qualquer momento pelo rodapé. A landing funciona por completo sem consentimento. Ferramenta, validade da escolha e compartilhamento com o `web-app` estão em aberto (PQ-201, LND-P-10).
+Na primeira visita, a landing pergunta ao visitante se ele aceita a medição de uso (Google Analytics 4). Nada que não seja essencial é carregado antes da resposta, recusar é tão fácil quanto aceitar e a escolha pode ser revista a qualquer momento pelo rodapé. A landing funciona por completo sem consentimento. Aviso próprio, escolha válida por 12 meses e compartilhada com o `web-app` na mesma origem (decidido em 2026-12-08, LND-P-10, PQ-201).
 
 ## Atores
 
@@ -24,7 +24,7 @@ Visitante.
 | RF-LND-COOKIES-002 | Aceitar ou recusar com o mesmo esforço | `RNF-PRIV-014` | aprovado |
 | RF-LND-COOKIES-003 | Medição só depois do consentimento | `RNF-OBS-009`; `RNF-LANDING-PRIV-001`; decisão do responsável (GA4, 2026-12-07) | aprovado |
 | RF-LND-COOKIES-004 | Rever a escolha pelo rodapé | pedido; `RNF-PRIV-014` (revogável) | aprovado |
-| RF-LND-COOKIES-005 | Escolha lembrada e renovada [sugestão LND-P-10] | [sugestão LND-P-10] | aprovado |
+| RF-LND-COOKIES-005 | Escolha lembrada e renovada | (decidido em 2026-12-08, LND-P-10) | aprovado |
 | RF-LND-COOKIES-006 | Landing completa sem consentimento | `RNF-PRIV-014`; `RNF-LANDING-ESCAL-001` | aprovado |
 
 ## Documentos

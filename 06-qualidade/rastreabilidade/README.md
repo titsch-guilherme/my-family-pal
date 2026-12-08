@@ -288,7 +288,7 @@ Contratos: a **API administrativa** (`admin.my-family-pal.com/api/*`, ver `03-ar
 
 ### 1.6 Landing page (`RF-LND-*`)
 
-Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md), todo `proposto` (iteração 2026-12-08). A landing é pública e sem login: **nenhuma linha tem ferramenta do assistente** e quase nenhuma tem contrato (a única chamada à API da landing é `QRY-GetInvitePreview`, da página de convite, que pertence a `RF-IDF-CONVITE-004`). Tela: nome da pasta em `05-design/telas/1-rascunho/landing-page/<Tela>/` (rascunho). A lista de espera é **hipótese** (PQ-009, PQ-232): os contratos propostos estão no [`catalogo-lista-de-espera.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md) e no [ADR-0037](../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md) (`proposto`, condicional à PQ-009), com schemas em `codigo/contratos/waitlist/`.
+Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md), aprovado na revisão r01 de 2026-12-08 (`conteudo-legal` em retrabalho; rotas e URLs em inglês, `RNF-I18N-010`). A landing é pública e sem login: **nenhuma linha tem ferramenta do assistente** e quase nenhuma tem contrato (a única chamada à API da landing é `QRY-GetInvitePreview`, da página de convite, que pertence a `RF-IDF-CONVITE-004`). Tela: nome da pasta em `05-design/telas/3-aprovado/landing-page/<Tela>/`. A lista de espera é o modo em que a landing é lançada (PQ-009 e PQ-232 decididas em 2026-12-08; inscrição sem data de vencimento; aviso de lançamento é requisito futuro, PQ-238): os contratos estão no [`catalogo-lista-de-espera.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md) e no [ADR-0037](../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md) (aprovado), com schemas em `codigo/contratos/waitlist/`.
 
 #### Página inicial (`pagina-inicial`)
 
@@ -296,12 +296,12 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 |---|---|---|---|---|---|---|---|
 | RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | land, web | — | RNF-LANDING-USAB-001, RNF-LANDING-I18N-001 | ADR-0003 | LandingInicio (cabeçalho em todas) | NI |
 | RF-LND-INICIO-002 | Proposta de valor e chamada principal (hero) | land | — | RNF-LANDING-DESEMP-001, RNF-LANDING-DESEMP-002 | ADR-0004, ADR-0027 | LandingInicio | NI |
-| RF-LND-INICIO-003 | Obter o app conforme o dispositivo [sugestão LND-P-07] | land, web | — | RNF-LANDING-USAB-001 | ADR-0003 | LandingInicio | NI |
+| RF-LND-INICIO-003 | Obter o app conforme o dispositivo | land, web | — | RNF-LANDING-USAB-001 | ADR-0003 | LandingInicio | NI |
 | RF-LND-INICIO-004 | Como funciona em 3 passos | land | — | RNF-LANDING-SEO-001 | — | LandingInicio | NI |
 | RF-LND-INICIO-005 | Módulos do produto | land | — | RNF-LANDING-SEO-001 | — | LandingInicio | NI |
 | RF-LND-INICIO-006 | Destaque do assistente AI Native | land | — | RNF-LANDING-SEO-001 | ADR-0017 | LandingInicio | NI |
-| RF-LND-INICIO-007 | Privacidade e menores | land | — | RNF-PRIV-011, RNF-PRIV-016 | — | LandingInicio | NI |
-| RF-LND-INICIO-008 | Em breve: módulos futuros [sugestão LND-P-06] | land | — | RNF-LANDING-SEO-001 | — | LandingInicio | NI |
+| RF-LND-INICIO-007 | Privacidade e dependentes | land | — | RNF-PRIV-011, RNF-PRIV-016 | — | LandingInicio | NI |
+| RF-LND-INICIO-008 | Em breve: módulos futuros | land | — | RNF-LANDING-SEO-001 | — | LandingInicio | NI |
 | RF-LND-INICIO-009 | Perguntas frequentes | land | — | RNF-LANDING-DESEMP-002, RNF-LANDING-USAB-001 | — | LandingInicio | NI |
 | RF-LND-INICIO-010 | Chamada final | land | — | RNF-LANDING-USAB-001 | — | LandingInicio | NI |
 | RF-LND-INICIO-011 | Rodapé | land | — | RNF-PRIV-011, RNF-PRIV-014 | — | LandingInicio (rodapé em todas) | NI |
@@ -325,7 +325,7 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 | RF-LND-LEGAL-002 | Termos de uso públicos | land, and, ios, web | — | RNF-PRIV-011 | — | LandingPrivacidade (modelo) | NI |
 | RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | land, id-fam | — | RNF-PRIV-011, RNF-I18N-003 | — | LandingPrivacidade | NI |
 | RF-LND-LEGAL-004 | Página pública de exclusão de conta | land, web | — (exclusão por CMD-DeleteUserAccount no web-app, RF-IDF-AUTH-010) | RNF-PRIV-006, RNF-PRIV-012 | ADR-0015 | LandingExcluirConta | NI |
-| RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | land, and, ios, web | — | RNF-PRIV-011, RNF-LANDING-COMPAT-001 | ADR-0003 | n/p | NI |
+| RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | land, and, ios, web | — | RNF-PRIV-011, RNF-LANDING-COMPAT-001, RNF-I18N-010 | ADR-0003 | n/p | NI |
 
 #### Consentimento de cookies (`consentimento-de-cookies`)
 
@@ -335,7 +335,7 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 | RF-LND-COOKIES-002 | Aceitar ou recusar com o mesmo esforço | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado aviso) | NI |
 | RF-LND-COOKIES-003 | Medição só depois do consentimento | land | — | RNF-OBS-009, RNF-PRIV-008, RNF-LANDING-PRIV-001, RNF-LANDING-MANUT-001 | ADR-0012, ADR-0014, ADR-0023 | LandingInicio (estado recusado) | NI |
 | RF-LND-COOKIES-004 | Rever a escolha pelo rodapé | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (painel de preferências) | NI |
-| RF-LND-COOKIES-005 | Escolha lembrada e renovada [sugestão LND-P-10] | land, web | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado preferencias) | NI |
+| RF-LND-COOKIES-005 | Escolha lembrada e renovada | land, web | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado preferencias) | NI |
 | RF-LND-COOKIES-006 | Landing completa sem consentimento | land | — | RNF-PRIV-014, RNF-LANDING-ESCAL-001 | — | LandingInicio (estado recusado) | NI |
 
 #### Idioma e região (`idioma-e-regiao`)
@@ -343,22 +343,22 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
 | RF-LND-IDIOMA-001 | Todo o conteúdo em en-US e pt-BR | land | — | RNF-I18N-001, RNF-LANDING-I18N-001 | — | todas | NI |
-| RF-LND-IDIOMA-002 | Idioma da primeira visita [sugestão LND-P-02] | land | — | RNF-LANDING-I18N-001 | — | LandingInicio (estado sugestao-idioma) | NI |
+| RF-LND-IDIOMA-002 | Idioma da primeira visita | land | — | RNF-LANDING-I18N-001 | — | LandingInicio (estado sugestao-idioma) | NI |
 | RF-LND-IDIOMA-003 | Trocar o idioma na mesma página | land | — | RNF-LANDING-I18N-001 | — | todas (cabeçalho e rodapé) | NI |
-| RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores [sugestão LND-P-02] | land | — | RNF-LANDING-I18N-001, RNF-LANDING-SEO-001 | ADR-0003 | LandingInicio | NI |
-| RF-LND-IDIOMA-005 | Idioma levado ao app [sugestão LND-P-02] | land, web | — | RNF-I18N-001 | — | LandingInicio | NI |
+| RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores | land | — | RNF-LANDING-I18N-001, RNF-LANDING-SEO-001, RNF-I18N-010 | ADR-0003 | LandingInicio | NI |
+| RF-LND-IDIOMA-005 | Idioma levado ao app | land, web | — | RNF-I18N-001 | — | LandingInicio | NI |
 | RF-LND-IDIOMA-006 | Selos das lojas e formatos por idioma | land | — | RNF-I18N-003 | — | LandingInicio, LandingPrivacidade | NI |
 
 #### Lista de espera (`lista-de-espera`, hipótese)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-ESPERA-001 | Modo lista de espera no lugar dos selos das lojas [sugestão LND-P-01] | land | — | RNF-LANDING-ESCAL-001 | ADR-0013 | LandingInicio (estado lista de espera) | NI |
-| RF-LND-ESPERA-002 | Inscrever o e-mail [sugestão LND-P-01] | land, espera | CMD-JoinWaitlist, EVT-WaitlistSignupRequested (proposto, catálogo `servico-lista-de-espera`; PQ-232) | RNF-PRIV-004, RNF-LANDING-PRIV-001 | ADR-0037 (proposto; condicional à PQ-009) | LandingInicio (estado lista de espera) | NI |
-| RF-LND-ESPERA-003 | Informar o uso do e-mail e registrar o consentimento [sugestão LND-P-01] | land, espera | CMD-JoinWaitlist, CMD-ConfirmWaitlistEmail, EVT-WaitlistSignupConfirmed (proposto; PQ-232) | RNF-PRIV-001, RNF-PRIV-004, RNF-PRIV-016 | ADR-0037 (proposto; condicional à PQ-009) | LandingInicio (estado lista de espera) | NI |
-| RF-LND-ESPERA-004 | Confirmar o e-mail [sugestão LND-P-01] | land, espera | CMD-ConfirmWaitlistEmail, EVT-WaitlistSignupRequested, EVT-WaitlistSignupConfirmed (proposto; PQ-232) | RNF-PRIV-004 | ADR-0037 (proposto; condicional à PQ-009) | LandingListaDeEspera | NI |
-| RF-LND-ESPERA-005 | Sair da lista [sugestão LND-P-01] | land, espera | CMD-LeaveWaitlist, EVT-WaitlistEntryRemoved (proposto; PQ-232) | RNF-PRIV-006 | ADR-0037 (proposto; condicional à PQ-009) | LandingListaDeEspera | NI |
-| RF-LND-ESPERA-006 | Aviso de lançamento e fim do modo lista de espera [sugestão LND-P-01] | land, espera | CMD-StartWaitlistLaunchNotice, EVT-WaitlistLaunchNoticeStarted, EVT-WaitlistLaunchNoticeSent (proposto; PQ-232) | RNF-PRIV-007 | ADR-0037 (proposto; condicional à PQ-009) | EmailListaDeEspera | NI |
+| RF-LND-ESPERA-001 | Modo lista de espera no lugar dos selos das lojas | land | — | RNF-LANDING-ESCAL-001 | ADR-0013 | LandingInicio (estado lista de espera) | NI |
+| RF-LND-ESPERA-002 | Inscrever o e-mail | land, espera | CMD-JoinWaitlist, EVT-WaitlistSignupRequested (catálogo `servico-lista-de-espera`) | RNF-PRIV-004, RNF-LANDING-PRIV-001 | ADR-0037 | LandingInicio (estado lista de espera) | NI |
+| RF-LND-ESPERA-003 | Informar o uso do e-mail e registrar o consentimento | land, espera | CMD-JoinWaitlist, CMD-ConfirmWaitlistEmail, EVT-WaitlistSignupConfirmed | RNF-PRIV-001, RNF-PRIV-004, RNF-PRIV-016 | ADR-0037 | LandingInicio (estado lista de espera) | NI |
+| RF-LND-ESPERA-004 | Confirmar o e-mail | land, espera | CMD-ConfirmWaitlistEmail, EVT-WaitlistSignupRequested, EVT-WaitlistSignupConfirmed | RNF-PRIV-004 | ADR-0037 | LandingListaDeEspera | NI |
+| RF-LND-ESPERA-005 | Sair da lista | land, espera | CMD-LeaveWaitlist, EVT-WaitlistEntryRemoved | RNF-PRIV-006 | ADR-0037 | LandingListaDeEspera | NI |
+| RF-LND-ESPERA-006 | Fim do modo lista de espera e retenção da inscrição | land, espera | nenhum (aviso de lançamento e contratos `*LaunchNotice*` reservados para requisito futuro, PQ-238) | RNF-PRIV-007 | ADR-0037 | n/p | NI |
 
 #### Página não encontrada (`pagina-nao-encontrada`)
 
@@ -443,6 +443,8 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-COMPAT-007 | Runtime de produção na mesma major do toolchain | Conferência de versão no job e na IaC | PR (job) + revisão de IaC (`nodejs26.x` ou imagem) |
 | RNF-COMPAT-008 | Shell e remotes do `web-app` implantados em momentos diferentes | Contrato de remote (`assertFeatureModule`) + E2E com remote de versão anterior | PR do remote/shell; dev |
 | RNF-MANUT-014 | Verificação mobile local com evidência no PR; CI sem Mac nem emulador | Seção "Evidências" do template da aplicação | Revisão do PR (portão G1L); estrutura de `.github/workflows` (ADR-0036) |
+| RNF-MANUT-015 | (HARD) Código em inglês: identificadores, arquivos, rotas, logs, comentários e commits | Revisão de PR (checklist do template); testes de rotas por app | PR |
+| RNF-I18N-010 | (HARD) URLs, slugs e âncoras em inglês; en-US sem prefixo, pt-BR sob `/pt-br/` com os mesmos slugs | Teste de rotas do app (ex.: `codigo/apps/landing-page/tests/prerender.test.tsx`); auditoria de requisitos | PR (Vitest do app) |
 | RNF-CUSTOS-009/010 | Orçamento `dev` US$ 20 e `prod` US$ 50; custos fixos aceitos listados | Budgets e lista de fixos em IaC | `cdk synth`/`cdk-nag` em PR; revisão mensal |
 | RNF-CUSTOS-011 | Dashboard de custos | Painel versionado em IaC (camada 1) e visão do backoffice (camada 2) | Snapshot de IaC em PR; revisão mensal ([`07-devops/operacao`](../../07-devops/operacao/README.md)) |
 

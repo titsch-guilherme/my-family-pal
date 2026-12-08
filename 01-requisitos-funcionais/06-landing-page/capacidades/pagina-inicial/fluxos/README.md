@@ -41,12 +41,12 @@ flowchart LR
 
 **Caminhos alternativos**
 - A1: no passo 2, o visitante ignora o aviso: a página continua utilizável e a medição não é carregada (`RN-LND-COOKIES-003`).
-- A2: no passo 3, o visitante toca em "Saiba mais" num módulo: vai para `/recursos/` na seção do módulo (`FL-LND-RECURSOS-01`) e, de lá, segue para o passo 4.
+- A2: no passo 3, o visitante toca em "Saiba mais" num módulo: vai para `/features/` na seção do módulo (`FL-LND-RECURSOS-01`) e, de lá, segue para o passo 4.
 - A3: no passo 4, o visitante está num computador: toca em "Usar no navegador" e vai para `/app/`, onde o `web-app` mostra o login com Google (`RF-IDF-AUTH-009`).
 - A4: no passo 4, o visitante prefere o navegador no celular: toca em "Usar no navegador" e segue como em A3.
 - A5: no passo 3, o visitante troca o idioma: a mesma página abre no outro idioma, na mesma seção (`FL-LND-IDIOMA-02`).
 - A6: a landing está no modo lista de espera: no passo 4, no lugar dos selos, o visitante se inscreve (`FL-LND-ESPERA-01`).
-- A7: o visitante abre uma pergunta frequente sobre exclusão de conta: segue o link para `/excluir-conta/` (`FL-LND-LEGAL-02`).
+- A7: o visitante abre uma pergunta frequente sobre exclusão de conta: segue o link para `/delete-account/` (`FL-LND-LEGAL-02`).
 
 **Erros**
 - E1: no passo 4, a ficha da loja não está disponível no país do visitante: a loja mostra a indisponibilidade; a landing não trata esse caso e o visitante pode voltar e usar "Usar no navegador".

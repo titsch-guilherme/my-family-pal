@@ -39,9 +39,9 @@ Políticas do CloudFront: `CachingOptimized` (gerenciada) nos comportamentos de 
 
 ## 3. SPA fallback (só onde há SPA)
 
-- **web-app**: CloudFront Function de viewer request no comportamento `/app/*`. Se a URI não tem extensão de arquivo (ex.: `/app/familia/membros`), reescreve para `/app/index.html`. Arquivos inexistentes com extensão retornam 404 de verdade.
+- **web-app**: CloudFront Function de viewer request no comportamento `/app/*`. Se a URI não tem extensão de arquivo (ex.: `/app/family/members`), reescreve para `/app/index.html`. Arquivos inexistentes com extensão retornam 404 de verdade.
 - **web-admin-app**: a mesma função no comportamento default do host `admin.D`.
-- **landing**: não é SPA. Páginas pré-renderizadas (SEO) viram `.../index.html`; a função do default reescreve `/sobre` → `/sobre/index.html` e `/invite/*` → `/invite/index.html`.
+- **landing**: não é SPA. Páginas pré-renderizadas (SEO) viram `.../index.html`; a função do default reescreve `/features` → `/features/index.html` e `/invite/*` → `/invite/index.html`.
 - Proibido usar *custom error responses* (403/404 → `index.html`) na distribuição principal: eles valem para todos os comportamentos e transformariam erros da `/api` e do `/agent` em HTML com status 200.
 
 CloudFront Functions estão incluídas no plano flat-rate e custam centavos no modelo pay-as-you-go; Lambda@Edge não é necessário.

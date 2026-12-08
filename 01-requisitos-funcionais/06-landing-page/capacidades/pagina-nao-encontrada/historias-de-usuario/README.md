@@ -22,7 +22,7 @@ Tela: `05-design/telas/3-aprovado/landing-page/Landing404/`.
 
 ```gherkin
 Cenário: Endereço inexistente
-  Dado que o visitante abre https://my-family-pal.com/pagina-que-nao-existe
+  Dado que o visitante abre https://{domínio do ambiente}/page-that-does-not-exist
   Então a resposta tem o código 404
   E a página mostra o cabeçalho e o rodapé da landing
   E mostra "Não encontramos esta página" com uma frase de orientação
@@ -54,6 +54,6 @@ Cenário: Link de convite
   E não vê o 404 da landing
 
 Cenário: Endereço do app
-  Dado que o visitante abre https://my-family-pal.com/app/qualquer-coisa
+  Dado que o visitante abre https://my-family-pal.com/app/anything
   Então a resposta vem do web-app, que trata as próprias rotas inexistentes
 ```

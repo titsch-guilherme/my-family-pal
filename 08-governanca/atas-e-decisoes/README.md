@@ -3,7 +3,7 @@ id: GOV-ATAS
 status: rascunho
 deriva_de: [AGENTS.md, 09-memoria-multi-sessao, 98-prompt/2026-12-07-003-apps-arch.md]
 afeta: [08-governanca]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # Atas e decisões
@@ -24,6 +24,7 @@ Uma ata por iteração de trabalho, no formato `AAAA-MM-DD-iteracao-NN.md` (ou `
 | [`2026-12-07-iteracao-05.md`](2026-12-07-iteracao-05.md) | 5 (prompt `98-prompt/2026-12-07-001-initial-review.md`) | Domínio `my-family-pal.com`, ambientes, AWS multi-conta, Cognito, mobile (minSdk 30, iOS 26), dark mode/foldable/tablet, código em `codigo/`; 30 ADRs propostos |
 | [`2026-12-07-iteracao-06.md`](2026-12-07-iteracao-06.md) | 6 (prompt `98-prompt/2026-12-07-003-apps-arch.md`) | Arquitetura modular dos apps (`core`/`feature`), frontends React hexagonais com microfrontends no `web-app`, microsserviços Fastify com template, monorepo pnpm e fundação de código; ADRs 0031 a 0034 propostos; 20 decisões técnicas dos agentes a aprovar |
 | [`2026-12-07-revisao-do-responsavel.md`](2026-12-07-revisao-do-responsavel.md) | 7 (revisão do responsável; `99-temp/brief-iteracao-7.md`) | ADRs 0001, 0003–0023 e 0025–0030 aprovados; ADR-0002 com região `us-east-1`; 29 PQs respondidas; testes de dispositivo só locais com evidência no PR; ambiente local completo e workflows (ADR-0035 e ADR-0036 propostos); adiados: ADR-0024, módulos de RF 01–05, PQ-046/050/054/063 |
+| [`2026-12-08-revisao-r01-landing-page.md`](2026-12-08-revisao-r01-landing-page.md) | Revisão r01 de `06-landing-page` | Módulo aprovado; LND-P-01 a LND-P-13 decididas (landing lançada antes do app em modo lista de espera, inscrição sem vencimento, contato `support@my-family-pal.com`); `conteudo-legal` e `RF-LND-LEGAL-004` rejeitados: URLs em inglês e regra HARD de código em inglês |
 
 ## Regras
 

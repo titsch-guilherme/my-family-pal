@@ -27,13 +27,21 @@ Entrada: login com conta Google (por enquanto; e-mail e senha, vínculo de conta
 | Nuvem | AWS, contas separadas por ambiente, serviços gerenciados, escala horizontal, custo tendendo a zero sem uso |
 | Identidade | Amazon Cognito com Google federado; managed login em aba do navegador aceito; plano Essentials. Futuro (backlog): e-mail e senha, vincular conta Google e criar senha (PQ-059) |
 | Região AWS | `us-east-1` como primária (inclusive inferência do LLM, por enquanto) — ADR-0002 |
-| Mercado e idiomas | EUA primário, Brasil secundário; público: famílias com crianças que pedem gestão ativa. Multi-idioma desde o início (en-US e pt-BR), unidade de medida configurável com armazenamento em SI; catálogo de alimentos dos EUA primeiro |
+| Mercado e idiomas | EUA primário, Brasil secundário; público: famílias com crianças que pedem gestão ativa. Multi-idioma desde o início (en-US primário e pt-BR secundário; ver 2026-12-08), unidade de medida configurável com armazenamento em SI; catálogo de alimentos dos EUA primeiro |
 | Custos | AWS Budgets: `dev` US$ 20/mês, `prod` US$ 50/mês; custos fixos inevitáveis aceitos; LLM: meta US$ 1 e teto US$ 3 por família/mês; dashboard de custos |
 | Ambiente `dev` | Só contas Google convidadas (WAF/allowlist possível) |
 | IaC | AWS CDK (TypeScript) |
 | Testes e CI | Testes com emulador/simulador e builds de loja rodam **localmente**, com **evidência anexada ao PR**; a CI roda só o que não depende de Mac/emulador. Template de PR por aplicação = Definition of Done. iOS local com o MCP do Xcode. Ambiente local completo para mudanças transversais (ADR-0035, ADR-0036) |
 | Permissões entre adultos | Todos os adultos da família veem e editam as informações uns dos outros; dependentes ficam com os responsáveis (todos os administradores) |
 | Código | Todo código fica em `codigo/`; `04-componentes` só tem documentação (ADR-0030) |
+
+### Decisões do responsável (2026-12-08)
+
+| Tema | Decisão |
+|---|---|
+| **Código e URLs em inglês (HARD)** | Todo o código é gerado em inglês: identificadores, nomes de arquivos e pastas de código, rotas e URLs (slugs e âncoras), chaves de i18n, contratos, eventos, logs, comentários e mensagens de commit. A documentação continua em português. Textos de interface ficam nos arquivos de tradução (en-US e pt-BR). `RNF-MANUT-015`, `RNF-I18N-010`; origem: revisão r01 de `06-landing-page` ([ata](08-governanca/atas-e-decisoes/2026-12-08-revisao-r01-landing-page.md)) |
+| Idiomas do produto | **en-US é o idioma primário** (EUA são o mercado primário) e pt-BR o secundário. Nas URLs públicas, en-US não tem prefixo e pt-BR usa `/pt-br/` com os **mesmos** slugs em inglês (ex.: `/features/` e `/pt-br/features/`); slug traduzido não é aceito |
+| Landing page | Lançada **antes** do app, no modo lista de espera, como primeiro artefato do produto; inscrição sem data de vencimento; aviso de lançamento será um requisito futuro (PQ-238). Contato público: `support@my-family-pal.com` |
 
 ADRs **aprovados** pelo responsável em 2026-12-07: 0001–0023 e 0025–0030 (0002 com a região `us-east-1`). **Adiado:** ADR-0024 (provedor de LLM). **Aguardando revisão:** 0031–0036. Índice em `03-arquitetura/01-sistema/02-decisoes-adr/README.md`; adiados e pendências com gatilho de retomada em `09-memoria-multi-sessao/decisoes-adiadas.md`.
 
@@ -242,7 +250,7 @@ atualizado: 2026-12-07
 - Cada pasta tem um `README.md`. Mantenha-o curto e fiel ao conteúdo. **Exceção:** `.github/` e `.github/PULL_REQUEST_TEMPLATE/` não têm README (o GitHub mostraria `.github/README.md` no lugar do README da raiz, e todo `.md` em `PULL_REQUEST_TEMPLATE/` vira template); a documentação deles está no ADR-0036 e em `.github/workflows/README.md`.
 - Linke em vez de copiar: uma informação tem **uma casa**; as outras pastas apontam para ela.
 - Prefixos numéricos indicam ordem relevante; pastas iniciadas por `_` são modelos ou itens compartilhados.
-- Escreva a documentação em português; identificadores, nomes de código e contratos em inglês ou no padrão da linguagem do componente.
+- Escreva a documentação em português. **Regra HARD:** todo o código é em inglês (identificadores, nomes de arquivos de código, rotas e URLs, slugs e âncoras, contratos, logs, comentários e mensagens de commit; `RNF-MANUT-015`). Requisitos, telas e fluxos que citam uma URL usam o slug em inglês; pt-BR é só um idioma de apresentação, sob o prefixo `/pt-br/` (`RNF-I18N-010`).
 - URLs de exemplo usam o domínio real: `https://my-family-pal.com/...` (prod) e `https://dev.my-family-pal.com/...` (dev).
 - **Dados sensíveis:** saúde, medicação, finanças e dados de dependentes. Qualquer documento que os trate deve apontar para `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 
@@ -274,5 +282,6 @@ atualizado: 2026-12-07
 - [ ] Perguntas novas registradas em `08-governanca/backlog/perguntas-em-aberto.md`?
 - [ ] Log da iteração e `RESUMO.md` atualizados em `09-memoria-multi-sessao`? Decisões adiadas registradas em `decisoes-adiadas.md`?
 - [ ] PR com o template da aplicação e, se houve teste local (emulador, simulador, ambiente local), evidências anexadas?
+- [ ] Código, rotas, URLs e mensagens de commit em inglês (`RNF-MANUT-015`, `RNF-I18N-010`)?
 - [ ] Nenhuma invariante violada?
 

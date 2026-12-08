@@ -13,15 +13,15 @@ atualizado: 2026-12-08
 - Ator principal: visitante ou usuário.
 - Requisitos: RF-LND-LEGAL-001, RF-LND-LEGAL-002, RF-LND-LEGAL-003.
 - Pré-condições: nenhuma.
-- Gatilho: toca em "Política de privacidade" ou "Termos de uso" no rodapé da landing, no aceite do primeiro acesso, no aviso de menor ou na ficha da loja.
+- Gatilho: toca em "Política de privacidade" ou "Termos de uso" no rodapé da landing, no aceite do primeiro acesso, no aviso ao marcar "É dependente" ou na ficha da loja.
 
 **Caminho feliz**
-1. A página do texto abre no idioma da origem (ou no idioma escolhido na landing).
+1. A página do texto abre no domínio do ambiente de origem (prod ou dev), no idioma da origem (ou no idioma escolhido na landing).
 2. A pessoa vê versão, data de vigência e índice.
 3. A pessoa lê ou vai direto a uma seção pelo índice.
 
 **Caminhos alternativos**
-- A1: no passo 1, o link traz uma âncora (ex.: `#menores`): a página abre nessa seção.
+- A1: no passo 1, o link traz uma âncora (ex.: `#dependents`): a página abre nessa seção.
 - A2: no passo 2, a pessoa troca o idioma: o mesmo texto, na mesma versão, abre no outro idioma.
 - A3: a pessoa veio do app: depois de ler, volta ao app pelo navegador do sistema; a landing não interfere no aceite.
 
@@ -36,7 +36,7 @@ atualizado: 2026-12-08
 - Ator principal: usuário existente (com ou sem o app instalado).
 - Requisitos: RF-LND-LEGAL-004, RF-IDF-AUTH-010.
 - Pré-condições: nenhuma.
-- Gatilho: abre `/excluir-conta/` pela ficha da loja, pelo rodapé ou pelas perguntas frequentes.
+- Gatilho: abre `/delete-account/` pela ficha da loja, pelo rodapé ou pelas perguntas frequentes.
 
 **Caminho feliz**
 1. A página explica o passo a passo no app e no navegador e o que é excluído.
@@ -47,7 +47,7 @@ atualizado: 2026-12-08
 **Caminhos alternativos**
 - A1: no passo 2, a pessoa tem o app instalado e prefere excluir por lá: segue o passo a passo no app.
 - A2: no passo 1, a pessoa quer remover o perfil de um filho: a página orienta o caminho da tela Família (`RF-IDF-FAMILIA-007`).
-- A3: no passo 3, a pessoa não consegue mais entrar com a conta Google: usa o contato público (PQ-234) [sugestão LND-P-03].
+- A3: no passo 3, a pessoa não consegue mais entrar com a conta Google: escreve para o contato público `support@my-family-pal.com` (decidido em 2026-12-08, LND-P-03, PQ-234).
 
 **Erros**
 - E1: no passo 3, o `web-app` está indisponível: o erro é tratado pelo `web-app`; a página da landing continua disponível com o passo a passo.

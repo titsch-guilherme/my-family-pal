@@ -8,13 +8,13 @@ atualizado: 2026-12-08
 
 # historias-de-usuario — lista-de-espera
 
-Hipótese: todos os requisitos dependem da PQ-009 e da PQ-232. Arquitetura proposta (sem decisão): [ADR-0037](../../../../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md) e contratos em [`catalogo-lista-de-espera.md`](../../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md). Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (estado "lista de espera"). Fluxo: `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/` (caminho alternativo).
+Decidido em 2026-12-08 (LND-P-01; PQ-009 e PQ-232): a landing é lançada antes do app, no modo lista de espera; a inscrição confirmada não vence; o aviso de lançamento é requisito futuro (PQ-238). Arquitetura (aprovada): [ADR-0037](../../../../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md) e contratos em [`catalogo-lista-de-espera.md`](../../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md). Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (estado "lista de espera"). Fluxo: `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/` (caminho alternativo).
 
-### RF-LND-ESPERA-001 — Modo lista de espera no lugar dos selos das lojas [sugestão LND-P-01]
+### RF-LND-ESPERA-001 — Modo lista de espera no lugar dos selos das lojas
 
 **Como** equipe do produto, **quero** publicar a landing antes do app estar nas lojas, mostrando uma inscrição no lugar dos selos, **para** reunir famílias interessadas desde já.
 
-- Origem: [sugestão LND-P-01] (PQ-009, `VIS-PQ-22`). Regras: `RN-LND-ESPERA-001`, `RN-LND-ESPERA-002`. Fluxo: `FL-LND-ESPERA-01`.
+- Origem: (decidido em 2026-12-08, LND-P-01) (PQ-009, `VIS-PQ-22`). Regras: `RN-LND-ESPERA-001`, `RN-LND-ESPERA-002`. Fluxo: `FL-LND-ESPERA-01`.
 - Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (hero e chamada final no estado "lista de espera").
 - Componentes: landing-page.
 
@@ -37,11 +37,11 @@ Cenário: Troca de modo sem mudar o conteúdo
   E as demais seções continuam iguais
 ```
 
-### RF-LND-ESPERA-002 — Inscrever o e-mail [sugestão LND-P-01]
+### RF-LND-ESPERA-002 — Inscrever o e-mail
 
 **Como** visitante interessado, **quero** deixar só o meu e-mail, **para** ser avisado do lançamento sem preencher cadastro.
 
-- Origem: [sugestão LND-P-01]. Regras: `RN-LND-ESPERA-003`, `RN-LND-ESPERA-005`, `RN-LND-ESPERA-009`. Fluxo: `FL-LND-ESPERA-01`.
+- Origem: (decidido em 2026-12-08, LND-P-01). Regras: `RN-LND-ESPERA-003`, `RN-LND-ESPERA-005`, `RN-LND-ESPERA-009`. Fluxo: `FL-LND-ESPERA-01`.
 - Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (estados "lista de espera", "inscrição enviada" e "erro").
 - Componentes: landing-page.
 
@@ -76,11 +76,11 @@ Cenário: Funciona sem consentimento de cookies
   Então a inscrição funciona normalmente
 ```
 
-### RF-LND-ESPERA-003 — Informar o uso do e-mail e registrar o consentimento [sugestão LND-P-01]
+### RF-LND-ESPERA-003 — Informar o uso do e-mail e registrar o consentimento
 
 **Como** visitante, **quero** saber para que o meu e-mail será usado antes de enviá-lo, **para** decidir com informação.
 
-- Origem: [sugestão LND-P-01]; `RNF-PRIV-004`, `RNF-PRIV-016`. Regras: `RN-LND-ESPERA-004`, `RN-LND-ESPERA-006`.
+- Origem: (decidido em 2026-12-08, LND-P-01); `RNF-PRIV-004`, `RNF-PRIV-016`. Regras: `RN-LND-ESPERA-004`, `RN-LND-ESPERA-006`.
 - Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (texto junto ao campo).
 - Componentes: landing-page.
 
@@ -101,12 +101,12 @@ Cenário: Registro do consentimento
   Então ficam registrados a data, o idioma e a versão do texto exibido
 ```
 
-### RF-LND-ESPERA-004 — Confirmar o e-mail [sugestão LND-P-01]
+### RF-LND-ESPERA-004 — Confirmar o e-mail
 
 **Como** equipe do produto, **quero** que a inscrição só valha depois da confirmação pelo próprio dono do e-mail, **para** não enviar avisos a quem não pediu.
 
-- Origem: [sugestão LND-P-01]. Regras: `RN-LND-ESPERA-005`. Fluxo: `FL-LND-ESPERA-01`.
-- Tela: página de resultado da confirmação (estado a definir pelo design, a partir de `LandingInicio`).
+- Origem: (decidido em 2026-12-08, LND-P-01). Regras: `RN-LND-ESPERA-005`. Fluxo: `FL-LND-ESPERA-01`.
+- Tela: `05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/` (`/waitlist/confirm`).
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -129,12 +129,12 @@ Cenário: Sem confirmação
   Então ela não recebe o aviso de lançamento
 ```
 
-### RF-LND-ESPERA-005 — Sair da lista [sugestão LND-P-01]
+### RF-LND-ESPERA-005 — Sair da lista
 
 **Como** pessoa na lista, **quero** sair com um toque, **para** não receber o aviso e ter o meu e-mail apagado.
 
-- Origem: [sugestão LND-P-01]; `RNF-PRIV-006`. Regras: `RN-LND-ESPERA-007`. Fluxo: `FL-LND-ESPERA-02`.
-- Tela: página de resultado da saída (estado a definir pelo design).
+- Origem: (decidido em 2026-12-08, LND-P-01); `RNF-PRIV-006`. Regras: `RN-LND-ESPERA-007`. Fluxo: `FL-LND-ESPERA-02`.
+- Tela: `05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/` (`/waitlist/leave`).
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -152,27 +152,31 @@ Cenário: Link usado de novo
   Então a landing mostra a mesma mensagem, sem erro
 ```
 
-### RF-LND-ESPERA-006 — Aviso de lançamento e fim do modo lista de espera [sugestão LND-P-01]
+### RF-LND-ESPERA-006 — Fim do modo lista de espera e retenção da inscrição
 
-**Como** pessoa na lista, **quero** receber um aviso quando o app estiver disponível, **para** começar a usar assim que possível.
+**Como** pessoa na lista, **quero** que a minha inscrição continue valendo até o lançamento, por mais que ele demore, e que eu possa sair quando quiser, **para** ser avisada quando o app estiver disponível (o aviso em si é um requisito futuro, PQ-238).
 
-- Origem: [sugestão LND-P-01]; `RNF-PRIV-007`. Regras: `RN-LND-ESPERA-006`, `RN-LND-ESPERA-008`. Fluxo: `FL-LND-ESPERA-03`.
-- Tela: nenhuma na landing (e-mail).
-- Componentes: landing-page.
+- Origem: (decidido em 2026-12-08, LND-P-01); `RNF-PRIV-007`. Regras: `RN-LND-ESPERA-006`, `RN-LND-ESPERA-008`. Fluxo: `FL-LND-ESPERA-03`.
+- Tela: nenhuma na landing.
+- Componentes: landing-page, servico-lista-de-espera.
 
 **Critérios de aceite**
 
 ```gherkin
-Cenário: Aviso de lançamento
-  Dado que o app foi publicado nas lojas e a landing passou ao modo lançamento
-  Quando a equipe dispara o aviso
-  Então cada inscrição confirmada recebe um único e-mail no idioma em que se inscreveu
-  E o e-mail tem os links das lojas, o de "Usar no navegador" e o de "Sair da lista"
+Cenário: Inscrição confirmada sem data de vencimento
+  Dado que "ana@example.com" confirmou a inscrição
+  Quando passam meses sem o lançamento do app
+  Então a inscrição continua confirmada
+  E o e-mail só é apagado quando a pessoa sai da lista (RF-LND-ESPERA-005) ou o endereço é recusado pelo provedor de e-mail
 
-Cenário: Lista apagada depois do aviso
-  Dado que o aviso de lançamento foi enviado
-  Quando passa o prazo de retenção definido na PQ-232
-  Então os e-mails da lista são apagados
+Cenário: Aviso de lançamento fora deste requisito
+  Dado que o app foi publicado nas lojas
+  Então nenhum aviso é enviado à lista por este requisito
+  E o aviso de lançamento segue o requisito futuro registrado na PQ-238
+
+Cenário: Lista preservada na troca de modo
+  Dado que a equipe muda a landing para o modo lançamento
+  Então as inscrições confirmadas continuam guardadas
 
 Cenário: Inscrição depois do lançamento
   Dado que a landing está no modo lançamento

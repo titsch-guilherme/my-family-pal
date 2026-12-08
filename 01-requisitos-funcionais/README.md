@@ -24,6 +24,7 @@ Regras:
 - Toda capacidade preenche **uso via assistente** (princípio AI Native, `VIS-PRI-03`).
 - Capacidades que tratam dados sensíveis (saúde, medicação, finanças, dependentes) apontam para [`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`](../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md).
 - Termos seguem o [`glossario`](../00-visao/glossario/README.md).
+- **URLs em inglês (HARD):** todo endereço citado num requisito (rota, slug, âncora, deep link, endpoint) é escrito em inglês, com en-US como idioma primário: `/features/`, `/privacy/`, `/delete-account/`, nunca `/recursos/` ou `/privacidade/`. A versão pt-BR de uma página pública usa o prefixo `/pt-br/` com os mesmos slugs. Endereços que dependem do ambiente usam `{domínio do ambiente}` (`my-family-pal.com` em prod, `dev.my-family-pal.com` em dev). Textos de interface, histórias e regras seguem em português, e o pt-BR é só um idioma de apresentação (`RNF-I18N-010`, `RNF-MANUT-015`, `AGENTS.md`).
 - Novo módulo: copie [`_template-modulo`](_template-modulo/README.md) com o próximo número livre e registre-o na tabela abaixo.
 
 ## Alterar um requisito já implementado ou validado
@@ -48,7 +49,7 @@ Um RF com registro em [`06-qualidade/validacoes`](../06-qualidade/validacoes/REA
 | [`03-saude-e-exercicios`](03-saude-e-exercicios/README.md) | Saúde e exercícios | treinos, objetivos, progresso | VIS-FASE-2 |
 | [`04-assistente-ia`](04-assistente-ia/README.md) | Assistente (transversal) | conversação, catálogo de ferramentas, confirmações e limites | VIS-FASE-0 em diante |
 | [`05-backoffice`](05-backoffice/README.md) | Backoffice (operação do produto) | gestão de usuários e famílias, gestão do catálogo base, monitoramento do assistente | VIS-FASE-0 em diante |
-| [`06-landing-page`](06-landing-page/README.md) | Landing page comercial (`my-family-pal.com`, pública, sem login; status `proposto`) | página inicial, recursos, conteúdo legal (privacidade, termos, exclusão de conta), consentimento de cookies, idioma e região, lista de espera (hipótese), página não encontrada | VIS-FASE-0 |
+| [`06-landing-page`](06-landing-page/README.md) | Landing page comercial (`my-family-pal.com`, pública, sem login; módulo aprovado na r01 de 2026-12-08, `conteudo-legal` em retrabalho) | página inicial, recursos, conteúdo legal (privacidade, termos, exclusão de conta), consentimento de cookies, idioma e região, lista de espera (modo de lançamento da landing), página não encontrada | VIS-FASE-0 |
 
 ## Módulos futuros planejados
 

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Landing: início (my-family-pal.com)</title>
 <link rel="icon" href="../../../../marca/logotipo/favicon.svg" type="image/svg+xml">
+<script src="../../../_compartilhado/landing-size.js"></script>
 <script src="../../../_compartilhado/_runtime/react.js"></script>
 <script src="../../../_compartilhado/_runtime/react-dom.js"></script>
 <script src="../../../_compartilhado/_runtime/support.js"></script>
@@ -103,7 +104,7 @@
 .lp-step .lp-body { margin-top: var(--mfp-space-2); }
 @media (min-width: 840px) { .lp-steps__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mfp-space-8); } .lp-step { grid-template-columns: 1fr; } }
 
-#como-funciona, #modulos, #assistente, #privacidade, #perguntas-frequentes { scroll-margin-top: 72px; }
+#how-it-works, #modules, #assistant, #privacy, #faq { scroll-margin-top: 72px; }
 .lp-sechead { display: flex; flex-direction: column; gap: var(--mfp-space-4); max-width: 720px; }
 
 /* Módulos: três portas de armário com a cor de cada módulo, cada uma com um pedaço real do app */
@@ -140,7 +141,7 @@
 .lp-ai__chat .mfp-confirm-card { max-width: 92%; }
 @media (min-width: 840px) { .lp-ai__band { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); padding: var(--mfp-space-12); align-items: center; } }
 
-/* Privacidade e menores */
+/* Privacidade e dependentes */
 .lp-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-8); }
 .lp-split__intro { display: flex; flex-direction: column; gap: var(--mfp-space-4); align-items: flex-start; }
 .lp-facts { list-style: none; margin: var(--mfp-space-6) 0 0; padding: 0; display: grid; gap: var(--mfp-space-5); }
@@ -171,11 +172,31 @@
 .lp-final__dots span { width: 14px; height: 14px; border-radius: 50%; background: var(--mfp-color-rose-300); }
 .lp-final__dots span:nth-child(2) { background: var(--mfp-color-abeto-500); }
 .lp-final__dots span:nth-child(3) { background: var(--mfp-color-nogueira-500); }
+/* ActionDock no modo lista de espera, só no celular (regra 11; ponto a confirmar em landing-page.md):
+   "Quero ser avisado" fixo no rodapé leva à inscrição da chamada final (#waitlist). Aparece depois que o hero
+   (que já tem o formulário) sai da tela e some quando a chamada final entra; a partir de 600 px não aparece. */
+.lp-wl-dock-wrap { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; }
+
+#waitlist, #get-the-app { scroll-margin-top: 72px; }
+@supports (animation-timeline: scroll()) {
+  .lp-wl-dock { animation: lp-dock-in linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+  @keyframes lp-dock-in { 0%, 70% { opacity: 0; visibility: hidden; transform: translateY(24px); } 100% { opacity: 1; visibility: visible; transform: none; } }
+}
+/* some de novo quando a chamada final (com o formulário) entra na tela */
+@supports (animation-timeline: view()) {
+  .lp-root { timeline-scope: --lp-wl; }
+  #waitlist { view-timeline: --lp-wl block; }
+  .lp-wl-dock-wrap { animation: lp-dock-out linear both; animation-timeline: --lp-wl; animation-range: entry 0% entry 50%; }
+  @keyframes lp-dock-out { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+}
+@supports not (animation-timeline: view()) { @media (max-width: 599px) { .lp-root:has(.lp-wl-dock) .mfp-site-footer { padding-bottom: calc(var(--mfp-space-16) + 76px); } } }
+@media (min-width: 600px) { .lp-wl-dock-wrap { display: none; } }
+@media (max-width: 599px) { .lp-root:has(.lp-wl-dock) .proto-dock--floating, .lp-root:has(.lp-wl-dock) .lp-dock-pill { bottom: auto; top: 76px; } }
 </style>
 </helmet>
 <div class="proto lp-root mfp-app" data-theme="{{theme}}" lang="{{htmlLang}}">
   <div class="lp-page">
-  <a class="mfp-site-header__skip" href="#conteudo">{{c.skip}}</a>
+  <a class="mfp-site-header__skip" href="#main-content">{{c.skip}}</a>
   <header class="mfp-site-header">
     <div class="mfp-site-header__inner">
       <a class="mfp-brand-logo mfp-site-header__brand" href="LandingInicio.dc.html" aria-label="{{c.homeAria}}">
@@ -216,7 +237,7 @@
       </div>
     </div>
   </sc-if>
-  <main class="lp-main" id="conteudo" tabindex="-1">
+  <main class="lp-main" id="main-content" tabindex="-1">
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"></path></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"></path></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7a13 13 0 0 1-2.6 3.7M6.1 6.1C4.2 7.4 3 9.4 2.5 12c1 2.5 4.5 7 9.5 7a9.6 9.6 0 0 0 4.2-.9"></path></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></symbol><symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5l-7-7a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7zM7 10l7 7"></path></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"></path></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l2-3h11l2 3M16 13.5h2"></path></symbol></svg>
     <section class="lp-hero" aria-labelledby="hero-t">
@@ -281,7 +302,7 @@
       </div>
     </section>
 
-    <section class="lp-section" id="como-funciona" aria-labelledby="steps-t" style="padding-top:0">
+    <section class="lp-section" id="how-it-works" aria-labelledby="steps-t" style="padding-top:0">
       <div class="lp-wrap">
         <h2 class="lp-h2" id="steps-t">{{t.steps.title}}</h2>
         <ol class="lp-steps__list">
@@ -290,7 +311,7 @@
       </div>
     </section>
 
-    <section class="lp-section" id="modulos" aria-labelledby="mod-t" style="padding-top:0">
+    <section class="lp-section" id="modules" aria-labelledby="mod-t" style="padding-top:0">
       <div class="lp-wrap">
         <div class="lp-sechead"><h2 class="lp-h2" id="mod-t">{{t.mod.title}}</h2><p class="lp-lead">{{t.mod.lead}}</p></div>
         <div class="lp-modules">
@@ -337,7 +358,7 @@
       </div>
     </section>
 
-    <section class="lp-section" id="assistente" aria-labelledby="ai-t" style="padding-top:0">
+    <section class="lp-section" id="assistant" aria-labelledby="ai-t" style="padding-top:0">
       <div class="lp-wrap">
         <div class="lp-ai__band">
           <div class="lp-ai__text">
@@ -365,7 +386,7 @@
       </div>
     </section>
 
-    <section class="lp-section" id="privacidade" aria-labelledby="priv-t" style="padding-top:0">
+    <section class="lp-section" id="privacy" aria-labelledby="priv-t" style="padding-top:0">
       <div class="lp-wrap lp-split">
         <div class="lp-split__intro">
           <h2 class="lp-h2" id="priv-t">{{t.priv.title}}</h2>
@@ -391,11 +412,11 @@
       </div>
     </section>
 
-    <section class="lp-section" id="perguntas-frequentes" aria-labelledby="faq-t">
+    <section class="lp-section" id="faq" aria-labelledby="faq-t">
       <div class="lp-wrap lp-faq">
         <div class="lp-faq__intro">
           <h2 class="lp-h2" id="faq-t">{{t.faq.title}}</h2>
-          <p class="lp-body">{{t.faq.side}} <a class="mfp-link" href="mailto:hello@my-family-pal.com">hello@my-family-pal.com</a>.</p>
+          <p class="lp-body">{{t.faq.side}} <a class="mfp-link" href="mailto:support@my-family-pal.com">support@my-family-pal.com</a>.</p>
         </div>
         <div class="mfp-accordion">
           <sc-for list="{{t.faq.items}}" as="f"><details class="mfp-accordion__item"><summary class="mfp-accordion__summary"><span>{{f.q}}</span><span class="mfp-accordion__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></summary><div class="mfp-accordion__panel"><p>{{f.a}}</p><sc-if value="{{f.href}}"><p><a class="mfp-link" href="{{f.href}}">{{f.link}}</a></p></sc-if></div></details></sc-for>
@@ -403,7 +424,7 @@
       </div>
     </section>
 
-    <section class="lp-section" aria-labelledby="final-t" style="padding-top:0">
+    <section class="lp-section lp-final" id="{{finalId}}" aria-labelledby="final-t" style="padding-top:0">
       <div class="lp-wrap">
         <div class="lp-final__inner">
           <span class="lp-final__dots" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -440,6 +461,13 @@
       </div>
     </section>
   </main>
+  <sc-if value="{{prelaunch}}">
+    <div class="lp-wl-dock-wrap">
+      <div class="mfp-action-dock lp-wl-dock">
+        <a class="mfp-button mfp-button--primary mfp-button--lg" href="#waitlist">{{t.wl.submit}}</a>
+      </div>
+    </div>
+  </sc-if>
   <footer class="mfp-site-footer">
     <div class="mfp-site-footer__inner">
       <div>
@@ -525,6 +553,12 @@
         <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
       </div>
     </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
     <dl class="lp-dock-notes">
       <dt>Endereço</dt><dd><code>{{notes.url}}</code></dd>
       <dt>hreflang</dt><dd><code>en-US /</code> · <code>pt-BR /pt-br/</code> · <code>x-default /</code></dd>
@@ -542,7 +576,8 @@ class Component extends DCLogic {
     const q = new URLSearchParams(window.location.search);
     const st = this.state || {};
     const theme = st.theme || q.get('theme') || 'system';
-    const state = st.state || q.get('state') || 'padrao';
+    const LEGACY = { padrao: 'lista-de-espera', 'pre-lancamento': 'lista-de-espera' };
+    const state = LEGACY[st.state || q.get('state')] || st.state || q.get('state') || 'lista-de-espera';
     const lang = st.lang || ((state === 'en-US' || state === 'sugestao-idioma' || q.get('lang') === 'en') ? 'en' : 'pt');
     const en = lang === 'en';
     const dockOpen = st.dock !== undefined ? st.dock : q.get('dock') !== '0';
@@ -552,6 +587,7 @@ class Component extends DCLogic {
     const choice = st.choice || (state === 'preferencias' ? 'aceito' : state === 'recusado' ? 'recusado' : 'sem');
     const anOn = st.an !== undefined ? st.an : choice === 'aceito';
     const menuOpen = !!st.menu;
+    const sizes = window.mfpLandingSize ? window.mfpLandingSize.list() : [];
     const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
       id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
     }));
@@ -562,8 +598,8 @@ class Component extends DCLogic {
       privacidade: '../LandingPrivacidade/LandingPrivacidade.dc.html',
       termos: '../LandingPrivacidade/LandingPrivacidade.dc.html?state=termos',
       excluir: '../LandingExcluirConta/LandingExcluirConta.dc.html',
-      faq: 'LandingInicio.dc.html#perguntas-frequentes',
-      app: '../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html?lang=' + (en ? 'en-US' : 'pt-BR')
+      faq: 'LandingInicio.dc.html#faq',
+      app: '../../../3-aprovado/identidade-e-familia/Login/Login.dc.html?lang=' + (en ? 'en-US' : 'pt-BR')
     };
     const cur = (id) => (id === 'inicio' ? 'page' : 'false');
     const CT = en ? {
@@ -620,14 +656,14 @@ class Component extends DCLogic {
       savePanel: () => this.setState({ panel: false, choice: anOn ? 'aceito' : 'recusado' })
     };
     const common = {
-      theme, themes, state, lang, en, c, htmlLang: en ? 'en-US' : 'pt-BR',
-      states: [['padrao', 'Padrão (apps nas lojas)'], ['pre-lancamento', 'Pré-lançamento: lista de espera'], ['consentimento', 'Aviso de cookies aberto'], ['preferencias', 'Preferências de cookies (rever pelo rodapé)'], ['recusado', 'Cookies recusados: página completa, sem medição'], ['sugestao-idioma', 'Sugestão de idioma (navegador em português)'], ['en-US', 'Em inglês (en-US)']].map(([id, label]) => ({ id, label })),
+      theme, themes, sizes, state, lang, en, c, htmlLang: en ? 'en-US' : 'pt-BR',
+      states: [['lista-de-espera', 'Padrão · lançamento inicial: modo lista de espera'], ['lojas', 'Depois do lançamento do app: selos das lojas'], ['consentimento', 'Aviso de cookies aberto'], ['preferencias', 'Preferências de cookies (rever pelo rodapé)'], ['recusado', 'Cookies recusados: página completa, sem medição'], ['sugestao-idioma', 'Sugestão de idioma (navegador em português)'], ['en-US', 'Em inglês (en-US)']].map(([id, label]) => ({ id, label })),
       onState: (e) => { const v = e.target.value; const toEn = v === 'en-US' || v === 'sugestao-idioma'; this.setState({ state: v, consent: v === 'consentimento', panel: v === 'preferencias', prefs: false, choice: undefined, an: undefined, hintDone: false, wl: false, lang: toEn ? 'en' : 'pt' }); },
       dockOpen, dockClosed: !dockOpen,
       hideDock: () => this.setState({ dock: false }), showDock: () => this.setState({ dock: true })
     };
 
-    const PRE = state === 'pre-lancamento';
+    const PRE = state !== 'lojas'; // o modo lista de espera é o estado de lançamento da landing; 'lojas' vem depois do app
     const av = (n) => 'mfp-avatar mfp-avatar--tone-' + n;
     const I = { calendar: 'calendar', pill: 'pill', book: 'book', wallet: 'wallet', lock: 'lock', user: 'user', eyeoff: 'eyeoff', trash: 'trash' };
     const bar = (label, pct, left, right) => ({ label, style: '--mfp-progress-value: ' + pct + '%', left, right });
@@ -652,9 +688,9 @@ class Component extends DCLogic {
         reply: 'Done. I planned 7 dinners from 12 of your family’s recipes, and each one’s leftovers become the next day’s lunch. It meets Guilherme’s and Marina’s goals, with nothing fried for Lia.',
         resultTitle: 'Menu for December 14 to 20', resultMeta: 'Draft, 14 meals', ccHeader: 'Confirmation needed', ccTitle: 'Save this week’s menu',
         ccDetails: [['Where', 'Menu for December 14 to 20'], ['Replaces', 'The current draft']], ccActor: 'On behalf of: Guilherme (you)', ccOk: 'Save menu', ccNo: 'Not now' },
-      priv: { title: 'Family data stays in the family', lead: 'Health data and kids need care. We say plainly who sees what.', minorMeta: 'Minor, no Google account', minorBadge: 'Minor', minorNote: 'Only you and the administrators can see Lia’s data.', link: 'Read the Privacy Policy',
+      priv: { title: 'Family data stays in the family', lead: 'Health data and kids need care. We say plainly who sees what.', minorMeta: 'Dependent, no Google account', minorBadge: 'Dependent', minorNote: 'Only you and the administrators can see Lia’s data.', link: 'Read the Privacy Policy',
         facts: [[I.lock, 'No public profiles', 'My Family Pal is not a social network. Nothing your family records is visible outside the family.'],
-          [I.user, 'Kids without accounts', 'A minor’s profile is managed by the family’s administrators. A Google account for them is optional.'],
+          [I.user, 'Kids without accounts', 'A dependent’s profile is managed by the family’s administrators. A Google account for them is optional.'],
           [I.eyeoff, 'Analytics only if you agree', 'The site only uses Google Analytics if you accept. Change your choice anytime.'],
           [I.trash, 'Your account, your call', 'Delete your account in the app or in your browser, and your data in the family goes with it.', 'How to delete your account']] },
       soon: { title: 'What comes next', lead: 'A home runs on more than meals and workouts. The next modules use the same family, the same roles and the same assistant. The order is still being decided.',
@@ -688,9 +724,9 @@ class Component extends DCLogic {
         reply: 'Pronto. Montei 7 jantares com 12 receitas da família, e a sobra de cada um vira o almoço do dia seguinte. Atende as metas do Guilherme e da Marina, sem fritura para a Lia.',
         resultTitle: 'Cardápio de 14 a 20 de dezembro', resultMeta: 'Rascunho, 14 refeições', ccHeader: 'Confirmação necessária', ccTitle: 'Salvar o cardápio da semana',
         ccDetails: [['Onde', 'Cardápio de 14 a 20 de dezembro'], ['Substitui', 'O rascunho atual']], ccActor: 'Em nome de: Guilherme (você)', ccOk: 'Salvar cardápio', ccNo: 'Agora não' },
-      priv: { title: 'Os dados da família ficam na família', lead: 'Saúde e crianças pedem cuidado. Dizemos com clareza quem vê o quê.', minorMeta: 'Menor de idade, sem conta Google', minorBadge: 'Menor', minorNote: 'Só você e os administradores veem os dados da Lia.', link: 'Ler a política de privacidade',
+      priv: { title: 'Os dados da família ficam na família', lead: 'Saúde e crianças pedem cuidado. Dizemos com clareza quem vê o quê.', minorMeta: 'Dependente, sem conta Google', minorBadge: 'Dependente', minorNote: 'Só você e os administradores veem os dados da Lia.', link: 'Ler a política de privacidade',
         facts: [[I.lock, 'Sem perfil público', 'O My Family Pal não é rede social. Nada do que a família registra aparece para quem está fora dela.'],
-          [I.user, 'Crianças sem conta', 'O perfil de um menor é cuidado pelos administradores da família. Conta Google para ele é opcional.'],
+          [I.user, 'Crianças sem conta', 'O perfil de um dependente é cuidado pelos administradores da família. Conta Google para ele é opcional.'],
           [I.eyeoff, 'Análise só se você aceitar', 'O site só usa o Google Analytics com o seu consentimento. Você muda a escolha quando quiser.'],
           [I.trash, 'Sua conta, sua decisão', 'Você exclui a conta pelo app ou pelo navegador, e os seus dados na família vão junto.', 'Como excluir a conta']] },
       soon: { title: 'O que vem depois', lead: 'A casa tem mais do que comida e treino. Os próximos módulos usam a mesma família, os mesmos papéis e o mesmo assistente. A ordem ainda está em definição.',
@@ -712,8 +748,8 @@ class Component extends DCLogic {
     T.soon.items = T.soon.items.map(([icon, title, body]) => ({ icon, title, body }));
     T.faq.items = T.faq.items.map(([q, a, link]) => ({ q, a, link: link || '', href: link ? P.excluir : '' }));
     const R = '../LandingRecursos/LandingRecursos.dc.html';
-    if (en) { Object.assign(T.mod.food, { more: 'More about meals', href: R + '?state=en-US#meals' }); Object.assign(T.mod.health, { more: 'More about health and fitness', href: R + '?state=en-US#health' }); Object.assign(T.mod.ai, { more: 'More about the assistant', href: R + '?state=en-US#assistant' }); }
-    else { Object.assign(T.mod.food, { more: 'Saiba mais sobre Alimentação', href: R + '#alimentacao' }); Object.assign(T.mod.health, { more: 'Saiba mais sobre Saúde e exercícios', href: R + '#saude' }); Object.assign(T.mod.ai, { more: 'Saiba mais sobre o Assistente', href: R + '#assistente' }); }
+    if (en) { Object.assign(T.mod.food, { more: 'More about meals', href: R + '?state=en-US#nutrition' }); Object.assign(T.mod.health, { more: 'More about health and fitness', href: R + '?state=en-US#health-and-fitness' }); Object.assign(T.mod.ai, { more: 'More about the assistant', href: R + '?state=en-US#assistant' }); }
+    else { Object.assign(T.mod.food, { more: 'Saiba mais sobre Alimentação', href: R + '#nutrition' }); Object.assign(T.mod.health, { more: 'Saiba mais sobre Saúde e exercícios', href: R + '#health-and-fitness' }); Object.assign(T.mod.ai, { more: 'Saiba mais sobre o Assistente', href: R + '#assistant' }); }
     if (PRE) { T.final.title = T.final.preTitle; T.final.lead = T.final.preLead; }
     if (st.wlEmail) T.wl.doneBody = T.wl.doneBodyFor.replace('{email}', st.wlEmail);
     // Notas do protótipo: endereço por idioma (RF-LND-IDIOMA-004), idioma levado ao app (RF-LND-IDIOMA-005), medição (RF-LND-COOKIES-003, -006)
@@ -723,12 +759,12 @@ class Component extends DCLogic {
       measure: choice === 'aceito' ? 'ligada (aceito): GA4 carregado a partir desta escolha' : choice === 'recusado' ? 'desligada (recusado): nenhum script, cookie ou requisição do GA4' : 'desligada (sem escolha): nada do GA4 antes da resposta'
     };
     const langHint = state === 'sugestao-idioma' && en && !st.hintDone;
-    const tbcMap = { 'padrao': 'selos e ids das lojas (LND-P-09), textos (LND-P-08)', 'pre-lancamento': 'lista de espera (LND-P-01)', 'consentimento': 'texto do aviso, LND-P-10', 'preferencias': 'validade de 12 meses e escolha comum com o web-app (LND-P-10)', 'recusado': 'LND-P-10', 'sugestao-idioma': 'sugestão e endereços por idioma (LND-P-02)', 'en-US': 'textos em inglês' };
+    const tbcMap = { 'lista-de-espera': 'ActionDock só no celular; aviso de lançamento: requisito futuro', 'lojas': 'selos e ids das lojas (LND-P-09), textos (LND-P-08)', 'consentimento': 'texto do aviso, LND-P-10', 'preferencias': 'validade de 12 meses e escolha comum com o web-app (LND-P-10)', 'recusado': 'LND-P-10', 'sugestao-idioma': 'sugestão e endereços por idioma (LND-P-02)', 'en-US': 'textos em inglês' };
     return {
       ...common, t: T, notes, langHint,
       hintAccept: () => this.setState({ lang: 'pt', hintDone: true }),
       hintDismiss: () => this.setState({ hintDone: true }),
-      live: !PRE, prelaunch: PRE,
+      live: !PRE, prelaunch: PRE, finalId: PRE ? 'waitlist' : 'get-the-app',
       wlForm: PRE && !st.wl, wlDone: PRE && !!st.wl,
       wlSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); const inp = e && e.target && e.target.querySelector ? e.target.querySelector('input') : null; this.setState({ wl: true, wlEmail: (inp && inp.value) || '' }); },
       tbc: tbcMap[state] || ''

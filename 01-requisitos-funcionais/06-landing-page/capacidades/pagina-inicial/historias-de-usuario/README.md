@@ -82,11 +82,11 @@ Cenário: Sem promessa além da fase
   Então o hero não o apresenta como disponível (RN-LND-INICIO-003)
 ```
 
-### RF-LND-INICIO-003 — Obter o app conforme o dispositivo [sugestão LND-P-07]
+### RF-LND-INICIO-003 — Obter o app conforme o dispositivo
 
 **Como** visitante, **quero** ver o caminho certo para o meu aparelho (loja do celular ou navegador), **para** começar sem procurar o app.
 
-- Origem: pedido; destinos por dispositivo são [sugestão LND-P-07]; ids das lojas dependem de PQ-178 [sugestão LND-P-09]. Regras: `RN-LND-INICIO-004`, `RN-LND-INICIO-005`, `RN-LND-ESPERA-001`. Fluxo: `FL-LND-INICIO-01`.
+- Origem: pedido; destinos por dispositivo (decidido em 2026-12-08, LND-P-07); sem os ids das lojas (PQ-178) os selos não aparecem (decidido em 2026-12-08, LND-P-09). Regras: `RN-LND-INICIO-004`, `RN-LND-INICIO-005`, `RN-LND-ESPERA-001`. Fluxo: `FL-LND-INICIO-01`.
 - Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (hero e chamada final).
 - Componentes: landing-page, web-app.
 
@@ -174,7 +174,7 @@ Cenário: Cartões dos módulos
 
 Cenário: Saiba mais
   Quando o visitante toca em "Saiba mais" no cartão "Alimentação"
-  Então ele vai para a seção de alimentação da página de recursos (/recursos/#alimentacao)
+  Então ele vai para a seção de alimentação da página de recursos (/features/#nutrition)
 
 Cenário: Módulo ainda não lançado
   Dado que "Saúde e exercícios" ainda não está disponível em produção
@@ -212,34 +212,34 @@ Cenário: Interativo não é oferecido
   Então a seção não oferece um chat para o visitante conversar com o assistente
 ```
 
-### RF-LND-INICIO-007 — Privacidade e menores
+### RF-LND-INICIO-007 — Privacidade e dependentes
 
 **Como** responsável por uma criança, **quero** saber como o produto trata os dados da família e das crianças, **para** decidir se coloco a minha família nele.
 
 - Origem: pedido; `VIS-PRI-05`, `RNF-PRIV-003`, `RNF-PRIV-016`. Regras: `RN-LND-INICIO-012`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (seção "Privacidade e menores").
+- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (seção "Privacidade e dependentes", âncora `#privacy`).
 - Componentes: landing-page.
 
 **Critérios de aceite**
 
 ```gherkin
 Cenário: Conteúdo da seção
-  Dado que o visitante chega à seção "Privacidade e menores"
+  Dado que o visitante chega à seção "Privacidade e dependentes"
   Então ele vê que os dados ficam dentro da família
-  E vê que crianças entram como perfil gerenciado pelo responsável, sem precisar de conta
+  E vê que crianças e adolescentes entram como perfil de dependente, gerenciado pelo responsável, sem precisar de conta
   E vê que dados de saúde recebem proteção reforçada
-  E vê o link para a Política de privacidade (RF-LND-LEGAL-001)
+  E vê o link para a seção sobre dependentes da Política de privacidade (/privacy/#dependents, RF-LND-LEGAL-001)
 
 Cenário: Afirmação sem respaldo na política
   Dado que uma afirmação da seção não está na Política de privacidade vigente
   Então a afirmação não é publicada
 ```
 
-### RF-LND-INICIO-008 — Em breve: módulos futuros [sugestão LND-P-06]
+### RF-LND-INICIO-008 — Em breve: módulos futuros
 
 **Como** visitante, **quero** saber o que o produto pretende cobrir depois, **para** entender a visão de hub da casa sem achar que tudo já existe.
 
-- Origem: pedido; módulos de longo prazo do [`roadmap`](../../../../../00-visao/roadmap/README.md) (fases 3 a 6, ordem em hipótese, `VIS-PQ-09`); [sugestão LND-P-06]. Regras: `RN-LND-INICIO-003`.
+- Origem: pedido; módulos de longo prazo do [`roadmap`](../../../../../00-visao/roadmap/README.md) (fases 3 a 6, ordem em hipótese, `VIS-PQ-09`); (decidido em 2026-12-08, LND-P-06). Regras: `RN-LND-INICIO-003`.
 - Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (seção "Em breve").
 - Componentes: landing-page.
 
@@ -263,7 +263,7 @@ Cenário: Sem promessa
 
 **Como** visitante, **quero** respostas curtas para as dúvidas comuns, **para** tirar dúvidas sem precisar de contato.
 
-- Origem: pedido; textos finais dependem de PQ-179 [sugestão LND-P-08]. Regras: `RN-LND-INICIO-009`, `RN-LND-INICIO-013`.
+- Origem: pedido; textos finais dependem de PQ-179 (decidido em 2026-12-08, LND-P-08). Regras: `RN-LND-INICIO-009`, `RN-LND-INICIO-013`.
 - Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (seção "Perguntas frequentes").
 - Componentes: landing-page.
 
@@ -307,7 +307,7 @@ Cenário: Chamada final no modo lista de espera
 
 **Como** visitante, **quero** um rodapé com os links legais, a escolha de cookies, o idioma e o contato, **para** achar essas informações em qualquer página.
 
-- Origem: pedido; contato é [sugestão LND-P-03]. Regras: `RN-LND-INICIO-014`, `RN-LND-COOKIES-005`.
+- Origem: pedido; contato `support@my-family-pal.com` (decidido em 2026-12-08, LND-P-03). Regras: `RN-LND-INICIO-014`, `RN-LND-COOKIES-005`.
 - Tela: rodapé em `LandingInicio`, `LandingRecursos`, `LandingPrivacidade`, `LandingExcluirConta` e `Landing404` (`05-design/telas/1-rascunho/landing-page/`).
 - Componentes: landing-page.
 
@@ -321,8 +321,8 @@ Cenário: Itens do rodapé
   E mostra a troca de idioma
   E mostra o nome do produto e o ano
 
-Cenário: Contato [sugestão LND-P-03]
-  Então o rodapé mostra o contato público de suporte definido na PQ-234
+Cenário: Contato
+  Então o rodapé mostra o contato público de suporte support@my-family-pal.com
 
 Cenário: Links legais
   Quando o visitante toca em "Excluir conta"

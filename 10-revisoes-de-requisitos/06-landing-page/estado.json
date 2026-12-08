@@ -1,6 +1,6 @@
 {
   "modulo": "06-landing-page",
-  "atualizado": "2026-12-08T22:08:05",
+  "atualizado": "2026-12-08T22:33:14",
   "itens": {
     "MOD:06-landing-page": {
       "tipo": "MOD",
@@ -2202,21 +2202,21 @@
   "auditorias": [
     {
       "data": "2026-12-08",
-      "gerado_em": "2026-12-08T18:27:06",
+      "gerado_em": "2026-12-08T22:33:14",
       "total_rf": 42,
       "prontos": 0,
       "percentual": 0.0,
-      "bloqueios": 52,
+      "bloqueios": 65,
       "arquivo": "2026-12-08-auditoria.html",
       "aprovados": {
         "MOD": 0,
-        "PQ": 0,
-        "RF": 0,
+        "PQ": 13,
+        "RF": 13,
         "CAP": 0,
         "TELA": 0,
         "FLUXO": 0,
-        "COMP": 0,
-        "ADR": 9
+        "COMP": 1,
+        "ADR": 5
       }
     }
   ]

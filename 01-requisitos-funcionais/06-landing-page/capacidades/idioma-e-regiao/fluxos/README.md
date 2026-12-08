@@ -12,7 +12,7 @@ atualizado: 2026-12-08
 
 - Ator principal: visitante.
 - Requisitos: RF-LND-IDIOMA-002, RF-LND-IDIOMA-003.
-- Pré-condições: sem idioma escolhido neste navegador; navegador prefere português. [sugestão LND-P-02]
+- Pré-condições: sem idioma escolhido neste navegador; navegador prefere português. (decidido em 2026-12-08, LND-P-02)
 - Gatilho: abre `https://my-family-pal.com/`.
 
 **Caminho feliz**

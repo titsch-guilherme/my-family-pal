@@ -22,10 +22,10 @@ Tela de todas as histórias desta capacidade: `05-design/telas/3-aprovado/landin
 
 ```gherkin
 Cenário: Estrutura da página
-  Dado que o visitante abre https://my-family-pal.com/recursos/
+  Dado que o visitante abre https://my-family-pal.com/features/
   Então ele vê o mesmo cabeçalho e o mesmo rodapé da página inicial
   E vê as seções "Família e convites", "Alimentação", "Saúde e exercícios" e "Assistente", nesta ordem
-  E cada seção tem uma âncora estável (#familia, #alimentacao, #saude-e-exercicios, #assistente)
+  E cada seção tem uma âncora estável (#family, #nutrition, #health-and-fitness, #assistant)
 
 Cenário: Chegada por âncora
   Dado que o visitante tocou em "Saiba mais" no cartão "Alimentação" da página inicial
@@ -40,8 +40,8 @@ Cenário: Funcionalidade não lançada
 
 **Como** quem organiza a casa, **quero** saber como a família entra no produto, **para** ver que trazer todo mundo é simples.
 
-- Origem: `01-identidade-e-familia` (login com Google, convites, perfil de menor, papéis). Regras: `RN-LND-RECURSOS-003`, `RN-LND-INICIO-010`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingRecursos/` (seção `#familia`).
+- Origem: `01-identidade-e-familia` (login com Google, convites, perfil de dependente, papéis). Regras: `RN-LND-RECURSOS-003`, `RN-LND-INICIO-010`.
+- Tela: `05-design/telas/3-aprovado/landing-page/LandingRecursos/` (seção `#family`).
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -52,7 +52,7 @@ Cenário: Conteúdo da seção
   Então ele lê que se entra só com a conta Google
   E lê que os adultos são convidados por um link enviado pelo app de mensagens que a pessoa preferir
   E lê que crianças e adolescentes entram como perfil gerenciado pelo responsável, sem precisar de conta
-  E lê que os adultos da família veem e organizam as informações uns dos outros e que os menores ficam com os responsáveis
+  E lê que os adultos da família veem e organizam as informações uns dos outros e que os dependentes ficam com os responsáveis
 ```
 
 ### RF-LND-RECURSOS-003 — Seção Alimentação
@@ -60,7 +60,7 @@ Cenário: Conteúdo da seção
 **Como** quem planeja as refeições da casa, **quero** ver como o cardápio semanal funciona, **para** saber se ele atende pessoas com metas diferentes comendo a mesma comida.
 
 - Origem: [`02-alimentacao`](../../../../02-alimentacao/README.md); diferencial "planejamento para a família, não para o indivíduo" (`00-visao/proposta-de-valor`, seção 5). Regras: `RN-LND-RECURSOS-003`, `RN-LND-RECURSOS-004`, `RN-LND-INICIO-003`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingRecursos/` (seção `#alimentacao`).
+- Tela: `05-design/telas/3-aprovado/landing-page/LandingRecursos/` (seção `#nutrition`).
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -85,7 +85,7 @@ Cenário: Antes da fase 1
 **Como** adulto que treina, **quero** ver como registro treinos, objetivos e progresso, **para** saber se posso deixar de usar outro app.
 
 - Origem: [`03-saude-e-exercicios`](../../../../03-saude-e-exercicios/README.md). Regras: `RN-LND-RECURSOS-003`, `RN-LND-RECURSOS-004`, `RN-LND-INICIO-003`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingRecursos/` (seção `#saude-e-exercicios`).
+- Tela: `05-design/telas/3-aprovado/landing-page/LandingRecursos/` (seção `#health-and-fitness`).
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -109,7 +109,7 @@ Cenário: Antes da fase 2
 **Como** visitante, **quero** ver exemplos concretos do que o assistente faz e dos limites dele, **para** entender o que significa um app AI Native.
 
 - Origem: pedido; [`04-assistente-ia`](../../../../04-assistente-ia/README.md). Regras: `RN-LND-RECURSOS-005`, `RN-LND-INICIO-011`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingRecursos/` (seção `#assistente`).
+- Tela: `05-design/telas/3-aprovado/landing-page/LandingRecursos/` (seção `#assistant`).
 - Componentes: landing-page.
 
 **Critérios de aceite**

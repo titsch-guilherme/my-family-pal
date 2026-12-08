@@ -33,11 +33,11 @@ Cenário: Nome e logotipo
   Então o nome "My Family Pal" e o logotipo são os mesmos nos dois idiomas
 ```
 
-### RF-LND-IDIOMA-002 — Idioma da primeira visita [sugestão LND-P-02]
+### RF-LND-IDIOMA-002 — Idioma da primeira visita
 
 **Como** visitante que prefere português, **quero** ser avisado de que há versão em português, **para** não ter de procurar a troca de idioma.
 
-- Origem: [sugestão LND-P-02]; idioma padrão en-US [sugestão LND-P-12]. Regras: `RN-LND-IDIOMA-001`, `RN-LND-IDIOMA-004`, `RN-LND-IDIOMA-005`. Fluxo: `FL-LND-IDIOMA-01`.
+- Origem: (decidido em 2026-12-08, LND-P-02); idioma padrão en-US (decidido em 2026-12-08, LND-P-12). Regras: `RN-LND-IDIOMA-001`, `RN-LND-IDIOMA-004`, `RN-LND-IDIOMA-005`. Fluxo: `FL-LND-IDIOMA-01`.
 - Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (estado com a sugestão de idioma).
 - Componentes: landing-page.
 
@@ -82,7 +82,7 @@ Cenário: Outro idioma no navegador
 
 ```gherkin
 Cenário: Trocar na página de recursos
-  Dado que o visitante está em /recursos/#alimentacao em en-US
+  Dado que o visitante está em /features/#nutrition em en-US
   Quando ele escolhe "Português (Brasil)"
   Então a versão pt-BR da página de recursos abre na seção de alimentação
 
@@ -95,11 +95,11 @@ Cenário: Escolha lembrada
   Então a escolha pt-BR é respeitada (RN-LND-IDIOMA-005)
 ```
 
-### RF-LND-IDIOMA-004 — Endereço por idioma e indicação aos buscadores [sugestão LND-P-02]
+### RF-LND-IDIOMA-004 — Endereço por idioma e indicação aos buscadores
 
 **Como** visitante que recebe um link, **quero** que o link abra no idioma em que foi compartilhado, **para** ler o que a outra pessoa leu; **e como** equipe do produto, **quero** que os buscadores mostrem a versão certa para cada idioma.
 
-- Origem: `RNF-LANDING-I18N-001`, `RNF-LANDING-SEO-001`; forma dos endereços é [sugestão LND-P-02]. Regras: `RN-LND-IDIOMA-002`, `RN-LND-IDIOMA-003`.
+- Origem: `RNF-LANDING-I18N-001`, `RNF-LANDING-SEO-001`; forma dos endereços (decidido em 2026-12-08, LND-P-02). Regras: `RN-LND-IDIOMA-002`, `RN-LND-IDIOMA-003`.
 - Tela: nenhuma (comportamento de endereço).
 - Componentes: landing-page.
 
@@ -122,11 +122,11 @@ Cenário: Sitemap
   Então o sitemap lista as duas versões de cada página
 ```
 
-### RF-LND-IDIOMA-005 — Idioma levado ao app [sugestão LND-P-02]
+### RF-LND-IDIOMA-005 — Idioma levado ao app
 
 **Como** visitante que leu a landing em português, **quero** que o app no navegador comece em português, **para** não trocar o idioma de novo.
 
-- Origem: [sugestão LND-P-02]; preferência do usuário no servidor é PQ-211. Regras: `RN-LND-IDIOMA-007`.
+- Origem: (decidido em 2026-12-08, LND-P-02); preferência do usuário no servidor é PQ-211. Regras: `RN-LND-IDIOMA-007`.
 - Tela: nenhuma na landing.
 - Componentes: landing-page, web-app.
 

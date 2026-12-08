@@ -22,7 +22,7 @@ Conteúdo comercial do produto. Também hospeda a página de fallback de convite
 
 ## Requisitos de origem
 
-- RF: [`01-requisitos-funcionais/06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md) (`RF-LND-*`, `proposto`: página inicial, recursos, conteúdo legal, consentimento de cookies, idioma e região, lista de espera como hipótese, página não encontrada); `01-requisitos-funcionais/01-identidade-e-familia` (convites: página `/invite/{token}`, `RF-IDF-CONVITE-004`); `00-visao/` (proposta de valor, personas, `VIS-JOR-01`)
+- RF: [`01-requisitos-funcionais/06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md) (`RF-LND-*`, módulo aprovado na r01 de 2026-12-08, `conteudo-legal` em retrabalho: página inicial, recursos, conteúdo legal, consentimento de cookies, idioma e região, lista de espera (modo em que a landing é lançada, antes do app), página não encontrada). Rotas e URLs em inglês (`RNF-I18N-010`, `RNF-MANUT-015`); `01-requisitos-funcionais/01-identidade-e-familia` (convites: página `/invite/{token}`, `RF-IDF-CONVITE-004`); `00-visao/` (proposta de valor, personas, `VIS-JOR-01`)
 - RNF específicos do componente: desempenho (SEO e Core Web Vitals), usabilidade-e-acessibilidade, internacionalização, manutenibilidade (RNF-LANDING-MANUT-001), `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`
 
 ## Arquitetura, RNF e código
@@ -33,7 +33,7 @@ Conteúdo comercial do produto. Também hospeda a página de fallback de convite
 
 ## Como rodar
 
-A partir de `codigo/`, com Node 26.14.0 e pnpm 12: `pnpm --filter @mfp/landing-page dev | build | preview | typecheck | test | lint` (`lint` = checagem de arquitetura). O `build` gera `dist/` com um `index.html` por rota (`/`, `/recursos/`, `/privacidade/`, `/termos/`, `/invite/`), `404.html`, `sitemap.xml` e `robots.txt`; o `preview` reproduz a reescrita de `/invite/<token>` da CloudFront. Detalhes: [`codigo/apps/landing-page/README.md`](../../codigo/apps/landing-page/README.md) e [runbook](docs/runbook/README.md).
+A partir de `codigo/`, com Node 26.14.0 e pnpm 12: `pnpm --filter @mfp/landing-page dev | build | preview | typecheck | test | lint` (`lint` = checagem de arquitetura). O `build` gera `dist/` com um `index.html` por rota (`/`, `/features/`, `/privacy/`, `/terms/`, `/invite/`), `404.html`, `sitemap.xml` e `robots.txt`; o `preview` reproduz a reescrita de `/invite/<token>` da CloudFront. Detalhes: [`codigo/apps/landing-page/README.md`](../../codigo/apps/landing-page/README.md) e [runbook](docs/runbook/README.md).
 
 ## Qualidade, CI e ambiente local
 

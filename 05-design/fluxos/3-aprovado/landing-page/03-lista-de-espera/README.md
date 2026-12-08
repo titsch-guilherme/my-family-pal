@@ -11,19 +11,21 @@ aprovado_em: 2026-12-08
 
 # Fluxo 03. Lista de espera
 
-**Hipótese:** todo o fluxo depende da PQ-009 (há lista de espera?) e da PQ-232 (como ela funciona); é [sugestão LND-P-01].
+A landing é o **primeiro artefato lançado**: entra no ar **antes do app**, no modo lista de espera, que é o estado de lançamento de todas as páginas (decisão do responsável na rodada r01 da landing, 2026-12-08). A inscrição confirmada **não tem data de vencimento**. O **aviso de lançamento** (FL-LND-ESPERA-03) será **definido por requisito futuro**; o trecho dele abaixo fica como referência, sinalizado.
 
 | | |
 |---|---|
 | Módulo | Landing-page (`my-family-pal.com`) |
-| Telas | [LandingInicio](../../../../telas/3-aprovado/landing-page/LandingInicio/README.md) (`pre-lancamento`), [EmailListaDeEspera](../../../../telas/3-aprovado/landing-page/EmailListaDeEspera/README.md) (`confirmacao`, `aviso-lancamento`), [LandingListaDeEspera](../../../../telas/3-aprovado/landing-page/LandingListaDeEspera/README.md) (`confirmado`, `link-expirado`, `erro`, `saiu-da-lista`, `lancado`), [LandingPrivacidade](../../../../telas/3-aprovado/landing-page/LandingPrivacidade/README.md) (`#lista-de-espera`) |
-| Fora da landing | Caixa de e-mail da pessoa; fichas das lojas; [Login](../../../../telas/2-em-revisao/identidade-e-familia/Login/README.md) do web-app |
+| Telas | [LandingInicio](../../../../telas/3-aprovado/landing-page/LandingInicio/README.md) (`lista-de-espera`, padrão), [LandingRecursos](../../../../telas/3-aprovado/landing-page/LandingRecursos/README.md) (`lista-de-espera`, chamada final), [EmailListaDeEspera](../../../../telas/3-aprovado/landing-page/EmailListaDeEspera/README.md) (`confirmacao`; `aviso-lancamento` a definir), [LandingListaDeEspera](../../../../telas/3-aprovado/landing-page/LandingListaDeEspera/README.md) (`confirmado`, `link-expirado`, `erro`, `saiu-da-lista`, `lancado`), [LandingPrivacidade](../../../../telas/3-aprovado/landing-page/LandingPrivacidade/README.md) (`#waitlist`) |
+| Fora da landing | Caixa de e-mail da pessoa; fichas das lojas; [Login](../../../../telas/3-aprovado/identidade-e-familia/Login/README.md) do web-app |
 | Contratos (propostos) | `CMD-JoinWaitlist`, `CMD-ConfirmWaitlistEmail`, `CMD-LeaveWaitlist`, `CMD-StartWaitlistLaunchNotice` e eventos `EVT-Waitlist*` ([catálogo](../../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md), [ADR-0037](../../../../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md)) |
 | Requisitos | FL-LND-ESPERA-01 a -03; RF-LND-ESPERA-001 a -006 |
 
 ```
-Landing no modo lista de espera (selos e "Usar no navegador" somem em todas as páginas; "Entrar" fica)
-   └─▶ [LandingInicio `pre-lancamento`] hero ou chamada final                     (FL-LND-ESPERA-01)
+Landing no ar antes do app, no modo lista de espera (sem selos nem "Usar no navegador"; "Entrar" fica)
+   └─▶ [LandingInicio `lista-de-espera`] hero ou chamada final `#waitlist`         (FL-LND-ESPERA-01)
+       [LandingRecursos `lista-de-espera`] chamada final `#waitlist`
+       (no celular, ActionDock "Quero ser avisado" ──▶ `#waitlist`)
           e-mail + "Usaremos seu e-mail só para avisar do lançamento..." + link para a política
           ──"Quero ser avisado"──▶ CMD-JoinWaitlist
               ├─ formato inválido ──▶ "Digite um e-mail válido" no campo; nada é enviado
@@ -34,6 +36,7 @@ Landing no modo lista de espera (selos e "Usar no navegador" somem em todas as p
              [EmailListaDeEspera `confirmacao`] no idioma da página ── "Confirmar meu e-mail" | "Sair da lista"
                      │ /waitlist/confirm#t=...
                      ├─ no prazo (7 dias) ──▶ [LandingListaDeEspera `confirmado`] "Pronto! Vamos avisar você..."
+                     │                          inscrição confirmada sem data de vencimento
                      ├─ vencido ou desconhecido ──▶ [LandingListaDeEspera `link-expirado`] ── inscrever de novo
                      │                                 └─ falha ──▶ [LandingListaDeEspera `erro`]
                      └─ nunca aberto ──▶ inscrição descartada em 7 dias; nenhum aviso
@@ -42,26 +45,27 @@ Qualquer e-mail da lista ──"Sair da lista"──▶ /waitlist/leave#t=... �
    (de novo ou token desconhecido: mesma mensagem)
 Cliente de e-mail ──"Cancelar inscrição" (List-Unsubscribe, um clique)──▶ CMD-LeaveWaitlist, sem página
 
-Equipe muda a landing para o modo lançamento ──▶ dispara o aviso (CMD-StartWaitlistLaunchNotice)  (FL-LND-ESPERA-03)
+A DEFINIR POR REQUISITO FUTURO (referência)                                     (FL-LND-ESPERA-03)
+Lançamento do app ──▶ aviso à lista (CMD-StartWaitlistLaunchNotice)
    └─▶ [EmailListaDeEspera `aviso-lancamento`], um por inscrição confirmada, no idioma dela
           ├─ selo da loja ──▶ ficha da loja
           ├─ "Usar no navegador" ──▶ /app/ ──▶ [Login]
           └─ "Sair da lista" ──▶ [LandingListaDeEspera `saiu-da-lista`]
-   Lista apagada no prazo de retenção (sugestão: 30 dias); o modo lista de espera não volta
+   Landing passa a `lojas`; o que acontece com a lista depois do aviso também será definido
    Link antigo aberto depois disso ──▶ [LandingListaDeEspera `lancado`]
 ```
 
 | # | Passo | Tela e estado | Componentes | Requisito |
 |---|---|---|---|---|
-| 1 | Modo lista de espera: inscrição no lugar dos selos e de "Usar no navegador", no hero e na chamada final; "Entrar" continua | LandingInicio `pre-lancamento` | Badge, Field, Button `--primary` | RF-LND-ESPERA-001 |
-| 2 | Inscrever só o e-mail; resposta "Confira seu e-mail" igual para novo e já inscrito; erros no campo ou em Banner; funciona sem consentimento de cookies | LandingInicio `pre-lancamento` | Field (`--error`), Banner `--success` | RF-LND-ESPERA-002 |
-| 3 | Texto de uso do e-mail, público adulto e link para a seção da política, junto ao campo | LandingInicio `pre-lancamento`; LandingPrivacidade `#lista-de-espera` | Field (ajuda) | RF-LND-ESPERA-003 |
+| 1 | Modo lista de espera (estado de lançamento da landing): inscrição no lugar dos selos e de "Usar no navegador", no hero e na chamada final; "Entrar" continua; no celular, ActionDock "Quero ser avisado" leva à chamada final | LandingInicio `lista-de-espera`; LandingRecursos `lista-de-espera` | Badge, Field, Button `--primary`, ActionDock (`compact`) | RF-LND-ESPERA-001 |
+| 2 | Inscrever só o e-mail; resposta "Confira seu e-mail" igual para novo e já inscrito; erros no campo ou em Banner; funciona sem consentimento de cookies | LandingInicio `lista-de-espera` | Field (`--error`), Banner `--success` | RF-LND-ESPERA-002 |
+| 3 | Texto de uso do e-mail, público adulto e link para a seção da política, junto ao campo | LandingInicio `lista-de-espera`; LandingPrivacidade `#waitlist` | Field (ajuda) | RF-LND-ESPERA-003 |
 | 4 | E-mail de confirmação no idioma da página, com o botão, o endereço por extenso, o prazo de 7 dias e "Sair da lista" | EmailListaDeEspera `confirmacao` (`en-US`) | Button `--primary`, logotipo | RF-LND-ESPERA-004 |
-| 5 | Confirmar pelo link no prazo: "Pronto! Vamos avisar você quando o app for lançado."; registra data, idioma e versão do texto | LandingListaDeEspera `confirmado` (`en-US`) | Badge `--success`, Button `--primary`/`--outline` | RF-LND-ESPERA-003, -004 |
-| 6 | Link vencido: "Este link venceu." e inscrever de novo na própria página; falha mantém o e-mail no campo | LandingListaDeEspera `link-expirado`, `erro` | Badge `--warning`, Field, Banner `--danger`/`--success` | RF-LND-ESPERA-002, -004 |
-| 7 | Sair da lista em um toque, sem login nem confirmação; repetir mostra a mesma mensagem; saída em um clique pelo cliente de e-mail | LandingListaDeEspera `saiu-da-lista`; EmailListaDeEspera (cabeçalhos `List-Unsubscribe`) | Button `--primary`/`--outline` | RF-LND-ESPERA-005 |
-| 8 | Aviso de lançamento: um único e-mail por inscrição confirmada, no idioma dela, com lojas, "Usar no navegador" e "Sair da lista"; lista apagada no prazo | EmailListaDeEspera `aviso-lancamento` | Badge `--success`, StoreBadge, Button `--primary` | RF-LND-ESPERA-006 |
-| 9 | Depois do lançamento: a inscrição some da landing (modo lançamento) e links antigos levam à página "já foi lançado" | LandingInicio `padrao`; LandingListaDeEspera `lancado` | StoreBadge, Button `--primary` | RF-LND-ESPERA-001, -006 |
+| 5 | Confirmar pelo link no prazo: "Pronto! Vamos avisar você quando o app for lançado."; registra data, idioma e versão do texto; a inscrição não vence | LandingListaDeEspera `confirmado` (`en-US`) | Badge `--success`, ActionDock com Button `--primary`/`--outline` | RF-LND-ESPERA-003, -004 |
+| 6 | Link vencido: "Este link venceu." e inscrever de novo na própria página; falha mantém o e-mail no campo | LandingListaDeEspera `link-expirado`, `erro` | Badge `--warning`, Field, ActionDock (envio), Banner `--danger`/`--success` | RF-LND-ESPERA-002, -004 |
+| 7 | Sair da lista em um toque, sem login nem confirmação; repetir mostra a mesma mensagem; saída em um clique pelo cliente de e-mail | LandingListaDeEspera `saiu-da-lista`; EmailListaDeEspera (cabeçalhos `List-Unsubscribe`) | ActionDock com Button `--primary`/`--outline` | RF-LND-ESPERA-005 |
+| 8 | **A definir por requisito futuro.** Referência: aviso de lançamento por inscrição confirmada, no idioma dela, com lojas, "Usar no navegador" e "Sair da lista" | EmailListaDeEspera `aviso-lancamento` | Badge `--success`, StoreBadge, Button `--primary` | RF-LND-ESPERA-006 |
+| 9 | **A definir por requisito futuro.** Referência: depois do lançamento do app, a inscrição some da landing e links antigos levam à página "já foi lançado" | LandingInicio `lojas`; LandingListaDeEspera `lancado` | StoreBadge, Button `--primary` | RF-LND-ESPERA-001, -006 |
 
 ## Desvios e erros
 
@@ -75,11 +79,12 @@ Equipe muda a landing para o modo lançamento ──▶ dispara o aviso (CMD-Sta
 
 | Tela | `compact` (< 600) | `medium` (600–839) | `expanded`+ (≥ 840) |
 |---|---|---|---|
-| LandingListaDeEspera | Uma coluna; ilustração abaixo do texto; botões e campo em largura total | Uma coluna, margens de 24 | Texto e ilustração em duas colunas (7/5) |
+| LandingInicio, LandingRecursos (inscrição) | Campo e botão em largura total; ActionDock "Quero ser avisado" fixo depois do hero | Campo e botão na mesma linha; sem ActionDock | Igual ao `medium` |
+| LandingListaDeEspera | Uma coluna; ilustração abaixo do texto; campo em largura total; ação no ActionDock em largura total | Uma coluna, margens de 24; ActionDock alinhado ao fim | Texto e ilustração em duas colunas (7/5); ActionDock alinhado ao fim |
 | EmailListaDeEspera | Coluna fluida com margens de 12; selos empilhados | Coluna de 600 px centralizada | Igual (o e-mail não passa de 600 px) |
 
 ## Critério para aprovar
 
-- A PQ-009 decidiu que há lista de espera (senão o fluxo vai para o arquivo junto com a capacidade) e a PQ-232 respondeu prazos, idade mínima e remetente.
+- A PQ-232 respondeu idade mínima e remetente; o requisito futuro do aviso de lançamento substitui o trecho de referência (passos 8 e 9).
 - Todas as telas acima estão em `telas/3-aprovado/` (o script `design_status.py` confere).
 - A sequência, os desvios e os estados batem com `FL-LND-ESPERA-01` a `-03` e com os requisitos citados.

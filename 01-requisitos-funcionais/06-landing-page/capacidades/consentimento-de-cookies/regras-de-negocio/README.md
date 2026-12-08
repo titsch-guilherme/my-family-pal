@@ -17,9 +17,9 @@ atualizado: 2026-12-08
 | RN-LND-COOKIES-003 | Estados da escolha: **sem escolha** (padrão, equivale a recusa), **aceito** e **recusado**. Fechar o aviso sem escolher mantém "sem escolha". | `RNF-PRIV-014` | RF-LND-COOKIES-002, RF-LND-COOKIES-003 |
 | RN-LND-COOKIES-004 | Recusar exige o mesmo número de toques que aceitar; não há opção pré-marcada; o aviso não bloqueia a leitura nem a navegação (sem "parede de cookies"); a landing funciona por completo sem consentimento. | `RNF-PRIV-014` | RF-LND-COOKIES-001, RF-LND-COOKIES-002, RF-LND-COOKIES-006 |
 | RN-LND-COOKIES-005 | O link "Preferências de cookies" fica no rodapé de todas as páginas e reabre o painel com a escolha atual. Retirar o consentimento interrompe a medição a partir da próxima página e apaga os cookies de medição do domínio. | pedido; `RNF-PRIV-014` | RF-LND-COOKIES-004, RF-LND-INICIO-011 |
-| RN-LND-COOKIES-006 | Eventos de medição não contêm dado pessoal, de saúde, de menor nem token de convite; rotas com identificador são normalizadas (ex.: `/invite/:token`). A landing não identifica pessoas, então a regra "sem GA4 em sessões de menores identificados" não tem caso aqui. | `RNF-OBS-009`; `RNF-PRIV-008`; ADR-0023 | RF-LND-COOKIES-003 |
-| RN-LND-COOKIES-007 | A escolha vale por 12 meses ou até as finalidades de medição mudarem; depois disso o aviso volta. | [sugestão LND-P-10] | RF-LND-COOKIES-005 |
-| RN-LND-COOKIES-008 | A escolha feita na landing vale para o `web-app` na mesma origem (`my-family-pal.com`) e vice-versa. O `web-admin-app`, em outro subdomínio, tem escolha própria. | [sugestão LND-P-10] | RF-LND-COOKIES-005 |
+| RN-LND-COOKIES-006 | Eventos de medição não contêm dado pessoal, de saúde, de dependente nem token de convite; rotas com identificador são normalizadas (ex.: `/invite/:token`). A landing não identifica pessoas, então a regra "sem GA4 em sessões de dependentes identificados" não tem caso aqui. | `RNF-OBS-009`; `RNF-PRIV-008`; ADR-0023 | RF-LND-COOKIES-003 |
+| RN-LND-COOKIES-007 | A escolha vale por 12 meses ou até as finalidades de medição mudarem; depois disso o aviso volta. | (decidido em 2026-12-08, LND-P-10) | RF-LND-COOKIES-005 |
+| RN-LND-COOKIES-008 | A escolha feita na landing vale para o `web-app` na mesma origem (`my-family-pal.com`) e vice-versa. O `web-admin-app`, em outro subdomínio, tem escolha própria. | (decidido em 2026-12-08, LND-P-10) | RF-LND-COOKIES-005 |
 
 ## Estados
 

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Landing: página não encontrada (404)</title>
 <link rel="icon" href="../../../../marca/logotipo/favicon.svg" type="image/svg+xml">
+<script src="../../../_compartilhado/landing-size.js"></script>
 <script src="../../../_compartilhado/_runtime/react.js"></script>
 <script src="../../../_compartilhado/_runtime/react-dom.js"></script>
 <script src="../../../_compartilhado/_runtime/support.js"></script>
@@ -69,11 +70,16 @@
 .lp-proto-note code { font: 600 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
 @media (min-width: 840px) { .lp-proto-note li { grid-template-columns: 220px minmax(0, 1fr); gap: var(--mfp-space-4); } }
 @media (min-width: 840px) { .lp-404 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-block: var(--mfp-space-16) calc(var(--mfp-space-16) * 2); } }
+/* ActionDock (regra 11 do design system): a ação primária fica fixa no rodapé da página, sempre visível.
+   compact: botão(ões) com a largura total; medium+: alinhado(s) ao fim da coluna de conteúdo (regra do componente). */
+.lp-action-dock { position: sticky; bottom: 0; width: 100%; max-width: calc(var(--mfp-size-content-max) + 2 * var(--mfp-layout-margin-medium)); margin-inline: auto; box-sizing: border-box; }
+@media (min-width: 600px) { .lp-action-dock { padding-inline: var(--mfp-layout-margin-medium); } }
+.lp-root:has(.lp-action-dock) .proto-dock--floating, .lp-root:has(.lp-action-dock) .lp-dock-pill { bottom: auto; top: 76px; }
 </style>
 </helmet>
 <div class="proto lp-root mfp-app" data-theme="{{theme}}" lang="{{htmlLang}}">
   <div class="lp-page">
-  <a class="mfp-site-header__skip" href="#conteudo">{{c.skip}}</a>
+  <a class="mfp-site-header__skip" href="#main-content">{{c.skip}}</a>
   <header class="mfp-site-header">
     <div class="mfp-site-header__inner">
       <a class="mfp-brand-logo mfp-site-header__brand" href="../LandingInicio/LandingInicio.dc.html" aria-label="{{c.homeAria}}">
@@ -87,7 +93,7 @@
       </nav>
       <div class="mfp-site-header__actions">
         <button type="button" class="mfp-site-header__link mfp-site-header__lang" lang="{{c.otherCode}}" aria-label="{{c.langAria}}" onClick="{{c.switchLang}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"></path></svg>{{c.otherLabel}}</button>
-        <sc-if value="{{c.showSignIn}}"><a class="mfp-button mfp-button--secondary mfp-button--sm" href="../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html">{{c.signIn}}</a></sc-if>
+        <sc-if value="{{c.showSignIn}}"><a class="mfp-button mfp-button--secondary mfp-button--sm" href="../../../3-aprovado/identidade-e-familia/Login/Login.dc.html">{{c.signIn}}</a></sc-if>
         <button type="button" class="mfp-icon-button mfp-site-header__menu" aria-expanded="{{c.menuOpen}}" aria-controls="site-menu" aria-label="{{c.menuAria}}" onClick="{{c.toggleMenu}}"><sc-if value="{{c.menuIsOpen}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></sc-if><sc-if value="{{c.menuClosed}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if></button>
       </div>
     </div>
@@ -102,7 +108,7 @@
       </div>
     </sc-if>
   </header>
-  <main class="lp-main" id="conteudo" tabindex="-1">
+  <main class="lp-main" id="main-content" tabindex="-1">
 
     <div class="lp-wrap lp-404">
       <div class="lp-404__text">
@@ -110,10 +116,6 @@
         <h1 class="lp-h1 lp-h1--page">{{t.title}}</h1>
         <p class="lp-lead">{{t.lead}}</p>
         <p class="lp-body">{{t.invite}}</p>
-        <div class="lp-cta">
-          <a class="mfp-button mfp-button--primary mfp-button--lg" href="../LandingInicio/LandingInicio.dc.html">{{t.home}}</a>
-          <a class="mfp-button mfp-button--outline mfp-button--lg" href="../LandingRecursos/LandingRecursos.dc.html">{{t.features}}</a>
-        </div>
       </div>
       <div class="lp-404__art" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
     </div>
@@ -128,6 +130,10 @@
         </aside>
       </div>
     </sc-if>
+    <div class="mfp-action-dock lp-action-dock">
+      <a class="mfp-button mfp-button--outline mfp-button--lg" href="../LandingRecursos/LandingRecursos.dc.html">{{t.features}}</a>
+      <a class="mfp-button mfp-button--primary mfp-button--lg" href="../LandingInicio/LandingInicio.dc.html">{{t.home}}</a>
+    </div>
   </main>
   <footer class="mfp-site-footer">
     <div class="mfp-site-footer__inner">
@@ -191,6 +197,12 @@
         <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
       </div>
     </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
   </div>
   </sc-if>
   <sc-if value="{{dockClosed}}"><button type="button" class="mfp-button mfp-button--outline mfp-button--sm lp-dock-pill" onClick="{{showDock}}">Protótipo</button></sc-if>
@@ -208,6 +220,7 @@ class Component extends DCLogic {
     const dockOpen = st.dock !== undefined ? st.dock : q.get('dock') !== '0';
     const consentOpen = st.consent !== undefined ? st.consent : state === 'consentimento';
     const menuOpen = !!st.menu;
+    const sizes = window.mfpLandingSize ? window.mfpLandingSize.list() : [];
     const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
       id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
     }));
@@ -218,8 +231,8 @@ class Component extends DCLogic {
       privacidade: '../LandingPrivacidade/LandingPrivacidade.dc.html',
       termos: '../LandingPrivacidade/LandingPrivacidade.dc.html?state=termos',
       excluir: '../LandingExcluirConta/LandingExcluirConta.dc.html',
-      faq: '../LandingInicio/LandingInicio.dc.html#perguntas-frequentes',
-      app: '../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html'
+      faq: '../LandingInicio/LandingInicio.dc.html#faq',
+      app: '../../../3-aprovado/identidade-e-familia/Login/Login.dc.html'
     };
     const cur = (id) => (id === 'erro404' ? 'page' : 'false');
     const CT = en ? {
@@ -262,7 +275,7 @@ class Component extends DCLogic {
       showPrefs: () => this.setState({ prefs: true })
     };
     const common = {
-      theme, themes, state, lang, en, c, htmlLang: en ? 'en-US' : 'pt-BR',
+      theme, themes, sizes, state, lang, en, c, htmlLang: en ? 'en-US' : 'pt-BR',
       states: [['padrao', 'Padrão (pt-BR)'], ['en-US', 'Em inglês (en-US)'], ['rotas-reservadas', 'Anotação: rotas reservadas sem 404']].map(([id, label]) => ({ id, label })),
       onState: (e) => { const v = e.target.value; this.setState({ state: v, consent: v === 'consentimento', prefs: false, lang: v === 'en-US' ? 'en' : (state === 'en-US' ? 'pt' : lang) }); },
       dockOpen, dockClosed: !dockOpen,
@@ -271,18 +284,18 @@ class Component extends DCLogic {
 
     const T = en ? {
       code: 'Error 404', title: 'This page isn’t here.', lead: 'The address may have changed or be incomplete.',
-      invite: 'Got an invite? Open the full link from the message you received. Invite links start with my-family-pal.com/invite/.', home: 'Go to the home page', features: 'See features'
+      invite: 'Got an invite? Open the full link from the message you received. Invite links start with my-family-pal.com/invite/.', home: 'Home page', features: 'See features'
     } : {
       code: 'Erro 404', title: 'Esta página não está aqui.', lead: 'O endereço pode ter mudado ou estar incompleto.',
-      invite: 'Recebeu um convite? Abra o link completo da mensagem que chegou para você. Links de convite começam com my-family-pal.com/invite/.', home: 'Ir para o início', features: 'Ver os recursos'
+      invite: 'Recebeu um convite? Abra o link completo da mensagem que chegou para você. Links de convite começam com my-family-pal.com/invite/.', home: 'Ir para o início', features: 'Ver recursos'
     };
     const reserved = [
-      ['/invite/{token}', 'Página de convite, mesmo com token inválido ou vencido.', 'Ver ConviteWeb', '../../../2-em-revisao/identidade-e-familia/ConviteWeb/ConviteWeb.dc.html'],
-      ['/app e /app/*', 'Web-app; ele trata as próprias rotas inexistentes.', 'Ver Login', '../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html'],
+      ['/invite/{token}', 'Página de convite, mesmo com token inválido ou vencido.', 'Ver ConviteWeb', '../../../3-aprovado/identidade-e-familia/ConviteWeb/ConviteWeb.dc.html'],
+      ['/app e /app/*', 'Web-app; ele trata as próprias rotas inexistentes.', 'Ver Login', '../../../3-aprovado/identidade-e-familia/Login/Login.dc.html'],
       ['/api/*', 'API; responde com erro próprio, sem página HTML da landing.'],
       ['/agent/*', 'Endpoint do agente (assistente); erro próprio.'],
       ['/.well-known/*', 'Arquivos de verificação (App Links, Universal Links); ausência responde sem a página da landing.'],
-      ['/privacidade/, /termos/, /excluir-conta/', 'Endereços legais estáveis; se um mudar, o antigo redireciona de forma permanente para o novo (RF-LND-LEGAL-005).']
+      ['/privacy/, /terms/, /delete-account/ (e /pt-br/…)', 'Endereços legais estáveis, em inglês nos dois idiomas; se um mudar, o antigo redireciona de forma permanente para o novo (RF-LND-LEGAL-005).']
     ].map(([path, dest, link, href]) => ({ path, dest, link: link || '', href: href || '' }));
     return { ...common, t: T, tbc: state === 'rotas-reservadas' ? 'rotas e destinos (ADR-0003, ADR-0023)' : '', showReserved: state === 'rotas-reservadas', reserved };
   }

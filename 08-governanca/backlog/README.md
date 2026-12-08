@@ -115,12 +115,16 @@ Atualização (iteração 06): a **fundação de código** dos apps já existe e
 | Item | Origem |
 |---|---|
 | `landing-page` React pré-renderizada (SSG), SEO técnico, CWV | ADR-0021, RNF-LANDING-* |
-| Política de privacidade e termos em pt-BR | RNF-PRIV-011 |
-| Analytics e consentimento de cookies (se adotados) | RNF-LANDING-PRIV-001 |
-| Requisitos funcionais da landing: página inicial, recursos, conteúdo legal (privacidade, termos, exclusão de conta), consentimento de cookies, idioma e região, lista de espera (hipótese), página não encontrada | [`01-requisitos-funcionais/06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md) (`RF-LND-*`, `proposto`) |
-| Telas e fluxo da landing | `05-design/telas/1-rascunho/landing-page/` (`LandingInicio`, `LandingRecursos`, `LandingPrivacidade`, `LandingExcluirConta`, `Landing404`, `LandingListaDeEspera`, `EmailListaDeEspera`) e `05-design/fluxos/1-rascunho/landing-page/` (`01-visitante-ate-o-app`, `02-cookies-e-idioma`, `03-lista-de-espera`); contratos propostos da lista de espera no [ADR-0037](../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md) |
+| Política de privacidade e termos em en-US e pt-BR (`/privacy/`, `/terms/`, `/pt-br/privacy/`, `/pt-br/terms/`) | RNF-PRIV-011 |
+| Analytics e consentimento de cookies (aviso próprio, 12 meses, LND-P-10) | RNF-LANDING-PRIV-001 |
+| Requisitos funcionais da landing: página inicial, recursos, conteúdo legal (privacidade, termos, exclusão de conta), consentimento de cookies, idioma e região, lista de espera (modo em que a landing é lançada), página não encontrada | [`01-requisitos-funcionais/06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md) (`RF-LND-*`, aprovado na r01 de 2026-12-08; `conteudo-legal` em retrabalho) |
+| Rotas da landing em inglês (`/features/`, `/privacy/`, `/terms/`, `/delete-account/`, `/waitlist/confirm`, `/waitlist/leave`; pt-BR sob `/pt-br/`), já trocadas no código em 2026-12-08 exceto as que ainda não existem | RNF-I18N-010; r01 de 2026-12-08 |
+| Aviso de lançamento para a lista de espera (requisito futuro) | PQ-238 |
+| Telas e fluxo da landing | `05-design/telas/3-aprovado/landing-page/` (`LandingInicio`, `LandingRecursos`, `LandingPrivacidade`, `LandingExcluirConta`, `Landing404`, `LandingListaDeEspera`, `EmailListaDeEspera`) e `05-design/fluxos/3-aprovado/landing-page/` (`01-visitante-ate-o-app`, `02-cookies-e-idioma`, `03-lista-de-espera`); contratos da lista de espera no [ADR-0037](../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md) |
 
-Depende de: EP-03. Bloqueado por: landing entra no lançamento ou antes (lista de espera, PQ-009 e PQ-232), analytics, CMS vs repositório.
+Depende de: EP-03. A landing é o **primeiro artefato lançado**, no modo lista de espera (PQ-009, decidido em 2026-12-08). Bloqueado por: textos legais finais (PQ-179, PQ-205), requisito do aviso de lançamento antes da publicação nas lojas (PQ-238).
+
+Atualização (2026-12-08, revisão r01): módulo aprovado; LND-P-01 a LND-P-13 decididas; contato público `support@my-family-pal.com`; URLs em inglês como regra HARD ([ata](../atas-e-decisoes/2026-12-08-revisao-r01-landing-page.md)).
 
 Atualização (2026-12-08): o módulo de requisitos [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md) foi escrito (`proposto`, aguarda a revisão do responsável). Perguntas novas: PQ-232 (mecânica da lista de espera), PQ-233 (endereços por idioma), PQ-234 (contato público), PQ-235 (prova social), PQ-236 (seção "Em breve"), PQ-237 (destinos por aparelho); reaproveitadas: PQ-003, PQ-004, PQ-009, PQ-077, PQ-178 a PQ-180, PQ-201, PQ-205.
 
@@ -208,7 +212,8 @@ Depende de: EP-01, EP-10.
 
 | Item | Origem |
 |---|---|
-| i18n en-US e pt-BR desde o início em todos os clientes (idioma e formatação) | PQ-147; PQ-001 |
+| i18n en-US (primário) e pt-BR (secundário) desde o início em todos os clientes (idioma e formatação) | PQ-147; PQ-001 |
+| Código, rotas e URLs em inglês (regra HARD); renomear identificadores antigos em português (tokens de accent etc.) | RNF-MANUT-015, RNF-I18N-010; PQ-239 |
 | Unidade de medida configurável, com armazenamento em SI e conversão só na apresentação | PQ-147 |
 | Catálogo de alimentos dos EUA (USDA FoodData Central, Open Food Facts), TACO/TBCA como secundária | PQ-147; PES-03; PQ-200 |
 
@@ -220,7 +225,7 @@ Depende de: EP-07. Bloqueado por: fonte do catálogo dos EUA (PQ-200).
 |---|---|
 | Itens "Sair da família" e "Excluir conta" no perfil; ao excluir a conta, os dados do usuário na família também são excluídos | PQ-030 |
 | Termos de uso e política de privacidade (landing e apps) | PQ-051 |
-| Aviso (disclaimer) ao marcar que o novo membro é menor de idade | PQ-051 |
+| Aviso (disclaimer) ao marcar que o novo membro é dependente, com link para `/privacy/#dependents` | PQ-051; RN-LND-LEGAL-007 |
 
 Depende de: EP-05, EP-12. Relacionado: página pública de exclusão de conta (PQ-180).
 

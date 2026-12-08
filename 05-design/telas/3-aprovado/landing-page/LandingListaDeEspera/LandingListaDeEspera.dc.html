@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Landing: lista de espera (confirmação e saída)</title>
 <link rel="icon" href="../../../../marca/logotipo/favicon.svg" type="image/svg+xml">
+<script src="../../../_compartilhado/landing-size.js"></script>
 <script src="../../../_compartilhado/_runtime/react.js"></script>
 <script src="../../../_compartilhado/_runtime/react-dom.js"></script>
 <script src="../../../_compartilhado/_runtime/support.js"></script>
@@ -72,11 +73,16 @@
 .lp-wl__art--tracejado i { top: auto; bottom: 8%; right: 30%; background: var(--mfp-color-rose-300); }
 @media (min-width: 600px) { .lp-wl__row .mfp-button { flex: 0 0 auto; } }
 @media (min-width: 840px) { .lp-wl__art { max-width: 320px; } .lp-wl { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-block: var(--mfp-space-16) calc(var(--mfp-space-16) * 2); } }
+/* ActionDock (regra 11 do design system): a ação primária do estado fica fixa no rodapé da página, sempre visível.
+   compact: botão(ões) com a largura total; medium+: alinhado(s) ao fim da coluna de conteúdo (regra do componente). */
+.lp-action-dock { position: sticky; bottom: 0; width: 100%; max-width: calc(var(--mfp-size-content-max) + 2 * var(--mfp-layout-margin-medium)); margin-inline: auto; box-sizing: border-box; }
+@media (min-width: 600px) { .lp-action-dock { padding-inline: var(--mfp-layout-margin-medium); } }
+.lp-root:has(.lp-action-dock) .proto-dock--floating, .lp-root:has(.lp-action-dock) .lp-dock-pill { bottom: auto; top: 76px; }
 </style>
 </helmet>
 <div class="proto lp-root mfp-app" data-theme="{{theme}}" lang="{{htmlLang}}">
   <div class="lp-page">
-  <a class="mfp-site-header__skip" href="#conteudo">{{c.skip}}</a>
+  <a class="mfp-site-header__skip" href="#main-content">{{c.skip}}</a>
   <header class="mfp-site-header">
     <div class="mfp-site-header__inner">
       <a class="mfp-brand-logo mfp-site-header__brand" href="../LandingInicio/LandingInicio.dc.html" aria-label="{{c.homeAria}}">
@@ -105,7 +111,7 @@
       </div>
     </sc-if>
   </header>
-  <main class="lp-main" id="conteudo" tabindex="-1">
+  <main class="lp-main" id="main-content" tabindex="-1">
     <div class="lp-wrap lp-wl">
       <div class="lp-wl__text">
         <p class="lp-wl__where">{{t.where}}</p>
@@ -119,15 +125,14 @@
           </div>
         </sc-if>
         <sc-if value="{{showForm}}">
-          <form class="lp-wl__form" onSubmit="{{submit}}" aria-label="{{t.form.aria}}" novalidate>
+          <form class="lp-wl__form" id="wl-form" onSubmit="{{submit}}" aria-label="{{t.form.aria}}" novalidate>
             <div class="{{fieldClass}}">
               <label class="mfp-field__label" for="wl-email">{{t.form.label}}</label>
               <div class="lp-wl__row">
                 <input class="mfp-field__input" id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="{{t.form.ph}}" value="{{email}}" onInput="{{onEmail}}" aria-invalid="{{invalidAttr}}" aria-describedby="wl-help">
-                <button type="submit" class="mfp-button mfp-button--primary mfp-button--lg">{{t.form.submit}}</button>
               </div>
               <sc-if value="{{invalid}}"><p class="mfp-field__error" role="alert">{{t.form.invalid}}</p></sc-if>
-              <p class="mfp-field__help" id="wl-help">{{t.form.help}} <a class="mfp-link" href="../LandingPrivacidade/LandingPrivacidade.dc.html#lista-de-espera">{{t.form.policy}}</a>.</p>
+              <p class="mfp-field__help" id="wl-help">{{t.form.help}} <a class="mfp-link" href="../LandingPrivacidade/LandingPrivacidade.dc.html#waitlist">{{t.form.policy}}</a>.</p>
             </div>
           </form>
         </sc-if>
@@ -146,16 +151,21 @@
             <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{c.appHref}}">{{t.web}}</a>
           </div>
         </sc-if>
-        <sc-if value="{{v.links}}">
-          <div class="lp-cta">
-            <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{v.primaryHref}}">{{v.primary}}</a>
-            <a class="mfp-button mfp-button--outline mfp-button--lg" href="{{v.secondaryHref}}">{{v.secondary}}</a>
-          </div>
-        </sc-if>
         <sc-if value="{{v.small}}"><p class="lp-wl__small">{{v.small}}</p></sc-if>
       </div>
       <div class="{{artClass}}" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
     </div>
+    <sc-if value="{{dockForm}}">
+      <div class="mfp-action-dock lp-action-dock">
+        <button type="submit" form="wl-form" class="mfp-button mfp-button--primary mfp-button--lg">{{t.form.submit}}</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{v.links}}">
+      <div class="mfp-action-dock lp-action-dock">
+        <a class="mfp-button mfp-button--outline mfp-button--lg" href="{{v.secondaryHref}}">{{v.secondary}}</a>
+        <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{v.primaryHref}}">{{v.primary}}</a>
+      </div>
+    </sc-if>
   </main>
   <footer class="mfp-site-footer">
     <div class="mfp-site-footer__inner">
@@ -219,6 +229,12 @@
         <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
       </div>
     </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
   </div>
   </sc-if>
   <sc-if value="{{dockClosed}}"><button type="button" class="mfp-button mfp-button--outline mfp-button--sm lp-dock-pill" onClick="{{showDock}}">Protótipo</button></sc-if>
@@ -236,6 +252,7 @@ class Component extends DCLogic {
     const dockOpen = st.dock !== undefined ? st.dock : q.get('dock') !== '0';
     const consentOpen = st.consent !== undefined ? st.consent : state === 'consentimento';
     const menuOpen = !!st.menu;
+    const sizes = window.mfpLandingSize ? window.mfpLandingSize.list() : [];
     const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
       id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
     }));
@@ -246,8 +263,8 @@ class Component extends DCLogic {
       privacidade: '../LandingPrivacidade/LandingPrivacidade.dc.html',
       termos: '../LandingPrivacidade/LandingPrivacidade.dc.html?state=termos',
       excluir: '../LandingExcluirConta/LandingExcluirConta.dc.html',
-      faq: '../LandingInicio/LandingInicio.dc.html#perguntas-frequentes',
-      app: '../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html?lang=' + (en ? 'en-US' : 'pt-BR')
+      faq: '../LandingInicio/LandingInicio.dc.html#faq',
+      app: '../../../3-aprovado/identidade-e-familia/Login/Login.dc.html?lang=' + (en ? 'en-US' : 'pt-BR')
     };
     const cur = (id) => 'false';
     const CT = en ? {
@@ -290,8 +307,8 @@ class Component extends DCLogic {
       showPrefs: () => this.setState({ prefs: true })
     };
     const common = {
-      theme, themes, state, lang, en, c, htmlLang: en ? 'en-US' : 'pt-BR',
-      states: [['confirmado', 'Confirmado (link aberto no prazo)'], ['link-expirado', 'Link de confirmação vencido'], ['erro', 'Erro ao inscrever de novo'], ['saiu-da-lista', 'Saiu da lista'], ['lancado', 'Link aberto depois do lançamento'], ['en-US', 'Confirmado, em inglês (en-US)']].map(([id, label]) => ({ id, label })),
+      theme, themes, sizes, state, lang, en, c, htmlLang: en ? 'en-US' : 'pt-BR',
+      states: [['confirmado', 'Confirmado (link aberto no prazo)'], ['link-expirado', 'Link de confirmação vencido'], ['erro', 'Erro ao inscrever de novo'], ['saiu-da-lista', 'Saiu da lista'], ['lancado', 'Link aberto depois do lançamento (a definir por requisito futuro)'], ['en-US', 'Confirmado, em inglês (en-US)']].map(([id, label]) => ({ id, label })),
       onState: (e) => { const v = e.target.value; this.setState({ state: v, consent: false, prefs: false, sent: false, invalid: false, email: undefined, lang: v === 'en-US' ? 'en' : 'pt' }); },
       dockOpen, dockClosed: !dockOpen,
       hideDock: () => this.setState({ dock: false }), showDock: () => this.setState({ dock: true })
@@ -306,10 +323,10 @@ class Component extends DCLogic {
       err: { title: 'We couldn’t sign you up right now.', body: 'Try again in a few minutes. Your email is still in the field.' },
       sent: { title: 'Check your email', body: 'We sent a confirmation link to {email}.' },
       v: {
-        confirmado: { badge: 'Email confirmed', tone: 'success', title: 'Done! We’ll let you know when the app launches.', lead: 'You’ll get one email, in English, when My Family Pal is in the stores. That’s the only thing we’ll use your address for.', links: true, primary: 'See the features', primaryHref: H.recursos, secondary: 'Go to the home page', secondaryHref: H.inicio, small: 'Changed your mind? Every email from the list has a “Leave the list” link.', art: '' },
+        confirmado: { badge: 'Email confirmed', tone: 'success', title: 'Done! We’ll let you know when the app launches.', lead: 'We’ll email you, in English, when My Family Pal launches. That’s the only thing we’ll use your address for. Your sign-up doesn’t expire: it stays on the list until you leave.', links: true, primary: 'See features', primaryHref: H.recursos, secondary: 'Home page', secondaryHref: H.inicio, small: 'Changed your mind? Every email from the list has a “Leave the list” link.', art: '' },
         'link-expirado': { badge: 'Link expired', tone: 'warning', title: 'This link has expired.', lead: 'Confirmation links are valid for 7 days, and the unconfirmed sign-up was discarded. Sign up again to get the launch email.', form: true, art: 'tracejado' },
         erro: { badge: 'Link expired', tone: 'warning', title: 'This link has expired.', lead: 'Confirmation links are valid for 7 days, and the unconfirmed sign-up was discarded. Sign up again to get the launch email.', form: true, error: true, art: 'tracejado' },
-        'saiu-da-lista': { badge: '', title: 'You left the list and your email was deleted.', lead: 'You won’t get the launch email. If you open this link again, you’ll see this same message.', links: true, primary: 'Go to the home page', primaryHref: H.inicio, secondary: 'See the features', secondaryHref: H.recursos, small: 'Changed your mind? You can sign up on the home page until the app launches.', art: 'vazio' },
+        'saiu-da-lista': { badge: '', title: 'You left the list and your email was deleted.', lead: 'You won’t get the launch email. If you open this link again, you’ll see this same message.', links: true, primary: 'Home page', primaryHref: H.inicio, secondary: 'See features', secondaryHref: H.recursos, small: 'Changed your mind? You can sign up on the home page until the app launches.', art: 'vazio' },
         lancado: { badge: 'Available now', tone: 'success', title: 'My Family Pal has launched.', lead: 'The waitlist is closed and no longer takes sign-ups. Get the app or use it in your browser with your Google account.', stores: true, art: '' }
       }
     } : {
@@ -320,10 +337,10 @@ class Component extends DCLogic {
       err: { title: 'Não foi possível fazer a inscrição agora.', body: 'Tente de novo em alguns minutos. O e-mail continua no campo.' },
       sent: { title: 'Confira seu e-mail', body: 'Enviamos um link de confirmação para {email}.' },
       v: {
-        confirmado: { badge: 'E-mail confirmado', tone: 'success', title: 'Pronto! Vamos avisar você quando o app for lançado.', lead: 'Você vai receber um único e-mail, em português, quando o My Family Pal chegar às lojas. Seu endereço não será usado para mais nada.', links: true, primary: 'Conhecer os recursos', primaryHref: H.recursos, secondary: 'Ir para o início', secondaryHref: H.inicio, small: 'Mudou de ideia? Todo e-mail da lista tem o link “Sair da lista”.', art: '' },
+        confirmado: { badge: 'E-mail confirmado', tone: 'success', title: 'Pronto! Vamos avisar você quando o app for lançado.', lead: 'Vamos avisar você por e-mail, em português, quando o My Family Pal for lançado. Seu endereço não será usado para mais nada. A inscrição não vence: fica na lista até você sair.', links: true, primary: 'Ver recursos', primaryHref: H.recursos, secondary: 'Ir para o início', secondaryHref: H.inicio, small: 'Mudou de ideia? Todo e-mail da lista tem o link “Sair da lista”.', art: '' },
         'link-expirado': { badge: 'Link vencido', tone: 'warning', title: 'Este link venceu.', lead: 'O link de confirmação vale por 7 dias e a inscrição não confirmada foi descartada. Inscreva-se de novo para receber o aviso.', form: true, art: 'tracejado' },
         erro: { badge: 'Link vencido', tone: 'warning', title: 'Este link venceu.', lead: 'O link de confirmação vale por 7 dias e a inscrição não confirmada foi descartada. Inscreva-se de novo para receber o aviso.', form: true, error: true, art: 'tracejado' },
-        'saiu-da-lista': { badge: '', title: 'Você saiu da lista e seu e-mail foi apagado.', lead: 'Você não vai receber o aviso de lançamento. Se abrir este link de novo, verá esta mesma mensagem.', links: true, primary: 'Ir para o início', primaryHref: H.inicio, secondary: 'Conhecer os recursos', secondaryHref: H.recursos, small: 'Mudou de ideia? A inscrição fica na página inicial enquanto o app não for lançado.', art: 'vazio' },
+        'saiu-da-lista': { badge: '', title: 'Você saiu da lista e seu e-mail foi apagado.', lead: 'Você não vai receber o aviso de lançamento. Se abrir este link de novo, verá esta mesma mensagem.', links: true, primary: 'Ir para o início', primaryHref: H.inicio, secondary: 'Ver recursos', secondaryHref: H.recursos, small: 'Mudou de ideia? A inscrição fica na página inicial enquanto o app não for lançado.', art: 'vazio' },
         lancado: { badge: 'Já disponível', tone: 'success', title: 'O My Family Pal já foi lançado.', lead: 'A lista de espera foi encerrada e não recebe mais inscrições. Baixe o app ou use no navegador, com a sua conta Google.', stores: true, art: '' }
       }
     };
@@ -333,11 +350,11 @@ class Component extends DCLogic {
     const email = st.email !== undefined ? st.email : (state === 'erro' ? 'ana@example.com' : '');
     const sent = !!st.sent;
     const invalid = !!st.invalid;
-    const tbcMap = { 'confirmado': 'rotas e prazos da lista (LND-P-01, PQ-232)', 'link-expirado': 'prazo de 7 dias (RN-LND-ESPERA-005)', 'erro': 'texto de erro (LND-P-08)', 'saiu-da-lista': 'LND-P-01', 'lancado': 'ids das lojas (LND-P-09)', 'en-US': 'textos em inglês' };
+    const tbcMap = { 'confirmado': 'aviso de lançamento: requisito futuro', 'link-expirado': 'prazo de 7 dias (RN-LND-ESPERA-005)', 'erro': 'texto de erro (LND-P-08)', 'saiu-da-lista': 'LND-P-01', 'lancado': 'aviso e fim da lista: requisito futuro; ids das lojas (LND-P-09)', 'en-US': 'textos em inglês' };
     return {
       ...common, t: T, v,
       artClass: 'lp-wl__art' + (V.art ? ' lp-wl__art--' + V.art : ''),
-      showForm: !!V.form && !sent, showError: !!V.error && !sent, showSent: sent,
+      showForm: !!V.form && !sent, dockForm: !!V.form && !sent, showError: !!V.error && !sent, showSent: sent,
       sentBody: T.sent.body.replace('{email}', st.sentTo || ''),
       email, invalid, invalidAttr: String(invalid), fieldClass: 'mfp-field' + (invalid ? ' mfp-field--error' : ''),
       onEmail: (e) => this.setState({ email: e.target.value, invalid: false }),

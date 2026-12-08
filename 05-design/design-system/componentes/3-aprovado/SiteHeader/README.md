@@ -8,7 +8,7 @@ aprovado_em: 2026-12-08
 ---
 # SiteHeader
 
-Cabeçalho das páginas públicas de `my-family-pal.com` (landing-page). Não é a [TopBar](../../2-em-revisao/TopBar/README.md) do app: aqui há navegação entre páginas, troca de idioma e a entrada no web-app. **Rascunho**, criado para as telas de [`landing-page`](../../../../telas/landing-page.md).
+Cabeçalho das páginas públicas de `my-family-pal.com` (landing-page). Não é a [TopBar](../../3-aprovado/TopBar/README.md) do app: aqui há navegação entre páginas, troca de idioma e a entrada no web-app. **Rascunho**, criado para as telas de [`landing-page`](../../../../telas/landing-page.md).
 
 Prévia: [`preview.html`](preview.html) (claro e escuro). Classes em [`../../mfp-components.css`](../../mfp-components.css), seção "Site público".
 
@@ -17,14 +17,15 @@ Prévia: [`preview.html`](preview.html) (claro e escuro). Classes em [`../../mfp
 ```
 [Pular para o conteúdo]  (só aparece com foco do teclado)
 [Logotipo oficial]  Recursos  Privacidade  Perguntas          (globo) English   [Entrar]
+                    /features/ /privacy/ /#faq
                     └ só em ≥ 840                               └ ≥ 600          └ Button --secondary --sm
 compact/medium: [Logotipo]  ......  [Entrar] [menu]  →  painel com a navegação e o idioma
 ```
 
-1. **Pular para o conteúdo** (`__skip`): primeiro elemento focável; leva a `#conteudo` (`<main>`).
+1. **Pular para o conteúdo** (`__skip`): primeiro elemento focável; leva a `#content` (`<main>`).
 2. **Logotipo** (`mfp-brand-logo` + `__brand`): os SVGs oficiais de [`marca/logotipo/`](../../../../marca/logotipo/), `logotipo-horizontal.svg` no claro e `logotipo-horizontal-escuro.svg` no escuro (dois `<img>`, um visível por tema, seguindo `data-theme` ou `prefers-color-scheme`). 36 px de altura em compact, 40 px a partir de 600 (mínimo da marca: 24 px). Nunca redesenhado em HTML.
-3. **Navegação** (`__nav`, `__list`, `__link`): link atual com `aria-current="page"`, em negrito e sublinhado de 2 px na cor de ação (abeto).
-4. **Idioma** (`__lang`): mostra o **outro** idioma pelo próprio nome ("English" / "Português"), com `lang` correto e ícone de globo. No protótipo troca o estado; em produção é um link para a mesma página no outro idioma (`hreflang`), a definir com a estrutura de URLs.
+3. **Navegação** (`__nav`, `__list`, `__link`): Recursos (`/features/`), Privacidade (`/privacy/`), Perguntas (`/#faq`); em pt-BR, os mesmos caminhos com o prefixo `/pt-br/`. Os rótulos seguem o idioma da página; os endereços são sempre em inglês. link atual com `aria-current="page"`, em negrito e sublinhado de 2 px na cor de ação (abeto).
+4. **Idioma** (`__lang`): mostra o **outro** idioma pelo próprio nome ("English" / "Português"), com `lang` correto e ícone de globo. No protótipo troca o estado; em produção é um link para a mesma página e a mesma âncora no outro idioma (`hreflang`): `/features/` ⇄ `/pt-br/features/`.
 5. **Entrar**: `mfp-button--secondary --sm` (abeto claro), para não competir com a ação principal da página. Leva a `/app`.
 6. **Menu** (`__menu`, `mfp-icon-button`): só abaixo de 840; `aria-expanded` + `aria-controls`; abre o painel (`__panel`) com os mesmos links e o idioma, em alvos de 48 px.
 
@@ -63,5 +64,5 @@ Papéis semânticos trocam sozinhos; o logotipo troca de arquivo. Largura máxim
 
 ## Pontos a confirmar
 
-- Estrutura de URL por idioma (`/en/…` × `?lang=` × cookie) e detecção pelo navegador (internacionalizacao.md, pergunta 3).
-- "Entrar" no cabeçalho durante o pré-lançamento.
+- Detecção do idioma pelo navegador (internacionalizacao.md, pergunta 3). A estrutura de URL está decidida: caminhos em inglês, en-US sem prefixo e pt-BR em `/pt-br/` (rodada r01 da landing, 2026-12-08).
+- "Entrar" no cabeçalho no modo lista de espera (estado de lançamento da landing), para quem já foi convidado a testar.

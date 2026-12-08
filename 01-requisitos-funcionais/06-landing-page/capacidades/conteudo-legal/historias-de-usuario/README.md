@@ -14,7 +14,8 @@ Telas: `05-design/telas/3-aprovado/landing-page/LandingPrivacidade/` (Política 
 
 **Como** visitante ou usuário, **quero** ler a Política de privacidade numa página pública, **para** saber que dados o produto trata, por quê e quais são os meus direitos, antes e depois de entrar.
 
-- Origem: `RNF-PRIV-011`; (decidido em 2026-12-07, PQ-051); texto final a definir, [sugestão LND-P-08]. Regras: `RN-LND-LEGAL-001` a `RN-LND-LEGAL-003`, `RN-LND-LEGAL-007`. Fluxo: `FL-LND-LEGAL-01`.
+- Origem: `RNF-PRIV-011`; (decidido em 2026-12-07, PQ-051); texto final a definir pelo responsável (decidido em 2026-12-08, LND-P-08). Regras: `RN-LND-LEGAL-001` a `RN-LND-LEGAL-003`, `RN-LND-LEGAL-007`. Fluxo: `FL-LND-LEGAL-01`.
+- `{domínio do ambiente}` é o domínio do ambiente em que a landing está publicada: `my-family-pal.com` em `prod` e `dev.my-family-pal.com` em `dev`. O requisito vale igual nos dois (pedido do responsável na r01); os apps e o `web-app` de cada ambiente linkam a página do mesmo ambiente.
 - Tela: `05-design/telas/3-aprovado/landing-page/LandingPrivacidade/`.
 - Componentes: landing-page; app-android, app-ios e web-app (linkam a página).
 
@@ -22,29 +23,35 @@ Telas: `05-design/telas/3-aprovado/landing-page/LandingPrivacidade/` (Política 
 
 ```gherkin
 Cenário: Página pública
-  Dado que o visitante abre https://my-family-pal.com/privacidade/
+  Dado que o visitante abre https://{domínio do ambiente}/privacy/
   Então ele lê a Política de privacidade sem precisar entrar
   E a página mostra a versão e a data de vigência (RF-LND-LEGAL-003)
   E a página tem um índice com links para as seções
 
-Cenário: Seção sobre menores
-  Dado que o administrador tocou no link da Política de privacidade no aviso de menor (RF-IDF-CONVITE-001)
-  Então a página abre na seção sobre dados de menores (âncora #menores)
+Cenário: Seção sobre dependentes
+  Dado que o administrador tocou no link da Política de privacidade no aviso ao marcar "É dependente" (RF-IDF-CONVITE-001)
+  Então a página abre na seção sobre dados de dependentes (âncora #dependents)
 
 Cenário: Idiomas
   Então a política existe em en-US e em pt-BR, com o mesmo conteúdo e a mesma versão
 
-Cenário: Texto provisório não vai a prod [sugestão LND-P-08]
+Cenário: Mesmo comportamento em todos os ambientes
+  Dado que a landing está publicada em qualquer ambiente (prod ou dev)
+  Quando o visitante abre /privacy/ ou /pt-br/privacy/ no domínio desse ambiente
+  Então a página mostra a Política de privacidade com o mesmo modelo, índice e âncoras
+  E nenhum link da página aponta para outro ambiente
+
+Cenário: Texto provisório identificado
   Dado que o texto da política ainda não foi aprovado pelo responsável
-  Então a página com o texto provisório existe só em dev
-  E o ambiente prod não é lançado sem a versão aprovada
+  Então a página mostra o texto provisório com o aviso "Versão provisória"
+  E o lançamento em prod exige a versão aprovada (RN-LND-LEGAL-002)
 ```
 
 ### RF-LND-LEGAL-002 — Termos de uso públicos
 
 **Como** visitante ou usuário, **quero** ler os Termos de uso numa página pública, **para** saber as regras de uso antes de aceitá-las no primeiro acesso.
 
-- Origem: `RNF-PRIV-011`; (decidido em 2026-12-07, PQ-051); texto final a definir, [sugestão LND-P-08]. Regras: `RN-LND-LEGAL-001` a `RN-LND-LEGAL-003`. Fluxo: `FL-LND-LEGAL-01`.
+- Origem: `RNF-PRIV-011`; (decidido em 2026-12-07, PQ-051); texto final a definir pelo responsável (decidido em 2026-12-08, LND-P-08). Regras: `RN-LND-LEGAL-001` a `RN-LND-LEGAL-003`. Fluxo: `FL-LND-LEGAL-01`.
 - Tela: `05-design/telas/3-aprovado/landing-page/LandingPrivacidade/` (mesmo modelo de página).
 - Componentes: landing-page; app-android, app-ios e web-app (linkam a página).
 
@@ -52,7 +59,7 @@ Cenário: Texto provisório não vai a prod [sugestão LND-P-08]
 
 ```gherkin
 Cenário: Página pública
-  Dado que o visitante abre https://my-family-pal.com/termos/
+  Dado que o visitante abre https://{domínio do ambiente}/terms/
   Então ele lê os Termos de uso sem precisar entrar
   E a página mostra a versão e a data de vigência
   E a página usa o mesmo modelo da Política de privacidade (índice, seções e rodapé)
@@ -91,7 +98,7 @@ Cenário: Resumo das mudanças
 
 **Como** usuário que quer apagar os meus dados (inclusive quem já desinstalou o app), **quero** uma página pública que explique como excluir a conta e o que é excluído, **para** exercer o meu direito sem depender de reinstalar o app.
 
-- Origem: PQ-180 (exigência das lojas); `RF-IDF-AUTH-010`, `RN-IDF-AUTH-010` (decidido em 2026-12-07, PQ-030); [sugestão LND-P-13]; contato para quem não consegue entrar é [sugestão LND-P-03]. Regras: `RN-LND-LEGAL-005`, `RN-LND-LEGAL-006`, `RN-LND-LEGAL-008`. Fluxo: `FL-LND-LEGAL-02`.
+- Origem: PQ-180 (exigência das lojas); `RF-IDF-AUTH-010`, `RN-IDF-AUTH-010` (decidido em 2026-12-07, PQ-030); (decidido em 2026-12-08, LND-P-13); contato para quem não consegue entrar: `support@my-family-pal.com` (decidido em 2026-12-08, LND-P-03). Regras: `RN-LND-LEGAL-005`, `RN-LND-LEGAL-006`, `RN-LND-LEGAL-008`. Fluxo: `FL-LND-LEGAL-02`.
 - Tela: `05-design/telas/3-aprovado/landing-page/LandingExcluirConta/`.
 - Componentes: landing-page, web-app (onde a exclusão é feita no navegador).
 
@@ -99,7 +106,7 @@ Cenário: Resumo das mudanças
 
 ```gherkin
 Cenário: Conteúdo da página
-  Dado que a pessoa abre https://my-family-pal.com/excluir-conta/
+  Dado que a pessoa abre https://{domínio do ambiente}/delete-account/
   Então ela lê o passo a passo no app: Perfil, "Excluir conta", entrar de novo com Google e confirmar
   E lê que o mesmo caminho existe no navegador, com o botão "Excluir pelo navegador"
   E lê o que é excluído: a conta e os dados da pessoa dentro da família
@@ -108,20 +115,20 @@ Cenário: Conteúdo da página
 
 Cenário: Excluir pelo navegador
   Quando a pessoa toca em "Excluir pelo navegador"
-  Então ela vai para o web-app em /app/
+  Então ela vai para o web-app em /app/ no domínio do mesmo ambiente
   E depois de entrar com Google segue o fluxo de RF-IDF-AUTH-010, com reautenticação e confirmação reforçada
 
 Cenário: A página não exclui nada
   Então a página pública não tem formulário, não pede e-mail e não executa exclusão
 
-Cenário: Perfil de menor
+Cenário: Perfil de dependente
   Dado que a pessoa quer excluir os dados de um filho com perfil gerenciado
-  Então a página explica que um responsável remove o perfil do menor na tela Família (RF-IDF-FAMILIA-007)
-  E explica que um menor com conta vinculada não exclui a própria conta; o responsável remove o perfil
+  Então a página explica que um responsável remove o perfil do dependente na tela Família (RF-IDF-FAMILIA-007)
+  E explica que um dependente com conta vinculada não exclui a própria conta; o responsável remove o perfil
 
-Cenário: Sem acesso à conta Google [sugestão LND-P-03]
+Cenário: Sem acesso à conta Google
   Dado que a pessoa não consegue mais entrar com a conta Google
-  Então a página mostra o contato público definido na PQ-234 para pedir a exclusão
+  Então a página mostra o contato público support@my-family-pal.com para pedir a exclusão
 ```
 
 ### RF-LND-LEGAL-005 — Endereços legais estáveis para apps e lojas

@@ -1,6 +1,6 @@
 ---
 id: CAP-LND-RECURSOS
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/06-landing-page, 00-visao/proposta-de-valor, 00-visao/roadmap]
 afeta: [landing-page]
 atualizado: 2026-12-08
@@ -10,7 +10,7 @@ atualizado: 2026-12-08
 
 ## Resumo
 
-A página de recursos (`/recursos/`) detalha o que cada módulo do produto faz para a família: família e convites, alimentação, saúde e exercícios e o assistente. Serve a quem quer mais do que o resumo da página inicial antes de baixar o app. Segue as mesmas regras de fidelidade à fase da página inicial (`RN-LND-INICIO-003`).
+A página de recursos (`/features/`) detalha o que cada módulo do produto faz para a família: família e convites, alimentação, saúde e exercícios e o assistente. Serve a quem quer mais do que o resumo da página inicial antes de baixar o app. Segue as mesmas regras de fidelidade à fase da página inicial (`RN-LND-INICIO-003`).
 
 ## Atores
 
@@ -20,7 +20,7 @@ Visitante.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-LND-RECURSOS-001 | Página de recursos com seções por módulo | pedido (iteração 2026-12-08); código atual `/recursos/` | aprovado |
+| RF-LND-RECURSOS-001 | Página de recursos com seções por módulo | pedido (iteração 2026-12-08); código atual `/features/` | aprovado |
 | RF-LND-RECURSOS-002 | Seção Família e convites | `01-identidade-e-familia` | aprovado |
 | RF-LND-RECURSOS-003 | Seção Alimentação | `02-alimentacao`; `VIS-FASE-1` | aprovado |
 | RF-LND-RECURSOS-004 | Seção Saúde e exercícios | `03-saude-e-exercicios`; `VIS-FASE-2` | aprovado |

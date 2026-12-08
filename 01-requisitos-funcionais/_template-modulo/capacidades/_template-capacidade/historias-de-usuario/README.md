@@ -14,7 +14,7 @@ Requisitos funcionais da capacidade. Cada requisito é uma história de usuário
 
 - Um requisito por seção, com ID `RF-<SIGLA>-<CAP>-NNN` no título.
 - História no formato **Como** <ator>, **quero** <ação>, **para** <benefício>.
-- Critérios de aceite em Gherkin (Dado / Quando / Então / E), em português, um cenário por comportamento observável. Inclua pelo menos um cenário negativo quando houver permissão ou validação.
+- Critérios de aceite em Gherkin (Dado / Quando / Então / E), em português, um cenário por comportamento observável. Inclua pelo menos um cenário negativo quando houver permissão ou validação. Endereços citados nos cenários vão em inglês (`/features/`, `/privacy/`), com `{domínio do ambiente}` no lugar de um ambiente fixo.
 - Referencie regras (`RN-`) e fluxos (`FL-`) em vez de repetir o texto deles.
 - Requisito baseado em proposta ainda não confirmada leva **[sugestão <SIGLA>-P-NN]** no título.
 

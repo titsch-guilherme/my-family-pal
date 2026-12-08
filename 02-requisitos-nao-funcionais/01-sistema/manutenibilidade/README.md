@@ -3,7 +3,7 @@ id: RNF-MANUT
 status: proposto
 deriva_de: [00-visao, 02-requisitos-nao-funcionais/README, ADR-0031, ADR-0032, ADR-0033, ADR-0034]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 # manutenibilidade
 
@@ -29,6 +29,7 @@ Facilidade de evoluir e operar o sistema com equipe pequena: toda infraestrutura
 | RNF-MANUT-012 | Política de atualização de versões | Defasagem em relação à última versão estável | Patch/minor: PR automatizado e agrupado por ecossistema, no máximo 30 dias de defasagem; segurança: RNF-MANUT-007 (14 dias); major de Node, React, TypeScript, Fastify, webpack/Vite, pnpm, Kotlin, AGP/Gradle ou Swift: revisão do ADR correspondente (ADR-0031 a 0034) e atualização de `09-modulos-e-camadas` | Relatório mensal da ferramenta de atualização; revisão de PR | todos | proposto |
 | RNF-MANUT-013 | Novo módulo de domínio sem tocar outros domínios | Arquivos de outros módulos de domínio alterados ao criar um módulo | 0 (só composição — app/shell/`main` — e módulos `core` quando faltar contrato), seguindo a receita de `09-modulos-e-camadas` | Revisão do PR de criação do módulo + teste de arquitetura | app-android, app-ios, web-app, web-admin-app | proposto |
 | RNF-MANUT-014 | Verificação mobile local com evidência no PR; CI sem Mac nem emulador | Origem da evidência | Todo PR de `app-android`/`app-ios` anexa a evidência de testes com emulador/simulador (logs, screenshots, vídeos/relatórios) conforme o template de PR da aplicação (Definition of Done); a CI roda apenas lint, testes JVM/pacotes e build que não dependem de Mac, emulador ou simulador; build de loja é local; ambiente local completo para mudanças transversais ([ADR-0035](../../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md), [ADR-0036](../../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md)) | Revisão de PR (checklist do template); estrutura de `.github/workflows` | app-android, app-ios | proposto |
+| RNF-MANUT-015 | **(HARD)** Todo o código é gerado em inglês (decisão do responsável, revisão r01 de `06-landing-page`, 2026-12-08) | Identificadores, nomes de arquivos e pastas de código, rotas e URLs, chaves de i18n, nomes de contratos, eventos, tabelas e métricas, comentários novos, mensagens de log e de commit | 100% em inglês no código novo ou alterado; só textos de interface (nos arquivos de tradução en-US e pt-BR) e documentação (em português, fora de `codigo/`) ficam em outro idioma; identificadores antigos em português são migrados (PQ-239) | Revisão de PR (checklist do template da aplicação); testes de rotas por app (RNF-I18N-010); auditoria de requisitos | todos | proposto |
 
 ## Cenários de qualidade
 

@@ -16,18 +16,18 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-08T22:08:28. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-08T22:33:14. Não edite à mão._
 
 ## Prontidão atual (2026-12-08)
 
-**0 de 42 RFs prontos para desenvolvimento (0.0%)**; 44 artefatos bloqueando.
+**0 de 42 RFs prontos para desenvolvimento (0.0%)**; 65 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 42 | 34 | 1 |
+| Requisito | 42 | 13 | 0 |
 | Pergunta em aberto | 13 | 13 | 0 |
 | ADR | 11 | 5 | 0 |
-| Componente | 20 | 0 | 0 |
+| Componente | 21 | 1 | 0 |
 | Tela | 7 | 0 | 0 |
 | Fluxo | 3 | 0 | 0 |
 
@@ -40,15 +40,15 @@ Principais bloqueios:
 - Componente SiteHeader — alterado depois da aprovação (42 RF)
 - Componente Checkbox — alterado depois da aprovação (36 RF)
 - Componente Badge — alterado depois da aprovação (35 RF)
+- Componente Field — alterado depois da aprovação (35 RF)
 - Componente StoreBadge — alterado depois da aprovação (35 RF)
 - Componente Card — alterado depois da aprovação (34 RF)
-- Componente Avatar — alterado depois da aprovação (32 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-08 | 0 / 42 | 0.0% | 52 | [2026-12-08-auditoria.html](auditorias/2026-12-08-auditoria.html) |
+| 2026-12-08 | 0 / 42 | 0.0% | 65 | [2026-12-08-auditoria.html](auditorias/2026-12-08-auditoria.html) |
 
 ## Rodadas de revisão
 

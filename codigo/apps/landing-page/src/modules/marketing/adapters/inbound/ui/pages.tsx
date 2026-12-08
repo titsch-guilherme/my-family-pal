@@ -19,7 +19,7 @@ export function HomePage() {
           <a className="mfp-button mfp-button--primary mfp-button--lg" href={WEB_APP_URL}>
             Entrar
           </a>
-          <Link className="mfp-button mfp-button--outline mfp-button--lg" to="/recursos/">
+          <Link className="mfp-button mfp-button--outline mfp-button--lg" to="/features/">
             Conheça os recursos
           </Link>
         </div>

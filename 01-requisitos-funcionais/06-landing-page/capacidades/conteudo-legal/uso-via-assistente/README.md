@@ -28,6 +28,6 @@ atualizado: 2026-12-08
 
 ```gherkin
 Cenário: Página legal sem assistente
-  Dado que a pessoa está em /privacidade/, /termos/ ou /excluir-conta/
+  Dado que a pessoa está em /privacy/, /terms/ ou /delete-account/
   Então nenhuma conversa com o assistente é oferecida
 ```

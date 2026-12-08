@@ -1,6 +1,6 @@
 ---
 id: CAP-LND-INEXISTENTE
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/06-landing-page, 02-requisitos-nao-funcionais/02-por-componente/landing-page]
 afeta: [landing-page]
 atualizado: 2026-12-08

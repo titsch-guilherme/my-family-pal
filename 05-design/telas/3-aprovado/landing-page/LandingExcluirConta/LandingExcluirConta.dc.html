@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Landing: excluir conta (/excluir-conta/)</title>
+<title>Landing: excluir conta (/delete-account/)</title>
 <link rel="icon" href="../../../../marca/logotipo/favicon.svg" type="image/svg+xml">
+<script src="../../../_compartilhado/landing-size.js"></script>
 <script src="../../../_compartilhado/_runtime/react.js"></script>
 <script src="../../../_compartilhado/_runtime/react-dom.js"></script>
 <script src="../../../_compartilhado/_runtime/support.js"></script>
@@ -66,11 +67,16 @@
   .lp-del__head { grid-column: 1 / -1; }
   .lp-del__two { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; max-width: none; }
 }
+/* ActionDock (regra 11 do design system): a ação primária fica fixa no rodapé da página, sempre visível.
+   compact: botão(ões) com a largura total; medium+: alinhado(s) ao fim da coluna de conteúdo (regra do componente). */
+.lp-action-dock { position: sticky; bottom: 0; width: 100%; max-width: calc(var(--mfp-size-content-max) + 2 * var(--mfp-layout-margin-medium)); margin-inline: auto; box-sizing: border-box; }
+@media (min-width: 600px) { .lp-action-dock { padding-inline: var(--mfp-layout-margin-medium); } }
+.lp-root:has(.lp-action-dock) .proto-dock--floating, .lp-root:has(.lp-action-dock) .lp-dock-pill { bottom: auto; top: 76px; }
 </style>
 </helmet>
 <div class="proto lp-root mfp-app" data-theme="{{theme}}" lang="{{htmlLang}}">
   <div class="lp-page">
-  <a class="mfp-site-header__skip" href="#conteudo">{{c.skip}}</a>
+  <a class="mfp-site-header__skip" href="#main-content">{{c.skip}}</a>
   <header class="mfp-site-header">
     <div class="mfp-site-header__inner">
       <a class="mfp-brand-logo mfp-site-header__brand" href="../LandingInicio/LandingInicio.dc.html" aria-label="{{c.homeAria}}">
@@ -84,7 +90,7 @@
       </nav>
       <div class="mfp-site-header__actions">
         <button type="button" class="mfp-site-header__link mfp-site-header__lang" lang="{{c.otherCode}}" aria-label="{{c.langAria}}" onClick="{{c.switchLang}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"></path></svg>{{c.otherLabel}}</button>
-        <sc-if value="{{c.showSignIn}}"><a class="mfp-button mfp-button--secondary mfp-button--sm" href="../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html">{{c.signIn}}</a></sc-if>
+        <sc-if value="{{c.showSignIn}}"><a class="mfp-button mfp-button--secondary mfp-button--sm" href="../../../3-aprovado/identidade-e-familia/Login/Login.dc.html">{{c.signIn}}</a></sc-if>
         <button type="button" class="mfp-icon-button mfp-site-header__menu" aria-expanded="{{c.menuOpen}}" aria-controls="site-menu" aria-label="{{c.menuAria}}" onClick="{{c.toggleMenu}}"><sc-if value="{{c.menuIsOpen}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></sc-if><sc-if value="{{c.menuClosed}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if></button>
       </div>
     </div>
@@ -99,7 +105,7 @@
       </div>
     </sc-if>
   </header>
-  <main class="lp-main" id="conteudo" tabindex="-1">
+  <main class="lp-main" id="main-content" tabindex="-1">
 
     <div class="lp-wrap lp-del">
       <div class="lp-del__head">
@@ -110,12 +116,11 @@
         <h2 id="h-app">{{t.app.title}}</h2>
         <ol class="lp-steps-v"><sc-for list="{{t.app.steps}}" as="s"><li><span><strong>{{s.a}}</strong> {{s.b}}</span></li></sc-for></ol>
         <p class="lp-body">{{t.app.web}}</p>
-        <div><a class="mfp-button mfp-button--primary mfp-button--lg" href="../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html">{{t.app.cta}}</a></div>
       </section>
       <section class="lp-del__block" aria-labelledby="h-help">
         <h2 id="h-help">{{t.help.title}}</h2>
         <p class="lp-body">{{t.help.body}}</p>
-        <p class="lp-body"><a class="mfp-link" href="mailto:privacy@my-family-pal.com?subject={{t.help.subject}}">privacy@my-family-pal.com</a></p>
+        <p class="lp-body"><a class="mfp-link" href="mailto:support@my-family-pal.com?subject={{t.help.subject}}">support@my-family-pal.com</a></p>
         <div class="mfp-banner mfp-banner--warning">
           <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path></svg>
           <div class="mfp-banner__content"><p class="mfp-banner__title">{{t.admin.title}}</p><p class="mfp-banner__body">{{t.admin.body}}</p></div>
@@ -125,6 +130,9 @@
         <section class="mfp-card" aria-labelledby="h-del"><h2 class="mfp-text-title" id="h-del">{{t.del.title}}</h2><ul><sc-for list="{{t.del.items}}" as="i"><li>{{i}}</li></sc-for></ul></section>
         <section class="mfp-card" aria-labelledby="h-keep"><h2 class="mfp-text-title" id="h-keep">{{t.keep.title}}</h2><ul><sc-for list="{{t.keep.items}}" as="i"><li>{{i}}</li></sc-for></ul></section>
       </div>
+    </div>
+    <div class="mfp-action-dock lp-action-dock">
+      <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{appHref}}">{{t.app.cta}}</a>
     </div>
   </main>
   <footer class="mfp-site-footer">
@@ -189,6 +197,12 @@
         <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
       </div>
     </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
   </div>
   </sc-if>
   <sc-if value="{{dockClosed}}"><button type="button" class="mfp-button mfp-button--outline mfp-button--sm lp-dock-pill" onClick="{{showDock}}">Protótipo</button></sc-if>
@@ -206,6 +220,7 @@ class Component extends DCLogic {
     const dockOpen = st.dock !== undefined ? st.dock : q.get('dock') !== '0';
     const consentOpen = st.consent !== undefined ? st.consent : state === 'consentimento';
     const menuOpen = !!st.menu;
+    const sizes = window.mfpLandingSize ? window.mfpLandingSize.list() : [];
     const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
       id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
     }));
@@ -216,8 +231,8 @@ class Component extends DCLogic {
       privacidade: '../LandingPrivacidade/LandingPrivacidade.dc.html',
       termos: '../LandingPrivacidade/LandingPrivacidade.dc.html?state=termos',
       excluir: 'LandingExcluirConta.dc.html',
-      faq: '../LandingInicio/LandingInicio.dc.html#perguntas-frequentes',
-      app: '../../../2-em-revisao/identidade-e-familia/Login/Login.dc.html'
+      faq: '../LandingInicio/LandingInicio.dc.html#faq',
+      app: '../../../3-aprovado/identidade-e-familia/Login/Login.dc.html'
     };
     const cur = (id) => (id === 'excluir' ? 'page' : 'false');
     const CT = en ? {
@@ -260,7 +275,7 @@ class Component extends DCLogic {
       showPrefs: () => this.setState({ prefs: true })
     };
     const common = {
-      theme, themes, state, lang, en, c, htmlLang: en ? 'en-US' : 'pt-BR',
+      theme, themes, sizes, state, lang, en, c, htmlLang: en ? 'en-US' : 'pt-BR',
       states: [['padrao', 'Padrão (pt-BR)'], ['consentimento', 'Aviso de cookies aberto'], ['en-US', 'Em inglês (en-US)']].map(([id, label]) => ({ id, label })),
       onState: (e) => { const v = e.target.value; this.setState({ state: v, consent: v === 'consentimento', prefs: false, lang: v === 'en-US' ? 'en' : (state === 'en-US' ? 'pt' : lang) }); },
       dockOpen, dockClosed: !dockOpen,
@@ -284,7 +299,7 @@ class Component extends DCLogic {
       del: { title: 'O que é excluído', items: ['Sua conta e o acesso com Google', 'Suas metas, treinos, peso e medidas', 'Suas conversas com o assistente', 'Sua participação na família'] },
       keep: { title: 'O que pode ser mantido', items: ['Receitas e cardápios que você criou continuam com a família', 'Registros exigidos por lei, só pelo prazo exigido', 'Estatísticas de uso anônimas, que não identificam você'] }
     };
-    return { ...common, t: T, tbc: 'prazos, único administrador, contato (LND-P-03)' };
+    return { ...common, t: T, appHref: P.app + '?lang=' + (en ? 'en-US' : 'pt-BR'), tbc: 'prazos e único administrador' };
   }
 }
 </script>

@@ -8,7 +8,7 @@ atualizado: 2026-12-08
 
 # fluxos — lista-de-espera
 
-Hipótese: [sugestão LND-P-01].
+Decidido em 2026-12-08 (LND-P-01): a landing é lançada no modo lista de espera; o aviso de lançamento é requisito futuro (PQ-238).
 
 ### FL-LND-ESPERA-01 — Inscrever e confirmar
 
@@ -61,9 +61,11 @@ Hipótese: [sugestão LND-P-01].
 
 **Caminho feliz**
 1. A equipe muda a landing para o modo lançamento.
-2. A equipe dispara o aviso para as inscrições confirmadas.
-3. Cada inscrição recebe um único e-mail no idioma dela.
-4. Depois do prazo de retenção, a lista é apagada.
+2. A inscrição por e-mail deixa de aparecer; os selos das lojas e "Usar no navegador" voltam.
+3. As inscrições confirmadas continuam guardadas, sem data de vencimento (`RN-LND-ESPERA-008`).
+
+**Fora deste fluxo**
+- O envio do aviso de lançamento às inscrições confirmadas e o destino da lista depois dele: requisito futuro (PQ-238).
 
 **Pós-condições**
-- Landing no modo lançamento; lista apagada no prazo.
+- Landing no modo lançamento; lista preservada.
