@@ -18,7 +18,7 @@ import MFPStorage
 import MFPTelemetry
 import SwiftUI
 
-/// `tint` global = action-primary-bg (rosé); o chrome do sistema (Liquid Glass) herda dele.
+/// `tint` global = action-primary-bg (abeto); o chrome do sistema (Liquid Glass) herda dele.
 enum MfpTint { static let color = MfpColor.actionPrimaryBg }
 
 /// Composition root: o único lugar que conhece todos os módulos e monta as dependências (injeção manual).

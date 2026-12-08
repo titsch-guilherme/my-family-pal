@@ -1,7 +1,7 @@
 ---
 id: CAP-IA-CONVERSA
 status: rascunho
-deriva_de: [01-requisitos-funcionais/04-assistente-ia, 05-design/prototipos/0-prototipo-inicial]
+deriva_de: [01-requisitos-funcionais/04-assistente-ia, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [api-agente, app-android, app-ios, web-app]
 atualizado: 2026-12-07
 ---
@@ -40,5 +40,5 @@ Usuário do chat, assistente.
 
 ## Relações
 
-- Design: `05-design/conversa-com-assistente`, `05-design/prototipos/0-prototipo-inicial/Assistente.dc.html`.
+- Design: `05-design/conversa-com-assistente`, `05-design/_arquivo/0-prototipo-inicial/Assistente.dc.html`.
 - RNF: `02-requisitos-nao-funcionais/01-sistema/desempenho` (tempo de primeira resposta, streaming), `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (histórico), `02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade`.

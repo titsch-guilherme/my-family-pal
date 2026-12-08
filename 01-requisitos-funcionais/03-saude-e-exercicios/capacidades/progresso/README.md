@@ -1,7 +1,7 @@
 ---
 id: CAP-SAU-PROGRESSO
 status: rascunho
-deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/prototipos/0-prototipo-inicial]
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
 atualizado: 2026-12-07
 ---
@@ -36,7 +36,7 @@ Membro adulto e administrador (o próprio progresso), responsável (progresso do
 
 ## Relações
 
-- Design: `05-design/prototipos/0-prototipo-inicial/Objetivo.dc.html` (gráfico de barras "8 semanas atrás — hoje", formulário "Registrar progresso": valor e data, "Salvar registro") e `Assistente.dc.html`.
+- Design: `05-design/_arquivo/0-prototipo-inicial/Objetivo.dc.html` (gráfico de barras "8 semanas atrás — hoje", formulário "Registrar progresso": valor e data, "Salvar registro") e `Assistente.dc.html`.
 - Depende de: `01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos`.
 - **Dado sensível (saúde; menores):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 - Perguntas em aberto: `SAU-P-07`, `SAU-P-08` (`SAU-P-01` e `SAU-P-09` decididas, PQ-028 e PQ-147) no [README do módulo](../../README.md#perguntas-em-aberto).

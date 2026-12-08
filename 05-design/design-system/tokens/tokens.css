@@ -16,7 +16,7 @@
   --mfp-color-salvia-800: #384129;
   --mfp-color-salvia-900: #272E1D;
   --mfp-color-salvia-950: #181D12;
-  /* abeto: Verde profundo do abeto da árvore de referência (sucesso e alimentação) */
+  /* abeto: Verde profundo do abeto da árvore de referência; 600 é a cor das ações primárias (assistente também usa a rampa) */
   --mfp-color-abeto-50: #EAF1EC;
   --mfp-color-abeto-100: #D0E0D5;
   --mfp-color-abeto-200: #A9C5B3;
@@ -28,7 +28,7 @@
   --mfp-color-abeto-800: #1B3626;
   --mfp-color-abeto-900: #112419;
   --mfp-color-abeto-950: #0A160F;
-  /* rose: Rosé fosco das bolas da árvore; 600 é a cor das ações primárias */
+  /* rose: Rosé fosco das bolas da árvore; acento afetivo (favoritas, conquistas). Nunca em botões nem em erro */
   --mfp-color-rose-50: #FBF1EF;
   --mfp-color-rose-100: #F5DEDA;
   --mfp-color-rose-200: #E9C3BC;
@@ -212,14 +212,16 @@
   --mfp-border-default: var(--mfp-color-neutro-200);
   --mfp-border-strong: var(--mfp-color-neutro-300);
   --mfp-border-focus: var(--mfp-color-salvia-700);
-  --mfp-action-primary-bg: var(--mfp-color-rose-600);
-  --mfp-action-primary-bg-hover: var(--mfp-color-rose-700);
-  --mfp-action-primary-bg-pressed: var(--mfp-color-rose-800);
+  --mfp-action-primary-bg: var(--mfp-color-abeto-600);
+  --mfp-action-primary-bg-hover: var(--mfp-color-abeto-700);
+  --mfp-action-primary-bg-pressed: var(--mfp-color-abeto-800);
   --mfp-action-primary-fg: var(--mfp-color-neutro-0);
-  --mfp-action-secondary-bg: var(--mfp-color-rose-100);
-  --mfp-action-secondary-fg: var(--mfp-color-rose-800);
-  --mfp-success-bg: var(--mfp-color-abeto-50);
-  --mfp-success-fg: var(--mfp-color-abeto-700);
+  --mfp-action-secondary-bg: var(--mfp-color-abeto-100);
+  --mfp-action-secondary-fg: var(--mfp-color-abeto-800);
+  --mfp-accent-bg: var(--mfp-color-rose-100);
+  --mfp-accent-fg: var(--mfp-color-rose-800);
+  --mfp-success-bg: var(--mfp-color-salvia-50);
+  --mfp-success-fg: var(--mfp-color-salvia-700);
   --mfp-warning-bg: var(--mfp-color-latao-50);
   --mfp-warning-fg: var(--mfp-color-latao-700);
   --mfp-danger-bg: var(--mfp-color-cereja-50);
@@ -238,7 +240,7 @@
   --mfp-bg-surface-raised: var(--mfp-color-neutro-0);
   --mfp-bg-inverse: var(--mfp-color-neutro-900);
   --mfp-text-inverse: var(--mfp-color-neutro-50);
-  --mfp-action-inverse: var(--mfp-color-rose-300);
+  --mfp-action-inverse: var(--mfp-color-abeto-300);
   --mfp-border-control: var(--mfp-color-neutro-500);
   --mfp-scrim: rgba(20,20,15,0.48);
   --mfp-state-hover: rgba(32,31,24,0.08);
@@ -273,14 +275,16 @@
     --mfp-border-default: var(--mfp-color-neutro-700);
     --mfp-border-strong: var(--mfp-color-neutro-600);
     --mfp-border-focus: var(--mfp-color-salvia-300);
-    --mfp-action-primary-bg: var(--mfp-color-rose-300);
-    --mfp-action-primary-bg-hover: var(--mfp-color-rose-200);
-    --mfp-action-primary-bg-pressed: var(--mfp-color-rose-100);
-    --mfp-action-primary-fg: var(--mfp-color-rose-900);
-    --mfp-action-secondary-bg: var(--mfp-color-rose-900);
-    --mfp-action-secondary-fg: var(--mfp-color-rose-200);
-    --mfp-success-bg: var(--mfp-color-abeto-900);
-    --mfp-success-fg: var(--mfp-color-abeto-200);
+    --mfp-action-primary-bg: var(--mfp-color-abeto-300);
+    --mfp-action-primary-bg-hover: var(--mfp-color-abeto-200);
+    --mfp-action-primary-bg-pressed: var(--mfp-color-abeto-100);
+    --mfp-action-primary-fg: var(--mfp-color-abeto-900);
+    --mfp-action-secondary-bg: var(--mfp-color-abeto-900);
+    --mfp-action-secondary-fg: var(--mfp-color-abeto-200);
+    --mfp-accent-bg: var(--mfp-color-rose-900);
+    --mfp-accent-fg: var(--mfp-color-rose-200);
+    --mfp-success-bg: var(--mfp-color-salvia-900);
+    --mfp-success-fg: var(--mfp-color-salvia-200);
     --mfp-warning-bg: var(--mfp-color-latao-900);
     --mfp-warning-fg: var(--mfp-color-latao-200);
     --mfp-danger-bg: var(--mfp-color-cereja-900);
@@ -299,7 +303,7 @@
     --mfp-bg-surface-raised: var(--mfp-color-neutro-800);
     --mfp-bg-inverse: var(--mfp-color-neutro-100);
     --mfp-text-inverse: var(--mfp-color-neutro-900);
-    --mfp-action-inverse: var(--mfp-color-rose-700);
+    --mfp-action-inverse: var(--mfp-color-abeto-600);
     --mfp-border-control: var(--mfp-color-neutro-400);
     --mfp-scrim: rgba(0,0,0,0.64);
     --mfp-state-hover: rgba(248,245,238,0.08);
@@ -335,14 +339,16 @@
   --mfp-border-default: var(--mfp-color-neutro-700);
   --mfp-border-strong: var(--mfp-color-neutro-600);
   --mfp-border-focus: var(--mfp-color-salvia-300);
-  --mfp-action-primary-bg: var(--mfp-color-rose-300);
-  --mfp-action-primary-bg-hover: var(--mfp-color-rose-200);
-  --mfp-action-primary-bg-pressed: var(--mfp-color-rose-100);
-  --mfp-action-primary-fg: var(--mfp-color-rose-900);
-  --mfp-action-secondary-bg: var(--mfp-color-rose-900);
-  --mfp-action-secondary-fg: var(--mfp-color-rose-200);
-  --mfp-success-bg: var(--mfp-color-abeto-900);
-  --mfp-success-fg: var(--mfp-color-abeto-200);
+  --mfp-action-primary-bg: var(--mfp-color-abeto-300);
+  --mfp-action-primary-bg-hover: var(--mfp-color-abeto-200);
+  --mfp-action-primary-bg-pressed: var(--mfp-color-abeto-100);
+  --mfp-action-primary-fg: var(--mfp-color-abeto-900);
+  --mfp-action-secondary-bg: var(--mfp-color-abeto-900);
+  --mfp-action-secondary-fg: var(--mfp-color-abeto-200);
+  --mfp-accent-bg: var(--mfp-color-rose-900);
+  --mfp-accent-fg: var(--mfp-color-rose-200);
+  --mfp-success-bg: var(--mfp-color-salvia-900);
+  --mfp-success-fg: var(--mfp-color-salvia-200);
   --mfp-warning-bg: var(--mfp-color-latao-900);
   --mfp-warning-fg: var(--mfp-color-latao-200);
   --mfp-danger-bg: var(--mfp-color-cereja-900);
@@ -361,7 +367,7 @@
   --mfp-bg-surface-raised: var(--mfp-color-neutro-800);
   --mfp-bg-inverse: var(--mfp-color-neutro-100);
   --mfp-text-inverse: var(--mfp-color-neutro-900);
-  --mfp-action-inverse: var(--mfp-color-rose-700);
+  --mfp-action-inverse: var(--mfp-color-abeto-600);
   --mfp-border-control: var(--mfp-color-neutro-400);
   --mfp-scrim: rgba(0,0,0,0.64);
   --mfp-state-hover: rgba(248,245,238,0.08);

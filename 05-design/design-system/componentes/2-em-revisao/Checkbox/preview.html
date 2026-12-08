@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkbox — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.pv-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pv-narrow { max-width: 360px; }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>Checkbox</h1>
+  <p>Escolha liga/desliga com caixa de 24 px. Variante em cartão para decisões que mudam o fluxo, como "É menor de idade".</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div data-demo>
+      <div class="pv-group">
+        <h3>Cartão: "É menor de idade" (desmarcado e marcado)</h3>
+        <div class="mfp-stack pv-narrow">
+          <label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="checkbox" id="c-menor"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">É menor de idade</span><span class="mfp-checkbox__description">Você gerencia o perfil com total autonomia</span></span></label>
+          <label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="checkbox" id="c-menor2" checked><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">É menor de idade</span><span class="mfp-checkbox__description">Você gerencia o perfil com total autonomia</span></span></label>
+          <label class="mfp-checkbox mfp-checkbox--card is-hover"><input class="mfp-checkbox__input" type="checkbox" id="c-menor3"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">É menor de idade</span><span class="mfp-checkbox__description">Hover</span></span></label>
+        </div>
+      </div>
+      <div class="pv-group">
+        <h3>Em linha: padrão, marcado, foco, erro, desativado</h3>
+        <div class="mfp-stack">
+          <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" id="c-1"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Sem peixe no cardápio</span></span></label>
+          <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" id="c-2" checked><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Jantar de quarta mais leve</span></span></label>
+          <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" id="c-3"><span class="mfp-checkbox__box is-focus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Incluir lanche da tarde</span></span></label>
+          <div class="mfp-field mfp-field--error">
+            <label class="mfp-checkbox mfp-checkbox--error"><input class="mfp-checkbox__input" type="checkbox" id="c-4" aria-invalid="true" aria-describedby="c-4-err"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Li e aceito os Termos de Uso</span></span></label>
+            <p class="mfp-field__error" id="c-4-err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/></svg>Aceite os Termos para continuar.</p>
+          </div>
+          <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" id="c-5" disabled><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Usar metas da Lia</span><span class="mfp-checkbox__description">Indisponível: a Lia ainda não tem metas.</span></span></label>
+          <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" id="c-6" checked disabled><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Repetir treino toda semana</span></span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+  </section>
+</main>
+<script>
+/* Copia a demonstração do tema claro para o escuro: a marcação tem uma única fonte. */
+(function () {
+  var src = document.querySelector('[data-theme="light"] [data-demo]');
+  var dst = document.querySelector('[data-theme="dark"]');
+  if (!src || !dst) return;
+  var c = src.cloneNode(true);
+  c.querySelectorAll('[id]').forEach(function (e) { e.id += '-d'; });
+  c.querySelectorAll('[for]').forEach(function (e) { e.htmlFor += '-d'; });
+  c.querySelectorAll('input[name]').forEach(function (e) { e.name += '-d'; });
+  ['aria-labelledby', 'aria-describedby', 'aria-controls'].forEach(function (a) {
+    c.querySelectorAll('[' + a + ']').forEach(function (e) {
+      e.setAttribute(a, e.getAttribute(a).split(' ').map(function (x) { return x + '-d'; }).join(' '));
+    });
+  });
+  dst.appendChild(c);
+})();
+</script>
+</body>
+</html>

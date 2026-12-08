@@ -1,7 +1,7 @@
 ---
 id: CAP-ALI-ALIMENTO
 status: rascunho
-deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/prototipos/0-prototipo-inicial]
+deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
 atualizado: 2026-12-07
 ---
@@ -39,7 +39,7 @@ Administrador, membro adulto (cadastram e editam), menor com conta vinculada (s�
 
 ## Relações
 
-- Design: `05-design/prototipos/0-prototipo-inicial/Alimento.dc.html` (aba Alimentos).
+- Design: `05-design/_arquivo/0-prototipo-inicial/Alimento.dc.html` (aba Alimentos).
 - Usado por: `01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas` (ingredientes).
 - Curadoria: `01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base`.
 - RNF: `02-requisitos-nao-funcionais/01-sistema/desempenho` (busca), `02-requisitos-nao-funcionais/02-por-componente/app-android` e `app-ios` (acesso à câmera para leitura do código).

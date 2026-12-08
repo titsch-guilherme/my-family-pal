@@ -1,7 +1,7 @@
 ---
 id: ARQ-CATALOGO-IDENTIDADE-FAMILIA
 status: aprovado
-deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas, 05-design/prototipos/1-auth-e-convite, 03-arquitetura/01-sistema/03-cqrs-e-eventos]
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, api-agente, web-app, app-android, app-ios, web-admin-app]
 atualizado: 2026-12-07
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
@@ -9,7 +9,7 @@ aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 
 # Catálogo inicial — `servico-identidade-familia`
 
-Commands, queries e eventos do módulo `01-requisitos-funcionais/01-identidade-e-familia`. Derivado do protótipo `05-design/prototipos/1-auth-e-convite` e das capacidades em `01-requisitos-funcionais/01-identidade-e-familia/capacidades/`. **Rascunho**: autorização e confirmação seguem os RF (nível superior); onde o RF ainda é sugestão, a linha aponta a pergunta `IDF-P-NN`. A coluna "Ferramenta" liga o contrato à ferramenta do assistente em `01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas`, que é onde fica o **nível de confirmação** (casa: o `uso-via-assistente` de cada capacidade).
+Commands, queries e eventos do módulo `01-requisitos-funcionais/01-identidade-e-familia`. Derivado do protótipo `05-design/telas/identidade-e-familia.md` e das capacidades em `01-requisitos-funcionais/01-identidade-e-familia/capacidades/`. **Rascunho**: autorização e confirmação seguem os RF (nível superior); onde o RF ainda é sugestão, a linha aponta a pergunta `IDF-P-NN`. A coluna "Ferramenta" liga o contrato à ferramenta do assistente em `01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas`, que é onde fica o **nível de confirmação** (casa: o `uso-via-assistente` de cada capacidade).
 
 Convenções (envelope, versionamento, idempotência): [`README.md`](README.md). Modelo de dados: [`03-arquitetura/01-sistema/04-dados`](../04-dados/README.md). Papéis e autorização: [`03-arquitetura/01-sistema/05-seguranca-e-autenticacao`](../05-seguranca-e-autenticacao/README.md).
 

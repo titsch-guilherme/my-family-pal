@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # Resumo do estado do projeto
@@ -13,7 +13,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 ## Onde estamos
 
 - **Fase:** documentação e desenho, com a **fundação de código criada** (iteração 06), antes da Fase 0 (fundação de nuvem) do roadmap (`00-visao/roadmap`). Em `codigo/` existem o workspace pnpm, `@mfp/contracts` mínimo, `@mfp/service-kit` e o template de microsserviço, os pacotes web, e a fundação de `app-android`, `app-ios`, `web-app` (microfrontends), `web-admin-app` e `landing-page`. Nada foi implantado na AWS; sem serviço de negócio, sem Cognito real.
-- **Documentos:** visão, RF (identidade/família e assistente detalhados; alimentação, saúde e backoffice em primeiro rascunho), RNF, arquitetura de sistema e por componente, design system com componentes e protótipo 1 com tokens.
+- **Documentos:** visão, RF (identidade/família e assistente detalhados; alimentação, saúde e backoffice em primeiro rascunho), RNF, arquitetura de sistema e por componente, design system com componentes, telas e fluxos de identidade e família em revisão (nenhum design aprovado em 2026-12-08; etapas em `05-design/README.md`).
 - **Status:** revisão do responsável incorporada (iteração 07). **Aprovados:** ADRs 0001–0023 e 0025–0030 (0002 com `us-east-1`) e 89 documentos. **Adiados:** ADR-0024 e a revisão dos 5 módulos de RF, que continuam `rascunho`, mas já com as decisões das PQs aplicadas. **Aguardando revisão:** ADRs 0031–0036 e 72 documentos alterados pela iteração 06 depois da revisão. Veja `decisoes-adiadas.md`. Código validado na iteração 06: 194 testes JS em 22 pacotes, 24 testes Android + `verifyArchitecture`, testes Swift e `xcodebuild` Dev/Prod.
 
 ## Decisões vigentes do responsável
@@ -37,6 +37,8 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | Família | Convite 7 dias e uso único; uma família por conta; só administradores convidam; todos os administradores são responsáveis pelos menores; adultos veem e editam tudo uns dos outros; perfil com "Sair da família" e "Excluir conta" (exclui também os dados na família); aviso ao adicionar menor; termos e política a definir | it. 07 |
 | Assistente | Confirmação só por botão (5 min); lote > 5 com lista; exclusão em massa só pela interface; histórico por usuário, 90 dias | it. 07 |
 | Qualidade e CI | Emulador/simulador e builds de loja só locais, com evidência no PR; template de PR por aplicação (Definition of Done); MCP do Xcode; ambiente local completo; GA4 com consentimento nos frontends web | it. 07 |
+| Cores do design system | Ações primárias em abeto (rosé virou acento afetivo `accent-*`); sucesso em sálvia; marca sálvia escura; latão só atenção; cereja só erro | it. 08 |
+| Logotipo e ícone | Símbolo "F na bola rosé" (K3): F em Fraunces sálvia escura num disco rosé, sobre quadrado `salvia-700`; arquivos em `05-design/marca/logotipo` | it. 10 |
 
 ## Propostas aguardando aprovação
 
@@ -66,4 +68,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 05 | 2026-12-07 | Revisão geral: visão, domínio, AWS, design system, estrutura | [log](logs/2026-12-07-05-revisao-geral-visao-infra-design.md) | ativo |
 | 06 | 2026-12-07 | Arquitetura modular dos apps, frontends, microsserviços e fundação de código | [log](logs/2026-12-07-06-arquitetura-apps-e-fundacao.md) | ativo |
 | 07 | 2026-12-07 | Incorporação da revisão do responsável; decisões adiadas com gatilho | [log](logs/2026-12-07-07-incorporacao-da-revisao.md) | ativo |
-| 08 | 2026-12-07 | Gestão do domínio com o GoDaddy CLI e skill | [log](logs/2026-12-07-08-godaddy-cli.md) | ativo |
+| 08 | 2026-12-07 | Cor das ações primárias: de rosé para abeto | [log](logs/2026-12-07-08-cor-acoes-primarias.md) | ativo |
+| 09 | 2026-12-08 | Etapas de aprovação do design (rascunho, em revisão, aprovado) | [log](logs/2026-12-08-09-etapas-de-aprovacao-do-design.md) | ativo |
+| 10 | 2026-12-08 | Logotipo e ícone: "F na bola rosé" | [log](logs/2026-12-08-10-logotipo.md) | ativo |
+| 11 | 2026-12-07 | Gestão do domínio com o GoDaddy CLI e skill | [log](logs/2026-12-07-11-godaddy-cli.md) | ativo |

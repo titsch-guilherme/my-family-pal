@@ -1,10 +1,9 @@
 ---
 id: DS-ADAPTATIVIDADE
-status: aprovado
+status: proposto
 deriva_de: [98-prompt/2026-12-07-001-initial-review (itens 6 e 7), 05-design/design-system/README, 02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade, 02-requisitos-nao-funcionais/01-sistema/compatibilidade]
-afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, 05-design/prototipos]
-atualizado: 2026-12-07
-aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
+afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, 05-design/telas]
+atualizado: 2026-12-08
 ---
 
 # Adaptatividade: tema escuro, tablets, foldables, orientação e escala de texto
@@ -22,11 +21,11 @@ Princípio: **um único design que se reorganiza**, não telas diferentes por ap
 ### 1.1 Regras
 
 1. **Padrão: seguir o sistema.** Android (`isSystemInDarkTheme()`), iOS (`colorScheme`) e web (`prefers-color-scheme`). Na web dá para forçar com `data-theme="light"|"dark"` em `<html>` ou em qualquer trecho da página (o `tokens.css` aceita tema em subárvore, usado nas prévias).
-2. **Só papéis semânticos.** O tema escuro funciona trocando o valor dos papéis (`bg-app`, `text-primary`, `action-primary-bg`…). Componente que usa primitivo (`rose-600`) quebra no escuro.
+2. **Só papéis semânticos.** O tema escuro funciona trocando o valor dos papéis (`bg-app`, `text-primary`, `action-primary-bg`…). Componente que usa primitivo (`abeto-600`) quebra no escuro.
 3. **Nada de preto puro nem branco puro em grandes áreas.** Fundo do app no escuro é `neutro-950` (`#14140F`, grafite quente); texto é `neutro-50` (creme), não `#FFFFFF`.
-4. **As funções de cor não mudam:** ações continuam rosé (no escuro, `rose-300` com texto `rose-900`), marca continua sálvia, latão só atenção, cereja só erro.
+4. **As funções de cor não mudam:** ações continuam abeto (no escuro, `abeto-300` com texto `abeto-900`), marca continua sálvia, rosé só acento, latão só atenção, cereja só erro.
 5. **Tons claros viram tons escuros nos pares fundo/texto:** os pares `*-bg`/`*-fg` (sucesso, aviso, erro, informação, módulos, avatares) invertem a rampa (`50/100` ↔ `800/900`). Todos os pares passam 4,5:1 nos dois temas (tabela no [`README.md`](README.md#contraste-wcag-22)).
-6. **Hover clareia no escuro.** No claro, o hover do primário escurece (`rose-700`); no escuro, clareia (`rose-200`). As camadas genéricas `state-hover`/`state-pressed` já trazem a cor certa para cada tema.
+6. **Hover clareia no escuro.** No claro, o hover do primário escurece (`abeto-700`); no escuro, clareia (`abeto-200`). As camadas genéricas `state-hover`/`state-pressed` já trazem a cor certa para cada tema.
 7. **Seletor de tema no app:** proposto "Sistema" (padrão), "Claro" e "Escuro" em Configurações. É pergunta em aberto (seção 8).
 
 ### 1.2 Elevação no escuro
@@ -51,7 +50,7 @@ Consequências:
 |---|---|
 | Ilustrações do app (Login, estados vazios) | Desenhadas com tokens (papéis), então trocam sozinhas. Sem fundo branco embutido em PNG/SVG. |
 | Fotos de receita e de perfil | Não aplicar filtro nem escurecer. Cantos com `radius-lg`; sobre foto, texto só com véu (`scrim`) por baixo. |
-| Logotipo | Versão sobre `bg-brand` (texto `text-on-brand`) funciona nos dois temas. Versão "sobre fundo do app" precisa de variante escura (pergunta em [`../marca/README.md`](../marca/README.md)). |
+| Logotipo | O símbolo sempre vai sobre o quadrado `bg-brand`, então funciona nos dois temas. Com o nome ao lado, use [`logotipo-horizontal.svg`](../marca/logotipo/logotipo-horizontal.svg) no claro e [`logotipo-horizontal-escuro.svg`](../marca/logotipo/logotipo-horizontal-escuro.svg) no escuro (nome em `neutro-50`). Regras em [`../marca/README.md`](../marca/README.md#logotipo). |
 | Ícones | Herdam a cor do texto (`currentColor`): `text-secondary` em repouso, `text-primary` ativo. |
 | Gráficos (macros, progresso) | Usam `macro-*` e `progress-*`, que já têm valores próprios no escuro (todos ≥ 3:1 contra o trilho). |
 | Botão Google | Variante neutra: fundo `bg-surface`, borda `text-primary`, logotipo "G" colorido sem alteração (regra da marca Google). |
@@ -101,8 +100,8 @@ Regra no SwiftUI: `horizontalSizeClass == .compact` → layout `compact`; com `.
 
 | Classe | Componente | Observações |
 |---|---|---|
-| `compact` | [TabBar](componentes/TabBar/README.md) com 5 destinos (Início, Alimentação, Saúde, Assistente, Família) | Ação principal da tela em FAB ou no rodapé |
-| `medium`, `expanded` | [NavigationRail](componentes/NavigationRail/README.md) (80 px), mesmos 5 destinos | FAB vai para o topo do rail |
+| `compact` | [TabBar](componentes/2-em-revisao/TabBar/README.md) com 5 destinos (Início, Alimentação, Saúde, Assistente, Família) | Ação principal da tela em FAB ou no rodapé |
+| `medium`, `expanded` | [NavigationRail](componentes/2-em-revisao/NavigationRail/README.md) (80 px), mesmos 5 destinos | FAB vai para o topo do rail |
 | `large`, `xlarge` | NavigationRail `--expanded` (gaveta permanente, 320 px) | Rótulos ao lado dos ícones; pode listar subseções (Cardápio, Receitas, Alimentos) |
 
 - Android: `NavigationSuiteScaffold` faz a troca automaticamente; iOS: `TabView` com `.tabViewStyle(.sidebarAdaptable)` (vira barra lateral no iPad); web: `.mfp-shell` em [`mfp-components.css`](componentes/mfp-components.css).
@@ -116,7 +115,7 @@ Usado onde há coleção + item: **Família** (membros → perfil), **Receitas**
 | Classe | Comportamento |
 |---|---|
 | `compact`, `medium` | Um painel. Tocar no item empilha o detalhe; voltar retorna à lista com a rolagem preservada. |
-| `expanded`+ | Dois painéis: lista com largura fixa `size-list-pane` (360) + detalhe flexível, separados por `layout-pane-gap` (24). O item aberto fica marcado (`ListItem` selecionado). Sem item escolhido, o detalhe mostra um [EmptyState](componentes/EmptyState/README.md) curto ("Escolha um membro"). |
+| `expanded`+ | Dois painéis: lista com largura fixa `size-list-pane` (360) + detalhe flexível, separados por `layout-pane-gap` (24). O item aberto fica marcado (`ListItem` selecionado). Sem item escolhido, o detalhe mostra um [EmptyState](componentes/2-em-revisao/EmptyState/README.md) curto ("Escolha um membro"). |
 
 - Android: `ListDetailPaneScaffold` (material3-adaptive). iOS: `NavigationSplitView` (duas colunas). Web: `.mfp-list-detail`.
 - Ao passar de dois painéis para um (girar, dobrar, redimensionar), **mostre o painel que estava em foco** — se havia detalhe aberto, ele continua aberto.
@@ -128,7 +127,7 @@ Em `expanded`+ o **Assistente** pode abrir como painel de apoio ao lado da tela 
 ### 3.4 Formulários, sheets e diálogos
 
 - Formulários (Adicionar membro, Metas, Registrar progresso) ocupam uma coluna com largura máxima `size-form-max` (560), centrada em `medium`+. Campos curtos podem ficar lado a lado (`.mfp-field-row`).
-- [Sheet](componentes/Sheet/README.md): folha inferior em `compact`; em `medium`+ vira **Dialog** centrado (até `size-dialog-max`) ou **folha lateral** (filtros, detalhes secundários).
+- [Sheet](componentes/2-em-revisao/Sheet/README.md): folha inferior em `compact`; em `medium`+ vira **Dialog** centrado (até `size-dialog-max`) ou **folha lateral** (filtros, detalhes secundários).
 - A folha de compartilhamento do convite é a **nativa** do sistema (Android Sharesheet, `ShareLink`/`UIActivityViewController`, Web Share API); no iPad ela abre como *popover* ancorado no botão.
 
 ### 3.5 Densidade em telas grandes
@@ -184,7 +183,7 @@ Aparelhos de referência para teste (sem exclusividade): Pixel Fold / Pixel 9 Pr
 - Regras de layout:
   1. Nada de altura fixa em contêiner de texto: use **altura mínima** (todos os componentes já usam `min-height`).
   2. Rótulos quebram linha; não truncam em botões e campos. Títulos de lista podem truncar em uma linha **só** se o texto completo aparecer no detalhe.
-  3. Em tamanhos de acessibilidade, linhas horizontais viram verticais: o selo do [ListItem](componentes/ListItem/README.md) desce para baixo do título; botões lado a lado empilham; a legenda do MacroBar vira lista.
+  3. Em tamanhos de acessibilidade, linhas horizontais viram verticais: o selo do [ListItem](componentes/2-em-revisao/ListItem/README.md) desce para baixo do título; botões lado a lado empilham; a legenda do MacroBar vira lista.
   4. Títulos em Fraunces (`display`, `h1`) crescem menos que o corpo: ancorar em `.largeTitle`/`.title` no iOS e limitar a escala a 1,5× no Android (`TextStyle` com tamanho calculado por `LocalDensity.fontScale`).
   5. Rótulos da TabBar não crescem além de 1,3×; no iOS, segurar o item mostra o *Large Content Viewer* (comportamento padrão do `TabView`).
 

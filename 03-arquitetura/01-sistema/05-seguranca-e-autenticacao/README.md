@@ -1,7 +1,7 @@
 ---
 id: ARQ-SEGURANCA-AUTENTICACAO
 status: proposto
-deriva_de: [AGENTS.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/01-sistema/seguranca, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 05-design/prototipos/1-auth-e-convite]
+deriva_de: [AGENTS.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/01-sistema/seguranca, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 05-design/telas/identidade-e-familia.md]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, api-agente, web-app, app-android, app-ios, web-admin-app, landing-page]
 atualizado: 2026-12-07
 ---

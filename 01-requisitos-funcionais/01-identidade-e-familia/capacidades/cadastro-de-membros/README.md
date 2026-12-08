@@ -1,7 +1,7 @@
 ---
 id: CAP-IDF-MEMBRO
 status: rascunho
-deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/prototipos/1-auth-e-convite]
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, api-agente, servico-identidade-familia, servico-alimentacao, servico-saude]
 atualizado: 2026-12-07
 ---
@@ -40,6 +40,6 @@ Administrador (responsável pelos menores), membro adulto, membro menor gerencia
 
 ## Relações
 
-- Design: `05-design/prototipos/1-auth-e-convite/Menor.dc.html`, `Familia.dc.html`, `Convite.dc.html`.
+- Design: `05-design/telas/2-em-revisao/identidade-e-familia/Menor/Menor.dc.html`, `Familia.dc.html`, `Convite.dc.html`.
 - Módulos que usam o perfil do menor: `01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro`, `01-requisitos-funcionais/03-saude-e-exercicios/capacidades/{objetivos,progresso,treinos}`.
 - RNF: **dados de menores** e consentimento do responsável em `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.

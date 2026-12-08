@@ -1,5 +1,5 @@
 // Componentes React finos sobre as classes `mfp-*` de 05-design/design-system/componentes/mfp-components.css.
-// Contrato visual e de acessibilidade: README de cada componente em 05-design/design-system/componentes/<Nome>/.
+// Contrato visual e de acessibilidade: README de cada componente em 05-design/design-system/componentes/<etapa>/<Nome>/ (só implementar os de 3-aprovado).
 
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 

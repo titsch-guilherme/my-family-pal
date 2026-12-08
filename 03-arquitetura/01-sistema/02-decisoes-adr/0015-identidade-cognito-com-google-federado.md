@@ -1,7 +1,7 @@
 ---
 id: ADR-0015
 status: aprovado
-deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google, 02-requisitos-nao-funcionais/01-sistema/seguranca, 02-requisitos-nao-funcionais/01-sistema/custos, 05-design/prototipos/1-auth-e-convite]
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google, 02-requisitos-nao-funcionais/01-sistema/seguranca, 02-requisitos-nao-funcionais/01-sistema/custos, 05-design/telas/identidade-e-familia.md]
 afeta: [servico-identidade-familia, api-agente, app-android, app-ios, web-app, web-admin-app]
 atualizado: 2026-12-07
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)

@@ -92,7 +92,8 @@ myfamilypal/
 │   ├── app-android/  app-ios/  web-app/  web-admin-app/  landing-page/
 │   ├── api-agente/                isolada
 │   └── servicos-cqrs/             um serviço por domínio
-├── 05-design/                     design system (tokens + componentes), fluxos, protótipos, conversa, marca
+├── 05-design/                     design system, telas, fluxos, marca, conversa; componentes, telas e fluxos
+│                                  ficam em pastas de etapa: 1-rascunho → 2-em-revisao → 3-aprovado
 ├── 06-qualidade/                  estratégia de testes, avaliação do assistente, rastreabilidade
 ├── 07-devops/                     ambientes, ci-cd, infra como código, operação
 ├── 08-governanca/                 riscos, backlog e perguntas em aberto, atas e decisões, pesquisas
@@ -127,7 +128,7 @@ Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page
 | `03-arquitetura` | Decisões estruturais (ADRs), catálogo de contratos, modelo de dados, fronteiras de confiança, infraestrutura; arquitetura interna de cada componente | Código; requisitos de negócio |
 | `04-componentes` | Ficha do componente (responsabilidade, URLs, links para RF/RNF/arquitetura/código), decisões locais de implementação, runbook | Código (vai em `codigo/`); arquitetura do componente (vai em `03/02-por-componente`) |
 | `codigo` | Código, testes, schemas de contratos, IaC, pacotes compartilhados | Documentação de produto ou arquitetura |
-| `05-design` | Tokens, componentes visuais, wireframes, protótipos, marca | Regras de negócio |
+| `05-design` | Tokens, componentes visuais, telas, fluxos, marca (componentes, telas e fluxos na pasta da etapa: `1-rascunho`, `2-em-revisao`, `3-aprovado`) | Regras de negócio |
 | `06-qualidade` | Estratégia, conjuntos de avaliação, matriz de rastreabilidade | Testes de um componente específico (ficam em `codigo/<...>/tests`) |
 | `07-devops` | Pipelines, ambientes, infra, runbooks globais | Runbook de um único componente (fica em `04-componentes/<c>/docs/runbook`) |
 | `08-governanca` | Riscos, backlog, registro de perguntas em aberto, atas, pesquisas | Qualquer requisito vigente |
@@ -149,7 +150,7 @@ O fluxo normal desce na hierarquia. Cada transição tem um critério de passage
 06-qualidade  (rastreabilidade atualizada) → 07-devops (entrega em dev, depois prod)
 ```
 
-`05-design` acompanha as etapas 01 a 04. `08-governanca` registra o que aconteceu em qualquer etapa. `09-memoria-multi-sessao` registra cada iteração de trabalho.
+`05-design` acompanha as etapas 01 a 04. **Só componentes, telas e fluxos em `3-aprovado/` podem ser implementados**; a etapa muda com `05-design/_ferramentas/design_status.py` (ciclo em `05-design/README.md`). `08-governanca` registra o que aconteceu em qualquer etapa. `09-memoria-multi-sessao` registra cada iteração de trabalho.
 
 ### Critérios de passagem
 
@@ -157,6 +158,7 @@ O fluxo normal desce na hierarquia. Cada transição tem um critério de passage
 |---|---|---|
 | Visão → Requisitos | Problema, persona e jornada definidos | Módulo/capacidade em `01`; atributos em `02` |
 | Requisitos → Arquitetura | Histórias com critério de aceite; RNF com métrica; campo "uso via assistente" preenchido | ADR, contrato de command/query/evento, atualização do modelo de dados |
+| Design → Componentes | Componente, tela ou fluxo em `05-design/**/3-aprovado/` (tela exige componentes aprovados; fluxo exige telas aprovadas) | Implementação do design system e das telas em `codigo/` |
 | Arquitetura → Componentes | ADR com status `aprovado`; contrato no catálogo de `03-arquitetura/01-sistema/03-cqrs-e-eventos` e schema em `codigo/contratos/` | Ficha atualizada em `04-componentes/<c>`, depois código e testes em `codigo/` |
 | Componentes → Qualidade | Testes cobrem os critérios de aceite | Linha na matriz de `06-qualidade/rastreabilidade` |
 | Qualidade → DevOps | Rastreabilidade completa e RNF verificados | Pipeline/ambiente atualizado |

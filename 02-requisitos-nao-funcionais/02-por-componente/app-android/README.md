@@ -30,7 +30,7 @@ App nativo Kotlin + Jetpack Compose. Herda todos os RNF de [`../../01-sistema/`]
 - Regra desta fase: o que exige emulador/dispositivo é verificado localmente com evidência no PR; a CI roda lint, testes JVM e build sem emulador (ADR-0036).
 - Dispositivo de referência e tamanho-alvo do app (30 MB é realista com Compose e SDKs)?
 - Play Integrity entra no MVP?
-- Confirmar a proposta do ADR-0027 de **não** usar cores dinâmicas (Material You), nem como opção do usuário, para preservar a paleta sálvia/rosé e o contraste validado (ver `05-design/design-system/plataformas.md`, seção 2.2). Registrado como PQ-091 em `08-governanca/backlog/perguntas-em-aberto.md`.
+- Confirmar a proposta do ADR-0027 de **não** usar cores dinâmicas (Material You), nem como opção do usuário, para preservar a paleta sálvia/abeto/rosé e o contraste validado (ver `05-design/design-system/plataformas.md`, seção 2.2). Registrado como PQ-091 em `08-governanca/backlog/perguntas-em-aberto.md`.
 
 ## Estratégia de verificação
 

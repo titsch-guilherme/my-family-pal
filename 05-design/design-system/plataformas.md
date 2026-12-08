@@ -3,7 +3,7 @@ id: DS-PLATAFORMAS
 status: proposto
 deriva_de: [98-prompt/2026-12-07-initial-review (itens 6 e 7), 99-temp/brief-iteracao-4 (decisão 7), 05-design/design-system/README, 05-design/design-system/adaptatividade, 03-arquitetura/01-sistema/09-modulos-e-camadas]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # Recomendações de design por plataforma
@@ -72,7 +72,7 @@ A versão mínima do RNF de compatibilidade é do agente de RNF (ver [`02-requis
 
 **Decisão proposta (ADR-0027): manter a paleta da marca e não usar cor dinâmica.**
 
-Motivos: (1) cor dinâmica não existe no Android 11, que está no nosso piso; (2) as regras de função das cores (rosé = ação, latão = atenção, cereja = erro, módulos por cor) se perdem quando a paleta vem do papel de parede; (3) contraste validado só vale para a nossa paleta; (4) identidade igual entre Android, iOS e web.
+Motivos: (1) cor dinâmica não existe no Android 11, que está no nosso piso; (2) as regras de função das cores (abeto = ação, rosé = acento, latão = atenção, cereja = erro, módulos por cor) se perdem quando a paleta vem do papel de parede; (3) contraste validado só vale para a nossa paleta; (4) identidade igual entre Android, iOS e web.
 
 O app usa **Material 3** como base de componentes, com `MaterialTheme(colorScheme = mfpLight/mfpDark, typography = mfpTypography, shapes = mfpShapes)`. Mapeamento dos papéis:
 
@@ -133,9 +133,9 @@ Como o mínimo é o 26, **não há caminho de compatibilidade** para o design pr
 
 **Decisão proposta (ADR-0027): o vidro fica na moldura do sistema; o conteúdo fica com a marca.**
 
-- **Moldura (chrome) = sistema:** `TabView`, barras de navegação, toolbars, sheets, menus e alertas usam o material padrão do iOS 26, sem fundo próprio pintado por cima. O `tint` global do app é `action-primary-bg` (rosé), então o item ativo e os botões do sistema ficam rosé.
+- **Moldura (chrome) = sistema:** `TabView`, barras de navegação, toolbars, sheets, menus e alertas usam o material padrão do iOS 26, sem fundo próprio pintado por cima. O `tint` global do app é `action-primary-bg` (abeto), então o item ativo e os botões do sistema ficam abeto.
 - **Conteúdo = marca:** cartões, listas, campos, bolhas do assistente, botões de conteúdo usam os tokens (`bg-surface`, `action-primary-*`…). Não aplicar `.glassEffect()` em cartões ou listas.
-- Botões flutuantes sobre conteúdo (ex.: "Nova receita") podem usar `.buttonStyle(.glassProminent)` com `tint` rosé; botões dentro de formulários usam o nosso `ButtonStyle` (ver [Button](componentes/Button/README.md)).
+- Botões flutuantes sobre conteúdo (ex.: "Nova receita") podem usar `.buttonStyle(.glassProminent)` com `tint` abeto; botões dentro de formulários usam o nosso `ButtonStyle` (ver [Button](componentes/2-em-revisao/Button/README.md)).
 - Texto sobre vidro é responsabilidade do sistema (ele ajusta contraste); não colocar texto nosso com cor fixa sobre vidro.
 
 ### 3.3 Cores e tipografia no SwiftUI
@@ -177,7 +177,7 @@ Decisão do responsável: **seguir o padrão de cada sistema**, sem tela desenha
 | Ícone | Ícone adaptativo do app, centralizado (sem imagem de marca extra) | Opcional: símbolo da marca centralizado; sem texto |
 | Duração | Só o tempo de carregar o primeiro frame; sem animação longa | Idem |
 
-Depois da splash vem a tela de introdução com "Continuar com Google" (ver [`../fluxos-e-wireframes/README.md`](../fluxos-e-wireframes/README.md)).
+Depois da splash vem a tela de introdução com "Continuar com Google" (ver [`../fluxos/README.md`](../fluxos/README.md)).
 
 ### 5.2 Ícone do app
 
@@ -187,7 +187,15 @@ Depois da splash vem a tela de introdução com "Continuar com Google" (ver [`..
 | iOS 26 | Ícone em camadas feito no Icon Composer, com aparências padrão, escura, clara e tingida. |
 | Web | `favicon.svg` (com `prefers-color-scheme`), `apple-touch-icon` 180 px, ícones 192/512 *maskable* no manifest. |
 
-O desenho do ícone ainda não existe: ver [`../marca/README.md`](../marca/README.md#perguntas-em-aberto).
+Desenho: símbolo "F na bola rosé" (ver [`../marca/README.md`](../marca/README.md#logotipo); arquivos em [`../marca/logotipo/`](../marca/logotipo/)).
+
+| Plataforma | Como montar |
+|---|---|
+| Android | *Background*: cor `salvia-700` (`#4A5539`, já é `ic_launcher_background`). *Foreground*: disco `rose-300` com cerca de 50 dp de diâmetro, centrado (dentro da área segura de 66 dp), com o F `salvia-800`. *Monochrome*: o símbolo em uma cor (anel + F, [`simbolo-uma-cor.svg`](../marca/logotipo/simbolo-uma-cor.svg)). Splash: o mesmo *foreground*. |
+| iOS 26 | Icon Composer com três camadas: fundo `salvia-700`, disco rosé, F. Escuro: fundo `#1F241A`. Tingido: anel + F, gerado a partir da versão em uma cor. |
+| Web | [`favicon.svg`](../marca/logotipo/favicon.svg) pronto; `apple-touch-icon` e ícones do manifest exportados de [`icone-app.svg`](../marca/logotipo/icone-app.svg) (o símbolo ocupa 62%, dentro da zona segura de 80% do *maskable*). |
+
+No código, o ícone do Android ainda é o placeholder (bola `rose-600` sem letra, `ic_launcher_foreground.xml`); trocar quando o ícone entrar numa entrega de código.
 
 ### 5.3 Fontes empacotadas
 

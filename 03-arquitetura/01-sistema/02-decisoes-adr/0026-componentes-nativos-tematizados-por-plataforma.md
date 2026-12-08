@@ -38,4 +38,4 @@ O design system passa a ter uma base de componentes (`05-design/design-system/co
 - Mais difícil: manter o catálogo sincronizado nas três implementações; testes visuais por plataforma (captura de tela em claro/escuro e em `compact`/`expanded`).
 - Cada app terá um módulo de design system (`:core:designsystem` no Android, target `MFPDesignSystem` do pacote `Packages/Core` no iOS, `@mfp/ui` na web); `@mfp/ui` vive em `codigo/pacotes/ui-web/`; os módulos nativos ficam dentro de `codigo/apps/app-android` e `codigo/apps/app-ios` (ADR-0030).
   > Nota (2026-12-07, iteração 06): a versão original desta linha chamava o módulo Android de `ui/designsystem` e o iOS de "pacote Swift". Os nomes foram alinhados ao [ADR-0031](0031-apps-mobile-multi-modulares.md) e ao catálogo [`09-modulos-e-camadas`](../09-modulos-e-camadas/README.md); a decisão (componentes nativos tematizados) não muda.
-- Os protótipos HTML (`05-design/prototipos/`) passam a usar `mfp-components.css`, aproximando protótipo e implementação web.
+- Os protótipos HTML (`05-design/telas`) passam a usar `mfp-components.css`, aproximando protótipo e implementação web.

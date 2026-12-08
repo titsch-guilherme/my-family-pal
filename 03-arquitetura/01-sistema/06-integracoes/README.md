@@ -1,7 +1,7 @@
 ---
 id: ARQ-INTEGRACOES
 status: aprovado
-deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos, 01-requisitos-funcionais/04-assistente-ia, 05-design/prototipos/1-auth-e-convite, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade]
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos, 01-requisitos-funcionais/04-assistente-ia, 05-design/telas/identidade-e-familia.md, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade]
 afeta: [app-android, app-ios, web-app, landing-page, api-agente, servico-identidade-familia, servico-alimentacao, web-admin-app]
 atualizado: 2026-12-07
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
@@ -32,7 +32,7 @@ aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 
 ## 2. Convites: share nativo, links universais e deferred deep link
 
-Fluxo do protótipo (`05-design/prototipos/1-auth-e-convite`): quem convida informa nome (e se é menor); o app gera o link e abre a folha de compartilhamento do OS; o usuário escolhe o canal (WhatsApp, SMS, e-mail...). **Não há integração de servidor com provedores de SMS, WhatsApp ou e-mail** para convites.
+Fluxo do protótipo (`05-design/telas/identidade-e-familia.md`): quem convida informa nome (e se é menor); o app gera o link e abre a folha de compartilhamento do OS; o usuário escolhe o canal (WhatsApp, SMS, e-mail...). **Não há integração de servidor com provedores de SMS, WhatsApp ou e-mail** para convites.
 
 ### Link
 

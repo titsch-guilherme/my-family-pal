@@ -1,7 +1,7 @@
 ---
 id: CAP-SAU-TREINO
 status: rascunho
-deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/prototipos/0-prototipo-inicial]
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
 atualizado: 2026-12-07
 ---
@@ -39,7 +39,7 @@ Membro adulto e administrador (os próprios treinos), responsável (treinos do m
 
 ## Relações
 
-- Design: `05-design/prototipos/0-prototipo-inicial/Saude.dc.html` (segmento Treinos: plano da semana A/B/C, próximo treino, exercícios, "Iniciar treino", "Editar", "Meus treinos", "Novo treino").
+- Design: `05-design/_arquivo/0-prototipo-inicial/Saude.dc.html` (segmento Treinos: plano da semana A/B/C, próximo treino, exercícios, "Iniciar treino", "Editar", "Meus treinos", "Novo treino").
 - Matriz de permissões: `01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio`.
 - **Dado sensível (saúde; menores):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 - Futuro: calendário e lembretes (`01-requisitos-funcionais/README.md`, módulos futuros).

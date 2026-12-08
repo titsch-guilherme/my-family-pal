@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.pv-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pv-narrow { max-width: 360px; }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>Card</h1>
+  <p>Contêiner de conteúdo: contorno, preenchido, elevado, marca e interativo.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div data-demo>
+      <div class="pv-group pv-narrow">
+        <h3>Marca: rascunho do cardápio pronto (Início)</h3>
+        <section class="mfp-card mfp-card--brand" aria-labelledby="c-brand">
+          <p class="mfp-card__overline">Semana de 7 a 13 de dezembro</p>
+          <p class="mfp-card__title mfp-card__title--display" id="c-brand">O rascunho do cardápio está pronto para você revisar.</p>
+          <div class="mfp-card__actions">
+            <a class="mfp-button mfp-button--secondary" href="#">Revisar cardápio</a>
+          </div>
+        </section>
+      </div>
+      <div class="pv-group pv-narrow">
+        <h3>Contorno (padrão), preenchido e elevado</h3>
+        <div class="mfp-stack">
+          <section class="mfp-card">
+            <p class="mfp-card__overline">Objetivo de Guilherme</p>
+            <p class="mfp-card__title">Ganhar 3 kg de massa magra</p>
+            <p class="mfp-card__body">62% concluído · faltam 1,1 kg. Último registro em 6 de dezembro.</p>
+          </section>
+          <section class="mfp-card mfp-card--filled">
+            <p class="mfp-card__title">Você controla tudo</p>
+            <p class="mfp-card__body">Metas, cardápio, treinos e registros da Lia são editados por você, sem precisar da conta dela.</p>
+          </section>
+          <section class="mfp-card mfp-card--elevated">
+            <p class="mfp-card__overline">Treino A</p>
+            <p class="mfp-card__title">Peito e tríceps</p>
+            <p class="mfp-card__body">Amanhã, 18:00 · 5 exercícios · 50 min</p>
+            <div class="mfp-card__actions">
+              <button class="mfp-button mfp-button--primary" type="button">Iniciar treino</button>
+              <button class="mfp-button mfp-button--outline" type="button">Editar</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="pv-group pv-narrow">
+        <h3>Interativo (cartão inteiro é um link): padrão, hover, pressionado, foco</h3>
+        <div class="mfp-stack">
+          <a class="mfp-card" href="#">
+            <div class="mfp-card__header">
+              <span class="mfp-list-item__icon mfp-list-item__icon--alimentacao" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5"/></svg></span>
+              <div><p class="mfp-card__overline">Próxima refeição · Jantar 19:30</p><p class="mfp-card__title">Frango ao curry com arroz integral</p></div>
+            </div>
+          </a>
+          <a class="mfp-card is-hover" href="#"><p class="mfp-card__title">Hover</p></a>
+          <a class="mfp-card is-pressed" href="#"><p class="mfp-card__title">Pressionado</p></a>
+          <a class="mfp-card is-focus" href="#"><p class="mfp-card__title">Foco</p></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+  </section>
+</main>
+<script>
+/* Copia a demonstração do tema claro para o escuro: a marcação tem uma única fonte. */
+(function () {
+  var src = document.querySelector('[data-theme="light"] [data-demo]');
+  var dst = document.querySelector('[data-theme="dark"]');
+  if (!src || !dst) return;
+  var c = src.cloneNode(true);
+  c.querySelectorAll('[id]').forEach(function (e) { e.id += '-d'; });
+  c.querySelectorAll('[for]').forEach(function (e) { e.htmlFor += '-d'; });
+  c.querySelectorAll('input[name]').forEach(function (e) { e.name += '-d'; });
+  ['aria-labelledby', 'aria-describedby', 'aria-controls'].forEach(function (a) {
+    c.querySelectorAll('[' + a + ']').forEach(function (e) {
+      e.setAttribute(a, e.getAttribute(a).split(' ').map(function (x) { return x + '-d'; }).join(' '));
+    });
+  });
+  dst.appendChild(c);
+})();
+</script>
+</body>
+</html>
