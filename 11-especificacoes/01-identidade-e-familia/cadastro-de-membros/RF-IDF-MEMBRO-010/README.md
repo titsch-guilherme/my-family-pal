@@ -3,7 +3,7 @@ id: ESP-RF-IDF-MEMBRO-010
 status: gerado
 rf: RF-IDF-MEMBRO-010
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros]
-afeta: [servico-identidade-familia, api-agente, app-android, app-ios, web-app]
+afeta: [servico-identidade-familia, app-android, app-ios, web-app]
 atualizado: 2026-12-08
 ---
 
@@ -18,7 +18,6 @@ Requisito: [RF-IDF-MEMBRO-010](../../../../01-requisitos-funcionais/01-identidad
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
-| `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
 | `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
@@ -29,7 +28,7 @@ autorização em todos os CMD/QRY
 
 ## Ordem e paralelismo
 
-Sem contrato: os componentes (`servico-identidade-familia`, `api-agente`, `app-android`, `app-ios`, `web-app`) são independentes entre si.
+Sem contrato: os componentes (`servico-identidade-familia`, `app-android`, `app-ios`, `web-app`) são independentes entre si.
 
 ## Design
 

@@ -69,6 +69,8 @@ UI = {"app-android", "app-ios", "web-app", "web-admin-app", "landing-page"}
 SERVICOS = {"servico-identidade-familia", "servico-alimentacao", "servico-saude"}
 ORDEM_COMP = ["servico-identidade-familia", "servico-alimentacao", "servico-saude", "api-agente",
               "app-android", "app-ios", "web-app", "landing-page", "web-admin-app"]
+# Componentes que só recebem specs dos RFs do próprio módulo (decisão do responsável em 2026-12-08)
+MODULO_DEDICADO = {"api-agente": "04-assistente-ia"}
 PLATAFORMAS_DS_ALVO = ["app-android", "app-ios", "web-app"]  # landing-page usa o mesmo @mfp/ui do web-app
 
 SVC_PASTA = {"servico-identidade-familia": "family", "servico-alimentacao": "nutrition", "servico-saude": "health"}
@@ -260,7 +262,7 @@ def ferramentas_assistente(mod: str, cap: str) -> list[dict]:
     return out
 
 
-def componentes_do_rf(linha: dict, tools: list[dict]) -> list[str]:
+def componentes_do_rf(linha: dict, mod: str) -> list[str]:
     abrevs = [x.strip() for x in re.split(r"[,;]", linha.get("componentes", "")) if x.strip()]
     comps = []
     for a in abrevs:
@@ -268,8 +270,9 @@ def componentes_do_rf(linha: dict, tools: list[dict]) -> list[str]:
             comps += ["app-android", "app-ios", "web-app"]
         elif a in ABREV:
             comps.append(ABREV[a])
-    if tools:
-        comps.append("api-agente")
+    # Componente com requisitos próprios só ganha spec a partir do módulo dele
+    # (a api-agente tem cronograma próprio, guiado pelos RF-IA-*, e não acompanha a interface).
+    comps = [c for c in comps if MODULO_DEDICADO.get(c, mod) == mod]
     return sorted(set(comps), key=lambda c: ORDEM_COMP.index(c) if c in ORDEM_COMP else 99)
 
 
@@ -337,7 +340,7 @@ def contexto(mod: str) -> dict:
         ctx["rfs"].append({
             "id": rid, "rf": rf, "cap": cap, "linha": linha, "tools": tools, "telas": telas, "fluxos": fluxos,
             "ds": ds, "pqs": pqs, "sit": sit, "aud": pronto.get(rid, {}),
-            "comps": componentes_do_rf(linha, tools), "contratos": contratos_do_rf(linha),
+            "comps": componentes_do_rf(linha, mod), "contratos": contratos_do_rf(linha),
             "rnfs": rnfs_do_rf(linha), "adrs": adrs_do_rf(linha, telas),
             "base_rf": val.base_atual(rid), "modulo_cliente": modulo_cliente(cfg, rid, cap),
         })

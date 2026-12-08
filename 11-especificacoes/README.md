@@ -18,7 +18,6 @@ A ponte entre o requisito aprovado e o código. A revisão ([`10-revisoes-de-req
                                               ├─ contratos e schemas (a costura entre componentes)
                                               ├─ telas, estados, tamanhos, componentes do design system, fluxos
                                               ├─ RNF, ADRs, decisões adiadas, perguntas
-                                              ├─ ferramentas do assistente (api-agente)
                                               ├─ onde fica o código (módulo, camadas, caminho) e como se verifica
                                               └─ registro de validação e teste esperado por critério
 ```
@@ -38,8 +37,8 @@ A ponte entre o requisito aprovado e o código. A revisão ([`10-revisoes-de-req
     ├── _por-componente/<componente>.md     fila GERADA de cada componente (design system primeiro, depois os RFs)
     └── <capacidade>/<RF-ID>/
         ├── README.md                       visão GERADA do RF: specs, contratos, ordem e paralelismo, design
-        └── <componente>.md                 a spec: servico-identidade-familia, api-agente, app-android, app-ios,
-                                            web-app, landing-page (e web-admin-app nos módulos de backoffice)
+        └── <componente>.md                 a spec: servico-identidade-familia, app-android, app-ios, web-app,
+                                            landing-page (web-admin-app no backoffice; api-agente só no módulo 04)
 ```
 
 Para achar a spec de um RF em um componente, basta o ID e o nome: `RF-IDF-CONVITE-001` no Android fica em `01-identidade-e-familia/convites/RF-IDF-CONVITE-001/app-android.md`. O mesmo caminho de módulo e capacidade é usado em `06-qualidade/validacoes`.
@@ -50,7 +49,7 @@ O gerador não inventa nada: lê o mesmo inventário da revisão de requisitos (
 
 | Na spec | Fonte (casa do artefato) |
 |---|---|
-| Quais componentes implementam o RF | Coluna "Componentes" da [matriz de rastreabilidade](../06-qualidade/rastreabilidade/README.md) (`apps` = Android, iOS e web), mais `api-agente` quando uma ferramenta de `uso-via-assistente` cita o RF (invariante 5, AI Native) |
+| Quais componentes implementam o RF | Coluna "Componentes" da [matriz de rastreabilidade](../06-qualidade/rastreabilidade/README.md) (`apps` = Android, iOS e web), exceto `api-agente` fora do módulo dele (ver abaixo) |
 | Contratos | Coluna "Contratos" da matriz, schemas em `codigo/contratos/`, catálogo em `03-arquitetura/01-sistema/03-cqrs-e-eventos` |
 | Telas, estados, tamanhos, componentes do design system, fluxos | `05-design/telas/<etapa>/<modulo>/` e `05-design/fluxos/<etapa>/<modulo>/` cuja linha "Requisitos" cita o RF |
 | Regras, cenários, história | `01-requisitos-funcionais/<modulo>/capacidades/<capacidade>/` |
@@ -64,12 +63,16 @@ Se a matriz ou a ligação de uma tela estiver errada, corrija na casa do artefa
 
 **Front matter:** `id` (`ESP-<RF>-<componente>`), `status` (manual), `prontidao` (gerado), `responsavel` (manual), `rf`, `componente`, `deriva_de`, `afeta`, `base` (hash da base) e `atualizado`.
 
+### O assistente tem requisitos e cronograma próprios
+
+A `api-agente` só ganha specs a partir dos RFs do módulo [`04-assistente-ia`](../01-requisitos-funcionais/04-assistente-ia/README.md) (`RF-IA-*`), decisão do responsável em 2026-12-08. A implementação do assistente não acompanha a das funcionalidades na interface: um RF de identidade e família fica pronto sem a ferramenta do assistente correspondente. O `uso-via-assistente` de cada capacidade continua sendo a entrada do catálogo de ferramentas (`RF-IA-FERRAMENTAS-*`), que gera as specs da `api-agente` quando o módulo 04 for aprovado. A regra está em `MODULO_DEDICADO` no script.
+
 **Seções geradas** (entre `<!-- gerado:inicio -->` e `<!-- gerado:fim -->`, reescritas a cada `gerar`):
 
 1. **Pronta para implementar?** RF aprovado e sem mudança desde a aprovação, auditoria do RF sem falha, telas, componentes e fluxos em `3-aprovado` (componentes de interface), schemas publicados, pré-requisitos do componente e perguntas ligadas. ⛔ bloqueia, ⚠️ avisa.
 2. **Onde implementar:** módulo, camadas e caminho em `codigo/`, regras de arquitetura, arquitetura e ficha do componente.
 3. **Contratos:** o papel de cada contrato neste componente (envia, consulta, trata, publica), com schema e catálogo.
-4. **Interface** (apps e landing): telas com estados, tamanhos e protótipo, componentes do design system com a spec de cada um na plataforma, fluxos. **Ferramentas do assistente** (`api-agente`): ferramenta, permissão e confirmação.
+4. **Interface** (apps e landing): telas com estados, tamanhos e protótipo, componentes do design system com a spec de cada um na plataforma, fluxos. **Ferramentas do assistente** (só nas specs da `api-agente`, módulo 04): ferramenta, permissão e confirmação.
 5. **Regras de negócio** do RF.
 6. **Qualidade exigida:** RNF, ADRs e decisões adiadas a conferir.
 7. **Critérios de aceite → testes:** um critério por cenário Gherkin (mesmo `C<NN>` e título do registro de validação), com uma sugestão de cobertura, o nível e o arquivo de teste esperado, o comando de verificação, o registro de validação e o template de PR (Definition of Done).
@@ -101,7 +104,7 @@ As specs de design system (`00-design-system/<Componente>/<plataforma>.md`) segu
    ```sh
    python3 -I 11-especificacoes/_ferramentas/especificacao.py status RF-IDF-CONVITE-001 app-android "em implementação" --responsavel "<quem>"
    ```
-3. **Implemente seguindo a spec.** Os apps e o assistente usam o fake do contrato e não esperam o serviço. Os testes citam o RF no nome (`[RF-IDF-CONVITE-001] Nome obrigatório`).
+3. **Implemente seguindo a spec.** Os apps usam o fake do contrato e não esperam o serviço. Os testes citam o RF no nome (`[RF-IDF-CONVITE-001] Nome obrigatório`).
 4. **Valide** no mesmo PR: crie o registro do RF se ainda não existir (`validacao.py novo <RF> --componentes ...`, com todos os componentes da spec do RF), preencha as linhas do seu componente e a execução (`/validar-requisito`).
 5. **Feche** com `status ... implementada`, rode `gerar <modulo>` para atualizar filas e índice, e `verificar`.
 6. **Quando algo da base muda** (história, cenário, regra, contrato, tela, componente, fluxo, ferramenta), `verificar` mostra a spec como desatualizada. O PR da mudança roda `gerar`: a spec é reescrita, a mudança entra no histórico e as specs em andamento ou implementadas passam para `a atualizar`. Se a mudança invalidou a aprovação do RF, a spec fica `bloqueada` até a próxima rodada de revisão.
@@ -109,7 +112,7 @@ As specs de design system (`00-design-system/<Componente>/<plataforma>.md`) segu
 ## Trabalho em paralelo
 
 - **A unidade de trabalho é a spec** (um RF em um componente). Duas sessões nunca pegam a mesma spec: o `responsavel` e o status `em implementação` vão no primeiro commit do PR.
-- **O contrato é a costura.** Os schemas já estão em `codigo/contratos`. Os clientes implementam contra o fake (`adapters/outbound`), o serviço implementa o handler, e o assistente implementa a ferramenta, todos ao mesmo tempo. Só o teste de integração ou E2E do RF espera o serviço `implementada` (ambiente local, ADR-0035).
+- **O contrato é a costura.** Os schemas já estão em `codigo/contratos`. Os clientes implementam contra o fake (`adapters/outbound`) e o serviço implementa o handler, ao mesmo tempo. Só o teste de integração ou E2E do RF espera o serviço `implementada` (ambiente local, ADR-0035).
 - **O design system vem antes das telas na mesma plataforma**, mas os componentes podem ser feitos em paralelo entre si. Uma tela pode usar um stub temporário, registrado nas notas da spec.
 - **Plataformas não se esperam:** Android, iOS e web têm módulos próprios (R3 de `09-modulos-e-camadas`), então specs do mesmo RF em plataformas diferentes não tocam os mesmos arquivos.
 - **Arquivos compartilhados:** o registro de validação do RF e os índices gerados. No registro, cada componente edita só as próprias linhas; num conflito, mantenha as duas linhas e renumere as execuções `E<n>`. Índices e filas não precisam de merge manual: rode `gerar` de novo.

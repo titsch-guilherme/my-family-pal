@@ -16,7 +16,7 @@ atualizado: 2026-12-08
 |---|---|
 | `11-especificacoes/` (nova) | Pasta entre a revisão (`10`) e o código: uma spec por RF e componente em `<modulo>/<capacidade>/<RF>/<componente>.md`, visão do RF, fila por componente (`_por-componente/`), índice do módulo e specs do design system por plataforma (`00-design-system/<Componente>/<plataforma>.md`) |
 | `11-especificacoes/_ferramentas/especificacao.py` | `gerar`, `verificar` e `status`. Reaproveita o coletor da revisão e a base da validação (mesmo hash); preserva notas manuais, status e responsável; base alterada → histórico e `a atualizar` |
-| `11-especificacoes/01-identidade-e-familia` | 168 specs para os 44 RFs aprovados (serviço, `api-agente`, Android, iOS, web e landing), 51 specs de design system (17 componentes × 3 plataformas), todas `pronta` e `a fazer`. `config.json` com a ordem das capacidades, o módulo de domínio por RF e os pré-requisitos (gerar o serviço; criar o código da `api-agente`) |
+| `11-especificacoes/01-identidade-e-familia` | 145 specs para os 44 RFs aprovados (serviço, Android, iOS, web e landing), 51 specs de design system (17 componentes × 3 plataformas), todas `pronta` e `a fazer`. `config.json` com a ordem das capacidades, o módulo de domínio por RF e os pré-requisitos (gerar o serviço; criar o código da `api-agente`) |
 | `AGENTS.md`, `README.md`, `04-componentes`, `06-qualidade/validacoes`, `10-revisoes-de-requisitos` | Nova pasta no mapa e na hierarquia (nível 3, derivada), critérios de passagem Revisão → Especificação → Código, receita e checklist |
 
 ## Decisões e achados
