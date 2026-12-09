@@ -1,5 +1,8 @@
 package com.myfamilypal.feature.account
 
+import com.myfamilypal.core.testing.EN_US
+import com.myfamilypal.core.testing.PT_BR
+import com.myfamilypal.core.testing.withLocale
 import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.config.LegalPage
@@ -37,10 +40,14 @@ class AccountTest {
 
     @Test
     fun `(RF-LND-LEGAL-002) C02 os links do aceite abrem as páginas públicas do mesmo ambiente`() {
-        val vm = TermsViewModel(AccountUseCases(FakeAccountGateway()), FakeSessionProvider(), config)
+        val vm = withLocale(PT_BR) { TermsViewModel(AccountUseCases(FakeAccountGateway()), FakeSessionProvider(), config) }
         assertEquals("https://dev.my-family-pal.com/pt-br/terms/", vm.termsUrl)
         assertEquals("https://dev.my-family-pal.com/pt-br/privacy/", vm.policyUrl)
-        assertEquals("https://dev.my-family-pal.com/pt-br/privacy/#dependents", config.legalUrl(LegalPage.Privacy, "dependents"))
+        assertEquals("https://dev.my-family-pal.com/pt-br/privacy/#dependents", config.legalUrl(LegalPage.Privacy, "dependents", PT_BR))
+        // en-US is the primary language: no prefix (RNF-LANDING-I18N-001).
+        val en = withLocale(EN_US) { TermsViewModel(AccountUseCases(FakeAccountGateway()), FakeSessionProvider(), config) }
+        assertEquals("https://dev.my-family-pal.com/terms/", en.termsUrl)
+        assertEquals("https://dev.my-family-pal.com/privacy/#dependents", config.legalUrl(LegalPage.Privacy, "dependents", EN_US))
     }
 
     @get:Rule val main = MainDispatcherRule()

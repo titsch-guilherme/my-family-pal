@@ -1,5 +1,7 @@
 package com.myfamilypal.core.config
 
+import java.util.Locale
+
 /** Ambientes conhecidos; ambiente é parâmetro (`test`/`performance-test` entram depois). */
 enum class Environment(val id: String) {
     Dev("dev"),
@@ -22,11 +24,11 @@ data class AppConfig(
     }
 
     /**
-     * Página legal pública do mesmo ambiente (RN-LND-LEGAL-006), na versão pt-BR enquanto o app só tem pt-BR:
-     * `https://dev.my-family-pal.com/pt-br/terms/`. `anchor` sem `#`, ex.: `dependents` (RN-LND-LEGAL-007).
+     * Página legal pública do mesmo ambiente (RN-LND-LEGAL-006) no idioma do app: en-US sem prefixo
+     * (`https://dev.my-family-pal.com/terms/`), pt-BR sob `/pt-br/`. `anchor` sem `#`, ex.: `dependents` (RN-LND-LEGAL-007).
      */
-    fun legalUrl(page: LegalPage, anchor: String? = null): String =
-        "$baseUrl/pt-br/${page.slug}/" + (anchor?.let { "#$it" } ?: "")
+    fun legalUrl(page: LegalPage, anchor: String? = null, locale: Locale = Locale.getDefault()): String =
+        "$baseUrl${if (locale.language == "pt") "/pt-br" else ""}/${page.slug}/" + (anchor?.let { "#$it" } ?: "")
 }
 
 /** Páginas legais da landing, com o mesmo endereço nos dois idiomas. */

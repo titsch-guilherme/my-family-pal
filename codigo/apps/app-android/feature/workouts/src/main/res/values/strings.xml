@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="workouts_title">Exercícios</string>
-    <string name="workouts_error">Não foi possível carregar. Tente de novo em instantes.</string>
+    <string name="workouts_title">Workouts</string>
+    <string name="workouts_error">Couldn\'t load. Try again in a moment.</string>
 </resources>

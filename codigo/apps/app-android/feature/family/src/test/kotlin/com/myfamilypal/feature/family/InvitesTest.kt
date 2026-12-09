@@ -1,5 +1,8 @@
 package com.myfamilypal.feature.family
 
+import com.myfamilypal.core.testing.EN_US
+import com.myfamilypal.core.testing.PT_BR
+import com.myfamilypal.core.testing.withLocale
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.core.testing.MainDispatcherRule
@@ -28,16 +31,21 @@ import kotlin.test.assertTrue
 class InvitesTest {
     @Test
     fun `(RF-LND-LEGAL-001) C02 o aviso de dependente leva à seção sobre dependentes da política`() {
-        val vm = AddMemberViewModel(World().useCases, testConfig)
-        assertEquals("https://dev.my-family-pal.com/pt-br/privacy/#dependents", vm.dependentsPolicyUrl)
+        val pt = withLocale(PT_BR) { AddMemberViewModel(World().useCases, testConfig) }
+        assertEquals("https://dev.my-family-pal.com/pt-br/privacy/#dependents", pt.dependentsPolicyUrl)
+        val en = withLocale(EN_US) { AddMemberViewModel(World().useCases, testConfig) }
+        assertEquals("https://dev.my-family-pal.com/privacy/#dependents", en.dependentsPolicyUrl)
     }
 
     @Test
     fun `(RF-LND-LEGAL-002) C02 o aceite do convite liga os termos e a política públicos`() {
         val w = World()
-        val vm = InviteViewModel(w.useCases, w.session, testConfig)
+        val vm = withLocale(PT_BR) { InviteViewModel(w.useCases, w.session, testConfig) }
         assertEquals("https://dev.my-family-pal.com/pt-br/terms/", vm.termsUrl)
         assertEquals("https://dev.my-family-pal.com/pt-br/privacy/", vm.policyUrl)
+        val en = withLocale(EN_US) { InviteViewModel(w.useCases, w.session, testConfig) }
+        assertEquals("https://dev.my-family-pal.com/terms/", en.termsUrl)
+        assertEquals("https://dev.my-family-pal.com/privacy/", en.policyUrl)
     }
 
     @get:Rule val main = MainDispatcherRule()

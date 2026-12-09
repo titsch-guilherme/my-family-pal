@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- app_name vem dos flavors (resValue). -->
-    <string name="nav_home">Início</string>
-    <string name="nav_menu">Cardápio</string>
-    <string name="nav_workouts">Exercícios</string>
-    <string name="nav_assistant">Assistente</string>
-    <string name="nav_family">Família</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_menu">Menu</string>
+    <string name="nav_workouts">Workouts</string>
+    <string name="nav_assistant">Assistant</string>
+    <string name="nav_family">Family</string>
 </resources>

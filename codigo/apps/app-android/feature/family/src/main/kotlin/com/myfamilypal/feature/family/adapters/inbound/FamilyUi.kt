@@ -50,8 +50,11 @@ import java.util.Locale
 
 // Peças compartilhadas pelas telas de família: efeitos, moldura, diálogos de nome e de confirmação.
 
-private val DATE = DateTimeFormatter.ofPattern("d 'de' MMMM", Locale.forLanguageTag("pt-BR"))
-internal fun formatDate(iso: String): String = runCatching { DATE.format(Instant.parse(iso).atZone(ZoneId.systemDefault())) }.getOrDefault(iso)
+/** "14 de dezembro" em pt-BR, "December 14" nos demais (en-US é o idioma primário, RNF-I18N-003). */
+internal fun formatDate(iso: String, locale: Locale = Locale.getDefault()): String = runCatching {
+    val pattern = if (locale.language == "pt") "d 'de' MMMM" else "MMMM d"
+    DateTimeFormatter.ofPattern(pattern, locale).format(Instant.parse(iso).atZone(ZoneId.systemDefault()))
+}.getOrDefault(iso)
 
 /** Recebe os efeitos do ViewModel: navegação, folha nativa de compartilhamento (RF-IDF-CONVITE-002) e Snackbar. */
 @Composable

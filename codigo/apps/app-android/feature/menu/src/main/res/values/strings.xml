@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="menu_title">Cardápio da semana</string>
-    <string name="menu_error">Não foi possível carregar. Tente de novo em instantes.</string>
+    <string name="menu_title">Weekly menu</string>
+    <string name="menu_error">Couldn\'t load. Try again in a moment.</string>
 </resources>

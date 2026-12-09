@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="assistant_title">Assistente</string>
-    <string name="assistant_error">Não foi possível carregar. Tente de novo em instantes.</string>
+    <string name="assistant_title">Assistant</string>
+    <string name="assistant_error">Couldn\'t load. Try again in a moment.</string>
 </resources>
