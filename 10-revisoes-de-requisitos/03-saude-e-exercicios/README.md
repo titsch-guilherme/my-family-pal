@@ -16,24 +16,25 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-09T18:14:53. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-09T18:59:19. Não edite à mão._
 
 ## Prontidão atual (2026-12-09)
 
-**0 de 45 RFs prontos para desenvolvimento (0.0%)**; 20 artefatos bloqueando.
+**0 de 45 RFs prontos para desenvolvimento (0.0%)**; 22 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 45 | 0 | 0 |
 | Pergunta em aberto | 24 | 6 | 0 |
 | ADR | 7 | 5 | 0 |
-| Componente | 23 | 17 | 0 |
+| Componente | 23 | 16 | 0 |
 | Tela | 4 | 0 | 0 |
 | Fluxo | 2 | 0 | 0 |
 
 Principais bloqueios:
 
 - Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`) — pendente / lacuna (45 RF)
+- Componente Field — alterado depois da aprovação (24 RF)
 - Componente SetRow — rascunho (22 RF)
 - Componente SegmentedControl — em revisão (21 RF)
 - Aprovação dos RFs da capacidade treinos — não aprovados (16 RF)
@@ -42,18 +43,18 @@ Principais bloqueios:
 - Aprovação dos RFs da capacidade execucao-de-treino — não aprovados (10 RF)
 - Fluxo 01-montar-plano — rascunho (10 RF)
 - Fluxo 02-fazer-treino-guiado — rascunho (10 RF)
-- Componente RestTimer — rascunho (9 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-09 | 0 / 45 | 0.0% | 20 | [2026-12-09-auditoria.html](auditorias/2026-12-09-auditoria.html) |
+| 2026-12-09 | 0 / 45 | 0.0% | 22 | [2026-12-09-auditoria.html](auditorias/2026-12-09-auditoria.html) |
 
 ## Rodadas de revisão
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-09-r02](revisoes/2026-12-09-r02/) | 2026-12-09 | — | — | — | — | — |
 | [2026-12-09-r01](revisoes/2026-12-09-r01/) | 2026-12-09 | 2026-12-09 | Guilherme | 28 | 4 | 77 |
 
 <!-- gerado:fim -->
