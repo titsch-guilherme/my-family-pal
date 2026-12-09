@@ -3,7 +3,7 @@ id: CODIGO-APPS-LANDING-PAGE
 status: rascunho
 deriva_de: [04-componentes/landing-page, 03-arquitetura/02-por-componente/landing-page, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0003, ADR-0004, ADR-0021, ADR-0023, ADR-0032]
 afeta: [landing-page]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # landing-page (`@mfp/landing-page`)
@@ -21,11 +21,15 @@ Site comercial pré-renderizado (HTML estático por rota), página de fallback d
 
 Rodar com Node 26.14.0 (ADR-0034). `@mfp/ui/styles.css` importa tokens de `05-design/`; por isso o `vite.config.ts` libera a raiz do repositório em `server.fs.allow`.
 
+## Rotas (em inglês)
+
+Rotas, slugs, identificadores e nomes de arquivos do código são em inglês (regra HARD do `AGENTS.md`, `RNF-I18N-010` e `RNF-MANUT-015`); a versão pt-BR, quando o código tratar idiomas, usa o prefixo `/pt-br/` com os **mesmos** slugs (`RN-LND-IDIOMA-003`). Rotas atuais: `/`, `/features/`, `/privacy/`, `/terms/`, `/invite/:token` e o 404. Ainda faltam `/delete-account/`, `/waitlist/confirm`, `/waitlist/leave` e o prefixo `/pt-br/` (o conteúdo de hoje é só o placeholder em pt-BR). `tests/prerender.test.tsx` falha se aparecer um slug em português.
+
 ## Pré-renderização: por que um script próprio
 
 Em vez de React Router em modo framework (`prerender`) ou plugin SSG, o build roda o bundle SSR do Vite e `scripts/prerender.ts` chama `renderToString` (`react-dom/server`) com `StaticRouter` para cada entrada de `src/app/pages.tsx`. Motivos: são poucas rotas estáticas; não há loaders nem segunda camada de roteamento; o resultado é verificável em teste (`tests/prerender.test.tsx`, `tests/hydration.test.tsx`) e o JS inicial fica em ~89 KB gzip (meta RNF-LANDING-DESEMP-002: 100 KB). O navegador **hidrata** (`hydrateRoot`) o HTML pronto; em dev, sem HTML, renderiza do zero.
 
-Saída em `dist/`: `index.html`, `recursos/`, `privacidade/`, `termos/`, `invite/index.html`, `404.html`, `sitemap.xml`, `robots.txt`, `assets/` (com hash), `config.json` (só local, ver abaixo). `<title>`, descrição, canonical no apex, Open Graph e JSON-LD (`SoftwareApplication`, só na home) por página vêm de `scripts/seo.ts`. `SITE_ORIGIN` (opcional) muda a origem usada em canonical/sitemap.
+Saída em `dist/`: `index.html`, `features/`, `privacy/`, `terms/`, `invite/index.html`, `404.html`, `sitemap.xml`, `robots.txt`, `assets/` (com hash), `config.json` (só local, ver abaixo). `<title>`, descrição, canonical no apex, Open Graph e JSON-LD (`SoftwareApplication`, só na home) por página vêm de `scripts/seo.ts`. `SITE_ORIGIN` (opcional) muda a origem usada em canonical/sitemap.
 
 ## Estrutura
 
@@ -33,7 +37,7 @@ Saída em `dist/`: `index.html`, `recursos/`, `privacidade/`, `termos/`, `invite
 src/
 ├── app/                  rotas e metadados (pages.tsx), layout/navegação (App.tsx), composição (Providers.tsx), runtime.ts
 ├── modules/
-│   ├── marketing/        domain/ (conteúdo) + adapters/inbound/ui (início, recursos, privacidade, termos, 404)
+│   ├── marketing/        domain/ (conteúdo) + adapters/inbound/ui (home, features, privacy, terms, 404)
 │   └── invite-fallback/  domain/ (token, prévia) → application/ (caso de uso + porta) → adapters/{inbound/ui,outbound} → di/
 ├── entry-client.tsx      hidratação
 └── entry-server.tsx      renderização estática (usada pelo prerender)

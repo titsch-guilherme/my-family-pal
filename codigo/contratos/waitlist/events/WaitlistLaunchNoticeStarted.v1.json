@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/waitlist/events/WaitlistLaunchNoticeStarted.v1.json",
+  "title": "EVT-WaitlistLaunchNoticeStarted",
+  "description": "Lista fechada e aviso de lançamento disparado; a reação do serviço envia o aviso a cada inscrição confirmada. Este schema descreve o campo data; o envelope é o CloudEvents 1.0 do catálogo (type = mfp.waitlist.WaitlistLaunchNoticeStarted.v1, sem familyid). Nunca carrega o e-mail.",
+  "type": "object",
+  "required": [
+    "launchedAt",
+    "confirmedCount"
+  ],
+  "properties": {
+    "launchedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "confirmedCount": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "x-contract": {
+    "id": "EVT-WaitlistLaunchNoticeStarted",
+    "kind": "event",
+    "type": "mfp.waitlist.WaitlistLaunchNoticeStarted.v1",
+    "requirements": [
+      "RF-LND-ESPERA-006"
+    ],
+    "catalog": "03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md",
+    "status": "proposto"
+  }
+}

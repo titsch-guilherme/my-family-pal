@@ -40,6 +40,7 @@ NN-nome-do-modulo/
 ## Regras do módulo
 
 - Requisitos descrevem **comportamento**, não tecnologia. Escolhas técnicas vão para `03-arquitetura` (linke, não copie).
+- **URLs, rotas, slugs e âncoras em inglês (HARD):** um requisito que cita um endereço usa o slug em inglês (ex.: `https://{domínio do ambiente}/features/#nutrition`); pt-BR é um idioma de apresentação, servido sob `/pt-br/` com os mesmos slugs, e en-US é o idioma primário (`RNF-I18N-010`). Cenários não fixam o ambiente: use `{domínio do ambiente}` (prod e dev se comportam igual).
 - Metas de desempenho, segurança e privacidade vão para `02-requisitos-nao-funcionais`; aqui só se aponta para elas.
 - Quando faltar informação, **não invente**: escreva a proposta como *sugestão* e registre em "Perguntas em aberto" do README do módulo.
 - Requisito derivado de sugestão ainda não confirmada leva a marca **[sugestão <SIGLA>-P-NN]** (sigla do módulo + número da pergunta em aberto, ex.: `IDF-P-03`).

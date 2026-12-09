@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/waitlist/commands/StartWaitlistLaunchNotice.v1.json",
+  "title": "CMD-StartWaitlistLaunchNotice",
+  "description": "Fecha a lista de espera e dispara o aviso único de lançamento para as inscrições confirmadas (RF-LND-ESPERA-006; RN-LND-ESPERA-006, -008; ADR-0037). Só system: disparo operacional pela equipe do produto (runbook, credencial IAM), nunca rota pública. Executa uma única vez; repetir devolve o resultado original. Depois dele, CMD-JoinWaitlist responde 422 waitlist-closed.",
+  "type": "object",
+  "required": [
+    "launchedAt"
+  ],
+  "properties": {
+    "launchedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Momento do lançamento nas lojas; base do prazo de retenção das inscrições avisadas."
+    }
+  },
+  "additionalProperties": false,
+  "x-contract": {
+    "id": "CMD-StartWaitlistLaunchNotice",
+    "kind": "command",
+    "route": "invocação interna (IAM); sem rota pública",
+    "auth": "system",
+    "events": [
+      "EVT-WaitlistLaunchNoticeStarted",
+      "EVT-WaitlistLaunchNoticeSent"
+    ],
+    "requirements": [
+      "RF-LND-ESPERA-006"
+    ],
+    "catalog": "03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md",
+    "status": "proposto"
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto: operação da equipe do produto, fora do app da família."
+  },
+  "$defs": {
+    "Response": {
+      "type": "object",
+      "description": "Resposta 200: envelope CommandAccepted de @mfp/contracts. status accepted: os envios seguem por reação a EVT-WaitlistLaunchNoticeStarted.",
+      "required": [
+        "commandId",
+        "status"
+      ],
+      "properties": {
+        "commandId": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "accepted"
+          ]
+        },
+        "aggregateId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

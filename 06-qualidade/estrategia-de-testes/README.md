@@ -73,7 +73,7 @@ Coluna **Onde**: `CI` = workflow `ci-app-android`/`ci-app-ios` em runner Linux; 
 | Desempenho web | Lighthouse CI no PR; RUM em produção (RNF-WEB-DESEMP-001) | PR; prod |
 | E2E multi-navegador | Playwright em Chromium, Firefox e WebKit (RNF-COMPAT-003) | dev (após deploy) |
 | Dark mode, responsivo | Screenshots por tema e por largura (celular a desktop) | PR/dev |
-| Roteamento sob `/app` e SPA fallback | Teste de fumaça: `/`, `/app/`, `/app/qualquer-rota` (RNF-WEB-COMPAT-001) | dev, prod (sintético) |
+| Roteamento sob `/app` e SPA fallback | Teste de fumaça: `/`, `/app/`, `/app/any-route` (RNF-WEB-COMPAT-001) | dev, prod (sintético) |
 | Cabeçalhos de segurança | Verificação automática (CSP, HSTS; RNF-SEG-011, RNF-ADMIN-SEG-004) | dev |
 | Landing: SEO e SSG | Verificação de HTML pré-renderizado, metadados, sitemap (RNF-LANDING-SEO-001/DESEMP-002) | PR |
 | Backoffice: autorização e MFA | E2E por papel de operador (`catalog-curator`, `support`, `assistant-auditor`, `platform-admin`; `01-requisitos-funcionais/05-backoffice`, `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`) e MFA obrigatório (RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-002, RNF-SEG-015) | dev |

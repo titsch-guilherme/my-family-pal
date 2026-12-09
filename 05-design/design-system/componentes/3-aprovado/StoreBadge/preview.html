@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StoreBadge — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.pv-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pv-narrow { max-width: 360px; }
+.pv{grid-template-columns:1fr}
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>StoreBadge (rascunho)</h1>
+  <p>Marcador dos selos oficiais do Google Play e da App Store.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div data-demo>
+      <div class="pv-group">
+        <h3>Par de selos (marcadores; o selo oficial de cada loja entra no lugar)</h3>
+        <div class="mfp-store-badges">
+          <a class="mfp-store-badge" href="#" aria-label="Baixar o My Family Pal no Google Play"><svg class="mfp-store-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5v17l9-8.5zM5 3.5l11.5 6.4L14 12M5 20.5l11.5-6.4L14 12M16.5 9.9 20 12l-3.5 2.1"></path></svg><span><span class="mfp-store-badge__small">Disponível no</span>Google Play</span></a>
+          <a class="mfp-store-badge" href="#" aria-label="Baixar o My Family Pal na App Store"><svg class="mfp-store-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-1-2.5 1-4 2.5-4 .2 1.6-1 3.6-2.5 4zM7.5 8c1.6 0 2.6.8 4.5.8S15 8 16.5 8c1.3 0 2.7.7 3.5 2-3 1.7-2.6 6 .5 7-.7 2-2 4-3.6 4-1.3 0-1.8-.8-3.4-.8s-2.2.8-3.4.8C8 21 4 15.7 4 12.3 4 9.6 5.6 8 7.5 8z"></path></svg><span><span class="mfp-store-badge__small">Baixar na</span>App Store</span></a>
+        </div>
+      </div>
+      <div class="pv-group">
+        <h3>Foco e en-US</h3>
+        <div class="mfp-store-badges">
+          <a class="mfp-store-badge is-focus" href="#" aria-label="Get My Family Pal on Google Play"><svg class="mfp-store-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5v17l9-8.5zM5 3.5l11.5 6.4L14 12M5 20.5l11.5-6.4L14 12M16.5 9.9 20 12l-3.5 2.1"></path></svg><span><span class="mfp-store-badge__small">Get it on</span>Google Play</span></a>
+          <a class="mfp-store-badge" href="#" aria-label="Download My Family Pal on the App Store"><svg class="mfp-store-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-1-2.5 1-4 2.5-4 .2 1.6-1 3.6-2.5 4zM7.5 8c1.6 0 2.6.8 4.5.8S15 8 16.5 8c1.3 0 2.7.7 3.5 2-3 1.7-2.6 6 .5 7-.7 2-2 4-3.6 4-1.3 0-1.8-.8-3.4-.8s-2.2.8-3.4.8C8 21 4 15.7 4 12.3 4 9.6 5.6 8 7.5 8z"></path></svg><span><span class="mfp-store-badge__small">Download on the</span>App Store</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+  </section>
+</main>
+<script>
+/* Copia a demonstração do tema claro para o escuro: a marcação tem uma única fonte. */
+(function () {
+  var src = document.querySelector('[data-theme="light"] [data-demo]');
+  var dst = document.querySelector('[data-theme="dark"]');
+  if (!src || !dst) return;
+  var c = src.cloneNode(true);
+  c.querySelectorAll('[id]').forEach(function (e) { e.id += '-d'; });
+  c.querySelectorAll('[for]').forEach(function (e) { e.htmlFor += '-d'; });
+  c.querySelectorAll('input[name]').forEach(function (e) { e.name += '-d'; });
+  ['aria-labelledby', 'aria-describedby', 'aria-controls'].forEach(function (a) {
+    c.querySelectorAll('[' + a + ']').forEach(function (e) {
+      e.setAttribute(a, e.getAttribute(a).split(' ').map(function (x) { return x + '-d'; }).join(' '));
+    });
+  });
+  dst.appendChild(c);
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@ id: ARQ-CQRS-EVENTOS
 status: proposto
 deriva_de: [AGENTS.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/desempenho, 02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs]
 afeta: [servicos-cqrs, api-agente, web-app, app-android, app-ios, web-admin-app]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # CQRS e eventos
@@ -18,6 +18,7 @@ Decisões relacionadas: [ADR-0018](../02-decisoes-adr/0018-contratos-cqrs-sobre-
 |---|---|
 | `README.md` | Convenções (este arquivo) |
 | [`catalogo-identidade-familia.md`](catalogo-identidade-familia.md) | Catálogo inicial de commands, queries e eventos do `servico-identidade-familia` |
+| [`catalogo-lista-de-espera.md`](catalogo-lista-de-espera.md) | Catálogo proposto do `servico-lista-de-espera` (lista de espera da landing; condicional à PQ-009, ADR-0037) |
 
 Os **schemas executáveis** (JSON Schema) ficam em `codigo/contratos/<servico>/{commands,queries,events}/`. O catálogo aqui é a referência legível; o schema é a fonte para geração de tipos, validação e definição das ferramentas do assistente. Divergência entre os dois é defeito.
 
@@ -54,7 +55,7 @@ sequenceDiagram
 |---|---|
 | Nome | Verbo no imperativo + substantivo, em inglês: `CreateFamily`, `AcceptInvite`. ID no catálogo: `CMD-CreateFamily` |
 | Transporte | `POST /api/<servico>/v<major>/commands/<CommandName>` (estilo RPC; ver ADR-0018) |
-| Slugs de serviço | `family` (identidade-família), `nutrition` (alimentação), `health` (saúde) |
+| Slugs de serviço | `family` (identidade-família), `nutrition` (alimentação), `health` (saúde); `waitlist` (lista de espera da landing, proposto no ADR-0037) |
 | Corpo | JSON validado contra o schema do command (`codigo/contratos/`). Campos desconhecidos são rejeitados |
 | Contexto | `familyId` vem do corpo quando o command atua sobre uma família; o serviço confere se o chamador pertence a ela (nunca confia só no corpo nem só no token) |
 | Resposta síncrona | `200` com o envelope `CommandAccepted` de `@mfp/contracts` após persistir: `{ commandId, status: "completed" \| "accepted", aggregateId?, result? }`. `status = "accepted"` fica reservado a command que conclui de forma assíncrona. A versão do agregado e os ids dos eventos vão em `result` (`{ version, eventIds }` no template de serviço). Erros: seção [2.1](#21-erros-rfc-9457) |
@@ -172,6 +173,7 @@ Verificação: testes de contrato no CI comparam o schema novo com o publicado e
 | Serviço | Catálogo | Situação |
 |---|---|---|
 | `servico-identidade-familia` | [`catalogo-identidade-familia.md`](catalogo-identidade-familia.md) | Inicial (rascunho), derivado do protótipo `05-design/telas/identidade-e-familia.md` e dos RF do módulo 01; inclui a query do `api-agente` para a auditoria (`QRY-ListMyAssistantActions`) |
+| `servico-lista-de-espera` (slug `waitlist`) | [`catalogo-lista-de-espera.md`](catalogo-lista-de-espera.md) | **Proposto e condicional** ([ADR-0037](../02-decisoes-adr/0037-lista-de-espera-da-landing.md)): só existe se a PQ-009 escolher a landing com lista de espera; serviço temporário, retirado depois do aviso de lançamento. Commands públicos sem login (`CMD-JoinWaitlist`, `CMD-ConfirmWaitlistEmail`, `CMD-LeaveWaitlist`) e um de sistema (`CMD-StartWaitlistLaunchNotice`); nenhum exposto ao assistente |
 | `servico-alimentacao` | — | **Pendente.** Os RF do módulo `01-requisitos-funcionais/02-alimentacao` e as ferramentas do assistente já estão escritos (`01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas`, seção 02). Cada ferramenta terá um command ou query correspondente (`RN-IA-FERRAMENTAS-003`), com nome provisório igual ao da ferramenta em PascalCase (ex.: `generate_weekly_menu` → `CMD-GenerateWeeklyMenu`, `search_foods` → `QRY-SearchFoods`), além dos eventos e consumidores de `EVT-MemberJoined`/`EVT-MemberRemoved`/`EVT-FamilyDeleted` |
 | `servico-saude` | — | **Pendente.** Mesma regra, a partir de `01-requisitos-funcionais/03-saude-e-exercicios` (seção 03 do catálogo de ferramentas). Eventos de progresso sem valores de medidas no payload (por referência) |
 

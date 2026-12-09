@@ -17,7 +17,7 @@ fluxos/
 ├── README.md                          este índice
 ├── mapa-identidade-e-familia.html     mapa navegável de todas as telas do módulo (abre as telas onde estiverem)
 ├── canvas-identidade-e-familia.json   posição das telas no canvas do Claude Design
-├── 1-rascunho/                        fluxos em elaboração
+├── 1-rascunho/<modulo>/<NN-fluxo>/    fluxos em elaboração (ex.: landing-page/01-visitante-ate-o-app)
 ├── 2-em-revisao/<modulo>/<NN-fluxo>/  prontos para a revisão do responsável
 └── 3-aprovado/<modulo>/<NN-fluxo>/    aprovados: podem ser implementados
 ```
@@ -32,6 +32,9 @@ O `README.md` de cada fluxo lista, no front matter, as telas de que depende (`te
 | [02. Adicionar membro e compartilhar convite](3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md) | Identidade e família |
 | [03. Aceitar convite pelo link](3-aprovado/identidade-e-familia/03-aceitar-convite/README.md) | Identidade e família |
 | [04. Perfil próprio: sair da família e excluir conta](3-aprovado/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md) | Identidade e família |
+| [01. Visitante até o app](3-aprovado/landing-page/01-visitante-ate-o-app/README.md) (rascunho) | Landing-page |
+| [02. Cookies, idioma e endereços](3-aprovado/landing-page/02-cookies-e-idioma/README.md) (rascunho) | Landing-page |
+| [03. Lista de espera](3-aprovado/landing-page/03-lista-de-espera/README.md) (rascunho) | Landing-page |
 | Cardápio, receitas, alimentos, saúde, assistente (sem fluxo ainda; só o esboço do [protótipo inicial](../_arquivo/0-prototipo-inicial/README.md)) | Alimentação, Saúde, Assistente |
 
 A etapa de cada fluxo é a pasta onde ele está (aparece no próprio link). Para a lista sempre atual, rode `python3 -I 05-design/_ferramentas/design_status.py listar`.

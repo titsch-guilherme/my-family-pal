@@ -701,6 +701,144 @@ a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { backg
 .mfp-composer__spark { width: 20px; height: 20px; color: var(--mfp-module-assistente-fg); flex: none; }
 @media (min-width: 600px) { .mfp-composer { padding-inline: var(--mfp-layout-margin-medium); } }
 
+/* ---------------------------------------------------------------- Site público (landing-page) — 1-rascunho
+   SiteHeader, SiteFooter, StoreBadge e Accordion estão em componentes/1-rascunho/ (não implementar
+   antes de aprovados). Logotipo: os SVGs oficiais de 05-design/marca/logotipo, trocados por tema. */
+
+/* Logotipo oficial com versão clara e escura (dois <img>, um visível por tema) */
+.mfp-brand-logo { display: inline-flex; flex: none; line-height: 0; border-radius: var(--mfp-radius-sm); }
+.mfp-brand-logo img { display: block; height: 100%; width: auto; }
+.mfp-brand-logo__dark { display: none !important; }
+[data-theme="dark"] .mfp-brand-logo__light { display: none !important; }
+[data-theme="dark"] .mfp-brand-logo__dark { display: block !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mfp-brand-logo__light { display: none !important; }
+  :root:not([data-theme="light"]) .mfp-brand-logo__dark { display: block !important; }
+  :root [data-theme="light"] .mfp-brand-logo__light { display: block !important; }
+  :root [data-theme="light"] .mfp-brand-logo__dark { display: none !important; }
+}
+
+/* SiteHeader: cabeçalho do site público */
+.mfp-site-header__skip {
+  position: absolute; left: var(--mfp-space-4); top: -100px; z-index: 60;
+  padding: 10px var(--mfp-space-4); border-radius: var(--mfp-radius-md);
+  background: var(--mfp-bg-inverse); color: var(--mfp-text-inverse); font: 700 15px/1.2 var(--mfp-font-sans); text-decoration: none;
+}
+.mfp-site-header__skip:focus { top: var(--mfp-space-2); }
+.mfp-site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--mfp-bg-app); color: var(--mfp-text-primary);
+  border-bottom: 1px solid var(--mfp-border-default);
+}
+.mfp-site-header__inner {
+  display: flex; align-items: center; gap: var(--mfp-space-3);
+  max-width: calc(var(--mfp-size-content-max) + 2 * var(--mfp-layout-margin-medium)); margin-inline: auto;
+  min-height: var(--mfp-size-top-bar); padding-inline: var(--mfp-layout-margin-compact); box-sizing: border-box;
+}
+.mfp-site-header__brand { height: 36px; }
+.mfp-site-header__nav { display: none; }
+.mfp-site-header__list { display: flex; gap: var(--mfp-space-1); margin: 0; padding: 0; list-style: none; }
+.mfp-site-header__link {
+  display: inline-flex; align-items: center; gap: var(--mfp-space-2); min-height: var(--mfp-size-touch-min);
+  padding: 0 var(--mfp-space-3); border-radius: var(--mfp-radius-full); box-sizing: border-box;
+  color: var(--mfp-text-primary); text-decoration: none; font: 500 15px/1.2 var(--mfp-font-sans);
+  background: none; border: 0; cursor: pointer;
+}
+.mfp-site-header__link:hover { background-color: var(--mfp-state-hover); }
+.mfp-site-header__link[aria-current="page"] {
+  font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px;
+  text-underline-offset: 6px; text-decoration-color: var(--mfp-action-primary-bg);
+}
+.mfp-site-header__link svg { width: 18px; height: 18px; flex: none; color: var(--mfp-text-secondary); }
+.mfp-site-header__actions { display: flex; align-items: center; gap: var(--mfp-space-2); margin-left: auto; }
+.mfp-site-header__lang { display: none; }
+.mfp-site-header__panel {
+  border-top: 1px solid var(--mfp-border-default); background: var(--mfp-bg-app);
+  padding: var(--mfp-space-2) var(--mfp-layout-margin-compact) var(--mfp-space-4);
+}
+.mfp-site-header__panel .mfp-site-header__list { flex-direction: column; }
+.mfp-site-header__panel .mfp-site-header__link { width: 100%; min-height: var(--mfp-size-touch-comfortable); border-radius: var(--mfp-radius-md); font-size: 17px; }
+@media (min-width: 600px) {
+  .mfp-site-header__inner { padding-inline: var(--mfp-layout-margin-medium); }
+  .mfp-site-header__brand { height: 40px; }
+  .mfp-site-header__lang { display: inline-flex; }
+}
+@media (min-width: 840px) {
+  .mfp-site-header__nav { display: block; margin-left: var(--mfp-space-4); }
+  .mfp-site-header__menu, .mfp-site-header__panel { display: none !important; }
+}
+
+/* SiteFooter: rodapé do site público, sobre a faixa da marca */
+.mfp-site-footer { background: var(--mfp-bg-brand); color: var(--mfp-text-on-brand); }
+.mfp-site-footer :focus-visible, .mfp-site-footer .is-focus { outline-color: var(--mfp-text-on-brand) !important; }
+.mfp-site-footer__inner {
+  display: grid; gap: var(--mfp-space-8);
+  max-width: calc(var(--mfp-size-content-max) + 2 * var(--mfp-layout-margin-medium)); margin-inline: auto; box-sizing: border-box;
+  padding: var(--mfp-space-12) var(--mfp-layout-margin-compact) var(--mfp-space-8);
+}
+.mfp-site-footer__brand { height: 40px; }
+.mfp-site-footer__tagline { margin: var(--mfp-space-3) 0 0; font: 600 22px/1.25 var(--mfp-font-display); max-width: 18ch; }
+.mfp-site-footer__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mfp-space-6) var(--mfp-space-4); }
+.mfp-site-footer__title { margin: 0 0 var(--mfp-space-2); font: 700 14px/1.3 var(--mfp-font-sans); }
+.mfp-site-footer__list { margin: 0; padding: 0; list-style: none; }
+.mfp-site-footer__link {
+  display: inline-flex; align-items: center; min-height: var(--mfp-size-touch-min);
+  color: var(--mfp-text-on-brand); font: 400 15px/1.3 var(--mfp-font-sans);
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--mfp-text-on-brand) 45%, transparent); text-underline-offset: 3px;
+  background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
+}
+.mfp-site-footer__link:hover { text-decoration-color: currentColor; }
+.mfp-site-footer__link[aria-current="true"], .mfp-site-footer__link[aria-current="page"] { font-weight: 700; text-decoration-color: currentColor; }
+.mfp-site-footer__legal {
+  grid-column: 1 / -1; margin: 0; padding-top: var(--mfp-space-6);
+  border-top: 1px solid color-mix(in srgb, var(--mfp-text-on-brand) 30%, transparent);
+  font: 400 13px/1.5 var(--mfp-font-sans);
+}
+@media (min-width: 600px) {
+  .mfp-site-footer__inner { padding-inline: var(--mfp-layout-margin-medium); }
+  .mfp-site-footer__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 840px) {
+  .mfp-site-footer__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+
+/* StoreBadge: marcador do selo oficial do Google Play e da App Store (o selo real segue as regras de cada loja) */
+.mfp-store-badges { display: flex; flex-wrap: wrap; gap: var(--mfp-space-3); }
+.mfp-store-badge {
+  display: inline-flex; align-items: center; gap: 10px; min-height: var(--mfp-size-control-lg); min-width: 176px;
+  padding: 0 var(--mfp-space-4) 0 var(--mfp-space-3); box-sizing: border-box;
+  border-radius: var(--mfp-radius-md); background: var(--mfp-bg-inverse); color: var(--mfp-text-inverse);
+  text-decoration: none; font: 700 17px/1.15 var(--mfp-font-sans); white-space: nowrap;
+}
+.mfp-store-badge:hover { background-image: linear-gradient(color-mix(in srgb, var(--mfp-text-inverse) 12%, transparent), color-mix(in srgb, var(--mfp-text-inverse) 12%, transparent)); }
+.mfp-store-badges .mfp-store-badge { flex: 1 1 160px; min-width: 160px; max-width: 224px; }
+.mfp-store-badge__icon { width: 26px; height: 26px; flex: none; }
+.mfp-store-badge__small { display: block; font: 500 11px/1.2 var(--mfp-font-sans); }
+
+/* Accordion: perguntas frequentes e conteúdo recolhível (<details>/<summary> nativos) */
+.mfp-accordion { border-top: 1px solid var(--mfp-border-default); }
+.mfp-accordion__item { border-bottom: 1px solid var(--mfp-border-default); }
+.mfp-accordion__summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--mfp-space-4);
+  min-height: 60px; padding: var(--mfp-space-4) var(--mfp-space-1); box-sizing: border-box;
+  list-style: none; cursor: pointer; font: var(--mfp-type-title-weight) var(--mfp-type-title-size)/var(--mfp-type-title-line) var(--mfp-font-sans);
+  border-radius: var(--mfp-radius-sm);
+}
+.mfp-accordion__summary::-webkit-details-marker { display: none; }
+.mfp-accordion__summary:hover { background-color: var(--mfp-state-hover); }
+.mfp-accordion__summary:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: 2px; }
+.mfp-accordion__icon {
+  display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--mfp-radius-full);
+  background: var(--mfp-bg-subtle); color: var(--mfp-text-primary);
+  transition: transform var(--mfp-duration-base) var(--mfp-easing-standard);
+}
+.mfp-accordion__icon svg { width: 18px; height: 18px; }
+.mfp-accordion__item[open] > .mfp-accordion__summary .mfp-accordion__icon { transform: rotate(180deg); }
+.mfp-accordion__panel { padding: 0 var(--mfp-space-1) var(--mfp-space-5); max-width: 68ch; font: 400 16px/1.6 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-accordion__panel p { margin: 0; }
+.mfp-accordion__panel p + p { margin-top: var(--mfp-space-3); }
+@media (prefers-reduced-motion: reduce) { .mfp-accordion__icon { transition: none; } }
+
 /* ---------------------------------------------------------------- Estados forçados (só documentação e protótipos)
    Permitem mostrar hover/pressed/focus parados numa prévia. Não use em produção. */
 

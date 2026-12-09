@@ -53,7 +53,7 @@ describe('base path', () => {
     expect(parseDeepLink('https://my-family-pal.com/invite/tok', { origins })).toBe('/invite/tok');
     expect(parseDeepLink('https://my-family-pal.com/app/family?tab=1', { origins })).toBe('/family?tab=1');
     expect(parseDeepLink('https://evil.example/invite/tok', { origins })).toBeNull();
-    expect(parseDeepLink('https://my-family-pal.com/precos', { origins })).toBeNull();
+    expect(parseDeepLink('https://my-family-pal.com/pricing', { origins })).toBeNull();
     expect(parseDeepLink('nao-e-url')).toBeNull();
   });
 });

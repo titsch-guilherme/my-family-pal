@@ -22,7 +22,7 @@ Nível 4 da hierarquia (apoio transversal): o design **dá forma** aos requisito
 | `2-em-revisao/` | Pronto e aguardando a revisão do responsável | `proposto` |
 | `3-aprovado/` | Revisado e aprovado: **pronto para implementar** | `aprovado` (ou `implementado`) |
 
-Situação em 2026-12-08: **nada aprovado.** 24 componentes, 11 telas e 4 fluxos (identidade e família) estão em revisão. Lista sempre atual:
+Situação em 2026-12-08: **nada aprovado.** 24 componentes, 11 telas e 4 fluxos (identidade e família) estão em revisão. Em rascunho: 4 componentes, 7 telas e 3 fluxos do site comercial ([`telas/landing-page.md`](telas/landing-page.md)). Lista sempre atual:
 
 ```sh
 python3 -I 05-design/_ferramentas/design_status.py listar

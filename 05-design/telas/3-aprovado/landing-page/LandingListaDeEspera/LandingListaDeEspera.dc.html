@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Landing: lista de espera (confirmação e saída)</title>
+<link rel="icon" href="../../../../marca/logotipo/favicon.svg" type="image/svg+xml">
+<script src="../../../_compartilhado/landing-size.js"></script>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Fraunces:opsz,wght@9..144,600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+.proto.lp-root { width: 100%; min-height: 100vh; display: block; }
+.lp-page { display: flex; flex-direction: column; min-height: 100vh; }
+.lp-main { flex: 1; }
+.lp-main:focus { outline: none; }
+.lp-wrap { max-width: calc(var(--mfp-size-content-max) + 2 * var(--mfp-layout-margin-medium)); margin-inline: auto; padding-inline: var(--mfp-layout-margin-compact); box-sizing: border-box; }
+.lp-section { padding-block: var(--mfp-space-12); }
+.lp-h1 { margin: 0; font: 600 clamp(40px, 9vw, 76px)/1.02 var(--mfp-font-display); letter-spacing: -0.015em; text-wrap: balance; }
+.lp-h1--page { font-size: clamp(36px, 7vw, 56px); line-height: 1.06; }
+.lp-h2 { margin: 0; font: 600 clamp(30px, 5.4vw, 46px)/1.08 var(--mfp-font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.lp-h3 { margin: 0; font: var(--mfp-type-h3-weight) var(--mfp-type-h3-size)/var(--mfp-type-h3-line) var(--mfp-font-display); }
+.lp-lead { margin: 0; max-width: 34em; font: 400 18px/1.55 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.lp-body { margin: 0; max-width: 60ch; font: 400 16px/1.6 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.lp-strong { color: var(--mfp-text-primary); font-weight: 700; }
+@media (min-width: 600px) {
+  .lp-wrap { padding-inline: var(--mfp-layout-margin-medium); }
+}
+@media (min-width: 840px) {
+  .lp-section { padding-block: calc(var(--mfp-space-16) + var(--mfp-space-8)); }
+  .lp-lead { font-size: 20px; }
+}
+
+/* ConsentBanner (Banner + Button), fixo na base: compact = largura total; medium+ = cartão de até form-max */
+.lp-consent { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 45; max-height: calc(100vh - 24px); overflow-y: auto; border-radius: var(--mfp-radius-lg); }
+.lp-consent .mfp-banner { box-shadow: var(--mfp-shadow-overlay); background-color: var(--mfp-bg-surface-raised); background-image: linear-gradient(var(--_bg), var(--_bg)); }
+.lp-consent__prefs { display: flex; flex-direction: column; gap: var(--mfp-space-2); margin-top: var(--mfp-space-3); }
+.lp-consent__prefs .mfp-checkbox { align-items: flex-start; }
+@media (min-width: 600px) { .lp-consent { right: auto; left: 24px; bottom: 24px; width: min(var(--mfp-size-form-max), calc(100% - 48px)); } }
+
+/* Barra do protótipo (fora da página) */
+.lp-root .proto-dock--floating { width: min(340px, calc(100% - 32px)); }
+.lp-dock-pill { position: fixed; right: 16px; bottom: 16px; z-index: 50; }
+.lp-root:has(.lp-consent) .proto-dock--floating, .lp-root:has(.lp-consent) .lp-dock-pill { bottom: auto; top: 76px; }
+
+.lp-wl { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-10); align-items: center; padding-block: var(--mfp-space-12) var(--mfp-space-16); }
+.lp-wl__text { display: flex; flex-direction: column; gap: var(--mfp-space-5); align-items: flex-start; min-width: 0; }
+.lp-wl__where { margin: 0; font: 500 14px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.lp-wl .lp-cta { display: flex; flex-wrap: wrap; gap: var(--mfp-space-3); align-items: center; }
+.lp-wl__form { width: 100%; max-width: var(--mfp-size-form-max); }
+.lp-wl__row { display: flex; flex-wrap: wrap; gap: var(--mfp-space-2); }
+.lp-wl__row .mfp-field__input { flex: 1 1 240px; min-height: var(--mfp-size-control-lg); }
+.lp-wl__row .mfp-button { flex: 1 1 auto; }
+.lp-wl .mfp-banner { width: 100%; max-width: var(--mfp-size-form-max); box-sizing: border-box; }
+.lp-wl__small { margin: 0; max-width: 60ch; font: 400 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+/* Ilustração de marca (decorativa): armário com a bola rosé no lugar (confirmado), bancada vazia (saiu), porta tracejada (link vencido, erro) */
+.lp-wl__art { position: relative; width: 100%; max-width: 220px; aspect-ratio: 1; margin-inline: auto; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 3fr 2fr; gap: 10px; }
+.lp-wl__art span { border-radius: var(--mfp-radius-2xl); }
+.lp-wl__art span:nth-child(1) { background: repeating-linear-gradient(90deg, var(--mfp-color-salvia-700) 0 15px, var(--mfp-color-salvia-800) 15px 17px); }
+.lp-wl__art span:nth-child(2) { background-color: var(--mfp-color-abeto-500); background-image: radial-gradient(circle, var(--mfp-color-rose-300) 0 6px, transparent 6.5px); background-size: 22px 22px; background-position: 3px 3px; }
+.lp-wl__art span:nth-child(3) { grid-column: 1 / -1; background: var(--mfp-color-nogueira-500); }
+.lp-wl__art i { position: absolute; width: 24%; aspect-ratio: 1; border-radius: 50%; background: var(--mfp-color-rose-400); right: 10%; top: calc(60% - 12%); }
+.lp-wl__art--vazio i { display: none; }
+.lp-wl__art--tracejado span:nth-child(2) { border: 2px dashed var(--mfp-border-control); background: none; }
+.lp-wl__art--tracejado i { top: auto; bottom: 8%; right: 30%; background: var(--mfp-color-rose-300); }
+@media (min-width: 600px) { .lp-wl__row .mfp-button { flex: 0 0 auto; } }
+@media (min-width: 840px) { .lp-wl__art { max-width: 320px; } .lp-wl { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-block: var(--mfp-space-16) calc(var(--mfp-space-16) * 2); } }
+/* ActionDock (regra 11 do design system): a ação primária do estado fica fixa no rodapé da página, sempre visível.
+   compact: botão(ões) com a largura total; medium+: alinhado(s) ao fim da coluna de conteúdo (regra do componente). */
+.lp-action-dock { position: sticky; bottom: 0; width: 100%; max-width: calc(var(--mfp-size-content-max) + 2 * var(--mfp-layout-margin-medium)); margin-inline: auto; box-sizing: border-box; }
+@media (min-width: 600px) { .lp-action-dock { padding-inline: var(--mfp-layout-margin-medium); } }
+.lp-root:has(.lp-action-dock) .proto-dock--floating, .lp-root:has(.lp-action-dock) .lp-dock-pill { bottom: auto; top: 76px; }
+</style>
+</helmet>
+<div class="proto lp-root mfp-app" data-theme="{{theme}}" lang="{{htmlLang}}">
+  <div class="lp-page">
+  <a class="mfp-site-header__skip" href="#main-content">{{c.skip}}</a>
+  <header class="mfp-site-header">
+    <div class="mfp-site-header__inner">
+      <a class="mfp-brand-logo mfp-site-header__brand" href="../LandingInicio/LandingInicio.dc.html" aria-label="{{c.homeAria}}">
+        <img class="mfp-brand-logo__light" src="../../../../marca/logotipo/logotipo-horizontal.svg" alt="" width="209" height="40">
+        <img class="mfp-brand-logo__dark" src="../../../../marca/logotipo/logotipo-horizontal-escuro.svg" alt="" width="209" height="40">
+      </a>
+      <nav class="mfp-site-header__nav" aria-label="{{c.navAria}}">
+        <ul class="mfp-site-header__list">
+          <sc-for list="{{c.nav}}" as="n"><li><a class="mfp-site-header__link" href="{{n.href}}" aria-current="{{n.current}}">{{n.label}}</a></li></sc-for>
+        </ul>
+      </nav>
+      <div class="mfp-site-header__actions">
+        <button type="button" class="mfp-site-header__link mfp-site-header__lang" lang="{{c.otherCode}}" aria-label="{{c.langAria}}" onClick="{{c.switchLang}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"></path></svg>{{c.otherLabel}}</button>
+        <sc-if value="{{c.showSignIn}}"><a class="mfp-button mfp-button--secondary mfp-button--sm" href="{{c.appHref}}">{{c.signIn}}</a></sc-if>
+        <button type="button" class="mfp-icon-button mfp-site-header__menu" aria-expanded="{{c.menuOpen}}" aria-controls="site-menu" aria-label="{{c.menuAria}}" onClick="{{c.toggleMenu}}"><sc-if value="{{c.menuIsOpen}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></sc-if><sc-if value="{{c.menuClosed}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if></button>
+      </div>
+    </div>
+    <sc-if value="{{c.menuIsOpen}}">
+      <div class="mfp-site-header__panel" id="site-menu">
+        <nav aria-label="{{c.navAria}}">
+          <ul class="mfp-site-header__list">
+            <sc-for list="{{c.nav}}" as="n"><li><a class="mfp-site-header__link" href="{{n.href}}" aria-current="{{n.current}}">{{n.label}}</a></li></sc-for>
+            <li><button type="button" class="mfp-site-header__link" lang="{{c.otherCode}}" aria-label="{{c.langAria}}" onClick="{{c.switchLang}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"></path></svg>{{c.otherLabel}}</button></li>
+          </ul>
+        </nav>
+      </div>
+    </sc-if>
+  </header>
+  <main class="lp-main" id="main-content" tabindex="-1">
+    <div class="lp-wrap lp-wl">
+      <div class="lp-wl__text">
+        <p class="lp-wl__where">{{t.where}}</p>
+        <sc-if value="{{v.badge}}"><span class="{{v.badgeClass}}">{{v.badge}}</span></sc-if>
+        <h1 class="lp-h1 lp-h1--page">{{v.title}}</h1>
+        <p class="lp-lead">{{v.lead}}</p>
+        <sc-if value="{{showError}}">
+          <div class="mfp-banner mfp-banner--danger" role="alert">
+            <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5h.01M10.3 3.9 2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+            <div class="mfp-banner__content"><p class="mfp-banner__title">{{t.err.title}}</p><p class="mfp-banner__body">{{t.err.body}}</p></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{showForm}}">
+          <form class="lp-wl__form" id="wl-form" onSubmit="{{submit}}" aria-label="{{t.form.aria}}" novalidate>
+            <div class="{{fieldClass}}">
+              <label class="mfp-field__label" for="wl-email">{{t.form.label}}</label>
+              <div class="lp-wl__row">
+                <input class="mfp-field__input" id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="{{t.form.ph}}" value="{{email}}" onInput="{{onEmail}}" aria-invalid="{{invalidAttr}}" aria-describedby="wl-help">
+              </div>
+              <sc-if value="{{invalid}}"><p class="mfp-field__error" role="alert">{{t.form.invalid}}</p></sc-if>
+              <p class="mfp-field__help" id="wl-help">{{t.form.help}} <a class="mfp-link" href="../LandingPrivacidade/LandingPrivacidade.dc.html#waitlist">{{t.form.policy}}</a>.</p>
+            </div>
+          </form>
+        </sc-if>
+        <sc-if value="{{showSent}}">
+          <div class="mfp-banner mfp-banner--success" role="status">
+            <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            <div class="mfp-banner__content"><p class="mfp-banner__title">{{t.sent.title}}</p><p class="mfp-banner__body">{{sentBody}}</p></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{v.stores}}">
+          <div class="lp-cta">
+            <div class="mfp-store-badges">
+              <a class="mfp-store-badge" href="#" aria-label="{{t.store.playAria}}"><svg class="mfp-store-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5v17l9-8.5zM5 3.5l11.5 6.4L14 12M5 20.5l11.5-6.4L14 12M16.5 9.9 20 12l-3.5 2.1"></path></svg><span><span class="mfp-store-badge__small">{{t.store.playSmall}}</span>Google Play</span></a>
+              <a class="mfp-store-badge" href="#" aria-label="{{t.store.appAria}}"><svg class="mfp-store-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-1-2.5 1-4 2.5-4 .2 1.6-1 3.6-2.5 4zM7.5 8c1.6 0 2.6.8 4.5.8S15 8 16.5 8c1.3 0 2.7.7 3.5 2-3 1.7-2.6 6 .5 7-.7 2-2 4-3.6 4-1.3 0-1.8-.8-3.4-.8s-2.2.8-3.4.8C8 21 4 15.7 4 12.3 4 9.6 5.6 8 7.5 8z"></path></svg><span><span class="mfp-store-badge__small">{{t.store.appSmall}}</span>App Store</span></a>
+            </div>
+            <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{c.appHref}}">{{t.web}}</a>
+          </div>
+        </sc-if>
+        <sc-if value="{{v.small}}"><p class="lp-wl__small">{{v.small}}</p></sc-if>
+      </div>
+      <div class="{{artClass}}" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+    </div>
+    <sc-if value="{{dockForm}}">
+      <div class="mfp-action-dock lp-action-dock">
+        <button type="submit" form="wl-form" class="mfp-button mfp-button--primary mfp-button--lg">{{t.form.submit}}</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{v.links}}">
+      <div class="mfp-action-dock lp-action-dock">
+        <a class="mfp-button mfp-button--outline mfp-button--lg" href="{{v.secondaryHref}}">{{v.secondary}}</a>
+        <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{v.primaryHref}}">{{v.primary}}</a>
+      </div>
+    </sc-if>
+  </main>
+  <footer class="mfp-site-footer">
+    <div class="mfp-site-footer__inner">
+      <div>
+        <a class="mfp-brand-logo mfp-site-footer__brand" href="../LandingInicio/LandingInicio.dc.html" aria-label="{{c.homeAria}}"><img src="../../../../marca/logotipo/logotipo-horizontal-escuro.svg" alt="" width="209" height="40"></a>
+        <p class="mfp-site-footer__tagline">{{c.tagline}}</p>
+      </div>
+      <div class="mfp-site-footer__cols">
+        <nav aria-labelledby="ft-prod"><p class="mfp-site-footer__title" id="ft-prod">{{c.fProduct}}</p>
+          <ul class="mfp-site-footer__list"><sc-for list="{{c.fProductLinks}}" as="l"><li><a class="mfp-site-footer__link" href="{{l.href}}" aria-current="{{l.current}}">{{l.label}}</a></li></sc-for></ul>
+        </nav>
+        <nav aria-labelledby="ft-legal"><p class="mfp-site-footer__title" id="ft-legal">{{c.fLegal}}</p>
+          <ul class="mfp-site-footer__list">
+            <sc-for list="{{c.fLegalLinks}}" as="l"><li><a class="mfp-site-footer__link" href="{{l.href}}" aria-current="{{l.current}}">{{l.label}}</a></li></sc-for>
+            <li><button type="button" class="mfp-site-footer__link" onClick="{{c.openConsent}}">{{c.fCookies}}</button></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="ft-lang"><p class="mfp-site-footer__title" id="ft-lang">{{c.fLang}}</p>
+          <ul class="mfp-site-footer__list"><sc-for list="{{c.langs}}" as="l"><li><button type="button" class="mfp-site-footer__link" lang="{{l.code}}" aria-current="{{l.current}}" onClick="{{l.pick}}">{{l.label}}</button></li></sc-for></ul>
+        </nav>
+      </div>
+      <p class="mfp-site-footer__legal">{{c.legal}}</p>
+    </div>
+  </footer>
+  </div>
+  <sc-if value="{{c.consentOpen}}">
+    <div class="lp-consent">
+      <section class="mfp-banner mfp-banner--info" role="region" aria-label="{{c.k.aria}}">
+        <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5zM8.5 13.5h.01M12 16.5h.01M15.5 14h.01M9 9h.01"></path></svg>
+        <div class="mfp-banner__content">
+          <p class="mfp-banner__title">{{c.k.title}}</p>
+          <p class="mfp-banner__body">{{c.k.body}} <a class="mfp-link" href="../LandingPrivacidade/LandingPrivacidade.dc.html">{{c.k.policy}}</a>.</p>
+          <sc-if value="{{c.consentPrefs}}">
+            <div class="lp-consent__prefs" role="group" aria-label="{{c.k.prefsAria}}">
+              <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" checked disabled><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{c.k.necTitle}}</span><span class="mfp-checkbox__description">{{c.k.necBody}}</span></span></label>
+              <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{c.k.anTitle}}</span><span class="mfp-checkbox__description">{{c.k.anBody}}</span></span></label>
+            </div>
+          </sc-if>
+          <div class="mfp-banner__actions">
+            <button type="button" class="mfp-button mfp-button--secondary mfp-button--sm" onClick="{{c.closeConsent}}">{{c.k.decline}}</button>
+            <sc-if value="{{c.consentNoPrefs}}"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" aria-expanded="false" onClick="{{c.showPrefs}}">{{c.k.prefs}}</button></sc-if>
+            <sc-if value="{{c.consentPrefs}}"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{c.closeConsent}}">{{c.k.save}}</button></sc-if>
+            <button type="button" class="mfp-button mfp-button--secondary mfp-button--sm" onClick="{{c.closeConsent}}">{{c.k.accept}}</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+  <sc-if value="{{dockOpen}}">
+  <div class="proto-dock proto-dock--floating" aria-label="Controles do protótipo (não fazem parte da página)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if><button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{hideDock}}">Ocultar</button></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{dockClosed}}"><button type="button" class="mfp-button mfp-button--outline mfp-button--sm lp-dock-pill" onClick="{{showDock}}">Protótipo</button></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const state = st.state || q.get('state') || 'confirmado';
+    const lang = st.lang || ((state === 'en-US' || q.get('lang') === 'en') ? 'en' : 'pt');
+    const en = lang === 'en';
+    const dockOpen = st.dock !== undefined ? st.dock : q.get('dock') !== '0';
+    const consentOpen = st.consent !== undefined ? st.consent : state === 'consentimento';
+    const menuOpen = !!st.menu;
+    const sizes = window.mfpLandingSize ? window.mfpLandingSize.list() : [];
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const setLang = (l) => () => this.setState({ lang: l, menu: false });
+    const P = {
+      inicio: '../LandingInicio/LandingInicio.dc.html',
+      recursos: '../LandingRecursos/LandingRecursos.dc.html',
+      privacidade: '../LandingPrivacidade/LandingPrivacidade.dc.html',
+      termos: '../LandingPrivacidade/LandingPrivacidade.dc.html?state=termos',
+      excluir: '../LandingExcluirConta/LandingExcluirConta.dc.html',
+      faq: '../LandingInicio/LandingInicio.dc.html#faq',
+      app: '../../identidade-e-familia/Login/Login.dc.html?lang=' + (en ? 'en-US' : 'pt-BR')
+    };
+    const cur = (id) => 'false';
+    const CT = en ? {
+      skip: 'Skip to content', homeAria: 'My Family Pal, home', navAria: 'Main', menuAria: menuOpen ? 'Close menu' : 'Open menu',
+      signIn: 'Sign in', otherLabel: 'Português', otherCode: 'pt-BR', langAria: 'Ver o site em português',
+      nav: [['recursos', 'Features'], ['privacidade', 'Privacy'], ['faq', 'FAQ']],
+      tagline: 'The family routine, all in one place.',
+      fProduct: 'Product', fLegal: 'Legal', fLang: 'Language', fCookies: 'Cookie preferences',
+      product: [['inicio', 'Home'], ['recursos', 'Features'], ['app', 'Open the web app']],
+      legalLinks: [['privacidade', 'Privacy Policy'], ['termos', 'Terms of Use'], ['excluir', 'Delete your account']],
+      legal: '© 2026 My Family Pal. My Family Pal helps families organize; it does not give medical or nutrition advice.',
+      k: { aria: 'Cookie consent', title: 'Cookies and usage analytics', body: 'We use Google Analytics to understand how the site is used and improve it. We only turn it on if you accept. Learn more in the', policy: 'Privacy Policy',
+        decline: 'Decline', prefs: 'Customize', save: 'Save choices', accept: 'Accept', prefsAria: 'Cookie categories',
+        necTitle: 'Necessary', necBody: 'Keep the site working and remember this choice. Always on.', anTitle: 'Analytics (Google Analytics)', anBody: 'Counts visits and pages anonymously. Off unless you turn it on.' }
+    } : {
+      skip: 'Pular para o conteúdo', homeAria: 'My Family Pal, início', navAria: 'Principal', menuAria: menuOpen ? 'Fechar menu' : 'Abrir menu',
+      signIn: 'Entrar', otherLabel: 'English', otherCode: 'en-US', langAria: 'View the site in English',
+      nav: [['recursos', 'Recursos'], ['privacidade', 'Privacidade'], ['faq', 'Perguntas']],
+      tagline: 'A rotina da família, num só lugar.',
+      fProduct: 'Produto', fLegal: 'Legal', fLang: 'Idioma', fCookies: 'Preferências de cookies',
+      product: [['inicio', 'Início'], ['recursos', 'Recursos'], ['app', 'Abrir no navegador']],
+      legalLinks: [['privacidade', 'Política de privacidade'], ['termos', 'Termos de uso'], ['excluir', 'Excluir sua conta']],
+      legal: '© 2026 My Family Pal. O My Family Pal ajuda a família a se organizar; não faz orientação médica nem nutricional.',
+      k: { aria: 'Consentimento de cookies', title: 'Cookies e análise de uso', body: 'Usamos o Google Analytics para entender como o site é usado e melhorá-lo. Só ativamos se você aceitar. Saiba mais na', policy: 'Política de privacidade',
+        decline: 'Recusar', prefs: 'Personalizar', save: 'Salvar escolhas', accept: 'Aceitar', prefsAria: 'Categorias de cookies',
+        necTitle: 'Necessários', necBody: 'Mantêm o site funcionando e guardam esta escolha. Sempre ativos.', anTitle: 'Análise (Google Analytics)', anBody: 'Conta visitas e páginas de forma anônima. Desligado, a menos que você ative.' }
+    };
+    const lk = (arr) => arr.map(([id, label]) => ({ label, href: P[id], current: cur(id) }));
+    const c = {
+      ...CT,
+      nav: lk(CT.nav), fProductLinks: lk(CT.product), fLegalLinks: lk(CT.legalLinks),
+      showSignIn: true, appHref: P.app,
+      menuOpen: String(menuOpen), menuIsOpen: menuOpen, menuClosed: !menuOpen, menuIcon: menuOpen ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16',
+      toggleMenu: () => this.setState({ menu: !menuOpen }),
+      switchLang: setLang(en ? 'pt' : 'en'),
+      langs: [['en', 'English', 'en-US'], ['pt', 'Português (Brasil)', 'pt-BR']].map(([id, label, code]) => ({ label, code, current: String(id === lang), pick: setLang(id) })),
+      consentOpen, consentPrefs: consentOpen && !!st.prefs, consentNoPrefs: consentOpen && !st.prefs,
+      openConsent: () => this.setState({ consent: true, prefs: false }),
+      closeConsent: () => this.setState({ consent: false, prefs: false }),
+      showPrefs: () => this.setState({ prefs: true })
+    };
+    const common = {
+      theme, themes, sizes, state, lang, en, c, htmlLang: en ? 'en-US' : 'pt-BR',
+      states: [['confirmado', 'Confirmado (link aberto no prazo)'], ['link-expirado', 'Link de confirmação vencido'], ['erro', 'Erro ao inscrever de novo'], ['saiu-da-lista', 'Saiu da lista'], ['lancado', 'Link aberto depois do lançamento (a definir por requisito futuro)'], ['en-US', 'Confirmado, em inglês (en-US)']].map(([id, label]) => ({ id, label })),
+      onState: (e) => { const v = e.target.value; this.setState({ state: v, consent: false, prefs: false, sent: false, invalid: false, email: undefined, lang: v === 'en-US' ? 'en' : 'pt' }); },
+      dockOpen, dockClosed: !dockOpen,
+      hideDock: () => this.setState({ dock: false }), showDock: () => this.setState({ dock: true })
+    };
+
+    const H = { inicio: P.inicio + (en ? '?state=en-US' : ''), recursos: P.recursos + (en ? '?state=en-US' : '') };
+    const T = en ? {
+      where: 'Waitlist',
+      web: 'Use in your browser',
+      store: { playSmall: 'Get it on', appSmall: 'Download on the', playAria: 'Get My Family Pal on Google Play', appAria: 'Download My Family Pal on the App Store' },
+      form: { aria: 'Join the waitlist again', label: 'Your email', ph: 'you@example.com', submit: 'Notify me', invalid: 'Enter a valid email', help: 'We’ll only use your email to tell you when we launch. You can leave the list anytime. For adults only.', policy: 'How we handle the waitlist' },
+      err: { title: 'We couldn’t sign you up right now.', body: 'Try again in a few minutes. Your email is still in the field.' },
+      sent: { title: 'Check your email', body: 'We sent a confirmation link to {email}.' },
+      v: {
+        confirmado: { badge: 'Email confirmed', tone: 'success', title: 'Done! We’ll let you know when the app launches.', lead: 'We’ll email you, in English, when My Family Pal launches. That’s the only thing we’ll use your address for. Your sign-up doesn’t expire: it stays on the list until you leave.', links: true, primary: 'See features', primaryHref: H.recursos, secondary: 'Home page', secondaryHref: H.inicio, small: 'Changed your mind? Every email from the list has a “Leave the list” link.', art: '' },
+        'link-expirado': { badge: 'Link expired', tone: 'warning', title: 'This link has expired.', lead: 'Confirmation links are valid for 7 days, and the unconfirmed sign-up was discarded. Sign up again to get the launch email.', form: true, art: 'tracejado' },
+        erro: { badge: 'Link expired', tone: 'warning', title: 'This link has expired.', lead: 'Confirmation links are valid for 7 days, and the unconfirmed sign-up was discarded. Sign up again to get the launch email.', form: true, error: true, art: 'tracejado' },
+        'saiu-da-lista': { badge: '', title: 'You left the list and your email was deleted.', lead: 'You won’t get the launch email. If you open this link again, you’ll see this same message.', links: true, primary: 'Home page', primaryHref: H.inicio, secondary: 'See features', secondaryHref: H.recursos, small: 'Changed your mind? You can sign up on the home page until the app launches.', art: 'vazio' },
+        lancado: { badge: 'Available now', tone: 'success', title: 'My Family Pal has launched.', lead: 'The waitlist is closed and no longer takes sign-ups. Get the app or use it in your browser with your Google account.', stores: true, art: '' }
+      }
+    } : {
+      where: 'Lista de espera',
+      web: 'Usar no navegador',
+      store: { playSmall: 'Disponível no', appSmall: 'Baixar na', playAria: 'Baixar o My Family Pal no Google Play', appAria: 'Baixar o My Family Pal na App Store' },
+      form: { aria: 'Inscrever de novo na lista de espera', label: 'Seu e-mail', ph: 'voce@exemplo.com', submit: 'Quero ser avisado', invalid: 'Digite um e-mail válido', help: 'Usaremos seu e-mail só para avisar do lançamento. Você pode sair da lista quando quiser. Inscrição para pessoas adultas.', policy: 'Como tratamos a lista de espera' },
+      err: { title: 'Não foi possível fazer a inscrição agora.', body: 'Tente de novo em alguns minutos. O e-mail continua no campo.' },
+      sent: { title: 'Confira seu e-mail', body: 'Enviamos um link de confirmação para {email}.' },
+      v: {
+        confirmado: { badge: 'E-mail confirmado', tone: 'success', title: 'Pronto! Vamos avisar você quando o app for lançado.', lead: 'Vamos avisar você por e-mail, em português, quando o My Family Pal for lançado. Seu endereço não será usado para mais nada. A inscrição não vence: fica na lista até você sair.', links: true, primary: 'Ver recursos', primaryHref: H.recursos, secondary: 'Ir para o início', secondaryHref: H.inicio, small: 'Mudou de ideia? Todo e-mail da lista tem o link “Sair da lista”.', art: '' },
+        'link-expirado': { badge: 'Link vencido', tone: 'warning', title: 'Este link venceu.', lead: 'O link de confirmação vale por 7 dias e a inscrição não confirmada foi descartada. Inscreva-se de novo para receber o aviso.', form: true, art: 'tracejado' },
+        erro: { badge: 'Link vencido', tone: 'warning', title: 'Este link venceu.', lead: 'O link de confirmação vale por 7 dias e a inscrição não confirmada foi descartada. Inscreva-se de novo para receber o aviso.', form: true, error: true, art: 'tracejado' },
+        'saiu-da-lista': { badge: '', title: 'Você saiu da lista e seu e-mail foi apagado.', lead: 'Você não vai receber o aviso de lançamento. Se abrir este link de novo, verá esta mesma mensagem.', links: true, primary: 'Ir para o início', primaryHref: H.inicio, secondary: 'Ver recursos', secondaryHref: H.recursos, small: 'Mudou de ideia? A inscrição fica na página inicial enquanto o app não for lançado.', art: 'vazio' },
+        lancado: { badge: 'Já disponível', tone: 'success', title: 'O My Family Pal já foi lançado.', lead: 'A lista de espera foi encerrada e não recebe mais inscrições. Baixe o app ou use no navegador, com a sua conta Google.', stores: true, art: '' }
+      }
+    };
+    const key = state === 'en-US' ? 'confirmado' : state;
+    const V = (T.v[key] || T.v.confirmado);
+    const v = { ...V, badgeClass: 'mfp-badge mfp-badge--lg mfp-badge--' + (V.tone || 'info'), stores: !!V.stores, links: !!V.links, small: V.small || '' };
+    const email = st.email !== undefined ? st.email : (state === 'erro' ? 'ana@example.com' : '');
+    const sent = !!st.sent;
+    const invalid = !!st.invalid;
+    const tbcMap = { 'confirmado': 'aviso de lançamento: requisito futuro', 'link-expirado': 'prazo de 7 dias (RN-LND-ESPERA-005)', 'erro': 'texto de erro (LND-P-08)', 'saiu-da-lista': 'LND-P-01', 'lancado': 'aviso e fim da lista: requisito futuro; ids das lojas (LND-P-09)', 'en-US': 'textos em inglês' };
+    return {
+      ...common, t: T, v,
+      artClass: 'lp-wl__art' + (V.art ? ' lp-wl__art--' + V.art : ''),
+      showForm: !!V.form && !sent, dockForm: !!V.form && !sent, showError: !!V.error && !sent, showSent: sent,
+      sentBody: T.sent.body.replace('{email}', st.sentTo || ''),
+      email, invalid, invalidAttr: String(invalid), fieldClass: 'mfp-field' + (invalid ? ' mfp-field--error' : ''),
+      onEmail: (e) => this.setState({ email: e.target.value, invalid: false }),
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); const val = (email || '').trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { this.setState({ invalid: true }); return; } this.setState({ sent: true, sentTo: val }); },
+      tbc: tbcMap[state] || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

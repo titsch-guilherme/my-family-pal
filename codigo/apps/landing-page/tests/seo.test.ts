@@ -29,7 +29,7 @@ describe('SEO estático', () => {
 
   it('caminho de saída e injeção no template', () => {
     expect(outputFile('/')).toBe('index.html');
-    expect(outputFile('/recursos/')).toBe('recursos/index.html');
+    expect(outputFile('/features/')).toBe('features/index.html');
     expect(outputFile(null)).toBe('404.html');
     expect(injectIntoTemplate('<head><!--app-head--></head><div><!--app-html--></div>', 'H', 'B')).toBe('<head>H</head><div>B</div>');
     expect(() => injectIntoTemplate('sem marcadores', 'H', 'B')).toThrow();

@@ -12,30 +12,30 @@ export interface Feature {
   readonly id: string;
   readonly title: string;
   readonly summary: string;
-  /** Accent do design system (ADR-0026). */
+  /** Design system accent (ADR-0026). Names come from the `05-design` tokens and are still in Portuguese (rename tracked in PQ-239). */
   readonly accent?: 'alimentacao' | 'saude' | 'assistente';
 }
 
 export const FEATURES: readonly Feature[] = [
   {
-    id: 'familia',
+    id: 'family',
     title: 'A família é a unidade',
     summary: 'Crie a família, convide por um link compartilhado pelo próprio celular e inclua dependentes com perfil gerenciado pelo responsável.',
   },
   {
-    id: 'alimentacao',
+    id: 'nutrition',
     title: 'Alimentação',
     summary: 'Um cardápio semanal único que atende metas diferentes com a mesma refeição, com as receitas que a família já faz.',
     accent: 'alimentacao',
   },
   {
-    id: 'saude',
+    id: 'health',
     title: 'Saúde e exercícios',
     summary: 'Treinos, objetivos e registros de peso e medidas de cada membro, ligados à rotina da casa.',
     accent: 'saude',
   },
   {
-    id: 'assistente',
+    id: 'assistant',
     title: 'Assistente que opera por conversa',
     summary: 'Tudo o que se faz nas telas pode ser feito pelo assistente, com as mesmas permissões de quem conversa com ele e confirmação antes de ações sensíveis.',
     accent: 'assistente',

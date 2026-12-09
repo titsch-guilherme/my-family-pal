@@ -184,6 +184,7 @@ Revisão do responsável em 2026-12-07 (iteração 07): ADRs 0001 a 0023 e 0025 
 | Base de alimentos | Qual fonte, como sincronizar e buscar por código de barras? | Catálogo dos EUA primeiro (PQ-147): USDA FoodData Central e Open Food Facts (código de barras) como primárias, TACO/TBCA como secundária para o Brasil | `03-arquitetura/01-sistema/06-integracoes` |
 | Internacionalização e unidades | Idiomas e unidades de medida | Multi-idioma desde o início (en-US e pt-BR); unidade configurável no app, armazenamento em SI e conversão só na apresentação (PQ-147) | `03-arquitetura/01-sistema/04-dados`, `01-sistema/09-modulos-e-camadas` |
 | Notificações e e-mail transacional | Push (FCM/APNs) e e-mail são necessários no MVP? | Em aberto | `03-arquitetura/01-sistema/06-integracoes` |
+| Lista de espera da landing | Se houver lista de espera (PQ-009), qual serviço guarda os e-mails, quem envia e por quanto tempo? | ADR-0037 proposto, condicional à PQ-009 (serviço próprio e temporário `servico-lista-de-espera`, Amazon SES, duplo opt-in, retenção curta; PQ-232) | `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md` |
 
 ## Manutenção
 

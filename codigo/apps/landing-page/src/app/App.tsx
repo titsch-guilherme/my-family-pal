@@ -18,7 +18,7 @@ function PageEffects({ page }: { readonly page: PageDefinition }) {
 function Layout({ page }: { readonly page: PageDefinition }) {
   return (
     <div className="mfp-screen lp-shell">
-      <a className="lp-skip mfp-link" href="#conteudo">
+      <a className="lp-skip mfp-link" href="#main-content">
         Ir para o conteúdo
       </a>
       <header className="lp-header">
@@ -26,7 +26,7 @@ function Layout({ page }: { readonly page: PageDefinition }) {
           My Family Pal
         </Link>
         <nav aria-label="Principal" className="mfp-cluster">
-          <Link className="mfp-link" to="/recursos/">
+          <Link className="mfp-link" to="/features/">
             Recursos
           </Link>
           <a className="mfp-button mfp-button--primary mfp-button--sm" href="/app/">
@@ -34,16 +34,16 @@ function Layout({ page }: { readonly page: PageDefinition }) {
           </a>
         </nav>
       </header>
-      <main id="conteudo" className="lp-main">
+      <main id="main-content" className="lp-main">
         <PageEffects page={page} />
         {page.element}
       </main>
       <footer className="lp-footer">
         <nav aria-label="Informações legais" className="mfp-cluster">
-          <Link className="mfp-link" to="/privacidade/">
+          <Link className="mfp-link" to="/privacy/">
             Privacidade
           </Link>
-          <Link className="mfp-link" to="/termos/">
+          <Link className="mfp-link" to="/terms/">
             Termos
           </Link>
         </nav>

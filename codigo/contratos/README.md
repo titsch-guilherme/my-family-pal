@@ -14,7 +14,7 @@ Schemas máquina-legíveis (JSON Schema) de commands (`CMD-`), queries (`QRY-`) 
 
 ```
 contratos/
-├── <servico>/              family | nutrition | health (slug da rota /api/<servico>/v<major>/...)
+├── <servico>/              family | nutrition | health | waitlist (slug da rota /api/<servico>/v<major>/...)
 │   ├── commands/           <CommandName>.v<major>.json
 │   ├── queries/            <QueryName>.v<major>.json
 │   └── events/             <Evento>.v<major>.json (envelope CloudEvents 1.0)
@@ -26,6 +26,7 @@ contratos/
 - Versionamento: mudança aditiva na mesma major; quebra = nova major publicada em paralelo (`RNF-COMPAT-005`, `RNF-CQRS-MANUT-001`).
 - Validação: cada schema citado na coluna "Contratos" da matriz entra na base validada dos RFs ([`06-qualidade/validacoes`](../../06-qualidade/validacoes/README.md)). Alterar o schema marca esses RFs como **⚠ revalidar**: no PR, rode `validacao.py impacto` e revalide todos os critérios deles.
 - Schemas publicados: [`family/`](family/README.md) (`servico-identidade-familia`, 42 contratos, 2026-12-08). Os de `servico-alimentacao` e `servico-saude` estão pendentes.
+- Lista de espera da landing (proposta, ADR-0037, depende de PQ-009 e PQ-232): `waitlist/` com `commands/{JoinWaitlist,ConfirmWaitlistEmail,LeaveWaitlist,StartWaitlistLaunchNotice}.v1.json` e `events/{WaitlistSignupRequested,WaitlistSignupConfirmed,WaitlistEntryRemoved,WaitlistLaunchNoticeStarted,WaitlistLaunchNoticeSent}.v1.json`; catálogo em [`catalogo-lista-de-espera.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md).
 
 ## Estado atual: pacote `@mfp/contracts` (iteração 06)
 
