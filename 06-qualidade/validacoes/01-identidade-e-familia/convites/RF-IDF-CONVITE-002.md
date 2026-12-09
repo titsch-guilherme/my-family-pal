@@ -1,0 +1,95 @@
+---
+id: VAL-RF-IDF-CONVITE-002
+status: rascunho
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario]
+afeta: [servico-identidade-familia, app-android, app-ios]
+rf: RF-IDF-CONVITE-002
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-09
+---
+
+# Validação — RF-IDF-CONVITE-002 Compartilhar convite pela folha nativa
+
+Requisito: [RF-IDF-CONVITE-002](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario/README.md#rf-idf-convite-002--compartilhar-convite-pela-folha-nativa) · capacidade `convites` · matriz: [RF-IDF-CONVITE-002](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IDF-CONVITE-002` | `db894629ccfdd193` | — |
+| Cenário | `Abrir a folha de compartilhamento` | `6d68b4e32b5a3ff2` | — |
+| Cenário | `O app não escolhe canal` | `74e9c57fa6f213c2` | — |
+| Cenário | `Falha ao criar o convite` | `fcd70856f79d2997` | — |
+| RN | `RN-IDF-CONVITE-004` | `81931f5f10babfea` | — |
+| RN | `RN-IDF-CONVITE-005` | `f731c2078bb1d55e` | — |
+| RN | `RN-IDF-CONVITE-006` | `731fdeb4cbf85be1` | — |
+| Contrato | `codigo/contratos/family/commands/CreateInvite.v1.json` | `d0743132c43a4cd1` | — |
+| Contrato | `codigo/contratos/family/events/InviteCreated.v1.json` | `df66881664bfc5c7` | — |
+| Tela | `identidade-e-familia/Compartilhar` | `b84918dbea9ec030` | — |
+| Tela | `identidade-e-familia/Convite` | `c3c345d238ac2367` | — |
+| Componente | `ActionDock` | `8b6041c420c15255` | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
+| Componente | `Field` | `d0756c9fa4bfc5eb` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | — |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | — |
+| Componente | `Sheet` | `893ee580fec3df97` | — |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `8503937857032cd9` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-IDF-CONVITE-002` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | — | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Abrir a folha de compartilhamento | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-002.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Abrir a folha de compartilhamento | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C01 Abrir a folha de compartilhamento | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C02 O app não escolhe canal | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-002.test.ts` | Local (Vitest) | E1 | passou |
+| C02 O app não escolhe canal | and |  |  |  |  |  |
+| C02 O app não escolhe canal | ios |  |  |  |  |  |
+| C03 Falha ao criar o convite | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-002.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Falha ao criar o convite | and |  |  |  |  |  |
+| C03 Falha ao criar o convite | ios |  |  |  |  |  |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-09 | `a75d4f4` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.

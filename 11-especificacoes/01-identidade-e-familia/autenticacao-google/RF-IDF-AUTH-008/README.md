@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-AUTH-008
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # RF-IDF-AUTH-008 — Sair da conta
@@ -17,9 +17,9 @@ Requisito: [RF-IDF-AUTH-008](../../../../01-requisitos-funcionais/01-identidade-
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
+| `web-app` | [web-app.md](web-app.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 

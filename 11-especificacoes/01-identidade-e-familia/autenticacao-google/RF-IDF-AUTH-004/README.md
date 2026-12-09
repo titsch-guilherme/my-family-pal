@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-AUTH-004
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # RF-IDF-AUTH-004 — Criação da conta no primeiro acesso
@@ -17,7 +17,7 @@ Requisito: [RF-IDF-AUTH-004](../../../../01-requisitos-funcionais/01-identidade-
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

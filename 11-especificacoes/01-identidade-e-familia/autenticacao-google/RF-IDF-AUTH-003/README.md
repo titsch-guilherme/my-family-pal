@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-AUTH-003
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
 afeta: [servico-identidade-familia, app-android, app-ios]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # RF-IDF-AUTH-003 — Entrar com conta Google
@@ -17,9 +17,9 @@ Requisito: [RF-IDF-AUTH-003](../../../../01-requisitos-funcionais/01-identidade-
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a atualizar | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

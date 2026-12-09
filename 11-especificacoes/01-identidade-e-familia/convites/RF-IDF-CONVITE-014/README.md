@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-CONVITE-014
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites]
 afeta: [servico-identidade-familia, app-android, app-ios]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # RF-IDF-CONVITE-014 — Convite de vínculo de conta Google a perfil de dependente
@@ -17,9 +17,9 @@ Requisito: [RF-IDF-CONVITE-014](../../../../01-requisitos-funcionais/01-identida
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | implementada | pronta |
+| `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 

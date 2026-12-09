@@ -2,7 +2,7 @@
 id: ESP-FILA-ID-FAM-IDF
 status: gerado
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # Fila de `servico-identidade-familia` — 01-identidade-e-familia
@@ -19,36 +19,36 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-IDF-AUTH-003 | Entrar com conta Google | [spec](../autenticacao-google/RF-IDF-AUTH-003/servico-identidade-familia.md) | a fazer | pronta |  |
-| 2 | RF-IDF-AUTH-004 | Criação da conta no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-004/servico-identidade-familia.md) | a fazer | pronta |  |
-| 3 | RF-IDF-AUTH-005 | Destino após o login | [spec](../autenticacao-google/RF-IDF-AUTH-005/servico-identidade-familia.md) | a fazer | pronta |  |
-| 4 | RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | [spec](../autenticacao-google/RF-IDF-AUTH-010/servico-identidade-familia.md) | a fazer | pronta |  |
-| 5 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/servico-identidade-familia.md) | a fazer | pronta |  |
-| 6 | RF-IDF-FAMILIA-001 | Criar a primeira família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-001/servico-identidade-familia.md) | a fazer | pronta |  |
-| 7 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-002/servico-identidade-familia.md) | a fazer | pronta |  |
-| 8 | RF-IDF-FAMILIA-003 | Nome da família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-003/servico-identidade-familia.md) | a fazer | pronta |  |
-| 9 | RF-IDF-FAMILIA-004 | Promover membro a administrador | [spec](../gestao-de-familia/RF-IDF-FAMILIA-004/servico-identidade-familia.md) | a fazer | pronta |  |
-| 10 | RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-005/servico-identidade-familia.md) | a fazer | pronta |  |
-| 11 | RF-IDF-FAMILIA-006 | Remover membro adulto | [spec](../gestao-de-familia/RF-IDF-FAMILIA-006/servico-identidade-familia.md) | a fazer | pronta |  |
-| 12 | RF-IDF-FAMILIA-007 | Remover perfil de dependente | [spec](../gestao-de-familia/RF-IDF-FAMILIA-007/servico-identidade-familia.md) | a fazer | pronta |  |
-| 13 | RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-008/servico-identidade-familia.md) | a fazer | pronta |  |
-| 14 | RF-IDF-MEMBRO-001 | Adicionar dependente (com aviso ao marcar "dependente", proposto) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-001/servico-identidade-familia.md) | a fazer | pronta |  |
-| 15 | RF-IDF-MEMBRO-002 | Perfil do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-002/servico-identidade-familia.md) | a fazer | pronta |  |
-| 16 | RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-003/servico-identidade-familia.md) | a fazer | pronta |  |
-| 17 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-004/servico-identidade-familia.md) | a fazer | pronta |  |
-| 18 | RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-005/servico-identidade-familia.md) | a fazer | pronta |  |
-| 19 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-006/servico-identidade-familia.md) | a fazer | pronta |  |
-| 20 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-007/servico-identidade-familia.md) | a fazer | pronta |  |
-| 21 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-008/servico-identidade-familia.md) | a fazer | pronta |  |
-| 22 | RF-IDF-MEMBRO-009 | Editar nome de exibição | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-009/servico-identidade-familia.md) | a fazer | pronta |  |
-| 23 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/servico-identidade-familia.md) | a fazer | pronta |  |
-| 24 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/servico-identidade-familia.md) | a fazer | pronta |  |
-| 25 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/servico-identidade-familia.md) | a fazer | pronta |  |
-| 26 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/servico-identidade-familia.md) | a fazer | pronta |  |
-| 27 | RF-IDF-CONVITE-005 | Validade e uso único do convite | [spec](../convites/RF-IDF-CONVITE-005/servico-identidade-familia.md) | a fazer | pronta |  |
-| 28 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/servico-identidade-familia.md) | a fazer | pronta |  |
-| 29 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | [spec](../convites/RF-IDF-CONVITE-008/servico-identidade-familia.md) | a fazer | pronta |  |
-| 30 | RF-IDF-CONVITE-010 | Aceitar convite | [spec](../convites/RF-IDF-CONVITE-010/servico-identidade-familia.md) | a fazer | pronta |  |
-| 31 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/servico-identidade-familia.md) | a fazer | pronta |  |
-| 32 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/servico-identidade-familia.md) | a fazer | pronta |  |
-| 33 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | [spec](../convites/RF-IDF-CONVITE-014/servico-identidade-familia.md) | a fazer | pronta |  |
+| 1 | RF-IDF-AUTH-003 | Entrar com conta Google | [spec](../autenticacao-google/RF-IDF-AUTH-003/servico-identidade-familia.md) | a atualizar | pronta |  |
+| 2 | RF-IDF-AUTH-004 | Criação da conta no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-004/servico-identidade-familia.md) | a atualizar | pronta |  |
+| 3 | RF-IDF-AUTH-005 | Destino após o login | [spec](../autenticacao-google/RF-IDF-AUTH-005/servico-identidade-familia.md) | implementada | pronta |  |
+| 4 | RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | [spec](../autenticacao-google/RF-IDF-AUTH-010/servico-identidade-familia.md) | implementada | pronta |  |
+| 5 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/servico-identidade-familia.md) | a atualizar | pronta |  |
+| 6 | RF-IDF-FAMILIA-001 | Criar a primeira família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-001/servico-identidade-familia.md) | implementada | pronta |  |
+| 7 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-002/servico-identidade-familia.md) | implementada | pronta |  |
+| 8 | RF-IDF-FAMILIA-003 | Nome da família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-003/servico-identidade-familia.md) | implementada | pronta |  |
+| 9 | RF-IDF-FAMILIA-004 | Promover membro a administrador | [spec](../gestao-de-familia/RF-IDF-FAMILIA-004/servico-identidade-familia.md) | implementada | pronta |  |
+| 10 | RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-005/servico-identidade-familia.md) | implementada | pronta |  |
+| 11 | RF-IDF-FAMILIA-006 | Remover membro adulto | [spec](../gestao-de-familia/RF-IDF-FAMILIA-006/servico-identidade-familia.md) | implementada | pronta |  |
+| 12 | RF-IDF-FAMILIA-007 | Remover perfil de dependente | [spec](../gestao-de-familia/RF-IDF-FAMILIA-007/servico-identidade-familia.md) | implementada | pronta |  |
+| 13 | RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-008/servico-identidade-familia.md) | implementada | pronta |  |
+| 14 | RF-IDF-MEMBRO-001 | Adicionar dependente (com aviso ao marcar "dependente", proposto) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-001/servico-identidade-familia.md) | implementada | pronta |  |
+| 15 | RF-IDF-MEMBRO-002 | Perfil do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-002/servico-identidade-familia.md) | implementada | pronta |  |
+| 16 | RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-003/servico-identidade-familia.md) | implementada | pronta |  |
+| 17 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-004/servico-identidade-familia.md) | implementada | pronta |  |
+| 18 | RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-005/servico-identidade-familia.md) | implementada | pronta |  |
+| 19 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-006/servico-identidade-familia.md) | implementada | pronta |  |
+| 20 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-007/servico-identidade-familia.md) | implementada | pronta |  |
+| 21 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-008/servico-identidade-familia.md) | implementada | pronta |  |
+| 22 | RF-IDF-MEMBRO-009 | Editar nome de exibição | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-009/servico-identidade-familia.md) | implementada | pronta |  |
+| 23 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/servico-identidade-familia.md) | implementada | pronta |  |
+| 24 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/servico-identidade-familia.md) | implementada | pronta |  |
+| 25 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/servico-identidade-familia.md) | implementada | pronta |  |
+| 26 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/servico-identidade-familia.md) | em implementação | pronta |  |
+| 27 | RF-IDF-CONVITE-005 | Validade e uso único do convite | [spec](../convites/RF-IDF-CONVITE-005/servico-identidade-familia.md) | implementada | pronta |  |
+| 28 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/servico-identidade-familia.md) | implementada | pronta |  |
+| 29 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | [spec](../convites/RF-IDF-CONVITE-008/servico-identidade-familia.md) | implementada | pronta |  |
+| 30 | RF-IDF-CONVITE-010 | Aceitar convite | [spec](../convites/RF-IDF-CONVITE-010/servico-identidade-familia.md) | implementada | pronta |  |
+| 31 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/servico-identidade-familia.md) | implementada | pronta |  |
+| 32 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/servico-identidade-familia.md) | implementada | pronta |  |
+| 33 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | [spec](../convites/RF-IDF-CONVITE-014/servico-identidade-familia.md) | implementada | pronta |  |
