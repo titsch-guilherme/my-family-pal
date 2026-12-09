@@ -10,7 +10,7 @@ atualizado: 2026-12-09
 
 Dado de saúde: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`. Telas em rascunho: [`ExecucaoTreino`](../../../../../05-design/telas/1-rascunho/saude-e-exercicios/ExecucaoTreino/README.md) e [`ResumoTreino`](../../../../../05-design/telas/1-rascunho/saude-e-exercicios/ResumoTreino/README.md).
 
-### RF-SAU-EXECUCAO-001 — Iniciar sessão guiada [sugestão SAU-P-16]
+### RF-SAU-EXECUCAO-001 — Iniciar sessão guiada
 
 **Como** membro, **quero** iniciar o treino do dia e ser guiado exercício por exercício, **para** não precisar lembrar de séries e cargas.
 
@@ -58,6 +58,15 @@ Cenário: Ajustar antes de registrar
   Quando o usuário muda as repetições para 10 e registra
   Então a série 1 fica 14 kg × 10
 
+Cenário: Registrar pela tecla de envio do teclado
+  Dado que o usuário está digitando no campo de repetições da série 1
+  Quando digita 10 e toca na tecla de envio do teclado
+  Então a série 1 fica 14 kg × 10, marcada como feita, como no toque em "Registrar série"
+
+Cenário: Registrar pelo check da linha
+  Quando o usuário toca no check da série 1
+  Então a série 1 é registrada com os valores mostrados, como no toque em "Registrar série"
+
 Cenário: Peso corporal
   Dado o exercício "Barra fixa" com registro "só repetições"
   Então a série mostra só a coluna de repetições
@@ -86,11 +95,11 @@ Cenário: O treino não muda sozinho
   Então acrescentar ou remover séries vale só para esta sessão, até o usuário escolher atualizar o treino ao salvar (RF-SAU-EXECUCAO-008)
 ```
 
-### RF-SAU-EXECUCAO-004 — Timer de descanso [sugestão SAU-P-20]
+### RF-SAU-EXECUCAO-004 — Timer de descanso
 
 **Como** membro, **quero** que o descanso comece sozinho depois de cada série e me avise quando acabar, **para** manter o ritmo do treino.
 
-- Origem: pedido (2026-12-09; referência descanso com "−15s", "+15s" e "Pular descanso"). Regras: `RN-SAU-EXECUCAO-005`; `RN-SAU-TREINO-013`, `-015`.
+- Origem: pedido (2026-12-09; referência descanso com "−15s", "+15s" e "Pular descanso"); (decidido em 2026-12-09, SAU-P-20). Regras: `RN-SAU-EXECUCAO-005`, `-013`; `RN-SAU-TREINO-013`, `-015`.
 
 ```gherkin
 Cenário: Descanso automático
@@ -111,10 +120,16 @@ Cenário: Fim do descanso com o app em segundo plano
   Então o aparelho mostra o aviso "Descanso acabou: série 3 de Pullover com halter"
 
 Cenário: Superset
-  Dado um superset de "Rosca direta" e "Tríceps corda"
+  Dado um superset de "Rosca direta" (descanso 1:00) e "Tríceps corda" (descanso 1:30)
   Quando o usuário registra a série da rosca
   Então o descanso não começa e o app vai para o tríceps
-  E depois da série do tríceps o descanso começa
+  E depois da série do tríceps o descanso começa com 2:30, a soma dos dois
+
+Cenário: Som nos últimos 3 segundos
+  Dado que a pessoa ouve música em outro app
+  Quando faltam 3 segundos para o fim do descanso
+  Então o app toca três pulsos com 1 segundo de intervalo
+  E a música continua tocando
 
 Cenário: Movimento reduzido
   Dado que o sistema pede movimento reduzido
@@ -163,7 +178,7 @@ Cenário: Nota geral
   Então ela fica guardada com a sessão
 ```
 
-### RF-SAU-EXECUCAO-007 — Resumo do treino concluído [sugestão SAU-P-19, SAU-P-21]
+### RF-SAU-EXECUCAO-007 — Resumo do treino concluído
 
 **Como** membro, **quero** ver um resumo do que fiz ao terminar, **para** sentir o progresso e conferir antes de salvar.
 
@@ -220,7 +235,7 @@ Cenário: Sem séries
   Então "Salvar treino" fica indisponível e o app oferece só "Descartar"
 ```
 
-### RF-SAU-EXECUCAO-009 — Retomar sessão interrompida [sugestão SAU-P-24]
+### RF-SAU-EXECUCAO-009 — Retomar sessão interrompida
 
 **Como** membro, **quero** que a sessão continue de onde parei se o app fechar ou a rede cair, **para** não perder séries registradas.
 

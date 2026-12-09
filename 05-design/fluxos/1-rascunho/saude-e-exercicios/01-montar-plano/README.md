@@ -19,7 +19,7 @@ atualizado: 2026-12-09
 ```
 Saúde > Treinos  (Chips: Você | Marina | Theo)
    ├─ sem plano ──▶ [TreinosPlano `vazio`] "Criar plano" | "Copiar de alguém da família" | "Fazer um treino livre"
-   └─ com plano ──▶ [TreinosPlano `visaoGeral`] dias em sequência, próximo dia em destaque
+   └─ com plano ──▶ [TreinosPlano `visaoGeral`] ciclo de treinos e folgas (ou semana), próximo treino em destaque
           │ toca num dia (ou, a partir do tablet, o detalhe já está ao lado)
           ▼
        [TreinosPlano `dia`] exercícios com alvo por série e supersets

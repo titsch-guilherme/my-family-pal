@@ -30,7 +30,7 @@ Altura mínima de 56 px; números em `tabular-nums` para alinhar.
 | Estado | Como aparece |
 |---|---|
 | Pendente | Valores sugeridos (`RN-SAU-EXECUCAO-003`) em `text-secondary`; check com contorno |
-| Atual | Campos editáveis (teclado numérico), fundo `action-secondary-bg`, barra lateral `action-primary-bg` |
+| Atual | Campos editáveis (teclado numérico), fundo `action-secondary-bg`, barra lateral `action-primary-bg`. Três formas equivalentes de registrar a série: o botão principal da tela ("Registrar série"), o **check** da linha e a **tecla de envio do teclado** em qualquer campo da linha ([Field, "Envio pelo teclado"](../../3-aprovado/Field/README.md#envio-pelo-teclado)) |
 | Feita | Valores em `text-primary`; check em `success-bg`/`success-fg`; tocar reabre para corrigir |
 | Recorde | Selo "Recorde" em `accent-bg`/`accent-fg` (rosé: conquista, nunca botão) |
 | Pulada | Valores riscados em `text-disabled` |
@@ -39,13 +39,14 @@ Altura mínima de 56 px; números em `tabular-nums` para alinhar.
 ## Acessibilidade
 
 - Tabela com `role="table"`/`row`/`cell` (ou `<table>` na web); cada campo com rótulo "Carga da série 2", e a unidade ("por halter", "kg"/"lb") anunciada.
-- O registro é feito pelo botão principal da tela ("Registrar série"), não só pelo check: o check é indicador, para não exigir alvo de toque pequeno.
+- O **check** da série atual é um botão ("Registrar série 2"), com área de toque de 48 × 48 px mesmo quando o desenho é menor; nas séries feitas, ele reabre a série para correção ("Corrigir série 1"). O botão principal da tela continua existindo, para quem não alcança o check com o polegar.
+- Campos da série atual com `enterkeyhint="done"` / `ImeAction.Done` / `.submitLabel(.done)`; a tecla de envio registra a série (revisão r01 do módulo 03, 2026-12-09). No iOS, o `.decimalPad` não tem tecla de envio: a barra acima do teclado mostra "Registrar série".
 - Remover série: ação com rótulo ("Remover série 3") e "Desfazer" no [Snackbar](../../3-aprovado/Snackbar/README.md).
 
 ## Mapeamento
 
 | Plataforma | Implementação |
 |---|---|
-| Android | `LazyColumn` de linhas em Compose; `OutlinedTextField` numérico |
-| iOS | `Grid`/`LazyVStack` em SwiftUI; `TextField` com `.keyboardType(.decimalPad)` |
-| Web | `<table>` ou `div` com papéis ARIA; classes acima |
+| Android | `LazyColumn` de linhas em Compose; `OutlinedTextField` numérico com `ImeAction.Done` e `KeyboardActions(onDone = registrar)`; check como `IconButton` |
+| iOS | `Grid`/`LazyVStack` em SwiftUI; `TextField` com `.keyboardType(.decimalPad)`, `.onSubmit` e `ToolbarItemGroup(placement: .keyboard)` com "Registrar série"; check como `Button` |
+| Web | `<table>` ou `div` com papéis ARIA; classes acima; `<form>` por linha, para o Enter enviar; check como `<button type="submit">` |

@@ -118,7 +118,7 @@ Derivado dos `uso-via-assistente` das capacidades de `01-requisitos-funcionais/0
 | `log_workout_session` | C | treinos | MEM (de si ou de outro adulto), DEPENDENTE* (o próprio), RESP | sim | nenhuma | — | S, M | RF-SAU-TREINO-007 |
 | `get_workout_plan` | Q | treinos | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (o próprio) | sim | nenhuma | — | S, M | RF-SAU-TREINO-010 (2026-12-09) |
 | `set_workout_plan` | C | treinos | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (o próprio) | sim | nenhuma | — | S, M | RF-SAU-TREINO-010 (2026-12-09) |
-| `copy_workout` | C | treinos | quem pode alterar o membro de destino (`RN-SAU-TREINO-016`) | sim | simples | — | S, M | RF-SAU-TREINO-016 (2026-12-09) [sugestão SAU-P-22] |
+| `copy_workout` | C | treinos | quem pode alterar o membro de destino (`RN-SAU-TREINO-016`) | sim | simples | — | S, M | RF-SAU-TREINO-016 (2026-12-09) (decidido em 2026-12-09, SAU-P-22) |
 | `search_exercises` | Q | [exercicios](../../../03-saude-e-exercicios/capacidades/exercicios/README.md) | qualquer membro da família | — | nenhuma | — | — | RF-SAU-EXERCICIO-001 (2026-12-09) |
 | `get_exercise` | Q | exercicios | qualquer membro da família | — | nenhuma | — | — | RF-SAU-EXERCICIO-002 (2026-12-09) |
 | `create_custom_exercise` | C | exercicios | MEM, DEPENDENTE* | — | nenhuma | — | — | RF-SAU-EXERCICIO-003 (2026-12-09) |
@@ -135,13 +135,13 @@ Derivado dos `uso-via-assistente` das capacidades de `01-requisitos-funcionais/0
 | `get_goal` | Q | objetivos | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (os próprios) | sim | nenhuma | — | S, M | RF-SAU-OBJETIVO-003 |
 | `create_goal` | C | objetivos | MEM (de si ou de outro adulto), RESP | sim | nenhuma | — | S, M | RF-SAU-OBJETIVO-002, -007 |
 | `update_goal` | C | objetivos | MEM (de si ou de outro adulto), RESP | sim | nenhuma | — | S, M | RF-SAU-OBJETIVO-004, -005 |
-| `delete_goal` | C | objetivos | MEM (de si ou de outro adulto), RESP | sim | simples se só há o registro inicial; reforçada se há outros registros (`RN-SAU-OBJETIVO-007`, [sugestão SAU-P-12]) | — | S, M | RF-SAU-OBJETIVO-006 |
+| `delete_goal` | C | objetivos | MEM (de si ou de outro adulto), RESP | sim | simples se só há o registro inicial; reforçada se há outros registros (`RN-SAU-OBJETIVO-007`, (decidido em 2026-12-09, SAU-P-12)) | — | S, M | RF-SAU-OBJETIVO-006 |
 | `record_progress` | C | [progresso](../../../03-saude-e-exercicios/capacidades/progresso/README.md) | MEM (de si ou de outro adulto), DEPENDENTE* (o próprio), RESP | sim | nenhuma | — | S, M | RF-SAU-PROGRESSO-001, -005, -006 |
 | `get_progress_history` | Q | progresso | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (o próprio) | sim | nenhuma | — | S, M | RF-SAU-PROGRESSO-002 |
 | `update_progress_entry` | C | progresso | MEM (de si ou de outro adulto), RESP | sim | nenhuma | — | S, M | RF-SAU-PROGRESSO-003 |
 | `delete_progress_entry` | C | progresso | MEM (de si ou de outro adulto), RESP | sim | simples | — | S, M | RF-SAU-PROGRESSO-004 |
 
-**Sem ferramenta:** excluir objetivos em massa (`RN-IA-LIMITES-006`); guiar treino em tempo real e notificações (fora desta fase); importar dados de balanças ou relógios [sugestão SAU-P-13]; criar planos de treino ou sugerir alvos como recomendação de saúde [sugestão SAU-P-14].
+**Sem ferramenta:** excluir objetivos em massa (`RN-IA-LIMITES-006`); importar dados de balanças ou relógios (decidido em 2026-12-09, SAU-P-13); sugerir alvos como recomendação de saúde. Sugerir ou montar planos de treino é capacidade própria do assistente (`RF-IA-PLANOS-001`, decidido em 2026-12-09, SAU-P-14).
 
 Observação: no protótipo inicial, o assistente registra o peso do Pedro a pedido de outra pessoa ("Registra que o Pedro pesou 54,2 kg hoje"). Se Pedro for dependente, só o responsável por ele pode pedir; se for adulto, qualquer adulto da família pode (`RN-IA-LIMITES-009`; decidido em 2026-12-07, PQ-028).
 

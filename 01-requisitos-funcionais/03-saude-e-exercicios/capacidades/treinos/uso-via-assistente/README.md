@@ -22,8 +22,8 @@ Dado de **saúde** e de **dependente**: auditoria minimizada (`RN-IA-LIMITES-010
 | `get_workout_schedule` | query | Plano semanal e próximo treino | qualquer adulto (inclusive sobre outro adulto); responsável; dependente com conta (o próprio) | nenhuma | RF-SAU-TREINO-006 |
 | `set_workout_schedule` | command | Atribui treinos a dias da semana | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | nenhuma | RF-SAU-TREINO-006 |
 | `log_workout_session` | command | Registra sessão realizada | qualquer adulto (inclusive sobre outro adulto); dependente com conta (o próprio); responsável (dependente) | nenhuma | RF-SAU-TREINO-007 |
-| `get_workout_plan` | query | Plano ativo do membro-alvo: modo, dias na ordem e próximo dia | qualquer adulto (inclusive sobre outro adulto); responsável; dependente com conta (o próprio) | nenhuma | RF-SAU-TREINO-010 |
-| `set_workout_plan` | command | Cria ou altera o plano (nome, modo, ordem dos dias) | qualquer adulto (inclusive sobre outro adulto); responsável (dependente); dependente com conta (o próprio) | nenhuma | RF-SAU-TREINO-010 |
+| `get_workout_plan` | query | Plano ativo do membro-alvo: modelo (semanal ou por estrutura), ciclo ou dias da semana com folgas, e próximo treino | qualquer adulto (inclusive sobre outro adulto); responsável; dependente com conta (o próprio) | nenhuma | RF-SAU-TREINO-010 |
+| `set_workout_plan` | command | Cria ou altera o plano (nome, modelo, posições do ciclo com treinos e folgas, ou treino por dia da semana) | qualquer adulto (inclusive sobre outro adulto); responsável (dependente); dependente com conta (o próprio) | nenhuma | RF-SAU-TREINO-010 |
 | `copy_workout` | command | Copia um treino ou o plano para outro membro | quem pode alterar o destino (`RN-SAU-TREINO-016`) | simples | RF-SAU-TREINO-016 |
 
 ## Exemplos de pedidos
@@ -45,7 +45,7 @@ Dado de **saúde** e de **dependente**: auditoria minimizada (`RN-IA-LIMITES-010
 
 - Dependente com conta vinculada: as ferramentas de treino só sobre os próprios treinos, inclusive criar e alterar, e `log_workout_session` (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08).
 - Nomes ambíguos: pergunta qual membro.
-- O assistente não cria planos de treino por conta própria nem dá recomendação de saúde [sugestão SAU-P-14]; registra o que o usuário define.
+- O assistente não cria planos de treino por conta própria nem dá recomendação de saúde (decidido em 2026-12-09, SAU-P-14); registra o que o usuário define.
 
 ## O que não é feito pelo assistente
 

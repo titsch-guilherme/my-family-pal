@@ -34,7 +34,7 @@ Histórico e recordes são dado de **saúde** e, de dependente, também de **dep
 
 ## Permissões e limites
 
-- O assistente não recomenda cargas, progressões nem exercícios para condições de saúde [sugestão SAU-P-14]; informa o que foi registrado e o 1RM sempre como "estimado".
+- O assistente não recomenda cargas, progressões nem exercícios para condições de saúde (decidido em 2026-12-09, SAU-P-14); informa o que foi registrado e o 1RM sempre como "estimado".
 - Nomes ambíguos de exercício: mostra as opções como Chips de sugestão.
 
 ## O que não é feito pelo assistente

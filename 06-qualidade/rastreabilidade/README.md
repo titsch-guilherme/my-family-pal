@@ -132,6 +132,7 @@ Telas: o assistente não está no protótipo 1; há só o esboço `05-design/_ar
 | RF-IA-LIMITES-010 | Permissões atuais a cada pedido | agente, id-fam | QRY-GetMyContext | RNF-AGENTE-SEG-003, RNF-AGENTE-SEG-004 | ADR-0015, ADR-0017 | — | NI |
 | RF-IA-LIMITES-011 | Pedidos em lote | agente | vários CMD | RNF-AGENTE-SEG-010, RNF-AGENTE-CUSTOS-001 | ADR-0017 | n/p | NI |
 | RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-008 | ADR-0017 | — | NI |
+| RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | agente, sau | `get_workout_plan`, `list_workouts`, `search_exercises`, `get_exercise_history`, `create_workout`, `set_workout_plan` | RNF-AGENTE-SEG-004 | ADR-0017 | — | NI |
 
 #### Conversação (`conversacao`)
 
@@ -218,8 +219,8 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-OBJETIVO-002 | Criar objetivo | and, ios, web, sau, agente | pendente (cat. sau); `create_goal` | RNF-PRIV-002, RNF-CQRS-DISP-001 | ADR-0018, ADR-0019 | P0 Objetivo | NI |
 | RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | and, ios, web, sau, agente | pendente (cat. sau); `get_goal` | RNF-CQRS-CONS-001 | ADR-0020 | P0 Objetivo | NI |
 | RF-SAU-OBJETIVO-004 | Editar objetivo | and, ios, web, sau, agente | pendente (cat. sau); `update_goal` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
-| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo [sugestão SAU-P-10] | and, ios, web, sau, agente | pendente (cat. sau); `update_goal` (estado) | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
-| RF-SAU-OBJETIVO-006 | Excluir objetivo [sugestão SAU-P-12] | and, ios, web, sau, agente | pendente (cat. sau); `delete_goal` | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | n/p | NI |
+| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | and, ios, web, sau, agente | pendente (cat. sau); `update_goal` (estado) | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
+| RF-SAU-OBJETIVO-006 | Excluir objetivo | and, ios, web, sau, agente | pendente (cat. sau); `delete_goal` | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | n/p | NI |
 | RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | and, ios, web, sau, agente | pendente (cat. sau); ferramentas de objetivo com autorização `guardian` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
 
 #### Treinos (`treinos`)
@@ -231,42 +232,42 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-TREINO-003 | Criar treino | and, ios, web, sau, agente | pendente (cat. sau); `create_workout` | RNF-CQRS-SEG-001, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude | NI |
 | RF-SAU-TREINO-004 | Editar treino | and, ios, web, sau, agente | pendente (cat. sau); `update_workout` | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
 | RF-SAU-TREINO-005 | Excluir treino | and, ios, web, sau, agente | pendente (cat. sau); `delete_workout` | RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
-| RF-SAU-TREINO-006 | Plano semanal de treinos [sugestão SAU-P-03] | and, ios, web, sau, agente | pendente (cat. sau); `get_workout_schedule`, `set_workout_schedule` | RNF-CQRS-SEG-001 | ADR-0018 | P0 Saude | NI |
-| RF-SAU-TREINO-007 | Registrar sessão de treino realizada [sugestão SAU-P-04] | and, ios, web, sau, agente | pendente (cat. sau); `log_workout_session` | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude, R1 ExecucaoTreino, R1 ResumoTreino | NI |
+| RF-SAU-TREINO-006 | Plano semanal de treinos | and, ios, web, sau, agente | pendente (cat. sau); `get_workout_schedule`, `set_workout_schedule` | RNF-CQRS-SEG-001 | ADR-0018 | P0 Saude | NI |
+| RF-SAU-TREINO-007 | Registrar sessão de treino realizada | and, ios, web, sau, agente | pendente (cat. sau); `log_workout_session` | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude, R1 ExecucaoTreino, R1 ResumoTreino | NI |
 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | and, ios, web, sau, agente | pendente (cat. sau); ferramentas de treino com autorização `guardian` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
-| RF-SAU-TREINO-009 | Gerenciar treinos de outro adulto por delegação [sugestão SAU-P-02] | sau, agente | pendente (cat. sau; depende de SAU-P-02) | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | NI |
-| RF-SAU-TREINO-010 | Plano de treino com dias em sequência [sugestão SAU-P-15] | and, ios, web, sau, agente | pendente (cat. sau); `get_workout_plan`, `set_workout_plan` | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-009 | Gerenciar treinos de outro adulto por delegação | sau, agente | pendente (cat. sau; depende de SAU-P-02) | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | NI |
+| RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | and, ios, web, sau, agente | pendente (cat. sau); `get_workout_plan`, `set_workout_plan` | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
 | RF-SAU-TREINO-011 | Alvo por série | and, ios, web, sau, agente | pendente (cat. sau); `update_workout` | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
 | RF-SAU-TREINO-012 | Reordenar exercícios do treino | and, ios, web, sau, agente | pendente (cat. sau); `update_workout` | RNF-USAB-010 | ADR-0018 | R1 TreinosPlano | NI |
 | RF-SAU-TREINO-013 | Agrupar exercícios em superset | and, ios, web, sau, agente | pendente (cat. sau); `update_workout` | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
-| RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente [sugestão SAU-P-17] | and, ios, web, sau, agente | pendente (cat. sau); `search_exercises`, `update_workout` | RNF-CQRS-DESEMP-001 | ADR-0018 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | and, ios, web, sau, agente | pendente (cat. sau); `search_exercises`, `update_workout` | RNF-CQRS-DESEMP-001 | ADR-0018 | R1 TreinosPlano | NI |
 | RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | and, ios, web, sau, agente | pendente (cat. sau); `update_workout` | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
-| RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família [sugestão SAU-P-22] | and, ios, web, sau, agente | pendente (cat. sau); `copy_workout` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0017 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | and, ios, web, sau, agente | pendente (cat. sau); `copy_workout` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0017 | R1 TreinosPlano | NI |
 
 #### Exercícios (`exercicios`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca [sugestão SAU-P-17] | and, ios, web, sau, agente | pendente (cat. sau); `search_exercises` | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020 | R1 BibliotecaExercicios | NI |
+| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | and, ios, web, sau, agente | pendente (cat. sau); `search_exercises` | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020 | R1 BibliotecaExercicios | NI |
 | RF-SAU-EXERCICIO-002 | Ver exercício | and, ios, web, sau, agente | pendente (cat. sau); `get_exercise` | RNF-CQRS-DESEMP-001 | ADR-0020 | R1 BibliotecaExercicios | NI |
-| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família [sugestão SAU-P-17] | and, ios, web, sau, agente | pendente (cat. sau); `create_custom_exercise` | RNF-CQRS-SEG-001 | ADR-0018 | R1 BibliotecaExercicios | NI |
+| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | and, ios, web, sau, agente | pendente (cat. sau); `create_custom_exercise` | RNF-CQRS-SEG-001 | ADR-0018 | R1 BibliotecaExercicios | NI |
 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | and, ios, web, sau, agente | pendente (cat. sau); `update_custom_exercise`, `delete_custom_exercise` | RNF-AGENTE-SEG-007 | ADR-0017 | R1 BibliotecaExercicios | NI |
-| RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro [sugestão SAU-P-18] | and, ios, web, sau, agente | pendente (cat. sau); `get_exercise_history` | RNF-CQRS-DESEMP-001, RNF-USAB-008 | ADR-0020 | R1 BibliotecaExercicios | NI |
-| RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício [sugestão SAU-P-21] | and, ios, web, sau, agente | pendente (cat. sau); `list_personal_records` | RNF-CQRS-CONS-001 | ADR-0020 | R1 ResumoTreino | NI |
+| RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro | and, ios, web, sau, agente | pendente (cat. sau); `get_exercise_history` | RNF-CQRS-DESEMP-001, RNF-USAB-008 | ADR-0020 | R1 BibliotecaExercicios | NI |
+| RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | and, ios, web, sau, agente | pendente (cat. sau); `list_personal_records` | RNF-CQRS-CONS-001 | ADR-0020 | R1 ResumoTreino | NI |
 
 #### Execução de treino (`execucao-de-treino`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-SAU-EXECUCAO-001 | Iniciar sessão guiada [sugestão SAU-P-16] | and, ios, web, sau, agente | pendente (cat. sau); `start_workout_session`, `get_active_workout_session` | RNF-USAB-010 | ADR-0018 | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | and, ios, web, sau, agente | pendente (cat. sau); `start_workout_session`, `get_active_workout_session` | RNF-USAB-010 | ADR-0018 | R1 ExecucaoTreino | NI |
 | RF-SAU-EXECUCAO-002 | Registrar série | and, ios, web, sau, agente | pendente (cat. sau); `log_workout_set` | RNF-USAB-010, RNF-DISP-007 | ADR-0018 | R1 ExecucaoTreino | NI |
 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | and, ios, web, sau, agente | pendente (cat. sau); `log_workout_set` | RNF-USAB-010 | ADR-0018 | R1 ExecucaoTreino | NI |
-| RF-SAU-EXECUCAO-004 | Timer de descanso [sugestão SAU-P-20] | and, ios, web, sau, agente | pendente (cat. sau); sem contrato (local no app) | RNF-USAB-010 | n/a | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-004 | Timer de descanso | and, ios, web, sau, agente | pendente (cat. sau); sem contrato (local no app) | RNF-USAB-010 | n/a | R1 ExecucaoTreino | NI |
 | RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | and, ios, web, sau, agente | pendente (cat. sau); sem contrato até salvar (local no app) | RNF-USAB-010 | n/a | R1 ExecucaoTreino | NI |
 | RF-SAU-EXECUCAO-006 | Anotações da sessão | and, ios, web, sau, agente | pendente (cat. sau); `finish_workout_session` | RNF-CQRS-SEG-001 | ADR-0018 | R1 ExecucaoTreino | NI |
-| RF-SAU-EXECUCAO-007 | Resumo do treino concluído [sugestão SAU-P-19, SAU-P-21] | and, ios, web, sau, agente | pendente (cat. sau); `finish_workout_session` | RNF-CQRS-CONS-001 | ADR-0020 | R1 ResumoTreino | NI |
+| RF-SAU-EXECUCAO-007 | Resumo do treino concluído | and, ios, web, sau, agente | pendente (cat. sau); `finish_workout_session` | RNF-CQRS-CONS-001 | ADR-0020 | R1 ResumoTreino | NI |
 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | and, ios, web, sau, agente | pendente (cat. sau); `finish_workout_session`, `discard_workout_session`, `update_workout` | RNF-CQRS-DISP-001, RNF-AGENTE-SEG-007 | ADR-0017, ADR-0018 | R1 ResumoTreino | NI |
-| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida [sugestão SAU-P-24] | and, ios, web, sau, agente | pendente (cat. sau); `finish_workout_session` (idempotente) | RNF-DISP-007, RNF-ANDROID-DISP-001 | ADR-0018 | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | and, ios, web, sau, agente | pendente (cat. sau); `finish_workout_session` (idempotente) | RNF-DISP-007, RNF-ANDROID-DISP-001 | ADR-0018 | R1 ExecucaoTreino | NI |
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | and, ios, web, sau, agente | pendente (cat. sau); ferramentas de execução com autorização `guardian` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 ExecucaoTreino | NI |
 
 #### Progresso (`progresso`)
@@ -277,7 +278,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | and, ios, web, sau, agente | pendente (cat. sau); `get_progress_history` | RNF-CQRS-DESEMP-001, RNF-USAB-008 | ADR-0020 | P0 Objetivo | NI |
 | RF-SAU-PROGRESSO-003 | Editar registro | and, ios, web, sau, agente | pendente (cat. sau); `update_progress_entry` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
 | RF-SAU-PROGRESSO-004 | Excluir registro | and, ios, web, sau, agente | pendente (cat. sau); `delete_progress_entry` | RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | n/p | NI |
-| RF-SAU-PROGRESSO-005 | Registrar medida quando não há objetivo [sugestão SAU-P-07] | and, ios, web, sau, agente | pendente (cat. sau; depende de SAU-P-07); `record_progress` | RNF-PRIV-004 | — | P0 Assistente | NI |
+| RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | and, ios, web, sau, agente | pendente (cat. sau; depende de SAU-P-07); `record_progress` | RNF-PRIV-004 | — | P0 Assistente | NI |
 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | and, ios, web, sau, agente | pendente (cat. sau); `record_progress` (autorização `guardian`/`dependent`) | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | P0 Assistente | NI |
 
 ### 1.5 Backoffice (`RF-BKO-*`)

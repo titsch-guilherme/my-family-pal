@@ -21,12 +21,12 @@ Membro adulto e administrador (os próprios objetivos), responsável (objetivos 
 | ID | Título | Origem | Status |
 |---|---|---|---|
 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | protótipo `Objetivo` | rascunho |
-| RF-SAU-OBJETIVO-002 | Criar objetivo | pedido (iteração 1: "cadastro de objetivos"); [sugestão SAU-P-06] | rascunho |
+| RF-SAU-OBJETIVO-002 | Criar objetivo | pedido (iteração 1: "cadastro de objetivos"); (decidido em 2026-12-09, SAU-P-06) | rascunho |
 | RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | protótipo `Objetivo` | rascunho |
 | RF-SAU-OBJETIVO-004 | Editar objetivo | derivado | rascunho |
-| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | derivado; [sugestão SAU-P-10] | rascunho |
-| RF-SAU-OBJETIVO-006 | Excluir objetivo | derivado; [sugestão SAU-P-12] | rascunho |
-| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | pedido (iteração 3); [sugestão SAU-P-11] | rascunho |
+| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | derivado; (decidido em 2026-12-09, SAU-P-10) | rascunho |
+| RF-SAU-OBJETIVO-006 | Excluir objetivo | derivado; (decidido em 2026-12-09, SAU-P-12) | rascunho |
+| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | pedido (iteração 3); (decidido em 2026-12-09, SAU-P-11) | rascunho |
 
 ## Documentos
 

@@ -95,21 +95,30 @@ Cenário: Registro inicial
   Então o app recusa e orienta a editar o registro ou excluir o objetivo (RF-SAU-OBJETIVO-006)
 ```
 
-### RF-SAU-PROGRESSO-005 — Registrar medida quando não há objetivo [sugestão SAU-P-07]
+### RF-SAU-PROGRESSO-005 — Registrar medida sem objetivo
 
-**Como** membro, **quero** dizer "pesei 77,4 kg hoje" mesmo sem objetivo cadastrado, **para** não ser barrado por uma exigência de cadastro.
+**Como** membro, **quero** registrar "pesei 77,4 kg hoje" mesmo sem objetivo, **para** manter o histórico do meu peso e das minhas medidas sem precisar de uma meta.
 
-- Origem: protótipo `Assistente.dc.html`; [sugestão SAU-P-07]. Regras: `RN-SAU-PROGRESSO-008`.
+- Origem: protótipo `Assistente.dc.html`; (decidido em 2026-12-09, SAU-P-07). Regras: `RN-SAU-PROGRESSO-008`.
 
 ```gherkin
-Cenário: Sem objetivo de peso
+Cenário: Registro só no histórico
   Dado que o membro não tem objetivo de peso
-  Quando tenta registrar 77,4 kg
-  Então o app explica que registros pertencem a um objetivo e oferece "Criar objetivo de peso" com 77,4 kg como valor atual
+  Quando registra 77,4 kg
+  Então o registro é salvo no histórico de peso do membro
+  E o app sugere "Criar objetivo de peso", com "Agora não" como alternativa
+  E escolher "Agora não" não desfaz o registro
 
-Cenário: Vários objetivos compatíveis
+Cenário: Objetivo criado depois
+  Dado registros de peso sem objetivo, o mais recente de 77,4 kg
+  Quando o membro cria um objetivo de peso
+  Então o valor inicial sugerido é 77,4 kg
+  E o histórico do objetivo mostra também os registros anteriores
+
+Cenário: Com objetivo ativo da mesma medida
   Dado dois objetivos de peso ativos
-  Então o app pergunta em qual registrar
+  Quando o membro registra 77,4 kg
+  Então o registro conta para os dois objetivos, sem perguntar em qual
 ```
 
 ### RF-SAU-PROGRESSO-006 — Registrar progresso de um dependente e do próprio dependente com conta

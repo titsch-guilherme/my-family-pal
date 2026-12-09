@@ -16,18 +16,18 @@ Criada em 2026-12-09 a partir do pedido de expandir a área de treinos (referên
 
 ## Atores
 
-Membro adulto e administrador (buscam, criam personalizados, veem o próprio histórico e o de outros adultos), responsável (histórico do dependente), dependente com conta vinculada (busca e vê o próprio histórico; cria personalizados só para si, [sugestão SAU-P-17]), assistente, operador do backoffice (curadoria da base, capacidade a criar, PQ-242).
+Membro adulto e administrador (buscam, criam personalizados, veem o próprio histórico e o de outros adultos), responsável (histórico do dependente), dependente com conta vinculada (busca e vê o próprio histórico; cria personalizados só para si, (decidido em 2026-12-09, SAU-P-17)), assistente, operador do backoffice (curadoria da base, capacidade a criar, PQ-242).
 
 ## Requisitos
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | pedido (2026-12-09); [sugestão SAU-P-17] | rascunho |
+| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | pedido (2026-12-09); (decidido em 2026-12-09, SAU-P-17) | rascunho |
 | RF-SAU-EXERCICIO-002 | Ver exercício | pedido (2026-12-09) | rascunho |
-| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | pedido (2026-12-09); [sugestão SAU-P-17] | rascunho |
+| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | pedido (2026-12-09); (decidido em 2026-12-09, SAU-P-17) | rascunho |
 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | derivado | rascunho |
-| RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | pedido (2026-12-09; referência: botão de gráfico na execução); [sugestão SAU-P-18] | rascunho |
-| RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | pedido (2026-12-09; referência: "Records" no resumo); [sugestão SAU-P-21] | rascunho |
+| RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | pedido (2026-12-09; referência: botão de gráfico na execução); (decidido em 2026-12-09, SAU-P-18) | rascunho |
+| RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | pedido (2026-12-09; referência: "Records" no resumo); (decidido em 2026-12-09, SAU-P-21) | rascunho |
 
 ## Documentos
 

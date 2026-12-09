@@ -14,7 +14,7 @@ Dado de **saúde** e de **dependente**: auditoria minimizada (`RN-IA-LIMITES-010
 
 | Ferramenta | Tipo | O que faz | Quem pode usar | Confirmação | Requisitos |
 |---|---|---|---|---|---|
-| `record_progress` | command | Registra valor e data em um objetivo do membro-alvo | qualquer adulto (inclusive sobre outro adulto); responsável (dependente); dependente com conta (o próprio) | nenhuma | RF-SAU-PROGRESSO-001, -005, -006 |
+| `record_progress` | command | Registra valor e data numa medida do membro-alvo (peso, medida corporal ou desempenho); conta para os objetivos ativos da medida, se houver | qualquer adulto (inclusive sobre outro adulto); responsável (dependente); dependente com conta (o próprio) | nenhuma | RF-SAU-PROGRESSO-001, -005, -006 |
 | `get_progress_history` | query | Histórico e resumo (primeiro, último, variação) de um objetivo | qualquer adulto (inclusive sobre outro adulto); responsável (dependente); dependente com conta (o próprio) | nenhuma | RF-SAU-PROGRESSO-002 |
 | `update_progress_entry` | command | Corrige valor, data ou nota de um registro | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | nenhuma | RF-SAU-PROGRESSO-003 |
 | `delete_progress_entry` | command | Exclui um registro | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | simples | RF-SAU-PROGRESSO-004 |
@@ -23,7 +23,7 @@ Dado de **saúde** e de **dependente**: auditoria minimizada (`RN-IA-LIMITES-010
 
 | Pedido do usuário | Comportamento esperado |
 |---|---|
-| "Pesei 77,4 kg hoje" | `record_progress` no objetivo de peso do usuário; responde com o cartão (valor atual, % e quanto falta). Sem objetivo: oferece criar (`FL-SAU-PROGRESSO-03`). |
+| "Pesei 77,4 kg hoje" | `record_progress` no objetivo de peso do usuário; responde com o cartão (valor atual, % e quanto falta). Sem objetivo: registra no histórico de peso e pergunta se quer criar um objetivo (`FL-SAU-PROGRESSO-03`). |
 | "Registra que o Pedro pesou 54,2 kg hoje" (protótipo `Assistente.dc.html`) | Responsável pelo Pedro: `record_progress` com Pedro como alvo, data de hoje; "Registrado: 54,2 kg para o Pedro, em 6 de dezembro. Ele está 0,8 kg mais perto do objetivo". Quem não é o Pedro nem responsável: recusa e explica. |
 | "Como foi meu peso nos últimos 2 meses?" | `get_progress_history`; resume e mostra o gráfico. |
 | "Corrige o peso de ontem: eram 82,0" | `update_progress_entry` no registro de ontem. |
@@ -32,14 +32,14 @@ Dado de **saúde** e de **dependente**: auditoria minimizada (`RN-IA-LIMITES-010
 ## Permissões e limites
 
 - Dependente com conta vinculada: `record_progress` e `get_progress_history` só dos próprios objetivos; não edita nem exclui (decidido em 2026-12-07, PQ-026).
-- Se há mais de um objetivo compatível, o assistente pergunta em qual registrar; não adivinha.
+- Com mais de um objetivo ativo da mesma medida, o registro conta para todos (`RN-SAU-PROGRESSO-008`).
 - Valores ambíguos ("pesei 77", "uns 77") ou datas duvidosas: o assistente pergunta antes de gravar.
 - O assistente não interpreta o progresso como diagnóstico nem dá recomendação de saúde.
 
 ## O que não é feito pelo assistente
 
 - Registrar progresso de um dependente sem ser responsável.
-- Importar dados de balanças ou relógios [sugestão SAU-P-13].
+- Importar dados de balanças ou relógios (decidido em 2026-12-09, SAU-P-13).
 
 ## Critérios de aceite
 

@@ -96,11 +96,11 @@ Cenário: Exclusão
   E o histórico de sessões é mantido com o nome do treino de quando foi feito
 ```
 
-### RF-SAU-TREINO-006 — Plano semanal de treinos [sugestão SAU-P-03]
+### RF-SAU-TREINO-006 — Plano semanal de treinos
 
-**Como** membro adulto, **quero** definir qual treino faço em cada dia da semana, **para** ver o que vem a seguir.
+**Como** membro adulto, **quero** definir qual treino faço em cada dia da semana (e quais dias são folga), **para** ver o que vem a seguir.
 
-- Origem: protótipo `Saude.dc.html` (faixa Seg A, Qua B, Sex C; "Próximo treino · amanhã 18:00"); [sugestão SAU-P-03]. Regras: `RN-SAU-TREINO-005`.
+- Origem: protótipo `Saude.dc.html` (faixa Seg A, Qua B, Sex C; "Próximo treino · amanhã 18:00"); (decidido em 2026-12-09, SAU-P-03). Regras: `RN-SAU-TREINO-005`.
 
 ```gherkin
 Cenário: Montar o plano
@@ -111,15 +111,19 @@ Cenário: Próximo treino
   Dado que hoje é terça e o plano tem B na quarta às 18:00
   Então a tela mostra "Próximo treino · amanhã 18:00" com o treino B
 
+Cenário: Folga
+  Dado que o plano semanal não tem treino no domingo
+  Então o domingo aparece como "Folga"
+
 Cenário: Sem lembrete
-  Então nenhuma notificação é enviada nesta fase (SAU-P-03)
+  Então nenhuma notificação é enviada nesta fase; lembretes vêm com o módulo de calendário (SAU-P-03)
 ```
 
-### RF-SAU-TREINO-007 — Registrar sessão de treino realizada [sugestão SAU-P-04]
+### RF-SAU-TREINO-007 — Registrar sessão de treino realizada
 
 **Como** membro, **quero** registrar que fiz um treino, **para** acompanhar minha regularidade.
 
-- Origem: protótipo `Saude.dc.html` ("Iniciar treino", "feito há 3 dias"); [sugestão SAU-P-04]. Regras: `RN-SAU-TREINO-006`. Fluxo: `FL-SAU-TREINO-03`.
+- Origem: protótipo `Saude.dc.html` ("Iniciar treino", "feito há 3 dias"); (decidido em 2026-12-09, SAU-P-04). Regras: `RN-SAU-TREINO-006`. Fluxo: `FL-SAU-TREINO-03`.
 
 ```gherkin
 Cenário: Registrar sessão
@@ -171,35 +175,50 @@ Cenário: Adulto edita o treino de outro adulto
 
 Pedido do responsável: expandir a área de treinos usando funcionalidades de um app de musculação de mercado como referência. Telas em rascunho: [`TreinosPlano`](../../../../../05-design/telas/1-rascunho/saude-e-exercicios/TreinosPlano/README.md).
 
-### RF-SAU-TREINO-010 — Plano de treino com dias em sequência [sugestão SAU-P-15]
+### RF-SAU-TREINO-010 — Plano de treino por estrutura (ciclo com folgas)
 
-**Como** membro adulto, **quero** organizar meus treinos num plano de dias em sequência (Dia 1, Dia 2…), **para** seguir uma divisão como empurrar, puxar e pernas sem depender do dia da semana.
+**Como** membro adulto, **quero** organizar meus treinos num ciclo de treinos e folgas, sem dia fixo da semana (ex.: "A B C folga A B C folga"), **para** seguir minha divisão nos dias em que eu puder treinar.
 
-- Origem: pedido (2026-12-09; referência: plano com "Day 1 … Day 5", "Est. 1h7m, 8 exercícios", "há 5 dias"). Regras: `RN-SAU-TREINO-005`, `-010`. Fluxo: `FL-SAU-TREINO-05`.
+- Origem: pedido (2026-12-09; referência: plano com "Day 1 … Day 5", "Est. 1h7m, 8 exercícios", "há 5 dias"); (decidido em 2026-12-09, SAU-P-03, SAU-P-15). Regras: `RN-SAU-TREINO-005`, `-010`. Fluxo: `FL-SAU-TREINO-05`.
 
 ```gherkin
-Cenário: Plano em sequência
-  Dado que "Guilherme" cria o plano "Força em 5 dias" no modo sequência
-  E adiciona os treinos "Empurrar 1", "Puxar 1", "Pernas 1", "Empurrar 2" e "Puxar 2" como Dia 1 a Dia 5
-  Então a visão geral do plano mostra os cinco dias na ordem, cada um com a duração estimada, o número de exercícios e há quanto tempo foi feito
+Cenário: Plano por estrutura com folgas
+  Dado que "Guilherme" cria o plano "ABC com folga" no modelo por estrutura
+  E monta o ciclo "Treino A, Treino B, Treino C, Folga, Treino A, Treino B, Treino C, Folga"
+  Então a visão geral mostra "Ciclo de 8 dias · 6 treinos, 2 folgas"
+  E cada posição de treino mostra a duração estimada, o número de exercícios e há quanto tempo foi feito
 
-Cenário: Próximo dia na sequência
-  Dado que o último treino concluído do plano foi o Dia 2
-  Então o plano destaca o Dia 3 como "Próximo"
-  E "Iniciar treino" abre o Dia 3
+Cenário: Exemplos de estrutura
+  Esquema do Cenário: ciclo de <tamanho> dias
+    Quando o usuário monta o ciclo <estrutura>
+    Então o ciclo tem <tamanho> posições
+    Exemplos:
+      | estrutura                        | tamanho |
+      | A B C folga A B C folga          | 8       |
+      | A B C D folga A B C D folga      | 10      |
+      | A B C D E                        | 5       |
+
+Cenário: Próximo treino pula a folga
+  Dado que a última posição feita do ciclo foi o Treino C (posição 3)
+  Então o plano mostra a posição 4 como "Folga sugerida" e destaca o Treino A (posição 5) como "Próximo"
+  E "Iniciar treino" abre o Treino A
+
+Cenário: Dias livres
+  Dado que a última sessão do plano foi há 3 dias
+  Então o próximo treino continua sendo o seguinte do ciclo, sem pular posições pelo tempo passado
 
 Cenário: Volta ao início
-  Dado que o último treino concluído do plano foi o último dia
-  Então o próximo é o Dia 1
+  Dado que a última posição feita foi a última de treino do ciclo
+  Então o próximo é o primeiro treino do ciclo
 
-Cenário: Reordenar os dias
-  Quando o usuário arrasta o Dia 4 para a posição 2
-  Então os dias são renumerados na nova ordem e o histórico das sessões não muda
+Cenário: Reordenar o ciclo
+  Quando o usuário arrasta a Folga da posição 4 para a posição 2
+  Então as posições são renumeradas na nova ordem e o histórico das sessões não muda
 
-Cenário: Trocar o modo do plano
-  Dado um plano em sequência
-  Quando o usuário muda para "dias da semana"
-  Então o app pede a atribuição de cada treino a um dia (RF-SAU-TREINO-006) e mantém os treinos
+Cenário: Trocar o modelo do plano
+  Dado um plano por estrutura
+  Quando o usuário muda para o modelo semanal
+  Então o app pede a atribuição de cada treino a um dia da semana (RF-SAU-TREINO-006) e mantém os treinos
 ```
 
 ### RF-SAU-TREINO-011 — Alvo por série
@@ -260,10 +279,12 @@ Cenário: Desfazer superset
 
 Cenário: Descanso do superset
   Dado um superset de dois exercícios
-  Então na execução o descanso só começa depois da série do último exercício do grupo (RN-SAU-EXECUCAO-005)
+  E o descanso de "Rosca direta" é 1:00 e o de "Tríceps corda" é 1:30
+  Então na execução o descanso só começa depois da série do último exercício do grupo
+  E dura 2:30, a soma dos descansos do grupo (RN-SAU-TREINO-013, RN-SAU-EXECUCAO-005)
 ```
 
-### RF-SAU-TREINO-014 — Trocar um exercício do treino por outro equivalente [sugestão SAU-P-17]
+### RF-SAU-TREINO-014 — Trocar um exercício do treino por outro equivalente
 
 **Como** membro adulto, **quero** trocar um exercício por outro que trabalhe os mesmos músculos, **para** adaptar o treino ao equipamento que tenho.
 
@@ -298,7 +319,7 @@ Cenário: Duração estimada
   E, se o usuário informou a duração manualmente, vale a informada
 ```
 
-### RF-SAU-TREINO-016 — Copiar treino ou plano para outro membro da família [sugestão SAU-P-22]
+### RF-SAU-TREINO-016 — Copiar treino ou plano para outro membro da família
 
 **Como** adulto, **quero** copiar um treino ou o plano inteiro para outro membro da família, **para** que meu cônjuge ou meu filho comece a partir dele.
 

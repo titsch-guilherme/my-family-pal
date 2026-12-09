@@ -22,15 +22,15 @@ Membro adulto e administrador (as próprias sessões e, sem delegação, as de o
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | pedido (2026-12-09; referência "Start Workout"); [sugestão SAU-P-16] | rascunho |
+| RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | pedido (2026-12-09; referência "Start Workout"); (decidido em 2026-12-09, SAU-P-16) | rascunho |
 | RF-SAU-EXECUCAO-002 | Registrar série | pedido (2026-12-09; referência "Log Set", "Per DB") | rascunho |
 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | pedido (2026-12-09; referência "+", "Delete") | rascunho |
-| RF-SAU-EXECUCAO-004 | Timer de descanso | pedido (2026-12-09; referência "Rest", "−15s", "+15s", "Skip Rest"); [sugestão SAU-P-20] | rascunho |
+| RF-SAU-EXECUCAO-004 | Timer de descanso | pedido (2026-12-09; referência "Rest", "−15s", "+15s", "Skip Rest"); (decidido em 2026-12-09, SAU-P-20) | rascunho |
 | RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | pedido (2026-12-09; referência barra de progresso, "Swap", "Add exercise") | rascunho |
 | RF-SAU-EXECUCAO-006 | Anotações da sessão | pedido (2026-12-09; referência botão de nota) | rascunho |
-| RF-SAU-EXECUCAO-007 | Resumo do treino concluído | pedido (2026-12-09; referência "Workout Complete": duração, volume, recordes, mapa muscular); [sugestão SAU-P-19], [sugestão SAU-P-21] | rascunho |
+| RF-SAU-EXECUCAO-007 | Resumo do treino concluído | pedido (2026-12-09; referência "Workout Complete": duração, volume, recordes, mapa muscular); (decidido em 2026-12-09, SAU-P-19), (decidido em 2026-12-09, SAU-P-21) | rascunho |
 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | pedido (2026-12-09; referência "End & Save Workout", lixeira) | rascunho |
-| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | derivado; [sugestão SAU-P-24] | rascunho |
+| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | derivado; (decidido em 2026-12-09, SAU-P-24) | rascunho |
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | derivado (contexto familiar); `RN-SAU-TREINO-002` | rascunho |
 
 ## Documentos

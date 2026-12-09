@@ -34,7 +34,7 @@ Dado de **saúde** e, de dependente, também de **dependente**: auditoria minimi
 ## Permissões e limites
 
 - O assistente não controla o timer de descanso nem a navegação da tela.
-- Não recomenda carga, número de séries ou progressão [sugestão SAU-P-14]; usa os valores que o usuário diz ou os sugeridos pela regra `RN-SAU-EXECUCAO-003`.
+- Não recomenda carga, número de séries ou progressão (decidido em 2026-12-09, SAU-P-14); usa os valores que o usuário diz ou os sugeridos pela regra `RN-SAU-EXECUCAO-003`.
 - Valores fora dos limites (`RN-SAU-TREINO-003`) são recusados com a mensagem da regra.
 
 ## O que não é feito pelo assistente

@@ -10,7 +10,7 @@ atualizado: 2026-12-09
 
 Protótipo navegável da área de **treinos** do módulo [`03-saude-e-exercicios`](../../01-requisitos-funcionais/03-saude-e-exercicios/README.md), feito a pedido do responsável em 2026-12-09 para expandir os requisitos e o design de treinos. As funcionalidades de um app de musculação de mercado (JEFIT) serviram de **referência de funcionalidades**: plano com dias, alvo por série, trocar e superset, registro por série com descanso de ±15 s, resumo com volume, recordes e mapa muscular. Marca, imagens, ilustrações, cores e layout são **próprios** do My Family Pal: design system em abeto (ações), sálvia (sucesso e descanso), porcelana (módulo saúde e músculos) e rosé só como acento de conquista; silhuetas desenhadas do zero em formas simples; nenhuma foto ou vídeo de exercício.
 
-Design é nível 4: o protótipo **não cria requisitos**. O que depende de sugestão (`[sugestão SAU-P-NN]`) aparece no selo "A confirmar" da barra do protótipo e na lista abaixo.
+Design é nível 4: o protótipo **não cria requisitos**. As perguntas `SAU-P-NN` que o protótipo desenha foram decididas na revisão r01 do módulo (2026-12-09); o selo da barra do protótipo cita a decisão de cada estado.
 
 ## Como abrir
 
@@ -43,7 +43,7 @@ Componentes novos, em [`design-system/componentes/1-rascunho`](../design-system/
 
 | Requisito | Tela e estado |
 |---|---|
-| RF-SAU-TREINO-010 Plano em sequência | TreinosPlano `visaoGeral`, `vazio` |
+| RF-SAU-TREINO-010 Plano por estrutura (ciclo com folgas) | TreinosPlano `visaoGeral`, `vazio` |
 | RF-SAU-TREINO-011 Alvo por série | TreinosPlano `dia`, `series` |
 | RF-SAU-TREINO-012 Reordenar | TreinosPlano `dia` (alça de arrastar), `acoes` (mover) |
 | RF-SAU-TREINO-013 Superset | TreinosPlano `dia`; ExecucaoTreino `superset` |

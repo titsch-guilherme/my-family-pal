@@ -10,7 +10,7 @@ atualizado: 2026-12-09
 
 Histórico e recordes são dado de saúde: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`. Tela em rascunho: [`BibliotecaExercicios`](../../../../../05-design/telas/1-rascunho/saude-e-exercicios/BibliotecaExercicios/README.md).
 
-### RF-SAU-EXERCICIO-001 — Buscar e filtrar exercícios da biblioteca [sugestão SAU-P-17]
+### RF-SAU-EXERCICIO-001 — Buscar e filtrar exercícios da biblioteca
 
 **Como** membro adulto, **quero** buscar exercícios por nome e filtrar por grupo muscular e equipamento, **para** montar e ajustar meus treinos rápido.
 
@@ -58,7 +58,7 @@ Cenário: Atalho para o histórico
   Então o detalhe mostra o último registro e o 1RM estimado, com o link "Ver histórico"
 ```
 
-### RF-SAU-EXERCICIO-003 — Criar exercício personalizado da família [sugestão SAU-P-17]
+### RF-SAU-EXERCICIO-003 — Criar exercício personalizado da família
 
 **Como** membro adulto, **quero** criar um exercício que não está na biblioteca, **para** registrar o que faço de verdade.
 
@@ -99,7 +99,7 @@ Cenário: Exercício base não é editável
   Então exercícios base não oferecem editar nem excluir; o usuário pode "Duplicar como personalizado"
 ```
 
-### RF-SAU-EXERCICIO-005 — Ver o histórico do exercício de um membro [sugestão SAU-P-18]
+### RF-SAU-EXERCICIO-005 — Ver o histórico do exercício de um membro
 
 **Como** membro adulto, **quero** ver as cargas e repetições que já fiz num exercício e um gráfico da evolução, **para** saber quanto aumentar.
 
@@ -123,7 +123,7 @@ Cenário: Histórico de outro membro
   E um dependente com conta vê só o próprio
 ```
 
-### RF-SAU-EXERCICIO-006 — Recordes pessoais por exercício [sugestão SAU-P-21]
+### RF-SAU-EXERCICIO-006 — Recordes pessoais por exercício
 
 **Como** membro, **quero** saber quando bati um recorde, **para** comemorar a evolução.
 

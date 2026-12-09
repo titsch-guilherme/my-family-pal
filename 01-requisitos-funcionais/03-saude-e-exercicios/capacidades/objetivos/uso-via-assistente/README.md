@@ -18,7 +18,7 @@ Dado de **saúde** e de **dependente**: auditoria minimizada (`RN-IA-LIMITES-010
 | `get_goal` | query | Detalhe e andamento de um objetivo | idem | nenhuma | RF-SAU-OBJETIVO-003 |
 | `create_goal` | command | Cria objetivo (tipo, valor atual, alvo, prazo) | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | nenhuma | RF-SAU-OBJETIVO-002, -007 |
 | `update_goal` | command | Altera alvo, prazo, título ou estado (concluir, arquivar, reativar) | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | nenhuma | RF-SAU-OBJETIVO-004, -005 |
-| `delete_goal` | command | Exclui objetivo e seus registros | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | simples (só registro inicial); **reforçada** se houver outros registros [sugestão SAU-P-12] | RF-SAU-OBJETIVO-006 |
+| `delete_goal` | command | Exclui objetivo e seus registros | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | simples (só registro inicial); **reforçada** se houver outros registros (decidido em 2026-12-09, SAU-P-12) | RF-SAU-OBJETIVO-006 |
 
 ## Exemplos de pedidos
 
@@ -35,7 +35,7 @@ Dado de **saúde** e de **dependente**: auditoria minimizada (`RN-IA-LIMITES-010
 
 - Dependente com conta vinculada: as ferramentas de objetivos só sobre os próprios objetivos (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08: pode criar e alterar).
 - Adultos veem e alteram objetivos de outros adultos (decidido em 2026-12-07, PQ-028 e PQ-144).
-- Para dependentes, o assistente repete o aviso de que não substitui profissional de saúde na criação [sugestão SAU-P-11] e não dá recomendações de saúde.
+- Para dependentes, o assistente repete o aviso de que não substitui profissional de saúde na criação (decidido em 2026-12-09, SAU-P-11) e não dá recomendações de saúde.
 
 ## O que não é feito pelo assistente
 

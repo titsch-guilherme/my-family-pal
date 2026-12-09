@@ -46,7 +46,7 @@ atualizado: 2026-12-09
 
 - Ator principal: membro (o próprio, inclusive dependente com conta).
 - Requisitos: RF-SAU-TREINO-007.
-- Gatilho: toca em "Iniciar treino" [sugestão SAU-P-04].
+- Gatilho: toca em "Iniciar treino" (decidido em 2026-12-09, SAU-P-04).
 
 **Caminho feliz**
 1. O app abre o treino em modo de execução, listando os exercícios.
@@ -76,7 +76,7 @@ atualizado: 2026-12-09
 - Design: [`01-montar-plano`](../../../../../05-design/fluxos/1-rascunho/saude-e-exercicios/01-montar-plano/README.md).
 
 **Caminho feliz**
-1. Em Saúde > Treinos, o usuário vê o plano ativo na **Visão geral**: cada dia com número, nome, duração estimada, número de exercícios e há quanto tempo foi feito; o próximo dia em destaque.
+1. Em Saúde > Treinos, o usuário vê o plano ativo na **Visão geral**: no modelo por estrutura, cada posição do ciclo (treino ou folga) com número, nome, duração estimada, número de exercícios e há quanto tempo foi feito; no modelo semanal, os dias da semana com treino ou folga; o próximo treino em destaque.
 2. Toca num dia e vê o **Detalhe do dia**: exercícios na ordem, com alvos por série e supersets.
 3. Arrasta para reordenar, ou abre o menu de um exercício: **Trocar**, **Superset**, **Mover**, **Remover**.
 4. "Adicionar exercício" abre a biblioteca ([`FL-SAU-EXERCICIO-01`](../../exercicios/fluxos/README.md)).
@@ -84,7 +84,8 @@ atualizado: 2026-12-09
 6. As mudanças são salvas a cada ação, com "Desfazer" no Snackbar.
 
 **Alternativos**
-- A1 — sem plano: estado vazio com "Criar plano" (nome e modo) e "Criar treino avulso".
+- A1 — sem plano: estado vazio com "Criar plano" (nome e modelo: semanal ou por estrutura) e "Criar treino avulso".
+- A4 — "Adicionar folga" (modelo por estrutura): insere uma folga na posição escolhida do ciclo; a folga se move e se remove como um treino.
 - A2 — "Copiar para…": escolhe o membro; confirmação simples dizendo que a cópia é independente (`RN-SAU-TREINO-016`).
 - A3 — remover exercício: sai da lista com "Desfazer" no Snackbar; sem diálogo.
 
