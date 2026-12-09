@@ -1,0 +1,4 @@
+module MFPDesignSystem {
+header "MFPDesignSystem-Swift.h"
+export *
+}

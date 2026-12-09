@@ -47,21 +47,23 @@ public enum LegalPage: String, Sendable {
     case deleteAccount = "delete-account"
 }
 
-/// Links legais do mesmo ambiente, na versão pt-BR enquanto o app só tem pt-BR (RF-LND-LEGAL-001/-002):
-/// `https://dev.my-family-pal.com/pt-br/terms/`.
+/// Links legais do mesmo ambiente no idioma do app (RF-LND-LEGAL-001/-002): en-US sem prefixo
+/// (`https://dev.my-family-pal.com/terms/`), pt-BR sob `/pt-br/`.
 public struct LegalLinks: Sendable, Equatable {
     public let terms: URL
     public let privacy: URL
     /// Seção sobre dados de dependentes, alvo do aviso ao marcar "É dependente" (RN-LND-LEGAL-007).
     public let dependents: URL
 
-    public init(environment: AppEnvironment) {
-        terms = Self.url(environment, .terms)
-        privacy = Self.url(environment, .privacy)
-        dependents = Self.url(environment, .privacy, anchor: "dependents")
+    public init(environment: AppEnvironment, language: String = Locale.preferredLanguages.first ?? "en") {
+        terms = Self.url(environment, .terms, language: language)
+        privacy = Self.url(environment, .privacy, language: language)
+        dependents = Self.url(environment, .privacy, anchor: "dependents", language: language)
     }
 
-    public static func url(_ environment: AppEnvironment, _ page: LegalPage, anchor: String? = nil) -> URL {
-        URL(string: "\(environment.baseURL.absoluteString)/pt-br/\(page.rawValue)/" + (anchor.map { "#\($0)" } ?? ""))!
+    public static func url(_ environment: AppEnvironment, _ page: LegalPage, anchor: String? = nil,
+                           language: String = Locale.preferredLanguages.first ?? "en") -> URL {
+        let prefix = language.hasPrefix("pt") ? "/pt-br" : ""
+        return URL(string: "\(environment.baseURL.absoluteString)\(prefix)/\(page.rawValue)/" + (anchor.map { "#\($0)" } ?? ""))!
     }
 }

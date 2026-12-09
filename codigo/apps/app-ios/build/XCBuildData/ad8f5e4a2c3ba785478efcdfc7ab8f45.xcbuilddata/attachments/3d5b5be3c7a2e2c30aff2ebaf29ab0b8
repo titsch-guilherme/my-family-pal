@@ -1,0 +1,4 @@
+module MFPFeatureRecipes {
+header "MFPFeatureRecipes-Swift.h"
+export *
+}

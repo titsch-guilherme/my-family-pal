@@ -1,0 +1,16 @@
+{
+  "" : {
+    "const-values" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPConfig-t.build/Objects-normal/arm64/MFPConfig-primary.swiftconstvalues",
+    "dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPConfig-t.build/Objects-normal/arm64/MFPConfig-primary.d",
+    "diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPConfig-t.build/Objects-normal/arm64/MFPConfig-primary.dia",
+    "emit-module-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPConfig-t.build/Objects-normal/arm64/MFPConfig-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPConfig-t.build/Objects-normal/arm64/MFPConfig-primary-emit-module.dia",
+    "pch" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPConfig-t.build/Objects-normal/arm64/MFPConfig-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPConfig-t.build/Objects-normal/arm64/MFPConfig-primary.swiftdeps"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/Sources/MFPConfig/Config.swift" : {
+    "index-unit-output-path" : "/Core.build/Release-iphonesimulator/MFPConfig-t.build/Objects-normal/arm64/Config.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPConfig-t.build/Objects-normal/arm64/Config.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPConfig-t.build/Objects-normal/arm64/Config.o"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "" : {
+    "const-values" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/MFPDesignSystem-primary.swiftconstvalues",
+    "dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/MFPDesignSystem-primary.d",
+    "diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/MFPDesignSystem-primary.dia",
+    "emit-module-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/MFPDesignSystem-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/MFPDesignSystem-primary-emit-module.dia",
+    "pch" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/MFPDesignSystem-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/MFPDesignSystem-primary.swiftdeps"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Components.swift" : {
+    "index-unit-output-path" : "/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/Components.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/Components.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/Components.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Display.swift" : {
+    "index-unit-output-path" : "/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/Display.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/Display.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/Display.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Tokens.swift" : {
+    "index-unit-output-path" : "/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/Tokens.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/Tokens.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPDesignSystem-t.build/Objects-normal/arm64/Tokens.o"
+  }
+}

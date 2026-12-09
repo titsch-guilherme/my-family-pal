@@ -1,0 +1,4 @@
+module MFPStorage {
+header "MFPStorage-Swift.h"
+export *
+}

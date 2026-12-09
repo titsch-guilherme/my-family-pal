@@ -7,7 +7,7 @@ import UIKit
 // Peças compartilhadas pelas telas de família: confirmações, diálogo de nome, folha de compartilhamento e aviso rápido.
 
 func formatDate(_ date: Date) -> String {
-    date.formatted(.dateTime.day().month(.wide).locale(Locale(identifier: "pt_BR")))
+    date.formatted(.dateTime.day().month(.wide).locale(Locale(identifier: T.portuguese ? "pt_BR" : "en_US")))
 }
 
 func errorText(_ error: FamilyError?) -> String? {

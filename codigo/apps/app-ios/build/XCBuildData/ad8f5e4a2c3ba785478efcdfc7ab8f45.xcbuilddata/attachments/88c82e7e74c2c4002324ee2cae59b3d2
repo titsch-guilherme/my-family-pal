@@ -1,0 +1,36 @@
+{
+  "" : {
+    "const-values" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/MFPFeatureGoals-primary.swiftconstvalues",
+    "dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/MFPFeatureGoals-primary.d",
+    "diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/MFPFeatureGoals-primary.dia",
+    "emit-module-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/MFPFeatureGoals-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/MFPFeatureGoals-primary-emit-module.dia",
+    "pch" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/MFPFeatureGoals-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/MFPFeatureGoals-primary.swiftdeps"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/Sources/MFPFeatureGoals/Adapters/Inbound/GoalsPlaceholderView.swift" : {
+    "index-unit-output-path" : "/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/GoalsPlaceholderView.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/GoalsPlaceholderView.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/GoalsPlaceholderView.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/Sources/MFPFeatureGoals/Adapters/Outbound/FakeGoalsRepository.swift" : {
+    "index-unit-output-path" : "/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/FakeGoalsRepository.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/FakeGoalsRepository.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/FakeGoalsRepository.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/Sources/MFPFeatureGoals/Application/LoadGoalsOverview.swift" : {
+    "index-unit-output-path" : "/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/LoadGoalsOverview.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/LoadGoalsOverview.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/LoadGoalsOverview.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/Sources/MFPFeatureGoals/DI/GoalsModule.swift" : {
+    "index-unit-output-path" : "/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/GoalsModule.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/GoalsModule.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/GoalsModule.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/Sources/MFPFeatureGoals/Domain/GoalsOverview.swift" : {
+    "index-unit-output-path" : "/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/GoalsOverview.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/GoalsOverview.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Goals/build/MFPFeatureGoals.build/Release-iphonesimulator/MFPFeatureGoals-t.build/Objects-normal/x86_64/GoalsOverview.o"
+  }
+}

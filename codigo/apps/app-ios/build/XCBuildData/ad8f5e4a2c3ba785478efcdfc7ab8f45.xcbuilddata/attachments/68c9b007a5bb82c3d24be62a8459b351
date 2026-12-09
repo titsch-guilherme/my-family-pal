@@ -1,0 +1,36 @@
+{
+  "" : {
+    "const-values" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/MFPFeatureRecipes-primary.swiftconstvalues",
+    "dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/MFPFeatureRecipes-primary.d",
+    "diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/MFPFeatureRecipes-primary.dia",
+    "emit-module-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/MFPFeatureRecipes-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/MFPFeatureRecipes-primary-emit-module.dia",
+    "pch" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/MFPFeatureRecipes-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/MFPFeatureRecipes-primary.swiftdeps"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/Sources/MFPFeatureRecipes/Adapters/Inbound/RecipesPlaceholderView.swift" : {
+    "index-unit-output-path" : "/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/RecipesPlaceholderView.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/RecipesPlaceholderView.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/RecipesPlaceholderView.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/Sources/MFPFeatureRecipes/Adapters/Outbound/FakeRecipesRepository.swift" : {
+    "index-unit-output-path" : "/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/FakeRecipesRepository.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/FakeRecipesRepository.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/FakeRecipesRepository.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/Sources/MFPFeatureRecipes/Application/LoadRecipesOverview.swift" : {
+    "index-unit-output-path" : "/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/LoadRecipesOverview.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/LoadRecipesOverview.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/LoadRecipesOverview.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/Sources/MFPFeatureRecipes/DI/RecipesModule.swift" : {
+    "index-unit-output-path" : "/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/RecipesModule.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/RecipesModule.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/RecipesModule.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/Sources/MFPFeatureRecipes/Domain/RecipesOverview.swift" : {
+    "index-unit-output-path" : "/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/RecipesOverview.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/RecipesOverview.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Recipes/build/MFPFeatureRecipes.build/Release-iphonesimulator/MFPFeatureRecipes-t.build/Objects-normal/arm64/RecipesOverview.o"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "" : {
+    "const-values" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/MFPFeatureWorkouts-primary.swiftconstvalues",
+    "dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/MFPFeatureWorkouts-primary.d",
+    "diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/MFPFeatureWorkouts-primary.dia",
+    "emit-module-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/MFPFeatureWorkouts-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/MFPFeatureWorkouts-primary-emit-module.dia",
+    "pch" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/MFPFeatureWorkouts-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/MFPFeatureWorkouts-primary.swiftdeps"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/Sources/MFPFeatureWorkouts/Adapters/Inbound/WorkoutsPlaceholderView.swift" : {
+    "index-unit-output-path" : "/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/WorkoutsPlaceholderView.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/WorkoutsPlaceholderView.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/WorkoutsPlaceholderView.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/Sources/MFPFeatureWorkouts/Adapters/Outbound/FakeWorkoutsRepository.swift" : {
+    "index-unit-output-path" : "/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/FakeWorkoutsRepository.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/FakeWorkoutsRepository.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/FakeWorkoutsRepository.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/Sources/MFPFeatureWorkouts/Application/LoadWorkoutsOverview.swift" : {
+    "index-unit-output-path" : "/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/LoadWorkoutsOverview.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/LoadWorkoutsOverview.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/LoadWorkoutsOverview.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/Sources/MFPFeatureWorkouts/DI/WorkoutsModule.swift" : {
+    "index-unit-output-path" : "/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/WorkoutsModule.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/WorkoutsModule.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/WorkoutsModule.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/Sources/MFPFeatureWorkouts/Domain/WorkoutsOverview.swift" : {
+    "index-unit-output-path" : "/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/WorkoutsOverview.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/WorkoutsOverview.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Workouts/build/MFPFeatureWorkouts.build/Release-iphonesimulator/MFPFeatureWorkouts-t.build/Objects-normal/x86_64/WorkoutsOverview.o"
+  }
+}

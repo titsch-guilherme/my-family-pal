@@ -1,0 +1,4 @@
+module MFPFeatureWorkouts {
+header "MFPFeatureWorkouts-Swift.h"
+export *
+}

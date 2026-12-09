@@ -1,0 +1,16 @@
+{
+  "" : {
+    "const-values" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPAuth-t.build/Objects-normal/x86_64/MFPAuth-primary.swiftconstvalues",
+    "dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPAuth-t.build/Objects-normal/x86_64/MFPAuth-primary.d",
+    "diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPAuth-t.build/Objects-normal/x86_64/MFPAuth-primary.dia",
+    "emit-module-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPAuth-t.build/Objects-normal/x86_64/MFPAuth-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPAuth-t.build/Objects-normal/x86_64/MFPAuth-primary-emit-module.dia",
+    "pch" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPAuth-t.build/Objects-normal/x86_64/MFPAuth-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPAuth-t.build/Objects-normal/x86_64/MFPAuth-primary.swiftdeps"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/Sources/MFPAuth/Auth.swift" : {
+    "index-unit-output-path" : "/Core.build/Release-iphonesimulator/MFPAuth-t.build/Objects-normal/x86_64/Auth.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPAuth-t.build/Objects-normal/x86_64/Auth.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPAuth-t.build/Objects-normal/x86_64/Auth.o"
+  }
+}

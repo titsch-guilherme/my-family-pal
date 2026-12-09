@@ -118,9 +118,13 @@ import Testing
 
     @Test("[RF-LND-LEGAL-002] C02 os links do aceite abrem as páginas públicas do mesmo ambiente")
     func legalLinks() {
-        let dev = LegalLinks(environment: .dev)
+        let dev = LegalLinks(environment: .dev, language: "pt-BR")
         #expect(dev.terms.absoluteString == "https://dev.my-family-pal.com/pt-br/terms/")
         #expect(dev.privacy.absoluteString == "https://dev.my-family-pal.com/pt-br/privacy/")
-        #expect(LegalLinks(environment: .prod).terms.absoluteString == "https://my-family-pal.com/pt-br/terms/")
+        #expect(LegalLinks(environment: .prod, language: "pt-BR").terms.absoluteString == "https://my-family-pal.com/pt-br/terms/")
+        // en-US is the primary language: no prefix.
+        let en = LegalLinks(environment: .dev, language: "en-US")
+        #expect(en.terms.absoluteString == "https://dev.my-family-pal.com/terms/")
+        #expect(en.privacy.absoluteString == "https://dev.my-family-pal.com/privacy/")
     }
 }

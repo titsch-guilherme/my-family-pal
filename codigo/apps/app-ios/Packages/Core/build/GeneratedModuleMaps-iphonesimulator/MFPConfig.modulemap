@@ -1,0 +1,4 @@
+module MFPConfig {
+header "MFPConfig-Swift.h"
+export *
+}

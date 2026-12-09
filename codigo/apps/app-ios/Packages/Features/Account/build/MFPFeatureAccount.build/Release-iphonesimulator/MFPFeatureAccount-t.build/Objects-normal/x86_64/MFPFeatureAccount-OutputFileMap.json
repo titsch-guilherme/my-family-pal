@@ -1,0 +1,46 @@
+{
+  "" : {
+    "const-values" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/MFPFeatureAccount-primary.swiftconstvalues",
+    "dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/MFPFeatureAccount-primary.d",
+    "diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/MFPFeatureAccount-primary.dia",
+    "emit-module-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/MFPFeatureAccount-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/MFPFeatureAccount-primary-emit-module.dia",
+    "pch" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/MFPFeatureAccount-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/MFPFeatureAccount-primary.swiftdeps"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/Sources/MFPFeatureAccount/Adapters/Inbound/AccountModels.swift" : {
+    "index-unit-output-path" : "/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/AccountModels.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/AccountModels.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/AccountModels.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/Sources/MFPFeatureAccount/Adapters/Inbound/AccountViews.swift" : {
+    "index-unit-output-path" : "/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/AccountViews.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/AccountViews.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/AccountViews.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/Sources/MFPFeatureAccount/Adapters/Inbound/Strings.swift" : {
+    "index-unit-output-path" : "/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/Strings.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/Strings.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/Strings.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/Sources/MFPFeatureAccount/Adapters/Outbound/AccountGateways.swift" : {
+    "index-unit-output-path" : "/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/AccountGateways.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/AccountGateways.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/AccountGateways.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/Sources/MFPFeatureAccount/Application/AccountUseCases.swift" : {
+    "index-unit-output-path" : "/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/AccountUseCases.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/AccountUseCases.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/AccountUseCases.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/Sources/MFPFeatureAccount/DI/AccountModule.swift" : {
+    "index-unit-output-path" : "/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/AccountModule.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/AccountModule.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/AccountModule.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/Sources/MFPFeatureAccount/Domain/Account.swift" : {
+    "index-unit-output-path" : "/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/Account.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/Account.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Features/Account/build/MFPFeatureAccount.build/Release-iphonesimulator/MFPFeatureAccount-t.build/Objects-normal/x86_64/Account.o"
+  }
+}

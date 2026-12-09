@@ -1,0 +1,21 @@
+{
+  "" : {
+    "const-values" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPNetworking-t.build/Objects-normal/x86_64/MFPNetworking-primary.swiftconstvalues",
+    "dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPNetworking-t.build/Objects-normal/x86_64/MFPNetworking-primary.d",
+    "diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPNetworking-t.build/Objects-normal/x86_64/MFPNetworking-primary.dia",
+    "emit-module-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPNetworking-t.build/Objects-normal/x86_64/MFPNetworking-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPNetworking-t.build/Objects-normal/x86_64/MFPNetworking-primary-emit-module.dia",
+    "pch" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPNetworking-t.build/Objects-normal/x86_64/MFPNetworking-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPNetworking-t.build/Objects-normal/x86_64/MFPNetworking-primary.swiftdeps"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/Sources/MFPNetworking/APIClient.swift" : {
+    "index-unit-output-path" : "/Core.build/Release-iphonesimulator/MFPNetworking-t.build/Objects-normal/x86_64/APIClient.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPNetworking-t.build/Objects-normal/x86_64/APIClient.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPNetworking-t.build/Objects-normal/x86_64/APIClient.o"
+  },
+  "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/Sources/MFPNetworking/Middlewares.swift" : {
+    "index-unit-output-path" : "/Core.build/Release-iphonesimulator/MFPNetworking-t.build/Objects-normal/x86_64/Middlewares.o",
+    "llvm-bc" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPNetworking-t.build/Objects-normal/x86_64/Middlewares.bc",
+    "object" : "/Users/jessicatitschkoski/projects/myfamilypal/.claude/worktrees/stoic-aryabhata-51aca2/codigo/apps/app-ios/Packages/Core/build/Core.build/Release-iphonesimulator/MFPNetworking-t.build/Objects-normal/x86_64/Middlewares.o"
+  }
+}

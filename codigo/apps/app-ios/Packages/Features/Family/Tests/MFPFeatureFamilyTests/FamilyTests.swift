@@ -366,6 +366,7 @@ struct World {
 
     @Test("[RF-LND-LEGAL-001] C02 o aviso de dependente leva à seção sobre dependentes da política")
     func dependentsLink() {
-        #expect(LegalLinks(environment: .dev).dependents.absoluteString == "https://dev.my-family-pal.com/pt-br/privacy/#dependents")
+        #expect(LegalLinks(environment: .dev, language: "pt-BR").dependents.absoluteString == "https://dev.my-family-pal.com/pt-br/privacy/#dependents")
+        #expect(LegalLinks(environment: .dev, language: "en-US").dependents.absoluteString == "https://dev.my-family-pal.com/privacy/#dependents")
     }
 }
