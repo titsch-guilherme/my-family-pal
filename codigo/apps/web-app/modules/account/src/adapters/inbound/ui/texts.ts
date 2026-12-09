@@ -1,5 +1,16 @@
-// Texts of the account screens (pt-BR), from the approved prototypes (Termos, Login, PerfilAdulto).
-export const t = {
+// Texts of the account screens in pt-BR and en-US (primary), from the approved prototypes (Termos, Login,
+// PerfilAdulto). `t` follows the UI language (`<html lang>`, RNF-I18N-001).
+import { localized } from '@mfp/web-navigation';
+
+type Catalog<T> = T extends string
+  ? string
+  : T extends (...args: infer A) => infer R
+    ? (...args: A) => Catalog<R>
+    : T extends readonly unknown[]
+      ? { readonly [I in keyof T]: Catalog<T[I]> }
+      : { readonly [K in keyof T]: Catalog<T[K]> };
+
+const ptBR = {
   start: { loading: 'Abrindo sua conta', error: 'Não foi possível abrir sua conta', retry: 'Tentar de novo' },
   terms: {
     brand: 'My Family Pal',
@@ -36,3 +47,43 @@ export const t = {
     cancel: 'Cancelar',
   },
 } as const;
+
+const enUS: Catalog<typeof ptBR> = {
+  start: { loading: 'Opening your account', error: "Couldn't open your account", retry: 'Try again' },
+  terms: {
+    brand: 'My Family Pal',
+    hello: (name: string) => `Hi, ${name}`,
+    title: 'Before you start',
+    lead: 'To create your account, read and accept the Terms of Use and the Privacy Policy.',
+    terms: 'Terms of Use',
+    policy: 'Privacy Policy',
+    version: 'Version 1',
+    pending: 'The texts of the terms and the policy are still being written (PQ-051). Each link opens the full document; the app records the accepted version and the date.',
+    accept: 'Accept and create account',
+    accepting: 'Creating account…',
+    refuse: "I don't accept",
+    refusedTitle: 'Account not created',
+    refusedBody: "You can't use the app without accepting the terms. You can sign in again whenever you want.",
+    backToStart: 'Back to start',
+    error: "Couldn't create the account. Check your connection and try again.",
+  },
+  profile: {
+    title: 'Your profile',
+    noFamily: 'No family',
+    createFamily: 'Create your family',
+    signOut: 'Sign out',
+    signOutTitle: 'Sign out on this device?',
+    signOutBody: 'You can sign in again with the same Google account whenever you want.',
+    deleteAccount: 'Delete account',
+    deleteTitle: 'Delete your account?',
+    deleteItems: ['Your account and the data linked to it will be deleted.', 'You lose access on every device and in the assistant.', "This can't be undone."],
+    deleteConfirm: 'Delete my account',
+    reauthTitle: "Confirm it's you",
+    reauthBody: 'For security, sign in again with your Google account and repeat the deletion right after.',
+    reauthConfirm: 'Sign in again',
+    error: "Couldn't finish. Check your connection and try again.",
+    cancel: 'Cancel',
+  },
+};
+
+export const t: Catalog<typeof ptBR> = localized<Catalog<typeof ptBR>>({ 'pt-BR': ptBR, 'en-US': enUS });

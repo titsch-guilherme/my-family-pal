@@ -8,12 +8,16 @@ import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, useParams } from 'react-router';
 import { safeReturnTo } from '../src/auth/auth-pages.tsx';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AppRoutes } from '../src/app/App.tsx';
 import { RemoteRegistryProvider } from '../src/remotes/remote-context.tsx';
 import { createRemoteRegistry, type RemoteLoader } from '../src/remotes/remote-registry.ts';
 
 afterEach(cleanup);
+// Scenarios below are written against pt-BR; the en-US block at the end covers the primary language.
+beforeEach(() => {
+  document.documentElement.lang = 'pt-BR';
+});
 
 function InvitePage() {
   return <p>convite {useParams().token}</p>;
@@ -110,5 +114,21 @@ describe('shell', () => {
     expect(safeReturnTo(null)).toBe('/account/start');
     expect(safeReturnTo('//evil.example')).toBe('/account/start');
     expect(safeReturnTo('/invite/tok')).toBe('/invite/tok');
+  });
+});
+
+describe('shell em en-US (idioma primário, RNF-I18N-001)', () => {
+  beforeEach(() => {
+    document.documentElement.lang = 'en-US';
+  });
+
+  it('login, navegação e remote indisponível em inglês', async () => {
+    await renderShell('/family', { anonymous: true });
+    expect(await screen.findByRole('button', { name: 'Continue with Google' })).toBeTruthy();
+    cleanup();
+    await renderShell('/menu', { broken: ['menu'] });
+    expect((await screen.findByRole('alert')).textContent).toContain('Menu is unavailable right now');
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeTruthy();
   });
 });

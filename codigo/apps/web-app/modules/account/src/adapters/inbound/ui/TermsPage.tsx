@@ -2,7 +2,7 @@
 // with the accepted version; refusing signs out and nothing is created.
 import { Banner, Button, Card, EmptyState, ListItem } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
-import { legalHref, routes } from '@mfp/web-navigation';
+import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -52,10 +52,10 @@ export function TermsPage() {
       <Card>
         <ul className="mfp-list mfp-list--divided">
           <li>
-            <ListItem as="a" href={legalHref('terms', 'pt-BR')} target="_blank" rel="noreferrer" title={t.terms.terms} meta={t.terms.version} chevron />
+            <ListItem as="a" href={legalHref('terms', uiLocale())} target="_blank" rel="noreferrer" title={t.terms.terms} meta={t.terms.version} chevron />
           </li>
           <li>
-            <ListItem as="a" href={legalHref('privacy', 'pt-BR')} target="_blank" rel="noreferrer" title={t.terms.policy} meta={t.terms.version} chevron />
+            <ListItem as="a" href={legalHref('privacy', uiLocale())} target="_blank" rel="noreferrer" title={t.terms.policy} meta={t.terms.version} chevron />
           </li>
         </ul>
       </Card>

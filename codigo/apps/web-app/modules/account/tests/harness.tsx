@@ -8,6 +8,9 @@ import { createFakeAccountGateway, createFakeAccountState, type FakeAccountState
 import { AccountDependenciesProvider } from '../src/di/account-dependencies.tsx';
 import accountModule from '../src/module.tsx';
 
+// These scenarios are written against the pt-BR texts; rf-*-en-us tests cover en-US, the primary language.
+document.documentElement.lang = 'pt-BR';
+
 function Where() {
   return <p data-testid="where">{useLocation().pathname}</p>;
 }

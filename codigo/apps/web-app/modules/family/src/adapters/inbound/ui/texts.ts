@@ -1,7 +1,11 @@
-// Texts of the family screens (pt-BR), from the approved prototypes in 05-design/telas/3-aprovado/identidade-e-familia.
-// One resource object so the en-US catalog can be added next to it (05-design/design-system/internacionalizacao.md).
+// Texts of the family screens in pt-BR and en-US (primary), from the approved prototypes in
+// 05-design/telas/3-aprovado/identidade-e-familia. `t` follows the UI language (`<html lang>`, RNF-I18N-001).
+import { localized, uiLocale, type SiteLocale } from '@mfp/web-navigation';
+import type { Catalog } from './catalog.ts';
+import { EN_US } from './texts.en-US.ts';
 
-export const t = {
+const ptBR = {
+  member: { notFound: 'Membro não encontrado', notFoundBody: 'Ele pode ter saído da família.' },
   common: {
     cancel: 'Cancelar',
     save: 'Salvar',
@@ -279,5 +283,13 @@ export const t = {
   },
 } as const;
 
-const DATE = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long' });
-export const formatDate = (iso: string): string => DATE.format(new Date(iso));
+export type FamilyTexts = Catalog<typeof ptBR>;
+
+export const t: FamilyTexts = localized<FamilyTexts>({ 'pt-BR': ptBR, 'en-US': EN_US });
+
+const DATES: Record<SiteLocale, Intl.DateTimeFormat> = {
+  'pt-BR': new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long' }),
+  'en-US': new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long' }),
+};
+/** "14 de dezembro" in pt-BR, "December 14" in en-US. */
+export const formatDate = (iso: string): string => DATES[uiLocale()].format(new Date(iso));

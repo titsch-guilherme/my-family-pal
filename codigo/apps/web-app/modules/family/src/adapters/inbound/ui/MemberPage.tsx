@@ -16,7 +16,7 @@ import {
   useSnackbar,
 } from '@mfp/ui';
 import { useSessionProvider } from '@mfp/web-auth/react';
-import { routes } from '@mfp/web-navigation';
+import { routes, tr } from '@mfp/web-navigation';
 import { useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
@@ -631,7 +631,7 @@ function PendingMember({ family, invites, profile, confirm, closeDialog, share, 
         </div>
       </div>
       {invite ? (
-        <ActionDock role="group" aria-label="Ação principal">
+        <ActionDock role="group" aria-label={tr('Ação principal', 'Main action')}>
           <Button size="lg" busy={renew.busy} icon={<ShareIcon />} onClick={() => void primary()}>
             {expired ? t.pending.renew : t.pending.shareAgain}
           </Button>
@@ -655,7 +655,7 @@ export function MemberPage() {
   const [dialog, setDialog] = useState<ConfirmSpec | null>(null);
   const [shared, setShared] = useState<{ name: string; url: string | null; validityDays?: number; title?: string } | null>(null);
 
-  if (profile.error) return <EmptyState role="alert" title="Membro não encontrado" body="Ele pode ter saído da família." actions={<Link className="mfp-button mfp-button--outline" to={routes.family.root()}>{t.common.backToFamily}</Link>} />;
+  if (profile.error) return <EmptyState role="alert" title={t.member.notFound} body={t.member.notFoundBody} actions={<Link className="mfp-button mfp-button--outline" to={routes.family.root()}>{t.common.backToFamily}</Link>} />;
   if (!viewer || !summary.data || !members.data || !profile.data || (viewer.isAdmin && !invites.data)) return <ProgressBar label={t.common.loading} />;
 
   const shared$: Shared = {

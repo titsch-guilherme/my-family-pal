@@ -60,3 +60,21 @@ export type LegalPage = 'privacy' | 'terms' | 'delete-account';
  */
 export const legalHref = (page: LegalPage, locale: SiteLocale, anchor?: string): string =>
   `${LOCALE_PREFIX[locale]}/${page}/${anchor ? `#${anchor}` : ''}`;
+
+/**
+ * Language of the web-app UI, read when the text is rendered: the shell writes it to `<html lang>` at start
+ * (RN-LND-IDIOMA-007); without it, the browser languages. en-US is the primary language (RNF-I18N-001).
+ */
+export function uiLocale(doc: Document | undefined = globalThis.document, nav: Navigator | undefined = globalThis.navigator): SiteLocale {
+  const lang = doc?.documentElement?.lang;
+  if (isSiteLocale(lang)) return lang;
+  return preferredLocale(nav ? (nav.languages ?? [nav.language]) : []);
+}
+
+/** Picks the text of the current UI language. For short texts that live next to the code (skeletons, shell). */
+export const tr = (ptBR: string, enUS: string): string => (uiLocale() === 'pt-BR' ? ptBR : enUS);
+
+/** Catalog of the current UI language, resolved on every read so a test or the shell can change `<html lang>`. */
+export function localized<T extends object>(catalogs: Readonly<Record<SiteLocale, T>>): T {
+  return new Proxy({} as T, { get: (_target, key) => catalogs[uiLocale()][key as keyof T] });
+}

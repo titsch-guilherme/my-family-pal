@@ -26,4 +26,7 @@ export {
   type SiteLocale,
   legalHref,
   type LegalPage,
+  uiLocale,
+  tr,
+  localized,
 } from './site-locale.ts';

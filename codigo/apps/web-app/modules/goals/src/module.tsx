@@ -1,6 +1,6 @@
 // Exposto como `./Module` (Module Federation). Contrato: FeatureModule de @mfp/web-navigation/react.
 
-import { routes } from '@mfp/web-navigation';
+import { routes, tr } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
 import { GoalsPage } from './adapters/inbound/ui/GoalsPage.tsx';
@@ -8,7 +8,9 @@ import { GoalsDependenciesProvider } from './di/goals-dependencies.tsx';
 
 const goalsModule: FeatureModule<'goals'> = {
   id: 'goals',
-  title: 'Objetivos',
+  get title() {
+    return tr('Objetivos', 'Goals');
+  },
   routes: [
     {
       path: 'goals',
@@ -20,7 +22,7 @@ const goalsModule: FeatureModule<'goals'> = {
       children: [{ index: true, element: <GoalsPage /> }],
     },
   ],
-  navItems: [{ id: 'goals', moduleId: 'goals', label: 'Objetivos', to: routes.goals.root(), icon: 'goal', order: 80, placement: 'secondary', accent: 'saude' }],
+  navItems: [{ id: 'goals', moduleId: 'goals', get label() { return tr('Objetivos', 'Goals'); }, to: routes.goals.root(), icon: 'goal', order: 80, placement: 'secondary', accent: 'saude' }],
 };
 
 export default goalsModule;

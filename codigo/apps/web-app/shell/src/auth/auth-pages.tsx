@@ -1,6 +1,6 @@
 import { Banner, Button, EmptyState } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
-import { routes } from '@mfp/web-navigation';
+import { routes, tr } from '@mfp/web-navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router';
 
@@ -8,16 +8,22 @@ import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-route
 export function RequireSession(props: { readonly children?: ReactNode }) {
   const { status } = useSession();
   const location = useLocation();
-  if (status === 'unknown') return <p role="status">Verificando sua sessão…</p>;
+  if (status === 'unknown') return <p role="status">{tr('Verificando sua sessão…', 'Checking your session…')}</p>;
   if (status === 'anonymous') return <Navigate to={routes.auth.signIn(`${location.pathname}${location.search}`)} replace />;
   return props.children;
 }
 
 /** Error states of the Login screen (approved prototype): `?error=` set by the callback. */
 const SIGN_IN_ERRORS = {
-  failed: { title: 'Não foi possível entrar. Tente de novo.' },
-  expired: { title: 'Sua sessão terminou. Entre de novo.' },
-  restricted: { title: 'Ambiente restrito', body: 'Esta conta não foi convidada para o ambiente de desenvolvimento.' },
+  get failed() {
+    return { title: tr('Não foi possível entrar. Tente de novo.', "Couldn't sign in. Try again.") };
+  },
+  get expired() {
+    return { title: tr('Sua sessão terminou. Entre de novo.', 'Your session ended. Sign in again.') };
+  },
+  get restricted() {
+    return { title: tr('Ambiente restrito', 'Restricted environment'), body: tr('Esta conta não foi convidada para o ambiente de desenvolvimento.', "This account wasn't invited to the development environment.") };
+  },
 } as const;
 
 /** Login no web-app (RF-IDF-AUTH-009): "Continuar com Google"; the destination comes from `/account/start`. */
@@ -52,9 +58,9 @@ export function SignInPage() {
               session.signIn({ returnTo }).finally(() => setBusy(false));
             }}
           >
-            {busy ? 'Entrando…' : 'Continuar com Google'}
+            {busy ? tr('Entrando…', 'Signing in…') : tr('Continuar com Google', 'Continue with Google')}
           </Button>
-          <p className="mfp-text-body-sm mfp-text-secondary">Tem um convite? Abra o link recebido.</p>
+          <p className="mfp-text-body-sm mfp-text-secondary">{tr('Tem um convite? Abra o link recebido.', 'Have an invite? Open the link you received.')}</p>
           <p className="mfp-text-body-sm mfp-text-secondary">
             Ao continuar, você concorda com os{' '}
             <a className="mfp-link" href="/terms" target="_blank" rel="noreferrer">
@@ -94,13 +100,13 @@ export function AuthCallbackPage() {
       });
   }, [session, navigate]);
 
-  if (!failed) return <p role="status">Concluindo login…</p>;
+  if (!failed) return <p role="status">{tr('Concluindo login…', 'Finishing sign-in…')}</p>;
   return (
     <EmptyState
       role="alert"
       tone="danger"
-      title="Não foi possível concluir o login"
-      actions={<Button onClick={() => navigate(routes.auth.signIn(), { replace: true })}>Tentar de novo</Button>}
+      title={tr('Não foi possível concluir o login', "Couldn't finish signing in")}
+      actions={<Button onClick={() => navigate(routes.auth.signIn(), { replace: true })}>{tr('Tentar de novo', 'Try again')}</Button>}
     />
   );
 }

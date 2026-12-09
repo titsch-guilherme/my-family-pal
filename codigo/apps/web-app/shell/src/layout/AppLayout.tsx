@@ -3,7 +3,7 @@
 // (.mfp-shell em mfp-components.css) cuida da grade; aqui escolhemos o componente de navegação.
 
 import { useWindowSizeClass } from '@mfp/ui';
-import { arrangeNavItems, type NavItem } from '@mfp/web-navigation';
+import { arrangeNavItems, type NavItem, tr } from '@mfp/web-navigation';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { useRemoteStates } from '../remotes/remote-context.tsx';
 import { NavGlyph } from './NavGlyph.tsx';
@@ -42,7 +42,7 @@ export function AppLayout() {
   return (
     <div className="mfp-app mfp-shell">
       {sizeClass === 'compact' ? null : (
-        <nav className={expanded ? 'mfp-nav-rail mfp-nav-rail--expanded' : 'mfp-nav-rail'} aria-label="Navegação principal">
+        <nav className={expanded ? 'mfp-nav-rail mfp-nav-rail--expanded' : 'mfp-nav-rail'} aria-label={tr('Navegação principal', 'Main navigation')}>
           {(expanded ? [...primary, ...secondary] : primary).map((item) => (
             <NavLink key={item.id} to={item.to} className="mfp-nav-rail__item" data-module={item.accent}>
               <span className="mfp-nav-rail__icon">
@@ -59,7 +59,7 @@ export function AppLayout() {
         </div>
       </main>
       {sizeClass === 'compact' ? (
-        <nav className="mfp-tab-bar" aria-label="Navegação principal">
+        <nav className="mfp-tab-bar" aria-label={tr('Navegação principal', 'Main navigation')}>
           {primary.map((item) => (
             <NavLink key={item.id} to={item.to} className="mfp-tab-bar__item" data-module={item.accent}>
               <span className="mfp-tab-bar__icon">

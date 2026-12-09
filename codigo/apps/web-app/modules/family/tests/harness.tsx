@@ -10,6 +10,9 @@ import { FamilyDependenciesProvider } from '../src/di/family-dependencies.tsx';
 import type { FamilyGateway } from '../src/domain/family-gateway.ts';
 import familyModule from '../src/module.tsx';
 
+// These scenarios are written against the pt-BR texts; rf-*-en-us tests cover en-US, the primary language.
+document.documentElement.lang = 'pt-BR';
+
 export const NOW = new Date('2026-12-09T12:00:00Z');
 
 export interface Harness {

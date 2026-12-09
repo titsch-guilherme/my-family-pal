@@ -1,7 +1,7 @@
 // Exposto como `./Module` (Module Federation). Contrato: FeatureModule de @mfp/web-navigation/react.
 
 import { SnackbarProvider } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
+import { routes, tr } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
 import { AcceptInvitePage } from './adapters/inbound/ui/AcceptInvitePage.tsx';
@@ -21,7 +21,9 @@ const layout = (
 
 const familyModule: FeatureModule<'family'> = {
   id: 'family',
-  title: 'Família',
+  get title() {
+    return tr('Família', 'Family');
+  },
   routes: [
     {
       path: 'family',
@@ -41,7 +43,7 @@ const familyModule: FeatureModule<'family'> = {
     { path: 'invite', element: layout, children: [{ path: ':token', element: <AcceptInvitePage /> }] },
   ],
   navItems: [
-    { id: 'family', moduleId: 'family', label: 'Família', to: routes.family.root(), icon: 'family', order: 50, placement: 'primary' },
+    { id: 'family', moduleId: 'family', get label() { return tr('Família', 'Family'); }, to: routes.family.root(), icon: 'family', order: 50, placement: 'primary' },
   ],
 };
 

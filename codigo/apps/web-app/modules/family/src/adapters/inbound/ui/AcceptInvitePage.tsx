@@ -4,7 +4,7 @@
 
 import { Avatar, Banner, Button, EmptyState, ProgressBar } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
-import { legalHref, routes } from '@mfp/web-navigation';
+import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
@@ -33,11 +33,11 @@ function Legal() {
   return (
     <p className="mfp-text-body-sm mfp-text-secondary">
       {before}
-      <a className="mfp-link" href={legalHref('terms', 'pt-BR')} target="_blank" rel="noreferrer">
+      <a className="mfp-link" href={legalHref('terms', uiLocale())} target="_blank" rel="noreferrer">
         {terms}
       </a>
       {middle}
-      <a className="mfp-link" href={legalHref('privacy', 'pt-BR')} target="_blank" rel="noreferrer">
+      <a className="mfp-link" href={legalHref('privacy', uiLocale())} target="_blank" rel="noreferrer">
         {policy}
       </a>
       {after}

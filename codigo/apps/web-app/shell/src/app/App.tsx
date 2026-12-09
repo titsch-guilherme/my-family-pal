@@ -1,5 +1,5 @@
 import { EmptyState, ThemeProvider } from '@mfp/ui';
-import { MODULE_IDS, MODULE_MOUNTS, PUBLIC_MOUNTS, routes, toRouteTemplate } from '@mfp/web-navigation';
+import { MODULE_IDS, MODULE_MOUNTS, PUBLIC_MOUNTS, routes, toRouteTemplate, tr } from '@mfp/web-navigation';
 import { useTelemetry } from '@mfp/web-telemetry/react';
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
@@ -32,7 +32,7 @@ export function AppRoutes() {
             />
           );
         })}
-        <Route path="*" element={<EmptyState title="Página não encontrada" body="Confira o endereço ou volte ao início." />} />
+        <Route path="*" element={<EmptyState title={tr('Página não encontrada', 'Page not found')} body={tr('Confira o endereço ou volte ao início.', 'Check the address or go back to the start.')} />} />
       </Route>
     </Routes>
   );
