@@ -1,3 +1,8 @@
 99-temp/
 .DS_Store
 .claude/worktrees/
+
+# Variáveis locais de ambiente (IDs de conta etc.); o modelo versionado é .env.example
+.env
+.env.*
+!.env.example

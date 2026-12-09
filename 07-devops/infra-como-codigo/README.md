@@ -61,7 +61,7 @@ O código das funções fica em `codigo/servicos/...` e `codigo/apps/...`; as pi
 // Exemplo ilustrativo; o schema real fica em envs/_schema.ts
 export const dev: EnvConfig = {
   name: 'dev',
-  account: '<id da conta mfp-dev>',
+  account: process.env.MFP_AWS_ACCOUNT_DEV!,   // fora do repositório (.env / GitHub Environment)
   region: 'us-east-1',            // ADR-0002 / PQ-067: região única, também a do edge
   domain: { apex: 'my-family-pal.com', envDomain: 'dev.my-family-pal.com', zone: 'delegated' },
   cloudfront: { pricingPlan: 'free' },
@@ -78,7 +78,7 @@ export const dev: EnvConfig = {
 - `prod.ts` difere em `domain.envDomain = 'my-family-pal.com'`, `zone: 'apex-cross-account'`, `auth.restrictToAllowlist: false`, retenção (30 dias), PITR, proteção contra exclusão, Synthetics, Security Hub, `noindex: false` e `budget.monthlyUsd: 50`.
 - O valor de `budget` de cada ambiente é lido pela app `org`, que cria o AWS Budget da conta na `mfp-management` (uma fonte só para o valor).
 - O schema rejeita qualquer `region` diferente de `us-east-1` (abrir outra região exige ADR).
-- IDs de conta não são segredos e podem ficar no repositório; segredos nunca (ver [`contas-e-isolamento.md`](../../03-arquitetura/01-sistema/07-infraestrutura/contas-e-isolamento.md#6-segredos-e-configuração)).
+- IDs de conta não são segredos, mas o repositório é público: ficam fora dele, no `.env` local (modelo em [`.env.example`](../../.env.example)) e nas variáveis dos GitHub Environments no CI; `envs/<ambiente>.ts` lê o ID dessas variáveis em vez de tê-lo escrito. Segredos nunca (ver [`contas-e-isolamento.md`](../../03-arquitetura/01-sistema/07-infraestrutura/contas-e-isolamento.md#6-segredos-e-configuração)).
 - O schema valida a configuração na síntese (ex.: `prod` não pode ter `retainOnDelete: false`).
 
 ## 4. Estado e bootstrap
