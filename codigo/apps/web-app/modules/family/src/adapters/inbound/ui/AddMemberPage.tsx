@@ -1,0 +1,102 @@
+// Adicionar membro (RF-IDF-CONVITE-001/-015, RF-IDF-MEMBRO-001): name + "É dependente". Adult: creates the
+// invite and opens "Copiar link" (the web-app has no system share sheet). Dependent: adds the profile and opens it.
+
+import { ActionDock, Banner, Button, Checkbox, Field, useSnackbar } from '@mfp/ui';
+import { routes } from '@mfp/web-navigation';
+import { useState } from 'react';
+import { Navigate, useNavigate } from 'react-router';
+import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
+import { NAME_MAX_LENGTH, isValidName, normalizeName, viewerOf, type InviteLink } from '../../../domain/family.ts';
+import { DetailBar } from './DetailBar.tsx';
+import { ShareInviteDialog } from './dialogs.tsx';
+import { ShareIcon } from './icons.tsx';
+import { problemCode, useAction, useMyContext } from './state.ts';
+import { t } from './texts.ts';
+
+export function AddMemberPage() {
+  const context = useMyContext();
+  const useCases = useFamilyUseCases();
+  const navigate = useNavigate();
+  const snackbar = useSnackbar();
+  const [name, setName] = useState('');
+  const [dependent, setDependent] = useState(false);
+  const [invite, setInvite] = useState<InviteLink | null>(null);
+  const inviteAdult = useAction(useCases.inviteAdult);
+  const addDependent = useAction(useCases.addDependent);
+  const viewer = context.data ? viewerOf(context.data) : null;
+  if (context.data && !viewer?.isAdmin) return <Navigate to={routes.family.root()} replace />;
+  if (!viewer) return null;
+
+  const busy = inviteAdult.busy || addDependent.busy;
+  const error = inviteAdult.error ?? addDependent.error;
+  const submit = async () => {
+    if (dependent) {
+      const result = await addDependent.run(viewer.familyId, name);
+      if (result.ok) {
+        snackbar({ text: t.add.dependentCreated(normalizeName(name)) });
+        navigate(routes.family.member(result.value.memberId), { replace: true });
+      }
+      return;
+    }
+    const result = await inviteAdult.run(viewer.familyId, name);
+    if (result.ok) setInvite(result.value);
+  };
+
+  return (
+    <>
+      <DetailBar title={t.add.title} />
+      <form
+        className="mfp-screen__body--form mfp-stack"
+        style={{ ['--mfp-stack-gap' as string]: 'var(--mfp-space-5)' }}
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (isValidName(name) && !busy) void submit();
+        }}
+      >
+        {error ? (
+          <Banner tone="danger" role="alert">
+            {problemCode(error) === 'invalid-name' ? t.common.nameInvalid : dependent ? t.add.errorDependent : t.add.errorAdult}
+          </Banner>
+        ) : null}
+        <Field
+          label={t.common.nameLabel}
+          placeholder={t.add.placeholder}
+          value={name}
+          maxLength={NAME_MAX_LENGTH}
+          autoComplete="off"
+          onChange={(event) => setName(event.target.value)}
+          help={t.common.nameHelpRequired}
+          data-autofocus
+        />
+        <Checkbox card label={t.add.dependent} description={t.add.dependentHelp} checked={dependent} onChange={(event) => setDependent(event.target.checked)} />
+        <Banner tone="info" title={dependent ? t.add.dependentNoteTitle : t.add.adultNoteTitle}>
+          {dependent ? t.add.dependentNoteBody : t.add.adultNoteBody}
+        </Banner>
+        {dependent ? (
+          <Banner tone="warning" role="region" title={t.add.dependentWarningTitle}>
+            {t.add.dependentWarningBody}{' '}
+            <a className="mfp-link" href="/privacy" target="_blank" rel="noreferrer">
+              {t.add.privacyPolicy}
+            </a>
+            .
+          </Banner>
+        ) : null}
+        <ActionDock role="group" aria-label="Ação principal">
+          <Button type="submit" size="lg" disabled={!isValidName(name) || busy} busy={busy} icon={!dependent && !busy ? <ShareIcon /> : undefined}>
+            {busy ? t.add.submitting : dependent ? t.add.submitDependent : t.add.submitAdult}
+          </Button>
+        </ActionDock>
+      </form>
+      <ShareInviteDialog
+        open={!!invite}
+        name={normalizeName(name)}
+        url={invite?.url ?? null}
+        validityDays={invite?.validityDays ?? 7}
+        onClose={() => {
+          snackbar({ text: t.family.afterShare(normalizeName(name)) });
+          navigate(routes.family.root(), { replace: true });
+        }}
+      />
+    </>
+  );
+}

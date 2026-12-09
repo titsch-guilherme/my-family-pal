@@ -1,6 +1,6 @@
 // Field, Checkbox and Banner over the `mfp-*` classes (05-design/design-system/componentes/3-aprovado/).
 
-import { useId, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useId, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
@@ -12,6 +12,7 @@ export interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   readonly optionalLabel?: string;
   readonly unit?: string;
   readonly className?: string;
+  readonly ref?: Ref<HTMLInputElement>;
 }
 
 export function Field({ label, help, error, optionalLabel, unit, className, id, ...input }: FieldProps) {

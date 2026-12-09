@@ -1,31 +1,279 @@
-// Placeholder do aceite de convite pela web (ADR-0023): `/app/invite/:token`.
-// Próximo passo: QRY-GetInvitePreview (pública) + CMD-AcceptInvite após o login.
+// Aceitar convite no web-app, `/app/invite/:token` (ADR-0023; RF-IDF-CONVITE-004 and -009 to -014). The
+// preview is public; after "Entrar com Google e aceitar" the user comes back here with `?accept=1` and the
+// invite is accepted without a second click. Expired, used, cancelled and unknown links look the same.
 
-import { Button, EmptyState } from '@mfp/ui';
+import { Avatar, Banner, Button, EmptyState, ProgressBar } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
-import { useParams } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
+import { isOnlyActiveAdult, isOnlyAdmin, viewerOf, type InvitePreview } from '../../../domain/family.ts';
+import { ConfirmDialog, type ConfirmSpec } from './dialogs.tsx';
+import { CheckIcon, LinkOffIcon, PeopleIcon, WifiOffIcon } from './icons.tsx';
+import { problemCode, useAction, useFamilySummary, useInvitePreview, useMembers, useMyContext } from './state.ts';
+import { t } from './texts.ts';
+
+type Valid = Extract<InvitePreview, { state: 'valid' }>;
+
+function Frame(props: { readonly children: React.ReactNode; readonly actions?: React.ReactNode }) {
+  return (
+    <div className="mfp-stack" style={{ ['--mfp-stack-gap' as string]: 'var(--mfp-space-6)' }}>
+      <p className="mfp-text-label">My Family Pal</p>
+      <div className="mfp-stack" style={{ ['--mfp-stack-gap' as string]: 'var(--mfp-space-5)' }}>
+        {props.children}
+      </div>
+      {props.actions ? <div className="mfp-stack">{props.actions}</div> : null}
+    </div>
+  );
+}
+
+function Legal() {
+  const [before, terms, middle, policy, after] = t.accept.legal;
+  return (
+    <p className="mfp-text-body-sm mfp-text-secondary">
+      {before}
+      <a className="mfp-link" href="/terms" target="_blank" rel="noreferrer">
+        {terms}
+      </a>
+      {middle}
+      <a className="mfp-link" href="/privacy" target="_blank" rel="noreferrer">
+        {policy}
+      </a>
+      {after}
+    </p>
+  );
+}
+
+function Intro({ preview }: { readonly preview: Valid }) {
+  const link = preview.type === 'accountLink';
+  return (
+    <div className="mfp-stack" style={{ alignItems: 'flex-start', ['--mfp-stack-gap' as string]: 'var(--mfp-space-4)' }}>
+      <span className="mfp-avatar-stack" aria-hidden="true">
+        <Avatar name={preview.inviterFirstName} size="xl" />
+        <Avatar name={preview.invitedName} size="xl" placeholder={!link} />
+      </span>
+      <div>
+        <p className="mfp-text-label mfp-text-secondary">{link ? t.accept.linkOverline(preview.inviterFirstName) : t.accept.overline(preview.inviterFirstName)}</p>
+        <h1 className="mfp-text-h1" style={{ marginTop: 6 }}>
+          {link ? t.accept.linkTitle(preview.invitedName) : t.accept.title(preview.inviterFirstName)}
+        </h1>
+        <p className="mfp-text-body mfp-text-secondary" style={{ marginTop: 10 }}>
+          {link ? t.accept.linkLead(preview.inviterFirstName) : t.accept.lead} <strong>{preview.invitedName}</strong>
+          {link ? t.accept.linkLeadEnd : t.accept.leadEnd}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function Outcome(props: { readonly tone?: 'danger' | 'success'; readonly icon: React.ReactNode; readonly title: string; readonly body: string; readonly actions: React.ReactNode }) {
+  return (
+    <Frame>
+      <EmptyState {...(props.tone ? { tone: props.tone } : {})} illustration={props.icon} title={props.title} body={props.body} actions={props.actions} role={props.tone === 'danger' ? 'alert' : undefined} />
+    </Frame>
+  );
+}
+
+const goToApp = <Link className="mfp-button mfp-button--outline mfp-button--lg mfp-button--block" to={routes.home.root()}>{t.accept.goToApp}</Link>;
 
 export function AcceptInvitePage() {
   const { token = '' } = useParams();
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
   const { status } = useSession();
   const session = useSessionProvider();
+  const useCases = useFamilyUseCases();
+  const preview = useInvitePreview(token);
+  const signedIn = status === 'authenticated';
+  const context = useMyContext(signedIn);
+  const contextReady = signedIn && (context.isSuccess || problemCode(context.error) === 'account-not-registered');
+  const registered = signedIn && context.isSuccess;
+  const current = registered ? viewerOf(context.data) : null;
+  const currentSummary = useFamilySummary(current?.familyId);
+  const currentMembers = useMembers(current?.familyId);
+  const accept = useAction(useCases.acceptInvite);
+  const switchFamily = useAction(useCases.switchFamilyAndAccept);
+  const [dialog, setDialog] = useState<ConfirmSpec | null>(null);
+  const [outcome, setOutcome] = useState<'already' | 'unavailable' | null>(null);
+  // The public preview carries no family id: a signed-in member of a family with the same name tries to accept
+  // first, and the service answers "already a member" or "already in another family".
+  const [mustSwitch, setMustSwitch] = useState(false);
+  const autoAccepted = useRef(false);
+
+  const handle = (result: Awaited<ReturnType<typeof accept.run>>) => {
+    if (result.ok) return navigate(routes.home.root(), { replace: true, state: { joinedFamily: true } });
+    const code = problemCode(result.error);
+    if (code === 'already-member-of-this-family') setOutcome('already');
+    else if (code === 'invite-unavailable' || code === 'invite-already-used') setOutcome('unavailable');
+    else if (code === 'already-in-family') setMustSwitch(true);
+    return undefined;
+  };
+  const doAccept = async () => handle(await accept.run(token, { registerFirst: !registered }));
+
+  const currentName = currentSummary.data?.name ?? context.data?.family?.name;
+  const sameName = preview.data?.state === 'valid' && preview.data.familyName === currentName;
+  const inOtherFamily = !!current && preview.data?.state === 'valid' && (mustSwitch || !sameName);
+  useEffect(() => {
+    if (autoAccepted.current || params.get('accept') !== '1' || !contextReady || preview.data?.state !== 'valid' || inOtherFamily) return;
+    autoAccepted.current = true;
+    void doAccept();
+  });
+
+  if (preview.isPending || (signedIn && !contextReady && !context.error)) {
+    return (
+      <Frame>
+        <ProgressBar label={t.accept.loading} />
+      </Frame>
+    );
+  }
+  if (preview.error) {
+    return <Outcome icon={<WifiOffIcon />} title={t.accept.networkTitle} body={t.accept.networkBody} actions={<Button size="lg" block onClick={() => void preview.refetch()}>{t.common.retry}</Button>} />;
+  }
+  if (outcome === 'already') {
+    return (
+      <Outcome
+        tone="success"
+        icon={<CheckIcon />}
+        title={t.accept.alreadyTitle}
+        body={t.accept.alreadyBody}
+        actions={<Link className="mfp-button mfp-button--primary mfp-button--lg mfp-button--block" to={routes.home.root()}>{t.accept.goHome}</Link>}
+      />
+    );
+  }
+  if (preview.data.state === 'unavailable' || outcome === 'unavailable') {
+    return <Outcome tone="danger" icon={<LinkOffIcon />} title={t.accept.unavailableTitle} body={t.accept.unavailableBody} actions={goToApp} />;
+  }
+  const valid = preview.data;
+  const link = valid.type === 'accountLink';
+
+  if (!signedIn) {
+    return (
+      <Frame
+        actions={
+          <>
+            <Button
+              variant="outline"
+              size="lg"
+              block
+              className="mfp-button--google"
+              onClick={() => void session.signIn({ returnTo: `${routes.family.acceptInvite(token)}?accept=1` })}
+            >
+              {link ? t.accept.signInAndLink : t.accept.signInAndAccept}
+            </Button>
+            <Legal />
+          </>
+        }
+      >
+        <Intro preview={valid} />
+      </Frame>
+    );
+  }
+
+  // Signed in and already in a family.
+  if (inOtherFamily && current) {
+    const familyName = currentSummary.data?.name ?? context.data?.family?.name ?? '';
+    if (link) {
+      return (
+        <Outcome
+          icon={<PeopleIcon />}
+          title={t.accept.linkInFamilyTitle}
+          body={t.accept.linkInFamilyBody(valid.invitedName)}
+          actions={
+            <>
+              <Button variant="outline" size="lg" block className="mfp-button--google" onClick={() => void session.signOut().then(() => session.signIn({ returnTo: routes.family.acceptInvite(token) }))}>
+                {t.accept.otherAccount}
+              </Button>
+              <Link className="mfp-button mfp-button--text mfp-button--block" to={routes.home.root()}>
+                {t.accept.goToApp}
+              </Link>
+            </>
+          }
+        />
+      );
+    }
+    const members = currentMembers.data ?? [];
+    const summary = currentSummary.data;
+    const onlyAdult = isOnlyActiveAdult(members, current.memberId);
+    const blocked = !!summary && isOnlyAdmin(summary, current.memberId) && !onlyAdult;
+    if (blocked) {
+      return (
+        <Frame
+          actions={
+            <>
+              <Link className="mfp-button mfp-button--secondary mfp-button--lg mfp-button--block" to={routes.family.root()}>
+                {t.accept.openMembers}
+              </Link>
+              <Link className="mfp-button mfp-button--outline mfp-button--lg mfp-button--block" to={routes.home.root()}>
+                {t.accept.keep}
+              </Link>
+            </>
+          }
+        >
+          <Intro preview={valid} />
+          <Banner tone="warning" title={t.accept.blockedTitle}>
+            {t.accept.blockedBody(familyName)}
+          </Banner>
+        </Frame>
+      );
+    }
+    const confirmSwitch = async () => {
+      const result = await switchFamily.run(current.familyId, token);
+      setDialog(null);
+      handle(result);
+    };
+    return (
+      <Frame
+        actions={
+          <>
+            <Button
+              variant="danger"
+              size="lg"
+              block
+              disabled={!summary}
+              onClick={() =>
+                setDialog(
+                  onlyAdult
+                    ? { title: t.accept.switchOnlyTitle(familyName), items: t.accept.switchOnlyItems(familyName, valid.inviterFirstName), confirm: t.accept.switchOnlyConfirm(familyName), onConfirm: confirmSwitch }
+                    : { title: t.accept.switchTitle(familyName, valid.inviterFirstName), items: t.accept.switchItems(familyName, valid.inviterFirstName, valid.invitedName), confirm: t.accept.switchConfirm, onConfirm: confirmSwitch },
+                )
+              }
+            >
+              {t.accept.switch}
+            </Button>
+            <Link className="mfp-button mfp-button--outline mfp-button--lg mfp-button--block" to={routes.home.root()}>
+              {t.accept.keep}
+            </Link>
+          </>
+        }
+      >
+        <Intro preview={valid} />
+        <Banner tone="warning" title={t.accept.otherTitle(familyName)}>
+          {t.accept.otherBody}
+        </Banner>
+        {switchFamily.error ? <Banner tone="danger" role="alert">{t.common.network}</Banner> : null}
+        <ConfirmDialog spec={dialog} onClose={() => setDialog(null)} />
+      </Frame>
+    );
+  }
 
   return (
-    <EmptyState
-      title="Você recebeu um convite"
-      body={
-        status === 'authenticated'
-          ? 'Em breve você poderá aceitar o convite por aqui.'
-          : 'Entre com sua conta Google para ver e aceitar o convite.'
-      }
+    <Frame
       actions={
-        status === 'authenticated' ? undefined : (
-          <Button size="lg" block onClick={() => void session.signIn({ returnTo: routes.family.acceptInvite(token) })}>
-            Entrar com Google
+        <>
+          <Button size="lg" block busy={accept.busy} disabled={accept.busy} onClick={() => void doAccept()}>
+            {link ? t.accept.link : t.accept.accept}
           </Button>
-        )
+          {registered ? null : <Legal />}
+        </>
       }
-    />
+    >
+      <Intro preview={valid} />
+      {accept.error && !outcome ? (
+        <Banner tone="danger" role="alert">
+          {t.common.network}
+        </Banner>
+      ) : null}
+    </Frame>
   );
 }

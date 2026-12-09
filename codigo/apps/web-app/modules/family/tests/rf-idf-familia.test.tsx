@@ -1,0 +1,115 @@
+// @vitest-environment jsdom
+import { assertFeatureModule } from '@mfp/web-navigation/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import familyModule from '../src/module.tsx';
+import { button, dialog, family, member, renderFamily } from './harness.tsx';
+
+afterEach(cleanup);
+
+describe('remote family', () => {
+  it('cumpre o contrato FeatureModule (inclui a montagem /invite)', () => {
+    expect(assertFeatureModule(familyModule, { id: 'family' })).toBe(familyModule);
+  });
+});
+
+describe('RF-IDF-FAMILIA-001 Criar a primeira família', () => {
+  it('[RF-IDF-FAMILIA-001] C01 cria com o nome sugerido "Família de {primeiro nome}"', async () => {
+    const { state } = await renderFamily('/family/create', { as: 'u-casey' });
+    const field = (await screen.findByLabelText('Nome da família')) as HTMLInputElement;
+    expect(field.value).toBe('Família de Casey');
+    fireEvent.click(await button('Criar família'));
+    expect(await screen.findByText('Início')).toBeTruthy();
+    expect([...state.families.values()].some((f) => f.name === 'Família de Casey')).toBe(true);
+  });
+
+  it('[RF-IDF-FAMILIA-001] C03 nome vazio desabilita "Criar família"', async () => {
+    await renderFamily('/family/create', { as: 'u-casey' });
+    fireEvent.change(await screen.findByLabelText('Nome da família'), { target: { value: '   ' } });
+    expect(((await button('Criar família')) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('[RF-IDF-FAMILIA-001] quem já tem família vai para a tela Família', async () => {
+    await renderFamily('/family/create');
+    expect(await screen.findByRole('list', { name: 'Membros da família' })).toBeTruthy();
+  });
+});
+
+describe('RF-IDF-FAMILIA-002 Tela Família', () => {
+  it('[RF-IDF-FAMILIA-002] C01 lista você primeiro, com papel, pendentes e dependentes', async () => {
+    await renderFamily('/family');
+    const list = await screen.findByRole('list', { name: 'Membros da família' });
+    const rows = await within(list).findAllByRole('listitem');
+    expect(rows[0]?.textContent).toContain('Guilherme (você)');
+    expect(rows[0]?.textContent).toContain('Conta Google · Administrador');
+    expect(list.textContent).toContain('Convite expirado · gere um novo');
+    expect(list.textContent).toContain('Menor de idade · gerenciado por você');
+  });
+
+  it('[RF-IDF-FAMILIA-002] C02 só administradores veem "Adicionar membro" e "Renomear a família"', async () => {
+    await renderFamily('/family', { as: 'u-marina' });
+    await screen.findByRole('list', { name: 'Membros da família' });
+    expect(screen.queryByRole('link', { name: /Adicionar membro/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Renomear a família' })).toBeNull();
+  });
+
+  it('[RF-IDF-FAMILIA-002] sem acesso (403) mostra o erro sem nova tentativa', async () => {
+    const { HttpError } = await import('@mfp/web-networking');
+    await renderFamily('/family', {
+      gateway: { listMembers: () => Promise.reject(new HttpError({ kind: 'http', status: 403, correlationId: 'c' })) },
+    });
+    expect((await screen.findByRole('alert')).textContent).toContain('não tem acesso');
+  });
+});
+
+describe('RF-IDF-FAMILIA-003 Nome da família', () => {
+  it('[RF-IDF-FAMILIA-003] C01 administrador renomeia', async () => {
+    const { state } = await renderFamily('/family');
+    fireEvent.click(await button('Renomear a família'));
+    fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: '  Casa   Silva ' } });
+    fireEvent.click(await button('Salvar'));
+    await waitFor(() => expect(family(state).name).toBe('Casa Silva'));
+  });
+});
+
+describe('RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção', () => {
+  it('[RF-IDF-FAMILIA-004] C01 promove membro a administrador com confirmação', async () => {
+    const { state } = await renderFamily('/family/members/m-marina');
+    fireEvent.click(await button('Tornar administrador'));
+    const box = await dialog();
+    expect(box.textContent).toContain('Tornar Marina administrador?');
+    fireEvent.click(within(box).getByRole('button', { name: 'Tornar administrador' }));
+    await waitFor(() => expect(member(state, 'm-marina')?.role).toBe('admin'));
+  });
+
+  it('[RF-IDF-FAMILIA-005] C02 único administrador não vê a opção de deixar o papel', async () => {
+    await renderFamily('/family/members/m-guilherme');
+    await screen.findByText(/Você é o único administrador/);
+    expect(screen.queryByRole('button', { name: 'Remover meu papel de administrador' })).toBeNull();
+  });
+
+  it('[RF-IDF-FAMILIA-006] C01 remove membro adulto após confirmação reforçada', async () => {
+    const { state } = await renderFamily('/family/members/m-marina');
+    fireEvent.click(await button('Remover da família'));
+    const box = await dialog();
+    expect(within(box).getAllByRole('listitem')).toHaveLength(3);
+    fireEvent.click(within(box).getByRole('button', { name: 'Remover da família' }));
+    await waitFor(() => expect(member(state, 'm-marina')).toBeUndefined());
+  });
+});
+
+describe('RF-IDF-FAMILIA-008 Sair da família', () => {
+  it('[RF-IDF-FAMILIA-008] C01 membro sai e vê "Criar sua família" com o aviso', async () => {
+    const { state } = await renderFamily('/family/members/m-marina', { as: 'u-marina' });
+    fireEvent.click(await button('Sair da família'));
+    fireEvent.click(within(await dialog()).getByRole('button', { name: 'Sair da família' }));
+    expect(await screen.findByText('Você não faz mais parte da família Família de Guilherme.')).toBeTruthy();
+    expect(member(state, 'm-marina')).toBeUndefined();
+  });
+
+  it('[RF-IDF-FAMILIA-008] C03 único administrador é orientado a escolher outro antes', async () => {
+    await renderFamily('/family/members/m-guilherme');
+    fireEvent.click(await button('Sair da família'));
+    expect((await dialog()).textContent).toContain('Antes de sair, escolha outro administrador');
+  });
+});

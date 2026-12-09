@@ -3,22 +3,27 @@ id: CODIGO-WEB-APP-MODULE-ACCOUNT
 status: rascunho
 deriva_de: [03-arquitetura/02-por-componente/web-app, 03-arquitetura/01-sistema/09-modulos-e-camadas]
 afeta: [web-app]
-atualizado: 2026-12-07
+atualizado: 2026-12-09
 ---
 
 # `@mfp/web-app-account` — Conta
 
-Remote Module Federation do web-app. Preferências da conta e do perfil. Origem: `01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google`.
+Remote Module Federation do web-app: entrada após o login, termos e conta (`01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google`), contra o `servico-identidade-familia`.
 
-**Estado:** esqueleto — camadas criadas, um caso de uso (`listAccountPreferences`) com adaptador fake e uma página placeholder. O adaptador HTTP entra quando o contrato existir em `codigo/contratos`.
+| Rota | Tela | RF |
+|---|---|---|
+| `/account/start` | sem tela: GetMyContext decide termos, criar família ou início | RF-IDF-AUTH-005 |
+| `/account/terms` | Termos de Uso e Política de Privacidade; aceitar cria a conta (RegisterUserAccount com a versão) | RF-IDF-AUTH-011 |
+| `/account/profile` | perfil sem família (sair, excluir conta); com família, redireciona ao perfil de membro do módulo family | RF-IDF-AUTH-008, RF-IDF-AUTH-010 |
+
+O login (`/auth/sign-in`, RF-IDF-AUTH-009) fica no shell, que volta para `/account/start` quando não há `returnTo`.
 
 | Camada | Arquivo |
 |---|---|
-| domain | `src/domain/account-preference.ts`, porta `src/domain/account-preference-repository.ts` |
-| application | `src/application/list-account-preferences.ts` |
-| adapters/outbound | `src/adapters/outbound/fake-account-preference-repository.ts` |
-| adapters/inbound | `src/adapters/inbound/ui/AccountPage.tsx`, `use-account-preferences.ts` |
+| domain | `src/domain/account.ts`, porta `src/domain/account-gateway.ts` |
+| application | `src/application/account-use-cases.ts` |
+| adapters/outbound | `http-account-gateway.ts`, `fake-account-gateway.ts` (flag `dev.fakeAdapters`) |
+| adapters/inbound | `src/adapters/inbound/ui/` |
 | di | `src/di/account-dependencies.tsx` |
-| contrato do remote | `src/module.tsx` (exposto como `./Module`) |
 
-Comandos: `pnpm --filter @mfp/web-app-account dev` (standalone em http://localhost:3101/app/account), `build`, `test`, `typecheck`. Arquitetura e regras: [`codigo/apps/web-app/README.md`](../../README.md).
+Comandos: `pnpm --filter @mfp/web-app-account dev` (standalone em http://localhost:3101/app/account), `build`, `test`, `typecheck`.

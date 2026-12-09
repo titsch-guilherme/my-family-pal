@@ -2,8 +2,10 @@
 
 import { routes } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
-import { Outlet } from 'react-router';
-import { AccountPage } from './adapters/inbound/ui/AccountPage.tsx';
+import { Navigate, Outlet } from 'react-router';
+import { ProfilePage } from './adapters/inbound/ui/ProfilePage.tsx';
+import { StartPage } from './adapters/inbound/ui/StartPage.tsx';
+import { TermsPage } from './adapters/inbound/ui/TermsPage.tsx';
 import { AccountDependenciesProvider } from './di/account-dependencies.tsx';
 
 const accountModule: FeatureModule<'account'> = {
@@ -17,10 +19,15 @@ const accountModule: FeatureModule<'account'> = {
           <Outlet />
         </AccountDependenciesProvider>
       ),
-      children: [{ index: true, element: <AccountPage /> }],
+      children: [
+        { index: true, element: <Navigate to={routes.account.profile()} replace /> },
+        { path: 'start', element: <StartPage /> },
+        { path: 'terms', element: <TermsPage /> },
+        { path: 'profile', element: <ProfilePage /> },
+      ],
     },
   ],
-  navItems: [{ id: 'account', moduleId: 'account', label: 'Conta', to: routes.account.root(), icon: 'account', order: 90, placement: 'secondary' }],
+  navItems: [{ id: 'account', moduleId: 'account', label: 'Conta', to: routes.account.profile(), icon: 'account', order: 90, placement: 'secondary' }],
 };
 
 export default accountModule;

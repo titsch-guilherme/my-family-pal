@@ -7,6 +7,7 @@ import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, useParams } from 'react-router';
+import { safeReturnTo } from '../src/auth/auth-pages.tsx';
 import { afterEach, describe, expect, it } from 'vitest';
 import { AppRoutes } from '../src/app/App.tsx';
 import { RemoteRegistryProvider } from '../src/remotes/remote-context.tsx';
@@ -77,7 +78,7 @@ describe('shell', () => {
 
   it('rota protegida manda anônimo para o login', async () => {
     await renderShell('/family', { anonymous: true });
-    expect(await screen.findByRole('button', { name: 'Entrar com Google' })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Continuar com Google' })).toBeTruthy();
   });
 
   it('um remote fora do ar não derruba o shell', async () => {
@@ -91,5 +92,23 @@ describe('shell', () => {
     await renderShell('/goals');
     expect((await screen.findByRole('alert')).textContent).toContain('Objetivos indisponível');
     expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull();
+  });
+
+  it('[RF-IDF-AUTH-009] C01 Acesso ao web-app sem sessão em qualquer ambiente', async () => {
+    await renderShell('/menu', { anonymous: true });
+    expect(await screen.findByRole('button', { name: 'Continuar com Google' })).toBeTruthy();
+    expect(screen.getByText('Tem um convite? Abra o link recebido.')).toBeTruthy();
+    expect(screen.queryByRole('navigation')).toBeNull();
+  });
+
+  it('[RF-IDF-AUTH-009] C02 Conta não convidada no ambiente dev', async () => {
+    await renderShell('/auth/sign-in?error=restricted', { anonymous: true });
+    expect((await screen.findByRole('alert')).textContent).toContain('Esta conta não foi convidada para o ambiente de desenvolvimento.');
+  });
+
+  it('[RF-IDF-AUTH-005] sem returnTo, o login volta para o destino de entrada', () => {
+    expect(safeReturnTo(null)).toBe('/account/start');
+    expect(safeReturnTo('//evil.example')).toBe('/account/start');
+    expect(safeReturnTo('/invite/tok')).toBe('/invite/tok');
   });
 });

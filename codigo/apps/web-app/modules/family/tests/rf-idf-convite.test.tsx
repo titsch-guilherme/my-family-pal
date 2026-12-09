@@ -1,0 +1,77 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { button, dialog, family, member, renderFamily } from './harness.tsx';
+
+afterEach(cleanup);
+
+const writeText = vi.fn(async (_: string) => undefined);
+beforeEach(() => {
+  writeText.mockClear();
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+});
+
+describe('RF-IDF-CONVITE-001/-015 Adicionar membro e compartilhar no web-app', () => {
+  it('[RF-IDF-CONVITE-001] C01 cria o convite e [RF-IDF-CONVITE-015] C01 copia o link', async () => {
+    const { state } = await renderFamily('/family/add');
+    fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: 'Bia' } });
+    fireEvent.click(await button(/Compartilhar convite/));
+    const box = await screen.findByRole('dialog');
+    const link = (within(box).getByLabelText('Link do convite') as HTMLInputElement).value;
+    expect(link).toMatch(/\/invite\//);
+    fireEvent.click(within(box).getByRole('button', { name: 'Copiar link' }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(link));
+    expect(await within(box).findByRole('button', { name: 'Link copiado' })).toBeTruthy();
+    expect(family(state).members.find((m) => m.displayName === 'Bia')?.status).toBe('pending');
+  });
+
+  it('[RF-IDF-CONVITE-015] C02 falha ao copiar orienta a copiar manualmente', async () => {
+    writeText.mockRejectedValueOnce(new Error('denied'));
+    await renderFamily('/family/add');
+    fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: 'Bia' } });
+    fireEvent.click(await button(/Compartilhar convite/));
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Copiar link' }));
+    expect(await screen.findByText(/copie manualmente/)).toBeTruthy();
+  });
+
+  it('[RF-IDF-CONVITE-001] C03 nome vazio desabilita o envio', async () => {
+    await renderFamily('/family/add');
+    expect(((await button(/Compartilhar convite/)) as HTMLButtonElement).disabled).toBe(true);
+  });
+});
+
+describe('RF-IDF-CONVITE-003 Membro pendente', () => {
+  it('[RF-IDF-CONVITE-003] C01 pendente aparece com validade e sem link guardado', async () => {
+    await renderFamily('/family/members/m-pedro');
+    expect(await screen.findByText(/Vale até/)).toBeTruthy();
+    expect(screen.getByText(/por segurança, não fica guardado/)).toBeTruthy();
+  });
+});
+
+describe('RF-IDF-CONVITE-006 Compartilhar de novo', () => {
+  it('[RF-IDF-CONVITE-006] link criado em outra sessão não é exibido (decisão pendente)', async () => {
+    await renderFamily('/family/members/m-pedro');
+    fireEvent.click(await button(/Compartilhar convite/));
+    expect((await screen.findByRole('dialog')).textContent).toContain('só pode ser copiado no dispositivo em que foi criado');
+  });
+});
+
+describe('RF-IDF-CONVITE-007 Cancelar convite', () => {
+  it('[RF-IDF-CONVITE-007] C01 cancela e o membro sai da lista', async () => {
+    const { state } = await renderFamily('/family/members/m-pedro');
+    fireEvent.click(await button('Cancelar convite'));
+    fireEvent.click(within(await dialog()).getByRole('button', { name: 'Cancelar convite' }));
+    await waitFor(() => expect(member(state, 'm-pedro')).toBeUndefined());
+  });
+});
+
+describe('RF-IDF-CONVITE-008 Gerar novo convite após expirar', () => {
+  it('[RF-IDF-CONVITE-008] C01 expirado mostra o aviso e gera um novo link', async () => {
+    const { state } = await renderFamily('/family/members/m-ana');
+    expect(await screen.findByText('Convite expirado')).toBeTruthy();
+    fireEvent.click(await button(/Gerar novo convite/));
+    const box = await screen.findByRole('dialog');
+    expect((within(box).getByLabelText('Link do convite') as HTMLInputElement).value).toMatch(/\/invite\//);
+    expect(family(state).invites.filter((i) => i.targetMemberId === 'm-ana' && i.status === 'open')).toHaveLength(1);
+  });
+});
