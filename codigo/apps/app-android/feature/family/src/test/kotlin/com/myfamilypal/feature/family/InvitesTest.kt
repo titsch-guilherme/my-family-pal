@@ -1,0 +1,205 @@
+package com.myfamilypal.feature.family
+
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.core.testing.MainDispatcherRule
+import com.myfamilypal.feature.family.adapters.inbound.AddMemberViewModel
+import com.myfamilypal.feature.family.adapters.inbound.FamilyEffect
+import com.myfamilypal.feature.family.adapters.inbound.InviteViewModel
+import com.myfamilypal.feature.family.adapters.inbound.InviteViewModel.State
+import com.myfamilypal.feature.family.adapters.inbound.Load
+import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
+import com.myfamilypal.feature.family.adapters.inbound.Message
+import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway.FakeState.Companion.ANA_TOKEN
+import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
+import com.myfamilypal.feature.family.domain.FamilyRules
+import com.myfamilypal.feature.family.domain.InviteState
+import com.myfamilypal.feature.family.domain.InviteType
+import com.myfamilypal.feature.family.domain.MemberStatus
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
+import org.junit.Rule
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class InvitesTest {
+    @get:Rule val main = MainDispatcherRule()
+
+    @Test
+    fun `(RF-IDF-CONVITE-001, RF-IDF-CONVITE-002) C01 cria o convite e abre a folha de compartilhamento`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = AddMemberViewModel(w.useCases)
+        val effects = effectsOf(vm)
+        vm.setName("  Rafa ")
+        vm.submit()
+        advanceUntilIdle()
+        val share = assertIs<FamilyEffect.Share>(effects[0])
+        assertEquals("Rafa", share.name)
+        assertEquals("Guilherme", share.inviter)
+        assertTrue(share.url!!.contains("/invite/"))
+        assertEquals(FamilyEffect.Snackbar(Message.AfterShare), effects[1])
+        assertEquals(FamilyEffect.Back, effects[2])
+        assertTrue(w.family().members.any { it.displayName == "Rafa" && it.status == MemberStatus.Pending })
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-001) C03 nome vazio não envia`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = AddMemberViewModel(w.useCases)
+        val effects = effectsOf(vm)
+        vm.setName("   ")
+        vm.submit()
+        advanceUntilIdle()
+        assertTrue(effects.isEmpty())
+        assertTrue(!vm.form.value.valid)
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-003) C01 pendente mostra a validade, sem link guardado`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = MemberViewModel(w.useCases, w.session)
+        val effects = effectsOf(vm)
+        vm.load("m-pedro")
+        advanceUntilIdle()
+        val c = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
+        val invite = FamilyRules.inviteOf(c.data.invites, "m-pedro", InviteType.Join)!!
+        assertEquals(InviteState.Open, invite.state)
+        // RF-IDF-CONVITE-006: o link de um convite criado em outro aparelho não fica guardado.
+        vm.shareAgain(invite)
+        advanceUntilIdle()
+        assertNull(assertIs<FamilyEffect.Share>(effects.single()).url)
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-007) C01 cancela e o membro sai da lista`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = MemberViewModel(w.useCases, w.session)
+        val effects = effectsOf(vm)
+        vm.load("m-pedro")
+        advanceUntilIdle()
+        val c = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
+        vm.revokeInvite(FamilyRules.inviteOf(c.data.invites, "m-pedro")!!, leaveScreen = true)
+        advanceUntilIdle()
+        assertTrue(FamilyEffect.Snackbar(Message.InviteCancelled) in effects)
+        assertTrue(FamilyEffect.Back in effects)
+        val members = (w.gateway.listMembers("f-1") as com.myfamilypal.core.common.MfpResult.Success).value
+        assertTrue(members.none { it.memberId == "m-pedro" })
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-008) C01 expirado gera um novo link`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = MemberViewModel(w.useCases, w.session)
+        val effects = effectsOf(vm)
+        vm.load("m-ana")
+        advanceUntilIdle()
+        vm.renewInvite()
+        advanceUntilIdle()
+        assertTrue(assertIs<FamilyEffect.Share>(effects.single()).url!!.contains("/invite/"))
+        val c = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
+        assertEquals(InviteState.Open, FamilyRules.inviteOf(c.data.invites, "m-ana", InviteType.Join)?.state)
+    }
+
+    private fun invite(w: World, token: String, session: FakeSessionProvider = w.session) = InviteViewModel(w.useCases, session).apply { load(token) }
+
+    @Test
+    fun `(RF-IDF-CONVITE-009) C01 sem sessão mostra quem convidou e o nome`() = runTest(main.dispatcher) {
+        val w = World("u-pedro")
+        val vm = invite(w, PEDRO_TOKEN, FakeSessionProvider(session = null))
+        advanceUntilIdle()
+        val s = assertIs<State.SignedOut>(vm.state.value)
+        assertEquals("Guilherme", s.preview.inviterFirstName)
+        assertEquals("Pedro", s.preview.invitedName)
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-010) C01 com sessão e sem família aceita e entra`() = runTest(main.dispatcher) {
+        val w = World("u-pedro")
+        val vm = invite(w, PEDRO_TOKEN)
+        val effects = effectsOf(vm)
+        advanceUntilIdle()
+        assertIs<State.Ready>(vm.state.value)
+        vm.accept()
+        advanceUntilIdle()
+        assertEquals(FamilyEffect.Navigate(MfpRoute.Home, replace = true), effects.single())
+        assertEquals(MemberStatus.Active, w.member("m-pedro")?.status)
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-010) C02 entrar com Google aceita sem segundo toque`() = runTest(main.dispatcher) {
+        val w = World("u-pedro")
+        val vm = invite(w, PEDRO_TOKEN, FakeSessionProvider(session = null))
+        val effects = effectsOf(vm)
+        advanceUntilIdle()
+        vm.signInAndAccept()
+        advanceUntilIdle()
+        assertEquals(FamilyEffect.Navigate(MfpRoute.Home, replace = true), effects.single())
+        assertEquals("f-1", w.state.users.getValue("u-pedro").familyId)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C01 pessoa nova aceita os termos ao aceitar o convite`() = runTest(main.dispatcher) {
+        val w = World("u-nova")
+        val vm = invite(w, PEDRO_TOKEN)
+        advanceUntilIdle()
+        assertEquals(false, assertIs<State.Ready>(vm.state.value).registered)
+        vm.accept()
+        advanceUntilIdle()
+        assertEquals("f-1", w.state.users.getValue("u-nova").familyId)
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-011) C01 expirado e inexistente mostram a mesma tela`() = runTest(main.dispatcher) {
+        val w = World("u-pedro")
+        val expired = invite(w, ANA_TOKEN)
+        val missing = invite(w, "token-que-nao-existe-000000")
+        advanceUntilIdle()
+        assertEquals(State.Unavailable, expired.state.value)
+        assertEquals(State.Unavailable, missing.state.value)
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-012) C01 já faz parte desta família`() = runTest(main.dispatcher) {
+        val w = World("u-marina")
+        val vm = invite(w, PEDRO_TOKEN)
+        advanceUntilIdle()
+        vm.accept()
+        advanceUntilIdle()
+        assertEquals(State.AlreadyMember, vm.state.value)
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-013) C01 sai da família atual e aceita`() = runTest(main.dispatcher) {
+        val w = World("u-casey")
+        // Casey tem a própria família, com outro adulto (Pedro) para não ser o único.
+        val created = (w.useCases.createFamily("Família de Casey") as com.myfamilypal.core.common.MfpResult.Success).value
+        val vm = invite(w, PEDRO_TOKEN)
+        val effects = effectsOf(vm)
+        advanceUntilIdle()
+        val s = assertIs<State.OtherFamily>(vm.state.value)
+        assertEquals("Família de Casey", s.data.family.name)
+        assertTrue(s.onlyAdult)
+        vm.switchAndAccept()
+        advanceUntilIdle()
+        assertEquals(FamilyEffect.Navigate(MfpRoute.Home, replace = true), effects.single())
+        assertEquals("f-1", w.state.users.getValue("u-casey").familyId)
+        assertTrue(created !in w.state.families.keys)
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-013) C03 único administrador com outros adultos é bloqueado`() = runTest(main.dispatcher) {
+        val w = World("u-casey")
+        w.useCases.createFamily("Família de Casey")
+        val familyId = w.state.users.getValue("u-casey").familyId!!
+        w.useCases.inviteAdult(familyId, "Bruno")
+        val bruno = w.state.families.getValue(familyId).members.first { it.displayName == "Bruno" }
+        bruno.status = MemberStatus.Active
+        bruno.userId = "u-bruno"
+        val vm = invite(w, PEDRO_TOKEN)
+        advanceUntilIdle()
+        assertTrue(assertIs<State.OtherFamily>(vm.state.value).blocked)
+    }
+}

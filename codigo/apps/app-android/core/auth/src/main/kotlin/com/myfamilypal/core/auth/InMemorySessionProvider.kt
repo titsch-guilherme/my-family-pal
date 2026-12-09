@@ -1,5 +1,7 @@
 package com.myfamilypal.core.auth
 
+import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -7,25 +9,55 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * PLACEHOLDER da fundação: sessão só em memória, sem rede. Será trocada pelo adaptador Cognito
- * (Authorization Code + PKCE, tokens cifrados com Keystore) sem mudar `SessionProvider`.
+ * Sessão de desenvolvimento: "Continuar com Google" entra como a pessoa de teste do ambiente local, sem rede, e a
+ * sessão fica guardada entre aberturas (RF-IDF-AUTH-006). O adaptador Cognito (Authorization Code + PKCE com
+ * Custom Tabs, tokens cifrados com Keystore) entra atrás de [SessionProvider] quando o pool existir.
  */
 @Singleton
-class InMemorySessionProvider @Inject constructor() : SessionProvider {
-    private val state = MutableStateFlow<Session?>(null)
-    private var token: String? = null
+class InMemorySessionProvider internal constructor(private val store: SessionStore) : SessionProvider {
+
+    @Inject constructor(@ApplicationContext context: Context) : this(PreferencesSessionStore(context))
+
+    private val state = MutableStateFlow(store.load())
 
     override val session: StateFlow<Session?> = state.asStateFlow()
 
-    override suspend fun accessToken(): String? = token
+    override suspend fun accessToken(): String? = state.value?.let { DEV_TOKEN }
 
-    fun signIn(session: Session, accessToken: String) {
-        token = accessToken
+    override suspend fun signIn(): SignInOutcome {
+        val session = Session(userId = DEV_USER, familyId = null, role = null)
+        store.save(session)
+        state.value = session
+        return SignInOutcome.Success
+    }
+
+    fun signIn(session: Session, @Suppress("UNUSED_PARAMETER") accessToken: String) {
+        store.save(session)
         state.value = session
     }
 
     override suspend fun signOut() {
-        token = null
+        store.save(null)
         state.value = null
+    }
+
+    companion object {
+        const val DEV_USER = "dev-user"
+        const val DEV_TOKEN = "dev-access-token"
+    }
+}
+
+internal interface SessionStore {
+    fun load(): Session?
+    fun save(session: Session?)
+}
+
+private class PreferencesSessionStore(context: Context) : SessionStore {
+    private val prefs = context.getSharedPreferences("mfp-session", Context.MODE_PRIVATE)
+    override fun load(): Session? = prefs.getString("userId", null)?.let { Session(it, prefs.getString("familyId", null), prefs.getString("role", null)) }
+    override fun save(session: Session?) {
+        prefs.edit().apply {
+            if (session == null) clear() else putString("userId", session.userId).putString("familyId", session.familyId).putString("role", session.role)
+        }.apply()
     }
 }

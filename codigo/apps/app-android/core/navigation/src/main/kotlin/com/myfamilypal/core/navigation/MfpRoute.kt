@@ -12,8 +12,20 @@ import kotlinx.serialization.Serializable
 @Serializable
 sealed interface MfpRoute : NavKey {
     @Serializable data object Home : MfpRoute
+
+    /** Introdução e login (RF-IDF-AUTH-002/-003), primeira tela sem sessão. */
+    @Serializable data object Intro : MfpRoute
+
+    /** Destino após o login (RF-IDF-AUTH-005): sem tela própria, decide termos, criar família ou início. */
+    @Serializable data object AccountStart : MfpRoute
+    @Serializable data object AccountTerms : MfpRoute
+
+    /** Perfil da conta (sem família: sair e excluir conta; com família, o perfil de membro). */
     @Serializable data object Account : MfpRoute
     @Serializable data object Family : MfpRoute
+    @Serializable data object FamilyCreate : MfpRoute
+    @Serializable data object FamilyAdd : MfpRoute
+    @Serializable data class FamilyMember(val memberId: String) : MfpRoute
     @Serializable data object Foods : MfpRoute
     @Serializable data object Recipes : MfpRoute
     @Serializable data object Menu : MfpRoute
@@ -23,4 +35,10 @@ sealed interface MfpRoute : NavKey {
 
     /** Aceitar convite (deep link `https://my-family-pal.com/invite/{token}`, ADR-0023). */
     @Serializable data class Invite(val token: String) : MfpRoute
+
+    companion object {
+        /** Fluxos de entrada, sem a navegação do app (a pessoa ainda não tem família). */
+        val bare: Set<MfpRoute> get() = setOf(Intro, AccountStart, AccountTerms, FamilyCreate)
+        fun isBare(route: Any?): Boolean = route in bare || route is Invite
+    }
 }

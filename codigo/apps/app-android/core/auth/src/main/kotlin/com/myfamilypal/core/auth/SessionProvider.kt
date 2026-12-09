@@ -16,5 +16,16 @@ interface SessionProvider {
     /** Access token válido (renova se preciso) ou `null` se não há sessão. */
     suspend fun accessToken(): String?
 
+    /** Login com a conta Google (RF-IDF-AUTH-003). Cancelar não é erro (RF-IDF-AUTH-007). */
+    suspend fun signIn(): SignInOutcome
+
     suspend fun signOut()
+}
+
+sealed interface SignInOutcome {
+    data object Success : SignInOutcome
+    data object Cancelled : SignInOutcome
+    data object Failed : SignInOutcome
+    /** Conta não convidada no ambiente dev (allowlist do Cognito). */
+    data object Restricted : SignInOutcome
 }

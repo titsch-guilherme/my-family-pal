@@ -1,37 +1,47 @@
 package com.myfamilypal.feature.family.di
 
+import com.myfamilypal.core.config.FeatureFlags
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
+import com.myfamilypal.feature.family.adapters.inbound.AddMemberRoute
+import com.myfamilypal.feature.family.adapters.inbound.CreateFamilyRoute
 import com.myfamilypal.feature.family.adapters.inbound.FamilyRoute
 import com.myfamilypal.feature.family.adapters.inbound.InviteRoute
-import com.myfamilypal.feature.family.adapters.outbound.HttpFamilyRepository
-import com.myfamilypal.feature.family.application.ListFamilyMembers
-import com.myfamilypal.feature.family.domain.FamilyRepository
-import dagger.Binds
+import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
+import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway
+import com.myfamilypal.feature.family.adapters.outbound.HttpFamilyGateway
+import com.myfamilypal.feature.family.application.FamilyUseCases
+import com.myfamilypal.feature.family.domain.FamilyGateway
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
-
-@Module
-@InstallIn(SingletonComponent::class)
-abstract class FamilyBindingsModule {
-    @Binds
-    abstract fun bindFamilyRepository(impl: HttpFamilyRepository): FamilyRepository
-}
+import javax.inject.Provider
+import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 object FamilyModule {
+    /** HTTP, ou em memória com a flag `dev.fakeAdapters` (mesma flag do web-app). */
     @Provides
-    fun provideListFamilyMembers(repository: FamilyRepository) = ListFamilyMembers(repository)
+    @Singleton
+    fun provideFamilyGateway(flags: FeatureFlags, http: Provider<HttpFamilyGateway>): FamilyGateway =
+        if (flags.isEnabled(FAKE_ADAPTERS)) FakeFamilyGateway() else http.get()
+
+    @Provides
+    fun provideFamilyUseCases(gateway: FamilyGateway) = FamilyUseCases(gateway)
 
     /** Registra as telas deste módulo na navegação do app (multibinding). */
     @Provides
     @IntoSet
     fun provideNavEntries(): NavEntryInstaller = NavEntryInstaller { scope ->
         scope.entry<MfpRoute.Family> { FamilyRoute() }
+        scope.entry<MfpRoute.FamilyCreate> { CreateFamilyRoute() }
+        scope.entry<MfpRoute.FamilyAdd> { AddMemberRoute() }
+        scope.entry<MfpRoute.FamilyMember> { MemberRoute(it.memberId) }
         scope.entry<MfpRoute.Invite> { InviteRoute(it.token) }
     }
+
+    const val FAKE_ADAPTERS = "dev.fakeAdapters"
 }

@@ -1,0 +1,41 @@
+package com.myfamilypal.feature.family
+
+import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel
+import com.myfamilypal.feature.family.adapters.inbound.FamilyEffect
+import com.myfamilypal.feature.family.adapters.inbound.LeftFamily
+import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway
+import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway.FakeState
+import com.myfamilypal.feature.family.application.FamilyUseCases
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import java.time.Instant
+
+/** Mesma família semente do web-app: Guilherme (admin, logado), Marina, Pedro (pendente), Ana (expirado), Lia (dependente). */
+class World(user: String = "u-guilherme") {
+    val state = FakeState.seed { NOW }.also { it.currentUserId = user }
+    val gateway = FakeFamilyGateway(state)
+    val useCases = FamilyUseCases(gateway)
+    val session = FakeSessionProvider()
+
+    init {
+        LeftFamily.name = null
+    }
+
+    fun family() = state.families.getValue("f-1")
+    fun member(id: String) = family().members.firstOrNull { it.memberId == id }
+
+    companion object {
+        val NOW: Instant = Instant.parse("2026-12-09T12:00:00Z")
+    }
+}
+
+/** Coleta os efeitos de um ViewModel enquanto o teste roda. */
+@OptIn(ExperimentalCoroutinesApi::class)
+fun TestScope.effectsOf(vm: FamilyBaseViewModel): List<FamilyEffect> {
+    val list = mutableListOf<FamilyEffect>()
+    backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.effect.collect { list += it } }
+    return list
+}

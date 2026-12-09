@@ -9,7 +9,10 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.ui.Modifier
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -34,10 +37,12 @@ import com.myfamilypal.core.navigation.mfpSavedStateConfiguration
 @Composable
 fun MfpApp(
     entryInstallers: Set<NavEntryInstaller>,
+    signedIn: Boolean,
     deepLink: MfpRoute?,
     onDeepLinkConsumed: () -> Unit,
 ) {
-    val backStack = rememberNavBackStack(mfpSavedStateConfiguration, MfpRoute.Home)
+    // Sem sessão começa na introdução; com sessão, "AccountStart" decide termos, criar família ou início (RF-IDF-AUTH-005/-006).
+    val backStack = rememberNavBackStack(mfpSavedStateConfiguration, if (signedIn) MfpRoute.AccountStart else MfpRoute.Intro)
 
     val navigator = remember(backStack) {
         object : MfpNavigator {
@@ -48,7 +53,22 @@ fun MfpApp(
             override fun back() {
                 if (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
             }
+
+            override fun replace(route: MfpRoute) {
+                if (backStack.isNotEmpty()) backStack.removeAt(backStack.lastIndex)
+                backStack.add(route)
+            }
+
+            override fun reset(route: MfpRoute) {
+                backStack.clear()
+                backStack.add(route)
+            }
         }
+    }
+
+    // Sessão encerrada (sair, excluir conta, token inválido): volta à introdução, exceto na tela de convite.
+    LaunchedEffect(signedIn) {
+        if (!signedIn && backStack.lastOrNull() !is MfpRoute.Invite && backStack.lastOrNull() != MfpRoute.Intro) navigator.reset(MfpRoute.Intro)
     }
 
     // Deep link (ex.: /invite/{token}) entra por cima da pilha atual.
@@ -62,7 +82,10 @@ fun MfpApp(
     val current: NavKey? = backStack.lastOrNull()
     val provider = entryProvider<NavKey> { entryInstallers.forEach { it.install(this) } }
 
+    // Fluxos de entrada (introdução, termos, criar família, convite) não mostram a navegação do app.
+    val bare = MfpRoute.isBare(current)
     NavigationSuiteScaffold(
+        layoutType = if (bare) NavigationSuiteType.None else NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(currentWindowAdaptiveInfo()),
         navigationSuiteItems = {
             TopLevelDestination.entries.forEach { destination ->
                 item(

@@ -2,29 +2,141 @@ package com.myfamilypal.core.contracts
 
 import kotlinx.serialization.Serializable
 
-/**
- * `QRY-ListFamilyMembers` (`GET /api/family/v1/queries/ListFamilyMembers`).
- *
- * PROVISÓRIO: escrito à mão a partir de `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md`
- * até a geração a partir de `codigo/contratos` (ADR-0018). `kind`/`role`/`status` são strings abertas
- * para tolerar valores novos do servidor.
- */
+// Contratos do servico-identidade-familia (`codigo/contratos/family`, v1). Escritos à mão a partir dos schemas
+// até a geração (ADR-0018). Enums ficam como String aberta: o servidor pode ganhar valores novos.
+
 @Serializable
-data class ListFamilyMembersResponse(val members: List<FamilyMemberDto> = emptyList())
+data class MyContextFamilyDto(
+    val familyId: String,
+    val name: String,
+    val memberId: String,
+    /** `adult` | `dependent` */
+    val kind: String,
+    /** `admin` | `member` | null */
+    val role: String? = null,
+)
+
+@Serializable
+data class MyContextDto(
+    val userId: String,
+    val displayName: String,
+    val family: MyContextFamilyDto? = null,
+    val guardianOf: List<String> = emptyList(),
+    val termsAcceptedVersion: String? = null,
+)
+
+@Serializable
+data class FamilyDto(val familyId: String, val name: String, val adminMemberIds: List<String> = emptyList(), val activeMemberCount: Int = 0)
 
 @Serializable
 data class FamilyMemberDto(
-    val id: String,
+    val memberId: String,
     val displayName: String,
-    /** `adult` | `dependent` */
     val kind: String,
-    /** `admin` | `member` */
-    val role: String,
-    /** `active` | `pending` */
+    val role: String? = null,
+    /** `pending` | `active` | `removed` */
     val status: String,
+    val hasLinkedAccount: Boolean = false,
+    val isGuardianOf: Boolean = false,
 )
 
+@Serializable
+data class ListFamilyMembersResponse(val items: List<FamilyMemberDto> = emptyList(), val nextToken: String? = null)
+
+@Serializable
+data class MemberProfileDto(
+    val memberId: String,
+    val displayName: String,
+    val kind: String,
+    val role: String? = null,
+    val status: String,
+    val hasLinkedAccount: Boolean = false,
+    val isGuardianOf: Boolean = false,
+    val email: String? = null,
+    val joinedAt: String? = null,
+)
+
+@Serializable
+data class PendingInviteDto(
+    val inviteId: String,
+    /** `join` | `link` */
+    val type: String,
+    val targetMemberId: String,
+    val invitedName: String,
+    /** `open` | `expired` */
+    val state: String,
+    val expiresAt: String,
+)
+
+@Serializable
+data class ListPendingInvitesResponse(val items: List<PendingInviteDto> = emptyList())
+
+/** `state = valid` traz os demais campos; `unavailable` só o estado (expirado, usado, cancelado e inexistente são iguais). */
+@Serializable
+data class InvitePreviewDto(
+    val state: String,
+    val type: String? = null,
+    val familyName: String? = null,
+    val inviterFirstName: String? = null,
+    val invitedName: String? = null,
+)
+
+/** Resultado de CreateInvite, RenewInvite e CreateAccountLinkInvite. */
+@Serializable
+data class InviteLinkDto(
+    val inviteId: String,
+    val memberId: String,
+    val type: String,
+    val url: String,
+    val expiresAt: String,
+    val validityDays: Int = 7,
+)
+
+@Serializable data class CreateFamilyBody(val name: String)
+@Serializable data class FamilyIdResult(val familyId: String)
+@Serializable data class RenameFamilyBody(val familyId: String, val name: String)
+@Serializable data class ChangeMemberRoleBody(val familyId: String, val memberId: String, val role: String)
+@Serializable data class MemberRefBody(val familyId: String, val memberId: String)
+@Serializable data class FamilyRefBody(val familyId: String)
+@Serializable data class AddDependentBody(val familyId: String, val displayName: String)
+@Serializable data class MemberIdResult(val memberId: String)
+@Serializable data class UpdateMemberProfileBody(val familyId: String, val memberId: String, val displayName: String)
+@Serializable data class CreateInviteBody(val familyId: String, val invitedName: String)
+@Serializable data class RevokeInviteBody(val familyId: String, val inviteId: String)
+@Serializable data class AcceptInviteBody(val inviteToken: String)
+@Serializable data class AcceptInviteResult(val familyId: String, val memberId: String)
+@Serializable data class RegisterUserAccountBody(val termsVersion: String)
+@Serializable class EmptyBody
+
+/** Resposta de command sem campos de interesse (o envelope pode trazer `version` etc.). */
+@Serializable class CommandAck
+
 object FamilyContracts {
+    private fun q(name: String) = ApiPaths.query(ServiceSlug.Family, 1, name)
+    private fun c(name: String) = ApiPaths.command(ServiceSlug.Family, 1, name)
+
     const val LIST_FAMILY_MEMBERS = "ListFamilyMembers"
-    val listFamilyMembersPath: String = ApiPaths.query(ServiceSlug.Family, 1, LIST_FAMILY_MEMBERS)
+    val listFamilyMembersPath: String = q(LIST_FAMILY_MEMBERS)
+    val getMyContextPath = q("GetMyContext")
+    val getFamilyPath = q("GetFamily")
+    val getMemberProfilePath = q("GetMemberProfile")
+    val listPendingInvitesPath = q("ListPendingInvites")
+    val getInvitePreviewPath = q("GetInvitePreview")
+
+    val createFamily = c("CreateFamily")
+    val renameFamily = c("RenameFamily")
+    val changeMemberRole = c("ChangeMemberRole")
+    val removeMember = c("RemoveMember")
+    val leaveFamily = c("LeaveFamily")
+    val addDependent = c("AddDependent")
+    val updateMemberProfile = c("UpdateMemberProfile")
+    val unlinkAccount = c("UnlinkAccountFromMember")
+    val convertDependentToAdult = c("ConvertDependentToAdult")
+    val createInvite = c("CreateInvite")
+    val renewInvite = c("RenewInvite")
+    val createAccountLinkInvite = c("CreateAccountLinkInvite")
+    val revokeInvite = c("RevokeInvite")
+    val acceptInvite = c("AcceptInvite")
+    val registerUserAccount = c("RegisterUserAccount")
+    val deleteUserAccount = c("DeleteUserAccount")
 }

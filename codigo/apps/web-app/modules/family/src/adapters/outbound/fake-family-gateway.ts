@@ -65,7 +65,7 @@ const fail = (status: number, code: string, title = code): never => {
 };
 
 let sequence = 0;
-const nextId = (prefix: string) => `${prefix}-${(++sequence).toString(36)}`;
+const nextId = (prefix: string) => `${prefix}-new-${(++sequence).toString(36)}`;
 
 /**
  * Seed: "Família de Guilherme" with Guilherme (admin, signed in), Marina (member), Pedro (pending, valid

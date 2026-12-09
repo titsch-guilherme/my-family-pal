@@ -1,0 +1,328 @@
+package com.myfamilypal.feature.family
+
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.testing.MainDispatcherRule
+import com.myfamilypal.feature.family.adapters.inbound.AddMemberViewModel
+import com.myfamilypal.feature.family.adapters.inbound.CreateFamilyViewModel
+import com.myfamilypal.feature.family.adapters.inbound.FamilyEffect
+import com.myfamilypal.feature.family.adapters.inbound.FamilyViewModel
+import com.myfamilypal.feature.family.adapters.inbound.Load
+import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
+import com.myfamilypal.feature.family.adapters.inbound.Message
+import com.myfamilypal.feature.family.domain.FamilyRules
+import com.myfamilypal.feature.family.domain.InviteState
+import com.myfamilypal.feature.family.domain.InviteType
+import com.myfamilypal.feature.family.domain.MemberKind
+import com.myfamilypal.feature.family.domain.MemberRole
+import com.myfamilypal.feature.family.domain.MemberStatus
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
+import org.junit.Rule
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class FamilyAndMembersTest {
+    @get:Rule val main = MainDispatcherRule()
+
+    private fun ready(vm: FamilyViewModel) = assertIs<Load.Ready<*>>(vm.state.value).value as com.myfamilypal.feature.family.adapters.inbound.FamilyData
+    private fun content(vm: MemberViewModel) = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
+
+    @Test
+    fun `(RF-IDF-FAMILIA-001) C01 cria a família e vai para o início`() = runTest(main.dispatcher) {
+        val w = World("u-casey")
+        val vm = CreateFamilyViewModel(w.useCases, w.session)
+        val effects = effectsOf(vm)
+        advanceUntilIdle()
+        val c = assertIs<Load.Ready<CreateFamilyViewModel.Content>>(vm.state.value).value
+        vm.suggest("Família de ${FamilyRules.firstName(c.displayName)}")
+        assertEquals("Família de Casey", vm.name.value)
+        vm.create()
+        advanceUntilIdle()
+        assertEquals(FamilyEffect.Navigate(MfpRoute.Home, replace = true), effects.first())
+        assertNotNull(w.state.users.getValue("u-casey").familyId)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-001) C03 nome vazio não cria`() = runTest(main.dispatcher) {
+        val w = World("u-casey")
+        val vm = CreateFamilyViewModel(w.useCases, w.session)
+        advanceUntilIdle()
+        vm.setName("   ")
+        vm.create()
+        advanceUntilIdle()
+        assertNull(w.state.users.getValue("u-casey").familyId)
+        assertEquals(MfpError.Validation(code = "invalid-name"), (w.useCases.createFamily(" ") as MfpResult.Failure).error)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-001) quem já tem família vai para o início`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = CreateFamilyViewModel(w.useCases, w.session)
+        val effects = effectsOf(vm)
+        advanceUntilIdle()
+        assertEquals(FamilyEffect.Navigate(MfpRoute.Home, replace = true), effects.single())
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-002) C01 lista você primeiro, com pendentes e dependentes`() = runTest(main.dispatcher) {
+        val vm = FamilyViewModel(World().useCases)
+        advanceUntilIdle()
+        val data = ready(vm)
+        assertEquals("m-guilherme", data.members.first().memberId)
+        assertTrue(data.members.any { it.status == MemberStatus.Pending })
+        assertTrue(data.members.any { it.kind == MemberKind.Dependent })
+        assertTrue(data.viewer.isAdmin)
+        assertEquals(InviteState.Expired, FamilyRules.inviteOf(data.invites, "m-ana", InviteType.Join)?.state)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-002) C02 membro sem papel de administrador não vê convites`() = runTest(main.dispatcher) {
+        val vm = FamilyViewModel(World("u-marina").useCases)
+        advanceUntilIdle()
+        val data = ready(vm)
+        assertFalse(data.viewer.isAdmin)
+        assertTrue(data.invites.isEmpty())
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-003) C01 administrador renomeia`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = FamilyViewModel(w.useCases)
+        advanceUntilIdle()
+        var done = false
+        vm.rename("  Casa   Silva ") { done = true }
+        advanceUntilIdle()
+        assertTrue(done)
+        assertEquals("Casa Silva", w.family().name)
+        assertEquals("Casa Silva", ready(vm).family.name)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-004) C01 promove membro a administrador`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = MemberViewModel(w.useCases, w.session)
+        vm.load("m-marina")
+        advanceUntilIdle()
+        vm.changeRole(MemberRole.Admin)
+        advanceUntilIdle()
+        assertEquals(MemberRole.Admin, w.member("m-marina")?.role)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-005) C02 único administrador não pode deixar o papel`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = MemberViewModel(w.useCases, w.session)
+        vm.load("m-guilherme")
+        advanceUntilIdle()
+        val c = content(vm)
+        assertTrue(c.own)
+        assertTrue(FamilyRules.isOnlyAdmin(c.data.family, "m-guilherme"))
+        vm.changeRole(MemberRole.Member)
+        advanceUntilIdle()
+        assertNotNull(vm.actionError.value)
+        assertEquals(MemberRole.Admin, w.member("m-guilherme")?.role)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-006) C01 remove membro adulto`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = MemberViewModel(w.useCases, w.session)
+        val effects = effectsOf(vm)
+        vm.load("m-marina")
+        advanceUntilIdle()
+        vm.remove()
+        advanceUntilIdle()
+        assertTrue(FamilyEffect.Back in effects)
+        assertNull(w.state.users.getValue("u-marina").familyId)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-007) C01 remove e exclui o perfil do dependente`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = MemberViewModel(w.useCases, w.session)
+        val effects = effectsOf(vm)
+        vm.load("m-lia")
+        advanceUntilIdle()
+        vm.remove()
+        advanceUntilIdle()
+        assertTrue(FamilyEffect.Snackbar(Message.DependentRemoved) in effects)
+        val list = (w.gateway.listMembers("f-1") as MfpResult.Success).value
+        assertTrue(list.none { it.memberId == "m-lia" })
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-008) C01 membro sai e vê "Criar sua família" com o aviso`() = runTest(main.dispatcher) {
+        val w = World("u-marina")
+        val vm = MemberViewModel(w.useCases, w.session)
+        val effects = effectsOf(vm)
+        vm.load("m-marina")
+        advanceUntilIdle()
+        vm.leave()
+        advanceUntilIdle()
+        assertTrue(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true) in effects)
+        val create = CreateFamilyViewModel(w.useCases, w.session)
+        advanceUntilIdle()
+        assertEquals("Família de Guilherme", assertIs<Load.Ready<CreateFamilyViewModel.Content>>(create.state.value).value.leftFamily)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-008) C03 único administrador não sai enquanto houver outros adultos`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = MemberViewModel(w.useCases, w.session)
+        vm.load("m-guilherme")
+        advanceUntilIdle()
+        val c = content(vm)
+        assertTrue(FamilyRules.isOnlyAdmin(c.data.family, "m-guilherme") && !FamilyRules.isOnlyActiveAdult(c.data.members, "m-guilherme"))
+        vm.leave()
+        advanceUntilIdle()
+        assertEquals("f-1", w.state.users.getValue("u-guilherme").familyId)
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-001) C01 cria o perfil de dependente`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = AddMemberViewModel(w.useCases)
+        val effects = effectsOf(vm)
+        vm.setName("Bia")
+        vm.setDependent(true)
+        vm.submit()
+        advanceUntilIdle()
+        assertEquals(FamilyEffect.Snackbar(Message.DependentCreated), effects[0])
+        val nav = assertIs<FamilyEffect.Navigate>(effects[1])
+        val created = w.member(assertIs<MfpRoute.FamilyMember>(nav.route).memberId)
+        assertEquals(MemberKind.Dependent, created?.kind)
+        assertEquals(MemberStatus.Active, created?.status)
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-002) C02 adulto sem papel de administrador não gerencia o dependente`() = runTest(main.dispatcher) {
+        val w = World("u-marina")
+        val vm = MemberViewModel(w.useCases, w.session)
+        vm.load("m-lia")
+        advanceUntilIdle()
+        assertFalse(content(vm).data.viewer.isAdmin)
+        vm.remove()
+        advanceUntilIdle()
+        assertNotNull(vm.actionError.value)
+        assertNotNull(w.member("m-lia"))
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-005) convite de vínculo do dependente abre a folha de compartilhamento`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = MemberViewModel(w.useCases, w.session)
+        val effects = effectsOf(vm)
+        vm.load("m-lia")
+        advanceUntilIdle()
+        vm.inviteAccountLink()
+        advanceUntilIdle()
+        val share = assertIs<FamilyEffect.Share>(effects.single())
+        assertEquals("Lia", share.name)
+        assertEquals("Guilherme", share.inviter)
+        assertTrue(share.url!!.contains("/invite/"))
+        assertEquals(InviteType.Link, FamilyRules.inviteOf(content(vm).data.invites, "m-lia", InviteType.Link)?.type)
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-007) C02 sem conta vinculada não dá para converter em adulto`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = MemberViewModel(w.useCases, w.session)
+        vm.load("m-lia")
+        advanceUntilIdle()
+        vm.convertToAdult()
+        advanceUntilIdle()
+        assertNotNull(vm.actionError.value)
+        assertEquals(MemberKind.Dependent, w.member("m-lia")?.kind)
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-006, RF-IDF-MEMBRO-007) C01 desvincula e converte conforme a conta`() = runTest(main.dispatcher) {
+        val w = World()
+        w.member("m-lia")!!.userId = "u-pedro"
+        w.state.users.getValue("u-pedro").familyId = "f-1"
+        val vm = MemberViewModel(w.useCases, w.session)
+        vm.load("m-lia")
+        advanceUntilIdle()
+        vm.convertToAdult()
+        advanceUntilIdle()
+        assertEquals(MemberKind.Adult, w.member("m-lia")?.kind)
+
+        val w2 = World()
+        w2.member("m-lia")!!.userId = "u-pedro"
+        val vm2 = MemberViewModel(w2.useCases, w2.session)
+        vm2.load("m-lia")
+        advanceUntilIdle()
+        vm2.unlink()
+        advanceUntilIdle()
+        assertNull(w2.member("m-lia")?.userId)
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-008) C01 o próprio perfil mostra o e-mail, o de outro adulto não`() = runTest(main.dispatcher) {
+        val w = World()
+        val own = MemberViewModel(w.useCases, w.session).apply { load("m-guilherme") }
+        val other = MemberViewModel(w.useCases, w.session).apply { load("m-marina") }
+        advanceUntilIdle()
+        assertEquals("guilherme@example.test", content(own).profile.email)
+        assertNull(content(other).profile.email)
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-009) C01 edita o próprio nome`() = runTest(main.dispatcher) {
+        val w = World("u-marina")
+        val vm = MemberViewModel(w.useCases, w.session)
+        vm.load("m-marina")
+        advanceUntilIdle()
+        var done = false
+        vm.rename("Mari") { done = true }
+        advanceUntilIdle()
+        assertTrue(done)
+        assertEquals("Mari", w.member("m-marina")?.displayName)
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-010) C01 membro sem papel de administrador não muda outros adultos`() = runTest(main.dispatcher) {
+        val w = World("u-marina")
+        val vm = MemberViewModel(w.useCases, w.session)
+        vm.load("m-guilherme")
+        advanceUntilIdle()
+        vm.changeRole(MemberRole.Member)
+        advanceUntilIdle()
+        assertIs<MfpError.Forbidden>(vm.actionError.value)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C04 login antigo pede para entrar de novo`() = runTest(main.dispatcher) {
+        val w = World("u-marina")
+        w.state.recentSignIn = false
+        val vm = MemberViewModel(w.useCases, w.session)
+        vm.load("m-marina")
+        advanceUntilIdle()
+        vm.deleteAccount()
+        advanceUntilIdle()
+        assertTrue(vm.needsReauth.value)
+        assertNull(vm.actionError.value)
+        vm.reauthenticate()
+        advanceUntilIdle()
+        assertFalse(vm.needsReauth.value)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C01 excluir a conta encerra a sessão`() = runTest(main.dispatcher) {
+        val w = World("u-marina")
+        val vm = MemberViewModel(w.useCases, w.session)
+        vm.load("m-marina")
+        advanceUntilIdle()
+        vm.deleteAccount()
+        advanceUntilIdle()
+        assertEquals(1, w.session.signOuts)
+        assertNull(w.state.users["u-marina"])
+    }
+}

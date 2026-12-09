@@ -9,7 +9,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.app.ui.MfpApp
+import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.MfpDeepLinks
 import com.myfamilypal.core.navigation.MfpRoute
@@ -23,6 +25,8 @@ class MainActivity : ComponentActivity() {
     /** Telas de todos os módulos feature, coletadas por multibinding Hilt. */
     @Inject lateinit var entryInstallers: Set<@JvmSuppressWildcards NavEntryInstaller>
 
+    @Inject lateinit var sessionProvider: SessionProvider
+
     private var pendingDeepLink by mutableStateOf<MfpRoute?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,9 +36,11 @@ class MainActivity : ComponentActivity() {
         pendingDeepLink = parseDeepLink(intent)
 
         setContent {
+            val session by sessionProvider.session.collectAsStateWithLifecycle()
             MfpTheme {
                 MfpApp(
                     entryInstallers = entryInstallers,
+                    signedIn = session != null,
                     deepLink = pendingDeepLink,
                     onDeepLinkConsumed = { pendingDeepLink = null },
                 )

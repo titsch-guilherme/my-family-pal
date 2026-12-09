@@ -2,6 +2,7 @@ package com.myfamilypal.core.testing
 
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.auth.SessionProvider
+import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.common.IdGenerator
 import com.myfamilypal.core.telemetry.Telemetry
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,7 +16,17 @@ class FakeSessionProvider(
     private val state = MutableStateFlow(session)
     override val session: StateFlow<Session?> = state.asStateFlow()
     override suspend fun accessToken(): String? = token
+    var nextSignIn: SignInOutcome = SignInOutcome.Success
+    var signOuts = 0
+    override suspend fun signIn(): SignInOutcome {
+        if (nextSignIn == SignInOutcome.Success) {
+            token = "test-token"
+            state.value = Session(userId = "user-1", familyId = null, role = null)
+        }
+        return nextSignIn
+    }
     override suspend fun signOut() {
+        signOuts++
         token = null
         state.value = null
     }

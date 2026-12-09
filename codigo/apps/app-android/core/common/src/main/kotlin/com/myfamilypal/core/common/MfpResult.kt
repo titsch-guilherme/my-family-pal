@@ -21,8 +21,8 @@ sealed interface MfpError {
 
     data class Conflict(val code: String? = null) : MfpError
 
-    /** 400/422: entrada inválida, com erros por campo (RFC 9457 `errors`). */
-    data class Validation(val fields: List<FieldError> = emptyList()) : MfpError
+    /** 400/422: entrada inválida, com erros por campo (RFC 9457 `errors`) e o `code` da regra violada. */
+    data class Validation(val fields: List<FieldError> = emptyList(), val code: String? = null) : MfpError
 
     /** Erro do servidor (5xx) ou problema não mapeado; `correlationId` ajuda o suporte. */
     data class Server(val status: Int, val code: String? = null, val correlationId: String? = null) : MfpError
@@ -31,6 +31,17 @@ sealed interface MfpError {
 }
 
 data class FieldError(val pointer: String, val detail: String)
+
+/** `code` do problem+json, quando o servidor mandou um. */
+val MfpError.code: String?
+    get() = when (this) {
+        is MfpError.Forbidden -> code
+        is MfpError.NotFound -> code
+        is MfpError.Conflict -> code
+        is MfpError.Validation -> code
+        is MfpError.Server -> code
+        else -> null
+    }
 
 inline fun <T, R> MfpResult<T>.map(transform: (T) -> R): MfpResult<R> = when (this) {
     is MfpResult.Success -> MfpResult.Success(transform(value))
