@@ -2,6 +2,7 @@
   "name": "@mfp/web-app-recipes",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Remote do web-app: Receitas da família (RF 02-alimentacao/capacidades/catalogo-de-receitas).",
   "scripts": {

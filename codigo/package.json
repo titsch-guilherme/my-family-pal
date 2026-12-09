@@ -1,6 +1,7 @@
 {
   "name": "@mfp/monorepo",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "packageManager": "pnpm@12.26.0",
   "engines": {
