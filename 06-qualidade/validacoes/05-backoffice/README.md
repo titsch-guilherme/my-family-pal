@@ -3,7 +3,7 @@ id: VAL-MOD-BKO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-09
+atualizado: 2026-12-08
 ---
 
 # Validações — 05-backoffice
