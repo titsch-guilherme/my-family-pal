@@ -1,6 +1,6 @@
 ---
-id: MEM-LOG-2026-12-08-17
-iteracao: 17
+id: MEM-LOG-2026-12-08-18
+iteracao: 18
 status: ativo
 data: 2026-12-08
 executado_por: Claude (Opus 5.5), com dois agentes em paralelo (requisitos e código; design)
@@ -8,7 +8,7 @@ pedido: "faça o merge back da main (módulo 01 aprovado) e incorpore as decisõ
 atualizado: 2026-12-08
 ---
 
-# Iteração 17: revisão r01 da landing incorporada
+# Iteração 18: revisão r01 da landing incorporada
 
 ## O que foi feito
 

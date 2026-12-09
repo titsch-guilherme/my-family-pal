@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "my-family-pal-dev",
+    "dev": "my-family-pal-dev",
+    "prod": "my-family-pal"
+  }
+}

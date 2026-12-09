@@ -56,6 +56,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 - **Riscos:** `08-governanca/riscos/README.md` (28 riscos; críticos: Diretriz 4.8 da App Store; convite sem app instalado; novos da iteração 06: RISCO-021 a RISCO-026, como `nodejs26.x` no Lambda e microfrontends com dois bundlers).
 - **Código (iteração 06):** geradores de contratos e de tokens (DTOs e tokens ainda manuais), fontes DM Sans/Fraunces não empacotadas, Cognito real, ids das lojas e `.well-known`, página pública de exclusão de conta, shell do `web-app` acima de 200 KB gzip, núcleo comum do check de arquitetura web (3 cópias).
 - **Pesquisas:** PoC do AgentCore, base de alimentos, validação de hipóteses (`08-governanca/pesquisas`).
+- **Implementação do módulo 01:** 145 specs `pronta` em `11-especificacoes/01-identidade-e-familia` (filas em `_por-componente/`). A `api-agente` tem requisitos e cronograma próprios: specs só dos `RF-IA-*` quando o módulo 04 for aprovado. Pré-requisito: gerar o `servico-identidade-familia`; ligar `especificacao.py verificar` no `ci-docs`.
 - **Revisão do módulo 01:** rodada `2026-12-08-r02` registrada e propagada: 111 itens aprovados, 44/44 RFs prontos para desenvolvimento (`10-revisoes-de-requisitos/01-identidade-e-familia`). A ferramenta ganhou o comando `rebasear` e a normalização 2 do hash (iteração 15).
 - **Design:** telas de alimentação e saúde com o novo design system; protótipo do backoffice.
 - **Diagrama draw.io:** conferir layout no diagrams.net.
@@ -78,6 +79,8 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 12 | 2026-12-07 | Skills de auditoria e revisão holística de requisitos (`10-revisoes-de-requisitos`) | [log](logs/2026-12-07-12-revisao-holistica-de-requisitos.md) | ativo |
 | 13 | 2026-12-08 | Validação de requisitos implementados: registro por RF (critério → teste → execução → evidência) com base validada por hash e regras de revalidação quando requisito ou design mudam, em `06-qualidade/validacoes`, script e skill `validar-requisito` | [log](logs/2026-12-08-13-validacao-de-requisitos-implementados.md) | ativo |
 | 14 | 2026-12-08 | Revisão r01 do módulo 01 incorporada ("Dependente", ActionDock, quatro tamanhos de tela, telas Termos e Início do dependente, 42 schemas) e rodada final r02 | [log](logs/2026-12-08-14-revisao-final-identidade-e-familia.md) | ativo |
+| 16 | 2026-12-08 | Specs de implementação por RF e componente (`11-especificacoes`): 145 specs do módulo 01, filas por componente e design system por plataforma, script `especificacao.py` | [log](logs/2026-12-08-16-specs-de-implementacao.md) | ativo |
 | 15 | 2026-12-08 | Aprovação da r02 do módulo 01 e correção do hash (`rebasear`) | [log](logs/2026-12-08-15-aprovacao-r02-identidade-e-familia.md) | ativo |
-| 16 | 2026-12-08 | Requisitos (módulo `06-landing-page`) e design em rascunho da landing page | [log](logs/2026-12-08-16-landing-page.md) | ativo |
-| 17 | 2026-12-08 | Revisão r01 da landing incorporada: URLs e código em inglês (HARD), lista de espera antes do lançamento, `support@`, merge da main | [log](logs/2026-12-08-17-revisao-r01-landing-page.md) | ativo |
+| 16 | 2026-12-08 | Contas e projetos dos ambientes: conta AWS de `dev`, projetos Google/Firebase `my-family-pal` (prod) e `my-family-pal-dev` (dev), `.firebaserc` | [log](logs/2026-12-08-16-contas-e-projetos-dos-ambientes.md) | ativo |
+| 17 | 2026-12-08 | Requisitos (módulo `06-landing-page`) e design em rascunho da landing page | [log](logs/2026-12-08-17-landing-page.md) | ativo |
+| 18 | 2026-12-08 | Revisão r01 da landing incorporada: URLs e código em inglês (HARD), lista de espera antes do lançamento, `support@`, merge da main | [log](logs/2026-12-08-18-revisao-r01-landing-page.md) | ativo |

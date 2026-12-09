@@ -93,7 +93,7 @@ O script recusa `automatizado` ou superior com critério sem teste, sem execuç�
 
 ## Processo: sempre que um requisito for implementado e validado
 
-1. **Antes de codar** (o RF está pronto em `10-revisoes-de-requisitos`): crie o registro.
+1. **Antes de codar** (o RF está pronto em `10-revisoes-de-requisitos` e a spec do componente em [`11-especificacoes`](../../11-especificacoes/README.md) está `pronta`): crie o registro. A spec lista, por componente, os mesmos critérios `C<NN>` com o teste esperado.
    ```sh
    python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-CONVITE-001 --componentes and,ios,id-fam
    ```

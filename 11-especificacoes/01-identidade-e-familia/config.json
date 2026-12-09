@@ -1,0 +1,24 @@
+{
+  "_leia": "Ajustes de mapeamento do gerador de specs (especificacao.py). Edite à mão e rode `gerar` de novo.",
+  "ordem_capacidades": [
+    "autenticacao-google",
+    "gestao-de-familia",
+    "cadastro-de-membros",
+    "convites"
+  ],
+  "modulo_por_capacidade": {
+    "autenticacao-google": "account",
+    "gestao-de-familia": "family",
+    "cadastro-de-membros": "family",
+    "convites": "family"
+  },
+  "modulo_por_rf": {
+    "RF-IDF-MEMBRO-008": "account",
+    "RF-IDF-MEMBRO-009": "account"
+  },
+  "prerequisitos": {
+    "servico-identidade-familia": [
+      "Gerar o serviço com `node scripts/new-service.ts servico-identidade-familia family` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README."
+    ]
+  }
+}

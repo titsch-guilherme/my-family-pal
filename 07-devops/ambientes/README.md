@@ -3,7 +3,7 @@ id: DEVOPS-AMBIENTES
 status: aprovado
 deriva_de: [98-prompt/2026-12-07-001-initial-review.md (itens 4 e 4.1.1), 03-arquitetura/01-sistema/02-decisoes-adr/0001-estrategia-multi-conta-aws.md, 03-arquitetura/01-sistema/02-decisoes-adr/0003-dominio-e-roteamento-por-path.md, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md, 03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 02-requisitos-nao-funcionais/01-sistema/custos, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra, codigo/ambiente-local]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -37,6 +37,20 @@ Todos os ambientes AWS ficam numa **região única, `us-east-1`** (PQ-067, [ADR-
 | Orçamento (AWS Budgets) | **US$ 50/mês** (PQ-068) | **US$ 20/mês** (PQ-068); inclui o LLM usado com `--llm dev` no ambiente local | US$ 0 (sem conta) | A definir | Por campanha |
 
 Orçamentos: AWS Budgets criados na conta pagadora `mfp-management`, **um por conta de workload**, com alertas em 50%, 80% e 100% do valor real e em 100% do previsto, por e-mail ao responsável (RNF-CUSTOS-003/009; [`contas-e-isolamento.md`](../../03-arquitetura/01-sistema/07-infraestrutura/contas-e-isolamento.md)). Acompanhamento no dashboard de custos ([`operacao`](../operacao/README.md#11-dashboard-de-custos)).
+
+### 1.1 Recursos provisionados (identificadores)
+
+O repositório é **público**: aqui ficam só identificadores que já são públicos por natureza (os projetos Google/Firebase vão embutidos na configuração dos apps). IDs de conta e de organização AWS ficam **fora do repositório**, no `.env` local (ignorado pelo git; modelo em [`.env.example`](../../.env.example)) e, no CI, nas variáveis dos GitHub Environments. Credenciais nunca entram em nenhum dos dois arquivos.
+
+| Recurso | `prod` | `dev` | Variável no `.env` |
+|---|---|---|---|
+| Conta AWS | A criar (`mfp-prod`) | Conta "My-family-pal-dev" (planejado `mfp-dev`) | `MFP_AWS_ACCOUNT_PROD`, `MFP_AWS_ACCOUNT_DEV` |
+| Organização AWS e conta de gerenciamento | `mfp-management` | idem | `MFP_AWS_ORG_ID`, `MFP_AWS_ACCOUNT_MANAGEMENT` |
+| Projeto Google Cloud (OAuth, APIs) | `my-family-pal` | `my-family-pal-dev` | `MFP_GCP_PROJECT_PROD`, `MFP_GCP_PROJECT_DEV` |
+| Projeto Firebase | `my-family-pal` (mesmo projeto do Google Cloud) | `my-family-pal-dev` (mesmo projeto do Google Cloud) | idem |
+| Alias no Firebase CLI ([`.firebaserc`](../../.firebaserc)) | `prod` | `dev` (padrão) | — |
+
+Um projeto Google por ambiente serve Google Cloud e Firebase ao mesmo tempo (decisão do responsável, 2026-12-08). Para quem opera: `gcloud` aponta para o projeto de `dev` por padrão; `firebase use dev|prod` troca o ambiente; o AWS CLI usa um perfil do IAM Identity Center na conta do ambiente (`MFP_AWS_PROFILE_DEV`).
 
 ## 2. Quem acessa (IAM Identity Center)
 

@@ -17,6 +17,8 @@ Fichas operacionais de cada componente. **Esta pasta contém só documentação*
 | `03-arquitetura/02-por-componente/<c>` | Arquitetura do componente: stack, camadas, módulos, integrações, decisões estruturais |
 | `04-componentes/<c>` | Ficha operacional: responsabilidade resumida, URL por ambiente, links para RF/RNF/arquitetura/código, runbook, decisões locais de implementação |
 
+O que cada componente tem para implementar, RF a RF, fica nas specs de [`11-especificacoes`](../11-especificacoes/README.md): a fila de cada componente está em `11-especificacoes/<modulo>/_por-componente/<componente>.md`.
+
 Linke, não copie: uma informação tem uma casa. Decisões que afetam mais de um componente são ADRs em `03-arquitetura/01-sistema/02-decisoes-adr`. Versões exatas de toolchain e bibliotecas ficam só em [`09-modulos-e-camadas` §7](../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#7-versões-de-toolchain-por-plataforma); as fichas citam só as versões principais.
 
 Toda ficha segue as mesmas seções do modelo: Resumo (tipo, stack, módulos, dono, status), Requisitos de origem, Arquitetura/RNF/código, **Como rodar**, **Qualidade, CI e ambiente local** (região `us-east-1`, workflow `ci-<componente>.yml`, template de PR, o que é testado só localmente com evidência no PR e o ambiente local), URLs por ambiente, Notas, Documentação local e Perguntas em aberto.
