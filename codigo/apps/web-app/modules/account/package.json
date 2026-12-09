@@ -2,6 +2,7 @@
   "name": "@mfp/web-app-account",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Remote do web-app: Preferências da conta e do perfil (RF 01-identidade-e-familia/capacidades/autenticacao-google).",
   "scripts": {

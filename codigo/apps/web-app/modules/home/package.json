@@ -2,6 +2,7 @@
   "name": "@mfp/web-app-home",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Remote do web-app: Painel do dia da família (RF 05-design/_arquivo/0-prototipo-inicial (Main)).",
   "scripts": {

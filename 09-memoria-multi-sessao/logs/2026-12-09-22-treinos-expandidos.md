@@ -1,6 +1,6 @@
 ---
-id: MEM-LOG-2026-12-09-20
-iteracao: 20
+id: MEM-LOG-2026-12-09-22
+iteracao: 22
 status: ativo
 data: 2026-12-09
 executado_por: Claude (Opus 5.5)
@@ -8,7 +8,7 @@ pedido: 98-prompt/2026-12-09-001-treinos-expandidos.md
 atualizado: 2026-12-09
 ---
 
-# Iteração 20: requisitos e design expandidos da área de treinos
+# Iteração 22: requisitos e design expandidos da área de treinos
 
 ## Pedido
 

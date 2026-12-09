@@ -40,11 +40,12 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | Cores do design system | Ações primárias em abeto (rosé virou acento afetivo `accent-*`); sucesso em sálvia; marca sálvia escura; latão só atenção; cereja só erro | it. 08 |
 | Logotipo e ícone | Símbolo "F na bola rosé" (K3): F em Fraunces sálvia escura num disco rosé, sobre quadrado `salvia-700`; arquivos em `05-design/marca/logotipo` | it. 10 |
 | Módulo 01 (r01) | "Dependente" (`Dependent`) no lugar de "Menor"; ação primária no ActionDock fixo no rodapé; toda tela em quatro tamanhos (celular, foldable, tablet, web); dependente com conta altera as próprias metas, objetivos e treinos | it. 14 |
-| Módulo 03 (r01) | Plano semanal ou por estrutura (ciclo de treinos e folgas); progresso sem objetivo permitido; planos sugeridos pela IA são requisito do assistente; superset descansa no fim com a soma; Enter e check registram a série; som de três pulsos num canal separado da música; catálogo de exercícios definido nos requisitos (`_artefatos`) | it. 21 |
+| Licença do repositório | Proprietária, todos os direitos reservados: repositório público só para consulta; `LICENSE` bilíngue e `"license": "UNLICENSED"` nos `package.json` | it. 20 |
+| Módulo 03 (r01) | Plano semanal ou por estrutura (ciclo de treinos e folgas); progresso sem objetivo permitido; planos sugeridos pela IA são requisito do assistente; superset descansa no fim com a soma; Enter e check registram a série; som de três pulsos num canal separado da música; catálogo de exercícios definido nos requisitos (`_artefatos`) | it. 23 |
 
 ## Propostas aguardando aprovação
 
-- **Aguardando revisão:** ADRs 0031–0034 (iteração 06) e 0035–0036 (ambiente local; workflows e templates de PR), além das 20 escolhas técnicas da ata da iteração 06. ADR-0038 e ADR-0039 (armazenamento local e segundo plano nos apps, it. 21) também aguardam revisão. Próximo número livre: **ADR-0040**.
+- **Aguardando revisão:** ADRs 0031–0034 (iteração 06) e 0035–0036 (ambiente local; workflows e templates de PR), além das 20 escolhas técnicas da ata da iteração 06. ADR-0038 e ADR-0039 (armazenamento local e segundo plano nos apps, it. 23) também aguardam revisão. Próximo número livre: **ADR-0040**.
 - **Adiados com gatilho:** ADR-0024 (provedor de LLM) e outros itens em `decisoes-adiadas.md`.
 
 ## Pendências abertas
@@ -59,7 +60,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 - **Pesquisas:** PoC do AgentCore, base de alimentos, validação de hipóteses (`08-governanca/pesquisas`).
 - **Implementação do módulo 01:** 145 specs `pronta` em `11-especificacoes/01-identidade-e-familia` (filas em `_por-componente/`). A `api-agente` tem requisitos e cronograma próprios: specs só dos `RF-IA-*` quando o módulo 04 for aprovado. Pré-requisito: gerar o `servico-identidade-familia`; ligar `especificacao.py verificar` no `ci-docs`.
 - **Revisão do módulo 01:** rodada `2026-12-08-r02` registrada e propagada: 111 itens aprovados, 44/44 RFs prontos para desenvolvimento (`10-revisoes-de-requisitos/01-identidade-e-familia`). A ferramenta ganhou o comando `rebasear` e a normalização 2 do hash (iteração 15).
-- **Design:** telas de alimentação, objetivos e progresso com o novo design system; protótipo do backoffice. Treinos: 4 telas, 5 componentes e 2 fluxos em `1-rascunho` (iteração 20, `05-design/telas/saude-e-exercicios.md`).
+- **Design:** telas de alimentação, objetivos e progresso com o novo design system; protótipo do backoffice. Treinos: 4 telas, 5 componentes e 2 fluxos em `1-rascunho` (iteração 22, `05-design/telas/saude-e-exercicios.md`).
 - **Diagrama draw.io:** conferir layout no diagrams.net.
 
 ## Índice de iterações
@@ -86,5 +87,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 17 | 2026-12-08 | Requisitos (módulo `06-landing-page`) e design em rascunho da landing page | [log](logs/2026-12-08-17-landing-page.md) | ativo |
 | 18 | 2026-12-08 | Revisão r01 da landing incorporada: URLs e código em inglês (HARD), lista de espera antes do lançamento, `support@`, merge da main | [log](logs/2026-12-08-18-revisao-r01-landing-page.md) | ativo |
 | 19 | 2026-12-09 | Aprovação da r02 da landing (105 itens; 42/42 RFs prontos) e normalização 3 do hash de revisão | [log](logs/2026-12-09-19-aprovacao-r02-landing-page.md) | ativo |
-| 20 | 2026-12-09 | Treinos expandidos (referência de funcionalidades: JEFIT): plano com dias, biblioteca de exercícios, execução guiada, resumo e recordes; 23 RFs e 4 telas em rascunho | [log](logs/2026-12-09-20-treinos-expandidos.md) | ativo |
-| 21 | 2026-12-09 | Auditoria e revisão r01 do módulo 03: todas as `SAU-P` decididas, dois modelos de plano, progresso sem objetivo, catálogo de exercícios como artefato, ADR-0038 e ADR-0039, `RF-IA-PLANOS-001` | [log](logs/2026-12-09-21-revisao-r01-modulo-03.md) | ativo |
+| 20 | 2026-12-09 | Licença proprietária (todos os direitos reservados) no repositório público | [log](logs/2026-12-09-20-licenca-do-repositorio.md) | ativo |
+| 21 | 2026-12-09 | Revisão de requisitos não repete itens já aprovados ou decididos (inclusive em outro módulo) e audita artefatos anexos (`_artefatos/`) | [log](logs/2026-12-09-21-revisao-sem-repetir-aprovados.md) | ativo |
+| 22 | 2026-12-09 | Treinos expandidos (referência de funcionalidades: JEFIT): plano com dias, biblioteca de exercícios, execução guiada, resumo e recordes; 23 RFs e 4 telas em rascunho | [log](logs/2026-12-09-22-treinos-expandidos.md) | ativo |
+| 23 | 2026-12-09 | Auditoria e revisão r01 do módulo 03: todas as `SAU-P` decididas, dois modelos de plano, progresso sem objetivo, catálogo de exercícios como artefato, ADR-0038 e ADR-0039, `RF-IA-PLANOS-001` | [log](logs/2026-12-09-23-revisao-r01-modulo-03.md) | ativo |
