@@ -42,7 +42,10 @@ fun MfpApp(
     onDeepLinkConsumed: () -> Unit,
 ) {
     // Sem sessão começa na introdução; com sessão, "AccountStart" decide termos, criar família ou início (RF-IDF-AUTH-005/-006).
-    val backStack = rememberNavBackStack(mfpSavedStateConfiguration, if (signedIn) MfpRoute.AccountStart else MfpRoute.Intro)
+    // Aberto por um link de convite, começa na tela do convite: "AccountStart" trocaria a própria entrada e levaria o
+    // convite junto (a tela do convite cuida de login, termos e destino, RF-IDF-CONVITE-009).
+    val start = deepLink as? MfpRoute.Invite ?: if (signedIn) MfpRoute.AccountStart else MfpRoute.Intro
+    val backStack = rememberNavBackStack(mfpSavedStateConfiguration, start)
 
     val navigator = remember(backStack) {
         object : MfpNavigator {
@@ -74,7 +77,7 @@ fun MfpApp(
     // Deep link (ex.: /invite/{token}) entra por cima da pilha atual.
     LaunchedEffect(deepLink) {
         if (deepLink != null) {
-            backStack.add(deepLink)
+            if (backStack.lastOrNull() != deepLink) backStack.add(deepLink)
             onDeepLinkConsumed()
         }
     }
