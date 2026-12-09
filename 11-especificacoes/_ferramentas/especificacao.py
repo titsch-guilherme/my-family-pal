@@ -314,7 +314,7 @@ def base_da_spec(rid: str, comp: str, base_rf: dict, tools: list[dict]) -> dict:
 
 def contexto(mod: str) -> dict:
     inv = val.inventario(mod)
-    est = rr.carregar_estado(mod)
+    est = rr.carregar_estado_global(mod)   # ADRs, componentes e artefatos aprovados na revisão de outro módulo também valem
     aud = rr.auditar_inv(inv, est)
     cfg = config_modulo(mod, inv)
     itens = inv["itens"]
