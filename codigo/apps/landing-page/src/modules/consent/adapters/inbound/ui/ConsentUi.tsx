@@ -4,7 +4,7 @@
 import { Checkbox, ConsentBanner } from '@mfp/ui';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useConsent } from '../../../di/consent-context.tsx';
-import { CONSENT_TEXTS, formatDecisionDate, type Locale } from '../../../domain/texts.ts';
+import { CONSENT_TEXTS, formatDecisionDate, type ConsentLocale as Locale } from '@mfp/web-consent';
 
 export interface ConsentUiProps {
   readonly locale: Locale;

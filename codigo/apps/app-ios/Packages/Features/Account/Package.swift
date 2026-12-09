@@ -15,6 +15,7 @@ let package = Package(
                 .product(name: "MFPDesignSystem", package: "Core"),
                 .product(name: "MFPNavigation", package: "Core"),
                 .product(name: "MFPAuth", package: "Core"),
+                .product(name: "MFPConfig", package: "Core"),
                 .product(name: "MFPContracts", package: "Core"),
                 .product(name: "MFPNetworking", package: "Core"),
             ]

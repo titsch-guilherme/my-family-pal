@@ -1,3 +1,4 @@
+import MFPConfig
 import MFPDesignSystem
 import MFPNavigation
 import SwiftUI
@@ -6,6 +7,7 @@ import SwiftUI
 /// aparecem iguais; quem já está em outra família precisa sair antes (uma família por conta).
 struct InviteView: View {
     @State var model: InviteModel
+    let legal: LegalLinks
     let navigator: any Navigator
     @State private var confirm: Confirm?
 
@@ -31,12 +33,12 @@ struct InviteView: View {
                 MfpButton(isLink(preview) ? T.acceptSignInAndLink : T.acceptSignInAndAccept, variant: .outline, large: true) {
                     Task { await model.signInAndAccept() }
                 }
-                legal
+                legalNotice
             case .ready(let preview, let registered):
                 intro(preview)
                 if let error = errorText(model.actionError) { MfpBanner(error, tone: .danger) }
                 MfpButton(isLink(preview) ? T.acceptLink : T.acceptAccept, busy: model.busy, large: true) { Task { await model.accept() } }
-                if !registered { legal }
+                if !registered { legalNotice }
             case .linkInFamily(let preview):
                 if case let .valid(_, _, _, invited) = preview {
                     MfpEmptyState(T.acceptLinkInFamilyTitle, message: T.acceptLinkInFamilyBody(invited), systemImage: "person") {
@@ -91,5 +93,14 @@ struct InviteView: View {
         }
     }
 
-    private var legal: some View { Text(T.acceptLegal).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary) }
+    private var legalNotice: some View {
+        VStack(alignment: .leading, spacing: MfpSpace.s2) {
+            Text(T.acceptLegal).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+            HStack(spacing: MfpSpace.s4) {
+                Link(T.acceptTermsLink, destination: legal.terms)
+                Link(T.acceptPolicyLink, destination: legal.privacy)
+            }
+            .font(MfpFont.bodySm)
+        }
+    }
 }

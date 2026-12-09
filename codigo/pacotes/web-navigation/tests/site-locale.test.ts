@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isReservedPath, localeFromPath, localizePath, preferredLocale, unlocalizePath, webAppEntry } from '../src/index.ts';
+import { isReservedPath, legalHref, localeFromPath, localizePath, preferredLocale, unlocalizePath, webAppEntry } from '../src/index.ts';
 
 describe('site locale', () => {
   it('reads the language from the prefix and keeps the English slug', () => {
@@ -30,5 +30,12 @@ describe('site locale', () => {
     expect(preferredLocale(['es-ES', 'pt-BR'])).toBe('en-US');
     expect(preferredLocale([])).toBe('en-US');
     expect(webAppEntry('pt-BR')).toBe('/app/?lang=pt-BR');
+  });
+
+  it('[RF-LND-LEGAL-005] C01 legal pages keep their own address in each language', () => {
+    expect(legalHref('privacy', 'en-US')).toBe('/privacy/');
+    expect(legalHref('terms', 'pt-BR')).toBe('/pt-br/terms/');
+    expect(legalHref('delete-account', 'pt-BR')).toBe('/pt-br/delete-account/');
+    expect(legalHref('privacy', 'pt-BR', 'dependents')).toBe('/pt-br/privacy/#dependents');
   });
 });

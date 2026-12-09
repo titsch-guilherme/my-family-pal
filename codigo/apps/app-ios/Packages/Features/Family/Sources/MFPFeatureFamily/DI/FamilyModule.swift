@@ -1,4 +1,5 @@
 import MFPAuth
+import MFPConfig
 import MFPNavigation
 import MFPNetworking
 import SwiftUI
@@ -9,18 +10,22 @@ public final class FamilyModule {
     public let useCases: FamilyUseCases
     private let session: any SessionProvider
     private let flash = FamilyFlash()
+    private let legal: LegalLinks
 
-    public init(gateway: any FamilyGateway, session: any SessionProvider) {
+    public init(gateway: any FamilyGateway, session: any SessionProvider, environment: AppEnvironment) {
         self.useCases = FamilyUseCases(gateway: gateway)
         self.session = session
+        legal = LegalLinks(environment: environment)
     }
 
-    public convenience init(client: APIClient, session: any SessionProvider) {
-        self.init(gateway: HTTPFamilyGateway(client: client), session: session)
+    public convenience init(client: APIClient, session: any SessionProvider, environment: AppEnvironment) {
+        self.init(gateway: HTTPFamilyGateway(client: client), session: session, environment: environment)
     }
 
     /// Mesma família semente do web-app e do Android (dev sem serviço).
-    public static func fake(session: any SessionProvider) -> FamilyModule { FamilyModule(gateway: FakeFamilyGateway(), session: session) }
+    public static func fake(session: any SessionProvider, environment: AppEnvironment) -> FamilyModule {
+        FamilyModule(gateway: FakeFamilyGateway(), session: session, environment: environment)
+    }
 
     /// Aba Família: lista e, na pilha, perfis de membro e "Adicionar membro" (`path` vem do app).
     public func makeStack(path: Binding<[Route]>, navigator: any Navigator) -> some View {
@@ -32,7 +37,7 @@ public final class FamilyModule {
                         MemberView(model: MemberModel(memberId: id, useCases: self.useCases, flash: self.flash, session: self.session), navigator: navigator)
                             .id(id)
                     case .familyAdd:
-                        AddMemberView(model: AddMemberModel(useCases: self.useCases, flash: self.flash)) { id in
+                        AddMemberView(model: AddMemberModel(useCases: self.useCases, flash: self.flash), legal: self.legal) { id in
                             path.wrappedValue = [.familyMember(id: id)]
                         }
                     default:
@@ -49,6 +54,6 @@ public final class FamilyModule {
 
     /// Aceitar convite aberto por deep link (`/invite/{token}`).
     public func makeInviteView(token: String, navigator: any Navigator) -> some View {
-        InviteView(model: InviteModel(token: token, useCases: useCases, flash: flash, session: session), navigator: navigator).id(token)
+        InviteView(model: InviteModel(token: token, useCases: useCases, flash: flash, session: session), legal: legal, navigator: navigator).id(token)
     }
 }

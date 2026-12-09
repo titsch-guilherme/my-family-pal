@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.family
 
+import com.myfamilypal.core.config.AppConfig
+import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel
 import com.myfamilypal.feature.family.adapters.inbound.FamilyEffect
@@ -14,6 +16,8 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import java.time.Instant
 
 /** Mesma família semente do web-app: Guilherme (admin, logado), Marina, Pedro (pendente), Ana (expirado), Lia (dependente). */
+val testConfig = AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true)
+
 class World(user: String = "u-guilherme") {
     val state = FakeState.seed { NOW }.also { it.currentUserId = user }
     val gateway = FakeFamilyGateway(state)

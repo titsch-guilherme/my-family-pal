@@ -24,4 +24,6 @@ export {
   unlocalizePath,
   webAppEntry,
   type SiteLocale,
+  legalHref,
+  type LegalPage,
 } from './site-locale.ts';

@@ -21,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -128,8 +129,9 @@ fun TermsRoute(viewModel: TermsViewModel = hiltViewModel()) {
         Text(stringResource(R.string.terms_title), style = MaterialTheme.typography.headlineMedium)
         Text(stringResource(R.string.terms_lead), style = MaterialTheme.typography.bodyLarge, color = MfpTheme.colors.textSecondary)
         MfpCard(Modifier.fillMaxWidth()) {
-            MfpListItem(stringResource(R.string.terms_terms), meta = stringResource(R.string.terms_version), chevron = true)
-            MfpListItem(stringResource(R.string.terms_policy), meta = stringResource(R.string.terms_version), chevron = true)
+            val uriHandler = LocalUriHandler.current
+            MfpListItem(stringResource(R.string.terms_terms), meta = stringResource(R.string.terms_version), chevron = true, onClick = { uriHandler.openUri(viewModel.termsUrl) })
+            MfpListItem(stringResource(R.string.terms_policy), meta = stringResource(R.string.terms_version), chevron = true, onClick = { uriHandler.openUri(viewModel.policyUrl) })
         }
         MfpBanner(stringResource(R.string.terms_pending))
         if (error) MfpBanner(stringResource(R.string.terms_error), tone = MfpTone.Danger)

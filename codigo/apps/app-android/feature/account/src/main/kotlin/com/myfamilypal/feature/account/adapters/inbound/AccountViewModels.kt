@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.account.adapters.inbound
 
+import com.myfamilypal.core.config.AppConfig
+import com.myfamilypal.core.config.LegalPage
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.auth.SessionProvider
@@ -85,7 +87,15 @@ class AccountStartViewModel @Inject constructor(private val useCases: AccountUse
 
 /** Termos de Uso e Política de Privacidade no primeiro acesso (RF-IDF-AUTH-011). */
 @HiltViewModel
-class TermsViewModel @Inject constructor(private val useCases: AccountUseCases, private val session: SessionProvider) : AccountBaseViewModel() {
+class TermsViewModel @Inject constructor(
+    private val useCases: AccountUseCases,
+    private val session: SessionProvider,
+    config: AppConfig,
+) : AccountBaseViewModel() {
+    /** Links "Termos de Uso" e "Política de Privacidade": páginas públicas do mesmo ambiente (RF-LND-LEGAL-002). */
+    val termsUrl: String = config.legalUrl(LegalPage.Terms)
+    val policyUrl: String = config.legalUrl(LegalPage.Privacy)
+
     private val _busy = MutableStateFlow(false)
     val busy: StateFlow<Boolean> = _busy.asStateFlow()
     private val _error = MutableStateFlow(false)

@@ -191,6 +191,9 @@ enum T {
     static func acceptLead(_ a1: String) -> String { "Você aparecerá como \(a1). Entre com sua conta Google para planejar refeições e acompanhar treinos junto com a família." }
     static let acceptSignInAndAccept = "Entrar com Google e aceitar"
     static let acceptAccept = "Aceitar convite"
+    static let addPrivacyPolicy = "Política de privacidade"
+    static let acceptTermsLink = "Termos de Uso"
+    static let acceptPolicyLink = "Política de Privacidade"
     static let acceptLegal = "Ao continuar, você concorda com os Termos de Uso e com a Política de Privacidade."
     static let acceptUnavailableTitle = "Este convite não está mais disponível"
     static let acceptUnavailableBody = "Ele expirou ou já foi usado. Peça a quem enviou o link para compartilhar um novo convite."

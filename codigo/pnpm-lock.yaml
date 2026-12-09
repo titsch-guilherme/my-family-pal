@@ -1150,6 +1150,9 @@ importers:
       '@mfp/web-config':
         specifier: workspace:*
         version: link:../../../pacotes/web-config
+      '@mfp/web-consent':
+        specifier: workspace:*
+        version: link:../../../pacotes/web-consent
       '@mfp/web-navigation':
         specifier: workspace:*
         version: link:../../../pacotes/web-navigation

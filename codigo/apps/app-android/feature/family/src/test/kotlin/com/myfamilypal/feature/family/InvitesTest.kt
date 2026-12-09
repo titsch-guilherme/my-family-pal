@@ -26,12 +26,26 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class InvitesTest {
+    @Test
+    fun `(RF-LND-LEGAL-001) C02 o aviso de dependente leva à seção sobre dependentes da política`() {
+        val vm = AddMemberViewModel(World().useCases, testConfig)
+        assertEquals("https://dev.my-family-pal.com/pt-br/privacy/#dependents", vm.dependentsPolicyUrl)
+    }
+
+    @Test
+    fun `(RF-LND-LEGAL-002) C02 o aceite do convite liga os termos e a política públicos`() {
+        val w = World()
+        val vm = InviteViewModel(w.useCases, w.session, testConfig)
+        assertEquals("https://dev.my-family-pal.com/pt-br/terms/", vm.termsUrl)
+        assertEquals("https://dev.my-family-pal.com/pt-br/privacy/", vm.policyUrl)
+    }
+
     @get:Rule val main = MainDispatcherRule()
 
     @Test
     fun `(RF-IDF-CONVITE-001, RF-IDF-CONVITE-002) C01 cria o convite e abre a folha de compartilhamento`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = AddMemberViewModel(w.useCases)
+        val vm = AddMemberViewModel(w.useCases, testConfig)
         val effects = effectsOf(vm)
         vm.setName("  Rafa ")
         vm.submit()
@@ -48,7 +62,7 @@ class InvitesTest {
     @Test
     fun `(RF-IDF-CONVITE-001) C03 nome vazio não envia`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = AddMemberViewModel(w.useCases)
+        val vm = AddMemberViewModel(w.useCases, testConfig)
         val effects = effectsOf(vm)
         vm.setName("   ")
         vm.submit()
@@ -103,7 +117,7 @@ class InvitesTest {
         assertEquals(InviteState.Open, FamilyRules.inviteOf(c.data.invites, "m-ana", InviteType.Join)?.state)
     }
 
-    private fun invite(w: World, token: String, session: FakeSessionProvider = w.session) = InviteViewModel(w.useCases, session).apply { load(token) }
+    private fun invite(w: World, token: String, session: FakeSessionProvider = w.session) = InviteViewModel(w.useCases, session, testConfig).apply { load(token) }
 
     @Test
     fun `(RF-IDF-CONVITE-009) C01 sem sessão mostra quem convidou e o nome`() = runTest(main.dispatcher) {

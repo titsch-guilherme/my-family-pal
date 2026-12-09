@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -67,13 +68,13 @@ fun InviteRoute(token: String, viewModel: InviteViewModel = hiltViewModel()) {
             is InviteViewModel.State.SignedOut -> {
                 Intro(s.preview)
                 MfpButton(stringResource(if (s.preview.type == InviteType.Link) R.string.accept_sign_in_and_link else R.string.accept_sign_in_and_accept), viewModel::signInAndAccept, full, MfpButtonStyle.Outline, large = true)
-                Legal()
+                Legal(viewModel)
             }
             is InviteViewModel.State.Ready -> {
                 Intro(s.preview)
                 ErrorBanner(error)
                 MfpButton(stringResource(if (s.preview.type == InviteType.Link) R.string.accept_link else R.string.accept_accept), viewModel::accept, full, busy = busy, large = true)
-                if (!s.registered) Legal()
+                if (!s.registered) Legal(viewModel)
             }
             is InviteViewModel.State.LinkInFamily -> MfpEmptyState(stringResource(R.string.accept_link_in_family_title), body = stringResource(R.string.accept_link_in_family_body, s.preview.invitedName), icon = Icons.Filled.Person) {
                 MfpButton(stringResource(R.string.accept_other_account), viewModel::signInWithOtherAccount, full, MfpButtonStyle.Outline)
@@ -134,4 +135,11 @@ private fun Intro(preview: InvitePreview.Valid) {
 }
 
 @Composable
-private fun Legal() = Text(stringResource(R.string.accept_legal), style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.textSecondary)
+private fun Legal(viewModel: InviteViewModel) {
+    val uriHandler = LocalUriHandler.current
+    Text(stringResource(R.string.accept_legal), style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.textSecondary)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MfpButton(stringResource(R.string.accept_terms_link), { uriHandler.openUri(viewModel.termsUrl) }, style = MfpButtonStyle.Text)
+        MfpButton(stringResource(R.string.accept_policy_link), { uriHandler.openUri(viewModel.policyUrl) }, style = MfpButtonStyle.Text)
+    }
+}

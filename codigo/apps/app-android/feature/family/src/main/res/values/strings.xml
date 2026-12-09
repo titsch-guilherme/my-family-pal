@@ -198,6 +198,9 @@
     <string name="accept_lead">Você aparecerá como %1$s. Entre com sua conta Google para planejar refeições e acompanhar treinos junto com a família.</string>
     <string name="accept_sign_in_and_accept">Entrar com Google e aceitar</string>
     <string name="accept_accept">Aceitar convite</string>
+    <string name="add_privacy_policy">Política de privacidade</string>
+    <string name="accept_terms_link">Termos de Uso</string>
+    <string name="accept_policy_link">Política de Privacidade</string>
     <string name="accept_legal">Ao continuar, você concorda com os Termos de Uso e com a Política de Privacidade.</string>
     <string name="accept_unavailable_title">Este convite não está mais disponível</string>
     <string name="accept_unavailable_body">Ele expirou ou já foi usado. Peça a quem enviou o link para compartilhar um novo convite.</string>

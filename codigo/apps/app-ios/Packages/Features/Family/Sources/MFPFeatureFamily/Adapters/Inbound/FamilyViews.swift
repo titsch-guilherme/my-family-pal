@@ -1,3 +1,4 @@
+import MFPConfig
 import MFPDesignSystem
 import MFPNavigation
 import SwiftUI
@@ -69,6 +70,7 @@ struct FamilyListView: View {
 /// Adicionar membro (RF-IDF-CONVITE-001/-002, RF-IDF-MEMBRO-001).
 struct AddMemberView: View {
     @State var model: AddMemberModel
+    let legal: LegalLinks
     let onDependentCreated: (String) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var share: ShareRequest?
@@ -96,6 +98,7 @@ struct AddMemberView: View {
             if model.dependent {
                 MfpBanner(T.addDependentNoteBody, title: T.addDependentNoteTitle)
                 MfpBanner(T.addDependentWarningBody, title: T.addDependentWarningTitle, tone: .warning)
+                Link(T.addPrivacyPolicy, destination: legal.dependents).font(MfpFont.bodySm)
             } else {
                 MfpBanner(T.addAdultNoteBody, title: T.addAdultNoteTitle)
             }

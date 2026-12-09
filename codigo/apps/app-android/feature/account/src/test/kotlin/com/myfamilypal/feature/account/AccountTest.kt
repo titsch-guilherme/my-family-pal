@@ -1,5 +1,8 @@
 package com.myfamilypal.feature.account
 
+import com.myfamilypal.core.config.AppConfig
+import com.myfamilypal.core.config.Environment
+import com.myfamilypal.core.config.LegalPage
 import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.navigation.MfpRoute
@@ -30,6 +33,16 @@ import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AccountTest {
+    private val config = AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true)
+
+    @Test
+    fun `(RF-LND-LEGAL-002) C02 os links do aceite abrem as páginas públicas do mesmo ambiente`() {
+        val vm = TermsViewModel(AccountUseCases(FakeAccountGateway()), FakeSessionProvider(), config)
+        assertEquals("https://dev.my-family-pal.com/pt-br/terms/", vm.termsUrl)
+        assertEquals("https://dev.my-family-pal.com/pt-br/privacy/", vm.policyUrl)
+        assertEquals("https://dev.my-family-pal.com/pt-br/privacy/#dependents", config.legalUrl(LegalPage.Privacy, "dependents"))
+    }
+
     @get:Rule val main = MainDispatcherRule()
 
     private val noFamily = AccountContext("u-1", "Casey Lima", null)
@@ -94,7 +107,7 @@ class AccountTest {
     @Test
     fun `(RF-IDF-AUTH-011) C01 aceitar cria a conta com a versão aceita`() = runTest(main.dispatcher) {
         val gateway = FakeAccountGateway(null)
-        val vm = TermsViewModel(AccountUseCases(gateway), FakeSessionProvider())
+        val vm = TermsViewModel(AccountUseCases(gateway), FakeSessionProvider(), config)
         val navs = navs(vm)
         vm.accept()
         advanceUntilIdle()
@@ -106,7 +119,7 @@ class AccountTest {
     fun `(RF-IDF-AUTH-011) C02 recusar sai da conta e não cria nada`() = runTest(main.dispatcher) {
         val gateway = FakeAccountGateway(null)
         val session = FakeSessionProvider()
-        val vm = TermsViewModel(AccountUseCases(gateway), session)
+        val vm = TermsViewModel(AccountUseCases(gateway), session, config)
         val navs = navs(vm)
         vm.refuse()
         assertTrue(vm.refused.value)

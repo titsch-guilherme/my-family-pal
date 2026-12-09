@@ -1,3 +1,4 @@
+import MFPConfig
 import Foundation
 import MFPTesting
 import Testing
@@ -359,5 +360,10 @@ struct World {
         await model.refresh()
         guard case let .otherFamily(_, _, blocked, _) = model.state else { Issue.record("esperava outra família"); return }
         #expect(blocked)
+    }
+
+    @Test("[RF-LND-LEGAL-001] C02 o aviso de dependente leva à seção sobre dependentes da política")
+    func dependentsLink() {
+        #expect(LegalLinks(environment: .dev).dependents.absoluteString == "https://dev.my-family-pal.com/pt-br/privacy/#dependents")
     }
 }

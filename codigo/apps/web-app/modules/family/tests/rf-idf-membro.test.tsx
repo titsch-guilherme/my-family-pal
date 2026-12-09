@@ -18,6 +18,15 @@ describe('RF-IDF-MEMBRO-001 Adicionar dependente', () => {
   });
 });
 
+describe('RF-LND-LEGAL-001 Política de privacidade', () => {
+  it('[RF-LND-LEGAL-001] C02 o aviso de dependente leva à seção #dependents da política', async () => {
+    await renderFamily('/family/add');
+    fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: 'Theo' } });
+    fireEvent.click(screen.getByRole('checkbox', { name: /É dependente/ }));
+    expect(screen.getByRole('link', { name: 'Política de privacidade' }).getAttribute('href')).toBe('/pt-br/privacy/#dependents');
+  });
+});
+
 describe('RF-IDF-MEMBRO-002 Perfil do dependente', () => {
   it('[RF-IDF-MEMBRO-002] C01 responsável vê o que gerencia e a conta opcional', async () => {
     await renderFamily('/family/members/m-lia');

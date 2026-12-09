@@ -22,3 +22,4 @@ export {
   type AnalyticsParams,
   type Ga4Environment,
 } from './analytics.ts';
+export { CONSENT_TEXTS, formatDecisionDate, type ConsentLocale, type ConsentTexts } from './texts.ts';

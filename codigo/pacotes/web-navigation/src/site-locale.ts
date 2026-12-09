@@ -50,3 +50,13 @@ export function preferredLocale(languages: readonly string[]): SiteLocale {
 
 /** Web-app entry carrying the page language as the initial language (RN-LND-IDIOMA-007). */
 export const webAppEntry = (locale: SiteLocale, path = '/app/'): string => `${path}?lang=${locale}`;
+
+/** Public legal pages, same slug in both languages (RN-LND-LEGAL-006). */
+export type LegalPage = 'privacy' | 'terms' | 'delete-account';
+
+/**
+ * Address of a legal page in the given language, for the links of the web-app (terms on first access, invite and
+ * the "É dependente" notice). `anchor` without `#`, e.g. `dependents` (RN-LND-LEGAL-007).
+ */
+export const legalHref = (page: LegalPage, locale: SiteLocale, anchor?: string): string =>
+  `${LOCALE_PREFIX[locale]}/${page}/${anchor ? `#${anchor}` : ''}`;

@@ -1,4 +1,5 @@
 import MFPAuth
+import MFPConfig
 import MFPDesignSystem
 import MFPNavigation
 import SwiftUI
@@ -57,6 +58,7 @@ struct AccountStartView: View {
 /// Termos no primeiro acesso (TELA-IDF-TERMOS, RF-IDF-AUTH-011).
 struct TermsView: View {
     @State var model: TermsModel
+    let legal: LegalLinks
     let navigator: any Navigator
 
     var body: some View {
@@ -71,9 +73,13 @@ struct TermsView: View {
                 Text(A.termsLead).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
                 MfpCard {
                     VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                        MfpListItem(A.termsTerms, meta: A.termsVersion) { EmptyView() } trailing: { Image(systemName: "chevron.right") }
+                        Link(destination: legal.terms) {
+                            MfpListItem(A.termsTerms, meta: A.termsVersion) { EmptyView() } trailing: { Image(systemName: "chevron.right") }
+                        }
                         Divider()
-                        MfpListItem(A.termsPolicy, meta: A.termsVersion) { EmptyView() } trailing: { Image(systemName: "chevron.right") }
+                        Link(destination: legal.privacy) {
+                            MfpListItem(A.termsPolicy, meta: A.termsVersion) { EmptyView() } trailing: { Image(systemName: "chevron.right") }
+                        }
                     }
                 }
                 MfpBanner(A.termsPending)

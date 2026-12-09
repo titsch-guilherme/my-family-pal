@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import com.myfamilypal.core.config.LegalPage
+import com.myfamilypal.core.config.AppConfig
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.auth.SessionProvider
@@ -306,7 +308,10 @@ object LeftFamily {
 
 /** Adicionar membro (RF-IDF-CONVITE-001/-002, RF-IDF-MEMBRO-001). */
 @HiltViewModel
-class AddMemberViewModel @Inject constructor(useCases: FamilyUseCases) : FamilyBaseViewModel(useCases) {
+class AddMemberViewModel @Inject constructor(useCases: FamilyUseCases, config: AppConfig) : FamilyBaseViewModel(useCases) {
+    /** Link do aviso ao marcar "É dependente": seção sobre dependentes da política (RF-LND-LEGAL-001). */
+    val dependentsPolicyUrl: String = config.legalUrl(LegalPage.Privacy, "dependents")
+
     data class Form(val name: String = "", val dependent: Boolean = false) {
         val valid get() = FamilyRules.isValidName(name)
     }
@@ -397,7 +402,11 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
 
 /** Aceitar convite (RF-IDF-CONVITE-004 e -009 a -014). */
 @HiltViewModel
-class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val session: SessionProvider) : FamilyBaseViewModel(useCases) {
+class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val session: SessionProvider, config: AppConfig) : FamilyBaseViewModel(useCases) {
+    /** Termos e política citados no aceite de quem ainda não tem conta (RF-LND-LEGAL-002). */
+    val termsUrl: String = config.legalUrl(LegalPage.Terms)
+    val policyUrl: String = config.legalUrl(LegalPage.Privacy)
+
     sealed interface State {
         data object Loading : State
         data object NetworkError : State

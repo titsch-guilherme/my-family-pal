@@ -1,7 +1,8 @@
-// Texts of the cookie notice and the preferences panel (ConsentBanner, LandingInicio states
-// `consentimento`, `preferencias`, `recusado`). The legal wording is a proposal pending approval (PQ-051).
-
-export type Locale = 'en-US' | 'pt-BR';
+// Texts of the cookie notice and the preferences panel shared by the landing-page and the web-app (ConsentBanner,
+// LandingInicio states `consentimento`, `preferencias`, `recusado`). The legal wording is a proposal pending
+// approval (PQ-051).
+export type ConsentLocale = 'en-US' | 'pt-BR';
+type Locale = ConsentLocale;
 
 export interface ConsentTexts {
   readonly region: string;

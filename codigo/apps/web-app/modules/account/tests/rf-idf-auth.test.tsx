@@ -42,6 +42,13 @@ describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
     expect(state.acceptedTerms).toBe(CURRENT_TERMS_VERSION);
   });
 
+  it('[RF-LND-LEGAL-002] C02 o link dos termos abre a página pública no idioma do app', async () => {
+    await renderAccount('/account/terms', createFakeAccountState(null));
+    const terms = await screen.findByRole('link', { name: /Termos de Uso/ });
+    expect(terms.getAttribute('href')).toBe('/pt-br/terms/');
+    expect(screen.getByRole('link', { name: /Política de Privacidade/ }).getAttribute('href')).toBe('/pt-br/privacy/');
+  });
+
   it('[RF-IDF-AUTH-011] C02 recusar sai da conta e não cria nada', async () => {
     const { state, session } = await renderAccount('/account/terms', createFakeAccountState(null));
     fireEvent.click(await screen.findByRole('button', { name: 'Não aceito' }));

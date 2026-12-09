@@ -20,6 +20,20 @@ data class AppConfig(
     init {
         require(!baseUrl.endsWith("/")) { "baseUrl não deve terminar com '/': $baseUrl" }
     }
+
+    /**
+     * Página legal pública do mesmo ambiente (RN-LND-LEGAL-006), na versão pt-BR enquanto o app só tem pt-BR:
+     * `https://dev.my-family-pal.com/pt-br/terms/`. `anchor` sem `#`, ex.: `dependents` (RN-LND-LEGAL-007).
+     */
+    fun legalUrl(page: LegalPage, anchor: String? = null): String =
+        "$baseUrl/pt-br/${page.slug}/" + (anchor?.let { "#$it" } ?: "")
+}
+
+/** Páginas legais da landing, com o mesmo endereço nos dois idiomas. */
+enum class LegalPage(val slug: String) {
+    Privacy("privacy"),
+    Terms("terms"),
+    DeleteAccount("delete-account"),
 }
 
 /** Feature flags (ADR-0013). Adaptador remoto (`/api/flags` e Remote Config) virá depois. */

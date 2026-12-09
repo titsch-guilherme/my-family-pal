@@ -8,6 +8,9 @@ import { AppLayout } from '../layout/AppLayout.tsx';
 import { RemoteRegistryProvider } from '../remotes/remote-context.tsx';
 import type { RemoteRegistry } from '../remotes/remote-registry.ts';
 import { RemoteRoutes } from '../remotes/RemoteRoutes.tsx';
+import { ConsentNotice } from '../site/ConsentNotice.tsx';
+import type { ConsentStore } from '@mfp/web-consent';
+import type { SiteLocale } from '@mfp/web-navigation';
 
 const MOUNTS = MODULE_IDS.flatMap((moduleId) => MODULE_MOUNTS[moduleId].map((mount) => ({ moduleId, mount })));
 
@@ -43,13 +46,19 @@ function PageViewTracker() {
   return null;
 }
 
-export function App(props: { readonly registry: RemoteRegistry; readonly basePath: string }) {
+export function App(props: {
+  readonly registry: RemoteRegistry;
+  readonly basePath: string;
+  readonly locale: SiteLocale;
+  readonly consentStore: ConsentStore;
+}) {
   return (
     <ThemeProvider>
       <RemoteRegistryProvider registry={props.registry}>
         <BrowserRouter basename={props.basePath.replace(/\/$/, '')}>
           <PageViewTracker />
           <AppRoutes />
+          <ConsentNotice store={props.consentStore} locale={props.locale} />
         </BrowserRouter>
       </RemoteRegistryProvider>
     </ThemeProvider>

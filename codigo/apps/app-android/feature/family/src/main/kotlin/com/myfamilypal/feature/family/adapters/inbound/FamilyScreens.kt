@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -180,6 +181,8 @@ fun AddMemberRoute(viewModel: AddMemberViewModel = hiltViewModel()) {
         if (form.dependent) {
             MfpBanner(stringResource(R.string.add_dependent_note_body), title = stringResource(R.string.add_dependent_note_title))
             MfpBanner(stringResource(R.string.add_dependent_warning_body), tone = MfpTone.Warning, title = stringResource(R.string.add_dependent_warning_title))
+            val uriHandler = LocalUriHandler.current
+            MfpButton(stringResource(R.string.add_privacy_policy), { uriHandler.openUri(viewModel.dependentsPolicyUrl) }, style = MfpButtonStyle.Text)
         } else {
             MfpBanner(stringResource(R.string.add_adult_note_body), title = stringResource(R.string.add_adult_note_title))
         }

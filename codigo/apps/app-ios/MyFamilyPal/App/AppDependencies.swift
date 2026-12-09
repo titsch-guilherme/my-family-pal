@@ -51,8 +51,9 @@ final class AppDependencies {
         self.router = router
         self.apiClient = APIClient(baseURL: config.baseURL, middlewares: .standard(session: session))
 
-        account = useFakes ? .fake(session: session) : AccountModule(client: apiClient, session: session)
-        family = useFakes ? .fake(session: session) : FamilyModule(client: apiClient, session: session)
+        let environment = config.environment
+        account = useFakes ? .fake(session: session, environment: environment) : AccountModule(client: apiClient, session: session, environment: environment)
+        family = useFakes ? .fake(session: session, environment: environment) : FamilyModule(client: apiClient, session: session, environment: environment)
         home = HomeModule()
         foods = FoodsModule()
         recipes = RecipesModule()

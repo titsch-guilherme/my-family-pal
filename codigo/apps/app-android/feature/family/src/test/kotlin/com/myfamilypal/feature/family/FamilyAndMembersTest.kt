@@ -188,7 +188,7 @@ class FamilyAndMembersTest {
     @Test
     fun `(RF-IDF-MEMBRO-001) C01 cria o perfil de dependente`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = AddMemberViewModel(w.useCases)
+        val vm = AddMemberViewModel(w.useCases, testConfig)
         val effects = effectsOf(vm)
         vm.setName("Bia")
         vm.setDependent(true)

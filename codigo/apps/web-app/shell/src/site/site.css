@@ -1,0 +1,5 @@
+/* Aviso de cookies do web-app: preso embaixo, sem bloquear o app (RN-LND-COOKIES-004), igual ao da landing. */
+.mfp-consent-dock { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; max-height: calc(100vh - 24px); overflow-y: auto; border-radius: var(--mfp-radius-lg); }
+.mfp-consent-dock .mfp-banner { box-shadow: var(--mfp-shadow-overlay); background-color: var(--mfp-bg-surface-raised); background-image: linear-gradient(var(--_bg), var(--_bg)); }
+.mfp-consent-dock .mfp-checkbox { align-items: flex-start; margin-top: var(--mfp-space-2); }
+@media (min-width: 600px) { .mfp-consent-dock { right: auto; left: 24px; bottom: 24px; width: min(var(--mfp-size-form-max), calc(100% - 48px)); } }
