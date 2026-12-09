@@ -3,12 +3,12 @@ id: CODIGO-SERVICOS-SERVICOS-CQRS-SERVICO-IDENTIDADE-FAMILIA
 status: proposto
 deriva_de: [04-componentes/servicos-cqrs/servico-identidade-familia, ADR-0030, ADR-0033]
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # servico-identidade-familia
 
-Código do serviço, gerado do template em 2026-12-09 (o domínio de exemplo "Item" ainda será trocado pelo do serviço com os RFs de `01-identidade-e-familia`). Gerado com `node scripts/new-service.ts servico-identidade-familia family` (a partir de `codigo/servicos/servicos-cqrs`): o script gera `command-side/` e `query-side/` (pacotes `@mfp/servico-identidade-familia-command` e `@mfp/servico-identidade-familia-query`) sem sobrescrever este README. Estrutura, regras e comandos: [`../_template-servico`](../_template-servico/README.md). Ficha: [`04-componentes/servicos-cqrs/servico-identidade-familia`](../../../../04-componentes/servicos-cqrs/servico-identidade-familia/README.md).
+Código do serviço: contas, famílias, membros, dependentes e convites de `01-identidade-e-familia` (lado de escrita em [`command-side`](command-side/README.md), leitura e projetor em [`query-side`](query-side/README.md)). Gerado com `node scripts/new-service.ts servico-identidade-familia family` (a partir de `codigo/servicos/servicos-cqrs`): o script gera `command-side/` e `query-side/` (pacotes `@mfp/servico-identidade-familia-command` e `@mfp/servico-identidade-familia-query`) sem sobrescrever este README. Estrutura, regras e comandos: [`../_template-servico`](../_template-servico/README.md). Ficha: [`04-componentes/servicos-cqrs/servico-identidade-familia`](../../../../04-componentes/servicos-cqrs/servico-identidade-familia/README.md).
 
 | Item | Valor |
 |---|---|

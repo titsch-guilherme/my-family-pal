@@ -1,0 +1,59 @@
+// Domain events of servico-identidade-familia. `data` follows `codigo/contratos/family/events/<Name>.v1.json`
+// (thin events: ids and enums, no personal data except what the contract carries). The CloudEvent envelope is
+// built by the outbox adapter.
+
+import type { InviteType, MemberKind, MemberRole } from './model.ts';
+
+/** `familyid` of the account events, which belong to no family (the envelope requires the attribute). */
+export const NO_FAMILY = 'none';
+
+export interface EventDataMap {
+  readonly UserAccountRegistered: { readonly userId: string };
+  readonly UserAccountDeleted: { readonly userId: string };
+  readonly FamilyCreated: { readonly familyId: string; readonly name: string; readonly createdBy: string };
+  readonly FamilyRenamed: { readonly familyId: string; readonly name: string };
+  readonly FamilyDeleted: { readonly familyId: string };
+  readonly InviteCreated: {
+    readonly inviteId: string;
+    readonly type: InviteType;
+    readonly targetMemberId: string;
+    readonly invitedName: string;
+    readonly expiresAt: string;
+    readonly replacesInviteId?: string;
+  };
+  readonly InviteAccepted: { readonly inviteId: string; readonly acceptedByUserId: string };
+  readonly InviteRevoked: { readonly inviteId: string; readonly type: InviteType; readonly targetMemberId: string };
+  readonly InviteExpired: { readonly inviteId: string; readonly type: InviteType; readonly targetMemberId: string };
+  readonly DependentAdded: { readonly memberId: string; readonly guardianMemberIds: ReadonlyArray<string> };
+  readonly MemberJoined: {
+    readonly memberId: string;
+    readonly kind: MemberKind;
+    readonly role?: MemberRole;
+    readonly userId?: string;
+  };
+  readonly AccountLinkedToMember: { readonly memberId: string; readonly userId: string };
+  readonly AccountUnlinkedFromMember: { readonly memberId: string };
+  readonly DependentConvertedToAdult: { readonly memberId: string; readonly userId: string };
+  readonly MemberProfileUpdated: { readonly memberId: string; readonly changedFields: ReadonlyArray<'displayName'> };
+  readonly MemberRoleChanged: { readonly memberId: string; readonly role: MemberRole };
+  readonly MemberRemoved: { readonly memberId: string; readonly kind: MemberKind };
+  readonly MemberLeft: { readonly memberId: string; readonly kind: MemberKind };
+}
+
+export type EventName = keyof EventDataMap;
+
+export interface DomainEvent<N extends EventName = EventName> {
+  readonly type: N;
+  /** Contract major (`mfp.family.<Name>.v1`). */
+  readonly major: 1;
+  readonly eventId: string;
+  /** `family/<id>` or `user/<id>`: the CloudEvent `subject`. */
+  readonly subject: string;
+  readonly aggregateId: string;
+  /** Family partition of the outbox; `NO_FAMILY` for account events. */
+  readonly familyId: string;
+  readonly occurredAt: string;
+  readonly data: EventDataMap[N];
+}
+
+export type AnyDomainEvent = { [N in EventName]: DomainEvent<N> }[EventName];

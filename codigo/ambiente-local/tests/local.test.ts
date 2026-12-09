@@ -106,7 +106,14 @@ describe('JWT verification against the issuer JWKS', () => {
 
   it('turns persona claims into the dev actor the services accept', () => {
     const personas = { 'admin-a1': { uid: '01A1', email: 'a@example.test', name: 'A', type: 'user' as const, memberships: { F1: 'admin' as const } } };
-    expect(actorFromClaims({ sub: 'admin-a1' }, personas)).toEqual({ userId: '01A1', memberships: { F1: 'admin' }, type: 'user' });
+    expect(actorFromClaims({ sub: 'admin-a1', iat: 100 }, personas)).toEqual({
+      userId: '01A1',
+      memberships: { F1: 'admin' },
+      type: 'user',
+      email: 'a@example.test',
+      name: 'A',
+      authTime: 100,
+    });
     expect(actorFromClaims({ sub: 'someone' }, personas)).toEqual({ userId: 'someone', memberships: {}, type: 'user' });
     expect(actorFromClaims({}, personas)).toBeUndefined();
   });

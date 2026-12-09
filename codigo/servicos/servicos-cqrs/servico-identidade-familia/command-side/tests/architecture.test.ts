@@ -38,7 +38,8 @@ describe('regras de dependência (hexagonal)', () => {
   it('domain/ só depende de si mesmo e de @mfp/service-kit/errors', () => {
     for (const file of files(join(SRC, 'domain'))) {
       for (const spec of imports(file)) {
-        expect(spec.startsWith('.') || spec === '@mfp/service-kit/errors', `${file} importa ${spec}`).toBe(true);
+        const bare = spec.replace(/^type:/, '');
+        expect(bare.startsWith('.') || bare === '@mfp/service-kit/errors', `${file} importa ${spec}`).toBe(true);
       }
     }
   });

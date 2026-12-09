@@ -13,6 +13,10 @@ export interface DevActor {
   readonly userId: string;
   readonly memberships: Readonly<Record<string, string>>;
   readonly type: 'user' | 'admin';
+  /** Google profile and `auth_time` of the token, as the Cognito claims carry them (RF-IDF-AUTH-003, RF-IDF-AUTH-010). */
+  readonly email?: string;
+  readonly name?: string;
+  readonly authTime?: number;
 }
 
 /** Same claims the Cognito pre-token trigger produces (ADR-0015), keyed by the persona typed at login. */
@@ -20,10 +24,13 @@ export const actorFromClaims = (claims: JwtClaims, personas: Readonly<Record<str
   const subject = claims.sub;
   if (typeof subject !== 'string' || subject.length === 0) return undefined;
   const persona = Object.hasOwn(personas, subject) ? personas[subject] : undefined;
+  const authTime = typeof claims.auth_time === 'number' ? claims.auth_time : typeof claims.iat === 'number' ? claims.iat : undefined;
   return {
     userId: persona?.uid ?? subject,
     memberships: persona?.memberships ?? {},
     type: persona?.type ?? 'user',
+    ...(persona ? { email: persona.email, name: persona.name } : {}),
+    ...(authTime !== undefined ? { authTime } : {}),
   };
 };
 

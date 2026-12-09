@@ -1,0 +1,203 @@
+import { GetCommand, QueryCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
+import { DuplicateRequestError } from '@mfp/service-kit/errors';
+import type { Family, Invite, Member, UserAccount } from '../../../domain/model.ts';
+import {
+  ConcurrentUpdateError,
+  type Commit,
+  type IdentityRepository,
+  type InviteLocation,
+} from '../../../ports/identity-repository.ts';
+import { toCloudEvent, toOutboxItem } from '../outbox/cloud-event.ts';
+import type { DocumentClientLike } from './document-client.ts';
+import { idempotencyItem } from './dynamo-idempotency-store.ts';
+
+// Table `mfp-<env>-identidade-familia-write` (ADR-0020, 04-dados §3 "Chaves e isolamento por família"):
+//   FAMILY#<familyId>     META                 family (version = optimistic concurrency of the aggregate)
+//   FAMILY#<familyId>     MEMBER#<memberId>    member (GSI1: USER#<userId> / FAMILY#<familyId>)
+//   FAMILY#<familyId>     INVITE#<inviteId>    invite (token only as hash)
+//   FAMILY#<familyId>     EVENT#<ulid>         outbox (TTL 90 days)
+//   USER#<userId>         META                 account (familyId/memberId: one family per account)
+//   USER#<userId>         EVENT#<ulid>         outbox of account events
+//   INVITETOKEN#<hash>    REF                  where the invite of a token lives (strongly consistent lookup)
+//   INVITEREF#<inviteId>  REF                  where an invite lives (scheduler: CMD-ExpireInvite)
+//   IDEMP#<userId>#<key>  IDEMP                idempotency (TTL 24 h)
+
+const familyKey = (familyId: string) => `FAMILY#${familyId}`;
+const userKey = (userId: string) => ({ PK: `USER#${userId}`, SK: 'META' });
+const tokenKey = (tokenHash: string) => ({ PK: `INVITETOKEN#${tokenHash}`, SK: 'REF' });
+const inviteRefKey = (inviteId: string) => ({ PK: `INVITEREF#${inviteId}`, SK: 'REF' });
+
+type Stored<T> = T & { PK: string; SK: string; entity: string; GSI1PK?: string; GSI1SK?: string; familyId?: string };
+
+const strip = <T extends object>(item: Stored<T>, keep: ReadonlyArray<string> = []): T => {
+  const copy: Record<string, unknown> = { ...item };
+  for (const key of ['PK', 'SK', 'entity', 'GSI1PK', 'GSI1SK', 'familyId']) if (!keep.includes(key)) delete copy[key];
+  return copy as T;
+};
+
+const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
+
+interface CancellationReason {
+  readonly Code?: string;
+}
+
+const isTransactionCanceled = (error: unknown): error is { CancellationReasons?: CancellationReason[] } =>
+  error instanceof Error && error.name === 'TransactionCanceledException';
+
+export class DynamoIdentityRepository implements IdentityRepository {
+  readonly #client: DocumentClientLike;
+  readonly #table: string;
+  readonly #now: () => Date;
+
+  constructor(client: DocumentClientLike, tableName: string, now: () => Date = () => new Date()) {
+    this.#client = client;
+    this.#table = tableName;
+    this.#now = now;
+  }
+
+  async #get<T>(Key: Record<string, string>): Promise<T | undefined> {
+    const out = (await this.#client.send(new GetCommand({ TableName: this.#table, Key, ConsistentRead: true }))) as
+      | { Item?: T }
+      | undefined;
+    return out?.Item;
+  }
+
+  async #query<T>(pk: string, skPrefix: string): Promise<T[]> {
+    const items: T[] = [];
+    let start: Record<string, unknown> | undefined;
+    do {
+      const out = (await this.#client.send(
+        new QueryCommand({
+          TableName: this.#table,
+          KeyConditionExpression: 'PK = :pk AND begins_with(SK, :sk)',
+          ExpressionAttributeValues: { ':pk': pk, ':sk': skPrefix },
+          ConsistentRead: true,
+          ...(start ? { ExclusiveStartKey: start } : {}),
+        }),
+      )) as { Items?: T[]; LastEvaluatedKey?: Record<string, unknown> } | undefined;
+      items.push(...(out?.Items ?? []));
+      start = out?.LastEvaluatedKey;
+    } while (start);
+    return items;
+  }
+
+  async getUser(userId: string): Promise<UserAccount | undefined> {
+    const item = await this.#get<Stored<UserAccount>>(userKey(userId));
+    return item ? strip(item, ['familyId']) : undefined;
+  }
+
+  async getFamily(familyId: string): Promise<Family | undefined> {
+    if (!familyId) return undefined;
+    const meta = await this.#get<Stored<Omit<Family, 'members' | 'invites'>>>({ PK: familyKey(familyId), SK: 'META' });
+    if (!meta) return undefined;
+    const members = await this.#query<Stored<Member>>(familyKey(familyId), 'MEMBER#');
+    const invites = await this.#query<Stored<Invite>>(familyKey(familyId), 'INVITE#');
+    const byCreation = (a: { createdAt: string }, b: { createdAt: string }) => a.createdAt.localeCompare(b.createdAt);
+    return {
+      ...strip(meta, ['familyId']),
+      members: members.map((m) => strip<Member>(m)).sort(byCreation),
+      invites: invites.map((i) => strip<Invite>(i)).sort(byCreation),
+    };
+  }
+
+  async findInviteByTokenHash(tokenHash: string): Promise<InviteLocation | undefined> {
+    const item = await this.#get<InviteLocation>(tokenKey(tokenHash));
+    return item ? { familyId: item.familyId, inviteId: item.inviteId } : undefined;
+  }
+
+  async findInviteById(inviteId: string): Promise<InviteLocation | undefined> {
+    const item = await this.#get<InviteLocation>(inviteRefKey(inviteId));
+    return item ? { familyId: item.familyId, inviteId: item.inviteId } : undefined;
+  }
+
+  async commit({ before, change, meta, idempotency }: Commit): Promise<void> {
+    const TableName = this.#table;
+    const now = this.#now();
+    const items: Array<Record<string, unknown>> = [];
+    const put = (Item: Record<string, unknown>, condition?: { expr: string; values?: Record<string, unknown> }) =>
+      items.push({
+        Put: {
+          TableName,
+          Item,
+          ...(condition ? { ConditionExpression: condition.expr } : {}),
+          ...(condition?.values ? { ExpressionAttributeValues: condition.values } : {}),
+        },
+      });
+    const del = (Key: Record<string, string>, condition?: { expr: string; values: Record<string, unknown> }) =>
+      items.push({
+        Delete: {
+          TableName,
+          Key,
+          ...(condition ? { ConditionExpression: condition.expr, ExpressionAttributeValues: condition.values } : {}),
+        },
+      });
+    const versionIs = (version: number | undefined) =>
+      version === undefined ? { expr: 'attribute_not_exists(PK)' } : { expr: 'version = :v', values: { ':v': version } };
+
+    const previous = before.family;
+    if (change.family === null && previous) {
+      const pk = familyKey(previous.familyId);
+      del({ PK: pk, SK: 'META' }, { expr: 'version = :v', values: { ':v': previous.version } });
+      for (const member of previous.members) del({ PK: pk, SK: `MEMBER#${member.memberId}` });
+      for (const invite of previous.invites) {
+        del({ PK: pk, SK: `INVITE#${invite.inviteId}` });
+        del(tokenKey(invite.tokenHash));
+        del(inviteRefKey(invite.inviteId));
+      }
+    } else if (change.family) {
+      const family = change.family;
+      const pk = familyKey(family.familyId);
+      const { members, invites, ...metaFields } = family;
+      put({ PK: pk, SK: 'META', entity: 'Family', ...metaFields }, versionIs(previous?.version));
+      const oldMembers = new Map(previous?.members.map((m) => [m.memberId, m]));
+      for (const member of members) {
+        if (same(oldMembers.get(member.memberId), member)) continue;
+        put({
+          PK: pk,
+          SK: `MEMBER#${member.memberId}`,
+          entity: 'Member',
+          familyId: family.familyId,
+          ...member,
+          ...(member.userId ? { GSI1PK: `USER#${member.userId}`, GSI1SK: pk } : {}),
+        });
+      }
+      for (const old of previous?.members ?? []) {
+        if (!members.some((m) => m.memberId === old.memberId)) del({ PK: pk, SK: `MEMBER#${old.memberId}` });
+      }
+      const oldInvites = new Map(previous?.invites.map((i) => [i.inviteId, i]));
+      for (const invite of invites) {
+        const old = oldInvites.get(invite.inviteId);
+        if (same(old, invite)) continue;
+        put({ PK: pk, SK: `INVITE#${invite.inviteId}`, entity: 'Invite', familyId: family.familyId, ...invite });
+        if (!old) {
+          const location = { familyId: family.familyId, inviteId: invite.inviteId };
+          put({ ...tokenKey(invite.tokenHash), entity: 'InviteRef', ...location });
+          put({ ...inviteRefKey(invite.inviteId), entity: 'InviteRef', ...location });
+        }
+      }
+    }
+
+    for (const user of change.users) {
+      put({ ...userKey(user.userId), entity: 'UserAccount', ...user }, versionIs(before.users.get(user.userId)?.version));
+    }
+    for (const userId of change.deletedUserIds) {
+      del(userKey(userId), { expr: 'version = :v', values: { ':v': before.users.get(userId)?.version } });
+    }
+    for (const event of change.events) {
+      put({ ...toOutboxItem(event, toCloudEvent(event, meta), now) });
+    }
+    put(idempotencyItem(idempotency), { expr: 'attribute_not_exists(PK)' });
+    const idempotencyIndex = items.length - 1;
+
+    try {
+      await this.#client.send(new TransactWriteCommand({ TransactItems: items as never }));
+    } catch (error) {
+      if (isTransactionCanceled(error)) {
+        const reasons = error.CancellationReasons ?? [];
+        if (reasons[idempotencyIndex]?.Code === 'ConditionalCheckFailed') throw new DuplicateRequestError();
+        if (reasons.some((reason) => reason.Code === 'ConditionalCheckFailed')) throw new ConcurrentUpdateError();
+      }
+      throw error;
+    }
+  }
+}

@@ -35,7 +35,7 @@ Nomes conforme `RN-IDF-MEMBRO-001` e `00-visao/glossario`: o membro tem **tipo**
 
 | ID | Quem pode | Entrada principal | Eventos | Ferramenta do assistente | Requisitos |
 |---|---|---|---|---|---|
-| `CMD-RegisterUserAccount` | `self` (primeiro login) | — (dados vêm do token: `sub`, e-mail, nome) | `EVT-UserAccountRegistered` | não exposto | RF-IDF-AUTH-* |
+| `CMD-RegisterUserAccount` | `self` (primeiro login) | `termsVersion` (versão vigente dos termos aceita, `RN-IDF-AUTH-011`); nome, e-mail e foto vêm do token | `EVT-UserAccountRegistered` | não exposto | RF-IDF-AUTH-* |
 | `CMD-CreateFamily` | `self` sem família (decidido em 2026-12-07, PQ-022) | `name` | `EVT-FamilyCreated`, `EVT-MemberJoined` (criador `kind=adult`, `role=admin`) | não exposto (o assistente exige família) | RF-IDF-FAMILIA-001 |
 | `CMD-RenameFamily` | `admin` (decidido em 2026-12-08, PQ-032) | `familyId`, `name` | `EVT-FamilyRenamed` | `rename_family` | RF-IDF-FAMILIA-003 |
 | `CMD-CreateInvite` | `admin` (decidido em 2026-12-07, PQ-024) | `familyId`, `invitedName` | `EVT-InviteCreated` (`type=join`; cria o membro pendente `targetMemberId`, `RN-IDF-CONVITE-004`) | `create_invite` (devolve o link; o envio é pelo share nativo) | RF-IDF-CONVITE-001 a -003 |

@@ -1,40 +1,60 @@
 ---
 id: CODIGO-SERVICOS-SERVICOS-CQRS-SERVICO-IDENTIDADE-FAMILIA-COMMAND-SIDE
 status: proposto
-deriva_de: [03-arquitetura/02-por-componente/servicos-cqrs, ADR-0006, ADR-0018, ADR-0019, ADR-0020, ADR-0033]
-afeta: [servicos-cqrs]
-atualizado: 2026-12-07
+deriva_de: [03-arquitetura/02-por-componente/servicos-cqrs, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, ADR-0006, ADR-0018, ADR-0019, ADR-0020, ADR-0033]
+afeta: [servico-identidade-familia]
+atualizado: 2026-12-08
 ---
 
 # command-side (`@mfp/servico-identidade-familia-command`)
 
-Lado de escrita do serviço. Uma função Lambda (`main/lambda.ts`) atrás do API Gateway HTTP API; role IAM própria com escrita só na tabela `-write`.
+Lado de escrita do serviço: os 17 commands de [`codigo/contratos/family/commands`](../../../../contratos/family/README.md) (contas, família, membros, dependentes e convites de `01-identidade-e-familia`). Uma função Lambda (`main/lambda.ts`) atrás do API Gateway HTTP API; role IAM própria com escrita só na tabela `-write`.
 
 ```
 src/
-├── service-info.ts          SERVICE_NAME, SERVICE_SLUG, API_MAJOR (reescritos pelo scaffolding)
-├── domain/                  item.ts: agregado Item, regras, evento ItemCreated (sem AWS/Fastify)
-├── application/             create-item.ts: caso de uso do command (autoriza, aplica regra, persiste)
-├── ports/                   item-repository.ts: ItemRepository, Clock, IdGenerator
+├── domain/                  model.ts (Family, Member, Invite, UserAccount), events.ts (dados dos eventos do contrato),
+│                            draft.ts (cópia de trabalho de um command), rules.ts (regras RN-IDF-* e matriz de permissões)
+├── application/             commands.ts: um caso de uso por contrato; lê, aplica a regra, grava tudo numa transação
+├── ports/                   identity-repository.ts: IdentityRepository, ConcurrentUpdateError, Clock, IdGenerator, InviteTokens
 ├── adapters/
-│   ├── inbound/http/        routes.ts (Fastify, via @mfp/service-kit), schemas.ts (JSON Schema do contrato)
+│   ├── inbound/http/        routes.ts (um registerCommand por contrato, schema importado do JSON publicado),
+│   │                        profile.ts (nome, e-mail, foto e auth_time do token), contract-schema.ts
 │   └── outbound/
-│       ├── dynamodb/        TransactWriteItems: estado + outbox + idempotência; DynamoIdempotencyStore (leitura)
-│       ├── memory/          ItemRepository em memória (testes, execução local)
-│       └── outbox/          domínio -> envelope CloudEvent (ADR-0018); item do outbox (TTL 90 d)
+│       ├── dynamodb/        TransactWriteItems: estado + outbox + idempotência, com condição de versão
+│       ├── memory/          mesmo comportamento em memória (testes, perfil `memory`)
+│       ├── crypto/          token de convite: 256 bits aleatórios, guardado só como SHA-256
+│       └── outbox/          domínio -> CloudEvent (ADR-0018); item do outbox (TTL 90 d)
 └── main/                    config.ts, container.ts (composition root), app.ts, lambda.ts, server.ts
 ```
 
-## Fluxo de `CreateItem`
+## Modelo e regras
 
-1. O `service-kit` exige ator (claims do autorizador JWT, ou `x-dev-actor` fora de prod) e `Idempotency-Key`; valida o corpo no JSON Schema; consulta a idempotência (repetição devolve a resposta original; mesma chave com corpo diferente dá `409`).
-2. `createItemHandler` **autoriza** (pertença à família do corpo; nunca só a borda), aplica a regra de domínio e chama `ItemRepository.create`.
-3. O adaptador DynamoDB grava, numa única `TransactWriteItems`: `FAMILY#<familyId>/ITEM#<id>`, `FAMILY#<familyId>/EVENT#<ulid>` (outbox, CloudEvent com `correlationid`, `causationid`, `traceparent`) e `IDEMP#<userId>#<key>/IDEMP` (TTL 24 h). Chave de idempotência duplicada cancela tudo e o kit reproduz a resposta.
-4. Resposta `200` `CommandAccepted` com `aggregateId` e `{ version, eventIds }`.
+- **Agregado família:** a família, seus membros e convites mudam juntos, sob a `version` da família (concorrência otimista). A conta (`USER#<id>`) tem versão própria e guarda a família atual: a transação que faz alguém entrar exige a versão lida, o que garante **uma família por conta** (`RN-IDF-FAMILIA-003`) e o **aceite atômico** do convite (`RN-IDF-CONVITE-014`). Conflito de versão: o caso de uso relê e tenta de novo (até 3 vezes); depois, `409 concurrent-update`.
+- **Autorização pelo estado, não pelas claims:** todo command confere a matriz de `RN-IDF-MEMBRO-012` contra o membro ativo do usuário na família lida (as claims são dicas; `RN-IDF-MEMBRO-013`). Assim, quem foi removido perde o acesso na próxima requisição e quem foi promovido ganha na próxima interação, sem esperar a renovação do token.
+- **Responsável:** todo administrador é responsável por todos os dependentes (`RN-IDF-MEMBRO-004`, PQ-025); não há itens `Guardianship` separados.
+- **Membros removidos** (removidos, que saíram, pendentes cancelados) são apagados do modelo de escrita; o histórico fica nos eventos.
+- **Convite:** token aleatório de 256 bits, só o hash é gravado (`INVITETOKEN#<hash>` aponta para a família); validade de 7 dias; uso único; um convite válido por pendente ou dependente. O link sai no resultado do command (`url`, `expiresAt`, `validityDays`), com a origem do ambiente (`INVITE_BASE_URL`).
+- **Termos (RF-IDF-AUTH-011):** `RegisterUserAccount` exige `termsVersion` igual à vigente (`TERMS_VERSION`); sem ela a conta não é criada. Aceite de uma versão nova (cenário C03) fica para quando os textos existirem (PQ-051).
+- **Excluir conta:** exige `auth_time` de até 5 minutos; o único administrador ou o único adulto ativo exclui a família (PQ-204); dependente com conta vinculada não exclui a conta.
+- **Eventos de conta** (`UserAccountRegistered`, `UserAccountDeleted`) não pertencem a família: `familyid = "none"` e outbox em `USER#<userId>`.
 
-## Validação de entrada: JSON Schema + Ajv nativo do Fastify (não zod)
+Códigos de erro (`code` do problem+json): `account-not-registered`, `already-in-family`, `already-member-of-this-family`, `not-a-family-member`, `admin-required`, `guardian-required`, `profile-edit-not-allowed`, `invalid-name`, `invalid-role-target`, `last-admin`, `last-admin-must-promote`, `cannot-remove-self`, `dependent-cannot-leave`, `dependent-cannot-delete-account`, `reauthentication-required`, `terms-version-outdated`, `not-a-dependent`, `not-a-pending-member`, `account-not-linked`, `account-already-linked`, `account-link-required`, `invite-unavailable`, `invite-already-used`, `invite-still-valid`, `invite-not-revocable`, `invite-not-found`, `member-not-found`, `user-required`, `system-only`, `concurrent-update`.
 
-O ADR-0018 define o JSON Schema como **fonte** dos contratos (`codigo/contratos/<servico>/commands|queries|events`), compartilhado com clientes nativos e com o catálogo de ferramentas do assistente (`x-assistant.*`). O Fastify já valida schemas JSON com Ajv na rota, o que (a) usa o mesmo artefato do contrato, sem uma segunda definição em zod que poderia divergir; (b) não acrescenta dependência nem custo de cold start; (c) devolve os erros no mesmo formato para todos os serviços (o `service-kit` converte em RFC 9457 com `errors[].pointer`). Os tipos TypeScript dos corpos são escritos à mão hoje e passarão a ser gerados dos schemas (ADR-0018). zod 4.6.7 continua disponível para validações internas que não sejam de contrato. Neste template o schema fica em `adapters/inbound/http/schemas.ts`; troque-o pelo JSON publicado em `codigo/contratos` quando existir.
+## Tabela `-write`
+
+| `PK` | `SK` | Item |
+|---|---|---|
+| `FAMILY#<familyId>` | `META` | família (`version`) |
+| `FAMILY#<familyId>` | `MEMBER#<memberId>` | membro (GSI1 `USER#<userId>` / `FAMILY#<familyId>`) |
+| `FAMILY#<familyId>` | `INVITE#<inviteId>` | convite (token só como hash) |
+| `FAMILY#<familyId>` ou `USER#<userId>` | `EVENT#<ulid>` | outbox (TTL 90 dias) |
+| `USER#<userId>` | `META` | conta (`familyId`, `memberId`, `version`) |
+| `INVITETOKEN#<hash>` / `INVITEREF#<inviteId>` | `REF` | onde está o convite (leitura forte, sem GSI) |
+| `IDEMP#<userId>#<key>` | `IDEMP` | idempotência (TTL 24 h) |
+
+## Validação de entrada: JSON Schema + Ajv nativo do Fastify
+
+Os schemas das rotas são os JSON publicados em `codigo/contratos/family/commands` (ADR-0018), importados com `import ... with { type: 'json' }`; `contract-schema.ts` tira só `$schema`, `$id` e `x-contract`. Os tipos dos corpos ainda são escritos à mão (geração pendente no ADR-0018).
 
 ## Configuração (variáveis de ambiente, definidas no IaC)
 
@@ -43,9 +63,13 @@ O ADR-0018 define o JSON Schema como **fonte** dos contratos (`codigo/contratos/
 | `SERVICE_ENV` | `local` | `local`/`test`/`dev`/`prod`; `STORE=memory` e `x-dev-actor` só em `local`/`test` |
 | `STORE` | `memory` (local/test), `dynamodb` (demais) | adaptadores |
 | `TABLE_NAME` | — | tabela `-write` (obrigatória com `dynamodb`) |
+| `TERMS_VERSION` | `terms-draft-2026-12` | versão vigente dos termos (RN-IDF-AUTH-011) |
+| `INVITE_BASE_URL` | por ambiente (`https://my-family-pal.com`, `https://dev.my-family-pal.com`, local `http://localhost:4000`) | origem do link do convite |
 | `PSEUDONYM_SECRET` | — | segredo do HMAC de `actor_hash`/`family_hash` (obrigatório em `prod`) |
 | `SERVICE_VERSION`, `LOG_LEVEL`, `PORT` | `dev`, por ambiente, `3000` | |
 
 ## Testes (`pnpm test`)
 
-`domain.test.ts` (regras puras), `create-item.test.ts` (caso de uso + outbox em memória), `http.test.ts` (`app.inject()`: sucesso, idempotência, `Idempotency-Key` ausente, validação, 403, 401), `dynamo-item-repository.test.ts` (client mockado: chaves por família, transação única, conflitos), `lambda.test.ts` (evento do HTTP API com claims), `architecture.test.ts` (domain/application/ports sem Fastify/AWS SDK; AWS SDK só em `adapters/outbound/dynamodb`).
+Um arquivo por RF (`rf-idf-<cap>-<nnn>.test.ts`, testes nomeados `[RF-IDF-...] <cenário>`) pelo `app.inject()` sobre o adaptador em memória, com relógio e tokens controlados (`tests/helpers.ts`), mais `http.test.ts` (idempotência, 400/401/403), `lambda.test.ts` (claims do autorizador JWT), `dynamo-identity-repository.test.ts` (transação e mapeamento de conflitos com client mockado) e `architecture.test.ts`.
+
+Pendente: o agendador que chama `ExpireInvite` (EventBridge Scheduler, IaC) e o gatilho pre-token do Cognito (claims `mfp:memberships`/`mfp:guardian_of` a partir da projeção).

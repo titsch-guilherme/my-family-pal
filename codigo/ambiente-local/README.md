@@ -10,7 +10,7 @@ atualizado: 2026-12-09
 
 Ambiente local completo do My Family Pal: sobe serviços, `api-agente`, frontends e emuladores na máquina do desenvolvedor, para mudanças transversais e testes com dispositivo **sem depender do `dev`**. Decisão: [ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md) (proposto). Uso nos PRs: [ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) (evidências).
 
-> **Implementado (perfis `full` e `memory`).** Pendentes: o perfil `hibrido-dev` e a opção `--llm` (dependem do pool Cognito de `dev` e da `api-agente`, que ainda não existem) e os passos do seed com famílias, que entram junto com os commands de `01-identidade-e-familia`. Os nomes de perfis, personas e opções estão em inglês, como todo o código (`RNF-MANUT-015`).
+> **Implementado (perfis `full` e `memory`).** Pendentes: o perfil `hibrido-dev` e a opção `--llm` (dependem do pool Cognito de `dev` e da `api-agente`, que ainda não existem) e a leitura das pertenças pelo gateway (ver abaixo). Os nomes de perfis, personas e opções estão em inglês, como todo o código (`RNF-MANUT-015`).
 
 ## Estrutura
 
@@ -117,7 +117,7 @@ O gateway valida o token do emissor local (JWKS) e repassa as claims ao serviço
 | `no-family` | Usuário sem família ("Criar sua família") |
 | `operator-<role>` | Operadores do backoffice por papel (hoje `operator-support`) |
 
-As pertenças (`mfp:memberships`) das personas ficam vazias até o `servico-identidade-familia` expor as famílias: o seed as cria pelos commands reais e o gateway passará a ler as pertenças do serviço, como o gatilho pre-token faz em AWS.
+O seed cria as famílias pelos commands reais do `servico-identidade-familia` (contas com aceite dos termos, família A com dois administradores, um membro, um dependente sem conta, um dependente com conta vinculada e um convite pendente cujo link o seed imprime; família B com um administrador). O gateway repassa também `email`, `name` e `auth_time` da persona, como as claims do Cognito. As pertenças (`mfp:memberships`) das personas continuam vazias: o serviço autoriza pelo próprio estado e não depende delas; o gateway passará a lê-las do serviço quando o gatilho pre-token existir.
 
 A família A também tem um dependente sem conta e um convite pendente. Tudo é **sintético**; nunca use dados reais nem copie dados de `dev`/`prod`.
 

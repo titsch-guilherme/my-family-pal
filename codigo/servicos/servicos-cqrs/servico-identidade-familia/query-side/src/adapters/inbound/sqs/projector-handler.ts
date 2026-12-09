@@ -1,5 +1,5 @@
 import type { CloudEvent } from '@mfp/contracts';
-import type { ItemCreatedProjector } from '../../../application/project-item-created.ts';
+import type { Projector } from '../../../application/projector.ts';
 
 /** Subconjunto do `SQSEvent` do Lambda (evita depender de @types/aws-lambda no código de produção). */
 export interface SqsEventLike {
@@ -29,7 +29,7 @@ export const parseCloudEvent = (body: string): CloudEvent => {
  * porque o caso de uso é idempotente.
  */
 export const createProjectorHandler =
-  (project: ItemCreatedProjector, onError: (messageId: string, error: unknown) => void = () => undefined) =>
+  (project: Projector, onError: (messageId: string, error: unknown) => void = () => undefined) =>
   async (event: SqsEventLike): Promise<SqsBatchResponseLike> => {
     const failures: Array<{ itemIdentifier: string }> = [];
     for (const record of event.Records) {

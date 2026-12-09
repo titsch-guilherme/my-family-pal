@@ -1,0 +1,67 @@
+import type { IdempotencyRecord } from '@mfp/service-kit';
+import type { Change } from '../domain/draft.ts';
+import type { Family, UserAccount } from '../domain/model.ts';
+
+/** Correlation data that goes with the events of a command. */
+export interface EventMetadata {
+  readonly correlationId: string;
+  readonly traceparent: string;
+  readonly causationId: string;
+  readonly actorType: 'user' | 'assistant' | 'admin' | 'system';
+}
+
+/** State a command read, kept to commit only the differences under optimistic concurrency. */
+export interface Snapshot {
+  readonly family: Family | undefined;
+  readonly users: ReadonlyMap<string, UserAccount>;
+}
+
+export interface Commit {
+  readonly before: Snapshot;
+  readonly change: Change;
+  readonly meta: EventMetadata;
+  /** Written in the SAME transaction as state and outbox (ADR-0019/0020); `after-response` stores ignore it. */
+  readonly idempotency: IdempotencyRecord;
+}
+
+/** Where an invite lives, found by the hash of its token or by its id. */
+export interface InviteLocation {
+  readonly familyId: string;
+  readonly inviteId: string;
+}
+
+/** Output port of the command side: reads the write model and commits state + outbox (+ idempotency) atomically. */
+export interface IdentityRepository {
+  getUser(userId: string): Promise<UserAccount | undefined>;
+  getFamily(familyId: string): Promise<Family | undefined>;
+  findInviteByTokenHash(tokenHash: string): Promise<InviteLocation | undefined>;
+  findInviteById(inviteId: string): Promise<InviteLocation | undefined>;
+  /**
+   * @throws DuplicateRequestError if the Idempotency-Key was written by another request.
+   * @throws ConcurrentUpdateError if the family or an account changed since it was read.
+   */
+  commit(commit: Commit): Promise<void>;
+}
+
+/** The family or an account changed between read and commit; the use case reads again and retries. */
+export class ConcurrentUpdateError extends Error {
+  constructor() {
+    super('Concurrent update of the family or of an account.');
+    this.name = 'ConcurrentUpdateError';
+  }
+}
+
+export interface Clock {
+  now(): Date;
+}
+
+export interface IdGenerator {
+  /** Time-ordered id (ULID). */
+  next(): string;
+}
+
+/** Invite tokens: ≥ 128 bits of randomness; only the hash is stored (catálogo, regras de domínio). */
+export interface InviteTokens {
+  generate(): { readonly token: string; readonly tokenHash: string };
+  hash(token: string): string;
+}

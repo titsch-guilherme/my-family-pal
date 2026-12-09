@@ -1,0 +1,299 @@
+import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
+import { ConflictError, DomainError, ForbiddenError } from '@mfp/service-kit/errors';
+import { Draft, type Change } from '../domain/draft.ts';
+import type { Family, MemberKind, MemberRole, UserAccount } from '../domain/model.ts';
+import * as rules from '../domain/rules.ts';
+import {
+  ConcurrentUpdateError,
+  type Clock,
+  type IdGenerator,
+  type IdentityRepository,
+  type InviteTokens,
+  type Snapshot,
+} from '../ports/identity-repository.ts';
+
+export interface CommandDeps {
+  readonly repo: IdentityRepository;
+  readonly clock: Clock;
+  readonly ids: IdGenerator;
+  readonly tokens: InviteTokens;
+  /** Version of the Terms of Use and Privacy Policy in force (RN-IDF-AUTH-011). */
+  readonly termsVersion: string;
+  /** `https://my-family-pal.com` in prod, `https://dev.my-family-pal.com` in dev (RN-IDF-CONVITE-006). */
+  readonly inviteBaseUrl: string;
+}
+
+/** What every command receives from the HTTP adapter. */
+export interface CommandEnvelope {
+  readonly actor: Actor;
+  readonly correlationId: string;
+  readonly traceparent: string;
+  readonly idempotency: IdempotencyContext;
+}
+
+const MAX_ATTEMPTS = 3;
+
+interface Plan<R> {
+  /** Family the command works on (`undefined`: the actor's current family, if any). */
+  readonly familyId?: string | undefined;
+  readonly apply: (draft: Draft) => R;
+  readonly output: (result: R, change: Change) => CommandOutput;
+}
+
+/**
+ * Runs one command: reads the family and the accounts of its members, applies the rule to a draft and commits
+ * state + outbox + idempotency in one transaction. A concurrent change of the same family or account is retried
+ * on fresh state (two simultaneous accepts of one link: only the first wins, RN-IDF-CONVITE-014).
+ */
+const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R>): Promise<CommandOutput> => {
+  const { actor } = envelope;
+  if (actor.type !== 'user' && actor.type !== 'assistant') {
+    throw new ForbiddenError('Operação permitida só ao próprio usuário.', 'user-required');
+  }
+  for (let attempt = 1; ; attempt += 1) {
+    const before = await load(deps.repo, actor.userId, plan.familyId);
+    const draft = new Draft({ now: deps.clock.now(), newId: () => deps.ids.next() }, before.family, before.users);
+    const result = plan.apply(draft);
+    const change = draft.change();
+    const output = plan.output(result, change);
+    try {
+      await deps.repo.commit({
+        before,
+        change,
+        meta: {
+          correlationId: envelope.correlationId,
+          traceparent: envelope.traceparent,
+          causationId: envelope.idempotency.key,
+          actorType: actor.type,
+        },
+        idempotency: envelope.idempotency.recordFor(output),
+      });
+      return output;
+    } catch (error) {
+      if (!(error instanceof ConcurrentUpdateError)) throw error;
+      if (attempt >= MAX_ATTEMPTS) {
+        throw new ConflictError('Outra alteração foi feita ao mesmo tempo; tente de novo.', 'concurrent-update');
+      }
+    }
+  }
+};
+
+const load = async (repo: IdentityRepository, userId: string, familyId: string | undefined): Promise<Snapshot> => {
+  const actor = await repo.getUser(userId);
+  const family = await repo.getFamily(familyId ?? actor?.familyId ?? '');
+  const users = new Map<string, UserAccount>();
+  if (actor) users.set(actor.userId, actor);
+  if (family) await loadMemberAccounts(repo, family, users);
+  return { family, users };
+};
+
+const loadMemberAccounts = async (repo: IdentityRepository, family: Family, users: Map<string, UserAccount>) => {
+  for (const member of family.members) {
+    if (member.userId && !users.has(member.userId)) {
+      const user = await repo.getUser(member.userId);
+      if (user) users.set(user.userId, user);
+    }
+  }
+};
+
+const inviteUrl = (deps: CommandDeps, token: string): string => `${deps.inviteBaseUrl.replace(/\/$/, '')}/invite/${token}`;
+
+export interface AccountProfile {
+  readonly email: string;
+  readonly name: string;
+  readonly pictureUrl?: string | undefined;
+  /** `auth_time` of the token (seconds), for destructive actions. */
+  readonly authTime?: number | undefined;
+}
+
+export interface InviteOutput {
+  readonly inviteId: string;
+  readonly memberId: string;
+  readonly type: 'join' | 'link';
+  readonly url: string;
+  readonly expiresAt: string;
+  readonly validityDays: number;
+}
+
+/** Use cases of the command side (one per contract in `codigo/contratos/family/commands`). */
+export const createCommandHandlers = (deps: CommandDeps) => {
+  const familyOutput = (familyId: string) => (result: unknown, change: Change): CommandOutput => ({
+    aggregateId: familyId,
+    result: { ...(result as object), version: change.family?.version ?? undefined },
+  });
+
+  const inviteCommand = (
+    envelope: CommandEnvelope,
+    familyId: string,
+    apply: (draft: Draft, tokenHash: string) => rules.InviteResult,
+  ) => {
+    const { token, tokenHash } = deps.tokens.generate();
+    return run<rules.InviteResult>(deps, envelope, {
+      familyId,
+      apply: (draft) => apply(draft, tokenHash),
+      output: (result, change): CommandOutput<InviteOutput & { version?: number }> => ({
+        aggregateId: familyId,
+        result: {
+          inviteId: result.inviteId,
+          memberId: result.memberId,
+          type: result.type,
+          url: inviteUrl(deps, token),
+          expiresAt: result.expiresAt,
+          validityDays: 7,
+          ...(change.family ? { version: change.family.version } : {}),
+        },
+      }),
+    });
+  };
+
+  return {
+    registerUserAccount: (envelope: CommandEnvelope, body: { termsVersion: string }, profile: AccountProfile) =>
+      run(deps, envelope, {
+        apply: (draft) =>
+          rules.registerUserAccount(
+            draft,
+            { userId: envelope.actor.userId, email: profile.email, name: profile.name, pictureUrl: profile.pictureUrl },
+            body.termsVersion,
+            deps.termsVersion,
+          ),
+        output: (result) => ({ aggregateId: result.userId, result }),
+      }),
+
+    deleteUserAccount: (envelope: CommandEnvelope, profile: AccountProfile) =>
+      run(deps, envelope, {
+        apply: (draft) => rules.deleteUserAccount(draft, envelope.actor.userId, profile.authTime),
+        output: (result) => ({ aggregateId: envelope.actor.userId, result }),
+      }),
+
+    createFamily: (envelope: CommandEnvelope, body: { name: string }) =>
+      run(deps, envelope, {
+        apply: (draft) => rules.createFamily(draft, envelope.actor.userId, body.name),
+        output: (result, change) => ({
+          aggregateId: result.familyId,
+          result: { ...result, version: change.family?.version },
+        }),
+      }),
+
+    renameFamily: (envelope: CommandEnvelope, body: { familyId: string; name: string }) =>
+      run(deps, envelope, {
+        familyId: body.familyId,
+        apply: (draft) => rules.renameFamily(draft, envelope.actor.userId, body.familyId, body.name),
+        output: familyOutput(body.familyId),
+      }),
+
+    changeMemberRole: (envelope: CommandEnvelope, body: { familyId: string; memberId: string; role: MemberRole }) =>
+      run(deps, envelope, {
+        familyId: body.familyId,
+        apply: (draft) => rules.changeMemberRole(draft, envelope.actor.userId, body.familyId, body.memberId, body.role),
+        output: familyOutput(body.familyId),
+      }),
+
+    removeMember: (envelope: CommandEnvelope, body: { familyId: string; memberId: string }) =>
+      run<{ kind: MemberKind }>(deps, envelope, {
+        familyId: body.familyId,
+        apply: (draft) => rules.removeMember(draft, envelope.actor.userId, body.familyId, body.memberId),
+        output: familyOutput(body.familyId),
+      }),
+
+    leaveFamily: (envelope: CommandEnvelope, body: { familyId: string }) =>
+      run(deps, envelope, {
+        familyId: body.familyId,
+        apply: (draft) => rules.leaveFamily(draft, envelope.actor.userId, body.familyId),
+        output: familyOutput(body.familyId),
+      }),
+
+    addDependent: (envelope: CommandEnvelope, body: { familyId: string; displayName: string }) =>
+      run(deps, envelope, {
+        familyId: body.familyId,
+        apply: (draft) => rules.addDependent(draft, envelope.actor.userId, body.familyId, body.displayName),
+        output: familyOutput(body.familyId),
+      }),
+
+    updateMemberProfile: (envelope: CommandEnvelope, body: { familyId: string; memberId: string; displayName: string }) =>
+      run(deps, envelope, {
+        familyId: body.familyId,
+        apply: (draft) =>
+          rules.updateMemberProfile(draft, envelope.actor.userId, body.familyId, body.memberId, body.displayName),
+        output: familyOutput(body.familyId),
+      }),
+
+    unlinkAccountFromMember: (envelope: CommandEnvelope, body: { familyId: string; memberId: string }) =>
+      run(deps, envelope, {
+        familyId: body.familyId,
+        apply: (draft) => rules.unlinkAccount(draft, envelope.actor.userId, body.familyId, body.memberId),
+        output: familyOutput(body.familyId),
+      }),
+
+    convertDependentToAdult: (envelope: CommandEnvelope, body: { familyId: string; memberId: string }) =>
+      run(deps, envelope, {
+        familyId: body.familyId,
+        apply: (draft) => rules.convertDependentToAdult(draft, envelope.actor.userId, body.familyId, body.memberId),
+        output: familyOutput(body.familyId),
+      }),
+
+    createInvite: (envelope: CommandEnvelope, body: { familyId: string; invitedName: string }) =>
+      inviteCommand(envelope, body.familyId, (draft, hash) =>
+        rules.createInvite(draft, envelope.actor.userId, body.familyId, body.invitedName, hash),
+      ),
+
+    renewInvite: (envelope: CommandEnvelope, body: { familyId: string; memberId: string }) =>
+      inviteCommand(envelope, body.familyId, (draft, hash) =>
+        rules.renewInvite(draft, envelope.actor.userId, body.familyId, body.memberId, hash),
+      ),
+
+    createAccountLinkInvite: (envelope: CommandEnvelope, body: { familyId: string; memberId: string }) =>
+      inviteCommand(envelope, body.familyId, (draft, hash) =>
+        rules.createAccountLinkInvite(draft, envelope.actor.userId, body.familyId, body.memberId, hash),
+      ),
+
+    revokeInvite: (envelope: CommandEnvelope, body: { familyId: string; inviteId: string }) =>
+      run(deps, envelope, {
+        familyId: body.familyId,
+        apply: (draft) => rules.revokeInvite(draft, envelope.actor.userId, body.familyId, body.inviteId),
+        output: familyOutput(body.familyId),
+      }),
+
+    acceptInvite: async (envelope: CommandEnvelope, body: { inviteToken: string }) => {
+      const location = await deps.repo.findInviteByTokenHash(deps.tokens.hash(body.inviteToken));
+      if (!location) throw new DomainError('invite-unavailable', 'Convite indisponível.');
+      return run(deps, envelope, {
+        familyId: location.familyId,
+        apply: (draft) => rules.acceptInvite(draft, envelope.actor.userId, location.inviteId),
+        output: (result, change) => ({
+          aggregateId: result.familyId,
+          result: { ...result, ...(change.family ? { version: change.family.version } : {}) },
+        }),
+      });
+    },
+
+    /** Scheduler only (`system`): runs outside `run` because the actor is not a user. */
+    expireInvite: async (envelope: CommandEnvelope, body: { inviteId: string }) => {
+      if (envelope.actor.type !== 'system') {
+        throw new ForbiddenError('Operação reservada ao agendador.', 'system-only');
+      }
+      const location = await deps.repo.findInviteById(body.inviteId);
+      if (!location) throw new DomainError('invite-not-found', 'Convite não encontrado.', 404);
+      const family = await deps.repo.getFamily(location.familyId);
+      const users = new Map<string, UserAccount>();
+      const before: Snapshot = { family, users };
+      const draft = new Draft({ now: deps.clock.now(), newId: () => deps.ids.next() }, family, users);
+      const result = rules.expireInvite(draft, body.inviteId);
+      const change = draft.change();
+      const output: CommandOutput = { aggregateId: location.familyId, result };
+      await deps.repo.commit({
+        before,
+        change,
+        meta: {
+          correlationId: envelope.correlationId,
+          traceparent: envelope.traceparent,
+          causationId: envelope.idempotency.key,
+          actorType: 'system',
+        },
+        idempotency: envelope.idempotency.recordFor(output),
+      });
+      return output;
+    },
+  };
+};
+
+export type CommandHandlers = ReturnType<typeof createCommandHandlers>;

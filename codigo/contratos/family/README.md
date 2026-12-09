@@ -28,7 +28,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 | [`CMD-DeleteUserAccount`](commands/DeleteUserAccount.v1.json) | Exclui a conta do próprio usuário (exige reautenticação recente). | não exposto | RF-IDF-AUTH-010 |
 | [`CMD-ExpireInvite`](commands/ExpireInvite.v1.json) | Marca um convite como expirado (agendador). | não exposto | RF-IDF-CONVITE-005 |
 | [`CMD-LeaveFamily`](commands/LeaveFamily.v1.json) | O próprio adulto sai da família (exclui a família se for o único adulto ativo). | leave_family | RF-IDF-FAMILIA-008, RF-IDF-CONVITE-013 |
-| [`CMD-RegisterUserAccount`](commands/RegisterUserAccount.v1.json) | Registra a conta do usuário no primeiro login (dados vêm do token). | não exposto | RF-IDF-AUTH-003, RF-IDF-AUTH-004 |
+| [`CMD-RegisterUserAccount`](commands/RegisterUserAccount.v1.json) | Registra a conta do usuário no primeiro login, depois do aceite dos termos (`termsVersion`; nome, e-mail e foto vêm do token). | não exposto | RF-IDF-AUTH-003, RF-IDF-AUTH-004, RF-IDF-AUTH-011 |
 | [`CMD-RemoveMember`](commands/RemoveMember.v1.json) | Remove um membro da família. | remove_member | RF-IDF-FAMILIA-006, RF-IDF-FAMILIA-007 |
 | [`CMD-RenameFamily`](commands/RenameFamily.v1.json) | Altera o nome da família. | rename_family | RF-IDF-FAMILIA-003 |
 | [`CMD-RenewInvite`](commands/RenewInvite.v1.json) | Gera um novo convite para um pendente com convite expirado. | renew_invite | RF-IDF-CONVITE-008 |

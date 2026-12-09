@@ -7,7 +7,7 @@ import { createContainer } from './container.ts';
 const config = loadConfig(process.env);
 const container = await createContainer(config);
 
-export const handler = createProjectorHandler(container.handlers.projectItemCreated, (messageId, error) => {
+export const handler = createProjectorHandler(container.project, (messageId, error) => {
   // Sem payload nem mensagem da exceção (podem conter dados do usuário): só ids técnicos e o tipo do erro.
   console.error(
     JSON.stringify({
