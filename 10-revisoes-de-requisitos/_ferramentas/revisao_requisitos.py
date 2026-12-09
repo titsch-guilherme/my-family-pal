@@ -9,7 +9,13 @@ módulo de `01-requisitos-funcionais/`:
       -> ADRs, contratos CQRS (catálogo + codigo/contratos), RNF
       -> telas, componentes do design system e fluxos (05-design, por etapa)
       -> decisões adiadas (09-memoria-multi-sessao/decisoes-adiadas.md)
-      -> decisões das rodadas de revisão (10-revisoes-de-requisitos/<modulo>/estado.json)
+      -> artefatos anexos aos requisitos (01-requisitos-funcionais/_artefatos/<artefato>/: README + dados)
+    -> decisões das rodadas de revisão (10-revisoes-de-requisitos/<modulo>/estado.json, de todos os módulos)
+
+Itens compartilhados entre módulos (ADRs, componentes, artefatos) usam a decisão mais
+recente registrada em qualquer módulo. Itens já aprovados ou decididos (numa rodada
+anterior ou no próprio documento) não voltam como pendentes: a página de revisão os
+lista à parte, com o status, e só voltam a pedir decisão se o conteúdo mudar.
 
 Uso (a partir da raiz do repositório; só biblioteca padrão):
 
@@ -31,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import fnmatch
 import glob
 import hashlib
 import html
@@ -57,14 +64,16 @@ PASTA_VAL = "06-qualidade/validacoes"
 COMP_DIR = "05-design/design-system/componentes"
 TELA_DIR = "05-design/telas"
 FLUXO_DIR = "05-design/fluxos"
+ART_DIR = "01-requisitos-funcionais/_artefatos"
 UI_COMPONENTES = {"and", "ios", "web", "apps", "admin", "land"}
 TIPO_ROTULO = {
     "MOD": "Módulo", "CAP": "Capacidade", "RF": "Requisito", "PQ": "Pergunta em aberto",
-    "ADR": "ADR", "COMP": "Componente", "TELA": "Tela", "FLUXO": "Fluxo",
+    "ADR": "ADR", "COMP": "Componente", "TELA": "Tela", "FLUXO": "Fluxo", "ART": "Artefato",
 }
 ROTULO_KPI = {"RF": "Requisitos aprovados", "PQ": "Perguntas decididas", "ADR": "ADRs aprovados",
-              "COMP": "Componentes aprovados", "TELA": "Telas aprovadas", "FLUXO": "Fluxos aprovados"}
-ORDEM_TIPOS = ["MOD", "CAP", "RF", "PQ", "ADR", "COMP", "TELA", "FLUXO"]
+              "COMP": "Componentes aprovados", "TELA": "Telas aprovadas", "FLUXO": "Fluxos aprovados",
+              "ART": "Artefatos aprovados"}
+ORDEM_TIPOS = ["MOD", "CAP", "RF", "ART", "PQ", "ADR", "COMP", "TELA", "FLUXO"]
 
 R = ""  # raiz do repositório
 
@@ -256,6 +265,70 @@ def resolver_modulo(arg: str) -> str:
 
 # --------------------------------------------------------------------- coleta
 
+PADRAO_RF = re.compile(r"\bRF-[A-Z]+-[A-Z]+-(?:\d{2,3}|\*)")
+
+
+def lista_fm(txt: str, chave: str) -> str:
+    """Valor de uma chave do front matter como texto, aceitando lista em linha ([a, b]) ou em bloco (- a)."""
+    m = re.match(r"---\n(.*?)\n---", txt, re.S)
+    if not m:
+        return ""
+    bloco = re.search(rf"^{chave}:(.*?)(?=^\S|\Z)", m.group(1) + "\n", re.M | re.S)
+    if not bloco:
+        return ""
+    return " ".join(re.sub(r"#.*$", "", l).strip(" -[]") for l in bloco.group(1).splitlines())
+
+
+def coletar_artefatos() -> dict:
+    """Artefatos anexos aos requisitos: 01-requisitos-funcionais/_artefatos/<nome>/README.md + arquivos de dados."""
+    arts = {}
+    for nome in sorted(os.listdir(os.path.join(R, ART_DIR))) if os.path.isdir(os.path.join(R, ART_DIR)) else []:
+        p = f"{ART_DIR}/{nome}"
+        if nome.startswith((".", "_")) or not os.path.isdir(os.path.join(R, p)):
+            continue
+        txt = ler(f"{p}/README.md")
+        fm, corpo = separar_fm(txt)
+        req = lista_fm(txt, "requisitos")
+        padroes = sorted(set(PADRAO_RF.findall(req)) | {x for x in expandir_ids(req) if x.startswith("RF-")})
+        dados, erros, conteudo = [], [], []
+        for raiz_a, dirs, arqs in os.walk(os.path.join(R, p)):
+            dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+            for a in sorted(arqs):
+                rel = os.path.relpath(os.path.join(raiz_a, a), R)
+                if rel == f"{p}/README.md" or a.startswith("."):
+                    continue
+                bruto = ler(rel)
+                info = {"arquivo": rel, "bytes": os.path.getsize(os.path.join(R, rel)), "resumo": ""}
+                if a.endswith(".json"):
+                    try:
+                        j = json.loads(bruto)
+                        info["resumo"] = resumo_json(j)
+                    except ValueError as e:
+                        erros.append(f"{rel}: JSON inválido ({e})")
+                dados.append(info)
+                conteudo.append(f"{rel}\n{bruto}")
+        if not txt:
+            erros.append(f"{p}/README.md ausente")
+        if not dados:
+            erros.append("sem arquivo de dados")
+        arts[nome] = {
+            "tipo": "ART", "id": fm.get("id") or f"ART-{nome}", "nome": nome, "titulo": fm.get("titulo") or titulo_h1(corpo, nome),
+            "status_doc": fm.get("status", "?"), "pasta": p, "padroes": padroes,
+            "modulos": [x for x in re.split(r"[\s,]+", lista_fm(txt, "modulos")) if x],
+            "dados": dados, "erros": erros, "fontes": [f"{p}/README.md"], "hash": hash_de(txt, *conteudo),
+        }
+    return arts
+
+
+def resumo_json(j) -> str:
+    if isinstance(j, list):
+        return f"lista com {len(j)} item(ns)"
+    if isinstance(j, dict):
+        partes = [f"`{k}`: {len(v)}" if isinstance(v, (list, dict)) else f"`{k}`" for k, v in list(j.items())[:8]]
+        return "objeto com " + ", ".join(partes) + (" …" if len(j) > 8 else "")
+    return type(j).__name__
+
+
 def coletar(mod: str) -> dict:
     mod_dir = f"{PASTA_RF}/{mod}"
     slug = re.sub(r"^\d+-", "", mod)
@@ -355,6 +428,20 @@ def coletar(mod: str) -> dict:
             "hash": hash_de(re.sub(r"^\|\s*RF-.*$", "", corpo_c, flags=re.M), regras, fluxos, ua),
         }
         inv["caps"].append(cap)
+
+    # Artefatos anexos aos requisitos (_artefatos/<nome>)
+    for nome, a in coletar_artefatos().items():
+        rfs_a = [r for r in inv["rfs"] if any(fnmatch.fnmatchcase(r, pt) for pt in a["padroes"])]
+        citado = f"_artefatos/{nome}" in todos_textos_mod or bool(re.search(rf"\b{re.escape(a['id'])}\b", todos_textos_mod))
+        por_mod = any(x in (mod, slug, sigla, "todos", "*") for x in a["modulos"])
+        if rfs_a or citado or por_mod:
+            a["rfs"] = rfs_a
+            itens[f"ART:{nome}"] = a
+    for rid in inv["rfs"]:
+        rf = itens[f"RF:{rid}"]
+        citados = set(re.findall(r"_artefatos/([a-z0-9][a-z0-9-]*)", rf["origem"] + rf["historia"]))
+        rf["artefatos"] = sorted({k[4:] for k, v in itens.items() if v["tipo"] == "ART" and rid in v["rfs"]} | (citados & {k[4:] for k in itens if k.startswith("ART:")}))
+        rf["artefatos_ausentes"] = sorted(c for c in citados if f"ART:{c}" not in itens)
 
     # Matriz de rastreabilidade
     matriz = {}
@@ -545,6 +632,31 @@ def carregar_estado(mod: str) -> dict:
     return {"modulo": mod, "atualizado": None, "itens": {}, "rodadas": [], "auditorias": []}
 
 
+def _ordem_decisao(reg: dict) -> tuple:
+    # invalidação no mesmo dia vem depois da aprovação que ela invalida
+    return (reg.get("data") or "", 1 if reg.get("decisao") == "invalidado" else 0, reg.get("rodada") or "")
+
+
+def carregar_estado_global(mod: str) -> dict:
+    """Decisões vigentes de todos os módulos, para leitura.
+
+    ADRs, componentes e artefatos são compartilhados: aprovados na revisão de um módulo,
+    valem nos outros. Para cada chave vale a decisão mais recente em qualquer módulo
+    (empate: a do próprio módulo). Cada registro ganha `modulo` (onde foi decidido).
+    Só leitura: `registrar` e `reabrir` gravam no estado.json do módulo certo.
+    """
+    itens: dict[str, dict] = {}
+    outros = [m for m in listar_dirs(PASTA_REV) if m != mod and existe(caminho_estado(m))]
+    for m in outros + [mod]:
+        for k, reg in carregar_estado(m).get("itens", {}).items():
+            if not reg.get("decisao"):
+                continue
+            atual = itens.get(k)
+            if not atual or _ordem_decisao(reg) > _ordem_decisao(atual) or (m == mod and _ordem_decisao(reg) == _ordem_decisao(atual)):
+                itens[k] = dict(reg, modulo=m)
+    return {"modulo": mod, "itens": itens}
+
+
 def salvar_estado(mod: str, est: dict) -> None:
     est["atualizado"] = agora()
     escrever(caminho_estado(mod), json.dumps(est, ensure_ascii=False, indent=2) + "\n")
@@ -565,7 +677,7 @@ def situacao_revisao(item: dict, est: dict, chave: str) -> dict:
     return {
         "decisao": reg["decisao"], "alterado": reg.get("hash") != item.get("hash"),
         "rodada": reg.get("rodada", ""), "feedback": reg.get("feedback", ""), "data": reg.get("data", ""),
-        "revisor": reg.get("revisor", ""),
+        "revisor": reg.get("revisor", ""), "modulo": reg.get("modulo", ""),
     }
 
 
@@ -604,6 +716,53 @@ def auditar_inv(inv: dict, est: dict) -> dict:
             return f"aprovação invalidada em {s.get('data') or '?'} (alterado depois de aprovado); aguarda nova rodada de revisão"
         return (f"aprovado em {s.get('rodada') or '?'} e alterado depois: aprovação invalidada; "
                 "`reabrir --propagar` volta o status")
+
+    def onde(chave: str) -> str:
+        s = sit.get(chave, {})
+        m = s.get("modulo") or ""
+        return f"rodada {s.get('rodada') or '?'}" + (f" de {m}" if m and m != inv["modulo"] else "")
+
+    def pq_decidida_feedback(chave: str) -> bool:
+        """Pergunta rejeitada com a resposta no feedback: está decidida, falta registrar no módulo."""
+        s = sit.get(chave, {})
+        return s.get("decisao") == "rejeitado" and bool((s.get("feedback") or "").strip()) and not s.get("alterado")
+
+    def aprovado_doc(v: dict) -> bool:
+        t = v["tipo"]
+        if t in ("COMP", "TELA", "FLUXO"):
+            return v["etapa"] == "3-aprovado"
+        if t == "ADR":
+            return v["status_fm"] == "aprovado"
+        if t == "PQ":
+            return v["decidido_doc"]
+        return v.get("status_doc") in ("aprovado", "implementado")
+
+    def resolucao(chave: str) -> str:
+        """Por que o item não precisa de nova decisão ("" = precisa)."""
+        v = itens[chave]
+        if v["tipo"] == "PQ":
+            if v["decidido_doc"]:
+                return "decidida (registrada no módulo)"
+            if invalidada(chave):
+                return ""
+            if aprovado_rev(chave):
+                return f"sugestão aprovada na {onde(chave)}; falta registrar como decidida no módulo"
+            if pq_decidida_feedback(chave):
+                return f"decidida na {onde(chave)} com outra resposta (no feedback); falta registrar no módulo"
+            return ""
+        if invalidada(chave) or rejeitado_rev(chave):
+            return ""
+        if v["tipo"] == "ART" and v.get("erros"):
+            return ""
+        if aprovado_rev(chave):
+            return f"aprovado na {onde(chave)}" + ("" if aprovado_doc(v) else "; falta propagar o status")
+        if aprovado_doc(v):
+            return "aprovado (" + ("em 3-aprovado/" if v["tipo"] in ("COMP", "TELA", "FLUXO") else f"status `{v.get('status_fm') or v.get('status_doc')}` no documento") + ")"
+        return ""
+
+    resolvidos = {k: r for k in itens if (r := resolucao(k))}
+    for k, v in itens.items():
+        v["resolvido"] = resolvidos.get(k, "")
 
     # bloqueios por artefato: chave -> {rotulo, tipo, situacao, rfs}
     bloqueios: dict[str, dict] = {}
@@ -664,6 +823,10 @@ def auditar_inv(inv: dict, est: dict) -> dict:
             pq = pq_mod.get(p)
             if pq and (pq["decidido_doc"] or aprovado_rev(f"PQ:{p}")):
                 continue
+            if pq and pq_decidida_feedback(f"PQ:{p}"):
+                pend.append(f"{p} (decidida na {onde(f'PQ:{p}')} com outra resposta; ajustar o RF e registrar no módulo)")
+                bloqueio(f"PQ:{p}", "PQ", f"{p} — {pq['titulo'][:90]}", f"decidida na {onde(f'PQ:{p}')}; falta registrar no módulo e ajustar os RFs", rid)
+                continue
             pend.append(p)
             bloqueio(f"PQ:{p}", "PQ", f"{p} — {(pq or {}).get('titulo', 'pergunta')[:90]}", "a confirmar", rid)
         ck("Requisito", "sugestoes", "Sem sugestão a confirmar", FALHA if pend else OK, ", ".join(pend))
@@ -677,6 +840,29 @@ def auditar_inv(inv: dict, est: dict) -> dict:
                "" if rf["ua_cita"] else "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface).")
         ck("Requisito", "regras", "Regras de negócio", OK if rf["regras"] else AVISO,
            ", ".join(r["id"] for r in rf["regras"]) if rf["regras"] else "Nenhuma RN aponta para este RF.")
+        arts, nao_a = rf.get("artefatos", []), []
+        for nome in rf.get("artefatos_ausentes", []):
+            nao_a.append(f"{nome} (pasta não encontrada)")
+            bloqueio(f"ART:{nome}", "ART", f"Artefato {nome} (`{ART_DIR}/{nome}/` não existe)", "ausente", rid, True)
+        for nome in arts:
+            ak = f"ART:{nome}"
+            a = itens[ak]
+            if a.get("erros"):
+                s_ = "; ".join(a["erros"])
+            elif invalidada(ak):
+                s_ = "alterado depois da aprovação"
+            elif rejeitado_rev(ak):
+                s_ = "rejeitado (retrabalho)"
+            elif a["status_doc"] != "aprovado":
+                s_ = f"`{a['status_doc']}`" + ("; aprovado na revisão, falta propagar" if aprovado_rev(ak) else "")
+            else:
+                continue
+            nao_a.append(f"{nome} ({s_})")
+            bloqueio(ak, "ART", f"Artefato {a['id']} — {a['titulo']}", s_, rid)
+        if arts or nao_a:
+            ck("Requisito", "artefatos", "Artefatos anexos aprovados", FALHA if nao_a else OK, ", ".join(nao_a) if nao_a else ", ".join(arts))
+        else:
+            ck("Requisito", "artefatos", "Artefatos anexos aprovados", NA, "O RF não tem artefato anexo.")
 
         # Arquitetura
         if not mtz:
@@ -818,14 +1004,15 @@ def auditar_inv(inv: dict, est: dict) -> dict:
 
     # Módulo
     mod_item = itens[f"MOD:{inv['modulo']}"]
-    pqs_abertas = [v for v in itens.values() if v["tipo"] == "PQ" and not v["decidido_doc"] and not aprovado_rev(f"PQ:{v['id']}")]
+    pqs_abertas = [v for v in itens.values() if v["tipo"] == "PQ" and not v["decidido_doc"] and not aprovado_rev(f"PQ:{v['id']}")
+                   and not pq_decidida_feedback(f"PQ:{v['id']}")]
     for v in pqs_abertas:
         bloqueios.setdefault(f"PQ:{v['id']}", {"chave": f"PQ:{v['id']}", "tipo": "PQ", "rotulo": f"{v['id']} — {v['titulo'][:90]}",
                                               "situacao": "a confirmar", "rfs": [], "ausente": False})
         for rid in v["rfs"]:
             if rid in inv["rfs"] and rid not in bloqueios[f"PQ:{v['id']}"]["rfs"]:
                 bloqueios[f"PQ:{v['id']}"]["rfs"].append(rid)
-    ordem_tipo = {"PQ": 0, "RF": 1, "MATRIZ": 2, "ADR": 3, "CONTRATO": 4, "SCHEMA": 5, "COMP": 6, "TELA": 7, "FLUXO": 8, "CAP": 9}
+    ordem_tipo = {"PQ": 0, "RF": 1, "ART": 2, "MATRIZ": 3, "ADR": 4, "CONTRATO": 5, "SCHEMA": 6, "COMP": 7, "TELA": 8, "FLUXO": 9, "CAP": 10}
     lista_bloq = sorted(bloqueios.values(), key=lambda b: (-len(b["rfs"]), ordem_tipo.get(b["tipo"], 99), b["rotulo"]))
 
     por_tipo: dict[str, dict] = {}
@@ -841,7 +1028,7 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         elif t == "ADR":
             d["aprovado" if v["status_fm"] == "aprovado" else "em_revisao"] += 1
         elif t == "PQ":
-            d["aprovado" if v["decidido_doc"] or aprovado_rev(k) else "em_revisao"] += 1
+            d["aprovado" if v["decidido_doc"] or aprovado_rev(k) or pq_decidida_feedback(k) else "em_revisao"] += 1
         elif t == "RF":
             d["aprovado" if v["status_doc"] in ("aprovado", "implementado") or aprovado_rev(k) else ("rascunho" if v["status_doc"] == "rascunho" else "em_revisao")] += 1
         else:
@@ -868,6 +1055,7 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         "pqs_abertas": [{"id": v["id"], "titulo": v["titulo"], "sugestao": v["sugestao"]} for v in pqs_abertas],
         "adiadas": inv["adiadas"], "avisos": inv["avisos"], "revisao_adiada": mod_item.get("revisao_adiada"),
         "alterados_desde_decisao": alteradas,
+        "resolvidos": resolvidos,
     }
 
 
@@ -1077,12 +1265,12 @@ def html_auditoria(inv: dict, aud: dict, historico: list[dict], saida_dir: str) 
     corpo.append(f'<div class="kpi"><div class="v">{aud["prontos"]}<span class="muted small"> / {aud["total_rf"]}</span></div>'
                  f'<div class="l">RFs prontos para desenvolvimento ({aud["percentual"]}%)</div>'
                  f'<div class="bar" style="margin-top:8px"><span style="width:{aud["percentual"]}%;background:var(--brand)"></span></div></div>')
-    for t in ["RF", "PQ", "ADR", "COMP", "TELA", "FLUXO"]:
+    for t in ["RF", "ART", "PQ", "ADR", "COMP", "TELA", "FLUXO"]:
         corpo.append(kpi_tipo(t))
     corpo.append(f'<div class="kpi"><div class="v">{len(aud["bloqueios"])}</div><div class="l">Artefatos bloqueando</div></div>')
     corpo.append("</div>")
     corpo.append('<p class="small muted">Um RF está <strong>pronto para desenvolvimento</strong> quando não tem nenhuma verificação em <span class="pill falha">falta</span>: '
-                 'história com Gherkin, RF aprovado, sem sugestão a confirmar, uso via assistente, linha na matriz, ADRs aprovados, contratos no catálogo e com schema, '
+                 'história com Gherkin, RF aprovado, artefatos anexos aprovados, sem sugestão a confirmar, uso via assistente, linha na matriz, ADRs aprovados, contratos no catálogo e com schema, '
                  'telas e componentes em <code>3-aprovado/</code> (critérios de passagem do <code>AGENTS.md</code> §4 e ciclo do <code>05-design/README.md</code>). '
                  '<span class="pill aviso">aviso</span> não bloqueia.</p>')
 
@@ -1184,6 +1372,9 @@ def html_auditoria(inv: dict, aud: dict, historico: list[dict], saida_dir: str) 
 # ---------------------------------------------------------------- HTML: revisão
 
 CSS_REV = r"""
+details.resolvidos{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+details.resolvidos summary{cursor:pointer;color:var(--muted);font-size:13.5px}details.resolvidos td{vertical-align:top}
+details.resolvidos tr:target{outline:2px solid var(--brand)}
 .layout{display:grid;grid-template-columns:280px 1fr;gap:0;min-height:100vh}
 nav.side{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--surface);padding:14px 12px;font-size:13.5px}
 nav.side h1{font-size:15px;margin:0 0 4px}nav.side .grp{margin-top:14px;font-weight:700;color:var(--muted);text-transform:uppercase;font-size:11.5px;letter-spacing:.05em}
@@ -1308,11 +1499,45 @@ document.querySelectorAll('[data-size]').forEach(b => { if (b.tagName !== 'BUTTO
   fr.src = comSize(fr.dataset.cur || fr.dataset.base, fr); ajustar(fr);
   b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
 }); });
+function abrirAlvo(){ const id = decodeURIComponent(location.hash.slice(1)); const el = id && document.getElementById(id);
+  if (el){ const d = el.closest('details'); if (d && !d.open){ d.open = true; el.scrollIntoView(); } } }
+window.addEventListener('hashchange', abrirAlvo); abrirAlvo();
 window.addEventListener('resize', () => document.querySelectorAll('.frame.proto iframe').forEach(ajustar));
 document.querySelectorAll('details.lazy').forEach(d => d.addEventListener('toggle', () => {
   const fr = d.querySelector('iframe'); if (d.open && fr && !fr.src) { fr.src = fr.dataset.src; ajustar(fr); }
 }));
 """
+
+
+def previa_dados(arquivo: str, max_linhas: int = 40) -> str:
+    """Prévia de um arquivo de dados de artefato: tabela para lista de objetos, senão as primeiras linhas."""
+    txt = ler(arquivo)
+    if not txt:
+        return ""
+    tabela = ""
+    try:
+        j = json.loads(txt) if arquivo.endswith(".json") else None
+    except ValueError:
+        j = None
+    lista = j if isinstance(j, list) else next((v for v in j.values() if isinstance(v, list)), None) if isinstance(j, dict) else None
+    if lista and all(isinstance(x, dict) for x in lista[:max_linhas]):
+        cols: list[str] = []
+        for x in lista[:max_linhas]:
+            cols += [c for c in x if c not in cols]
+        cols = cols[:8]
+
+        def cel(v) -> str:
+            t = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
+            return esc(t if len(t) <= 80 else t[:77] + "…")
+        tabela = ("<div class='tw'><table><thead><tr>" + "".join(f"<th>{esc(c)}</th>" for c in cols) + "</tr></thead><tbody>"
+                  + "".join("<tr>" + "".join(f"<td>{cel(x.get(c, ''))}</td>" for c in cols) + "</tr>" for x in lista[:max_linhas])
+                  + "</tbody></table></div>"
+                  + (f"<div class='small muted'>{len(lista) - max_linhas} item(ns) a mais no arquivo.</div>" if len(lista) > max_linhas else ""))
+    else:
+        linhas = (json.dumps(j, ensure_ascii=False, indent=2) if j is not None else txt).splitlines()
+        tabela = (f"<pre>{esc(chr(10).join(linhas[:max_linhas * 3]))}</pre>"
+                  + (f"<div class='small muted'>… {len(linhas) - max_linhas * 3} linha(s) a mais.</div>" if len(linhas) > max_linhas * 3 else ""))
+    return f"<details><summary>Prévia</summary>{tabela}</details>"
 
 
 def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, revisor: str) -> str:
@@ -1367,13 +1592,34 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
                 f'<label class="opt"><input type="radio" name="d-{anc(chave)}" value="pendente"> Pendente</label></div>'
                 f'<textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section>')
 
-    blocos: dict[str, list[str]] = {t: [] for t in ORDEM_TIPOS}
+    blocos: dict[str, dict[str, str]] = {t: {} for t in ORDEM_TIPOS}
     nav: dict[str, list[str]] = {t: [] for t in ORDEM_TIPOS}
+    resolv: dict[str, list[str]] = {t: [] for t in ORDEM_TIPOS}
+    resolvidos = aud.get("resolvidos", {})
+
+    def linha_resolvida(chave: str) -> str:
+        v = itens[chave]
+        tit = v.get("titulo", "")
+        return (f'<tr id="{anc(chave)}"><td><span class="pill na">{esc(TIPO_ROTULO[v["tipo"]])}</span></td>'
+                f'<td><strong>{esc(v["id"])}</strong>{(" — " + esc(tit)) if tit and tit != v["id"] else ""}</td>'
+                f'<td><span class="pill ok">{md_inline(resolvidos[chave], {"fonte": "", "saida": ""})}</span></td>'
+                f'<td class="small"><a href="{esc(rel_link(v["fontes"][0], saida_dir))}" target="_blank">fonte</a></td></tr>')
 
     def add(chave: str, html_sec: str, rot_nav: str) -> None:
         t = itens[chave]["tipo"]
-        blocos[t].append(html_sec)
+        if chave in resolvidos:
+            resolv[t].append(linha_resolvida(chave))
+            return
+        blocos[t][chave] = html_sec
         nav[t].append(f'<a href="#{anc(chave)}"><span>{esc(rot_nav)}</span><span class="d"></span></a>')
+
+    def bloco_resolvidos(tipos: list[str]) -> str:
+        linhas = [l for t in tipos for l in resolv[t]]
+        if not linhas:
+            return ""
+        return (f'<details class="resolvidos" id="res-{tipos[0]}"><summary>Já aprovados ou decididos: {len(linhas)} '
+                f'(não pedem nova decisão; voltam só se o conteúdo mudar)</summary>'
+                f'<div class="tw"><table><tbody>{"".join(linhas)}</tbody></table></div></details>')
 
     # Módulo
     mk = f"MOD:{inv['modulo']}"
@@ -1397,6 +1643,7 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
             rel += [chip(f"TELA:{t}", "Tela " + t.split("/")[-1]) for t in rf.get("telas", [])]
             rel += [chip(f"FLUXO:{f}", "Fluxo " + f.split("/")[-1]) for f in rf.get("fluxos", [])]
             rel += [chip(f"PQ:{p}", p, "aviso") for p in rf.get("sugestoes", [])]
+            rel += [chip(f"ART:{x}", "Artefato " + x) for x in rf.get("artefatos", [])]
             rel += [f'<span class="pill na">{esc(x)}</span>' for x in rf.get("contratos", [])]
             rel += [f'<span class="pill na">{esc(x)}</span>' for x in rf.get("rnfs", [])]
             hist = md_html(rf["historia"], rf["fontes"][1], saida_dir, rebaixar=1) if rf["historia"] else "<p class='muted'>Sem história de usuário.</p>"
@@ -1413,6 +1660,19 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
             corpo = (f'<div class="small muted">Capacidade {esc(cap)} · Origem: {md_inline(rf["origem"], {"fonte": rf["fontes"][0], "saida": saida_dir})}</div>'
                      f'<div class="rel">{"".join(rel)}</div><div class="doc">{hist}</div>{regras}{faltas}')
             add(rk, secao_item(rk, cab, corpo), rid.split("-", 2)[-1])
+    # Artefatos anexos aos requisitos
+    for k in sorted(x for x in itens if x.startswith("ART:")):
+        a = itens[k]
+        arqs = "".join(
+            f'<li><a href="{esc(rel_link(d["arquivo"], saida_dir))}" target="_blank">{esc(d["arquivo"].split("/", 2)[-1])}</a> '
+            f'<span class="muted">({d["bytes"] // 1024 or 1} KB{"; " + md_inline(d["resumo"], {"fonte": "", "saida": ""}) if d["resumo"] else ""})</span>'
+            f'{previa_dados(d["arquivo"])}</li>' for d in a["dados"])
+        erros = "".join(f'<li class="pill falha">{esc(e)}</li>' for e in a.get("erros", []))
+        corpo = (f'<div class="small muted">Requisitos que o artefato atende:</div><div class="rel">'
+                 + ("".join(chip(f"RF:{r}", r.split("-", 2)[-1]) for r in a.get("rfs", [])) or '<span class="pill na">nenhum RF do módulo no front matter</span>')
+                 + f'</div><div class="small muted">Arquivos de dados:</div><ul class="small">{arqs}{erros}</ul>'
+                 + doc(a["fontes"][0], "Descrição do artefato (README)", True))
+        add(k, secao_item(k, f' <span class="pill {"ok" if a["status_doc"] == "aprovado" else "aviso"}">{esc(a["status_doc"])}</span>', corpo), a["nome"])
     # PQs
     for k in sorted(x for x in itens if x.startswith("PQ:")):
         p = itens[k]
@@ -1466,43 +1726,59 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
         add(k, secao_item(k, f' <span class="pill {"ok" if f["etapa"] == "3-aprovado" else "aviso"}">{esc(f["etapa"])}</span>', corpo), f["nome"])
 
     secoes_titulo = {"MOD": "Módulo", "CAP": "Requisitos (capacidades e RFs)", "PQ": "Perguntas em aberto", "ADR": "ADRs relacionados",
-                     "COMP": "Componentes do design system", "TELA": "Telas", "FLUXO": "Fluxos"}
+                     "COMP": "Componentes do design system", "TELA": "Telas", "FLUXO": "Fluxos", "ART": "Artefatos anexos aos requisitos"}
+
+    def grupo(t: str) -> list[str]:
+        return ["CAP", "RF"] if t == "CAP" else [t]
+
+    def n_resolv(t: str) -> int:
+        return sum(len(resolv[x]) for x in grupo(t))
     nav_html = [f'<h1>Revisão holística</h1><div class="small muted">{esc(inv["titulo"])}<br>Rodada {esc(rodada)}</div>']
     for t in ORDEM_TIPOS:
         if t == "RF":
             continue
-        if not nav[t] and t != "CAP":
+        if not nav[t] and not n_resolv(t) and t != "CAP":
             continue
         nav_html.append(f'<div class="grp">{esc(secoes_titulo[t])}</div>')
         if t == "CAP":
-            # RFs aninhados à capacidade
+            # RFs aninhados à capacidade (só os que pedem decisão)
             for cap in inv["caps"]:
-                nav_html.append(f'<a href="#{anc("CAP:" + cap)}"><span><strong>{esc(cap)}</strong></span><span class="d"></span></a>')
-                for rid in itens[f"CAP:{cap}"]["rfs"]:
+                ck_ = "CAP:" + cap
+                pend_rfs = [r for r in itens[ck_]["rfs"] if "RF:" + r in blocos["RF"]]
+                if ck_ not in blocos["CAP"] and not pend_rfs:
+                    continue
+                nav_html.append(f'<a href="#{anc(ck_)}"><span><strong>{esc(cap)}</strong></span><span class="d"></span></a>')
+                for rid in pend_rfs:
                     nav_html.append(f'<a href="#{anc("RF:" + rid)}" style="padding-left:18px"><span>{esc(rid.split("-", 2)[-1])} <span class="muted small">{esc(itens["RF:" + rid]["titulo"][:28])}</span></span><span class="d"></span></a>')
         else:
             nav_html.extend(nav[t])
+        if n_resolv(t):
+            nav_html.append(f'<a href="#res-{grupo(t)[0]}" class="small muted"><span>✓ {n_resolv(t)} já aprovado(s) ou decidido(s)</span></a>')
     conteudo = []
     for t in ORDEM_TIPOS:
-        if t == "RF" or not blocos[t] and t != "CAP":
+        if t == "RF" or (not blocos[t] and not n_resolv(t) and t != "CAP"):
             continue
         conteudo.append(f'<h2 id="sec-{t}">{esc(secoes_titulo[t])}</h2>')
         if t == "CAP":
-            # intercala capacidade e seus RFs na ordem
-            idx_cap = 0
-            caps_html = blocos["CAP"]
-            rf_html = {itens[k]["id"]: h for k, h in zip([f"RF:{r}" for c in inv["caps"] for r in itens[f"CAP:{c}"]["rfs"]], blocos["RF"])}
+            # intercala capacidade e seus RFs na ordem; capacidade já aprovada vira um cabeçalho simples
             for cap in inv["caps"]:
-                conteudo.append(caps_html[idx_cap])
-                idx_cap += 1
-                for rid in itens[f"CAP:{cap}"]["rfs"]:
-                    conteudo.append(rf_html[rid])
+                ck_ = f"CAP:{cap}"
+                pend_rfs = [blocos["RF"][f"RF:{r}"] for r in itens[ck_]["rfs"] if f"RF:{r}" in blocos["RF"]]
+                if ck_ in blocos["CAP"]:
+                    conteudo.append(blocos["CAP"][ck_])
+                elif pend_rfs:
+                    conteudo.append(f'<h3 class="small muted">Capacidade {esc(cap)} (já aprovada; abaixo, os RFs que pedem decisão)</h3>')
+                conteudo.extend(pend_rfs)
         else:
-            conteudo.extend(blocos[t])
+            conteudo.extend(blocos[t].values())
+        conteudo.append(bloco_resolvidos(grupo(t)))
 
     meta = {"modulo": inv["modulo"], "rodada": rodada, "gerado_em": inv["gerado_em"], "revisor": revisor}
-    resumo = (f'<p>Esta página reúne, para revisão de uma só vez, o requisito, as perguntas em aberto, os ADRs, os componentes, as telas e os fluxos do módulo. '
+    n_res = sum(len(x) for x in resolv.values())
+    resumo = (f'<p>Esta página reúne, para revisão de uma só vez, o requisito, os artefatos anexos, as perguntas em aberto, os ADRs, os componentes, as telas e os fluxos do módulo. '
               f'Para cada item, escolha <strong>Aprovar</strong>, <strong>Rejeitar (retrabalho)</strong> ou deixe <strong>Pendente</strong> e escreva o feedback. '
+              f'{n_res} item(ns) já aprovados ou decididos (numa rodada anterior, deste ou de outro módulo, ou no próprio documento) aparecem em listas recolhidas '
+              f'"Já aprovados ou decididos", com o status, e não pedem decisão: só voltam se o conteúdo mudar. '
               f'As decisões ficam salvas neste navegador; ao terminar, clique em <strong>Exportar decisões</strong> e salve o arquivo como '
               f'<code>{esc(PASTA_REV)}/{esc(inv["modulo"])}/revisoes/{esc(rodada)}/decisoes.json</code> (ou peça ao Claude para registrar o arquivo baixado).</p>'
               f'<p class="small muted">Prontidão no momento da geração: {aud["prontos"]} de {aud["total_rf"]} RFs prontos para desenvolvimento ({aud["percentual"]}%). '
@@ -1578,7 +1854,7 @@ def preparar(mod_arg: str) -> tuple[str, dict, dict, dict]:
     mod = resolver_modulo(mod_arg)
     inv = coletar(mod)
     est = carregar_estado(mod)
-    aud = auditar_inv(inv, est)
+    aud = auditar_inv(inv, carregar_estado_global(mod))
     return mod, inv, est, aud
 
 
@@ -1624,17 +1900,22 @@ def cmd_revisar(a) -> None:
     rodada = f"{hoje()}-r{n:02d}"
     pasta = f"{base}/{rodada}"
     escrever(f"{pasta}/revisao.html", html_revisao(inv, aud, est, rodada, pasta, a.revisor or ""))
-    itens_snap = {k: {"tipo": v["tipo"], "id": v["id"], "titulo": v.get("titulo", ""), "hash": v["hash"], "status_doc": v.get("status_doc", "")}
+    itens_snap = {k: {"tipo": v["tipo"], "id": v["id"], "titulo": v.get("titulo", ""), "hash": v["hash"], "status_doc": v.get("status_doc", ""),
+                      "resolvido": v.get("resolvido", "")}
                   for k, v in inv["itens"].items()}
     escrever(f"{pasta}/itens.json", json.dumps({"modulo": mod, "rodada": rodada, "gerado_em": inv["gerado_em"], "itens": itens_snap}, ensure_ascii=False, indent=2) + "\n")
     est.setdefault("rodadas", []).append({"rodada": rodada, "gerada_em": inv["gerado_em"], "itens": len(itens_snap), "registrada_em": None})
     salvar_estado(mod, est)
     atualizar_readme_modulo(mod, inv, est, aud)
     cont: dict[str, int] = {}
+    cont_res: dict[str, int] = {}
     for v in inv["itens"].values():
-        cont[v["tipo"]] = cont.get(v["tipo"], 0) + 1
+        alvo = cont_res if v.get("resolvido") else cont
+        alvo[v["tipo"]] = alvo.get(v["tipo"], 0) + 1
     print(f"Revisão: {pasta}/revisao.html")
-    print("Itens: " + ", ".join(f"{TIPO_ROTULO[t]}: {cont[t]}" for t in ORDEM_TIPOS if t in cont))
+    print("Itens para decidir: " + (", ".join(f"{TIPO_ROTULO[t]}: {cont[t]}" for t in ORDEM_TIPOS if t in cont) or "nenhum"))
+    if cont_res:
+        print("Já aprovados ou decididos (listados à parte, sem decisão): " + ", ".join(f"{TIPO_ROTULO[t]}: {cont_res[t]}" for t in ORDEM_TIPOS if t in cont_res))
     print(f"Prontidão atual: {aud['prontos']}/{aud['total_rf']} RFs ({aud['percentual']}%)")
     print("Para ver protótipos e prévias, sirva a raiz do repositório:")
     print(f"  python3 -I -m http.server 8000   →   http://localhost:8000/{pasta}/revisao.html")
@@ -1677,7 +1958,9 @@ def cmd_registrar(a) -> None:
             (aprov if decisao == "aprovado" else rej).append(chave)
         else:
             pend.append(chave)
-    total_itens = len(inv["itens"])
+    snap = json.loads(ler(f"{pasta}/itens.json") or "{}").get("itens", {})
+    # itens já resolvidos na geração da página não pediam decisão: não contam como pendentes
+    total_itens = len([k for k, v in snap.items() if not v.get("resolvido")]) if snap else len(inv["itens"])
     for r in est.get("rodadas", []):
         if r["rodada"] == rodada:
             r.update({"registrada_em": agora(), "revisor": dec.get("revisor", ""), "aprovados": len(aprov), "rejeitados": len(rej),
@@ -1745,9 +2028,20 @@ def cmd_reabrir(a) -> None:
         print("Nenhuma aprovação invalidada: nenhum item aprovado mudou depois da decisão.")
         return
     print(f"Aprovações invalidadas em {mod} (conteúdo alterado depois de aprovado):")
+    ests = {mod: est}
+    tocados: set[str] = set()
+
+    def reg_de(k: str) -> tuple[str, dict]:
+        """Registro da decisão no estado.json do módulo onde ela foi tomada (ADR/componente/artefato podem vir de outro)."""
+        origem = inv["itens"][k].get("revisao", {}).get("modulo") or mod
+        if origem not in ests:
+            ests[origem] = carregar_estado(origem)
+        return origem, ests[origem]["itens"][k]
+
     for k in alvo:
-        v, r = inv["itens"][k], est["itens"][k]
-        print(f"  - {TIPO_ROTULO[v['tipo']]} {v['id']}: aprovado em {r.get('rodada')} ({r.get('hash', '')[:8]} → {v['hash'][:8]})")
+        v = inv["itens"][k]
+        origem, r = reg_de(k)
+        print(f"  - {TIPO_ROTULO[v['tipo']]} {v['id']}: aprovado em {r.get('rodada')}{'' if origem == mod else ' de ' + origem} ({r.get('hash', '')[:8]} → {v['hash'][:8]})")
     acoes = propagacao(inv, [], [], alvo)
     validados = []
     for k in alvo:
@@ -1764,14 +2058,17 @@ def cmd_reabrir(a) -> None:
     else:
         data = hoje()
         for k in alvo:
-            v, reg = inv["itens"][k], est["itens"][k]
+            v = inv["itens"][k]
+            origem, reg = reg_de(k)
+            tocados.add(origem)
             reg.setdefault("historico", []).append({
                 "rodada": "", "data": data, "revisor": "", "decisao": "invalidado", "hash": v["hash"],
                 "feedback": f"conteúdo alterado depois da aprovação na rodada {reg.get('rodada')} ({reg.get('hash', '')[:8]} → {v['hash'][:8]})"})
             reg.update({"decisao": "invalidado", "data": data, "hash": v["hash"],
                         "feedback": f"aprovação de {reg.get('rodada')} invalidada por alteração"})
-        salvar_estado(mod, est)
-        print("\nPropagando:\n  ok    estado.json: decisão `invalidado` registrada")
+        for m in sorted(tocados):
+            salvar_estado(m, ests[m])
+        print(f"\nPropagando:\n  ok    estado.json: decisão `invalidado` registrada ({', '.join(sorted(tocados))})")
         for desc, fn in acoes["auto"]:
             try:
                 fn()
@@ -1838,6 +2135,22 @@ def propagacao(inv: dict, aprov: list[str], rej: list[str], invalidados: list[st
                 raise RuntimeError((r.stdout + r.stderr).strip().splitlines()[-1] if (r.stdout + r.stderr).strip() else "falhou")
         return f
 
+    def status_art(nome: str, novo: str):
+        p = itens[f"ART:{nome}"]["fontes"][0]
+
+        def f():
+            txt = ler(p)
+            if not re.match(r"---\n", txt):
+                raise RuntimeError(f"{p} sem front matter")
+            cab, resto = txt.split("\n---", 1)
+            cab = re.sub(r"^status: .*$", f"status: {novo}", cab, count=1, flags=re.M) if re.search(r"^status:", cab, re.M) else cab + f"\nstatus: {novo}"
+            cab = re.sub(r"^atualizado: .*$", f"atualizado: {hoje()}", cab, count=1, flags=re.M)
+            cab = re.sub(r"^aprovado_em: .*\n?", "", cab, flags=re.M).rstrip("\n")
+            if novo == "aprovado":
+                cab += f"\naprovado_em: {hoje()}   # revisão holística ({inv['modulo']})"
+            escrever(p, cab + "\n---" + resto)
+        return f
+
     ordem = {"COMP": 0, "TELA": 1, "FLUXO": 2}
     for chave in aprov:
         v = itens[chave]
@@ -1846,6 +2159,8 @@ def propagacao(inv: dict, aprov: list[str], rej: list[str], invalidados: list[st
             auto.append((f"{v['id']}: status `{v['status_doc']}` → `aprovado` na tabela da capacidade {v['capacidade']}", status_rf(v["id"], "aprovado")))
         elif t == "ADR" and v["status_fm"] != "aprovado":
             auto.append((f"{v['id']}: status → `aprovado` (front matter e índice de ADRs)", aprovar_adr(v["id"])))
+        elif t == "ART" and v["status_doc"] != "aprovado":
+            auto.append((f"Artefato {v['id']}: status `{v['status_doc']}` → `aprovado` (front matter de {v['fontes'][0]})", status_art(v["nome"], "aprovado")))
         elif t == "PQ" and not v["decidido_doc"]:
             manual.append(f"{v['id']}: registrar a sugestão como decidida (README do módulo, 08-governanca/backlog/perguntas-em-aberto.md e ata), "
                           f"e tirar a marca [sugestão {v['id']}] dos RFs afetados")
@@ -1866,6 +2181,8 @@ def propagacao(inv: dict, aprov: list[str], rej: list[str], invalidados: list[st
             auto.append((f"design_status.py mover {tipo} {v['id']} em-revisao (rejeitado depois de aprovado)", mover(tipo, v["id"], "em-revisao")))
         elif t == "RF" and v["status_doc"] in ("aprovado",):
             auto.append((f"{v['id']}: status `aprovado` → `proposto` (rejeitado)", status_rf(v["id"], "proposto")))
+        elif t == "ART" and v["status_doc"] == "aprovado":
+            auto.append((f"Artefato {v['id']}: status `aprovado` → `proposto` (rejeitado)", status_art(v["nome"], "proposto")))
         elif t == "ADR" and v["status_fm"] == "aprovado":
             manual.append(f"{v['id']} está aprovado e foi rejeitado: um ADR aprovado não é editado; abra um novo ADR que o substitua (03-arquitetura/README.md)")
     for chave in invalidados or []:
@@ -1880,6 +2197,8 @@ def propagacao(inv: dict, aprov: list[str], rej: list[str], invalidados: list[st
             manual.append(f"{v['id']} foi alterado depois de aprovado: um ADR aprovado não é editado. Reverta a edição ou abra um ADR que o substitua")
         elif t == "CAP" and v["status_doc"] in ("aprovado", "implementado"):
             manual.append(f"Capacidade {v['id']}: `status` do front matter de {v['fontes'][0]} → `proposto` (alterada depois de aprovada)")
+        elif t == "ART" and v["status_doc"] == "aprovado":
+            auto.append((f"Artefato {v['id']}: status `aprovado` → `proposto` (alterado depois de aprovado)", status_art(v["nome"], "proposto")))
         elif t == "MOD":
             manual.append(f"Módulo alterado depois de aprovado: `status` do README do módulo → `proposto`")
         elif t == "PQ":

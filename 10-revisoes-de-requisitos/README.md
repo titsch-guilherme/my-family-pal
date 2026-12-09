@@ -3,7 +3,7 @@ id: REV-README
 status: proposto
 deriva_de: [AGENTS.md, 01-requisitos-funcionais, 05-design/README.md, 06-qualidade/rastreabilidade, 98-prompt/2026-12-08-005-revisao-estruturada-requisitos.md]
 afeta: [01-requisitos-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design, .claude/skills]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # 10-revisoes-de-requisitos
@@ -17,7 +17,7 @@ Nível na hierarquia: **registro** (como `08-governanca`). Esta pasta não defin
 | Skill | Comando | O que gera |
 |---|---|---|
 | [`auditar-requisito`](../.claude/skills/auditar-requisito/SKILL.md) | `/auditar-requisito 01-identidade-e-familia` | `auditorias/AAAA-MM-DD-auditoria.html`: o que falta, por RF e por artefato, para o módulo ficar disponível para desenvolvimento |
-| [`revisar-requisito`](../.claude/skills/revisar-requisito/SKILL.md) | `/revisar-requisito 01-identidade-e-familia` | `revisoes/AAAA-MM-DD-rNN/revisao.html`: requisito, perguntas, ADRs, componentes, telas e fluxos numa só página, com aprovar / rejeitar / feedback por item; depois registra as decisões |
+| [`revisar-requisito`](../.claude/skills/revisar-requisito/SKILL.md) | `/revisar-requisito 01-identidade-e-familia` | `revisoes/AAAA-MM-DD-rNN/revisao.html`: requisito, artefatos anexos, perguntas, ADRs, componentes, telas e fluxos numa só página, com aprovar / rejeitar / feedback por item; depois registra as decisões |
 
 As duas usam o mesmo script, só com a biblioteca padrão do Python:
 
@@ -46,6 +46,8 @@ python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py coletar 
 | Telas do RF e componentes da tela | Linha "Requisitos" e `componentes:` do `README.md` de cada tela em `05-design/telas/<etapa>/<modulo>/` |
 | Fluxos do RF | Linha "Requisitos" e `telas:` do fluxo em `05-design/fluxos/<etapa>/<modulo>/` |
 | Decisões adiadas | [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) |
+| Artefatos anexos aos requisitos | `01-requisitos-funcionais/_artefatos/<artefato>/`: `README.md` com front matter (`id: ART-…`, `status`, `titulo`, `requisitos: [RF-…]`, opcional `modulos: [<modulo> \| todos]`) e os arquivos de dados (`.json`). Entra no módulo se `requisitos` cita um RF dele (aceita curinga, ex.: `RF-SAU-EXERCICIO-*`), se `modulos` o inclui, ou se os documentos do módulo citam `_artefatos/<artefato>` ou o id |
+| Decisões já tomadas | `estado.json` do módulo **e dos outros módulos**: ADR, componente e artefato aprovados na revisão de um módulo valem nos demais (vale a decisão mais recente) |
 
 Se uma ligação aparece errada na auditoria, corrija a **fonte** (ex.: a linha "Requisitos" da tela ou a matriz) e rode de novo.
 
@@ -59,6 +61,7 @@ Sem nenhuma verificação em **falta** (os avisos não bloqueiam). Critérios do
 | | Requisito aprovado | Status `rascunho`/`proposto` e sem aprovação numa rodada (ou rejeitado), **ou aprovado e alterado depois** (a aprovação é invalidada mesmo que o documento ainda diga `aprovado`) |
 | | Sem sugestão a confirmar | O RF usa `[sugestão XXX-P-NN]` ainda não decidida |
 | | Uso via assistente | Documento vazio (invariante 5) |
+| | Artefatos anexos aprovados | Algum artefato ligado ao RF não está `aprovado` (ou foi alterado depois de aprovado), tem JSON inválido ou não tem arquivo de dados, ou o RF cita `_artefatos/<artefato>` que não existe |
 | Arquitetura | Linha na matriz | RF ausente de `06-qualidade/rastreabilidade` |
 | | ADRs aprovados | Algum ADR da linha não está `aprovado` |
 | | Contratos no catálogo | `pendente`, `(lacuna)` ou contrato fora do catálogo |
@@ -72,26 +75,41 @@ Avisos: RF sem regra de negócio, não citado no uso via assistente, RNF não en
 
 ## Ciclo de uma rodada de revisão
 
-1. `revisar` cria `revisoes/AAAA-MM-DD-rNN/revisao.html` e `itens.json` (o hash do conteúdo de cada item no momento da revisão).
+1. `revisar` cria `revisoes/AAAA-MM-DD-rNN/revisao.html` e `itens.json` (o hash do conteúdo de cada item no momento da revisão, e `resolvido` quando o item não pede decisão). Itens já aprovados ou decididos não voltam como pendentes (ver abaixo).
 2. Sirva a raiz do repositório (`python3 -I -m http.server 8000`) e abra `http://localhost:8000/10-revisoes-de-requisitos/<modulo>/revisoes/<rodada>/revisao.html`. Pelo servidor, os protótipos das telas e as prévias dos componentes aparecem dentro da página. Cada protótipo de tela tem um seletor de **tamanho de tela** (Celular 390, Foldable 673, Tablet 1024, Web 1440): o quadro ganha a largura de referência, é reduzido para caber na página e o protótipo recebe `?size=`; tamanho marcado com ⚠ não está declarado no README da tela.
 3. O responsável marca cada item como **Aprovar**, **Rejeitar (retrabalho)** ou **Pendente**, com feedback. As decisões ficam no navegador até clicar em **Exportar decisões** (`decisoes.json`).
 4. `registrar` grava o `decisoes.json` na pasta da rodada, atualiza `estado.json` (decisão atual + histórico de cada item) e escreve `resumo.md` (retrabalho, aprovados, comentários).
 5. Com a confirmação do responsável, `registrar --propagar` leva as aprovações às casas de cada artefato:
    - RF aprovado → coluna Status da tabela da capacidade vira `aprovado` (rejeitado depois de aprovado volta a `proposto`);
    - ADR aprovado → `status: aprovado` + `aprovado_em` no ADR e na linha do índice;
+   - artefato aprovado → `status: aprovado` + `aprovado_em` no front matter do `README.md` do artefato (rejeitado ou alterado depois de aprovado volta a `proposto`);
    - componente, tela e fluxo aprovados → `05-design/_ferramentas/design_status.py mover … aprovado`, em ordem (componentes, telas, fluxos). O script recusa tela com componente não aprovado e fluxo com tela não aprovada; o erro é mostrado e o item fica para a próxima rodada. Design rejeitado depois de aprovado volta para `2-em-revisao`;
    - perguntas em aberto, capacidades e o módulo ficam como ações **manuais** (ata, registro de perguntas, `decisoes-adiadas.md`), listadas na saída.
 6. Rode `auditar` de novo para fechar a rodada com a nova fotografia da prontidão.
 
+## Item já aprovado ou decidido não volta como pendente
+
+A página de revisão só pede decisão do que ainda não tem. Um item **não pede decisão** quando:
+
+| Tipo | Já resolvido quando |
+|---|---|
+| ADR, componente, artefato | Aprovado numa rodada de **qualquer** módulo (não só deste) e sem alteração desde então, ou aprovado no documento (`status: aprovado`, design em `3-aprovado/`) |
+| RF, capacidade, módulo, tela, fluxo | Aprovado numa rodada e sem alteração, ou aprovado no documento / em `3-aprovado/` |
+| Pergunta em aberto | Marcada como decidida no README do módulo (`decidido em …`), sugestão aprovada numa rodada, ou rejeitada com a resposta no feedback (a decisão está tomada; falta registrá-la no módulo e ajustar os RFs) |
+
+Esses itens aparecem, em cada seção, numa lista recolhida **"Já aprovados ou decididos"**, com o status e onde foram decididos (rodada e módulo), sem os botões de decisão; não entram no progresso nem no `decisoes.json`. Um item volta a pedir decisão se o conteúdo mudar depois da aprovação (aprovação invalidada, abaixo) ou se foi rejeitado e ainda não foi refeito. Na auditoria, a pergunta decidida no feedback continua bloqueando os RFs que ainda trazem `[sugestão XXX-P-NN]`, com a situação "decidida na rodada …; falta registrar no módulo".
+
 ## Item aprovado que muda: a aprovação é invalidada
 
-Cada decisão guarda o hash do conteúdo revisado (sem front matter e sem o nome da pasta de etapa). Mudar o **conteúdo** de um item aprovado (RF, ADR, componente, tela, fluxo, capacidade, pergunta) **invalida a aprovação**:
+Cada decisão guarda o hash do conteúdo revisado (sem front matter e sem o nome da pasta de etapa). Mudar o **conteúdo** de um item aprovado (RF, ADR, componente, tela, fluxo, artefato, capacidade, pergunta) **invalida a aprovação**:
 
 1. **A auditoria deixa de contar o item como aprovado**, mesmo com o documento ainda em `aprovado` ou o design em `3-aprovado/`. O RF deixa de estar pronto para desenvolvimento, e o mesmo vale para os RFs que dependem da tela, do componente, do fluxo ou do ADR alterado. O item aparece em "Alterados depois da última decisão" com a marca **aprovação invalidada**.
 2. **`reabrir <modulo>`** lista os itens nessa situação e o que volta. Com a confirmação do responsável, **`reabrir <modulo> --propagar`** grava `invalidado` no histórico do item em `estado.json` (a aprovação antiga continua no histórico) e volta o status na casa do artefato:
    - RF `aprovado`/`implementado` → `proposto` na tabela da capacidade;
    - componente, tela ou fluxo em `3-aprovado/` → `2-em-revisao/` (`design_status.py`, regra 4 de `05-design/README.md`);
    - ADR aprovado → ação manual: um ADR aprovado não é editado, então reverta a edição ou abra um ADR que o substitua;
+   - artefato aprovado → `status: proposto` no front matter do artefato;
+   - item aprovado na revisão de **outro** módulo (ADR, componente, artefato): a invalidação é gravada no `estado.json` do módulo onde foi aprovado;
    - capacidade, módulo e pergunta → ações manuais listadas na saída.
 3. O item volta na **próxima rodada** (`revisar`), e a página mostra "aprovação invalidada" como última decisão. A nova aprovação é registrada e propagada como qualquer outra.
 4. **Validação:** o **mesmo hash** marca como **⚠ revalidar** os registros de [`06-qualidade/validacoes`](../06-qualidade/validacoes/README.md) que provaram o item. Reaprovar não revalida o código: a revalidação vem dos testes (`validacao.py revalidar`), no PR que implementa a mudança. A ordem é: mudança → `reabrir` → nova rodada → implementação → `revalidar`.
@@ -117,7 +135,7 @@ Regras de negócio entram no hash da **capacidade**, não no do RF. Mudar uma RN
         └── resumo.md                  resultado e retrabalho
 ```
 
-Chaves dos itens em `estado.json`: `MOD:<modulo>`, `CAP:<capacidade>`, `RF:<id>`, `PQ:<id>`, `ADR:ADR-NNNN`, `COMP:<Componente>`, `TELA:<modulo>/<Tela>`, `FLUXO:<modulo>/<fluxo>`.
+Chaves dos itens em `estado.json`: `MOD:<modulo>`, `CAP:<capacidade>`, `RF:<id>`, `PQ:<id>`, `ADR:ADR-NNNN`, `COMP:<Componente>`, `TELA:<modulo>/<Tela>`, `FLUXO:<modulo>/<fluxo>`, `ART:<artefato>` (nome da pasta em `01-requisitos-funcionais/_artefatos/`).
 
 ## Módulos
 
