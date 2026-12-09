@@ -69,7 +69,7 @@ enum T {
     static func addDependentCreated(_ a1: String) -> String { "Perfil de \(a1) criado." }
     static let shareChooser = "Compartilhar convite"
     static func shareMessage(_ a1: String, _ a2: String) -> String { "\(a1) convidou você para a família no My Family Pal. Toque para entrar: \(a2)" }
-    static let shareUnknownLink = "O link deste convite só pode ser enviado de novo no aparelho em que foi criado. Cancele o convite e crie outro para enviar de novo."
+    static let shareUnknownLink = "Não foi possível recuperar o link deste convite. Tente de novo ou cancele o convite e crie outro."
     static let pendingExpiredTitle = "Convite expirado"
     static func pendingExpiredBody(_ a1: String) -> String { "O link não funciona mais. Gere um novo convite para \(a1); não precisa cadastrar de novo." }
     static let pendingInvite = "Convite"

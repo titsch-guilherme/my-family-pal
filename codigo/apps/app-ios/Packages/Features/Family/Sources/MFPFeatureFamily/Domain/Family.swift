@@ -122,8 +122,8 @@ public protocol FamilyGateway: Sendable {
     func getMemberProfile(_ familyId: String, memberId: String) async throws -> MemberProfile
     func listPendingInvites(_ familyId: String) async throws -> [PendingInvite]
     func getInvitePreview(_ token: String) async throws -> InvitePreview
-    /// Link criado nesta execução do app (o servidor guarda só o hash do token; RF-IDF-CONVITE-006).
-    func knownShareLink(_ inviteId: String) async -> URL?
+    /// O mesmo link de um convite válido, para compartilhar de novo (QRY-GetInviteShareLink, RF-IDF-CONVITE-006, ADR-0038).
+    func getInviteShareLink(_ familyId: String, inviteId: String) async throws -> URL
 
     func createFamily(name: String) async throws -> String
     func renameFamily(_ familyId: String, name: String) async throws

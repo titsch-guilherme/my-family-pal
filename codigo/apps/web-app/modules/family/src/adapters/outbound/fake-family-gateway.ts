@@ -99,7 +99,6 @@ export function createFakeState(now: () => Date = () => new Date()): FakeState {
 }
 
 export function createFakeFamilyGateway(state: FakeState = createFakeState(), delayMs = 0): FamilyGateway {
-  const links = new Map<string, string>();
   const wait = () => (delayMs > 0 ? new Promise((resolve) => setTimeout(resolve, delayMs)) : Promise.resolve());
   const me = () => state.users.get(state.currentUserId) ?? fail(404, 'account-not-registered');
   const familyOf = (familyId: string) => state.families.get(familyId) ?? fail(403, 'not-a-family-member');
@@ -113,6 +112,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
   };
   const memberOf = (family: FakeFamily, memberId: string) =>
     family.members.find((m) => m.memberId === memberId) ?? fail(404, 'member-not-found');
+  const linkOf = (token: string) => `https://dev.my-family-pal.com/invite/${token}`;
   const isOpen = (invite: FakeInvite) => invite.status === 'open' && new Date(invite.expiresAt).getTime() > state.now().getTime();
   const item = (viewer: FakeMember, m: FakeMember): MemberItem => ({
     memberId: m.memberId,
@@ -141,8 +141,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       createdBy,
     };
     family.invites.push(invite);
-    const url = `https://dev.my-family-pal.com/invite/${token}`;
-    links.set(invite.inviteId, url);
+    const url = linkOf(token);
     return { inviteId: invite.inviteId, memberId: targetMemberId, type, url, expiresAt: invite.expiresAt, validityDays: 7 };
   };
   const leave = (family: FakeFamily, member: FakeMember) => {
@@ -243,7 +242,14 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
         invitedName: memberOf(found.family, found.invite.targetMemberId).displayName,
       };
     },
-    knownShareLink: (inviteId) => links.get(inviteId) ?? null,
+    async getInviteShareLink(familyId, inviteId) {
+      await wait();
+      const family = familyOf(familyId);
+      requireAdmin(family);
+      const invite = family.invites.find((i) => i.inviteId === inviteId) ?? fail(404, 'invite-not-found');
+      if (!isOpen(invite)) fail(409, 'invite-not-open');
+      return { inviteId, url: linkOf(invite.token), expiresAt: invite.expiresAt };
+    },
 
     async createFamily(rawName) {
       await wait();
@@ -363,7 +369,6 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       const invite = family.invites.find((i) => i.inviteId === inviteId) ?? fail(404, 'invite-not-found');
       if (invite.status !== 'open') fail(409, 'invite-not-revocable');
       invite.status = 'revoked';
-      links.delete(inviteId);
       if (invite.type === 'join') family.members = family.members.filter((m) => m.memberId !== invite.targetMemberId);
     },
     async acceptInvite(token) {

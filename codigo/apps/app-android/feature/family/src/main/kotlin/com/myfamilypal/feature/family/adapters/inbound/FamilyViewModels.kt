@@ -264,7 +264,14 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     private fun share(link: InviteLink) = emit(FamilyEffect.Share(content?.member?.displayName.orEmpty(), link.url, inviter))
 
-    fun shareAgain(invite: PendingInvite) = emit(FamilyEffect.Share(content?.member?.displayName.orEmpty(), useCases.gateway.knownShareLink(invite.inviteId), inviter))
+    /** Pede ao serviço o mesmo link (RF-IDF-CONVITE-006); se não vier, a folha mostra "link indisponível". */
+    fun shareAgain(invite: PendingInvite) {
+        val id = familyId ?: return
+        viewModelScope.launch {
+            val url = (useCases.gateway.getInviteShareLink(id, invite.inviteId) as? MfpResult.Success)?.value
+            emit(FamilyEffect.Share(content?.member?.displayName.orEmpty(), url, inviter))
+        }
+    }
 
     fun renewInvite() {
         val c = content ?: return

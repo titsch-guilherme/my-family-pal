@@ -70,7 +70,6 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
     private class Fail(val error: MfpError) : RuntimeException()
 
     private var sequence = 0
-    private val links = mutableMapOf<String, String>()
     private fun nextId(prefix: String) = "$prefix-new-${++sequence}"
     private fun fail(error: MfpError): Nothing = throw Fail(error)
 
@@ -99,7 +98,6 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         val invite = FakeInvite(nextId("i"), type, target, token, "open", state.now().plus(Duration.ofDays(7)))
         f.invites += invite
         val url = "https://dev.my-family-pal.com/invite/$token"
-        links[invite.inviteId] = url
         return InviteLink(invite.inviteId, target, type, url, invite.expiresAt.toString(), 7)
     }
 
@@ -168,7 +166,13 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         }
     }
 
-    override fun knownShareLink(inviteId: String): String? = links[inviteId]
+    override suspend fun getInviteShareLink(familyId: String, inviteId: String) = run {
+        val f = familyOf(familyId)
+        requireAdmin(f)
+        val invite = f.invites.firstOrNull { it.inviteId == inviteId } ?: fail(MfpError.NotFound("invite-not-found"))
+        if (!isOpen(invite)) fail(MfpError.Conflict("invite-not-open"))
+        "https://dev.my-family-pal.com/invite/${invite.token}"
+    }
 
     override suspend fun createFamily(name: String) = run {
         val user = me()
@@ -280,7 +284,6 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         requireAdmin(f)
         val invite = f.invites.firstOrNull { it.inviteId == inviteId } ?: fail(MfpError.NotFound("invite-not-found"))
         invite.status = "revoked"
-        links.remove(inviteId)
         val target = memberOf(f, invite.targetMemberId)
         if (invite.type == InviteType.Join && target.status == MemberStatus.Pending) f.members.remove(target)
     }

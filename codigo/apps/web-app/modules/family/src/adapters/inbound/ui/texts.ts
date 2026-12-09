@@ -83,7 +83,7 @@ export const t = {
     copiedSnack: (name: string) => `Link copiado. Cole na conversa com ${name}.`,
     copyFailed: 'Não foi possível copiar. Selecione o link e copie manualmente.',
     linkTitle: 'Compartilhar convite de vínculo',
-    unknownLink: 'O link deste convite só pode ser copiado no dispositivo em que foi criado. Cancele o convite e crie outro para enviar de novo.',
+    unknownLink: 'Não foi possível recuperar o link deste convite. Tente de novo ou cancele o convite e crie outro.',
   },
   pending: {
     pending: 'Pendente',

@@ -72,7 +72,18 @@ class InvitesTest {
     }
 
     @Test
-    fun `(RF-IDF-CONVITE-003) C01 pendente mostra a validade, sem link guardado`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-CONVITE-003) C01 pendente mostra a validade`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = MemberViewModel(w.useCases, w.session)
+        vm.load("m-pedro")
+        advanceUntilIdle()
+        val c = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
+        val invite = FamilyRules.inviteOf(c.data.invites, "m-pedro", InviteType.Join)!!
+        assertEquals(InviteState.Open, invite.state)
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-006) C01 Reenviar convite valido - o mesmo link, criado em outra sessao, e a validade nao muda`() = runTest(main.dispatcher) {
         val w = World()
         val vm = MemberViewModel(w.useCases, w.session)
         val effects = effectsOf(vm)
@@ -80,11 +91,11 @@ class InvitesTest {
         advanceUntilIdle()
         val c = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
         val invite = FamilyRules.inviteOf(c.data.invites, "m-pedro", InviteType.Join)!!
-        assertEquals(InviteState.Open, invite.state)
-        // RF-IDF-CONVITE-006: o link de um convite criado em outro aparelho não fica guardado.
         vm.shareAgain(invite)
         advanceUntilIdle()
-        assertNull(assertIs<FamilyEffect.Share>(effects.single()).url)
+        val stored = w.state.families.values.single().invites.single { it.inviteId == invite.inviteId }
+        assertEquals("https://dev.my-family-pal.com/invite/${stored.token}", assertIs<FamilyEffect.Share>(effects.single()).url)
+        assertEquals(invite.expiresAt, stored.expiresAt.toString())
     }
 
     @Test

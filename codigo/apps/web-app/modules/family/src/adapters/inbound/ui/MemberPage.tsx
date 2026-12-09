@@ -49,6 +49,8 @@ interface Shared {
   readonly confirm: (spec: ConfirmSpec) => void;
   readonly closeDialog: () => void;
   readonly share: (name: string, link: { url: string | null; validityDays?: number }, title?: string) => void;
+  /** Same link and validity from the service (QRY-GetInviteShareLink, RF-IDF-CONVITE-006); `null` shows "unknown link". */
+  readonly shareAgain: (name: string, inviteId: string, title?: string) => Promise<void>;
 }
 
 const errorText = (error: unknown): string | undefined => {
@@ -342,7 +344,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
   );
 }
 
-function DependentProfile({ viewer, family, invites, profile, confirm, closeDialog, share }: Shared) {
+function DependentProfile({ viewer, family, invites, profile, confirm, closeDialog, share, shareAgain }: Shared) {
   const useCases = useFamilyUseCases();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
@@ -400,7 +402,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
     }
     if (linkState === 'pending' && linkInvite) {
       linkActions.push(
-        <Button key="again" block icon={<ShareIcon />} onClick={() => share(name, { url: useCases.queries.knownShareLink(linkInvite.inviteId) }, t.share.linkTitle)}>
+        <Button key="again" block icon={<ShareIcon />} onClick={() => void shareAgain(name, linkInvite.inviteId, t.share.linkTitle)}>
           {t.dependent.shareAgain}
         </Button>,
       );
@@ -551,7 +553,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
   );
 }
 
-function PendingMember({ family, invites, profile, confirm, closeDialog, share }: Shared) {
+function PendingMember({ family, invites, profile, confirm, closeDialog, share, shareAgain }: Shared) {
   const useCases = useFamilyUseCases();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
@@ -565,7 +567,7 @@ function PendingMember({ family, invites, profile, confirm, closeDialog, share }
 
   const primary = async () => {
     if (!invite) return;
-    if (!expired) return share(name, { url: useCases.queries.knownShareLink(invite.inviteId) });
+    if (!expired) return shareAgain(name, invite.inviteId);
     const result = await renew.run(family.familyId, profile.memberId);
     if (result.ok) share(name, { url: result.value.url, validityDays: result.value.validityDays });
     else setFailure(errorText(result.error));
@@ -642,6 +644,7 @@ function PendingMember({ family, invites, profile, confirm, closeDialog, share }
 
 export function MemberPage() {
   const { memberId = '' } = useParams();
+  const useCases = useFamilyUseCases();
   const context = useMyContext();
   const viewer = context.data ? viewerOf(context.data) : null;
   const familyId = viewer?.familyId;
@@ -664,6 +667,10 @@ export function MemberPage() {
     confirm: setDialog,
     closeDialog: () => setDialog(null),
     share: (name, link, title) => setShared({ name, url: link.url, ...(link.validityDays ? { validityDays: link.validityDays } : {}), ...(title ? { title } : {}) }),
+    shareAgain: async (name, inviteId, title) => {
+      const url = await useCases.queries.inviteShareLink(summary.data!.familyId, inviteId).then((link) => link.url, () => null);
+      setShared({ name, url, ...(title ? { title } : {}) });
+    },
   };
   const view =
     profile.data.status === 'pending' ? <PendingMember {...shared$} /> : profile.data.kind === 'dependent' ? <DependentProfile {...shared$} /> : <AdultProfile {...shared$} />;

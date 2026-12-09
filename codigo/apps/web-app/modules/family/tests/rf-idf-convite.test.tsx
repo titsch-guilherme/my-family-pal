@@ -49,10 +49,15 @@ describe('RF-IDF-CONVITE-003 Membro pendente', () => {
 });
 
 describe('RF-IDF-CONVITE-006 Compartilhar de novo', () => {
-  it('[RF-IDF-CONVITE-006] link criado em outra sessão não é exibido (decisão pendente)', async () => {
-    await renderFamily('/family/members/m-pedro');
+  it('[RF-IDF-CONVITE-006] C01 Reenviar convite válido: o mesmo link, mesmo criado em outra sessão, e a validade não muda', async () => {
+    const { state } = await renderFamily('/family/members/m-pedro');
+    const before = family(state).invites.find((i) => i.targetMemberId === 'm-pedro' && i.status === 'open');
     fireEvent.click(await button(/Compartilhar convite/));
-    expect((await screen.findByRole('dialog')).textContent).toContain('só pode ser copiado no dispositivo em que foi criado');
+    const box = await screen.findByRole('dialog');
+    expect((within(box).getByLabelText('Link do convite') as HTMLInputElement).value).toBe(`https://dev.my-family-pal.com/invite/${before?.token}`);
+    const after = family(state).invites.filter((i) => i.targetMemberId === 'm-pedro' && i.status === 'open');
+    expect(after).toHaveLength(1);
+    expect(after[0]?.expiresAt).toBe(before?.expiresAt);
   });
 });
 

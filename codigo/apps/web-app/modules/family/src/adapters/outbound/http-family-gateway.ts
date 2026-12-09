@@ -1,22 +1,17 @@
 // HTTP adapter of FamilyGateway: servico-identidade-familia over @mfp/web-networking (contracts in
-// codigo/contratos/family). The invite links created on this page load are kept in memory only, so
-// "Compartilhar de novo" can reuse them (RF-IDF-CONVITE-006; the server stores only the token hash).
+// codigo/contratos/family). "Compartilhar de novo" asks the service for the same link (QRY-GetInviteShareLink,
+// RF-IDF-CONVITE-006, ADR-0038).
 
 import { command, query, type HttpClient } from '@mfp/web-networking';
 import type { Call, FamilyGateway } from '../../domain/family-gateway.ts';
-import type { FamilySummary, InviteLink, InvitePreview, MemberItem, MemberProfile, MyContext, PendingInvite } from '../../domain/family.ts';
+import type { FamilySummary, InviteLink, InvitePreview, InviteShareLink, MemberItem, MemberProfile, MyContext, PendingInvite } from '../../domain/family.ts';
 
 export function createHttpFamilyGateway(http: HttpClient): FamilyGateway {
-  const links = new Map<string, string>();
   const get = <T>(name: string, params: Record<string, string> = {}, call?: Call) =>
     query<T>(http, { service: 'family', name, params, ...(call?.signal ? { signal: call.signal } : {}) });
   const send = async <T = Record<string, unknown>>(name: string, body: object): Promise<T> =>
     ((await command<T>(http, { service: 'family', name, body })).result ?? {}) as T;
-  const invite = async (name: string, body: object) => {
-    const link = await send<InviteLink>(name, body);
-    links.set(link.inviteId, link.url);
-    return link;
-  };
+  const invite = (name: string, body: object) => send<InviteLink>(name, body);
 
   return {
     getMyContext: (call) => get<MyContext>('GetMyContext', {}, call),
@@ -34,7 +29,7 @@ export function createHttpFamilyGateway(http: HttpClient): FamilyGateway {
     getMemberProfile: (familyId, memberId, call) => get<MemberProfile>('GetMemberProfile', { familyId, memberId }, call),
     listPendingInvites: async (familyId, call) => (await get<{ items: PendingInvite[] }>('ListPendingInvites', { familyId }, call)).items,
     getInvitePreview: (inviteToken, call) => get<InvitePreview>('GetInvitePreview', { inviteToken }, call),
-    knownShareLink: (inviteId) => links.get(inviteId) ?? null,
+    getInviteShareLink: (familyId, inviteId, call) => get<InviteShareLink>('GetInviteShareLink', { familyId, inviteId }, call),
 
     createFamily: (name) => send<{ familyId: string }>('CreateFamily', { name }),
     renameFamily: async (familyId, name) => void (await send('RenameFamily', { familyId, name })),
@@ -48,10 +43,7 @@ export function createHttpFamilyGateway(http: HttpClient): FamilyGateway {
     createInvite: (familyId, invitedName) => invite('CreateInvite', { familyId, invitedName }),
     renewInvite: (familyId, memberId) => invite('RenewInvite', { familyId, memberId }),
     createAccountLinkInvite: (familyId, memberId) => invite('CreateAccountLinkInvite', { familyId, memberId }),
-    async revokeInvite(familyId, inviteId) {
-      await send('RevokeInvite', { familyId, inviteId });
-      links.delete(inviteId);
-    },
+    revokeInvite: async (familyId, inviteId) => void (await send('RevokeInvite', { familyId, inviteId })),
     acceptInvite: (inviteToken) => send<{ familyId: string; memberId: string }>('AcceptInvite', { inviteToken }),
     registerUserAccount: async (termsVersion) => void (await send('RegisterUserAccount', { termsVersion })),
     deleteUserAccount: async () => void (await send('DeleteUserAccount', {})),

@@ -18,6 +18,7 @@ import com.myfamilypal.core.contracts.FamilyRefBody
 import com.myfamilypal.core.contracts.InviteLinkDto
 import com.myfamilypal.core.contracts.InvitePreviewDto
 import com.myfamilypal.core.contracts.ListFamilyMembersResponse
+import com.myfamilypal.core.contracts.InviteShareLinkDto
 import com.myfamilypal.core.contracts.ListPendingInvitesResponse
 import com.myfamilypal.core.contracts.MemberIdResult
 import com.myfamilypal.core.contracts.MemberProfileDto
@@ -42,14 +43,12 @@ import com.myfamilypal.feature.family.domain.MemberRole
 import com.myfamilypal.feature.family.domain.MemberStatus
 import com.myfamilypal.feature.family.domain.MyContext
 import com.myfamilypal.feature.family.domain.PendingInvite
-import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
 /** Adaptador HTTP do [FamilyGateway] sobre `:core:networking`. Links de convite desta execução ficam só em memória. */
 @Singleton
 class HttpFamilyGateway @Inject constructor(private val api: ApiClient) : FamilyGateway {
-    private val links = ConcurrentHashMap<String, String>()
 
     override suspend fun getMyContext(): MfpResult<MyContext?> =
         when (val result = api.query<MyContextDto>(C.getMyContextPath)) {
@@ -97,13 +96,13 @@ class HttpFamilyGateway @Inject constructor(private val api: ApiClient) : Family
             }
         }
 
-    override fun knownShareLink(inviteId: String): String? = links[inviteId]
+    override suspend fun getInviteShareLink(familyId: String, inviteId: String) =
+        api.query<InviteShareLinkDto>(C.getInviteShareLinkPath, mapOf("familyId" to familyId, "inviteId" to inviteId)).map { it.url }
 
     private suspend inline fun <reified B : Any> ack(path: String, body: B): MfpResult<Unit> = api.command<B, CommandAck>(path, body).map { }
 
     private suspend inline fun <reified B : Any> invite(path: String, body: B): MfpResult<InviteLink> =
         api.command<B, InviteLinkDto>(path, body).map {
-            links[it.inviteId] = it.url
             InviteLink(it.inviteId, it.memberId, inviteType(it.type), it.url, it.expiresAt, it.validityDays)
         }
 
@@ -123,7 +122,7 @@ class HttpFamilyGateway @Inject constructor(private val api: ApiClient) : Family
     override suspend fun renewInvite(familyId: String, memberId: String) = invite(C.renewInvite, MemberRefBody(familyId, memberId))
     override suspend fun createAccountLinkInvite(familyId: String, memberId: String) = invite(C.createAccountLinkInvite, MemberRefBody(familyId, memberId))
     override suspend fun revokeInvite(familyId: String, inviteId: String) =
-        ack(C.revokeInvite, RevokeInviteBody(familyId, inviteId)).also { if (it is MfpResult.Success) links.remove(inviteId) }
+        ack(C.revokeInvite, RevokeInviteBody(familyId, inviteId))
     override suspend fun acceptInvite(token: String) = ack(C.acceptInvite, AcceptInviteBody(token))
     override suspend fun registerUserAccount(termsVersion: String) = ack(C.registerUserAccount, RegisterUserAccountBody(termsVersion))
     override suspend fun deleteUserAccount() = ack(C.deleteUserAccount, EmptyBody())

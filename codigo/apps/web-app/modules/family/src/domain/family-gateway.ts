@@ -5,6 +5,7 @@ import type {
   FamilySummary,
   InviteLink,
   InvitePreview,
+  InviteShareLink,
   MemberItem,
   MemberProfile,
   MemberRole,
@@ -24,8 +25,8 @@ export interface FamilyGateway {
   getMemberProfile(familyId: string, memberId: string, call?: Call): Promise<MemberProfile>;
   listPendingInvites(familyId: string, call?: Call): Promise<ReadonlyArray<PendingInvite>>;
   getInvitePreview(token: string, call?: Call): Promise<InvitePreview>;
-  /** Link of an open invite created on this device, when known (RF-IDF-CONVITE-006, open question 1 of the catalog). */
-  knownShareLink(inviteId: string): string | null;
+  /** Same link and validity of an open invite, to share it again (QRY-GetInviteShareLink, RF-IDF-CONVITE-006, ADR-0038). */
+  getInviteShareLink(familyId: string, inviteId: string, call?: Call): Promise<InviteShareLink>;
 
   createFamily(name: string): Promise<{ readonly familyId: string }>;
   renameFamily(familyId: string, name: string): Promise<void>;

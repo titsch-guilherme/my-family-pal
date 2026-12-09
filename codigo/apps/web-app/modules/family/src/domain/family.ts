@@ -58,6 +58,13 @@ export type InvitePreview =
   | { readonly state: 'unavailable' };
 
 /** Result of CreateInvite, RenewInvite and CreateAccountLinkInvite. */
+/** Result of QRY-GetInviteShareLink: the link created with the invite, unchanged validity. */
+export interface InviteShareLink {
+  readonly inviteId: string;
+  readonly url: string;
+  readonly expiresAt: string;
+}
+
 export interface InviteLink {
   readonly inviteId: string;
   readonly memberId: string;

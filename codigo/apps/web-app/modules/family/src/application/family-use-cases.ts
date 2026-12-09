@@ -25,7 +25,7 @@ export function createFamilyUseCases(gateway: FamilyGateway) {
       memberProfile: gateway.getMemberProfile,
       pendingInvites: gateway.listPendingInvites,
       invitePreview: gateway.getInvitePreview,
-      knownShareLink: gateway.knownShareLink,
+      inviteShareLink: gateway.getInviteShareLink,
     },
     /** RF-IDF-FAMILIA-001 */
     createFamily: (name: string) => gateway.createFamily(validName(name)),

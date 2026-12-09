@@ -44,7 +44,6 @@ public actor FakeFamilyGateway: FamilyGateway {
     public var recentSignIn = true
     private let now: @Sendable () -> Date
     private var sequence = 0
-    private var links: [String: URL] = [:]
 
     /// Família de Guilherme: Guilherme (admin, logado), Marina, Pedro (pendente), Ana (expirado), Lia (dependente).
     public init(currentUserId: String = "u-guilherme", now: @escaping @Sendable () -> Date = { Date() }) {
@@ -118,7 +117,6 @@ public actor FakeFamilyGateway: FamilyGateway {
         let invite = Invite(nextId("i"), type, target, token, "open", now().addingTimeInterval(7 * 86_400))
         f.invites.append(invite)
         let url = URL(string: "https://dev.my-family-pal.com/invite/\(token)")!
-        links[invite.inviteId] = url
         return InviteLink(inviteId: invite.inviteId, memberId: target, type: type, url: url, expiresAt: invite.expiresAt)
     }
 
@@ -186,7 +184,13 @@ public actor FakeFamilyGateway: FamilyGateway {
                       invitedName: try memberOf(f, invite.targetMemberId).displayName)
     }
 
-    public func knownShareLink(_ inviteId: String) async -> URL? { links[inviteId] }
+    public func getInviteShareLink(_ familyId: String, inviteId: String) async throws -> URL {
+        let f = try family(familyId)
+        try requireAdmin(f)
+        guard let invite = f.invites.first(where: { $0.inviteId == inviteId }) else { throw FamilyError(.notFound, "invite-not-found") }
+        guard isOpen(invite) else { throw FamilyError(.conflict, "invite-not-open") }
+        return URL(string: "https://dev.my-family-pal.com/invite/\(invite.token)")!
+    }
 
     // MARK: Commands
 
@@ -293,7 +297,6 @@ public actor FakeFamilyGateway: FamilyGateway {
         try requireAdmin(f)
         guard let invite = f.invites.first(where: { $0.inviteId == inviteId }) else { throw FamilyError(.notFound, "invite-not-found") }
         invite.status = "revoked"
-        links[inviteId] = nil
         let target = try memberOf(f, invite.targetMemberId)
         if invite.type == .join && target.status == .pending { f.members.removeAll { $0 === target } }
     }

@@ -72,7 +72,7 @@
 
     <string name="share_chooser">Compartilhar convite</string>
     <string name="share_message">%1$s convidou você para a família no My Family Pal. Toque para entrar: %2$s</string>
-    <string name="share_unknown_link">O link deste convite só pode ser enviado de novo no aparelho em que foi criado. Cancele o convite e crie outro para enviar de novo.</string>
+    <string name="share_unknown_link">Não foi possível recuperar o link deste convite. Tente de novo ou cancele o convite e crie outro.</string>
 
     <string name="pending_expired_title">Convite expirado</string>
     <string name="pending_expired_body">O link não funciona mais. Gere um novo convite para %1$s; não precisa cadastrar de novo.</string>

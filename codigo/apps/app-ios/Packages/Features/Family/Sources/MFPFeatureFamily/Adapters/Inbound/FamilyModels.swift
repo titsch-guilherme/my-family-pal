@@ -165,8 +165,11 @@ public final class MemberModel: FamilyActionModel {
 
     private func request(_ link: InviteLink) { share = ShareRequest(name: content?.member.displayName ?? "", url: link.url, inviter: inviter) }
 
+    /// Pede ao serviço o mesmo link (RF-IDF-CONVITE-006); se não vier, a folha mostra "link indisponível".
     public func shareAgain(_ invite: PendingInvite) async {
-        share = ShareRequest(name: content?.member.displayName ?? "", url: await useCases.gateway.knownShareLink(invite.inviteId), inviter: inviter)
+        guard let c = content else { return }
+        let url = try? await useCases.gateway.getInviteShareLink(c.data.viewer.familyId, inviteId: invite.inviteId)
+        share = ShareRequest(name: c.member.displayName, url: url, inviter: inviter)
     }
 
     public func renewInvite() async {

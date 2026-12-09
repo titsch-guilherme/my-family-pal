@@ -71,6 +71,10 @@ data class PendingInviteDto(
 @Serializable
 data class ListPendingInvitesResponse(val items: List<PendingInviteDto> = emptyList())
 
+/** Resultado de `QRY-GetInviteShareLink`: o mesmo link do convite e a mesma validade (RF-IDF-CONVITE-006, ADR-0038). */
+@Serializable
+data class InviteShareLinkDto(val inviteId: String, val url: String, val expiresAt: String)
+
 /** `state = valid` traz os demais campos; `unavailable` só o estado (expirado, usado, cancelado e inexistente são iguais). */
 @Serializable
 data class InvitePreviewDto(
@@ -122,6 +126,7 @@ object FamilyContracts {
     val getMemberProfilePath = q("GetMemberProfile")
     val listPendingInvitesPath = q("ListPendingInvites")
     val getInvitePreviewPath = q("GetInvitePreview")
+    val getInviteShareLinkPath = q("GetInviteShareLink")
 
     val createFamily = c("CreateFamily")
     val renameFamily = c("RenameFamily")

@@ -5,7 +5,6 @@ import MFPNetworking
 /// Adaptador HTTP do [FamilyGateway] sobre `MFPNetworking`. Links de convite desta execução ficam só em memória.
 public actor HTTPFamilyGateway: FamilyGateway {
     private let client: APIClient
-    private var links: [String: URL] = [:]
     private let encoder = JSONEncoder()
 
     public init(client: APIClient) { self.client = client }
@@ -70,7 +69,6 @@ public actor HTTPFamilyGateway: FamilyGateway {
 
     private func link(_ d: InviteLinkDTO) -> InviteLink {
         let link = InviteLink(inviteId: d.inviteId, memberId: d.memberId, type: Self.type(d.type), url: URL(string: d.url)!, expiresAt: Self.date(d.expiresAt))
-        links[d.inviteId] = link.url
         return link
     }
 
@@ -123,7 +121,11 @@ public actor HTTPFamilyGateway: FamilyGateway {
         return .valid(type: Self.type(d.type), familyName: familyName, inviterFirstName: inviter, invitedName: invited)
     }
 
-    public func knownShareLink(_ inviteId: String) async -> URL? { links[inviteId] }
+    public func getInviteShareLink(_ familyId: String, inviteId: String) async throws -> URL {
+        let d: InviteShareLinkDTO = try await query(FamilyContracts.getInviteShareLinkPath, ["familyId": familyId, "inviteId": inviteId])
+        guard let url = URL(string: d.url) else { throw FamilyError(.network, "invalid-link") }
+        return url
+    }
 
     // MARK: Commands
 
@@ -163,7 +165,6 @@ public actor HTTPFamilyGateway: FamilyGateway {
     }
     public func revokeInvite(_ familyId: String, inviteId: String) async throws {
         try await command(FamilyContracts.revokeInvite, ["familyId": familyId, "inviteId": inviteId])
-        links[inviteId] = nil
     }
     public func acceptInvite(token: String) async throws { try await command(FamilyContracts.acceptInvite, ["inviteToken": token]) }
     public func registerUserAccount(termsVersion: String) async throws {

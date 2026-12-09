@@ -249,14 +249,16 @@ struct World {
         #expect(await model.submit() == nil)
     }
 
-    @Test("[RF-IDF-CONVITE-003, RF-IDF-CONVITE-006] pendente mostra a validade; link de outro aparelho não fica guardado")
+    @Test("[RF-IDF-CONVITE-003, RF-IDF-CONVITE-006] C01 pendente mostra a validade; reenviar devolve o mesmo link, criado em outra sessão, sem mudar a validade")
     func pendingInvite() async throws {
         let w = World()
         let model = await w.loaded("m-pedro")
         let invite = try #require(FamilyRules.invite(of: model.state.value!.data.invites, memberId: "m-pedro", type: .join))
         #expect(invite.state == .open)
         await model.shareAgain(invite)
-        #expect(model.share?.url == nil)
+        #expect(model.share?.url == URL(string: "https://dev.my-family-pal.com/invite/\(FakeFamilyGateway.pedroToken)"))
+        let after = try await w.gateway.listPendingInvites(model.state.value!.data.viewer.familyId)
+        #expect(after.first { $0.inviteId == invite.inviteId }?.expiresAt == invite.expiresAt)
     }
 
     @Test("[RF-IDF-CONVITE-007] C01 cancela e o membro sai da lista")

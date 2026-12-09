@@ -63,6 +63,13 @@ public struct ListPendingInvitesResponse: Codable, Equatable, Sendable {
     public let items: [PendingInviteDTO]
 }
 
+/// Resultado de `QRY-GetInviteShareLink`: o mesmo link e a mesma validade (RF-IDF-CONVITE-006, ADR-0038).
+public struct InviteShareLinkDTO: Codable, Equatable, Sendable {
+    public let inviteId: String
+    public let url: String
+    public let expiresAt: String
+}
+
 /// `state = valid` traz os demais campos; `unavailable` só o estado.
 public struct InvitePreviewDTO: Codable, Equatable, Sendable {
     public let state: String
@@ -95,6 +102,7 @@ public enum FamilyContracts {
     public static let getMemberProfilePath = q("GetMemberProfile")
     public static let listPendingInvitesPath = q("ListPendingInvites")
     public static let getInvitePreviewPath = q("GetInvitePreview")
+    public static let getInviteShareLinkPath = q("GetInviteShareLink")
 
     public static let createFamily = c("CreateFamily")
     public static let renameFamily = c("RenameFamily")
