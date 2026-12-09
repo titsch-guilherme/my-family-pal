@@ -41,16 +41,18 @@ final class AppDependencies {
     let goals: GoalsModule
     let assistant: AssistantModule
 
-    init(config: AppConfig, session: any SessionProvider, useFakes: Bool) {
+    init(config: AppConfig, session inner: any SessionProvider, useFakes: Bool) {
+        let router = AppRouter()
+        let session = AppSession(inner: inner) { await router.sessionEnded() }
         self.config = config
         self.session = session
         self.telemetry = NoopTelemetry()
         self.cache = InMemoryCacheStore()
-        self.router = AppRouter()
+        self.router = router
         self.apiClient = APIClient(baseURL: config.baseURL, middlewares: .standard(session: session))
 
-        account = AccountModule()
-        family = useFakes ? .fake() : FamilyModule(client: apiClient)
+        account = useFakes ? .fake(session: session) : AccountModule(client: apiClient, session: session)
+        family = useFakes ? .fake(session: session) : FamilyModule(client: apiClient, session: session)
         home = HomeModule()
         foods = FoodsModule()
         recipes = RecipesModule()
@@ -60,11 +62,18 @@ final class AppDependencies {
         assistant = AssistantModule()
     }
 
-    /// Dev usa o repositório fake de Family até o back-end e o login existirem; prod usa HTTP.
+    /// Dev usa os serviços em memória de Account e Family (mesmo seed do web-app) até o back-end e o login
+    /// existirem; prod usa HTTP.
     static func live(bundle: Bundle = .main) -> AppDependencies {
         let config = AppConfig.fromBundle(bundle)
-        return AppDependencies(config: config, session: InMemorySessionProvider(),
+        return AppDependencies(config: config, session: InMemorySessionProvider(defaultsKey: "mfp.session.user"),
                                useFakes: config.environment == .dev)
+    }
+
+    /// Primeira tela: introdução sem sessão; com sessão, o destino da conta (RF-IDF-AUTH-005/-006).
+    func launch() async {
+        guard !router.launched else { return }
+        router.go(to: await session.currentSession() == nil ? .intro : .accountStart)
     }
 
     func handle(url: URL) {

@@ -43,3 +43,24 @@ public struct FixedClock: MFPClock {
     public let now: Date
     public init(now: Date = Date(timeIntervalSince1970: 0)) { self.now = now }
 }
+
+/// Sessão controlável nos testes: o próximo login responde `nextSignIn`; conta as saídas.
+public actor FakeSessionProvider: SessionProvider {
+    public private(set) var session: Session?
+    public var nextSignIn: SignInOutcome = .success
+    public private(set) var signOuts = 0
+
+    public init(signedIn: Bool = true) { session = signedIn ? Session(userId: "user-1") : nil }
+
+    public func setNextSignIn(_ outcome: SignInOutcome) { nextSignIn = outcome }
+    public func accessToken() async -> String? { session == nil ? nil : "test-token" }
+    public func currentSession() async -> Session? { session }
+    public func signIn() async -> SignInOutcome {
+        if nextSignIn == .success { session = Session(userId: "user-1") }
+        return nextSignIn
+    }
+    public func signOut() async {
+        signOuts += 1
+        session = nil
+    }
+}

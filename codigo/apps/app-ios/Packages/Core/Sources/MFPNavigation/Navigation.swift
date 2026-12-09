@@ -8,8 +8,15 @@ public enum Tab: String, CaseIterable, Hashable, Sendable {
 /// Rotas tipadas: contrato entre módulos. Features emitem rotas; só o app as resolve em telas.
 public enum Route: Hashable, Sendable {
     case home
+    /// Introdução e login (RF-IDF-AUTH-002/-003), primeira tela sem sessão.
+    case intro
+    /// Destino após o login (RF-IDF-AUTH-005): decide termos, criar família ou início.
+    case accountStart
+    case accountTerms
     case account
     case family
+    case familyCreate
+    case familyAdd
     case familyMember(id: String)
     case foods
     case recipes
@@ -18,6 +25,16 @@ public enum Route: Hashable, Sendable {
     case goals
     case assistant
     case invite(token: String)
+}
+
+extension Route {
+    /// Fluxos de entrada, sem a navegação do app (a pessoa ainda não tem família).
+    public var isEntry: Bool {
+        switch self {
+        case .intro, .accountStart, .accountTerms, .familyCreate: true
+        default: false
+        }
+    }
 }
 
 public enum DeepLinkParser {

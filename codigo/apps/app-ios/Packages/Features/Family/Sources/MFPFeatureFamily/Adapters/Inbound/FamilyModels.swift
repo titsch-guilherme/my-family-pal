@@ -1,0 +1,354 @@
+import Foundation
+import MFPAuth
+import MFPNavigation
+import Observation
+
+// Estado de tela (UDF) das telas de família. Cada ação devolve se deu certo; a tela decide fechar, navegar ou
+// compartilhar. Depois de um command, recarrega na hora (as projeções têm consistência eventual, 03-cqrs-e-eventos).
+
+public enum Load<Value: Equatable & Sendable>: Equatable, Sendable {
+    case loading
+    case ready(Value)
+    case failed(FamilyError)
+
+    public var value: Value? { if case .ready(let v) = self { v } else { nil } }
+}
+
+/// Pedido de compartilhamento: `url` nulo = link criado em outro aparelho (RF-IDF-CONVITE-006).
+public struct ShareRequest: Identifiable, Equatable, Sendable {
+    public let name: String
+    public let url: URL?
+    public let inviter: String
+    public var id: String { "\(name)|\(url?.absoluteString ?? "-")" }
+    public var message: String? { url.map { T.shareMessage(inviter, $0.absoluteString) } }
+}
+
+/// Estado compartilhado entre as telas do módulo: aviso rápido e a família que a pessoa acabou de deixar.
+@Observable @MainActor
+public final class FamilyFlash {
+    public var toast: String?
+    public var leftFamily: String?
+    public init() {}
+}
+
+private func asFamilyError(_ error: Error) -> FamilyError { error as? FamilyError ?? FamilyError(.network) }
+
+/// Base: ocupado, erro da última ação e a execução de um command.
+@Observable @MainActor
+public class FamilyActionModel {
+    public internal(set) var busy = false
+    public var actionError: FamilyError?
+    let useCases: FamilyUseCases
+    let flash: FamilyFlash
+
+    init(useCases: FamilyUseCases, flash: FamilyFlash) { self.useCases = useCases; self.flash = flash }
+
+    func refresh() async {}
+
+    /// Roda o command; sucesso → recarrega e devolve o valor; falha → `actionError` (se `handle` não tratar).
+    func act<V>(_ block: () async throws -> V, handle: (FamilyError) -> Bool = { _ in false }) async -> V? {
+        guard !busy else { return nil }
+        busy = true
+        actionError = nil
+        defer { busy = false }
+        do {
+            let value = try await block()
+            await refresh()
+            return value
+        } catch {
+            let e = asFamilyError(error)
+            if !handle(e) { actionError = e }
+            return nil
+        }
+    }
+}
+
+/// Tela Família (RF-IDF-FAMILIA-002/-003, RF-IDF-CONVITE-003).
+@Observable @MainActor
+public final class FamilyListModel: FamilyActionModel {
+    public private(set) var state: Load<FamilyData> = .loading
+    /// Conta sem família: a tela leva a "Criar sua família".
+    public private(set) var noFamily = false
+
+    override public func refresh() async {
+        do {
+            if let data = try await useCases.loadFamily() { state = .ready(data) } else { noFamily = true }
+        } catch {
+            if state.value == nil { state = .failed(asFamilyError(error)) }
+        }
+    }
+
+    public func rename(_ name: String) async -> Bool {
+        guard let id = state.value?.viewer.familyId else { return false }
+        return await act { try await useCases.renameFamily(id, name: name) } != nil
+    }
+}
+
+/// Perfil de adulto, dependente ou pendente (RF-IDF-FAMILIA-004 a -008, RF-IDF-MEMBRO-*, RF-IDF-CONVITE-005 a -008).
+@Observable @MainActor
+public final class MemberModel: FamilyActionModel {
+    public struct Content: Equatable, Sendable {
+        public let data: FamilyData
+        public let profile: MemberProfile
+        public var member: MemberItem { profile.member }
+        public var own: Bool { member.memberId == data.viewer.memberId }
+    }
+
+    public let memberId: String
+    private let session: any SessionProvider
+    public private(set) var state: Load<Content> = .loading
+    public private(set) var noFamily = false
+    /// Pede login de novo para excluir a conta (RF-IDF-AUTH-010 C04).
+    public var needsReauth = false
+    public var share: ShareRequest?
+
+    init(memberId: String, useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider) {
+        self.memberId = memberId
+        self.session = session
+        super.init(useCases: useCases, flash: flash)
+    }
+
+    override public func refresh() async {
+        do {
+            guard let data = try await useCases.loadFamily() else { noFamily = true; return }
+            let profile = try await useCases.gateway.getMemberProfile(data.viewer.familyId, memberId: memberId)
+            state = .ready(Content(data: data, profile: profile))
+        } catch {
+            state = .failed(asFamilyError(error))
+        }
+    }
+
+    private var content: Content? { state.value }
+    private var inviter: String { FamilyRules.firstName(content?.data.context.displayName ?? "") }
+
+    public func rename(_ name: String) async -> Bool {
+        guard let c = content else { return false }
+        return await act { try await useCases.rename(c.data.viewer.familyId, memberId: memberId, name: name) } != nil
+    }
+
+    public func changeRole(_ role: MemberRole) async -> Bool {
+        guard let c = content else { return false }
+        return await act { try await useCases.changeRole(c.data.viewer.familyId, memberId: memberId, role: role) } != nil
+    }
+
+    /// Devolve se deu certo; a tela volta para a lista.
+    public func remove() async -> Bool {
+        guard let c = content else { return false }
+        let ok = await act { try await useCases.removeMember(c.data.viewer.familyId, memberId: memberId) } != nil
+        if ok && c.member.kind == .dependent { flash.toast = T.dependentRemoved(c.member.displayName) }
+        return ok
+    }
+
+    /// RF-IDF-FAMILIA-008: depois de sair, "Criar sua família" mostra de qual família saiu.
+    public func leave() async -> Bool {
+        guard let c = content else { return false }
+        let ok = await act { try await useCases.leaveFamily(c.data.viewer.familyId) } != nil
+        if ok { flash.leftFamily = c.data.family.name; noFamily = true }
+        return ok
+    }
+
+    public func signOut() async { await session.signOut() }
+
+    public func deleteAccount() async {
+        let ok = await act({ try await useCases.deleteAccount() }, handle: { error in
+            guard error.code == FamilyError.reauthenticationRequired else { return false }
+            needsReauth = true
+            return true
+        }) != nil
+        if ok { await session.signOut() }
+    }
+
+    public func reauthenticate() async {
+        needsReauth = false
+        _ = await session.signIn()
+    }
+
+    private func request(_ link: InviteLink) { share = ShareRequest(name: content?.member.displayName ?? "", url: link.url, inviter: inviter) }
+
+    public func shareAgain(_ invite: PendingInvite) async {
+        share = ShareRequest(name: content?.member.displayName ?? "", url: await useCases.gateway.knownShareLink(invite.inviteId), inviter: inviter)
+    }
+
+    public func renewInvite() async {
+        guard let c = content, let link = await act({ try await useCases.renewInvite(c.data.viewer.familyId, memberId: memberId) }) else { return }
+        request(link)
+    }
+
+    public func inviteAccountLink() async {
+        guard let c = content, let link = await act({ try await useCases.inviteAccountLink(c.data.viewer.familyId, memberId: memberId) }) else { return }
+        request(link)
+    }
+
+    /// Cancela o convite; com `leaveScreen`, avisa e devolve `true` para a tela voltar.
+    public func revokeInvite(_ invite: PendingInvite, leaveScreen: Bool) async -> Bool {
+        guard let c = content else { return false }
+        let ok = await act { try await useCases.revokeInvite(c.data.viewer.familyId, inviteId: invite.inviteId) } != nil
+        if ok && leaveScreen { flash.toast = T.pendingCancelled }
+        return ok
+    }
+
+    public func unlink() async {
+        guard let c = content else { return }
+        _ = await act { try await useCases.unlinkAccount(c.data.viewer.familyId, memberId: memberId) }
+    }
+
+    public func convertToAdult() async {
+        guard let c = content else { return }
+        _ = await act { try await useCases.convertToAdult(c.data.viewer.familyId, memberId: memberId) }
+    }
+}
+
+/// Adicionar membro (RF-IDF-CONVITE-001/-002, RF-IDF-MEMBRO-001).
+@Observable @MainActor
+public final class AddMemberModel: FamilyActionModel {
+    public enum Outcome: Equatable, Sendable {
+        case shared(ShareRequest)
+        case dependent(memberId: String)
+    }
+
+    public var name = ""
+    public var dependent = false
+    public var valid: Bool { FamilyRules.isValidName(name) }
+
+    public func submit() async -> Outcome? {
+        guard valid else { return nil }
+        let clean = FamilyRules.normalizeName(name)
+        guard let context = try? await useCases.gateway.getMyContext(), let viewer = FamilyRules.viewer(of: context) else { return nil }
+        if dependent {
+            guard let id = await act({ try await useCases.addDependent(viewer.familyId, name: clean) }) else { return nil }
+            flash.toast = T.addDependentCreated(clean)
+            return .dependent(memberId: id)
+        }
+        guard let link = await act({ try await useCases.inviteAdult(viewer.familyId, name: clean) }) else { return nil }
+        flash.toast = T.familyAfterShare(clean)
+        return .shared(ShareRequest(name: clean, url: link.url, inviter: FamilyRules.firstName(context.displayName)))
+    }
+}
+
+/// Criar sua família (RF-IDF-FAMILIA-001, RF-IDF-AUTH-005/-008).
+@Observable @MainActor
+public final class CreateFamilyModel: FamilyActionModel {
+    public enum Next: Equatable, Sendable { case terms, home }
+    public private(set) var state: Load<String> = .loading
+    public private(set) var next: Next?
+    public var name = ""
+    private let session: any SessionProvider
+    private var created = false
+
+    init(useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider) {
+        self.session = session
+        super.init(useCases: useCases, flash: flash)
+    }
+
+    public var leftFamily: String? { flash.leftFamily }
+
+    override public func refresh() async {
+        do {
+            guard let context = try await useCases.gateway.getMyContext() else { next = .terms; return }
+            if context.family != nil && !created { next = .home; return }
+            if name.isEmpty { name = T.createDefaultName(FamilyRules.firstName(context.displayName)) }
+            state = .ready(context.displayName)
+        } catch {
+            state = .failed(asFamilyError(error))
+        }
+    }
+
+    public func create() async {
+        guard FamilyRules.isValidName(name) else { return }
+        created = true
+        if await act({ try await useCases.createFamily(name: name) }) != nil {
+            flash.leftFamily = nil
+            next = .home
+        } else {
+            created = false
+        }
+    }
+
+    public func signOut() async { await session.signOut() }
+}
+
+/// Aceitar convite (RF-IDF-CONVITE-004 e -009 a -014).
+@Observable @MainActor
+public final class InviteModel: FamilyActionModel {
+    public enum State: Equatable, Sendable {
+        case loading, networkError, unavailable, alreadyMember
+        /// Sem sessão: "Entrar com Google e aceitar".
+        case signedOut(InvitePreview)
+        /// Com sessão e sem família (ou ainda sem conta: `registered = false`).
+        case ready(InvitePreview, registered: Bool)
+        /// Já está em outra família (RF-IDF-CONVITE-013).
+        case otherFamily(InvitePreview, data: FamilyData, blocked: Bool, onlyAdult: Bool)
+        /// Convite de vínculo aberto por uma conta que já tem família.
+        case linkInFamily(InvitePreview)
+    }
+
+    public let token: String
+    private let session: any SessionProvider
+    public private(set) var state: State = .loading
+    public private(set) var accepted = false
+    private var mustSwitch = false
+    private var autoAccept = false
+
+    init(token: String, useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider) {
+        self.token = token
+        self.session = session
+        super.init(useCases: useCases, flash: flash)
+    }
+
+    override public func refresh() async {
+        guard let preview = try? await useCases.gateway.getInvitePreview(token) else { state = .networkError; return }
+        guard case let .valid(type, familyName, _, _) = preview else { state = .unavailable; return }
+        guard await session.currentSession() != nil else { state = .signedOut(preview); return }
+        let context: MyContext?
+        do { context = try await useCases.gateway.getMyContext() } catch { state = .networkError; return }
+        guard let current = context?.family else {
+            state = .ready(preview, registered: context != nil)
+            if autoAccept { autoAccept = false; await accept() }
+            return
+        }
+        if type == .link { state = .linkInFamily(preview); return }
+        // A prévia pública não traz o id da família: com o mesmo nome, tenta aceitar e o serviço responde.
+        if !mustSwitch && familyName == current.name { state = .ready(preview, registered: true); return }
+        guard let data = try? await useCases.loadFamily() else { state = .networkError; return }
+        let onlyAdult = FamilyRules.isOnlyActiveAdult(data.members, memberId: data.viewer.memberId)
+        let blocked = FamilyRules.isOnlyAdmin(data.family, memberId: data.viewer.memberId) && !onlyAdult
+        state = .otherFamily(preview, data: data, blocked: blocked, onlyAdult: onlyAdult)
+    }
+
+    /// "Entrar com Google e aceitar": depois do login, aceita sem segundo toque (RF-IDF-CONVITE-010).
+    public func signInAndAccept() async {
+        guard await session.signIn() == .success else { return }
+        autoAccept = true
+        await refresh()
+    }
+
+    public func signInWithOtherAccount() async {
+        await session.signOut()
+        if await session.signIn() == .success { await refresh() }
+    }
+
+    public func accept() async {
+        var registered = true
+        if case let .ready(_, r) = state { registered = r }
+        if await act({ try await useCases.acceptInvite(token: token, registerFirst: !registered) }, handle: handle) != nil { accepted = true }
+    }
+
+    public func switchAndAccept() async {
+        guard case let .otherFamily(_, data, _, _) = state else { return }
+        if await act({ try await useCases.switchFamilyAndAccept(currentFamilyId: data.viewer.familyId, token: token) }, handle: handle) != nil {
+            accepted = true
+        }
+    }
+
+    private func handle(_ error: FamilyError) -> Bool {
+        switch error.code {
+        case "already-member-of-this-family": state = .alreadyMember
+        case "invite-unavailable", "invite-already-used": state = .unavailable
+        case "already-in-family":
+            mustSwitch = true
+            Task { await refresh() }
+        default: return false
+        }
+        return true
+    }
+}

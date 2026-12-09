@@ -1,0 +1,234 @@
+import MFPDesignSystem
+import MFPNavigation
+import SwiftUI
+
+/// Detalhe de um membro: PerfilAdulto, Dependente ou MembroPendente. As ações seguem o papel de quem vê
+/// (RN-IDF-MEMBRO-012); o serviço verifica cada uma de novo.
+struct MemberView: View {
+    @State var model: MemberModel
+    let navigator: any Navigator
+    @Environment(\.dismiss) private var dismiss
+    @State private var confirm: Confirm?
+    @State private var renaming = false
+
+    var body: some View {
+        MfpScreen {
+            switch model.state {
+            case .loading: ProgressView(T.commonLoading).frame(maxWidth: .infinity)
+            case .failed: MfpEmptyState(T.memberNotFound, systemImage: "person.crop.circle.badge.questionmark", tone: .danger)
+            case .ready(let c):
+                if let error = errorText(model.actionError) { MfpBanner(error, tone: .danger) }
+                if c.member.status == .pending { pending(c) }
+                else if c.member.kind == .dependent { dependent(c) }
+                else { adult(c) }
+            }
+        }
+        .navigationTitle(title)
+        .task { await model.refresh() }
+        .onChange(of: model.noFamily) { _, none in if none { navigator.go(to: .familyCreate) } }
+        .confirmHost($confirm)
+        .nameDialog(model.state.value?.member.status == .pending ? T.pendingFixName : T.adultEditName, isPresented: $renaming,
+                    initial: model.state.value?.member.displayName ?? "",
+                    help: model.state.value?.member.status == .pending ? T.pendingFixNameHelp(model.state.value?.member.displayName ?? "") : T.adultEditNameHelp) {
+            await model.rename($0)
+        }
+        .sheet(item: $model.share) { ShareInviteSheet(request: $0) }
+        .alert(T.adultReauthTitle, isPresented: $model.needsReauth) {
+            Button(T.adultReauthConfirm) { Task { await model.reauthenticate() } }
+            Button(T.commonCancel, role: .cancel) {}
+        } message: { Text(T.adultReauthBody) }
+    }
+
+    private var title: String {
+        guard let c = model.state.value else { return "" }
+        return c.own && c.member.kind == .adult ? T.adultOwnTitle : c.member.displayName
+    }
+
+    private func run(_ action: @escaping () async -> Bool, thenBack: Bool) -> () async -> Void {
+        { if await action(), thenBack { dismiss() } }
+    }
+
+    private func header(_ c: MemberModel.Content, name: String, meta: String, badge: some View) -> some View {
+        MfpCard {
+            HStack(spacing: MfpSpace.s3) {
+                MfpAvatar(c.member.displayName, tone: MfpAvatar.tone(for: c.member.memberId), size: .large)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(name).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary)
+                    Text(meta).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+                }
+                Spacer()
+                badge
+            }
+        }
+    }
+
+    // MARK: Adulto
+
+    @ViewBuilder private func adult(_ c: MemberModel.Content) -> some View {
+        let m = c.member, name = m.displayName, familyName = c.data.family.name
+        let onlyAdmin = FamilyRules.isOnlyAdmin(c.data.family, memberId: m.memberId)
+        let onlyAdult = FamilyRules.isOnlyActiveAdult(c.data.members, memberId: m.memberId)
+        let role = m.role == .admin ? T.roleAdmin : T.roleMember
+        header(c, name: c.own ? T.commonYou(name) : name, meta: T.familyMetaAdult(role), badge: MfpBadge(T.badgeActive, tone: .success))
+        MfpCard {
+            Facts(rows: [c.own ? c.profile.email.map { (T.adultEmail, $0) } : nil, (T.adultRole, role), (T.adultStatus, T.badgeActive),
+                         c.own ? (T.adultFamily, familyName) : nil].compactMap { $0 })
+        }
+        if c.own && onlyAdmin && !onlyAdult { MfpBanner(T.adultOnlyAdminNote) }
+        if c.own && onlyAdult { MfpBanner(T.adultOnlyAdultNote) }
+
+        if c.own {
+            MfpButton(T.adultEditName, variant: .outline) { renaming = true }
+            if m.role == .admin && !onlyAdmin {
+                MfpButton(T.adultDemoteSelf, variant: .outline) {
+                    confirm = Confirm(title: T.adultDemoteSelfTitle, confirm: T.adultDemoteSelfConfirm, body: T.adultDemoteSelfBody,
+                                      action: run({ await model.changeRole(.member) }, thenBack: true))
+                }
+            }
+            MfpButton(T.adultLeave, variant: .danger) {
+                if onlyAdmin && !onlyAdult {
+                    confirm = Confirm(title: T.adultLeaveBlockedTitle, confirm: T.adultLeaveBlockedConfirm, body: T.adultLeaveBlockedBody,
+                                      dismiss: T.adultLeaveBlockedCancel, action: { dismiss() })
+                } else if onlyAdult {
+                    confirm = Confirm(title: T.adultLeaveOnlyTitle, confirm: T.adultLeaveOnlyConfirm,
+                                      items: [T.adultLeaveOnlyItem1, T.adultLeaveOnlyItem2, T.adultLeaveOnlyItem3], destructive: true,
+                                      action: { _ = await model.leave() })
+                } else {
+                    confirm = Confirm(title: T.adultLeaveTitle(familyName), confirm: T.adultLeave,
+                                      items: [T.adultLeaveItem1, T.adultLeaveItem2, T.adultLeaveItem3], destructive: true,
+                                      action: { _ = await model.leave() })
+                }
+            }
+            MfpButton(T.commonSignOut, variant: .text) {
+                confirm = Confirm(title: T.adultSignOutTitle, confirm: T.commonSignOut, body: T.adultSignOutBody, action: { await model.signOut() })
+            }
+            MfpButton(T.adultDeleteAccount, variant: .danger, busy: model.busy) {
+                confirm = onlyAdmin || onlyAdult
+                    ? Confirm(title: T.adultDeleteFamilyTitle, confirm: T.adultDeleteFamilyConfirm,
+                              items: [T.adultDeleteFamilyItem1(familyName), T.adultDeleteFamilyItem2, T.adultDeleteItem4], destructive: true,
+                              action: { await model.deleteAccount() })
+                    : Confirm(title: T.adultDeleteTitle, confirm: T.adultDeleteConfirm,
+                              items: [T.adultDeleteItem1, T.adultDeleteItem2, T.adultDeleteItem3, T.adultDeleteItem4], destructive: true,
+                              action: { await model.deleteAccount() })
+            }
+        } else if c.data.viewer.isAdmin {
+            if m.role == .admin {
+                MfpButton(T.adultDemote, variant: .outline) {
+                    confirm = Confirm(title: T.adultDemoteTitle(name), confirm: T.adultDemoteConfirm, body: T.adultDemoteBody(name),
+                                      action: { _ = await model.changeRole(.member) })
+                }
+            } else {
+                MfpButton(T.adultPromote, variant: .secondary) {
+                    confirm = Confirm(title: T.adultPromoteTitle(name), confirm: T.adultPromote, body: T.adultPromoteBody(name),
+                                      action: { _ = await model.changeRole(.admin) })
+                }
+            }
+            MfpButton(T.adultRemove, variant: .danger) {
+                confirm = Confirm(title: T.adultRemoveTitle(name), confirm: T.adultRemove,
+                                  items: [T.adultRemoveItem1(name), T.adultRemoveItem2(name), T.adultRemoveItem3(name)], destructive: true,
+                                  action: run({ await model.remove() }, thenBack: true))
+            }
+        }
+        if !c.own { Text(T.adultPrivacy).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary) }
+    }
+
+    // MARK: Dependente
+
+    @ViewBuilder private func dependent(_ c: MemberModel.Content) -> some View {
+        let m = c.member, name = m.displayName, guardian = c.data.viewer.isAdmin
+        let link = FamilyRules.invite(of: c.data.invites, memberId: m.memberId, type: .link)
+        let linkState = m.hasLinkedAccount ? "linked" : link == nil ? "none" : link?.state == .open ? "pending" : "expired"
+        header(c, name: c.own ? T.commonYou(name) : name, meta: guardian ? T.dependentMeta : T.dependentMetaOther,
+               badge: MfpBadge(T.badgeDependent, tone: .info))
+        if guardian {
+            MfpCard {
+                VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                    Text(T.dependentControlTitle).font(MfpFont.title)
+                    Text(T.dependentControlBody(name)).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+                    Button(T.dependentGoals) { navigator.go(to: .goals) }
+                    Button(T.dependentObjectives) { navigator.go(to: .goals) }
+                    Button(T.dependentWorkouts) { navigator.go(to: .workouts) }
+                }
+            }
+            MfpCard {
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                    HStack {
+                        Text(T.dependentAccountTitle).font(MfpFont.title)
+                        Spacer()
+                        switch linkState {
+                        case "linked": MfpBadge(T.dependentLinked, tone: .success)
+                        case "none": MfpBadge(T.dependentNoAccount)
+                        default: MfpBadge(T.dependentLinkPending, tone: .warning)
+                        }
+                    }
+                    Text(linkState == "linked" ? T.dependentLinkedBody(name)
+                         : linkState == "pending" ? T.dependentLinkPendingBody(name, formatDate(link!.expiresAt))
+                         : linkState == "expired" ? T.dependentLinkExpiredBody(name) : T.dependentNoAccountBody(name))
+                        .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+                    switch linkState {
+                    case "none": MfpButton(T.dependentShareLink, busy: model.busy, systemImage: "square.and.arrow.up") { Task { await model.inviteAccountLink() } }
+                    case "pending": MfpButton(T.dependentShareAgain, systemImage: "square.and.arrow.up") { Task { await model.shareAgain(link!) } }
+                    case "expired": MfpButton(T.dependentRenewLink, busy: model.busy) { Task { await model.renewInvite() } }
+                    default:
+                        MfpButton(T.dependentUnlink, variant: .outline) {
+                            confirm = Confirm(title: T.dependentUnlinkTitle(name), confirm: T.dependentUnlink, body: T.dependentUnlinkBody(name),
+                                              action: { await model.unlink() })
+                        }
+                        MfpButton(T.dependentConvert, variant: .secondary) {
+                            confirm = Confirm(title: T.dependentConvertTitle(name), confirm: T.dependentConvertConfirm,
+                                              items: [T.dependentConvertItem1(name), T.dependentConvertItem2(name), T.dependentConvertItem3],
+                                              destructive: true, action: { await model.convertToAdult() })
+                        }
+                    }
+                    if let link, linkState == "pending" || linkState == "expired" {
+                        MfpButton(T.dependentCancelLink, variant: .outline) {
+                            confirm = Confirm(title: T.dependentCancelLinkTitle, confirm: T.pendingCancel, body: T.dependentCancelLinkBody(name),
+                                              destructive: true, action: { _ = await model.revokeInvite(link, leaveScreen: false) })
+                        }
+                    }
+                    if linkState != "linked" { Text(T.dependentConvertHelp).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary) }
+                }
+            }
+            MfpButton(T.adultEditName, variant: .outline) { renaming = true }
+            MfpButton(T.adultRemove, variant: .danger) {
+                confirm = Confirm(title: T.dependentRemoveTitle(name), confirm: T.dependentRemoveConfirm,
+                                  items: [T.dependentRemoveItem1(name), T.dependentRemoveItem2, T.dependentRemoveItem3], destructive: true,
+                                  action: run({ await model.remove() }, thenBack: true))
+            }
+        }
+    }
+
+    // MARK: Pendente
+
+    @ViewBuilder private func pending(_ c: MemberModel.Content) -> some View {
+        let name = c.member.displayName
+        let invite = FamilyRules.invite(of: c.data.invites, memberId: c.member.memberId, type: .join)
+        let expired = invite?.state == .expired
+        header(c, name: name, meta: expired ? T.familyMetaPendingExpired : T.familyMetaPendingOpen, badge: MfpBadge(T.badgePending, tone: .warning))
+        if expired { MfpBanner(T.pendingExpiredBody(name), title: T.pendingExpiredTitle, tone: .warning) }
+        if let invite {
+            MfpCard {
+                VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                    Text(T.pendingInvite).font(MfpFont.title)
+                    Facts(rows: [
+                        (T.pendingSituation, expired ? T.pendingExpiredOn(formatDate(invite.expiresAt)) : T.pendingValidUntil(formatDate(invite.expiresAt))),
+                        (T.pendingLink, T.pendingLinkHidden),
+                        (T.pendingSees(name), T.pendingSeesValue(name)),
+                    ])
+                }
+            }
+            MfpButton(expired ? T.pendingRenew : T.pendingShareAgain, busy: model.busy, large: true, systemImage: "square.and.arrow.up") {
+                Task { if expired { await model.renewInvite() } else { await model.shareAgain(invite) } }
+            }
+        }
+        Text(expired ? T.pendingRenewHelp : T.pendingShareAgainHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+        MfpButton(T.pendingFixName, variant: .outline) { renaming = true }
+        if let invite {
+            MfpButton(T.pendingCancel, variant: .danger) {
+                confirm = Confirm(title: T.pendingCancelTitle(name), confirm: T.pendingCancel, body: T.pendingCancelBody(name),
+                                  dismiss: T.pendingKeep, destructive: true,
+                                  action: run({ await model.revokeInvite(invite, leaveScreen: true) }, thenBack: true))
+            }
+        }
+    }
+}

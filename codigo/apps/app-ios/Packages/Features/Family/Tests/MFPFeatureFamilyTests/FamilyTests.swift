@@ -1,47 +1,363 @@
 import Foundation
-import Testing
-import MFPContracts
-import MFPNetworking
 import MFPTesting
+import Testing
 @testable import MFPFeatureFamily
 
-@Suite struct ListFamilyMembersTests {
-    @Test func putsAdminFirstThenSortsByName() async throws {
-        let useCase = ListFamilyMembers(repository: FakeFamilyRepository())
-        let names = try await useCase().map(\.displayName)
-        #expect(names == ["Ana", "Bruno", "Clara"])
+/// Mesma família semente do web-app e do Android.
+@MainActor
+struct World {
+    nonisolated static let now = Date(timeIntervalSince1970: 1_796_817_600) // 2026-12-09T12:00:00Z
+    let gateway: FakeFamilyGateway
+    let useCases: FamilyUseCases
+    let flash = FamilyFlash()
+    let session: FakeSessionProvider
+
+    init(_ user: String = "u-guilherme", signedIn: Bool = true) {
+        gateway = FakeFamilyGateway(currentUserId: user, now: { World.now })
+        useCases = FamilyUseCases(gateway: gateway)
+        session = FakeSessionProvider(signedIn: signedIn)
     }
 
-    @Test func propagatesRepositoryFailure() async {
-        let useCase = ListFamilyMembers(repository: FakeFamilyRepository(failure: .unavailable))
-        await #expect(throws: FamilyFailure.unavailable) { try await useCase() }
+    func member(_ id: String) -> MemberModel { MemberModel(memberId: id, useCases: useCases, flash: flash, session: session) }
+    func invite(_ token: String) -> InviteModel { InviteModel(token: token, useCases: useCases, flash: flash, session: session) }
+    func loaded(_ id: String) async -> MemberModel { let m = member(id); await m.refresh(); return m }
+}
+
+@MainActor @Suite struct FamilyAndMembersTests {
+    @Test("[RF-IDF-FAMILIA-001] C01 cria com o nome sugerido e vai para o início")
+    func createsFamily() async {
+        let w = World("u-casey")
+        let model = CreateFamilyModel(useCases: w.useCases, flash: w.flash, session: w.session)
+        await model.refresh()
+        #expect(model.name == "Família de Casey")
+        await model.create()
+        #expect(model.next == .home)
+        #expect(await w.gateway.familyId(ofUser: "u-casey") != nil)
+    }
+
+    @Test("[RF-IDF-FAMILIA-001] C03 nome vazio não cria")
+    func emptyName() async {
+        let w = World("u-casey")
+        await #expect(throws: FamilyError.invalidName) { _ = try await w.useCases.createFamily(name: "   ") }
+    }
+
+    @Test("[RF-IDF-FAMILIA-001] quem já tem família vai para o início; sem conta, para os termos")
+    func createRedirects() async {
+        let w = World()
+        let model = CreateFamilyModel(useCases: w.useCases, flash: w.flash, session: w.session)
+        await model.refresh()
+        #expect(model.next == .home)
+        let nobody = World("u-nova")
+        let other = CreateFamilyModel(useCases: nobody.useCases, flash: nobody.flash, session: nobody.session)
+        await other.refresh()
+        #expect(other.next == .terms)
+    }
+
+    @Test("[RF-IDF-FAMILIA-002] C01 lista você primeiro, com pendentes e dependentes")
+    func listsMembers() async throws {
+        let model = FamilyListModel(useCases: World().useCases, flash: FamilyFlash())
+        await model.refresh()
+        let data = try #require(model.state.value)
+        #expect(data.members.first?.memberId == "m-guilherme")
+        #expect(data.members.contains { $0.status == .pending })
+        #expect(data.members.contains { $0.kind == .dependent })
+        #expect(FamilyRules.invite(of: data.invites, memberId: "m-ana", type: .join)?.state == .expired)
+    }
+
+    @Test("[RF-IDF-FAMILIA-002] C02 membro sem papel de administrador não vê convites")
+    func memberSeesNoInvites() async throws {
+        let model = FamilyListModel(useCases: World("u-marina").useCases, flash: FamilyFlash())
+        await model.refresh()
+        let data = try #require(model.state.value)
+        #expect(!data.viewer.isAdmin)
+        #expect(data.invites.isEmpty)
+    }
+
+    @Test("[RF-IDF-FAMILIA-003] C01 administrador renomeia")
+    func renamesFamily() async {
+        let model = FamilyListModel(useCases: World().useCases, flash: FamilyFlash())
+        await model.refresh()
+        #expect(await model.rename("  Casa   Silva "))
+        #expect(model.state.value?.family.name == "Casa Silva")
+    }
+
+    @Test("[RF-IDF-FAMILIA-004] C01 promove membro a administrador")
+    func promotes() async {
+        let w = World()
+        let model = await w.loaded("m-marina")
+        #expect(await model.changeRole(.admin))
+        #expect(await w.gateway.member("m-marina")?.role == .admin)
+    }
+
+    @Test("[RF-IDF-FAMILIA-005] C02 único administrador não pode deixar o papel")
+    func lastAdmin() async throws {
+        let w = World()
+        let model = await w.loaded("m-guilherme")
+        let c = try #require(model.state.value)
+        #expect(c.own && FamilyRules.isOnlyAdmin(c.data.family, memberId: "m-guilherme"))
+        #expect(!(await model.changeRole(.member)))
+        #expect(model.actionError?.code == "last-admin")
+    }
+
+    @Test("[RF-IDF-FAMILIA-006] C01 remove membro adulto")
+    func removesAdult() async {
+        let w = World()
+        let model = await w.loaded("m-marina")
+        #expect(await model.remove())
+        #expect(await w.gateway.familyId(ofUser: "u-marina") == nil)
+    }
+
+    @Test("[RF-IDF-FAMILIA-007] C01 remove e exclui o perfil do dependente")
+    func removesDependent() async {
+        let w = World()
+        let model = await w.loaded("m-lia")
+        #expect(await model.remove())
+        #expect(w.flash.toast == T.dependentRemoved("Lia"))
+        #expect(await w.gateway.member("m-lia") == nil)
+    }
+
+    @Test("[RF-IDF-FAMILIA-008] C01 membro sai e vê \"Criar sua família\" com o aviso")
+    func leaves() async {
+        let w = World("u-marina")
+        let model = await w.loaded("m-marina")
+        #expect(await model.leave())
+        #expect(model.noFamily)
+        let create = CreateFamilyModel(useCases: w.useCases, flash: w.flash, session: w.session)
+        await create.refresh()
+        #expect(create.leftFamily == "Família de Guilherme")
+    }
+
+    @Test("[RF-IDF-FAMILIA-008] C03 único administrador não sai enquanto houver outros adultos")
+    func lastAdminCannotLeave() async {
+        let w = World()
+        let model = await w.loaded("m-guilherme")
+        #expect(!(await model.leave()))
+        #expect(await w.gateway.familyId(ofUser: "u-guilherme") == "f-1")
+    }
+
+    @Test("[RF-IDF-MEMBRO-001] C01 cria o perfil de dependente")
+    func addsDependent() async throws {
+        let w = World()
+        let model = AddMemberModel(useCases: w.useCases, flash: w.flash)
+        model.name = "Bia"
+        model.dependent = true
+        guard case let .dependent(id)? = await model.submit() else { Issue.record("esperava dependente"); return }
+        let created = try #require(await w.gateway.member(id))
+        #expect(created.kind == .dependent && created.status == .active)
+    }
+
+    @Test("[RF-IDF-MEMBRO-002] C02 adulto sem papel de administrador não gerencia o dependente")
+    func memberCannotManageDependent() async {
+        let w = World("u-marina")
+        let model = await w.loaded("m-lia")
+        #expect(!(await model.remove()))
+        #expect(model.actionError?.kind == .forbidden)
+    }
+
+    @Test("[RF-IDF-MEMBRO-005] convite de vínculo do dependente abre a folha de compartilhamento")
+    func linkInvite() async throws {
+        let w = World()
+        let model = await w.loaded("m-lia")
+        await model.inviteAccountLink()
+        let share = try #require(model.share)
+        #expect(share.name == "Lia" && share.inviter == "Guilherme")
+        #expect(share.url?.path().hasPrefix("/invite/") == true)
+        #expect(share.message?.hasPrefix("Guilherme convidou você") == true)
+    }
+
+    @Test("[RF-IDF-MEMBRO-006, RF-IDF-MEMBRO-007] desvincula; converte só com conta vinculada")
+    func unlinkAndConvert() async {
+        let w = World()
+        let model = await w.loaded("m-lia")
+        await model.convertToAdult()
+        #expect(model.actionError?.code == "account-not-linked")
+        await w.gateway.linkAccount(memberId: "m-lia", userId: "u-pedro")
+        await model.refresh()
+        await model.convertToAdult()
+        #expect(await w.gateway.member("m-lia")?.kind == .adult)
+
+        let w2 = World()
+        await w2.gateway.linkAccount(memberId: "m-lia", userId: "u-pedro")
+        let other = await w2.loaded("m-lia")
+        await other.unlink()
+        #expect(await w2.gateway.member("m-lia")?.userId == nil)
+    }
+
+    @Test("[RF-IDF-MEMBRO-008] C01/C02 o próprio perfil mostra o e-mail, o de outro adulto não")
+    func email() async {
+        let w = World()
+        #expect(await w.loaded("m-guilherme").state.value?.profile.email == "guilherme@example.test")
+        #expect(await w.loaded("m-marina").state.value?.profile.email == nil)
+    }
+
+    @Test("[RF-IDF-MEMBRO-009] C01 edita o próprio nome")
+    func renamesSelf() async {
+        let w = World("u-marina")
+        let model = await w.loaded("m-marina")
+        #expect(await model.rename("Mari"))
+        #expect(await w.gateway.member("m-marina")?.displayName == "Mari")
+    }
+
+    @Test("[RF-IDF-MEMBRO-010] C01 membro sem papel de administrador não muda outros adultos")
+    func memberCannotChangeRoles() async {
+        let w = World("u-marina")
+        let model = await w.loaded("m-guilherme")
+        #expect(!(await model.changeRole(.member)))
+        #expect(model.actionError?.kind == .forbidden)
+    }
+
+    @Test("[RF-IDF-AUTH-010] C01 excluir a conta encerra a sessão")
+    func deletesAccount() async {
+        let w = World("u-marina")
+        let model = await w.loaded("m-marina")
+        await model.deleteAccount()
+        #expect(await w.session.signOuts == 1)
+        #expect(await w.gateway.familyId(ofUser: "u-marina") == nil)
+    }
+
+    @Test("[RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo")
+    func reauth() async {
+        let w = World("u-marina")
+        await w.gateway.setRecentSignIn(false)
+        let model = await w.loaded("m-marina")
+        await model.deleteAccount()
+        #expect(model.needsReauth)
+        #expect(model.actionError == nil)
+        await model.reauthenticate()
+        #expect(!model.needsReauth)
     }
 }
 
-@MainActor @Suite struct FamilyModelTests {
-    @Test func loadsMembersIntoState() async {
-        let model = FamilyModel(listMembers: ListFamilyMembers(repository: FakeFamilyRepository()))
-        #expect(model.state == .idle)
-        await model.load()
-        guard case .loaded(let members) = model.state else { Issue.record("esperava .loaded"); return }
-        #expect(members.count == 3)
-        #expect(members.first?.role == .admin)
+@MainActor @Suite struct InviteTests {
+    @Test("[RF-IDF-CONVITE-001, RF-IDF-CONVITE-002] C01 cria o convite e abre a folha de compartilhamento")
+    func invitesAdult() async {
+        let w = World()
+        let model = AddMemberModel(useCases: w.useCases, flash: w.flash)
+        model.name = "  Rafa "
+        guard case let .shared(share)? = await model.submit() else { Issue.record("esperava compartilhar"); return }
+        #expect(share.name == "Rafa" && share.inviter == "Guilherme")
+        #expect(share.url?.absoluteString.contains("/invite/") == true)
+        #expect(w.flash.toast == T.familyAfterShare("Rafa"))
     }
 
-    @Test func exposesFailureState() async {
-        let model = FamilyModel(listMembers: ListFamilyMembers(repository: FakeFamilyRepository(failure: .unauthorized)))
-        await model.load()
-        #expect(model.state == .failed(.unauthorized))
+    @Test("[RF-IDF-CONVITE-001] C03 nome vazio não envia")
+    func emptyInvite() async {
+        let model = AddMemberModel(useCases: World().useCases, flash: FamilyFlash())
+        model.name = "   "
+        #expect(!model.valid)
+        #expect(await model.submit() == nil)
     }
-}
 
-@Suite struct HTTPFamilyRepositoryTests {
-    @Test func callsQueryEndpointAndMapsDTOs() async throws {
-        let body = Data(#"{"members":[{"memberId":"m1","displayName":"Ana","role":"admin"}]}"#.utf8)
-        let transport = StubTransport(body: body)
-        let client = APIClient(baseURL: URL(string: "https://dev.my-family-pal.com")!, transport: transport)
-        let members = try await HTTPFamilyRepository(client: client).listMembers()
-        #expect(members == [FamilyMember(id: "m1", displayName: "Ana", role: .admin)])
-        #expect(transport.requests.first?.url?.path == "/api/family/v1/queries/ListFamilyMembers")
+    @Test("[RF-IDF-CONVITE-003, RF-IDF-CONVITE-006] pendente mostra a validade; link de outro aparelho não fica guardado")
+    func pendingInvite() async throws {
+        let w = World()
+        let model = await w.loaded("m-pedro")
+        let invite = try #require(FamilyRules.invite(of: model.state.value!.data.invites, memberId: "m-pedro", type: .join))
+        #expect(invite.state == .open)
+        await model.shareAgain(invite)
+        #expect(model.share?.url == nil)
+    }
+
+    @Test("[RF-IDF-CONVITE-007] C01 cancela e o membro sai da lista")
+    func revokes() async throws {
+        let w = World()
+        let model = await w.loaded("m-pedro")
+        let invite = try #require(FamilyRules.invite(of: model.state.value!.data.invites, memberId: "m-pedro"))
+        #expect(await model.revokeInvite(invite, leaveScreen: true))
+        #expect(w.flash.toast == T.pendingCancelled)
+        #expect(await w.gateway.member("m-pedro") == nil)
+    }
+
+    @Test("[RF-IDF-CONVITE-008] C01 expirado gera um novo link")
+    func renews() async {
+        let w = World()
+        let model = await w.loaded("m-ana")
+        await model.renewInvite()
+        #expect(model.share?.url != nil)
+        #expect(FamilyRules.invite(of: model.state.value!.data.invites, memberId: "m-ana", type: .join)?.state == .open)
+    }
+
+    @Test("[RF-IDF-CONVITE-009] C01 sem sessão mostra quem convidou e o nome")
+    func signedOut() async {
+        let w = World("u-pedro", signedIn: false)
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        #expect(model.state == .signedOut(.valid(type: .join, familyName: "Família de Guilherme", inviterFirstName: "Guilherme", invitedName: "Pedro")))
+    }
+
+    @Test("[RF-IDF-CONVITE-010] C01 com sessão e sem família aceita e entra")
+    func accepts() async {
+        let w = World("u-pedro")
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        await model.accept()
+        #expect(model.accepted)
+        #expect(await w.gateway.member("m-pedro")?.status == .active)
+    }
+
+    @Test("[RF-IDF-CONVITE-010] C02 entrar com Google aceita sem segundo toque")
+    func signInAccepts() async {
+        let w = World("u-pedro", signedIn: false)
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        await model.signInAndAccept()
+        #expect(model.accepted)
+    }
+
+    @Test("[RF-IDF-AUTH-011] C01 pessoa nova aceita os termos ao aceitar o convite")
+    func newPersonAccepts() async {
+        let w = World("u-nova")
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        guard case .ready(_, registered: false) = model.state else { Issue.record("esperava conta nova"); return }
+        await model.accept()
+        #expect(await w.gateway.familyId(ofUser: "u-nova") == "f-1")
+    }
+
+    @Test("[RF-IDF-CONVITE-011] C01 expirado e inexistente mostram a mesma tela")
+    func unavailable() async {
+        let w = World("u-pedro")
+        let expired = w.invite(FakeFamilyGateway.anaToken), missing = w.invite("token-que-nao-existe-000000")
+        await expired.refresh()
+        await missing.refresh()
+        #expect(expired.state == .unavailable && missing.state == .unavailable)
+    }
+
+    @Test("[RF-IDF-CONVITE-012] C01 já faz parte desta família")
+    func alreadyMember() async {
+        let w = World("u-marina")
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        await model.accept()
+        #expect(model.state == .alreadyMember)
+    }
+
+    @Test("[RF-IDF-CONVITE-013] C01 sai da família atual e aceita")
+    func switchesFamily() async {
+        let w = World("u-casey")
+        let created = try? await w.useCases.createFamily(name: "Família de Casey")
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        guard case let .otherFamily(_, data, blocked, onlyAdult) = model.state else { Issue.record("esperava outra família"); return }
+        #expect(data.family.name == "Família de Casey" && onlyAdult && !blocked)
+        await model.switchAndAccept()
+        #expect(model.accepted)
+        #expect(await w.gateway.familyId(ofUser: "u-casey") == "f-1")
+        #expect(await w.gateway.families[created ?? ""] == nil)
+    }
+
+    @Test("[RF-IDF-CONVITE-013] C03 único administrador com outros adultos é bloqueado")
+    func blocked() async throws {
+        let w = World()
+        await w.gateway.setCurrentUser("u-casey")
+        let familyId = try await w.useCases.createFamily(name: "Família de Casey")
+        _ = try await w.useCases.inviteAdult(familyId, name: "Bruno")
+        let bruno = try #require(await w.gateway.families[familyId]?.members.first { $0.displayName == "Bruno" })
+        bruno.status = .active
+        bruno.userId = "u-bruno"
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        guard case let .otherFamily(_, _, blocked, _) = model.state else { Issue.record("esperava outra família"); return }
+        #expect(blocked)
     }
 }

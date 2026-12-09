@@ -10,6 +10,38 @@ struct RootView: View {
     @Bindable var router: AppRouter
 
     var body: some View {
+        Group {
+            if !router.launched {
+                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity).background(MfpColor.bgApp)
+            } else if let entry = router.entry {
+                entryView(entry).background(MfpColor.bgApp)
+            } else {
+                tabs
+            }
+        }
+        .task { await dependencies.launch() }
+        .fullScreenCover(item: inviteBinding) { invite in
+            // Aceitar convite (RF-IDF-CONVITE-009 a -014), por cima de qualquer tela, com ou sem sessão.
+            NavigationStack {
+                dependencies.family.makeInviteView(token: invite.token, navigator: router)
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Fechar") { router.pendingInviteToken = nil } } }
+            }
+        }
+        .sheet(isPresented: $router.showingAccount) {
+            NavigationStack { dependencies.account.makeProfileView(navigator: router) }
+        }
+    }
+
+    @ViewBuilder private func entryView(_ route: MFPNavigation.Route) -> some View {
+        switch route {
+        case .intro: dependencies.account.makeIntroView(navigator: router)
+        case .accountStart: dependencies.account.makeStartView(navigator: router)
+        case .accountTerms: dependencies.account.makeTermsView(navigator: router)
+        default: dependencies.family.makeCreateFamilyView(navigator: router)
+        }
+    }
+
+    private var tabs: some View {
         TabView(selection: $router.selectedTab) {
             Tab("Início", systemImage: "house", value: MFPNavigation.Tab.home) {
                 NavigationStack { dependencies.home.makeRootView().navigationTitle("Início") }
@@ -31,14 +63,10 @@ struct RootView: View {
                 NavigationStack { dependencies.assistant.makeRootView().navigationTitle("Assistente") }
             }
             Tab("Família", systemImage: "person.2", value: MFPNavigation.Tab.family) {
-                NavigationStack { dependencies.family.makeRootView() }
+                dependencies.family.makeStack(path: $router.familyPath, navigator: router)
             }
         }
         .tabViewStyle(.sidebarAdaptable)
-        .sheet(item: inviteBinding) { invite in
-            // Aceite de convite pertence a Account/Family; aqui só o ponto de entrada do deep link.
-            Text("Convite \(invite.token)").font(MfpFont.body).padding()
-        }
     }
 
     private var inviteBinding: Binding<InviteItem?> {

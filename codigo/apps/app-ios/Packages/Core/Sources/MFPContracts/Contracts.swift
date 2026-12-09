@@ -55,24 +55,3 @@ public struct CommandAccepted: Codable, Equatable, Sendable {
         self.commandId = commandId; self.status = status; self.aggregateId = aggregateId
     }
 }
-
-// MARK: - family / queries / ListFamilyMembers
-
-public struct FamilyMemberDTO: Codable, Equatable, Sendable {
-    public let memberId: String
-    public let displayName: String
-    /// `admin` | `adult` | `dependent`
-    public let role: String
-    public init(memberId: String, displayName: String, role: String) {
-        self.memberId = memberId; self.displayName = displayName; self.role = role
-    }
-}
-
-public struct ListFamilyMembersResponse: Codable, Equatable, Sendable {
-    public let members: [FamilyMemberDTO]
-    public init(members: [FamilyMemberDTO]) { self.members = members }
-}
-
-public enum FamilyContracts {
-    public static let listFamilyMembersPath = ContractPath.query(.family, "ListFamilyMembers")
-}
