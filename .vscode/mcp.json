@@ -7,7 +7,7 @@
         "serve",
         "--mcp",
         "--path",
-        "/Users/gcastro/projects/myfamilypal"
+        "${workspaceFolder}"
       ]
     }
   }
