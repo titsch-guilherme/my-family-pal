@@ -61,6 +61,7 @@ Quanto menor o número do nível, maior a autoridade. Em caso de conflito, **o n
 | 4 | `05-design`, `06-qualidade`, `07-devops` | Como se apresenta, se verifica e se entrega | Apoio transversal; deriva dos níveis 0 a 3 |
 | — | `08-governanca` | Como o projeto é conduzido | Registro; não define comportamento do produto |
 | — | `10-revisoes-de-requisitos` | O que foi auditado, aprovado ou rejeitado em cada rodada de revisão de um módulo | Registro; a decisão é propagada para a casa do artefato (`01`, `03`, `05`) |
+| 3 | `11-especificacoes` | Como cada RF aprovado é implementado em cada componente (spec por RF e componente) | Derivada: só liga e recorta `01`–`06` para quem implementa; se contradizer a fonte, vale a fonte e a spec é regerada |
 | — | `09-memoria-multi-sessao`, `98-prompt` | O que cada iteração fez e pediu | Memória de trabalho; nunca prevalece sobre `00`–`08` |
 
 Regras de hierarquia:
@@ -101,6 +102,7 @@ myfamilypal/
 ├── 08-governanca/                 riscos, backlog e perguntas em aberto, atas e decisões, pesquisas
 ├── 09-memoria-multi-sessao/       log de cada iteração, resumo, decisões adiadas e regras de aging
 ├── 10-revisoes-de-requisitos/     auditoria de prontidão e revisão holística por módulo (skills auditar/revisar-requisito)
+├── 11-especificacoes/             spec de implementação por RF e componente, fila por componente e design system por plataforma
 ├── 98-prompt/                     prompts brutos de cada iteração
 ├── .github/                       templates de PR por aplicação (Definition of Done) e workflows (ADR-0036)
 └── codigo/                        monorepo (ver codigo/README.md)
@@ -137,6 +139,7 @@ Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page
 | `08-governanca` | Riscos, backlog, registro de perguntas em aberto, atas, pesquisas | Qualquer requisito vigente |
 | `09-memoria-multi-sessao` | Log por iteração, resumo do estado atual | Requisitos ou decisões (só links para eles) |
 | `10-revisoes-de-requisitos` | Auditorias de prontidão, páginas e decisões das rodadas de revisão por módulo (`estado.json`, `resumo.md`) | Requisitos, ADRs ou design (só o registro das decisões sobre eles) |
+| `11-especificacoes` | Specs geradas por `especificacao.py` (`<modulo>/<capacidade>/<RF>/<componente>.md`), filas por componente, specs de design system por plataforma, notas de implementação | Requisito, regra, contrato ou design novos (vão na casa do artefato; a spec só aponta) |
 
 ## 4. Como o conteúdo progride entre pastas
 
@@ -149,12 +152,14 @@ O fluxo normal desce na hierarquia. Cada transição tem um critério de passage
    ↓  (critérios de aceite escritos; RNF com métrica; uso via assistente definido)
 03-arquitetura  (ADRs, catálogo de contratos, dados, segurança, arquitetura por componente)
    ↓  (decisão aprovada; contrato publicado)
+11-especificacoes  (RF pronto em 10-revisoes → uma spec por RF e componente)
+   ↓  (spec pronta: design aprovado, schema publicado; um componente por vez, em paralelo)
 04-componentes (ficha) → codigo/ (src → tests)
    ↓  (testes passando; critérios de aceite cobertos)
 06-qualidade  (rastreabilidade atualizada) → 07-devops (entrega em dev, depois prod)
 ```
 
-`05-design` acompanha as etapas 01 a 04. **Só componentes, telas e fluxos em `3-aprovado/` podem ser implementados**; a etapa muda com `05-design/_ferramentas/design_status.py` (ciclo em `05-design/README.md`). Para revisar um módulo de uma vez (RF, perguntas, ADRs, componentes, telas e fluxos), use as skills `/auditar-requisito` e `/revisar-requisito` (`10-revisoes-de-requisitos/README.md`). Na outra ponta, para provar que o código atende cada RF implementado, use `/validar-requisito` (`06-qualidade/validacoes/README.md`). `08-governanca` registra o que aconteceu em qualquer etapa. `09-memoria-multi-sessao` registra cada iteração de trabalho.
+`05-design` acompanha as etapas 01 a 04. **Só componentes, telas e fluxos em `3-aprovado/` podem ser implementados**; a etapa muda com `05-design/_ferramentas/design_status.py` (ciclo em `05-design/README.md`). Para revisar um módulo de uma vez (RF, perguntas, ADRs, componentes, telas e fluxos), use as skills `/auditar-requisito` e `/revisar-requisito` (`10-revisoes-de-requisitos/README.md`). Com o RF pronto, gere as specs de implementação por componente (`11-especificacoes/README.md`) e implemente pela fila de cada componente, em paralelo. Na outra ponta, para provar que o código atende cada RF implementado, use `/validar-requisito` (`06-qualidade/validacoes/README.md`). `08-governanca` registra o que aconteceu em qualquer etapa. `09-memoria-multi-sessao` registra cada iteração de trabalho.
 
 ### Critérios de passagem
 
@@ -164,6 +169,8 @@ O fluxo normal desce na hierarquia. Cada transição tem um critério de passage
 | Requisitos → Arquitetura | Histórias com critério de aceite; RNF com métrica; campo "uso via assistente" preenchido | ADR, contrato de command/query/evento, atualização do modelo de dados |
 | Design → Componentes | Componente, tela ou fluxo em `05-design/**/3-aprovado/` (tela exige componentes aprovados; fluxo exige telas aprovadas) | Implementação do design system e das telas em `codigo/` |
 | Arquitetura → Componentes | ADR com status `aprovado`; contrato no catálogo de `03-arquitetura/01-sistema/03-cqrs-e-eventos` e schema em `codigo/contratos/` | Ficha atualizada em `04-componentes/<c>`, depois código e testes em `codigo/` |
+| Revisão → Especificação | RF pronto para desenvolvimento em `10-revisoes-de-requisitos` (aprovado e sem mudança depois) | Specs em `11-especificacoes/<modulo>/` (`especificacao.py gerar`), com `prontidao: pronta` |
+| Especificação → Código | Spec `pronta` e marcada `em implementação` com responsável | Código e testes em `codigo/` no caminho que a spec indica; spec `implementada` |
 | Componentes → Qualidade | Testes cobrem os critérios de aceite (cada cenário Gherkin ligado a um teste com execução aprovada) | Registro em `06-qualidade/validacoes/<modulo>/<capacidade>/<RF>.md` (`validacao.py novo`/`verificar`) e coluna "Teste" da matriz regerada (`validacao.py indice --matriz`) |
 | Qualidade → DevOps | Rastreabilidade completa (registros dos RF da entrega em `automatizado` ou acima, sem erro no `validacao.py verificar`) e RNF verificados | Pipeline/ambiente atualizado; nova execução no registro após o deploy (`verificado em dev`/`prod`) |
 
@@ -186,7 +193,8 @@ Quando a implementação revela algo que os níveis superiores não previam:
 3. Verifique RNF afetados em `02-requisitos-nao-funcionais/01-sistema` e em `02-por-componente`; crie ou ajuste.
 4. Se exigir novo contrato, abra ADR (se for decisão estrutural) e registre o contrato no catálogo de `03-arquitetura/01-sistema/03-cqrs-e-eventos` e o schema em `codigo/contratos/`.
 5. Atualize o catálogo de ferramentas do assistente em `01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas`.
-6. Crie o registro de validação do RF (`python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo <RF>`), implemente em `codigo/` com testes que citam o RF, registre as execuções e regere índice e matriz (`/validar-requisito`).
+6. Com o RF aprovado na revisão, gere as specs (`python3 -I 11-especificacoes/_ferramentas/especificacao.py gerar <modulo>`) e implemente cada componente pela própria fila (`11-especificacoes/<modulo>/_por-componente/`).
+7. Crie o registro de validação do RF (`python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo <RF>`), implemente em `codigo/` com testes que citam o RF, registre as execuções e regere índice e matriz (`/validar-requisito`).
 
 **Novo requisito não funcional:** decida se é de sistema (`01-sistema/<atributo>`) ou de componente (`02-por-componente/<c>`); copie `_template-atributo`, defina métrica, meta e verificação, liste componentes afetados e atualize `06-qualidade`.
 
@@ -268,7 +276,7 @@ atualizado: 2026-12-07
 - [ ] Os níveis superiores continuam consistentes com o que foi feito?
 - [ ] "Uso via assistente" preenchido para toda capacidade nova ou alterada?
 - [ ] RNF afetados revisados (sistema e componente)?
-- [ ] Rastreabilidade, READMEs e índice de ADRs atualizados? Se implementou ou testou um RF/RNF: registro em `06-qualidade/validacoes/` atualizado e `validacao.py verificar` sem erro? Se mudou história, regra, contrato, tela, componente ou fluxo: saída de `validacao.py impacto` no PR?
+- [ ] Rastreabilidade, READMEs e índice de ADRs atualizados? Se implementou um RF: spec em `11-especificacoes` com o status certo e `especificacao.py verificar` sem erro? Se implementou ou testou um RF/RNF: registro em `06-qualidade/validacoes/` atualizado e `validacao.py verificar` sem erro? Se mudou história, regra, contrato, tela, componente ou fluxo: saída de `validacao.py impacto` no PR?
 - [ ] Se mexeu em código: testes e checagens de arquitetura da plataforma verdes (comandos em `07-devops/README.md`, "Comandos de verificação") e versões novas registradas em `09-modulos-e-camadas` §7?
 - [ ] Perguntas novas registradas em `08-governanca/backlog/perguntas-em-aberto.md`?
 - [ ] Log da iteração e `RESUMO.md` atualizados em `09-memoria-multi-sessao`? Decisões adiadas registradas em `decisoes-adiadas.md`?

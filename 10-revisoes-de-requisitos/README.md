@@ -96,6 +96,8 @@ Cada decisão guarda o hash do conteúdo revisado (sem front matter e sem o nome
 3. O item volta na **próxima rodada** (`revisar`), e a página mostra "aprovação invalidada" como última decisão. A nova aprovação é registrada e propagada como qualquer outra.
 4. **Validação:** o **mesmo hash** marca como **⚠ revalidar** os registros de [`06-qualidade/validacoes`](../06-qualidade/validacoes/README.md) que provaram o item. Reaprovar não revalida o código: a revalidação vem dos testes (`validacao.py revalidar`), no PR que implementa a mudança. A ordem é: mudança → `reabrir` → nova rodada → implementação → `revalidar`.
 
+**Depois da aprovação:** com os RFs prontos, o próximo passo é gerar as specs de implementação por componente em [`11-especificacoes`](../11-especificacoes/README.md) (`especificacao.py gerar <modulo>`). A spec só fica `pronta` enquanto a aprovação do RF vale: o mesmo hash que invalida a aprovação bloqueia a spec.
+
 Regras de negócio entram no hash da **capacidade**, não no do RF. Mudar uma RN invalida a aprovação da capacidade e deixa como ⚠ revalidar os RFs que a regra cita. O **mesmo hash** marca como **⚠ revalidar** os registros de [`06-qualidade/validacoes`](../06-qualidade/validacoes/README.md) que provaram aquele item. Reaprovar o item não revalida o código: a revalidação vem dos testes (`validacao.py revalidar`), no PR que implementa a mudança.
 
 ## Estrutura

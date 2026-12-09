@@ -1,0 +1,33 @@
+---
+id: ESP-RF-IDF-MEMBRO-003
+status: gerado
+rf: RF-IDF-MEMBRO-003
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros]
+afeta: [servico-identidade-familia]
+atualizado: 2026-12-08
+---
+
+# RF-IDF-MEMBRO-003 — Autonomia total do responsável sobre os dados do dependente
+
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
+
+Requisito: [RF-IDF-MEMBRO-003](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario/README.md#rf-idf-membro-003--autonomia-total-do-responsável-sobre-os-dados-do-dependente) · capacidade `cadastro-de-membros` · revisão: aprovado em 2026-12-08-r02 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-003.md`
+
+## Specs por componente
+
+| Componente | Spec | Status | Prontidão |
+|---|---|---|---|
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
+
+## Contratos (costura entre componentes)
+
+`CMD-UpdateMemberProfile` ([UpdateMemberProfile.v1.json](../../../../codigo/contratos/family/commands/UpdateMemberProfile.v1.json))
+
+## Ordem e paralelismo
+
+1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
+2. **Em paralelo:** `servico-identidade-familia`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
+
+## Design
+
+[Dependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/Dependente/README.md) · fluxos: [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md) · componentes do design system: Avatar, Badge, Button, Card, Field, IconButton, ListItem, NavigationRail, Sheet, Snackbar, TopBar
