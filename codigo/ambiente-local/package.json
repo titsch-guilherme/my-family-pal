@@ -1,0 +1,23 @@
+{
+  "name": "@mfp/ambiente-local",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Full local environment (ADR-0035): emulators in Docker, local edge gateway, event router, projector runner, seed and orchestrator.",
+  "scripts": {
+    "local": "node src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1185.0",
+    "@aws-sdk/client-dynamodb-streams": "3.1185.0",
+    "@aws-sdk/client-sqs": "3.1185.0",
+    "@aws-sdk/util-dynamodb": "3.996.9"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$comment": "CQRS services started by the full profile. Ports are the base ports (before MFP_LOCAL_PORT_OFFSET). Tables mirror ADR-0020 (PK/SK; the write table has Streams for the outbox). Subscriptions: event type -> consumer queue, as EventBridge rules do in AWS (ADR-0019).",
+  "services": [
+    {
+      "name": "servico-identidade-familia",
+      "slug": "family",
+      "commandPort": 4110,
+      "queryPort": 4111,
+      "subscriptions": [{ "eventTypePrefix": "mfp.family.", "consumer": "servico-identidade-familia" }]
+    }
+  ]
+}

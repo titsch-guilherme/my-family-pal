@@ -60,7 +60,7 @@ Comandos reais da fundação (iteração 06); a CI executa os que não dependem 
 | Android | `codigo/apps/app-android` | `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (PR); `assembleProdDebug`/release no merge |
 | iOS (local, Mac) | `codigo/apps/app-ios` | `scripts/verify.sh`; `scripts/generate-project.sh` (variável `XCODEGEN` aponta para o binário); `xcodebuild -project MyFamilyPal.xcodeproj -scheme MyFamilyPal-Dev -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build`; testes no simulador pelo MCP do Xcode (`claude mcp add --transport stdio xcode -- xcrun mcpbridge`) ou `xcodebuild test` |
 | Android instrumentado (local) | `codigo/apps/app-android` | Gradle Managed Devices (tarefa do grupo de dispositivos, a criar); `adb` para capturas e vídeo |
-| Ambiente local (planejado) | `codigo/` | `pnpm local:up`, `pnpm local:seed`, `pnpm local:down` ([`codigo/ambiente-local`](../codigo/ambiente-local/README.md)) |
+| Ambiente local | `codigo/` | `pnpm local:up`, `pnpm local:status`, `pnpm local:seed`, `pnpm local:down`, `pnpm --filter @mfp/ambiente-local test` ([`codigo/ambiente-local`](../codigo/ambiente-local/README.md)) |
 
 Não há lint de estilo/formatação nos projetos JS/TS: `lint` é a checagem de arquitetura, porque o typescript-eslint não suporta o TypeScript 7 nativo (ADR-0034).
 

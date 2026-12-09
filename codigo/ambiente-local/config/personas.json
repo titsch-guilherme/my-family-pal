@@ -1,0 +1,12 @@
+{
+  "$comment": "Synthetic personas of the local OIDC issuer (ADR-0035 §4). Type the persona id as the username on the login page. Claims follow the Cognito pre-token trigger contract (ADR-0015): mfp:uid and mfp:memberships. Never put real data here.",
+  "personas": {
+    "admin-a1": { "uid": "01LOCALADMINA1000000000000", "email": "admin-a1@example.test", "name": "Alex A1", "type": "user" },
+    "admin-a2": { "uid": "01LOCALADMINA2000000000000", "email": "admin-a2@example.test", "name": "Sam A2", "type": "user" },
+    "member-a": { "uid": "01LOCALMEMBERA000000000000", "email": "member-a@example.test", "name": "Jordan A", "type": "user" },
+    "dependent-a-account": { "uid": "01LOCALDEPENDENTA000000000", "email": "dependent-a@example.test", "name": "Riley A", "type": "user" },
+    "admin-b": { "uid": "01LOCALADMINB0000000000000", "email": "admin-b@example.test", "name": "Morgan B", "type": "user" },
+    "no-family": { "uid": "01LOCALNOFAMILY00000000000", "email": "no-family@example.test", "name": "Casey", "type": "user" },
+    "operator-support": { "uid": "01LOCALOPSUPPORT0000000000", "email": "operator-support@example.test", "name": "Support operator", "type": "admin" }
+  }
+}

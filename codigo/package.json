@@ -10,6 +10,12 @@
     "build": "pnpm -r --if-present run build",
     "typecheck": "pnpm -r --if-present run typecheck",
     "test": "pnpm -r --if-present run test",
-    "lint": "pnpm -r --if-present run lint"
+    "lint": "pnpm -r --if-present run lint",
+    "local:up": "pnpm --filter @mfp/ambiente-local local up",
+    "local:down": "pnpm --filter @mfp/ambiente-local local down",
+    "local:status": "pnpm --filter @mfp/ambiente-local local status",
+    "local:logs": "pnpm --filter @mfp/ambiente-local local logs",
+    "local:seed": "pnpm --filter @mfp/ambiente-local local seed",
+    "local:reset": "pnpm --filter @mfp/ambiente-local local reset"
   }
 }
