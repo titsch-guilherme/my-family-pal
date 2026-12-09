@@ -2,6 +2,7 @@
   "name": "@mfp/web-runtime",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Composição dos pacotes técnicos web a partir do config.json: sessão, clientes HTTP, telemetria, QueryClient e providers React. Usado pelo shell, pelos remotes em modo standalone e pelos demais frontends.",
   "sideEffects": false,

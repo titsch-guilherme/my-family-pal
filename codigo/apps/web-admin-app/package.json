@@ -2,6 +2,7 @@
   "name": "@mfp/web-admin-app",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Backoffice do My Family Pal: SPA React + Vite, monólito modular hexagonal (users-families, catalog, assistant-monitoring).",
   "scripts": {

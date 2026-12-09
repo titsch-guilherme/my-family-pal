@@ -2,6 +2,7 @@
   "name": "@mfp/web-app-workouts",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Remote do web-app: Exercícios e treinos (RF 03-saude-e-exercicios/capacidades/treinos).",
   "scripts": {

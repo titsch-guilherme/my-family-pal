@@ -2,6 +2,7 @@
   "name": "@mfp/web-telemetry",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Porta de telemetria dos frontends web (eventos, erros, page views) com adaptadores console/no-op/RUM e saneamento de dados pessoais.",
   "sideEffects": false,

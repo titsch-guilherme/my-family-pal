@@ -2,6 +2,7 @@
   "name": "@mfp/web-app-menu",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Remote do web-app: Cardápio semanal da família (RF 02-alimentacao/capacidades/cardapio-semanal).",
   "scripts": {
