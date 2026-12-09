@@ -294,9 +294,9 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | land, web | — | RNF-LANDING-USAB-001, RNF-LANDING-I18N-001 | ADR-0003 | LandingInicio (cabeçalho em todas) | EA 6/12 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-001.md)) |
+| RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | land, web | — | RNF-LANDING-USAB-001, RNF-LANDING-I18N-001 | ADR-0003 | LandingInicio (cabeçalho em todas) | AUT 12/12 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-001.md)) |
 | RF-LND-INICIO-002 | Proposta de valor e chamada principal (hero) | land | — | RNF-LANDING-DESEMP-001, RNF-LANDING-DESEMP-002 | ADR-0004, ADR-0027 | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-002.md)) |
-| RF-LND-INICIO-003 | Obter o app conforme o dispositivo | land, web | — | RNF-LANDING-USAB-001 | ADR-0003 | LandingInicio | EA 7/14 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-003.md)) |
+| RF-LND-INICIO-003 | Obter o app conforme o dispositivo | land, web | — | RNF-LANDING-USAB-001 | ADR-0003 | LandingInicio | AUT 14/14 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-003.md)) |
 | RF-LND-INICIO-004 | Como funciona em 3 passos | land | — | RNF-LANDING-SEO-001 | — | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-004.md)) |
 | RF-LND-INICIO-005 | Módulos do produto | land | — | RNF-LANDING-SEO-001 | — | LandingInicio | EA 4/4 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-005.md)) |
 | RF-LND-INICIO-006 | Destaque do assistente AI Native | land | — | RNF-LANDING-SEO-001 | ADR-0017 | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-006.md)) |
@@ -315,17 +315,17 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 | RF-LND-RECURSOS-003 | Seção Alimentação | land | — | RNF-LANDING-SEO-001 | — | LandingRecursos | EA 3/3 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-003.md)) |
 | RF-LND-RECURSOS-004 | Seção Saúde e exercícios | land | — | RNF-LANDING-SEO-001 | — | LandingRecursos | EA 3/3 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-004.md)) |
 | RF-LND-RECURSOS-005 | Seção Assistente | land | — | RNF-LANDING-SEO-001 | ADR-0017 | LandingRecursos | EA 3/3 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-005.md)) |
-| RF-LND-RECURSOS-006 | Chamada para obter o app no fim da página | land, web | — | RNF-LANDING-USAB-001 | — | LandingRecursos | EA 2/4 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-006.md)) |
+| RF-LND-RECURSOS-006 | Chamada para obter o app no fim da página | land, web | — | RNF-LANDING-USAB-001 | — | LandingRecursos | AUT 4/4 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-006.md)) |
 
 #### Conteúdo legal (`conteudo-legal`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-LEGAL-001 | Política de privacidade pública | land, and, ios, web | — | RNF-PRIV-011, RNF-PRIV-015, RNF-LANDING-SEO-001 | — | LandingPrivacidade | EA 5/10 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-001.md)) |
-| RF-LND-LEGAL-002 | Termos de uso públicos | land, and, ios, web | — | RNF-PRIV-011 | — | LandingPrivacidade (modelo) | EA 2/4 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-002.md)) |
+| RF-LND-LEGAL-001 | Política de privacidade pública | land, and, ios, web | — | RNF-PRIV-011, RNF-PRIV-015, RNF-LANDING-SEO-001 | — | LandingPrivacidade | AUT 20/20 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-001.md)) |
+| RF-LND-LEGAL-002 | Termos de uso públicos | land, and, ios, web | — | RNF-PRIV-011 | — | LandingPrivacidade (modelo) | AUT 9/9 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-002.md)) |
 | RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | land, id-fam | — | RNF-PRIV-011, RNF-I18N-003 | — | LandingPrivacidade | EA 3/6 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-003.md)) |
-| RF-LND-LEGAL-004 | Página pública de exclusão de conta | land, web | — (exclusão por CMD-DeleteUserAccount no web-app, RF-IDF-AUTH-010) | RNF-PRIV-006, RNF-PRIV-012 | ADR-0015 | LandingExcluirConta | EA 5/10 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-004.md)) |
-| RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | land, and, ios, web | — | RNF-PRIV-011, RNF-LANDING-COMPAT-001, RNF-I18N-010 | ADR-0003 | n/p | EA 3/6 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-005.md)) |
+| RF-LND-LEGAL-004 | Página pública de exclusão de conta | land, web | — (exclusão por CMD-DeleteUserAccount no web-app, RF-IDF-AUTH-010) | RNF-PRIV-006, RNF-PRIV-012 | ADR-0015 | LandingExcluirConta | AUT 10/10 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-004.md)) |
+| RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | land, and, ios, web | — | RNF-PRIV-011, RNF-LANDING-COMPAT-001, RNF-I18N-010 | ADR-0003 | n/p | AUT 12/12 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-005.md)) |
 
 #### Consentimento de cookies (`consentimento-de-cookies`)
 
@@ -335,7 +335,7 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 | RF-LND-COOKIES-002 | Aceitar ou recusar com o mesmo esforço | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado aviso) | EA 4/4 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-002.md)) |
 | RF-LND-COOKIES-003 | Medição só depois do consentimento | land | — | RNF-OBS-009, RNF-PRIV-008, RNF-LANDING-PRIV-001, RNF-LANDING-MANUT-001 | ADR-0012, ADR-0014, ADR-0023 | LandingInicio (estado recusado) | EA 3/3 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-003.md)) |
 | RF-LND-COOKIES-004 | Rever a escolha pelo rodapé | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (painel de preferências) | EA 3/3 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-004.md)) |
-| RF-LND-COOKIES-005 | Escolha lembrada e renovada | land, web | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado preferencias) | EA 3/6 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-005.md)) |
+| RF-LND-COOKIES-005 | Escolha lembrada e renovada | land, web | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado preferencias) | AUT 6/6 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-005.md)) |
 | RF-LND-COOKIES-006 | Landing completa sem consentimento | land | — | RNF-PRIV-014, RNF-LANDING-ESCAL-001 | — | LandingInicio (estado recusado) | EA 1/1 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-006.md)) |
 
 #### Idioma e região (`idioma-e-regiao`)
@@ -346,7 +346,7 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 | RF-LND-IDIOMA-002 | Idioma da primeira visita | land | — | RNF-LANDING-I18N-001 | — | LandingInicio (estado sugestao-idioma) | EA 5/5 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-002.md)) |
 | RF-LND-IDIOMA-003 | Trocar o idioma na mesma página | land | — | RNF-LANDING-I18N-001 | — | todas (cabeçalho e rodapé) | EA 3/3 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-003.md)) |
 | RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores | land | — | RNF-LANDING-I18N-001, RNF-LANDING-SEO-001, RNF-I18N-010 | ADR-0003 | LandingInicio | EA 4/4 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-004.md)) |
-| RF-LND-IDIOMA-005 | Idioma levado ao app | land, web | — | RNF-I18N-001 | — | LandingInicio | EA 1/2 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-005.md)) |
+| RF-LND-IDIOMA-005 | Idioma levado ao app | land, web | — | RNF-I18N-001 | — | LandingInicio | AUT 2/2 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-005.md)) |
 | RF-LND-IDIOMA-006 | Selos das lojas e formatos por idioma | land | — | RNF-I18N-003 | — | LandingInicio, LandingPrivacidade | EA 2/2 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-006.md)) |
 
 #### Lista de espera (`lista-de-espera`, hipótese)
@@ -365,7 +365,7 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
 | RF-LND-INEXISTENTE-001 | Página 404 própria com caminhos de volta | land | — | RNF-LANDING-COMPAT-001, RNF-LANDING-SEO-001 | ADR-0003 | Landing404 | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-001.md)) |
-| RF-LND-INEXISTENTE-002 | Endereços reservados não usam o 404 da landing | land, web | QRY-GetInvitePreview (na página de convite, RF-IDF-CONVITE-004) | RNF-LANDING-COMPAT-001 | ADR-0003, ADR-0023 | Landing404 | EA 2/4 ([registro](../validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-002.md)) |
+| RF-LND-INEXISTENTE-002 | Endereços reservados não usam o 404 da landing | land, web | QRY-GetInvitePreview (na página de convite, RF-IDF-CONVITE-004) | RNF-LANDING-COMPAT-001 | ADR-0003, ADR-0023 | Landing404 | EA 3/4 ([registro](../validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-002.md)) |
 
 ## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
 

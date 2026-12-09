@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-nao-enco
 afeta: [landing-page, web-app]
 rf: RF-LND-INEXISTENTE-002
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # Validação — RF-LND-INEXISTENTE-002 Endereços reservados não usam o 404 da landing
@@ -43,7 +43,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Link de convite | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inexistente.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Link de convite | web |  |  |  |  |  |
 | C02 Endereço do app | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-inexistente.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Endereço do app | web |  |  |  |  |  |
+| C02 Endereço do app | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/rf-lnd-web-app.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -52,6 +52,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-08 | `e2b9264` | Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`) | passou (landing-page) | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
+| E2 | 2026-12-09 | `8996395` | Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 
 ## 3. RNF verificados junto
 

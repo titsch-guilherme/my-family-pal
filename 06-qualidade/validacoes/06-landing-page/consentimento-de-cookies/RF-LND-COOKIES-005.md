@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/consentimento-de-cookies/historias-de-usuario]
 afeta: [landing-page, web-app]
 rf: RF-LND-COOKIES-005
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-08
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-09
 ---
 
 # Validação — RF-LND-COOKIES-005 Escolha lembrada e renovada
@@ -19,35 +19,35 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-LND-COOKIES-005` | `5219409e8e807165` | — |
-| Cenário | `Escolha lembrada` | `e9c451c7022e1ac6` | — |
-| Cenário | `Renovação` | `ddc76d5570af25dd` | — |
-| Cenário | `Mesma escolha no web-app` | `6dde6357550c3b3d` | — |
-| RN | `RN-LND-COOKIES-007` | `3cdb08b977053916` | — |
-| RN | `RN-LND-COOKIES-008` | `135be246ed908e2c` | — |
-| Tela | `landing-page/LandingInicio` | `31f9e42945d3774f` | — |
-| Componente | `Accordion` | `630532d0a271b2d3` | — |
-| Componente | `ActionDock` | `8b6041c420c15255` | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Card` | `b02205848c0fef54` | — |
-| Componente | `ChatBubble` | `67acb76a2d00f116` | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
-| Componente | `Chip` | `e8dd6477845bc4e8` | — |
-| Componente | `Composer` | `87b07821f778a31d` | — |
-| Componente | `ConfirmCard` | `ea39d622ca63897c` | — |
-| Componente | `ConsentBanner` | `96b2177a2d454a24` | — |
-| Componente | `Field` | `d0756c9fa4bfc5eb` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `MealCard` | `9641d3c1801d0c47` | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | — |
-| Componente | `SiteFooter` | `71263947a27618fc` | — |
-| Componente | `SiteHeader` | `562c1669c8022c4b` | — |
-| Componente | `StoreBadge` | `bd2addcb7f7bd39d` | — |
-| Fluxo | `landing-page/02-cookies-e-idioma` | `297cd5582911f113` | — |
+| RF | `RF-LND-COOKIES-005` | `5219409e8e807165` | E2 |
+| Cenário | `Escolha lembrada` | `e9c451c7022e1ac6` | E2 |
+| Cenário | `Renovação` | `ddc76d5570af25dd` | E2 |
+| Cenário | `Mesma escolha no web-app` | `6dde6357550c3b3d` | E2 |
+| RN | `RN-LND-COOKIES-007` | `3cdb08b977053916` | E2 |
+| RN | `RN-LND-COOKIES-008` | `135be246ed908e2c` | E2 |
+| Tela | `landing-page/LandingInicio` | `31f9e42945d3774f` | E2 |
+| Componente | `Accordion` | `630532d0a271b2d3` | E2 |
+| Componente | `ActionDock` | `8b6041c420c15255` | E2 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Card` | `b02205848c0fef54` | E2 |
+| Componente | `ChatBubble` | `67acb76a2d00f116` | E2 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
+| Componente | `Chip` | `e8dd6477845bc4e8` | E2 |
+| Componente | `Composer` | `87b07821f778a31d` | E2 |
+| Componente | `ConfirmCard` | `ea39d622ca63897c` | E2 |
+| Componente | `ConsentBanner` | `96b2177a2d454a24` | E2 |
+| Componente | `Field` | `d0756c9fa4bfc5eb` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `MealCard` | `9641d3c1801d0c47` | E2 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
+| Componente | `SiteFooter` | `71263947a27618fc` | E2 |
+| Componente | `SiteHeader` | `562c1669c8022c4b` | E2 |
+| Componente | `StoreBadge` | `bd2addcb7f7bd39d` | E2 |
+| Fluxo | `landing-page/02-cookies-e-idioma` | `297cd5582911f113` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -56,11 +56,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Escolha lembrada | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-cookies.test.tsx` | Local (Vitest) | E1 | passou |
-| C01 Escolha lembrada | web |  |  |  |  |  |
+| C01 Escolha lembrada | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/rf-lnd-web-app.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Renovação | land | unidade | `codigo/pacotes/web-consent/tests/consent.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Renovação | web |  |  |  |  |  |
+| C02 Renovação | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/rf-lnd-web-app.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Mesma escolha no web-app | land | unidade | `codigo/pacotes/web-consent/tests/consent.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Mesma escolha no web-app | web |  |  |  |  |  |
+| C03 Mesma escolha no web-app | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/rf-lnd-web-app.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -69,6 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-08 | `e2b9264` | Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`) | passou (landing-page) | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
+| E2 | 2026-12-09 | `8996395` | Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 
 ## 3. RNF verificados junto
 
@@ -81,6 +82,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-09 | validação inicial | C01, C02, C03 | — | E2 |
 
 ## 5. Critérios retirados
 

@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-LND-RECURSOS-006-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-LND-RECURSOS-006
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/recursos/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [web-app]
 base: 47a3eb2120a1021f
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # RF-LND-RECURSOS-006 · web-app — Chamada para obter o app no fim da página
@@ -144,3 +144,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-09 | status a fazer → implementada |  |

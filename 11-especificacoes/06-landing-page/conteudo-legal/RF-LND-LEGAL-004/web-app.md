@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-LND-LEGAL-004-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-LND-LEGAL-004
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [web-app]
 base: ea861f9db9162544
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # RF-LND-LEGAL-004 · web-app — Página pública de exclusão de conta
@@ -143,3 +143,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-09 | status a fazer → implementada |  |

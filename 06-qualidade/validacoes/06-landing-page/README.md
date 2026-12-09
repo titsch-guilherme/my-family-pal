@@ -3,7 +3,7 @@ id: VAL-MOD-LND
 status: rascunho
 deriva_de: [01-requisitos-funcionais/06-landing-page, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # Validações — 06-landing-page
@@ -20,18 +20,18 @@ Registros: 42 de 42 RFs; a revalidar: 0.
 | RF-LND-COOKIES-002 | Aceitar ou recusar com o mesmo esforço | em andamento | 4/4 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-COOKIES-002.md](consentimento-de-cookies/RF-LND-COOKIES-002.md) |
 | RF-LND-COOKIES-003 | Medição só depois do consentimento | em andamento | 3/3 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-COOKIES-003.md](consentimento-de-cookies/RF-LND-COOKIES-003.md) |
 | RF-LND-COOKIES-004 | Rever a escolha pelo rodapé | em andamento | 3/3 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-COOKIES-004.md](consentimento-de-cookies/RF-LND-COOKIES-004.md) |
-| RF-LND-COOKIES-005 | Escolha lembrada e renovada | em andamento | 3/6 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-COOKIES-005.md](consentimento-de-cookies/RF-LND-COOKIES-005.md) |
+| RF-LND-COOKIES-005 | Escolha lembrada e renovada | automatizado | 6/6 | E2 2026-12-09 `8996395` Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS): passou | [RF-LND-COOKIES-005.md](consentimento-de-cookies/RF-LND-COOKIES-005.md) |
 | RF-LND-COOKIES-006 | Landing completa sem consentimento | em andamento | 1/1 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-COOKIES-006.md](consentimento-de-cookies/RF-LND-COOKIES-006.md) |
 
 ### `conteudo-legal`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-LND-LEGAL-001 | Política de privacidade pública | em andamento | 5/10 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-LEGAL-001.md](conteudo-legal/RF-LND-LEGAL-001.md) |
-| RF-LND-LEGAL-002 | Termos de uso públicos | em andamento | 2/4 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-LEGAL-002.md](conteudo-legal/RF-LND-LEGAL-002.md) |
+| RF-LND-LEGAL-001 | Política de privacidade pública | automatizado | 20/20 | E2 2026-12-09 `8996395` Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS): passou | [RF-LND-LEGAL-001.md](conteudo-legal/RF-LND-LEGAL-001.md) |
+| RF-LND-LEGAL-002 | Termos de uso públicos | automatizado | 9/9 | E2 2026-12-09 `8996395` Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS): passou | [RF-LND-LEGAL-002.md](conteudo-legal/RF-LND-LEGAL-002.md) |
 | RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | em andamento | 3/6 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-LEGAL-003.md](conteudo-legal/RF-LND-LEGAL-003.md) |
-| RF-LND-LEGAL-004 | Página pública de exclusão de conta | em andamento | 5/10 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-LEGAL-004.md](conteudo-legal/RF-LND-LEGAL-004.md) |
-| RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | em andamento | 3/6 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-LEGAL-005.md](conteudo-legal/RF-LND-LEGAL-005.md) |
+| RF-LND-LEGAL-004 | Página pública de exclusão de conta | automatizado | 10/10 | E2 2026-12-09 `8996395` Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS): passou | [RF-LND-LEGAL-004.md](conteudo-legal/RF-LND-LEGAL-004.md) |
+| RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | automatizado | 12/12 | E2 2026-12-09 `8996395` Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS): passou | [RF-LND-LEGAL-005.md](conteudo-legal/RF-LND-LEGAL-005.md) |
 
 ### `idioma-e-regiao`
 
@@ -41,7 +41,7 @@ Registros: 42 de 42 RFs; a revalidar: 0.
 | RF-LND-IDIOMA-002 | Idioma da primeira visita | em andamento | 5/5 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-IDIOMA-002.md](idioma-e-regiao/RF-LND-IDIOMA-002.md) |
 | RF-LND-IDIOMA-003 | Trocar o idioma na mesma página | em andamento | 3/3 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-IDIOMA-003.md](idioma-e-regiao/RF-LND-IDIOMA-003.md) |
 | RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores | em andamento | 4/4 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-IDIOMA-004.md](idioma-e-regiao/RF-LND-IDIOMA-004.md) |
-| RF-LND-IDIOMA-005 | Idioma levado ao app | em andamento | 1/2 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-IDIOMA-005.md](idioma-e-regiao/RF-LND-IDIOMA-005.md) |
+| RF-LND-IDIOMA-005 | Idioma levado ao app | automatizado | 2/2 | E2 2026-12-09 `8996395` Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS): passou | [RF-LND-IDIOMA-005.md](idioma-e-regiao/RF-LND-IDIOMA-005.md) |
 | RF-LND-IDIOMA-006 | Selos das lojas e formatos por idioma | em andamento | 2/2 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-IDIOMA-006.md](idioma-e-regiao/RF-LND-IDIOMA-006.md) |
 
 ### `lista-de-espera`
@@ -59,9 +59,9 @@ Registros: 42 de 42 RFs; a revalidar: 0.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | em andamento | 6/12 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-INICIO-001.md](pagina-inicial/RF-LND-INICIO-001.md) |
+| RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | automatizado | 12/12 | E2 2026-12-09 `8996395` Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS): passou | [RF-LND-INICIO-001.md](pagina-inicial/RF-LND-INICIO-001.md) |
 | RF-LND-INICIO-002 | Proposta de valor e chamada principal (hero) | em andamento | 3/3 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-INICIO-002.md](pagina-inicial/RF-LND-INICIO-002.md) |
-| RF-LND-INICIO-003 | Obter o app conforme o dispositivo | em andamento | 7/14 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-INICIO-003.md](pagina-inicial/RF-LND-INICIO-003.md) |
+| RF-LND-INICIO-003 | Obter o app conforme o dispositivo | automatizado | 14/14 | E2 2026-12-09 `8996395` Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS): passou | [RF-LND-INICIO-003.md](pagina-inicial/RF-LND-INICIO-003.md) |
 | RF-LND-INICIO-004 | Como funciona em 3 passos | em andamento | 3/3 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-INICIO-004.md](pagina-inicial/RF-LND-INICIO-004.md) |
 | RF-LND-INICIO-005 | Módulos do produto | em andamento | 4/4 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-INICIO-005.md](pagina-inicial/RF-LND-INICIO-005.md) |
 | RF-LND-INICIO-006 | Destaque do assistente AI Native | em andamento | 3/3 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-INICIO-006.md](pagina-inicial/RF-LND-INICIO-006.md) |
@@ -76,7 +76,7 @@ Registros: 42 de 42 RFs; a revalidar: 0.
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-LND-INEXISTENTE-001 | Página 404 própria com caminhos de volta | em andamento | 3/3 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-INEXISTENTE-001.md](pagina-nao-encontrada/RF-LND-INEXISTENTE-001.md) |
-| RF-LND-INEXISTENTE-002 | Endereços reservados não usam o 404 da landing | em andamento | 2/4 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-INEXISTENTE-002.md](pagina-nao-encontrada/RF-LND-INEXISTENTE-002.md) |
+| RF-LND-INEXISTENTE-002 | Endereços reservados não usam o 404 da landing | em andamento | 3/4 | E2 2026-12-09 `8996395` Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS): passou | [RF-LND-INEXISTENTE-002.md](pagina-nao-encontrada/RF-LND-INEXISTENTE-002.md) |
 
 ### `recursos`
 
@@ -87,4 +87,4 @@ Registros: 42 de 42 RFs; a revalidar: 0.
 | RF-LND-RECURSOS-003 | Seção Alimentação | em andamento | 3/3 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-RECURSOS-003.md](recursos/RF-LND-RECURSOS-003.md) |
 | RF-LND-RECURSOS-004 | Seção Saúde e exercícios | em andamento | 3/3 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-RECURSOS-004.md](recursos/RF-LND-RECURSOS-004.md) |
 | RF-LND-RECURSOS-005 | Seção Assistente | em andamento | 3/3 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-RECURSOS-005.md](recursos/RF-LND-RECURSOS-005.md) |
-| RF-LND-RECURSOS-006 | Chamada para obter o app no fim da página | em andamento | 2/4 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-RECURSOS-006.md](recursos/RF-LND-RECURSOS-006.md) |
+| RF-LND-RECURSOS-006 | Chamada para obter o app no fim da página | automatizado | 4/4 | E2 2026-12-09 `8996395` Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS): passou | [RF-LND-RECURSOS-006.md](recursos/RF-LND-RECURSOS-006.md) |
