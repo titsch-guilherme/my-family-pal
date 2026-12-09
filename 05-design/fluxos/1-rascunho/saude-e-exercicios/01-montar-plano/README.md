@@ -1,0 +1,50 @@
+---
+id: FLUXO-SAU-01
+status: rascunho
+modulo: saude-e-exercicios
+telas: [saude-e-exercicios/TreinosPlano, saude-e-exercicios/BibliotecaExercicios]
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/fluxos, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/fluxos, 05-design/telas/saude-e-exercicios.md]
+afeta: [app-android, app-ios, web-app]
+atualizado: 2026-12-09
+---
+
+# Fluxo 01. Montar o plano de treino
+
+| | |
+|---|---|
+| Módulo | Saúde e exercícios (treinos) |
+| Telas | [TreinosPlano](../../../../telas/1-rascunho/saude-e-exercicios/TreinosPlano/README.md) (`vazio`, `visaoGeral`, `dia`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `dependente`), [BibliotecaExercicios](../../../../telas/1-rascunho/saude-e-exercicios/BibliotecaExercicios/README.md) (`lista`, `filtro`, `trocar`, `vazio`, `criar`, `detalhe`) |
+| Requisitos | FL-SAU-TREINO-05, FL-SAU-EXERCICIO-01; RF-SAU-TREINO-010 a -016; RF-SAU-EXERCICIO-001 a -003 |
+
+```
+Saúde > Treinos  (Chips: Você | Marina | Theo)
+   ├─ sem plano ──▶ [TreinosPlano `vazio`] "Criar plano" | "Copiar de alguém da família" | "Fazer um treino livre"
+   └─ com plano ──▶ [TreinosPlano `visaoGeral`] dias em sequência, próximo dia em destaque
+          │ toca num dia (ou, a partir do tablet, o detalhe já está ao lado)
+          ▼
+       [TreinosPlano `dia`] exercícios com alvo por série e supersets
+          ├─ "Adicionar exercício" ──▶ [BibliotecaExercicios `lista`] busca, filtros, marca vários
+          │        ├─ nada encontrado ──▶ `vazio` ──▶ `criar` (exercício da família) ──▶ volta marcado
+          │        └─ "Adicionar 2 ao Dia 3" ──▶ volta ao dia
+          ├─ "…" no exercício ──▶ [`acoes`]
+          │        ├─ Editar séries e descanso ──▶ [`series`] alvo por série, "aplicar às seguintes", descanso
+          │        ├─ Trocar ──▶ [`trocar`] mesmos músculos primeiro ──▶ escolhe ──▶ dia
+          │        ├─ Superset com… / Mover ──▶ dia
+          │        └─ Remover ──▶ [`removido`] Snackbar com "Desfazer"
+          └─ "Iniciar este treino" ──▶ Fluxo 02
+   "…" do plano ──▶ [`copiar`] Marina (adulta) ou Theo (dependente, cargas em branco) ──▶ [`copiado`]
+   Chip Theo (responsável) ──▶ [`dependente`] faixa "Treinos do Theo"
+```
+
+## Desvios e erros
+
+- Sem rede: a mudança fica pendente e o dia mostra "Não sincronizado" (FL-SAU-TREINO-05, E1).
+- Dependente com conta: vê só o próprio perfil nos Chips; "Copiar para…" oferece só ele mesmo.
+
+## Telas grandes
+
+A partir de `expanded`, a lista de dias e o detalhe do dia ficam lado a lado; a biblioteca abre como tela própria (no web, pode abrir em [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md) lateral, a decidir).
+
+## Critério para aprovar
+
+Todas as telas em `3-aprovado` e as sugestões `SAU-P-15`, `SAU-P-17` e `SAU-P-22` decididas.

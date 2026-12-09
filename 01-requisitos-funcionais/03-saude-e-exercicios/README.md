@@ -1,9 +1,9 @@
 ---
 id: MOD-SAU
 status: rascunho
-deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/_arquivo/0-prototipo-inicial]
+deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 98-prompt/2026-12-09-001-treinos-expandidos.md, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
-atualizado: 2026-12-07
+atualizado: 2026-12-09
 ---
 
 # 03-saude-e-exercicios
@@ -16,13 +16,19 @@ Módulo de saúde e exercícios (fase `VIS-FASE-2` do roadmap): treinos, objetiv
 
 Dar a cada membro um lugar para seus **treinos** e **objetivos**, e um jeito rápido de **registrar o progresso** (peso, medidas, desempenho) ligado a cada objetivo, tudo ligado à rotina da família (pedido, primeira iteração: "cadastro de treinos, cadastro de objetivos e inserir progresso para um objetivo"). O responsável gerencia os dados do dependente com autonomia total. Tudo o que existe nas telas também pode ser pedido ao assistente (`VIS-PRI-03`), dentro das permissões de quem pede.
 
+**Expansão de 2026-12-09:** a pedido do responsável, a área de treinos foi ampliada usando como referência de funcionalidades um app de musculação de mercado (JEFIT): plano com dias, biblioteca de exercícios, execução guiada com registro por série e descanso, resumo do treino e recordes. Só as funcionalidades servem de referência; marca, imagens e visual são próprios do My Family Pal. Os requisitos novos estão em rascunho e dependem das sugestões `SAU-P-15` a `SAU-P-24`.
+
 ## Escopo
 
 | Entra | Não entra (nesta fase) |
 |---|---|
-| Treinos por membro, com exercícios (séries, repetições ou duração, carga) | Biblioteca de exercícios pré-cadastrada, vídeos, instruções de execução [sugestão SAU-P-05] |
-| Plano semanal de treinos (qual treino em qual dia) | Lembretes e calendário (fase 3 do roadmap) [sugestão SAU-P-03] |
-| Registro de sessões de treino realizadas | Integração com relógios e apps de saúde (Apple Saúde, Health Connect) [sugestão SAU-P-13] |
+| Treinos por membro, com exercícios (séries, repetições ou duração, carga), **alvo por série**, superset e troca de exercício | Vídeos de execução; ilustrações animadas [sugestão SAU-P-17] |
+| **Plano de treino** com dias por dia da semana **ou em sequência** (Dia 1, Dia 2…), duração estimada | Lembretes e calendário (fase 3 do roadmap) [sugestão SAU-P-03] |
+| **Biblioteca de exercícios** (base do produto + exercícios personalizados da família), com grupos musculares e equipamento [sugestão SAU-P-17] | Integração com relógios e apps de saúde (Apple Saúde, Health Connect): frequência cardíaca e calorias [sugestão SAU-P-13] |
+| **Execução guiada** do treino: registro por série, timer de descanso, troca e inclusão de exercício na hora [sugestão SAU-P-16] | Treinar junto (duas pessoas na mesma sessão num só aparelho) [sugestão SAU-P-23] |
+| **Resumo do treino**: duração, volume, recordes, mapa muscular; **histórico por exercício** com 1RM estimado [sugestão SAU-P-18, SAU-P-19, SAU-P-21] | Compartilhar o resumo fora do app; mural de conquistas da família [sugestão SAU-P-21] |
+| Registro rápido de sessão sem execução guiada (`RF-SAU-TREINO-007`) | |
+| Copiar treino ou plano para outro membro da família [sugestão SAU-P-22] | |
 | Objetivos com valor inicial, valor-alvo e prazo opcional (peso, medidas, desempenho) | Fotos de progresso; cálculo de IMC, gordura corporal ou recomendações de saúde |
 | Registro e histórico de progresso por objetivo | Registro de peso sem objetivo [sugestão SAU-P-07] |
 | Gestão dos dados do dependente pelo responsável | Delegação e consentimento entre adultos (não há: adultos veem e editam tudo uns dos outros) (decidido em 2026-12-07, PQ-028 e PQ-144) |
@@ -54,7 +60,9 @@ Decidido em 2026-12-07 (PQ-147): o app é multi-idioma desde o início (en-US e 
 
 | Capacidade | Resumo | Requisitos |
 |---|---|---|
-| [treinos](capacidades/treinos/README.md) | Treinos com exercícios, plano semanal, sessões realizadas | `RF-SAU-TREINO-001` a `-009` |
+| [treinos](capacidades/treinos/README.md) | Treinos com exercícios, alvo por série, superset e troca; plano de treino (dias da semana ou sequência); registro rápido de sessão; cópia para outro membro | `RF-SAU-TREINO-001` a `-016` |
+| [exercicios](capacidades/exercicios/README.md) | Biblioteca de exercícios (base e personalizados), grupos musculares, histórico por exercício, 1RM estimado e recordes pessoais | `RF-SAU-EXERCICIO-001` a `-006` |
+| [execucao-de-treino](capacidades/execucao-de-treino/README.md) | Sessão guiada: registro por série, descanso, ajustes na hora, resumo e salvamento | `RF-SAU-EXECUCAO-001` a `-010` |
 | [objetivos](capacidades/objetivos/README.md) | Objetivos com valor inicial, alvo e prazo; estados; % concluído | `RF-SAU-OBJETIVO-001` a `-007` |
 | [progresso](capacidades/progresso/README.md) | Registros de progresso por objetivo, histórico e gráfico | `RF-SAU-PROGRESSO-001` a `-006` |
 
@@ -63,9 +71,15 @@ Decidido em 2026-12-07 (PQ-147): o app é multi-idioma desde o início (en-US e 
 | Termo | Definição curta | Casa da definição |
 |---|---|---|
 | Treino | Plano de exercícios de um membro (ex.: "Treino A — Peito e tríceps") | `RN-SAU-TREINO-001` |
-| Exercício | Item de um treino: nome, séries, repetições **ou** duração, carga opcional | `RN-SAU-TREINO-003` |
-| Plano semanal | Atribuição de treinos a dias da semana | `RN-SAU-TREINO-005` |
-| Sessão | Execução de um treino em uma data | `RN-SAU-TREINO-006` |
+| Exercício (do treino) | Item de um treino: exercício da biblioteca, séries com alvo por série (repetições **ou** duração, carga opcional), descanso | `RN-SAU-TREINO-003`, `-011` |
+| Exercício (da biblioteca) | Definição reutilizável: nome, grupos musculares, equipamento, tipo de registro; **base** (do produto) ou **personalizado** (da família) | `RN-SAU-EXERCICIO-001` |
+| Plano de treino | Conjunto ordenado de treinos ("dias") de um membro, no modo **dias da semana** ou **sequência** | `RN-SAU-TREINO-005`, `-010` |
+| Superset | Dois ou mais exercícios do treino feitos em sequência, com descanso só depois do último | `RN-SAU-TREINO-013` |
+| Sessão | Execução de um treino em uma data; **em andamento**, **concluída** ou **descartada** | `RN-SAU-TREINO-006`, `RN-SAU-EXECUCAO-001` |
+| Série registrada | Carga e repetições (ou duração) feitas numa série da sessão | `RN-SAU-EXECUCAO-003` |
+| Volume | Soma de carga × repetições das séries registradas | `RN-SAU-EXECUCAO-007` |
+| 1RM estimado | Carga máxima estimada para uma repetição, calculada a partir de uma série | `RN-SAU-EXERCICIO-006` |
+| Recorde pessoal | Melhor marca do membro num exercício (carga, 1RM estimado, repetições, volume) | `RN-SAU-EXERCICIO-007` |
 | Objetivo | Resultado desejado com valor inicial, alvo e prazo opcional; estados **Ativo**, **Concluído**, **Arquivado** | `RN-SAU-OBJETIVO-001`, `-005` |
 | Registro de progresso | Valor medido em uma data para um objetivo | `RN-SAU-PROGRESSO-001` |
 | % concluído | Fração do caminho entre o valor inicial e o alvo já percorrida | `RN-SAU-OBJETIVO-004` |
@@ -79,7 +93,8 @@ Termos já definidos em `00-visao/glossario` (seção 4): "meta" é reservado pa
 - Módulo `02-alimentacao`: independente; a recomposição corporal liga objetivos a metas de macros apenas pela pessoa que os usa.
 - RNF: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`, `internacionalizacao` (unidades), `usabilidade-e-acessibilidade`.
 - Arquitetura: `03-arquitetura/01-sistema/03-cqrs-e-eventos`, `03-arquitetura/01-sistema/04-dados` (dados sensíveis).
-- Design: `05-design/_arquivo/0-prototipo-inicial` (telas `Saude` (Treinos), `Objetivo`, `Assistente`).
+- Design: telas em rascunho de treinos em `05-design/telas/1-rascunho/saude-e-exercicios/` (índice [`05-design/telas/saude-e-exercicios.md`](../../05-design/telas/saude-e-exercicios.md)); `05-design/_arquivo/0-prototipo-inicial` (telas `Saude` (Treinos), `Objetivo`, `Assistente`).
+- Módulo `05-backoffice`: a curadoria do catálogo base de exercícios ainda não tem capacidade (PQ-242).
 
 ## Dados sensíveis
 
@@ -94,8 +109,8 @@ As linhas marcadas "Decidido em 2026-12-07" têm a resposta do responsável (rev
 | SAU-P-01 | Um adulto vê treinos, objetivos e progresso de outro adulto da família (inclusive administradores)? (`IDF-P-12`, `VIS-PQ-06`) | **Decidido em 2026-12-07 (PQ-028 e PQ-144):** sim, adultos veem **e editam** treinos, objetivos, progresso e medidas uns dos outros; dependentes com os responsáveis | `RN-SAU-TREINO-002`, `RN-SAU-OBJETIVO-002`, `RN-SAU-PROGRESSO-002` |
 | SAU-P-02 | Um adulto pode gerenciar treinos e objetivos de outro adulto (cenário plausível a validar: um adulto monta o plano de treino do cônjuge)? | **Decidido em 2026-12-07 (PQ-028 e PQ-144):** sem delegação; a edição entre adultos é direta e registrada com o autor | `RF-SAU-TREINO-009`, `RN-SAU-TREINO-008` |
 | SAU-P-03 | O plano semanal tem horário? Há lembretes? O protótipo mostra "Próximo treino · amanhã 18:00" | Plano por dia da semana com horário opcional; lembretes só quando o módulo de calendário/lembretes existir (fase 3) | `RF-SAU-TREINO-006`, `RN-SAU-TREINO-005` |
-| SAU-P-04 | O que o botão "Iniciar treino" faz: guia a execução, ou só registra que foi feito? | Nesta fase só registra a sessão (data, treino, duração e cargas opcionais); sem cronômetro guiado | `RF-SAU-TREINO-007`, `RN-SAU-TREINO-006` |
-| SAU-P-05 | Há biblioteca de exercícios pré-cadastrados (gerida no backoffice) ou o nome é livre? | Nome livre nesta fase; biblioteca como evolução | `RN-SAU-TREINO-003` |
+| SAU-P-04 | O que o botão "Iniciar treino" faz: guia a execução, ou só registra que foi feito? | **Revista em 2026-12-09 (pedido de expandir treinos):** substituída por SAU-P-16. Sugestão anterior: só registrar a sessão | `RF-SAU-TREINO-007`, `RN-SAU-TREINO-006` |
+| SAU-P-05 | Há biblioteca de exercícios pré-cadastrados (gerida no backoffice) ou o nome é livre? | **Revista em 2026-12-09:** substituída por SAU-P-17. Sugestão anterior: nome livre | `RN-SAU-TREINO-003` |
 | SAU-P-06 | Quais tipos de objetivo existem? O protótipo mostra peso corporal, cintura e "Correr 5 km em 28 min" | Três tipos: peso corporal (kg), medida corporal (cm; nome livre, ex.: cintura, quadril) e outro/desempenho (nome e unidade livres) | `RF-SAU-OBJETIVO-002`, `RN-SAU-OBJETIVO-002` |
 | SAU-P-07 | Dá para registrar peso ou medida sem objetivo? | Não: todo registro pertence a um objetivo; se não houver, o app e o assistente oferecem criar um | `RF-SAU-PROGRESSO-005` |
 | SAU-P-08 | Mais de um registro por dia no mesmo objetivo? | Permitido; o valor atual é o registro de data mais recente (em empate, o último criado) | `RN-SAU-PROGRESSO-003` |
@@ -105,3 +120,13 @@ As linhas marcadas "Decidido em 2026-12-07" têm a resposta do responsável (rev
 | SAU-P-12 | Excluir um objetivo apaga o histórico de progresso dele? Qual o nível de confirmação? | Apaga; a tela diz quantos registros serão apagados e oferece "Arquivar" como alternativa. Confirmação: simples se só houver o registro inicial, **reforçada** se houver outros registros (`RN-SAU-OBJETIVO-007`; já refletido no catálogo de ferramentas) | `RF-SAU-OBJETIVO-006`, `RN-SAU-OBJETIVO-007` |
 | SAU-P-13 | Integração com Apple Saúde / Health Connect e balanças inteligentes? | Fora desta fase | escopo |
 | SAU-P-14 | O assistente pode sugerir ou montar planos de treino? | Fora desta fase: ele só registra o que o usuário define | escopo |
+| SAU-P-15 | O plano de treino tem dias em **sequência** (Dia 1, Dia 2… sem dia fixo da semana), além do modo por dia da semana? | Sim: um plano ativo por membro, com modo "dias da semana" ou "sequência"; na sequência, o próximo dia é o seguinte ao último feito, voltando ao Dia 1 depois do último | `RF-SAU-TREINO-010`, `RN-SAU-TREINO-010` |
+| SAU-P-16 | "Iniciar treino" guia a execução (registro por série, descanso, resumo)? | Sim: sessão guiada com registro por série, timer de descanso e resumo; o registro rápido (`RF-SAU-TREINO-007`) continua para quem só quer marcar que fez | capacidade `execucao-de-treino` |
+| SAU-P-17 | Há biblioteca de exercícios? Quem mantém? Tem mídia? | Biblioteca **base** mantida pela equipe do produto (curadoria no backoffice, capacidade a criar) e exercícios **personalizados** da família. Cada exercício tem nome, grupos musculares (primários e secundários), equipamento e ilustração estática própria; sem vídeo nesta fase | capacidade `exercicios`, `RN-SAU-TREINO-003` |
+| SAU-P-18 | Como estimar o 1RM? | Fórmula de Epley (carga × (1 + repetições ÷ 30)), só para séries com carga e de 1 a 12 repetições; sempre exibido como "estimado" | `RN-SAU-EXERCICIO-006` |
+| SAU-P-19 | Como contar volume e carga de halteres e de peso corporal? | Carga informada **por halter** quando o equipamento é par de halteres, e o volume conta os dois; exercícios de peso corporal sem carga extra não entram no volume (entram repetições) | `RN-SAU-EXECUCAO-007`, `RN-SAU-EXERCICIO-002` |
+| SAU-P-20 | O timer de descanso funciona com o app em segundo plano? Avisa como? | Sim: aviso local (som e vibração, conforme a configuração do aparelho) quando o descanso termina; exige permissão de notificação, pedida só na primeira sessão guiada; sem permissão, o aviso é só dentro do app | `RF-SAU-EXECUCAO-004`, `RN-SAU-EXECUCAO-005` |
+| SAU-P-21 | Quais recordes pessoais existem e quem os vê? | Maior carga, maior 1RM estimado, mais repetições numa série e maior volume do exercício numa sessão. Aparecem no resumo e no histórico do exercício para quem já vê os treinos do membro; sem mural da família nem compartilhamento externo nesta fase | `RF-SAU-EXERCICIO-006`, `RN-SAU-EXERCICIO-007` |
+| SAU-P-22 | Dá para copiar um treino ou plano para outro membro da família (ex.: o casal segue o mesmo plano; o responsável adapta um plano para o filho)? | Sim, cópia independente (mudanças posteriores não se propagam), dentro das permissões de quem copia; o histórico não é copiado | `RF-SAU-TREINO-016`, `RN-SAU-TREINO-016` |
+| SAU-P-23 | Duas pessoas da família podem treinar juntas na mesma sessão, num só aparelho? | Fora desta fase: cada um registra a própria sessão | escopo |
+| SAU-P-24 | O que acontece com uma sessão em andamento se o app fecha, o aparelho fica sem rede ou a pessoa esquece de concluir? | A sessão fica salva no aparelho e é retomada ao abrir; sem atividade por 6 horas, o app oferece concluir com o que foi registrado ou descartar; nada é perdido sem a escolha da pessoa | `RF-SAU-EXECUCAO-009`, `RN-SAU-EXECUCAO-010` |

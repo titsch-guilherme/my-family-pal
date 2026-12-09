@@ -1,0 +1,30 @@
+---
+id: TELA-SAU-EXECUCAOTREINO
+status: rascunho
+modulo: saude-e-exercicios
+componentes: [Button, IconButton, Chip, Banner, ListItem, TopBar, NavigationRail, Sheet, EmptyState, StepProgress, SetRow, RestTimer]
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/telas/saude-e-exercicios.md]
+afeta: [app-android, app-ios, web-app]
+atualizado: 2026-12-09
+---
+
+# Execução guiada do treino
+
+Protótipo: [`ExecucaoTreino.dc.html`](ExecucaoTreino.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). **Rascunho**: ainda não está pronto para revisão.
+
+| | |
+|---|---|
+| Estados (`?state=`) | `serie`, `permissao`, `descanso`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar` |
+| Tamanhos de tela | Tela cheia de tarefa no celular (sem TabBar, para não sair sem querer); a partir de `expanded`, coluna lateral com a lista de exercícios e as séries feitas; botão principal alinhado à direita a partir do foldable |
+| Requisitos | RF-SAU-EXECUCAO-001 a -006, -009, -010; RF-SAU-EXERCICIO-005 (histórico na hora), -006 (selo de recorde) |
+| Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [StepProgress](../../../../design-system/componentes/1-rascunho/StepProgress/README.md), [SetRow](../../../../design-system/componentes/1-rascunho/SetRow/README.md), [RestTimer](../../../../design-system/componentes/1-rascunho/RestTimer/README.md) |
+
+Um exercício por vez. Em cima, a barra segmentada (StepProgress) e o rótulo "Exercício 4 de 7". O cabeçalho mostra equipamento, músculos e o **1RM estimado** da última vez. Chips para descanso, histórico e nota; a nota da última vez aparece logo acima das séries. A série atual fica em destaque (abeto claro), com os valores sugeridos prontos para "Registrar série" num toque (`RNF-USAB-010`). Depois do registro, o **RestTimer** (sálvia escura: pausa, não urgência) sobe acima da ActionDock com −15 s e +15 s, e o botão principal vira "Pular descanso". A permissão de notificação é explicada numa folha antes do pedido do sistema, só na primeira sessão (`SAU-P-20`). Quando o responsável conduz o treino do dependente, uma faixa `info` fixa diz "Treino do Theo · registrado por você".
+
+Visão do módulo, rastreabilidade e pontos a confirmar: [`saude-e-exercicios.md`](../../../saude-e-exercicios.md).
+
+## Critério para aprovar
+
+- Todos os componentes acima estão em `design-system/componentes/3-aprovado/` (os de treinos ainda estão em `1-rascunho`).
+- Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos de tela.
+- As sugestões marcadas "a confirmar" foram decididas pelo responsável.

@@ -3,14 +3,40 @@ id: VAL-MOD-SAU
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # Validações — 03-saude-e-exercicios
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 0 de 22 RFs; a revalidar: 0.
+Registros: 0 de 45 RFs; a revalidar: 0.
+
+### `execucao-de-treino`
+
+| RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
+|---|---|---|---|---|---|
+| RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | não iniciado | — | — | — |
+| RF-SAU-EXECUCAO-002 | Registrar série | não iniciado | — | — | — |
+| RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | não iniciado | — | — | — |
+| RF-SAU-EXECUCAO-004 | Timer de descanso | não iniciado | — | — | — |
+| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | não iniciado | — | — | — |
+| RF-SAU-EXECUCAO-006 | Anotações da sessão | não iniciado | — | — | — |
+| RF-SAU-EXECUCAO-007 | Resumo do treino concluído | não iniciado | — | — | — |
+| RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | não iniciado | — | — | — |
+| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | não iniciado | — | — | — |
+| RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | não iniciado | — | — | — |
+
+### `exercicios`
+
+| RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
+|---|---|---|---|---|---|
+| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | não iniciado | — | — | — |
+| RF-SAU-EXERCICIO-002 | Ver exercício | não iniciado | — | — | — |
+| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | não iniciado | — | — | — |
+| RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | não iniciado | — | — | — |
+| RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | não iniciado | — | — | — |
+| RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | não iniciado | — | — | — |
 
 ### `objetivos`
 
@@ -48,3 +74,10 @@ Registros: 0 de 22 RFs; a revalidar: 0.
 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | não iniciado | — | — | — |
 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | não iniciado | — | — | — |
 | RF-SAU-TREINO-009 | Adulto vê e edita os treinos de outro adulto (sem delegação) | não iniciado | — | — | — |
+| RF-SAU-TREINO-010 | Plano de treino com dias em sequência | não iniciado | — | — | — |
+| RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | não iniciado | — | — | — |
+| RF-SAU-TREINO-012 | Reordenar exercícios do treino | não iniciado | — | — | — |
+| RF-SAU-TREINO-013 | Agrupar exercícios em superset | não iniciado | — | — | — |
+| RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | não iniciado | — | — | — |
+| RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | não iniciado | — | — | — |
+| RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | não iniciado | — | — | — |

@@ -3,7 +3,7 @@ id: QUAL-RASTREABILIDADE
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
 afeta: [06-qualidade/estrategia-de-testes, 06-qualidade/validacoes, 07-devops/ci-cd, .github]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # Rastreabilidade
@@ -17,7 +17,7 @@ Matriz que liga **requisito → quem o implementa → contrato → qualidade exi
 - **Componentes:** `and` = `app-android`, `ios` = `app-ios`, `web` = `web-app`, `id-fam` = serviço `identidade-família` (`servicos-cqrs`), `agente` = `api-agente`, `land` = `landing-page` (página `/invite/{token}`), `espera` = `servico-lista-de-espera` (proposto no ADR-0037, condicional à PQ-009), `ali` = `servico-alimentacao`, `sau` = `servico-saude`, `admin` = `web-admin-app`, `apps` = `and, ios, web`.
 - **RNF:** IDs de `02-requisitos-nao-funcionais/`. RNF transversais a quase todas as linhas (`RNF-SEG-008`, `RNF-OBS-001`, `RNF-OBS-003`, `RNF-USAB-001`, `RNF-USAB-003`, `RNF-COMPAT-004`) valem para tudo e são citados só onde pesam mais.
 - **ADRs:** todos `proposto`. Os que valem para todas as linhas: ADR-0006 (Lambda), ADR-0016 (TypeScript), ADR-0018 (contratos), ADR-0020 (DynamoDB).
-- **Tela:** número, nome e estado (`?state=`) da tela em `05-design/telas/identidade-e-familia.md` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Dependente, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite, 12 Termos, 13 InicioDependente), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/_arquivo/0-prototipo-inicial/`. `n/p` = não prototipada.
+- **Tela:** número, nome e estado (`?state=`) da tela em `05-design/telas/identidade-e-familia.md` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Dependente, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite, 12 Termos, 13 InicioDependente), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/_arquivo/0-prototipo-inicial/`; `R1 <Tela>` = tela em rascunho em `05-design/telas/1-rascunho/<modulo>/<Tela>/` (treinos, desde 2026-12-09). `n/p` = não prototipada.
 
 Fluxo de uso: ao implementar um RF, **não edite a coluna "Teste" à mão**. Crie o registro do RF em [`../validacoes/`](../validacoes/README.md) com `validacao.py novo <RF>`. Nele, cada cenário Gherkin aponta o teste em `codigo/`, onde ele roda (`CI <workflow>` ou `Local <dispositivo>`) e a execução, com o SHA, o resultado e o run da CI ou o `PR #<n>` com a evidência. Depois rode `validacao.py indice <modulo> --matriz` para atualizar esta coluna. Processo completo em [`validacoes` → Processo](../validacoes/README.md#processo-sempre-que-um-requisito-for-implementado-e-validado).
 
@@ -235,6 +235,39 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada [sugestão SAU-P-04] | and, ios, web, sau, agente | pendente (cat. sau); `log_workout_session` | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude | NI |
 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | and, ios, web, sau, agente | pendente (cat. sau); ferramentas de treino com autorização `guardian` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
 | RF-SAU-TREINO-009 | Gerenciar treinos de outro adulto por delegação [sugestão SAU-P-02] | sau, agente | pendente (cat. sau; depende de SAU-P-02) | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | NI |
+| RF-SAU-TREINO-010 | Plano de treino com dias em sequência [sugestão SAU-P-15] | and, ios, web, sau, agente | pendente (cat. sau); `get_workout_plan`, `set_workout_plan` | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-011 | Alvo por série | and, ios, web, sau, agente | pendente (cat. sau); `update_workout` | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-012 | Reordenar exercícios do treino | and, ios, web, sau, agente | pendente (cat. sau); `update_workout` | RNF-USAB-010 | ADR-0018 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-013 | Agrupar exercícios em superset | and, ios, web, sau, agente | pendente (cat. sau); `update_workout` | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente [sugestão SAU-P-17] | and, ios, web, sau, agente | pendente (cat. sau); `search_exercises`, `update_workout` | RNF-CQRS-DESEMP-001 | ADR-0018 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | and, ios, web, sau, agente | pendente (cat. sau); `update_workout` | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família [sugestão SAU-P-22] | and, ios, web, sau, agente | pendente (cat. sau); `copy_workout` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0017 | R1 TreinosPlano | NI |
+
+#### Exercícios (`exercicios`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca [sugestão SAU-P-17] | and, ios, web, sau, agente | pendente (cat. sau); `search_exercises` | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020 | R1 BibliotecaExercicios | NI |
+| RF-SAU-EXERCICIO-002 | Ver exercício | and, ios, web, sau, agente | pendente (cat. sau); `get_exercise` | RNF-CQRS-DESEMP-001 | ADR-0020 | R1 BibliotecaExercicios | NI |
+| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família [sugestão SAU-P-17] | and, ios, web, sau, agente | pendente (cat. sau); `create_custom_exercise` | RNF-CQRS-SEG-001 | ADR-0018 | R1 BibliotecaExercicios | NI |
+| RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | and, ios, web, sau, agente | pendente (cat. sau); `update_custom_exercise`, `delete_custom_exercise` | RNF-AGENTE-SEG-007 | ADR-0017 | R1 BibliotecaExercicios | NI |
+| RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro [sugestão SAU-P-18] | and, ios, web, sau, agente | pendente (cat. sau); `get_exercise_history` | RNF-CQRS-DESEMP-001, RNF-USAB-008 | ADR-0020 | R1 BibliotecaExercicios | NI |
+| RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício [sugestão SAU-P-21] | and, ios, web, sau, agente | pendente (cat. sau); `list_personal_records` | RNF-CQRS-CONS-001 | ADR-0020 | R1 ResumoTreino | NI |
+
+#### Execução de treino (`execucao-de-treino`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-SAU-EXECUCAO-001 | Iniciar sessão guiada [sugestão SAU-P-16] | and, ios, web, sau, agente | pendente (cat. sau); `start_workout_session`, `get_active_workout_session` | RNF-USAB-010 | ADR-0018 | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-002 | Registrar série | and, ios, web, sau, agente | pendente (cat. sau); `log_workout_set` | RNF-USAB-010, RNF-DISP-007 | ADR-0018 | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | and, ios, web, sau, agente | pendente (cat. sau); `log_workout_set` | RNF-USAB-010 | ADR-0018 | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-004 | Timer de descanso [sugestão SAU-P-20] | and, ios, web, sau, agente | pendente (cat. sau); sem contrato (local no app) | RNF-USAB-010 | n/a | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | and, ios, web, sau, agente | pendente (cat. sau); sem contrato até salvar (local no app) | RNF-USAB-010 | n/a | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-006 | Anotações da sessão | and, ios, web, sau, agente | pendente (cat. sau); `finish_workout_session` | RNF-CQRS-SEG-001 | ADR-0018 | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-007 | Resumo do treino concluído [sugestão SAU-P-19, SAU-P-21] | and, ios, web, sau, agente | pendente (cat. sau); `finish_workout_session` | RNF-CQRS-CONS-001 | ADR-0020 | R1 ResumoTreino | NI |
+| RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | and, ios, web, sau, agente | pendente (cat. sau); `finish_workout_session`, `discard_workout_session`, `update_workout` | RNF-CQRS-DISP-001, RNF-AGENTE-SEG-007 | ADR-0017, ADR-0018 | R1 ResumoTreino | NI |
+| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida [sugestão SAU-P-24] | and, ios, web, sau, agente | pendente (cat. sau); `finish_workout_session` (idempotente) | RNF-DISP-007, RNF-ANDROID-DISP-001 | ADR-0018 | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | and, ios, web, sau, agente | pendente (cat. sau); ferramentas de execução com autorização `guardian` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 ExecucaoTreino | NI |
 
 #### Progresso (`progresso`)
 

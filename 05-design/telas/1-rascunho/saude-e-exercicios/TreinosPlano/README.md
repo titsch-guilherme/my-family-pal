@@ -1,0 +1,30 @@
+---
+id: TELA-SAU-TREINOSPLANO
+status: rascunho
+modulo: saude-e-exercicios
+componentes: [Button, IconButton, Chip, Avatar, Badge, Banner, ListItem, EmptyState, TopBar, TabBar, NavigationRail, ActionDock, SegmentedControl, Sheet, Field, Checkbox, Snackbar, SetRow]
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/telas/saude-e-exercicios.md]
+afeta: [app-android, app-ios, web-app]
+atualizado: 2026-12-09
+---
+
+# Treinos: plano e dias
+
+Protótipo: [`TreinosPlano.dc.html`](TreinosPlano.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). **Rascunho**: ainda não está pronto para revisão.
+
+| | |
+|---|---|
+| Estados (`?state=`) | `visaoGeral`, `dia`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `dependente`, `vazio` |
+| Tamanhos de tela | `compact` com Segmented Control entre Visão geral e Dia; a partir de `expanded` (840), lista de dias e detalhe do dia lado a lado; NavigationRail a partir do foldable |
+| Requisitos | RF-SAU-TREINO-001, -002, -005, -006, -008, -010 a -016; RF-SAU-EXECUCAO-009 (faixa de treino em andamento) |
+| Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [SegmentedControl](../../../../design-system/componentes/2-em-revisao/SegmentedControl/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [SetRow](../../../../design-system/componentes/1-rascunho/SetRow/README.md) |
+
+Seletor de membro no topo (Chips com avatar: Você, Marina, Theo), porque adultos veem e montam os treinos uns dos outros e o responsável monta os do dependente (PQ-028, `RN-SAU-TREINO-002`). O plano fica num cartão em `module-saude-bg`; o **próximo dia** tem contorno de ação e o Badge "Próximo" (sálvia). Supersets aparecem ligados por uma régua lateral em `module-saude-fg` com o rótulo "Superset · descanso depois do segundo". Arrastar tem alternativa por menu ("Mover para cima/baixo", `RN-SAU-TREINO-012`). Remover exercício não pede confirmação: Snackbar com "Desfazer". Copiar plano é um diálogo que diz que a cópia é independente e que, para dependente, as cargas vão em branco.
+
+Visão do módulo, rastreabilidade e pontos a confirmar: [`saude-e-exercicios.md`](../../../saude-e-exercicios.md).
+
+## Critério para aprovar
+
+- Todos os componentes acima estão em `design-system/componentes/3-aprovado/` (os de treinos ainda estão em `1-rascunho`).
+- Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos de tela.
+- As sugestões marcadas "a confirmar" foram decididas pelo responsável.

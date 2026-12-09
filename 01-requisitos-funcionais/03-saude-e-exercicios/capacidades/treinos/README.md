@@ -3,14 +3,14 @@ id: CAP-SAU-TREINO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
-atualizado: 2026-12-07
+atualizado: 2026-12-09
 ---
 
 # treinos
 
 ## Resumo
 
-Cadastro dos **treinos** de um membro (exercícios com séries, repetições ou duração e carga), plano semanal (qual treino em qual dia) e registro das sessões realizadas. O responsável gerencia os treinos do dependente. **Dado de saúde.**
+Cadastro dos **treinos** de um membro (exercícios da biblioteca com séries, alvo por série, descanso e superset), **plano de treino** (por dia da semana ou em sequência: Dia 1, Dia 2…), registro rápido das sessões realizadas e cópia de treinos entre membros da família. A execução guiada fica em [`execucao-de-treino`](../execucao-de-treino/README.md) e a biblioteca em [`exercicios`](../exercicios/README.md). O responsável gerencia os treinos do dependente. **Dado de saúde.**
 
 ## Atores
 
@@ -29,6 +29,13 @@ Membro adulto e administrador (os próprios treinos), responsável (treinos do d
 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | protótipo `Saude` ("Iniciar treino", "feito há 3 dias"); [sugestão SAU-P-04] | rascunho |
 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | pedido (iteração 3) | rascunho |
 | RF-SAU-TREINO-009 | Adulto vê e edita os treinos de outro adulto (sem delegação) | (decidido em 2026-12-07, PQ-028 e PQ-144) | rascunho |
+| RF-SAU-TREINO-010 | Plano de treino com dias em sequência | pedido (2026-12-09, referência JEFIT: plano com "Day 1…N"); [sugestão SAU-P-15] | rascunho |
+| RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | pedido (2026-12-09, referência: "4 × 6, 5, 5, 5") | rascunho |
+| RF-SAU-TREINO-012 | Reordenar exercícios do treino | pedido (2026-12-09, referência: arrastar para reordenar) | rascunho |
+| RF-SAU-TREINO-013 | Agrupar exercícios em superset | pedido (2026-12-09, referência: ação "Superset") | rascunho |
+| RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | pedido (2026-12-09, referência: ação "Swap"); [sugestão SAU-P-17] | rascunho |
+| RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | pedido (2026-12-09, referência: "Est. 58m", "Rest timer 01:30") | rascunho |
+| RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | derivado (contexto familiar); [sugestão SAU-P-22] | rascunho |
 
 ## Documentos
 
@@ -39,8 +46,9 @@ Membro adulto e administrador (os próprios treinos), responsável (treinos do d
 
 ## Relações
 
-- Design: `05-design/_arquivo/0-prototipo-inicial/Saude.dc.html` (segmento Treinos: plano da semana A/B/C, próximo treino, exercícios, "Iniciar treino", "Editar", "Meus treinos", "Novo treino").
+- Design (rascunho, 2026-12-09): [`TreinosPlano`](../../../../05-design/telas/1-rascunho/saude-e-exercicios/TreinosPlano/README.md) e fluxo [`01-montar-plano`](../../../../05-design/fluxos/1-rascunho/saude-e-exercicios/01-montar-plano/README.md).
+- Design arquivado: `05-design/_arquivo/0-prototipo-inicial/Saude.dc.html` (segmento Treinos: plano da semana A/B/C, próximo treino, exercícios, "Iniciar treino", "Editar", "Meus treinos", "Novo treino").
 - Matriz de permissões: `01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio`.
 - **Dado sensível (saúde; dependentes):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 - Futuro: calendário e lembretes (`01-requisitos-funcionais/README.md`, módulos futuros).
-- Perguntas em aberto: `SAU-P-03` a `SAU-P-05` (`SAU-P-01` e `SAU-P-02` decididas, PQ-028) no [README do módulo](../../README.md#perguntas-em-aberto).
+- Perguntas em aberto: `SAU-P-03`, `SAU-P-15`, `SAU-P-17`, `SAU-P-22` (`SAU-P-04` e `SAU-P-05` revistas em 2026-12-09) (`SAU-P-01` e `SAU-P-02` decididas, PQ-028) no [README do módulo](../../README.md#perguntas-em-aberto).

@@ -1,0 +1,268 @@
+---
+id: HU-SAU-EXECUCAO
+status: rascunho
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
+afeta: [app-android, app-ios, web-app, servico-saude]
+atualizado: 2026-12-09
+---
+
+# historias-de-usuario — execucao-de-treino
+
+Dado de saúde: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`. Telas em rascunho: [`ExecucaoTreino`](../../../../../05-design/telas/1-rascunho/saude-e-exercicios/ExecucaoTreino/README.md) e [`ResumoTreino`](../../../../../05-design/telas/1-rascunho/saude-e-exercicios/ResumoTreino/README.md).
+
+### RF-SAU-EXECUCAO-001 — Iniciar sessão guiada [sugestão SAU-P-16]
+
+**Como** membro, **quero** iniciar o treino do dia e ser guiado exercício por exercício, **para** não precisar lembrar de séries e cargas.
+
+- Origem: pedido (2026-12-09). Regras: `RN-SAU-EXECUCAO-001`, `-002`. Fluxo: `FL-SAU-EXECUCAO-01`.
+
+```gherkin
+Cenário: Iniciar o próximo dia do plano
+  Dado que o próximo dia do plano de Guilherme é "Puxar 1"
+  Quando ele toca em "Iniciar treino"
+  Então a sessão começa no primeiro exercício de "Puxar 1"
+  E a barra de progresso mostra um segmento por exercício
+
+Cenário: Iniciar outro treino
+  Quando o usuário abre "Pernas 1" e toca em "Iniciar este treino"
+  Então a sessão começa com "Pernas 1", mesmo que não seja o próximo do plano
+
+Cenário: Treino livre
+  Quando o usuário escolhe "Treino livre"
+  Então a sessão começa vazia e o primeiro passo é "Adicionar exercício"
+
+Cenário: Já há uma sessão em andamento
+  Dado que o membro tem uma sessão em andamento
+  Quando toca em "Iniciar treino"
+  Então o app oferece "Continuar a sessão" ou "Descartar e começar outra"
+```
+
+### RF-SAU-EXECUCAO-002 — Registrar série
+
+**Como** membro, **quero** confirmar cada série com a carga e as repetições que fiz, **para** registrar o treino real com poucos toques.
+
+- Origem: pedido (2026-12-09; referência "Log Set", carga "por halter"). Regras: `RN-SAU-EXECUCAO-003`, `-004`; `RN-SAU-EXERCICIO-002`.
+
+```gherkin
+Cenário: Valores sugeridos
+  Dado que o alvo da série 1 do "Pullover com halter" é 12 repetições e a última sessão usou 14 kg
+  Então a série 1 aparece com 14 kg por halter e 12 repetições, prontos para confirmar
+
+Cenário: Registrar com um toque
+  Quando o usuário toca em "Registrar série"
+  Então a série 1 fica marcada como feita com 14 kg × 12
+  E a série 2 passa a ser a atual
+  E o descanso começa (RF-SAU-EXECUCAO-004)
+
+Cenário: Ajustar antes de registrar
+  Quando o usuário muda as repetições para 10 e registra
+  Então a série 1 fica 14 kg × 10
+
+Cenário: Peso corporal
+  Dado o exercício "Barra fixa" com registro "só repetições"
+  Então a série mostra só a coluna de repetições
+
+Cenário: Corrigir série já registrada
+  Quando o usuário toca numa série já feita e muda a carga
+  Então a série é atualizada e o volume e os recordes da sessão são recalculados
+```
+
+### RF-SAU-EXECUCAO-003 — Ajustar séries durante a sessão
+
+**Como** membro, **quero** acrescentar ou tirar séries na hora, **para** acompanhar como me sinto no dia.
+
+- Origem: pedido (2026-12-09). Regras: `RN-SAU-EXECUCAO-004`, `-006`.
+
+```gherkin
+Cenário: Acrescentar série
+  Quando o usuário toca em "Adicionar série"
+  Então surge uma série nova com os valores da última série
+
+Cenário: Remover série
+  Quando o usuário remove uma série ainda não feita
+  Então ela some da sessão, sem confirmação, com "Desfazer" no Snackbar
+
+Cenário: O treino não muda sozinho
+  Então acrescentar ou remover séries vale só para esta sessão, até o usuário escolher atualizar o treino ao salvar (RF-SAU-EXECUCAO-008)
+```
+
+### RF-SAU-EXECUCAO-004 — Timer de descanso [sugestão SAU-P-20]
+
+**Como** membro, **quero** que o descanso comece sozinho depois de cada série e me avise quando acabar, **para** manter o ritmo do treino.
+
+- Origem: pedido (2026-12-09; referência descanso com "−15s", "+15s" e "Pular descanso"). Regras: `RN-SAU-EXECUCAO-005`; `RN-SAU-TREINO-013`, `-015`.
+
+```gherkin
+Cenário: Descanso automático
+  Dado que o descanso do exercício é 60 segundos
+  Quando o usuário registra uma série
+  Então o painel de descanso aparece com 01:00 contando para baixo
+
+Cenário: Ajustar e pular
+  Quando o usuário toca em "+15 s"
+  Então o tempo restante aumenta 15 segundos
+  Quando toca em "Pular descanso"
+  Então o painel some e a próxima série fica pronta
+
+Cenário: Fim do descanso com o app em segundo plano
+  Dado que o usuário permitiu notificações
+  E o app está em segundo plano
+  Quando o descanso termina
+  Então o aparelho mostra o aviso "Descanso acabou: série 3 de Pullover com halter"
+
+Cenário: Superset
+  Dado um superset de "Rosca direta" e "Tríceps corda"
+  Quando o usuário registra a série da rosca
+  Então o descanso não começa e o app vai para o tríceps
+  E depois da série do tríceps o descanso começa
+
+Cenário: Movimento reduzido
+  Dado que o sistema pede movimento reduzido
+  Então o contador muda sem animação e o fim do descanso é anunciado ao leitor de tela
+```
+
+### RF-SAU-EXECUCAO-005 — Navegar, trocar, adicionar e pular exercícios durante a sessão
+
+**Como** membro, **quero** mudar a ordem, trocar um exercício quando o aparelho está ocupado ou acrescentar um que não estava no plano, **para** seguir treinando sem perder o registro.
+
+- Origem: pedido (2026-12-09; referência barra de progresso por exercício, "Swap" e "Add exercise"). Regras: `RN-SAU-EXECUCAO-006`; `RN-SAU-TREINO-014`.
+
+```gherkin
+Cenário: Ir para outro exercício
+  Quando o usuário toca no quarto segmento da barra de progresso
+  Então vai para o quarto exercício, e o que estava em andamento fica guardado
+
+Cenário: Trocar na hora
+  Quando o usuário escolhe "Trocar" em "Remada curvada com barra"
+  Então escolhe um equivalente na biblioteca e a sessão segue com ele
+  E o treino original não muda
+
+Cenário: Adicionar exercício na hora
+  Quando o usuário escolhe "Adicionar exercício" e escolhe "Encolhimento com halteres"
+  Então o exercício entra depois do atual, com 3 séries
+
+Cenário: Pular exercício
+  Quando o usuário escolhe "Pular exercício"
+  Então o segmento fica marcado como pulado e o app vai para o próximo
+```
+
+### RF-SAU-EXECUCAO-006 — Anotações da sessão
+
+**Como** membro, **quero** anotar algo sobre um exercício ou o treino, **para** lembrar na próxima vez (ex.: "banco no furo 3", "ombro incomodou").
+
+- Origem: pedido (2026-12-09; referência botão de nota). Regras: `RN-SAU-EXECUCAO-009`.
+
+```gherkin
+Cenário: Nota do exercício
+  Quando o usuário escreve "banco no furo 3" na nota do "Supino inclinado"
+  Então a nota fica na sessão
+  E aparece na próxima sessão desse exercício como "Nota da última vez"
+
+Cenário: Nota geral
+  Quando o usuário escreve uma nota no resumo
+  Então ela fica guardada com a sessão
+```
+
+### RF-SAU-EXECUCAO-007 — Resumo do treino concluído [sugestão SAU-P-19, SAU-P-21]
+
+**Como** membro, **quero** ver um resumo do que fiz ao terminar, **para** sentir o progresso e conferir antes de salvar.
+
+- Origem: pedido (2026-12-09; referência "Workout Complete": duração, volume, recordes, mapa muscular, lista de séries). Regras: `RN-SAU-EXECUCAO-007`, `-008`; `RN-SAU-EXERCICIO-006`, `-007`.
+
+```gherkin
+Cenário: Resumo
+  Quando o usuário toca em "Concluir treino" com todas as séries feitas
+  Então vê o resumo com duração, volume, número de séries e número de recordes
+  E vê o mapa muscular com os grupos primários em destaque e os secundários em tom mais claro
+  E vê cada exercício com as séries (carga × repetições) e o 1RM estimado
+
+Cenário: Recordes em destaque
+  Dado que a sessão teve 2 recordes
+  Então o resumo mostra "2 recordes" com o selo de conquista
+  E cada série recordista mostra o selo "Recorde"
+
+Cenário: Séries não feitas
+  Dado que faltam 3 séries
+  Quando o usuário toca em "Concluir treino"
+  Então o app pergunta "Concluir com 18 de 21 séries?" com "Concluir" e "Voltar ao treino"
+
+Cenário: Volume com halteres
+  Dado 3 séries de 14 kg × 12 por halter no "Pullover com halter" (par)
+  Então o volume desse exercício é 14 × 12 × 2 × 3 = 1.008 kg
+```
+
+### RF-SAU-EXECUCAO-008 — Salvar ou descartar a sessão e atualizar o treino
+
+**Como** membro, **quero** salvar a sessão e, se quiser, levar as mudanças do dia para o treino, **para** que a próxima vez já comece certo.
+
+- Origem: pedido (2026-12-09; referência "End & Save Workout" e lixeira). Regras: `RN-SAU-EXECUCAO-006`, `-008`.
+
+```gherkin
+Cenário: Salvar
+  Quando o usuário toca em "Salvar treino"
+  Então a sessão fica concluída, o plano avança para o próximo dia e a lista mostra "feito hoje"
+
+Cenário: Atualizar o treino com as mudanças
+  Dado que na sessão o usuário trocou um exercício e acrescentou uma série
+  Quando marca "Atualizar o treino com essas mudanças" e salva
+  Então o treino passa a ter o exercício trocado e a série a mais
+
+Cenário: Atualizar as cargas alvo
+  Quando marca "Usar as cargas de hoje como alvo"
+  Então as cargas alvo do treino passam a ser as registradas hoje
+
+Cenário: Descartar
+  Quando o usuário toca em "Descartar" e confirma
+  Então nada da sessão é guardado e o plano não avança
+
+Cenário: Sem séries
+  Dado que nenhuma série foi registrada
+  Então "Salvar treino" fica indisponível e o app oferece só "Descartar"
+```
+
+### RF-SAU-EXECUCAO-009 — Retomar sessão interrompida [sugestão SAU-P-24]
+
+**Como** membro, **quero** que a sessão continue de onde parei se o app fechar ou a rede cair, **para** não perder séries registradas.
+
+- Origem: derivado. Regras: `RN-SAU-EXECUCAO-010`; `RNF-DISP-007`.
+
+```gherkin
+Cenário: App fechado
+  Dado uma sessão em andamento com 9 séries registradas
+  Quando o app é fechado e aberto de novo
+  Então a sessão reabre no mesmo exercício, com as 9 séries e o descanso que restava
+
+Cenário: Sem rede
+  Dado que o aparelho está sem rede
+  Quando o usuário registra séries e salva o treino
+  Então a sessão fica salva no aparelho como "Não sincronizada" e é enviada quando a rede voltar
+
+Cenário: Sessão esquecida
+  Dado uma sessão sem atividade há 6 horas
+  Quando o usuário abre o app
+  Então o app pergunta "Concluir com o que foi registrado" ou "Descartar"
+```
+
+### RF-SAU-EXECUCAO-010 — Sessão guiada de um dependente
+
+**Como** responsável, **quero** conduzir o treino do meu filho no meu celular e registrar as séries no perfil dele, **para** acompanhar o treino de quem ainda não tem conta.
+
+- Origem: derivado do contexto familiar (2026-12-09). Regras: `RN-SAU-EXECUCAO-011`; `RN-SAU-TREINO-002`; `RN-IDF-MEMBRO-005`.
+
+```gherkin
+Cenário: Responsável conduz
+  Dado que "Ana" é responsável pelo "Theo"
+  Quando abre o perfil do Theo > Treinos e toca em "Iniciar treino"
+  Então a sessão é do Theo, com a faixa "Treino do Theo" visível durante toda a execução
+  E a sessão salva registra Ana como quem registrou
+
+Cenário: Dependente com conta
+  Dado que "Lia" é dependente com conta vinculada
+  Então ela inicia e salva as próprias sessões
+  E não pode excluir sessões já salvas (RN-SAU-EXECUCAO-011)
+
+Cenário: Sessões simultâneas na família
+  Dado que Guilherme está com uma sessão em andamento
+  Quando Marina inicia a dela no próprio celular
+  Então as duas sessões seguem independentes
+```

@@ -35,7 +35,9 @@ O `README.md` de cada fluxo lista, no front matter, as telas de que depende (`te
 | [01. Visitante até o app](3-aprovado/landing-page/01-visitante-ate-o-app/README.md) (rascunho) | Landing-page |
 | [02. Cookies, idioma e endereços](3-aprovado/landing-page/02-cookies-e-idioma/README.md) (rascunho) | Landing-page |
 | [03. Lista de espera](3-aprovado/landing-page/03-lista-de-espera/README.md) (rascunho) | Landing-page |
-| Cardápio, receitas, alimentos, saúde, assistente (sem fluxo ainda; só o esboço do [protótipo inicial](../_arquivo/0-prototipo-inicial/README.md)) | Alimentação, Saúde, Assistente |
+| [01. Montar o plano de treino](1-rascunho/saude-e-exercicios/01-montar-plano/README.md) (rascunho) | Saúde e exercícios |
+| [02. Fazer um treino guiado](1-rascunho/saude-e-exercicios/02-fazer-treino-guiado/README.md) (rascunho) | Saúde e exercícios |
+| Cardápio, receitas, alimentos, objetivos e progresso, assistente (sem fluxo ainda; só o esboço do [protótipo inicial](../_arquivo/0-prototipo-inicial/README.md)) | Alimentação, Saúde, Assistente |
 
 A etapa de cada fluxo é a pasta onde ele está (aparece no próprio link). Para a lista sempre atual, rode `python3 -I 05-design/_ferramentas/design_status.py listar`.
 

@@ -3,7 +3,7 @@ id: FL-SAU-TREINO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-07
+atualizado: 2026-12-09
 ---
 
 # fluxos — treinos
@@ -68,3 +68,25 @@ atualizado: 2026-12-07
 1. No detalhe, "Excluir".
 2. Confirmação simples ("As sessões já registradas serão mantidas").
 3. O treino sai da lista e do plano semanal.
+
+### FL-SAU-TREINO-05 — Montar o plano de treino e os dias
+
+- Ator principal: dono do plano, outro adulto ou responsável.
+- Requisitos: RF-SAU-TREINO-010 a -015.
+- Design: [`01-montar-plano`](../../../../../05-design/fluxos/1-rascunho/saude-e-exercicios/01-montar-plano/README.md).
+
+**Caminho feliz**
+1. Em Saúde > Treinos, o usuário vê o plano ativo na **Visão geral**: cada dia com número, nome, duração estimada, número de exercícios e há quanto tempo foi feito; o próximo dia em destaque.
+2. Toca num dia e vê o **Detalhe do dia**: exercícios na ordem, com alvos por série e supersets.
+3. Arrasta para reordenar, ou abre o menu de um exercício: **Trocar**, **Superset**, **Mover**, **Remover**.
+4. "Adicionar exercício" abre a biblioteca ([`FL-SAU-EXERCICIO-01`](../../exercicios/fluxos/README.md)).
+5. Ajusta séries, alvos e descanso; a duração estimada se atualiza.
+6. As mudanças são salvas a cada ação, com "Desfazer" no Snackbar.
+
+**Alternativos**
+- A1 — sem plano: estado vazio com "Criar plano" (nome e modo) e "Criar treino avulso".
+- A2 — "Copiar para…": escolhe o membro; confirmação simples dizendo que a cópia é independente (`RN-SAU-TREINO-016`).
+- A3 — remover exercício: sai da lista com "Desfazer" no Snackbar; sem diálogo.
+
+**Erros**
+- E1 — falha de rede: a mudança fica pendente no aparelho e é reenviada; o dia mostra "Não sincronizado".

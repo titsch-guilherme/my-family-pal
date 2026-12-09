@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # Resumo do estado do projeto
@@ -48,7 +48,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 
 ## Pendências abertas
 
-- **Perguntas ao responsável:** `08-governanca/backlog/perguntas-em-aberto.md`: 231 perguntas (PQ-001 a PQ-231). 33 respondidas e 6 adiadas; as demais seguem abertas ou encaminhadas e estão agrupadas por fase e prioridade em `decisoes-adiadas.md` §3. As 10 mais urgentes estão no topo do registro (PQ-148 `nodejs26.x` em `us-east-1`, PQ-191, PQ-180, PQ-182, PQ-188 …).
+- **Perguntas ao responsável:** `08-governanca/backlog/perguntas-em-aberto.md`: 248 perguntas (PQ-001 a PQ-248). 33 respondidas e 6 adiadas; as demais seguem abertas ou encaminhadas e estão agrupadas por fase e prioridade em `decisoes-adiadas.md` §3. As 10 mais urgentes estão no topo do registro (PQ-148 `nodejs26.x` em `us-east-1`, PQ-191, PQ-180, PQ-182, PQ-188 …).
 - **Decisões adiadas:** `09-memoria-multi-sessao/decisoes-adiadas.md`. **Confira os gatilhos antes de começar qualquer componente, épico ou fase.**
 - **Código pendente da iteração 07:** check da landing aceitar GA4 pós-consentimento; criar `.github/workflows/*.yml`, scripts do ambiente local e `codigo/infra/envs/*`; alinhar as portas do ADR-0035.
 - **Validação:** todo RF implementado ganha registro em `06-qualidade/validacoes/` (`/validar-requisito`); falta ligar `validacao.py verificar` no `ci-docs` e gerar o status dos RNF a partir de `validacoes/rnf/` (iteração 13).
@@ -58,7 +58,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 - **Pesquisas:** PoC do AgentCore, base de alimentos, validação de hipóteses (`08-governanca/pesquisas`).
 - **Implementação do módulo 01:** 145 specs `pronta` em `11-especificacoes/01-identidade-e-familia` (filas em `_por-componente/`). A `api-agente` tem requisitos e cronograma próprios: specs só dos `RF-IA-*` quando o módulo 04 for aprovado. Pré-requisito: gerar o `servico-identidade-familia`; ligar `especificacao.py verificar` no `ci-docs`.
 - **Revisão do módulo 01:** rodada `2026-12-08-r02` registrada e propagada: 111 itens aprovados, 44/44 RFs prontos para desenvolvimento (`10-revisoes-de-requisitos/01-identidade-e-familia`). A ferramenta ganhou o comando `rebasear` e a normalização 2 do hash (iteração 15).
-- **Design:** telas de alimentação e saúde com o novo design system; protótipo do backoffice.
+- **Design:** telas de alimentação, objetivos e progresso com o novo design system; protótipo do backoffice. Treinos: 4 telas, 5 componentes e 2 fluxos em `1-rascunho` (iteração 20, `05-design/telas/saude-e-exercicios.md`).
 - **Diagrama draw.io:** conferir layout no diagrams.net.
 
 ## Índice de iterações
@@ -85,3 +85,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 17 | 2026-12-08 | Requisitos (módulo `06-landing-page`) e design em rascunho da landing page | [log](logs/2026-12-08-17-landing-page.md) | ativo |
 | 18 | 2026-12-08 | Revisão r01 da landing incorporada: URLs e código em inglês (HARD), lista de espera antes do lançamento, `support@`, merge da main | [log](logs/2026-12-08-18-revisao-r01-landing-page.md) | ativo |
 | 19 | 2026-12-09 | Aprovação da r02 da landing (105 itens; 42/42 RFs prontos) e normalização 3 do hash de revisão | [log](logs/2026-12-09-19-aprovacao-r02-landing-page.md) | ativo |
+| 20 | 2026-12-09 | Treinos expandidos (referência de funcionalidades: JEFIT): plano com dias, biblioteca de exercícios, execução guiada, resumo e recordes; 23 RFs e 4 telas em rascunho | [log](logs/2026-12-09-20-treinos-expandidos.md) | ativo |

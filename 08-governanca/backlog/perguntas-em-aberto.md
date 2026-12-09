@@ -3,7 +3,7 @@ id: GOV-PERGUNTAS-EM-ABERTO
 status: rascunho
 deriva_de: [00-visao/roadmap/README.md, 01-requisitos-funcionais, 02-requisitos-nao-funcionais, 03-arquitetura, 05-design, 07-devops, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md]
 afeta: [08-governanca/backlog, todas as pastas 00 a 07]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # Registro consolidado de perguntas em aberto
@@ -256,13 +256,22 @@ Já consolidadas em outras linhas: `SAU-P-01` (PQ-028), `SAU-P-02` (PQ-122), `SA
 | PQ | Pergunta | Origem | Sugestão registrada | Bloqueia | Prioridade |
 |---|---|---|---|---|---|
 | PQ-124 | O plano semanal de treino tem horário? Há lembretes? | SAU-P-03; ligada a PQ-014 | Dia da semana com horário opcional; lembretes só com o módulo de lembretes (VIS-FASE-3) | VIS-FASE-2 | Baixa |
-| PQ-125 | "Iniciar treino" guia a execução ou só registra a sessão? | SAU-P-04 | Só registra (data, treino, duração, cargas opcionais); sem cronômetro guiado | VIS-FASE-2 | Baixa |
-| PQ-126 | Biblioteca de exercícios pré-cadastrados (gerida no backoffice) ou nome livre? | SAU-P-05 | Nome livre nesta fase | VIS-FASE-2 | Baixa |
+| PQ-125 | "Iniciar treino" guia a execução ou só registra a sessão? | SAU-P-04; SAU-P-16 | **Sugestão revista em 2026-12-09** (pedido de expandir treinos): guia a execução, com registro por série, timer de descanso e resumo (capacidade `execucao-de-treino`); o registro rápido continua (`RF-SAU-TREINO-007`) | VIS-FASE-2 | Média |
+| PQ-126 | Biblioteca de exercícios pré-cadastrados (gerida no backoffice) ou nome livre? | SAU-P-05; SAU-P-17 | **Sugestão revista em 2026-12-09:** biblioteca base do produto + exercícios personalizados da família, com grupos musculares, equipamento e ilustração estática própria; sem vídeo (capacidade `exercicios`). Curadoria em PQ-242 | VIS-FASE-2 | Média |
 | PQ-127 | Quais tipos de objetivo existem? | SAU-P-06 | Peso corporal (kg), medida corporal (cm, nome livre) e outro/desempenho (nome e unidade livres) | VIS-FASE-2 | Baixa |
 | PQ-128 | Dá para registrar peso/medida sem objetivo? Mais de um registro por dia no mesmo objetivo? | SAU-P-07; SAU-P-08 | Não, todo registro pertence a um objetivo (app oferece criar); vários por dia permitidos, vale o mais recente | VIS-FASE-2 | Baixa |
 | PQ-129 | O objetivo é concluído automaticamente ao atingir o alvo? | SAU-P-10 | Não; o app avisa e oferece concluir | VIS-FASE-2 | Baixa |
 | PQ-130 | Há restrições para objetivos de peso de dependentes (ex.: perder peso)? | SAU-P-11; ligada a PQ-050 | Sem restrição técnica; o responsável decide, com aviso de que não substitui profissional de saúde; depende de validação de privacidade | VIS-FASE-2 | Baixa |
 | PQ-131 | Excluir um objetivo apaga o histórico de progresso? Qual o nível de confirmação? | SAU-P-12; PQ-041 | Apaga, informa quantos registros e oferece "Arquivar"; confirmação simples se só houver o registro inicial, reforçada se houver outros (`RN-SAU-OBJETIVO-007`) | VIS-FASE-2 | Baixa |
+| PQ-240 <a id="pq-240"></a> | O plano de treino tem dias em sequência (Dia 1, Dia 2…), além do modo por dia da semana? | SAU-P-15 (2026-12-09) | Sim: um plano ativo por membro, modo "dias da semana" ou "sequência"; na sequência, o próximo é o seguinte ao último feito | VIS-FASE-2 | Média |
+| PQ-241 <a id="pq-241"></a> | Como estimar o 1RM? | SAU-P-18 (2026-12-09) | Epley (carga × (1 + repetições ÷ 30)), só de 1 a 12 repetições com carga; sempre "estimado" | VIS-FASE-2 | Baixa |
+| PQ-242 <a id="pq-242"></a> | Quem mantém a biblioteca base de exercícios, de que fonte vêm os dados e as ilustrações (licença), e o backoffice ganha uma capacidade de curadoria de exercícios (como `gestao-de-catalogo-base` para alimentos)? | SAU-P-17 (2026-12-09); `05-backoffice` | Equipe do produto, com capacidade de curadoria no backoffice no mesmo padrão dos alimentos; ilustrações próprias (sem fotos ou vídeos de terceiros); lista inicial de ~150 exercícios em en-US e pt-BR | VIS-FASE-2 | Média |
+| PQ-243 <a id="pq-243"></a> | Como contar volume e carga em halteres e peso corporal? | SAU-P-19 (2026-12-09) | Carga por halter em par de halteres, volume conta os dois; peso corporal sem carga extra fica fora do volume | VIS-FASE-2 | Baixa |
+| PQ-244 <a id="pq-244"></a> | Quais recordes pessoais existem e quem os vê? Há mural de conquistas da família ou compartilhamento externo? | SAU-P-21 (2026-12-09) | Maior carga, maior 1RM estimado, mais repetições, maior volume; visíveis a quem já vê os treinos do membro; sem mural nem compartilhamento externo nesta fase | VIS-FASE-2 | Baixa |
+| PQ-245 <a id="pq-245"></a> | O timer de descanso avisa com o app em segundo plano? Quando pedir a permissão de notificação? | SAU-P-20 (2026-12-09); ligada a PQ-124 (lembretes) | Sim, aviso local; permissão pedida na primeira sessão guiada, com explicação antes do pedido do sistema; sem permissão, aviso só no app | VIS-FASE-2 | Média |
+| PQ-246 <a id="pq-246"></a> | Dá para copiar um treino ou plano para outro membro da família? | SAU-P-22 (2026-12-09) | Sim, cópia independente, sem histórico; para dependente, cargas em branco | VIS-FASE-2 | Baixa |
+| PQ-247 <a id="pq-247"></a> | Duas pessoas podem treinar juntas na mesma sessão, num só aparelho? | SAU-P-23 (2026-12-09) | Fora desta fase: cada um registra a própria sessão | VIS-FASE-2 | Baixa |
+| PQ-248 <a id="pq-248"></a> | O que acontece com a sessão em andamento se o app fecha, falta rede ou a pessoa esquece de concluir? A sessão em andamento passa de um aparelho para outro? | SAU-P-24 (2026-12-09) | Fica salva no aparelho e é retomada; sem atividade por 6 horas, a pessoa escolhe concluir ou descartar; nesta fase, não passa de aparelho | VIS-FASE-2 | Média |
 
 ### 13. Backoffice (`05-backoffice`)
 
@@ -423,3 +432,4 @@ Perguntas com resposta **proposta** em RNF ou ADR (status `proposto`). Não est�
 4. **Fora do registro:** perguntas dos templates (`_template-*`) e de `04-componentes/_template-componente` ("nenhuma"); `00-visao/README.md` e `02-requisitos-nao-funcionais/README.md` apenas apontam para os documentos de origem.
 5. **Iteração 06 (2026-12-07):** PQ-148 a PQ-188 (41 perguntas) vêm das perguntas locais dos ADRs 0031 a 0034, do catálogo de módulos e dos READMEs de componente e de `codigo/apps`, na seção 14. Perguntas que já existiam (PQ-059, PQ-062, PQ-063, PQ-064, PQ-065, PQ-030, PQ-083, PQ-084, PQ-094, PQ-004, PQ-077, PQ-046, PQ-078, PQ-020, PQ-021, PQ-138) **não foram duplicadas**: as linhas novas as citam. Duas já têm resposta adotada pelos agentes (PQ-155 e PQ-157, `encaminhadas`), registrada nos ADR-0031 e ADR-0033 pela revisão holística. PWA e token handler do `web-app` permanecem em PQ-062. PQ-189 a PQ-197 vieram da revisão holística de consistência da iteração 06 (origem `REV-06 #n`).
 6. **Iteração 07 (2026-12-07):** o responsável revisou o registro: 29 perguntas respondidas (PQ-001, 020–026, 028, 030, 038–041, 048, 051, 053, 059–061, 067–069, 073, 078, 106, 144, 145, 147) e 4 adiadas (PQ-046, PQ-050, PQ-054, PQ-063). Os textos das decisões estão nas linhas e na [ata](../atas-e-decisoes/2026-12-07-revisao-do-responsavel.md). Perguntas novas (PQ-198 a PQ-209, e as que o coordenador acrescentar) estão na seção 15.
+7. **Treinos expandidos (2026-12-09):** PQ-240 a PQ-248 vêm de `SAU-P-15` a `SAU-P-24` (expansão da área de treinos com referência de funcionalidades do JEFIT); PQ-125 e PQ-126 tiveram a sugestão revista (`SAU-P-16`, `SAU-P-17`).

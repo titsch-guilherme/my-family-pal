@@ -3,7 +3,7 @@ id: CAP-IA-FERRAMENTAS
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios]
 afeta: [api-agente, servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # catalogo-de-ferramentas
@@ -111,11 +111,26 @@ Derivado dos `uso-via-assistente` das capacidades de `01-requisitos-funcionais/0
 | `list_workouts` | Q | [treinos](../../../03-saude-e-exercicios/capacidades/treinos/README.md) | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (os próprios) | sim | nenhuma | — | S, M | RF-SAU-TREINO-001, -008 |
 | `get_workout` | Q | treinos | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (os próprios) | sim | nenhuma | — | S, M | RF-SAU-TREINO-002 |
 | `create_workout` | C | treinos | MEM (de si ou de outro adulto), RESP | sim | nenhuma | — | S, M | RF-SAU-TREINO-003, -008 |
-| `update_workout` | C | treinos | MEM (de si ou de outro adulto), RESP | sim | nenhuma | — | S, M | RF-SAU-TREINO-004, -008 |
+| `update_workout` | C | treinos | MEM (de si ou de outro adulto), RESP | sim | nenhuma | — | S, M | RF-SAU-TREINO-004, -008, -011 a -015 |
 | `delete_workout` | C | treinos | MEM (de si ou de outro adulto), RESP | sim | simples | — | S, M | RF-SAU-TREINO-005 |
 | `get_workout_schedule` | Q | treinos | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (o próprio) | sim | nenhuma | — | S, M | RF-SAU-TREINO-006 |
 | `set_workout_schedule` | C | treinos | MEM (de si ou de outro adulto), RESP | sim | nenhuma | — | S, M | RF-SAU-TREINO-006 |
 | `log_workout_session` | C | treinos | MEM (de si ou de outro adulto), DEPENDENTE* (o próprio), RESP | sim | nenhuma | — | S, M | RF-SAU-TREINO-007 |
+| `get_workout_plan` | Q | treinos | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (o próprio) | sim | nenhuma | — | S, M | RF-SAU-TREINO-010 (2026-12-09) |
+| `set_workout_plan` | C | treinos | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (o próprio) | sim | nenhuma | — | S, M | RF-SAU-TREINO-010 (2026-12-09) |
+| `copy_workout` | C | treinos | quem pode alterar o membro de destino (`RN-SAU-TREINO-016`) | sim | simples | — | S, M | RF-SAU-TREINO-016 (2026-12-09) [sugestão SAU-P-22] |
+| `search_exercises` | Q | [exercicios](../../../03-saude-e-exercicios/capacidades/exercicios/README.md) | qualquer membro da família | — | nenhuma | — | — | RF-SAU-EXERCICIO-001 (2026-12-09) |
+| `get_exercise` | Q | exercicios | qualquer membro da família | — | nenhuma | — | — | RF-SAU-EXERCICIO-002 (2026-12-09) |
+| `create_custom_exercise` | C | exercicios | MEM, DEPENDENTE* | — | nenhuma | — | — | RF-SAU-EXERCICIO-003 (2026-12-09) |
+| `update_custom_exercise` | C | exercicios | MEM, DEPENDENTE* (os que criou) | — | nenhuma | — | — | RF-SAU-EXERCICIO-004 (2026-12-09) |
+| `delete_custom_exercise` | C | exercicios | MEM, DEPENDENTE* (os que criou) | — | simples | — | — | RF-SAU-EXERCICIO-004 (2026-12-09) |
+| `get_exercise_history` | Q | exercicios | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (o próprio) | sim | nenhuma | — | S, M | RF-SAU-EXERCICIO-005 (2026-12-09) |
+| `list_personal_records` | Q | exercicios | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (o próprio) | sim | nenhuma | — | S, M | RF-SAU-EXERCICIO-006 (2026-12-09) |
+| `get_active_workout_session` | Q | [execucao-de-treino](../../../03-saude-e-exercicios/capacidades/execucao-de-treino/README.md) | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (a própria) | sim | nenhuma | — | S, M | RF-SAU-EXECUCAO-001, -009 (2026-12-09) |
+| `start_workout_session` | C | execucao-de-treino | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (a própria) | sim | nenhuma | sim (abre a execução) | S, M | RF-SAU-EXECUCAO-001 (2026-12-09) |
+| `log_workout_set` | C | execucao-de-treino | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (a própria) | sim | nenhuma | — | S, M | RF-SAU-EXECUCAO-002 (2026-12-09) |
+| `finish_workout_session` | C | execucao-de-treino | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (a própria) | sim | simples quando há séries por fazer | — | S, M | RF-SAU-EXECUCAO-007, -008 (2026-12-09) |
+| `discard_workout_session` | C | execucao-de-treino | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (a própria) | sim | simples | — | S, M | RF-SAU-EXECUCAO-008 (2026-12-09) |
 | `list_goals` | Q | [objetivos](../../../03-saude-e-exercicios/capacidades/objetivos/README.md) | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (os próprios) | sim | nenhuma | — | S, M | RF-SAU-OBJETIVO-001, -003, -007 |
 | `get_goal` | Q | objetivos | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (os próprios) | sim | nenhuma | — | S, M | RF-SAU-OBJETIVO-003 |
 | `create_goal` | C | objetivos | MEM (de si ou de outro adulto), RESP | sim | nenhuma | — | S, M | RF-SAU-OBJETIVO-002, -007 |
