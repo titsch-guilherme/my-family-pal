@@ -40,6 +40,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | Cores do design system | Ações primárias em abeto (rosé virou acento afetivo `accent-*`); sucesso em sálvia; marca sálvia escura; latão só atenção; cereja só erro | it. 08 |
 | Logotipo e ícone | Símbolo "F na bola rosé" (K3): F em Fraunces sálvia escura num disco rosé, sobre quadrado `salvia-700`; arquivos em `05-design/marca/logotipo` | it. 10 |
 | Módulo 01 (r01) | "Dependente" (`Dependent`) no lugar de "Menor"; ação primária no ActionDock fixo no rodapé; toda tela em quatro tamanhos (celular, foldable, tablet, web); dependente com conta altera as próprias metas, objetivos e treinos | it. 14 |
+| Licença do repositório | Proprietária, todos os direitos reservados: repositório público só para consulta; `LICENSE` bilíngue e `"license": "UNLICENSED"` nos `package.json` | it. 20 |
 
 ## Propostas aguardando aprovação
 
@@ -85,3 +86,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 17 | 2026-12-08 | Requisitos (módulo `06-landing-page`) e design em rascunho da landing page | [log](logs/2026-12-08-17-landing-page.md) | ativo |
 | 18 | 2026-12-08 | Revisão r01 da landing incorporada: URLs e código em inglês (HARD), lista de espera antes do lançamento, `support@`, merge da main | [log](logs/2026-12-08-18-revisao-r01-landing-page.md) | ativo |
 | 19 | 2026-12-09 | Aprovação da r02 da landing (105 itens; 42/42 RFs prontos) e normalização 3 do hash de revisão | [log](logs/2026-12-09-19-aprovacao-r02-landing-page.md) | ativo |
+| 20 | 2026-12-09 | Licença proprietária (todos os direitos reservados) no repositório público | [log](logs/2026-12-09-20-licenca-do-repositorio.md) | ativo |
