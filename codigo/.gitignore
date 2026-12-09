@@ -9,6 +9,7 @@ coverage/
 .kotlin/
 local.properties
 apps/app-android/**/build/
+.idea/
 # iOS / SwiftPM / Xcode
 .build/
 .swiftpm/
