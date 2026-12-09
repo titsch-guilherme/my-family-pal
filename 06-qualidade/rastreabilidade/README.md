@@ -229,10 +229,10 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-TREINO-001 | Listar os treinos do membro | and, ios, web, sau, agente | pendente (cat. sau); `list_workouts` | RNF-CQRS-DESEMP-001, RNF-AGENTE-SEG-008 | ADR-0020 | P0 Saude | NI |
 | RF-SAU-TREINO-002 | Ver treino | and, ios, web, sau, agente | pendente (cat. sau); `get_workout` | RNF-CQRS-DESEMP-001 | ADR-0020 | P0 Saude | NI |
 | RF-SAU-TREINO-003 | Criar treino | and, ios, web, sau, agente | pendente (cat. sau); `create_workout` | RNF-CQRS-SEG-001, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude | NI |
-| RF-SAU-TREINO-004 | Editar treino | and, ios, web, sau, agente | pendente (cat. sau); `update_workout` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
+| RF-SAU-TREINO-004 | Editar treino | and, ios, web, sau, agente | pendente (cat. sau); `update_workout` | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
 | RF-SAU-TREINO-005 | Excluir treino | and, ios, web, sau, agente | pendente (cat. sau); `delete_workout` | RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
 | RF-SAU-TREINO-006 | Plano semanal de treinos [sugestão SAU-P-03] | and, ios, web, sau, agente | pendente (cat. sau); `get_workout_schedule`, `set_workout_schedule` | RNF-CQRS-SEG-001 | ADR-0018 | P0 Saude | NI |
-| RF-SAU-TREINO-007 | Registrar sessão de treino realizada [sugestão SAU-P-04] | and, ios, web, sau, agente | pendente (cat. sau); `log_workout_session` | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude | NI |
+| RF-SAU-TREINO-007 | Registrar sessão de treino realizada [sugestão SAU-P-04] | and, ios, web, sau, agente | pendente (cat. sau); `log_workout_session` | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude, R1 ExecucaoTreino, R1 ResumoTreino | NI |
 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | and, ios, web, sau, agente | pendente (cat. sau); ferramentas de treino com autorização `guardian` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
 | RF-SAU-TREINO-009 | Gerenciar treinos de outro adulto por delegação [sugestão SAU-P-02] | sau, agente | pendente (cat. sau; depende de SAU-P-02) | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | NI |
 | RF-SAU-TREINO-010 | Plano de treino com dias em sequência [sugestão SAU-P-15] | and, ios, web, sau, agente | pendente (cat. sau); `get_workout_plan`, `set_workout_plan` | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |

@@ -1,0 +1,34 @@
+{
+  "modulo": "03-saude-e-exercicios",
+  "atualizado": "2026-12-09T15:00:55",
+  "itens": {},
+  "rodadas": [
+    {
+      "rodada": "2026-12-09-r01",
+      "gerada_em": "2026-12-09T15:00:55",
+      "itens": 109,
+      "registrada_em": null
+    }
+  ],
+  "auditorias": [
+    {
+      "data": "2026-12-09",
+      "gerado_em": "2026-12-09T15:00:49",
+      "total_rf": 45,
+      "prontos": 0,
+      "percentual": 0.0,
+      "bloqueios": 41,
+      "arquivo": "2026-12-09-auditoria.html",
+      "aprovados": {
+        "MOD": 0,
+        "PQ": 3,
+        "RF": 0,
+        "CAP": 0,
+        "TELA": 0,
+        "FLUXO": 0,
+        "COMP": 17,
+        "ADR": 5
+      }
+    }
+  ]
+}

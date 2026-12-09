@@ -15,7 +15,7 @@ Protótipo: [`BibliotecaExercicios.dc.html`](BibliotecaExercicios.dc.html) (abri
 | | |
 |---|---|
 | Estados (`?state=`) | `lista`, `filtro`, `trocar`, `vazio`, `criar`, `detalhe`, `historico` |
-| Tamanhos de tela | Lista de uma coluna; no detalhe, a partir de `expanded`, ficha e músculos lado a lado |
+| Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): lista de uma coluna; no detalhe, a partir de `expanded`, ficha e músculos lado a lado |
 | Requisitos | RF-SAU-EXERCICIO-001 a -006; RF-SAU-TREINO-003, -014 |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [SegmentedControl](../../../../design-system/componentes/2-em-revisao/SegmentedControl/README.md), [MuscleMap](../../../../design-system/componentes/1-rascunho/MuscleMap/README.md) |
 
