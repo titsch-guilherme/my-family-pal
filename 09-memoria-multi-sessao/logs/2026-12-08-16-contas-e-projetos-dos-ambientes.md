@@ -19,6 +19,8 @@ Registrar os identificadores dos CLIs já autenticados (gcloud, AWS, Firebase) p
 | Pasta | Mudança |
 |---|---|
 | Google Cloud / Firebase | Criado o projeto `my-family-pal-dev` (nº 969619362715); Firebase habilitado em `my-family-pal` e em `my-family-pal-dev`; `gcloud config set project my-family-pal-dev` |
+| Google Cloud | Projeto `my-family-pal-4620f` (criado por engano em 2026-12-07, sem apps) excluído em 2026-12-08 com o OK do responsável; recuperável por 30 dias com `gcloud projects undelete` |
+| raiz | `AGENTS.md` com o bloco do CodeGraph (igual ao `GEMINI.md`) |
 | raiz | `.firebaserc` com aliases `dev` (padrão) e `prod` |
 | `07-devops/ambientes` | Seção 1.1 "Recursos provisionados": projetos Google/Firebase por ambiente; IDs AWS só por nome de variável |
 | `07-devops/infra-como-codigo` | IDs de conta AWS fora do repositório público (`.env` / GitHub Environments) |
@@ -34,7 +36,6 @@ Registrar os identificadores dos CLIs já autenticados (gcloud, AWS, Firebase) p
 
 ## Perguntas em aberto
 
-- Excluir o projeto `my-family-pal-4620f` (Firebase criado por engano em 2026-12-07)? Aguarda confirmação do responsável.
 
 ## Próximos passos sugeridos
 
