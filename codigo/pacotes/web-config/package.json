@@ -2,6 +2,7 @@
   "name": "@mfp/web-config",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Configuração de runtime dos frontends web (config.json por ambiente, sem rebuild — ADR-0004) e flags (ADR-0013).",
   "sideEffects": false,

@@ -2,6 +2,7 @@
   "name": "@mfp/web-app-family",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Remote do web-app: família, membros, dependentes e convites (RF 01-identidade-e-familia).",
   "scripts": {

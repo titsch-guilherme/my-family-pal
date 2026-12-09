@@ -67,3 +67,7 @@ Infraestrutura proposta: AWS multi-conta (dev e prod separados), serverless e co
 - Cada pasta tem um `README.md` com seu propósito.
 - Decisões de arquitetura: `03-arquitetura/01-sistema/02-decisoes-adr`, um arquivo por decisão (`NNNN-titulo.md`).
 - Cada iteração de trabalho deixa um log em `09-memoria-multi-sessao/logs/` e atualiza o `RESUMO.md`.
+
+## Licença
+
+Proprietária, todos os direitos reservados. O repositório é público apenas para consulta: copiar, usar, modificar ou redistribuir o código, a documentação ou a marca exige autorização por escrito. Veja o [`LICENSE`](LICENSE). Os pacotes em `codigo/` declaram `"license": "UNLICENSED"`.

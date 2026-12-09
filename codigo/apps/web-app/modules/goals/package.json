@@ -2,6 +2,7 @@
   "name": "@mfp/web-app-goals",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Remote do web-app: Objetivos e progresso (RF 03-saude-e-exercicios/capacidades/{objetivos,progresso}).",
   "scripts": {

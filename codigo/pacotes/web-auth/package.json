@@ -2,6 +2,7 @@
   "name": "@mfp/web-auth",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Sessão dos frontends web: porta SessionProvider, sessão em memória, PKCE (WebCrypto) e adaptadores Cognito/dev.",
   "sideEffects": false,

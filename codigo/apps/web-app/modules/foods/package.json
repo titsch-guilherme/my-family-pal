@@ -2,6 +2,7 @@
   "name": "@mfp/web-app-foods",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Remote do web-app: Catálogo de alimentos e macros por membro (RF 02-alimentacao/capacidades/{catalogo-de-alimentos,macros-por-membro}).",
   "scripts": {
