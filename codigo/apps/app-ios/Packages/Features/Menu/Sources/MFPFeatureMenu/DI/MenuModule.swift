@@ -6,7 +6,7 @@ public struct MenuModule: Sendable {
     public init(repository: any MenuRepository = FakeMenuRepository()) { self.repository = repository }
 
     @MainActor public func makeRootView() -> some View {
-        MenuPlaceholderView(title: "Cardápio")
+        MenuPlaceholderView(title: T.navMenu)
     }
 
     public func makeLoadOverview() -> LoadMenuOverview { LoadMenuOverview(repository: repository) }

@@ -6,7 +6,7 @@ public struct AssistantModule: Sendable {
     public init(repository: any AssistantRepository = FakeAssistantRepository()) { self.repository = repository }
 
     @MainActor public func makeRootView() -> some View {
-        AssistantPlaceholderView(title: "Assistente")
+        AssistantPlaceholderView(title: T.assistantTitle)
     }
 
     public func makeLoadOverview() -> LoadAssistantOverview { LoadAssistantOverview(repository: repository) }

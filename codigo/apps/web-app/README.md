@@ -66,3 +66,7 @@ Portas: shell 3000; `account` 3101, `family` 3102, `home` 3103, `foods` 3104, `r
 - R6 pacotes técnicos (`pacotes/web-*`, `pacotes/ui-web`) não importam módulos;
 - R7 nenhum `package.json` do web-app depende de `@mfp/web-app-*`;
 - além disso: pastas de `modules/`, `MODULE_IDS` e portas de dev coincidem.
+
+## Textos e traduções
+
+Os `texts.generated.ts` de cada módulo e do shell são **gerados** do catálogo único de textos, [`01-requisitos-funcionais/_artefatos/catalogo-de-textos`](../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/README.md), em en-US (primário) e pt-BR. Não edite esses arquivos: mude o catálogo e rode `python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py gerar` na raiz do repositório. Texto de UI não se escreve direto no código (RNF-I18N-001).

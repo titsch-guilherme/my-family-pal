@@ -1,15 +1,16 @@
 // Exposto como `./Module` (Module Federation). Contrato: FeatureModule de @mfp/web-navigation/react.
 
-import { routes, tr } from '@mfp/web-navigation';
+import { routes } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
 import { MenuPage } from './adapters/inbound/ui/MenuPage.tsx';
 import { MenuDependenciesProvider } from './di/menu-dependencies.tsx';
+import { t } from './adapters/inbound/ui/texts.ts';
 
 const menuModule: FeatureModule<'menu'> = {
   id: 'menu',
   get title() {
-    return tr('Cardápio', 'Menu');
+    return t.nav.menu;
   },
   routes: [
     {
@@ -22,7 +23,7 @@ const menuModule: FeatureModule<'menu'> = {
       children: [{ index: true, element: <MenuPage /> }],
     },
   ],
-  navItems: [{ id: 'menu', moduleId: 'menu', get label() { return tr('Cardápio', 'Menu'); }, to: routes.menu.root(), icon: 'menu', order: 20, placement: 'primary', accent: 'alimentacao' }],
+  navItems: [{ id: 'menu', moduleId: 'menu', get label() { return t.nav.menu; }, to: routes.menu.root(), icon: 'menu', order: 20, placement: 'primary', accent: 'alimentacao' }],
 };
 
 export default menuModule;

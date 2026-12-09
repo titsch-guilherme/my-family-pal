@@ -10,7 +10,7 @@ public struct HomePlaceholderView: View {
         MfpCard {
             VStack(alignment: .leading, spacing: MfpSpace.s2) {
                 Text(title).font(MfpFont.h2).foregroundStyle(MfpColor.textPrimary)
-                Text(pick("Painel do dia da família.", "The family's daily dashboard.")).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
+                Text(T.homePlaceholderBody).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
             }
         }
         .padding(MfpSpace.s4)
@@ -19,7 +19,3 @@ public struct HomePlaceholderView: View {
     }
 }
 
-/// en-US (primário) ou pt-BR, pelo idioma do aparelho (RNF-I18N-001).
-func pick(_ pt: String, _ en: String) -> String {
-    (Locale.preferredLanguages.first?.hasPrefix("pt") ?? false) ? pt : en
-}

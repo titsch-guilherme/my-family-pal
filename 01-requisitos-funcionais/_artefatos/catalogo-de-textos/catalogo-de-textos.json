@@ -1,0 +1,3557 @@
+{
+  "$schema": "./catalogo-de-textos.schema.json",
+  "id": "ART-TEXTOS",
+  "versao": 1,
+  "idiomas": {
+    "padrao": "en-US",
+    "traducoes": [
+      "pt-BR"
+    ],
+    "android": {
+      "en-US": "",
+      "pt-BR": "pt"
+    }
+  },
+  "destinos": {
+    "android:app": {
+      "plataforma": "android",
+      "res": "codigo/apps/app-android/app/src/main/res",
+      "comentario": "app_name vem dos flavors (resValue)."
+    },
+    "android:home": {
+      "plataforma": "android",
+      "res": "codigo/apps/app-android/feature/home/src/main/res"
+    },
+    "android:menu": {
+      "plataforma": "android",
+      "res": "codigo/apps/app-android/feature/menu/src/main/res"
+    },
+    "android:workouts": {
+      "plataforma": "android",
+      "res": "codigo/apps/app-android/feature/workouts/src/main/res"
+    },
+    "android:goals": {
+      "plataforma": "android",
+      "res": "codigo/apps/app-android/feature/goals/src/main/res"
+    },
+    "android:recipes": {
+      "plataforma": "android",
+      "res": "codigo/apps/app-android/feature/recipes/src/main/res"
+    },
+    "android:foods": {
+      "plataforma": "android",
+      "res": "codigo/apps/app-android/feature/foods/src/main/res"
+    },
+    "android:assistant": {
+      "plataforma": "android",
+      "res": "codigo/apps/app-android/feature/assistant/src/main/res"
+    },
+    "android:family": {
+      "plataforma": "android",
+      "res": "codigo/apps/app-android/feature/family/src/main/res"
+    },
+    "android:account": {
+      "plataforma": "android",
+      "res": "codigo/apps/app-android/feature/account/src/main/res"
+    },
+    "ios:app": {
+      "plataforma": "ios",
+      "arquivo": "codigo/apps/app-ios/MyFamilyPal/App/Strings.swift",
+      "enum": "AppText"
+    },
+    "ios:home": {
+      "plataforma": "ios",
+      "arquivo": "codigo/apps/app-ios/Packages/Features/Home/Sources/MFPFeatureHome/Adapters/Inbound/Strings.swift",
+      "enum": "T"
+    },
+    "ios:menu": {
+      "plataforma": "ios",
+      "arquivo": "codigo/apps/app-ios/Packages/Features/Menu/Sources/MFPFeatureMenu/Adapters/Inbound/Strings.swift",
+      "enum": "T"
+    },
+    "ios:workouts": {
+      "plataforma": "ios",
+      "arquivo": "codigo/apps/app-ios/Packages/Features/Workouts/Sources/MFPFeatureWorkouts/Adapters/Inbound/Strings.swift",
+      "enum": "T"
+    },
+    "ios:goals": {
+      "plataforma": "ios",
+      "arquivo": "codigo/apps/app-ios/Packages/Features/Goals/Sources/MFPFeatureGoals/Adapters/Inbound/Strings.swift",
+      "enum": "T"
+    },
+    "ios:recipes": {
+      "plataforma": "ios",
+      "arquivo": "codigo/apps/app-ios/Packages/Features/Recipes/Sources/MFPFeatureRecipes/Adapters/Inbound/Strings.swift",
+      "enum": "T"
+    },
+    "ios:foods": {
+      "plataforma": "ios",
+      "arquivo": "codigo/apps/app-ios/Packages/Features/Foods/Sources/MFPFeatureFoods/Adapters/Inbound/Strings.swift",
+      "enum": "T"
+    },
+    "ios:assistant": {
+      "plataforma": "ios",
+      "arquivo": "codigo/apps/app-ios/Packages/Features/Assistant/Sources/MFPFeatureAssistant/Adapters/Inbound/Strings.swift",
+      "enum": "T"
+    },
+    "ios:family": {
+      "plataforma": "ios",
+      "arquivo": "codigo/apps/app-ios/Packages/Features/Family/Sources/MFPFeatureFamily/Adapters/Inbound/Strings.swift",
+      "enum": "T"
+    },
+    "ios:account": {
+      "plataforma": "ios",
+      "arquivo": "codigo/apps/app-ios/Packages/Features/Account/Sources/MFPFeatureAccount/Adapters/Inbound/Strings.swift",
+      "enum": "A"
+    },
+    "web:shell": {
+      "plataforma": "web",
+      "arquivo": "codigo/apps/web-app/shell/src/texts.generated.ts"
+    },
+    "web:home": {
+      "plataforma": "web",
+      "arquivo": "codigo/apps/web-app/modules/home/src/adapters/inbound/ui/texts.generated.ts"
+    },
+    "web:menu": {
+      "plataforma": "web",
+      "arquivo": "codigo/apps/web-app/modules/menu/src/adapters/inbound/ui/texts.generated.ts"
+    },
+    "web:workouts": {
+      "plataforma": "web",
+      "arquivo": "codigo/apps/web-app/modules/workouts/src/adapters/inbound/ui/texts.generated.ts"
+    },
+    "web:goals": {
+      "plataforma": "web",
+      "arquivo": "codigo/apps/web-app/modules/goals/src/adapters/inbound/ui/texts.generated.ts"
+    },
+    "web:recipes": {
+      "plataforma": "web",
+      "arquivo": "codigo/apps/web-app/modules/recipes/src/adapters/inbound/ui/texts.generated.ts"
+    },
+    "web:foods": {
+      "plataforma": "web",
+      "arquivo": "codigo/apps/web-app/modules/foods/src/adapters/inbound/ui/texts.generated.ts"
+    },
+    "web:assistant": {
+      "plataforma": "web",
+      "arquivo": "codigo/apps/web-app/modules/assistant/src/adapters/inbound/ui/texts.generated.ts"
+    },
+    "web:family": {
+      "plataforma": "web",
+      "arquivo": "codigo/apps/web-app/modules/family/src/adapters/inbound/ui/texts.generated.ts"
+    },
+    "web:account": {
+      "plataforma": "web",
+      "arquivo": "codigo/apps/web-app/modules/account/src/adapters/inbound/ui/texts.generated.ts"
+    }
+  },
+  "grupos": {
+    "brand": {
+      "descricao": "Nome do produto."
+    },
+    "common": {
+      "descricao": "Textos comuns a várias telas (botões, rótulos, erros de rede)."
+    },
+    "nav": {
+      "descricao": "Nomes dos módulos: abas, navegação e títulos de tela."
+    },
+    "shell": {
+      "descricao": "Shell do web-app: navegação, 404, sessão e módulos indisponíveis."
+    },
+    "intro": {
+      "descricao": "Tela de introdução e login com Google.",
+      "capacidades": [
+        "CAP-IDF-AUTH"
+      ],
+      "telas": [
+        "identidade-e-familia/Login"
+      ]
+    },
+    "start": {
+      "descricao": "Abertura da conta depois do login.",
+      "capacidades": [
+        "CAP-IDF-AUTH"
+      ]
+    },
+    "terms": {
+      "descricao": "Aceite dos Termos de Uso e da Política de Privacidade.",
+      "capacidades": [
+        "CAP-IDF-AUTH"
+      ],
+      "telas": [
+        "identidade-e-familia/Termos"
+      ]
+    },
+    "profile": {
+      "descricao": "Perfil do adulto sem família: sair e excluir a conta.",
+      "capacidades": [
+        "CAP-IDF-AUTH"
+      ],
+      "telas": [
+        "identidade-e-familia/PerfilAdulto"
+      ]
+    },
+    "family": {
+      "descricao": "Lista de membros da família.",
+      "capacidades": [
+        "CAP-IDF-FAMILIA"
+      ],
+      "telas": [
+        "identidade-e-familia/Familia",
+        "identidade-e-familia/FamiliaAdaptativa"
+      ]
+    },
+    "create": {
+      "descricao": "Criar a família.",
+      "capacidades": [
+        "CAP-IDF-FAMILIA"
+      ],
+      "telas": [
+        "identidade-e-familia/CriarFamilia"
+      ]
+    },
+    "badge": {
+      "descricao": "Selos de situação do membro.",
+      "capacidades": [
+        "CAP-IDF-MEMBRO"
+      ]
+    },
+    "role": {
+      "descricao": "Papéis na família.",
+      "capacidades": [
+        "CAP-IDF-MEMBRO"
+      ]
+    },
+    "member": {
+      "descricao": "Membro não encontrado.",
+      "capacidades": [
+        "CAP-IDF-MEMBRO"
+      ]
+    },
+    "add": {
+      "descricao": "Adicionar membro (adulto por convite ou dependente).",
+      "capacidades": [
+        "CAP-IDF-MEMBRO",
+        "CAP-IDF-CONVITE"
+      ],
+      "telas": [
+        "identidade-e-familia/Convite"
+      ]
+    },
+    "share": {
+      "descricao": "Compartilhar o convite.",
+      "capacidades": [
+        "CAP-IDF-CONVITE"
+      ],
+      "telas": [
+        "identidade-e-familia/Compartilhar"
+      ]
+    },
+    "pending": {
+      "descricao": "Membro com convite pendente.",
+      "capacidades": [
+        "CAP-IDF-CONVITE"
+      ],
+      "telas": [
+        "identidade-e-familia/MembroPendente"
+      ]
+    },
+    "adult": {
+      "descricao": "Perfil do adulto na família: papel, sair, remover, excluir conta.",
+      "capacidades": [
+        "CAP-IDF-MEMBRO",
+        "CAP-IDF-FAMILIA"
+      ]
+    },
+    "dependent": {
+      "descricao": "Perfil do dependente: conta vinculada, converter, remover.",
+      "capacidades": [
+        "CAP-IDF-MEMBRO"
+      ],
+      "telas": [
+        "identidade-e-familia/Dependente",
+        "identidade-e-familia/InicioDependente"
+      ]
+    },
+    "accept": {
+      "descricao": "Aceitar convite (inclui trocar de família e vincular conta).",
+      "capacidades": [
+        "CAP-IDF-CONVITE"
+      ],
+      "telas": [
+        "identidade-e-familia/AceitarConvite",
+        "identidade-e-familia/ConviteWeb"
+      ]
+    },
+    "home": {
+      "descricao": "Início (esqueleto)."
+    },
+    "menu": {
+      "descricao": "Cardápio (esqueleto)."
+    },
+    "workouts": {
+      "descricao": "Treinos (esqueleto)."
+    },
+    "goals": {
+      "descricao": "Objetivos (esqueleto)."
+    },
+    "recipes": {
+      "descricao": "Receitas (esqueleto)."
+    },
+    "foods": {
+      "descricao": "Alimentos (esqueleto)."
+    },
+    "assistant": {
+      "descricao": "Assistente (esqueleto)."
+    }
+  },
+  "textos": {
+    "brand": {
+      "en-US": "My Family Pal",
+      "pt-BR": "My Family Pal",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ],
+      "chaves": {
+        "web:account": "terms.brand"
+      }
+    },
+    "common.cancel": {
+      "en-US": "Cancel",
+      "pt-BR": "Cancelar",
+      "destinos": [
+        "android:family",
+        "android:account",
+        "ios:family",
+        "ios:account",
+        "web:family",
+        "web:account"
+      ],
+      "chaves": {
+        "web:account": "profile.cancel"
+      }
+    },
+    "common.save": {
+      "en-US": "Save",
+      "pt-BR": "Salvar",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "common.close": {
+      "en-US": "Close",
+      "pt-BR": "Fechar",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "common.back": {
+      "en-US": "Back",
+      "pt-BR": "Voltar",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "common.retry": {
+      "en-US": "Try again",
+      "pt-BR": "Tentar de novo",
+      "destinos": [
+        "android:family",
+        "android:account",
+        "ios:family",
+        "ios:account",
+        "web:shell",
+        "web:family",
+        "web:account"
+      ],
+      "chaves": {
+        "web:account": "start.retry"
+      }
+    },
+    "common.you": {
+      "en-US": "{name} (you)",
+      "pt-BR": "{name} (você)",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "common.name": {
+      "en-US": "Name",
+      "pt-BR": "Nome",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "chaves": {
+        "web:family": "common.nameLabel"
+      }
+    },
+    "common.nameHelp": {
+      "en-US": "Required. Up to 60 characters.",
+      "pt-BR": "Obrigatório. Até 60 caracteres.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "chaves": {
+        "web:family": "common.nameHelpRequired"
+      }
+    },
+    "common.nameInvalid": {
+      "en-US": "Enter a name with 1 to 60 characters.",
+      "pt-BR": "Digite um nome de 1 a 60 caracteres.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "common.network": {
+      "en-US": "Couldn't finish. Check your connection and try again.",
+      "pt-BR": "Não foi possível concluir. Verifique a conexão e tente de novo.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "common.loading": {
+      "en-US": "Loading…",
+      "pt-BR": "Carregando…",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:home",
+        "web:menu",
+        "web:workouts",
+        "web:goals",
+        "web:recipes",
+        "web:foods",
+        "web:assistant",
+        "web:family"
+      ]
+    },
+    "common.signOut": {
+      "en-US": "Sign out",
+      "pt-BR": "Sair da conta",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "common.backToFamily": {
+      "en-US": "Back to Family",
+      "pt-BR": "Voltar para Família",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "common.youSuffix": {
+      "en-US": "(you)",
+      "pt-BR": "(você)",
+      "destinos": [
+        "web:family"
+      ],
+      "chaves": {
+        "web:family": "common.you"
+      }
+    },
+    "common.loadErrorRetry": {
+      "en-US": "Couldn't load. Try again in a moment.",
+      "pt-BR": "Não foi possível carregar. Tente de novo em instantes.",
+      "destinos": [
+        "android:home",
+        "android:menu",
+        "android:workouts",
+        "android:goals",
+        "android:recipes",
+        "android:foods",
+        "android:assistant"
+      ],
+      "chaves": {
+        "android:home": "home_error",
+        "android:menu": "menu_error",
+        "android:workouts": "workouts_error",
+        "android:goals": "goals_error",
+        "android:recipes": "recipes_error",
+        "android:foods": "foods_error",
+        "android:assistant": "assistant_error"
+      }
+    },
+    "common.loadError": {
+      "en-US": "Couldn't load",
+      "pt-BR": "Não foi possível carregar",
+      "destinos": [
+        "web:home",
+        "web:menu",
+        "web:workouts",
+        "web:goals",
+        "web:recipes",
+        "web:foods",
+        "web:assistant"
+      ]
+    },
+    "common.mainAction": {
+      "en-US": "Main action",
+      "pt-BR": "Ação principal",
+      "destinos": [
+        "web:family"
+      ],
+      "nota": "Rótulo acessível (aria-label) do ActionDock."
+    },
+    "nav.home": {
+      "en-US": "Home",
+      "pt-BR": "Início",
+      "destinos": [
+        "android:app",
+        "android:home",
+        "ios:app",
+        "ios:home",
+        "web:shell",
+        "web:home"
+      ],
+      "chaves": {
+        "android:home": "home_title"
+      },
+      "nota": "Nome do módulo: aba, item de navegação e título da tela."
+    },
+    "nav.menu": {
+      "en-US": "Menu",
+      "pt-BR": "Cardápio",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "ios:menu",
+        "web:shell",
+        "web:menu"
+      ],
+      "nota": "Nome do módulo: aba, item de navegação e título da tela."
+    },
+    "nav.workouts": {
+      "en-US": "Workouts",
+      "pt-BR": "Treinos",
+      "destinos": [
+        "android:app",
+        "android:workouts",
+        "ios:app",
+        "ios:workouts",
+        "web:shell",
+        "web:workouts"
+      ],
+      "chaves": {
+        "android:workouts": "workouts_title"
+      },
+      "nota": "Nome do módulo: aba, item de navegação e título da tela."
+    },
+    "nav.assistant": {
+      "en-US": "Assistant",
+      "pt-BR": "Assistente",
+      "destinos": [
+        "android:app",
+        "android:assistant",
+        "ios:app",
+        "ios:assistant",
+        "web:shell",
+        "web:assistant"
+      ],
+      "chaves": {
+        "android:assistant": "assistant_title"
+      },
+      "nota": "Nome do módulo: aba, item de navegação e título da tela."
+    },
+    "nav.family": {
+      "en-US": "Family",
+      "pt-BR": "Família",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell",
+        "web:family"
+      ],
+      "nota": "Nome do módulo: aba, item de navegação e título da tela."
+    },
+    "nav.account": {
+      "en-US": "Account",
+      "pt-BR": "Conta",
+      "destinos": [
+        "android:home",
+        "web:shell",
+        "web:account"
+      ],
+      "chaves": {
+        "android:home": "home_account"
+      },
+      "nota": "Nome do módulo: aba, item de navegação e título da tela."
+    },
+    "nav.foods": {
+      "en-US": "Foods",
+      "pt-BR": "Alimentos",
+      "destinos": [
+        "android:home",
+        "android:foods",
+        "ios:app",
+        "ios:foods",
+        "web:shell",
+        "web:foods"
+      ],
+      "chaves": {
+        "android:home": "home_foods",
+        "android:foods": "foods_title"
+      },
+      "nota": "Nome do módulo: aba, item de navegação e título da tela."
+    },
+    "nav.recipes": {
+      "en-US": "Recipes",
+      "pt-BR": "Receitas",
+      "destinos": [
+        "android:home",
+        "android:recipes",
+        "ios:app",
+        "ios:recipes",
+        "web:shell",
+        "web:recipes"
+      ],
+      "chaves": {
+        "android:home": "home_recipes",
+        "android:recipes": "recipes_title"
+      },
+      "nota": "Nome do módulo: aba, item de navegação e título da tela."
+    },
+    "nav.goals": {
+      "en-US": "Goals",
+      "pt-BR": "Objetivos",
+      "destinos": [
+        "android:home",
+        "android:goals",
+        "ios:app",
+        "ios:goals",
+        "web:shell",
+        "web:goals"
+      ],
+      "chaves": {
+        "android:home": "home_goals",
+        "android:goals": "goals_title"
+      },
+      "nota": "Nome do módulo: aba, item de navegação e título da tela."
+    },
+    "nav.nutrition": {
+      "en-US": "Nutrition",
+      "pt-BR": "Alimentação",
+      "destinos": [
+        "ios:app"
+      ],
+      "nota": "Nome do módulo: aba, item de navegação e título da tela."
+    },
+    "nav.health": {
+      "en-US": "Health",
+      "pt-BR": "Saúde",
+      "destinos": [
+        "ios:app"
+      ],
+      "nota": "Nome do módulo: aba, item de navegação e título da tela."
+    },
+    "shell.mainNavigation": {
+      "en-US": "Main navigation",
+      "pt-BR": "Navegação principal",
+      "destinos": [
+        "web:shell"
+      ],
+      "nota": "Rótulo acessível da navegação (rail e tab bar)."
+    },
+    "shell.notFoundTitle": {
+      "en-US": "Page not found",
+      "pt-BR": "Página não encontrada",
+      "destinos": [
+        "web:shell"
+      ]
+    },
+    "shell.notFoundBody": {
+      "en-US": "Check the address or go back to the start.",
+      "pt-BR": "Confira o endereço ou volte ao início.",
+      "destinos": [
+        "web:shell"
+      ]
+    },
+    "shell.checkingSession": {
+      "en-US": "Checking your session…",
+      "pt-BR": "Verificando sua sessão…",
+      "destinos": [
+        "web:shell"
+      ]
+    },
+    "shell.finishingSignIn": {
+      "en-US": "Finishing sign-in…",
+      "pt-BR": "Concluindo login…",
+      "destinos": [
+        "web:shell"
+      ]
+    },
+    "shell.signInFailedTitle": {
+      "en-US": "Couldn't finish signing in",
+      "pt-BR": "Não foi possível concluir o login",
+      "destinos": [
+        "web:shell"
+      ]
+    },
+    "shell.loadingModule": {
+      "en-US": "Loading {module}…",
+      "pt-BR": "Carregando {module}…",
+      "parametros": [
+        "module"
+      ],
+      "destinos": [
+        "web:shell"
+      ],
+      "nota": "module é o nome do módulo (nav.*)."
+    },
+    "shell.moduleUnavailable": {
+      "en-US": "{module} is unavailable right now",
+      "pt-BR": "{module} indisponível no momento",
+      "parametros": [
+        "module"
+      ],
+      "destinos": [
+        "web:shell"
+      ],
+      "nota": "module é o nome do módulo (nav.*)."
+    },
+    "shell.moduleUnavailableBody": {
+      "en-US": "The rest of the app keeps working. Try again in a moment.",
+      "pt-BR": "O restante do app continua funcionando. Tente de novo em instantes.",
+      "destinos": [
+        "web:shell"
+      ]
+    },
+    "intro.continue": {
+      "en-US": "Continue with Google",
+      "pt-BR": "Continuar com Google",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "intro.signingIn": {
+      "en-US": "Signing in…",
+      "pt-BR": "Entrando…",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "intro.inviteHint": {
+      "en-US": "Have an invite? Open the link you received.",
+      "pt-BR": "Tem um convite? Abra o link recebido.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "intro.legal": {
+      "en-US": "By continuing, you agree to the Terms of Use and the Privacy Policy.",
+      "pt-BR": "Ao continuar, você concorda com os Termos de Uso e a Política de Privacidade.",
+      "destinos": [
+        "android:account",
+        "ios:account"
+      ]
+    },
+    "intro.failed": {
+      "en-US": "Couldn't sign in. Try again.",
+      "pt-BR": "Não foi possível entrar. Tente de novo.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "intro.expired": {
+      "en-US": "Your session ended. Sign in again.",
+      "pt-BR": "Sua sessão terminou. Entre de novo.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "intro.restrictedTitle": {
+      "en-US": "Restricted environment",
+      "pt-BR": "Ambiente restrito",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "intro.restrictedBody": {
+      "en-US": "This account wasn't invited to the development environment.",
+      "pt-BR": "Esta conta não foi convidada para o ambiente de desenvolvimento.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "start.loading": {
+      "en-US": "Opening your account",
+      "pt-BR": "Abrindo sua conta",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "start.error": {
+      "en-US": "Couldn't open your account",
+      "pt-BR": "Não foi possível abrir sua conta",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.hello": {
+      "en-US": "Hi, {name}",
+      "pt-BR": "Olá, {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.title": {
+      "en-US": "Before you start",
+      "pt-BR": "Antes de começar",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.lead": {
+      "en-US": "To create your account, read and accept the Terms of Use and the Privacy Policy.",
+      "pt-BR": "Para criar sua conta, leia e aceite os Termos de Uso e a Política de Privacidade.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.terms": {
+      "en-US": "Terms of Use",
+      "pt-BR": "Termos de Uso",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.policy": {
+      "en-US": "Privacy Policy",
+      "pt-BR": "Política de Privacidade",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.version": {
+      "en-US": "Version 1",
+      "pt-BR": "Versão 1",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.pending": {
+      "en-US": "The texts of the terms and the policy are still being written (PQ-051). Each link opens the full document; the app records the accepted version and the date.",
+      "pt-BR": "Os textos dos termos e da política estão a definir (PQ-051). Cada link abre o documento completo; o app registra a versão aceita e a data.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.accept": {
+      "en-US": "Accept and create account",
+      "pt-BR": "Aceitar e criar conta",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.accepting": {
+      "en-US": "Creating account…",
+      "pt-BR": "Criando conta…",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.refuse": {
+      "en-US": "I don't accept",
+      "pt-BR": "Não aceito",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.refusedTitle": {
+      "en-US": "Account not created",
+      "pt-BR": "Conta não criada",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.refusedBody": {
+      "en-US": "You can't use the app without accepting the terms. You can sign in again whenever you want.",
+      "pt-BR": "Sem aceitar os termos, não dá para usar o app. Você pode entrar de novo quando quiser.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.backToStart": {
+      "en-US": "Back to start",
+      "pt-BR": "Voltar ao início",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.error": {
+      "en-US": "Couldn't create the account. Check your connection and try again.",
+      "pt-BR": "Não foi possível criar a conta. Verifique a conexão e tente de novo.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "profile.title": {
+      "en-US": "Your profile",
+      "pt-BR": "Seu perfil",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "profile.noFamily": {
+      "en-US": "No family",
+      "pt-BR": "Sem família",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "profile.createFamily": {
+      "en-US": "Create your family",
+      "pt-BR": "Criar sua família",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "profile.signOut": {
+      "en-US": "Sign out",
+      "pt-BR": "Sair da conta",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "profile.signOutTitle": {
+      "en-US": "Sign out on this device?",
+      "pt-BR": "Sair da conta neste dispositivo?",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "profile.signOutBody": {
+      "en-US": "You can sign in again with the same Google account whenever you want.",
+      "pt-BR": "Você pode entrar de novo com a mesma conta Google quando quiser.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "profile.delete": {
+      "en-US": "Delete account",
+      "pt-BR": "Excluir conta",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ],
+      "chaves": {
+        "web:account": "profile.deleteAccount"
+      }
+    },
+    "profile.deleteTitle": {
+      "en-US": "Delete your account?",
+      "pt-BR": "Excluir sua conta?",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "profile.deleteItems": {
+      "en-US": [
+        "Your account and the data linked to it will be deleted.",
+        "You lose access on every device and in the assistant.",
+        "This can't be undone."
+      ],
+      "pt-BR": [
+        "Sua conta e os dados ligados a ela serão excluídos.",
+        "Você perde o acesso em todos os dispositivos e no assistente.",
+        "Não dá para desfazer."
+      ],
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "profile.deleteConfirm": {
+      "en-US": "Delete my account",
+      "pt-BR": "Excluir minha conta",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "profile.reauthTitle": {
+      "en-US": "Confirm it's you",
+      "pt-BR": "Confirme que é você",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "profile.reauthBody": {
+      "en-US": "For security, sign in again with your Google account and repeat the deletion right after.",
+      "pt-BR": "Por segurança, entre de novo com a sua conta Google e repita a exclusão logo em seguida.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "profile.reauthConfirm": {
+      "en-US": "Sign in again",
+      "pt-BR": "Entrar de novo",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "profile.error": {
+      "en-US": "Couldn't finish. Check your connection and try again.",
+      "pt-BR": "Não foi possível concluir. Verifique a conexão e tente de novo.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "family.title": {
+      "en-US": "Family",
+      "pt-BR": "Família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.loading": {
+      "en-US": "Loading members",
+      "pt-BR": "Carregando membros",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.adminHelp": {
+      "en-US": "You manage every profile in the family. Dependents don't need a Google account.",
+      "pt-BR": "Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.add": {
+      "en-US": "Add member",
+      "pt-BR": "Adicionar membro",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.rename": {
+      "en-US": "Rename the family",
+      "pt-BR": "Renomear a família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.renameTitle": {
+      "en-US": "Family name",
+      "pt-BR": "Nome da família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.renameHelp": {
+      "en-US": "Everyone in the family sees it, and so do the next invites.",
+      "pt-BR": "Aparece para todos os membros e nos próximos convites.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.chooseMember": {
+      "en-US": "Choose a member",
+      "pt-BR": "Escolha um membro",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.chooseMemberBody": {
+      "en-US": "Their profile shows up here.",
+      "pt-BR": "O perfil aparece aqui.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.loadError": {
+      "en-US": "Couldn't load the members",
+      "pt-BR": "Não foi possível carregar os membros",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.noAccess": {
+      "en-US": "You don't have access to this family",
+      "pt-BR": "Você não tem acesso a esta família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.metaAdult": {
+      "en-US": "Google account · {role}",
+      "pt-BR": "Conta Google · {role}",
+      "parametros": [
+        "role"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.metaPendingOpen": {
+      "en-US": "Invite shared · waiting",
+      "pt-BR": "Convite compartilhado · aguardando",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.metaPendingExpired": {
+      "en-US": "Invite expired · create a new one",
+      "pt-BR": "Convite expirado · gere um novo",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.metaDependentGuardian": {
+      "en-US": "Minor · managed by you",
+      "pt-BR": "Menor de idade · gerenciado por você",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.metaDependent": {
+      "en-US": "Minor",
+      "pt-BR": "Menor de idade",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.afterShare": {
+      "en-US": "Invite ready for {name}. Shows as Pending until accepted.",
+      "pt-BR": "Convite pronto para {name}. Aparece como Pendente até aceitar.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.listLabel": {
+      "en-US": "Family members",
+      "pt-BR": "Membros da família",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "create.hello": {
+      "en-US": "Hi, {name}",
+      "pt-BR": "Olá, {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "create.title": {
+      "en-US": "Create your family",
+      "pt-BR": "Criar sua família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "create.lead": {
+      "en-US": "The family brings together everyone's menu, recipes and health routine. After you create it, you add the other people.",
+      "pt-BR": "A família reúne cardápio, receitas e a rotina de saúde de todos. Depois de criar, você adiciona as outras pessoas.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "create.nameLabel": {
+      "en-US": "Family name",
+      "pt-BR": "Nome da família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "create.nameHelp": {
+      "en-US": "You can change it later. Up to 60 characters.",
+      "pt-BR": "Você pode mudar depois. Até 60 caracteres.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "create.defaultName": {
+      "en-US": "{first}'s family",
+      "pt-BR": "Família de {first}",
+      "parametros": [
+        "first"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "create.inviteTitle": {
+      "en-US": "Have an invite?",
+      "pt-BR": "Tem um convite?",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "create.inviteBody": {
+      "en-US": "Open the link you received to join the family of the person who invited you.",
+      "pt-BR": "Abra o link recebido para entrar na família de quem convidou.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "create.submit": {
+      "en-US": "Create family",
+      "pt-BR": "Criar família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "create.submitting": {
+      "en-US": "Creating…",
+      "pt-BR": "Criando…",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "create.error": {
+      "en-US": "Couldn't create the family. Check your connection and try again.",
+      "pt-BR": "Não foi possível criar a família. Verifique a conexão e tente de novo.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "create.left": {
+      "en-US": "You're no longer part of {family}.",
+      "pt-BR": "Você não faz mais parte da família {family}.",
+      "parametros": [
+        "family"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "create.signOutTitle": {
+      "en-US": "Sign out on this device?",
+      "pt-BR": "Sair da conta neste dispositivo?",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "create.signOutBody": {
+      "en-US": "You can sign in again with the same Google account whenever you want.",
+      "pt-BR": "Você pode entrar de novo com a mesma conta Google quando quiser.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "create.profile": {
+      "en-US": "Your profile: {name}",
+      "pt-BR": "Seu perfil: {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "badge.active": {
+      "en-US": "Active",
+      "pt-BR": "Ativo",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "badge.pending": {
+      "en-US": "Pending",
+      "pt-BR": "Pendente",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "badge.dependent": {
+      "en-US": "Dependent",
+      "pt-BR": "Dependente",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "role.admin": {
+      "en-US": "Admin",
+      "pt-BR": "Administrador",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "chaves": {
+        "web:family": "badge.admin"
+      }
+    },
+    "role.member": {
+      "en-US": "Member",
+      "pt-BR": "Membro",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "chaves": {
+        "web:family": "badge.member"
+      }
+    },
+    "member.notFound": {
+      "en-US": "Member not found",
+      "pt-BR": "Membro não encontrado",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "member.notFoundBody": {
+      "en-US": "They may have left the family.",
+      "pt-BR": "Ele pode ter saído da família.",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "add.title": {
+      "en-US": "Add member",
+      "pt-BR": "Adicionar membro",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.placeholder": {
+      "en-US": "How the family will see them",
+      "pt-BR": "Como a família vai ver",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.dependent": {
+      "en-US": "Dependent",
+      "pt-BR": "É dependente",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.dependentHelp": {
+      "en-US": "A minor; you manage the profile with full autonomy",
+      "pt-BR": "Menor de idade; você gerencia o perfil com total autonomia",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.adultNoteTitle": {
+      "en-US": "Invite by link",
+      "pt-BR": "Convite por link",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.adultNoteBody": {
+      "en-US": "You send the link with the app you prefer (WhatsApp, SMS, email or another). The person signs in with their own Google account.",
+      "pt-BR": "Você envia o link pelo app que preferir (WhatsApp, SMS, e-mail ou outro). A pessoa entra com a conta Google dela.",
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "add.dependentNoteTitle": {
+      "en-US": "Profile managed by you",
+      "pt-BR": "Perfil gerenciado por você",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.dependentNoteBody": {
+      "en-US": "No Google account or invite needed. If the child or teen has an account, you can link it later, on the profile.",
+      "pt-BR": "Não precisa de conta Google nem de convite. Se a criança ou adolescente tiver uma conta, você pode vincular depois, no perfil.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.dependentWarningTitle": {
+      "en-US": "Dependents' data",
+      "pt-BR": "Dados de dependentes",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.dependentWarningBody": {
+      "en-US": "You're responsible for this dependent's profile and data. Learn more in the Privacy Policy.",
+      "pt-BR": "Você é responsável pelo perfil e pelos dados deste dependente. Saiba mais na Política de privacidade.",
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "add.submitAdult": {
+      "en-US": "Share invite",
+      "pt-BR": "Compartilhar convite",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.submitDependent": {
+      "en-US": "Add to family",
+      "pt-BR": "Adicionar à família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.submitting": {
+      "en-US": "Creating invite…",
+      "pt-BR": "Criando convite…",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.errorAdult": {
+      "en-US": "Couldn't create the invite. Check your connection and try again.",
+      "pt-BR": "Não foi possível criar o convite. Verifique a conexão e tente de novo.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.errorDependent": {
+      "en-US": "Couldn't add right now. Check your connection and try again.",
+      "pt-BR": "Não foi possível adicionar agora. Verifique a conexão e tente de novo.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.dependentCreated": {
+      "en-US": "{name}'s profile created.",
+      "pt-BR": "Perfil de {name} criado.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.privacyPolicy": {
+      "en-US": "Privacy Policy",
+      "pt-BR": "Política de privacidade",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.adultNoteBodyCopyLink": {
+      "en-US": "You copy the link and send it with the app you prefer (WhatsApp, SMS, email or another). The person signs in with their own Google account.",
+      "pt-BR": "Você copia o link e envia pelo app que preferir (WhatsApp, SMS, e-mail ou outro). A pessoa entra com a conta Google dela.",
+      "destinos": [
+        "web:family"
+      ],
+      "chaves": {
+        "web:family": "add.adultNoteBody"
+      }
+    },
+    "add.dependentWarningBodyLead": {
+      "en-US": "You're responsible for this dependent's profile and data. Learn more in the",
+      "pt-BR": "Você é responsável pelo perfil e pelos dados deste dependente. Saiba mais na",
+      "destinos": [
+        "web:family"
+      ],
+      "chaves": {
+        "web:family": "add.dependentWarningBody"
+      }
+    },
+    "share.chooser": {
+      "en-US": "Share invite",
+      "pt-BR": "Compartilhar convite",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "chaves": {
+        "web:family": "share.title"
+      }
+    },
+    "share.message": {
+      "en-US": "{inviter} invited you to their family on My Family Pal. Tap to join: {link}",
+      "pt-BR": "{inviter} convidou você para a família no My Family Pal. Toque para entrar: {link}",
+      "parametros": [
+        "inviter",
+        "link"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "share.unknownLink": {
+      "en-US": "Couldn't get this invite's link. Try again, or cancel the invite and create another.",
+      "pt-BR": "Não foi possível recuperar o link deste convite. Tente de novo ou cancele o convite e crie outro.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "share.body": {
+      "en-US": "Copy the link and send it to {name} with the app you prefer. It's valid for {days} days and can be used only once.",
+      "pt-BR": "Copie o link e envie para {name} pelo app que preferir. Vale por {days} dias e só pode ser usado uma vez.",
+      "parametros": [
+        "name",
+        "days:number"
+      ],
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "share.linkLabel": {
+      "en-US": "Invite link",
+      "pt-BR": "Link do convite",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "share.copy": {
+      "en-US": "Copy link",
+      "pt-BR": "Copiar link",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "share.copied": {
+      "en-US": "Link copied",
+      "pt-BR": "Link copiado",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "share.copiedSnack": {
+      "en-US": "Link copied. Paste it in your chat with {name}.",
+      "pt-BR": "Link copiado. Cole na conversa com {name}.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "share.copyFailed": {
+      "en-US": "Couldn't copy. Select the link and copy it by hand.",
+      "pt-BR": "Não foi possível copiar. Selecione o link e copie manualmente.",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "share.linkTitle": {
+      "en-US": "Share link invite",
+      "pt-BR": "Compartilhar convite de vínculo",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "pending.expiredTitle": {
+      "en-US": "Invite expired",
+      "pt-BR": "Convite expirado",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.expiredBody": {
+      "en-US": "The link no longer works. Create a new invite for {name}; no need to add them again.",
+      "pt-BR": "O link não funciona mais. Gere um novo convite para {name}; não precisa cadastrar de novo.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.invite": {
+      "en-US": "Invite",
+      "pt-BR": "Convite",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.situation": {
+      "en-US": "Status",
+      "pt-BR": "Situação",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.link": {
+      "en-US": "Link",
+      "pt-BR": "Link",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.sees": {
+      "en-US": "{name} will see",
+      "pt-BR": "{name} verá",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.seesValue": {
+      "en-US": "“You'll appear as {name}”",
+      "pt-BR": "“Você aparecerá como {name}”",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.expiredOn": {
+      "en-US": "Expired on {date}",
+      "pt-BR": "Expirou em {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.validUntil": {
+      "en-US": "Valid until {date}",
+      "pt-BR": "Vale até {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.linkHidden": {
+      "en-US": "sent in the invite (for security, it isn't shown here)",
+      "pt-BR": "enviado no convite (por segurança, não fica guardado)",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.shareAgainHelp": {
+      "en-US": "Sends the same link again. The expiration doesn't change.",
+      "pt-BR": "Envia o mesmo link de novo. A validade não muda.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.renewHelp": {
+      "en-US": "Creates a new link, valid for 7 days.",
+      "pt-BR": "Cria um novo link, válido por 7 dias.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.shareAgain": {
+      "en-US": "Share invite",
+      "pt-BR": "Compartilhar convite",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.renew": {
+      "en-US": "Create new invite",
+      "pt-BR": "Gerar novo convite",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.fixName": {
+      "en-US": "Fix name",
+      "pt-BR": "Corrigir nome",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.fixNameHelp": {
+      "en-US": "The invite will show “You'll appear as {name}”.",
+      "pt-BR": "O convite passa a mostrar “Você aparecerá como {name}”.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.cancel": {
+      "en-US": "Cancel invite",
+      "pt-BR": "Cancelar convite",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.cancelTitle": {
+      "en-US": "Cancel {name}'s invite?",
+      "pt-BR": "Cancelar o convite de {name}?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.cancelBody": {
+      "en-US": "The link stops working and {name} leaves the list.",
+      "pt-BR": "O link deixa de funcionar e {name} sai da lista.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.keep": {
+      "en-US": "Keep invite",
+      "pt-BR": "Manter convite",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.cancelled": {
+      "en-US": "Invite canceled.",
+      "pt-BR": "Convite cancelado.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "pending.pending": {
+      "en-US": "Pending",
+      "pt-BR": "Pendente",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "adult.ownTitle": {
+      "en-US": "Your profile",
+      "pt-BR": "Seu perfil",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.email": {
+      "en-US": "Email",
+      "pt-BR": "E-mail",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.role": {
+      "en-US": "Role",
+      "pt-BR": "Papel",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.status": {
+      "en-US": "Status",
+      "pt-BR": "Status",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.family": {
+      "en-US": "Family",
+      "pt-BR": "Família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.privacy": {
+      "en-US": "Adults in the family see and edit each other's information, including measurements. Dependents' profiles stay with their guardians.",
+      "pt-BR": "Os adultos da família veem e editam as informações uns dos outros, inclusive medidas. Perfis de dependentes ficam com os responsáveis.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.onlyAdminNote": {
+      "en-US": "You're the only admin. The family needs at least one; to give up the role or leave, make another adult an admin first.",
+      "pt-BR": "Você é o único administrador. A família precisa de pelo menos um; para deixar o papel ou sair, torne outro adulto administrador antes.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.onlyAdultNote": {
+      "en-US": "You're the only adult in the family. If you leave, the family is deleted.",
+      "pt-BR": "Você é o único adulto da família. Se sair, a família é excluída.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.editName": {
+      "en-US": "Edit name",
+      "pt-BR": "Editar nome",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.editNameHelp": {
+      "en-US": "The whole family sees it. Up to 60 characters.",
+      "pt-BR": "Aparece para toda a família. Até 60 caracteres.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.promote": {
+      "en-US": "Make admin",
+      "pt-BR": "Tornar administrador",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.demote": {
+      "en-US": "Remove admin role",
+      "pt-BR": "Remover papel de administrador",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.demoteSelf": {
+      "en-US": "Remove my admin role",
+      "pt-BR": "Remover meu papel de administrador",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.remove": {
+      "en-US": "Remove from family",
+      "pt-BR": "Remover da família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.leave": {
+      "en-US": "Leave family",
+      "pt-BR": "Sair da família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.deleteAccount": {
+      "en-US": "Delete account",
+      "pt-BR": "Excluir conta",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.promoteTitle": {
+      "en-US": "Make {name} an admin?",
+      "pt-BR": "Tornar {name} administrador?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.promoteBody": {
+      "en-US": "{name} will be able to invite and remove members, add and manage dependents, change roles and rename the family.",
+      "pt-BR": "{name} poderá convidar e remover membros, adicionar e gerenciar dependentes, mudar papéis e renomear a família.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.demoteTitle": {
+      "en-US": "Remove {name}'s admin role?",
+      "pt-BR": "Remover o papel de administrador de {name}?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.demoteBody": {
+      "en-US": "{name} stays in the family as a Member.",
+      "pt-BR": "{name} continua na família como Membro.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.demoteConfirm": {
+      "en-US": "Remove role",
+      "pt-BR": "Remover papel",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.demoteSelfTitle": {
+      "en-US": "Stop being an admin?",
+      "pt-BR": "Deixar de ser administrador?",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.demoteSelfBody": {
+      "en-US": "You stay in the family as a Member. Only an admin can give the role back to you.",
+      "pt-BR": "Você continua na família como Membro. Só um administrador pode devolver o papel a você.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.demoteSelfConfirm": {
+      "en-US": "Stop being an admin",
+      "pt-BR": "Deixar de ser administrador",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.removeTitle": {
+      "en-US": "Remove {name} from the family?",
+      "pt-BR": "Remover {name} da família?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.removeItems": {
+      "en-US": [
+        "{name} loses access now, on every device and in the assistant.",
+        "{name}'s personal data (goals, objectives, progress, workouts) leaves the family.",
+        "The recipes {name} created stay in the family."
+      ],
+      "pt-BR": [
+        "{name} perde o acesso agora, em todos os dispositivos e no assistente.",
+        "Os dados pessoais de {name} (metas, objetivos, progresso, treinos) deixam a família.",
+        "As receitas que {name} criou continuam na família."
+      ],
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.leaveTitle": {
+      "en-US": "Leave {family}?",
+      "pt-BR": "Sair da {family}?",
+      "parametros": [
+        "family"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.leaveItems": {
+      "en-US": [
+        "You lose access to the family's menu, goals and records.",
+        "Your personal data (goals, objectives, progress, workouts) leaves the family; the recipes you created stay.",
+        "To come back, you'll need a new invite."
+      ],
+      "pt-BR": [
+        "Você perde o acesso ao cardápio, às metas e aos registros da família.",
+        "Seus dados pessoais (metas, objetivos, progresso, treinos) deixam a família; as receitas que você criou continuam.",
+        "Para voltar, você precisará de um novo convite."
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.leaveBlockedTitle": {
+      "en-US": "Before leaving, choose another admin",
+      "pt-BR": "Antes de sair, escolha outro administrador",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.leaveBlockedBody": {
+      "en-US": "You're the only admin. Make another adult an admin before leaving.",
+      "pt-BR": "Você é o único administrador. Torne outro adulto administrador antes de sair.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.leaveBlockedCancel": {
+      "en-US": "Not now",
+      "pt-BR": "Agora não",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.leaveBlockedConfirm": {
+      "en-US": "See members",
+      "pt-BR": "Ver membros",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.leaveOnlyTitle": {
+      "en-US": "Leave and delete the family?",
+      "pt-BR": "Sair e excluir a família?",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.leaveOnlyItems": {
+      "en-US": [
+        "You're the only adult in the family. Leaving deletes the family, the dependents' profiles and all data.",
+        "Pending invites stop working.",
+        "This can't be undone."
+      ],
+      "pt-BR": [
+        "Você é o único adulto da família. Sair exclui a família, os perfis de dependentes e todos os dados.",
+        "Os convites pendentes deixam de funcionar.",
+        "Não dá para desfazer."
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.leaveOnlyConfirm": {
+      "en-US": "Leave and delete the family",
+      "pt-BR": "Sair e excluir a família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.signOutTitle": {
+      "en-US": "Sign out on this device?",
+      "pt-BR": "Sair da conta neste dispositivo?",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.signOutBody": {
+      "en-US": "You stay in the family and can sign in again whenever you want.",
+      "pt-BR": "Você continua na família e pode entrar de novo quando quiser.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.deleteTitle": {
+      "en-US": "Delete your account?",
+      "pt-BR": "Excluir sua conta?",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.deleteItems": {
+      "en-US": [
+        "Your account and your data in the family (goals, objectives, progress, workouts, measurements) will be deleted.",
+        "You leave the family now and lose access on every device and in the assistant.",
+        "The recipes you created stay in the family.",
+        "This can't be undone."
+      ],
+      "pt-BR": [
+        "Sua conta e os seus dados dentro da família (metas, objetivos, progresso, treinos, medidas) serão excluídos.",
+        "Você sai da família agora e perde o acesso em todos os dispositivos e no assistente.",
+        "As receitas que você criou continuam na família.",
+        "Não dá para desfazer."
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.deleteConfirm": {
+      "en-US": "Delete my account",
+      "pt-BR": "Excluir minha conta",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.deleteFamilyTitle": {
+      "en-US": "Delete your account and the family?",
+      "pt-BR": "Excluir sua conta e a família?",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.deleteFamilyItem1": {
+      "en-US": "You're the only admin or the only active adult: {family} will no longer exist.",
+      "pt-BR": "Você é o único administrador ou o único adulto ativo: a {family} deixa de existir.",
+      "parametros": [
+        "family"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.deleteFamilyItem2": {
+      "en-US": "Pending invites stop working and all of the family's data is deleted.",
+      "pt-BR": "Os convites pendentes deixam de funcionar e todos os dados da família são excluídos.",
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "adult.deleteFamilyConfirm": {
+      "en-US": "Delete account and family",
+      "pt-BR": "Excluir conta e família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.reauthTitle": {
+      "en-US": "Confirm it's you",
+      "pt-BR": "Confirme que é você",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.reauthBody": {
+      "en-US": "For security, sign in again with your Google account and repeat the deletion right after.",
+      "pt-BR": "Por segurança, entre de novo com a sua conta Google e repita a exclusão logo em seguida.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.reauthConfirm": {
+      "en-US": "Sign in again",
+      "pt-BR": "Entrar de novo",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.deleteFamilyLosingAccess": {
+      "en-US": "Losing access: {adults}. Pending invites stop working.",
+      "pt-BR": "Perdem o acesso: {adults}. Os convites pendentes deixam de funcionar.",
+      "parametros": [
+        "adults"
+      ],
+      "destinos": [
+        "web:family"
+      ],
+      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+    },
+    "adult.deleteFamilyPendingInvites": {
+      "en-US": "Pending invites stop working.",
+      "pt-BR": "Os convites pendentes deixam de funcionar.",
+      "destinos": [
+        "web:family"
+      ],
+      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+    },
+    "adult.deleteFamilyDeleted": {
+      "en-US": "Deleted: {dependents}, the invites and all of the family's data.",
+      "pt-BR": "São excluídos: {dependents}, os convites e todos os dados da família.",
+      "parametros": [
+        "dependents"
+      ],
+      "destinos": [
+        "web:family"
+      ],
+      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+    },
+    "adult.deleteFamilyDeletedNoDependents": {
+      "en-US": "The invites and all of the family's data are deleted.",
+      "pt-BR": "São excluídos os convites e todos os dados da família.",
+      "destinos": [
+        "web:family"
+      ],
+      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+    },
+    "adult.deleteFamilyCantUndo": {
+      "en-US": "This can't be undone.",
+      "pt-BR": "Não dá para desfazer.",
+      "destinos": [
+        "web:family"
+      ],
+      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+    },
+    "dependent.meta": {
+      "en-US": "Minor · managed by you",
+      "pt-BR": "Menor de idade · gerenciado por você",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.metaOther": {
+      "en-US": "Minor",
+      "pt-BR": "Menor de idade",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.controlTitle": {
+      "en-US": "You're in control",
+      "pt-BR": "Você controla tudo",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.controlBody": {
+      "en-US": "{name}'s macro goals, menu, workouts, objectives and progress records are edited by you, with no account needed. With a linked account, {name} can also change their own goals, objectives and workouts.",
+      "pt-BR": "Metas de macros, cardápio, treinos, objetivos e registros de progresso de {name} são editados por você, sem precisar de conta. Com uma conta vinculada, {name} também pode alterar as próprias metas, objetivos e treinos.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.goals": {
+      "en-US": "Daily macro goals",
+      "pt-BR": "Metas diárias de macros",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.objectives": {
+      "en-US": "Objectives and progress",
+      "pt-BR": "Objetivos e progresso",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.workouts": {
+      "en-US": "Workouts",
+      "pt-BR": "Treinos",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.accountTitle": {
+      "en-US": "Google account (optional)",
+      "pt-BR": "Conta Google (opcional)",
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "dependent.noAccount": {
+      "en-US": "No account",
+      "pt-BR": "Sem conta",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.linkPending": {
+      "en-US": "Link pending",
+      "pt-BR": "Vínculo pendente",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.linked": {
+      "en-US": "Linked",
+      "pt-BR": "Vinculada",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.noAccountBody": {
+      "en-US": "If {name} has a Google account, share a link invite. With their own account, {name} signs in to the app and you keep managing the profile.",
+      "pt-BR": "Se {name} tiver uma conta Google, compartilhe um convite de vínculo. Com a própria conta, {name} entra no app e você continua gerenciando o perfil.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.linkPendingBody": {
+      "en-US": "Link invite valid until {date}. When {name} accepts, the account shows up here.",
+      "pt-BR": "Convite de vínculo válido até {date}. Quando {name} aceitar, a conta aparece aqui.",
+      "parametros": [
+        "name",
+        "date"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.linkExpiredBody": {
+      "en-US": "{name}'s link invite expired. Create a new one to link the account.",
+      "pt-BR": "O convite de vínculo de {name} expirou. Gere um novo para vincular a conta.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.linkedBody": {
+      "en-US": "{name} signs in with their own Google account. You keep managing the profile and the data.",
+      "pt-BR": "{name} entra com a própria conta Google. Você continua gerenciando o perfil e os dados.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Sem e-mail conhecido. No web-app, dependent.linkedBody(name, email) escolhe entre este texto e dependent.linkedBodyEmail (texts.ts)."
+    },
+    "dependent.shareLink": {
+      "en-US": "Share link invite",
+      "pt-BR": "Compartilhar convite de vínculo",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.shareAgain": {
+      "en-US": "Share again",
+      "pt-BR": "Compartilhar de novo",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.renewLink": {
+      "en-US": "Create new link invite",
+      "pt-BR": "Gerar novo convite de vínculo",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.cancelLink": {
+      "en-US": "Cancel link invite",
+      "pt-BR": "Cancelar convite de vínculo",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.unlink": {
+      "en-US": "Unlink",
+      "pt-BR": "Desvincular",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.convert": {
+      "en-US": "Convert to adult profile",
+      "pt-BR": "Converter em perfil adulto",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.convertHelp": {
+      "en-US": "To convert to an adult profile, link a Google account first.",
+      "pt-BR": "Para converter em perfil adulto, vincule uma conta Google antes.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.cancelLinkTitle": {
+      "en-US": "Cancel the link invite?",
+      "pt-BR": "Cancelar o convite de vínculo?",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.cancelLinkBody": {
+      "en-US": "The link stops working and {name}'s profile goes back to having no account.",
+      "pt-BR": "O link deixa de funcionar e o perfil de {name} volta a ficar sem conta.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.unlinkTitle": {
+      "en-US": "Unlink {name}'s account?",
+      "pt-BR": "Desvincular a conta de {name}?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.unlinkBody": {
+      "en-US": "{name} can no longer sign in to the app with their own account. The profile and data stay in the family, managed by you.",
+      "pt-BR": "{name} deixa de entrar no app com a própria conta. O perfil e os dados continuam na família, gerenciados por você.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.convertTitle": {
+      "en-US": "Convert {name} to an adult profile?",
+      "pt-BR": "Converter {name} em perfil adulto?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.convertItems": {
+      "en-US": [
+        "{name} becomes an active adult member, with the Member role, and controls their own data.",
+        "You no longer manage {name}'s goals, objectives, workouts and progress.",
+        "This can't be undone."
+      ],
+      "pt-BR": [
+        "{name} passa a ser membro adulto ativo, com papel Membro, e controla os próprios dados.",
+        "Você deixa de gerenciar as metas, os objetivos, os treinos e o progresso de {name}.",
+        "Não dá para desfazer."
+      ],
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.convertConfirm": {
+      "en-US": "Convert to adult",
+      "pt-BR": "Converter em adulto",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.removeTitle": {
+      "en-US": "Remove {name} and delete the profile?",
+      "pt-BR": "Remover {name} e excluir o perfil?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.removeItems": {
+      "en-US": [
+        "{name}'s goals, objectives, progress and workouts will be deleted.",
+        "If a Google account is linked, it loses access.",
+        "This can't be undone."
+      ],
+      "pt-BR": [
+        "Metas, objetivos, progresso e treinos de {name} serão apagados.",
+        "Se houver conta Google vinculada, ela perde o acesso.",
+        "Não dá para desfazer."
+      ],
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.removeConfirm": {
+      "en-US": "Remove and delete",
+      "pt-BR": "Remover e excluir",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.removed": {
+      "en-US": "{name}'s profile removed.",
+      "pt-BR": "Perfil de {name} removido.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "dependent.manages": {
+      "en-US": "What you manage",
+      "pt-BR": "O que você gerencia",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "dependent.accountTitleShort": {
+      "en-US": "Google account",
+      "pt-BR": "Conta Google",
+      "destinos": [
+        "web:family"
+      ],
+      "chaves": {
+        "web:family": "dependent.accountTitle"
+      }
+    },
+    "dependent.optional": {
+      "en-US": "(optional)",
+      "pt-BR": "(opcional)",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "dependent.linkedBodyEmail": {
+      "en-US": "{name} signs in with {email}. You keep managing the profile and the data.",
+      "pt-BR": "{name} entra com {email}. Você continua gerenciando o perfil e os dados.",
+      "parametros": [
+        "name",
+        "email"
+      ],
+      "destinos": [
+        "web:family"
+      ],
+      "nota": "Web: dependent.linkedBody(name, email) usa este texto quando há e-mail (texts.ts)."
+    },
+    "accept.loading": {
+      "en-US": "Loading the invite",
+      "pt-BR": "Carregando o convite",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.overline": {
+      "en-US": "Invite from {inviter}",
+      "pt-BR": "Convite de {inviter}",
+      "parametros": [
+        "inviter"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.title": {
+      "en-US": "Join {inviter}'s family",
+      "pt-BR": "Entre na família de {inviter}",
+      "parametros": [
+        "inviter"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.lead": {
+      "en-US": "You'll appear as {name}. Sign in with your Google account to plan meals and track workouts with the family.",
+      "pt-BR": "Você aparecerá como {name}. Entre com sua conta Google para planejar refeições e acompanhar treinos junto com a família.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "accept.signInAndAccept": {
+      "en-US": "Sign in with Google and accept",
+      "pt-BR": "Entrar com Google e aceitar",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.accept": {
+      "en-US": "Accept invite",
+      "pt-BR": "Aceitar convite",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.termsLink": {
+      "en-US": "Terms of Use",
+      "pt-BR": "Termos de Uso",
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "accept.policyLink": {
+      "en-US": "Privacy Policy",
+      "pt-BR": "Política de Privacidade",
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "accept.legal": {
+      "en-US": "By continuing, you agree to the Terms of Use and the Privacy Policy.",
+      "pt-BR": "Ao continuar, você concorda com os Termos de Uso e com a Política de Privacidade.",
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "accept.unavailableTitle": {
+      "en-US": "This invite is no longer available",
+      "pt-BR": "Este convite não está mais disponível",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.unavailableBody": {
+      "en-US": "It expired or was already used. Ask the person who sent the link to share a new invite.",
+      "pt-BR": "Ele expirou ou já foi usado. Peça a quem enviou o link para compartilhar um novo convite.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.goToApp": {
+      "en-US": "Go to the app's home",
+      "pt-BR": "Ir para o início do app",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.alreadyTitle": {
+      "en-US": "You're already part of this family",
+      "pt-BR": "Você já faz parte desta família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.alreadyBody": {
+      "en-US": "Nothing changed in your account. Pick up where you left off.",
+      "pt-BR": "Nada mudou na sua conta. Continue de onde parou.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.goHome": {
+      "en-US": "Go to home",
+      "pt-BR": "Ir para o início",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.otherTitle": {
+      "en-US": "You're already in {family}",
+      "pt-BR": "Você já participa da {family}",
+      "parametros": [
+        "family"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.otherBody": {
+      "en-US": "To join this one, you need to leave your current one. Each account is in one family at a time.",
+      "pt-BR": "Para entrar nesta, é preciso sair da atual. Cada conta participa de uma família por vez.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.switch": {
+      "en-US": "Leave current family and accept",
+      "pt-BR": "Sair da família atual e aceitar",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.keep": {
+      "en-US": "Keep my family",
+      "pt-BR": "Manter minha família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.switchTitle": {
+      "en-US": "Leave {current} and join {inviter}'s family?",
+      "pt-BR": "Sair da {current} e entrar na família de {inviter}?",
+      "parametros": [
+        "current",
+        "inviter"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.switchItem1": {
+      "en-US": "You lose access to {current}'s menu, goals and records.",
+      "pt-BR": "Você perde o acesso ao cardápio, às metas e aos registros da {current}.",
+      "parametros": [
+        "current"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "accept.switchItem2": {
+      "en-US": "Your personal data (goals, objectives, progress, workouts) leaves {current}; the recipes you created stay there.",
+      "pt-BR": "Seus dados pessoais (metas, objetivos, progresso, treinos) deixam a {current}; as receitas que você criou continuam lá.",
+      "parametros": [
+        "current"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "accept.switchItem3": {
+      "en-US": "You join {inviter}'s family as a Member, named {name}.",
+      "pt-BR": "Você entra na família de {inviter} como Membro, com o nome {name}.",
+      "parametros": [
+        "inviter",
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "accept.switchConfirm": {
+      "en-US": "Leave and accept",
+      "pt-BR": "Sair e aceitar",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.switchOnlyTitle": {
+      "en-US": "You're the only adult in {current}",
+      "pt-BR": "Você é o único adulto da {current}",
+      "parametros": [
+        "current"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.switchOnlyItem1": {
+      "en-US": "Leaving deletes {current}, the dependents' profiles, the pending invites and all data.",
+      "pt-BR": "Sair exclui a {current}, os perfis de dependentes, os convites pendentes e todos os dados.",
+      "parametros": [
+        "current"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "accept.switchOnlyItem2": {
+      "en-US": "This can't be undone.",
+      "pt-BR": "Não dá para desfazer.",
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "accept.switchOnlyConfirm": {
+      "en-US": "Delete {current} and accept",
+      "pt-BR": "Excluir a {current} e aceitar",
+      "parametros": [
+        "current"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.blockedTitle": {
+      "en-US": "Before leaving, choose another admin",
+      "pt-BR": "Antes de sair, escolha outro administrador",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.blockedBody": {
+      "en-US": "You're the only admin of {current}. Make another adult an admin and open this link again. The invite stays valid until it expires.",
+      "pt-BR": "Você é o único administrador da {current}. Torne outro adulto administrador e abra este link de novo. O convite continua válido até expirar.",
+      "parametros": [
+        "current"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.openMembers": {
+      "en-US": "Open the member list",
+      "pt-BR": "Abrir a lista de membros",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.linkOverline": {
+      "en-US": "Link invite from {inviter}",
+      "pt-BR": "Convite de vínculo de {inviter}",
+      "parametros": [
+        "inviter"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.linkTitle": {
+      "en-US": "Link your Google account to {name}'s profile",
+      "pt-BR": "Vincular sua conta Google ao perfil de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.linkLead": {
+      "en-US": "In {inviter}'s family, you appear as {name}. After linking, you sign in with your own account, and the person responsible for you in the family keeps looking after your profile.",
+      "pt-BR": "Na família de {inviter}, você aparece como {name}. Depois do vínculo, você entra com a sua conta, e quem é responsável por você na família continua cuidando do seu perfil.",
+      "parametros": [
+        "inviter",
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "accept.signInAndLink": {
+      "en-US": "Sign in with Google and link",
+      "pt-BR": "Entrar com Google e vincular",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.link": {
+      "en-US": "Link account",
+      "pt-BR": "Vincular conta",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.linkInFamilyTitle": {
+      "en-US": "This account is already in a family",
+      "pt-BR": "Esta conta já está em uma família",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.linkInFamilyBody": {
+      "en-US": "To link to {name}'s profile, sign in with another Google account or ask the person who sent the invite for help.",
+      "pt-BR": "Para vincular ao perfil de {name}, entre com outra conta Google ou peça ajuda a quem enviou o convite.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.otherAccount": {
+      "en-US": "Sign in with another Google account",
+      "pt-BR": "Entrar com outra conta Google",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.networkTitle": {
+      "en-US": "Couldn't load the invite",
+      "pt-BR": "Não foi possível carregar o convite",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.networkBody": {
+      "en-US": "Check your connection and try again.",
+      "pt-BR": "Verifique a conexão e tente de novo.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "accept.leadPrefix": {
+      "en-US": "You'll appear as",
+      "pt-BR": "Você aparecerá como",
+      "destinos": [
+        "web:family"
+      ],
+      "chaves": {
+        "web:family": "accept.lead"
+      }
+    },
+    "accept.leadEnd": {
+      "en-US": ". Sign in with your Google account to plan meals and track workouts with the family.",
+      "pt-BR": ". Entre com sua conta Google para planejar refeições e acompanhar treinos junto com a família.",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "accept.legalParts": {
+      "en-US": [
+        "By continuing, you agree to the ",
+        "Terms of Use",
+        " and the ",
+        "Privacy Policy",
+        "."
+      ],
+      "pt-BR": [
+        "Ao continuar, você concorda com os ",
+        "Termos de Uso",
+        " e com a ",
+        "Política de Privacidade",
+        "."
+      ],
+      "destinos": [
+        "web:family"
+      ],
+      "chaves": {
+        "web:family": "accept.legal"
+      }
+    },
+    "accept.switchItems": {
+      "en-US": [
+        "You lose access to {current}'s menu, goals and records.",
+        "Your personal data (goals, objectives, progress, workouts) leaves {current}; the recipes you created stay there.",
+        "You join {inviter}'s family as a Member, named {name}.",
+        "To go back to {current}, you'll need a new invite."
+      ],
+      "pt-BR": [
+        "Você perde o acesso ao cardápio, às metas e aos registros da {current}.",
+        "Seus dados pessoais (metas, objetivos, progresso, treinos) deixam a {current}; as receitas que você criou continuam lá.",
+        "Você entra na família de {inviter} como Membro, com o nome {name}.",
+        "Para voltar à {current}, você precisará de um novo convite."
+      ],
+      "parametros": [
+        "current",
+        "inviter",
+        "name"
+      ],
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "accept.switchOnlyItems": {
+      "en-US": [
+        "Leaving deletes {current}, the dependents' profiles, the pending invites and all data.",
+        "This can't be undone.",
+        "Then you join {inviter}'s family as a Member."
+      ],
+      "pt-BR": [
+        "Sair exclui a {current}, os perfis de dependentes, os convites pendentes e todos os dados.",
+        "Não dá para desfazer.",
+        "Depois, você entra na família de {inviter} como Membro."
+      ],
+      "parametros": [
+        "current",
+        "inviter"
+      ],
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "accept.linkLeadPrefix": {
+      "en-US": "In {inviter}'s family, you appear as",
+      "pt-BR": "Na família de {inviter}, você aparece como",
+      "parametros": [
+        "inviter"
+      ],
+      "destinos": [
+        "web:family"
+      ],
+      "chaves": {
+        "web:family": "accept.linkLead"
+      }
+    },
+    "accept.linkLeadEnd": {
+      "en-US": ". After linking, you sign in with your own account, and the person responsible for you in the family keeps looking after your profile.",
+      "pt-BR": ". Depois do vínculo, você entra com a sua conta, e quem é responsável por você na família continua cuidando do seu perfil.",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "home.explore": {
+      "en-US": "Explore",
+      "pt-BR": "Explorar",
+      "destinos": [
+        "android:home"
+      ]
+    },
+    "home.skeletonBody": {
+      "en-US": "The family's daily dashboard. (skeleton)",
+      "pt-BR": "Painel do dia da família. (esqueleto)",
+      "destinos": [
+        "web:home"
+      ],
+      "nota": "Tela esqueleto do web-app; sai quando a tela real for implementada."
+    },
+    "home.empty": {
+      "en-US": "Nothing planned for today",
+      "pt-BR": "Nada planejado para hoje",
+      "destinos": [
+        "web:home"
+      ]
+    },
+    "home.placeholderBody": {
+      "en-US": "The family's daily dashboard.",
+      "pt-BR": "Painel do dia da família.",
+      "destinos": [
+        "ios:home"
+      ],
+      "nota": "Tela placeholder do iOS; sai quando a tela real for implementada."
+    },
+    "menu.title": {
+      "en-US": "Weekly menu",
+      "pt-BR": "Cardápio da semana",
+      "destinos": [
+        "android:menu"
+      ]
+    },
+    "menu.skeletonBody": {
+      "en-US": "The family's weekly menu. (skeleton)",
+      "pt-BR": "Cardápio semanal da família. (esqueleto)",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Tela esqueleto do web-app; sai quando a tela real for implementada."
+    },
+    "menu.empty": {
+      "en-US": "This week's menu is empty",
+      "pt-BR": "Cardápio da semana vazio",
+      "destinos": [
+        "web:menu"
+      ]
+    },
+    "menu.placeholderBody": {
+      "en-US": "Weekly menu.",
+      "pt-BR": "Cardápio semanal.",
+      "destinos": [
+        "ios:menu"
+      ],
+      "nota": "Tela placeholder do iOS; sai quando a tela real for implementada."
+    },
+    "workouts.skeletonBody": {
+      "en-US": "Exercises and workouts. (skeleton)",
+      "pt-BR": "Exercícios e treinos. (esqueleto)",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Tela esqueleto do web-app; sai quando a tela real for implementada."
+    },
+    "workouts.empty": {
+      "en-US": "No workouts planned",
+      "pt-BR": "Nenhum treino planejado",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "workouts.placeholderBody": {
+      "en-US": "Exercises and workouts.",
+      "pt-BR": "Exercícios e treinos.",
+      "destinos": [
+        "ios:workouts"
+      ],
+      "nota": "Tela placeholder do iOS; sai quando a tela real for implementada."
+    },
+    "goals.skeletonBody": {
+      "en-US": "Goals and progress. (skeleton)",
+      "pt-BR": "Objetivos e progresso. (esqueleto)",
+      "destinos": [
+        "web:goals"
+      ],
+      "nota": "Tela esqueleto do web-app; sai quando a tela real for implementada."
+    },
+    "goals.empty": {
+      "en-US": "No goals set",
+      "pt-BR": "Nenhum objetivo definido",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.placeholderBody": {
+      "en-US": "Goals and progress.",
+      "pt-BR": "Objetivos e progresso.",
+      "destinos": [
+        "ios:goals"
+      ],
+      "nota": "Tela placeholder do iOS; sai quando a tela real for implementada."
+    },
+    "recipes.skeletonBody": {
+      "en-US": "The family's recipes. (skeleton)",
+      "pt-BR": "Receitas da família. (esqueleto)",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "Tela esqueleto do web-app; sai quando a tela real for implementada."
+    },
+    "recipes.empty": {
+      "en-US": "No recipes yet",
+      "pt-BR": "Nenhuma receita ainda",
+      "destinos": [
+        "web:recipes"
+      ]
+    },
+    "recipes.placeholderBody": {
+      "en-US": "Recipe catalog.",
+      "pt-BR": "Catálogo de receitas.",
+      "destinos": [
+        "ios:recipes"
+      ],
+      "nota": "Tela placeholder do iOS; sai quando a tela real for implementada."
+    },
+    "foods.skeletonBody": {
+      "en-US": "Food catalog and macros per member. (skeleton)",
+      "pt-BR": "Catálogo de alimentos e macros por membro. (esqueleto)",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Tela esqueleto do web-app; sai quando a tela real for implementada."
+    },
+    "foods.empty": {
+      "en-US": "No foods yet",
+      "pt-BR": "Nenhum alimento cadastrado",
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "foods.placeholderBody": {
+      "en-US": "Food catalog and macros per member.",
+      "pt-BR": "Catálogo de alimentos e macros por membro.",
+      "destinos": [
+        "ios:foods"
+      ],
+      "nota": "Tela placeholder do iOS; sai quando a tela real for implementada."
+    },
+    "assistant.skeletonBody": {
+      "en-US": "The family's assistant (chat and confirmations). (skeleton)",
+      "pt-BR": "Assistente da família (chat e confirmações). (esqueleto)",
+      "destinos": [
+        "web:assistant"
+      ],
+      "nota": "Tela esqueleto do web-app; sai quando a tela real for implementada."
+    },
+    "assistant.empty": {
+      "en-US": "No suggestions right now",
+      "pt-BR": "Sem sugestões agora",
+      "destinos": [
+        "web:assistant"
+      ]
+    },
+    "assistant.placeholderBody": {
+      "en-US": "Chat with the assistant and confirmations.",
+      "pt-BR": "Chat com o assistente e confirmações.",
+      "destinos": [
+        "ios:assistant"
+      ],
+      "nota": "Tela placeholder do iOS; sai quando a tela real for implementada."
+    }
+  }
+}

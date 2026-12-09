@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (en-US). Não edite à mão. -->
+<!-- app_name vem dos flavors (resValue). -->
 <resources>
-    <!-- app_name vem dos flavors (resValue). -->
     <string name="nav_home">Home</string>
     <string name="nav_menu">Menu</string>
     <string name="nav_workouts">Workouts</string>

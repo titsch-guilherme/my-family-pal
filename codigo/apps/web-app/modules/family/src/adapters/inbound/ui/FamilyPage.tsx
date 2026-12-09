@@ -3,7 +3,7 @@
 // the ActionDock for admins (decision 13 of the module's design).
 
 import { ActionDock, Avatar, avatarToneFor, Badge, EmptyState, IconButton, ProgressBar, TopBar, listItemClass, ListItemContent , Button } from '@mfp/ui';
-import { routes, tr } from '@mfp/web-navigation';
+import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useMatch } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
@@ -109,7 +109,7 @@ export function FamilyPage() {
           </div>
         )}
         {viewer.isAdmin ? (
-          <ActionDock aria-label={tr('Ação principal', 'Main action')} role="group">
+          <ActionDock aria-label={t.common.mainAction} role="group">
             <Link to={routes.family.add()} className="mfp-button mfp-button--primary mfp-button--lg">
               <span className="mfp-button__icon" aria-hidden="true">
                 <PlusIcon />
