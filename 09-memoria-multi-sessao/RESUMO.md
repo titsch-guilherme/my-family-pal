@@ -40,15 +40,16 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | Cores do design system | Ações primárias em abeto (rosé virou acento afetivo `accent-*`); sucesso em sálvia; marca sálvia escura; latão só atenção; cereja só erro | it. 08 |
 | Logotipo e ícone | Símbolo "F na bola rosé" (K3): F em Fraunces sálvia escura num disco rosé, sobre quadrado `salvia-700`; arquivos em `05-design/marca/logotipo` | it. 10 |
 | Módulo 01 (r01) | "Dependente" (`Dependent`) no lugar de "Menor"; ação primária no ActionDock fixo no rodapé; toda tela em quatro tamanhos (celular, foldable, tablet, web); dependente com conta altera as próprias metas, objetivos e treinos | it. 14 |
+| Módulo 03 (r01) | Plano semanal ou por estrutura (ciclo de treinos e folgas); progresso sem objetivo permitido; planos sugeridos pela IA são requisito do assistente; superset descansa no fim com a soma; Enter e check registram a série; som de três pulsos num canal separado da música; catálogo de exercícios definido nos requisitos (`_artefatos`) | it. 21 |
 
 ## Propostas aguardando aprovação
 
-- **Aguardando revisão:** ADRs 0031–0034 (iteração 06) e 0035–0036 (ambiente local; workflows e templates de PR), além das 20 escolhas técnicas da ata da iteração 06. Próximo número livre: **ADR-0037**.
+- **Aguardando revisão:** ADRs 0031–0034 (iteração 06) e 0035–0036 (ambiente local; workflows e templates de PR), além das 20 escolhas técnicas da ata da iteração 06. ADR-0038 e ADR-0039 (armazenamento local e segundo plano nos apps, it. 21) também aguardam revisão. Próximo número livre: **ADR-0040**.
 - **Adiados com gatilho:** ADR-0024 (provedor de LLM) e outros itens em `decisoes-adiadas.md`.
 
 ## Pendências abertas
 
-- **Perguntas ao responsável:** `08-governanca/backlog/perguntas-em-aberto.md`: 248 perguntas (PQ-001 a PQ-248). 33 respondidas e 6 adiadas; as demais seguem abertas ou encaminhadas e estão agrupadas por fase e prioridade em `decisoes-adiadas.md` §3. As 10 mais urgentes estão no topo do registro (PQ-148 `nodejs26.x` em `us-east-1`, PQ-191, PQ-180, PQ-182, PQ-188 …).
+- **Perguntas ao responsável:** `08-governanca/backlog/perguntas-em-aberto.md`: 249 perguntas (PQ-001 a PQ-249). 33 respondidas e 6 adiadas; as demais seguem abertas ou encaminhadas e estão agrupadas por fase e prioridade em `decisoes-adiadas.md` §3. As 10 mais urgentes estão no topo do registro (PQ-148 `nodejs26.x` em `us-east-1`, PQ-191, PQ-180, PQ-182, PQ-188 …).
 - **Decisões adiadas:** `09-memoria-multi-sessao/decisoes-adiadas.md`. **Confira os gatilhos antes de começar qualquer componente, épico ou fase.**
 - **Código pendente da iteração 07:** check da landing aceitar GA4 pós-consentimento; criar `.github/workflows/*.yml`, scripts do ambiente local e `codigo/infra/envs/*`; alinhar as portas do ADR-0035.
 - **Validação:** todo RF implementado ganha registro em `06-qualidade/validacoes/` (`/validar-requisito`); falta ligar `validacao.py verificar` no `ci-docs` e gerar o status dos RNF a partir de `validacoes/rnf/` (iteração 13).
@@ -86,3 +87,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 18 | 2026-12-08 | Revisão r01 da landing incorporada: URLs e código em inglês (HARD), lista de espera antes do lançamento, `support@`, merge da main | [log](logs/2026-12-08-18-revisao-r01-landing-page.md) | ativo |
 | 19 | 2026-12-09 | Aprovação da r02 da landing (105 itens; 42/42 RFs prontos) e normalização 3 do hash de revisão | [log](logs/2026-12-09-19-aprovacao-r02-landing-page.md) | ativo |
 | 20 | 2026-12-09 | Treinos expandidos (referência de funcionalidades: JEFIT): plano com dias, biblioteca de exercícios, execução guiada, resumo e recordes; 23 RFs e 4 telas em rascunho | [log](logs/2026-12-09-20-treinos-expandidos.md) | ativo |
+| 21 | 2026-12-09 | Auditoria e revisão r01 do módulo 03: todas as `SAU-P` decididas, dois modelos de plano, progresso sem objetivo, catálogo de exercícios como artefato, ADR-0038 e ADR-0039, `RF-IA-PLANOS-001` | [log](logs/2026-12-09-21-revisao-r01-modulo-03.md) | ativo |

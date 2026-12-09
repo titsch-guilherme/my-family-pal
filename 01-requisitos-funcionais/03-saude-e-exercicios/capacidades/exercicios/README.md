@@ -40,6 +40,7 @@ Membro adulto e administrador (buscam, criam personalizados, veem o próprio his
 
 - Design (rascunho): [`BibliotecaExercicios`](../../../../05-design/telas/1-rascunho/saude-e-exercicios/BibliotecaExercicios/README.md); componente [`MuscleMap`](../../../../05-design/design-system/componentes/1-rascunho/MuscleMap/README.md).
 - Treinos: [`treinos`](../treinos/README.md) (`RN-SAU-TREINO-003`, `-014`). Execução: [`execucao-de-treino`](../execucao-de-treino/README.md).
+- Catálogo base (anexo do requisito, decidido em 2026-12-09, `SAU-P-17`): [`_artefatos/catalogo-de-exercicios`](../../../_artefatos/catalogo-de-exercicios/README.md) (`ART-EXERCICIOS`), em `.json` com JSON Schema.
 - Backoffice: curadoria do catálogo base de exercícios ainda sem capacidade em `05-backoffice` (PQ-242); o padrão a seguir é `gestao-de-catalogo-base` (alimentos).
 - **Dado sensível (histórico e recordes; dependentes):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
 - Perguntas em aberto: `SAU-P-17`, `SAU-P-18`, `SAU-P-21` no [README do módulo](../../README.md#perguntas-em-aberto).

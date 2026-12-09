@@ -3,7 +3,7 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-09",
-  "gerado_em": "2026-12-09T15:00:49",
+  "gerado_em": "2026-12-09T18:14:53",
   "total_rf": 45,
   "prontos": 0,
   "percentual": 0.0,
@@ -31,8 +31,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-16"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -95,7 +95,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ExecucaoTreino (rascunho)"
+          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -119,7 +119,7 @@
           "detalhe": "02-fazer-treino-guiado (rascunho)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -210,7 +210,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ExecucaoTreino (rascunho)"
+          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -325,7 +325,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ExecucaoTreino (rascunho)"
+          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -376,8 +376,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-20"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -391,7 +391,7 @@
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
-          "detalhe": "RN-SAU-EXECUCAO-005"
+          "detalhe": "RN-SAU-EXECUCAO-005, RN-SAU-EXECUCAO-013"
         },
         {
           "grupo": "Arquitetura",
@@ -440,7 +440,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ExecucaoTreino (rascunho)"
+          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -464,7 +464,7 @@
           "detalhe": "02-fazer-treino-guiado (rascunho)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 3,
       "pronto": false
     },
@@ -555,7 +555,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ExecucaoTreino (rascunho)"
+          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -670,7 +670,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ExecucaoTreino (rascunho)"
+          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -721,8 +721,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-19, SAU-P-21"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -785,7 +785,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ResumoTreino (rascunho)"
+          "detalhe": "ResumoTreino (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -809,7 +809,7 @@
           "detalhe": "02-fazer-treino-guiado (rascunho)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -900,7 +900,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ResumoTreino (rascunho)"
+          "detalhe": "ResumoTreino (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -951,8 +951,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-24"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1015,7 +1015,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ExecucaoTreino (rascunho), ResumoTreino (rascunho), TreinosPlano (rascunho)"
+          "detalhe": "ExecucaoTreino (alterada depois da aprovação), ResumoTreino (alterada depois da aprovação), TreinosPlano (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -1039,7 +1039,7 @@
           "detalhe": "02-fazer-treino-guiado (rascunho)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -1130,7 +1130,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ExecucaoTreino (rascunho)"
+          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -1181,8 +1181,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-17"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1245,7 +1245,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "BibliotecaExercicios (rascunho)"
+          "detalhe": "BibliotecaExercicios (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -1269,7 +1269,7 @@
           "detalhe": "01-montar-plano (rascunho)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -1360,7 +1360,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "BibliotecaExercicios (rascunho)"
+          "detalhe": "BibliotecaExercicios (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -1411,8 +1411,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-17"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1475,7 +1475,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "BibliotecaExercicios (rascunho)"
+          "detalhe": "BibliotecaExercicios (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -1499,7 +1499,7 @@
           "detalhe": "01-montar-plano (rascunho)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -1590,7 +1590,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "BibliotecaExercicios (rascunho)"
+          "detalhe": "BibliotecaExercicios (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -1641,8 +1641,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-18"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1705,7 +1705,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "BibliotecaExercicios (rascunho), ExecucaoTreino (rascunho)"
+          "detalhe": "BibliotecaExercicios (alterada depois da aprovação), ExecucaoTreino (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -1729,7 +1729,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -1756,8 +1756,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-21"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1820,7 +1820,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "BibliotecaExercicios (rascunho), ResumoTreino (rascunho)"
+          "detalhe": "BibliotecaExercicios (alterada depois da aprovação), ResumoTreino (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -1844,7 +1844,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -1986,8 +1986,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-06"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2074,7 +2074,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 3,
       "avisos": 1,
       "pronto": false
     },
@@ -2331,8 +2331,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-10"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2419,7 +2419,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 3,
       "avisos": 1,
       "pronto": false
     },
@@ -2446,8 +2446,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-12"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2534,7 +2534,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 3,
       "avisos": 1,
       "pronto": false
     },
@@ -2561,8 +2561,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-11"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2649,7 +2649,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 3,
       "avisos": 1,
       "pronto": false
     },
@@ -3115,7 +3115,7 @@
     },
     {
       "id": "RF-SAU-PROGRESSO-005",
-      "titulo": "Registrar medida quando não há objetivo",
+      "titulo": "Registrar medida sem objetivo",
       "capacidade": "progresso",
       "checks": [
         {
@@ -3136,8 +3136,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-07"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -3224,7 +3224,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 3,
       "avisos": 2,
       "pronto": false
     },
@@ -3430,7 +3430,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "TreinosPlano (rascunho)"
+          "detalhe": "TreinosPlano (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -3545,7 +3545,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "TreinosPlano (rascunho)"
+          "detalhe": "TreinosPlano (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -3660,7 +3660,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "BibliotecaExercicios (rascunho)"
+          "detalhe": "BibliotecaExercicios (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -3775,7 +3775,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "TreinosPlano (rascunho)"
+          "detalhe": "TreinosPlano (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -3890,7 +3890,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "TreinosPlano (rascunho)"
+          "detalhe": "TreinosPlano (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -3941,8 +3941,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-03"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -4005,7 +4005,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "TreinosPlano (rascunho)"
+          "detalhe": "TreinosPlano (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -4029,7 +4029,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -4056,8 +4056,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-04"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -4120,7 +4120,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "ResumoTreino (rascunho)"
+          "detalhe": "ResumoTreino (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -4144,7 +4144,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -4235,7 +4235,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "TreinosPlano (rascunho)"
+          "detalhe": "TreinosPlano (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -4380,7 +4380,7 @@
     },
     {
       "id": "RF-SAU-TREINO-010",
-      "titulo": "Plano de treino com dias em sequência",
+      "titulo": "Plano de treino por estrutura (ciclo com folgas)",
       "capacidade": "treinos",
       "checks": [
         {
@@ -4401,8 +4401,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-15"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -4465,7 +4465,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "TreinosPlano (rascunho)"
+          "detalhe": "TreinosPlano (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -4489,7 +4489,7 @@
           "detalhe": "01-montar-plano (rascunho)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -4580,7 +4580,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "TreinosPlano (rascunho)"
+          "detalhe": "TreinosPlano (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -4695,7 +4695,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "TreinosPlano (rascunho)"
+          "detalhe": "TreinosPlano (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -4810,7 +4810,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "TreinosPlano (rascunho)"
+          "detalhe": "TreinosPlano (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -4861,8 +4861,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-17"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -4925,7 +4925,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "BibliotecaExercicios (rascunho), TreinosPlano (rascunho)"
+          "detalhe": "BibliotecaExercicios (alterada depois da aprovação), TreinosPlano (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -4949,7 +4949,7 @@
           "detalhe": "01-montar-plano (rascunho)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -5040,7 +5040,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "TreinosPlano (rascunho)"
+          "detalhe": "TreinosPlano (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -5091,8 +5091,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-22"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -5155,7 +5155,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "TreinosPlano (rascunho)"
+          "detalhe": "TreinosPlano (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -5179,7 +5179,7 @@
           "detalhe": "01-montar-plano (rascunho)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     }
@@ -5354,7 +5354,7 @@
       "chave": "TELA:saude-e-exercicios/TreinosPlano",
       "tipo": "TELA",
       "rotulo": "Tela TreinosPlano",
-      "situacao": "rascunho",
+      "situacao": "alterada depois da aprovação",
       "rfs": [
         "RF-SAU-EXECUCAO-009",
         "RF-SAU-TREINO-001",
@@ -5509,7 +5509,7 @@
       "chave": "TELA:saude-e-exercicios/ExecucaoTreino",
       "tipo": "TELA",
       "rotulo": "Tela ExecucaoTreino",
-      "situacao": "rascunho",
+      "situacao": "alterada depois da aprovação",
       "rfs": [
         "RF-SAU-EXECUCAO-001",
         "RF-SAU-EXECUCAO-002",
@@ -5528,7 +5528,7 @@
       "chave": "TELA:saude-e-exercicios/BibliotecaExercicios",
       "tipo": "TELA",
       "rotulo": "Tela BibliotecaExercicios",
-      "situacao": "rascunho",
+      "situacao": "alterada depois da aprovação",
       "rfs": [
         "RF-SAU-EXERCICIO-001",
         "RF-SAU-EXERCICIO-002",
@@ -5657,7 +5657,7 @@
         "PROGRESSO-002 Ver histórico e gráfico de progresso",
         "PROGRESSO-003 Editar registro",
         "PROGRESSO-004 Excluir registro",
-        "PROGRESSO-005 Registrar medida quando não há objetivo",
+        "PROGRESSO-005 Registrar medida sem objetivo",
         "PROGRESSO-006 Registrar progresso de um dependente e do próprio dependente com conta"
       ]
     },
@@ -5680,7 +5680,7 @@
       "chave": "TELA:saude-e-exercicios/ResumoTreino",
       "tipo": "TELA",
       "rotulo": "Tela ResumoTreino",
-      "situacao": "rascunho",
+      "situacao": "alterada depois da aprovação",
       "rfs": [
         "RF-SAU-EXECUCAO-007",
         "RF-SAU-EXECUCAO-008",
@@ -5690,225 +5690,6 @@
       ],
       "ausente": false,
       "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-17",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-17 — Há biblioteca de exercícios? Quem mantém? Tem mídia?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-EXERCICIO-001",
-        "RF-SAU-EXERCICIO-003",
-        "RF-SAU-TREINO-014"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-21",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-21 — Quais recordes pessoais existem e quem os vê?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-EXECUCAO-007",
-        "RF-SAU-EXERCICIO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-03",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-03 — O plano semanal tem horário? Há lembretes? O protótipo mostra \"Próximo treino · amanhã 18:",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-TREINO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-04",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-04 — O que o botão \"Iniciar treino\" faz: guia a execução, ou só registra que foi feito?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-TREINO-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-06",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-06 — Quais tipos de objetivo existem? O protótipo mostra peso corporal, cintura e \"Correr 5 km ",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-OBJETIVO-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-07",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-07 — Dá para registrar peso ou medida sem objetivo?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-PROGRESSO-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-10",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-10 — O objetivo é concluído sozinho ao atingir o alvo?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-OBJETIVO-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-11",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-11 — Há restrições para objetivos de peso de dependentes (ex.: perder peso)?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-OBJETIVO-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-12",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-12 — Excluir um objetivo apaga o histórico de progresso dele? Qual o nível de confirmação?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-OBJETIVO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-15",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-15 — O plano de treino tem dias em **sequência** (Dia 1, Dia 2… sem dia fixo da semana), além d",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-TREINO-010"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-16",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-16 — \"Iniciar treino\" guia a execução (registro por série, descanso, resumo)?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-EXECUCAO-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-18",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-18 — Como estimar o 1RM?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-EXERCICIO-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-19",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-19 — Como contar volume e carga de halteres e de peso corporal?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-EXECUCAO-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-20",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-20 — O timer de descanso funciona com o app em segundo plano? Avisa como?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-22",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-22 — Dá para copiar um treino ou plano para outro membro da família (ex.: o casal segue o mesmo",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-TREINO-016"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-24",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-24 — O que acontece com uma sessão em andamento se o app fecha, o aparelho fica sem rede ou a p",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-EXECUCAO-009"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:SAU-P-05",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-05 — Há biblioteca de exercícios pré-cadastrados (gerida no backoffice) ou o nome é livre?",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:SAU-P-08",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-08 — Mais de um registro por dia no mesmo objetivo?",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:SAU-P-13",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-13 — Integração com Apple Saúde / Health Connect e balanças inteligentes?",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:SAU-P-14",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-14 — O assistente pode sugerir ou montar planos de treino?",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:SAU-P-23",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-23 — Duas pessoas da família podem treinar juntas na mesma sessão, num só aparelho?",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
     }
   ],
   "por_tipo": {
@@ -5922,11 +5703,12 @@
     },
     "PQ": {
       "total": 24,
-      "aprovado": 3,
-      "em_revisao": 21,
+      "aprovado": 6,
+      "em_revisao": 18,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 3,
+      "invalidado": 18
     },
     "RF": {
       "total": 45,
@@ -5947,10 +5729,11 @@
     "TELA": {
       "total": 4,
       "aprovado": 0,
-      "em_revisao": 0,
-      "rascunho": 4,
+      "em_revisao": 4,
+      "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 0,
+      "invalidado": 4
     },
     "FLUXO": {
       "total": 2,
@@ -5969,135 +5752,28 @@
       "rev_aprovado": 0
     },
     "ADR": {
-      "total": 5,
+      "total": 7,
       "aprovado": 5,
-      "em_revisao": 0,
+      "em_revisao": 2,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 3
     }
   },
   "falhas_por_check": {
     "Requisito aprovado": 45,
-    "Sem sugestão a confirmar": 18,
     "Contratos no catálogo": 45,
     "Telas aprovadas": 31,
     "Componentes aprovados": 31,
     "Tela desenhada": 13
   },
-  "pqs_abertas": [
-    {
-      "id": "SAU-P-03",
-      "titulo": "O plano semanal tem horário? Há lembretes? O protótipo mostra \"Próximo treino · amanhã 18:00\"",
-      "sugestao": "Plano por dia da semana com horário opcional; lembretes só quando o módulo de calendário/lembretes existir (fase 3)"
-    },
-    {
-      "id": "SAU-P-04",
-      "titulo": "O que o botão \"Iniciar treino\" faz: guia a execução, ou só registra que foi feito?",
-      "sugestao": "**Revista em 2026-12-09 (pedido de expandir treinos):** substituída por SAU-P-16. Sugestão anterior: só registrar a sessão"
-    },
-    {
-      "id": "SAU-P-05",
-      "titulo": "Há biblioteca de exercícios pré-cadastrados (gerida no backoffice) ou o nome é livre?",
-      "sugestao": "**Revista em 2026-12-09:** substituída por SAU-P-17. Sugestão anterior: nome livre"
-    },
-    {
-      "id": "SAU-P-06",
-      "titulo": "Quais tipos de objetivo existem? O protótipo mostra peso corporal, cintura e \"Correr 5 km em 28 min\"",
-      "sugestao": "Três tipos: peso corporal (kg), medida corporal (cm; nome livre, ex.: cintura, quadril) e outro/desempenho (nome e unidade livres)"
-    },
-    {
-      "id": "SAU-P-07",
-      "titulo": "Dá para registrar peso ou medida sem objetivo?",
-      "sugestao": "Não: todo registro pertence a um objetivo; se não houver, o app e o assistente oferecem criar um"
-    },
-    {
-      "id": "SAU-P-08",
-      "titulo": "Mais de um registro por dia no mesmo objetivo?",
-      "sugestao": "Permitido; o valor atual é o registro de data mais recente (em empate, o último criado)"
-    },
-    {
-      "id": "SAU-P-10",
-      "titulo": "O objetivo é concluído sozinho ao atingir o alvo?",
-      "sugestao": "O app avisa e oferece concluir; o usuário decide. Alvo atingido sem conclusão não muda o estado"
-    },
-    {
-      "id": "SAU-P-11",
-      "titulo": "Há restrições para objetivos de peso de dependentes (ex.: perder peso)?",
-      "sugestao": "Sem restrição técnica; o responsável decide; exibir o aviso de que o app não substitui profissional de saúde. Decisão de produto e privacidade"
-    },
-    {
-      "id": "SAU-P-12",
-      "titulo": "Excluir um objetivo apaga o histórico de progresso dele? Qual o nível de confirmação?",
-      "sugestao": "Apaga; a tela diz quantos registros serão apagados e oferece \"Arquivar\" como alternativa. Confirmação: simples se só houver o registro inicial, **reforçada** se houver outros registros (`RN-SAU-OBJETIVO-007`; já refletido no catálogo de ferramentas)"
-    },
-    {
-      "id": "SAU-P-13",
-      "titulo": "Integração com Apple Saúde / Health Connect e balanças inteligentes?",
-      "sugestao": "Fora desta fase"
-    },
-    {
-      "id": "SAU-P-14",
-      "titulo": "O assistente pode sugerir ou montar planos de treino?",
-      "sugestao": "Fora desta fase: ele só registra o que o usuário define"
-    },
-    {
-      "id": "SAU-P-15",
-      "titulo": "O plano de treino tem dias em **sequência** (Dia 1, Dia 2… sem dia fixo da semana), além do modo por dia da semana?",
-      "sugestao": "Sim: um plano ativo por membro, com modo \"dias da semana\" ou \"sequência\"; na sequência, o próximo dia é o seguinte ao último feito, voltando ao Dia 1 depois do último"
-    },
-    {
-      "id": "SAU-P-16",
-      "titulo": "\"Iniciar treino\" guia a execução (registro por série, descanso, resumo)?",
-      "sugestao": "Sim: sessão guiada com registro por série, timer de descanso e resumo; o registro rápido (`RF-SAU-TREINO-007`) continua para quem só quer marcar que fez"
-    },
-    {
-      "id": "SAU-P-17",
-      "titulo": "Há biblioteca de exercícios? Quem mantém? Tem mídia?",
-      "sugestao": "Biblioteca **base** mantida pela equipe do produto (curadoria no backoffice, capacidade a criar) e exercícios **personalizados** da família. Cada exercício tem nome, grupos musculares (primários e secundários), equipamento e ilustração estática própria; sem vídeo nesta fase"
-    },
-    {
-      "id": "SAU-P-18",
-      "titulo": "Como estimar o 1RM?",
-      "sugestao": "Fórmula de Epley (carga × (1 + repetições ÷ 30)), só para séries com carga e de 1 a 12 repetições; sempre exibido como \"estimado\""
-    },
-    {
-      "id": "SAU-P-19",
-      "titulo": "Como contar volume e carga de halteres e de peso corporal?",
-      "sugestao": "Carga informada **por halter** quando o equipamento é par de halteres, e o volume conta os dois; exercícios de peso corporal sem carga extra não entram no volume (entram repetições)"
-    },
-    {
-      "id": "SAU-P-20",
-      "titulo": "O timer de descanso funciona com o app em segundo plano? Avisa como?",
-      "sugestao": "Sim: aviso local (som e vibração, conforme a configuração do aparelho) quando o descanso termina; exige permissão de notificação, pedida só na primeira sessão guiada; sem permissão, o aviso é só dentro do app"
-    },
-    {
-      "id": "SAU-P-21",
-      "titulo": "Quais recordes pessoais existem e quem os vê?",
-      "sugestao": "Maior carga, maior 1RM estimado, mais repetições numa série e maior volume do exercício numa sessão. Aparecem no resumo e no histórico do exercício para quem já vê os treinos do membro; sem mural da família nem compartilhamento externo nesta fase"
-    },
-    {
-      "id": "SAU-P-22",
-      "titulo": "Dá para copiar um treino ou plano para outro membro da família (ex.: o casal segue o mesmo plano; o responsável adapta um plano para o filho)?",
-      "sugestao": "Sim, cópia independente (mudanças posteriores não se propagam), dentro das permissões de quem copia; o histórico não é copiado"
-    },
-    {
-      "id": "SAU-P-23",
-      "titulo": "Duas pessoas da família podem treinar juntas na mesma sessão, num só aparelho?",
-      "sugestao": "Fora desta fase: cada um registra a própria sessão"
-    },
-    {
-      "id": "SAU-P-24",
-      "titulo": "O que acontece com uma sessão em andamento se o app fecha, o aparelho fica sem rede ou a pessoa esquece de concluir?",
-      "sugestao": "A sessão fica salva no aparelho e é retomada ao abrir; sem atividade por 6 horas, o app oferece concluir com o que foi registrado ou descartar; nada é perdido sem a escolha da pessoa"
-    }
-  ],
+  "pqs_abertas": [],
   "adiadas": [
     {
       "id": "ADI-006",
       "item": "Revisão do módulo 03: saúde e exercícios (RFs)",
       "falta": "Aprovar os RFs (treinos, objetivos, progresso); perguntas SAU-P-* abertas",
-      "estado": "adiado (2026-12-07)",
+      "estado": "em revisão (r01 em 2026-12-09; perguntas decididas, RFs ainda não aprovados)",
       "retomar": "`FASE-2`"
     },
     {
@@ -6109,6 +5785,241 @@
     }
   ],
   "avisos": [],
-  "revisao_adiada": true,
-  "alterados_desde_decisao": []
+  "revisao_adiada": false,
+  "alterados_desde_decisao": [
+    {
+      "chave": "MOD:03-saude-e-exercicios",
+      "tipo": "MOD",
+      "id": "MOD-SAU",
+      "titulo": "03-saude-e-exercicios",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "PQ:SAU-P-03",
+      "tipo": "PQ",
+      "id": "SAU-P-03",
+      "titulo": "O plano semanal tem horário? Há lembretes? O protótipo mostra \"Próximo treino · amanhã 18:00\"",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "PQ:SAU-P-04",
+      "tipo": "PQ",
+      "id": "SAU-P-04",
+      "titulo": "O que o botão \"Iniciar treino\" faz: guia a execução, ou só registra que foi feito?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-05",
+      "tipo": "PQ",
+      "id": "SAU-P-05",
+      "titulo": "Há biblioteca de exercícios pré-cadastrados (gerida no backoffice) ou o nome é livre?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-06",
+      "tipo": "PQ",
+      "id": "SAU-P-06",
+      "titulo": "Quais tipos de objetivo existem? O protótipo mostra peso corporal, cintura e \"Correr 5 km em 28 min\"",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-07",
+      "tipo": "PQ",
+      "id": "SAU-P-07",
+      "titulo": "Dá para registrar peso ou medida sem objetivo?",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "PQ:SAU-P-08",
+      "tipo": "PQ",
+      "id": "SAU-P-08",
+      "titulo": "Mais de um registro por dia no mesmo objetivo?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-10",
+      "tipo": "PQ",
+      "id": "SAU-P-10",
+      "titulo": "O objetivo é concluído sozinho ao atingir o alvo?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-11",
+      "tipo": "PQ",
+      "id": "SAU-P-11",
+      "titulo": "Há restrições para objetivos de peso de dependentes (ex.: perder peso)?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-12",
+      "tipo": "PQ",
+      "id": "SAU-P-12",
+      "titulo": "Excluir um objetivo apaga o histórico de progresso dele? Qual o nível de confirmação?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-13",
+      "tipo": "PQ",
+      "id": "SAU-P-13",
+      "titulo": "Integração com Apple Saúde / Health Connect e balanças inteligentes?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-14",
+      "tipo": "PQ",
+      "id": "SAU-P-14",
+      "titulo": "O assistente pode sugerir ou montar planos de treino?",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "PQ:SAU-P-15",
+      "tipo": "PQ",
+      "id": "SAU-P-15",
+      "titulo": "O plano de treino tem dias em **sequência** (Dia 1, Dia 2… sem dia fixo da semana), além do modo por dia da semana?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-16",
+      "tipo": "PQ",
+      "id": "SAU-P-16",
+      "titulo": "\"Iniciar treino\" guia a execução (registro por série, descanso, resumo)?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-17",
+      "tipo": "PQ",
+      "id": "SAU-P-17",
+      "titulo": "Há biblioteca de exercícios? Quem mantém? Tem mídia?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-18",
+      "tipo": "PQ",
+      "id": "SAU-P-18",
+      "titulo": "Como estimar o 1RM?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-19",
+      "tipo": "PQ",
+      "id": "SAU-P-19",
+      "titulo": "Como contar volume e carga de halteres e de peso corporal?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-20",
+      "tipo": "PQ",
+      "id": "SAU-P-20",
+      "titulo": "O timer de descanso funciona com o app em segundo plano? Avisa como?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-21",
+      "tipo": "PQ",
+      "id": "SAU-P-21",
+      "titulo": "Quais recordes pessoais existem e quem os vê?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-22",
+      "tipo": "PQ",
+      "id": "SAU-P-22",
+      "titulo": "Dá para copiar um treino ou plano para outro membro da família (ex.: o casal segue o mesmo plano; o responsável adapta um plano para o filho)?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-23",
+      "tipo": "PQ",
+      "id": "SAU-P-23",
+      "titulo": "Duas pessoas da família podem treinar juntas na mesma sessão, num só aparelho?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:SAU-P-24",
+      "tipo": "PQ",
+      "id": "SAU-P-24",
+      "titulo": "O que acontece com uma sessão em andamento se o app fecha, o aparelho fica sem rede ou a pessoa esquece de concluir?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "TELA:saude-e-exercicios/BibliotecaExercicios",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/BibliotecaExercicios",
+      "titulo": "Biblioteca de exercícios",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "TELA:saude-e-exercicios/ExecucaoTreino",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ExecucaoTreino",
+      "titulo": "Execução guiada do treino",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "TELA:saude-e-exercicios/ResumoTreino",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ResumoTreino",
+      "titulo": "Resumo do treino concluído",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "TELA:saude-e-exercicios/TreinosPlano",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/TreinosPlano",
+      "titulo": "Treinos: plano e dias",
+      "decisao": "aprovado",
+      "rodada": "2026-12-09-r01",
+      "invalida_aprovacao": true
+    }
+  ]
 }

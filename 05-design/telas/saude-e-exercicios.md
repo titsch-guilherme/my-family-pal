@@ -63,22 +63,24 @@ Componentes novos, em [`design-system/componentes/1-rascunho`](../design-system/
 | RF-SAU-EXECUCAO-009 Retomar | ExecucaoTreino `retomar`; TreinosPlano `emAndamento`; ResumoTreino `semRede` |
 | RF-SAU-EXECUCAO-010 Dependente | ExecucaoTreino `dependente` |
 
-## A confirmar
+## Decisões aplicadas (revisão r01, 2026-12-09)
+
+| Ponto | Onde | Decisão |
+|---|---|---|
+| Dois modelos de plano: semanal ou por estrutura (ciclo com folgas) | TreinosPlano `visaoGeral`, `vazio` | `SAU-P-03`, `SAU-P-15` / PQ-124, PQ-240 |
+| Superset: descanso no fim, com a soma dos descansos do grupo | TreinosPlano `dia`, ExecucaoTreino `superset` | revisão r01 do módulo |
+| Registrar a série pelo check da linha e pela tecla de envio do teclado | ExecucaoTreino `serie` | revisão r01; regra no [Field](../design-system/componentes/3-aprovado/Field/README.md#envio-pelo-teclado) e no SetRow |
+| Som do fim do descanso: três pulsos nos últimos 3 s, canal separado da música | ExecucaoTreino `descanso`, `descansoFim` | `SAU-P-20` / PQ-245; [`sons`](../design-system/sons/README.md) |
+| Execução guiada, biblioteca, 1RM, volume, recordes, cópia, retomada | todas | `SAU-P-16` a `SAU-P-24` |
+
+## Ainda em aberto (design)
 
 | Ponto | Onde | Pergunta |
 |---|---|---|
-| Plano em sequência como padrão | TreinosPlano | `SAU-P-15` / PQ-240 |
-| Execução guiada | ExecucaoTreino, ResumoTreino | `SAU-P-16` / PQ-125 |
-| Biblioteca, ilustrações e curadoria | BibliotecaExercicios | `SAU-P-17` / PQ-126, PQ-242 |
-| Fórmula do 1RM e "—" acima de 12 repetições | ExecucaoTreino, ResumoTreino, BibliotecaExercicios | `SAU-P-18` / PQ-241 |
-| Volume com halteres em par | ResumoTreino | `SAU-P-19` / PQ-243 |
-| Aviso de descanso e pedido de permissão | ExecucaoTreino `permissao` | `SAU-P-20` / PQ-245 |
-| Tipos de recorde e quem vê | ResumoTreino, BibliotecaExercicios | `SAU-P-21` / PQ-244 |
-| Copiar plano entre membros | TreinosPlano `copiar` | `SAU-P-22` / PQ-246 |
-| Retomada e treino esquecido (6 h) | ExecucaoTreino `retomar` | `SAU-P-24` / PQ-248 |
 | Papel de cor `muscle-secondary` | MuscleMap | novo token a criar antes de aprovar |
 | Biblioteca no web: tela própria ou Sheet lateral | Fluxo 01 | decisão de design |
+| Visão do plano semanal (dias da semana com folga) | TreinosPlano | o protótipo desenha só o plano por estrutura; o semanal reaproveita a mesma lista com os nomes dos dias |
 
 ## Fora destas telas (desta vez)
 
-Frequência cardíaca e calorias de relógio (`SAU-P-13`), planos gerados por IA (`SAU-P-14`), treinar junto num só aparelho (`SAU-P-23`), vídeos de execução, compartilhamento externo do resumo e objetivos e progresso (ainda só no protótipo arquivado).
+Frequência cardíaca e calorias de relógio (`SAU-P-13`), planos sugeridos pelo assistente (`SAU-P-14`, agora `RF-IA-PLANOS-001` no módulo 04), treinar junto num só aparelho (`SAU-P-23`), vídeos de execução, compartilhamento externo do resumo e objetivos e progresso (ainda só no protótipo arquivado).

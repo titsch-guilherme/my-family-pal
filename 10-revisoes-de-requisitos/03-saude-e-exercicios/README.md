@@ -16,17 +16,17 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-09T16:00:53. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-09T18:14:53. Não edite à mão._
 
 ## Prontidão atual (2026-12-09)
 
-**0 de 45 RFs prontos para desenvolvimento (0.0%)**; 23 artefatos bloqueando.
+**0 de 45 RFs prontos para desenvolvimento (0.0%)**; 20 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 45 | 0 | 0 |
-| Pergunta em aberto | 24 | 21 | 3 |
-| ADR | 5 | 5 | 0 |
+| Pergunta em aberto | 24 | 6 | 0 |
+| ADR | 7 | 5 | 0 |
 | Componente | 23 | 17 | 0 |
 | Tela | 4 | 0 | 0 |
 | Fluxo | 2 | 0 | 0 |
@@ -37,7 +37,7 @@ Principais bloqueios:
 - Componente SetRow — rascunho (22 RF)
 - Componente SegmentedControl — em revisão (21 RF)
 - Aprovação dos RFs da capacidade treinos — não aprovados (16 RF)
-- Tela TreinosPlano — rascunho; aprovada na revisão, falta mover (14 RF)
+- Tela TreinosPlano — alterada depois da aprovação (14 RF)
 - Componente MuscleMap — rascunho (12 RF)
 - Aprovação dos RFs da capacidade execucao-de-treino — não aprovados (10 RF)
 - Fluxo 01-montar-plano — rascunho (10 RF)
@@ -48,7 +48,7 @@ Principais bloqueios:
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-09 | 0 / 45 | 0.0% | 41 | [2026-12-09-auditoria.html](auditorias/2026-12-09-auditoria.html) |
+| 2026-12-09 | 0 / 45 | 0.0% | 20 | [2026-12-09-auditoria.html](auditorias/2026-12-09-auditoria.html) |
 
 ## Rodadas de revisão
 

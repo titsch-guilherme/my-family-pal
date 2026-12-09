@@ -21,10 +21,10 @@ Protótipo: [`BibliotecaExercicios.dc.html`](BibliotecaExercicios.dc.html) (abri
 
 Busca, Chips de grupo muscular e de equipamento (roláveis), e a lista com nome, grupo principal e equipamento. Exercícios da família têm o Badge "Da família". No modo "Adicionar ao treino", cada item tem um checkbox e a ActionDock diz "Adicionar 2 ao Dia 3"; no modo "Trocar", a lista começa por "Mesmos músculos". O detalhe usa uma ilustração própria (marcador até a curadoria definir as ilustrações, PQ-242), o MuscleMap, os passos e o aviso de que o app não substitui profissional. O histórico mostra o gráfico do 1RM estimado (Segmented Control para maior carga e volume), os **recordes** em cartões rosé e as sessões com as séries.
 
-Visão do módulo, rastreabilidade e pontos a confirmar: [`saude-e-exercicios.md`](../../../saude-e-exercicios.md).
+Visão do módulo, rastreabilidade e decisões aplicadas: [`saude-e-exercicios.md`](../../../saude-e-exercicios.md).
 
 ## Critério para aprovar
 
 - Todos os componentes acima estão em `design-system/componentes/3-aprovado/` (os de treinos ainda estão em `1-rascunho`).
 - Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos de tela.
-- As sugestões marcadas "a confirmar" foram decididas pelo responsável.
+- As perguntas que a tela desenha foram decididas na revisão r01 do módulo 03 (2026-12-09); o selo "Decidido" da barra do protótipo cita cada uma.

@@ -57,6 +57,9 @@
 .tp-ss .tp-ex__item { grid-template-columns: 52px minmax(0, 1fr) 44px; }
 .tp-sheet-list { list-style: none; margin: 0; padding: 0; }
 .tp-ongoing { display: flex; align-items: center; gap: 12px; }
+.tp-day--rest { border-style: dashed; background: transparent; }
+.tp-day--rest .tp-num { background: var(--mfp-bg-subtle); color: var(--mfp-text-secondary); }
+.tp-add { display: flex; gap: 8px; flex-wrap: wrap; }
 
 </style>
 </helmet>
@@ -114,7 +117,7 @@
           <section class="mfp-empty-state" aria-labelledby="es-t">
             <div class="mfp-empty-state__illustration mfp-empty-state__illustration--saude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"></path></svg></div>
             <h2 class="mfp-empty-state__title" id="es-t">Monte seu plano de treino</h2>
-            <p class="mfp-empty-state__body">Organize seus treinos em dias, por dia da semana ou em sequência (Dia 1, Dia 2…). Você também pode copiar o plano de alguém da família.</p>
+            <p class="mfp-empty-state__body">Organize seus treinos por dia da semana ou numa estrutura de treinos e folgas (como "A B C folga"), que você faz nos dias em que puder. Você também pode copiar o plano de alguém da família.</p>
             <div class="mfp-empty-state__actions">
               <a class="mfp-button mfp-button--primary" href="{{overviewHref}}">Criar plano</a>
               <a class="mfp-button mfp-button--outline" href="{{copyHref}}">Copiar de alguém da família</a>
@@ -137,7 +140,7 @@
 
           <div class="tp-split">
             <section class="tp-pane" hidden="{{hideOverview}}" aria-label="Dias do plano">
-              <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Arraste para mudar a ordem. O próximo dia vem depois do último que você fez.</p>
+              <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Os dias são livres: o próximo treino vem depois do último que você fez, e a folga é uma sugestão de descanso. Arraste para mudar a ordem.</p>
               <ol class="tp-days">
           <li><a class="tp-day" href="{{dayHref}}">
             <svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg>
@@ -157,20 +160,38 @@
             <span><p class="tp-day__name">Pernas 1</p><p class="tp-day__meta">Pernas e glúteos · cerca de 1 h 02 · 7 exercícios</p></span>
             <span class="tp-day__right"><span class="mfp-badge mfp-badge--success">Próximo</span><span>há 11 dias</span></span>
           </a></li>
-          <li><a class="tp-day" href="{{dayHref}}">
+          <li><a class="tp-day tp-day--rest" href="{{overviewHref}}">
             <svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg>
             <span class="tp-num" aria-hidden="true"><small>Dia</small><strong>4</strong></span>
+            <span><p class="tp-day__name">Folga</p><p class="tp-day__meta">Descanso sugerido entre treinos</p></span>
+            <span class="tp-day__right"></span>
+          </a></li>
+          <li><a class="tp-day" href="{{dayHref}}">
+            <svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg>
+            <span class="tp-num" aria-hidden="true"><small>Dia</small><strong>5</strong></span>
             <span><p class="tp-day__name">Empurrar 2</p><p class="tp-day__meta">Peito, ombros e tríceps · cerca de 1 h 01 · 7 exercícios</p></span>
             <span class="tp-day__right"><span>há 10 dias</span></span>
           </a></li>
           <li><a class="tp-day" href="{{dayHref}}">
             <svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg>
-            <span class="tp-num" aria-hidden="true"><small>Dia</small><strong>5</strong></span>
+            <span class="tp-num" aria-hidden="true"><small>Dia</small><strong>6</strong></span>
             <span><p class="tp-day__name">Puxar 2</p><p class="tp-day__meta">Costas e bíceps · cerca de 1 h · 7 exercícios</p></span>
             <span class="tp-day__right"><span>há 9 dias</span></span>
           </a></li>
+          <li><a class="tp-day" href="{{dayHref}}">
+            <svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg>
+            <span class="tp-num" aria-hidden="true"><small>Dia</small><strong>7</strong></span>
+            <span><p class="tp-day__name">Pernas 2</p><p class="tp-day__meta">Pernas e glúteos · cerca de 55 min · 6 exercícios</p></span>
+            <span class="tp-day__right"><span>há 8 dias</span></span>
+          </a></li>
+          <li><a class="tp-day tp-day--rest" href="{{overviewHref}}">
+            <svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg>
+            <span class="tp-num" aria-hidden="true"><small>Dia</small><strong>8</strong></span>
+            <span><p class="tp-day__name">Folga</p><p class="tp-day__meta">Descanso sugerido; depois, o ciclo recomeça no Dia 1</p></span>
+            <span class="tp-day__right"></span>
+          </a></li>
               </ol>
-              <a class="mfp-button mfp-button--outline" href="{{libHref}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar dia</a>
+              <div class="tp-add"><a class="mfp-button mfp-button--outline" href="{{libHref}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar treino</a><a class="mfp-button mfp-button--text" href="{{overviewHref}}">Adicionar folga</a></div>
             </section>
 
             <section class="tp-pane" hidden="{{hideDay}}" aria-label="Detalhe do dia">
@@ -205,7 +226,7 @@
               <a class="mfp-icon-button" href="{{menuHref}}" aria-label="Ações de Mesa flexora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a>
             </li>
                 <li class="tp-ss">
-                  <p class="tp-ss__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>Superset · descanso depois do segundo</p>
+                  <p class="tp-ss__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>Superset · descanso no fim: 3:00 (1:30 + 1:30)</p>
                   <ul class="tp-ex">
               <li class="tp-ex__item">
                 <span class="tp-ex__art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19"></path></svg></span>
@@ -306,7 +327,7 @@
       <div class="proto-overlay">
         <div class="mfp-scrim mfp-scrim--contained"></div>
         <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="cp-t" aria-describedby="cp-b">
-          <h2 class="mfp-dialog__title" id="cp-t">Copiar “Força em 5 dias” para…</h2>
+          <h2 class="mfp-dialog__title" id="cp-t">Copiar “Empurrar, puxar e pernas” para…</h2>
           <p class="mfp-dialog__body" id="cp-b">A cópia é independente: mudanças daqui para a frente não passam de um plano para o outro. O histórico não é copiado.</p>
           <ul class="mfp-list">
             <li><label class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-2" aria-hidden="true">M</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Marina</span><span class="mfp-list-item__meta">Adulta · substitui o plano ativo dela, que fica guardado</span></span><span class="mfp-list-item__trailing"><input type="radio" name="dest" checked aria-label="Marina"></span></label></li>
@@ -325,7 +346,7 @@
     </sc-if>
   </div>
   <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
-    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo · rascunho</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo · rascunho</p><sc-if value="{{tbc}}"><span class="proto-tbc">Decidido: {{tbc}}</span></sc-if></div>
     <div class="proto-dock__row">
       <label class="proto-dock__label" for="proto-state">Estado</label>
       <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
@@ -401,7 +422,7 @@ class Component extends DCLogic {
     const snacks = { removido: 'Mesa flexora removida do Dia 3.', copiado: 'Plano copiado para Marina. As mudanças daqui em diante não se propagam.' };
     return {
       ...common, members,
-      tbc: 'SAU-P-15 (sequência), SAU-P-22 (cópia)',
+      tbc: 'SAU-P-03 (plano semanal ou por estrutura), SAU-P-22 (cópia)',
       hasBack: false, backHref: self('visaoGeral'),
       overline: guardian ? 'Saúde · Theo' : 'Saúde',
       title: 'Treinos',
@@ -409,8 +430,8 @@ class Component extends DCLogic {
       hasOngoing: state === 'emAndamento',
       isEmpty: state === 'vazio',
       hasPlan: state !== 'vazio',
-      planName: guardian ? 'Corpo todo em 2 dias' : 'Força em 5 dias',
-      planMeta: guardian ? 'Sequência · 2 dias · montado por Guilherme' : 'Sequência · 5 dias · próximo: Dia 3, Pernas 1',
+      planName: guardian ? 'Corpo todo' : 'Empurrar, puxar e pernas',
+      planMeta: guardian ? 'Por estrutura · 2 treinos e 1 folga · montado por Guilherme' : 'Por estrutura · ciclo de 8 dias (6 treinos e 2 folgas) · próximo: Dia 3, Pernas 1',
       tabOverview: String(!dayLike), tabDay: String(dayLike),
       hideOverview: dayLike, hideDay: !dayLike,
       showStart: !overlay && state !== 'vazio' && state !== 'emAndamento',

@@ -58,7 +58,7 @@ Registros: 0 de 45 RFs; a revalidar: 0.
 | RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | não iniciado | — | — | — |
 | RF-SAU-PROGRESSO-003 | Editar registro | não iniciado | — | — | — |
 | RF-SAU-PROGRESSO-004 | Excluir registro | não iniciado | — | — | — |
-| RF-SAU-PROGRESSO-005 | Registrar medida quando não há objetivo | não iniciado | — | — | — |
+| RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | não iniciado | — | — | — |
 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | não iniciado | — | — | — |
 
 ### `treinos`
@@ -74,7 +74,7 @@ Registros: 0 de 45 RFs; a revalidar: 0.
 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | não iniciado | — | — | — |
 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | não iniciado | — | — | — |
 | RF-SAU-TREINO-009 | Adulto vê e edita os treinos de outro adulto (sem delegação) | não iniciado | — | — | — |
-| RF-SAU-TREINO-010 | Plano de treino com dias em sequência | não iniciado | — | — | — |
+| RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | não iniciado | — | — | — |
 | RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | não iniciado | — | — | — |
 | RF-SAU-TREINO-012 | Reordenar exercícios do treino | não iniciado | — | — | — |
 | RF-SAU-TREINO-013 | Agrupar exercícios em superset | não iniciado | — | — | — |

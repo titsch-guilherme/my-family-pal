@@ -113,6 +113,13 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 |---|---|---|
 | [ADR-0037](0037-lista-de-espera-da-landing.md) | Lista de espera da landing: serviço próprio (`servico-lista-de-espera`, slug `waitlist`), duplo opt-in com Amazon SES e inscrição sem data de vencimento | `aprovado` (2026-12-08, revisão holística); ajustado no mesmo dia pela decisão LND-P-01 (sem vencimento, aviso de lançamento como requisito futuro), volta à próxima rodada |
 
+### Apps: armazenamento local e segundo plano (2026-12-09)
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0038](0038-armazenamento-local-nos-apps.md) | Armazenamento local nos apps: o que fica no aparelho (preferências, cache, trabalho em andamento, fila de envio), onde, com que proteção e por quanto tempo | `proposto` (2026-12-09, pedido na revisão r01 do módulo 03, `SAU-P-24`) |
+| [ADR-0039](0039-execucao-em-segundo-plano-nos-apps.md) | Execução em segundo plano nos apps: o timer não roda em segundo plano; aviso por notificação local agendada, envio da fila por `WorkManager`/`BGTaskScheduler` | `proposto` (2026-12-09, pedido na revisão r01 do módulo 03, `SAU-P-24`) |
+
 ## Relações importantes entre ADRs
 
 | ADR | Depende de / relaciona-se com |
@@ -145,6 +152,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0038**).
+1. Pegue o próximo número livre (hoje **ADR-0040**).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

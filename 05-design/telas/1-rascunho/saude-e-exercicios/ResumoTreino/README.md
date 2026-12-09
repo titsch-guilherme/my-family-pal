@@ -21,10 +21,10 @@ Protótipo: [`ResumoTreino.dc.html`](ResumoTreino.dc.html) (abrir por um servido
 
 Título em Fraunces ("Treino concluído") e uma frase curta e calorosa. Quatro números (StatGroup): duração, volume, séries e **recordes** em rosé (acento de conquista, nunca botão). O MuscleMap é desenho próprio, em formas simples, com principal em porcelana forte e auxiliar em tom claro, e legenda em texto. Cada exercício lista as séries com o 1RM estimado ("—" quando a série passa de 12 repetições, `RN-SAU-EXERCICIO-006`) e o selo "Recorde"; exercícios trocados na hora dizem o que estava no treino. Antes de salvar: nota opcional e as duas opções desmarcadas "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo" (`RN-SAU-EXECUCAO-006`). Descartar é um IconButton com confirmação; sem nenhuma série, "Salvar treino" fica desativado.
 
-Visão do módulo, rastreabilidade e pontos a confirmar: [`saude-e-exercicios.md`](../../../saude-e-exercicios.md).
+Visão do módulo, rastreabilidade e decisões aplicadas: [`saude-e-exercicios.md`](../../../saude-e-exercicios.md).
 
 ## Critério para aprovar
 
 - Todos os componentes acima estão em `design-system/componentes/3-aprovado/` (os de treinos ainda estão em `1-rascunho`).
 - Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos de tela.
-- As sugestões marcadas "a confirmar" foram decididas pelo responsável.
+- As perguntas que a tela desenha foram decididas na revisão r01 do módulo 03 (2026-12-09); o selo "Decidido" da barra do protótipo cita cada uma.

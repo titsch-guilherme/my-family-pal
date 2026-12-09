@@ -21,10 +21,10 @@ Protótipo: [`ExecucaoTreino.dc.html`](ExecucaoTreino.dc.html) (abrir por um ser
 
 Um exercício por vez. Em cima, a barra segmentada (StepProgress) e o rótulo "Exercício 4 de 7". O cabeçalho mostra equipamento, músculos e o **1RM estimado** da última vez. Chips para descanso, histórico e nota; a nota da última vez aparece logo acima das séries. A série atual fica em destaque (abeto claro), com os valores sugeridos prontos para "Registrar série" num toque (`RNF-USAB-010`). Depois do registro, o **RestTimer** (sálvia escura: pausa, não urgência) sobe acima da ActionDock com −15 s e +15 s, e o botão principal vira "Pular descanso". A permissão de notificação é explicada numa folha antes do pedido do sistema, só na primeira sessão (`SAU-P-20`). Quando o responsável conduz o treino do dependente, uma faixa `info` fixa diz "Treino do Theo · registrado por você".
 
-Visão do módulo, rastreabilidade e pontos a confirmar: [`saude-e-exercicios.md`](../../../saude-e-exercicios.md).
+Visão do módulo, rastreabilidade e decisões aplicadas: [`saude-e-exercicios.md`](../../../saude-e-exercicios.md).
 
 ## Critério para aprovar
 
 - Todos os componentes acima estão em `design-system/componentes/3-aprovado/` (os de treinos ainda estão em `1-rascunho`).
 - Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos de tela.
-- As sugestões marcadas "a confirmar" foram decididas pelo responsável.
+- As perguntas que a tela desenha foram decididas na revisão r01 do módulo 03 (2026-12-09); o selo "Decidido" da barra do protótipo cita cada uma.
