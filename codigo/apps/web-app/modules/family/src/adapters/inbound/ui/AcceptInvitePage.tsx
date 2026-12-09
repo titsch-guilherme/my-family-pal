@@ -46,7 +46,7 @@ function Legal() {
 }
 
 function Intro({ preview }: { readonly preview: Valid }) {
-  const link = preview.type === 'accountLink';
+  const link = preview.type === 'link';
   return (
     <div className="mfp-stack" style={{ alignItems: 'flex-start', ['--mfp-stack-gap' as string]: 'var(--mfp-space-4)' }}>
       <span className="mfp-avatar-stack" aria-hidden="true">
@@ -145,7 +145,7 @@ export function AcceptInvitePage() {
     return <Outcome tone="danger" icon={<LinkOffIcon />} title={t.accept.unavailableTitle} body={t.accept.unavailableBody} actions={goToApp} />;
   }
   const valid = preview.data;
-  const link = valid.type === 'accountLink';
+  const link = valid.type === 'link';
 
   if (!signedIn) {
     return (

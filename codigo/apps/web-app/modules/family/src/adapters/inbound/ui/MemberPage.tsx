@@ -348,7 +348,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
   const snackbar = useSnackbar();
   const name = profile.displayName;
   const guardian = viewer.isAdmin;
-  const linkInvite = inviteOf(invites, profile.memberId, 'accountLink');
+  const linkInvite = inviteOf(invites, profile.memberId, 'link');
   const createLink = useAction(useCases.inviteAccountLink);
   const renew = useAction(useCases.renewInvite);
   const revoke = useAction(useCases.revokeInvite);

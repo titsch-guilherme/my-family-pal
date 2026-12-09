@@ -345,7 +345,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       const target = memberOf(family, memberId);
       const current = family.invites.find((i) => i.targetMemberId === memberId && i.status === 'open');
       if (current && isOpen(current)) fail(409, 'invite-still-valid');
-      return issue(family, target.kind === 'dependent' ? 'accountLink' : 'join', memberId, viewer.memberId);
+      return issue(family, target.kind === 'dependent' ? 'link' : 'join', memberId, viewer.memberId);
     },
     async createAccountLinkInvite(familyId, memberId) {
       await wait();
@@ -354,7 +354,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       const target = memberOf(family, memberId);
       if (target.kind !== 'dependent') fail(422, 'not-a-dependent');
       if (target.userId) fail(409, 'account-already-linked');
-      return issue(family, 'accountLink', memberId, viewer.memberId);
+      return issue(family, 'link', memberId, viewer.memberId);
     },
     async revokeInvite(familyId, inviteId) {
       await wait();

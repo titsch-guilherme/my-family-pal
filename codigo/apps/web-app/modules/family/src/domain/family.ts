@@ -42,7 +42,7 @@ export interface MemberProfile extends MemberItem {
   readonly guardians?: ReadonlyArray<string>;
 }
 
-export type InviteType = 'join' | 'accountLink';
+export type InviteType = 'join' | 'link';
 
 export interface PendingInvite {
   readonly inviteId: string;
@@ -104,7 +104,7 @@ export type MemberBadge = 'active' | 'pending' | 'dependent';
 export const badgeOf = (member: MemberItem): MemberBadge =>
   member.status === 'pending' ? 'pending' : member.kind === 'dependent' ? 'dependent' : 'active';
 
-/** The open or expired invite of a member (join for pending adults, accountLink for dependents). */
+/** The open or expired invite of a member (join for pending adults, link for dependents). */
 export const inviteOf = (invites: ReadonlyArray<PendingInvite>, memberId: string, type?: InviteType): PendingInvite | undefined =>
   invites.find((invite) => invite.targetMemberId === memberId && (!type || invite.type === type));
 
