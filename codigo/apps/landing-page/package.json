@@ -15,6 +15,7 @@
   "dependencies": {
     "@mfp/ui": "workspace:*",
     "@mfp/web-config": "workspace:*",
+    "@mfp/web-consent": "workspace:*",
     "@mfp/web-navigation": "workspace:*",
     "@mfp/web-networking": "workspace:*",
     "@mfp/web-telemetry": "workspace:*",

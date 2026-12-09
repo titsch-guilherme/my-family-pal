@@ -1,0 +1,36 @@
+// 404 (RF-LND-INEXISTENTE-001): ways back home, a hint for broken invite links, never indexed.
+
+import { NOT_FOUND } from '../../../domain/not-found.ts';
+import { PAGE_PATHS } from '../../../domain/site.ts';
+import { useSite } from './site-context.tsx';
+
+export function NotFoundPage() {
+  const site = useSite();
+  const t = NOT_FOUND[site.locale];
+  return (
+    <section className="lp-wrap lp-404" aria-labelledby="nf-t">
+      <div className="lp-404__text">
+        <p className="lp-404__code">{t.code}</p>
+        <h1 className="lp-h1 lp-h1--page" id="nf-t">
+          {t.title}
+        </h1>
+        <p className="lp-lead">{t.lead}</p>
+        <p className="lp-body">{t.invite}</p>
+        <div className="lp-cta">
+          <a className="mfp-button mfp-button--primary mfp-button--lg" href={site.localize(PAGE_PATHS.home)}>
+            {t.home}
+          </a>
+          <a className="mfp-button mfp-button--secondary mfp-button--lg" href={site.localize(PAGE_PATHS.features)}>
+            {t.features}
+          </a>
+        </div>
+      </div>
+      <div className="lp-404__art" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <i />
+      </div>
+    </section>
+  );
+}

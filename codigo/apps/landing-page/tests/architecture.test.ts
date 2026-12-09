@@ -12,8 +12,8 @@ describe('regras de dependência da landing-page (código real)', () => {
     expect(checkSources(files)).toEqual([]);
   });
 
-  it('os módulos são exatamente os do catálogo (marketing e invite-fallback)', () => {
-    expect(listModuleDirs(APP_DIR)).toEqual(['invite-fallback', 'marketing']);
+  it('os módulos são exatamente os do catálogo (consent, invite-fallback, marketing, waitlist)', () => {
+    expect(listModuleDirs(APP_DIR)).toEqual(['consent', 'invite-fallback', 'marketing', 'waitlist']);
   });
 
   it('index.html sem scripts de terceiros', () => {

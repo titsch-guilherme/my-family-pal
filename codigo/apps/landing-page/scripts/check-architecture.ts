@@ -8,7 +8,8 @@
 //  L5 módulos não importam `app/` nem os entry points (a dependência vai de `app/` para os módulos);
 //  L6 `marketing` não faz rede (sem `@mfp/web-networking`, sem fetch) — é conteúdo estático;
 //  L7 a landing não tem sessão: sem `@mfp/web-auth` e `@mfp/web-runtime` (peso de JS e superfície, ADR-0023);
-//  L8 sem scripts de terceiros: nenhum `<script src="http...">` no index.html e nenhum pacote de analytics importado.
+//  L8 sem scripts de terceiros: nenhum `<script src="http...">` no index.html e nenhum pacote de analytics importado;
+//     o GA4 só entra por @mfp/web-consent, injetado depois do aceite (RF-LND-COOKIES-003).
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';

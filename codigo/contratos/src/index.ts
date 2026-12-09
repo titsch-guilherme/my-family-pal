@@ -10,7 +10,7 @@ export const Headers = {
 } as const;
 
 /** Slugs de serviço usados nas rotas `/api/<slug>/v<major>/...`. */
-export type ServiceSlug = 'family' | 'nutrition' | 'health';
+export type ServiceSlug = 'family' | 'nutrition' | 'health' | 'waitlist';
 
 /** Corpo de erro no formato RFC 9457 (application/problem+json). */
 export interface ProblemDetails {

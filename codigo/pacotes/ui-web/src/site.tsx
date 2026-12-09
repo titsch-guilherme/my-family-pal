@@ -3,7 +3,7 @@
 // All texts come from the caller (the app owns the en-US and pt-BR translations); links are plain <a>
 // so the pre-rendered pages work without hydration.
 
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState, type MouseEvent, type ReactNode } from 'react';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
@@ -40,6 +40,8 @@ export interface LanguageSwitch {
   readonly lang: string;
   /** Accessible name written in the target language. */
   readonly ariaLabel: string;
+  /** Called on click (the app remembers the choice and keeps the anchor); may call `preventDefault`. */
+  readonly onSelect?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
 export interface SiteHeaderProps {
@@ -50,7 +52,7 @@ export interface SiteHeaderProps {
   readonly navLabel: string;
   readonly links: readonly SiteLink[];
   readonly language: LanguageSwitch;
-  /** "Sign in" to the web-app; omitted before launch (state `pre-launch`). */
+  /** "Sign in" to the web-app (always shown, also in waitlist mode, for invited testers). */
   readonly signIn?: SiteLink;
   readonly skipLabel: string;
   readonly openMenuLabel: string;
@@ -87,7 +89,14 @@ export function SiteHeader(props: SiteHeaderProps) {
           <NavList links={props.links} />
         </nav>
         <div className="mfp-site-header__actions">
-          <a className="mfp-site-header__link mfp-site-header__lang" href={language.href} hrefLang={language.lang} lang={language.lang} aria-label={language.ariaLabel}>
+          <a
+            className="mfp-site-header__link mfp-site-header__lang"
+            href={language.href}
+            hrefLang={language.lang}
+            lang={language.lang}
+            aria-label={language.ariaLabel}
+            onClick={language.onSelect}
+          >
             <Icon path={GLOBE} />
             {language.label}
           </a>
@@ -119,7 +128,14 @@ export function SiteHeader(props: SiteHeaderProps) {
               </li>
             ))}
             <li>
-              <a className="mfp-site-header__link" href={language.href} hrefLang={language.lang} lang={language.lang} aria-label={language.ariaLabel}>
+              <a
+                className="mfp-site-header__link"
+                href={language.href}
+                hrefLang={language.lang}
+                lang={language.lang}
+                aria-label={language.ariaLabel}
+                onClick={language.onSelect}
+              >
                 <Icon path={GLOBE} />
                 {language.label}
               </a>
@@ -141,6 +157,7 @@ export interface FooterLanguage {
   readonly href: string;
   readonly lang: string;
   readonly current: boolean;
+  readonly onSelect?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
 export interface SiteFooterProps {
@@ -213,6 +230,7 @@ export function SiteFooter(props: SiteFooterProps) {
                   hrefLang={language.lang}
                   lang={language.lang}
                   aria-current={language.current ? 'true' : undefined}
+                  onClick={language.onSelect}
                 >
                   {language.label}
                 </a>

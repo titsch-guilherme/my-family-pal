@@ -59,7 +59,7 @@ Módulos internos da SPA (sem microfrontends; Vite, ADR-0021): `users-families` 
 
 ### 2.3 `landing-page`
 
-Sem módulos de domínio de produto: `marketing` (páginas comerciais pré-renderizadas) e `invite-fallback` (página de convite sem app instalado, ADR-0023).
+Sem módulos de domínio de produto: `marketing` (páginas comerciais pré-renderizadas, en-US e pt-BR), `consent` (aviso e preferências de cookies sobre `@mfp/web-consent`), `waitlist` (inscrição, confirmação e saída da lista de espera, ADR-0037) e `invite-fallback` (página de convite sem app instalado, ADR-0023).
 
 ## 3. Camadas hexagonais e regras de dependência
 
@@ -110,7 +110,7 @@ Todas as verificações rodam no portão G1 (PR) de [`06-qualidade/estrategia-de
 | iOS | `scripts/verify.sh` (em `codigo/apps/app-ios`; depois roda `swift build`/`swift test` em todos os pacotes) | Script shell sobre os manifests e os fontes | R3–R5: o `Package.swift` de cada feature só declara `../../Core`, e `Core` não referencia features; R1–R2: `Domain/` e `Application/` sem `SwiftUI`, `UIKit`, `SwiftData`, `MFPNetworking`, `MFPStorage`, `MFPDesignSystem`, `URLSession` |
 | `web-app` | `pnpm --filter @mfp/web-app-shell lint` (em `codigo/`) | Teste Vitest `shell/tests/architecture.test.ts` sobre `tooling/check-architecture.ts` | R1–R5 por varredura de imports (módulo não importa outro módulo nem `@mfp/web-app-*`; `domain` sem fetch/DOM/storage; `application` só `domain`; saída não importa UI/`di`; shell não importa remotes estaticamente; pacotes `web-*`/`ui-web` não importam módulos) + `package.json` sem `@mfp/web-app-*` + pastas, `MODULE_IDS` e portas de dev coincidentes |
 | `web-admin-app` | `pnpm --filter @mfp/web-admin-app lint` | Teste Vitest `tests/architecture.test.ts` sobre `tooling/check-architecture.ts` | Mesmas regras com o layout `src/modules/<id>/`; `src/app` só importa módulos pelo `index.ts` |
-| `landing-page` | `pnpm --filter @mfp/landing-page lint` | Teste Vitest `tests/architecture.test.ts` sobre `scripts/check-architecture.ts` | Regras L1–L8: as mesmas camadas, `marketing` sem rede, sem `@mfp/web-auth`/`@mfp/web-runtime`, **nenhum script de terceiros antes do consentimento**: o GA4 (gtag) só é carregado depois do consentimento de cookies, e nenhum outro script de terceiros (ADR-0012, evolução de 2026-12-07). *Ajuste de código pendente:* o check atual ainda proíbe qualquer script de terceiros |
+| `landing-page` | `pnpm --filter @mfp/landing-page lint` | Teste Vitest `tests/architecture.test.ts` sobre `scripts/check-architecture.ts` | Regras L1–L8: as mesmas camadas, `marketing` sem rede, sem `@mfp/web-auth`/`@mfp/web-runtime`, **nenhum script de terceiros antes do consentimento**: o GA4 (gtag) só é carregado depois do consentimento de cookies, e nenhum outro script de terceiros (ADR-0012, evolução de 2026-12-07). O GA4 entra só por `@mfp/web-consent`; o index.html continua sem `<script src>` de outra origem e nenhum pacote de analytics é importado |
 | Serviços (`_template-servico` e serviços gerados) | `pnpm test` no lado (`command-side`/`query-side`) | Teste Vitest `tests/architecture.test.ts` | `domain`/`application` sem `fastify`, `@aws-sdk/*`, `pino`; AWS SDK só em `adapters/outbound`; implementações concretas só em `main/` |
 | `api-agente` | — | A criar com o código (mesmo modelo dos serviços) | `api-agente` não declara nenhum serviço CQRS |
 | Todos os JS/TS | `pnpm install` (lockfile congelado no CI) | `node_modules` estrito do pnpm | Import de pacote não declarado falha na resolução |

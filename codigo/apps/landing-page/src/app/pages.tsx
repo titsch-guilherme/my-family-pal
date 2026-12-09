@@ -1,73 +1,103 @@
-import type { ReactElement } from 'react';
+// Every pre-rendered page, once per language (RF-LND-IDIOMA-001/-004): en-US without a prefix, pt-BR under
+// `/pt-br/` with the same English slugs. Reserved addresses (`/invite/`) have no language version.
+
+import { LOCALE_PREFIX, SITE_LOCALES, localizePath, type SiteLocale } from '@mfp/web-navigation';
+import type { ComponentType } from 'react';
 import { InvitePage } from '../modules/invite-fallback/index.ts';
-import { FeaturesPage, HomePage, NotFoundPage, PrivacyPage, TermsPage } from '../modules/marketing/index.ts';
+import { DeleteAccountPage, FeaturesPage, HomePage, NotFoundPage, PAGE_META, PAGE_PATHS, PrivacyPage, SITE_NAME, TermsPage, type PageId } from '../modules/marketing/index.ts';
+import { WaitlistConfirmPage, WaitlistLeavePage } from './waitlist-pages.tsx';
+
+export type AppPageId = PageId | 'invite';
 
 export interface PageDefinition {
-  /** Padrão de rota do React Router. */
+  readonly id: AppPageId;
+  readonly locale: SiteLocale;
+  /** React Router pattern. */
   readonly route: string;
-  /** Caminho pré-renderizado (arquivo `<prerender>/index.html`); `null` = `404.html`. */
+  /** Pre-rendered file (`<prerender>index.html`); `null` = the language's `404.html`. */
   readonly prerender: string | null;
-  /** Localização usada na renderização estática. */
+  /** Location used by the static render. */
   readonly staticLocation: string;
   readonly title: string;
   readonly description: string;
-  /** Fora do sitemap e com `noindex` (páginas sem conteúdo próprio). */
+  /** Out of the sitemap and `noindex` (no content of their own, or personal links). */
   readonly noindex?: boolean;
-  readonly element: ReactElement;
+  /** Same page in each language (hreflang); `null` on reserved addresses and on the 404. */
+  readonly alternates: Readonly<Record<SiteLocale, string>> | null;
+  /** Path sent to analytics: never a token (`/invite/:token`). */
+  readonly analyticsPath: string;
+  readonly Component: ComponentType;
 }
 
-const SITE_NAME = 'My Family Pal';
+const COMPONENTS: Readonly<Record<Exclude<PageId, 'not-found'>, ComponentType>> = {
+  home: HomePage,
+  features: FeaturesPage,
+  privacy: PrivacyPage,
+  terms: TermsPage,
+  'delete-account': DeleteAccountPage,
+  'waitlist-confirm': WaitlistConfirmPage,
+  'waitlist-leave': WaitlistLeavePage,
+};
+
+/** Personal links from the emails: never indexed (RN-LND-ESPERA-005). */
+const NOINDEX: ReadonlySet<PageId> = new Set<PageId>(['waitlist-confirm', 'waitlist-leave']);
+
+const alternatesOf = (path: string) => Object.fromEntries(SITE_LOCALES.map((locale) => [locale, localizePath(path, locale)])) as Record<SiteLocale, string>;
+
+function localizedPages(locale: SiteLocale): PageDefinition[] {
+  const meta = PAGE_META[locale];
+  const pages = (Object.keys(COMPONENTS) as Exclude<PageId, 'not-found'>[]).map((id): PageDefinition => {
+    const path = localizePath(PAGE_PATHS[id], locale);
+    return {
+      id,
+      locale,
+      route: path,
+      prerender: path,
+      staticLocation: path,
+      title: meta[id].title,
+      description: meta[id].description,
+      ...(NOINDEX.has(id) ? { noindex: true } : {}),
+      alternates: alternatesOf(PAGE_PATHS[id]),
+      analyticsPath: path,
+      Component: COMPONENTS[id],
+    };
+  });
+  const prefix = LOCALE_PREFIX[locale];
+  pages.push({
+    id: 'not-found',
+    locale,
+    route: prefix ? `${prefix}/*` : '*',
+    prerender: null,
+    staticLocation: `${prefix}/404`,
+    title: meta['not-found'].title,
+    description: meta['not-found'].description,
+    noindex: true,
+    alternates: null,
+    analyticsPath: `${prefix}/404`,
+    Component: NotFoundPage,
+  });
+  return pages;
+}
 
 export const PAGES: readonly PageDefinition[] = [
+  ...localizedPages('en-US'),
+  ...localizedPages('pt-BR'),
   {
-    route: '/',
-    prerender: '/',
-    staticLocation: '/',
-    title: `${SITE_NAME} — A rotina da família, num só lugar`,
-    description: 'O lugar único onde a família planeja e acompanha tudo o que a casa precisa, com um assistente que opera por conversa.',
-    element: <HomePage />,
-  },
-  {
-    route: '/features/',
-    prerender: '/features/',
-    staticLocation: '/features/',
-    title: `Recursos — ${SITE_NAME}`,
-    description: 'Família, alimentação, saúde e exercícios e um assistente que faz por você o que você faria nas telas.',
-    element: <FeaturesPage />,
-  },
-  {
-    route: '/privacy/',
-    prerender: '/privacy/',
-    staticLocation: '/privacy/',
-    title: `Política de privacidade — ${SITE_NAME}`,
-    description: 'Como o My Family Pal trata os dados da família (versão provisória).',
-    element: <PrivacyPage />,
-  },
-  {
-    route: '/terms/',
-    prerender: '/terms/',
-    staticLocation: '/terms/',
-    title: `Termos de uso — ${SITE_NAME}`,
-    description: 'Termos de uso do My Family Pal (versão provisória).',
-    element: <TermsPage />,
-  },
-  {
-    // Shell único para qualquer token (ADR-0023): a CloudFront reescreve /invite/<token> para /invite/index.html.
+    // One shell for any token (ADR-0023): CloudFront rewrites /invite/<token> to /invite/index.html.
+    // Its texts are pt-BR only for now (web-app owns the accept flow).
+    id: 'invite',
+    locale: 'pt-BR',
     route: '/invite/:token?',
     prerender: '/invite/',
     staticLocation: '/invite/',
-    title: `Convite — ${SITE_NAME}`,
+    title: `Convite | ${SITE_NAME}`,
     description: 'Você recebeu um convite para entrar numa família no My Family Pal.',
     noindex: true,
-    element: <InvitePage />,
-  },
-  {
-    route: '*',
-    prerender: null,
-    staticLocation: '/404',
-    title: `Página não encontrada — ${SITE_NAME}`,
-    description: 'Página não encontrada.',
-    noindex: true,
-    element: <NotFoundPage />,
+    alternates: null,
+    analyticsPath: '/invite/:token',
+    Component: InvitePage,
   },
 ];
+
+/** File of each pre-rendered 404: `404.html` (en-US) and `pt-br/404.html`. */
+export const notFoundFile = (locale: SiteLocale) => `${LOCALE_PREFIX[locale].replace(/^\//, '')}${LOCALE_PREFIX[locale] ? '/' : ''}404.html`;
