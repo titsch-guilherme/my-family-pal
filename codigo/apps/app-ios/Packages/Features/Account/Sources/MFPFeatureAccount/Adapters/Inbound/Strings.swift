@@ -1,5 +1,5 @@
-// Gerado de app-android/feature/account/src/main/res/values{,-pt}/strings.xml: en-US (idioma primário) e pt-BR.
-// O idioma vem do aparelho (`Locale.preferredLanguages`); pt* usa pt-BR, o resto en-US (RNF-I18N-001).
+// GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json. Não edite à mão.
+// en-US (idioma primário) e pt-BR. O idioma vem do aparelho (`Locale.preferredLanguages`); pt* usa pt-BR, o resto en-US (RNF-I18N-001).
 // swiftlint:disable all
 import Foundation
 
@@ -9,8 +9,8 @@ enum A {
     private static func pick(_ pt: String, _ en: String) -> String { portuguese ? pt : en }
 
     static var brand: String { pick("My Family Pal", "My Family Pal") }
-    static var commonRetry: String { pick("Tentar de novo", "Try again") }
     static var commonCancel: String { pick("Cancelar", "Cancel") }
+    static var commonRetry: String { pick("Tentar de novo", "Try again") }
     static var introContinue: String { pick("Continuar com Google", "Continue with Google") }
     static var introSigningIn: String { pick("Entrando…", "Signing in…") }
     static var introInviteHint: String { pick("Tem um convite? Abra o link recebido.", "Have an invite? Open the link you received.") }
@@ -21,7 +21,7 @@ enum A {
     static var introRestrictedBody: String { pick("Esta conta não foi convidada para o ambiente de desenvolvimento.", "This account wasn't invited to the development environment.") }
     static var startLoading: String { pick("Abrindo sua conta", "Opening your account") }
     static var startError: String { pick("Não foi possível abrir sua conta", "Couldn't open your account") }
-    static func termsHello(_ a1: String) -> String { pick("Olá, \(a1)", "Hi, \(a1)") }
+    static func termsHello(_ name: String) -> String { pick("Olá, \(name)", "Hi, \(name)") }
     static var termsTitle: String { pick("Antes de começar", "Before you start") }
     static var termsLead: String { pick("Para criar sua conta, leia e aceite os Termos de Uso e a Política de Privacidade.", "To create your account, read and accept the Terms of Use and the Privacy Policy.") }
     static var termsTerms: String { pick("Termos de Uso", "Terms of Use") }

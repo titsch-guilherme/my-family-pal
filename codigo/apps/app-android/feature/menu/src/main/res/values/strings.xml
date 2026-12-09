@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (en-US). Não edite à mão. -->
 <resources>
-    <string name="menu_title">Weekly menu</string>
     <string name="menu_error">Couldn\'t load. Try again in a moment.</string>
+
+    <string name="menu_title">Weekly menu</string>
 </resources>

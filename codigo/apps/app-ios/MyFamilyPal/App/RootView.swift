@@ -43,26 +43,26 @@ struct RootView: View {
 
     private var tabs: some View {
         TabView(selection: $router.selectedTab) {
-            Tab(AppText.pick("Início", "Home"), systemImage: "house", value: MFPNavigation.Tab.home) {
-                NavigationStack { dependencies.home.makeRootView().navigationTitle(AppText.pick("Início", "Home")) }
+            Tab(AppText.navHome, systemImage: "house", value: MFPNavigation.Tab.home) {
+                NavigationStack { dependencies.home.makeRootView().navigationTitle(AppText.navHome) }
             }
-            Tab(AppText.pick("Alimentação", "Nutrition"), systemImage: "fork.knife", value: MFPNavigation.Tab.nutrition) {
-                SectionSplitView(title: AppText.pick("Alimentação", "Nutrition"), sections: [
-                    .init(title: AppText.pick("Alimentos", "Foods"), view: AnyView(dependencies.foods.makeRootView())),
-                    .init(title: AppText.pick("Receitas", "Recipes"), view: AnyView(dependencies.recipes.makeRootView())),
-                    .init(title: AppText.pick("Cardápio", "Menu"), view: AnyView(dependencies.menu.makeRootView())),
+            Tab(AppText.navNutrition, systemImage: "fork.knife", value: MFPNavigation.Tab.nutrition) {
+                SectionSplitView(title: AppText.navNutrition, sections: [
+                    .init(title: AppText.navFoods, view: AnyView(dependencies.foods.makeRootView())),
+                    .init(title: AppText.navRecipes, view: AnyView(dependencies.recipes.makeRootView())),
+                    .init(title: AppText.navMenu, view: AnyView(dependencies.menu.makeRootView())),
                 ])
             }
-            Tab(AppText.pick("Saúde", "Health"), systemImage: "figure.run", value: MFPNavigation.Tab.health) {
-                SectionSplitView(title: AppText.pick("Saúde", "Health"), sections: [
-                    .init(title: AppText.pick("Treinos", "Workouts"), view: AnyView(dependencies.workouts.makeRootView())),
-                    .init(title: AppText.pick("Objetivos", "Goals"), view: AnyView(dependencies.goals.makeRootView())),
+            Tab(AppText.navHealth, systemImage: "figure.run", value: MFPNavigation.Tab.health) {
+                SectionSplitView(title: AppText.navHealth, sections: [
+                    .init(title: AppText.navWorkouts, view: AnyView(dependencies.workouts.makeRootView())),
+                    .init(title: AppText.navGoals, view: AnyView(dependencies.goals.makeRootView())),
                 ])
             }
-            Tab(AppText.pick("Assistente", "Assistant"), systemImage: "sparkles", value: MFPNavigation.Tab.assistant) {
-                NavigationStack { dependencies.assistant.makeRootView().navigationTitle(AppText.pick("Assistente", "Assistant")) }
+            Tab(AppText.navAssistant, systemImage: "sparkles", value: MFPNavigation.Tab.assistant) {
+                NavigationStack { dependencies.assistant.makeRootView().navigationTitle(AppText.navAssistant) }
             }
-            Tab(AppText.pick("Família", "Family"), systemImage: "person.2", value: MFPNavigation.Tab.family) {
+            Tab(AppText.navFamily, systemImage: "person.2", value: MFPNavigation.Tab.family) {
                 dependencies.family.makeStack(path: $router.familyPath, navigator: router)
             }
         }
@@ -102,9 +102,3 @@ struct SectionSplitView: View {
     }
 }
 
-/// Textos do app shell em en-US (primário) e pt-BR, pelo idioma do aparelho (RNF-I18N-001).
-enum AppText {
-    static func pick(_ pt: String, _ en: String) -> String {
-        (Locale.preferredLanguages.first?.hasPrefix("pt") ?? false) ? pt : en
-    }
-}

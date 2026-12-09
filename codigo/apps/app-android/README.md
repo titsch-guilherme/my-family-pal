@@ -29,3 +29,7 @@ Cada `feature` tem os pacotes `domain`, `application`, `adapters/outbound`, `ada
 ```
 
 Pré-requisitos: JDK 17+ e Android SDK (`ANDROID_HOME` ou `local.properties` com `sdk.dir`, ignorado pelo git). Mais detalhes no [runbook](../../../04-componentes/app-android/docs/runbook/README.md).
+
+## Textos e traduções
+
+Os `res/values/strings.xml` (en-US) e `res/values-pt/strings.xml` (pt-BR) de cada módulo são **gerados** do catálogo único de textos, [`01-requisitos-funcionais/_artefatos/catalogo-de-textos`](../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/README.md), em en-US (primário) e pt-BR. Não edite esses arquivos: mude o catálogo e rode `python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py gerar` na raiz do repositório. Texto de UI não se escreve direto no código (RNF-I18N-001).

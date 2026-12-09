@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (pt-BR). Não edite à mão. -->
 <resources>
-    <string name="home_title">Início</string>
     <string name="home_error">Não foi possível carregar. Tente de novo em instantes.</string>
-    <string name="home_explore">Explorar</string>
+
+    <string name="home_title">Início</string>
+    <string name="home_account">Conta</string>
     <string name="home_foods">Alimentos</string>
     <string name="home_recipes">Receitas</string>
     <string name="home_goals">Objetivos</string>
-    <string name="home_account">Conta</string>
+
+    <string name="home_explore">Explorar</string>
 </resources>

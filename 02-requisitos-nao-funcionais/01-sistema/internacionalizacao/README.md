@@ -3,7 +3,7 @@ id: RNF-I18N
 status: aprovado
 deriva_de: [00-visao, 02-requisitos-nao-funcionais/README]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 # internacionalizacao
@@ -16,7 +16,7 @@ O produto é **multi-idioma desde o início** (PQ-147, PQ-001): **en-US (primár
 
 | ID | Requisito | Métrica | Meta (proposta) | Verificação | Componentes | Status |
 |---|---|---|---|---|---|---|
-| RNF-I18N-001 | Todo texto visível ao usuário em en-US e pt-BR | % de strings externalizadas | 100% das strings em arquivos de recurso (nenhum texto fixo em código de UI); en-US e pt-BR completos em todo release (sem chave faltando em nenhum dos dois) | Lint de strings; revisão de PR | apps, web | proposto |
+| RNF-I18N-001 | Todo texto visível ao usuário em en-US e pt-BR | % de strings externalizadas | 100% das strings em arquivos de recurso (nenhum texto fixo em código de UI); en-US e pt-BR completos em todo release (sem chave faltando em nenhum dos dois) | Recursos gerados do catálogo único de textos (`01-requisitos-funcionais/_artefatos/catalogo-de-textos`), com `catalogo_de_textos.py verificar` (idiomas completos, parâmetros iguais, gerados em dia); lint de strings; revisão de PR | apps, web | proposto |
 | RNF-I18N-002 | Estrutura pronta para novos idiomas | Esforço de adicionar idioma | Adicionar idioma = novos arquivos de tradução + revisão, sem alteração de código de feature | Adicionar idioma de teste (pseudo-locale) no CI | apps, web | proposto |
 | RNF-I18N-003 | Formatos de data, hora, número, moeda e unidades seguem o locale | Formatadores | Uso de APIs de locale da plataforma; datas e números no formato do locale (ex.: MM/DD/YYYY e 1,234.5 em en-US; DD/MM/YYYY e 1.234,5 em pt-BR); calendário e início da semana conforme locale | Testes com pseudo-locale, en-US e pt-BR | apps, web, servicos-cqrs | proposto |
 | RNF-I18N-004 | Layout tolera expansão de texto e, no futuro, RTL | Pseudo-localização | Sem truncamento com +40% de texto; layouts usam start/end (não left/right) | Teste com pseudo-locale | apps, web | proposto |

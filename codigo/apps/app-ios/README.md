@@ -43,3 +43,7 @@ Configurações: `Dev` (bundle `com.myfamilypal.app.dev`, `https://dev.my-family
 - Identidade e família (01): introdução e login, destino após o login, termos, criar família, lista, perfis (adulto, dependente, pendente), adicionar membro com folha de compartilhamento e aceite de convite por deep link, com testes `[RF-IDF-…]` nos pacotes Family e Account.
 - Pendente: fontes DM Sans/Fraunces empacotadas (hoje cai na fonte do sistema), geração dos tokens com Style Dictionary (hoje transcritos em `Tokens.swift`), ícones/AppIcon, adaptadores reais de MFPAuth (PKCE/Keychain) e MFPStorage (SwiftData), assinatura/Associated Domains em dispositivo.
 - Os `Package.swift` declaram `swift-tools-version: 6.2` (o Xcode local é 26.0.1/Swift 6.2); o projeto adota Swift 6.4.3.
+
+## Textos e traduções
+
+Os `Strings.swift` de cada pacote (e `MyFamilyPal/App/Strings.swift`) são **gerados** do catálogo único de textos, [`01-requisitos-funcionais/_artefatos/catalogo-de-textos`](../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/README.md), em en-US (primário) e pt-BR. Não edite esses arquivos: mude o catálogo e rode `python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py gerar` na raiz do repositório. Texto de UI não se escreve direto no código (RNF-I18N-001).

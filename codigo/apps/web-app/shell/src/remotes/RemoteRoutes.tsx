@@ -1,4 +1,3 @@
-import { tr } from '@mfp/web-navigation';
 import { Button, EmptyState } from '@mfp/ui';
 import type { ModuleId } from '@mfp/web-navigation';
 import { FeatureModuleRoutes } from '@mfp/web-navigation/react';
@@ -7,6 +6,7 @@ import { Component, useEffect, type ErrorInfo, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { moduleLabel } from './module-labels.ts';
 import { useRemoteRegistry, useRemoteState } from './remote-context.tsx';
+import { t } from '../texts.ts';
 
 /** Monta as rotas de uma montagem de um remote, carregando-o sob demanda e isolando falhas. */
 export function RemoteRoutes(props: { readonly moduleId: ModuleId; readonly mount: string }) {
@@ -36,7 +36,7 @@ export function RemoteRoutes(props: { readonly moduleId: ModuleId; readonly moun
           <div className="mfp-progress mfp-progress--indeterminate" aria-hidden="true">
             <div className="mfp-progress__fill" />
           </div>
-          <span className="mfp-visually-hidden">{tr(`Carregando ${moduleLabel(moduleId)}…`, `Loading ${moduleLabel(moduleId)}…`)}</span>
+          <span className="mfp-visually-hidden">{t.shell.loadingModule(moduleLabel(moduleId))}</span>
         </div>
       );
   }
@@ -47,9 +47,9 @@ export function RemoteUnavailable(props: { readonly moduleId: ModuleId; readonly
     <EmptyState
       role="alert"
       tone="danger"
-      title={tr(`${moduleLabel(props.moduleId)} indisponível no momento`, `${moduleLabel(props.moduleId)} is unavailable right now`)}
-      body={tr('O restante do app continua funcionando. Tente de novo em instantes.', 'The rest of the app keeps working. Try again in a moment.')}
-      actions={props.onRetry ? <Button onClick={props.onRetry}>{tr('Tentar de novo', 'Try again')}</Button> : undefined}
+      title={t.shell.moduleUnavailable(moduleLabel(props.moduleId))}
+      body={t.shell.moduleUnavailableBody}
+      actions={props.onRetry ? <Button onClick={props.onRetry}>{t.common.retry}</Button> : undefined}
     />
   );
 }

@@ -6,7 +6,7 @@ public struct HomeModule: Sendable {
     public init(repository: any HomeRepository = FakeHomeRepository()) { self.repository = repository }
 
     @MainActor public func makeRootView() -> some View {
-        HomePlaceholderView(title: pick("Início", "Home"))
+        HomePlaceholderView(title: T.homeTitle)
     }
 
     public func makeLoadOverview() -> LoadHomeOverview { LoadHomeOverview(repository: repository) }
