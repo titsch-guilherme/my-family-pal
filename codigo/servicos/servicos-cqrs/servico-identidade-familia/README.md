@@ -8,7 +8,7 @@ atualizado: 2026-12-07
 
 # servico-identidade-familia
 
-Código do serviço (ainda não criado). Crie a partir do template com `node scripts/new-service.ts servico-identidade-familia family` (a partir de `codigo/servicos/servicos-cqrs`): o script gera `command-side/` e `query-side/` (pacotes `@mfp/servico-identidade-familia-command` e `@mfp/servico-identidade-familia-query`) sem sobrescrever este README. Estrutura, regras e comandos: [`../_template-servico`](../_template-servico/README.md). Ficha: [`04-componentes/servicos-cqrs/servico-identidade-familia`](../../../../04-componentes/servicos-cqrs/servico-identidade-familia/README.md).
+Código do serviço, gerado do template em 2026-12-09 (o domínio de exemplo "Item" ainda será trocado pelo do serviço com os RFs de `01-identidade-e-familia`). Gerado com `node scripts/new-service.ts servico-identidade-familia family` (a partir de `codigo/servicos/servicos-cqrs`): o script gera `command-side/` e `query-side/` (pacotes `@mfp/servico-identidade-familia-command` e `@mfp/servico-identidade-familia-query`) sem sobrescrever este README. Estrutura, regras e comandos: [`../_template-servico`](../_template-servico/README.md). Ficha: [`04-componentes/servicos-cqrs/servico-identidade-familia`](../../../../04-componentes/servicos-cqrs/servico-identidade-familia/README.md).
 
 | Item | Valor |
 |---|---|
