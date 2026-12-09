@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-LND-RECURSOS-004-landing-page
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Claude (thread do projeto)
 rf: RF-LND-RECURSOS-004
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/recursos/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
@@ -101,7 +101,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade e componente (Vitest + Testing Library), pré-renderização. Onde roda: CI ci-landing-page ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `pnpm --filter @mfp/landing-page typecheck test lint build` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/06-landing-page/recursos/RF-LND-RECURSOS-004.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-LND-RECURSOS-004 --componentes land`. Cada componente preenche as próprias linhas (`Componente` = `land`), acrescenta a execução e, no fim, `revalidar` e `indice 06-landing-page --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-LND-RECURSOS-004.md](../../../../06-qualidade/validacoes/06-landing-page/recursos/RF-LND-RECURSOS-004.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-LND-RECURSOS-004 --componentes land`. Cada componente preenche as próprias linhas (`Componente` = `land`), acrescenta a execução e, no fim, `revalidar` e `indice 06-landing-page --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/landing-page.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -140,7 +140,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- Implementado no commit `e2b9264` (branch `claude/project-thread-c521po`). Módulo real: `marketing`; o campo "Módulo" acima (`invite-fallback`) veio do padrão do gerador.
+- Testes agrupados por capacidade em `codigo/apps/landing-page/tests/rf-lnd-recursos.test.tsx` (em vez de um arquivo por RF), cada um chamado `[RF-LND-RECURSOS-004] <cenário>`.
+- Registro de validação: `06-qualidade/validacoes/06-landing-page/recursos/RF-LND-RECURSOS-004.md`.
 <!-- manual:fim -->
 
 ## Histórico
@@ -148,3 +150,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-08 | status a fazer → implementada | Claude (thread do projeto) |

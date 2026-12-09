@@ -18,7 +18,7 @@ Requisito: [RF-LND-LEGAL-003](../../../../01-requisitos-funcionais/06-landing-pa
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
-| `landing-page` | [landing-page.md](landing-page.md) | a fazer | pronta |
+| `landing-page` | [landing-page.md](landing-page.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

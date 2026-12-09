@@ -20,7 +20,7 @@ Requisito: [RF-LND-LEGAL-002](../../../../01-requisitos-funcionais/06-landing-pa
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
 | `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
-| `landing-page` | [landing-page.md](landing-page.md) | a fazer | pronta |
+| `landing-page` | [landing-page.md](landing-page.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

@@ -18,7 +18,7 @@ Requisito: [RF-LND-RECURSOS-006](../../../../01-requisitos-funcionais/06-landing
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
-| `landing-page` | [landing-page.md](landing-page.md) | a fazer | pronta |
+| `landing-page` | [landing-page.md](landing-page.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 
