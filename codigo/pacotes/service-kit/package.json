@@ -7,13 +7,15 @@
   "exports": {
     ".": "./src/index.ts",
     "./errors": "./src/errors.ts",
-    "./authz": "./src/authz.ts"
+    "./authz": "./src/authz.ts",
+    "./crypto": "./src/field-cipher.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run"
   },
   "dependencies": {
+    "@aws-sdk/client-kms": "3.1185.0",
     "@mfp/contracts": "workspace:*",
     "fastify": "5.12.8"
   },

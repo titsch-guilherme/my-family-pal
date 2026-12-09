@@ -20,6 +20,9 @@ export const testConfig: Config = {
   pseudonymSecret: 'test-secret',
   termsVersion: TERMS,
   inviteBaseUrl: 'https://dev.my-family-pal.com',
+  tokenCipher: 'local',
+  inviteTokenKmsKeyId: undefined,
+  inviteTokenLocalKey: undefined,
 };
 
 export interface Persona {

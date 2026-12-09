@@ -8,6 +8,7 @@ import {
   type Clock,
   type IdGenerator,
   type IdentityRepository,
+  type InviteTokenSealer,
   type InviteTokens,
   type Snapshot,
 } from '../ports/identity-repository.ts';
@@ -17,6 +18,7 @@ export interface CommandDeps {
   readonly clock: Clock;
   readonly ids: IdGenerator;
   readonly tokens: InviteTokens;
+  readonly sealer: InviteTokenSealer;
   /** Version of the Terms of Use and Privacy Policy in force (RN-IDF-AUTH-011). */
   readonly termsVersion: string;
   /** `https://my-family-pal.com` in prod, `https://dev.my-family-pal.com` in dev (RN-IDF-CONVITE-006). */
@@ -125,12 +127,13 @@ export const createCommandHandlers = (deps: CommandDeps) => {
   const inviteCommand = (
     envelope: CommandEnvelope,
     familyId: string,
-    apply: (draft: Draft, tokenHash: string) => rules.InviteResult,
+    apply: (draft: Draft, secret: rules.InviteSecret) => rules.InviteResult,
   ) => {
     const { token, tokenHash } = deps.tokens.generate();
-    return run<rules.InviteResult>(deps, envelope, {
+    const sealing = deps.sealer.seal(token, { familyId, tokenHash });
+    return sealing.then((tokenCiphertext) => run<rules.InviteResult>(deps, envelope, {
       familyId,
-      apply: (draft) => apply(draft, tokenHash),
+      apply: (draft) => apply(draft, { tokenHash, tokenCiphertext }),
       output: (result, change): CommandOutput<InviteOutput & { version?: number }> => ({
         aggregateId: familyId,
         result: {
@@ -143,7 +146,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
           ...(change.family ? { version: change.family.version } : {}),
         },
       }),
-    });
+    }));
   };
 
   return {
@@ -232,18 +235,18 @@ export const createCommandHandlers = (deps: CommandDeps) => {
       }),
 
     createInvite: (envelope: CommandEnvelope, body: { familyId: string; invitedName: string }) =>
-      inviteCommand(envelope, body.familyId, (draft, hash) =>
-        rules.createInvite(draft, envelope.actor.userId, body.familyId, body.invitedName, hash),
+      inviteCommand(envelope, body.familyId, (draft, secret) =>
+        rules.createInvite(draft, envelope.actor.userId, body.familyId, body.invitedName, secret),
       ),
 
     renewInvite: (envelope: CommandEnvelope, body: { familyId: string; memberId: string }) =>
-      inviteCommand(envelope, body.familyId, (draft, hash) =>
-        rules.renewInvite(draft, envelope.actor.userId, body.familyId, body.memberId, hash),
+      inviteCommand(envelope, body.familyId, (draft, secret) =>
+        rules.renewInvite(draft, envelope.actor.userId, body.familyId, body.memberId, secret),
       ),
 
     createAccountLinkInvite: (envelope: CommandEnvelope, body: { familyId: string; memberId: string }) =>
-      inviteCommand(envelope, body.familyId, (draft, hash) =>
-        rules.createAccountLinkInvite(draft, envelope.actor.userId, body.familyId, body.memberId, hash),
+      inviteCommand(envelope, body.familyId, (draft, secret) =>
+        rules.createAccountLinkInvite(draft, envelope.actor.userId, body.familyId, body.memberId, secret),
       ),
 
     revokeInvite: (envelope: CommandEnvelope, body: { familyId: string; inviteId: string }) =>

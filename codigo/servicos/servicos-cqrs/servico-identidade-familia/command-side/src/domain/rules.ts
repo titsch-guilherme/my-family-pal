@@ -405,19 +405,26 @@ const addInvite = (d: Draft, invite: Invite): void => {
   });
 };
 
+/** What the command side keeps of a new token: its hash (lookups) and its ciphertext (sharing again, ADR-0038). */
+export interface InviteSecret {
+  readonly tokenHash: string;
+  readonly tokenCiphertext: string;
+}
+
 const newInvite = (
   d: Draft,
   acting: Acting,
   type: InviteType,
   target: Member,
-  tokenHash: string,
+  secret: InviteSecret,
   replacesInviteId?: string,
 ): Invite => ({
   inviteId: d.ctx.newId(),
   type,
   targetMemberId: target.memberId,
   invitedName: target.displayName,
-  tokenHash,
+  tokenHash: secret.tokenHash,
+  tokenCiphertext: secret.tokenCiphertext,
   createdByMemberId: acting.member.memberId,
   createdAt: d.now,
   expiresAt: expiresAt(d),
@@ -429,7 +436,7 @@ const newInvite = (
  * CMD-CreateInvite (RF-IDF-CONVITE-002/-003): admins only; the invite and the pending member (role Member, the
  * typed name) are created before the share sheet opens (RN-IDF-CONVITE-004). Valid for 7 days, single use.
  */
-export const createInvite = (d: Draft, userId: string, familyId: string, rawName: string, tokenHash: string): InviteResult => {
+export const createInvite = (d: Draft, userId: string, familyId: string, rawName: string, secret: InviteSecret): InviteResult => {
   const acting = actingIn(d, userId, familyId);
   requireAdmin(acting);
   const target: Member = {
@@ -442,13 +449,13 @@ export const createInvite = (d: Draft, userId: string, familyId: string, rawName
     createdAt: d.now,
   };
   d.updateFamily((family) => ({ ...family, members: [...family.members, target] }));
-  const invite = newInvite(d, acting, 'join', target, tokenHash);
+  const invite = newInvite(d, acting, 'join', target, secret);
   addInvite(d, invite);
   return { inviteId: invite.inviteId, memberId: target.memberId, type: 'join', expiresAt: invite.expiresAt };
 };
 
 /** CMD-RenewInvite (RF-IDF-CONVITE-008): a new link for a pending member whose invite expired; the old one stays unavailable. */
-export const renewInvite = (d: Draft, userId: string, familyId: string, memberId: string, tokenHash: string): InviteResult => {
+export const renewInvite = (d: Draft, userId: string, familyId: string, memberId: string, secret: InviteSecret): InviteResult => {
   const acting = actingIn(d, userId, familyId);
   requireAdmin(acting);
   const target = memberOf(acting.family, memberId);
@@ -463,7 +470,7 @@ export const renewInvite = (d: Draft, userId: string, familyId: string, memberId
       invites: family.invites.map((i) => (i.inviteId === previous.inviteId ? { ...i, status: 'replaced' } : i)),
     }));
   }
-  const invite = newInvite(d, acting, 'join', target, tokenHash, previous?.inviteId);
+  const invite = newInvite(d, acting, 'join', target, secret, previous?.inviteId);
   addInvite(d, invite);
   return { inviteId: invite.inviteId, memberId, type: 'join', expiresAt: invite.expiresAt };
 };
@@ -477,7 +484,7 @@ export const createAccountLinkInvite = (
   userId: string,
   familyId: string,
   memberId: string,
-  tokenHash: string,
+  secret: InviteSecret,
 ): InviteResult => {
   const acting = actingIn(d, userId, familyId);
   const target = memberOf(acting.family, memberId);
@@ -489,7 +496,7 @@ export const createAccountLinkInvite = (
     members: family.members.map((m) => (m.memberId === memberId ? { ...m, accountLink: 'pending' } : m)),
     invites: family.invites.map((i) => (i.inviteId === previous?.inviteId ? { ...i, status: 'replaced' } : i)),
   }));
-  const invite = newInvite(d, acting, 'link', target, tokenHash, previous?.inviteId);
+  const invite = newInvite(d, acting, 'link', target, secret, previous?.inviteId);
   addInvite(d, invite);
   return { inviteId: invite.inviteId, memberId, type: 'link', expiresAt: invite.expiresAt };
 };

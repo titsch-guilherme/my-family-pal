@@ -1,4 +1,5 @@
 import GetFamily from '@mfp/contracts/family/queries/GetFamily.v1.json' with { type: 'json' };
+import GetInviteShareLink from '@mfp/contracts/family/queries/GetInviteShareLink.v1.json' with { type: 'json' };
 import GetInvitePreview from '@mfp/contracts/family/queries/GetInvitePreview.v1.json' with { type: 'json' };
 import GetMemberProfile from '@mfp/contracts/family/queries/GetMemberProfile.v1.json' with { type: 'json' };
 import GetMyContext from '@mfp/contracts/family/queries/GetMyContext.v1.json' with { type: 'json' };
@@ -27,6 +28,7 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
   query<{ familyId: string; limit?: number; nextToken?: string }>('ListFamilyMembers', ListFamilyMembers, handlers.listFamilyMembers);
   query<{ familyId: string; memberId: string }>('GetMemberProfile', GetMemberProfile, handlers.getMemberProfile);
   query<{ familyId: string }>('ListPendingInvites', ListPendingInvites, handlers.listPendingInvites);
+  query<{ familyId: string; inviteId: string }>('GetInviteShareLink', GetInviteShareLink, handlers.getInviteShareLink);
 
   // The only query without login (RN-IDF-CONVITE-015): public route, rate limited by the WAF in AWS.
   app.route({

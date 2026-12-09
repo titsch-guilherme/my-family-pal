@@ -14,6 +14,10 @@ export interface Config {
   readonly termsVersion: string;
   /** Origin of invite links (RN-IDF-CONVITE-006): the environment's own domain. */
   readonly inviteBaseUrl: string;
+  /** Invite token encryption (ADR-0038): `kms` in AWS, `local` only in local/test. */
+  readonly tokenCipher: 'kms' | 'local';
+  readonly inviteTokenKmsKeyId: string | undefined;
+  readonly inviteTokenLocalKey: string | undefined;
 }
 
 /** Placeholder version until the texts exist (PQ-051); the clients send the version they showed. */
@@ -24,6 +28,15 @@ const INVITE_ORIGINS: Readonly<Record<string, string>> = {
   dev: 'https://dev.my-family-pal.com',
   local: 'http://localhost:4000',
   test: 'https://test.my-family-pal.invalid',
+};
+
+/** `TOKEN_CIPHER=local` is refused outside local/test; AWS environments need the KMS key id (ADR-0038). */
+const tokenCipherConfig = (vars: Readonly<Record<string, string | undefined>>, local: boolean) => {
+  const tokenCipher = (vars.TOKEN_CIPHER ?? (local ? 'local' : 'kms')) as 'kms' | 'local';
+  if (tokenCipher !== 'kms' && tokenCipher !== 'local') throw new Error(`TOKEN_CIPHER inválido: ${String(tokenCipher)}`);
+  if (tokenCipher === 'local' && !local) throw new Error('TOKEN_CIPHER=local só é permitido em local/test.');
+  if (tokenCipher === 'kms' && !vars.INVITE_TOKEN_KMS_KEY_ID) throw new Error('INVITE_TOKEN_KMS_KEY_ID é obrigatório com TOKEN_CIPHER=kms.');
+  return { tokenCipher, inviteTokenKmsKeyId: vars.INVITE_TOKEN_KMS_KEY_ID, inviteTokenLocalKey: vars.INVITE_TOKEN_LOCAL_KEY };
 };
 
 /** Lê a configuração do ambiente (variáveis do Lambda definidas no IaC) e valida combinações perigosas. */
@@ -45,5 +58,6 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     pseudonymSecret: vars.PSEUDONYM_SECRET,
     termsVersion: vars.TERMS_VERSION ?? DEFAULT_TERMS_VERSION,
     inviteBaseUrl: vars.INVITE_BASE_URL ?? INVITE_ORIGINS[env] ?? INVITE_ORIGINS.dev ?? '',
+    ...tokenCipherConfig(vars, local),
   };
 };

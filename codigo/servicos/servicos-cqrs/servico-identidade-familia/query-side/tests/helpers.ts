@@ -21,6 +21,10 @@ export const testConfig: Config = {
   logLevel: 'silent',
   pseudonymSecret: 'test-secret',
   writeTableName: undefined,
+  inviteBaseUrl: 'https://dev.my-family-pal.com',
+  tokenCipher: 'local',
+  inviteTokenKmsKeyId: undefined,
+  inviteTokenLocalKey: undefined,
 };
 
 export const queryUrl = (name: string, params: Record<string, string | number> = {}) => {

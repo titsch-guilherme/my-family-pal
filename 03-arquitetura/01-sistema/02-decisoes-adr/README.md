@@ -16,7 +16,7 @@ Status possíveis: `proposto` → `aprovado` → (`substituido` | `obsoleto`).
 
 ## Faixas reservadas (iteração 4)
 
-Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. **Próximo número livre: ADR-0038.**
+Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0038. **Próximo número livre: ADR-0039.**
 
 | Faixa | Tema | Onde o detalhe mora |
 |---|---|---|
@@ -28,6 +28,7 @@ Para permitir escrita em paralelo, os números foram reservados por tema. Novos 
 | ADR-0031 a ADR-0034 | Iteração 06 — stack e modularização (sem faixa reservada; sequência normal) | `03-arquitetura/01-sistema/09-modulos-e-camadas/`, `03-arquitetura/02-por-componente/` |
 | ADR-0035 e ADR-0036 | Iteração 07 — ambiente local, workflows de CI, templates de PR e testes de dispositivo locais | `07-devops/`, `06-qualidade/`, seção "CI e testes" de cada `03-arquitetura/02-por-componente/<c>` |
 | ADR-0037 | Landing page (2026-12-08): lista de espera (PQ-009 decidida: a landing é lançada antes do app) | `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md`, `codigo/contratos/waitlist/` |
+| ADR-0038 | Identidade e família (2026-12-09): token de convite cifrado para compartilhar de novo | `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md`, `codigo/servicos/servicos-cqrs/servico-identidade-familia` |
 
 ## Índice
 
@@ -113,6 +114,12 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 |---|---|---|
 | [ADR-0037](0037-lista-de-espera-da-landing.md) | Lista de espera da landing: serviço próprio (`servico-lista-de-espera`, slug `waitlist`), duplo opt-in com Amazon SES e inscrição sem data de vencimento | `aprovado` (2026-12-08, revisão holística); ajustado no mesmo dia pela decisão LND-P-01 (sem vencimento, aviso de lançamento como requisito futuro), volta à próxima rodada |
 
+### Identidade e família (2026-12-09)
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0038](0038-token-de-convite-cifrado-com-kms.md) | Token de convite guardado também cifrado com uma chave KMS do serviço, para compartilhar de novo o mesmo link | `aprovado` (2026-12-09, decisão do responsável) |
+
 ## Relações importantes entre ADRs
 
 | ADR | Depende de / relaciona-se com |
@@ -129,6 +136,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | ADR-0033 (Fastify hexagonal) | **Complementa** ADR-0006 (um app Fastify por lado) e ADR-0016 (framework e runtime Node 26); **ajusta** ADR-0010 (logger: pino com os campos obrigatórios no lugar do Powertools Logger); ADR-0007 (`api-agente` em Fastify, isolado); ADR-0018 (contratos e erros) |
 | ADR-0035 (ambiente local) e ADR-0036 (workflows e PR) | **Complementam** ADR-0009 (CI/CD com GitHub Actions e OIDC: estrutura dos workflows) e ADR-0022/ADR-0031 (testes com emulador/simulador só locais, evidência no PR); ADR-0033/ADR-0034 (serviços e workspace rodando localmente) |
 | ADR-0037 (lista de espera, aprovado e ajustado) | ADR-0018/ADR-0019/ADR-0020/ADR-0033 (serviço CQRS novo pelo template), ADR-0003 e ADR-0023 (rota pública sem login no apex, como `QRY-GetInvitePreview`), ADR-0013 (modo da landing por configuração), ADR-0014 (sem e-mail em logs e telemetria); primeiro uso do Amazon SES |
+| ADR-0038 (token de convite cifrado) | ADR-0023 (convites: o hash continua a única chave de busca), ADR-0020 (campo no agregado `Family`), ADR-0033 (`@mfp/service-kit/crypto`), ADR-0014 (token nunca em log ou telemetria); primeiro uso da AWS KMS com chave própria |
 | ADR-0034 (monorepo JS/TS) | **Complementa** ADR-0016 (Node 26.14.0, workspace) e ADR-0030 (organização de `codigo/`); base de ADR-0032 e ADR-0033 |
 | Notas de implementação (iteração 06) | ADR-0023 (prévia do convite buscada no cliente por `QRY-GetInvitePreview`), ADR-0025 e ADR-0029 (gerador de tokens, fontes e ícones ainda não implementados), ADR-0026 (nomes dos módulos de design system), ADR-0031 (XcodeGen, `verifyArchitecture` em vez de Konsist, contornos do Hilt/`compileSdk`), ADR-0032 (`@mfp/web-runtime`, `./Module`, runtime MF do shell, checagem por Vitest), ADR-0033 (Ajv + JSON Schema, idempotência por usuário), ADR-0034 (`lint` = checagem de arquitetura) receberam notas datadas sem mudar a decisão principal |
 

@@ -37,6 +37,7 @@ const familyView = (f: FamilyView): FamilyView => ({
     targetMemberId: i.targetMemberId,
     invitedName: i.invitedName,
     tokenHash: i.tokenHash,
+    ...(i.tokenCiphertext ? { tokenCiphertext: i.tokenCiphertext } : {}),
     createdByMemberId: i.createdByMemberId,
     createdAt: i.createdAt,
     expiresAt: i.expiresAt,

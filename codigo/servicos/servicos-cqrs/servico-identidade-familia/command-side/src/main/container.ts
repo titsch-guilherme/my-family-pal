@@ -1,8 +1,10 @@
 import { InMemoryIdempotencyStore, ulid, type IdempotencyStore } from '@mfp/service-kit';
 import { createCommandHandlers, type CommandHandlers } from '../application/commands.ts';
+import { createFieldCipher } from '@mfp/service-kit/crypto';
+import { fieldCipherSealer } from '../adapters/outbound/crypto/invite-token-sealer.ts';
 import { randomInviteTokens } from '../adapters/outbound/crypto/invite-tokens.ts';
 import { MemoryIdentityRepository } from '../adapters/outbound/memory/memory-identity-repository.ts';
-import type { Clock, IdGenerator, IdentityRepository, InviteTokens } from '../ports/identity-repository.ts';
+import type { Clock, IdGenerator, IdentityRepository, InviteTokenSealer, InviteTokens } from '../ports/identity-repository.ts';
 import type { Config } from './config.ts';
 
 export interface Container {
@@ -17,6 +19,7 @@ export interface Overrides {
   readonly clock?: Clock;
   readonly ids?: IdGenerator;
   readonly tokens?: InviteTokens;
+  readonly sealer?: InviteTokenSealer;
 }
 
 const systemClock: Clock = { now: () => new Date() };
@@ -45,6 +48,12 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     }
   }
 
+  const sealer =
+    overrides.sealer ??
+    fieldCipherSealer(
+      await createFieldCipher({ env: config.env, mode: config.tokenCipher, kmsKeyId: config.inviteTokenKmsKeyId, localKey: config.inviteTokenLocalKey }),
+    );
+
   return {
     config,
     idempotencyStore,
@@ -53,6 +62,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       clock: overrides.clock ?? systemClock,
       ids: overrides.ids ?? ulidGenerator,
       tokens: overrides.tokens ?? randomInviteTokens,
+      sealer,
       termsVersion: config.termsVersion,
       inviteBaseUrl: config.inviteBaseUrl,
     }),

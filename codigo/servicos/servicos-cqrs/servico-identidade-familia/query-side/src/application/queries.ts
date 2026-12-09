@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { Actor } from '@mfp/service-kit';
-import { ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
+import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import {
   inviteState,
   isAdmin,
@@ -9,7 +9,7 @@ import {
   type MemberRole,
   type MemberView,
 } from '../domain/views.ts';
-import type { ReadModelRepository } from '../ports/read-model.ts';
+import type { InviteTokenOpener, ReadModelRepository } from '../ports/read-model.ts';
 import { decodePageToken, encodePageToken } from './page-token.ts';
 
 export const DEFAULT_PAGE_SIZE = 50;
@@ -77,7 +77,13 @@ const item = (viewer: MemberView, member: MemberView): MemberItem => ({
   isGuardianOf: isGuardianOf(viewer, member),
 });
 
-export const createQueryHandlers = (views: ReadModelRepository, clock: Clock) => ({
+/** Where `GetInviteShareLink` rebuilds the link: the environment's own origin (RN-IDF-CONVITE-006) and the opener. */
+export interface ShareLinks {
+  readonly inviteBaseUrl: string;
+  readonly opener: InviteTokenOpener;
+}
+
+export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, links: ShareLinks) => ({
   /**
    * QRY-GetMyContext (RF-IDF-AUTH-005): account, family, role and the dependents under the user's care. The client
    * routes from it: family -> Início; none -> "Criar sua família"; 404 -> first access (terms, RF-IDF-AUTH-011).
@@ -177,6 +183,25 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock) =>
       ];
     });
     return { items };
+  },
+
+  /**
+   * QRY-GetInviteShareLink (RF-IDF-CONVITE-006): the SAME link of a valid invite, so the admin (join) or the guardian
+   * (link) can share it again without changing its validity (RN-IDF-CONVITE-010). The token is decrypted only here
+   * (ADR-0038), checked against its hash and never logged.
+   */
+  getInviteShareLink: async (actor: Actor, params: { familyId: string; inviteId: string }) => {
+    const { family, viewer } = await viewing(views, actor, params.familyId);
+    const invite = family.invites.find((i) => i.inviteId === params.inviteId);
+    if (!invite) throw new NotFoundError('Convite não encontrado.', 'invite-not-found');
+    const target = family.members.find((m) => m.memberId === invite.targetMemberId);
+    const allowed = invite.type === 'join' ? isAdmin(viewer) : !!target && isGuardianOf(viewer, target);
+    if (!allowed) throw new ForbiddenError('Operação restrita a administradores da família.', 'admin-required');
+    if (inviteState(invite, clock.now()) !== 'open') throw new ConflictError('O convite não está mais válido.', 'invite-not-open');
+    if (!invite.tokenCiphertext) throw new ConflictError('Este convite não pode ser compartilhado de novo; gere um novo.', 'invite-link-unavailable');
+    const token = await links.opener.open(invite.tokenCiphertext, { familyId: family.familyId, tokenHash: invite.tokenHash });
+    if (hashInviteToken(token) !== invite.tokenHash) throw new ConflictError('Este convite não pode ser compartilhado de novo; gere um novo.', 'invite-link-unavailable');
+    return { inviteId: invite.inviteId, url: `${links.inviteBaseUrl.replace(/\/$/, '')}/invite/${token}`, expiresAt: invite.expiresAt };
   },
 
   /**

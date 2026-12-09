@@ -32,6 +32,11 @@ export interface Invite {
   readonly invitedName: string;
   /** SHA-256 of the token; the token itself is never stored (catálogo, regras de domínio). */
   readonly tokenHash: string;
+  /**
+   * The token encrypted with the service's KMS key (ADR-0038), bound to `familyId` + `tokenHash`: lets the admin
+   * share the same link again (RF-IDF-CONVITE-006). Absent on invites created before it existed.
+   */
+  readonly tokenCiphertext?: string | undefined;
   readonly createdByMemberId: string;
   readonly createdAt: string;
   readonly expiresAt: string;
