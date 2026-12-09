@@ -20,12 +20,12 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | ActionDock | [ActionDock/web-app.md](../../00-design-system/ActionDock/web-app.md) | a fazer | pronta |
 | Avatar | [Avatar/web-app.md](../../00-design-system/Avatar/web-app.md) | a fazer | pronta |
 | Badge | [Badge/web-app.md](../../00-design-system/Badge/web-app.md) | a fazer | pronta |
-| Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | a fazer | pronta |
+| Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | em implementação | pronta |
 | Button | [Button/web-app.md](../../00-design-system/Button/web-app.md) | a fazer | pronta |
 | Card | [Card/web-app.md](../../00-design-system/Card/web-app.md) | a fazer | pronta |
-| Checkbox | [Checkbox/web-app.md](../../00-design-system/Checkbox/web-app.md) | a fazer | pronta |
+| Checkbox | [Checkbox/web-app.md](../../00-design-system/Checkbox/web-app.md) | em implementação | pronta |
 | EmptyState | [EmptyState/web-app.md](../../00-design-system/EmptyState/web-app.md) | a fazer | pronta |
-| Field | [Field/web-app.md](../../00-design-system/Field/web-app.md) | a fazer | pronta |
+| Field | [Field/web-app.md](../../00-design-system/Field/web-app.md) | em implementação | pronta |
 | IconButton | [IconButton/web-app.md](../../00-design-system/IconButton/web-app.md) | a fazer | pronta |
 | ListItem | [ListItem/web-app.md](../../00-design-system/ListItem/web-app.md) | a fazer | pronta |
 | NavigationRail | [NavigationRail/web-app.md](../../00-design-system/NavigationRail/web-app.md) | a fazer | pronta |

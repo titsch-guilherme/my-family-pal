@@ -18,7 +18,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | Avatar | [Avatar/web-app.md](../../00-design-system/Avatar/web-app.md) | a fazer | pronta |
-| Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | a fazer | pronta |
+| Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | em implementação | pronta |
 | Button | [Button/web-app.md](../../00-design-system/Button/web-app.md) | a fazer | pronta |
 | EmptyState | [EmptyState/web-app.md](../../00-design-system/EmptyState/web-app.md) | a fazer | pronta |
 | ProgressBar | [ProgressBar/web-app.md](../../00-design-system/ProgressBar/web-app.md) | a fazer | pronta |

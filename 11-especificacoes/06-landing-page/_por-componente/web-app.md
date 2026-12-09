@@ -17,27 +17,27 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| Accordion | [Accordion/web-app.md](../../00-design-system/Accordion/web-app.md) | a fazer | pronta |
+| Accordion | [Accordion/web-app.md](../../00-design-system/Accordion/web-app.md) | em implementação | pronta |
 | ActionDock | [ActionDock/web-app.md](../../00-design-system/ActionDock/web-app.md) | a fazer | pronta |
 | Avatar | [Avatar/web-app.md](../../00-design-system/Avatar/web-app.md) | a fazer | pronta |
 | Badge | [Badge/web-app.md](../../00-design-system/Badge/web-app.md) | a fazer | pronta |
-| Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | a fazer | pronta |
+| Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | em implementação | pronta |
 | Button | [Button/web-app.md](../../00-design-system/Button/web-app.md) | a fazer | pronta |
 | Card | [Card/web-app.md](../../00-design-system/Card/web-app.md) | a fazer | pronta |
 | ChatBubble | [ChatBubble/web-app.md](../../00-design-system/ChatBubble/web-app.md) | a fazer | pronta |
-| Checkbox | [Checkbox/web-app.md](../../00-design-system/Checkbox/web-app.md) | a fazer | pronta |
+| Checkbox | [Checkbox/web-app.md](../../00-design-system/Checkbox/web-app.md) | em implementação | pronta |
 | Chip | [Chip/web-app.md](../../00-design-system/Chip/web-app.md) | a fazer | pronta |
 | Composer | [Composer/web-app.md](../../00-design-system/Composer/web-app.md) | a fazer | pronta |
 | ConfirmCard | [ConfirmCard/web-app.md](../../00-design-system/ConfirmCard/web-app.md) | a fazer | pronta |
-| ConsentBanner | [ConsentBanner/web-app.md](../../00-design-system/ConsentBanner/web-app.md) | a fazer | pronta |
-| Field | [Field/web-app.md](../../00-design-system/Field/web-app.md) | a fazer | pronta |
+| ConsentBanner | [ConsentBanner/web-app.md](../../00-design-system/ConsentBanner/web-app.md) | em implementação | pronta |
+| Field | [Field/web-app.md](../../00-design-system/Field/web-app.md) | em implementação | pronta |
 | IconButton | [IconButton/web-app.md](../../00-design-system/IconButton/web-app.md) | a fazer | pronta |
 | ListItem | [ListItem/web-app.md](../../00-design-system/ListItem/web-app.md) | a fazer | pronta |
 | MealCard | [MealCard/web-app.md](../../00-design-system/MealCard/web-app.md) | a fazer | pronta |
 | ProgressBar | [ProgressBar/web-app.md](../../00-design-system/ProgressBar/web-app.md) | a fazer | pronta |
-| SiteFooter | [SiteFooter/web-app.md](../../00-design-system/SiteFooter/web-app.md) | a fazer | pronta |
-| SiteHeader | [SiteHeader/web-app.md](../../00-design-system/SiteHeader/web-app.md) | a fazer | pronta |
-| StoreBadge | [StoreBadge/web-app.md](../../00-design-system/StoreBadge/web-app.md) | a fazer | pronta |
+| SiteFooter | [SiteFooter/web-app.md](../../00-design-system/SiteFooter/web-app.md) | em implementação | pronta |
+| SiteHeader | [SiteHeader/web-app.md](../../00-design-system/SiteHeader/web-app.md) | em implementação | pronta |
+| StoreBadge | [StoreBadge/web-app.md](../../00-design-system/StoreBadge/web-app.md) | em implementação | pronta |
 
 ## Requisitos
 

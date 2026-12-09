@@ -1,0 +1,107 @@
+// Field, Checkbox and Banner over the `mfp-*` classes (05-design/design-system/componentes/3-aprovado/).
+
+import { useId, type InputHTMLAttributes, type ReactNode } from 'react';
+
+const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
+
+export interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'className'> {
+  readonly label: string;
+  readonly help?: ReactNode;
+  /** Error message; sets `aria-invalid` and replaces the help text. */
+  readonly error?: ReactNode;
+  readonly optionalLabel?: string;
+  readonly unit?: string;
+  readonly className?: string;
+}
+
+export function Field({ label, help, error, optionalLabel, unit, className, id, ...input }: FieldProps) {
+  const generated = useId();
+  const inputId = id ?? generated;
+  const describedBy = [error ? `${inputId}-error` : help ? `${inputId}-help` : null, unit ? `${inputId}-unit` : null]
+    .filter(Boolean)
+    .join(' ');
+  const control = (
+    <input
+      className="mfp-field__input"
+      id={inputId}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={describedBy || undefined}
+      {...input}
+    />
+  );
+  return (
+    <div className={cx('mfp-field', Boolean(unit) && 'mfp-field--unit', Boolean(error) && 'mfp-field--error', className)}>
+      <label className="mfp-field__label" htmlFor={inputId}>
+        {label}
+        {optionalLabel ? <span className="mfp-field__optional"> {optionalLabel}</span> : null}
+      </label>
+      {unit ? (
+        <div className="mfp-field__control">
+          {control}
+          <span className="mfp-field__unit" id={`${inputId}-unit`}>
+            {unit}
+          </span>
+        </div>
+      ) : (
+        control
+      )}
+      {error ? (
+        <p className="mfp-field__error" id={`${inputId}-error`} role="alert">
+          {error}
+        </p>
+      ) : help ? (
+        <p className="mfp-field__help" id={`${inputId}-help`}>
+          {help}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'className'> {
+  readonly label: ReactNode;
+  readonly description?: ReactNode;
+  readonly card?: boolean;
+  readonly className?: string;
+}
+
+export function Checkbox({ label, description, card, className, ...input }: CheckboxProps) {
+  return (
+    <label className={cx('mfp-checkbox', card && 'mfp-checkbox--card', className)}>
+      <input className="mfp-checkbox__input" type="checkbox" {...input} />
+      <span className="mfp-checkbox__box" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m5 12 5 5 9-10" />
+        </svg>
+      </span>
+      <span className="mfp-checkbox__text">
+        <span className="mfp-checkbox__label">{label}</span>
+        {description ? <span className="mfp-checkbox__description">{description}</span> : null}
+      </span>
+    </label>
+  );
+}
+
+export type BannerTone = 'info' | 'success' | 'warning' | 'danger';
+
+export interface BannerProps {
+  readonly tone?: BannerTone;
+  readonly title?: ReactNode;
+  readonly children?: ReactNode;
+  readonly actions?: ReactNode;
+  /** `status` (polite) by default; `alert` for errors that need immediate attention. */
+  readonly role?: 'status' | 'alert' | 'region';
+  readonly className?: string;
+}
+
+export function Banner({ tone = 'info', title, children, actions, role = 'status', className }: BannerProps) {
+  return (
+    <section className={cx('mfp-banner', `mfp-banner--${tone}`, className)} role={role}>
+      <div className="mfp-banner__content">
+        {title ? <p className="mfp-banner__title">{title}</p> : null}
+        {children ? <div className="mfp-banner__body">{children}</div> : null}
+        {actions ? <div className="mfp-banner__actions">{actions}</div> : null}
+      </div>
+    </section>
+  );
+}
