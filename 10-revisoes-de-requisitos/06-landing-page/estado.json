@@ -1,6 +1,6 @@
 {
   "modulo": "06-landing-page",
-  "atualizado": "2026-12-08T22:55:11",
+  "atualizado": "2026-12-09T02:05:14",
   "itens": {
     "MOD:06-landing-page": {
       "tipo": "MOD",
@@ -22,13 +22,21 @@
           "decisao": "invalidado",
           "hash": "ae2b2d7ba7f93a99",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (4c12b221 → ae2b2d7b)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ae2b2d7ba7f93a99"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "ae2b2d7ba7f93a99"
     },
     "CAP:consentimento-de-cookies": {
@@ -51,13 +59,21 @@
           "decisao": "invalidado",
           "hash": "f1e6d66210684d3e",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (be1bbbcb → f1e6d662)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f1e6d66210684d3e"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "f1e6d66210684d3e"
     },
     "RF:RF-LND-COOKIES-001": {
@@ -72,12 +88,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b5730ff6d704a8a0"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b5730ff6d704a8a0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "b5730ff6d704a8a0"
     },
@@ -93,12 +117,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0a81308d4d7d8b46"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0a81308d4d7d8b46"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "0a81308d4d7d8b46"
     },
@@ -114,12 +146,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "385d5400014ef690"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "385d5400014ef690"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "385d5400014ef690"
     },
@@ -135,19 +175,27 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "aa724f430e049775"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "aa724f430e049775"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "aa724f430e049775"
     },
     "RF:RF-LND-COOKIES-005": {
       "tipo": "RF",
       "id": "RF-LND-COOKIES-005",
-      "titulo": "Escolha lembrada e renovada [sugestão LND-P-10]",
+      "titulo": "Escolha lembrada e renovada",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -164,13 +212,21 @@
           "decisao": "invalidado",
           "hash": "939dacb479ac86d2",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (67de027a → 939dacb4)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "939dacb479ac86d2"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "939dacb479ac86d2"
     },
     "RF:RF-LND-COOKIES-006": {
@@ -185,12 +241,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "188958008fc17047"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "188958008fc17047"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "188958008fc17047"
     },
@@ -206,14 +270,22 @@
           "decisao": "rejeitado",
           "feedback": "todas as URLS devem ser em inglês, fazer ripple effect dessa decisao por todos os requisitos",
           "hash": "c6d6664757f37bdb"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "19b7faddf06218d8"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "todas as URLS devem ser em inglês, fazer ripple effect dessa decisao por todos os requisitos",
-      "hash": "c6d6664757f37bdb"
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
+      "hash": "19b7faddf06218d8"
     },
     "RF:RF-LND-LEGAL-001": {
       "tipo": "RF",
@@ -235,13 +307,21 @@
           "decisao": "invalidado",
           "hash": "6b4f585a75951161",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (afcb8e8c → 6b4f585a)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6b4f585a75951161"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "6b4f585a75951161"
     },
     "RF:RF-LND-LEGAL-002": {
@@ -264,13 +344,21 @@
           "decisao": "invalidado",
           "hash": "c0e0062a26e81ea0",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (788e4aeb → c0e0062a)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c0e0062a26e81ea0"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "c0e0062a26e81ea0"
     },
     "RF:RF-LND-LEGAL-003": {
@@ -285,12 +373,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "439bed4a31bd3067"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "439bed4a31bd3067"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "439bed4a31bd3067"
     },
@@ -306,14 +402,22 @@
           "decisao": "rejeitado",
           "feedback": "URLs são em ingles, portugues é apenas um dos idiomas de apresentação e o secundário na app, revisar guides de requisitos e design para garantir isso, EUA é o target primario\nDefinir como requisito HARD para o codigo, todo o código deve ser gerado em ingles",
           "hash": "fe6a5de595f2b1aa"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b348fa000f3dd98b"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "URLs são em ingles, portugues é apenas um dos idiomas de apresentação e o secundário na app, revisar guides de requisitos e design para garantir isso, EUA é o target primario\nDefinir como requisito HARD para o codigo, todo o código deve ser gerado em ingles",
-      "hash": "fe6a5de595f2b1aa"
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
+      "hash": "b348fa000f3dd98b"
     },
     "RF:RF-LND-LEGAL-005": {
       "tipo": "RF",
@@ -327,12 +431,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "65d78f13e5cb9ece"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "65d78f13e5cb9ece"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "65d78f13e5cb9ece"
     },
@@ -356,13 +468,21 @@
           "decisao": "invalidado",
           "hash": "25f6a02569cda33b",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (b4622859 → 25f6a025)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "25f6a02569cda33b"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "25f6a02569cda33b"
     },
     "RF:RF-LND-IDIOMA-001": {
@@ -377,19 +497,27 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1c358a1bba644fa6"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1c358a1bba644fa6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "1c358a1bba644fa6"
     },
     "RF:RF-LND-IDIOMA-002": {
       "tipo": "RF",
       "id": "RF-LND-IDIOMA-002",
-      "titulo": "Idioma da primeira visita [sugestão LND-P-02]",
+      "titulo": "Idioma da primeira visita",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -406,13 +534,21 @@
           "decisao": "invalidado",
           "hash": "bad94a70eb677483",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (4e571e82 → bad94a70)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bad94a70eb677483"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "bad94a70eb677483"
     },
     "RF:RF-LND-IDIOMA-003": {
@@ -435,19 +571,27 @@
           "decisao": "invalidado",
           "hash": "5c47a529f0930373",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (d04d869e → 5c47a529)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5c47a529f0930373"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "5c47a529f0930373"
     },
     "RF:RF-LND-IDIOMA-004": {
       "tipo": "RF",
       "id": "RF-LND-IDIOMA-004",
-      "titulo": "Endereço por idioma e indicação aos buscadores [sugestão LND-P-02]",
+      "titulo": "Endereço por idioma e indicação aos buscadores",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -464,19 +608,27 @@
           "decisao": "invalidado",
           "hash": "180fbc48a6fc6651",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (98fafed2 → 180fbc48)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "180fbc48a6fc6651"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "180fbc48a6fc6651"
     },
     "RF:RF-LND-IDIOMA-005": {
       "tipo": "RF",
       "id": "RF-LND-IDIOMA-005",
-      "titulo": "Idioma levado ao app [sugestão LND-P-02]",
+      "titulo": "Idioma levado ao app",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -493,13 +645,21 @@
           "decisao": "invalidado",
           "hash": "81ebade8fbb40591",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (2e58fcd7 → 81ebade8)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "81ebade8fbb40591"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "81ebade8fbb40591"
     },
     "RF:RF-LND-IDIOMA-006": {
@@ -514,12 +674,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f998c7f9acaf6d8d"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f998c7f9acaf6d8d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "f998c7f9acaf6d8d"
     },
@@ -543,19 +711,27 @@
           "decisao": "invalidado",
           "hash": "55dfec7c5315f9e0",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (855b7d39 → 55dfec7c)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "55dfec7c5315f9e0"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "55dfec7c5315f9e0"
     },
     "RF:RF-LND-ESPERA-001": {
       "tipo": "RF",
       "id": "RF-LND-ESPERA-001",
-      "titulo": "Modo lista de espera no lugar dos selos das lojas [sugestão LND-P-01]",
+      "titulo": "Modo lista de espera no lugar dos selos das lojas",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -572,19 +748,27 @@
           "decisao": "invalidado",
           "hash": "756780315ca3e59d",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (f8b5cd57 → 75678031)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "756780315ca3e59d"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "756780315ca3e59d"
     },
     "RF:RF-LND-ESPERA-002": {
       "tipo": "RF",
       "id": "RF-LND-ESPERA-002",
-      "titulo": "Inscrever o e-mail [sugestão LND-P-01]",
+      "titulo": "Inscrever o e-mail",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -601,19 +785,27 @@
           "decisao": "invalidado",
           "hash": "f461dac89d0c0e7f",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (4b68780f → f461dac8)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f461dac89d0c0e7f"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "f461dac89d0c0e7f"
     },
     "RF:RF-LND-ESPERA-003": {
       "tipo": "RF",
       "id": "RF-LND-ESPERA-003",
-      "titulo": "Informar o uso do e-mail e registrar o consentimento [sugestão LND-P-01]",
+      "titulo": "Informar o uso do e-mail e registrar o consentimento",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -630,19 +822,27 @@
           "decisao": "invalidado",
           "hash": "dc940bfe38a91176",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (38dd7ca2 → dc940bfe)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dc940bfe38a91176"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "dc940bfe38a91176"
     },
     "RF:RF-LND-ESPERA-004": {
       "tipo": "RF",
       "id": "RF-LND-ESPERA-004",
-      "titulo": "Confirmar o e-mail [sugestão LND-P-01]",
+      "titulo": "Confirmar o e-mail",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -659,19 +859,27 @@
           "decisao": "invalidado",
           "hash": "4b4373b09d092cb8",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (59bffb82 → 4b4373b0)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4b4373b09d092cb8"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "4b4373b09d092cb8"
     },
     "RF:RF-LND-ESPERA-005": {
       "tipo": "RF",
       "id": "RF-LND-ESPERA-005",
-      "titulo": "Sair da lista [sugestão LND-P-01]",
+      "titulo": "Sair da lista",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -688,19 +896,27 @@
           "decisao": "invalidado",
           "hash": "c9d4504804342bd9",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (ab6a4485 → c9d45048)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c9d4504804342bd9"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "c9d4504804342bd9"
     },
     "RF:RF-LND-ESPERA-006": {
       "tipo": "RF",
       "id": "RF-LND-ESPERA-006",
-      "titulo": "Aviso de lançamento e fim do modo lista de espera [sugestão LND-P-01]",
+      "titulo": "Fim do modo lista de espera e retenção da inscrição",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -717,13 +933,21 @@
           "decisao": "invalidado",
           "hash": "c08f91e8e2cb049c",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (db59f860 → c08f91e8)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c08f91e8e2cb049c"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "c08f91e8e2cb049c"
     },
     "CAP:pagina-inicial": {
@@ -746,13 +970,21 @@
           "decisao": "invalidado",
           "hash": "435163392ab67708",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (df7ad953 → 43516339)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "435163392ab67708"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "435163392ab67708"
     },
     "RF:RF-LND-INICIO-001": {
@@ -767,12 +999,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bb7dd30388c27d1c"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bb7dd30388c27d1c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "bb7dd30388c27d1c"
     },
@@ -796,19 +1036,27 @@
           "decisao": "invalidado",
           "hash": "ac613592a2c687d2",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (b1ded8ce → ac613592)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ac613592a2c687d2"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "ac613592a2c687d2"
     },
     "RF:RF-LND-INICIO-003": {
       "tipo": "RF",
       "id": "RF-LND-INICIO-003",
-      "titulo": "Obter o app conforme o dispositivo [sugestão LND-P-07]",
+      "titulo": "Obter o app conforme o dispositivo",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -825,13 +1073,21 @@
           "decisao": "invalidado",
           "hash": "10a0513f8b93676a",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (67faf452 → 10a0513f)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "10a0513f8b93676a"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "10a0513f8b93676a"
     },
     "RF:RF-LND-INICIO-004": {
@@ -846,12 +1102,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b93cc21a5471e03b"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b93cc21a5471e03b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "b93cc21a5471e03b"
     },
@@ -875,13 +1139,21 @@
           "decisao": "invalidado",
           "hash": "261a336133f83cfb",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (70c71de3 → 261a3361)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "261a336133f83cfb"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "261a336133f83cfb"
     },
     "RF:RF-LND-INICIO-006": {
@@ -904,19 +1176,27 @@
           "decisao": "invalidado",
           "hash": "e366de8390bd1afd",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (236c85f9 → e366de83)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e366de8390bd1afd"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "e366de8390bd1afd"
     },
     "RF:RF-LND-INICIO-007": {
       "tipo": "RF",
       "id": "RF-LND-INICIO-007",
-      "titulo": "Privacidade e menores",
+      "titulo": "Privacidade e dependentes",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -933,19 +1213,27 @@
           "decisao": "invalidado",
           "hash": "460d5e62ccd8634d",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (9b648156 → 460d5e62)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "460d5e62ccd8634d"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "460d5e62ccd8634d"
     },
     "RF:RF-LND-INICIO-008": {
       "tipo": "RF",
       "id": "RF-LND-INICIO-008",
-      "titulo": "Em breve: módulos futuros [sugestão LND-P-06]",
+      "titulo": "Em breve: módulos futuros",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -962,13 +1250,21 @@
           "decisao": "invalidado",
           "hash": "2b0ebe94394e745b",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (431bcd4d → 2b0ebe94)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2b0ebe94394e745b"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "2b0ebe94394e745b"
     },
     "RF:RF-LND-INICIO-009": {
@@ -991,13 +1287,21 @@
           "decisao": "invalidado",
           "hash": "80f43af5cef1757a",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (d3cb6f50 → 80f43af5)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "80f43af5cef1757a"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "80f43af5cef1757a"
     },
     "RF:RF-LND-INICIO-010": {
@@ -1012,12 +1316,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b29b966fd853169c"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b29b966fd853169c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "b29b966fd853169c"
     },
@@ -1041,13 +1353,21 @@
           "decisao": "invalidado",
           "hash": "8858070683805ee8",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (4d6fb940 → 88580706)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8858070683805ee8"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "8858070683805ee8"
     },
     "CAP:pagina-nao-encontrada": {
@@ -1070,13 +1390,21 @@
           "decisao": "invalidado",
           "hash": "51c908c3f19eb127",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (cc29183d → 51c908c3)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "51c908c3f19eb127"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "51c908c3f19eb127"
     },
     "RF:RF-LND-INEXISTENTE-001": {
@@ -1099,13 +1427,21 @@
           "decisao": "invalidado",
           "hash": "a6ec862eb01aa643",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (a0102689 → a6ec862e)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a6ec862eb01aa643"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "a6ec862eb01aa643"
     },
     "RF:RF-LND-INEXISTENTE-002": {
@@ -1128,13 +1464,21 @@
           "decisao": "invalidado",
           "hash": "e69d17bfa0eaea7d",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (85456f60 → e69d17bf)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e69d17bfa0eaea7d"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "e69d17bfa0eaea7d"
     },
     "CAP:recursos": {
@@ -1157,13 +1501,21 @@
           "decisao": "invalidado",
           "hash": "96d0bdbd28f685e9",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (41c97b6d → 96d0bdbd)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "96d0bdbd28f685e9"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "96d0bdbd28f685e9"
     },
     "RF:RF-LND-RECURSOS-001": {
@@ -1186,13 +1538,21 @@
           "decisao": "invalidado",
           "hash": "f103bc0e067dbb43",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (8435f584 → f103bc0e)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f103bc0e067dbb43"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "f103bc0e067dbb43"
     },
     "RF:RF-LND-RECURSOS-002": {
@@ -1215,13 +1575,21 @@
           "decisao": "invalidado",
           "hash": "8b9110cab4c0fe88",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (d4691eda → 8b9110ca)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8b9110cab4c0fe88"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "8b9110cab4c0fe88"
     },
     "RF:RF-LND-RECURSOS-003": {
@@ -1244,13 +1612,21 @@
           "decisao": "invalidado",
           "hash": "5f067e5c3a1d939a",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (01ae875a → 5f067e5c)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5f067e5c3a1d939a"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "5f067e5c3a1d939a"
     },
     "RF:RF-LND-RECURSOS-004": {
@@ -1273,13 +1649,21 @@
           "decisao": "invalidado",
           "hash": "a2802bfc07d0edc3",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (f3e437c3 → a2802bfc)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a2802bfc07d0edc3"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "a2802bfc07d0edc3"
     },
     "RF:RF-LND-RECURSOS-005": {
@@ -1302,13 +1686,21 @@
           "decisao": "invalidado",
           "hash": "7c4c991d8c196eab",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (3c67253a → 7c4c991d)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7c4c991d8c196eab"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "7c4c991d8c196eab"
     },
     "RF:RF-LND-RECURSOS-006": {
@@ -1323,12 +1715,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "631bab9dec5721e6"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "631bab9dec5721e6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "631bab9dec5721e6"
     },
@@ -1344,13 +1744,21 @@
           "decisao": "aprovado",
           "feedback": "ela entra antes no modo lista de espera, ela será o primeiro artefato a ser lançado \nDefinir modo de storage, seguindo as definicoes atuais de arquitetura, sem data de vencimento, e aviso de lançamento a ser definido por requisito futuro",
           "hash": "bc9dd5d061945015"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bc9dd5d061945015"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "ela entra antes no modo lista de espera, ela será o primeiro artefato a ser lançado \nDefinir modo de storage, seguindo as definicoes atuais de arquitetura, sem data de vencimento, e aviso de lançamento a ser definido por requisito futuro",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "bc9dd5d061945015"
     },
     "PQ:LND-P-02": {
@@ -1365,13 +1773,21 @@
           "decisao": "aprovado",
           "feedback": "seguir sugestao",
           "hash": "dc5e7ee3783cf65c"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dc5e7ee3783cf65c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "seguir sugestao",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "dc5e7ee3783cf65c"
     },
     "PQ:LND-P-03": {
@@ -1386,13 +1802,21 @@
           "decisao": "aprovado",
           "feedback": "definir email como support@my-family-pal.com",
           "hash": "dd4403bd35a88779"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dd4403bd35a88779"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "definir email como support@my-family-pal.com",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "dd4403bd35a88779"
     },
     "PQ:LND-P-04": {
@@ -1407,13 +1831,21 @@
           "decisao": "aprovado",
           "feedback": "seguir sugestão",
           "hash": "292fd95faaa19e04"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "292fd95faaa19e04"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "seguir sugestão",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "292fd95faaa19e04"
     },
     "PQ:LND-P-05": {
@@ -1428,12 +1860,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7a875e4a860b31ae"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7a875e4a860b31ae"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "7a875e4a860b31ae"
     },
@@ -1449,12 +1889,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3860248647575f77"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3860248647575f77"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "3860248647575f77"
     },
@@ -1470,12 +1918,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ef4f028e29c813ef"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ef4f028e29c813ef"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "ef4f028e29c813ef"
     },
@@ -1491,12 +1947,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "93981b3ef08ce616"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "93981b3ef08ce616"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "93981b3ef08ce616"
     },
@@ -1512,12 +1976,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d33143c2bc1df959"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d33143c2bc1df959"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "d33143c2bc1df959"
     },
@@ -1533,12 +2005,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1fdff0e52c44db3a"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1fdff0e52c44db3a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "1fdff0e52c44db3a"
     },
@@ -1554,12 +2034,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c06273cddeb161b8"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c06273cddeb161b8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "c06273cddeb161b8"
     },
@@ -1575,12 +2063,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c4653974462946e0"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c4653974462946e0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "c4653974462946e0"
     },
@@ -1596,12 +2092,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c02d579defaf0847"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c02d579defaf0847"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "c02d579defaf0847"
     },
@@ -1617,12 +2121,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f56601d9edb581ee"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f56601d9edb581ee"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "f56601d9edb581ee"
     },
@@ -1638,12 +2150,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6f4d9f3908108dd3"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6f4d9f3908108dd3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "6f4d9f3908108dd3"
     },
@@ -1659,12 +2179,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8c279373f4af30ba"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8c279373f4af30ba"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "8c279373f4af30ba"
     },
@@ -1680,12 +2208,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f11f46951750b552"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f11f46951750b552"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "f11f46951750b552"
     },
@@ -1709,13 +2245,21 @@
           "decisao": "invalidado",
           "hash": "b1e7c820d7d11bdc",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (6fa34f02 → b1e7c820)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b1e7c820d7d11bdc"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "b1e7c820d7d11bdc"
     },
     "ADR:ADR-0015": {
@@ -1738,13 +2282,21 @@
           "decisao": "invalidado",
           "hash": "49fa12e266df3efd",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (e0b2cabd → 49fa12e2)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "49fa12e266df3efd"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "49fa12e266df3efd"
     },
     "ADR:ADR-0017": {
@@ -1759,12 +2311,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8cf4ba2b1949b3f1"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8cf4ba2b1949b3f1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "8cf4ba2b1949b3f1"
     },
@@ -1788,13 +2348,21 @@
           "decisao": "invalidado",
           "hash": "7bfdd8d508d276e8",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (ff577bf9 → 7bfdd8d5)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7bfdd8d508d276e8"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "7bfdd8d508d276e8"
     },
     "ADR:ADR-0027": {
@@ -1817,13 +2385,21 @@
           "decisao": "invalidado",
           "hash": "d8fe10b8aa79eb88",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (ec582147 → d8fe10b8)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d8fe10b8aa79eb88"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "d8fe10b8aa79eb88"
     },
     "ADR:ADR-0032": {
@@ -1846,19 +2422,27 @@
           "decisao": "invalidado",
           "hash": "07d4d751f4d7dd6c",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (1c78fa79 → 07d4d751)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "07d4d751f4d7dd6c"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "07d4d751f4d7dd6c"
     },
     "ADR:ADR-0037": {
       "tipo": "ADR",
       "id": "ADR-0037",
-      "titulo": "Lista de espera da landing: serviço próprio e temporário (`servico-lista-de-espera`), duplo opt-in com Amazon SES e retenção curta",
+      "titulo": "Lista de espera da landing: serviço próprio (`servico-lista-de-espera`), duplo opt-in com Amazon SES e inscrição sem data de vencimento",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -1875,13 +2459,21 @@
           "decisao": "invalidado",
           "hash": "6976f144790a762e",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (ea46bcc2 → 6976f144)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6976f144790a762e"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "6976f144790a762e"
     },
     "COMP:Accordion": {
@@ -1904,13 +2496,21 @@
           "decisao": "invalidado",
           "hash": "630532d0a271b2d3",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (ad496f73 → 630532d0)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "630532d0a271b2d3"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "630532d0a271b2d3"
     },
     "COMP:Avatar": {
@@ -1933,13 +2533,21 @@
           "decisao": "invalidado",
           "hash": "6401c9f0d21fa338",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (61dc5e18 → 6401c9f0)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6401c9f0d21fa338"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "6401c9f0d21fa338"
     },
     "COMP:Badge": {
@@ -1962,13 +2570,21 @@
           "decisao": "invalidado",
           "hash": "ee6d5a9ea892e214",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (fd041e01 → ee6d5a9e)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ee6d5a9ea892e214"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "ee6d5a9ea892e214"
     },
     "COMP:Banner": {
@@ -1991,13 +2607,21 @@
           "decisao": "invalidado",
           "hash": "ccded58ba9b878c6",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (457e6b22 → ccded58b)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ccded58ba9b878c6"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "ccded58ba9b878c6"
     },
     "COMP:Button": {
@@ -2020,13 +2644,21 @@
           "decisao": "invalidado",
           "hash": "14619664fcc3d575",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (98f1238a → 14619664)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "14619664fcc3d575"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "14619664fcc3d575"
     },
     "COMP:Card": {
@@ -2049,13 +2681,21 @@
           "decisao": "invalidado",
           "hash": "b02205848c0fef54",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (311726f7 → b0220584)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b02205848c0fef54"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "b02205848c0fef54"
     },
     "COMP:ChatBubble": {
@@ -2078,13 +2718,21 @@
           "decisao": "invalidado",
           "hash": "67acb76a2d00f116",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (48d8f6c0 → 67acb76a)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "67acb76a2d00f116"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "67acb76a2d00f116"
     },
     "COMP:Checkbox": {
@@ -2107,13 +2755,21 @@
           "decisao": "invalidado",
           "hash": "ea5728feccf3b51b",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (0994cc8e → ea5728fe)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ea5728feccf3b51b"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "ea5728feccf3b51b"
     },
     "COMP:Chip": {
@@ -2136,13 +2792,21 @@
           "decisao": "invalidado",
           "hash": "e8dd6477845bc4e8",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (18cac9a0 → e8dd6477)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e8dd6477845bc4e8"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "e8dd6477845bc4e8"
     },
     "COMP:Composer": {
@@ -2165,13 +2829,21 @@
           "decisao": "invalidado",
           "hash": "87b07821f778a31d",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (60e7b1c8 → 87b07821)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "87b07821f778a31d"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "87b07821f778a31d"
     },
     "COMP:ConfirmCard": {
@@ -2194,13 +2866,21 @@
           "decisao": "invalidado",
           "hash": "ea39d622ca63897c",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (256e8601 → ea39d622)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ea39d622ca63897c"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "ea39d622ca63897c"
     },
     "COMP:ConsentBanner": {
@@ -2223,13 +2903,21 @@
           "decisao": "invalidado",
           "hash": "96b2177a2d454a24",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (053684ed → 96b2177a)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "96b2177a2d454a24"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "96b2177a2d454a24"
     },
     "COMP:Field": {
@@ -2252,13 +2940,21 @@
           "decisao": "invalidado",
           "hash": "d0756c9fa4bfc5eb",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (6ed911f7 → d0756c9f)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d0756c9fa4bfc5eb"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "d0756c9fa4bfc5eb"
     },
     "COMP:IconButton": {
@@ -2281,13 +2977,21 @@
           "decisao": "invalidado",
           "hash": "9f61e15a74322502",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (c02c289a → 9f61e15a)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9f61e15a74322502"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "9f61e15a74322502"
     },
     "COMP:ListItem": {
@@ -2310,13 +3014,21 @@
           "decisao": "invalidado",
           "hash": "e28783b7588ad6d2",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (1cc6be51 → e28783b7)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e28783b7588ad6d2"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "e28783b7588ad6d2"
     },
     "COMP:MealCard": {
@@ -2339,13 +3051,21 @@
           "decisao": "invalidado",
           "hash": "9641d3c1801d0c47",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (dc3462ce → 9641d3c1)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9641d3c1801d0c47"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "9641d3c1801d0c47"
     },
     "COMP:ProgressBar": {
@@ -2368,13 +3088,21 @@
           "decisao": "invalidado",
           "hash": "0eee6fe36a1ffd6d",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (947bfdef → 0eee6fe3)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0eee6fe36a1ffd6d"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "0eee6fe36a1ffd6d"
     },
     "COMP:SiteFooter": {
@@ -2397,13 +3125,21 @@
           "decisao": "invalidado",
           "hash": "71263947a27618fc",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (4897ccc8 → 71263947)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "71263947a27618fc"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "71263947a27618fc"
     },
     "COMP:SiteHeader": {
@@ -2426,13 +3162,21 @@
           "decisao": "invalidado",
           "hash": "562c1669c8022c4b",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (6d1ccf89 → 562c1669)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "562c1669c8022c4b"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "562c1669c8022c4b"
     },
     "COMP:StoreBadge": {
@@ -2455,13 +3199,21 @@
           "decisao": "invalidado",
           "hash": "bd2addcb7f7bd39d",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (72f52f4f → bd2addcb)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bd2addcb7f7bd39d"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "bd2addcb7f7bd39d"
     },
     "TELA:landing-page/EmailListaDeEspera": {
@@ -2484,13 +3236,21 @@
           "decisao": "invalidado",
           "hash": "0f671f11572e631d",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (7a5a66d6 → 0f671f11)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0f671f11572e631d"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "0f671f11572e631d"
     },
     "TELA:landing-page/Landing404": {
@@ -2513,19 +3273,27 @@
           "decisao": "invalidado",
           "hash": "d19552daa664503c",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (e58ebfe5 → d19552da)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d19552daa664503c"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "d19552daa664503c"
     },
     "TELA:landing-page/LandingExcluirConta": {
       "tipo": "TELA",
       "id": "landing-page/LandingExcluirConta",
-      "titulo": "Excluir conta (`/excluir-conta/`)",
+      "titulo": "Excluir conta (`/delete-account/`)",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -2542,13 +3310,21 @@
           "decisao": "invalidado",
           "hash": "df3d19e240f7468b",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (906fce31 → df3d19e2)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "df3d19e240f7468b"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "df3d19e240f7468b"
     },
     "TELA:landing-page/LandingInicio": {
@@ -2571,13 +3347,21 @@
           "decisao": "invalidado",
           "hash": "31f9e42945d3774f",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (30478c6a → 31f9e429)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "31f9e42945d3774f"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "31f9e42945d3774f"
     },
     "TELA:landing-page/LandingListaDeEspera": {
@@ -2600,19 +3384,27 @@
           "decisao": "invalidado",
           "hash": "64871ea4ea77c7f1",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (ff57fee3 → 64871ea4)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "64871ea4ea77c7f1"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "64871ea4ea77c7f1"
     },
     "TELA:landing-page/LandingPrivacidade": {
       "tipo": "TELA",
       "id": "landing-page/LandingPrivacidade",
-      "titulo": "Política de privacidade (`/privacidade/`) e modelo dos Termos de uso (`/termos/`)",
+      "titulo": "Política de privacidade (`/privacy/`) e modelo dos Termos de uso (`/terms/`)",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -2629,19 +3421,27 @@
           "decisao": "invalidado",
           "hash": "4b8f05e92d4adf3d",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (67660ba9 → 4b8f05e9)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4b8f05e92d4adf3d"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "4b8f05e92d4adf3d"
     },
     "TELA:landing-page/LandingRecursos": {
       "tipo": "TELA",
       "id": "landing-page/LandingRecursos",
-      "titulo": "Recursos (`/recursos/`)",
+      "titulo": "Recursos (`/features/`)",
       "historico": [
         {
           "rodada": "2026-12-08-r01",
@@ -2658,13 +3458,21 @@
           "decisao": "invalidado",
           "hash": "41ddf95fb745f0e9",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (7342df73 → 41ddf95f)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "41ddf95fb745f0e9"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "41ddf95fb745f0e9"
     },
     "FLUXO:landing-page/01-visitante-ate-o-app": {
@@ -2687,13 +3495,21 @@
           "decisao": "invalidado",
           "hash": "18bd8944295ad770",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (cfaf3569 → 18bd8944)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "18bd8944295ad770"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "18bd8944295ad770"
     },
     "FLUXO:landing-page/02-cookies-e-idioma": {
@@ -2716,13 +3532,21 @@
           "decisao": "invalidado",
           "hash": "297cd5582911f113",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (e3700d6c → 297cd558)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "297cd5582911f113"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "297cd5582911f113"
     },
     "FLUXO:landing-page/03-lista-de-espera": {
@@ -2745,14 +3569,43 @@
           "decisao": "invalidado",
           "hash": "7db37ef3d05c6532",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r01 (dd0dfe04 → 7db37ef3)"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7db37ef3d05c6532"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r01",
-      "data": "2026-12-08",
-      "revisor": "",
-      "feedback": "aprovação de 2026-12-08-r01 invalidada por alteração",
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
       "hash": "7db37ef3d05c6532"
+    },
+    "COMP:ActionDock": {
+      "tipo": "COMP",
+      "id": "ActionDock",
+      "titulo": "ActionDock",
+      "historico": [
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-09",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8b6041c420c15255"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-08-r02",
+      "data": "2026-12-09",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
+      "hash": "8b6041c420c15255"
     }
   },
   "rodadas": [
@@ -2770,7 +3623,11 @@
       "rodada": "2026-12-08-r02",
       "gerada_em": "2026-12-08T22:55:10",
       "itens": 105,
-      "registrada_em": null
+      "registrada_em": "2026-12-09T02:04:01",
+      "revisor": "Guilherme Titschkoski",
+      "aprovados": 105,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [
@@ -2791,6 +3648,25 @@
         "FLUXO": 0,
         "COMP": 1,
         "ADR": 5
+      }
+    },
+    {
+      "data": "2026-12-09",
+      "gerado_em": "2026-12-09T02:05:14",
+      "total_rf": 42,
+      "prontos": 42,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-09-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 13,
+        "RF": 42,
+        "CAP": 7,
+        "TELA": 7,
+        "FLUXO": 3,
+        "COMP": 21,
+        "ADR": 11
       }
     }
   ]

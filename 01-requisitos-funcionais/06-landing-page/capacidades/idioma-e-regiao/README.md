@@ -1,9 +1,9 @@
 ---
 id: CAP-LND-IDIOMA
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/06-landing-page, 02-requisitos-nao-funcionais/01-sistema/internacionalizacao, 02-requisitos-nao-funcionais/02-por-componente/landing-page]
 afeta: [landing-page, web-app]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # idioma-e-regiao
@@ -23,10 +23,10 @@ Visitante, buscadores.
 | ID | Título | Origem | Status |
 |---|---|---|---|
 | RF-LND-IDIOMA-001 | Todo o conteúdo em en-US e pt-BR | (decidido em 2026-12-07, PQ-147); `RNF-I18N-001` | aprovado |
-| RF-LND-IDIOMA-002 | Idioma da primeira visita | (decidido em 2026-12-08, LND-P-02, LND-P-12) | proposto |
-| RF-LND-IDIOMA-003 | Trocar o idioma na mesma página | pedido | proposto |
-| RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores | `RNF-LANDING-I18N-001`; (decidido em 2026-12-08, LND-P-02) | proposto |
-| RF-LND-IDIOMA-005 | Idioma levado ao app | (decidido em 2026-12-08, LND-P-02); PQ-211 | proposto |
+| RF-LND-IDIOMA-002 | Idioma da primeira visita | (decidido em 2026-12-08, LND-P-02, LND-P-12) | aprovado |
+| RF-LND-IDIOMA-003 | Trocar o idioma na mesma página | pedido | aprovado |
+| RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores | `RNF-LANDING-I18N-001`; (decidido em 2026-12-08, LND-P-02) | aprovado |
+| RF-LND-IDIOMA-005 | Idioma levado ao app | (decidido em 2026-12-08, LND-P-02); PQ-211 | aprovado |
 | RF-LND-IDIOMA-006 | Selos das lojas e formatos por idioma | `RNF-I18N-003` | aprovado |
 
 ## Documentos

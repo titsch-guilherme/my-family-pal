@@ -68,23 +68,23 @@ A marca nasceu de uma cozinha (armários verde-sálvia ripados, bancada de nogue
 
 | # | Tela (pasta) | Rota | Estados (`?state=`) | Requisitos |
 |---|---|---|---|---|
-| 1 | [LandingInicio](2-em-revisao/landing-page/LandingInicio/README.md) | `/` (`/pt-br/`) | `lista-de-espera` (padrão, lançamento inicial), `lojas` (depois do app), `consentimento`, `preferencias`, `recusado`, `sugestao-idioma`, `en-US` | RF-LND-INICIO-001 a -011; RF-LND-ESPERA-001 a -003; RF-LND-COOKIES-001 a -006; RF-LND-IDIOMA-001 a -006 |
-| 2 | [LandingRecursos](2-em-revisao/landing-page/LandingRecursos/README.md) | `/features/` | `lista-de-espera` (padrão), `lojas`, `consentimento`, `en-US` | RF-LND-RECURSOS-001 a -006; RF-LND-ESPERA-001, -002 |
-| 3 | [LandingPrivacidade](2-em-revisao/landing-page/LandingPrivacidade/README.md) | `/privacy/` e `/terms/` | `privacidade`, `termos`, `consentimento`, `en-US` | RF-LND-LEGAL-001 a -003, -005 |
-| 4 | [LandingExcluirConta](2-em-revisao/landing-page/LandingExcluirConta/README.md) | `/delete-account/` | `padrao`, `consentimento`, `en-US` | RF-LND-LEGAL-004, -005 |
-| 5 | [Landing404](2-em-revisao/landing-page/Landing404/README.md) | qualquer endereço não reservado | `padrao`, `en-US`, `rotas-reservadas` | RF-LND-INEXISTENTE-001, -002 |
-| 6 | [LandingListaDeEspera](2-em-revisao/landing-page/LandingListaDeEspera/README.md) | `/waitlist/confirm`, `/waitlist/leave` | `confirmado`, `link-expirado`, `erro`, `saiu-da-lista`, `lancado`, `en-US` | RF-LND-ESPERA-004, -005; -002, -003, -006 |
-| 7 | [EmailListaDeEspera](2-em-revisao/landing-page/EmailListaDeEspera/README.md) | e-mail (fora do site) | `confirmacao`, `aviso-lancamento` (a definir por requisito futuro), `en-US` | RF-LND-ESPERA-004 a -006 |
+| 1 | [LandingInicio](3-aprovado/landing-page/LandingInicio/README.md) | `/` (`/pt-br/`) | `lista-de-espera` (padrão, lançamento inicial), `lojas` (depois do app), `consentimento`, `preferencias`, `recusado`, `sugestao-idioma`, `en-US` | RF-LND-INICIO-001 a -011; RF-LND-ESPERA-001 a -003; RF-LND-COOKIES-001 a -006; RF-LND-IDIOMA-001 a -006 |
+| 2 | [LandingRecursos](3-aprovado/landing-page/LandingRecursos/README.md) | `/features/` | `lista-de-espera` (padrão), `lojas`, `consentimento`, `en-US` | RF-LND-RECURSOS-001 a -006; RF-LND-ESPERA-001, -002 |
+| 3 | [LandingPrivacidade](3-aprovado/landing-page/LandingPrivacidade/README.md) | `/privacy/` e `/terms/` | `privacidade`, `termos`, `consentimento`, `en-US` | RF-LND-LEGAL-001 a -003, -005 |
+| 4 | [LandingExcluirConta](3-aprovado/landing-page/LandingExcluirConta/README.md) | `/delete-account/` | `padrao`, `consentimento`, `en-US` | RF-LND-LEGAL-004, -005 |
+| 5 | [Landing404](3-aprovado/landing-page/Landing404/README.md) | qualquer endereço não reservado | `padrao`, `en-US`, `rotas-reservadas` | RF-LND-INEXISTENTE-001, -002 |
+| 6 | [LandingListaDeEspera](3-aprovado/landing-page/LandingListaDeEspera/README.md) | `/waitlist/confirm`, `/waitlist/leave` | `confirmado`, `link-expirado`, `erro`, `saiu-da-lista`, `lancado`, `en-US` | RF-LND-ESPERA-004, -005; -002, -003, -006 |
+| 7 | [EmailListaDeEspera](3-aprovado/landing-page/EmailListaDeEspera/README.md) | e-mail (fora do site) | `confirmacao`, `aviso-lancamento` (a definir por requisito futuro), `en-US` | RF-LND-ESPERA-004 a -006 |
 
-A página `/invite/{token}` é da landing na infraestrutura, mas o desenho é a tela [ConviteWeb](3-aprovado/identidade-e-familia/ConviteWeb/README.md) de identidade e família (`RF-IDF-CONVITE-004`). Não foi redesenhada aqui; quando ela for revisada, vale trocar a marca provisória dela (`proto-brand`) pelo logotipo oficial e pelo [SiteFooter](../design-system/componentes/2-em-revisao/SiteFooter/README.md).
+A página `/invite/{token}` é da landing na infraestrutura, mas o desenho é a tela [ConviteWeb](3-aprovado/identidade-e-familia/ConviteWeb/README.md) de identidade e família (`RF-IDF-CONVITE-004`). Não foi redesenhada aqui; quando ela for revisada, vale trocar a marca provisória dela (`proto-brand`) pelo logotipo oficial e pelo [SiteFooter](../design-system/componentes/3-aprovado/SiteFooter/README.md).
 
 Todas as telas respondem a `?size=` e têm a linha "Tamanhos de tela" no README.
 
 ## Fluxos
 
-- [`01-visitante-ate-o-app`](../fluxos/2-em-revisao/landing-page/01-visitante-ate-o-app/README.md): visitante chega, lê, baixa o app ou entra em `/app`; o caminho do convite só é referenciado.
-- [`02-cookies-e-idioma`](../fluxos/2-em-revisao/landing-page/02-cookies-e-idioma/README.md): primeira escolha e revisão dos cookies, recusa, validade; sugestão, troca e endereços por idioma, idioma levado ao app; endereços legais estáveis, 404 e rotas reservadas.
-- [`03-lista-de-espera`](../fluxos/2-em-revisao/landing-page/03-lista-de-espera/README.md): inscrição, e-mail de confirmação, confirmação ou link vencido, saída da lista; o aviso de lançamento fica como referência, a definir por requisito futuro.
+- [`01-visitante-ate-o-app`](../fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/README.md): visitante chega, lê, baixa o app ou entra em `/app`; o caminho do convite só é referenciado.
+- [`02-cookies-e-idioma`](../fluxos/3-aprovado/landing-page/02-cookies-e-idioma/README.md): primeira escolha e revisão dos cookies, recusa, validade; sugestão, troca e endereços por idioma, idioma levado ao app; endereços legais estáveis, 404 e rotas reservadas.
+- [`03-lista-de-espera`](../fluxos/3-aprovado/landing-page/03-lista-de-espera/README.md): inscrição, e-mail de confirmação, confirmação ou link vencido, saída da lista; o aviso de lançamento fica como referência, a definir por requisito futuro.
 
 ## Rastreabilidade (requisito → tela e estado)
 
@@ -135,7 +135,7 @@ Todas as telas respondem a `?size=` e têm a linha "Tamanhos de tela" no README.
 | 6 LandingListaDeEspera | SiteHeader, SiteFooter, StoreBadge, ActionDock; Button, Badge, Banner, Field, ConsentBanner, Checkbox |
 | 7 EmailListaDeEspera | SiteHeader (só o logotipo), StoreBadge; Button, Badge |
 
-Componentes criados para a landing, hoje em [`design-system/componentes/3-aprovado/`](../design-system/componentes/3-aprovado/README.md), com classes na seção "Site público" de [`mfp-components.css`](../design-system/componentes/mfp-components.css): [SiteHeader](../design-system/componentes/2-em-revisao/SiteHeader/README.md) (inclui `mfp-brand-logo`, o logotipo oficial com troca por tema), [SiteFooter](../design-system/componentes/2-em-revisao/SiteFooter/README.md), [StoreBadge](../design-system/componentes/2-em-revisao/StoreBadge/README.md) (promove o `proto-store-badge` do protótipo de convite) e [Accordion](../design-system/componentes/2-em-revisao/Accordion/README.md).
+Componentes criados para a landing, hoje em [`design-system/componentes/3-aprovado/`](../design-system/componentes/3-aprovado/README.md), com classes na seção "Site público" de [`mfp-components.css`](../design-system/componentes/mfp-components.css): [SiteHeader](../design-system/componentes/3-aprovado/SiteHeader/README.md) (inclui `mfp-brand-logo`, o logotipo oficial com troca por tema), [SiteFooter](../design-system/componentes/3-aprovado/SiteFooter/README.md), [StoreBadge](../design-system/componentes/3-aprovado/StoreBadge/README.md) (promove o `proto-store-badge` do protótipo de convite) e [Accordion](../design-system/componentes/3-aprovado/Accordion/README.md).
 
 ## Decisões de design desta versão
 

@@ -124,7 +124,7 @@ def titulo_h1(corpo: str, padrao: str = "") -> str:
     return m.group(1).strip() if m else padrao
 
 
-NORMALIZACAO = 2  # 1 = original; 2 = ignora profundidade de `../` e o aviso de revisão do módulo
+NORMALIZACAO = 3  # 1 = original; 2 = ignora profundidade de `../` e o aviso de revisão do módulo; 3 = também o aviso "Em revisão (rodada ...)"
 
 
 def normalizar_para_hash(txt: str) -> str:
@@ -135,6 +135,8 @@ def normalizar_para_hash(txt: str) -> str:
         corpo = re.sub(r"(?:\.\./)+", "../", corpo)
         # aviso de andamento da revisão no README do módulo é escrito pelo processo de revisão
         corpo = re.sub(r"^> \*\*(?:Revisão do módulo em andamento|Módulo aprovado)\*\*.*$", "", corpo, flags=re.M)
+    if NORMALIZACAO >= 3:
+        corpo = re.sub(r"^> \*\*Em revisão[^*]*\*\*.*$", "", corpo, flags=re.M)
     return re.sub(r"\s+", " ", corpo).strip()
 
 
@@ -1886,7 +1888,7 @@ def propagacao(inv: dict, aprov: list[str], rej: list[str], invalidados: list[st
 
 
 def cmd_rebasear(a) -> None:
-    """Migra hashes registrados do esquema 1 para o 2, tendo como referência a árvore de uma revisão git.
+    """Migra hashes registrados do esquema anterior para o atual (NORMALIZACAO - 1 → NORMALIZACAO), tendo como referência a árvore de uma revisão git.
 
     Um hash registrado só migra se, na revisão de referência, o item tinha exatamente esse hash no esquema 1
     (ou seja, o registro corresponde ao conteúdo daquela árvore). Itens `invalidado` voltam à aprovação anterior
@@ -1898,19 +1900,20 @@ def cmd_rebasear(a) -> None:
     est = carregar_estado(mod)
     raiz_real = R
     tmp = tempfile.mkdtemp(prefix="rebase-")
+    atual_n = NORMALIZACAO
     try:
         ar = subprocess.run(["git", "archive", a.rev], cwd=raiz_real, capture_output=True, check=True)
         subprocess.run(["tar", "-x", "-C", tmp], input=ar.stdout, check=True)
         R = tmp
-        NORMALIZACAO = 1
+        NORMALIZACAO = atual_n - 1
         ref_old = {k: v["hash"] for k, v in coletar(mod)["itens"].items()}
-        NORMALIZACAO = 2
+        NORMALIZACAO = atual_n
         ref_new = {k: v["hash"] for k, v in coletar(mod)["itens"].items()}
         R = raiz_real
         atual = {k: v["hash"] for k, v in coletar(mod)["itens"].items()}
     finally:
         R = raiz_real
-        NORMALIZACAO = 2
+        NORMALIZACAO = atual_n
         shutil.rmtree(tmp, ignore_errors=True)
     migrados = restaurados = fora_da_ref = 0
     restantes = []

@@ -1,9 +1,9 @@
 ---
 id: CAP-LND-LEGAL
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/06-landing-page, 01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade]
 afeta: [landing-page, web-app, app-android, app-ios]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # conteudo-legal
@@ -22,10 +22,10 @@ Visitante, usuário existente, responsável por dependente, lojas (Google Play e
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-LND-LEGAL-001 | Política de privacidade pública | `RNF-PRIV-011`; PQ-051; (decidido em 2026-12-08, LND-P-08) | proposto |
-| RF-LND-LEGAL-002 | Termos de uso públicos | `RNF-PRIV-011`; PQ-051; (decidido em 2026-12-08, LND-P-08) | proposto |
+| RF-LND-LEGAL-001 | Política de privacidade pública | `RNF-PRIV-011`; PQ-051; (decidido em 2026-12-08, LND-P-08) | aprovado |
+| RF-LND-LEGAL-002 | Termos de uso públicos | `RNF-PRIV-011`; PQ-051; (decidido em 2026-12-08, LND-P-08) | aprovado |
 | RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | `RF-IDF-AUTH-011`; `RN-IDF-AUTH-011` | aprovado |
-| RF-LND-LEGAL-004 | Página pública de exclusão de conta | PQ-180; `RF-IDF-AUTH-010`; (decidido em 2026-12-08, LND-P-13, LND-P-03) | proposto |
+| RF-LND-LEGAL-004 | Página pública de exclusão de conta | PQ-180; `RF-IDF-AUTH-010`; (decidido em 2026-12-08, LND-P-13, LND-P-03) | aprovado |
 | RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | PQ-180; `RNF-PRIV-011` | aprovado |
 
 ## Documentos
@@ -37,7 +37,7 @@ Visitante, usuário existente, responsável por dependente, lojas (Google Play e
 
 ## Relações
 
-- Design: `05-design/telas/2-em-revisao/landing-page/LandingPrivacidade/` (modelo também para Termos de uso) e `05-design/telas/2-em-revisao/landing-page/LandingExcluirConta/`.
+- Design: `05-design/telas/3-aprovado/landing-page/LandingPrivacidade/` (modelo também para Termos de uso) e `05-design/telas/3-aprovado/landing-page/LandingExcluirConta/`.
 - RNF: `RNF-PRIV-006` (exclusão), `RNF-PRIV-011` (termos e política), `RNF-PRIV-012` (canal do titular), `RNF-PRIV-016` (COPPA), `RNF-LANDING-SEO-001`, `RNF-LANDING-USAB-001` em [`privacidade-e-conformidade`](../../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md) e [`landing-page`](../../../../02-requisitos-nao-funcionais/02-por-componente/landing-page/README.md).
 - Requisitos ligados: `RF-IDF-AUTH-010` (excluir conta), `RF-IDF-AUTH-011` (aceite), `RF-IDF-CONVITE-001` (aviso de dependente), `RF-IDF-FAMILIA-007` (remover perfil de dependente).
 - Arquitetura: [`03-arquitetura/02-por-componente/landing-page`](../../../../03-arquitetura/02-por-componente/landing-page/README.md) ("Lojas: página pública de exclusão de conta").

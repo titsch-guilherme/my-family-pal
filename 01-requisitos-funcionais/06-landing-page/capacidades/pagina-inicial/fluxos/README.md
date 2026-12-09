@@ -8,7 +8,7 @@ atualizado: 2026-12-08
 
 # fluxos — pagina-inicial
 
-Fluxo de design correspondente: `05-design/fluxos/2-em-revisao/landing-page/01-visitante-ate-o-app/` (telas `LandingInicio`, `LandingRecursos` e, por fora da landing, a ficha da loja ou o `web-app`).
+Fluxo de design correspondente: `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/` (telas `LandingInicio`, `LandingRecursos` e, por fora da landing, a ficha da loja ou o `web-app`).
 
 ```mermaid
 flowchart LR

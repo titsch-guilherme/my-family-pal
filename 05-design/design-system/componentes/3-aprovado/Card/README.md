@@ -9,7 +9,7 @@ aprovado_em: 2026-12-08
 
 # Card
 
-Contêiner que agrupa um conteúdo e suas ações: objetivo, próximo treino, seção de um perfil, destaque da semana. É a base do [MealCard](../../2-em-revisao/MealCard/README.md) e da [ConfirmCard](../../2-em-revisao/ConfirmCard/README.md).
+Contêiner que agrupa um conteúdo e suas ações: objetivo, próximo treino, seção de um perfil, destaque da semana. É a base do [MealCard](../MealCard/README.md) e da [ConfirmCard](../ConfirmCard/README.md).
 
 Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em [`../../mfp-components.css`](../../mfp-components.css).
 
