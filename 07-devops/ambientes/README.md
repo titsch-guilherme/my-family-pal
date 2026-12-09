@@ -49,6 +49,8 @@ O repositório é **público**: aqui ficam só identificadores que já são púb
 | Projeto Google Cloud (OAuth, APIs) | `my-family-pal` | `my-family-pal-dev` | `MFP_GCP_PROJECT_PROD`, `MFP_GCP_PROJECT_DEV` |
 | Projeto Firebase | `my-family-pal` (mesmo projeto do Google Cloud) | `my-family-pal-dev` (mesmo projeto do Google Cloud) | idem |
 | Alias no Firebase CLI ([`.firebaserc`](../../.firebaserc)) | `prod` | `dev` (padrão) | — |
+| Cliente OAuth do Google **Web** (IdP Google do Cognito, ADR-0015) | A criar | `969619362715-rsgji82blmf49ahmn4t7q6vmksrr83rc.apps.googleusercontent.com`; secret em `mfp/dev/identity/google-client-secret` (Secrets Manager) | — |
+| Clientes OAuth do Google Android e iOS | A criar | Android `969619362715-kas40eiqsgrsrtlqvpjuonsj0e54de4f…` (pacote `com.myfamilypal.app.dev`, SHA-1 do keystore de debug local); iOS `969619362715-hpepc8ahovbt1u6ima3p5p8q7c8ut0p6…` (bundle `com.myfamilypal.app.dev`). Não usados pelo login atual: os apps entram pelo login gerenciado do Cognito | — |
 
 Um projeto Google por ambiente serve Google Cloud e Firebase ao mesmo tempo (decisão do responsável, 2026-12-08). Para quem opera: `gcloud` aponta para o projeto de `dev` por padrão; `firebase use dev|prod` troca o ambiente; o AWS CLI usa um perfil do IAM Identity Center na conta do ambiente (`MFP_AWS_PROFILE_DEV`).
 
