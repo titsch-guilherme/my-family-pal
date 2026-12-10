@@ -16,37 +16,40 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-10T02:03:37. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-10T05:18:32. Não edite à mão._
 
 ## Prontidão atual (2026-12-10)
 
-**32 de 47 RFs prontos para desenvolvimento (68.1%)**; 2 artefatos bloqueando.
+**32 de 47 RFs prontos para desenvolvimento (68.1%)**; 4 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 47 | 47 | 0 |
 | Pergunta em aberto | 25 | 6 | 0 |
 | ADR | 8 | 8 | 0 |
-| Componente | 23 | 23 | 0 |
-| Tela | 4 | 4 | 0 |
+| Componente | 25 | 24 | 0 |
+| Tela | 7 | 4 | 0 |
 | Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
-- Telas da capacidade progresso (não desenhadas) — ausentes (8 RF)
-- Telas da capacidade objetivos (não desenhadas) — ausentes (7 RF)
+- Componente ProgressChart — em revisão (7 RF)
+- Tela Progresso — em revisão (7 RF)
+- Tela Objetivos — em revisão (6 RF)
+- Tela AvaliacaoCorporal — em revisão (2 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-10 | 32 / 47 | 68.1% | 2 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
+| 2026-12-10 | 32 / 47 | 68.1% | 4 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
 | 2026-12-09 | 0 / 45 | 0.0% | 22 | [2026-12-09-auditoria.html](auditorias/2026-12-09-auditoria.html) |
 
 ## Rodadas de revisão
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-10-r05](revisoes/2026-12-10-r05/) | 2026-12-10 | — | — | — | — | — |
 | [2026-12-10-r04](revisoes/2026-12-10-r04/) | 2026-12-10 | 2026-12-10 | Guilherme | 1 | 0 | 0 |
 | [2026-12-10-r04](revisoes/2026-12-10-r04/) | 2026-12-10 | 2026-12-10 | Guilherme | 1 | 0 | 0 |
 | [2026-12-10-r03](revisoes/2026-12-10-r03/) | 2026-12-10 | 2026-12-10 | Guilherme | 11 | 0 | 0 |

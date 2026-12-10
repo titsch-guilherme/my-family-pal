@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Avaliação corporal</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+
+.proto-shell__body > * { flex-shrink: 0; }
+.sx-members { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
+.sx-section { width: 100%; }
+.sx-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-3); }
+@container proto (min-width: 600px) { .sx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container proto (min-width: 1200px) { .sx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sx-goal { display: flex; flex-direction: column; gap: 10px; padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); color: inherit; text-decoration: none; }
+.sx-goal:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: 2px; }
+.sx-goal__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.sx-goal__title { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); }
+.sx-goal__meta { margin: 2px 0 0; font: 400 13px/1.35 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.sx-goal__now { font: 600 22px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+.sx-goal__now small { font: 500 13px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin-left: 4px; }
+.sx-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+@container proto (min-width: 840px) { .sx-split { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
+.sx-col { display: flex; flex-direction: column; gap: var(--mfp-space-4); min-width: 0; }
+.sx-opt { display: flex; flex-direction: column; gap: 10px; }
+.sx-group { margin: 6px 0 0; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.sx-dock { display: flex; gap: 10px; align-items: center; width: 100%; }
+.sx-dock .mfp-button--primary { flex: 1; }
+@container proto (min-width: 600px) { .sx-dock { justify-content: flex-end; } .sx-dock .mfp-button--primary { flex: none; min-width: 280px; } }
+.sx-howto { margin: 4px 0 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.sx-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+@container proto (min-width: 600px) { .sx-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sx-result { padding: var(--mfp-space-5); border-radius: var(--mfp-radius-xl); background: var(--mfp-module-saude-bg); color: var(--mfp-module-saude-fg); }
+.sx-result p { margin: 0; }
+.sx-result__value { font: 600 40px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+   <div class="proto-shell">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main">
+      <header class="mfp-top-bar mfp-top-bar--large proto-center">
+        <sc-if value="{{backHref}}"><a class="mfp-icon-button mfp-icon-button--outline" href="{{backHref}}" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a></sc-if>
+        <div class="mfp-top-bar__titles"><p class="mfp-top-bar__overline">{{overline}}</p><h1 class="mfp-top-bar__title">{{title}}</h1></div>
+        <sc-if value="{{moreHref}}"><a class="mfp-icon-button" href="{{moreHref}}" aria-label="Mais ações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></sc-if>
+      </header>
+      <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
+        <p class="mfp-text-overline mfp-text-secondary" style="margin:0">{{step}}</p>
+        <sc-if value="{{isProto}}">
+          <div class="proto-form-col sx-opt"><div class="sx-opt" role="radiogroup" aria-label="Protocolo"><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="pr" checked><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">3 dobras (Jackson e Pollock)</span><span class="mfp-checkbox__description">Homens: peitoral, abdominal e coxa. Mulheres: tríceps, supra-ilíaca e coxa. Calcula a gordura estimada.</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="pr"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">7 dobras (Jackson e Pollock)</span><span class="mfp-checkbox__description">Peitoral, axilar média, tríceps, subescapular, abdominal, supra-ilíaca e coxa. Calcula a gordura estimada.</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="pr"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Circunferências completas</span><span class="mfp-checkbox__description">16 medidas com fita: tronco e braços, antebraços, coxas e panturrilhas dos dois lados.</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="pr"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Escolher as medidas</span><span class="mfp-checkbox__description">Só as que você quiser, da lista de 25 medidas.</span></span></label></div><p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Dobras são medidas com adipômetro, no lado direito do corpo; registre a média de 3 medições.</p></div>
+        </sc-if>
+        <sc-if value="{{isS3}}">
+          <div class="proto-form-col sx-opt"><div class="sx-fields"><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-skinfold-chest">Peitoral</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-skinfold-chest" inputmode="decimal" value="12,0"><span class="mfp-field__unit">mm</span></div><p class="mfp-field__help" id="f-skinfold-chest-h">Lado direito do corpo; meça 3 vezes com o adipômetro e registre a média. Dobra diagonal entre a axila e o mamilo.</p></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-skinfold-abdominal">Abdominal</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-skinfold-abdominal" inputmode="decimal" value="22,5"><span class="mfp-field__unit">mm</span></div><p class="mfp-field__help" id="f-skinfold-abdominal-h">Lado direito do corpo; meça 3 vezes com o adipômetro e registre a média. Dobra vertical a 2 cm do lado do umbigo.</p></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-skinfold-thigh">Coxa</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-skinfold-thigh" inputmode="decimal" value="15,0"><span class="mfp-field__unit">mm</span></div><p class="mfp-field__help" id="f-skinfold-thigh-h">Lado direito do corpo; meça 3 vezes com o adipômetro e registre a média. Dobra vertical na frente da coxa, no meio entre a dobra do quadril e o joelho.</p></div></div></div>
+        </sc-if>
+        <sc-if value="{{isS3Err}}">
+          <div class="proto-form-col sx-opt"><div class="sx-fields"><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-skinfold-chest">Peitoral</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-skinfold-chest" inputmode="decimal" value="12,0"><span class="mfp-field__unit">mm</span></div><p class="mfp-field__help" id="f-skinfold-chest-h">Lado direito do corpo; meça 3 vezes com o adipômetro e registre a média. Dobra diagonal entre a axila e o mamilo.</p></div><div class="mfp-field mfp-field--unit mfp-field--error"><label class="mfp-field__label" for="f-skinfold-abdominal">Abdominal</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-skinfold-abdominal" inputmode="decimal" value="95" aria-invalid="true"><span class="mfp-field__unit">mm</span></div><p class="mfp-field__help" id="f-skinfold-abdominal-h">Lado direito do corpo; meça 3 vezes com o adipômetro e registre a média. Dobra vertical a 2 cm do lado do umbigo.</p><p class="mfp-field__error" id="f-skinfold-abdominal-e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg>Entre 2 e 80 mm. Confira se a medida está em milímetros.</p></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-skinfold-thigh">Coxa</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-skinfold-thigh" inputmode="decimal" value="15,0"><span class="mfp-field__unit">mm</span></div><p class="mfp-field__help" id="f-skinfold-thigh-h">Lado direito do corpo; meça 3 vezes com o adipômetro e registre a média. Dobra vertical na frente da coxa, no meio entre a dobra do quadril e o joelho.</p></div></div></div>
+        </sc-if>
+        <sc-if value="{{isCirc}}">
+          <div class="proto-form-col sx-opt"><p class="sx-group">Tronco</p><div class="sx-fields"><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-circumference-neck">Pescoço</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-circumference-neck" inputmode="decimal" value="39,0"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="f-circumference-neck-h">Logo abaixo do pomo de Adão, fita perpendicular ao pescoço.</p></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-circumference-shoulders">Ombros</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-circumference-shoulders" inputmode="decimal" value="118,0"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="f-circumference-shoulders-h">Na maior largura dos ombros, passando pelos deltoides, braços relaxados.</p></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-circumference-chest">Peitoral</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-circumference-chest" inputmode="decimal" value="101,5"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="f-circumference-chest-h">Na altura dos mamilos, ao fim de uma expiração normal.</p></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-circumference-waist">Cintura</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-circumference-waist" inputmode="decimal" value="90,5"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="f-circumference-waist-h">Na parte mais estreita do tronco, entre a última costela e o osso do quadril.</p></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-circumference-abdomen">Abdômen</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-circumference-abdomen" inputmode="decimal" value="93,0"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="f-circumference-abdomen-h">Na altura do umbigo, abdômen relaxado, ao fim de uma expiração normal.</p></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-circumference-hips">Quadril</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-circumference-hips" inputmode="decimal" value="100,0"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="f-circumference-hips-h">Na maior circunferência dos glúteos, pés juntos.</p></div></div><p class="sx-group">Membros · direito e esquerdo</p><div class="sx-fields"><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-circumference-arm-relaxed-right">Braço relaxado direito</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-circumference-arm-relaxed-right" inputmode="decimal" value="34,5"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="f-circumference-arm-relaxed-right-h">No meio do braço, entre o ombro e o cotovelo, braço solto ao lado do corpo.</p></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-circumference-arm-relaxed-left">Braço relaxado esquerdo</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-circumference-arm-relaxed-left" inputmode="decimal" value="34,0"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="f-circumference-arm-relaxed-left-h">No meio do braço, entre o ombro e o cotovelo, braço solto ao lado do corpo.</p></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-circumference-arm-flexed-right">Braço contraído direito</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-circumference-arm-flexed-right" inputmode="decimal" value="38,0"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="f-circumference-arm-flexed-right-h">Na maior circunferência do braço com o cotovelo dobrado a 90° e o bíceps contraído.</p></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-circumference-arm-flexed-left">Braço contraído esquerdo</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-circumference-arm-flexed-left" inputmode="decimal" value="37,5"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="f-circumference-arm-flexed-left-h">Na maior circunferência do braço com o cotovelo dobrado a 90° e o bíceps contraído.</p></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-circumference-thigh-right">Coxa direita</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-circumference-thigh-right" inputmode="decimal" value="58,5"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="f-circumference-thigh-right-h">No meio da coxa, entre a dobra do quadril e o joelho, em pé com o peso nas duas pernas.</p></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-circumference-thigh-left">Coxa esquerda</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-circumference-thigh-left" inputmode="decimal" value="58,0"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="f-circumference-thigh-left-h">No meio da coxa, entre a dobra do quadril e o joelho, em pé com o peso nas duas pernas.</p></div></div><a class="mfp-button mfp-button--text" href="{{circHref}}">Mais 4 medidas: antebraços e panturrilhas</a></div>
+        </sc-if>
+        <sc-if value="{{isProfile}}">
+          <div class="proto-form-col sx-opt"><div class="mfp-banner mfp-banner--info"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Para estimar a gordura, a conta precisa de sexo e idade. Eles servem só para este cálculo e não ficam no seu perfil.</p></div></div><div><p class="mfp-field__label" style="margin:0 0 8px">Sexo para a equação</p><div class="mfp-segmented" role="radiogroup" aria-label="Sexo para a equação"><button type="button" class="mfp-segmented__item" role="radio" aria-checked="true">Masculino</button><button type="button" class="mfp-segmented__item" role="radio" aria-checked="false">Feminino</button></div></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="age">Idade</label><div class="mfp-field__control"><input class="mfp-field__input" id="age" inputmode="decimal" value="30"><span class="mfp-field__unit">anos</span></div></div></div>
+        </sc-if>
+        <sc-if value="{{isResult}}">
+          <div class="proto-form-col sx-opt"><div class="sx-result" role="status"><p class="mfp-text-overline">Gordura corporal · estimado</p><p class="sx-result__value">14,9%</p><p class="mfp-text-body-sm" style="margin-top:4px">Estimado pelas 3 dobras (Jackson e Pollock, Siri). É uma estimativa, não um diagnóstico.</p></div><h2 class="mfp-text-title" style="margin:0">Registrado em 10 dez</h2><ul class="mfp-list mfp-list--divided"><li><div class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Dobra peitoral</span><span class="mfp-list-item__meta">dobra</span></span><span class="mfp-list-item__trailing" style="font:600 16px/1 var(--mfp-font-sans);font-variant-numeric:tabular-nums;color:var(--mfp-text-primary)">12,0 mm</span></div></li><li><div class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Dobra abdominal</span><span class="mfp-list-item__meta">dobra · conta para “Abdômen definido”</span></span><span class="mfp-list-item__trailing" style="font:600 16px/1 var(--mfp-font-sans);font-variant-numeric:tabular-nums;color:var(--mfp-text-primary)">22,5 mm</span></div></li><li><div class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Dobra da coxa</span><span class="mfp-list-item__meta">dobra</span></span><span class="mfp-list-item__trailing" style="font:600 16px/1 var(--mfp-font-sans);font-variant-numeric:tabular-nums;color:var(--mfp-text-primary)">15,0 mm</span></div></li><li><div class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Gordura corporal (%)</span><span class="mfp-list-item__meta">estimado pelas dobras</span></span><span class="mfp-list-item__trailing" style="font:600 16px/1 var(--mfp-font-sans);font-variant-numeric:tabular-nums;color:var(--mfp-text-primary)">14,9%</span></div></li></ul></div>
+        </sc-if>
+        <sc-if value="{{isDep}}">
+          <div class="proto-form-col sx-opt"><div class="mfp-banner mfp-banner--info"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Avaliação do Theo. As dobras e circunferências ficam no histórico dele; a gordura estimada não é calculada para menores de 18 anos, porque as equações são de adultos.</p></div></div><div class="sx-fields"><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-circumference-waist">Cintura</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-circumference-waist" inputmode="decimal" value="62,0"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="f-circumference-waist-h">Na parte mais estreita do tronco, entre a última costela e o osso do quadril.</p></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="f-circumference-arm-relaxed-right">Braço relaxado direito</label><div class="mfp-field__control"><input class="mfp-field__input" id="f-circumference-arm-relaxed-right" inputmode="decimal" value="22,5"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="f-circumference-arm-relaxed-right-h">No meio do braço, entre o ombro e o cotovelo, braço solto ao lado do corpo.</p></div></div></div>
+        </sc-if>
+        <sc-if value="{{isDate}}"><div class="proto-form-col"><div class="mfp-field"><label class="mfp-field__label" for="dt">Data da avaliação</label><input class="mfp-field__input" id="dt" type="date" value="2026-12-10" placeholder=""></div></div></sc-if>
+
+      </main>
+      <sc-if value="{{dockLabel}}">
+        <div class="mfp-action-dock" role="group" aria-label="Ação principal"><div class="sx-dock"><sc-if value="{{canDelete}}"><a class="mfp-icon-button mfp-icon-button--outline mfp-icon-button--lg" href="{{deleteHref}}" aria-label="Excluir avaliação"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></a></sc-if><sc-if value="{{dockDisabled}}"><button type="button" class="mfp-button mfp-button--primary mfp-button--lg" disabled>{{dockLabel}}</button></sc-if><sc-if value="{{dockEnabled}}"><a class="mfp-button mfp-button--primary mfp-button--lg" href="{{dockHref}}">{{dockLabel}}</a></sc-if></div></div>
+      </sc-if>
+      <sc-if value="{{showTabs}}">
+      <nav class="mfp-tab-bar" aria-label="Navegação principal">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+          <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+            <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+            <span>{{t.label}}</span>
+          </a>
+        </sc-for>
+      </nav>
+      </sc-if>
+    </div>
+   </div>
+
+    <sc-if value="{{isConfirm}}">
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained"></div>
+        <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="cf-t" aria-describedby="cf-b">
+          <h2 class="mfp-dialog__title" id="cf-t">Salvar a avaliação de 10 dez?</h2>
+          <p class="mfp-dialog__body" id="cf-b">3 dobras: peitoral 12,0 mm, abdominal 22,5 mm e coxa 15,0 mm. Cada medida vira um registro no histórico, e a gordura estimada é calculada.</p>
+          <div class="mfp-dialog__actions"><a class="mfp-button mfp-button--text" href="{{s3Href}}">Revisar</a><a class="mfp-button mfp-button--primary" href="{{resultHref}}">Salvar</a></div>
+        </section>
+      </div>
+    </sc-if>
+    <sc-if value="{{isDelete}}">
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained"></div>
+        <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="dl-t" aria-describedby="dl-b">
+          <h2 class="mfp-dialog__title" id="dl-t">Excluir a avaliação de 10 dez?</h2>
+          <p class="mfp-dialog__body" id="dl-b">Os 4 registros dela também saem do histórico: as 3 dobras e a gordura estimada.</p>
+          <div class="mfp-dialog__actions"><a class="mfp-button mfp-button--text" href="{{resultHref}}">Cancelar</a><a class="mfp-button mfp-button--danger" href="{{measuresHref}}">Excluir</a></div>
+        </section>
+      </div>
+    </sc-if>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo · rascunho</p><sc-if value="{{tbc}}"><span class="proto-tbc">Decidido: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const state = st.state || q.get('state') || 'protocolo';
+    const defs = [
+      ['protocolo', 'Escolher o protocolo (RF-SAU-PROGRESSO-007)'],
+      ['dobras3', '3 dobras, com o “como medir” de cada uma'],
+      ['erroFaixa', 'Valor fora da faixa (2 a 80 mm)'],
+      ['perfil', 'Sem sexo e idade no perfil: perguntar só para o cálculo (RF-SAU-PROGRESSO-008)'],
+      ['confirmar', 'Confirmar antes de salvar'],
+      ['resultado', 'Salvo: gordura estimada e registros (RF-SAU-PROGRESSO-008)'],
+      ['circunferencias', 'Circunferências completas, lado direito e esquerdo'],
+      ['dependente', 'Avaliação do Theo: sem gordura estimada'],
+      ['excluir', 'Excluir a avaliação']
+    ];
+    const self = (s) => keep('AvaliacaoCorporal.dc.html?state=' + s);
+    const go = (path, s) => keep(path + '?state=' + s);
+    const base = '../../../../_arquivo/0-prototipo-inicial/';
+    const tabs = [
+      { id: 'home', label: 'Início', href: base + 'Main.dc.html', module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', href: base + 'Cardapio.dc.html', module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
+      { id: 'health', label: 'Saúde', href: keep('../../../3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html'), module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
+      { id: 'family', label: 'Família', href: base + 'Familia.dc.html', module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, current: t.id === 'health' ? 'page' : 'false' }));
+    const common = {
+      theme, themes, size, sizes, state, tabs,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value })
+    };
+    const progF = '../Progresso/Progresso.dc.html';
+    const steps = { protocolo: 'Passo 1 de 2 · Protocolo', dobras3: 'Passo 2 de 2 · 3 dobras (homens)', erroFaixa: 'Passo 2 de 2 · 3 dobras (homens)', perfil: 'Antes de calcular', circunferencias: 'Passo 2 de 2 · Circunferências completas', dependente: 'Passo 2 de 2 · Escolher as medidas', resultado: '', confirmar: 'Passo 2 de 2 · 3 dobras (homens)', excluir: '' };
+    const docks = { protocolo: ['Continuar', self('dobras3')], dobras3: ['Salvar avaliação', self('perfil')], erroFaixa: ['Salvar avaliação', ''], perfil: ['Calcular e salvar', self('confirmar')], circunferencias: ['Salvar avaliação', self('resultado')], dependente: ['Salvar avaliação', go(progF, 'dependente')], resultado: ['Ver medidas', go(progF, 'medidas')], excluir: ['Ver medidas', ''] , confirmar: ['Salvar avaliação', ''] };
+    const d = docks[state] || ['', ''];
+    const s3 = ['dobras3', 'confirmar'].indexOf(state) >= 0;
+    return {
+      ...common,
+      tbc: 'SAU-P-25 (gordura estimada); medidas da revisão r02 (ART-MEDIDAS)',
+      overline: state === 'dependente' ? 'Saúde · Theo' : 'Saúde · Medidas', title: state === 'resultado' || state === 'excluir' ? 'Avaliação de 10 dez' : 'Nova avaliação',
+      backHref: state === 'protocolo' ? go(progF, 'medidas') : self('protocolo'), moreHref: '',
+      step: steps[state] || '',
+      isProto: state === 'protocolo', isS3: s3, isS3Err: state === 'erroFaixa', isCirc: state === 'circunferencias', isProfile: state === 'perfil',
+      isResult: state === 'resultado' || state === 'excluir', isDep: state === 'dependente', isDate: ['dobras3', 'erroFaixa', 'circunferencias', 'dependente', 'confirmar'].indexOf(state) >= 0,
+      isConfirm: state === 'confirmar', isDelete: state === 'excluir',
+      dockLabel: d[0], dockHref: d[1], dockDisabled: state === 'erroFaixa', dockEnabled: state !== 'erroFaixa',
+      canDelete: state === 'resultado' || state === 'excluir', showTabs: false,
+      deleteHref: self('excluir'), circHref: self('circunferencias'), s3Href: self('dobras3'), resultHref: self('resultado'), measuresHref: go(progF, 'medidas')
+    };
+
+  }
+}
+</script>
+</body>
+</html>

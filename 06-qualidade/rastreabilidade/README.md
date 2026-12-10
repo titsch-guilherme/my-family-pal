@@ -215,13 +215,13 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | and, ios, web, sau, agente | QRY-ListGoals | RNF-CQRS-DESEMP-001, RNF-AGENTE-SEG-008 | ADR-0020 | P0 Objetivo | NI |
-| RF-SAU-OBJETIVO-002 | Criar objetivo | and, ios, web, sau, agente | CMD-CreateGoal, EVT-GoalCreated, EVT-ProgressRecorded | RNF-PRIV-002, RNF-CQRS-DISP-001 | ADR-0018, ADR-0019 | P0 Objetivo | NI |
-| RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | and, ios, web, sau, agente | QRY-GetGoal, QRY-ListGoals | RNF-CQRS-CONS-001 | ADR-0020 | P0 Objetivo | NI |
-| RF-SAU-OBJETIVO-004 | Editar objetivo | and, ios, web, sau, agente | CMD-UpdateGoal, EVT-GoalUpdated | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
-| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | and, ios, web, sau, agente | CMD-UpdateGoal, EVT-GoalUpdated | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
-| RF-SAU-OBJETIVO-006 | Excluir objetivo | and, ios, web, sau, agente | CMD-DeleteGoal, EVT-GoalDeleted | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | n/p | NI |
-| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | and, ios, web, sau, agente | CMD-CreateGoal, QRY-ListGoals | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
+| RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | and, ios, web, sau, agente | QRY-ListGoals | RNF-CQRS-DESEMP-001, RNF-AGENTE-SEG-008 | ADR-0020 | R1 Objetivos | NI |
+| RF-SAU-OBJETIVO-002 | Criar objetivo | and, ios, web, sau, agente | CMD-CreateGoal, EVT-GoalCreated, EVT-ProgressRecorded | RNF-PRIV-002, RNF-CQRS-DISP-001 | ADR-0018, ADR-0019 | R1 Objetivos | NI |
+| RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | and, ios, web, sau, agente | QRY-GetGoal, QRY-ListGoals | RNF-CQRS-CONS-001 | ADR-0020 | R1 Progresso | NI |
+| RF-SAU-OBJETIVO-004 | Editar objetivo | and, ios, web, sau, agente | CMD-UpdateGoal, EVT-GoalUpdated | RNF-CQRS-SEG-001 | ADR-0018 | R1 Objetivos | NI |
+| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | and, ios, web, sau, agente | CMD-UpdateGoal, EVT-GoalUpdated | RNF-CQRS-SEG-001 | ADR-0018 | R1 Objetivos | NI |
+| RF-SAU-OBJETIVO-006 | Excluir objetivo | and, ios, web, sau, agente | CMD-DeleteGoal, EVT-GoalDeleted | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | R1 Objetivos | NI |
+| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | and, ios, web, sau, agente | CMD-CreateGoal, QRY-ListGoals | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 Objetivos | NI |
 
 #### Treinos (`treinos`)
 
@@ -274,14 +274,14 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | and, ios, web, sau, agente | CMD-RecordProgress, EVT-ProgressRecorded | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018, ADR-0019 | P0 Objetivo | NI |
-| RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | and, ios, web, sau, agente | QRY-GetProgressHistory | RNF-CQRS-DESEMP-001, RNF-USAB-008 | ADR-0020 | P0 Objetivo | NI |
-| RF-SAU-PROGRESSO-003 | Editar registro | and, ios, web, sau, agente | CMD-UpdateProgressEntry, EVT-ProgressEntryUpdated | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
-| RF-SAU-PROGRESSO-004 | Excluir registro | and, ios, web, sau, agente | CMD-DeleteProgressEntry, EVT-ProgressEntryDeleted | RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | n/p | NI |
-| RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | and, ios, web, sau, agente | CMD-RecordProgress, EVT-ProgressRecorded | RNF-PRIV-004 | — | P0 Assistente | NI |
-| RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | and, ios, web, sau, agente | CMD-RecordProgress | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | P0 Assistente | NI |
-| RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (3 ou 7 dobras, circunferências) | and, ios, web, sau, agente | CMD-DeleteBodyAssessment, CMD-RecordBodyAssessment, EVT-BodyAssessmentDeleted, EVT-BodyAssessmentRecorded, EVT-ProgressEntryDeleted, EVT-ProgressRecorded | RNF-PRIV-004, RNF-USAB-010 | ADR-0018 | n/p | NI |
-| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | and, ios, web, sau, agente | CMD-RecordBodyAssessment, EVT-BodyAssessmentRecorded | RNF-PRIV-004 | — | n/p | NI |
+| RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | and, ios, web, sau, agente | CMD-RecordProgress, EVT-ProgressRecorded | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018, ADR-0019 | R1 Progresso | NI |
+| RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | and, ios, web, sau, agente | QRY-GetProgressHistory | RNF-CQRS-DESEMP-001, RNF-USAB-008 | ADR-0020 | R1 Progresso | NI |
+| RF-SAU-PROGRESSO-003 | Editar registro | and, ios, web, sau, agente | CMD-UpdateProgressEntry, EVT-ProgressEntryUpdated | RNF-CQRS-SEG-001 | ADR-0018 | R1 Progresso | NI |
+| RF-SAU-PROGRESSO-004 | Excluir registro | and, ios, web, sau, agente | CMD-DeleteProgressEntry, EVT-ProgressEntryDeleted | RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | R1 Progresso | NI |
+| RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | and, ios, web, sau, agente | CMD-RecordProgress, EVT-ProgressRecorded | RNF-PRIV-004 | — | R1 Progresso | NI |
+| RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | and, ios, web, sau, agente | CMD-RecordProgress | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 Progresso | NI |
+| RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (3 ou 7 dobras, circunferências) | and, ios, web, sau, agente | CMD-DeleteBodyAssessment, CMD-RecordBodyAssessment, EVT-BodyAssessmentDeleted, EVT-BodyAssessmentRecorded, EVT-ProgressEntryDeleted, EVT-ProgressRecorded | RNF-PRIV-004, RNF-USAB-010 | ADR-0018 | R1 AvaliacaoCorporal | NI |
+| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | and, ios, web, sau, agente | CMD-RecordBodyAssessment, EVT-BodyAssessmentRecorded | RNF-PRIV-004 | — | R1 AvaliacaoCorporal | NI |
 
 ### 1.5 Backoffice (`RF-BKO-*`)
 

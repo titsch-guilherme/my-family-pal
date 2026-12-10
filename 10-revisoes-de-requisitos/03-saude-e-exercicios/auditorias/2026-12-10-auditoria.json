@@ -3,7 +3,7 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-10",
-  "gerado_em": "2026-12-10T02:03:37",
+  "gerado_em": "2026-12-10T05:18:32",
   "total_rf": 47,
   "prontos": 32,
   "percentual": 68.1,
@@ -2046,28 +2046,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: P0 Objetivo"
+          "status": "ok",
+          "detalhe": "Objetivos"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "Objetivos (em revisão)"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2168,28 +2168,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: P0 Objetivo"
+          "status": "ok",
+          "detalhe": "Objetivos"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "Objetivos (em revisão)"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2290,29 +2290,29 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: P0 Objetivo"
+          "status": "ok",
+          "detalhe": "Progresso"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "Progresso (em revisão)"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "ProgressChart (em revisão)"
         },
         {
           "grupo": "Design",
@@ -2322,7 +2322,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2412,28 +2412,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: n/p"
+          "status": "ok",
+          "detalhe": "Objetivos"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "Objetivos (em revisão)"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2534,28 +2534,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: n/p"
+          "status": "ok",
+          "detalhe": "Objetivos"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "Objetivos (em revisão)"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2656,28 +2656,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: n/p"
+          "status": "ok",
+          "detalhe": "Objetivos"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "Objetivos (em revisão)"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2778,28 +2778,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: n/p"
+          "status": "ok",
+          "detalhe": "Objetivos"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "Objetivos (em revisão)"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2900,29 +2900,29 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: P0 Objetivo"
+          "status": "ok",
+          "detalhe": "Progresso"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "Progresso (em revisão)"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "ProgressChart (em revisão)"
         },
         {
           "grupo": "Design",
@@ -2932,7 +2932,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3022,29 +3022,29 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: P0 Objetivo"
+          "status": "ok",
+          "detalhe": "Progresso"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "Progresso (em revisão)"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "ProgressChart (em revisão)"
         },
         {
           "grupo": "Design",
@@ -3054,7 +3054,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3144,29 +3144,29 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: n/p"
+          "status": "ok",
+          "detalhe": "Progresso"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "Progresso (em revisão)"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "ProgressChart (em revisão)"
         },
         {
           "grupo": "Design",
@@ -3176,7 +3176,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3266,29 +3266,29 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: n/p"
+          "status": "ok",
+          "detalhe": "Progresso"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "Progresso (em revisão)"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "ProgressChart (em revisão)"
         },
         {
           "grupo": "Design",
@@ -3298,7 +3298,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3388,29 +3388,29 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: P0 Assistente"
+          "status": "ok",
+          "detalhe": "Progresso"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "Progresso (em revisão)"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "ProgressChart (em revisão)"
         },
         {
           "grupo": "Design",
@@ -3420,7 +3420,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -3510,29 +3510,29 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: P0 Assistente"
+          "status": "ok",
+          "detalhe": "Progresso"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "Progresso (em revisão)"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "ProgressChart (em revisão)"
         },
         {
           "grupo": "Design",
@@ -3542,7 +3542,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3632,28 +3632,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: n/p"
+          "status": "ok",
+          "detalhe": "AvaliacaoCorporal"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "AvaliacaoCorporal (em revisão)"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3754,28 +3754,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: n/p"
+          "status": "ok",
+          "detalhe": "AvaliacaoCorporal"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "AvaliacaoCorporal (em revisão)"
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5745,56 +5745,66 @@
   ],
   "bloqueios": [
     {
-      "chave": "TELA-AUSENTE:progresso",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade progresso (não desenhadas)",
-      "situacao": "ausentes",
+      "chave": "COMP:ProgressChart",
+      "tipo": "COMP",
+      "rotulo": "Componente ProgressChart",
+      "situacao": "em revisão",
       "rfs": [
+        "RF-SAU-OBJETIVO-003",
         "RF-SAU-PROGRESSO-001",
         "RF-SAU-PROGRESSO-002",
         "RF-SAU-PROGRESSO-003",
         "RF-SAU-PROGRESSO-004",
         "RF-SAU-PROGRESSO-005",
-        "RF-SAU-PROGRESSO-006",
-        "RF-SAU-PROGRESSO-007",
-        "RF-SAU-PROGRESSO-008"
+        "RF-SAU-PROGRESSO-006"
       ],
-      "ausente": true,
-      "detalhes": [
-        "PROGRESSO-001 Registrar progresso em um objetivo",
-        "PROGRESSO-002 Ver histórico e gráfico de progresso",
-        "PROGRESSO-003 Editar registro",
-        "PROGRESSO-004 Excluir registro",
-        "PROGRESSO-005 Registrar medida sem objetivo",
-        "PROGRESSO-006 Registrar progresso de um dependente e do próprio dependente com conta",
-        "PROGRESSO-007 Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências)",
-        "PROGRESSO-008 Gordura corporal estimada pelas dobras"
-      ]
+      "ausente": false,
+      "detalhes": []
     },
     {
-      "chave": "TELA-AUSENTE:objetivos",
+      "chave": "TELA:saude-e-exercicios/Progresso",
       "tipo": "TELA",
-      "rotulo": "Telas da capacidade objetivos (não desenhadas)",
-      "situacao": "ausentes",
+      "rotulo": "Tela Progresso",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-SAU-OBJETIVO-003",
+        "RF-SAU-PROGRESSO-001",
+        "RF-SAU-PROGRESSO-002",
+        "RF-SAU-PROGRESSO-003",
+        "RF-SAU-PROGRESSO-004",
+        "RF-SAU-PROGRESSO-005",
+        "RF-SAU-PROGRESSO-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:saude-e-exercicios/Objetivos",
+      "tipo": "TELA",
+      "rotulo": "Tela Objetivos",
+      "situacao": "em revisão",
       "rfs": [
         "RF-SAU-OBJETIVO-001",
         "RF-SAU-OBJETIVO-002",
-        "RF-SAU-OBJETIVO-003",
         "RF-SAU-OBJETIVO-004",
         "RF-SAU-OBJETIVO-005",
         "RF-SAU-OBJETIVO-006",
         "RF-SAU-OBJETIVO-007"
       ],
-      "ausente": true,
-      "detalhes": [
-        "OBJETIVO-001 Listar e ver os objetivos do membro",
-        "OBJETIVO-002 Criar objetivo",
-        "OBJETIVO-003 Ver andamento do objetivo",
-        "OBJETIVO-004 Editar objetivo",
-        "OBJETIVO-005 Concluir e arquivar objetivo",
-        "OBJETIVO-006 Excluir objetivo",
-        "OBJETIVO-007 Gerenciar os objetivos de um dependente"
-      ]
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:saude-e-exercicios/AvaliacaoCorporal",
+      "tipo": "TELA",
+      "rotulo": "Tela AvaliacaoCorporal",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007",
+        "RF-SAU-PROGRESSO-008"
+      ],
+      "ausente": false,
+      "detalhes": []
     }
   ],
   "por_tipo": {
@@ -5840,9 +5850,9 @@
       "rev_aprovado": 2
     },
     "TELA": {
-      "total": 4,
+      "total": 7,
       "aprovado": 4,
-      "em_revisao": 0,
+      "em_revisao": 3,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 4
@@ -5856,12 +5866,12 @@
       "rev_aprovado": 2
     },
     "COMP": {
-      "total": 23,
-      "aprovado": 23,
-      "em_revisao": 0,
+      "total": 25,
+      "aprovado": 24,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 23
+      "rev_aprovado": 24
     },
     "ADR": {
       "total": 8,
@@ -5873,7 +5883,8 @@
     }
   },
   "falhas_por_check": {
-    "Tela desenhada": 15
+    "Telas aprovadas": 15,
+    "Componentes aprovados": 7
   },
   "pqs_abertas": [],
   "adiadas": [
@@ -6024,6 +6035,7 @@
     "COMP:ListItem": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:MuscleMap": "aprovado na rodada 2026-12-09-r02",
     "COMP:NavigationRail": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "COMP:ProgressBar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:RestTimer": "aprovado na rodada 2026-12-09-r02",
     "COMP:SegmentedControl": "aprovado na rodada 2026-12-09-r02",
     "COMP:SetRow": "aprovado na rodada 2026-12-09-r02",

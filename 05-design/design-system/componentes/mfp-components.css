@@ -997,3 +997,48 @@ a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { backg
 .mfp-stat dd { margin: 2px 0 0; font: 600 22px/1.2 var(--mfp-font-display); color: var(--mfp-text-primary); font-variant-numeric: tabular-nums; }
 .mfp-stat--accent { background: var(--mfp-accent-bg); }
 .mfp-stat--accent dt, .mfp-stat--accent dd { color: var(--mfp-accent-fg); }
+
+/* ---------------------------------------------------------------- Objetivos e progresso (saúde) — 2-em-revisao
+   ProgressChart está em componentes/1-rascunho/ (não implementar antes de aprovado).
+   Requisitos: 01-requisitos-funcionais/03-saude-e-exercicios (objetivos, progresso). Uma série só, na cor do
+   módulo saúde (porcelana); alvo como linha tracejada neutra com rótulo direto; tabela como alternativa. */
+
+/* ProgressChart: valor de uma medida ao longo do tempo, com o alvo do objetivo */
+.mfp-progress-chart { margin: 0; }
+.mfp-progress-chart__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.mfp-progress-chart__title { margin: 0; font: 700 15px/1.3 var(--mfp-font-sans); color: var(--mfp-text-primary); }
+.mfp-progress-chart__frame { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; }
+.mfp-progress-chart__y { display: flex; flex-direction: column; justify-content: space-between; height: 180px; font: 400 11px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); font-variant-numeric: tabular-nums; text-align: right; }
+.mfp-progress-chart__plot { position: relative; height: 180px; border-bottom: 1px solid var(--mfp-border-strong); }
+.mfp-progress-chart__plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mfp-progress-chart__grid { stroke: var(--mfp-border-default); stroke-width: 1; }
+.mfp-progress-chart__line { fill: none; stroke: var(--mfp-module-saude-fg); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.mfp-progress-chart__target { stroke: var(--mfp-text-secondary); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.mfp-progress-chart__crosshair { stroke: var(--mfp-border-strong); stroke-width: 1; }
+.mfp-progress-chart__point {
+  position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; box-sizing: border-box;
+  background: var(--mfp-module-saude-fg); box-shadow: 0 0 0 2px var(--mfp-bg-surface);
+}
+.mfp-progress-chart__point--last { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+.mfp-progress-chart__hit { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 50%; }
+.mfp-progress-chart__hit:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: -10px; }
+.mfp-progress-chart__target-label {
+  position: absolute; right: 0; transform: translateY(-120%); padding: 0 4px; border-radius: var(--mfp-radius-sm);
+  background: var(--mfp-bg-surface); font: 600 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary);
+}
+.mfp-progress-chart__tooltip {
+  position: absolute; transform: translate(-50%, calc(-100% - 14px)); padding: 6px 10px; border-radius: var(--mfp-radius-md);
+  background: var(--mfp-bg-inverse); color: var(--mfp-text-inverse); box-shadow: var(--mfp-shadow-raised);
+  font: 400 12px/1.35 var(--mfp-font-sans); white-space: nowrap; pointer-events: none;
+}
+.mfp-progress-chart__tooltip strong { display: block; font: 700 14px/1.3 var(--mfp-font-sans); font-variant-numeric: tabular-nums; }
+.mfp-progress-chart__x { display: flex; justify-content: space-between; margin: 4px 0 0; padding-left: 0; font: 400 11px/1.2 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-progress-chart__table { width: 100%; border-collapse: collapse; font: 400 14px/1.3 var(--mfp-font-sans); font-variant-numeric: tabular-nums; }
+.mfp-progress-chart__table th { text-align: left; font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); padding: 6px 0; }
+.mfp-progress-chart__table td { padding: 8px 0; border-top: 1px solid var(--mfp-border-default); }
+.mfp-progress-chart__table td:last-child, .mfp-progress-chart__table th:last-child { text-align: right; }
+@media (forced-colors: active) {
+  .mfp-progress-chart__line { stroke: CanvasText; }
+  .mfp-progress-chart__point { background: CanvasText; }
+  .mfp-progress-chart__target { stroke: GrayText; }
+}
