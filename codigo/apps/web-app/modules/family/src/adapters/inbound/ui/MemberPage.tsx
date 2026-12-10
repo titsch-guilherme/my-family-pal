@@ -12,6 +12,7 @@ import {
   EmptyState,
   ListItem,
   ProgressBar,
+  Screen,
   avatarToneFor,
   useSnackbar,
 } from '@mfp/ui';
@@ -311,9 +312,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
       ];
 
   return (
-    <>
-      <DetailBar title={own ? t.adult.ownTitle : profile.displayName} />
-      <div className="mfp-stack" style={{ ['--mfp-stack-gap' as string]: 'var(--mfp-space-4)' }}>
+    <Screen centered gap={4} topBar={<DetailBar title={own ? t.adult.ownTitle : profile.displayName} />} overlays={rename.dialog}>
         <Card>
           <div className="mfp-card__header">
             <Avatar name={profile.displayName} size="lg" tone={avatarToneFor(profile.memberId)} />
@@ -338,9 +337,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
         ) : null}
         {actions.length > 0 ? <div className="mfp-stack">{actions}</div> : null}
         {own ? null : <p className="mfp-text-body-sm mfp-text-secondary">{t.adult.privacy}</p>}
-      </div>
-      {rename.dialog}
-    </>
+    </Screen>
   );
 }
 
@@ -475,9 +472,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
   }
 
   return (
-    <>
-      <DetailBar title={name} />
-      <div className="mfp-stack" style={{ ['--mfp-stack-gap' as string]: 'var(--mfp-space-4)' }}>
+    <Screen centered gap={4} topBar={<DetailBar title={name} />} overlays={rename.dialog}>
         <Header
           member={profile}
           name={profile.memberId === viewer.memberId ? `${name} ${t.common.you}` : name}
@@ -547,9 +542,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
             </Button>
           </div>
         ) : null}
-      </div>
-      {rename.dialog}
-    </>
+    </Screen>
   );
 }
 
@@ -574,9 +567,21 @@ function PendingMember({ family, invites, profile, confirm, closeDialog, share, 
   };
 
   return (
-    <>
-      <DetailBar title={name} />
-      <div className="mfp-stack" style={{ ['--mfp-stack-gap' as string]: 'var(--mfp-space-4)' }}>
+    <Screen
+      centered
+      gap={4}
+      topBar={<DetailBar title={name} />}
+      overlays={rename.dialog}
+      dock={
+        invite ? (
+          <ActionDock role="group" aria-label={t.common.mainAction}>
+            <Button size="lg" busy={renew.busy} icon={<ShareIcon />} onClick={() => void primary()}>
+              {expired ? t.pending.renew : t.pending.shareAgain}
+            </Button>
+          </ActionDock>
+        ) : undefined
+      }
+    >
         <Header member={profile} name={name} meta={expired ? t.family.metaPendingExpired : t.family.metaPendingOpen} badge={<Badge tone="warning">{t.pending.pending}</Badge>} />
         {expired ? (
           <Banner tone="warning" title={t.pending.expiredTitle}>
@@ -629,16 +634,7 @@ function PendingMember({ family, invites, profile, confirm, closeDialog, share, 
             </Button>
           ) : null}
         </div>
-      </div>
-      {invite ? (
-        <ActionDock role="group" aria-label={t.common.mainAction}>
-          <Button size="lg" busy={renew.busy} icon={<ShareIcon />} onClick={() => void primary()}>
-            {expired ? t.pending.renew : t.pending.shareAgain}
-          </Button>
-        </ActionDock>
-      ) : null}
-      {rename.dialog}
-    </>
+    </Screen>
   );
 }
 
@@ -655,8 +651,20 @@ export function MemberPage() {
   const [dialog, setDialog] = useState<ConfirmSpec | null>(null);
   const [shared, setShared] = useState<{ name: string; url: string | null; validityDays?: number; title?: string } | null>(null);
 
-  if (profile.error) return <EmptyState role="alert" title={t.member.notFound} body={t.member.notFoundBody} actions={<Link className="mfp-button mfp-button--outline" to={routes.family.root()}>{t.common.backToFamily}</Link>} />;
-  if (!viewer || !summary.data || !members.data || !profile.data || (viewer.isAdmin && !invites.data)) return <ProgressBar label={t.common.loading} />;
+  if (profile.error) {
+    return (
+      <Screen centered topBar={<DetailBar title={t.member.notFound} />}>
+        <EmptyState role="alert" title={t.member.notFound} body={t.member.notFoundBody} actions={<Link className="mfp-button mfp-button--outline" to={routes.family.root()}>{t.common.backToFamily}</Link>} />
+      </Screen>
+    );
+  }
+  if (!viewer || !summary.data || !members.data || !profile.data || (viewer.isAdmin && !invites.data)) {
+    return (
+      <Screen centered>
+        <ProgressBar label={t.common.loading} />
+      </Screen>
+    );
+  }
 
   const shared$: Shared = {
     viewer,

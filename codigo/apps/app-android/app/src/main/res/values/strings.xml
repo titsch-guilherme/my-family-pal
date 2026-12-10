@@ -3,8 +3,8 @@
 <!-- app_name vem dos flavors (resValue). -->
 <resources>
     <string name="nav_home">Home</string>
-    <string name="nav_menu">Menu</string>
-    <string name="nav_workouts">Workouts</string>
+    <string name="nav_menu">Food</string>
+    <string name="nav_workouts">Health</string>
     <string name="nav_assistant">Assistant</string>
     <string name="nav_family">Family</string>
 </resources>

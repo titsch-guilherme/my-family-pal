@@ -2,7 +2,7 @@
 // `expanded` width, list-detail with the profile on the right (FamiliaAdaptativa). "Adicionar membro" sits in
 // the ActionDock for admins (decision 13 of the module's design).
 
-import { ActionDock, Avatar, avatarToneFor, Badge, EmptyState, IconButton, ProgressBar, TopBar, listItemClass, ListItemContent , Button } from '@mfp/ui';
+import { ActionDock, Avatar, avatarToneFor, Badge, Button, EmptyState, IconButton, ListItemContent, ProgressBar, Screen, TopBar, listItemClass, useWindowSizeClass } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useMatch } from 'react-router';
@@ -63,6 +63,7 @@ export function FamilyPage() {
   const rename = useAction(useCases.renameFamily);
   const [renaming, setRenaming] = useState(false);
   const detail = useMatch({ path: '/family/:section/*' });
+  const size = useWindowSizeClass();
 
   if (context.isPending) return <ProgressBar label={t.family.loading} />;
   if (context.error) {
@@ -76,20 +77,37 @@ export function FamilyPage() {
 
   return (
     <div className="mfp-list-detail" data-pane={detail ? 'detail' : 'list'}>
-      <section className="mfp-list-detail__list" aria-labelledby="family-title">
-        <TopBar
-          large
-          id="family-title"
-          overline={familyName}
-          title={t.family.title}
-          actions={
-            viewer.isAdmin ? (
-              <IconButton label={t.family.rename} onClick={() => setRenaming(true)}>
-                <EditIcon />
-              </IconButton>
-            ) : undefined
-          }
-        />
+      <Screen
+        className="mfp-list-detail__list"
+        aria-labelledby="family-title"
+        topBar={
+          <TopBar
+            large
+            id="family-title"
+            overline={familyName}
+            title={t.family.title}
+            actions={
+              viewer.isAdmin ? (
+                <IconButton label={t.family.rename} onClick={() => setRenaming(true)}>
+                  <EditIcon />
+                </IconButton>
+              ) : undefined
+            }
+          />
+        }
+        dock={
+          viewer.isAdmin ? (
+            <ActionDock aria-label={t.common.mainAction} role="group" withTabBar={size === 'compact'}>
+              <Link to={routes.family.add()} className="mfp-button mfp-button--primary mfp-button--lg">
+                <span className="mfp-button__icon" aria-hidden="true">
+                  <PlusIcon />
+                </span>
+                {t.family.add}
+              </Link>
+            </ActionDock>
+          ) : undefined
+        }
+      >
         {members.isPending ? <ProgressBar label={t.family.loading} /> : null}
         {error ? (
           <EmptyState
@@ -99,26 +117,16 @@ export function FamilyPage() {
             actions={httpStatus(error) === 403 ? undefined : <Button onClick={() => void members.refetch()}>{t.common.retry}</Button>}
           />
         ) : (
-          <div className="mfp-stack">
+          <>
             {viewer.isAdmin ? <p className="mfp-text-body-sm mfp-text-secondary">{t.family.adminHelp}</p> : null}
             <ul className="mfp-list" aria-label={t.family.listLabel}>
               {list.map((member) => (
                 <MemberRow key={member.memberId} member={member} viewer={viewer} invites={invites.data ?? []} />
               ))}
             </ul>
-          </div>
+          </>
         )}
-        {viewer.isAdmin ? (
-          <ActionDock aria-label={t.common.mainAction} role="group">
-            <Link to={routes.family.add()} className="mfp-button mfp-button--primary mfp-button--lg">
-              <span className="mfp-button__icon" aria-hidden="true">
-                <PlusIcon />
-              </span>
-              {t.family.add}
-            </Link>
-          </ActionDock>
-        ) : null}
-      </section>
+      </Screen>
       <section className="mfp-list-detail__detail">
         {detail ? <Outlet /> : <EmptyState illustration={<PeopleIcon />} title={t.family.chooseMember} body={t.family.chooseMemberBody} />}
       </section>

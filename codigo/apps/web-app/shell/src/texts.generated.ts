@@ -7,8 +7,8 @@ export const PT_BR = {
   },
   nav: {
     home: 'Início',
-    menu: 'Cardápio',
-    workouts: 'Treinos',
+    menu: 'Alimentação',
+    workouts: 'Saúde',
     assistant: 'Assistente',
     family: 'Família',
     account: 'Conta',
@@ -46,8 +46,8 @@ export const EN_US: Texts = {
   },
   nav: {
     home: 'Home',
-    menu: 'Menu',
-    workouts: 'Workouts',
+    menu: 'Food',
+    workouts: 'Health',
     assistant: 'Assistant',
     family: 'Family',
     account: 'Account',

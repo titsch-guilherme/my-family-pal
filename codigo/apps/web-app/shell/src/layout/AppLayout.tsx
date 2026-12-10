@@ -27,6 +27,9 @@ export function AppLayout() {
   const sizeClass = useWindowSizeClass();
   const { primary, secondary } = useNavItems();
   const expanded = sizeClass === 'large' || sizeClass === 'xlarge';
+  // TabBar only on the destinations themselves: detail screens (a member, add member) take the whole height in
+  // compact, with the back button in their TopBar (TabBar component, "Onde aparece").
+  const atDestination = [...primary, ...secondary].some((item) => pathname === item.to || pathname === `${item.to}/`);
 
   if (isBarePath(pathname)) {
     return (
@@ -55,11 +58,9 @@ export function AppLayout() {
         </nav>
       )}
       <main className="mfp-screen" id="conteudo">
-        <div className="mfp-screen__body">
-          <Outlet />
-        </div>
+        <Outlet />
       </main>
-      {sizeClass === 'compact' ? (
+      {sizeClass === 'compact' && atDestination ? (
         <nav className="mfp-tab-bar" aria-label={t.shell.mainNavigation}>
           {primary.map((item) => (
             <NavLink key={item.id} to={item.to} className="mfp-tab-bar__item" data-module={item.accent}>

@@ -7,7 +7,7 @@ export const PT_BR = {
     loadError: 'Não foi possível carregar',
   },
   nav: {
-    workouts: 'Treinos',
+    workouts: 'Saúde',
   },
   workouts: {
     skeletonBody: 'Exercícios e treinos. (esqueleto)',
@@ -23,7 +23,7 @@ export const EN_US: Texts = {
     loadError: "Couldn't load",
   },
   nav: {
-    workouts: 'Workouts',
+    workouts: 'Health',
   },
   workouts: {
     skeletonBody: 'Exercises and workouts. (skeleton)',

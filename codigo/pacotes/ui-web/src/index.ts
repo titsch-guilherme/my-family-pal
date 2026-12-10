@@ -75,6 +75,7 @@ export {
 export {
   ActionDock,
   NavigationRail,
+  Screen,
   TabBar,
   TopBar,
   type ActionDockProps,
@@ -83,6 +84,7 @@ export {
   type NavLinkRenderProps,
   type NavigationRailProps,
   type RenderNavLink,
+  type ScreenProps,
   type TabBarProps,
   type TopBarProps,
 } from './navigation.tsx';

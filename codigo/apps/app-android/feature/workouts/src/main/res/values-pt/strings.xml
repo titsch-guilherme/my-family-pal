@@ -3,5 +3,5 @@
 <resources>
     <string name="workouts_error">Não foi possível carregar. Tente de novo em instantes.</string>
 
-    <string name="workouts_title">Treinos</string>
+    <string name="workouts_title">Saúde</string>
 </resources>

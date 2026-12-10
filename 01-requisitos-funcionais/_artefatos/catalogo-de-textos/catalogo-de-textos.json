@@ -531,8 +531,8 @@
       "nota": "Nome do módulo: aba, item de navegação e título da tela."
     },
     "nav.menu": {
-      "en-US": "Menu",
-      "pt-BR": "Cardápio",
+      "en-US": "Food",
+      "pt-BR": "Alimentação",
       "destinos": [
         "android:app",
         "ios:app",
@@ -540,11 +540,11 @@
         "web:shell",
         "web:menu"
       ],
-      "nota": "Nome do módulo: aba, item de navegação e título da tela."
+      "nota": "Nome do destino: aba, item de navegação e título da tela (TabBar aprovada: Início, Alimentação, Saúde, Assistente, Família)."
     },
     "nav.workouts": {
-      "en-US": "Workouts",
-      "pt-BR": "Treinos",
+      "en-US": "Health",
+      "pt-BR": "Saúde",
       "destinos": [
         "android:app",
         "android:workouts",
@@ -556,7 +556,7 @@
       "chaves": {
         "android:workouts": "workouts_title"
       },
-      "nota": "Nome do módulo: aba, item de navegação e título da tela."
+      "nota": "Nome do destino: aba, item de navegação e título da tela (TabBar aprovada: Início, Alimentação, Saúde, Assistente, Família)."
     },
     "nav.assistant": {
       "en-US": "Assistant",

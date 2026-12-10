@@ -9,8 +9,8 @@ enum AppText {
     private static func pick(_ pt: String, _ en: String) -> String { portuguese ? pt : en }
 
     static var navHome: String { pick("Início", "Home") }
-    static var navMenu: String { pick("Cardápio", "Menu") }
-    static var navWorkouts: String { pick("Treinos", "Workouts") }
+    static var navMenu: String { pick("Alimentação", "Food") }
+    static var navWorkouts: String { pick("Saúde", "Health") }
     static var navAssistant: String { pick("Assistente", "Assistant") }
     static var navFamily: String { pick("Família", "Family") }
     static var navFoods: String { pick("Alimentos", "Foods") }

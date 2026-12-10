@@ -7,7 +7,7 @@ export const PT_BR = {
     loadError: 'Não foi possível carregar',
   },
   nav: {
-    menu: 'Cardápio',
+    menu: 'Alimentação',
   },
   menu: {
     skeletonBody: 'Cardápio semanal da família. (esqueleto)',
@@ -23,7 +23,7 @@ export const EN_US: Texts = {
     loadError: "Couldn't load",
   },
   nav: {
-    menu: 'Menu',
+    menu: 'Food',
   },
   menu: {
     skeletonBody: "The family's weekly menu. (skeleton)",

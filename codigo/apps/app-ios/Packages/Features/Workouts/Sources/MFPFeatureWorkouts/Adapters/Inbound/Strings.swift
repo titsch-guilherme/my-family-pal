@@ -8,6 +8,6 @@ enum T {
     nonisolated(unsafe) static var portuguese: Bool = Locale.preferredLanguages.first?.hasPrefix("pt") ?? false
     private static func pick(_ pt: String, _ en: String) -> String { portuguese ? pt : en }
 
-    static var workoutsTitle: String { pick("Treinos", "Workouts") }
+    static var workoutsTitle: String { pick("Saúde", "Health") }
     static var workoutsPlaceholderBody: String { pick("Exercícios e treinos.", "Exercises and workouts.") }
 }

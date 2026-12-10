@@ -11,3 +11,23 @@ body,
   height: 100%;
   margin: 0;
 }
+
+/* App frame. The reference sheet lays a screen out inside the prototype frame (`proto-screen`, fixed height);
+   in the app the window is the frame: the shell fills it, each pane is a column with the TopBar on top, the
+   body scrolling in between and the ActionDock anchored at the bottom (05-design/telas, revisão r01). */
+.mfp-shell { height: 100%; min-height: 0; }
+.mfp-shell > .mfp-screen { min-height: 0; overflow: hidden; }
+.mfp-shell > .mfp-tab-bar { grid-column: 1 / -1; }
+.mfp-pane { display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; }
+.mfp-pane > .mfp-top-bar, .mfp-pane > .mfp-action-dock { flex: none; }
+.mfp-list-detail { height: 100%; min-height: 0; }
+.mfp-list-detail__list, .mfp-list-detail__detail { height: 100%; min-height: 0; min-width: 0; }
+@media (min-width: 840px) {
+  .mfp-list-detail { gap: 0; }
+  .mfp-list-detail .mfp-list-detail__list { border-right: 1px solid var(--mfp-border-default); }
+}
+/* Detail screen on its own from medium up: bar and body share a centered 720 px column. */
+@media (min-width: 600px) {
+  .mfp-pane--centered > .mfp-top-bar,
+  .mfp-pane--centered > .mfp-screen__body { padding-inline: max(var(--mfp-space-6), calc((100% - 720px) / 2)); }
+}

@@ -2,6 +2,7 @@
 // (05-design/design-system/componentes/3-aprovado/<Name>/README.md). Navigation items are rendered by the caller's
 // router through `renderLink`, so the package does not depend on react-router.
 
+import type React from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
@@ -124,5 +125,41 @@ export function ActionDock({ withTabBar, overlay, className, children, ...rest }
     <div className={cx('mfp-action-dock', withTabBar && 'mfp-action-dock--with-tabbar', overlay && 'mfp-action-dock--overlay', className)} {...rest}>
       {children}
     </div>
+  );
+}
+
+export interface ScreenProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+  /** The pane's TopBar: stays at the top while the body scrolls. */
+  readonly topBar?: ReactNode;
+  /** The pane's ActionDock: anchored to the bottom of the pane, never scrolls with the content. */
+  readonly dock?: ReactNode;
+  /** Form column (`size-form-max`, centered). */
+  readonly form?: boolean;
+  /** Detail screen opened on its own: centered 720 px column from medium up (bar and body together). */
+  readonly centered?: boolean;
+  /** Overlays (dialogs, sheets) that belong to the pane but live outside the scrolling body. */
+  readonly overlays?: ReactNode;
+  /** Space between the body's blocks: `space-3` (lists) by default, `space-4` on detail screens, `space-5` on forms. */
+  readonly gap?: 3 | 4 | 5;
+  /** Renders the body as this element (e.g. a `<form>` whose submit button sits in the dock). */
+  readonly bodyAs?: 'div' | 'form';
+  readonly bodyProps?: HTMLAttributes<HTMLElement> & { readonly onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void; readonly id?: string };
+}
+
+/**
+ * One pane of an app screen, as the approved prototypes lay it out: TopBar fixed on top, body that scrolls
+ * (`mfp-screen__body`: compact margin, space-3 between blocks) and ActionDock anchored at the bottom.
+ */
+export function Screen({ topBar, dock, form, centered, overlays, gap, bodyAs = 'div', bodyProps, className, children, ...rest }: ScreenProps) {
+  const Body = bodyAs as 'div';
+  return (
+    <section className={cx('mfp-pane', centered && 'mfp-pane--centered', className)} {...rest}>
+      {topBar}
+      <Body {...(bodyProps as HTMLAttributes<HTMLDivElement>)} className={cx('mfp-screen__body', form && 'mfp-screen__body--form')} style={gap ? { gap: `var(--mfp-space-${gap})` } : undefined}>
+        {children}
+      </Body>
+      {dock}
+      {overlays}
+    </section>
   );
 }

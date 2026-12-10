@@ -8,7 +8,7 @@ export function WorkoutsPage() {
   if (isPending) return <p role="status">{t.common.loading}</p>;
   if (isError) return <EmptyState role="alert" tone="danger" title={t.common.loadError} />;
   return (
-    <section aria-labelledby="workouts-title" className="mfp-stack">
+    <section aria-labelledby="workouts-title" className="mfp-screen__body">
       <h1 id="workouts-title" className="mfp-text-h1">
         {t.nav.workouts}
       </h1>

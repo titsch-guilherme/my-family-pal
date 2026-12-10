@@ -1,7 +1,7 @@
 // Adicionar membro (RF-IDF-CONVITE-001/-015, RF-IDF-MEMBRO-001): name + "É dependente". Adult: creates the
 // invite and opens "Copiar link" (the web-app has no system share sheet). Dependent: adds the profile and opens it.
 
-import { ActionDock, Banner, Button, Checkbox, Field, useSnackbar } from '@mfp/ui';
+import { ActionDock, Banner, Button, Checkbox, Field, Screen, useSnackbar } from '@mfp/ui';
 import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
@@ -43,16 +43,38 @@ export function AddMemberPage() {
   };
 
   return (
-    <>
-      <DetailBar title={t.add.title} />
-      <form
-        className="mfp-screen__body--form mfp-stack"
-        style={{ ['--mfp-stack-gap' as string]: 'var(--mfp-space-5)' }}
-        onSubmit={(event) => {
+    <Screen
+      form
+      gap={5}
+      topBar={<DetailBar title={t.add.title} />}
+      bodyAs="form"
+      bodyProps={{
+        id: 'add-member-form',
+        onSubmit: (event) => {
           event.preventDefault();
           if (isValidName(name) && !busy) void submit();
+        },
+      }}
+      dock={
+        <ActionDock role="group" aria-label={t.common.mainAction}>
+          <Button type="submit" form="add-member-form" size="lg" disabled={!isValidName(name) || busy} busy={busy} icon={!dependent && !busy ? <ShareIcon /> : undefined}>
+            {busy ? t.add.submitting : dependent ? t.add.submitDependent : t.add.submitAdult}
+          </Button>
+        </ActionDock>
+      }
+      overlays={
+      <ShareInviteDialog
+        open={!!invite}
+        name={normalizeName(name)}
+        url={invite?.url ?? null}
+        validityDays={invite?.validityDays ?? 7}
+        onClose={() => {
+          snackbar({ text: t.family.afterShare(normalizeName(name)) });
+          navigate(routes.family.root(), { replace: true });
         }}
-      >
+      />
+      }
+    >
         {error ? (
           <Banner tone="danger" role="alert">
             {problemCode(error) === 'invalid-name' ? t.common.nameInvalid : dependent ? t.add.errorDependent : t.add.errorAdult}
@@ -82,22 +104,6 @@ export function AddMemberPage() {
             .
           </Banner>
         ) : null}
-        <ActionDock role="group" aria-label={t.common.mainAction}>
-          <Button type="submit" size="lg" disabled={!isValidName(name) || busy} busy={busy} icon={!dependent && !busy ? <ShareIcon /> : undefined}>
-            {busy ? t.add.submitting : dependent ? t.add.submitDependent : t.add.submitAdult}
-          </Button>
-        </ActionDock>
-      </form>
-      <ShareInviteDialog
-        open={!!invite}
-        name={normalizeName(name)}
-        url={invite?.url ?? null}
-        validityDays={invite?.validityDays ?? 7}
-        onClose={() => {
-          snackbar({ text: t.family.afterShare(normalizeName(name)) });
-          navigate(routes.family.root(), { replace: true });
-        }}
-      />
-    </>
+    </Screen>
   );
 }

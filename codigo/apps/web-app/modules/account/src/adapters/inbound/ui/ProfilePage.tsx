@@ -1,6 +1,6 @@
 // `/account/profile`: with a family, the profile is the member profile of the family module; without one,
 // this screen keeps "Sair da conta" (RF-IDF-AUTH-008) and "Excluir conta" (RF-IDF-AUTH-010) reachable.
-import { Avatar, Banner, Button, Card, Dialog, ProgressBar, TopBar } from '@mfp/ui';
+import { Avatar, Banner, Button, Card, Dialog, ProgressBar, Screen, TopBar } from '@mfp/ui';
 import { useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { isHttpError } from '@mfp/web-networking';
@@ -45,9 +45,7 @@ export function ProfilePage() {
   };
 
   return (
-    <>
-      <TopBar title={t.profile.title} />
-      <div className="mfp-stack" style={{ ['--mfp-stack-gap' as string]: 'var(--mfp-space-4)' }}>
+    <Screen centered gap={4} topBar={<TopBar title={t.profile.title} />}>
         <Card>
           <div className="mfp-card__header">
             <Avatar name={name} size="lg" />
@@ -75,7 +73,6 @@ export function ProfilePage() {
             {t.profile.deleteAccount}
           </Button>
         </div>
-      </div>
       <Dialog
         open={step === 'sign-out'}
         title={t.profile.signOutTitle}
@@ -126,6 +123,6 @@ export function ProfilePage() {
           </>
         }
       />
-    </>
+    </Screen>
   );
 }

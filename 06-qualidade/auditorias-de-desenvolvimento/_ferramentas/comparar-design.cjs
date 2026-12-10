@@ -207,7 +207,10 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, D
     const protoPng = path.join(saida, `proto-${chave}.png`);
     if (!cacheProto.has(chave)) {
       const [w, h] = TAMANHOS[tamanho];
-      const page = await ctxProto.newPage({ viewport: { width: w + 80, height: h + 400 } });
+      // BrowserContext.newPage() não aceita opções: o viewport vai à parte. Sem isso o protótipo abre em 1280 px e as
+      // regras @media (min-width: 600px) da folha de referência valem até no tamanho compacto (margens de 24 px).
+      const page = await ctxProto.newPage();
+      await page.setViewportSize({ width: w + 80, height: h + 400 });
       const q = new URLSearchParams({ state: estado, size: tamanho, theme: tema });
       await page.goto(url.pathToFileURL(proto).href + '?' + q.toString(), { waitUntil: 'load' });
       const el = page.locator('.proto-screen').first();

@@ -3,8 +3,8 @@
 <!-- app_name vem dos flavors (resValue). -->
 <resources>
     <string name="nav_home">Início</string>
-    <string name="nav_menu">Cardápio</string>
-    <string name="nav_workouts">Treinos</string>
+    <string name="nav_menu">Alimentação</string>
+    <string name="nav_workouts">Saúde</string>
     <string name="nav_assistant">Assistente</string>
     <string name="nav_family">Família</string>
 </resources>

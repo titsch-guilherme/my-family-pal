@@ -94,7 +94,7 @@ describe('shell', () => {
 
   it('um remote fora do ar não derruba o shell', async () => {
     await renderShell('/menu', { broken: ['menu'] });
-    expect((await screen.findByRole('alert')).textContent).toContain('Cardápio indisponível');
+    expect((await screen.findByRole('alert')).textContent).toContain('Alimentação indisponível');
     expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy();
     expect(screen.getByRole('navigation', { name: 'Navegação principal' })).toBeTruthy();
   });
@@ -134,7 +134,7 @@ describe('shell em en-US (idioma primário, RNF-I18N-001)', () => {
     expect(await screen.findByRole('button', { name: 'Continue with Google' })).toBeTruthy();
     cleanup();
     await renderShell('/menu', { broken: ['menu'] });
-    expect((await screen.findByRole('alert')).textContent).toContain('Menu is unavailable right now');
+    expect((await screen.findByRole('alert')).textContent).toContain('Food is unavailable right now');
     expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy();
     expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeTruthy();
   });
