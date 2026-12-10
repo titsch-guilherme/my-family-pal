@@ -12,7 +12,7 @@ describe('RF-IDF-AUTH-005 Destino após o login', () => {
       userId: PEOPLE.guilherme.userId,
       displayName: 'Guilherme Silva',
       family: { familyId, name: 'Família de Guilherme', memberId: guilhermeId, kind: 'adult', role: 'admin' },
-      termsAcceptedVersion: 'terms-draft-2026-12',
+      termsAcceptedVersion: 'terms-0.1+privacy-0.1',
     });
   });
 

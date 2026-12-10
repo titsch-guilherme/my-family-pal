@@ -29,7 +29,7 @@ Registros: 42 de 42 RFs; a revalidar: 0.
 |---|---|---|---|---|---|
 | RF-LND-LEGAL-001 | Política de privacidade pública | automatizado | 20/20 | E2 2026-12-09 `8996395` Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS): passou | [RF-LND-LEGAL-001.md](conteudo-legal/RF-LND-LEGAL-001.md) |
 | RF-LND-LEGAL-002 | Termos de uso públicos | automatizado | 9/9 | E2 2026-12-09 `8996395` Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS): passou | [RF-LND-LEGAL-002.md](conteudo-legal/RF-LND-LEGAL-002.md) |
-| RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | em andamento | 3/6 | E1 2026-12-08 `e2b9264` Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`): passou (landing-page) | [RF-LND-LEGAL-003.md](conteudo-legal/RF-LND-LEGAL-003.md) |
+| RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | em andamento | 6/6 | E2 2026-12-09 `(este c` Local macOS, Node 26, `pnpm --filter @mfp/servico-identidade-familia-command test`: passou (id-fam) | [RF-LND-LEGAL-003.md](conteudo-legal/RF-LND-LEGAL-003.md) |
 | RF-LND-LEGAL-004 | Página pública de exclusão de conta | automatizado | 10/10 | E2 2026-12-09 `8996395` Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS): passou | [RF-LND-LEGAL-004.md](conteudo-legal/RF-LND-LEGAL-004.md) |
 | RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | automatizado | 12/12 | E2 2026-12-09 `8996395` Local macOS: Vitest (web-app e pacotes), Gradle JVM (Android), swift test (iOS): passou | [RF-LND-LEGAL-005.md](conteudo-legal/RF-LND-LEGAL-005.md) |
 

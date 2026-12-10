@@ -9,6 +9,8 @@ export interface Container {
   readonly config: Config;
   readonly handlers: QueryHandlers;
   readonly project: Projector;
+  /** Read model, also used by the Cognito pre-token trigger. */
+  readonly views: ReadModelRepository;
 }
 
 export interface Overrides {
@@ -57,5 +59,6 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     config,
     handlers: createQueryHandlers(views, overrides.clock ?? systemClock, { inviteBaseUrl: config.inviteBaseUrl, opener }),
     project: createProjector(source, views),
+    views,
   };
 };

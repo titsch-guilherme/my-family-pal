@@ -74,7 +74,7 @@ public struct FamilyError: Error, Equatable, Sendable {
 public let nameMaxLength = 60
 
 /// Versão dos Termos de Uso e da Política de Privacidade aceita ao criar a conta (PQ-051: textos a definir).
-public let currentTermsVersion = "terms-draft-2026-12"
+public let currentTermsVersion = "terms-0.1+privacy-0.1"
 
 public enum FamilyRules {
     public static func normalizeName(_ value: String) -> String {

@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-LND
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # Fila de `app-ios` — 06-landing-page
@@ -31,6 +31,6 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-LND-LEGAL-001 | Política de privacidade pública | [spec](../conteudo-legal/RF-LND-LEGAL-001/app-ios.md) | a fazer | pronta |  |
-| 2 | RF-LND-LEGAL-002 | Termos de uso públicos | [spec](../conteudo-legal/RF-LND-LEGAL-002/app-ios.md) | a fazer | pronta |  |
-| 3 | RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | [spec](../conteudo-legal/RF-LND-LEGAL-005/app-ios.md) | a fazer | pronta |  |
+| 1 | RF-LND-LEGAL-001 | Política de privacidade pública | [spec](../conteudo-legal/RF-LND-LEGAL-001/app-ios.md) | implementada | pronta |  |
+| 2 | RF-LND-LEGAL-002 | Termos de uso públicos | [spec](../conteudo-legal/RF-LND-LEGAL-002/app-ios.md) | implementada | pronta |  |
+| 3 | RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | [spec](../conteudo-legal/RF-LND-LEGAL-005/app-ios.md) | implementada | pronta |  |

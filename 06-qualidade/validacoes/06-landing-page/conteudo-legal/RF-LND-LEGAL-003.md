@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/
 afeta: [landing-page, servico-identidade-familia]
 rf: RF-LND-LEGAL-003
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # Validação — RF-LND-LEGAL-003 Versão e data de vigência dos textos legais
@@ -42,11 +42,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Versão visível | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-legal.test.tsx` | Local (Vitest) | E1 | passou |
-| C01 Versão visível | id-fam |  |  |  |  |  |
+| C01 Versão visível | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-lnd-legal-003.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Mesma versão nos canais | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-legal.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Mesma versão nos canais | id-fam |  |  |  |  |  |
+| C02 Mesma versão nos canais | id-fam | unidade (fonte única `@mfp/contracts/legal/legal-versions.json` + constantes Android/iOS) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-lnd-legal-003.test.ts` | Local (Vitest) | E2 | passou |
 | C03 Resumo das mudanças | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/rf-lnd-legal.test.tsx` | Local (Vitest) | E1 | passou |
-| C03 Resumo das mudanças | id-fam |  |  |  |  |  |
+| C03 Resumo das mudanças | id-fam | — | N/A — o resumo é conteúdo da landing; o serviço só registra a versão aceita | — | — | — |
 
 ## 2. Execuções
 
@@ -55,6 +55,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-08 | `e2b9264` | Local macOS, Node 26, `pnpm --filter @mfp/landing-page test` (+ `@mfp/web-consent`) | passou (landing-page) | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
+| E2 | 2026-12-09 | (este commit) | Local macOS, Node 26, `pnpm --filter @mfp/servico-identidade-familia-command test` | passou (id-fam) | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 
 ## 3. RNF verificados junto
 

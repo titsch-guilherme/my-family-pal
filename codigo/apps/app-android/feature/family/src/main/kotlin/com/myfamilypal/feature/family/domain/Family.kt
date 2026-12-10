@@ -44,7 +44,7 @@ data class Viewer(val familyId: String, val memberId: String, val isAdmin: Boole
 const val NAME_MAX_LENGTH = 60
 
 /** Versão dos Termos de Uso e da Política de Privacidade aceita ao criar a conta (PQ-051: textos a definir). */
-const val CURRENT_TERMS_VERSION = "terms-draft-2026-12"
+const val CURRENT_TERMS_VERSION = "terms-0.1+privacy-0.1"
 
 object FamilyRules {
     fun normalizeName(value: String): String = value.trim().replace(Regex("\\s+"), " ")

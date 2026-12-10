@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-INICIO-004
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial]
 afeta: [landing-page]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # RF-LND-INICIO-004 — Como funciona em 3 passos

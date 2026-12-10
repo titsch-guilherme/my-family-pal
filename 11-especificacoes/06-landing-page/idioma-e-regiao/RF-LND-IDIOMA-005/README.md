@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-IDIOMA-005
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/idioma-e-regiao]
 afeta: [web-app, landing-page]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # RF-LND-IDIOMA-005 — Idioma levado ao app
@@ -17,7 +17,7 @@ Requisito: [RF-LND-IDIOMA-005](../../../../01-requisitos-funcionais/06-landing-p
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 | `landing-page` | [landing-page.md](landing-page.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)

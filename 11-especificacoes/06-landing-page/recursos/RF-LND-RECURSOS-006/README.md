@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-RECURSOS-006
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/recursos]
 afeta: [web-app, landing-page]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # RF-LND-RECURSOS-006 — Chamada para obter o app no fim da página
@@ -17,7 +17,7 @@ Requisito: [RF-LND-RECURSOS-006](../../../../01-requisitos-funcionais/06-landing
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 | `landing-page` | [landing-page.md](landing-page.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)

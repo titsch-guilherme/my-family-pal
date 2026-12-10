@@ -1,0 +1,31 @@
+import type { EnvConfig } from './_schema.ts';
+
+const origin = 'https://dev.my-family-pal.com';
+
+export const dev: EnvConfig = {
+  name: 'dev',
+  account: process.env.MFP_AWS_ACCOUNT_DEV ?? process.env.CDK_DEFAULT_ACCOUNT ?? '',
+  region: 'us-east-1',
+  domain: { origin, cognitoPrefix: 'mfp-dev-auth' },
+  auth: {
+    restrictToAllowlist: true,
+    allowlistParameter: '/mfp/dev/auth/allowed-emails',
+    googleClientId: '969619362715-rsgji82blmf49ahmn4t7q6vmksrr83rc.apps.googleusercontent.com',
+    googleClientSecretName: 'mfp/dev/identity/google-client-secret',
+    callbacks: {
+      // Local web-app against dev (ADR-0035 profile `--against dev`) plus the environment's own origin.
+      web: [`${origin}/app/auth/callback`, 'http://localhost:4000/app/auth/callback'],
+      // HTTPS App Link / universal link of the environment; the custom scheme is the documented fallback.
+      android: [`${origin}/app/auth/callback/android`, 'com.myfamilypal.app.dev:/oauth2redirect'],
+      ios: [`${origin}/app/auth/callback/ios`, 'com.myfamilypal.app.dev:/oauth2redirect'],
+    },
+    logouts: {
+      web: [`${origin}/app/`, 'http://localhost:4000/app/'],
+      android: ['com.myfamilypal.app.dev:/signout'],
+      ios: ['com.myfamilypal.app.dev:/signout'],
+    },
+  },
+  api: { corsOrigins: [origin, 'http://localhost:4000'] },
+  data: { retainOnDelete: false, pointInTimeRecovery: false, deletionProtection: false },
+  observability: { logRetentionDays: 14 },
+};

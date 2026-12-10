@@ -15,7 +15,7 @@ public struct AccountContext: Equatable, Sendable {
 }
 
 /// Versão dos Termos de Uso e da Política de Privacidade aceita ao criar a conta (PQ-051: textos a definir).
-public let currentTermsVersion = "terms-draft-2026-12"
+public let currentTermsVersion = "terms-0.1+privacy-0.1"
 
 /// Para onde a pessoa vai depois do login (RF-IDF-AUTH-005).
 public enum StartDestination: Equatable, Sendable { case terms, createFamily, home }

@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-LND-LEGAL-003-servico-identidade-familia
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-LND-LEGAL-003
@@ -8,7 +8,7 @@ componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [servico-identidade-familia]
 base: 605a40bed494530d
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # RF-LND-LEGAL-003 · servico-identidade-familia — Versão e data de vigência dos textos legais
@@ -94,3 +94,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-09 | status a fazer → implementada |  |

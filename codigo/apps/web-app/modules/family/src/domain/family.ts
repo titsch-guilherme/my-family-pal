@@ -1,6 +1,7 @@
 // Read models and pure rules of the family screens (01-identidade-e-familia). Shapes follow the published
 // contracts in codigo/contratos/family/queries; no React, HTTP or browser here (R2).
 
+import LEGAL from '@mfp/contracts/legal/legal-versions.json' with { type: 'json' };
 export type MemberKind = 'adult' | 'dependent';
 export type MemberRole = 'admin' | 'member';
 export type MemberStatus = 'active' | 'pending';
@@ -77,7 +78,8 @@ export interface InviteLink {
 export const NAME_MAX_LENGTH = 60;
 
 /** Version of the Terms of Use and Privacy Policy accepted when an account is created (RF-IDF-AUTH-011; PQ-051). */
-export const CURRENT_TERMS_VERSION = 'terms-draft-2026-12';
+/** Version of the legal texts accepted at the first access (RN-IDF-AUTH-011), the one the landing publishes (RN-LND-LEGAL-004). */
+export const CURRENT_TERMS_VERSION: string = LEGAL.acceptanceVersion;
 
 /** RN-IDF-MEMBRO-009/RN-IDF-FAMILIA-004: required, 1-60 characters after trimming. */
 export const normalizeName = (value: string): string => value.trim().replace(/\s+/g, ' ');

@@ -2,7 +2,7 @@
 id: ESP-FILA-ID-FAM-LND
 status: gerado
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # Fila de `servico-identidade-familia` — 06-landing-page
@@ -15,4 +15,4 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | [spec](../conteudo-legal/RF-LND-LEGAL-003/servico-identidade-familia.md) | a fazer | pronta |  |
+| 1 | RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | [spec](../conteudo-legal/RF-LND-LEGAL-003/servico-identidade-familia.md) | implementada | pronta |  |

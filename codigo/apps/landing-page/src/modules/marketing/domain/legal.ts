@@ -3,6 +3,7 @@
 // flagged as a draft until approved (RN-LND-LEGAL-002). Version and effective date are the same the app records
 // when a person accepts (RN-LND-LEGAL-004); both languages carry the same version (RN-LND-LEGAL-003).
 
+import LEGAL from '@mfp/contracts/legal/legal-versions.json' with { type: 'json' };
 import type { Localized } from './locale.ts';
 
 export type LegalDocId = 'privacy' | 'terms';
@@ -15,11 +16,8 @@ export interface LegalVersion {
   readonly draft: boolean;
 }
 
-/** Single source of the published versions. Bump together with the acceptance version in the app (RN-IDF-AUTH-011). */
-export const LEGAL_VERSIONS: Readonly<Record<LegalDocId, LegalVersion>> = {
-  privacy: { version: '0.1', effective: '2026-12-08', draft: true },
-  terms: { version: '0.1', effective: '2026-12-08', draft: true },
-};
+/** Published versions, from the single source in `@mfp/contracts/legal` (also the acceptance version, RN-IDF-AUTH-011). */
+export const LEGAL_VERSIONS: Readonly<Record<LegalDocId, LegalVersion>> = { privacy: LEGAL.privacy, terms: LEGAL.terms };
 
 export interface LegalSection {
   /** Stable anchor, English and identical in both languages (RN-LND-LEGAL-007). */

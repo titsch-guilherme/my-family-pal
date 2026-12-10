@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-COOKIES-003
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/consentimento-de-cookies]
 afeta: [landing-page]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # RF-LND-COOKIES-003 — Medição só depois do consentimento

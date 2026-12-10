@@ -9,7 +9,7 @@ import com.myfamilypal.core.common.MfpResult
 data class AccountContext(val userId: String, val displayName: String, val familyName: String?, val memberId: String? = null)
 
 /** Versão dos Termos de Uso e da Política de Privacidade aceita ao criar a conta (PQ-051: textos a definir). */
-const val CURRENT_TERMS_VERSION = "terms-draft-2026-12"
+const val CURRENT_TERMS_VERSION = "terms-0.1+privacy-0.1"
 
 /** Para onde a pessoa vai depois do login (RF-IDF-AUTH-005). */
 enum class StartDestination { Terms, CreateFamily, Home }

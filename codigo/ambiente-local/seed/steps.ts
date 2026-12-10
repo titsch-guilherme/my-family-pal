@@ -19,7 +19,7 @@ export interface SeedStep {
 }
 
 /** Version of the terms the seed accepts (servico-identidade-familia `TERMS_VERSION`, default). */
-export const SEED_TERMS_VERSION = 'terms-draft-2026-12';
+export const SEED_TERMS_VERSION = 'terms-0.1+privacy-0.1';
 
 const family = (command: string) => `/api/family/v1/commands/${command}`;
 const tokenOf = (result: Record<string, unknown>) => String(result.url ?? '').split('/invite/')[1] ?? '';

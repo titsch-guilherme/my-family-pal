@@ -1,5 +1,5 @@
 // Empacotamento Lambda: um bundle ESM por função, Node 26, arm64 (ADR-0006/0033).
-// Uso: `pnpm build` -> dist/query-api/index.mjs e dist/projector/index.mjs. Zip e publicação ficam no IaC/CI.
+// Uso: `pnpm build` -> dist/query-api/, dist/projector/ e dist/cognito-triggers/ (index.mjs). Zip e publicação ficam no IaC/CI.
 import { build } from 'esbuild';
 
 const banner = [
@@ -14,6 +14,7 @@ const banner = [
 const functions = {
   'query-api': 'src/main/lambda.ts',
   projector: 'src/main/projector-lambda.ts',
+  'cognito-triggers': 'src/main/cognito-lambda.ts',
 } as const;
 
 for (const [name, entry] of Object.entries(functions)) {

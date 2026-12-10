@@ -323,7 +323,7 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 |---|---|---|---|---|---|---|---|
 | RF-LND-LEGAL-001 | Política de privacidade pública | land, and, ios, web | — | RNF-PRIV-011, RNF-PRIV-015, RNF-LANDING-SEO-001 | — | LandingPrivacidade | AUT 20/20 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-001.md)) |
 | RF-LND-LEGAL-002 | Termos de uso públicos | land, and, ios, web | — | RNF-PRIV-011 | — | LandingPrivacidade (modelo) | AUT 9/9 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-002.md)) |
-| RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | land, id-fam | — | RNF-PRIV-011, RNF-I18N-003 | — | LandingPrivacidade | EA 3/6 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-003.md)) |
+| RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | land, id-fam | — | RNF-PRIV-011, RNF-I18N-003 | — | LandingPrivacidade | EA 6/6 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-003.md)) |
 | RF-LND-LEGAL-004 | Página pública de exclusão de conta | land, web | — (exclusão por CMD-DeleteUserAccount no web-app, RF-IDF-AUTH-010) | RNF-PRIV-006, RNF-PRIV-012 | ADR-0015 | LandingExcluirConta | AUT 10/10 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-004.md)) |
 | RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | land, and, ios, web | — | RNF-PRIV-011, RNF-LANDING-COMPAT-001, RNF-I18N-010 | ADR-0003 | n/p | AUT 12/12 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-005.md)) |
 

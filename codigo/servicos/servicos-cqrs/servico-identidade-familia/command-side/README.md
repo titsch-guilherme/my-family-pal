@@ -63,7 +63,7 @@ Os schemas das rotas são os JSON publicados em `codigo/contratos/family/command
 | `SERVICE_ENV` | `local` | `local`/`test`/`dev`/`prod`; `STORE=memory` e `x-dev-actor` só em `local`/`test` |
 | `STORE` | `memory` (local/test), `dynamodb` (demais) | adaptadores |
 | `TABLE_NAME` | — | tabela `-write` (obrigatória com `dynamodb`) |
-| `TERMS_VERSION` | `terms-draft-2026-12` | versão vigente dos termos (RN-IDF-AUTH-011) |
+| `TERMS_VERSION` | `terms-0.1+privacy-0.1` | versão vigente dos termos (RN-IDF-AUTH-011) |
 | `INVITE_BASE_URL` | por ambiente (`https://my-family-pal.com`, `https://dev.my-family-pal.com`, local `http://localhost:4000`) | origem do link do convite |
 | `TOKEN_CIPHER` | `local` (só local/test) ou `kms` (padrão fora de local/test) | cifra do token do convite (ADR-0038) |
 | `INVITE_TOKEN_KMS_KEY_ID` | `alias/mfp-<env>-identidade-familia-invite-token` | chave KMS; o papel do command side precisa de `kms:Encrypt` |

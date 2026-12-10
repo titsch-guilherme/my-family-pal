@@ -175,7 +175,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
             ? { familyId: family.familyId, name: family.name, memberId: member.memberId, kind: member.kind, role: member.kind === 'adult' ? member.role : null }
             : null,
         guardianOf: family && member && isAdmin(member) ? family.members.filter((m) => m.kind === 'dependent').map((m) => m.memberId) : [],
-        termsAcceptedVersion: 'terms-draft-2026-12',
+        termsAcceptedVersion: 'terms-0.1+privacy-0.1',
       };
       return context;
     },
@@ -391,7 +391,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
     },
     async registerUserAccount(termsVersion) {
       await wait();
-      if (termsVersion !== 'terms-draft-2026-12') fail(422, 'terms-version-outdated');
+      if (termsVersion !== 'terms-0.1+privacy-0.1') fail(422, 'terms-version-outdated');
       if (!state.users.has(state.currentUserId)) {
         state.users.set(state.currentUserId, { userId: state.currentUserId, name: 'Pessoa de Teste', email: 'pessoa@example.test' });
       }

@@ -2,7 +2,7 @@
 // Roda via Vitest (`pnpm --filter @mfp/landing-page lint`).
 //
 //  L1 módulo (`marketing`, `invite-fallback`) não importa outro módulo nem sai da própria pasta (exceto via pacotes);
-//  L2 `domain/` só importa `domain/` (sem React, HTTP, pacotes) e não usa fetch/DOM/storage;
+//  L2 `domain/` só importa `domain/` (sem React, HTTP, pacotes; exceção: dados JSON de `@mfp/contracts`) e não usa fetch/DOM/storage;
 //  L3 `application/` só importa `domain/` e `application/`;
 //  L4 `adapters/outbound/` não importa UI (`adapters/inbound/`) nem `di/`;
 //  L5 módulos não importam `app/` nem os entry points (a dependência vai de `app/` para os módulos);
@@ -74,7 +74,7 @@ export function checkSources(files: readonly SourceFile[]): Violation[] {
         add(target.startsWith('src/app/') || target.startsWith('src/entry') ? 'L5' : 'L1', file.path, `caminho sai do módulo: ${spec}`);
       }
       if (layer === 'domain') {
-        if (!relative) add('L2', file.path, `domain importa pacote: ${spec}`);
+        if (!relative && !/^@mfp\/contracts\/.+\.json$/.test(spec)) add('L2', file.path, `domain importa pacote: ${spec}`);
         else if (target && !target.startsWith(`${moduleRoot}domain/`)) add('L2', file.path, `domain importa fora de domain: ${spec}`);
       }
       if (layer === 'application') {

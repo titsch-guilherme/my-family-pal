@@ -1,3 +1,4 @@
+import LEGAL from '@mfp/contracts/legal/legal-versions.json' with { type: 'json' };
 export type StoreKind = 'memory' | 'dynamodb';
 
 export interface Config {
@@ -21,7 +22,8 @@ export interface Config {
 }
 
 /** Placeholder version until the texts exist (PQ-051); the clients send the version they showed. */
-export const DEFAULT_TERMS_VERSION = 'terms-draft-2026-12';
+/** Acceptance version of the legal texts the landing publishes (RN-LND-LEGAL-004), single source in `@mfp/contracts`. */
+export const DEFAULT_TERMS_VERSION: string = LEGAL.acceptanceVersion;
 
 const INVITE_ORIGINS: Readonly<Record<string, string>> = {
   prod: 'https://my-family-pal.com',
