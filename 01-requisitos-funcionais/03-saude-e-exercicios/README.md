@@ -1,14 +1,15 @@
 ---
 id: MOD-SAU
-status: rascunho
+status: aprovado
 deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 98-prompt/2026-12-09-001-treinos-expandidos.md, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
 atualizado: 2026-12-10
+aprovado_em: 2026-12-10   # revisão r03 do módulo 03
 ---
 
 # 03-saude-e-exercicios
 
-> **Em revisão.** A revisão do módulo, adiada em 2026-12-07 (`09-memoria-multi-sessao/decisoes-adiadas.md`, ADI-006), começou em 2026-12-09 (rodada r01, `10-revisoes-de-requisitos/03-saude-e-exercicios`). Todas as perguntas em aberto do módulo foram decididas nessa rodada.
+> **Módulo aprovado** na rodada `2026-12-10-r03` de `10-revisoes-de-requisitos/03-saude-e-exercicios` (47 RFs, 5 capacidades, perguntas em aberto, ADRs, artefatos, componentes, telas e fluxos de treino). A revisão, adiada em 2026-12-07 (ADI-006), foi feita em três rodadas (r01 e r02 em 2026-12-09, r03 em 2026-12-10).
 
 Módulo de saúde e exercícios (fase `VIS-FASE-2` do roadmap): treinos, objetivos e registro de progresso (peso, medidas) de cada membro.
 
@@ -131,4 +132,4 @@ Todas as perguntas estão decididas: as de 2026-12-07 na revisão da iteração 
 | SAU-P-22 | Dá para copiar um treino ou plano para outro membro da família (ex.: o casal segue o mesmo plano; o responsável adapta um plano para o filho)? | **Decidido em 2026-12-09 (revisão r01):** sim, cópia independente (mudanças posteriores não se propagam), dentro das permissões de quem copia; o histórico não é copiado | `RF-SAU-TREINO-016`, `RN-SAU-TREINO-016` |
 | SAU-P-23 | Duas pessoas da família podem treinar juntas na mesma sessão, num só aparelho? | **Decidido em 2026-12-09 (revisão r01):** fora desta fase: cada um registra a própria sessão | escopo |
 | SAU-P-24 | O que acontece com uma sessão em andamento se o app fecha, o aparelho fica sem rede ou a pessoa esquece de concluir? | **Decidido em 2026-12-09 (revisão r01):** a sessão fica salva no aparelho e é retomada ao abrir; sem atividade por 6 horas, o app oferece concluir com o que foi registrado ou descartar; nada é perdido sem a escolha da pessoa. Como cada app guarda dados no aparelho e executa em segundo plano fica em ADRs: [ADR-0038](../../03-arquitetura/01-sistema/02-decisoes-adr/0038-armazenamento-local-nos-apps.md) e [ADR-0039](../../03-arquitetura/01-sistema/02-decisoes-adr/0039-execucao-em-segundo-plano-nos-apps.md) | `RF-SAU-EXECUCAO-009`, `RN-SAU-EXECUCAO-010` |
-| SAU-P-25 | O app calcula o % de gordura corporal a partir das dobras? | **Sugestão:** sim, só para adultos (18+), pelas equações de Jackson e Pollock (3 ou 7 dobras) e de Siri, arredondado a 0,1% e sempre exibido como "estimado"; pede sexo e idade se o perfil não tiver; sem estimativa para dependentes e sem interpretação de saúde | `RF-SAU-PROGRESSO-008`, `RN-SAU-PROGRESSO-010` |
+| SAU-P-25 | O app calcula o % de gordura corporal a partir das dobras? | **Decidido em 2026-12-10 (revisão r03):** sim, só para adultos (18+), pelas equações de Jackson e Pollock (3 ou 7 dobras) e de Siri, arredondado a 0,1% e sempre exibido como "estimado"; pede sexo e idade se o perfil não tiver; sem estimativa para dependentes e sem interpretação de saúde | `RF-SAU-PROGRESSO-008`, `RN-SAU-PROGRESSO-010` |

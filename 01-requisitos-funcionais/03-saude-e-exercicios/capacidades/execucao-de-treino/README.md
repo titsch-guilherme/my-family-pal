@@ -1,9 +1,10 @@
 ---
 id: CAP-SAU-EXECUCAO
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 98-prompt/2026-12-09-001-treinos-expandidos.md]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
 atualizado: 2026-12-10
+aprovado_em: 2026-12-10   # revisão r03 do módulo 03
 ---
 
 # execucao-de-treino
@@ -25,7 +26,7 @@ Membro adulto e administrador (as próprias sessões e, sem delegação, as de o
 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | pedido (2026-12-09; referência "Start Workout"); (decidido em 2026-12-09, SAU-P-16) | aprovado |
 | RF-SAU-EXECUCAO-002 | Registrar série | pedido (2026-12-09; referência "Log Set", "Per DB") | aprovado |
 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | pedido (2026-12-09; referência "+", "Delete") | aprovado |
-| RF-SAU-EXECUCAO-004 | Timer de descanso | pedido (2026-12-09; referência "Rest", "−15s", "+15s", "Skip Rest"); (decidido em 2026-12-09, SAU-P-20) | proposto |
+| RF-SAU-EXECUCAO-004 | Timer de descanso | pedido (2026-12-09; referência "Rest", "−15s", "+15s", "Skip Rest"); (decidido em 2026-12-09, SAU-P-20) | aprovado |
 | RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | pedido (2026-12-09; referência barra de progresso, "Swap", "Add exercise") | aprovado |
 | RF-SAU-EXECUCAO-006 | Anotações da sessão | pedido (2026-12-09; referência botão de nota) | aprovado |
 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | pedido (2026-12-09; referência "Workout Complete": duração, volume, recordes, mapa muscular); (decidido em 2026-12-09, SAU-P-19), (decidido em 2026-12-09, SAU-P-21) | aprovado |

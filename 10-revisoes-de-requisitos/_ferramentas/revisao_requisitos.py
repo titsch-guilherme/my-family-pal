@@ -133,7 +133,7 @@ def titulo_h1(corpo: str, padrao: str = "") -> str:
     return m.group(1).strip() if m else padrao
 
 
-NORMALIZACAO = 4  # 1 = original; 2 = ignora profundidade de `../` e o aviso de revisão do módulo; 3 = também o aviso "Em revisão (rodada ...)"; 4 = também a pasta do módulo em links entre telas irmãs
+NORMALIZACAO = 5  # 1 = original; 2 = ignora profundidade de `../` e o aviso de revisão do módulo; 3 = também o aviso "Em revisão (rodada ...)"; 4 = também a pasta do módulo em links entre telas irmãs; 5 = também a troca da marca `[sugestão X-P-NN]` por `(decidido em ..., X-P-NN)`
 
 
 def normalizar_para_hash(txt: str) -> str:
@@ -151,6 +151,10 @@ def normalizar_para_hash(txt: str) -> str:
         corpo = re.sub(r"\.\./[a-z0-9-]+/(?=[A-Z][A-Za-z0-9]*/)", "../", corpo)
         # e o link de uma tela para ela mesma pode vir como `../<Tela>/<Tela>.dc.html` ou só `<Tela>.dc.html`
         corpo = re.sub(r"(?:\.\./)?([A-Z][A-Za-z0-9]*)/\1\.dc\.html", r"\1.dc.html", corpo)
+    if NORMALIZACAO >= 5:
+        # registrar uma sugestão aprovada como decidida (pedido da própria revisão) não muda o conteúdo do item
+        corpo = re.sub(r"\s*\[sugest[ãa]o [A-Z]+-P-\d+\]", "", corpo)
+        corpo = re.sub(r"\s*\(decidido em \d{4}-\d{2}-\d{2}, [A-Z]+-P-\d+\)", "", corpo)
     return re.sub(r"\s+", " ", corpo).strip()
 
 

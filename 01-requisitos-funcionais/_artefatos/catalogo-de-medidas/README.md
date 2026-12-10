@@ -1,12 +1,13 @@
 ---
 id: ART-MEDIDAS
-status: rascunho
+status: aprovado
 titulo: Catálogo de medidas corporais
 modulos: [03-saude-e-exercicios]
 requisitos: [RF-SAU-OBJETIVO-002, RF-SAU-PROGRESSO-*]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos, 10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-09-r02/decisoes.json]
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 atualizado: 2026-12-10
+aprovado_em: 2026-12-10   # revisão holística (03-saude-e-exercicios)
 ---
 
 # Catálogo de medidas corporais

@@ -3,7 +3,7 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-10",
-  "gerado_em": "2026-12-10T01:21:07",
+  "gerado_em": "2026-12-10T01:47:26",
   "total_rf": 47,
   "prontos": 0,
   "percentual": 0.0,
@@ -390,8 +390,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-10 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -492,7 +492,7 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -2098,8 +2098,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovação invalidada em 2026-12-10 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -2126,8 +2126,8 @@
           "grupo": "Requisito",
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
-          "status": "falha",
-          "detalhe": "catalogo-de-medidas (`rascunho`)"
+          "status": "ok",
+          "detalhe": "catalogo-de-medidas"
         },
         {
           "grupo": "Arquitetura",
@@ -2200,7 +2200,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2858,8 +2858,8 @@
           "grupo": "Requisito",
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
-          "status": "falha",
-          "detalhe": "catalogo-de-medidas (`rascunho`)"
+          "status": "ok",
+          "detalhe": "catalogo-de-medidas"
         },
         {
           "grupo": "Arquitetura",
@@ -2932,7 +2932,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2980,8 +2980,8 @@
           "grupo": "Requisito",
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
-          "status": "falha",
-          "detalhe": "catalogo-de-medidas (`rascunho`)"
+          "status": "ok",
+          "detalhe": "catalogo-de-medidas"
         },
         {
           "grupo": "Arquitetura",
@@ -3054,7 +3054,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3102,8 +3102,8 @@
           "grupo": "Requisito",
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
-          "status": "falha",
-          "detalhe": "catalogo-de-medidas (`rascunho`)"
+          "status": "ok",
+          "detalhe": "catalogo-de-medidas"
         },
         {
           "grupo": "Arquitetura",
@@ -3176,7 +3176,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3224,8 +3224,8 @@
           "grupo": "Requisito",
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
-          "status": "falha",
-          "detalhe": "catalogo-de-medidas (`rascunho`)"
+          "status": "ok",
+          "detalhe": "catalogo-de-medidas"
         },
         {
           "grupo": "Arquitetura",
@@ -3298,7 +3298,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3346,8 +3346,8 @@
           "grupo": "Requisito",
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
-          "status": "falha",
-          "detalhe": "catalogo-de-medidas (`rascunho`)"
+          "status": "ok",
+          "detalhe": "catalogo-de-medidas"
         },
         {
           "grupo": "Arquitetura",
@@ -3420,7 +3420,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -3468,8 +3468,8 @@
           "grupo": "Requisito",
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
-          "status": "falha",
-          "detalhe": "catalogo-de-medidas (`rascunho`)"
+          "status": "ok",
+          "detalhe": "catalogo-de-medidas"
         },
         {
           "grupo": "Arquitetura",
@@ -3542,7 +3542,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3562,8 +3562,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -3590,8 +3590,8 @@
           "grupo": "Requisito",
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
-          "status": "falha",
-          "detalhe": "catalogo-de-medidas (`rascunho`)"
+          "status": "ok",
+          "detalhe": "catalogo-de-medidas"
         },
         {
           "grupo": "Arquitetura",
@@ -3664,13 +3664,13 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
     {
       "id": "RF-SAU-PROGRESSO-008",
-      "titulo": "Gordura corporal estimada pelas dobras [sugestão SAU-P-25]",
+      "titulo": "Gordura corporal estimada pelas dobras",
       "capacidade": "progresso",
       "checks": [
         {
@@ -3684,15 +3684,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "SAU-P-25"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -3712,8 +3712,8 @@
           "grupo": "Requisito",
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
-          "status": "falha",
-          "detalhe": "catalogo-de-medidas (`rascunho`)"
+          "status": "ok",
+          "detalhe": "catalogo-de-medidas"
         },
         {
           "grupo": "Arquitetura",
@@ -3786,7 +3786,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -5807,25 +5807,6 @@
       ]
     },
     {
-      "chave": "ART:catalogo-de-medidas",
-      "tipo": "ART",
-      "rotulo": "Artefato ART-MEDIDAS — Catálogo de medidas corporais",
-      "situacao": "`rascunho`",
-      "rfs": [
-        "RF-SAU-OBJETIVO-002",
-        "RF-SAU-PROGRESSO-001",
-        "RF-SAU-PROGRESSO-002",
-        "RF-SAU-PROGRESSO-003",
-        "RF-SAU-PROGRESSO-004",
-        "RF-SAU-PROGRESSO-005",
-        "RF-SAU-PROGRESSO-006",
-        "RF-SAU-PROGRESSO-007",
-        "RF-SAU-PROGRESSO-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "TELA-AUSENTE:progresso",
       "tipo": "TELA",
       "rotulo": "Telas da capacidade progresso (não desenhadas)",
@@ -5849,7 +5830,7 @@
         "PROGRESSO-005 Registrar medida sem objetivo",
         "PROGRESSO-006 Registrar progresso de um dependente e do próprio dependente com conta",
         "PROGRESSO-007 Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências)",
-        "PROGRESSO-008 Gordura corporal estimada pelas dobras [sugestão SAU-P-25]"
+        "PROGRESSO-008 Gordura corporal estimada pelas dobras"
       ]
     },
     {
@@ -5876,64 +5857,16 @@
         "OBJETIVO-006 Excluir objetivo",
         "OBJETIVO-007 Gerenciar os objetivos de um dependente"
       ]
-    },
-    {
-      "chave": "RFCAP:progresso",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade progresso",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-SAU-PROGRESSO-007",
-        "RF-SAU-PROGRESSO-008"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "PROGRESSO-007 `rascunho`",
-        "PROGRESSO-008 `rascunho`"
-      ]
-    },
-    {
-      "chave": "PQ:SAU-P-25",
-      "tipo": "PQ",
-      "rotulo": "SAU-P-25 — O app calcula o % de gordura corporal a partir das dobras?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-SAU-PROGRESSO-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-SAU-EXECUCAO-004",
-      "tipo": "RF",
-      "rotulo": "RF-SAU-EXECUCAO-004 — Timer de descanso",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-SAU-OBJETIVO-002",
-      "tipo": "RF",
-      "rotulo": "RF-SAU-OBJETIVO-002 — Criar objetivo",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-SAU-OBJETIVO-002"
-      ],
-      "ausente": false,
-      "detalhes": []
     }
   ],
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 1
     },
     "PQ": {
       "total": 25,
@@ -5942,33 +5875,31 @@
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 3,
-      "invalidado": 18
+      "invalidado": 19
     },
     "RF": {
       "total": 47,
-      "aprovado": 43,
-      "em_revisao": 2,
-      "rascunho": 2,
+      "aprovado": 47,
+      "em_revisao": 0,
+      "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 43,
-      "invalidado": 2
+      "rev_aprovado": 47
     },
     "CAP": {
       "total": 5,
-      "aprovado": 2,
-      "em_revisao": 3,
+      "aprovado": 5,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 2,
-      "invalidado": 3
+      "rev_aprovado": 5
     },
     "ART": {
       "total": 2,
-      "aprovado": 1,
-      "em_revisao": 1,
+      "aprovado": 2,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 1
+      "rev_aprovado": 2
     },
     "TELA": {
       "total": 4,
@@ -5995,34 +5926,25 @@
       "rev_aprovado": 23
     },
     "ADR": {
-      "total": 7,
-      "aprovado": 6,
+      "total": 8,
+      "aprovado": 7,
       "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 6
+      "rev_aprovado": 7
     }
   },
   "falhas_por_check": {
     "Contratos no catálogo": 47,
-    "Requisito aprovado": 4,
-    "Tela desenhada": 15,
-    "Artefatos anexos aprovados": 9,
-    "Sem sugestão a confirmar": 1
+    "Tela desenhada": 15
   },
-  "pqs_abertas": [
-    {
-      "id": "SAU-P-25",
-      "titulo": "O app calcula o % de gordura corporal a partir das dobras?",
-      "sugestao": "**Sugestão:** sim, só para adultos (18+), pelas equações de Jackson e Pollock (3 ou 7 dobras) e de Siri, arredondado a 0,1% e sempre exibido como \"estimado\"; pede sexo e idade se o perfil não tiver; sem estimativa para dependentes e sem interpretação de saúde"
-    }
-  ],
+  "pqs_abertas": [],
   "adiadas": [
     {
       "id": "ADI-006",
       "item": "Revisão do módulo 03: saúde e exercícios (RFs)",
       "falta": "Aprovar os RFs (treinos, objetivos, progresso); perguntas SAU-P-* abertas",
-      "estado": "em revisão (r01 em 2026-12-09; perguntas decididas, RFs ainda não aprovados)",
+      "estado": "aprovado (2026-12-10): rodadas r01 e r02 (2026-12-09) e r03 (2026-12-10) registradas, com os 47 RFs e o módulo aprovados (`10-revisoes-de-requisitos/03-saude-e-exercicios`)",
       "retomar": "`FASE-2`"
     },
     {
@@ -6036,15 +5958,6 @@
   "avisos": [],
   "revisao_adiada": false,
   "alterados_desde_decisao": [
-    {
-      "chave": "MOD:03-saude-e-exercicios",
-      "tipo": "MOD",
-      "id": "MOD-SAU",
-      "titulo": "03-saude-e-exercicios",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-09-r02",
-      "invalida_aprovacao": false
-    },
     {
       "chave": "PQ:SAU-P-03",
       "tipo": "PQ",
@@ -6071,18 +5984,10 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-09-r01",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "ADR:ADR-0039",
-      "tipo": "ADR",
-      "id": "ADR-0039",
-      "titulo": "Execução em segundo plano nos apps mobile: Live Activity no iOS, worker em primeiro plano com notificação fixa no Android",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-09-r02",
-      "invalida_aprovacao": false
     }
   ],
   "resolvidos": {
+    "MOD:03-saude-e-exercicios": "aprovado na rodada 2026-12-10-r03",
     "PQ:SAU-P-01": "decidida (registrada no módulo)",
     "PQ:SAU-P-02": "decidida (registrada no módulo)",
     "PQ:SAU-P-03": "decidida (registrada no módulo)",
@@ -6107,15 +6012,18 @@
     "PQ:SAU-P-22": "decidida (registrada no módulo)",
     "PQ:SAU-P-23": "decidida (registrada no módulo)",
     "PQ:SAU-P-24": "decidida (registrada no módulo)",
+    "PQ:SAU-P-25": "decidida (registrada no módulo)",
     "RF:RF-SAU-EXECUCAO-001": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-EXECUCAO-002": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-EXECUCAO-003": "aprovado na rodada 2026-12-09-r02",
+    "RF:RF-SAU-EXECUCAO-004": "aprovado na rodada 2026-12-10-r03",
     "RF:RF-SAU-EXECUCAO-005": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-EXECUCAO-006": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-EXECUCAO-007": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-EXECUCAO-008": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-EXECUCAO-009": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-EXECUCAO-010": "aprovado na rodada 2026-12-09-r02",
+    "CAP:execucao-de-treino": "aprovado na rodada 2026-12-10-r03",
     "RF:RF-SAU-EXERCICIO-001": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-EXERCICIO-002": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-EXERCICIO-003": "aprovado na rodada 2026-12-09-r02",
@@ -6124,17 +6032,22 @@
     "RF:RF-SAU-EXERCICIO-006": "aprovado na rodada 2026-12-09-r02",
     "CAP:exercicios": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-OBJETIVO-001": "aprovado na rodada 2026-12-09-r02",
+    "RF:RF-SAU-OBJETIVO-002": "aprovado na rodada 2026-12-10-r03",
     "RF:RF-SAU-OBJETIVO-003": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-OBJETIVO-004": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-OBJETIVO-005": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-OBJETIVO-006": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-OBJETIVO-007": "aprovado na rodada 2026-12-09-r02",
+    "CAP:objetivos": "aprovado na rodada 2026-12-10-r03",
     "RF:RF-SAU-PROGRESSO-001": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-PROGRESSO-002": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-PROGRESSO-003": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-PROGRESSO-004": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-PROGRESSO-005": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-PROGRESSO-006": "aprovado na rodada 2026-12-09-r02",
+    "RF:RF-SAU-PROGRESSO-007": "aprovado na rodada 2026-12-10-r03",
+    "RF:RF-SAU-PROGRESSO-008": "aprovado na rodada 2026-12-10-r03",
+    "CAP:progresso": "aprovado na rodada 2026-12-10-r03",
     "RF:RF-SAU-TREINO-001": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-TREINO-002": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-TREINO-003": "aprovado na rodada 2026-12-09-r02",
@@ -6153,6 +6066,7 @@
     "RF:RF-SAU-TREINO-016": "aprovado na rodada 2026-12-09-r02",
     "CAP:treinos": "aprovado na rodada 2026-12-09-r02",
     "ART:catalogo-de-exercicios": "aprovado na rodada 2026-12-09-r02",
+    "ART:catalogo-de-medidas": "aprovado na rodada 2026-12-10-r03",
     "TELA:saude-e-exercicios/BibliotecaExercicios": "aprovado na rodada 2026-12-09-r02",
     "TELA:saude-e-exercicios/ExecucaoTreino": "aprovado na rodada 2026-12-09-r02",
     "TELA:saude-e-exercicios/ResumoTreino": "aprovado na rodada 2026-12-09-r02",
@@ -6187,6 +6101,7 @@
     "ADR:ADR-0018": "aprovado na rodada 2026-12-09-r01",
     "ADR:ADR-0019": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
     "ADR:ADR-0020": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
-    "ADR:ADR-0038": "aprovado na rodada 2026-12-09-r02"
+    "ADR:ADR-0038": "aprovado na rodada 2026-12-09-r02",
+    "ADR:ADR-0039": "aprovado na rodada 2026-12-10-r03"
   }
 }

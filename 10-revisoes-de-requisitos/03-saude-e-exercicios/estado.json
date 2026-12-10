@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-10T01:21:09",
+  "atualizado": "2026-12-10T01:47:26",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -22,14 +22,22 @@
           "decisao": "rejeitado",
           "feedback": "nos usecases de progresso refinar a definição de medida, quais medidas são essas? quais as opcoes de medida serao oferecidas, 3 dobras, 7 dobras, circunferencias(quais delas) etc.",
           "hash": "351013f5fc688a3c"
+        },
+        {
+          "rodada": "2026-12-10-r03",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f3bff1565933c2be"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-09-r02",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r03",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "nos usecases de progresso refinar a definição de medida, quais medidas são essas? quais as opcoes de medida serao oferecidas, 3 dobras, 7 dobras, circunferencias(quais delas) etc.",
-      "hash": "351013f5fc688a3c"
+      "feedback": "",
+      "hash": "f3bff1565933c2be"
     },
     "PQ:SAU-P-01": {
       "tipo": "PQ",
@@ -869,7 +877,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "d2a3e76c1c88fe9c"
+          "hash": "0532b9c81697e3c3"
         }
       ],
       "decisao": "aprovado",
@@ -877,7 +885,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d2a3e76c1c88fe9c"
+      "hash": "0532b9c81697e3c3"
     },
     "ADR:ADR-0038": {
       "tipo": "ADR",
@@ -903,7 +911,7 @@
     "ADR:ADR-0039": {
       "tipo": "ADR",
       "id": "ADR-0039",
-      "titulo": "Execução em segundo plano nos apps: o timer não roda em segundo plano, o aviso é agendado",
+      "titulo": "Execução em segundo plano nos apps mobile: Live Activity no iOS, worker em primeiro plano com notificação fixa no Android",
       "historico": [
         {
           "rodada": "2026-12-09-r02",
@@ -912,14 +920,22 @@
           "decisao": "rejeitado",
           "feedback": "1 e 2 Para iOS vamos usar o Live Activity, no android use um work manager promovido para foreground e use a notificação fixa na barra do usuário para replicar o comportamento do live activity\nDeixe o web-app fora desse requisito, para execução em segundo plano só os apps mobile atendem",
           "hash": "d9c55536c05bb574"
+        },
+        {
+          "rodada": "2026-12-10-r03",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "fazer a revisão recomendada em 1.",
+          "hash": "0e03f9a5ce0ce310"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-09-r02",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r03",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "1 e 2 Para iOS vamos usar o Live Activity, no android use um work manager promovido para foreground e use a notificação fixa na barra do usuário para replicar o comportamento do live activity\nDeixe o web-app fora desse requisito, para execução em segundo plano só os apps mobile atendem",
-      "hash": "d9c55536c05bb574"
+      "feedback": "fazer a revisão recomendada em 1.",
+      "hash": "0e03f9a5ce0ce310"
     },
     "RF:RF-SAU-EXECUCAO-002": {
       "tipo": "RF",
@@ -981,16 +997,24 @@
           "data": "2026-12-10",
           "revisor": "",
           "decisao": "invalidado",
-          "hash": "6bb9aea145aa3f33",
+          "hash": "b38cf25c35ebd82b",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r02 (cf372d08 → 6bb9aea1)"
+        },
+        {
+          "rodada": "2026-12-10-r03",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b38cf25c35ebd82b"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-09-r02",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r03",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "aprovação de 2026-12-09-r02 invalidada por alteração",
-      "hash": "6bb9aea145aa3f33"
+      "feedback": "",
+      "hash": "b38cf25c35ebd82b"
     },
     "RF:RF-SAU-EXECUCAO-005": {
       "tipo": "RF",
@@ -1045,7 +1069,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "1fec28152e5029d9"
+          "hash": "66be4503e2284e9f"
         }
       ],
       "decisao": "aprovado",
@@ -1053,7 +1077,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1fec28152e5029d9"
+      "hash": "66be4503e2284e9f"
     },
     "RF:RF-SAU-EXECUCAO-008": {
       "tipo": "RF",
@@ -1087,7 +1111,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "c8889ced048030ca"
+          "hash": "0633e34cc9a1627b"
         }
       ],
       "decisao": "aprovado",
@@ -1095,7 +1119,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c8889ced048030ca"
+      "hash": "0633e34cc9a1627b"
     },
     "RF:RF-SAU-EXECUCAO-010": {
       "tipo": "RF",
@@ -1136,16 +1160,24 @@
           "data": "2026-12-10",
           "revisor": "",
           "decisao": "invalidado",
-          "hash": "754a3d1a786f18ab",
+          "hash": "4efbda3e4f08210a",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r02 (8823b577 → 754a3d1a)"
+        },
+        {
+          "rodada": "2026-12-10-r03",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4efbda3e4f08210a"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-09-r02",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r03",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "aprovação de 2026-12-09-r02 invalidada por alteração",
-      "hash": "754a3d1a786f18ab"
+      "feedback": "",
+      "hash": "4efbda3e4f08210a"
     },
     "RF:RF-SAU-EXERCICIO-001": {
       "tipo": "RF",
@@ -1158,7 +1190,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "760396384187e1ea"
+          "hash": "e260719cc7b9eb38"
         }
       ],
       "decisao": "aprovado",
@@ -1166,7 +1198,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "760396384187e1ea"
+      "hash": "e260719cc7b9eb38"
     },
     "RF:RF-SAU-EXERCICIO-002": {
       "tipo": "RF",
@@ -1200,7 +1232,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "197d7329c7a46e27"
+          "hash": "943a23ea1e705124"
         }
       ],
       "decisao": "aprovado",
@@ -1208,7 +1240,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "197d7329c7a46e27"
+      "hash": "943a23ea1e705124"
     },
     "RF:RF-SAU-EXERCICIO-004": {
       "tipo": "RF",
@@ -1242,7 +1274,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "e3dc0fcec04397bd"
+          "hash": "caac341e93b06e53"
         }
       ],
       "decisao": "aprovado",
@@ -1250,7 +1282,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e3dc0fcec04397bd"
+      "hash": "caac341e93b06e53"
     },
     "RF:RF-SAU-EXERCICIO-006": {
       "tipo": "RF",
@@ -1263,7 +1295,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "10a75b071779cacf"
+          "hash": "c636d0ac6a4bbaa6"
         }
       ],
       "decisao": "aprovado",
@@ -1271,7 +1303,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "10a75b071779cacf"
+      "hash": "c636d0ac6a4bbaa6"
     },
     "CAP:exercicios": {
       "tipo": "CAP",
@@ -1284,7 +1316,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "2057f014e48ef8e6"
+          "hash": "cb0fa2dc5d4da60f"
         }
       ],
       "decisao": "aprovado",
@@ -1292,7 +1324,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2057f014e48ef8e6"
+      "hash": "cb0fa2dc5d4da60f"
     },
     "RF:RF-SAU-OBJETIVO-001": {
       "tipo": "RF",
@@ -1333,16 +1365,24 @@
           "data": "2026-12-10",
           "revisor": "",
           "decisao": "invalidado",
-          "hash": "c398f52447ab8d63",
+          "hash": "4185dd2309e1a19e",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r02 (c5461247 → c398f524)"
+        },
+        {
+          "rodada": "2026-12-10-r03",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4185dd2309e1a19e"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-09-r02",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r03",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "aprovação de 2026-12-09-r02 invalidada por alteração",
-      "hash": "c398f52447ab8d63"
+      "feedback": "",
+      "hash": "4185dd2309e1a19e"
     },
     "RF:RF-SAU-OBJETIVO-003": {
       "tipo": "RF",
@@ -1397,7 +1437,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "f1fd34b5997cce3a"
+          "hash": "c32451a732ec2803"
         }
       ],
       "decisao": "aprovado",
@@ -1405,7 +1445,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f1fd34b5997cce3a"
+      "hash": "c32451a732ec2803"
     },
     "RF:RF-SAU-OBJETIVO-006": {
       "tipo": "RF",
@@ -1418,7 +1458,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "6930f9942849e681"
+          "hash": "0a700181987496be"
         }
       ],
       "decisao": "aprovado",
@@ -1426,7 +1466,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6930f9942849e681"
+      "hash": "0a700181987496be"
     },
     "RF:RF-SAU-OBJETIVO-007": {
       "tipo": "RF",
@@ -1439,7 +1479,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "f2bfe21bf72de32d"
+          "hash": "9f5f041b707d6dd0"
         }
       ],
       "decisao": "aprovado",
@@ -1447,7 +1487,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f2bfe21bf72de32d"
+      "hash": "9f5f041b707d6dd0"
     },
     "CAP:objetivos": {
       "tipo": "CAP",
@@ -1467,16 +1507,24 @@
           "data": "2026-12-10",
           "revisor": "",
           "decisao": "invalidado",
-          "hash": "c56a656b8168b689",
+          "hash": "a841dcf5ce5b2e10",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r02 (a7f6b4a9 → c56a656b)"
+        },
+        {
+          "rodada": "2026-12-10-r03",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a841dcf5ce5b2e10"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-09-r02",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r03",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "aprovação de 2026-12-09-r02 invalidada por alteração",
-      "hash": "c56a656b8168b689"
+      "feedback": "",
+      "hash": "a841dcf5ce5b2e10"
     },
     "RF:RF-SAU-PROGRESSO-001": {
       "tipo": "RF",
@@ -1573,7 +1621,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "d4b5b04ea13c6433"
+          "hash": "30ffdea98eb6e0c3"
         }
       ],
       "decisao": "aprovado",
@@ -1581,7 +1629,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d4b5b04ea13c6433"
+      "hash": "30ffdea98eb6e0c3"
     },
     "RF:RF-SAU-PROGRESSO-006": {
       "tipo": "RF",
@@ -1622,16 +1670,24 @@
           "data": "2026-12-10",
           "revisor": "",
           "decisao": "invalidado",
-          "hash": "3eab71bbdcc164bd",
+          "hash": "adc61088a10fefb2",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r02 (16c6448c → 3eab71bb)"
+        },
+        {
+          "rodada": "2026-12-10-r03",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "adc61088a10fefb2"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-09-r02",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r03",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "aprovação de 2026-12-09-r02 invalidada por alteração",
-      "hash": "3eab71bbdcc164bd"
+      "feedback": "",
+      "hash": "adc61088a10fefb2"
     },
     "RF:RF-SAU-TREINO-001": {
       "tipo": "RF",
@@ -1749,7 +1805,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "e6b561f72e4321e8"
+          "hash": "0869b88625af2724"
         }
       ],
       "decisao": "aprovado",
@@ -1757,7 +1813,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e6b561f72e4321e8"
+      "hash": "0869b88625af2724"
     },
     "RF:RF-SAU-TREINO-007": {
       "tipo": "RF",
@@ -1770,7 +1826,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "887193761ac7b6b7"
+          "hash": "bb837bd550ee574a"
         }
       ],
       "decisao": "aprovado",
@@ -1778,7 +1834,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "887193761ac7b6b7"
+      "hash": "bb837bd550ee574a"
     },
     "RF:RF-SAU-TREINO-008": {
       "tipo": "RF",
@@ -1833,7 +1889,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "9d05ea3dfaee1b43"
+          "hash": "da1174dba38a2ed4"
         }
       ],
       "decisao": "aprovado",
@@ -1841,7 +1897,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9d05ea3dfaee1b43"
+      "hash": "da1174dba38a2ed4"
     },
     "RF:RF-SAU-TREINO-011": {
       "tipo": "RF",
@@ -1917,7 +1973,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "fd9617ff43a37c4e"
+          "hash": "fb213901ff0232ce"
         }
       ],
       "decisao": "aprovado",
@@ -1925,7 +1981,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "fd9617ff43a37c4e"
+      "hash": "fb213901ff0232ce"
     },
     "RF:RF-SAU-TREINO-015": {
       "tipo": "RF",
@@ -1959,7 +2015,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "86eee6513782b046"
+          "hash": "d383e5730343b722"
         }
       ],
       "decisao": "aprovado",
@@ -1967,7 +2023,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "86eee6513782b046"
+      "hash": "d383e5730343b722"
     },
     "CAP:treinos": {
       "tipo": "CAP",
@@ -1980,7 +2036,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "adf0aa18f9b7930d"
+          "hash": "d6d57c67b9885096"
         }
       ],
       "decisao": "aprovado",
@@ -1988,7 +2044,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "adf0aa18f9b7930d"
+      "hash": "d6d57c67b9885096"
     },
     "ART:catalogo-de-exercicios": {
       "tipo": "ART",
@@ -2199,6 +2255,98 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "84ba4408cd950179"
+    },
+    "RF:RF-SAU-PROGRESSO-007": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-007",
+      "titulo": "Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências)",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r03",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5c7408a7943fc3fc"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r03",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5c7408a7943fc3fc"
+    },
+    "RF:RF-SAU-PROGRESSO-008": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-008",
+      "titulo": "Gordura corporal estimada pelas dobras [sugestão SAU-P-25]",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r03",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9679c86a9eefa1a9"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r03",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9679c86a9eefa1a9"
+    },
+    "ART:catalogo-de-medidas": {
+      "tipo": "ART",
+      "id": "ART-MEDIDAS",
+      "titulo": "Catálogo de medidas corporais",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r03",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "70461be4027b1e99"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r03",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "70461be4027b1e99"
+    },
+    "PQ:SAU-P-25": {
+      "tipo": "PQ",
+      "id": "SAU-P-25",
+      "titulo": "O app calcula o % de gordura corporal a partir das dobras?",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r03",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ac2bd4f47e24ee73"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "192c29104cbd2033",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r03 (ac2bd4f4 → 192c2910)"
+        }
+      ],
+      "decisao": "invalidado",
+      "rodada": "2026-12-10-r03",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "aprovação de 2026-12-10-r03 invalidada por alteração",
+      "hash": "192c29104cbd2033"
     }
   },
   "rodadas": [
@@ -2226,6 +2374,22 @@
       "rodada": "2026-12-10-r03",
       "gerada_em": "2026-12-10T01:21:09",
       "itens": 116,
+      "registrada_em": "2026-12-10T01:43:10",
+      "revisor": "Guilherme",
+      "aprovados": 11,
+      "rejeitados": 0,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-10-r04",
+      "gerada_em": "2026-12-10T01:47:05",
+      "itens": 116,
+      "registrada_em": null
+    },
+    {
+      "rodada": "2026-12-10-r04",
+      "gerada_em": "2026-12-10T01:47:13",
+      "itens": 117,
       "registrada_em": null
     }
   ],
@@ -2252,22 +2416,22 @@
     },
     {
       "data": "2026-12-10",
-      "gerado_em": "2026-12-10T01:21:07",
+      "gerado_em": "2026-12-10T01:47:26",
       "total_rf": 47,
       "prontos": 0,
       "percentual": 0.0,
-      "bloqueios": 8,
+      "bloqueios": 3,
       "arquivo": "2026-12-10-auditoria.html",
       "aprovados": {
-        "MOD": 0,
+        "MOD": 1,
         "PQ": 6,
-        "RF": 43,
-        "CAP": 2,
-        "ART": 1,
+        "RF": 47,
+        "CAP": 5,
+        "ART": 2,
         "TELA": 4,
         "FLUXO": 2,
         "COMP": 23,
-        "ADR": 6
+        "ADR": 7
       }
     }
   ]

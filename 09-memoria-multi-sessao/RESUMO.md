@@ -45,7 +45,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 
 ## Propostas aguardando aprovação
 
-- **Aguardando revisão:** ADRs 0031–0034 (iteração 06) e 0035–0036 (ambiente local; workflows e templates de PR), além das 20 escolhas técnicas da ata da iteração 06. ADR-0038 e ADR-0039 (armazenamento local e segundo plano nos apps, it. 23) também aguardam revisão. Próximo número livre: **ADR-0040**.
+- **Aguardando revisão:** ADRs 0031–0034 (iteração 06) e 0035–0036 (ambiente local; workflows e templates de PR), além das 20 escolhas técnicas da ata da iteração 06. ADR-0038 e ADR-0039 foram aprovados na revisão do módulo 03; ADR-0040 (privacidade do treino em segundo plano, it. 24) aguarda revisão. Próximo número livre: **ADR-0041**.
 - **Adiados com gatilho:** ADR-0024 (provedor de LLM) e outros itens em `decisoes-adiadas.md`.
 
 ## Pendências abertas
@@ -91,4 +91,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 21 | 2026-12-09 | Revisão de requisitos não repete itens já aprovados ou decididos (inclusive em outro módulo) e audita artefatos anexos (`_artefatos/`) | [log](logs/2026-12-09-21-revisao-sem-repetir-aprovados.md) | ativo |
 | 22 | 2026-12-09 | Treinos expandidos (referência de funcionalidades: JEFIT): plano com dias, biblioteca de exercícios, execução guiada, resumo e recordes; 23 RFs e 4 telas em rascunho | [log](logs/2026-12-09-22-treinos-expandidos.md) | ativo |
 | 23 | 2026-12-09 | Auditoria e revisão r01 do módulo 03: todas as `SAU-P` decididas, dois modelos de plano, progresso sem objetivo, catálogo de exercícios como artefato, ADR-0038 e ADR-0039, `RF-IA-PLANOS-001` | [log](logs/2026-12-09-23-revisao-r01-modulo-03.md) | ativo |
-| 24 | 2026-12-10 | Revisão r02 do módulo 03: 65 itens aprovados e 2 em retrabalho; catálogo de medidas (`ART-MEDIDAS`: circunferências, 3 e 7 dobras) e gordura estimada; ADR-0039 com Live Activity (iOS) e notificação fixa (Android), web fora; rodada r03 | [log](logs/2026-12-10-24-revisao-r02-modulo-03.md) | ativo |
+| 24 | 2026-12-10 | Revisões r02 e r03 do módulo 03: módulo aprovado; catálogo de medidas (`ART-MEDIDAS`: circunferências, 3 e 7 dobras) e gordura estimada; ADR-0039 com Live Activity (iOS) e notificação fixa (Android), web fora; ADR-0040 (privacidade do treino em segundo plano) na r04 | [log](logs/2026-12-10-24-revisao-r02-modulo-03.md) | ativo |

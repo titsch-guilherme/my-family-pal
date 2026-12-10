@@ -61,7 +61,7 @@ Registros: 0 de 47 RFs; a revalidar: 0.
 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | não iniciado | — | — | — |
 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | não iniciado | — | — | — |
 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | não iniciado | — | — | — |
-| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras [sugestão SAU-P-25] | não iniciado | — | — | — |
+| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | não iniciado | — | — | — |
 
 ### `treinos`
 

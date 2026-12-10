@@ -185,11 +185,11 @@ Cenário: Conta para os objetivos
   Então o andamento do objetivo é recalculado com 92 cm
 ```
 
-### RF-SAU-PROGRESSO-008 — Gordura corporal estimada pelas dobras [sugestão SAU-P-25]
+### RF-SAU-PROGRESSO-008 — Gordura corporal estimada pelas dobras
 
 **Como** membro adulto, **quero** ver a estimativa da minha gordura corporal a partir das dobras, **para** não depender de outra ferramenta para fazer a conta.
 
-- Origem: pedido (2026-12-10, revisão r02 do módulo); [sugestão SAU-P-25]. Regras: `RN-SAU-PROGRESSO-010`.
+- Origem: pedido (2026-12-10, revisão r02 do módulo); (decidido em 2026-12-10, SAU-P-25). Regras: `RN-SAU-PROGRESSO-010`.
 
 ```gherkin
 Cenário: Estimativa a partir de 3 dobras

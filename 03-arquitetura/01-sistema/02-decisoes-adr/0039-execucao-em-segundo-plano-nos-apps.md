@@ -1,9 +1,10 @@
 ---
 id: ADR-0039
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/README.md (SAU-P-20 e SAU-P-24, revisões r01 e r02 de 2026-12-09), RN-SAU-EXECUCAO-005, RN-SAU-EXECUCAO-010, RN-SAU-EXECUCAO-013, RNF-DISP-007, ADR-0022, ADR-0031, ADR-0038, 05-design/design-system/sons]
 afeta: [app-android, app-ios, codigo/apps/app-android, codigo/apps/app-ios]
 atualizado: 2026-12-10
+aprovado_em: 2026-12-10   # revisão holística (03-saude-e-exercicios)
 ---
 
 # ADR-0039 — Execução em segundo plano nos apps mobile: Live Activity no iOS, worker em primeiro plano com notificação fixa no Android
