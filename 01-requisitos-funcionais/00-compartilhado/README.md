@@ -10,9 +10,11 @@ atualizado: 2026-12-10
 
 ## Visão do módulo
 
-Requisitos que valem para **o app inteiro** (Android, iOS e `web-app`) e não pertencem a um módulo de negócio: a forma de se mover entre as áreas, e o que for comum a todas as telas. Antes desta pasta, esse comportamento estava só no design (TabBar, NavigationRail, adaptatividade) e no ADR-0028, sem história nem critério de aceite que pudesse ser revisado, especificado e validado como os RF dos módulos.
+Requisitos **realmente genéricos**: valem para todos os módulos com tela no app (Android, iOS e `web-app`) e todo módulo precisa conhecê-los ao desenhar e implementar as próprias telas. A navegação principal é o primeiro: toda tela de todo módulo decide se mostra a barra, em que destino está e o que o "voltar" faz.
 
-Um módulo de negócio **não repete** um requisito daqui: ele aponta para o `RF-APP-*` e só descreve o que é próprio dele (ex.: as seções de Saúde são do módulo 03, mas a regra de como um destino mostra seções está aqui).
+**Critério para entrar aqui:** o requisito afeta todos os módulos e não tem um dono de negócio. Uma tela ou área com conteúdo próprio, mesmo que reúna dados de vários módulos, é um módulo próprio, não entra aqui (ex.: o Início é o módulo [`07-inicio`](../07-inicio/README.md)).
+
+Antes desta pasta, a navegação estava só no design (TabBar, NavigationRail, adaptatividade) e no ADR-0028, sem história nem critério de aceite que pudesse ser revisado, especificado e validado como os RF dos módulos. Um módulo de negócio **não repete** um requisito daqui: ele aponta para o `RF-APP-*` e só descreve o que é próprio dele (ex.: as seções de Saúde são do módulo 03, mas a regra de como um destino mostra seções está aqui).
 
 ## Escopo
 
@@ -20,10 +22,10 @@ Um módulo de negócio **não repete** um requisito daqui: ele aponta para o `RF
 |---|---|
 | Navegação principal: destinos, ordem, forma adaptativa (barra, rail, gaveta), destino ativo, selo, onde a navegação aparece, seções dentro de um destino, endereços no `web-app` e "voltar" | Cabeçalho e menu da landing page (`RF-LND-INICIO-001`, módulo 06) |
 | | Navegação do backoffice (`web-admin-app`, módulo 05), que tem público e densidade próprios |
-| | Conteúdo de cada destino (vive no módulo dono: Início e Família no 01, Alimentação no 02, Saúde no 03, Assistente no 04) |
+| | Conteúdo de cada destino (vive no módulo dono: Início no 07, Família no 01, Alimentação no 02, Saúde no 03, Assistente no 04) |
 | | Destino depois do login (`RF-IDF-AUTH-005`, módulo 01) |
 
-Candidatos a capacidades futuras desta pasta, quando forem pedidos: avisos e mensagens transitórias comuns (Snackbar, Banner), estados vazios e de erro, preferências do app (idioma, tema, unidades), atualização obrigatória (`RNF-COMPAT-006`).
+Candidatos a capacidades futuras desta pasta, se passarem no critério acima: comportamento comum de estados vazios, de erro e sem conexão; preferências do app (idioma, tema, unidades); atualização obrigatória (`RNF-COMPAT-006`).
 
 ## Atores
 
@@ -53,7 +55,7 @@ Candidatos a capacidades futuras desta pasta, quando forem pedidos: avisos e men
 - Design: [TabBar](../../05-design/design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../05-design/design-system/componentes/3-aprovado/NavigationRail/README.md), [SegmentedControl](../../05-design/design-system/componentes/2-em-revisao/SegmentedControl/README.md), [`adaptatividade.md` §3.1](../../05-design/design-system/adaptatividade.md#31-navegação-barra--rail--gaveta).
 - RNF: `RNF-USAB-001`, `RNF-USAB-004`, `RNF-USAB-005`, `RNF-USAB-006`, `RNF-USAB-007`, `RNF-USAB-009`, `RNF-COMPAT-004` ([usabilidade e acessibilidade](../../02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade/README.md), [compatibilidade](../../02-requisitos-nao-funcionais/01-sistema/compatibilidade/README.md)).
 - Código: contrato de rotas e itens de navegação do `web-app` em `codigo/pacotes/web-navigation` (`routes.ts`, `nav-item.ts`); módulo técnico `navigation` de [`09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md).
-- Módulos que usam: todos os de negócio com tela no app (01, 02, 03, 04).
+- Módulos que usam: todos os de negócio com tela no app (01, 02, 03, 04, 07).
 
 ## Dados sensíveis
 

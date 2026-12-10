@@ -1,14 +1,14 @@
 ---
 id: QUAL-RASTREABILIDADE
 status: rascunho
-deriva_de: [01-requisitos-funcionais/00-compartilhado, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
+deriva_de: [01-requisitos-funcionais/00-compartilhado, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 01-requisitos-funcionais/07-inicio, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
 afeta: [06-qualidade/estrategia-de-testes, 06-qualidade/validacoes, 07-devops/ci-cd, .github]
 atualizado: 2026-12-10
 ---
 
 # Rastreabilidade
 
-Matriz que liga **requisito → quem o implementa → contrato → qualidade exigida → decisão → tela → teste**. Cobre os módulos `00-compartilhado`, `01-identidade-e-familia`, `04-assistente-ia`, `02-alimentacao`, `03-saude-e-exercicios`, `05-backoffice` e `06-landing-page`. Os três últimos ainda não têm catálogo de contratos: as linhas trazem placeholders `pendente (...)` e a ferramenta do assistente correspondente.
+Matriz que liga **requisito → quem o implementa → contrato → qualidade exigida → decisão → tela → teste**. Cobre os módulos `00-compartilhado`, `01-identidade-e-familia`, `04-assistente-ia`, `02-alimentacao`, `03-saude-e-exercicios`, `05-backoffice`, `06-landing-page` e `07-inicio`. Os três últimos ainda não têm catálogo de contratos: as linhas trazem placeholders `pendente (...)` e a ferramenta do assistente correspondente.
 
 ## Como ler e manter
 
@@ -384,6 +384,31 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 |---|---|---|---|---|---|---|---|
 | RF-LND-INEXISTENTE-001 | Página 404 própria com caminhos de volta | land | — | RNF-LANDING-COMPAT-001, RNF-LANDING-SEO-001 | ADR-0003 | Landing404 | NI |
 | RF-LND-INEXISTENTE-002 | Endereços reservados não usam o 404 da landing | land, web | QRY-GetInvitePreview (na página de convite, RF-IDF-CONVITE-004) | RNF-LANDING-COMPAT-001 | ADR-0003, ADR-0023 | Landing404 | NI |
+
+### 1.7 Início (`RF-INI-*`)
+
+O Início não tem contrato próprio: cada cartão usa as consultas do módulo dono. Tela: `P0 Main.dc.html` (protótipo inicial arquivado); a tela do adulto ainda não foi desenhada.
+
+#### Primeiros passos (`primeiros-passos`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-INI-PASSOS-001 | Sugerir os primeiros passos | apps | — (consultas dos módulos 01, 02 e 04) | RNF-USAB-010 | — | n/p | NI |
+| RF-INI-PASSOS-002 | Passo feito some da lista | apps | — (consultas dos módulos 01, 02 e 04) | RNF-USAB-010 | — | n/p | NI |
+| RF-INI-PASSOS-003 | Dispensar os primeiros passos | apps | — | RNF-USAB-010 | — | n/p | NI |
+
+#### Resumo do dia (`resumo-do-dia`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-INI-RESUMO-001 | Saudação com o nome e a data | apps | QRY-GetMyContext | RNF-I18N-010 | — | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-002 | Aviso que pede ação | apps | pendente (cat. ali) | RNF-USAB-011 | — | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-003 | Próxima refeição da família | apps | pendente (cat. ali) | RNF-DESEMP-001 | — | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-004 | Próximo treino de quem está usando | apps | pendente (cat. sau) | RNF-DESEMP-001 | — | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-005 | Atalho para o assistente | apps | — | RNF-USAB-012 | — | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | apps | — | — | — | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | apps | — | RNF-USAB-011 | — | n/p | NI |
+| RF-INI-RESUMO-008 | Layout por tamanho de tela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | n/p | NI |
 
 ## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
 

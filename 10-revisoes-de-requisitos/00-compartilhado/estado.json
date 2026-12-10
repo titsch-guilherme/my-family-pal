@@ -1,11 +1,11 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-10T12:19:48",
+  "atualizado": "2026-12-10T12:30:39",
   "itens": {},
   "rodadas": [
     {
       "rodada": "2026-12-10-r01",
-      "gerada_em": "2026-12-10T12:19:48",
+      "gerada_em": "2026-12-10T12:30:39",
       "itens": 19,
       "registrada_em": null
     }
@@ -13,7 +13,7 @@
   "auditorias": [
     {
       "data": "2026-12-10",
-      "gerado_em": "2026-12-10T12:19:48",
+      "gerado_em": "2026-12-10T12:30:39",
       "total_rf": 9,
       "prontos": 0,
       "percentual": 0.0,

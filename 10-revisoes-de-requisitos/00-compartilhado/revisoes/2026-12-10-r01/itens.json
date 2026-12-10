@@ -1,13 +1,13 @@
 {
   "modulo": "00-compartilhado",
   "rodada": "2026-12-10-r01",
-  "gerado_em": "2026-12-10T12:19:48",
+  "gerado_em": "2026-12-10T12:30:39",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
       "id": "MOD-APP",
       "titulo": "00-compartilhado",
-      "hash": "84e42cf2bd0a4fc9",
+      "hash": "bb0129a713eacff5",
       "status_doc": "rascunho",
       "resolvido": ""
     },

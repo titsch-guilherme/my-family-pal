@@ -45,13 +45,14 @@ Um RF com registro em [`06-qualidade/validacoes`](../06-qualidade/validacoes/REA
 
 | Pasta | Módulo | Capacidades | Fase do roadmap |
 |---|---|---|---|
-| [`00-compartilhado`](00-compartilhado/README.md) | Requisitos compartilhados do app (transversal; sigla `APP`) | navegação principal (destinos, barra/rail/gaveta, seções, endereços e voltar) | VIS-FASE-0 |
+| [`00-compartilhado`](00-compartilhado/README.md) | Requisitos genéricos do app, que todo módulo precisa conhecer (transversal; sigla `APP`) | navegação principal (destinos, barra/rail/gaveta, seções, endereços e voltar) | VIS-FASE-0 |
 | [`01-identidade-e-familia`](01-identidade-e-familia/README.md) | Identidade e família (transversal) | autenticação Google, gestão de família, cadastro de membros (inclui perfil gerenciado de dependente), convites | VIS-FASE-0 |
 | [`02-alimentacao`](02-alimentacao/README.md) | Alimentação | cardápio semanal, catálogo de receitas, catálogo de alimentos, macros por membro | VIS-FASE-1 |
 | [`03-saude-e-exercicios`](03-saude-e-exercicios/README.md) | Saúde e exercícios | treinos, objetivos, progresso | VIS-FASE-2 |
 | [`04-assistente-ia`](04-assistente-ia/README.md) | Assistente (transversal) | conversação, catálogo de ferramentas, confirmações e limites | VIS-FASE-0 em diante |
 | [`05-backoffice`](05-backoffice/README.md) | Backoffice (operação do produto) | gestão de usuários e famílias, gestão do catálogo base, monitoramento do assistente | VIS-FASE-0 em diante |
 | [`06-landing-page`](06-landing-page/README.md) | Landing page comercial (`my-family-pal.com`, pública, sem login; módulo aprovado na r01 de 2026-12-08, `conteudo-legal` em retrabalho) | página inicial, recursos, conteúdo legal (privacidade, termos, exclusão de conta), consentimento de cookies, idioma e região, lista de espera (modo de lançamento da landing), página não encontrada | VIS-FASE-0 |
+| [`07-inicio`](07-inicio/README.md) | Início (primeira tela e primeiro destino; sigla `INI`) | primeiros passos da família nova, resumo do dia (aviso que pede ação, próxima refeição, próximo treino, atalho do assistente) | VIS-FASE-0 |
 
 ## Módulos futuros planejados
 

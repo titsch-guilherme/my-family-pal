@@ -26,7 +26,8 @@ Consolida **todas** as perguntas em aberto encontradas nas pastas `00` a `07` em
 | `VIS-PQ-NN`, `IDF-P-NN`, `IA-P-NN` | ID original no próprio documento (`00-visao/**`; `01-requisitos-funcionais/01-identidade-e-familia/README.md`; `01-requisitos-funcionais/04-assistente-ia/README.md`) |
 | `ALI-P-NN`, `SAU-P-NN`, `BKO-P-NN` | ID original no README do módulo (`01-requisitos-funcionais/02-alimentacao/README.md`; `01-requisitos-funcionais/03-saude-e-exercicios/README.md`; `01-requisitos-funcionais/05-backoffice/README.md`); as capacidades apontam para essas listas |
 | `LND-P-NN` | ID original no README do módulo `01-requisitos-funcionais/06-landing-page/README.md` |
-| `APP-P-NN` | ID original no README de `01-requisitos-funcionais/00-compartilhado/README.md` (requisitos compartilhados do app) |
+| `APP-P-NN` | ID original no README de `01-requisitos-funcionais/00-compartilhado/README.md` (requisitos genéricos do app) |
+| `INI-P-NN` | ID original no README do módulo `01-requisitos-funcionais/07-inicio/README.md` |
 | `RNF-S/<atributo> #n` | `02-requisitos-nao-funcionais/01-sistema/<atributo>/README.md`, n-ésima pergunta |
 | `RNF-C/<componente> #n` | `02-requisitos-nao-funcionais/02-por-componente/<componente>/README.md` (ou `.../api-agente/seguranca-do-agente/`) |
 | `ARQ-S/<pasta> #n` | `03-arquitetura/01-sistema/<pasta>/` (README ou o arquivo indicado) |
@@ -390,7 +391,7 @@ Perguntas do módulo [`01-requisitos-funcionais/06-landing-page`](../../01-requi
 | PQ-238 <a id="pq-238"></a> | Aviso de lançamento para a lista de espera (requisito futuro, decisão do responsável em LND-P-01): quando e como avisar as inscrições confirmadas, o que o e-mail contém, se a lista é apagada depois do aviso e em que prazo, e como a landing sai do modo lista de espera. Até lá não há envio de aviso nem exclusão automática de inscrição confirmada (`RF-LND-ESPERA-006`, `RN-LND-ESPERA-008`; contratos `CMD-StartWaitlistLaunchNotice` e `EVT-WaitlistLaunchNotice*` reservados no ADR-0037) | LND-P-01 (r01 de 2026-12-08); `CAP-LND-ESPERA`; `RNF-PRIV-007` | Escrever o requisito antes do lançamento nas lojas | VIS-FASE-0 (antes do lançamento nas lojas) | Média |
 | PQ-239 <a id="pq-239"></a> | Identificadores em português que já existem no código e nos tokens (ex.: tons/accents `alimentacao`, `saude`, `assistente` de `@mfp/ui`, `@mfp/web-navigation` e `05-design/design-system/tokens`; mensagens de commit antigas não mudam): renomear para inglês (`nutrition`, `health`, `assistant`) em que rodada, para cumprir a regra HARD de código em inglês (`AGENTS.md`, `RNF-MANUT-015`)? | r01 de 2026-12-08 (RF-LND-LEGAL-004, feedback do responsável) | Renomear junto com a próxima mudança do design system, numa mudança só (tokens, `@mfp/ui`, apps) | VIS-FASE-0 | Baixa |
 
-### 17. Requisitos compartilhados do app (`00-compartilhado`)
+### 17. Requisitos genéricos do app (`00-compartilhado`)
 
 Perguntas da área [`01-requisitos-funcionais/00-compartilhado`](../../01-requisitos-funcionais/00-compartilhado/README.md), criada em 2026-12-10 para a navegação principal (origem `APP-P-NN`). Numeração a partir de PQ-251 porque as branches dos módulos 01 e 03 ainda não mergeadas usam até PQ-250.
 
@@ -402,6 +403,19 @@ Perguntas da área [`01-requisitos-funcionais/00-compartilhado`](../../01-requis
 | PQ-254 <a id="pq-254"></a> | Qual o endereço de cada destino no `web-app`? Alimentação e Saúde têm rota própria? | APP-P-04; `RN-APP-NAV-010` | Sem rota própria: cada destino abre a rota da primeira seção (`/app/home`, `/app/menu`, `/app/workouts`, `/app/assistant`, `/app/family`), como já está em `@mfp/web-navigation` | VIS-FASE-0 | Média |
 | PQ-255 <a id="pq-255"></a> | Onde entram os módulos futuros (calendário, tarefas, tarefas domésticas, medicação, plano de estudo, finanças), se a navegação tem no máximo cinco destinos? | APP-P-05; `RN-APP-NAV-002`; `VIS-PQ-16` | Sem sugestão fechada. Opções: seção de um destino existente, trocar um destino, ou um destino "Mais" | VIS-FASE-3 | Baixa |
 | PQ-256 <a id="pq-256"></a> | Onde ficam o próprio perfil e a conta (sair, excluir conta, idioma)? | APP-P-06; `RF-APP-NAV-001` | Em Família, no próprio perfil, como nos protótipos aprovados; sem destino próprio; "Conta" como item secundário no rail expandido | VIS-FASE-0 | Média |
+
+### 18. Início (`07-inicio`)
+
+Perguntas do módulo [`01-requisitos-funcionais/07-inicio`](../../01-requisitos-funcionais/07-inicio/README.md), criado em 2026-12-10 (origem `INI-P-NN`).
+
+| PQ | Pergunta | Origem | Sugestão registrada | Bloqueia | Prioridade |
+|---|---|---|---|---|---|
+| PQ-257 <a id="pq-257"></a> | Quais são os primeiros passos da família nova e quando somem? | INI-P-01; `RN-INI-PASSOS-001` a `-003` | Adicionar membros, cadastrar a primeira receita, falar com o assistente; cada um some quando feito; a área pode ser dispensada por membro | VIS-FASE-0 | Média |
+| PQ-258 <a id="pq-258"></a> | Que avisos que pedem ação o Início mostra, e em que ordem? | INI-P-02; `RN-INI-RESUMO-002` | Um por vez: convite que falhou (administrador), cardápio em Rascunho, semana sem cardápio | VIS-FASE-1 | Média |
+| PQ-259 <a id="pq-259"></a> | A próxima refeição mostra horário? Como se decide qual é a "próxima"? | INI-P-03; `RN-INI-RESUMO-003` | Sem horário até o módulo 02 ter horários; faixas padrão decidem quando uma refeição passou | VIS-FASE-1 | Baixa |
+| PQ-260 <a id="pq-260"></a> | O Início mostra os módulos futuros como "em breve", como no protótipo? | INI-P-04; `RN-INI-RESUMO-006` | Não; o "em breve" fica só na landing | VIS-FASE-0 | Baixa |
+| PQ-261 <a id="pq-261"></a> | Sem conexão, o Início mostra o último conteúdo carregado? | INI-P-05; `RN-INI-RESUMO-007` | Sim, com a hora; cada cartão falha sozinho; o resumo guardado é apagado ao sair da conta | VIS-FASE-0 | Média |
+| PQ-262 <a id="pq-262"></a> | O avatar no topo do Início leva aonde? | INI-P-06; `RN-INI-RESUMO-001`; PQ-256 | Ao próprio perfil, em Família | VIS-FASE-0 | Baixa |
 
 ## Perguntas encaminhadas
 
