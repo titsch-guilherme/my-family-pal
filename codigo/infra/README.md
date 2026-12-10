@@ -1,14 +1,26 @@
 ---
 id: CODIGO-INFRA
-status: proposto
+status: em implementação
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 07-devops/infra-como-codigo, 02-requisitos-nao-funcionais/01-sistema/custos]
 afeta: [07-devops/ci-cd, codigo/ambiente-local]
-atualizado: 2026-12-07
+atualizado: 2026-12-09
 ---
 
 # codigo/infra
 
-Infraestrutura como código do My Family Pal em **AWS CDK v2 (TypeScript)** ([ADR-0008](../../03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md); confirmada pelo responsável, PQ-106). Ainda sem código: esta pasta recebe a estrutura descrita abaixo quando a implementação começar.
+Infraestrutura como código do My Family Pal em **AWS CDK v2 (TypeScript)** ([ADR-0008](../../03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md); confirmada pelo responsável, PQ-106). A app de ambiente (`bin/env.ts`) já existe para `dev`; a app `org`, `prod`, `agent`, `web-admin` e `observability` ainda não.
+
+## Uso (dev)
+
+Pré-requisitos: `aws sso login --profile mfp-dev`; `MFP_AWS_ACCOUNT_DEV` no `.env` da raiz (fora do Git); bundles dos serviços e builds web (`pnpm build` no serviço e em `apps/landing-page`, `apps/web-app/*`).
+
+| Passo | Comando (em `codigo/infra`) |
+|---|---|
+| Conferir | `npx cdk synth -c env=dev` (a aspect de tags falha o synth se faltar tag obrigatória) |
+| Deploy de backend | `npx cdk deploy -c env=dev --profile mfp-dev --all` |
+| Deploy com a borda | `npx cdk deploy -c env=dev -c edge=true --profile mfp-dev --all` (exige `dev.my-family-pal.com` delegado: 4 registros NS do host `dev` no GoDaddy, saída `NameServers` de `mfp-dev-dns`) |
+
+Pilhas: `mfp-dev-dns` (zona do subdomínio), `-data` (chave KMS), `-messaging` (barramento e arquivo), `-svc-identidade-familia-data` (tabelas), `-identity` (Cognito, Google, app clients, gatilhos), `-api` (HTTP API + autorizador JWT), `-svc-identidade-familia` (Lambdas, rotas, Pipe do outbox, SQS + DLQ do projetor), `-edge` (CloudFront + S3, `config.json`). Feitos fora do CDK, de propósito: segredo `mfp/dev/identity/google-client-secret` e parâmetro `/mfp/dev/auth/allowed-emails` (dados pessoais; valor editado à mão).
 
 | Parâmetro | Valor |
 |---|---|

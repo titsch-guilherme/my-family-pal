@@ -3,7 +3,14 @@ import Foundation
 /// Identidade da sessão atual (sem tokens).
 public struct Session: Equatable, Sendable, Codable {
     public let userId: String
-    public init(userId: String) { self.userId = userId }
+    /// Família e papel vindos das claims do access token (`mfp:memberships`), quando houver.
+    public let familyId: String?
+    public let role: String?
+    public init(userId: String, familyId: String? = nil, role: String? = nil) {
+        self.userId = userId
+        self.familyId = familyId
+        self.role = role
+    }
 }
 
 /// Resultado do login com a conta Google (RF-IDF-AUTH-003). Cancelar não é erro (RF-IDF-AUTH-007).
@@ -13,8 +20,8 @@ public enum SignInOutcome: Equatable, Sendable {
     case restricted
 }
 
-/// Porta de sessão consumida pelo networking e pelas telas. O adaptador real (ASWebAuthenticationSession + PKCE +
-/// Keychain + refresh) entra atrás desta porta quando o pool do Cognito existir.
+/// Porta de sessão consumida pelo networking e pelas telas. O adaptador real é `CognitoSessionProvider`
+/// (ASWebAuthenticationSession + PKCE + Keychain + refresh).
 public protocol SessionProvider: Sendable {
     /// Token de acesso válido (renova se preciso) ou `nil` se não autenticado.
     func accessToken() async -> String?

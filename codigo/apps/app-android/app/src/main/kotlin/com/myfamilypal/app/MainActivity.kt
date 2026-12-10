@@ -51,7 +51,8 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        pendingDeepLink = parseDeepLink(intent)
+        // A volta do login (AuthRedirectActivity) reabre o app sem deep link: não apaga o convite pendente.
+        parseDeepLink(intent)?.let { pendingDeepLink = it }
     }
 
     private fun parseDeepLink(intent: Intent?): MfpRoute? =

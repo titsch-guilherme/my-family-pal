@@ -63,12 +63,20 @@ final class AppDependencies {
         assistant = AssistantModule()
     }
 
-    /// Dev usa os serviços em memória de Account e Family (mesmo seed do web-app) até o back-end e o login
-    /// existirem; prod usa HTTP.
+    /// `MFPUseFakes` (Dev: YES por padrão) liga Account e Family em memória com a sessão falsa; senão, login real
+    /// no Cognito do ambiente (ADR-0015) e os serviços por HTTP.
     static func live(bundle: Bundle = .main) -> AppDependencies {
         let config = AppConfig.fromBundle(bundle)
-        return AppDependencies(config: config, session: InMemorySessionProvider(defaultsKey: "mfp.session.user"),
-                               useFakes: config.environment == .dev)
+        let info = { (key: String) in (bundle.object(forInfoDictionaryKey: key) as? String) ?? "" }
+        let useFakes = info("MFPUseFakes") == "YES"
+        guard !useFakes, let domain = URL(string: info("MFPAuthDomain")), domain.host() != nil else {
+            return AppDependencies(config: config, session: InMemorySessionProvider(defaultsKey: "mfp.session.user"), useFakes: true)
+        }
+        let cognito = CognitoConfig(domain: domain, clientId: info("MFPAuthClientId"), redirectURI: info("MFPAuthRedirectURI"))
+        let session = CognitoSessionProvider(config: cognito, endpoint: HTTPTokenEndpoint(config: cognito),
+                                             store: KeychainTokenStore(service: "\(bundle.bundleIdentifier ?? "mfp").auth"),
+                                             authenticator: SystemWebAuthenticator())
+        return AppDependencies(config: config, session: session, useFakes: false)
     }
 
     /// Primeira tela: introdução sem sessão; com sessão, o destino da conta (RF-IDF-AUTH-005/-006).

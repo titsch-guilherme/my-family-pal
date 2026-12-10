@@ -9,7 +9,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Sessão de desenvolvimento: "Continuar com Google" entra como a pessoa de teste do ambiente local, sem rede, e a
+ * Sessão de desenvolvimento (flavor dev em debug, com `dev.fakeAdapters`): "Continuar com Google" entra como a pessoa de teste do ambiente local, sem rede, e a
  * sessão fica guardada entre aberturas (RF-IDF-AUTH-006). O adaptador Cognito (Authorization Code + PKCE com
  * Custom Tabs, tokens cifrados com Keystore) entra atrás de [SessionProvider] quando o pool existir.
  */

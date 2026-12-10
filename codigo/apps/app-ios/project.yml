@@ -26,11 +26,21 @@ settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.myfamilypal.app.dev
       MFP_ENVIRONMENT: dev
       MFP_APPLINKS_HOST: dev.my-family-pal.com
+      # Cognito de dev (pilha mfp-dev-identity): ids públicos, app client público + PKCE.
+      MFP_AUTH_DOMAIN: "https://mfp-dev-auth.auth.us-east-1.amazoncognito.com"
+      MFP_AUTH_CLIENT_ID: 2acru92ip3drqgno4818622n3f
+      MFP_AUTH_REDIRECT_URI: "com.myfamilypal.app.dev:/oauth2redirect"
+      # YES: Account e Family em memória com a sessão falsa; NO: login real e o serviço em dev.
+      MFP_USE_FAKES: "YES"
       PRODUCT_NAME: "My Family Pal Dev"
     Prod:
       PRODUCT_BUNDLE_IDENTIFIER: com.myfamilypal.app
       MFP_ENVIRONMENT: prod
       MFP_APPLINKS_HOST: my-family-pal.com
+      MFP_AUTH_DOMAIN: ""
+      MFP_AUTH_CLIENT_ID: ""
+      MFP_AUTH_REDIRECT_URI: "com.myfamilypal.app:/oauth2redirect"
+      MFP_USE_FAKES: "NO"
       PRODUCT_NAME: "My Family Pal"
 
 # Só o app conhece todos os módulos (composition root).
@@ -56,6 +66,10 @@ targets:
       properties:
         CFBundleDisplayName: My Family Pal
         MFPEnvironment: $(MFP_ENVIRONMENT)
+        MFPAuthDomain: $(MFP_AUTH_DOMAIN)
+        MFPAuthClientId: $(MFP_AUTH_CLIENT_ID)
+        MFPAuthRedirectURI: $(MFP_AUTH_REDIRECT_URI)
+        MFPUseFakes: $(MFP_USE_FAKES)
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
