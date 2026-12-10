@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/queries/GetProgressHistory.v1.json",
+  "title": "GetProgressHistory",
+  "description": "Registros de uma medida ou de um objetivo, por data, para o histórico e o gráfico (padrão: últimos 2 meses).",
+  "x-contract": {
+    "id": "QRY-GetProgressHistory",
+    "service": "health",
+    "route": "GET /api/health/v1/queries/GetProgressHistory",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "requirements": [
+      "RF-SAU-PROGRESSO-002"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "get_progress_history",
+    "confirmation": "none",
+    "description": "Registros de uma medida ou de um objetivo, por data, para o histórico e o gráfico (padrão: últimos 2 meses)."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        },
+        "goalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "measureId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Medida: id do catálogo ART-MEDIDAS (ex.: `body-weight`, `circumference-waist-right`)."
+        },
+        "performanceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 60 caracteres, sem espaços nas pontas."
+        },
+        "from": {
+          "type": "string",
+          "format": "date",
+          "description": "Data local (AAAA-MM-DD)."
+        },
+        "to": {
+          "type": "string",
+          "format": "date",
+          "description": "Data local (AAAA-MM-DD)."
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "entryId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "measureId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "performanceName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "value": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 100000,
+                "multipleOf": 0.01,
+                "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16,
+                "description": "Unidade: a da medida do catálogo, ou livre no desempenho (ex.: min, m)."
+              },
+              "date": {
+                "type": "string",
+                "format": "date",
+                "description": "Data local (AAAA-MM-DD)."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Até 200 caracteres."
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "manual",
+                  "assessment",
+                  "estimated_from_skinfolds"
+                ]
+              },
+              "assessmentId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "isGoalInitial": {
+                "type": "boolean"
+              },
+              "createdBy": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Membro-alvo (ULID)."
+              },
+              "editedBy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "entryId",
+              "value",
+              "unit",
+              "date",
+              "source",
+              "createdBy"
+            ]
+          },
+          "minItems": 0
+        },
+        "targetValue": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

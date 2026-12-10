@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/FinishWorkoutSession.v1.json",
+  "title": "FinishWorkoutSession",
+  "description": "Salva a sessão guiada (idempotente por sessão: retomada e envio sem rede não duplicam) e, se pedido, atualiza o treino ou cria um treino novo.",
+  "x-contract": {
+    "id": "CMD-FinishWorkoutSession",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/FinishWorkoutSession",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "events": [
+      "EVT-WorkoutSessionCompleted",
+      "EVT-WorkoutUpdated",
+      "EVT-WorkoutCreated"
+    ],
+    "requirements": [
+      "RF-SAU-EXECUCAO-006",
+      "RF-SAU-EXECUCAO-007",
+      "RF-SAU-EXECUCAO-008",
+      "RF-SAU-EXECUCAO-009",
+      "RF-SAU-EXECUCAO-010"
+    ],
+    "confirmation-rule": "simples quando há séries por fazer (RN-SAU-EXECUCAO-008)"
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "finish_workout_session",
+    "confirmation": "conditional",
+    "description": "Salva a sessão guiada (idempotente por sessão: retomada e envio sem rede não duplicam) e, se pedido, atualiza o treino ou cria um treino novo."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "workoutId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 64,
+      "description": "Treino de origem; null em treino livre."
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finishedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "exercises": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "exerciseId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Exercício da biblioteca: id do catálogo base (ART-EXERCICIOS, kebab-case) ou ULID de um personalizado da família."
+          },
+          "exerciseName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^\\S(.*\\S)?$",
+            "description": "Nome do exercício na época da sessão (RN-SAU-TREINO-006)."
+          },
+          "sets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "setIndex": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 19
+                },
+                "reps": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200
+                },
+                "durationSeconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 7200,
+                  "description": "Duração em segundos."
+                },
+                "distanceMeters": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100000,
+                  "multipleOf": 0.1,
+                  "description": "Distância em metros (SI)."
+                },
+                "loadKg": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "multipleOf": 0.1,
+                  "description": "Carga em kg (SI), uma casa decimal; por halter em par de halteres (RN-SAU-TREINO-003)."
+                },
+                "completedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "setIndex"
+              ],
+              "description": "Série realizada; as colunas seguem o tipo de registro do exercício (RN-SAU-EXECUCAO-003)."
+            },
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "restSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 600,
+            "description": "Descanso entre séries, em segundos (padrão 90)."
+          },
+          "supersetGroup": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Até 500 caracteres."
+          },
+          "skipped": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "exerciseId",
+          "sets"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 50
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Até 500 caracteres."
+    },
+    "updateWorkout": {
+      "type": "boolean",
+      "description": "\"Atualizar o treino com essas mudanças\"."
+    },
+    "useTodayLoadsAsTargets": {
+      "type": "boolean"
+    },
+    "saveAsNewWorkoutName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "Treino livre: \"Salvar como treino novo\"."
+    },
+    "recordedBy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "sessionId",
+    "workoutId",
+    "startedAt",
+    "finishedAt",
+    "exercises"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "durationMinutes": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "setCount": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000
+      },
+      "volumeKg": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10000000
+      },
+      "musclesPrimary": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "chest",
+            "back",
+            "shoulders",
+            "biceps",
+            "triceps",
+            "forearms",
+            "abs",
+            "lower_back",
+            "glutes",
+            "quadriceps",
+            "hamstrings",
+            "calves",
+            "full_body",
+            "cardio"
+          ]
+        },
+        "minItems": 0
+      },
+      "musclesSecondary": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "chest",
+            "back",
+            "shoulders",
+            "biceps",
+            "triceps",
+            "forearms",
+            "abs",
+            "lower_back",
+            "glutes",
+            "quadriceps",
+            "hamstrings",
+            "calves",
+            "full_body",
+            "cardio"
+          ]
+        },
+        "minItems": 0
+      },
+      "records": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "exerciseId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Exercício da biblioteca: id do catálogo base (ART-EXERCICIOS, kebab-case) ou ULID de um personalizado da família."
+            },
+            "exerciseName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^\\S(.*\\S)?$",
+              "description": "1 a 80 caracteres, sem espaços nas pontas."
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "max_load",
+                "max_estimated_1rm",
+                "max_reps",
+                "max_session_volume"
+              ]
+            },
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "kg",
+                "reps"
+              ]
+            },
+            "sessionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Identificador opaco (ULID)."
+            },
+            "achievedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "exerciseId",
+            "exerciseName",
+            "kind",
+            "value",
+            "unit",
+            "sessionId",
+            "achievedAt"
+          ]
+        },
+        "minItems": 0
+      },
+      "nextWorkoutId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "durationMinutes",
+      "setCount",
+      "volumeKg",
+      "musclesPrimary",
+      "musclesSecondary",
+      "records"
+    ]
+  }
+}

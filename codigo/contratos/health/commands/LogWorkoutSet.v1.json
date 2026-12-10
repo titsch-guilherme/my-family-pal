@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/LogWorkoutSet.v1.json",
+  "title": "LogWorkoutSet",
+  "description": "Registra ou corrige uma série da sessão em andamento guardada no serviço.",
+  "x-contract": {
+    "id": "CMD-LogWorkoutSet",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/LogWorkoutSet",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "events": [],
+    "requirements": [
+      "RF-SAU-EXECUCAO-002",
+      "RF-SAU-EXECUCAO-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "log_workout_set",
+    "confirmation": "none",
+    "description": "Registra ou corrige uma série da sessão em andamento guardada no serviço."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "exerciseIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 49
+    },
+    "setIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 19
+    },
+    "reps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200
+    },
+    "durationSeconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7200,
+      "description": "Duração em segundos."
+    },
+    "distanceMeters": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100000,
+      "multipleOf": 0.1,
+      "description": "Distância em metros (SI)."
+    },
+    "loadKg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 999,
+      "multipleOf": 0.1,
+      "description": "Carga em kg (SI), uma casa decimal; por halter em par de halteres (RN-SAU-TREINO-003)."
+    },
+    "completedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "familyId",
+    "sessionId",
+    "exerciseIndex",
+    "setIndex"
+  ]
+}

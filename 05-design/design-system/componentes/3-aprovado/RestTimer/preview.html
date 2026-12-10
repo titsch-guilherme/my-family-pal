@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RestTimer — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; background: var(--mfp-bg-app); color: var(--mfp-text-primary); }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; max-width: 420px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>RestTimer (rascunho)</h1>
+  <p>Painel de descanso entre séries, com ajuste de ±15 s.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div class="pv-group"><h3>Contando</h3>
+<section class="mfp-rest-timer" role="timer" aria-label="Descanso" style="--mfp-rest-value:.8"><button type="button" class="mfp-rest-timer__adjust">−15 s</button><div class="mfp-rest-timer__center"><p class="mfp-rest-timer__label">Descanso</p><p class="mfp-rest-timer__time">01:12</p><p class="mfp-rest-timer__next">Depois: série 3 · 14 kg × 12</p></div><button type="button" class="mfp-rest-timer__adjust">+15 s</button><div class="mfp-rest-timer__track" aria-hidden="true"><div class="mfp-rest-timer__fill"></div></div></section>
+    </div>
+    <div class="pv-group"><h3>Superset: depois do último do grupo</h3>
+<section class="mfp-rest-timer" role="timer" aria-label="Descanso" style="--mfp-rest-value:.45"><button type="button" class="mfp-rest-timer__adjust">−15 s</button><div class="mfp-rest-timer__center"><p class="mfp-rest-timer__label">Descanso</p><p class="mfp-rest-timer__time">00:40</p><p class="mfp-rest-timer__next">Depois: Rosca direta, série 2</p></div><button type="button" class="mfp-rest-timer__adjust">+15 s</button><div class="mfp-rest-timer__track" aria-hidden="true"><div class="mfp-rest-timer__fill"></div></div></section>
+    </div>
+    <div class="pv-group"><h3>Acabou</h3>
+<section class="mfp-rest-timer mfp-rest-timer--done" role="status"><span></span><div class="mfp-rest-timer__center"><p class="mfp-rest-timer__label">Descanso acabou</p><p class="mfp-rest-timer__time">00:00</p><p class="mfp-rest-timer__next">Série 3 · 14 kg × 12</p></div><span></span></section>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+    <div class="pv-group"><h3>Contando</h3>
+<section class="mfp-rest-timer" role="timer" aria-label="Descanso" style="--mfp-rest-value:.8"><button type="button" class="mfp-rest-timer__adjust">−15 s</button><div class="mfp-rest-timer__center"><p class="mfp-rest-timer__label">Descanso</p><p class="mfp-rest-timer__time">01:12</p><p class="mfp-rest-timer__next">Depois: série 3 · 14 kg × 12</p></div><button type="button" class="mfp-rest-timer__adjust">+15 s</button><div class="mfp-rest-timer__track" aria-hidden="true"><div class="mfp-rest-timer__fill"></div></div></section>
+    </div>
+    <div class="pv-group"><h3>Superset: depois do último do grupo</h3>
+<section class="mfp-rest-timer" role="timer" aria-label="Descanso" style="--mfp-rest-value:.45"><button type="button" class="mfp-rest-timer__adjust">−15 s</button><div class="mfp-rest-timer__center"><p class="mfp-rest-timer__label">Descanso</p><p class="mfp-rest-timer__time">00:40</p><p class="mfp-rest-timer__next">Depois: Rosca direta, série 2</p></div><button type="button" class="mfp-rest-timer__adjust">+15 s</button><div class="mfp-rest-timer__track" aria-hidden="true"><div class="mfp-rest-timer__fill"></div></div></section>
+    </div>
+    <div class="pv-group"><h3>Acabou</h3>
+<section class="mfp-rest-timer mfp-rest-timer--done" role="status"><span></span><div class="mfp-rest-timer__center"><p class="mfp-rest-timer__label">Descanso acabou</p><p class="mfp-rest-timer__time">00:00</p><p class="mfp-rest-timer__next">Série 3 · 14 kg × 12</p></div><span></span></section>
+    </div>
+  </section>
+</main>
+</body>
+</html>

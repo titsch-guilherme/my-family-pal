@@ -3,7 +3,7 @@
   "titulo": "07-inicio",
   "sigla": "INI",
   "data": "2026-12-10",
-  "gerado_em": "2026-12-10T17:05:14",
+  "gerado_em": "2026-12-10T19:51:45",
   "total_rf": 14,
   "prontos": 0,
   "percentual": 0.0,
@@ -24,8 +24,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -126,7 +126,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -146,8 +146,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -248,7 +248,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -268,8 +268,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -370,7 +370,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -878,8 +878,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -980,7 +980,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -1821,50 +1821,6 @@
       ]
     },
     {
-      "chave": "RF:RF-INI-ATALHO-001",
-      "tipo": "RF",
-      "rotulo": "RF-INI-ATALHO-001 — Atalhos no Início",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-INI-ATALHO-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-INI-ATALHO-002",
-      "tipo": "RF",
-      "rotulo": "RF-INI-ATALHO-002 — Escolher os atalhos junto com a navegação",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-INI-ATALHO-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-INI-ATALHO-003",
-      "tipo": "RF",
-      "rotulo": "RF-INI-ATALHO-003 — Atalhos padrão",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-INI-ATALHO-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-INI-RESUMO-002",
-      "tipo": "RF",
-      "rotulo": "RF-INI-RESUMO-002 — Pilha de avisos que pedem ação",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-INI-RESUMO-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "RF:RF-INI-RESUMO-003",
       "tipo": "RF",
       "rotulo": "RF-INI-RESUMO-003 — Próxima refeição da família",
@@ -1896,21 +1852,21 @@
     },
     "RF": {
       "total": 14,
-      "aprovado": 8,
-      "em_revisao": 6,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 8,
-      "invalidado": 5
-    },
-    "CAP": {
-      "total": 3,
-      "aprovado": 1,
+      "aprovado": 12,
       "em_revisao": 2,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 1,
-      "invalidado": 2
+      "rev_aprovado": 12,
+      "invalidado": 1
+    },
+    "CAP": {
+      "total": 3,
+      "aprovado": 2,
+      "em_revisao": 1,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 2,
+      "invalidado": 1
     },
     "ADR": {
       "total": 2,
@@ -1922,9 +1878,9 @@
     }
   },
   "falhas_por_check": {
-    "Requisito aprovado": 6,
     "Tela desenhada": 14,
     "ADRs aprovados": 2,
+    "Requisito aprovado": 2,
     "Contratos no catálogo": 3
   },
   "pqs_abertas": [],
@@ -2014,42 +1970,6 @@
       "invalida_aprovacao": true
     },
     {
-      "chave": "RF:RF-INI-ATALHO-001",
-      "tipo": "RF",
-      "id": "RF-INI-ATALHO-001",
-      "titulo": "Atalhos no Início",
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-INI-ATALHO-002",
-      "tipo": "RF",
-      "id": "RF-INI-ATALHO-002",
-      "titulo": "Escolher os atalhos junto com a navegação",
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-INI-ATALHO-003",
-      "tipo": "RF",
-      "id": "RF-INI-ATALHO-003",
-      "titulo": "Atalhos padrão",
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CAP:atalhos",
-      "tipo": "CAP",
-      "id": "CAP-INI-ATALHO",
-      "titulo": "atalhos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r02",
-      "invalida_aprovacao": true
-    },
-    {
       "chave": "RF:RF-INI-RESUMO-001",
       "tipo": "RF",
       "id": "RF-INI-RESUMO-001",
@@ -2057,15 +1977,6 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-10-r02",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "RF:RF-INI-RESUMO-002",
-      "tipo": "RF",
-      "id": "RF-INI-RESUMO-002",
-      "titulo": "Pilha de avisos que pedem ação",
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r02",
-      "invalida_aprovacao": true
     },
     {
       "chave": "RF:RF-INI-RESUMO-003",
@@ -2106,10 +2017,15 @@
     "PQ:INI-P-07": "decidida (registrada no módulo)",
     "PQ:INI-P-08": "decidida (registrada no módulo)",
     "PQ:INI-P-09": "decidida (registrada no módulo)",
+    "RF:RF-INI-ATALHO-001": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-ATALHO-002": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-ATALHO-003": "aprovado na rodada 2026-12-10-r02",
+    "CAP:atalhos": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-PASSOS-001": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-PASSOS-002": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-PASSOS-003": "aprovado na rodada 2026-12-10-r02",
     "CAP:primeiros-passos": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-RESUMO-002": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-RESUMO-004": "aprovado na rodada 2026-12-10-r01",
     "RF:RF-INI-RESUMO-005": "aprovado na rodada 2026-12-10-r01",
     "RF:RF-INI-RESUMO-006": "aprovado na rodada 2026-12-10-r02",

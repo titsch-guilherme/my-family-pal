@@ -33,7 +33,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 | Escolha única | `mfp-chip` + `role="radio"` + `aria-checked` dentro de `role="radiogroup"` | Objetivo exibido (Peso, Cintura); 2 a 5 opções curtas | idem |
 | Sugestão | `mfp-chip--suggestion` | Pedidos prontos no [Composer](../Composer/README.md) do assistente; ao tocar, envia o texto | `border-default`, ícone `module-assistente-fg` |
 
-Para alternar **vistas** de uma tela (Cardápio, Receitas, Alimentos) use [SegmentedControl](../../2-em-revisao/SegmentedControl/README.md), não chips.
+Para alternar **vistas** de uma tela (Cardápio, Receitas, Alimentos) use [SegmentedControl](../SegmentedControl/README.md), não chips.
 
 ## Estados
 

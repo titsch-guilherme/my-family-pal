@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/events/WorkoutUpdated.v1.json",
+  "title": "WorkoutUpdated",
+  "description": "Treino alterado. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-WorkoutUpdated",
+    "service": "health",
+    "type": "mfp.health.WorkoutUpdated.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-SAU-TREINO-004"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "workoutId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "exerciseCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    }
+  },
+  "required": [
+    "workoutId",
+    "memberId",
+    "exerciseCount"
+  ]
+}

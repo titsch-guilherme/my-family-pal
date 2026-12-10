@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/RecordProgress.v1.json",
+  "title": "RecordProgress",
+  "description": "Registra um valor de uma medida (com ou sem objetivo); conta para os objetivos ativos da medida.",
+  "x-contract": {
+    "id": "CMD-RecordProgress",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/RecordProgress",
+    "authorization": "self; outro adulto da família; guardian (dependente); dependent com conta (o próprio)",
+    "events": [
+      "EVT-ProgressRecorded"
+    ],
+    "requirements": [
+      "RF-SAU-PROGRESSO-001",
+      "RF-SAU-PROGRESSO-005",
+      "RF-SAU-PROGRESSO-006"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "record_progress",
+    "confirmation": "none",
+    "description": "Registra um valor de uma medida (com ou sem objetivo); conta para os objetivos ativos da medida."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "measureId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Medida: id do catálogo ART-MEDIDAS (ex.: `body-weight`, `circumference-waist-right`)."
+    },
+    "performanceName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "Medida de desempenho (sem measureId)."
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16,
+      "description": "Unidade: a da medida do catálogo, ou livre no desempenho (ex.: min, m)."
+    },
+    "value": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100000,
+      "multipleOf": 0.01,
+      "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data local (AAAA-MM-DD)."
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Até 200 caracteres."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "value"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "entryId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Identificador opaco (ULID)."
+      },
+      "goalIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "minItems": 0
+      },
+      "suggestCreateGoal": {
+        "type": "boolean",
+        "description": "Sem objetivo ativo da medida: sugerir criar (RN-SAU-PROGRESSO-008)."
+      }
+    },
+    "required": [
+      "entryId",
+      "goalIds",
+      "suggestCreateGoal"
+    ]
+  }
+}

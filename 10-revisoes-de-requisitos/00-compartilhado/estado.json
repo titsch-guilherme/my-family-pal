@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-10T18:59:42",
+  "atualizado": "2026-12-10T19:51:44",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -50,7 +50,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "c61dd0a39961a6dc"
+          "hash": "b6214daea686d37a"
         }
       ],
       "decisao": "aprovado",
@@ -58,7 +58,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c61dd0a39961a6dc"
+      "hash": "b6214daea686d37a"
     },
     "RF:RF-APP-NAV-001": {
       "tipo": "RF",
@@ -79,7 +79,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "406ff9f3f002d641"
+          "hash": "2f46711022f9d392"
         }
       ],
       "decisao": "aprovado",
@@ -87,7 +87,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "406ff9f3f002d641"
+      "hash": "2f46711022f9d392"
     },
     "RF:RF-APP-NAV-002": {
       "tipo": "RF",
@@ -129,7 +129,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "82862327078e1c59"
+          "hash": "f017af15e2c21fb0"
         }
       ],
       "decisao": "aprovado",
@@ -137,7 +137,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "82862327078e1c59"
+      "hash": "f017af15e2c21fb0"
     },
     "RF:RF-APP-NAV-004": {
       "tipo": "RF",
@@ -221,7 +221,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "009fe278c39ac5ef"
+          "hash": "822335147cd27a4f"
         }
       ],
       "decisao": "aprovado",
@@ -229,7 +229,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "009fe278c39ac5ef"
+      "hash": "822335147cd27a4f"
     },
     "RF:RF-APP-NAV-008": {
       "tipo": "RF",
@@ -271,7 +271,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "a650c32425c58754"
+          "hash": "e61562408dae4ddb"
         }
       ],
       "decisao": "aprovado",
@@ -279,7 +279,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a650c32425c58754"
+      "hash": "e61562408dae4ddb"
     },
     "PQ:APP-P-01": {
       "tipo": "PQ",
@@ -418,7 +418,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "ad19f0d3644e3ea4"
+          "hash": "bf5a26f9b0383cf8"
         }
       ],
       "decisao": "aprovado",
@@ -426,7 +426,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ad19f0d3644e3ea4"
+      "hash": "bf5a26f9b0383cf8"
     },
     "PQ:APP-P-07": {
       "tipo": "PQ",
@@ -523,18 +523,18 @@
   "auditorias": [
     {
       "data": "2026-12-10",
-      "gerado_em": "2026-12-10T18:59:42",
+      "gerado_em": "2026-12-10T19:51:44",
       "total_rf": 15,
       "prontos": 0,
       "percentual": 0.0,
-      "bloqueios": 6,
+      "bloqueios": 4,
       "arquivo": "2026-12-10-auditoria.html",
       "aprovados": {
         "MOD": 0,
         "PQ": 3,
-        "RF": 9,
-        "CAP": 0,
-        "ADR": 2
+        "RF": 10,
+        "CAP": 1,
+        "ADR": 3
       }
     }
   ]

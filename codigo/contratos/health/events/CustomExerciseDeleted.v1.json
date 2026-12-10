@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/events/CustomExerciseDeleted.v1.json",
+  "title": "CustomExerciseDeleted",
+  "description": "Personalizado excluído. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-CustomExerciseDeleted",
+    "service": "health",
+    "type": "mfp.health.CustomExerciseDeleted.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções (busca, treinos)"
+    ],
+    "requirements": [
+      "RF-SAU-EXERCICIO-004"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "exerciseId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "removedFromWorkoutIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Identificador opaco (ULID)."
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "exerciseId",
+    "removedFromWorkoutIds"
+  ]
+}

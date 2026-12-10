@@ -3,7 +3,7 @@ id: HU-SAU-TREINO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos]
 afeta: [app-android, app-ios, web-app, servico-saude]
-atualizado: 2026-12-07
+atualizado: 2026-12-09
 ---
 
 # historias-de-usuario — treinos
@@ -96,11 +96,11 @@ Cenário: Exclusão
   E o histórico de sessões é mantido com o nome do treino de quando foi feito
 ```
 
-### RF-SAU-TREINO-006 — Plano semanal de treinos [sugestão SAU-P-03]
+### RF-SAU-TREINO-006 — Plano semanal de treinos
 
-**Como** membro adulto, **quero** definir qual treino faço em cada dia da semana, **para** ver o que vem a seguir.
+**Como** membro adulto, **quero** definir qual treino faço em cada dia da semana (e quais dias são folga), **para** ver o que vem a seguir.
 
-- Origem: protótipo `Saude.dc.html` (faixa Seg A, Qua B, Sex C; "Próximo treino · amanhã 18:00"); [sugestão SAU-P-03]. Regras: `RN-SAU-TREINO-005`.
+- Origem: protótipo `Saude.dc.html` (faixa Seg A, Qua B, Sex C; "Próximo treino · amanhã 18:00"); (decidido em 2026-12-09, SAU-P-03). Regras: `RN-SAU-TREINO-005`.
 
 ```gherkin
 Cenário: Montar o plano
@@ -111,15 +111,19 @@ Cenário: Próximo treino
   Dado que hoje é terça e o plano tem B na quarta às 18:00
   Então a tela mostra "Próximo treino · amanhã 18:00" com o treino B
 
+Cenário: Folga
+  Dado que o plano semanal não tem treino no domingo
+  Então o domingo aparece como "Folga"
+
 Cenário: Sem lembrete
-  Então nenhuma notificação é enviada nesta fase (SAU-P-03)
+  Então nenhuma notificação é enviada nesta fase; lembretes vêm com o módulo de calendário (SAU-P-03)
 ```
 
-### RF-SAU-TREINO-007 — Registrar sessão de treino realizada [sugestão SAU-P-04]
+### RF-SAU-TREINO-007 — Registrar sessão de treino realizada
 
 **Como** membro, **quero** registrar que fiz um treino, **para** acompanhar minha regularidade.
 
-- Origem: protótipo `Saude.dc.html` ("Iniciar treino", "feito há 3 dias"); [sugestão SAU-P-04]. Regras: `RN-SAU-TREINO-006`. Fluxo: `FL-SAU-TREINO-03`.
+- Origem: protótipo `Saude.dc.html` ("Iniciar treino", "feito há 3 dias"); (decidido em 2026-12-09, SAU-P-04). Regras: `RN-SAU-TREINO-006`. Fluxo: `FL-SAU-TREINO-03`.
 
 ```gherkin
 Cenário: Registrar sessão
@@ -166,3 +170,177 @@ Cenário: Adulto edita o treino de outro adulto
   Então o treino aparece na lista de Marina com o registro de quem o criou
   E nenhuma concessão prévia é necessária
 ```
+
+## Expansão de 2026-12-09 (plano com dias, alvo por série, superset, troca, cópia)
+
+Pedido do responsável: expandir a área de treinos usando funcionalidades de um app de musculação de mercado como referência. Telas em rascunho: [`TreinosPlano`](../../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md).
+
+### RF-SAU-TREINO-010 — Plano de treino por estrutura (ciclo com folgas)
+
+**Como** membro adulto, **quero** organizar meus treinos num ciclo de treinos e folgas, sem dia fixo da semana (ex.: "A B C folga A B C folga"), **para** seguir minha divisão nos dias em que eu puder treinar.
+
+- Origem: pedido (2026-12-09; referência: plano com "Day 1 … Day 5", "Est. 1h7m, 8 exercícios", "há 5 dias"); (decidido em 2026-12-09, SAU-P-03, SAU-P-15). Regras: `RN-SAU-TREINO-005`, `-010`. Fluxo: `FL-SAU-TREINO-05`.
+
+```gherkin
+Cenário: Plano por estrutura com folgas
+  Dado que "Guilherme" cria o plano "ABC com folga" no modelo por estrutura
+  E monta o ciclo "Treino A, Treino B, Treino C, Folga, Treino A, Treino B, Treino C, Folga"
+  Então a visão geral mostra "Ciclo de 8 dias · 6 treinos, 2 folgas"
+  E cada posição de treino mostra a duração estimada, o número de exercícios e há quanto tempo foi feito
+
+Cenário: Exemplos de estrutura
+  Esquema do Cenário: ciclo de <tamanho> dias
+    Quando o usuário monta o ciclo <estrutura>
+    Então o ciclo tem <tamanho> posições
+    Exemplos:
+      | estrutura                        | tamanho |
+      | A B C folga A B C folga          | 8       |
+      | A B C D folga A B C D folga      | 10      |
+      | A B C D E                        | 5       |
+
+Cenário: Próximo treino pula a folga
+  Dado que a última posição feita do ciclo foi o Treino C (posição 3)
+  Então o plano mostra a posição 4 como "Folga sugerida" e destaca o Treino A (posição 5) como "Próximo"
+  E "Iniciar treino" abre o Treino A
+
+Cenário: Dias livres
+  Dado que a última sessão do plano foi há 3 dias
+  Então o próximo treino continua sendo o seguinte do ciclo, sem pular posições pelo tempo passado
+
+Cenário: Volta ao início
+  Dado que a última posição feita foi a última de treino do ciclo
+  Então o próximo é o primeiro treino do ciclo
+
+Cenário: Reordenar o ciclo
+  Quando o usuário arrasta a Folga da posição 4 para a posição 2
+  Então as posições são renumeradas na nova ordem e o histórico das sessões não muda
+
+Cenário: Trocar o modelo do plano
+  Dado um plano por estrutura
+  Quando o usuário muda para o modelo semanal
+  Então o app pede a atribuição de cada treino a um dia da semana (RF-SAU-TREINO-006) e mantém os treinos
+```
+
+### RF-SAU-TREINO-011 — Alvo por série
+
+**Como** membro adulto, **quero** definir repetições e carga diferentes para cada série de um exercício, **para** seguir pirâmides e séries de aquecimento.
+
+- Origem: pedido (2026-12-09; referência: "4 × 6, 5, 5, 5 repetições"). Regras: `RN-SAU-TREINO-003`, `-011`.
+
+```gherkin
+Cenário: Séries diferentes
+  Quando o usuário define "Remada curvada" com as séries 13, 9, 11 e 11 repetições a 40 kg
+  Então o treino mostra "4 × 13, 9, 11, 11"
+
+Cenário: Séries iguais
+  Quando todas as séries têm o mesmo alvo
+  Então o treino mostra a forma curta "3 × 12 · 14 kg"
+
+Cenário: Ajuste em lote
+  Quando o usuário altera a carga da primeira série e escolhe "Aplicar às séries seguintes"
+  Então as séries seguintes recebem a mesma carga
+```
+
+### RF-SAU-TREINO-012 — Reordenar exercícios do treino
+
+**Como** dono do treino, **quero** arrastar os exercícios para mudar a ordem, **para** ajustar o treino ao aparelho que está livre.
+
+- Origem: pedido (2026-12-09). Regras: `RN-SAU-TREINO-001`, `-013`.
+
+```gherkin
+Cenário: Arrastar
+  Quando o usuário arrasta "Barra fixa" para cima de "Abdominal tesoura"
+  Então a ordem do treino muda e a duração estimada não muda
+
+Cenário: Reordenar sem arrastar (acessibilidade)
+  Quando o usuário usa "Mover para cima" ou "Mover para baixo" no menu do exercício
+  Então a ordem muda do mesmo jeito
+
+Cenário: Superset se move junto
+  Dado que "Rosca direta" e "Tríceps corda" formam um superset
+  Quando o usuário move o superset
+  Então os dois exercícios se movem juntos
+```
+
+### RF-SAU-TREINO-013 — Agrupar exercícios em superset
+
+**Como** membro adulto, **quero** agrupar dois ou mais exercícios em superset, **para** fazê-los em sequência e descansar só no fim.
+
+- Origem: pedido (2026-12-09; referência: ação "Superset" no item). Regras: `RN-SAU-TREINO-013`.
+
+```gherkin
+Cenário: Criar superset
+  Quando o usuário escolhe "Superset" em "Rosca direta" e seleciona "Tríceps corda"
+  Então os dois aparecem ligados na lista com o rótulo "Superset"
+
+Cenário: Desfazer superset
+  Quando o usuário escolhe "Desfazer superset"
+  Então os exercícios voltam a ser independentes, na mesma ordem
+
+Cenário: Descanso do superset
+  Dado um superset de dois exercícios
+  E o descanso de "Rosca direta" é 1:00 e o de "Tríceps corda" é 1:30
+  Então na execução o descanso só começa depois da série do último exercício do grupo
+  E dura 2:30, a soma dos descansos do grupo (RN-SAU-TREINO-013, RN-SAU-EXECUCAO-005)
+```
+
+### RF-SAU-TREINO-014 — Trocar um exercício do treino por outro equivalente
+
+**Como** membro adulto, **quero** trocar um exercício por outro que trabalhe os mesmos músculos, **para** adaptar o treino ao equipamento que tenho.
+
+- Origem: pedido (2026-12-09; referência: ação "Swap"). Regras: `RN-SAU-TREINO-014`, `RN-SAU-EXERCICIO-001`.
+
+```gherkin
+Cenário: Sugestões de troca
+  Quando o usuário escolhe "Trocar" em "Remada curvada com barra"
+  Então o app lista primeiro exercícios da biblioteca com o mesmo grupo muscular primário
+  E permite buscar qualquer outro
+
+Cenário: Troca mantém as séries
+  Quando o usuário troca por "Remada unilateral com halter"
+  Então o novo exercício herda o número de séries e as repetições alvo
+  E a carga alvo fica em branco, porque o equipamento mudou
+```
+
+### RF-SAU-TREINO-015 — Descanso por exercício e duração estimada do treino
+
+**Como** membro adulto, **quero** definir o descanso entre séries de cada exercício e ver quanto tempo o treino deve durar, **para** caber o treino na minha agenda.
+
+- Origem: pedido (2026-12-09; referência: "Est. 58m", "Rest timer 01:30"). Regras: `RN-SAU-TREINO-015`.
+
+```gherkin
+Cenário: Descanso padrão
+  Quando o usuário adiciona um exercício
+  Então o descanso começa em 90 segundos e pode ser alterado
+
+Cenário: Duração estimada
+  Dado um treino de 7 exercícios
+  Então a lista mostra a duração estimada calculada pelas séries, repetições e descansos (RN-SAU-TREINO-015)
+  E, se o usuário informou a duração manualmente, vale a informada
+```
+
+### RF-SAU-TREINO-016 — Copiar treino ou plano para outro membro da família
+
+**Como** adulto, **quero** copiar um treino ou o plano inteiro para outro membro da família, **para** que meu cônjuge ou meu filho comece a partir dele.
+
+- Origem: derivado do contexto familiar (2026-12-09). Regras: `RN-SAU-TREINO-002`, `-016`.
+
+```gherkin
+Cenário: Copiar para outro adulto
+  Dado que "Guilherme" e "Marina" são adultos da família
+  Quando Guilherme escolhe "Copiar para…" no plano "Força em 5 dias" e escolhe Marina
+  Então Marina recebe uma cópia do plano e dos treinos, sem o histórico de sessões
+  E a cópia registra que veio de Guilherme
+
+Cenário: Copiar para um dependente
+  Dado que "Ana" é responsável pelo "Theo"
+  Quando copia o treino "Corpo todo" para o Theo
+  Então o treino aparece no perfil do Theo com as cargas em branco, para o responsável ajustar
+
+Cenário: Cópia independente
+  Quando Guilherme altera o plano original depois da cópia
+  Então a cópia da Marina não muda
+
+Cenário: Sem permissão
+  Dado que o usuário é dependente com conta vinculada
+  Então "Copiar para…" só oferece o próprio perfil (RN-SAU-TREINO-002)

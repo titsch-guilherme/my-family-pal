@@ -1,0 +1,770 @@
+{
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-09-r01",
+  "gerado_em": "2026-12-09T15:00:55",
+  "itens": {
+    "MOD:03-saude-e-exercicios": {
+      "tipo": "MOD",
+      "id": "MOD-SAU",
+      "titulo": "03-saude-e-exercicios",
+      "hash": "975089592d58247a",
+      "status_doc": "rascunho"
+    },
+    "PQ:SAU-P-01": {
+      "tipo": "PQ",
+      "id": "SAU-P-01",
+      "titulo": "Um adulto vê treinos, objetivos e progresso de outro adulto da família (inclusive administradores)? (`IDF-P-12`, `VIS-PQ-06`)",
+      "hash": "1cbb26770c281bdd",
+      "status_doc": "decidido"
+    },
+    "PQ:SAU-P-02": {
+      "tipo": "PQ",
+      "id": "SAU-P-02",
+      "titulo": "Um adulto pode gerenciar treinos e objetivos de outro adulto (cenário plausível a validar: um adulto monta o plano de treino do cônjuge)?",
+      "hash": "534117d960b4638a",
+      "status_doc": "decidido"
+    },
+    "PQ:SAU-P-03": {
+      "tipo": "PQ",
+      "id": "SAU-P-03",
+      "titulo": "O plano semanal tem horário? Há lembretes? O protótipo mostra \"Próximo treino · amanhã 18:00\"",
+      "hash": "fbd5f54ab9dc0486",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-04": {
+      "tipo": "PQ",
+      "id": "SAU-P-04",
+      "titulo": "O que o botão \"Iniciar treino\" faz: guia a execução, ou só registra que foi feito?",
+      "hash": "da4bd0e3ada739b4",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-05": {
+      "tipo": "PQ",
+      "id": "SAU-P-05",
+      "titulo": "Há biblioteca de exercícios pré-cadastrados (gerida no backoffice) ou o nome é livre?",
+      "hash": "72b90b6f8ebfa256",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-06": {
+      "tipo": "PQ",
+      "id": "SAU-P-06",
+      "titulo": "Quais tipos de objetivo existem? O protótipo mostra peso corporal, cintura e \"Correr 5 km em 28 min\"",
+      "hash": "a182b849282b2044",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-07": {
+      "tipo": "PQ",
+      "id": "SAU-P-07",
+      "titulo": "Dá para registrar peso ou medida sem objetivo?",
+      "hash": "1d63fa17123bacce",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-08": {
+      "tipo": "PQ",
+      "id": "SAU-P-08",
+      "titulo": "Mais de um registro por dia no mesmo objetivo?",
+      "hash": "bee0ecc91c56e287",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-09": {
+      "tipo": "PQ",
+      "id": "SAU-P-09",
+      "titulo": "Unidades: o produto é em português, mas a família pode morar em país com unidades imperiais (lb, in)",
+      "hash": "ecd0800457d18d90",
+      "status_doc": "decidido"
+    },
+    "PQ:SAU-P-10": {
+      "tipo": "PQ",
+      "id": "SAU-P-10",
+      "titulo": "O objetivo é concluído sozinho ao atingir o alvo?",
+      "hash": "a9e00760fceb9558",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-11": {
+      "tipo": "PQ",
+      "id": "SAU-P-11",
+      "titulo": "Há restrições para objetivos de peso de dependentes (ex.: perder peso)?",
+      "hash": "e990cd9c9c41f92e",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-12": {
+      "tipo": "PQ",
+      "id": "SAU-P-12",
+      "titulo": "Excluir um objetivo apaga o histórico de progresso dele? Qual o nível de confirmação?",
+      "hash": "3f6db26fb08f2455",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-13": {
+      "tipo": "PQ",
+      "id": "SAU-P-13",
+      "titulo": "Integração com Apple Saúde / Health Connect e balanças inteligentes?",
+      "hash": "0ed021edfc6b2eb1",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-14": {
+      "tipo": "PQ",
+      "id": "SAU-P-14",
+      "titulo": "O assistente pode sugerir ou montar planos de treino?",
+      "hash": "bdc1aa4f193f13d6",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-15": {
+      "tipo": "PQ",
+      "id": "SAU-P-15",
+      "titulo": "O plano de treino tem dias em **sequência** (Dia 1, Dia 2… sem dia fixo da semana), além do modo por dia da semana?",
+      "hash": "b974a02a349827bb",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-16": {
+      "tipo": "PQ",
+      "id": "SAU-P-16",
+      "titulo": "\"Iniciar treino\" guia a execução (registro por série, descanso, resumo)?",
+      "hash": "88703c5bf39771f8",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-17": {
+      "tipo": "PQ",
+      "id": "SAU-P-17",
+      "titulo": "Há biblioteca de exercícios? Quem mantém? Tem mídia?",
+      "hash": "a92acc18a9f09532",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-18": {
+      "tipo": "PQ",
+      "id": "SAU-P-18",
+      "titulo": "Como estimar o 1RM?",
+      "hash": "56bd466ce26ef0fe",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-19": {
+      "tipo": "PQ",
+      "id": "SAU-P-19",
+      "titulo": "Como contar volume e carga de halteres e de peso corporal?",
+      "hash": "b0c09f9b725dd51f",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-20": {
+      "tipo": "PQ",
+      "id": "SAU-P-20",
+      "titulo": "O timer de descanso funciona com o app em segundo plano? Avisa como?",
+      "hash": "7649f922e2822ed7",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-21": {
+      "tipo": "PQ",
+      "id": "SAU-P-21",
+      "titulo": "Quais recordes pessoais existem e quem os vê?",
+      "hash": "08ca34d6160310d4",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-22": {
+      "tipo": "PQ",
+      "id": "SAU-P-22",
+      "titulo": "Dá para copiar um treino ou plano para outro membro da família (ex.: o casal segue o mesmo plano; o responsável adapta um plano para o filho)?",
+      "hash": "e5e354a606d6e1bf",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-23": {
+      "tipo": "PQ",
+      "id": "SAU-P-23",
+      "titulo": "Duas pessoas da família podem treinar juntas na mesma sessão, num só aparelho?",
+      "hash": "e088e6260fa4c3cd",
+      "status_doc": "a confirmar"
+    },
+    "PQ:SAU-P-24": {
+      "tipo": "PQ",
+      "id": "SAU-P-24",
+      "titulo": "O que acontece com uma sessão em andamento se o app fecha, o aparelho fica sem rede ou a pessoa esquece de concluir?",
+      "hash": "b3edb240f7505c65",
+      "status_doc": "a confirmar"
+    },
+    "RF:RF-SAU-EXECUCAO-001": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-001",
+      "titulo": "Iniciar sessão guiada",
+      "hash": "2bb494a562e6ca11",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-EXECUCAO-002": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-002",
+      "titulo": "Registrar série",
+      "hash": "98a79aa48752d433",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-EXECUCAO-003": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-003",
+      "titulo": "Ajustar séries durante a sessão",
+      "hash": "1481b602f6c75704",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-EXECUCAO-004": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-004",
+      "titulo": "Timer de descanso",
+      "hash": "637b6b4ba5283af2",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-EXECUCAO-005": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-005",
+      "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão",
+      "hash": "a0951d50001472a0",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-EXECUCAO-006": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-006",
+      "titulo": "Anotações da sessão",
+      "hash": "73a487a6d468b5a4",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-EXECUCAO-007": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-007",
+      "titulo": "Resumo do treino concluído",
+      "hash": "4504bd3cc2afdf2c",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-EXECUCAO-008": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-008",
+      "titulo": "Salvar ou descartar a sessão e atualizar o treino",
+      "hash": "f2b95ce17d592fd8",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-EXECUCAO-009": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-009",
+      "titulo": "Retomar sessão interrompida",
+      "hash": "39c2ef833e65f4b5",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-EXECUCAO-010": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-010",
+      "titulo": "Sessão guiada de um dependente",
+      "hash": "1f26e19419cb0b80",
+      "status_doc": "rascunho"
+    },
+    "CAP:execucao-de-treino": {
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXECUCAO",
+      "titulo": "execucao-de-treino",
+      "hash": "2fab8e54133960bd",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-EXERCICIO-001": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-001",
+      "titulo": "Buscar e filtrar exercícios da biblioteca",
+      "hash": "345e81e9749bdd5c",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-EXERCICIO-002": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-002",
+      "titulo": "Ver exercício",
+      "hash": "b75bb12a059324f6",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-EXERCICIO-003": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-003",
+      "titulo": "Criar exercício personalizado da família",
+      "hash": "698f00e0ef4ee67f",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-EXERCICIO-004": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-004",
+      "titulo": "Editar e excluir exercício personalizado",
+      "hash": "f17838b2687e5420",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-EXERCICIO-005": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-005",
+      "titulo": "Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico)",
+      "hash": "5da03a7734f85064",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-EXERCICIO-006": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-006",
+      "titulo": "Recordes pessoais por exercício",
+      "hash": "218e1b0d0e3ee6bc",
+      "status_doc": "rascunho"
+    },
+    "CAP:exercicios": {
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXERCICIO",
+      "titulo": "exercicios",
+      "hash": "23b654bd3d9d1956",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-OBJETIVO-001": {
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-001",
+      "titulo": "Listar e ver os objetivos do membro",
+      "hash": "060df55050e770a8",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-OBJETIVO-002": {
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-002",
+      "titulo": "Criar objetivo",
+      "hash": "0e5fa1780a00ab36",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-OBJETIVO-003": {
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-003",
+      "titulo": "Ver andamento do objetivo",
+      "hash": "edf83a745f0e8abd",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-OBJETIVO-004": {
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-004",
+      "titulo": "Editar objetivo",
+      "hash": "500c5e86e69e2ae5",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-OBJETIVO-005": {
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-005",
+      "titulo": "Concluir e arquivar objetivo",
+      "hash": "4de885203e1e9ead",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-OBJETIVO-006": {
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-006",
+      "titulo": "Excluir objetivo",
+      "hash": "a62442fadbb216aa",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-OBJETIVO-007": {
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-007",
+      "titulo": "Gerenciar os objetivos de um dependente",
+      "hash": "effcc997feb4b156",
+      "status_doc": "rascunho"
+    },
+    "CAP:objetivos": {
+      "tipo": "CAP",
+      "id": "CAP-SAU-OBJETIVO",
+      "titulo": "objetivos",
+      "hash": "5389ad132ad34e88",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-PROGRESSO-001": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-001",
+      "titulo": "Registrar progresso em um objetivo",
+      "hash": "bd7a6b98574b86cb",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-PROGRESSO-002": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-002",
+      "titulo": "Ver histórico e gráfico de progresso",
+      "hash": "5c0f5510ab916e35",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-PROGRESSO-003": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-003",
+      "titulo": "Editar registro",
+      "hash": "d337c88370ef1ff8",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-PROGRESSO-004": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-004",
+      "titulo": "Excluir registro",
+      "hash": "11437d11734b117d",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-PROGRESSO-005": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-005",
+      "titulo": "Registrar medida quando não há objetivo",
+      "hash": "a100ff9ed13eb7d9",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-PROGRESSO-006": {
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-006",
+      "titulo": "Registrar progresso de um dependente e do próprio dependente com conta",
+      "hash": "b7454609ecf49e84",
+      "status_doc": "rascunho"
+    },
+    "CAP:progresso": {
+      "tipo": "CAP",
+      "id": "CAP-SAU-PROGRESSO",
+      "titulo": "progresso",
+      "hash": "592b1c63dd152179",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-001": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-001",
+      "titulo": "Listar os treinos do membro",
+      "hash": "c33ca4a39aa7db51",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-002": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-002",
+      "titulo": "Ver treino",
+      "hash": "961253c8c4b81275",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-003": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-003",
+      "titulo": "Criar treino",
+      "hash": "1564e25d5d68c1e2",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-004": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-004",
+      "titulo": "Editar treino",
+      "hash": "777cf66042b3b770",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-005": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-005",
+      "titulo": "Excluir treino",
+      "hash": "9a398df35c99c560",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-006": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-006",
+      "titulo": "Plano semanal de treinos",
+      "hash": "7c71e68093042030",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-007": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-007",
+      "titulo": "Registrar sessão de treino realizada",
+      "hash": "5ec9612f6251add3",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-008": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-008",
+      "titulo": "Gerenciar os treinos de um dependente",
+      "hash": "400b0cee30cc6dbf",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-009": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-009",
+      "titulo": "Adulto vê e edita os treinos de outro adulto (sem delegação)",
+      "hash": "794c571de91570b5",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-010": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-010",
+      "titulo": "Plano de treino com dias em sequência",
+      "hash": "009b352b8f9d47e0",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-011": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-011",
+      "titulo": "Alvo por série (repetições e carga diferentes em cada série)",
+      "hash": "522823cb86ba29c3",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-012": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-012",
+      "titulo": "Reordenar exercícios do treino",
+      "hash": "3d64acbbfd71047c",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-013": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-013",
+      "titulo": "Agrupar exercícios em superset",
+      "hash": "b746efc8807468ba",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-014": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-014",
+      "titulo": "Trocar um exercício do treino por outro equivalente",
+      "hash": "dab8773772b9942d",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-015": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-015",
+      "titulo": "Descanso por exercício e duração estimada do treino",
+      "hash": "57aecc15ac416b21",
+      "status_doc": "rascunho"
+    },
+    "RF:RF-SAU-TREINO-016": {
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-016",
+      "titulo": "Copiar treino ou plano para outro membro da família",
+      "hash": "ad6438804e79dcfa",
+      "status_doc": "rascunho"
+    },
+    "CAP:treinos": {
+      "tipo": "CAP",
+      "id": "CAP-SAU-TREINO",
+      "titulo": "treinos",
+      "hash": "c73fbd8c84fa555a",
+      "status_doc": "rascunho"
+    },
+    "TELA:saude-e-exercicios/BibliotecaExercicios": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/BibliotecaExercicios",
+      "titulo": "Biblioteca de exercícios",
+      "hash": "832d4ef9df94645b",
+      "status_doc": "rascunho"
+    },
+    "TELA:saude-e-exercicios/ExecucaoTreino": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ExecucaoTreino",
+      "titulo": "Execução guiada do treino",
+      "hash": "1e86b8dc4e0c185a",
+      "status_doc": "rascunho"
+    },
+    "TELA:saude-e-exercicios/ResumoTreino": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ResumoTreino",
+      "titulo": "Resumo do treino concluído",
+      "hash": "55d81b293803f5a9",
+      "status_doc": "rascunho"
+    },
+    "TELA:saude-e-exercicios/TreinosPlano": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/TreinosPlano",
+      "titulo": "Treinos: plano e dias",
+      "hash": "e51add3ec26e117e",
+      "status_doc": "rascunho"
+    },
+    "FLUXO:saude-e-exercicios/01-montar-plano": {
+      "tipo": "FLUXO",
+      "id": "saude-e-exercicios/01-montar-plano",
+      "titulo": "Fluxo 01. Montar o plano de treino",
+      "hash": "7be31557befc7822",
+      "status_doc": "rascunho"
+    },
+    "FLUXO:saude-e-exercicios/02-fazer-treino-guiado": {
+      "tipo": "FLUXO",
+      "id": "saude-e-exercicios/02-fazer-treino-guiado",
+      "titulo": "Fluxo 02. Fazer um treino guiado",
+      "hash": "20d9ff419a73878f",
+      "status_doc": "rascunho"
+    },
+    "COMP:ActionDock": {
+      "tipo": "COMP",
+      "id": "ActionDock",
+      "titulo": "ActionDock",
+      "hash": "8b6041c420c15255",
+      "status_doc": "aprovado"
+    },
+    "COMP:Avatar": {
+      "tipo": "COMP",
+      "id": "Avatar",
+      "titulo": "Avatar",
+      "hash": "6401c9f0d21fa338",
+      "status_doc": "aprovado"
+    },
+    "COMP:Badge": {
+      "tipo": "COMP",
+      "id": "Badge",
+      "titulo": "Badge",
+      "hash": "ee6d5a9ea892e214",
+      "status_doc": "aprovado"
+    },
+    "COMP:Banner": {
+      "tipo": "COMP",
+      "id": "Banner",
+      "titulo": "Banner",
+      "hash": "ccded58ba9b878c6",
+      "status_doc": "aprovado"
+    },
+    "COMP:Button": {
+      "tipo": "COMP",
+      "id": "Button",
+      "titulo": "Button",
+      "hash": "14619664fcc3d575",
+      "status_doc": "aprovado"
+    },
+    "COMP:Card": {
+      "tipo": "COMP",
+      "id": "Card",
+      "titulo": "Card",
+      "hash": "b02205848c0fef54",
+      "status_doc": "aprovado"
+    },
+    "COMP:Checkbox": {
+      "tipo": "COMP",
+      "id": "Checkbox",
+      "titulo": "Checkbox",
+      "hash": "ea5728feccf3b51b",
+      "status_doc": "aprovado"
+    },
+    "COMP:Chip": {
+      "tipo": "COMP",
+      "id": "Chip",
+      "titulo": "Chip",
+      "hash": "e8dd6477845bc4e8",
+      "status_doc": "aprovado"
+    },
+    "COMP:EmptyState": {
+      "tipo": "COMP",
+      "id": "EmptyState",
+      "titulo": "EmptyState",
+      "hash": "e81b481a75b072a7",
+      "status_doc": "aprovado"
+    },
+    "COMP:Field": {
+      "tipo": "COMP",
+      "id": "Field",
+      "titulo": "Field",
+      "hash": "d0756c9fa4bfc5eb",
+      "status_doc": "aprovado"
+    },
+    "COMP:IconButton": {
+      "tipo": "COMP",
+      "id": "IconButton",
+      "titulo": "IconButton",
+      "hash": "9f61e15a74322502",
+      "status_doc": "aprovado"
+    },
+    "COMP:ListItem": {
+      "tipo": "COMP",
+      "id": "ListItem",
+      "titulo": "ListItem (e MemberRow)",
+      "hash": "e28783b7588ad6d2",
+      "status_doc": "aprovado"
+    },
+    "COMP:MuscleMap": {
+      "tipo": "COMP",
+      "id": "MuscleMap",
+      "titulo": "MuscleMap",
+      "hash": "e811b723aa42df93",
+      "status_doc": "rascunho"
+    },
+    "COMP:NavigationRail": {
+      "tipo": "COMP",
+      "id": "NavigationRail",
+      "titulo": "NavigationRail",
+      "hash": "1ef68b25fb714a8e",
+      "status_doc": "aprovado"
+    },
+    "COMP:RestTimer": {
+      "tipo": "COMP",
+      "id": "RestTimer",
+      "titulo": "RestTimer",
+      "hash": "14d6d0372f28a999",
+      "status_doc": "rascunho"
+    },
+    "COMP:SegmentedControl": {
+      "tipo": "COMP",
+      "id": "SegmentedControl",
+      "titulo": "SegmentedControl (e Tabs)",
+      "hash": "7abe6fd2d73d2460",
+      "status_doc": "em revisão"
+    },
+    "COMP:SetRow": {
+      "tipo": "COMP",
+      "id": "SetRow",
+      "titulo": "SetRow (e SetTable)",
+      "hash": "241524d778219ace",
+      "status_doc": "rascunho"
+    },
+    "COMP:Sheet": {
+      "tipo": "COMP",
+      "id": "Sheet",
+      "titulo": "Sheet (e Dialog)",
+      "hash": "893ee580fec3df97",
+      "status_doc": "aprovado"
+    },
+    "COMP:Snackbar": {
+      "tipo": "COMP",
+      "id": "Snackbar",
+      "titulo": "Snackbar (toast)",
+      "hash": "40edabe787a2d1cc",
+      "status_doc": "aprovado"
+    },
+    "COMP:StatGroup": {
+      "tipo": "COMP",
+      "id": "StatGroup",
+      "titulo": "StatGroup",
+      "hash": "cc5cce7564c42049",
+      "status_doc": "rascunho"
+    },
+    "COMP:StepProgress": {
+      "tipo": "COMP",
+      "id": "StepProgress",
+      "titulo": "StepProgress",
+      "hash": "84ba4408cd950179",
+      "status_doc": "rascunho"
+    },
+    "COMP:TabBar": {
+      "tipo": "COMP",
+      "id": "TabBar",
+      "titulo": "TabBar",
+      "hash": "09a5d97222cbf08e",
+      "status_doc": "aprovado"
+    },
+    "COMP:TopBar": {
+      "tipo": "COMP",
+      "id": "TopBar",
+      "titulo": "TopBar (AppBar)",
+      "hash": "b587f4f3dccd38b7",
+      "status_doc": "aprovado"
+    },
+    "ADR:ADR-0015": {
+      "tipo": "ADR",
+      "id": "ADR-0015",
+      "titulo": "Identidade com Amazon Cognito, Google federado e claims de família",
+      "hash": "49fa12e266df3efd",
+      "status_doc": "aprovado"
+    },
+    "ADR:ADR-0017": {
+      "tipo": "ADR",
+      "id": "ADR-0017",
+      "titulo": "O assistente age com as capacidades do usuário (repasse do token no MVP)",
+      "hash": "8cf4ba2b1949b3f1",
+      "status_doc": "aprovado"
+    },
+    "ADR:ADR-0018": {
+      "tipo": "ADR",
+      "id": "ADR-0018",
+      "titulo": "Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema",
+      "hash": "c9a5e832254b1b6c",
+      "status_doc": "aprovado"
+    },
+    "ADR:ADR-0019": {
+      "tipo": "ADR",
+      "id": "ADR-0019",
+      "titulo": "Eventos com EventBridge + SQS e outbox via DynamoDB Streams e EventBridge Pipes",
+      "hash": "3445c5f3111ef1b6",
+      "status_doc": "aprovado"
+    },
+    "ADR:ADR-0020": {
+      "tipo": "ADR",
+      "id": "ADR-0020",
+      "titulo": "Persistência: DynamoDB on-demand, tabelas por serviço, estado atual + outbox, chave por família",
+      "hash": "d9ce57425f441f86",
+      "status_doc": "aprovado"
+    }
+  }
+}

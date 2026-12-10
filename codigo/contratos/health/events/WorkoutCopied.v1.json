@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/events/WorkoutCopied.v1.json",
+  "title": "WorkoutCopied",
+  "description": "Treino ou plano copiado para outro membro. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-WorkoutCopied",
+    "service": "health",
+    "type": "mfp.health.WorkoutCopied.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-SAU-TREINO-016"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "scope": {
+      "type": "string",
+      "enum": [
+        "workout",
+        "plan"
+      ]
+    },
+    "sourceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "sourceMemberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "targetMemberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "createdIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Identificador opaco (ULID)."
+      },
+      "minItems": 1,
+      "maxItems": 29
+    }
+  },
+  "required": [
+    "scope",
+    "sourceId",
+    "sourceMemberId",
+    "targetMemberId",
+    "createdIds"
+  ]
+}

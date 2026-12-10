@@ -3,7 +3,7 @@ id: DS-COMP-FIELD
 status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/_arquivo/backup-claude-artifacts/design-system/components/Field]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 aprovado_em: 2026-12-08
 ---
 
@@ -77,6 +77,16 @@ Critérios de aceite do componente: (1) todo campo numérico com unidade mostra 
 ## Tokens usados
 
 `bg-surface`, `border-control`, `text-primary`, `text-secondary`, `border-focus`, `danger-fg`, `bg-subtle`, `text-disabled`, `border-strong`, `border-default`, `radius-md`, `size-control-md`, `type-label-*`, `type-caption-*`, `duration-fast`.
+
+## Envio pelo teclado
+
+Pedido do responsável na revisão r01 do módulo 03 (2026-12-09).
+
+- Em formulários curtos de ação imediata (uma linha de valores com uma ação principal, como registrar uma série), a **tecla de envio do teclado** (Enter no teclado físico; "Ir", "Concluído" ou "Enviar" no teclado virtual) **dispara a ação principal**, como o toque no botão dessa ação. Os valores enviados são os que estão nos campos naquele momento, validados como no envio normal.
+- A tecla mostra o rótulo certo: `enterkeyhint="done"` (web), `ImeAction.Done` com `KeyboardActions(onDone = …)` (Compose), `.submitLabel(.done)` com `.onSubmit { … }` (SwiftUI). O teclado numérico do iOS (`.decimalPad`) não tem tecla de envio: nele, a barra acima do teclado (`ToolbarItemGroup(placement: .keyboard)`) mostra o botão da ação principal.
+- Em formulários longos (cadastro com vários campos), a tecla de envio passa ao campo seguinte (`enterkeyhint="next"`, `ImeAction.Next`, `.submitLabel(.next)`) e só o último campo envia.
+- Erro de validação no envio pelo teclado: o foco fica no campo com erro e nada é enviado.
+- Quem usa o componente diz na tela qual é a ação principal. Exemplo: [SetRow](../SetRow/README.md) (a tecla de envio em qualquer campo da série registra a série, como o toque no check).
 
 ## Acessibilidade
 

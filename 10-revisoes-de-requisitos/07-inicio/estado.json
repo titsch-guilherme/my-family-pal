@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-10T17:05:14",
+  "atualizado": "2026-12-10T19:51:45",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -50,7 +50,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "8f31f6589a6ea5e9"
+          "hash": "4bd19f1e41e5d56b"
         }
       ],
       "decisao": "aprovado",
@@ -58,7 +58,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8f31f6589a6ea5e9"
+      "hash": "4bd19f1e41e5d56b"
     },
     "RF:RF-INI-PASSOS-001": {
       "tipo": "RF",
@@ -79,7 +79,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "c6b8968e4f7f2277"
+          "hash": "fb21df7af6af83a9"
         }
       ],
       "decisao": "aprovado",
@@ -87,7 +87,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c6b8968e4f7f2277"
+      "hash": "fb21df7af6af83a9"
     },
     "RF:RF-INI-PASSOS-002": {
       "tipo": "RF",
@@ -108,7 +108,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "68aecdf5bc81651a"
+          "hash": "fe35dd21b92d9a08"
         }
       ],
       "decisao": "aprovado",
@@ -116,7 +116,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "68aecdf5bc81651a"
+      "hash": "fe35dd21b92d9a08"
     },
     "RF:RF-INI-PASSOS-003": {
       "tipo": "RF",
@@ -137,7 +137,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "3fe004a97c719c68"
+          "hash": "78e465dd5c3fa040"
         }
       ],
       "decisao": "aprovado",
@@ -145,7 +145,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3fe004a97c719c68"
+      "hash": "78e465dd5c3fa040"
     },
     "CAP:resumo-do-dia": {
       "tipo": "CAP",
@@ -166,7 +166,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "39e1d45abfb3295f"
+          "hash": "d7122498ba9bebd4"
         }
       ],
       "decisao": "aprovado",
@@ -174,7 +174,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "39e1d45abfb3295f"
+      "hash": "d7122498ba9bebd4"
     },
     "RF:RF-INI-RESUMO-001": {
       "tipo": "RF",
@@ -195,7 +195,7 @@
           "revisor": "Guilherme",
           "decisao": "rejeitado",
           "feedback": "Definir regra do que é bom dia boa tarde e boa noite, baseado no horario local do usuário",
-          "hash": "35657f594a7e2115"
+          "hash": "7053a8ebd549e37a"
         }
       ],
       "decisao": "rejeitado",
@@ -203,7 +203,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "Definir regra do que é bom dia boa tarde e boa noite, baseado no horario local do usuário",
-      "hash": "35657f594a7e2115"
+      "hash": "7053a8ebd549e37a"
     },
     "RF:RF-INI-RESUMO-002": {
       "tipo": "RF",
@@ -224,7 +224,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "666768629adb2235"
+          "hash": "c6d4549d7f163680"
         }
       ],
       "decisao": "aprovado",
@@ -232,7 +232,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "666768629adb2235"
+      "hash": "c6d4549d7f163680"
     },
     "RF:RF-INI-RESUMO-003": {
       "tipo": "RF",
@@ -253,7 +253,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "11c41f46abc22f3f"
+          "hash": "567f8d89e6c5c7d3"
         }
       ],
       "decisao": "aprovado",
@@ -261,7 +261,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "11c41f46abc22f3f"
+      "hash": "567f8d89e6c5c7d3"
     },
     "RF:RF-INI-RESUMO-004": {
       "tipo": "RF",
@@ -324,7 +324,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "194711fa89f8bc16"
+          "hash": "c6b17790a523ebe3"
         }
       ],
       "decisao": "aprovado",
@@ -332,7 +332,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "194711fa89f8bc16"
+      "hash": "c6b17790a523ebe3"
     },
     "RF:RF-INI-RESUMO-007": {
       "tipo": "RF",
@@ -353,7 +353,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "64c061d0a8240f1e"
+          "hash": "0151f776ff785a1a"
         }
       ],
       "decisao": "aprovado",
@@ -361,7 +361,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "64c061d0a8240f1e"
+      "hash": "0151f776ff785a1a"
     },
     "RF:RF-INI-RESUMO-008": {
       "tipo": "RF",
@@ -529,7 +529,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "b0f246ec2cd9b8c7"
+          "hash": "8ee0a387d6a78af5"
         }
       ],
       "decisao": "aprovado",
@@ -537,7 +537,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b0f246ec2cd9b8c7"
+      "hash": "8ee0a387d6a78af5"
     },
     "RF:RF-INI-ATALHO-001": {
       "tipo": "RF",
@@ -550,7 +550,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "b3fab63f1229092e"
+          "hash": "b24b6ddd5deac92e"
         }
       ],
       "decisao": "aprovado",
@@ -558,7 +558,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b3fab63f1229092e"
+      "hash": "b24b6ddd5deac92e"
     },
     "RF:RF-INI-ATALHO-002": {
       "tipo": "RF",
@@ -571,7 +571,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "9034d0c421322424"
+          "hash": "459839818d0b20bd"
         }
       ],
       "decisao": "aprovado",
@@ -579,7 +579,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9034d0c421322424"
+      "hash": "459839818d0b20bd"
     },
     "RF:RF-INI-ATALHO-003": {
       "tipo": "RF",
@@ -592,7 +592,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "09a8f84d481e52e3"
+          "hash": "3bc456c0d3b84fb1"
         }
       ],
       "decisao": "aprovado",
@@ -600,7 +600,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "09a8f84d481e52e3"
+      "hash": "3bc456c0d3b84fb1"
     },
     "PQ:INI-P-07": {
       "tipo": "PQ",
@@ -718,17 +718,17 @@
   "auditorias": [
     {
       "data": "2026-12-10",
-      "gerado_em": "2026-12-10T17:05:14",
+      "gerado_em": "2026-12-10T19:51:45",
       "total_rf": 14,
       "prontos": 0,
       "percentual": 0.0,
-      "bloqueios": 11,
+      "bloqueios": 7,
       "arquivo": "2026-12-10-auditoria.html",
       "aprovados": {
         "MOD": 1,
         "PQ": 3,
-        "RF": 8,
-        "CAP": 1,
+        "RF": 12,
+        "CAP": 2,
         "ADR": 1
       }
     }

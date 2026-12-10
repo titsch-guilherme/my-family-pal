@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/queries/ListPersonalRecords.v1.json",
+  "title": "ListPersonalRecords",
+  "description": "Recordes pessoais do membro (por exercício ou todos; ou só os de uma sessão).",
+  "x-contract": {
+    "id": "QRY-ListPersonalRecords",
+    "service": "health",
+    "route": "GET /api/health/v1/queries/ListPersonalRecords",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "requirements": [
+      "RF-SAU-EXERCICIO-006",
+      "RF-SAU-EXECUCAO-007"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "list_personal_records",
+    "confirmation": "none",
+    "description": "Recordes pessoais do membro (por exercício ou todos; ou só os de uma sessão)."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        },
+        "exerciseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Exercício da biblioteca: id do catálogo base (ART-EXERCICIOS, kebab-case) ou ULID de um personalizado da família."
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Só os recordes batidos nesta sessão (resumo)."
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "exerciseId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Exercício da biblioteca: id do catálogo base (ART-EXERCICIOS, kebab-case) ou ULID de um personalizado da família."
+              },
+              "exerciseName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 80 caracteres, sem espaços nas pontas."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "max_load",
+                  "max_estimated_1rm",
+                  "max_reps",
+                  "max_session_volume"
+                ]
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "kg",
+                  "reps"
+                ]
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "achievedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "exerciseId",
+              "exerciseName",
+              "kind",
+              "value",
+              "unit",
+              "sessionId",
+              "achievedAt"
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

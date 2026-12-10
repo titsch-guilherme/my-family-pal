@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/DiscardWorkoutSession.v1.json",
+  "title": "DiscardWorkoutSession",
+  "description": "Descarta a sessão em andamento (nada fica).",
+  "x-contract": {
+    "id": "CMD-DiscardWorkoutSession",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/DiscardWorkoutSession",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "events": [
+      "EVT-WorkoutSessionDiscarded"
+    ],
+    "requirements": [
+      "RF-SAU-EXECUCAO-008",
+      "RF-SAU-EXECUCAO-009"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "discard_workout_session",
+    "confirmation": "simple",
+    "description": "Descarta a sessão em andamento (nada fica)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "sessionId"
+  ]
+}

@@ -1,0 +1,31 @@
+---
+id: TELA-SAU-RESUMOTREINO
+status: aprovado
+modulo: saude-e-exercicios
+componentes: [Button, IconButton, Banner, Card, Field, Checkbox, TopBar, NavigationRail, ActionDock, Sheet, Snackbar, StatGroup, MuscleMap]
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/telas/saude-e-exercicios.md]
+afeta: [app-android, app-ios, web-app]
+atualizado: 2026-12-10
+aprovado_em: 2026-12-10
+---
+
+# Resumo do treino concluído
+
+Protótipo: [`ResumoTreino.dc.html`](ResumoTreino.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). **Rascunho**: ainda não está pronto para revisão.
+
+| | |
+|---|---|
+| Estados (`?state=`) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde` |
+| Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): uma coluna no celular; a partir de `expanded`, mapa muscular e lista de exercícios lado a lado; quatro números em linha a partir do foldable |
+| Requisitos | RF-SAU-EXECUCAO-007, -008, -009; RF-SAU-EXERCICIO-006; RF-SAU-TREINO-007 |
+| Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [StatGroup](../../../../design-system/componentes/3-aprovado/StatGroup/README.md), [MuscleMap](../../../../design-system/componentes/3-aprovado/MuscleMap/README.md) |
+
+Título em Fraunces ("Treino concluído") e uma frase curta e calorosa. Quatro números (StatGroup): duração, volume, séries e **recordes** em rosé (acento de conquista, nunca botão). O MuscleMap é desenho próprio, em formas simples, com principal em porcelana forte e auxiliar em tom claro, e legenda em texto. Cada exercício lista as séries com o 1RM estimado ("—" quando a série passa de 12 repetições, `RN-SAU-EXERCICIO-006`) e o selo "Recorde"; exercícios trocados na hora dizem o que estava no treino. Antes de salvar: nota opcional e as duas opções desmarcadas "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo" (`RN-SAU-EXECUCAO-006`). Descartar é um IconButton com confirmação; sem nenhuma série, "Salvar treino" fica desativado.
+
+Visão do módulo, rastreabilidade e decisões aplicadas: [`saude-e-exercicios.md`](../../../saude-e-exercicios.md).
+
+## Critério para aprovar
+
+- Todos os componentes acima estão em `design-system/componentes/3-aprovado/` (os de treinos ainda estão em `1-rascunho`).
+- Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos de tela.
+- As perguntas que a tela desenha foram decididas na revisão r01 do módulo 03 (2026-12-09); o selo "Decidido" da barra do protótipo cita cada uma.

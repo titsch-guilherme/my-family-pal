@@ -1,0 +1,145 @@
+---
+id: HU-SAU-EXERCICIO
+status: rascunho
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
+afeta: [app-android, app-ios, web-app, servico-saude]
+atualizado: 2026-12-09
+---
+
+# historias-de-usuario — exercicios
+
+Histórico e recordes são dado de saúde: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`. Tela em rascunho: [`BibliotecaExercicios`](../../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md).
+
+### RF-SAU-EXERCICIO-001 — Buscar e filtrar exercícios da biblioteca
+
+**Como** membro adulto, **quero** buscar exercícios por nome e filtrar por grupo muscular e equipamento, **para** montar e ajustar meus treinos rápido.
+
+- Origem: pedido (2026-12-09). Regras: `RN-SAU-EXERCICIO-001`, `-002`, `-004`. Fluxo: `FL-SAU-EXERCICIO-01`.
+
+```gherkin
+Cenário: Buscar por nome
+  Quando o usuário digita "remada"
+  Então vê os exercícios cujo nome ou sinônimo contém "remada", base e personalizados da família
+
+Cenário: Filtrar por grupo muscular e equipamento
+  Quando escolhe "Costas" e "Halteres"
+  Então vê só os exercícios com costas como grupo primário ou secundário e equipamento halteres
+  E os filtros ativos aparecem como Chips removíveis
+
+Cenário: Busca no idioma do app
+  Dado que o app está em en-US
+  Quando o usuário busca "row"
+  Então vê os mesmos exercícios base, com os nomes em inglês
+
+Cenário: Nada encontrado
+  Quando a busca não acha nada
+  Então vê "Nenhum exercício com esse nome" e a ação "Criar exercício personalizado" com o nome já preenchido
+
+Cenário: Escolher vários para o treino
+  Dado que o usuário chegou pela ação "Adicionar exercício" de um treino
+  Quando marca três exercícios e toca em "Adicionar 3"
+  Então os três entram no fim do treino com 3 séries e o descanso padrão
+```
+
+### RF-SAU-EXERCICIO-002 — Ver exercício
+
+**Como** membro adulto, **quero** ver como fazer um exercício e quais músculos ele trabalha, **para** executar com segurança.
+
+- Origem: pedido (2026-12-09). Regras: `RN-SAU-EXERCICIO-001`, `-002`.
+
+```gherkin
+Cenário: Detalhe de um exercício base
+  Quando o usuário abre "Pullover com halter"
+  Então vê a ilustração, os grupos musculares primários e secundários no mapa muscular, o equipamento e os passos de execução
+  E vê o aviso "Este app não substitui orientação de um profissional de educação física"
+
+Cenário: Atalho para o histórico
+  Dado que o membro já fez o exercício
+  Então o detalhe mostra o último registro e o 1RM estimado, com o link "Ver histórico"
+```
+
+### RF-SAU-EXERCICIO-003 — Criar exercício personalizado da família
+
+**Como** membro adulto, **quero** criar um exercício que não está na biblioteca, **para** registrar o que faço de verdade.
+
+- Origem: pedido (2026-12-09). Regras: `RN-SAU-EXERCICIO-002`, `-003`.
+
+```gherkin
+Cenário: Criar
+  Quando o usuário cria "Subida no caixote com mochila" com grupo primário "Pernas", equipamento "Outro" e registro "carga e repetições"
+  Então o exercício fica disponível para todos os membros da família, marcado "Da família"
+
+Cenário: Campos mínimos
+  Quando tenta salvar sem nome ou sem tipo de registro
+  Então o app destaca os campos e nada é salvo
+
+Cenário: Sem grupo muscular
+  Quando o usuário não informa grupo muscular
+  Então o exercício é salvo e não aparece no mapa muscular do resumo
+```
+
+### RF-SAU-EXERCICIO-004 — Editar e excluir exercício personalizado
+
+**Como** adulto da família, **quero** corrigir ou apagar um exercício personalizado, **para** manter a biblioteca da família arrumada.
+
+- Origem: derivado. Regras: `RN-SAU-EXERCICIO-003`, `-005`.
+
+```gherkin
+Cenário: Editar
+  Quando o adulto renomeia o exercício personalizado
+  Então os treinos que o usam mostram o nome novo
+  E as sessões já registradas mantêm o nome de quando foram feitas (RN-SAU-TREINO-006)
+
+Cenário: Excluir em uso
+  Dado que o exercício está em 2 treinos da família
+  Quando o adulto pede para excluir
+  Então a confirmação simples diz "Ele sai de 2 treinos. As sessões já registradas ficam."
+
+Cenário: Exercício base não é editável
+  Então exercícios base não oferecem editar nem excluir; o usuário pode "Duplicar como personalizado"
+```
+
+### RF-SAU-EXERCICIO-005 — Ver o histórico do exercício de um membro
+
+**Como** membro adulto, **quero** ver as cargas e repetições que já fiz num exercício e um gráfico da evolução, **para** saber quanto aumentar.
+
+- Origem: pedido (2026-12-09; referência: gráfico do exercício e "1RM: 40"). Regras: `RN-SAU-EXERCICIO-006`, `RN-SAU-TREINO-002`.
+
+```gherkin
+Cenário: Histórico
+  Dado que Guilherme fez "Pullover com halter" em 6 sessões
+  Quando abre o histórico do exercício
+  Então vê cada sessão com data e séries (carga × repetições)
+  E vê um gráfico do 1RM estimado por sessão, com a opção de mostrar a maior carga ou o volume
+
+Cenário: Durante a execução
+  Dado uma sessão guiada em andamento
+  Quando o usuário toca em "Histórico" no exercício atual
+  Então vê a última sessão desse exercício sem sair da execução
+
+Cenário: Histórico de outro membro
+  Dado que Marina é adulta da família
+  Então Guilherme vê o histórico de Marina no mesmo exercício (PQ-028)
+  E um dependente com conta vê só o próprio
+```
+
+### RF-SAU-EXERCICIO-006 — Recordes pessoais por exercício
+
+**Como** membro, **quero** saber quando bati um recorde, **para** comemorar a evolução.
+
+- Origem: pedido (2026-12-09; referência: "Records" no resumo). Regras: `RN-SAU-EXERCICIO-007`.
+
+```gherkin
+Cenário: Recorde na sessão
+  Dado que a maior carga de Marina no agachamento era 60 kg
+  Quando ela conclui uma série com 62,5 kg
+  Então a série ganha o selo "Recorde" e o resumo conta 1 recorde
+
+Cenário: Lista de recordes
+  Quando o usuário abre os recordes do exercício
+  Então vê maior carga, maior 1RM estimado, mais repetições numa série e maior volume numa sessão, cada um com a data
+
+Cenário: Primeira vez não é recorde
+  Dado que é a primeira sessão do exercício
+  Então nenhuma série recebe o selo de recorde
+```

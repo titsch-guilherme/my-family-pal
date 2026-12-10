@@ -1,0 +1,31 @@
+---
+id: TELA-SAU-BIBLIOTECAEXERCICIOS
+status: aprovado
+modulo: saude-e-exercicios
+componentes: [Button, IconButton, Field, Chip, Badge, Banner, Card, ListItem, EmptyState, TopBar, NavigationRail, ActionDock, SegmentedControl, MuscleMap]
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/telas/saude-e-exercicios.md]
+afeta: [app-android, app-ios, web-app]
+atualizado: 2026-12-10
+aprovado_em: 2026-12-10
+---
+
+# Biblioteca de exercícios
+
+Protótipo: [`BibliotecaExercicios.dc.html`](BibliotecaExercicios.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). **Rascunho**: ainda não está pronto para revisão.
+
+| | |
+|---|---|
+| Estados (`?state=`) | `lista`, `filtro`, `trocar`, `vazio`, `criar`, `detalhe`, `historico` |
+| Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): lista de uma coluna; no detalhe, a partir de `expanded`, ficha e músculos lado a lado |
+| Requisitos | RF-SAU-EXERCICIO-001 a -006; RF-SAU-TREINO-003, -014 |
+| Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [MuscleMap](../../../../design-system/componentes/3-aprovado/MuscleMap/README.md) |
+
+Busca, Chips de grupo muscular e de equipamento (roláveis), e a lista com nome, grupo principal e equipamento. Exercícios da família têm o Badge "Da família". No modo "Adicionar ao treino", cada item tem um checkbox e a ActionDock diz "Adicionar 2 ao Dia 3"; no modo "Trocar", a lista começa por "Mesmos músculos". O detalhe usa uma ilustração própria (marcador até a curadoria definir as ilustrações, PQ-242), o MuscleMap, os passos e o aviso de que o app não substitui profissional. O histórico mostra o gráfico do 1RM estimado (Segmented Control para maior carga e volume), os **recordes** em cartões rosé e as sessões com as séries.
+
+Visão do módulo, rastreabilidade e decisões aplicadas: [`saude-e-exercicios.md`](../../../saude-e-exercicios.md).
+
+## Critério para aprovar
+
+- Todos os componentes acima estão em `design-system/componentes/3-aprovado/` (os de treinos ainda estão em `1-rascunho`).
+- Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos de tela.
+- As perguntas que a tela desenha foram decididas na revisão r01 do módulo 03 (2026-12-09); o selo "Decidido" da barra do protótipo cita cada uma.

@@ -3,7 +3,7 @@
   "titulo": "00-compartilhado",
   "sigla": "APP",
   "data": "2026-12-10",
-  "gerado_em": "2026-12-10T18:59:42",
+  "gerado_em": "2026-12-10T19:51:44",
   "total_rf": 15,
   "prontos": 0,
   "percentual": 0.0,
@@ -555,7 +555,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0042 (proposto), ADR-0038 (não encontrado)"
+          "detalhe": "ADR-0042 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -1732,8 +1732,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1834,7 +1834,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     }
@@ -1928,28 +1928,6 @@
         "DADOS-004 Sem conexão: ações da família ficam indisponíveis",
         "DADOS-005 Preferências e trabalho em andamento sem conexão"
       ]
-    },
-    {
-      "chave": "RF:RF-APP-NAV-010",
-      "tipo": "RF",
-      "rotulo": "RF-APP-NAV-010 — Ordem dos destinos configurável e item \"Mais\"",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-APP-NAV-010"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "ADR:ADR-0038",
-      "tipo": "ADR",
-      "rotulo": "ADR-0038 (arquivo não encontrado)",
-      "situacao": "ausente",
-      "rfs": [
-        "RF-APP-DADOS-005"
-      ],
-      "ausente": true,
-      "detalhes": []
     }
   ],
   "por_tipo": {
@@ -1973,33 +1951,31 @@
     },
     "RF": {
       "total": 15,
-      "aprovado": 9,
-      "em_revisao": 6,
+      "aprovado": 10,
+      "em_revisao": 5,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 9,
-      "invalidado": 1
+      "rev_aprovado": 10
     },
     "CAP": {
       "total": 2,
-      "aprovado": 0,
-      "em_revisao": 2,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 1
-    },
-    "ADR": {
-      "total": 3,
-      "aprovado": 2,
+      "aprovado": 1,
       "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 1
+    },
+    "ADR": {
+      "total": 4,
+      "aprovado": 3,
+      "em_revisao": 1,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 2
     }
   },
   "falhas_por_check": {
-    "Requisito aprovado": 6,
+    "Requisito aprovado": 5,
     "ADRs aprovados": 6,
     "Tela desenhada": 15
   },
@@ -2090,24 +2066,6 @@
       "invalida_aprovacao": true
     },
     {
-      "chave": "RF:RF-APP-NAV-010",
-      "tipo": "RF",
-      "id": "RF-APP-NAV-010",
-      "titulo": "Ordem dos destinos configurável e item \"Mais\"",
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CAP:navegacao-principal",
-      "tipo": "CAP",
-      "id": "CAP-APP-NAV",
-      "titulo": "navegacao-principal",
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r02",
-      "invalida_aprovacao": true
-    },
-    {
       "chave": "ADR:ADR-0042",
       "tipo": "ADR",
       "id": "ADR-0042",
@@ -2137,7 +2095,10 @@
     "RF:RF-APP-NAV-007": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-APP-NAV-008": "aprovado na rodada 2026-12-10-r01",
     "RF:RF-APP-NAV-009": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-APP-NAV-010": "aprovado na rodada 2026-12-10-r02",
+    "CAP:navegacao-principal": "aprovado na rodada 2026-12-10-r02",
     "ADR:ADR-0028": "aprovado (status `aprovado` no documento)",
-    "ADR:ADR-0032": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    "ADR:ADR-0032": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "ADR:ADR-0038": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
   }
 }

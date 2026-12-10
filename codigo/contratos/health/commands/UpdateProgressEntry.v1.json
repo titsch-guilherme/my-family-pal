@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/UpdateProgressEntry.v1.json",
+  "title": "UpdateProgressEntry",
+  "description": "Corrige valor, data ou nota de um registro; guarda quem editou.",
+  "x-contract": {
+    "id": "CMD-UpdateProgressEntry",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/UpdateProgressEntry",
+    "authorization": "self; outro adulto da família; guardian (dependente). Dependente com conta não edita",
+    "events": [
+      "EVT-ProgressEntryUpdated"
+    ],
+    "requirements": [
+      "RF-SAU-PROGRESSO-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "update_progress_entry",
+    "confirmation": "none",
+    "description": "Corrige valor, data ou nota de um registro; guarda quem editou."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "entryId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "value": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100000,
+      "multipleOf": 0.01,
+      "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data local (AAAA-MM-DD)."
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Até 200 caracteres."
+    }
+  },
+  "required": [
+    "familyId",
+    "entryId"
+  ]
+}
