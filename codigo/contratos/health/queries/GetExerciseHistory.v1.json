@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/queries/GetExerciseHistory.v1.json",
+  "title": "GetExerciseHistory",
+  "description": "Sessões do exercício para o membro, com 1RM estimado e volume; inclui a nota da última vez.",
+  "x-contract": {
+    "id": "QRY-GetExerciseHistory",
+    "service": "health",
+    "route": "GET /api/health/v1/queries/GetExerciseHistory",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "requirements": [
+      "RF-SAU-EXERCICIO-005",
+      "RF-SAU-EXECUCAO-009"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "get_exercise_history",
+    "confirmation": "none",
+    "description": "Sessões do exercício para o membro, com 1RM estimado e volume; inclui a nota da última vez."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        },
+        "exerciseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Exercício da biblioteca: id do catálogo base (ART-EXERCICIOS, kebab-case) ou ULID de um personalizado da família."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "nextToken": {
+          "type": "string",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId",
+        "exerciseId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sessionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "performedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "setIndex": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 19
+                    },
+                    "reps": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 200
+                    },
+                    "durationSeconds": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 7200,
+                      "description": "Duração em segundos."
+                    },
+                    "distanceMeters": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 100000,
+                      "multipleOf": 0.1,
+                      "description": "Distância em metros (SI)."
+                    },
+                    "loadKg": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 999,
+                      "multipleOf": 0.1,
+                      "description": "Carga em kg (SI), uma casa decimal; por halter em par de halteres (RN-SAU-TREINO-003)."
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "setIndex"
+                  ],
+                  "description": "Série realizada; as colunas seguem o tipo de registro do exercício (RN-SAU-EXECUCAO-003)."
+                },
+                "minItems": 0,
+                "maxItems": 20
+              },
+              "estimatedOneRepMaxKg": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "1RM estimado (Epley), sempre exibido como \"estimado\"."
+              },
+              "volumeKg": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 500,
+                "description": "Até 500 caracteres."
+              }
+            },
+            "required": [
+              "sessionId",
+              "performedAt",
+              "sets",
+              "estimatedOneRepMaxKg",
+              "volumeKg"
+            ]
+          },
+          "minItems": 0
+        },
+        "nextToken": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

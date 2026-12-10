@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/events/ProgressRecorded.v1.json",
+  "title": "ProgressRecorded",
+  "description": "Registro de progresso criado (manual, de avaliação, estimado ou inicial de objetivo). Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-ProgressRecorded",
+    "service": "health",
+    "type": "mfp.health.ProgressRecorded.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções (valor atual e andamento dos objetivos)"
+    ],
+    "requirements": [
+      "RF-SAU-PROGRESSO-001",
+      "RF-SAU-PROGRESSO-005",
+      "RF-SAU-PROGRESSO-007",
+      "RF-SAU-OBJETIVO-002"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "entryId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "measureId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "performanceName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data local (AAAA-MM-DD)."
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "assessment",
+        "estimated_from_skinfolds",
+        "goal_initial"
+      ]
+    },
+    "goalIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Identificador opaco (ULID)."
+      },
+      "minItems": 0
+    },
+    "recordedBy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    }
+  },
+  "required": [
+    "entryId",
+    "memberId",
+    "date",
+    "source",
+    "goalIds",
+    "recordedBy"
+  ]
+}

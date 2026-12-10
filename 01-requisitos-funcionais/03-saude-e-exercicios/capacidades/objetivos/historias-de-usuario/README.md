@@ -34,7 +34,7 @@ Cenário: Outro adulto
 
 **Como** membro adulto, **quero** criar um objetivo com valor atual, alvo e prazo, **para** acompanhar meu avanço.
 
-- Origem: pedido (iteração 1), protótipo `Objetivo.dc.html`; [sugestão SAU-P-06]. Regras: `RN-SAU-OBJETIVO-001` a `-004`. Fluxo: `FL-SAU-OBJETIVO-02`.
+- Origem: pedido (iteração 1), protótipo `Objetivo.dc.html`; (decidido em 2026-12-09, SAU-P-06). Regras: `RN-SAU-OBJETIVO-001` a `-004`. Fluxo: `FL-SAU-OBJETIVO-02`.
 
 ```gherkin
 Cenário: Objetivo de peso
@@ -43,7 +43,7 @@ Cenário: Objetivo de peso
   E o valor 86 kg vira o primeiro registro de progresso, na data de hoje
 
 Cenário: Medida corporal
-  Quando escolhe "Medida corporal", nome "Cintura", valor 96 cm, alvo 86 cm
+  Quando escolhe "Medida corporal", a medida "Cintura" da lista, valor 96 cm, alvo 86 cm
   Então o objetivo "Reduzir a cintura para 86 cm" é criado
 
 Cenário: Desempenho
@@ -97,11 +97,11 @@ Cenário: Tipo e unidade
   Então tipo e unidade não podem ser alterados (crie outro objetivo)
 ```
 
-### RF-SAU-OBJETIVO-005 — Concluir e arquivar objetivo [sugestão SAU-P-10]
+### RF-SAU-OBJETIVO-005 — Concluir e arquivar objetivo
 
 **Como** dono do objetivo, **quero** marcá-lo como concluído ou arquivá-lo, **para** mantê-lo no histórico sem poluir a lista.
 
-- Origem: derivado; [sugestão SAU-P-10]. Regras: `RN-SAU-OBJETIVO-005`.
+- Origem: derivado; (decidido em 2026-12-09, SAU-P-10). Regras: `RN-SAU-OBJETIVO-005`.
 
 ```gherkin
 Cenário: Alvo atingido
@@ -118,11 +118,11 @@ Cenário: Reativar
   Então ele volta a Ativo
 ```
 
-### RF-SAU-OBJETIVO-006 — Excluir objetivo [sugestão SAU-P-12]
+### RF-SAU-OBJETIVO-006 — Excluir objetivo
 
 **Como** dono do objetivo, **quero** excluir um objetivo criado por engano, **para** removê-lo por completo.
 
-- Origem: derivado; [sugestão SAU-P-12]. Regras: `RN-SAU-OBJETIVO-007`.
+- Origem: derivado; (decidido em 2026-12-09, SAU-P-12). Regras: `RN-SAU-OBJETIVO-007`.
 
 ```gherkin
 Cenário: Objetivo sem registros além do inicial
@@ -140,7 +140,7 @@ Cenário: Objetivo com histórico
 
 **Como** responsável, **quero** criar, editar e excluir os objetivos do dependente, **para** gerenciá-lo com total autonomia.
 
-- Origem: pedido (iteração 3); [sugestão SAU-P-11]. Regras: `RN-SAU-OBJETIVO-002`, `-009`; `RN-IDF-MEMBRO-005`.
+- Origem: pedido (iteração 3); (decidido em 2026-12-09, SAU-P-11). Regras: `RN-SAU-OBJETIVO-002`, `-009`; `RN-IDF-MEMBRO-005`.
 
 ```gherkin
 Cenário: Responsável cria o objetivo
@@ -150,9 +150,10 @@ Cenário: Responsável cria o objetivo
 
 Cenário: Aviso de saúde
   Quando o objetivo é de um dependente
-  Então o app mostra o aviso de que não substitui profissional de saúde [sugestão SAU-P-11]
+  Então o app mostra o aviso de que não substitui profissional de saúde (decidido em 2026-12-09, SAU-P-11)
 
 Cenário: Dependente com conta vinculada
   Dado que "Theo" tem conta vinculada
   Então ele vê e altera os objetivos dele (revisto em 2026-12-08, revisão r01)
 ```
+

@@ -3,7 +3,7 @@ import { CipherError, createFieldCipher, createKmsFieldCipher, createLocalFieldC
 
 const context = { service: 'identidade-familia', familyId: 'f-1', tokenHash: 'abc' };
 
-describe('field cipher (ADR-0038)', () => {
+describe('field cipher (ADR-0041)', () => {
   it('local: round trip, never the plaintext in the ciphertext, a new IV each time', async () => {
     const cipher = createLocalFieldCipher(LOCAL_DEVELOPMENT_KEY);
     const a = await cipher.encrypt('token-secreto', context);

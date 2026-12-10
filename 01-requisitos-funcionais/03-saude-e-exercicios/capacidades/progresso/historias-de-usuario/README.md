@@ -3,7 +3,7 @@ id: HU-SAU-PROGRESSO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso]
 afeta: [app-android, app-ios, web-app, servico-saude]
-atualizado: 2026-12-07
+atualizado: 2026-12-10
 ---
 
 # historias-de-usuario — progresso
@@ -95,21 +95,30 @@ Cenário: Registro inicial
   Então o app recusa e orienta a editar o registro ou excluir o objetivo (RF-SAU-OBJETIVO-006)
 ```
 
-### RF-SAU-PROGRESSO-005 — Registrar medida quando não há objetivo [sugestão SAU-P-07]
+### RF-SAU-PROGRESSO-005 — Registrar medida sem objetivo
 
-**Como** membro, **quero** dizer "pesei 77,4 kg hoje" mesmo sem objetivo cadastrado, **para** não ser barrado por uma exigência de cadastro.
+**Como** membro, **quero** registrar "pesei 77,4 kg hoje" mesmo sem objetivo, **para** manter o histórico do meu peso e das minhas medidas sem precisar de uma meta.
 
-- Origem: protótipo `Assistente.dc.html`; [sugestão SAU-P-07]. Regras: `RN-SAU-PROGRESSO-008`.
+- Origem: protótipo `Assistente.dc.html`; (decidido em 2026-12-09, SAU-P-07). Regras: `RN-SAU-PROGRESSO-008`.
 
 ```gherkin
-Cenário: Sem objetivo de peso
+Cenário: Registro só no histórico
   Dado que o membro não tem objetivo de peso
-  Quando tenta registrar 77,4 kg
-  Então o app explica que registros pertencem a um objetivo e oferece "Criar objetivo de peso" com 77,4 kg como valor atual
+  Quando registra 77,4 kg
+  Então o registro é salvo no histórico de peso do membro
+  E o app sugere "Criar objetivo de peso", com "Agora não" como alternativa
+  E escolher "Agora não" não desfaz o registro
 
-Cenário: Vários objetivos compatíveis
+Cenário: Objetivo criado depois
+  Dado registros de peso sem objetivo, o mais recente de 77,4 kg
+  Quando o membro cria um objetivo de peso
+  Então o valor inicial sugerido é 77,4 kg
+  E o histórico do objetivo mostra também os registros anteriores
+
+Cenário: Com objetivo ativo da mesma medida
   Dado dois objetivos de peso ativos
-  Então o app pergunta em qual registrar
+  Quando o membro registra 77,4 kg
+  Então o registro conta para os dois objetivos, sem perguntar em qual
 ```
 
 ### RF-SAU-PROGRESSO-006 — Registrar progresso de um dependente e do próprio dependente com conta
@@ -137,4 +146,67 @@ Cenário: Adulto sem relação
   Dado que o usuário é um adulto que não é responsável pelo Pedro
   Quando tenta registrar progresso para o Pedro
   Então o acesso é negado
+```
+
+### RF-SAU-PROGRESSO-007 — Registrar uma avaliação corporal
+
+**Como** membro adulto, **quero** registrar de uma vez as dobras cutâneas ou as circunferências que medi (ou que meu avaliador mediu), **para** acompanhar minha composição corporal ao longo do tempo.
+
+- Origem: pedido (2026-12-10, revisão r02 do módulo: "quais medidas são essas? 3 dobras, 7 dobras, circunferências"). Regras: `RN-SAU-PROGRESSO-001`, `-009`; catálogo `ART-MEDIDAS`.
+
+```gherkin
+Cenário: Avaliação de 3 dobras
+  Dado que "Guilherme" abre "Nova avaliação" e escolhe "3 dobras (Jackson e Pollock, homens)"
+  Então o app pede peitoral, abdominal e coxa, em mm, com o "como medir" de cada uma
+  Quando ele informa 12,0, 22,5 e 15,0 e salva
+  Então três registros são criados na data de hoje, ligados à avaliação
+
+Cenário: Avaliação de 7 dobras
+  Quando escolhe "7 dobras (Jackson e Pollock)"
+  Então o app pede peitoral, axilar média, tríceps, subescapular, abdominal, supra-ilíaca e coxa
+
+Cenário: Circunferências
+  Quando escolhe "Circunferências completas"
+  Então o app pede as 16 circunferências, com braço, antebraço, coxa e panturrilha nos lados direito e esquerdo
+  E aceita deixar a avaliação livre com só as medidas preenchidas, se a pessoa trocar para "Avaliação livre"
+
+Cenário: Protocolo incompleto
+  Dado uma avaliação de 3 dobras com a coxa em branco
+  Quando o usuário tenta salvar
+  Então o app indica a coxa como obrigatória no protocolo e oferece salvar como avaliação livre
+
+Cenário: Medida fora do limite
+  Quando informa 120 mm numa dobra
+  Então o app recusa e diz que dobras ficam entre 2 e 80 mm
+
+Cenário: Conta para os objetivos
+  Dado um objetivo ativo "Cintura em 86 cm"
+  Quando uma avaliação de circunferências registra cintura de 92 cm
+  Então o andamento do objetivo é recalculado com 92 cm
+```
+
+### RF-SAU-PROGRESSO-008 — Gordura corporal estimada pelas dobras
+
+**Como** membro adulto, **quero** ver a estimativa da minha gordura corporal a partir das dobras, **para** não depender de outra ferramenta para fazer a conta.
+
+- Origem: pedido (2026-12-10, revisão r02 do módulo); (decidido em 2026-12-10, SAU-P-25). Regras: `RN-SAU-PROGRESSO-010`.
+
+```gherkin
+Cenário: Estimativa a partir de 3 dobras
+  Dado um homem de 30 anos com peitoral 12,0 mm, abdominal 22,5 mm e coxa 15,0 mm
+  Quando salva a avaliação de 3 dobras
+  Então o app registra "Gordura corporal: 14,9% (estimado pelas dobras)"
+
+Cenário: Falta sexo ou idade
+  Dado que o perfil não tem sexo nem data de nascimento
+  Quando salva uma avaliação de dobras
+  Então o app pergunta os dois só para o cálculo e explica para que servem
+  E, se a pessoa não informar, salva as dobras sem a estimativa
+
+Cenário: Dependente
+  Dado uma avaliação de dobras do dependente "Theo"
+  Então as dobras são registradas e nenhuma estimativa de gordura é calculada
+
+Cenário: Sempre estimado
+  Então todo valor calculado aparece com a palavra "estimado" e sem interpretação de saúde
 ```

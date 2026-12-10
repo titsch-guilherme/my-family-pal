@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/events/WorkoutSessionUpdated.v1.json",
+  "title": "WorkoutSessionUpdated",
+  "description": "Sessão salva corrigida. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-WorkoutSessionUpdated",
+    "service": "health",
+    "type": "mfp.health.WorkoutSessionUpdated.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções (recordes recalculados)"
+    ],
+    "requirements": [
+      "RF-SAU-TREINO-007"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sessionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    }
+  },
+  "required": [
+    "sessionId",
+    "memberId"
+  ]
+}

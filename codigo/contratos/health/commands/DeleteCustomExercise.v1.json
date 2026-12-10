@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/DeleteCustomExercise.v1.json",
+  "title": "DeleteCustomExercise",
+  "description": "Exclui um exercício personalizado: sai dos treinos; sessões e recordes ficam com o nome da época.",
+  "x-contract": {
+    "id": "CMD-DeleteCustomExercise",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/DeleteCustomExercise",
+    "authorization": "adulto da família; dependent com conta (os que criou)",
+    "events": [
+      "EVT-CustomExerciseDeleted"
+    ],
+    "requirements": [
+      "RF-SAU-EXERCICIO-004"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "delete_custom_exercise",
+    "confirmation": "simple",
+    "description": "Exclui um exercício personalizado: sai dos treinos; sessões e recordes ficam com o nome da época."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "exerciseId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "exerciseId"
+  ]
+}

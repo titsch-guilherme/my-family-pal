@@ -1,4 +1,0 @@
-module MFPFeatureFoods {
-header "MFPFeatureFoods-Swift.h"
-export *
-}

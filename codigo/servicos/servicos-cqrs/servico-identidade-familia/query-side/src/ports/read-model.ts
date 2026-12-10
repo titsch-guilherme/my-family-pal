@@ -4,7 +4,7 @@ import type { FamilyView, InvitePreviewView, UserView } from '../domain/views.ts
  * Read model (table `-read`). Every family read REQUIRES the family id (ADR-0020); there is no "list everything".
  * Writes are only done by the projector and only move forward (`IfNewer`): redelivered or older events are skipped.
  */
-/** Decrypts the stored invite token (ADR-0038); KMS in AWS, local AES-GCM in local/test. */
+/** Decrypts the stored invite token (ADR-0041); KMS in AWS, local AES-GCM in local/test. */
 export interface InviteTokenOpener {
   open(ciphertext: string, context: { readonly familyId: string; readonly tokenHash: string }): Promise<string>;
 }

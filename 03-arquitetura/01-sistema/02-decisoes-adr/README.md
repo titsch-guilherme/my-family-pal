@@ -114,11 +114,19 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 |---|---|---|
 | [ADR-0037](0037-lista-de-espera-da-landing.md) | Lista de espera da landing: serviço próprio (`servico-lista-de-espera`, slug `waitlist`), duplo opt-in com Amazon SES e inscrição sem data de vencimento | `aprovado` (2026-12-08, revisão holística); ajustado no mesmo dia pela decisão LND-P-01 (sem vencimento, aviso de lançamento como requisito futuro), volta à próxima rodada |
 
+### Apps: armazenamento local e segundo plano (2026-12-09)
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0038](0038-armazenamento-local-nos-apps.md) | Armazenamento local nos apps: o que fica no aparelho (preferências, cache, trabalho em andamento, fila de envio), onde, com que proteção e por quanto tempo | `aprovado` (2026-12-10, revisão holística) |
+| [ADR-0039](0039-execucao-em-segundo-plano-nos-apps.md) | Execução em segundo plano nos apps mobile: Live Activity no iOS; worker do WorkManager em primeiro plano (tipo `health`) com notificação fixa no Android; web-app fora | `aprovado` (2026-12-10, revisão holística); permissões do Android substituídas pelo ADR-0040 |
+| [ADR-0040](0040-privacidade-do-treino-em-segundo-plano.md) | Privacidade do treino em segundo plano: `HIGH_SAMPLING_RATE_SENSORS` no lugar de `ACTIVITY_RECOGNITION` no Android; conteúdo mínimo na tela de bloqueio, sem cargas nem nome do dependente | `aprovado` (2026-12-10, revisão holística) |
+
 ### Identidade e família (2026-12-09)
 
 | ADR | Título | Status |
 |---|---|---|
-| [ADR-0038](0038-token-de-convite-cifrado-com-kms.md) | Token de convite guardado também cifrado com uma chave KMS do serviço, para compartilhar de novo o mesmo link | `aprovado` (2026-12-09, decisão do responsável) |
+| [ADR-0041](0041-token-de-convite-cifrado-com-kms.md) | Token de convite guardado também cifrado com uma chave KMS do serviço, para compartilhar de novo o mesmo link | `aprovado` (2026-12-09, decisão do responsável) |
 
 ## Relações importantes entre ADRs
 
@@ -153,6 +161,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0038**).
+1. Pegue o próximo número livre (hoje **ADR-0042**).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

@@ -84,7 +84,7 @@ interface FamilyGateway {
     suspend fun getMemberProfile(familyId: String, memberId: String): MfpResult<MemberProfile>
     suspend fun listPendingInvites(familyId: String): MfpResult<List<PendingInvite>>
     suspend fun getInvitePreview(token: String): MfpResult<InvitePreview>
-    /** O mesmo link de um convite válido, para compartilhar de novo (QRY-GetInviteShareLink, RF-IDF-CONVITE-006, ADR-0038). */
+    /** O mesmo link de um convite válido, para compartilhar de novo (QRY-GetInviteShareLink, RF-IDF-CONVITE-006, ADR-0041). */
     suspend fun getInviteShareLink(familyId: String, inviteId: String): MfpResult<String>
 
     suspend fun createFamily(name: String): MfpResult<String>

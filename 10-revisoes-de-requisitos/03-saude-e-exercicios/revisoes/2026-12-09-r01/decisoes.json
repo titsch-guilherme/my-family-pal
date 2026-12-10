@@ -1,0 +1,267 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-09-r01",
+  "gerado_em": "2026-12-09T15:00:55",
+  "exportado_em": "2026-12-09T15:57:12.704Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "MOD:03-saude-e-exercicios": {
+      "decisao": "rejeitado",
+      "feedback": "Incorporar feedbacks das perguntas em aberto \nNo momento de registrar o peso e as repetiçoes de uma serie durante o treino, considerar os evento de input do teclado como a açao de submit, incorporar essa regra no componente de input field, o tap/click no checkmark tambem faz o mesmo \nNo caso do descanso em exercicios em supersets o descanso sempre é executado no fim do ultimo exercicio com a soma dos descansos registrados em cada um",
+      "hash": "975089592d58247a",
+      "tipo": "MOD",
+      "id": "MOD-SAU",
+      "titulo": "03-saude-e-exercicios"
+    },
+    "PQ:SAU-P-01": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1cbb26770c281bdd",
+      "tipo": "PQ",
+      "id": "SAU-P-01",
+      "titulo": "Um adulto vê treinos, objetivos e progresso de outro adulto da família (inclusive administradores)? (`IDF-P-12`, `VIS-PQ-06`)"
+    },
+    "PQ:SAU-P-02": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "534117d960b4638a",
+      "tipo": "PQ",
+      "id": "SAU-P-02",
+      "titulo": "Um adulto pode gerenciar treinos e objetivos de outro adulto (cenário plausível a validar: um adulto monta o plano de treino do cônjuge)?"
+    },
+    "PQ:SAU-P-03": {
+      "decisao": "rejeitado",
+      "feedback": "O Vamos definir 2 modelos de plano um semanal fixo por dia da semana, outro por estrutura de treino deixando flexivel os dias que podem ser utilizados \nUm plano ABC folga ABC folga fica com 8 dias um plano ABCD folga ABCD, mesma coisa um plano bro split ABCDE",
+      "hash": "fbd5f54ab9dc0486",
+      "tipo": "PQ",
+      "id": "SAU-P-03",
+      "titulo": "O plano semanal tem horário? Há lembretes? O protótipo mostra \"Próximo treino · amanhã 18:00\""
+    },
+    "PQ:SAU-P-04": {
+      "decisao": "aprovado",
+      "feedback": "Seguir SAU-P-16",
+      "hash": "da4bd0e3ada739b4",
+      "tipo": "PQ",
+      "id": "SAU-P-04",
+      "titulo": "O que o botão \"Iniciar treino\" faz: guia a execução, ou só registra que foi feito?"
+    },
+    "PQ:SAU-P-05": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "72b90b6f8ebfa256",
+      "tipo": "PQ",
+      "id": "SAU-P-05",
+      "titulo": "Há biblioteca de exercícios pré-cadastrados (gerida no backoffice) ou o nome é livre?"
+    },
+    "PQ:SAU-P-06": {
+      "decisao": "aprovado",
+      "feedback": "um exemplo na persona Guilherme para objetivo de desempenho: nadar 1500m em 30mins continuos, nadar 2Km continuos",
+      "hash": "a182b849282b2044",
+      "tipo": "PQ",
+      "id": "SAU-P-06",
+      "titulo": "Quais tipos de objetivo existem? O protótipo mostra peso corporal, cintura e \"Correr 5 km em 28 min\""
+    },
+    "PQ:SAU-P-07": {
+      "decisao": "rejeitado",
+      "feedback": "Eu posso querer apenas registrar o estado atual e não estar atrás de um objetivo, apenas para manter o historico, manter a sugestão de objetivo, mas as 2 infos não precisam existir ao mesmo tempo",
+      "hash": "1d63fa17123bacce",
+      "tipo": "PQ",
+      "id": "SAU-P-07",
+      "titulo": "Dá para registrar peso ou medida sem objetivo?"
+    },
+    "PQ:SAU-P-08": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bee0ecc91c56e287",
+      "tipo": "PQ",
+      "id": "SAU-P-08",
+      "titulo": "Mais de um registro por dia no mesmo objetivo?"
+    },
+    "PQ:SAU-P-09": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ecd0800457d18d90",
+      "tipo": "PQ",
+      "id": "SAU-P-09",
+      "titulo": "Unidades: o produto é em português, mas a família pode morar em país com unidades imperiais (lb, in)"
+    },
+    "PQ:SAU-P-10": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a9e00760fceb9558",
+      "tipo": "PQ",
+      "id": "SAU-P-10",
+      "titulo": "O objetivo é concluído sozinho ao atingir o alvo?"
+    },
+    "PQ:SAU-P-11": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e990cd9c9c41f92e",
+      "tipo": "PQ",
+      "id": "SAU-P-11",
+      "titulo": "Há restrições para objetivos de peso de dependentes (ex.: perder peso)?"
+    },
+    "PQ:SAU-P-12": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3f6db26fb08f2455",
+      "tipo": "PQ",
+      "id": "SAU-P-12",
+      "titulo": "Excluir um objetivo apaga o histórico de progresso dele? Qual o nível de confirmação?"
+    },
+    "PQ:SAU-P-13": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0ed021edfc6b2eb1",
+      "tipo": "PQ",
+      "id": "SAU-P-13",
+      "titulo": "Integração com Apple Saúde / Health Connect e balanças inteligentes?"
+    },
+    "PQ:SAU-P-14": {
+      "decisao": "rejeitado",
+      "feedback": "Definir como um requisito do assistente isoladamente, nao faz parte do 03-saude-e-exercicios",
+      "hash": "bdc1aa4f193f13d6",
+      "tipo": "PQ",
+      "id": "SAU-P-14",
+      "titulo": "O assistente pode sugerir ou montar planos de treino?"
+    },
+    "PQ:SAU-P-15": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b974a02a349827bb",
+      "tipo": "PQ",
+      "id": "SAU-P-15",
+      "titulo": "O plano de treino tem dias em **sequência** (Dia 1, Dia 2… sem dia fixo da semana), além do modo por dia da semana?"
+    },
+    "PQ:SAU-P-16": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "88703c5bf39771f8",
+      "tipo": "PQ",
+      "id": "SAU-P-16",
+      "titulo": "\"Iniciar treino\" guia a execução (registro por série, descanso, resumo)?"
+    },
+    "PQ:SAU-P-17": {
+      "decisao": "aprovado",
+      "feedback": "dentro dos requisitos, ja vamos definir o catalogo de exercicios pre-definidos, e gerar um artefato .json com essas informaçoes, e tratar como anexo do requisito \nVamos atualizar a Estrutura de pastas e adicionar uma nova pasta de \"artefatos\" o catalogo de exercicio sendo um deles, outro artefato é padronizar a parte de \"copy\" ou conteúdo do app, vamos padronizar todas as strings usadas nas apps frontend derivando desse catalogo unico, tambem centralizando a traduçao de todas as strings, essa etapa deve fazer parte dos requisitos finais.\nAlterar o skill de auditoria e de revisão de requisitos para incluir eles também",
+      "hash": "a92acc18a9f09532",
+      "tipo": "PQ",
+      "id": "SAU-P-17",
+      "titulo": "Há biblioteca de exercícios? Quem mantém? Tem mídia?"
+    },
+    "PQ:SAU-P-18": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "56bd466ce26ef0fe",
+      "tipo": "PQ",
+      "id": "SAU-P-18",
+      "titulo": "Como estimar o 1RM?"
+    },
+    "PQ:SAU-P-19": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b0c09f9b725dd51f",
+      "tipo": "PQ",
+      "id": "SAU-P-19",
+      "titulo": "Como contar volume e carga de halteres e de peso corporal?"
+    },
+    "PQ:SAU-P-20": {
+      "decisao": "aprovado",
+      "feedback": "definir asset de som com aviso sonoro, deve usar channel diferente do channel de musica nos apps,\npara o asset definir som com tres pulsos intervalados em 1 segundo cada nos ultimos 3 segundos do descanso",
+      "hash": "7649f922e2822ed7",
+      "tipo": "PQ",
+      "id": "SAU-P-20",
+      "titulo": "O timer de descanso funciona com o app em segundo plano? Avisa como?"
+    },
+    "PQ:SAU-P-21": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "08ca34d6160310d4",
+      "tipo": "PQ",
+      "id": "SAU-P-21",
+      "titulo": "Quais recordes pessoais existem e quem os vê?"
+    },
+    "PQ:SAU-P-22": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e5e354a606d6e1bf",
+      "tipo": "PQ",
+      "id": "SAU-P-22",
+      "titulo": "Dá para copiar um treino ou plano para outro membro da família (ex.: o casal segue o mesmo plano; o responsável adapta um plano para o filho)?"
+    },
+    "PQ:SAU-P-23": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e088e6260fa4c3cd",
+      "tipo": "PQ",
+      "id": "SAU-P-23",
+      "titulo": "Duas pessoas da família podem treinar juntas na mesma sessão, num só aparelho?"
+    },
+    "PQ:SAU-P-24": {
+      "decisao": "aprovado",
+      "feedback": "Definir ADR para armazenamendo da informação local em cada app\nDefinir ADR para como gerenciar a execução em  segundo plano em cada app",
+      "hash": "b3edb240f7505c65",
+      "tipo": "PQ",
+      "id": "SAU-P-24",
+      "titulo": "O que acontece com uma sessão em andamento se o app fecha, o aparelho fica sem rede ou a pessoa esquece de concluir?"
+    },
+    "ADR:ADR-0015": {
+      "decisao": "aprovado",
+      "feedback": "As ADRS e componentes do Design System que ja estavam aprovados em requisitos anteriores aparecem novamente na revisão, vamos rever a skill e o script para considerar que requisitos já aprovados ou apareçam com o status correto, ou nem apareçam\nO mesmo vale para perguntas em aberto que foram respondidas em uma revisão anterior e já tem uma decisão atrelada",
+      "hash": "49fa12e266df3efd",
+      "tipo": "ADR",
+      "id": "ADR-0015",
+      "titulo": "Identidade com Amazon Cognito, Google federado e claims de família"
+    },
+    "ADR:ADR-0017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8cf4ba2b1949b3f1",
+      "tipo": "ADR",
+      "id": "ADR-0017",
+      "titulo": "O assistente age com as capacidades do usuário (repasse do token no MVP)"
+    },
+    "ADR:ADR-0018": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c9a5e832254b1b6c",
+      "tipo": "ADR",
+      "id": "ADR-0018",
+      "titulo": "Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema"
+    },
+    "TELA:saude-e-exercicios/BibliotecaExercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "832d4ef9df94645b",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/BibliotecaExercicios",
+      "titulo": "Biblioteca de exercícios"
+    },
+    "TELA:saude-e-exercicios/ExecucaoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1e86b8dc4e0c185a",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ExecucaoTreino",
+      "titulo": "Execução guiada do treino"
+    },
+    "TELA:saude-e-exercicios/ResumoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "55d81b293803f5a9",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ResumoTreino",
+      "titulo": "Resumo do treino concluído"
+    },
+    "TELA:saude-e-exercicios/TreinosPlano": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e51add3ec26e117e",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/TreinosPlano",
+      "titulo": "Treinos: plano e dias"
+    }
+  }
+}

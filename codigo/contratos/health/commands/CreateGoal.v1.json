@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/CreateGoal.v1.json",
+  "title": "CreateGoal",
+  "description": "Cria um objetivo (peso, medida do catálogo ou desempenho); o valor inicial vira o primeiro registro.",
+  "x-contract": {
+    "id": "CMD-CreateGoal",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/CreateGoal",
+    "authorization": "self; outro adulto da família; guardian (dependente); dependent com conta (os próprios)",
+    "events": [
+      "EVT-GoalCreated",
+      "EVT-ProgressRecorded"
+    ],
+    "requirements": [
+      "RF-SAU-OBJETIVO-002",
+      "RF-SAU-OBJETIVO-007"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "create_goal",
+    "confirmation": "none",
+    "description": "Cria um objetivo (peso, medida do catálogo ou desempenho); o valor inicial vira o primeiro registro."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "body_weight",
+        "body_measure",
+        "performance"
+      ]
+    },
+    "measureId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Medida: id do catálogo ART-MEDIDAS (ex.: `body-weight`, `circumference-waist-right`)."
+    },
+    "performanceName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 60 caracteres, sem espaços nas pontas."
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16,
+      "description": "Unidade: a da medida do catálogo, ou livre no desempenho (ex.: min, m)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 80 caracteres, sem espaços nas pontas."
+    },
+    "initialValue": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100000,
+      "multipleOf": 0.01,
+      "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+    },
+    "targetValue": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100000,
+      "multipleOf": 0.01,
+      "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date",
+      "description": "Data local (AAAA-MM-DD)."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "type",
+    "unit",
+    "initialValue",
+    "targetValue"
+  ]
+}

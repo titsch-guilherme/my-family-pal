@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/DeleteGoal.v1.json",
+  "title": "DeleteGoal",
+  "description": "Exclui o objetivo e todos os registros dele (irreversível).",
+  "x-contract": {
+    "id": "CMD-DeleteGoal",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/DeleteGoal",
+    "authorization": "self; outro adulto da família; guardian (dependente)",
+    "events": [
+      "EVT-GoalDeleted"
+    ],
+    "requirements": [
+      "RF-SAU-OBJETIVO-006"
+    ],
+    "confirmation-rule": "simples se só há o registro inicial; reforçada se há outros (RN-SAU-OBJETIVO-007)"
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "delete_goal",
+    "confirmation": "conditional",
+    "description": "Exclui o objetivo e todos os registros dele (irreversível)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "goalId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "goalId"
+  ]
+}

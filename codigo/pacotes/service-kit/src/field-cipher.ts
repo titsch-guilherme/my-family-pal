@@ -1,4 +1,4 @@
-// Envelope encryption of a single sensitive field kept in the write/read model (ADR-0038): the invite token, so the
+// Envelope encryption of a single sensitive field kept in the write/read model (ADR-0041): the invite token, so the
 // same link can be shared again (RF-IDF-CONVITE-006). AWS: KMS customer managed key of the service, with an
 // encryption context that binds the ciphertext to its record; local/test: AES-256-GCM with a local key, never
 // accepted in dev/prod. The plaintext never goes to logs, events or telemetry.

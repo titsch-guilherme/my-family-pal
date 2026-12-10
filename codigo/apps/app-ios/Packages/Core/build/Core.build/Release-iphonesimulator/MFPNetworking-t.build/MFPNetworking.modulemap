@@ -1,4 +1,0 @@
-module MFPNetworking {
-header "MFPNetworking-Swift.h"
-export *
-}

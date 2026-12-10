@@ -23,7 +23,7 @@ export interface InviteView {
   readonly targetMemberId: string;
   readonly invitedName: string;
   readonly tokenHash: string;
-  /** The token encrypted with the service's KMS key (ADR-0038); only `GetInviteShareLink` decrypts it. */
+  /** The token encrypted with the service's KMS key (ADR-0041); only `GetInviteShareLink` decrypts it. */
   readonly tokenCiphertext?: string | undefined;
   readonly createdByMemberId: string;
   readonly createdAt: string;

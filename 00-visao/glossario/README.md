@@ -3,7 +3,7 @@ id: VIS-GLOSSARIO
 status: aprovado
 deriva_de: [00-visao/README.md, 00-visao/proposta-de-valor/README.md, 05-design/telas/identidade-e-familia.md]
 afeta: [01-requisitos-funcionais, 02-requisitos-nao-funcionais, 03-arquitetura, 05-design, 04-componentes]
-atualizado: 2026-12-07
+atualizado: 2026-12-09
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -75,7 +75,16 @@ Como ler:
 |---|---|---|---|
 | **Treino** (`Workout`) | Plano de exercícios de um membro, com exercícios, séries, repetições ou duração. | "Treino A — superiores". | Malhação, ficha (na interface) |
 | **Sessão de treino** (`WorkoutSession`) | Registro de que um treino foi feito em uma data e hora, com duração e, por exercício, carga e repetições realizadas (opcionais). Guarda o nome do treino da época (`RN-SAU-TREINO-006`). | "Treino A feito em 7/12, 45 min." | Check-in, aula |
-| **Plano semanal de treinos** | Atribuição de treinos aos dias da semana de um membro (`RN-SAU-TREINO-005`). | | Agenda de treinos |
+| **Plano de treino** (`WorkoutPlan`) | Treinos de um membro organizados num de dois modelos: **semanal** (cada dia da semana com um treino ou folga) ou **por estrutura** (ciclo de treinos e folgas sem dia fixo; o próximo é o treino seguinte ao último feito). Um plano ativo por membro (`RN-SAU-TREINO-010`, decidido em `SAU-P-03`). | "Força em 5 dias": Empurrar 1, Puxar 1, Pernas 1… | Programa, rotina, ficha |
+| **Plano semanal de treinos** | Plano de treino no modo dias da semana: atribuição de treinos aos dias da semana de um membro (`RN-SAU-TREINO-005`). | | Agenda de treinos |
+| **Série** (`Set`) | Uma rodada de um exercício, com alvo (no treino) ou valores feitos (na sessão): carga e repetições, ou duração (`RN-SAU-TREINO-011`, `RN-SAU-EXECUCAO-003`). | "14 kg × 12 por halter". | Set (na interface pt-BR) |
+| **Superset** (`Superset`) | Grupo de 2 a 4 exercícios consecutivos feitos em sequência; o descanso vem só depois do último e dura a soma dos descansos dos exercícios do grupo (`RN-SAU-TREINO-013`). | Rosca direta + tríceps corda. | Bi-set, circuito |
+| **Descanso** | Tempo entre séries de um exercício, contado pelo timer na execução guiada (`RN-SAU-TREINO-015`, `RN-SAU-EXECUCAO-005`). | 90 s. | Intervalo |
+| **Biblioteca de exercícios** (`ExerciseLibrary`) | Exercícios **base** (do produto) e **personalizados** (da família), com grupos musculares, equipamento e tipo de registro (`RN-SAU-EXERCICIO-001`, `-002`). | | Catálogo de exercícios (use para o lado do backoffice) |
+| **Execução guiada** / **Sessão em andamento** | Sessão de treino aberta na tela de execução, com registro por série e timer de descanso, até ser salva ou descartada (`RN-SAU-EXECUCAO-001`). | | Modo treino, workout ao vivo |
+| **Volume** | Soma de carga × repetições das séries feitas (par de halteres conta os dois) (`RN-SAU-EXECUCAO-007`). | 1.008 kg. | Tonelagem |
+| **1RM estimado** | Carga máxima estimada para uma repetição, pela fórmula de Epley; sempre com "estimado" (`RN-SAU-EXERCICIO-006`). | 60 kg × 10 → 80 kg. | Carga máxima (sem "estimado") |
+| **Recorde pessoal** (`PersonalRecord`) | Melhor marca de um membro num exercício: maior carga, maior 1RM estimado, mais repetições, maior volume (`RN-SAU-EXERCICIO-007`). | | PR (na interface pt-BR) |
 | **Objetivo** (`Goal`) | Resultado que um membro quer alcançar, com valor-alvo e, opcionalmente, prazo. | "Chegar a 75 kg até junho"; "reduzir 5 cm de cintura". | Meta (reservado para macros) |
 | **Progresso** / **Registro de progresso** (`ProgressEntry`) | Medição registrada em uma data, ligada a um objetivo. | "77,4 kg em 7/12". | Check-in, log |
 | **Medida** | Grandeza corporal acompanhada em um objetivo: peso ou medidas corporais (cintura, quadril etc.). | | |

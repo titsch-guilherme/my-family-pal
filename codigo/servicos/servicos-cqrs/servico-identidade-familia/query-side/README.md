@@ -39,7 +39,7 @@ Os eventos são magros (ids e enums, sem nomes). Para cada evento `mfp.family.*`
 - `GetMyContext` responde `404 account-not-registered` antes do primeiro aceite dos termos; o cliente escolhe o destino do login (`RF-IDF-AUTH-005`) a partir dele.
 - `GetInvitePreview` não exige login e responde **igual** para token expirado, usado, cancelado ou inexistente (`RN-IDF-CONVITE-015`); `cache-control: no-store`. O limite de taxa é do WAF.
 - `ListFamilyMembers`: o próprio usuário primeiro, cursor opaco ligado à família.
-- `GetInviteShareLink` decifra o token guardado pelo lado command (ADR-0038): `TOKEN_CIPHER=local` (AES-GCM, só local/test) ou `kms` com `INVITE_TOKEN_KMS_KEY_ID` (AWS; o papel do query side precisa de `kms:Decrypt` na chave).
+- `GetInviteShareLink` decifra o token guardado pelo lado command (ADR-0041): `TOKEN_CIPHER=local` (AES-GCM, só local/test) ou `kms` com `INVITE_TOKEN_KMS_KEY_ID` (AWS; o papel do query side precisa de `kms:Decrypt` na chave).
 
 ## Configuração e testes
 

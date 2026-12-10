@@ -3,7 +3,7 @@ import { PEOPLE, makeHarness } from './helpers.ts';
 
 const days = (n: number) => n * 24 * 60 * 60 * 1000;
 
-describe('RF-IDF-CONVITE-006 Compartilhar de novo um convite pendente (QRY-GetInviteShareLink, ADR-0038)', () => {
+describe('RF-IDF-CONVITE-006 Compartilhar de novo um convite pendente (QRY-GetInviteShareLink, ADR-0041)', () => {
   const setup = async () => {
     const h = await makeHarness();
     const { familyId, liaId } = await h.commands.familyWithMembers();

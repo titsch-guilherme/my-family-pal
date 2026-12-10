@@ -405,7 +405,7 @@ const addInvite = (d: Draft, invite: Invite): void => {
   });
 };
 
-/** What the command side keeps of a new token: its hash (lookups) and its ciphertext (sharing again, ADR-0038). */
+/** What the command side keeps of a new token: its hash (lookups) and its ciphertext (sharing again, ADR-0041). */
 export interface InviteSecret {
   readonly tokenHash: string;
   readonly tokenCiphertext: string;

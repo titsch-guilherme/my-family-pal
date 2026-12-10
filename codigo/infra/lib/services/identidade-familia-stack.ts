@@ -64,12 +64,12 @@ export class IdentidadeFamiliaStack extends Stack {
         }),
       });
 
-    // Command side: writes the aggregate and the outbox in one transaction; seals invite tokens with KMS (ADR-0038).
+    // Command side: writes the aggregate and the outbox in one transaction; seals invite tokens with KMS (ADR-0041).
     const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', { TABLE_NAME: props.writeTable.tableName });
     props.writeTable.grantReadWriteData(command);
     props.key.grantEncrypt(command);
 
-    // Query side: reads its projections; opens invite tokens for "share again" (ADR-0038).
+    // Query side: reads its projections; opens invite tokens for "share again" (ADR-0041).
     const query = fn('Query', serviceDist(SERVICE, 'query-side', 'query-api'), 'index.handler', {
       TABLE_NAME: props.readTable.tableName,
       WRITE_TABLE_NAME: props.writeTable.tableName,

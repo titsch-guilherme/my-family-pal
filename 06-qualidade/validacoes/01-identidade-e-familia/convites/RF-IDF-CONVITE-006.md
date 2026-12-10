@@ -57,7 +57,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-09 | `a75d4f4` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
-| E2 | 2026-12-09 | `8312919` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR. Link recuperado pelo serviço (`QRY-GetInviteShareLink`, ADR-0038) |
+| E2 | 2026-12-09 | `8312919` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR. Link recuperado pelo serviço (`QRY-GetInviteShareLink`, ADR-0041) |
 
 ## 3. RNF verificados junto
 
@@ -81,4 +81,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- Em AWS, a cifra usa a chave KMS do serviço (ADR-0038); os testes usam o adaptador local AES-GCM. A chave e as permissões entram com a infra do serviço (`codigo/infra` ainda vazio).
+- Em AWS, a cifra usa a chave KMS do serviço (ADR-0041); os testes usam o adaptador local AES-GCM. A chave e as permissões entram com a infra do serviço (`codigo/infra` ainda vazio).

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/UpdateGoal.v1.json",
+  "title": "UpdateGoal",
+  "description": "Altera título, alvo ou prazo, ou o estado (concluir, arquivar, reativar). Não altera o valor inicial.",
+  "x-contract": {
+    "id": "CMD-UpdateGoal",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/UpdateGoal",
+    "authorization": "self; outro adulto da família; guardian (dependente); dependent com conta (os próprios)",
+    "events": [
+      "EVT-GoalUpdated"
+    ],
+    "requirements": [
+      "RF-SAU-OBJETIVO-004",
+      "RF-SAU-OBJETIVO-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "update_goal",
+    "confirmation": "none",
+    "description": "Altera título, alvo ou prazo, ou o estado (concluir, arquivar, reativar). Não altera o valor inicial."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "goalId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 80 caracteres, sem espaços nas pontas."
+    },
+    "targetValue": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100000,
+      "multipleOf": 0.01,
+      "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+    },
+    "deadline": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed",
+        "archived"
+      ]
+    }
+  },
+  "required": [
+    "familyId",
+    "goalId"
+  ]
+}

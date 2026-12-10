@@ -1,4 +1,0 @@
-module MFPTelemetry {
-header "MFPTelemetry-Swift.h"
-export *
-}

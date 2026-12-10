@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/DeleteWorkoutSession.v1.json",
+  "title": "DeleteWorkoutSession",
+  "description": "Exclui uma sessão salva; recalcula recordes.",
+  "x-contract": {
+    "id": "CMD-DeleteWorkoutSession",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/DeleteWorkoutSession",
+    "authorization": "self; outro adulto da família; guardian (dependente). Dependente não exclui sessões salvas (RN-SAU-EXECUCAO-011)",
+    "events": [
+      "EVT-WorkoutSessionDeleted"
+    ],
+    "requirements": [
+      "RF-SAU-TREINO-007",
+      "RF-SAU-EXERCICIO-006"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "simple",
+    "description": "Exclui uma sessão salva; recalcula recordes."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "sessionId"
+  ]
+}

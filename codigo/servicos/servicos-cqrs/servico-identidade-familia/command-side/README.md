@@ -33,7 +33,7 @@ src/
 - **Autorização pelo estado, não pelas claims:** todo command confere a matriz de `RN-IDF-MEMBRO-012` contra o membro ativo do usuário na família lida (as claims são dicas; `RN-IDF-MEMBRO-013`). Assim, quem foi removido perde o acesso na próxima requisição e quem foi promovido ganha na próxima interação, sem esperar a renovação do token.
 - **Responsável:** todo administrador é responsável por todos os dependentes (`RN-IDF-MEMBRO-004`, PQ-025); não há itens `Guardianship` separados.
 - **Membros removidos** (removidos, que saíram, pendentes cancelados) são apagados do modelo de escrita; o histórico fica nos eventos.
-- **Convite:** token aleatório de 256 bits; o hash é a chave de busca (`INVITETOKEN#<hash>` aponta para a família) e o token é guardado também cifrado (`tokenCiphertext`, ADR-0038) para compartilhar de novo o mesmo link; validade de 7 dias; uso único; um convite válido por pendente ou dependente. O link sai no resultado do command (`url`, `expiresAt`, `validityDays`), com a origem do ambiente (`INVITE_BASE_URL`).
+- **Convite:** token aleatório de 256 bits; o hash é a chave de busca (`INVITETOKEN#<hash>` aponta para a família) e o token é guardado também cifrado (`tokenCiphertext`, ADR-0041) para compartilhar de novo o mesmo link; validade de 7 dias; uso único; um convite válido por pendente ou dependente. O link sai no resultado do command (`url`, `expiresAt`, `validityDays`), com a origem do ambiente (`INVITE_BASE_URL`).
 - **Termos (RF-IDF-AUTH-011):** `RegisterUserAccount` exige `termsVersion` igual à vigente (`TERMS_VERSION`); sem ela a conta não é criada. Aceite de uma versão nova (cenário C03) fica para quando os textos existirem (PQ-051).
 - **Excluir conta:** exige `auth_time` de até 5 minutos; o único administrador ou o único adulto ativo exclui a família (PQ-204); dependente com conta vinculada não exclui a conta.
 - **Eventos de conta** (`UserAccountRegistered`, `UserAccountDeleted`) não pertencem a família: `familyid = "none"` e outbox em `USER#<userId>`.
@@ -65,7 +65,7 @@ Os schemas das rotas são os JSON publicados em `codigo/contratos/family/command
 | `TABLE_NAME` | — | tabela `-write` (obrigatória com `dynamodb`) |
 | `TERMS_VERSION` | `terms-0.1+privacy-0.1` | versão vigente dos termos (RN-IDF-AUTH-011) |
 | `INVITE_BASE_URL` | por ambiente (`https://my-family-pal.com`, `https://dev.my-family-pal.com`, local `http://localhost:4000`) | origem do link do convite |
-| `TOKEN_CIPHER` | `local` (só local/test) ou `kms` (padrão fora de local/test) | cifra do token do convite (ADR-0038) |
+| `TOKEN_CIPHER` | `local` (só local/test) ou `kms` (padrão fora de local/test) | cifra do token do convite (ADR-0041) |
 | `INVITE_TOKEN_KMS_KEY_ID` | `alias/mfp-<env>-identidade-familia-invite-token` | chave KMS; o papel do command side precisa de `kms:Encrypt` |
 | `PSEUDONYM_SECRET` | — | segredo do HMAC de `actor_hash`/`family_hash` (obrigatório em `prod`) |
 | `SERVICE_VERSION`, `LOG_LEVEL`, `PORT` | `dev`, por ambiente, `3000` | |

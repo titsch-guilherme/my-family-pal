@@ -1,4 +1,0 @@
-module MFPFeatureMenu {
-header "MFPFeatureMenu-Swift.h"
-export *
-}

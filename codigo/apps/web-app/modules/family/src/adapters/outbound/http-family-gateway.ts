@@ -1,6 +1,6 @@
 // HTTP adapter of FamilyGateway: servico-identidade-familia over @mfp/web-networking (contracts in
 // codigo/contratos/family). "Compartilhar de novo" asks the service for the same link (QRY-GetInviteShareLink,
-// RF-IDF-CONVITE-006, ADR-0038).
+// RF-IDF-CONVITE-006, ADR-0041).
 
 import { command, query, type HttpClient } from '@mfp/web-networking';
 import type { Call, FamilyGateway } from '../../domain/family-gateway.ts';

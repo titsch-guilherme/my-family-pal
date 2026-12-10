@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Progresso</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+
+.proto-shell__body > * { flex-shrink: 0; }
+.sx-members { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
+.sx-section { width: 100%; }
+.sx-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-3); }
+@container proto (min-width: 600px) { .sx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container proto (min-width: 1200px) { .sx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sx-goal { display: flex; flex-direction: column; gap: 10px; padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); color: inherit; text-decoration: none; }
+.sx-goal:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: 2px; }
+.sx-goal__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.sx-goal__title { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); }
+.sx-goal__meta { margin: 2px 0 0; font: 400 13px/1.35 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.sx-goal__now { font: 600 22px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+.sx-goal__now small { font: 500 13px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin-left: 4px; }
+.sx-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+@container proto (min-width: 840px) { .sx-split { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
+.sx-col { display: flex; flex-direction: column; gap: var(--mfp-space-4); min-width: 0; }
+.sx-opt { display: flex; flex-direction: column; gap: 10px; }
+.sx-group { margin: 6px 0 0; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.sx-dock { display: flex; gap: 10px; align-items: center; width: 100%; }
+.sx-dock .mfp-button--primary { flex: 1; }
+@container proto (min-width: 600px) { .sx-dock { justify-content: flex-end; } .sx-dock .mfp-button--primary { flex: none; min-width: 280px; } }
+.sx-howto { margin: 4px 0 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.sx-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+@container proto (min-width: 600px) { .sx-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sx-result { padding: var(--mfp-space-5); border-radius: var(--mfp-radius-xl); background: var(--mfp-module-saude-bg); color: var(--mfp-module-saude-fg); }
+.sx-result p { margin: 0; }
+.sx-result__value { font: 600 40px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+   <div class="proto-shell">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main">
+      <header class="mfp-top-bar mfp-top-bar--large proto-center">
+        <sc-if value="{{backHref}}"><a class="mfp-icon-button mfp-icon-button--outline" href="{{backHref}}" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a></sc-if>
+        <div class="mfp-top-bar__titles"><p class="mfp-top-bar__overline">{{overline}}</p><h1 class="mfp-top-bar__title">{{title}}</h1></div>
+        <sc-if value="{{moreHref}}"><a class="mfp-icon-button" href="{{moreHref}}" aria-label="Mais ações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></sc-if>
+      </header>
+      <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
+        <nav class="mfp-segmented sx-section" aria-label="Seções de saúde">
+          <sc-for list="{{sections}}" as="s"><a class="mfp-segmented__item" href="{{s.href}}" aria-pressed="{{s.pressed}}" style="flex:1;text-align:center;text-decoration:none">{{s.label}}</a></sc-for>
+        </nav>
+        <div class="sx-members" role="group" aria-label="De quem são os dados">
+          <sc-for list="{{members}}" as="m"><a class="mfp-chip" href="{{m.href}}" aria-pressed="{{m.pressed}}"><span class="{{m.avatar}}" aria-hidden="true" style="width:22px;height:22px;font-size:11px">{{m.initial}}</span>{{m.label}}</a></sc-for>
+        </div>
+        <sc-if value="{{isGuardian}}">
+<div class="mfp-banner mfp-banner--info"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Progresso do Theo. Você é responsável por ele e pode registrar, corrigir e excluir.</p></div></div>
+        </sc-if>
+        <sc-if value="{{isOwnDependent}}">
+<div class="mfp-banner mfp-banner--info"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Você pode registrar o seu progresso. Para corrigir ou excluir um registro, peça ao seu responsável.</p></div></div>
+        </sc-if>
+        <sc-if value="{{isMeasures}}">
+<div class="sx-split"><div class="sx-col"><p class="sx-group">Peso e composição</p><ul class="mfp-list mfp-list--divided"><li><a class="mfp-list-item mfp-list-item--interactive" href="{{goalHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Peso</span><span class="mfp-list-item__meta">8 dez · objetivo: chegar a 78 kg</span></span><span class="mfp-list-item__trailing" style="font:600 16px/1 var(--mfp-font-sans);font-variant-numeric:tabular-nums;color:var(--mfp-text-primary)">81,4 kg</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{assessHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Gordura corporal (%)</span><span class="mfp-list-item__meta">10 dez · pelas dobras</span></span><span class="mfp-list-item__trailing" style="font:600 16px/1 var(--mfp-font-sans);font-variant-numeric:tabular-nums;color:var(--mfp-text-primary)">14,9% estimado</span></a></li></ul><p class="sx-group">Circunferências</p><ul class="mfp-list mfp-list--divided"><li><a class="mfp-list-item mfp-list-item--interactive" href="{{waistHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Cintura</span><span class="mfp-list-item__meta">3 dez · objetivo: cintura em 88 cm</span></span><span class="mfp-list-item__trailing" style="font:600 16px/1 var(--mfp-font-sans);font-variant-numeric:tabular-nums;color:var(--mfp-text-primary)">90,5 cm</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{waistHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Braço contraído direito</span><span class="mfp-list-item__meta">3 dez</span></span><span class="mfp-list-item__trailing" style="font:600 16px/1 var(--mfp-font-sans);font-variant-numeric:tabular-nums;color:var(--mfp-text-primary)">38,0 cm</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{waistHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Coxa direita</span><span class="mfp-list-item__meta">3 dez</span></span><span class="mfp-list-item__trailing" style="font:600 16px/1 var(--mfp-font-sans);font-variant-numeric:tabular-nums;color:var(--mfp-text-primary)">58,5 cm</span></a></li></ul><p class="sx-group">Dobras cutâneas</p><ul class="mfp-list mfp-list--divided"><li><a class="mfp-list-item mfp-list-item--interactive" href="{{waistHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Peitoral</span><span class="mfp-list-item__meta">10 dez · 3 dobras</span></span><span class="mfp-list-item__trailing" style="font:600 16px/1 var(--mfp-font-sans);font-variant-numeric:tabular-nums;color:var(--mfp-text-primary)">12,0 mm</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{waistHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Abdominal</span><span class="mfp-list-item__meta">10 dez · 3 dobras</span></span><span class="mfp-list-item__trailing" style="font:600 16px/1 var(--mfp-font-sans);font-variant-numeric:tabular-nums;color:var(--mfp-text-primary)">22,5 mm</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{waistHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Coxa</span><span class="mfp-list-item__meta">10 dez · 3 dobras</span></span><span class="mfp-list-item__trailing" style="font:600 16px/1 var(--mfp-font-sans);font-variant-numeric:tabular-nums;color:var(--mfp-text-primary)">15,0 mm</span></a></li></ul></div><div class="sx-col"><section class="mfp-card" aria-labelledby="av-t"><h2 class="mfp-card__title" id="av-t">Avaliação corporal</h2><p class="mfp-text-body-sm mfp-text-secondary" style="margin:6px 0 0">Várias medidas na mesma data: 3 ou 7 dobras, circunferências ou só as que você escolher. A última foi em 10 dez (3 dobras).</p><a class="mfp-button mfp-button--outline mfp-button--sm" style="margin-top:12px" href="{{assessHref}}">Nova avaliação</a></section></div></div>
+        </sc-if>
+        <sc-if value="{{isGoal}}">
+<div class="sx-split"><div class="sx-col"><dl class="mfp-stat-group"><div class="mfp-stat"><dt>Atual</dt><dd>81,4 kg</dd></div><div class="mfp-stat"><dt>Alvo</dt><dd>78 kg</dd></div><div class="mfp-stat"><dt>Faltam</dt><dd>3,4 kg</dd></div><div class="mfp-stat"><dt>Prazo</dt><dd>31 mar</dd></div></dl><div><div class="mfp-progress mfp-progress--saude mfp-progress--lg" role="progressbar" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100" aria-label="Chegar a 78 kg: 58% concluído" style="--mfp-progress-value:58%"><div class="mfp-progress__fill"></div></div><p class="mfp-progress-label" style="display:flex;justify-content:space-between;margin:6px 0 0"><span>58% concluído</span><span>partida: 86,0 kg em 6 out</span></p></div><div class="mfp-segmented" role="group" aria-label="Período do gráfico"><button type="button" class="mfp-segmented__item" aria-pressed="true">2 meses</button><button type="button" class="mfp-segmented__item" aria-pressed="false">6 meses</button><button type="button" class="mfp-segmented__item" aria-pressed="false">1 ano</button><button type="button" class="mfp-segmented__item" aria-pressed="false">Tudo</button></div><figure class="mfp-progress-chart">
+              <div class="mfp-progress-chart__head"><figcaption class="mfp-progress-chart__title">Peso</figcaption><span class="mfp-text-caption mfp-text-secondary">Últimos 2 meses</span></div>
+              <div class="mfp-progress-chart__frame">
+                <div class="mfp-progress-chart__y" aria-hidden="true"><span>86,0</span><span>83,0</span><span>80,0</span><span>77,0</span></div>
+                <div class="mfp-progress-chart__plot" role="group" aria-label="Peso: de 85,4 kg em 13 out a 81,4 kg em 8 dez; alvo 78,0 kg">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="4.00" y2="4.00" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="34.67" y2="34.67" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="65.33" y2="65.33" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="96.00" y2="96.00" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__target" x1="0" x2="100" y1="85.78" y2="85.78" vector-effect="non-scaling-stroke"></line><polyline class="mfp-progress-chart__line" points="2.00,10.13 13.75,13.20 25.50,21.38 37.25,24.44 49.00,32.62 60.75,35.69 72.50,43.87 84.25,48.98 96.00,51.02" vector-effect="non-scaling-stroke"></polyline></svg>
+                  <span class="mfp-progress-chart__target-label" style="top:85.78%">Alvo 78,0 kg</span><span class="mfp-progress-chart__point" style="left:2.00%;top:10.13%"></span><span class="mfp-progress-chart__point" style="left:13.75%;top:13.20%"></span><span class="mfp-progress-chart__point" style="left:25.50%;top:21.38%"></span><span class="mfp-progress-chart__point" style="left:37.25%;top:24.44%"></span><span class="mfp-progress-chart__point" style="left:49.00%;top:32.62%"></span><span class="mfp-progress-chart__point" style="left:60.75%;top:35.69%"></span><span class="mfp-progress-chart__point" style="left:72.50%;top:43.87%"></span><span class="mfp-progress-chart__point" style="left:84.25%;top:48.98%"></span><span class="mfp-progress-chart__point mfp-progress-chart__point--last" style="left:96.00%;top:51.02%"></span><button type="button" class="mfp-progress-chart__hit" style="left:2.00%;top:10.13%" aria-label="13 out: 85,4 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:13.75%;top:13.20%" aria-label="20 out: 85,1 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:25.50%;top:21.38%" aria-label="27 out: 84,3 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:37.25%;top:24.44%" aria-label="3 nov: 84,0 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:49.00%;top:32.62%" aria-label="10 nov: 83,2 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:60.75%;top:35.69%" aria-label="17 nov: 82,9 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:72.50%;top:43.87%" aria-label="24 nov: 82,1 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:84.25%;top:48.98%" aria-label="1 dez: 81,6 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:96.00%;top:51.02%" aria-label="8 dez: 81,4 kg"></button>
+                </div>
+                <span></span><div class="mfp-progress-chart__x" aria-hidden="true"><span>13 out</span><span>3 nov</span><span>24 nov</span><span>8 dez</span></div>
+              </div>
+            </figure><a class="mfp-button mfp-button--text mfp-button--sm" href="{{tableHref}}" style="align-self:flex-start">Ver como tabela</a></div><div class="sx-col"><h2 class="mfp-text-title" style="margin:0">Registros</h2><ul class="mfp-list mfp-list--divided" aria-label="Registros"><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">81,4 kg</span><span class="mfp-list-item__meta">8 dez</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">81,6 kg</span><span class="mfp-list-item__meta">1 dez · registrado por Marina</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">82,1 kg</span><span class="mfp-list-item__meta">24 nov</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">82,9 kg</span><span class="mfp-list-item__meta">17 nov · nota: depois do feriado</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{initialHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">86,0 kg</span><span class="mfp-list-item__meta">6 out · partida do objetivo</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li></ul><a class="mfp-button mfp-button--text" href="{{goalHref}}">Ver os 10 registros</a></div></div>
+        </sc-if>
+        <sc-if value="{{isGoal2}}">
+<div class="sx-split"><div class="sx-col"><dl class="mfp-stat-group"><div class="mfp-stat"><dt>Atual</dt><dd>80,9 kg</dd></div><div class="mfp-stat"><dt>Alvo</dt><dd>78 kg</dd></div><div class="mfp-stat"><dt>Faltam</dt><dd>2,9 kg</dd></div><div class="mfp-stat"><dt>Prazo</dt><dd>31 mar</dd></div></dl><div><div class="mfp-progress mfp-progress--saude mfp-progress--lg" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Chegar a 78 kg: 64% concluído" style="--mfp-progress-value:64%"><div class="mfp-progress__fill"></div></div><p class="mfp-progress-label" style="display:flex;justify-content:space-between;margin:6px 0 0"><span>64% concluído</span><span>partida: 86,0 kg em 6 out</span></p></div><div class="mfp-segmented" role="group" aria-label="Período do gráfico"><button type="button" class="mfp-segmented__item" aria-pressed="true">2 meses</button><button type="button" class="mfp-segmented__item" aria-pressed="false">6 meses</button><button type="button" class="mfp-segmented__item" aria-pressed="false">1 ano</button><button type="button" class="mfp-segmented__item" aria-pressed="false">Tudo</button></div><figure class="mfp-progress-chart">
+              <div class="mfp-progress-chart__head"><figcaption class="mfp-progress-chart__title">Peso</figcaption><span class="mfp-text-caption mfp-text-secondary">Últimos 2 meses</span></div>
+              <div class="mfp-progress-chart__frame">
+                <div class="mfp-progress-chart__y" aria-hidden="true"><span>86,0</span><span>83,0</span><span>80,0</span><span>77,0</span></div>
+                <div class="mfp-progress-chart__plot" role="group" aria-label="Peso: de 85,4 kg em 13 out a 80,9 kg em 10 dez; alvo 78,0 kg">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="4.00" y2="4.00" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="34.67" y2="34.67" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="65.33" y2="65.33" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="96.00" y2="96.00" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__target" x1="0" x2="100" y1="85.78" y2="85.78" vector-effect="non-scaling-stroke"></line><polyline class="mfp-progress-chart__line" points="2.00,10.13 13.34,13.20 24.69,21.38 36.03,24.44 47.38,32.62 58.72,35.69 70.07,43.87 81.41,48.98 92.76,51.02 96.00,56.13" vector-effect="non-scaling-stroke"></polyline></svg>
+                  <span class="mfp-progress-chart__target-label" style="top:85.78%">Alvo 78,0 kg</span><span class="mfp-progress-chart__point" style="left:2.00%;top:10.13%"></span><span class="mfp-progress-chart__point" style="left:13.34%;top:13.20%"></span><span class="mfp-progress-chart__point" style="left:24.69%;top:21.38%"></span><span class="mfp-progress-chart__point" style="left:36.03%;top:24.44%"></span><span class="mfp-progress-chart__point" style="left:47.38%;top:32.62%"></span><span class="mfp-progress-chart__point" style="left:58.72%;top:35.69%"></span><span class="mfp-progress-chart__point" style="left:70.07%;top:43.87%"></span><span class="mfp-progress-chart__point" style="left:81.41%;top:48.98%"></span><span class="mfp-progress-chart__point" style="left:92.76%;top:51.02%"></span><span class="mfp-progress-chart__point mfp-progress-chart__point--last" style="left:96.00%;top:56.13%"></span><button type="button" class="mfp-progress-chart__hit" style="left:2.00%;top:10.13%" aria-label="13 out: 85,4 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:13.34%;top:13.20%" aria-label="20 out: 85,1 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:24.69%;top:21.38%" aria-label="27 out: 84,3 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:36.03%;top:24.44%" aria-label="3 nov: 84,0 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:47.38%;top:32.62%" aria-label="10 nov: 83,2 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:58.72%;top:35.69%" aria-label="17 nov: 82,9 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:70.07%;top:43.87%" aria-label="24 nov: 82,1 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:81.41%;top:48.98%" aria-label="1 dez: 81,6 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:92.76%;top:51.02%" aria-label="8 dez: 81,4 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:96.00%;top:56.13%" aria-label="10 dez: 80,9 kg"></button>
+                </div>
+                <span></span><div class="mfp-progress-chart__x" aria-hidden="true"><span>13 out</span><span>3 nov</span><span>24 nov</span><span>10 dez</span></div>
+              </div>
+            </figure><a class="mfp-button mfp-button--text mfp-button--sm" href="{{tableHref}}" style="align-self:flex-start">Ver como tabela</a></div><div class="sx-col"><h2 class="mfp-text-title" style="margin:0">Registros</h2><ul class="mfp-list mfp-list--divided" aria-label="Registros"><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">80,9 kg</span><span class="mfp-list-item__meta">Hoje, 10 dez</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">81,4 kg</span><span class="mfp-list-item__meta">8 dez</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">81,6 kg</span><span class="mfp-list-item__meta">1 dez · registrado por Marina</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{initialHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">86,0 kg</span><span class="mfp-list-item__meta">6 out · partida do objetivo</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li></ul></div></div>
+        </sc-if>
+        <sc-if value="{{isTip}}">
+<div class="sx-split"><div class="sx-col"><dl class="mfp-stat-group"><div class="mfp-stat"><dt>Atual</dt><dd>81,4 kg</dd></div><div class="mfp-stat"><dt>Alvo</dt><dd>78 kg</dd></div><div class="mfp-stat"><dt>Faltam</dt><dd>3,4 kg</dd></div><div class="mfp-stat"><dt>Prazo</dt><dd>31 mar</dd></div></dl><div><div class="mfp-progress mfp-progress--saude mfp-progress--lg" role="progressbar" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100" aria-label="Chegar a 78 kg: 58% concluído" style="--mfp-progress-value:58%"><div class="mfp-progress__fill"></div></div><p class="mfp-progress-label" style="display:flex;justify-content:space-between;margin:6px 0 0"><span>58% concluído</span><span>partida: 86,0 kg em 6 out</span></p></div><div class="mfp-segmented" role="group" aria-label="Período do gráfico"><button type="button" class="mfp-segmented__item" aria-pressed="true">2 meses</button><button type="button" class="mfp-segmented__item" aria-pressed="false">6 meses</button><button type="button" class="mfp-segmented__item" aria-pressed="false">1 ano</button><button type="button" class="mfp-segmented__item" aria-pressed="false">Tudo</button></div><figure class="mfp-progress-chart">
+              <div class="mfp-progress-chart__head"><figcaption class="mfp-progress-chart__title">Peso</figcaption><span class="mfp-text-caption mfp-text-secondary">Últimos 2 meses</span></div>
+              <div class="mfp-progress-chart__frame">
+                <div class="mfp-progress-chart__y" aria-hidden="true"><span>86,0</span><span>83,0</span><span>80,0</span><span>77,0</span></div>
+                <div class="mfp-progress-chart__plot" role="group" aria-label="Peso: de 85,4 kg em 13 out a 81,4 kg em 8 dez; alvo 78,0 kg">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="4.00" y2="4.00" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="34.67" y2="34.67" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="65.33" y2="65.33" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="96.00" y2="96.00" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__target" x1="0" x2="100" y1="85.78" y2="85.78" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__crosshair" x1="49.00" x2="49.00" y1="0" y2="100" vector-effect="non-scaling-stroke"></line><polyline class="mfp-progress-chart__line" points="2.00,10.13 13.75,13.20 25.50,21.38 37.25,24.44 49.00,32.62 60.75,35.69 72.50,43.87 84.25,48.98 96.00,51.02" vector-effect="non-scaling-stroke"></polyline></svg>
+                  <span class="mfp-progress-chart__target-label" style="top:85.78%">Alvo 78,0 kg</span><span class="mfp-progress-chart__point" style="left:2.00%;top:10.13%"></span><span class="mfp-progress-chart__point" style="left:13.75%;top:13.20%"></span><span class="mfp-progress-chart__point" style="left:25.50%;top:21.38%"></span><span class="mfp-progress-chart__point" style="left:37.25%;top:24.44%"></span><span class="mfp-progress-chart__point" style="left:49.00%;top:32.62%"></span><span class="mfp-progress-chart__point" style="left:60.75%;top:35.69%"></span><span class="mfp-progress-chart__point" style="left:72.50%;top:43.87%"></span><span class="mfp-progress-chart__point" style="left:84.25%;top:48.98%"></span><span class="mfp-progress-chart__point mfp-progress-chart__point--last" style="left:96.00%;top:51.02%"></span><button type="button" class="mfp-progress-chart__hit" style="left:2.00%;top:10.13%" aria-label="13 out: 85,4 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:13.75%;top:13.20%" aria-label="20 out: 85,1 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:25.50%;top:21.38%" aria-label="27 out: 84,3 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:37.25%;top:24.44%" aria-label="3 nov: 84,0 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:49.00%;top:32.62%" aria-label="10 nov: 83,2 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:60.75%;top:35.69%" aria-label="17 nov: 82,9 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:72.50%;top:43.87%" aria-label="24 nov: 82,1 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:84.25%;top:48.98%" aria-label="1 dez: 81,6 kg"></button><button type="button" class="mfp-progress-chart__hit" style="left:96.00%;top:51.02%" aria-label="8 dez: 81,4 kg"></button><div class="mfp-progress-chart__tooltip" role="status" style="left:49.00%;top:32.62%"><strong>83,2 kg</strong>10 nov</div>
+                </div>
+                <span></span><div class="mfp-progress-chart__x" aria-hidden="true"><span>13 out</span><span>3 nov</span><span>24 nov</span><span>8 dez</span></div>
+              </div>
+            </figure><a class="mfp-button mfp-button--text mfp-button--sm" href="{{tableHref}}" style="align-self:flex-start">Ver como tabela</a></div><div class="sx-col"><h2 class="mfp-text-title" style="margin:0">Registros</h2><ul class="mfp-list mfp-list--divided" aria-label="Registros"><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">81,4 kg</span><span class="mfp-list-item__meta">8 dez</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">81,6 kg</span><span class="mfp-list-item__meta">1 dez · registrado por Marina</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">82,1 kg</span><span class="mfp-list-item__meta">24 nov</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">82,9 kg</span><span class="mfp-list-item__meta">17 nov · nota: depois do feriado</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{initialHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">86,0 kg</span><span class="mfp-list-item__meta">6 out · partida do objetivo</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li></ul></div></div>
+        </sc-if>
+        <sc-if value="{{isTable}}">
+<div class="sx-split"><div class="sx-col"><dl class="mfp-stat-group"><div class="mfp-stat"><dt>Atual</dt><dd>81,4 kg</dd></div><div class="mfp-stat"><dt>Alvo</dt><dd>78 kg</dd></div><div class="mfp-stat"><dt>Faltam</dt><dd>3,4 kg</dd></div><div class="mfp-stat"><dt>Prazo</dt><dd>31 mar</dd></div></dl><div class="mfp-segmented" role="group" aria-label="Período do gráfico"><button type="button" class="mfp-segmented__item" aria-pressed="true">2 meses</button><button type="button" class="mfp-segmented__item" aria-pressed="false">6 meses</button><button type="button" class="mfp-segmented__item" aria-pressed="false">1 ano</button><button type="button" class="mfp-segmented__item" aria-pressed="false">Tudo</button></div><a class="mfp-button mfp-button--text mfp-button--sm" href="{{goalHref}}" style="align-self:flex-start">Ver como gráfico</a><table class="mfp-progress-chart__table"><thead><tr><th scope="col">Data</th><th scope="col">Valor</th></tr></thead><tbody><tr><td>8 dez</td><td>81,4 kg</td></tr><tr><td>1 dez</td><td>81,6 kg</td></tr><tr><td>24 nov</td><td>82,1 kg</td></tr><tr><td>17 nov</td><td>82,9 kg</td></tr><tr><td>10 nov</td><td>83,2 kg</td></tr><tr><td>3 nov</td><td>84,0 kg</td></tr><tr><td>27 out</td><td>84,3 kg</td></tr><tr><td>20 out</td><td>85,1 kg</td></tr><tr><td>13 out</td><td>85,4 kg</td></tr></tbody></table></div></div>
+        </sc-if>
+        <sc-if value="{{isWaist}}">
+<div class="mfp-banner mfp-banner--info"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Quer transformar isso em um objetivo? O último registro vira o valor de partida.</p><div style="display:flex;gap:8px;margin-top:8px"><a class="mfp-button mfp-button--outline mfp-button--sm" href="{{createGoalHref}}">Criar objetivo</a><a class="mfp-button mfp-button--text mfp-button--sm" href="{{waistNoBannerHref}}">Agora não</a></div></div></div>
+        </sc-if>
+        <sc-if value="{{isWaistBody}}">
+<div class="sx-split"><div class="sx-col"><dl class="mfp-stat-group"><div class="mfp-stat"><dt>Atual</dt><dd>90,5 cm</dd></div><div class="mfp-stat"><dt>Desde 5 nov</dt><dd>−1,5 cm</dd></div></dl><p class="sx-howto">Como medir: na parte mais estreita do tronco, entre a última costela e o osso do quadril.</p><figure class="mfp-progress-chart">
+              <div class="mfp-progress-chart__head"><figcaption class="mfp-progress-chart__title">Cintura</figcaption><span class="mfp-text-caption mfp-text-secondary">Desde 5 nov</span></div>
+              <div class="mfp-progress-chart__frame">
+                <div class="mfp-progress-chart__y" aria-hidden="true"><span>93,0</span><span>91,7</span><span>90,3</span><span>89,0</span></div>
+                <div class="mfp-progress-chart__plot" role="group" aria-label="Cintura: de 92,0 cm em 5 nov a 90,5 cm em 3 dez">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="4.00" y2="4.00" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="34.67" y2="34.67" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="65.33" y2="65.33" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="96.00" y2="96.00" vector-effect="non-scaling-stroke"></line><polyline class="mfp-progress-chart__line" points="2.00,27.00 49.00,45.40 96.00,61.50" vector-effect="non-scaling-stroke"></polyline></svg>
+                  <span class="mfp-progress-chart__point" style="left:2.00%;top:27.00%"></span><span class="mfp-progress-chart__point" style="left:49.00%;top:45.40%"></span><span class="mfp-progress-chart__point mfp-progress-chart__point--last" style="left:96.00%;top:61.50%"></span><button type="button" class="mfp-progress-chart__hit" style="left:2.00%;top:27.00%" aria-label="5 nov: 92,0 cm"></button><button type="button" class="mfp-progress-chart__hit" style="left:49.00%;top:45.40%" aria-label="19 nov: 91,2 cm"></button><button type="button" class="mfp-progress-chart__hit" style="left:96.00%;top:61.50%" aria-label="3 dez: 90,5 cm"></button>
+                </div>
+                <span></span><div class="mfp-progress-chart__x" aria-hidden="true"><span>5 nov</span><span>19 nov</span><span>3 dez</span><span>3 dez</span></div>
+              </div>
+            </figure><a class="mfp-button mfp-button--text mfp-button--sm" href="{{tableHref}}" style="align-self:flex-start">Ver como tabela</a></div><div class="sx-col"><h2 class="mfp-text-title" style="margin:0">Registros</h2><ul class="mfp-list mfp-list--divided" aria-label="Registros"><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">90,5 cm</span><span class="mfp-list-item__meta">3 dez</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">91,2 cm</span><span class="mfp-list-item__meta">19 nov</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">92,0 cm</span><span class="mfp-list-item__meta">5 nov</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li></ul></div></div>
+        </sc-if>
+        <sc-if value="{{isTheo}}">
+<div class="sx-split"><div class="sx-col"><dl class="mfp-stat-group"><div class="mfp-stat"><dt>Atual</dt><dd>35 m</dd></div><div class="mfp-stat"><dt>Alvo</dt><dd>50 m</dd></div><div class="mfp-stat"><dt>Faltam</dt><dd>15 m</dd></div><div class="mfp-stat"><dt>Prazo</dt><dd>sem prazo</dd></div></dl><div><div class="mfp-progress mfp-progress--saude mfp-progress--lg" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="Nadar 50 m contínuos: 40% concluído" style="--mfp-progress-value:40%"><div class="mfp-progress__fill"></div></div><p class="mfp-progress-label" style="display:flex;justify-content:space-between;margin:6px 0 0"><span>40% concluído</span><span>partida: 25 m em 18 out</span></p></div><figure class="mfp-progress-chart">
+              <div class="mfp-progress-chart__head"><figcaption class="mfp-progress-chart__title">Nado contínuo</figcaption><span class="mfp-text-caption mfp-text-secondary">Últimos 2 meses</span></div>
+              <div class="mfp-progress-chart__frame">
+                <div class="mfp-progress-chart__y" aria-hidden="true"><span>50</span><span>40</span><span>30</span><span>20</span></div>
+                <div class="mfp-progress-chart__plot" role="group" aria-label="Nado contínuo: de 25 m em 18 out a 35 m em 6 dez; alvo 50 m">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="4.00" y2="4.00" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="34.67" y2="34.67" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="65.33" y2="65.33" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="96.00" y2="96.00" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__target" x1="0" x2="100" y1="4.00" y2="4.00" vector-effect="non-scaling-stroke"></line><polyline class="mfp-progress-chart__line" points="2.00,80.67 42.29,65.33 82.57,65.33 96.00,50.00" vector-effect="non-scaling-stroke"></polyline></svg>
+                  <span class="mfp-progress-chart__target-label" style="top:4.00%">Alvo 50 m</span><span class="mfp-progress-chart__point" style="left:2.00%;top:80.67%"></span><span class="mfp-progress-chart__point" style="left:42.29%;top:65.33%"></span><span class="mfp-progress-chart__point" style="left:82.57%;top:65.33%"></span><span class="mfp-progress-chart__point mfp-progress-chart__point--last" style="left:96.00%;top:50.00%"></span><button type="button" class="mfp-progress-chart__hit" style="left:2.00%;top:80.67%" aria-label="18 out: 25 m"></button><button type="button" class="mfp-progress-chart__hit" style="left:42.29%;top:65.33%" aria-label="8 nov: 30 m"></button><button type="button" class="mfp-progress-chart__hit" style="left:82.57%;top:65.33%" aria-label="29 nov: 30 m"></button><button type="button" class="mfp-progress-chart__hit" style="left:96.00%;top:50.00%" aria-label="6 dez: 35 m"></button>
+                </div>
+                <span></span><div class="mfp-progress-chart__x" aria-hidden="true"><span>18 out</span><span>8 nov</span><span>29 nov</span><span>6 dez</span></div>
+              </div>
+            </figure><a class="mfp-button mfp-button--text mfp-button--sm" href="{{tableHref}}" style="align-self:flex-start">Ver como tabela</a></div><div class="sx-col"><h2 class="mfp-text-title" style="margin:0">Registros</h2><sc-if value="{{isGuardian}}"><ul class="mfp-list mfp-list--divided" aria-label="Registros"><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">35 m</span><span class="mfp-list-item__meta">6 dez · registrado por você</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{entryHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">30 m</span><span class="mfp-list-item__meta">29 nov · registrado por você</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{initialHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">25 m</span><span class="mfp-list-item__meta">18 out · partida do objetivo</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li></ul></sc-if><sc-if value="{{isOwnDependent}}"><ul class="mfp-list mfp-list--divided" aria-label="Registros"><li><div class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__title">35 m</span><span class="mfp-list-item__meta">6 dez · registrado por Guilherme</span></span></div></li><li><div class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__title">30 m</span><span class="mfp-list-item__meta">29 nov · registrado por Guilherme</span></span></div></li></ul></sc-if></div></div>
+        </sc-if>
+
+      </main>
+      <sc-if value="{{dockLabel}}">
+        <div class="mfp-action-dock" role="group" aria-label="Ação principal"><div class="sx-dock"><a class="mfp-button mfp-button--primary mfp-button--lg" href="{{dockHref}}">{{dockLabel}}</a></div></div>
+      </sc-if>
+      <sc-if value="{{showTabs}}">
+      <nav class="mfp-tab-bar" aria-label="Navegação principal">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+          <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+            <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+            <span>{{t.label}}</span>
+          </a>
+        </sc-for>
+      </nav>
+      </sc-if>
+    </div>
+   </div>
+
+    <sc-if value="{{isRecord}}">
+      <div class="mfp-scrim mfp-scrim--contained"></div>
+      <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="rc-t">
+        <span class="mfp-sheet__handle" aria-hidden="true"></span>
+        <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="rc-t">Registrar peso</h2></div>
+        <div class="sx-opt" style="padding-top:4px"><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="rv">Peso</label><div class="mfp-field__control"><input class="mfp-field__input" id="rv" inputmode="decimal" value="80,9"><span class="mfp-field__unit">kg</span></div><p class="mfp-field__help" id="rv-h">Conta para “Chegar a 78 kg”.</p></div><div class="mfp-field-row"><div class="mfp-field"><label class="mfp-field__label" for="rd">Data</label><input class="mfp-field__input" id="rd" type="date" value="2026-12-10" placeholder=""></div></div><div class="mfp-field"><label class="mfp-field__label" for="rn">Nota <span class="mfp-field__optional">(opcional)</span></label><input class="mfp-field__input" id="rn" type="text" value="" placeholder="Ex.: depois do treino"></div></div>
+        <div class="sx-dock" style="margin-top:16px"><a class="mfp-button mfp-button--primary mfp-button--lg" href="{{savedHref}}">Salvar</a></div>
+      </section>
+    </sc-if>
+    <sc-if value="{{isRecordErr}}">
+      <div class="mfp-scrim mfp-scrim--contained"></div>
+      <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="re-t">
+        <span class="mfp-sheet__handle" aria-hidden="true"></span>
+        <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="re-t">Registrar peso</h2></div>
+        <div class="sx-opt" style="padding-top:4px"><div class="mfp-field mfp-field--unit mfp-field--error"><label class="mfp-field__label" for="rv2">Peso</label><div class="mfp-field__control"><input class="mfp-field__input" id="rv2" inputmode="decimal" value="0" aria-invalid="true"><span class="mfp-field__unit">kg</span></div><p class="mfp-field__error" id="rv2-e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg>Informe um valor maior que 0.</p></div><div class="mfp-field"><label class="mfp-field__label" for="rd2">Data</label><input class="mfp-field__input" id="rd2" type="date" value="2026-12-11" placeholder=""></div><p class="mfp-field__error" style="display:flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg>A data não pode ser no futuro.</p></div>
+        <div class="sx-dock" style="margin-top:16px"><button type="button" class="mfp-button mfp-button--primary mfp-button--lg" disabled>Salvar</button></div>
+      </section>
+    </sc-if>
+    <sc-if value="{{isEntry}}">
+      <div class="mfp-scrim mfp-scrim--contained"></div>
+      <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="en-t">
+        <span class="mfp-sheet__handle" aria-hidden="true"></span>
+        <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="en-t">Registro de 1 dez</h2></div>
+        <div class="sx-opt" style="padding-top:4px"><p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Registrado por Marina em 1 dez, 7:42.</p><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="ev">Peso</label><div class="mfp-field__control"><input class="mfp-field__input" id="ev" inputmode="decimal" value="81,6"><span class="mfp-field__unit">kg</span></div></div><div class="mfp-field"><label class="mfp-field__label" for="ed">Data</label><input class="mfp-field__input" id="ed" type="date" value="2026-12-01" placeholder=""></div><div class="mfp-field"><label class="mfp-field__label" for="en">Nota <span class="mfp-field__optional">(opcional)</span></label><input class="mfp-field__input" id="en" type="text" value="" placeholder=""></div></div>
+        <div class="sx-dock" style="margin-top:16px"><a class="mfp-icon-button mfp-icon-button--outline mfp-icon-button--lg" href="{{deleteHref}}" aria-label="Excluir registro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></a><a class="mfp-button mfp-button--primary mfp-button--lg" href="{{editedHref}}">Salvar</a></div>
+      </section>
+    </sc-if>
+    <sc-if value="{{isInitial}}">
+      <div class="mfp-scrim mfp-scrim--contained"></div>
+      <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="in-t">
+        <span class="mfp-sheet__handle" aria-hidden="true"></span>
+        <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="in-t">Partida do objetivo · 6 out</h2></div>
+        <div class="sx-opt" style="padding-top:4px"><p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Este é o registro de partida de “Chegar a 78 kg”. Dá para corrigir o valor ou a data; para apagá-lo, exclua o objetivo.</p><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="iv">Peso</label><div class="mfp-field__control"><input class="mfp-field__input" id="iv" inputmode="decimal" value="86,0"><span class="mfp-field__unit">kg</span></div></div><div class="mfp-field"><label class="mfp-field__label" for="idt">Data</label><input class="mfp-field__input" id="idt" type="date" value="2026-10-06" placeholder=""></div></div>
+        <div class="sx-dock" style="margin-top:16px"><a class="mfp-button mfp-button--primary mfp-button--lg" href="{{editedHref}}">Salvar</a></div>
+      </section>
+    </sc-if>
+    <sc-if value="{{isDelete}}">
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained"></div>
+        <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="dl-t" aria-describedby="dl-tb">
+          <h2 class="mfp-dialog__title" id="dl-t">Excluir o registro de 1 dez?</h2>
+          <p class="mfp-dialog__body" id="dl-tb">81,6 kg sai do histórico, e o andamento do objetivo é recalculado.</p>
+          <div class="mfp-dialog__actions"><a class="mfp-button mfp-button--text" href="{{entryHref}}">Cancelar</a><a class="mfp-button mfp-button--danger" href="{{deletedHref}}">Excluir</a></div>
+        </section>
+      </div>
+    </sc-if>
+    <sc-if value="{{snack}}">
+      <div class="proto-snackbar"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">{{snack}}</p><sc-if value="{{snackUndo}}"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="color:var(--mfp-action-inverse)">Desfazer</button></sc-if></div></div>
+    </sc-if>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo · rascunho</p><sc-if value="{{tbc}}"><span class="proto-tbc">Decidido: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const state = st.state || q.get('state') || 'objetivo';
+    const defs = [
+      ['medidas', 'Medidas: último valor de cada uma (RF-SAU-PROGRESSO-002, -005)'],
+      ['objetivo', 'Andamento do objetivo, gráfico e registros (RF-SAU-OBJETIVO-003, RF-SAU-PROGRESSO-002)'],
+      ['foco', 'Gráfico: ponto em foco'],
+      ['tabela', 'Gráfico como tabela'],
+      ['registrar', 'Registrar peso (RF-SAU-PROGRESSO-001)'],
+      ['registrado', 'Registrado: andamento recalculado'],
+      ['erro', 'Registrar: valor e data inválidos'],
+      ['registro', 'Corrigir um registro (RF-SAU-PROGRESSO-003)'],
+      ['partida', 'Registro de partida: corrigir, não excluir'],
+      ['excluir', 'Excluir registro (RF-SAU-PROGRESSO-004)'],
+      ['semObjetivo', 'Medida sem objetivo: sugerir criar (RF-SAU-PROGRESSO-005)'],
+      ['dependente', 'Responsável registra pelo Theo (RF-SAU-PROGRESSO-006)'],
+      ['dependenteConta', 'Theo, com conta, vê o próprio progresso (RF-SAU-PROGRESSO-006)']
+    ];
+    const self = (s) => keep('Progresso.dc.html?state=' + s);
+    const go = (path, s) => keep(path + '?state=' + s);
+    const base = '../../../../_arquivo/0-prototipo-inicial/';
+    const tabs = [
+      { id: 'home', label: 'Início', href: base + 'Main.dc.html', module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', href: base + 'Cardapio.dc.html', module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
+      { id: 'health', label: 'Saúde', href: keep('../../../3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html'), module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
+      { id: 'family', label: 'Família', href: base + 'Familia.dc.html', module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, current: t.id === 'health' ? 'page' : 'false' }));
+    const common = {
+      theme, themes, size, sizes, state, tabs,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value })
+    };
+    const SECTION = state === 'medidas' || state === 'semObjetivo' ? 'medidas' : 'objetivos';
+    const MEMBER_STATE = { me: 'objetivo', marina: 'medidas', theo: 'dependente' };
+    const who = ['dependente', 'dependenteConta'].indexOf(state) >= 0 ? 'theo' : 'me';
+    const members = [['me', 'Você', 'G', 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-1'], ['marina', 'Marina', 'M', 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-2'], ['theo', 'Theo', 'T', 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-3']]
+      .map(([id, label, initial, avatar]) => ({ label, initial, avatar, pressed: String(id === who), href: self(MEMBER_STATE[id]) }));
+    const plan = '../../../3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html';
+    const goalsF = '../Objetivos/Objetivos.dc.html', progF = 'Progresso.dc.html', avalF = '../AvaliacaoCorporal/AvaliacaoCorporal.dc.html';
+    const sections = [['Treinos', go(plan, 'visaoGeral'), 'treinos'], ['Objetivos', go(goalsF, 'lista'), 'objetivos'], ['Medidas', go(progF, 'medidas'), 'medidas']]
+      .map(([label, href, id]) => ({ label, href, pressed: String(id === SECTION) }));
+    const goalStates = ['objetivo', 'registrar', 'erro', 'registro', 'partida', 'excluir'];
+    const titles = { medidas: 'Medidas', semObjetivo: 'Cintura', dependente: 'Nadar 50 m contínuos', dependenteConta: 'Nadar 50 m contínuos' };
+    const own = state === 'dependenteConta';
+    const docks = { medidas: ['Registrar medida', self('registrar')], semObjetivo: ['Registrar cintura', self('registrar')], dependente: ['Registrar', self('registrar')], dependenteConta: ['Registrar', self('registrar')] };
+    const d = docks[state] || (['objetivo', 'foco', 'tabela', 'registrado', 'excluido'].indexOf(state) >= 0 ? ['Registrar peso', self('registrar')] : ['', '']);
+    const snacks = { registrado: 'Peso registrado. Faltam 2,9 kg para o alvo.', excluir: '' };
+    return {
+      ...common, members, sections,
+      tbc: 'SAU-P-07 (sem objetivo), SAU-P-08 (vários por dia), SAU-P-09 (unidades)',
+      overline: who === 'theo' ? 'Saúde · Theo' : (SECTION === 'medidas' ? 'Saúde' : 'Objetivo · peso'),
+      title: titles[state] || 'Chegar a 78 kg',
+      backHref: state === 'medidas' ? '' : (SECTION === 'medidas' ? self('medidas') : go(goalsF, who === 'theo' ? 'dependente' : 'lista')),
+      moreHref: goalStates.indexOf(state) >= 0 || state === 'foco' ? go(goalsF, 'acoes') : '',
+      isMeasures: state === 'medidas', isGoal: goalStates.indexOf(state) >= 0, isGoal2: state === 'registrado', isTip: state === 'foco', isTable: state === 'tabela',
+      isWaist: state === 'semObjetivo', isWaistBody: state === 'semObjetivo', isTheo: who === 'theo', isGuardian: state === 'dependente', isOwnDependent: own,
+      isRecord: state === 'registrar', isRecordErr: state === 'erro', isEntry: state === 'registro', isInitial: state === 'partida', isDelete: state === 'excluir',
+      snack: snacks[state] || '', snackUndo: false,
+      dockLabel: d[0], dockHref: d[1], showTabs: state === 'medidas',
+      goalHref: self('objetivo'), waistHref: self('semObjetivo'), waistNoBannerHref: self('semObjetivo'), assessHref: go(avalF, 'protocolo'),
+      createGoalHref: go(goalsF, 'criarValores'), tableHref: self('tabela'), entryHref: self('registro'), initialHref: self('partida'),
+      savedHref: self('registrado'), editedHref: self('objetivo'), deleteHref: self('excluir'), deletedHref: self('objetivo')
+    };
+
+  }
+}
+</script>
+</body>
+</html>

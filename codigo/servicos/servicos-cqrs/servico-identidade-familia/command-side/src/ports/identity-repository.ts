@@ -61,7 +61,7 @@ export interface IdGenerator {
 }
 
 /** Invite tokens: ≥ 128 bits of randomness; only the hash is stored (catálogo, regras de domínio). */
-/** Encrypts the invite token for storage (ADR-0038); `@mfp/service-kit/crypto` provides KMS and local adapters. */
+/** Encrypts the invite token for storage (ADR-0041); `@mfp/service-kit/crypto` provides KMS and local adapters. */
 export interface InviteTokenSealer {
   seal(token: string, context: { readonly familyId: string; readonly tokenHash: string }): Promise<string>;
 }

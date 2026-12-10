@@ -1,4 +1,0 @@
-module MFPAuth {
-header "MFPAuth-Swift.h"
-export *
-}

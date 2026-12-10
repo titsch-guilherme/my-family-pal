@@ -15,7 +15,7 @@ export interface Config {
   readonly termsVersion: string;
   /** Origin of invite links (RN-IDF-CONVITE-006): the environment's own domain. */
   readonly inviteBaseUrl: string;
-  /** Invite token encryption (ADR-0038): `kms` in AWS, `local` only in local/test. */
+  /** Invite token encryption (ADR-0041): `kms` in AWS, `local` only in local/test. */
   readonly tokenCipher: 'kms' | 'local';
   readonly inviteTokenKmsKeyId: string | undefined;
   readonly inviteTokenLocalKey: string | undefined;
@@ -32,7 +32,7 @@ const INVITE_ORIGINS: Readonly<Record<string, string>> = {
   test: 'https://test.my-family-pal.invalid',
 };
 
-/** `TOKEN_CIPHER=local` is refused outside local/test; AWS environments need the KMS key id (ADR-0038). */
+/** `TOKEN_CIPHER=local` is refused outside local/test; AWS environments need the KMS key id (ADR-0041). */
 const tokenCipherConfig = (vars: Readonly<Record<string, string | undefined>>, local: boolean) => {
   const tokenCipher = (vars.TOKEN_CIPHER ?? (local ? 'local' : 'kms')) as 'kms' | 'local';
   if (tokenCipher !== 'kms' && tokenCipher !== 'local') throw new Error(`TOKEN_CIPHER inválido: ${String(tokenCipher)}`);

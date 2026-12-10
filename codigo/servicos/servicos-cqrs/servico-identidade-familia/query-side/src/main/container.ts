@@ -20,7 +20,7 @@ export interface Overrides {
   readonly opener?: InviteTokenOpener;
 }
 
-/** Same encryption context as the command side's sealer (ADR-0038); identifiers only. */
+/** Same encryption context as the command side's sealer (ADR-0041); identifiers only. */
 export const inviteTokenContext = (familyId: string, tokenHash: string) => ({
   service: 'identidade-familia',
   purpose: 'invite-token',

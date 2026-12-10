@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/events/BodyAssessmentRecorded.v1.json",
+  "title": "BodyAssessmentRecorded",
+  "description": "Avaliação corporal registrada. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-BodyAssessmentRecorded",
+    "service": "health",
+    "type": "mfp.health.BodyAssessmentRecorded.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-SAU-PROGRESSO-007",
+      "RF-SAU-PROGRESSO-008"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "assessmentId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "protocolId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data local (AAAA-MM-DD)."
+    },
+    "entryIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Identificador opaco (ULID)."
+      },
+      "minItems": 1,
+      "maxItems": 26
+    },
+    "hasEstimate": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "assessmentId",
+    "memberId",
+    "protocolId",
+    "date",
+    "entryIds",
+    "hasEstimate"
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/RecordBodyAssessment.v1.json",
+  "title": "RecordBodyAssessment",
+  "description": "Registra uma avaliação corporal (livre ou por protocolo do ART-MEDIDAS): cada medida vira um registro; em 3 ou 7 dobras de adulto, registra também a gordura estimada.",
+  "x-contract": {
+    "id": "CMD-RecordBodyAssessment",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/RecordBodyAssessment",
+    "authorization": "self; outro adulto da família; guardian (dependente); dependent com conta (o próprio)",
+    "events": [
+      "EVT-BodyAssessmentRecorded",
+      "EVT-ProgressRecorded"
+    ],
+    "requirements": [
+      "RF-SAU-PROGRESSO-007",
+      "RF-SAU-PROGRESSO-008"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "record_body_assessment",
+    "confirmation": "simple",
+    "description": "Registra uma avaliação corporal (livre ou por protocolo do ART-MEDIDAS): cada medida vira um registro; em 3 ou 7 dobras de adulto, registra também a gordura estimada."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "assessmentId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Gerado pelo cliente (ULID); idempotência."
+    },
+    "protocolId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "jackson-pollock-3-male",
+        "jackson-pollock-3-female",
+        "jackson-pollock-7",
+        "circumferences-full",
+        null
+      ],
+      "description": "null = avaliação livre."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data local (AAAA-MM-DD)."
+    },
+    "measures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "measureId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Medida: id do catálogo ART-MEDIDAS (ex.: `body-weight`, `circumference-waist-right`)."
+          },
+          "value": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100000,
+            "multipleOf": 0.01,
+            "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+          }
+        },
+        "required": [
+          "measureId",
+          "value"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 25
+    },
+    "estimateInputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sex": {
+          "type": "string",
+          "enum": [
+            "male",
+            "female"
+          ]
+        },
+        "ageYears": {
+          "type": "integer",
+          "minimum": 18,
+          "maximum": 120
+        }
+      },
+      "required": [
+        "sex",
+        "ageYears"
+      ],
+      "description": "Só para o cálculo, quando o perfil não tem sexo e idade (RN-SAU-PROGRESSO-010); não é guardado."
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Até 200 caracteres."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "assessmentId",
+    "protocolId",
+    "date",
+    "measures"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "entryIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "minItems": 1,
+        "maxItems": 26
+      },
+      "estimatedBodyFatPercent": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Gordura estimada (Jackson e Pollock + Siri), 0,1%; null fora de 3/7 dobras ou para dependente."
+      }
+    },
+    "required": [
+      "entryIds",
+      "estimatedBodyFatPercent"
+    ]
+  }
+}

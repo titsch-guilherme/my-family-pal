@@ -1,4 +1,0 @@
-module MFPFeatureFamily {
-header "MFPFeatureFamily-Swift.h"
-export *
-}

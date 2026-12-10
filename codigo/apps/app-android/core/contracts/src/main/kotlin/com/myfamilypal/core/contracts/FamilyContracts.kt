@@ -71,7 +71,7 @@ data class PendingInviteDto(
 @Serializable
 data class ListPendingInvitesResponse(val items: List<PendingInviteDto> = emptyList())
 
-/** Resultado de `QRY-GetInviteShareLink`: o mesmo link do convite e a mesma validade (RF-IDF-CONVITE-006, ADR-0038). */
+/** Resultado de `QRY-GetInviteShareLink`: o mesmo link do convite e a mesma validade (RF-IDF-CONVITE-006, ADR-0041). */
 @Serializable
 data class InviteShareLinkDto(val inviteId: String, val url: String, val expiresAt: String)
 

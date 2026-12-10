@@ -889,3 +889,156 @@ a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { backg
   .mfp-action-dock { justify-content: flex-end; padding-inline: var(--mfp-space-6); }
   .mfp-action-dock > .mfp-button { flex: none; min-width: 220px; }
 }
+
+/* ---------------------------------------------------------------- Treinos (saúde e exercícios) — 1-rascunho
+   StepProgress, SetRow, RestTimer, MuscleMap e StatGroup estão em componentes/1-rascunho/ (não implementar antes
+   de aprovados). Requisitos: 01-requisitos-funcionais/03-saude-e-exercicios (execucao-de-treino, exercicios).
+   Cores só por papéis: ação em abeto, feito em sálvia (success), recorde em rosé (accent), músculos em
+   porcelana (module-saude). */
+
+/* StepProgress: um segmento por exercício da sessão */
+.mfp-step-progress { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.mfp-step-progress__step { flex: 1; min-width: 0; }
+.mfp-step-progress__btn {
+  display: block; width: 100%; height: 24px; padding: 10px 0; box-sizing: border-box; border: 0;
+  background: none; cursor: pointer;
+}
+.mfp-step-progress__btn::before {
+  content: ""; display: block; height: 4px; border-radius: var(--mfp-radius-full); background: var(--mfp-progress-track);
+}
+.mfp-step-progress__step--done .mfp-step-progress__btn::before { background: var(--mfp-success-fg); }
+.mfp-step-progress__step--current .mfp-step-progress__btn::before { height: 6px; margin-top: -1px; background: var(--mfp-action-primary-bg); }
+.mfp-step-progress__step--skipped .mfp-step-progress__btn::before {
+  background: repeating-linear-gradient(90deg, var(--mfp-border-strong) 0 4px, transparent 4px 7px);
+}
+.mfp-step-progress__btn:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: 2px; border-radius: var(--mfp-radius-sm); }
+.mfp-step-progress__label { margin: 2px 0 0; font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+
+/* SetRow: linha da tabela de séries (alvo no treino ou registro na execução) */
+.mfp-set-table { display: flex; flex-direction: column; margin: 0; }
+.mfp-set-table__head, .mfp-set-row {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) 48px; align-items: center; column-gap: 8px;
+  padding-inline: var(--mfp-space-4);
+}
+.mfp-set-table--reps .mfp-set-table__head, .mfp-set-table--reps .mfp-set-row { grid-template-columns: 44px minmax(0, 2fr) 48px; }
+.mfp-set-table__head { min-height: 32px; font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); letter-spacing: .02em; }
+.mfp-set-row {
+  position: relative; min-height: 56px; border-top: 1px solid var(--mfp-border-default);
+  font: 500 20px/1.2 var(--mfp-font-sans); color: var(--mfp-text-secondary); font-variant-numeric: tabular-nums;
+}
+.mfp-set-row__index { font: 700 15px/1 var(--mfp-font-sans); color: var(--mfp-text-primary); }
+.mfp-set-row__value { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mfp-set-row__hint { font: 400 12px/1.2 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-set-row__input {
+  width: 100%; max-width: 96px; min-height: 40px; box-sizing: border-box; padding: 0 8px;
+  border: 1.5px solid var(--mfp-border-control); border-radius: var(--mfp-radius-sm);
+  background: var(--mfp-bg-surface); color: var(--mfp-text-primary); font: 600 20px/1 var(--mfp-font-sans); font-variant-numeric: tabular-nums;
+}
+.mfp-set-row__input:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: 1px; }
+.mfp-set-row__check {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--mfp-radius-full);
+  border: 1.5px solid var(--mfp-border-strong); color: var(--mfp-text-disabled); background: transparent;
+}
+.mfp-set-row__check svg { width: 22px; height: 22px; }
+.mfp-set-row--current { background: var(--mfp-action-secondary-bg); color: var(--mfp-text-primary); }
+.mfp-set-row--current::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px; border-radius: 0 4px 4px 0; background: var(--mfp-action-primary-bg); }
+.mfp-set-row--current .mfp-set-row__check { border-color: var(--mfp-action-primary-bg); color: var(--mfp-action-primary-bg); }
+.mfp-set-row--done { color: var(--mfp-text-primary); }
+.mfp-set-row--done .mfp-set-row__check { border-color: transparent; background: var(--mfp-success-bg); color: var(--mfp-success-fg); }
+.mfp-set-row--skipped { color: var(--mfp-text-disabled); text-decoration: line-through; }
+.mfp-set-row__record {
+  display: inline-flex; align-items: center; gap: 4px; width: fit-content; padding: 2px 8px; border-radius: var(--mfp-radius-full);
+  background: var(--mfp-accent-bg); color: var(--mfp-accent-fg); font: 700 11px/1.3 var(--mfp-font-sans); text-decoration: none;
+}
+.mfp-set-row__record svg { width: 12px; height: 12px; }
+.mfp-set-table__add {
+  display: flex; align-items: center; gap: 8px; min-height: 48px; padding-inline: var(--mfp-space-4);
+  border-top: 1px solid var(--mfp-border-default); color: var(--mfp-action-primary-bg); font: 600 15px/1.2 var(--mfp-font-sans);
+  background: none; border-left: 0; border-right: 0; border-bottom: 0; cursor: pointer; text-align: left;
+}
+
+/* RestTimer: painel de descanso, ancorado acima da ActionDock */
+.mfp-rest-timer {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--mfp-space-3);
+  padding: var(--mfp-space-4); border-radius: var(--mfp-radius-xl) var(--mfp-radius-xl) 0 0;
+  background: var(--mfp-bg-brand); color: var(--mfp-text-on-brand); box-shadow: var(--mfp-shadow-raised);
+}
+.mfp-rest-timer__adjust {
+  min-width: 64px; min-height: 48px; padding: 0 12px; border-radius: var(--mfp-radius-full);
+  border: 1.5px solid currentColor; background: transparent; color: inherit; font: 700 15px/1 var(--mfp-font-sans); cursor: pointer;
+}
+.mfp-rest-timer__adjust:focus-visible { outline: 2px solid var(--mfp-text-on-brand); outline-offset: 2px; }
+.mfp-rest-timer__center { text-align: center; }
+.mfp-rest-timer__label { margin: 0; font: 600 12px/1.3 var(--mfp-font-sans); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.mfp-rest-timer__time { margin: 0; font: 600 48px/1.05 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+.mfp-rest-timer__next { margin: 2px 0 0; font: 400 13px/1.3 var(--mfp-font-sans); opacity: .9; }
+.mfp-rest-timer__track { grid-column: 1 / -1; height: 4px; border-radius: var(--mfp-radius-full); background: rgba(255,255,255,.25); overflow: hidden; }
+.mfp-rest-timer__fill { height: 100%; width: calc(var(--mfp-rest-value, .5) * 100%); background: var(--mfp-text-on-brand); }
+.mfp-rest-timer--done { background: var(--mfp-success-bg); color: var(--mfp-success-fg); }
+
+/* MuscleMap: silhuetas de frente e de costas com grupos musculares em tom forte (primário) e claro (secundário) */
+.mfp-muscle-map { display: flex; justify-content: center; gap: var(--mfp-space-6); margin: 0; }
+.mfp-muscle-map figure { margin: 0; text-align: center; }
+.mfp-muscle-map svg { width: 120px; height: auto; display: block; }
+.mfp-muscle-map figcaption { margin-top: 4px; font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-muscle-map .mm-body { fill: var(--mfp-bg-subtle); stroke: var(--mfp-border-strong); stroke-width: 1.2; }
+.mfp-muscle-map .mm-part { fill: var(--mfp-border-default); stroke: var(--mfp-bg-surface); stroke-width: 1.5; }
+.mfp-muscle-map .mm-part--primary { fill: var(--mfp-module-saude-fg); }
+.mfp-muscle-map .mm-part--secondary { fill: color-mix(in srgb, var(--mfp-module-saude-fg) 50%, var(--mfp-bg-surface)); }
+.mfp-muscle-legend { display: flex; justify-content: center; gap: var(--mfp-space-4); margin: var(--mfp-space-2) 0 0; padding: 0; list-style: none; font: 400 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-muscle-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.mfp-muscle-legend i { width: 12px; height: 12px; border-radius: 3px; background: var(--mfp-module-saude-fg); }
+.mfp-muscle-legend i.is-secondary { background: color-mix(in srgb, var(--mfp-module-saude-fg) 50%, var(--mfp-bg-surface)); }
+
+/* StatGroup: números de destaque do resumo (ResumoTreino) */
+.mfp-stat-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mfp-space-3); margin: 0; }
+.mfp-stat { padding: var(--mfp-space-3); border-radius: var(--mfp-radius-md); background: var(--mfp-bg-subtle); }
+.mfp-stat dt { font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-stat dd { margin: 2px 0 0; font: 600 22px/1.2 var(--mfp-font-display); color: var(--mfp-text-primary); font-variant-numeric: tabular-nums; }
+.mfp-stat--accent { background: var(--mfp-accent-bg); }
+.mfp-stat--accent dt, .mfp-stat--accent dd { color: var(--mfp-accent-fg); }
+
+/* ---------------------------------------------------------------- Objetivos e progresso (saúde) — 2-em-revisao
+   ProgressChart está em componentes/1-rascunho/ (não implementar antes de aprovado).
+   Requisitos: 01-requisitos-funcionais/03-saude-e-exercicios (objetivos, progresso). Uma série só, na cor do
+   módulo saúde (porcelana); alvo como linha tracejada neutra com rótulo direto; tabela como alternativa. */
+
+/* ProgressChart: valor de uma medida ao longo do tempo, com o alvo do objetivo */
+.mfp-progress-chart { margin: 0; }
+.mfp-progress-chart__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.mfp-progress-chart__title { margin: 0; font: 700 15px/1.3 var(--mfp-font-sans); color: var(--mfp-text-primary); }
+.mfp-progress-chart__frame { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; }
+.mfp-progress-chart__y { display: flex; flex-direction: column; justify-content: space-between; height: 180px; font: 400 11px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); font-variant-numeric: tabular-nums; text-align: right; }
+.mfp-progress-chart__plot { position: relative; height: 180px; border-bottom: 1px solid var(--mfp-border-strong); }
+.mfp-progress-chart__plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mfp-progress-chart__grid { stroke: var(--mfp-border-default); stroke-width: 1; }
+.mfp-progress-chart__line { fill: none; stroke: var(--mfp-module-saude-fg); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.mfp-progress-chart__target { stroke: var(--mfp-text-secondary); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.mfp-progress-chart__crosshair { stroke: var(--mfp-border-strong); stroke-width: 1; }
+.mfp-progress-chart__point {
+  position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; box-sizing: border-box;
+  background: var(--mfp-module-saude-fg); box-shadow: 0 0 0 2px var(--mfp-bg-surface);
+}
+.mfp-progress-chart__point--last { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+.mfp-progress-chart__hit { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 50%; }
+.mfp-progress-chart__hit:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: -10px; }
+.mfp-progress-chart__target-label {
+  position: absolute; right: 0; transform: translateY(-120%); padding: 0 4px; border-radius: var(--mfp-radius-sm);
+  background: var(--mfp-bg-surface); font: 600 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary);
+}
+.mfp-progress-chart__tooltip {
+  position: absolute; transform: translate(-50%, calc(-100% - 14px)); padding: 6px 10px; border-radius: var(--mfp-radius-md);
+  background: var(--mfp-bg-inverse); color: var(--mfp-text-inverse); box-shadow: var(--mfp-shadow-raised);
+  font: 400 12px/1.35 var(--mfp-font-sans); white-space: nowrap; pointer-events: none;
+}
+.mfp-progress-chart__tooltip strong { display: block; font: 700 14px/1.3 var(--mfp-font-sans); font-variant-numeric: tabular-nums; }
+.mfp-progress-chart__x { display: flex; justify-content: space-between; margin: 4px 0 0; padding-left: 0; font: 400 11px/1.2 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-progress-chart__table { width: 100%; border-collapse: collapse; font: 400 14px/1.3 var(--mfp-font-sans); font-variant-numeric: tabular-nums; }
+.mfp-progress-chart__table th { text-align: left; font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); padding: 6px 0; }
+.mfp-progress-chart__table td { padding: 8px 0; border-top: 1px solid var(--mfp-border-default); }
+.mfp-progress-chart__table td:last-child, .mfp-progress-chart__table th:last-child { text-align: right; }
+@media (forced-colors: active) {
+  .mfp-progress-chart__line { stroke: CanvasText; }
+  .mfp-progress-chart__point { background: CanvasText; }
+  .mfp-progress-chart__target { stroke: GrayText; }
+}

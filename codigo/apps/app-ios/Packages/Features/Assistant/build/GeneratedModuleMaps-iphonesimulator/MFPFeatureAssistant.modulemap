@@ -1,4 +1,0 @@
-module MFPFeatureAssistant {
-header "MFPFeatureAssistant-Swift.h"
-export *
-}

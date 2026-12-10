@@ -1,4 +1,0 @@
-module MFPFeatureAccount {
-header "MFPFeatureAccount-Swift.h"
-export *
-}

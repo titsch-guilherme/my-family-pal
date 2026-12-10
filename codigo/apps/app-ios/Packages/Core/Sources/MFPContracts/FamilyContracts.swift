@@ -63,7 +63,7 @@ public struct ListPendingInvitesResponse: Codable, Equatable, Sendable {
     public let items: [PendingInviteDTO]
 }
 
-/// Resultado de `QRY-GetInviteShareLink`: o mesmo link e a mesma validade (RF-IDF-CONVITE-006, ADR-0038).
+/// Resultado de `QRY-GetInviteShareLink`: o mesmo link e a mesma validade (RF-IDF-CONVITE-006, ADR-0041).
 public struct InviteShareLinkDTO: Codable, Equatable, Sendable {
     public let inviteId: String
     public let url: String

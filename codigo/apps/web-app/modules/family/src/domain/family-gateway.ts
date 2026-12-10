@@ -25,7 +25,7 @@ export interface FamilyGateway {
   getMemberProfile(familyId: string, memberId: string, call?: Call): Promise<MemberProfile>;
   listPendingInvites(familyId: string, call?: Call): Promise<ReadonlyArray<PendingInvite>>;
   getInvitePreview(token: string, call?: Call): Promise<InvitePreview>;
-  /** Same link and validity of an open invite, to share it again (QRY-GetInviteShareLink, RF-IDF-CONVITE-006, ADR-0038). */
+  /** Same link and validity of an open invite, to share it again (QRY-GetInviteShareLink, RF-IDF-CONVITE-006, ADR-0041). */
   getInviteShareLink(familyId: string, inviteId: string, call?: Call): Promise<InviteShareLink>;
 
   createFamily(name: string): Promise<{ readonly familyId: string }>;

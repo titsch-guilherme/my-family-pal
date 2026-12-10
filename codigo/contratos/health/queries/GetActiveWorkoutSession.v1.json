@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/queries/GetActiveWorkoutSession.v1.json",
+  "title": "GetActiveWorkoutSession",
+  "description": "Sessão em andamento do membro guardada no serviço (web-app e assistente), para retomar.",
+  "x-contract": {
+    "id": "QRY-GetActiveWorkoutSession",
+    "service": "health",
+    "route": "GET /api/health/v1/queries/GetActiveWorkoutSession",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "requirements": [
+      "RF-SAU-EXECUCAO-001",
+      "RF-SAU-EXECUCAO-009"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "get_active_workout_session",
+    "confirmation": "none",
+    "description": "Sessão em andamento do membro guardada no serviço (web-app e assistente), para retomar."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "session": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sessionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Identificador opaco (ULID)."
+                },
+                "memberId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Membro-alvo (ULID)."
+                },
+                "workoutId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "workoutName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "startedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "lastActivityAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "exercises": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "exerciseId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "description": "Exercício da biblioteca: id do catálogo base (ART-EXERCICIOS, kebab-case) ou ULID de um personalizado da família."
+                      },
+                      "exerciseName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80,
+                        "pattern": "^\\S(.*\\S)?$",
+                        "description": "Nome do exercício na época da sessão (RN-SAU-TREINO-006)."
+                      },
+                      "sets": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "setIndex": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 19
+                            },
+                            "reps": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 200
+                            },
+                            "durationSeconds": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 7200,
+                              "description": "Duração em segundos."
+                            },
+                            "distanceMeters": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 100000,
+                              "multipleOf": 0.1,
+                              "description": "Distância em metros (SI)."
+                            },
+                            "loadKg": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 999,
+                              "multipleOf": 0.1,
+                              "description": "Carga em kg (SI), uma casa decimal; por halter em par de halteres (RN-SAU-TREINO-003)."
+                            },
+                            "completedAt": {
+                              "type": "string",
+                              "format": "date-time"
+                            }
+                          },
+                          "required": [
+                            "setIndex"
+                          ],
+                          "description": "Série realizada; as colunas seguem o tipo de registro do exercício (RN-SAU-EXECUCAO-003)."
+                        },
+                        "minItems": 0,
+                        "maxItems": 20
+                      },
+                      "restSeconds": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 600,
+                        "description": "Descanso entre séries, em segundos (padrão 90)."
+                      },
+                      "supersetGroup": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1
+                      },
+                      "note": {
+                        "type": "string",
+                        "maxLength": 500,
+                        "description": "Até 500 caracteres."
+                      },
+                      "skipped": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "exerciseId",
+                      "sets"
+                    ]
+                  },
+                  "minItems": 0,
+                  "maxItems": 50
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "description": "Até 500 caracteres."
+                },
+                "recordedBy": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Membro-alvo (ULID)."
+                },
+                "stale": {
+                  "type": "boolean",
+                  "description": "Sem atividade há 6 horas (RN-SAU-EXECUCAO-010)."
+                }
+              },
+              "required": [
+                "sessionId",
+                "memberId",
+                "workoutId",
+                "startedAt",
+                "lastActivityAt",
+                "exercises",
+                "recordedBy",
+                "stale"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "session"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

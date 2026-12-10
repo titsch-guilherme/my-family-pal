@@ -188,7 +188,7 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
   /**
    * QRY-GetInviteShareLink (RF-IDF-CONVITE-006): the SAME link of a valid invite, so the admin (join) or the guardian
    * (link) can share it again without changing its validity (RN-IDF-CONVITE-010). The token is decrypted only here
-   * (ADR-0038), checked against its hash and never logged.
+   * (ADR-0041), checked against its hash and never logged.
    */
   getInviteShareLink: async (actor: Actor, params: { familyId: string; inviteId: string }) => {
     const { family, viewer } = await viewing(views, actor, params.familyId);

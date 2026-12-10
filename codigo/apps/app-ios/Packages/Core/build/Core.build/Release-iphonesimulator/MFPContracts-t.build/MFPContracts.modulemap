@@ -1,4 +1,0 @@
-module MFPContracts {
-header "MFPContracts-Swift.h"
-export *
-}

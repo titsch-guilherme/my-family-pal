@@ -3,14 +3,14 @@ id: VAL-MOD-IA
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Validações — 04-assistente-ia
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 0 de 28 RFs; a revalidar: 0.
+Registros: 0 de 29 RFs; a revalidar: 0.
 
 ### `catalogo-de-ferramentas`
 
@@ -54,3 +54,9 @@ Registros: 0 de 28 RFs; a revalidar: 0.
 | RF-IA-CONVERSA-008 | Falha ao executar | não iniciado | — | — | — |
 | RF-IA-CONVERSA-009 | Histórico da conversa | não iniciado | — | — | — |
 | RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | não iniciado | — | — | — |
+
+### `planos-de-treino`
+
+| RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
+|---|---|---|---|---|---|
+| RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | não iniciado | — | — | — |

@@ -29,7 +29,7 @@ atualizado: 2026-12-07
 - Requisitos: RF-SAU-OBJETIVO-002, -007.
 
 **Caminho feliz**
-1. Toca em "Novo objetivo" e escolhe o tipo (peso, medida corporal, outro).
+1. Toca em "Novo objetivo" e escolhe o tipo (peso, medida corporal, desempenho); em medida corporal, escolhe a medida na lista do catálogo `ART-MEDIDAS`, agrupada em composição, circunferências e dobras.
 2. Informa nome/unidade (quando "medida" ou "outro"), valor atual, alvo e prazo opcional.
 3. O app mostra o título sugerido e a direção deduzida.
 4. Toca em "Salvar"; o objetivo é criado como Ativo e o valor atual vira o primeiro registro.

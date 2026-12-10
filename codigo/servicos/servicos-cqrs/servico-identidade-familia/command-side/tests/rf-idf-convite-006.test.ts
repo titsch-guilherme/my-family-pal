@@ -4,7 +4,7 @@ import { inviteTokenContext } from '../src/adapters/outbound/crypto/invite-token
 import { hashInviteToken } from '../src/adapters/outbound/crypto/invite-tokens.ts';
 import { PEOPLE, makeHarness } from './helpers.ts';
 
-describe('RF-IDF-CONVITE-006 Compartilhar de novo um convite pendente (ADR-0038)', () => {
+describe('RF-IDF-CONVITE-006 Compartilhar de novo um convite pendente (ADR-0041)', () => {
   it('[RF-IDF-CONVITE-006] o token é guardado só cifrado, ligado à família e ao hash, e volta igual', async () => {
     const h = await makeHarness();
     const { familyId } = await h.familyWithMembers();

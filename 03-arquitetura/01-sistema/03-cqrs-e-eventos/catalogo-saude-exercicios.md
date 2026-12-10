@@ -1,0 +1,108 @@
+---
+id: ARQ-CATALOGO-SAUDE
+status: proposto
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas, 01-requisitos-funcionais/_artefatos/catalogo-de-exercicios, 01-requisitos-funcionais/_artefatos/catalogo-de-medidas, 05-design/telas/saude-e-exercicios.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos, ADR-0038, ADR-0039, ADR-0040]
+afeta: [servico-saude, api-agente, web-app, app-android, app-ios]
+atualizado: 2026-12-10
+---
+
+# Catálogo — `servico-saude`
+
+Commands, queries e eventos do módulo `01-requisitos-funcionais/03-saude-e-exercicios` (aprovado em 2026-12-10, revisão r03): treinos, plano, exercícios, execução guiada, objetivos e progresso. Autorização e confirmação seguem as regras de negócio do módulo (nível superior). A coluna "Ferramenta" liga o contrato ao catálogo de ferramentas do assistente (`01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas`, seção 03), onde fica o nível de confirmação.
+
+Convenções (envelope, versionamento, idempotência): [`README.md`](README.md). Slug do serviço no path: `/api/health/v1/...` (colisão com a verificação `GET /api/health`: pergunta 3 do [`README.md`](README.md#perguntas-em-aberto)).
+
+Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/health/`](../../../codigo/contratos/health/README.md). Divergência entre esta tabela e o schema é defeito.
+
+## Regras comuns
+
+- **Sujeitos** (nomes do [catálogo de identidade e família](catalogo-identidade-familia.md#sujeitos-usados-nas-colunas-de-autorização)): `self`; **outro adulto da família**, que vê e altera treinos, objetivos e progresso de outro adulto, sem delegação, com o autor registrado (`RN-SAU-TREINO-002`, `RN-SAU-TREINO-008`); `guardian` (dependente); `dependent` com conta (só o próprio, com as exceções de cada linha).
+- **Unidades:** os valores trafegam em SI (kg, cm, mm, %, m, s); a conversão para imperial é só na apresentação (PQ-147).
+- **Bibliotecas nos requisitos:** `exerciseId` é o id do catálogo base [`ART-EXERCICIOS`](../../../01-requisitos-funcionais/_artefatos/catalogo-de-exercicios/README.md) ou o ULID de um personalizado; `measureId` e `protocolId` vêm de [`ART-MEDIDAS`](../../../01-requisitos-funcionais/_artefatos/catalogo-de-medidas/README.md). O serviço carrega os dois catálogos da versão publicada.
+- **Idempotência por id do cliente:** `sessionId` (sessão) e `assessmentId` (avaliação) são ULIDs gerados no aparelho; repetir o envio devolve o mesmo resultado (`RN-SAU-EXECUCAO-010`), além do `Idempotency-Key` de todo command.
+- **Sessão guiada (ADR-0038):** nos apps mobile, a sessão em andamento vive no aparelho e chega ao serviço de uma vez, por `CMD-FinishWorkoutSession`. No web-app e no assistente, a sessão é aberta no serviço (`CMD-StartWorkoutSession`) e cada mudança é enviada (`CMD-LogWorkoutSet`, `CMD-UpdateWorkoutSessionDraft`); a retomada lê `QRY-GetActiveWorkoutSession`. O timer de descanso não tem contrato (fica no aparelho; ADR-0039).
+- **Privacidade:** eventos não levam valores de medidas, cargas nem notas, só referências (`RNF-PRIV-004`, `RNF-PRIV-008`). Dados do serviço são excluídos ao consumir `EVT-MemberRemoved`, `EVT-MemberLeft`, `EVT-FamilyDeleted` e `EVT-UserAccountDeleted`; em `EVT-DependentConvertedToAdult`, o responsável perde o acesso aos dados do membro (catálogo de identidade e família).
+- **Confirmação condicional:** `CMD-FinishWorkoutSession` (simples quando há séries por fazer) e `CMD-DeleteGoal` (simples só com o registro inicial; reforçada com outros registros).
+
+## Commands
+
+| ID | Quem pode | Entrada principal | Eventos | Ferramenta do assistente | Confirmação | Requisitos |
+|---|---|---|---|---|---|---|
+| `CMD-CreateWorkout` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | `memberId`, `name`, `estimatedMinutes?`, `exercises` | `EVT-WorkoutCreated` | `create_workout` | nenhuma | RF-SAU-TREINO-003, RF-SAU-TREINO-008, RF-SAU-TREINO-011, RF-SAU-TREINO-013, RF-SAU-TREINO-015 |
+| `CMD-UpdateWorkout` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | `workoutId`, `name`, `estimatedMinutes?`, `exercises` | `EVT-WorkoutUpdated` | `update_workout` | nenhuma | RF-SAU-TREINO-004, RF-SAU-TREINO-008, RF-SAU-TREINO-011, RF-SAU-TREINO-012, RF-SAU-TREINO-013, RF-SAU-TREINO-014, RF-SAU-TREINO-015, RF-SAU-EXECUCAO-008 |
+| `CMD-DeleteWorkout` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | `workoutId` | `EVT-WorkoutDeleted` | `delete_workout` | simples | RF-SAU-TREINO-005 |
+| `CMD-SetWorkoutPlan` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | `memberId`, `planId?`, `plan` | `EVT-WorkoutPlanSet` | `set_workout_plan`, `set_workout_schedule` | nenhuma | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
+| `CMD-LogWorkoutSession` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | `memberId`, `sessionId`, `workoutId`, `performedAt`, `durationMinutes?`, `exercises?`, `note?` | `EVT-WorkoutSessionCompleted` | `log_workout_session` | nenhuma | RF-SAU-TREINO-007 |
+| `CMD-UpdateWorkoutSession` | self; outro adulto da família; guardian (dependente). Dependente com conta corrige as próprias | `sessionId`, `performedAt?`, `durationMinutes?`, `exercises?`, `note?` | `EVT-WorkoutSessionUpdated` | não exposto | nenhuma | RF-SAU-TREINO-007, RF-SAU-EXERCICIO-006 |
+| `CMD-DeleteWorkoutSession` | self; outro adulto da família; guardian (dependente). Dependente não exclui sessões salvas (RN-SAU-EXECUCAO-011) | `sessionId` | `EVT-WorkoutSessionDeleted` | não exposto | simples | RF-SAU-TREINO-007, RF-SAU-EXERCICIO-006 |
+| `CMD-CopyWorkout` | quem pode alterar o membro de origem e o de destino (RN-SAU-TREINO-016) | `scope`, `sourceId`, `targetMemberId` | `EVT-WorkoutCopied`, `EVT-WorkoutCreated`, `EVT-WorkoutPlanSet` | `copy_workout` | simples | RF-SAU-TREINO-016 |
+| `CMD-CreateCustomExercise` | adulto da família; dependent com conta | `name`, `primaryMuscles`, `secondaryMuscles`, `equipment`, `logType`, `duplicatedFrom?` | `EVT-CustomExerciseCreated` | `create_custom_exercise` | nenhuma | RF-SAU-EXERCICIO-003 |
+| `CMD-UpdateCustomExercise` | adulto da família; dependent com conta (os que criou) | `exerciseId`, `name?`, `primaryMuscles?`, `secondaryMuscles?`, `equipment?`, `logType?` | `EVT-CustomExerciseUpdated` | `update_custom_exercise` | nenhuma | RF-SAU-EXERCICIO-004 |
+| `CMD-DeleteCustomExercise` | adulto da família; dependent com conta (os que criou) | `exerciseId` | `EVT-CustomExerciseDeleted` | `delete_custom_exercise` | simples | RF-SAU-EXERCICIO-004 |
+| `CMD-StartWorkoutSession` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | `memberId`, `sessionId`, `workoutId`, `startedAt?` | `EVT-WorkoutSessionStarted` | `start_workout_session` | nenhuma | RF-SAU-EXECUCAO-001, RF-SAU-EXECUCAO-010 |
+| `CMD-LogWorkoutSet` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | `sessionId`, `exerciseIndex`, `setIndex`, `reps?`, `durationSeconds?`, `distanceMeters?`, `loadKg?`, `completedAt?` | — (rascunho da sessão) | `log_workout_set` | nenhuma | RF-SAU-EXECUCAO-002, RF-SAU-EXECUCAO-003 |
+| `CMD-UpdateWorkoutSessionDraft` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | `sessionId`, `revision`, `exercises`, `note?` | — (rascunho da sessão) | não exposto | nenhuma | RF-SAU-EXECUCAO-003, RF-SAU-EXECUCAO-005, RF-SAU-EXECUCAO-006, RF-SAU-EXECUCAO-009 |
+| `CMD-FinishWorkoutSession` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | `memberId`, `sessionId`, `workoutId`, `startedAt`, `finishedAt`, `exercises`, `note?`, `updateWorkout?`, `useTodayLoadsAsTargets?`, `saveAsNewWorkoutName?`, `recordedBy?` | `EVT-WorkoutSessionCompleted`, `EVT-WorkoutUpdated`, `EVT-WorkoutCreated` | `finish_workout_session` | condicional | RF-SAU-EXECUCAO-006, RF-SAU-EXECUCAO-007, RF-SAU-EXECUCAO-008, RF-SAU-EXECUCAO-009, RF-SAU-EXECUCAO-010 |
+| `CMD-DiscardWorkoutSession` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | `sessionId` | `EVT-WorkoutSessionDiscarded` | `discard_workout_session` | simples | RF-SAU-EXECUCAO-008, RF-SAU-EXECUCAO-009 |
+| `CMD-CreateGoal` | self; outro adulto da família; guardian (dependente); dependent com conta (os próprios) | `memberId`, `type`, `measureId?`, `performanceName?`, `unit`, `title?`, `initialValue`, `targetValue`, `deadline?` | `EVT-GoalCreated`, `EVT-ProgressRecorded` | `create_goal` | nenhuma | RF-SAU-OBJETIVO-002, RF-SAU-OBJETIVO-007 |
+| `CMD-UpdateGoal` | self; outro adulto da família; guardian (dependente); dependent com conta (os próprios) | `goalId`, `title?`, `targetValue?`, `deadline?`, `status?` | `EVT-GoalUpdated` | `update_goal` | nenhuma | RF-SAU-OBJETIVO-004, RF-SAU-OBJETIVO-005 |
+| `CMD-DeleteGoal` | self; outro adulto da família; guardian (dependente) | `goalId` | `EVT-GoalDeleted` | `delete_goal` | condicional | RF-SAU-OBJETIVO-006 |
+| `CMD-RecordProgress` | self; outro adulto da família; guardian (dependente); dependent com conta (o próprio) | `memberId`, `measureId?`, `performanceName?`, `unit?`, `value`, `date?`, `note?` | `EVT-ProgressRecorded` | `record_progress` | nenhuma | RF-SAU-PROGRESSO-001, RF-SAU-PROGRESSO-005, RF-SAU-PROGRESSO-006 |
+| `CMD-UpdateProgressEntry` | self; outro adulto da família; guardian (dependente). Dependente com conta não edita | `entryId`, `value?`, `date?`, `note?` | `EVT-ProgressEntryUpdated` | `update_progress_entry` | nenhuma | RF-SAU-PROGRESSO-003 |
+| `CMD-DeleteProgressEntry` | self; outro adulto da família; guardian (dependente). Dependente com conta não exclui | `entryId` | `EVT-ProgressEntryDeleted` | `delete_progress_entry` | simples | RF-SAU-PROGRESSO-004 |
+| `CMD-RecordBodyAssessment` | self; outro adulto da família; guardian (dependente); dependent com conta (o próprio) | `memberId`, `assessmentId`, `protocolId`, `date`, `measures`, `estimateInputs?`, `note?` | `EVT-BodyAssessmentRecorded`, `EVT-ProgressRecorded` | `record_body_assessment` | simples | RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 |
+| `CMD-DeleteBodyAssessment` | self; outro adulto da família; guardian (dependente). Dependente com conta não exclui | `assessmentId` | `EVT-BodyAssessmentDeleted`, `EVT-ProgressEntryDeleted` | não exposto | simples | RF-SAU-PROGRESSO-007 |
+
+## Queries
+
+| ID | Quem pode | Retorna | Ferramenta do assistente | Requisitos |
+|---|---|---|---|---|
+| `QRY-ListWorkouts` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Treinos do membro, com a duração estimada e a sessão mais recente. | `list_workouts` | RF-SAU-TREINO-001, RF-SAU-TREINO-008 |
+| `QRY-GetWorkout` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Treino com exercícios, séries, alvos, descansos e supersets. | `get_workout` | RF-SAU-TREINO-002, RF-SAU-TREINO-011, RF-SAU-TREINO-015 |
+| `QRY-GetWorkoutPlan` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Plano ativo do membro, com o próximo treino; e os planos inativos. | `get_workout_plan`, `get_workout_schedule` | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
+| `QRY-SearchExercises` | qualquer membro da família | Busca na biblioteca (base e personalizados da família) por nome e sinônimos, com filtros. | `search_exercises` | RF-SAU-EXERCICIO-001, RF-SAU-TREINO-014 |
+| `QRY-GetExercise` | qualquer membro da família | Exercício com músculos, equipamento, tipo de registro e passos. | `get_exercise` | RF-SAU-EXERCICIO-002 |
+| `QRY-GetExerciseHistory` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Sessões do exercício para o membro, com 1RM estimado e volume; inclui a nota da última vez. | `get_exercise_history` | RF-SAU-EXERCICIO-005, RF-SAU-EXECUCAO-009 |
+| `QRY-ListPersonalRecords` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Recordes pessoais do membro (por exercício ou todos; ou só os de uma sessão). | `list_personal_records` | RF-SAU-EXERCICIO-006, RF-SAU-EXECUCAO-007 |
+| `QRY-GetActiveWorkoutSession` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Sessão em andamento do membro guardada no serviço (web-app e assistente), para retomar. | `get_active_workout_session` | RF-SAU-EXECUCAO-001, RF-SAU-EXECUCAO-009 |
+| `QRY-GetWorkoutSessionSummary` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Resumo de uma sessão salva: duração, volume, séries, recordes e mapa muscular. | não exposto | RF-SAU-EXECUCAO-007 |
+| `QRY-ListGoals` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Objetivos do membro por estado, com o andamento. | `list_goals` | RF-SAU-OBJETIVO-001, RF-SAU-OBJETIVO-003, RF-SAU-OBJETIVO-007 |
+| `QRY-GetGoal` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Objetivo com andamento, prazo e os últimos registros. | `get_goal` | RF-SAU-OBJETIVO-003 |
+| `QRY-GetProgressHistory` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Registros de uma medida ou de um objetivo, por data, para o histórico e o gráfico (padrão: últimos 2 meses). | `get_progress_history` | RF-SAU-PROGRESSO-002 |
+
+## Eventos
+
+| ID (`type` = `mfp.health.<Nome>.v1`) | Quando | Campos principais de `data` | Consumidores previstos |
+|---|---|---|---|
+| `EVT-WorkoutCreated` | Treino criado (inclui cópia). | `workoutId`, `memberId`, `name`, `exerciseCount`, `copiedFrom` | projeções |
+| `EVT-WorkoutUpdated` | Treino alterado. | `workoutId`, `memberId`, `exerciseCount` | projeções |
+| `EVT-WorkoutDeleted` | Treino excluído (sai do plano; sessões ficam). | `workoutId`, `memberId` | projeções |
+| `EVT-WorkoutPlanSet` | Plano criado, alterado ou reativado (passa a ser o ativo). | `planId`, `memberId`, `model`, `deactivatedPlanId` | projeções |
+| `EVT-WorkoutCopied` | Treino ou plano copiado para outro membro. | `scope`, `sourceId`, `sourceMemberId`, `targetMemberId`, `createdIds` | projeções |
+| `EVT-WorkoutSessionCompleted` | Sessão salva (registro rápido ou execução guiada); faz o plano avançar e atualiza histórico e recordes. | `sessionId`, `memberId`, `workoutId`, `mode`, `performedAt`, `durationMinutes`, `setCount`, `recordedBy` | projeções (histórico, recordes, próximo treino) |
+| `EVT-WorkoutSessionUpdated` | Sessão salva corrigida. | `sessionId`, `memberId` | projeções (recordes recalculados) |
+| `EVT-WorkoutSessionDeleted` | Sessão salva excluída. | `sessionId`, `memberId` | projeções (recordes recalculados) |
+| `EVT-CustomExerciseCreated` | Personalizado criado. | `exerciseId`, `createdBy` | projeções (busca) |
+| `EVT-CustomExerciseUpdated` | Personalizado alterado. | `exerciseId` | projeções (busca) |
+| `EVT-CustomExerciseDeleted` | Personalizado excluído. | `exerciseId`, `removedFromWorkoutIds` | projeções (busca, treinos) |
+| `EVT-WorkoutSessionStarted` | Sessão guiada aberta no serviço. | `sessionId`, `memberId`, `workoutId`, `recordedBy` | projeções |
+| `EVT-WorkoutSessionDiscarded` | Sessão em andamento descartada. | `sessionId`, `memberId` | projeções |
+| `EVT-GoalCreated` | Objetivo criado. | `goalId`, `memberId`, `type`, `measureId` | projeções |
+| `EVT-GoalUpdated` | Objetivo alterado ou mudou de estado. | `goalId`, `memberId`, `status` | projeções |
+| `EVT-GoalDeleted` | Objetivo e registros excluídos. | `goalId`, `memberId`, `deletedEntryCount` | projeções |
+| `EVT-ProgressRecorded` | Registro de progresso criado (manual, de avaliação, estimado ou inicial de objetivo). | `entryId`, `memberId`, `measureId`, `performanceName`, `date`, `source`, `goalIds`, `recordedBy` | projeções (valor atual e andamento dos objetivos) |
+| `EVT-ProgressEntryUpdated` | Registro corrigido. | `entryId`, `memberId`, `editedBy` | projeções |
+| `EVT-ProgressEntryDeleted` | Registro excluído. | `entryId`, `memberId` | projeções |
+| `EVT-BodyAssessmentRecorded` | Avaliação corporal registrada. | `assessmentId`, `memberId`, `protocolId`, `date`, `entryIds`, `hasEstimate` | projeções |
+| `EVT-BodyAssessmentDeleted` | Avaliação e registros excluídos. | `assessmentId`, `memberId`, `deletedEntryIds` | projeções |
+
+## Requisitos sem contrato próprio
+
+| Requisito | Por quê |
+|---|---|
+| RF-SAU-TREINO-009 | Sem delegação (`SAU-P-02`, decidido): a edição entre adultos usa os mesmos contratos de treino, com o autor registrado |
+| RF-SAU-EXECUCAO-004 | O timer de descanso roda no aparelho, a partir do instante de término guardado na sessão (ADR-0039) |
+
+## Perguntas em aberto
+
+Nenhuma própria deste catálogo. Valem as perguntas 3 (slug `health`) e 4 (confirmação condicional) do [`README.md`](README.md#perguntas-em-aberto).

@@ -75,7 +75,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | [TopBar](3-aprovado/TopBar/README.md) | `mfp-top-bar` + `--large`, `--scrolled`; `__titles`, `__overline`, `__title`, `__subtitle`, `__actions` | protótipos | — |
 | [TabBar](3-aprovado/TabBar/README.md) | `mfp-tab-bar`; `__item` (`aria-current="page"`, `data-module`), `__icon`, `__badge` | backup | — |
 | [NavigationRail](3-aprovado/NavigationRail/README.md) (inclui gaveta) | `mfp-nav-rail` + `--expanded`; `__header`, `__item`, `__icon`, `__badge`, `__footer` | novo (tablets/foldables) | — |
-| [SegmentedControl](2-em-revisao/SegmentedControl/README.md) (inclui Tabs) | `mfp-segmented` + `--inline`; `__item`; `mfp-tabs`, `__tab` | protótipo inicial (Cardápio/Receitas/Alimentos) | — |
+| [SegmentedControl](3-aprovado/SegmentedControl/README.md) (inclui Tabs) | `mfp-segmented` + `--inline`; `__item`; `mfp-tabs`, `__tab` | protótipo inicial (Cardápio/Receitas/Alimentos) | — |
 | Layout de tela | `mfp-app`, `mfp-screen`, `__body`, `__body--form`; `mfp-shell` (TabBar → rail em 600 px); `mfp-list-detail` (`__list`, `__detail`, `data-pane`) | novo | só no CSS ( ver [`../adaptatividade.md`](../adaptatividade.md)) |
 
 ### Feedback e sobreposições
