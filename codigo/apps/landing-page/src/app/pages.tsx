@@ -84,14 +84,14 @@ export const PAGES: readonly PageDefinition[] = [
   ...localizedPages('pt-BR'),
   {
     // One shell for any token (ADR-0023): CloudFront rewrites /invite/<token> to /invite/index.html.
-    // Its texts are pt-BR only for now (web-app owns the accept flow).
+    // Pre-rendered in en-US; the page switches to the visitor's language on the client (no language version).
     id: 'invite',
-    locale: 'pt-BR',
+    locale: 'en-US',
     route: '/invite/:token?',
     prerender: '/invite/',
     staticLocation: '/invite/',
-    title: `Convite | ${SITE_NAME}`,
-    description: 'Você recebeu um convite para entrar numa família no My Family Pal.',
+    title: `Invite | ${SITE_NAME}`,
+    description: 'You were invited to join a family on My Family Pal.',
     noindex: true,
     alternates: null,
     analyticsPath: '/invite/:token',

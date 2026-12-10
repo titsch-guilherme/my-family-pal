@@ -1,8 +1,10 @@
 import { TelemetryProvider } from '@mfp/web-telemetry/react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { preferredLocale, type SiteLocale } from '@mfp/web-navigation';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ConsentProvider } from '../modules/consent/index.ts';
 import { InviteFallbackProvider, createHttpInvitePreviewGateway } from '../modules/invite-fallback/index.ts';
 import { WaitlistProvider } from '../modules/waitlist/index.ts';
+import { savedLanguage } from './language.ts';
 import type { LandingRuntime } from './runtime.ts';
 import { DEFAULT_SETTINGS, SettingsContext, type LandingSettings } from './settings.ts';
 
@@ -19,15 +21,26 @@ export function Providers({ runtime, children }: { readonly runtime: LandingRunt
   }, [runtime.settings]);
 
   const [inviteGateway] = useState(() => createHttpInvitePreviewGateway(runtime.http));
+  const inviteStores = useMemo(
+    () => ({ googlePlay: settings.storeListings['google-play'], appStore: settings.storeListings['app-store'] }),
+    [settings.storeListings],
+  );
   return (
     <SettingsContext.Provider value={settings}>
       <TelemetryProvider telemetry={runtime.telemetry}>
         <ConsentProvider store={runtime.consentStore} analytics={runtime.analytics}>
           <WaitlistProvider gateway={runtime.waitlist}>
-            <InviteFallbackProvider gateway={inviteGateway}>{children}</InviteFallbackProvider>
+            <InviteFallbackProvider gateway={inviteGateway} storeListings={inviteStores} resolveLocale={inviteLocale}>
+              {children}
+            </InviteFallbackProvider>
           </WaitlistProvider>
         </ConsentProvider>
       </TelemetryProvider>
     </SettingsContext.Provider>
   );
+}
+
+/** The invite address has no language version: a language chosen by hand wins, then the browser languages. */
+function inviteLocale(): SiteLocale {
+  return savedLanguage(document) ?? preferredLocale(navigator.languages ?? [navigator.language]);
 }

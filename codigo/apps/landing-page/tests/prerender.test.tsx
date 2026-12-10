@@ -16,7 +16,7 @@ const H1: Record<string, string> = {
   '/pt-br/waitlist/confirm/': 'Verificando o link',
   '/waitlist/leave/': 'Checking your link',
   '/pt-br/waitlist/leave/': 'Verificando o link',
-  '/invite/': 'Convite para o My Family Pal',
+  '/invite/': 'Invite to My Family Pal',
 };
 
 describe('renderização estática das páginas', () => {
@@ -30,13 +30,13 @@ describe('renderização estática das páginas', () => {
 
   it('o shell do convite é o estado de carregamento, sem token nem chamada à API', () => {
     const html = renderPage(PAGES.find((page) => page.prerender === '/invite/')!);
-    expect(html).toContain('Verificando o convite');
+    expect(html).toContain('Loading the invite');
   });
 
   it('routes and slugs are in English (RNF-I18N-010): pt-BR only adds the /pt-br prefix', () => {
     const routes = PAGES.map((page) => page.prerender).filter((route): route is string => route !== null);
     for (const route of routes) expect(route).not.toMatch(/recursos|privacidade|termos|excluir-conta|convite|lista-de-espera/);
-    const en = PAGES.filter((p) => p.locale === 'en-US' && p.prerender).map((p) => p.prerender!);
+    const en = PAGES.filter((p) => p.locale === 'en-US' && p.prerender && p.id !== 'invite').map((p) => p.prerender!);
     const pt = PAGES.filter((p) => p.locale === 'pt-BR' && p.prerender && p.id !== 'invite').map((p) => p.prerender!);
     expect(pt).toEqual(en.map((route) => `/pt-br${route}`));
   });

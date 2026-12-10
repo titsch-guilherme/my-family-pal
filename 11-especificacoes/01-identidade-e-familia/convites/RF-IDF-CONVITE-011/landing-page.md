@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-CONVITE-011-landing-page
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-011
@@ -8,7 +8,7 @@ componente: landing-page
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [landing-page]
 base: 902f27a1c99fc180
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-CONVITE-011 · landing-page — Convite indisponível (expirado, usado, cancelado ou inexistente)
@@ -123,7 +123,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+Convite indisponível na página sem o app: EmptyState de erro com "Este convite não está mais disponível" e "Conhecer o My Family Pal", a mesma resposta para expirado, usado, cancelado, inexistente ou token malformado (RN-IDF-CONVITE-015). Falha técnica mostra "Não foi possível carregar o convite" com "Tentar de novo" (busca de novo, sem recarregar).
+Falta: o roteamento do CloudFront (`/invite/*` → `/invite/index.html`) e os universal links/app links (o `assetlinks.json` precisa do SHA-256 da chave de assinatura) entram com o deploy da borda; depois, teste ponta a ponta em dev.
 <!-- manual:fim -->
 
 ## Histórico
@@ -131,3 +132,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-10 | status a fazer → em implementação |  |

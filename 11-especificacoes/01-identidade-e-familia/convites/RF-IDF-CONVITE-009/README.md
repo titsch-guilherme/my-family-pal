@@ -20,7 +20,7 @@ Requisito: [RF-IDF-CONVITE-009](../../../../01-requisitos-funcionais/01-identida
 | `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
 | `web-app` | [web-app.md](web-app.md) | em implementação | pronta |
-| `landing-page` | [landing-page.md](landing-page.md) | a fazer | pronta |
+| `landing-page` | [landing-page.md](landing-page.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 

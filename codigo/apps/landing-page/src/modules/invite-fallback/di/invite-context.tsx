@@ -1,15 +1,37 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import type { SiteLocale } from '@mfp/web-navigation';
+import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { createGetInvitePreview, type GetInvitePreview } from '../application/get-invite-preview.ts';
 import type { InvitePreviewGateway } from '../application/invite-preview-gateway.ts';
+import type { InviteStoreListings } from '../domain/invite-plan.ts';
 
-const InviteContext = createContext<GetInvitePreview | null>(null);
-
-/** Raiz de composição do módulo: recebe a porta (HTTP em produção, fake em testes) e liga o caso de uso. */
-export function InviteFallbackProvider({ gateway, children }: { readonly gateway: InvitePreviewGateway; readonly children: ReactNode }) {
-  return <InviteContext value={createGetInvitePreview(gateway)}>{children}</InviteContext>;
+export interface InviteFallbackDeps {
+  readonly getPreview: GetInvitePreview;
+  readonly storeListings: InviteStoreListings;
+  /** Language of the page, decided on the client (the invite address has no language version). */
+  readonly resolveLocale: () => SiteLocale;
 }
 
-export function useGetInvitePreview(): GetInvitePreview {
+const InviteContext = createContext<InviteFallbackDeps | null>(null);
+
+export interface InviteFallbackProviderProps {
+  readonly gateway: InvitePreviewGateway;
+  readonly storeListings?: InviteStoreListings;
+  readonly resolveLocale?: () => SiteLocale;
+  readonly children: ReactNode;
+}
+
+const defaultLocale = (): SiteLocale => 'en-US';
+
+/** Composition root of the module: the port (HTTP in production, fake in tests), store listings and language. */
+export function InviteFallbackProvider({ gateway, storeListings, resolveLocale = defaultLocale, children }: InviteFallbackProviderProps) {
+  const value = useMemo<InviteFallbackDeps>(
+    () => ({ getPreview: createGetInvitePreview(gateway), storeListings: storeListings ?? {}, resolveLocale }),
+    [gateway, storeListings, resolveLocale],
+  );
+  return <InviteContext value={value}>{children}</InviteContext>;
+}
+
+export function useInviteFallback(): InviteFallbackDeps {
   const value = useContext(InviteContext);
   if (!value) throw new Error('InviteFallbackProvider ausente');
   return value;
