@@ -1,9 +1,10 @@
 ---
 id: ADR-0040
-status: proposto
+status: aprovado
 deriva_de: [ADR-0039, 10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-10-r03/resumo.md, RNF-PRIV-002, RNF-PRIV-003, RNF-PRIV-004, RNF-PRIV-008, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino (RF-SAU-EXECUCAO-004, RN-SAU-EXECUCAO-005), 05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino]
 afeta: [app-android, app-ios, codigo/apps/app-android, codigo/apps/app-ios]
 atualizado: 2026-12-10
+aprovado_em: 2026-12-10   # revisão holística (03-saude-e-exercicios)
 ---
 
 # ADR-0040 — Privacidade do treino em segundo plano: permissão mínima no Android e conteúdo mínimo na tela de bloqueio

@@ -3,7 +3,7 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-10",
-  "gerado_em": "2026-12-10T01:47:26",
+  "gerado_em": "2026-12-10T01:55:59",
   "total_rf": 47,
   "prontos": 0,
   "percentual": 0.0,
@@ -5927,11 +5927,11 @@
     },
     "ADR": {
       "total": 8,
-      "aprovado": 7,
-      "em_revisao": 1,
+      "aprovado": 8,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 7
+      "rev_aprovado": 8
     }
   },
   "falhas_por_check": {
@@ -6102,6 +6102,7 @@
     "ADR:ADR-0019": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
     "ADR:ADR-0020": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
     "ADR:ADR-0038": "aprovado na rodada 2026-12-09-r02",
-    "ADR:ADR-0039": "aprovado na rodada 2026-12-10-r03"
+    "ADR:ADR-0039": "aprovado na rodada 2026-12-10-r03",
+    "ADR:ADR-0040": "aprovado na rodada 2026-12-10-r04"
   }
 }
