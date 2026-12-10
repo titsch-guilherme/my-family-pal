@@ -1,14 +1,14 @@
 ---
 id: QUAL-RASTREABILIDADE
 status: rascunho
-deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
+deriva_de: [01-requisitos-funcionais/00-compartilhado, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
 afeta: [06-qualidade/estrategia-de-testes, 06-qualidade/validacoes, 07-devops/ci-cd, .github]
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Rastreabilidade
 
-Matriz que liga **requisito → quem o implementa → contrato → qualidade exigida → decisão → tela → teste**. Cobre os módulos `01-identidade-e-familia`, `04-assistente-ia`, `02-alimentacao`, `03-saude-e-exercicios`, `05-backoffice` e `06-landing-page`. Os três últimos ainda não têm catálogo de contratos: as linhas trazem placeholders `pendente (...)` e a ferramenta do assistente correspondente.
+Matriz que liga **requisito → quem o implementa → contrato → qualidade exigida → decisão → tela → teste**. Cobre os módulos `00-compartilhado`, `01-identidade-e-familia`, `04-assistente-ia`, `02-alimentacao`, `03-saude-e-exercicios`, `05-backoffice` e `06-landing-page`. Os três últimos ainda não têm catálogo de contratos: as linhas trazem placeholders `pendente (...)` e a ferramenta do assistente correspondente.
 
 ## Como ler e manter
 
@@ -34,6 +34,24 @@ Fluxo de uso: ao implementar um RF, **não edite a coluna "Teste" à mão**. Cri
 Os binários de evidência **não** são versionados no repositório (binários, risco de dado pessoal, desatualização; [ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#7-evidências-no-pr)). O que é versionado é o **registro de validação** de cada requisito ([`../validacoes/`](../validacoes/README.md)): critérios, testes, execuções com SHA e resumo do resultado, e o link para o run ou PR. A matriz aponta para o registro.
 
 ## 1. Matriz RF → teste
+
+### 1.0 Compartilhados do app (`RF-APP-*`)
+
+#### Navegação principal (`navegacao-principal`)
+
+Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-design` que mostram o comportamento (TabBar, NavigationRail, protótipos com `?size=`).
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-APP-NAV-001 | Cinco destinos principais, sempre na mesma ordem | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | TabBar, NavigationRail; 3 Familia, 13 InicioDependente | NI |
+| RF-APP-NAV-002 | Forma da navegação pela largura da janela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | 9 FamiliaAdaptativa (`?size=`) | NI |
+| RF-APP-NAV-003 | Trocar de destino sem perder o lugar | apps | — | RNF-USAB-010 | ADR-0028 | n/p | NI |
+| RF-APP-NAV-004 | Destino atual visível e anunciado | apps | — | RNF-USAB-001, RNF-USAB-004, RNF-USAB-005, RNF-USAB-006, RNF-USAB-009 | ADR-0028 | TabBar, NavigationRail (estados) | NI |
+| RF-APP-NAV-005 | Onde a navegação aparece e onde some | apps | — | RNF-USAB-007 | ADR-0028 | 1 Login, 2 CriarFamilia, 4 Convite, 7 PerfilAdulto, 8 Dependente | NI |
+| RF-APP-NAV-006 | Selo de atenção num destino | apps | — | RNF-USAB-006, RNF-USAB-008 | — | TabBar (variante com selo) | NI |
+| RF-APP-NAV-007 | Seções dentro de um destino | apps | — | RNF-USAB-010 | ADR-0028 | Saúde: TreinosPlano, Objetivos, Progresso (módulo 03) | NI |
+| RF-APP-NAV-008 | Mesma navegação para o dependente | apps | — | — | — | 13 InicioDependente `familia` | NI |
+| RF-APP-NAV-009 | Endereços no navegador e "voltar" | and, web | — | RNF-I18N-010, RNF-MANUT-015 | ADR-0032 | n/p | NI |
 
 ### 1.1 Identidade e família (`RF-IDF-*`)
 

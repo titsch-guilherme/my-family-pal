@@ -88,6 +88,7 @@ myfamilypal/
 ├── 00-visao/                      proposta de valor, glossário, personas e jornadas, roadmap
 ├── 01-requisitos-funcionais/      módulo > capacidade > funcionalidade
 │   ├── _template-modulo/
+│   ├── 00-compartilhado/          requisitos que valem para o app inteiro (navegação principal)
 │   ├── 01-identidade-e-familia/   02-alimentacao/   03-saude-e-exercicios/
 │   ├── 04-assistente-ia/          05-backoffice/
 │   └── 06-landing-page/
@@ -239,7 +240,7 @@ Quando a implementação revela algo que os níveis superiores não previam:
 
 Estados de pergunta consolidada: `aberta`, `encaminhada` (há resposta proposta em RNF/ADR aguardando aprovação) e `respondida` (decisão registrada em ata). Logs de `09-memoria-multi-sessao` têm estados próprios (`ativo`, `consolidado`, `compactado`), definidos no README da pasta.
 
-Siglas de módulo: `IDF` (identidade e família), `ALI` (alimentação), `SAU` (saúde e exercícios), `IA` (assistente), `BKO` (backoffice), `LND` (landing page).
+Siglas de módulo: `APP` (requisitos compartilhados do app, `00-compartilhado`), `IDF` (identidade e família), `ALI` (alimentação), `SAU` (saúde e exercícios), `IA` (assistente), `BKO` (backoffice), `LND` (landing page).
 
 ### Cabeçalho mínimo dos documentos (front matter)
 

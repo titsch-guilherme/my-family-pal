@@ -1,0 +1,71 @@
+---
+id: MOD-APP
+status: rascunho
+deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 03-arquitetura/01-sistema/02-decisoes-adr/0028-layout-adaptativo-por-classes-de-janela.md, 05-design/design-system/adaptatividade.md]
+afeta: [app-android, app-ios, web-app]
+atualizado: 2026-12-10
+---
+
+# 00-compartilhado
+
+## Visão do módulo
+
+Requisitos que valem para **o app inteiro** (Android, iOS e `web-app`) e não pertencem a um módulo de negócio: a forma de se mover entre as áreas, e o que for comum a todas as telas. Antes desta pasta, esse comportamento estava só no design (TabBar, NavigationRail, adaptatividade) e no ADR-0028, sem história nem critério de aceite que pudesse ser revisado, especificado e validado como os RF dos módulos.
+
+Um módulo de negócio **não repete** um requisito daqui: ele aponta para o `RF-APP-*` e só descreve o que é próprio dele (ex.: as seções de Saúde são do módulo 03, mas a regra de como um destino mostra seções está aqui).
+
+## Escopo
+
+| Entra | Não entra (nesta fase) |
+|---|---|
+| Navegação principal: destinos, ordem, forma adaptativa (barra, rail, gaveta), destino ativo, selo, onde a navegação aparece, seções dentro de um destino, endereços no `web-app` e "voltar" | Cabeçalho e menu da landing page (`RF-LND-INICIO-001`, módulo 06) |
+| | Navegação do backoffice (`web-admin-app`, módulo 05), que tem público e densidade próprios |
+| | Conteúdo de cada destino (vive no módulo dono: Início e Família no 01, Alimentação no 02, Saúde no 03, Assistente no 04) |
+| | Destino depois do login (`RF-IDF-AUTH-005`, módulo 01) |
+
+Candidatos a capacidades futuras desta pasta, quando forem pedidos: avisos e mensagens transitórias comuns (Snackbar, Banner), estados vazios e de erro, preferências do app (idioma, tema, unidades), atualização obrigatória (`RNF-COMPAT-006`).
+
+## Atores
+
+| Ator | Quem é | O que faz neste módulo |
+|---|---|---|
+| Membro | Qualquer adulto da família, administrador ou não | Usa a navegação para ir de uma área a outra |
+| Dependente com conta vinculada | Menor que entra com a própria conta Google (`RF-IDF-MEMBRO-005`) | Usa a mesma navegação; o que vê em cada destino segue as permissões do módulo dono |
+
+## Capacidades
+
+| Capacidade | Resumo | Requisitos |
+|---|---|---|
+| [navegacao-principal](capacidades/navegacao-principal/README.md) | Os cinco destinos do app, a barra/rail/gaveta conforme a largura da janela, destino ativo, selo, seções internas, endereços e "voltar" | `RF-APP-NAV-001` a `-009` |
+
+## Estados e termos do módulo
+
+| Termo | Significado |
+|---|---|
+| Destino | Uma das cinco áreas principais do app, sempre ao alcance pela navegação: Início, Alimentação, Saúde, Assistente, Família |
+| Tela raiz | A primeira tela de um destino, a que a navegação abre |
+| Seção | Subdivisão de um destino, escolhida por um seletor no topo da tela raiz (ex.: Saúde → Treinos, Objetivos, Medidas) |
+| Forma da navegação | Barra inferior (`compact`), rail (`medium`, `expanded`) ou gaveta permanente (`large`, `xlarge`), pelas classes de largura do ADR-0028 |
+
+## Dependências
+
+- [ADR-0028](../../03-arquitetura/01-sistema/02-decisoes-adr/0028-layout-adaptativo-por-classes-de-janela.md) (classes de largura e forma da navegação, aprovado).
+- Design: [TabBar](../../05-design/design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../05-design/design-system/componentes/3-aprovado/NavigationRail/README.md), [SegmentedControl](../../05-design/design-system/componentes/2-em-revisao/SegmentedControl/README.md), [`adaptatividade.md` §3.1](../../05-design/design-system/adaptatividade.md#31-navegação-barra--rail--gaveta).
+- RNF: `RNF-USAB-001`, `RNF-USAB-004`, `RNF-USAB-005`, `RNF-USAB-006`, `RNF-USAB-007`, `RNF-USAB-009`, `RNF-COMPAT-004` ([usabilidade e acessibilidade](../../02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade/README.md), [compatibilidade](../../02-requisitos-nao-funcionais/01-sistema/compatibilidade/README.md)).
+- Código: contrato de rotas e itens de navegação do `web-app` em `codigo/pacotes/web-navigation` (`routes.ts`, `nav-item.ts`); módulo técnico `navigation` de [`09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md).
+- Módulos que usam: todos os de negócio com tela no app (01, 02, 03, 04).
+
+## Dados sensíveis
+
+A navegação não guarda nem mostra dados pessoais. O selo de um destino diz só que há algo a resolver, nunca o conteúdo (ex.: "Família, 1 convite falhou"), e o que cada destino mostra a um dependente segue [`privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md) pelas regras do módulo dono.
+
+## Perguntas em aberto
+
+| # | Pergunta | Sugestão registrada | Afeta |
+|---|---|---|---|
+| APP-P-01 | O que acontece ao tocar no destino que já está ativo? | Leva à tela raiz do destino; se já estiver na raiz, rola até o topo (padrão do Android e do iOS) | `RF-APP-NAV-003`, `RN-APP-NAV-005`; PQ-251 |
+| APP-P-02 | O "voltar" do Android na tela raiz de um destino fecha o app ou leva ao Início? | Na raiz de um destino que não é o Início, vai ao Início; no Início, sai do app (padrão do Material 3) | `RF-APP-NAV-009`, `RN-APP-NAV-011`; PQ-252 |
+| APP-P-03 | Alimentação tem seções, como Saúde? Quais e em que ordem? | Sim: Cardápio · Receitas · Alimentos, abrindo em Cardápio (são as subseções que a gaveta já lista em `adaptatividade.md` §3.1) | `RF-APP-NAV-007`, `RN-APP-NAV-008`; PQ-253 |
+| APP-P-04 | Qual o endereço de cada destino no `web-app`? Alimentação e Saúde têm rota própria? | Sem rota própria: cada destino abre a rota da primeira seção (`/app/home`, `/app/menu`, `/app/workouts`, `/app/assistant`, `/app/family`), o que já é o contrato de `@mfp/web-navigation` | `RF-APP-NAV-009`, `RN-APP-NAV-010`; PQ-254 |
+| APP-P-05 | Onde entram os módulos futuros (calendário, tarefas, tarefas domésticas, medicação, plano de estudo, finanças), já que a barra tem cinco lugares? | Sem sugestão fechada; decidir antes do primeiro módulo da `VIS-FASE-3`. Opções: seção de um destino existente, trocar um destino, ou um destino "Mais" | `RN-APP-NAV-002`; PQ-255 |
+| APP-P-06 | Onde ficam o próprio perfil e a conta (sair, excluir conta, idioma)? | Em Família, no próprio perfil, como nos protótipos aprovados (PerfilAdulto `proprio*`); sem destino próprio. No rail expandido, "Conta" pode aparecer como item secundário (`placement: secondary` em `@mfp/web-navigation`) | `RF-APP-NAV-001`; PQ-256 |

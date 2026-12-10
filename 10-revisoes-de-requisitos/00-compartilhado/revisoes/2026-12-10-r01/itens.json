@@ -1,0 +1,159 @@
+{
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-10-r01",
+  "gerado_em": "2026-12-10T12:19:48",
+  "itens": {
+    "MOD:00-compartilhado": {
+      "tipo": "MOD",
+      "id": "MOD-APP",
+      "titulo": "00-compartilhado",
+      "hash": "84e42cf2bd0a4fc9",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "PQ:APP-P-01": {
+      "tipo": "PQ",
+      "id": "APP-P-01",
+      "titulo": "O que acontece ao tocar no destino que já está ativo?",
+      "hash": "b594caf277805ce7",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:APP-P-02": {
+      "tipo": "PQ",
+      "id": "APP-P-02",
+      "titulo": "O \"voltar\" do Android na tela raiz de um destino fecha o app ou leva ao Início?",
+      "hash": "f8df8ca4b79f12fa",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:APP-P-03": {
+      "tipo": "PQ",
+      "id": "APP-P-03",
+      "titulo": "Alimentação tem seções, como Saúde? Quais e em que ordem?",
+      "hash": "a5a18dfa950d5e60",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:APP-P-04": {
+      "tipo": "PQ",
+      "id": "APP-P-04",
+      "titulo": "Qual o endereço de cada destino no `web-app`? Alimentação e Saúde têm rota própria?",
+      "hash": "8c6401dd9cb99acc",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:APP-P-05": {
+      "tipo": "PQ",
+      "id": "APP-P-05",
+      "titulo": "Onde entram os módulos futuros (calendário, tarefas, tarefas domésticas, medicação, plano de estudo, finanças), já que a barra tem cinco lugares?",
+      "hash": "324dc2824b391782",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:APP-P-06": {
+      "tipo": "PQ",
+      "id": "APP-P-06",
+      "titulo": "Onde ficam o próprio perfil e a conta (sair, excluir conta, idioma)?",
+      "hash": "c3b3101bba14e04d",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "RF:RF-APP-NAV-001": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-001",
+      "titulo": "Cinco destinos principais, sempre na mesma ordem",
+      "hash": "3270d64dbb3e4b9e",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-APP-NAV-002": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-002",
+      "titulo": "Forma da navegação pela largura da janela",
+      "hash": "8c968d5858787216",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-APP-NAV-003": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-003",
+      "titulo": "Trocar de destino sem perder o lugar",
+      "hash": "490cdc118c485ae1",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-APP-NAV-004": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-004",
+      "titulo": "Destino atual visível e anunciado",
+      "hash": "9d2aa95759c838d7",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-APP-NAV-005": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-005",
+      "titulo": "Onde a navegação aparece e onde some",
+      "hash": "9ef07a6a02b73625",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-APP-NAV-006": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-006",
+      "titulo": "Selo de atenção num destino",
+      "hash": "0869c5cefb772064",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-APP-NAV-007": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-007",
+      "titulo": "Seções dentro de um destino",
+      "hash": "8f103da3fe1b1c97",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "RF:RF-APP-NAV-008": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-008",
+      "titulo": "Mesma navegação para o dependente",
+      "hash": "cbcaa365c3320001",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-APP-NAV-009": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-009",
+      "titulo": "Endereços no navegador e \"voltar\"",
+      "hash": "1da8f445216c7298",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "CAP:navegacao-principal": {
+      "tipo": "CAP",
+      "id": "CAP-APP-NAV",
+      "titulo": "navegacao-principal",
+      "hash": "3d297d0a38a1d16f",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "ADR:ADR-0028": {
+      "tipo": "ADR",
+      "id": "ADR-0028",
+      "titulo": "Layout adaptativo por classes de largura de janela",
+      "hash": "04c17e5ea0a1a7a4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (status `aprovado` no documento)"
+    },
+    "ADR:ADR-0032": {
+      "tipo": "ADR",
+      "id": "ADR-0032",
+      "titulo": "Frontends web: React 19.3.1 em Node 26.14.0, arquitetura hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2",
+      "hash": "07d4d751f4d7dd6c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    }
+  }
+}

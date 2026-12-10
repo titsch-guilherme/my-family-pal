@@ -1,9 +1,9 @@
 ---
 id: GOV-PERGUNTAS-EM-ABERTO
 status: rascunho
-deriva_de: [00-visao/roadmap/README.md, 01-requisitos-funcionais, 02-requisitos-nao-funcionais, 03-arquitetura, 05-design, 07-devops, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md]
+deriva_de: [00-visao/roadmap/README.md, 01-requisitos-funcionais, 01-requisitos-funcionais/00-compartilhado, 02-requisitos-nao-funcionais, 03-arquitetura, 05-design, 07-devops, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md]
 afeta: [08-governanca/backlog, todas as pastas 00 a 07]
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Registro consolidado de perguntas em aberto
@@ -26,6 +26,7 @@ Consolida **todas** as perguntas em aberto encontradas nas pastas `00` a `07` em
 | `VIS-PQ-NN`, `IDF-P-NN`, `IA-P-NN` | ID original no próprio documento (`00-visao/**`; `01-requisitos-funcionais/01-identidade-e-familia/README.md`; `01-requisitos-funcionais/04-assistente-ia/README.md`) |
 | `ALI-P-NN`, `SAU-P-NN`, `BKO-P-NN` | ID original no README do módulo (`01-requisitos-funcionais/02-alimentacao/README.md`; `01-requisitos-funcionais/03-saude-e-exercicios/README.md`; `01-requisitos-funcionais/05-backoffice/README.md`); as capacidades apontam para essas listas |
 | `LND-P-NN` | ID original no README do módulo `01-requisitos-funcionais/06-landing-page/README.md` |
+| `APP-P-NN` | ID original no README de `01-requisitos-funcionais/00-compartilhado/README.md` (requisitos compartilhados do app) |
 | `RNF-S/<atributo> #n` | `02-requisitos-nao-funcionais/01-sistema/<atributo>/README.md`, n-ésima pergunta |
 | `RNF-C/<componente> #n` | `02-requisitos-nao-funcionais/02-por-componente/<componente>/README.md` (ou `.../api-agente/seguranca-do-agente/`) |
 | `ARQ-S/<pasta> #n` | `03-arquitetura/01-sistema/<pasta>/` (README ou o arquivo indicado) |
@@ -388,6 +389,19 @@ Perguntas do módulo [`01-requisitos-funcionais/06-landing-page`](../../01-requi
 | PQ-237 <a id="pq-237"></a> | **[respondida — Aceita a sugestão: Android com Google Play em destaque; iPhone e iPad com App Store; computador com os dois selos e "Usar no navegador"; "Usar no navegador" como opção secundária no celular; sem QR code por enquanto (LND-P-07). Decidido em 2026-12-08 pelo responsável na revisão r01 do módulo 06.]** Quais destinos a chamada principal oferece em cada aparelho? "Usar no navegador" aparece no celular ou só no computador? Haverá QR code no computador para baixar no celular? | LND-P-07; `RF-LND-INICIO-003`, `RN-LND-INICIO-005` | Android: Google Play em destaque; iPhone e iPad: App Store; computador: os dois selos e "Usar no navegador" como ação primária; "Usar no navegador" como opção secundária no celular; sem QR code por enquanto | VIS-FASE-0 | Baixa |
 | PQ-238 <a id="pq-238"></a> | Aviso de lançamento para a lista de espera (requisito futuro, decisão do responsável em LND-P-01): quando e como avisar as inscrições confirmadas, o que o e-mail contém, se a lista é apagada depois do aviso e em que prazo, e como a landing sai do modo lista de espera. Até lá não há envio de aviso nem exclusão automática de inscrição confirmada (`RF-LND-ESPERA-006`, `RN-LND-ESPERA-008`; contratos `CMD-StartWaitlistLaunchNotice` e `EVT-WaitlistLaunchNotice*` reservados no ADR-0037) | LND-P-01 (r01 de 2026-12-08); `CAP-LND-ESPERA`; `RNF-PRIV-007` | Escrever o requisito antes do lançamento nas lojas | VIS-FASE-0 (antes do lançamento nas lojas) | Média |
 | PQ-239 <a id="pq-239"></a> | Identificadores em português que já existem no código e nos tokens (ex.: tons/accents `alimentacao`, `saude`, `assistente` de `@mfp/ui`, `@mfp/web-navigation` e `05-design/design-system/tokens`; mensagens de commit antigas não mudam): renomear para inglês (`nutrition`, `health`, `assistant`) em que rodada, para cumprir a regra HARD de código em inglês (`AGENTS.md`, `RNF-MANUT-015`)? | r01 de 2026-12-08 (RF-LND-LEGAL-004, feedback do responsável) | Renomear junto com a próxima mudança do design system, numa mudança só (tokens, `@mfp/ui`, apps) | VIS-FASE-0 | Baixa |
+
+### 17. Requisitos compartilhados do app (`00-compartilhado`)
+
+Perguntas da área [`01-requisitos-funcionais/00-compartilhado`](../../01-requisitos-funcionais/00-compartilhado/README.md), criada em 2026-12-10 para a navegação principal (origem `APP-P-NN`). Numeração a partir de PQ-251 porque as branches dos módulos 01 e 03 ainda não mergeadas usam até PQ-250.
+
+| PQ | Pergunta | Origem | Sugestão registrada | Bloqueia | Prioridade |
+|---|---|---|---|---|---|
+| PQ-251 <a id="pq-251"></a> | Tocar no destino que já está ativo faz o quê? | APP-P-01; `RN-APP-NAV-005` | Leva à tela raiz do destino; se já estiver na raiz, rola até o topo | VIS-FASE-0 | Baixa |
+| PQ-252 <a id="pq-252"></a> | O "voltar" do Android na tela raiz de um destino fecha o app ou leva ao Início? | APP-P-02; `RN-APP-NAV-011` | Na raiz de um destino que não é o Início, vai ao Início; no Início, fecha o app | VIS-FASE-0 | Média |
+| PQ-253 <a id="pq-253"></a> | Alimentação tem seções como Saúde? Quais e em que ordem? | APP-P-03; `RN-APP-NAV-008` | Cardápio · Receitas · Alimentos, abrindo em Cardápio | VIS-FASE-1 | Média |
+| PQ-254 <a id="pq-254"></a> | Qual o endereço de cada destino no `web-app`? Alimentação e Saúde têm rota própria? | APP-P-04; `RN-APP-NAV-010` | Sem rota própria: cada destino abre a rota da primeira seção (`/app/home`, `/app/menu`, `/app/workouts`, `/app/assistant`, `/app/family`), como já está em `@mfp/web-navigation` | VIS-FASE-0 | Média |
+| PQ-255 <a id="pq-255"></a> | Onde entram os módulos futuros (calendário, tarefas, tarefas domésticas, medicação, plano de estudo, finanças), se a navegação tem no máximo cinco destinos? | APP-P-05; `RN-APP-NAV-002`; `VIS-PQ-16` | Sem sugestão fechada. Opções: seção de um destino existente, trocar um destino, ou um destino "Mais" | VIS-FASE-3 | Baixa |
+| PQ-256 <a id="pq-256"></a> | Onde ficam o próprio perfil e a conta (sair, excluir conta, idioma)? | APP-P-06; `RF-APP-NAV-001` | Em Família, no próprio perfil, como nos protótipos aprovados; sem destino próprio; "Conta" como item secundário no rail expandido | VIS-FASE-0 | Média |
 
 ## Perguntas encaminhadas
 

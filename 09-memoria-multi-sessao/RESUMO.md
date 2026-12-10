@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Resumo do estado do projeto
@@ -88,3 +88,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 19 | 2026-12-09 | Aprovação da r02 da landing (105 itens; 42/42 RFs prontos) e normalização 3 do hash de revisão | [log](logs/2026-12-09-19-aprovacao-r02-landing-page.md) | ativo |
 | 20 | 2026-12-09 | Licença proprietária (todos os direitos reservados) no repositório público | [log](logs/2026-12-09-20-licenca-do-repositorio.md) | ativo |
 | 21 | 2026-12-09 | Revisão de requisitos não repete itens já aprovados ou decididos (inclusive em outro módulo) e audita artefatos anexos (`_artefatos/`) | [log](logs/2026-12-09-21-revisao-sem-repetir-aprovados.md) | ativo |
+| 26 | 2026-12-10 | Área `01-requisitos-funcionais/00-compartilhado` (sigla `APP`) para requisitos do app inteiro; capacidade `navegacao-principal` (`RF-APP-NAV-001` a `-009`, PQ-251 a PQ-256) e rodada r01 | [log](logs/2026-12-10-26-requisitos-compartilhados-navegacao.md) | ativo |
