@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-10T16:18:35",
+  "atualizado": "2026-12-10T17:05:14",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -14,14 +14,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7f68c5bb9ea57505"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "11a55f520ae47d73"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7f68c5bb9ea57505"
+      "hash": "11a55f520ae47d73"
     },
     "CAP:primeiros-passos": {
       "tipo": "CAP",
@@ -35,14 +43,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6912079ac24c3003"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8f31f6589a6ea5e9"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6912079ac24c3003"
+      "hash": "8f31f6589a6ea5e9"
     },
     "RF:RF-INI-PASSOS-001": {
       "tipo": "RF",
@@ -56,14 +72,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "10da2c4f6d3afeb8"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c6b8968e4f7f2277"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "10da2c4f6d3afeb8"
+      "hash": "c6b8968e4f7f2277"
     },
     "RF:RF-INI-PASSOS-002": {
       "tipo": "RF",
@@ -77,14 +101,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9483a0d1bc0af449"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "68aecdf5bc81651a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9483a0d1bc0af449"
+      "hash": "68aecdf5bc81651a"
     },
     "RF:RF-INI-PASSOS-003": {
       "tipo": "RF",
@@ -98,14 +130,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "210c26aabd1100ed"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3fe004a97c719c68"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "210c26aabd1100ed"
+      "hash": "3fe004a97c719c68"
     },
     "CAP:resumo-do-dia": {
       "tipo": "CAP",
@@ -119,14 +159,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "45dc81a7a17b1812"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "39e1d45abfb3295f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "45dc81a7a17b1812"
+      "hash": "39e1d45abfb3295f"
     },
     "RF:RF-INI-RESUMO-001": {
       "tipo": "RF",
@@ -140,19 +188,27 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c396db6b0f3c6c10"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "Definir regra do que é bom dia boa tarde e boa noite, baseado no horario local do usuário",
+          "hash": "35657f594a7e2115"
         }
       ],
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "c396db6b0f3c6c10"
+      "feedback": "Definir regra do que é bom dia boa tarde e boa noite, baseado no horario local do usuário",
+      "hash": "35657f594a7e2115"
     },
     "RF:RF-INI-RESUMO-002": {
       "tipo": "RF",
       "id": "RF-INI-RESUMO-002",
-      "titulo": "Aviso que pede ação",
+      "titulo": "Pilha de avisos que pedem ação",
       "historico": [
         {
           "rodada": "2026-12-10-r01",
@@ -161,14 +217,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e5b25aaf4701e4ea"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "666768629adb2235"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e5b25aaf4701e4ea"
+      "hash": "666768629adb2235"
     },
     "RF:RF-INI-RESUMO-003": {
       "tipo": "RF",
@@ -182,14 +246,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "609d6a7879d1d7be"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "11c41f46abc22f3f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "609d6a7879d1d7be"
+      "hash": "11c41f46abc22f3f"
     },
     "RF:RF-INI-RESUMO-004": {
       "tipo": "RF",
@@ -245,14 +317,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6cbe0c4b67788807"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "194711fa89f8bc16"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6cbe0c4b67788807"
+      "hash": "194711fa89f8bc16"
     },
     "RF:RF-INI-RESUMO-007": {
       "tipo": "RF",
@@ -266,14 +346,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "481908d2775f3880"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "64c061d0a8240f1e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "481908d2775f3880"
+      "hash": "64c061d0a8240f1e"
     },
     "RF:RF-INI-RESUMO-008": {
       "tipo": "RF",
@@ -287,14 +375,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d30a7fd768f84cf5"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "84ec21e35ab55bba"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d30a7fd768f84cf5"
+      "hash": "84ec21e35ab55bba"
     },
     "PQ:INI-P-01": {
       "tipo": "PQ",
@@ -421,6 +517,174 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "2db93a16a090b870"
+    },
+    "CAP:atalhos": {
+      "tipo": "CAP",
+      "id": "CAP-INI-ATALHO",
+      "titulo": "atalhos",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b0f246ec2cd9b8c7"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b0f246ec2cd9b8c7"
+    },
+    "RF:RF-INI-ATALHO-001": {
+      "tipo": "RF",
+      "id": "RF-INI-ATALHO-001",
+      "titulo": "Atalhos no Início",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b3fab63f1229092e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b3fab63f1229092e"
+    },
+    "RF:RF-INI-ATALHO-002": {
+      "tipo": "RF",
+      "id": "RF-INI-ATALHO-002",
+      "titulo": "Escolher os atalhos junto com a navegação",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9034d0c421322424"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9034d0c421322424"
+    },
+    "RF:RF-INI-ATALHO-003": {
+      "tipo": "RF",
+      "id": "RF-INI-ATALHO-003",
+      "titulo": "Atalhos padrão",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "09a8f84d481e52e3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "09a8f84d481e52e3"
+    },
+    "PQ:INI-P-07": {
+      "tipo": "PQ",
+      "id": "INI-P-07",
+      "titulo": "Um aviso dispensado volta? Quando?",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b87c26c65c3997c1"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b87c26c65c3997c1"
+    },
+    "PQ:INI-P-08": {
+      "tipo": "PQ",
+      "id": "INI-P-08",
+      "titulo": "Como se chama a refeição de 22h01 a 4h, e ela entra no cardápio? O cardápio hoje tem só café da manhã, almoço, lanche e jantar (`RN-ALI-CARDAPIO-003`)",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "coloque como \"lanche da noite\" em pt-BR e  \"Late-night snack\"  em en-US",
+          "hash": "6d498417363a1394"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "coloque como \"lanche da noite\" em pt-BR e  \"Late-night snack\"  em en-US",
+      "hash": "6d498417363a1394"
+    },
+    "PQ:INI-P-09": {
+      "tipo": "PQ",
+      "id": "INI-P-09",
+      "titulo": "Quais são os atalhos padrão do Início e quantos cabem?",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "acfe49e9f0d79927"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "acfe49e9f0d79927"
+    },
+    "ADR:ADR-0042": {
+      "tipo": "ADR",
+      "id": "ADR-0042",
+      "titulo": "Offline first para exibir, online first para agir",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "seguir definiçao no ADR no 00-compartilhado",
+          "hash": "39fe66232b401222"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-10-r02",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "seguir definiçao no ADR no 00-compartilhado",
+      "hash": "39fe66232b401222"
     }
   },
   "rodadas": [
@@ -438,23 +702,33 @@
       "rodada": "2026-12-10-r02",
       "gerada_em": "2026-12-10T16:18:35",
       "itens": 29,
+      "registrada_em": "2026-12-10T17:01:16",
+      "revisor": "Guilherme",
+      "aprovados": 18,
+      "rejeitados": 2,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-10-r03",
+      "gerada_em": "2026-12-10T17:05:14",
+      "itens": 29,
       "registrada_em": null
     }
   ],
   "auditorias": [
     {
       "data": "2026-12-10",
-      "gerado_em": "2026-12-10T16:18:35",
+      "gerado_em": "2026-12-10T17:05:14",
       "total_rf": 14,
       "prontos": 0,
       "percentual": 0.0,
-      "bloqueios": 19,
+      "bloqueios": 11,
       "arquivo": "2026-12-10-auditoria.html",
       "aprovados": {
-        "MOD": 0,
+        "MOD": 1,
         "PQ": 3,
-        "RF": 2,
-        "CAP": 0,
+        "RF": 8,
+        "CAP": 1,
         "ADR": 1
       }
     }

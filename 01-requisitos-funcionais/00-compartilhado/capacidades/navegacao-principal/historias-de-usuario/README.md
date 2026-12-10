@@ -331,7 +331,7 @@ Cenário: Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P
 
 **Como** membro, **quero** escolher a ordem dos destinos e deixar os que uso menos em "Mais", **para** ter à mão as áreas que mais uso quando o app tiver mais módulos do que cabem na barra.
 
-- Origem: revisão r01 (decidido em 2026-12-10, APP-P-05: "configuração de ordenação na barra de navegação com item '... Mais', ligada à customização de atalhos do Início"); onde configurar e Início fixo: [sugestão APP-P-07]; rail e gaveta: [sugestão APP-P-08].
+- Origem: revisão r01 (decidido em 2026-12-10, APP-P-05: "configuração de ordenação na barra de navegação com item '... Mais', ligada à customização de atalhos do Início"); onde configurar e Início fixo: (decidido em 2026-12-10, APP-P-07); rail e gaveta: (decidido em 2026-12-10, APP-P-08).
 - Regras: `RN-APP-NAV-002`, `RN-APP-NAV-013`.
 - Fluxo: `FL-APP-NAV-04`.
 - Ligado a: atalhos do Início (`RF-INI-ATALHO-001` a `-003`, módulo `07-inicio`).
@@ -340,13 +340,13 @@ Cenário: Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P
 **Critérios de aceite**
 
 ```gherkin
-Cenário: Reordenar os destinos [sugestão APP-P-07]
+Cenário: Reordenar os destinos (decidido em 2026-12-10, APP-P-07)
   Dado que o membro abre "Personalizar navegação"
   Quando ele arrasta Assistente para a segunda posição e salva
   Então a navegação mostra Início, Assistente, Alimentação, Saúde e Família
   E a mesma ordem aparece nos outros aparelhos em que ele entrar
 
-Cenário: Início fica fixo na primeira posição [sugestão APP-P-07]
+Cenário: Início fica fixo na primeira posição (decidido em 2026-12-10, APP-P-07)
   Dado que o membro está em "Personalizar navegação"
   Então o Início aparece na primeira posição, sem a opção de mover
 
@@ -364,7 +364,7 @@ Cenário: Destino atual dentro de "Mais"
   Então o item "Mais" aparece como atual na barra
   E a tela do Calendário mostra o nome do destino no topo
 
-Cenário: Gaveta mostra todos [sugestão APP-P-08]
+Cenário: Gaveta mostra todos (decidido em 2026-12-10, APP-P-08)
   Dado que o app tem sete destinos e a janela tem a largura large
   Então a gaveta lista os sete destinos na ordem do membro, sem "Mais"
 

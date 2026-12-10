@@ -10,18 +10,49 @@ atualizado: 2026-12-10
 
 ### RF-INI-RESUMO-001 — Saudação com o nome e a data
 
-**Como** membro, **quero** ser recebido pelo nome, com a data de hoje, **para** saber que estou na minha família e no dia certo.
+**Como** membro, **quero** ser recebido pelo nome, com a saudação certa para a hora em que estou e a data de hoje, **para** saber que estou na minha família e no dia certo.
 
-- Origem: protótipo `Main` ("Domingo, 6 de dezembro"; "Boa tarde, Guilherme"; avatar "G"); destino do avatar: (decidido em 2026-12-10, INI-P-06).
+- Origem: protótipo `Main` ("Domingo, 6 de dezembro"; "Boa tarde, Guilherme"; avatar "G"); regra da saudação pelo horário local: revisão r02 (pedido do responsável em 2026-12-10); avatar: (decidido em 2026-12-10, INI-P-06).
 - Regras: `RN-INI-RESUMO-001`.
 - Componentes: app-android, app-ios, web-app.
 
 **Critérios de aceite**
 
 ```gherkin
-Cenário: Saudação pela hora do dia
-  Dado que o Guilherme abre o Início às 15h no fuso do aparelho
-  Então ele vê "Boa tarde, Guilherme" e a data de hoje por extenso no idioma do app
+Cenário: Bom dia
+  Dado que são 7h no horário local do aparelho do Guilherme
+  Quando ele abre o Início
+  Então ele vê "Bom dia, Guilherme"
+
+Cenário: Boa tarde
+  Dado que são 12h no horário local do aparelho do Guilherme
+  Quando ele abre o Início
+  Então ele vê "Boa tarde, Guilherme"
+
+Cenário: Boa noite
+  Dado que são 18h no horário local do aparelho do Guilherme
+  Quando ele abre o Início
+  Então ele vê "Boa noite, Guilherme"
+
+Cenário: Madrugada ainda é noite
+  Dado que são 3h no horário local do aparelho do Guilherme
+  Quando ele abre o Início
+  Então ele vê "Boa noite, Guilherme"
+
+Cenário: Vale o horário de onde o membro está
+  Dado que o Guilherme viajou e o aparelho está no fuso de Lisboa, onde são 9h
+  E em Nova York são 4h
+  Quando ele abre o Início
+  Então ele vê "Bom dia, Guilherme" e a data de hoje em Lisboa
+
+Cenário: A saudação muda com o Início aberto
+  Dado que o Guilherme está com o Início aberto às 11h59
+  Quando o relógio local passa para 12h
+  Então a saudação passa a "Boa tarde, Guilherme" sem ele precisar sair da tela
+
+Cenário: Data por extenso no idioma do app
+  Dado que o app está em pt-BR e hoje é domingo, 6 de dezembro
+  Então o Início mostra "Domingo, 6 de dezembro"
 
 Cenário: Avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06)
   Quando o Guilherme toca no avatar dele no topo do Início
@@ -32,7 +63,7 @@ Cenário: Avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06)
 
 **Como** membro, **quero** ver em destaque o que está esperando uma decisão minha, um de cada vez, e poder passar para o próximo, **para** resolver sem procurar em cada área nem ver uma lista longa.
 
-- Origem: protótipo `Main` ("Semana de 7 a 13 de dezembro · O rascunho do cardápio está pronto para você revisar · Revisar cardápio"); pilha com dispensar e próximo: revisão r01 (decidido em 2026-12-10, INI-P-02); aviso dispensado: [sugestão INI-P-07].
+- Origem: protótipo `Main` ("Semana de 7 a 13 de dezembro · O rascunho do cardápio está pronto para você revisar · Revisar cardápio"); pilha com dispensar e próximo: revisão r01 (decidido em 2026-12-10, INI-P-02); aviso dispensado: (decidido em 2026-12-10, INI-P-07).
 - Regras: `RN-INI-RESUMO-002`, `RN-INI-RESUMO-010`; estados do cardápio: `RN-ALI-CARDAPIO-002`.
 - Fluxo: `FL-INI-RESUMO-01`.
 - Componentes: app-android, app-ios, web-app.
@@ -61,7 +92,7 @@ Cenário: Resolver mostra o próximo
   Quando o Guilherme reenvia o convite e volta ao Início
   Então o Início mostra o aviso do cardápio em Rascunho
 
-Cenário: Aviso dispensado não volta enquanto o item for o mesmo [sugestão INI-P-07]
+Cenário: Aviso dispensado não volta enquanto o item for o mesmo (decidido em 2026-12-10, INI-P-07)
   Dado que o Guilherme dispensou o aviso do cardápio em Rascunho
   Quando ele abre o Início no dia seguinte, com o mesmo rascunho
   Então o aviso do cardápio não aparece
@@ -76,7 +107,7 @@ Cenário: Nada pendente
 
 **Como** membro, **quero** ver a refeição da hora pelo cardápio, **para** saber o que preparar sem abrir a semana.
 
-- Origem: protótipo `Main` ("Próxima refeição · Jantar 19:30 · Frango ao curry com arroz integral"); consulta de hoje: `RF-ALI-CARDAPIO-011`; janelas de horário: revisão r01 (decidido em 2026-12-10, INI-P-03); refeição da noite: [sugestão INI-P-08].
+- Origem: protótipo `Main` ("Próxima refeição · Jantar 19:30 · Frango ao curry com arroz integral"); consulta de hoje: `RF-ALI-CARDAPIO-011`; janelas de horário: revisão r01 (decidido em 2026-12-10, INI-P-03); lanche da noite: (decidido em 2026-12-10, INI-P-08).
 - Regras: `RN-INI-RESUMO-003`.
 - Componentes: app-android, app-ios, web-app.
 
@@ -103,9 +134,13 @@ Cenário: Refeição da janela que não está no cardápio
   Dado que são 15h e o cardápio de hoje não tem lanche
   Então o Início mostra o jantar de hoje
 
-Cenário: Janela da noite [sugestão INI-P-08]
-  Dado que são 23h e o cardápio não tem a refeição da noite
+Cenário: Janela da noite (decidido em 2026-12-10, INI-P-08)
+  Dado que são 23h e o cardápio de hoje não tem lanche da noite
   Então o Início mostra o café da manhã de amanhã
+
+Cenário: Lanche da noite no cardápio (decidido em 2026-12-10, INI-P-08)
+  Dado que são 23h e o cardápio de hoje tem lanche da noite com "Iogurte com granola"
+  Então o Início mostra "Próxima refeição · Lanche da noite" e "Iogurte com granola"
 
 Cenário: Cardápio ainda em rascunho
   Dado que o cardápio da semana está em Rascunho

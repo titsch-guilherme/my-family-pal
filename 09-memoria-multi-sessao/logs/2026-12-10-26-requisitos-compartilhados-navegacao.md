@@ -32,7 +32,15 @@ Decisões registradas (`registrar --propagar`) e retrabalho, detalhado na [ata](
 - Perguntas novas: PQ-263 a PQ-267 (APP-P-07, 08; INI-P-07 a 09).
 - Rodadas r02 geradas. Itens aprovados cuja única mudança foi trocar `[sugestão X]` por `(decidido em ..., X)` voltam como alterados porque a normalização 5 do hash ainda está só na branch do PR 14; depois do merge, `rebasear` restaura essas aprovações.
 
+## Revisão r02
+
+- `00-compartilhado`: navegação aprovada; ADR-0042 voltou com pedido de pull-to-refresh aplicado a todas as telas já definidas → capacidade `dados-e-conexao` (`RF-APP-DADOS-001` a `-005`), ADR-0042 atualizado, APP-P-09 e 10 (PQ-268, 269).
+- `07-inicio`: aprovado, salvo a saudação (`RN-INI-RESUMO-001` com faixas de horário local) e o nome "Lanche da noite" / "Late-night snack" (também no cardápio, módulo 02).
+- Rodadas r03 geradas.
+
 ## Pendências
+
+- Revisão de design das telas listadas em `dados-e-conexao` (pull-to-refresh e botão "Atualizar").
 
 - Rodadas r02 dos dois módulos.
 - Desenhar a tela do Início do adulto (`05-design/telas/1-rascunho/inicio/`), que a auditoria do 07 pede.

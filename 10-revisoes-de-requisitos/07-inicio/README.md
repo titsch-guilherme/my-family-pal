@@ -16,42 +16,43 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-10T16:18:35. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-10T17:05:14. Não edite à mão._
 
 ## Prontidão atual (2026-12-10)
 
-**0 de 14 RFs prontos para desenvolvimento (0.0%)**; 19 artefatos bloqueando.
+**0 de 14 RFs prontos para desenvolvimento (0.0%)**; 11 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 14 | 2 | 0 |
+| Requisito | 14 | 8 | 0 |
 | Pergunta em aberto | 9 | 3 | 0 |
 | ADR | 2 | 1 | 0 |
 
 Principais bloqueios:
 
 - Telas da capacidade resumo-do-dia (não desenhadas) — ausentes (8 RF)
-- INI-P-09 — Quais são os atalhos padrão do Início e quantos cabem? — a confirmar (3 RF)
-- Aprovação dos RFs da capacidade atalhos — não aprovados (3 RF)
 - Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`) — pendente / lacuna (3 RF)
 - Telas da capacidade atalhos (não desenhadas) — ausentes (3 RF)
 - Telas da capacidade primeiros-passos (não desenhadas) — ausentes (3 RF)
 - ADR-0042 — Offline first para exibir, online first para agir — proposto (2 RF)
-- APP-P-07 — pergunta — a confirmar (1 RF)
-- INI-P-07 — Um aviso dispensado volta? Quando? — a confirmar (1 RF)
-- INI-P-08 — Como se chama a refeição de 22h01 a 4h, e ela entra no cardápio? O cardápio hoje tem só ca — a confirmar (1 RF)
+- Aprovação dos RFs da capacidade resumo-do-dia — não aprovados (1 RF)
+- RF-INI-ATALHO-001 — Atalhos no Início — alterado depois da aprovação (1 RF)
+- RF-INI-ATALHO-002 — Escolher os atalhos junto com a navegação — alterado depois da aprovação (1 RF)
+- RF-INI-ATALHO-003 — Atalhos padrão — alterado depois da aprovação (1 RF)
+- RF-INI-RESUMO-002 — Pilha de avisos que pedem ação — alterado depois da aprovação (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-10 | 0 / 14 | 0.0% | 19 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
+| 2026-12-10 | 0 / 14 | 0.0% | 11 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
 
 ## Rodadas de revisão
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-10-r02](revisoes/2026-12-10-r02/) | 2026-12-10 | — | — | — | — | — |
+| [2026-12-10-r03](revisoes/2026-12-10-r03/) | 2026-12-10 | — | — | — | — | — |
+| [2026-12-10-r02](revisoes/2026-12-10-r02/) | 2026-12-10 | 2026-12-10 | Guilherme | 18 | 2 | 0 |
 | [2026-12-10-r01](revisoes/2026-12-10-r01/) | 2026-12-10 | 2026-12-10 | Guilherme | 17 | 3 | 0 |
 
 <!-- gerado:fim -->

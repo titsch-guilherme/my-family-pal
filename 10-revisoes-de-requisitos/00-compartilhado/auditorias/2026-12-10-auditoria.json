@@ -3,11 +3,621 @@
   "titulo": "00-compartilhado",
   "sigla": "APP",
   "data": "2026-12-10",
-  "gerado_em": "2026-12-10T16:18:35",
-  "total_rf": 10,
+  "gerado_em": "2026-12-10T17:05:14",
+  "total_rf": 15,
   "prontos": 0,
   "percentual": 0.0,
   "rfs": [
+    {
+      "id": "RF-APP-DADOS-001",
+      "titulo": "Abrir com o que está guardado e atualizar sozinho",
+      "capacidade": "dados-e-conexao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-APP-DADOS-001, RN-APP-DADOS-002"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0042 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-DISP-007"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/compartilhado/ cita o RF. Matriz: Telas com dados dos módulos 01, 03 e 07"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-APP-DADOS-002",
+      "titulo": "Puxar para atualizar",
+      "capacidade": "dados-e-conexao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "APP-P-09"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-APP-DADOS-003"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0042 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-DISP-007, RNF-USAB-010"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/compartilhado/ cita o RF. Matriz: Telas com dados dos módulos 01, 03 e 07 (revisão de design pendente)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-APP-DADOS-003",
+      "titulo": "Sem conexão: a tela continua legível",
+      "capacidade": "dados-e-conexao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "APP-P-10"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-APP-DADOS-004"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0042 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-DISP-007"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/compartilhado/ cita o RF. Matriz: n/p"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-APP-DADOS-004",
+      "titulo": "Sem conexão: ações da família ficam indisponíveis",
+      "capacidade": "dados-e-conexao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-APP-DADOS-005"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0042 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-DISP-007"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/compartilhado/ cita o RF. Matriz: n/p"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-APP-DADOS-005",
+      "titulo": "Preferências e trabalho em andamento sem conexão",
+      "capacidade": "dados-e-conexao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-APP-DADOS-006"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0042 (proposto), ADR-0038 (não encontrado)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-DISP-007"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/compartilhado/ cita o RF. Matriz: n/p"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
     {
       "id": "RF-APP-NAV-001",
       "titulo": "Destinos principais e ordem padrão",
@@ -24,8 +634,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -126,7 +736,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -268,8 +878,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -370,7 +980,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -756,8 +1366,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -858,7 +1468,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -1000,8 +1610,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1102,7 +1712,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -1123,14 +1733,14 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `proposto`"
+          "detalhe": "aprovado em 2026-12-10-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "APP-P-07, APP-P-08"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1224,7 +1834,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 3,
       "avisos": 1,
       "pronto": false
     }
@@ -1262,75 +1872,105 @@
       ]
     },
     {
-      "chave": "RFCAP:navegacao-principal",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade navegacao-principal",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-APP-NAV-001",
-        "RF-APP-NAV-007",
-        "RF-APP-NAV-010"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "NAV-001 `proposto`",
-        "NAV-007 `proposto`",
-        "NAV-010 `proposto`"
-      ]
-    },
-    {
-      "chave": "PQ:APP-P-07",
-      "tipo": "PQ",
-      "rotulo": "APP-P-07 — Onde fica \"Personalizar navegação\", o Início pode sair da primeira posição e a ordem vale ",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-APP-NAV-010"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:APP-P-08",
-      "tipo": "PQ",
-      "rotulo": "APP-P-08 — Rail e gaveta também usam \"Mais\"?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-APP-NAV-010"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-APP-NAV-003",
-      "tipo": "RF",
-      "rotulo": "RF-APP-NAV-003 — Trocar de destino sem perder o lugar",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-APP-NAV-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-APP-NAV-009",
-      "tipo": "RF",
-      "rotulo": "RF-APP-NAV-009 — Endereços no navegador e \"voltar\"",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-APP-NAV-009"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "ADR:ADR-0042",
       "tipo": "ADR",
       "rotulo": "ADR-0042 — Offline first para exibir, online first para agir",
       "situacao": "proposto",
       "rfs": [
+        "RF-APP-DADOS-001",
+        "RF-APP-DADOS-002",
+        "RF-APP-DADOS-003",
+        "RF-APP-DADOS-004",
+        "RF-APP-DADOS-005",
         "RF-APP-NAV-010"
       ],
       "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RFCAP:dados-e-conexao",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade dados-e-conexao",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-APP-DADOS-001",
+        "RF-APP-DADOS-002",
+        "RF-APP-DADOS-003",
+        "RF-APP-DADOS-004",
+        "RF-APP-DADOS-005"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "DADOS-001 `proposto`",
+        "DADOS-002 `proposto`",
+        "DADOS-003 `proposto`",
+        "DADOS-004 `proposto`",
+        "DADOS-005 `proposto`"
+      ]
+    },
+    {
+      "chave": "TELA-AUSENTE:dados-e-conexao",
+      "tipo": "TELA",
+      "rotulo": "Telas da capacidade dados-e-conexao (não desenhadas)",
+      "situacao": "ausentes",
+      "rfs": [
+        "RF-APP-DADOS-001",
+        "RF-APP-DADOS-002",
+        "RF-APP-DADOS-003",
+        "RF-APP-DADOS-004",
+        "RF-APP-DADOS-005"
+      ],
+      "ausente": true,
+      "detalhes": [
+        "DADOS-001 Abrir com o que está guardado e atualizar sozinho",
+        "DADOS-002 Puxar para atualizar",
+        "DADOS-003 Sem conexão: a tela continua legível",
+        "DADOS-004 Sem conexão: ações da família ficam indisponíveis",
+        "DADOS-005 Preferências e trabalho em andamento sem conexão"
+      ]
+    },
+    {
+      "chave": "PQ:APP-P-09",
+      "tipo": "PQ",
+      "rotulo": "APP-P-09 — No computador (`web-app` em janela `expanded` ou maior, com mouse), como o membro força a ",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-APP-DADOS-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:APP-P-10",
+      "tipo": "PQ",
+      "rotulo": "APP-P-10 — Quando a tela avisa que o dado pode estar desatualizado, com conexão?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-APP-DADOS-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RF:RF-APP-NAV-010",
+      "tipo": "RF",
+      "rotulo": "RF-APP-NAV-010 — Ordem dos destinos configurável e item \"Mais\"",
+      "situacao": "alterado depois da aprovação",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "ADR:ADR-0038",
+      "tipo": "ADR",
+      "rotulo": "ADR-0038 (arquivo não encontrado)",
+      "situacao": "ausente",
+      "rfs": [
+        "RF-APP-DADOS-005"
+      ],
+      "ausente": true,
       "detalhes": []
     }
   ],
@@ -1341,30 +1981,31 @@
       "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 0,
+      "invalidado": 1
     },
     "PQ": {
-      "total": 8,
+      "total": 10,
       "aprovado": 1,
-      "em_revisao": 7,
+      "em_revisao": 9,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 0,
-      "invalidado": 5
+      "invalidado": 7
     },
     "RF": {
-      "total": 10,
-      "aprovado": 5,
-      "em_revisao": 5,
+      "total": 15,
+      "aprovado": 9,
+      "em_revisao": 6,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 5,
-      "invalidado": 2
+      "rev_aprovado": 9,
+      "invalidado": 1
     },
     "CAP": {
-      "total": 1,
+      "total": 2,
       "aprovado": 0,
-      "em_revisao": 1,
+      "em_revisao": 2,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 0,
@@ -1380,21 +2021,21 @@
     }
   },
   "falhas_por_check": {
-    "Requisito aprovado": 5,
-    "Tela desenhada": 10,
-    "Sem sugestão a confirmar": 1,
-    "ADRs aprovados": 1
+    "Requisito aprovado": 6,
+    "ADRs aprovados": 6,
+    "Tela desenhada": 15,
+    "Sem sugestão a confirmar": 2
   },
   "pqs_abertas": [
     {
-      "id": "APP-P-07",
-      "titulo": "Onde fica \"Personalizar navegação\", o Início pode sair da primeira posição e a ordem vale em todos os aparelhos?",
-      "sugestao": "Em \"Mais\" (quando existe) e nas preferências do próprio perfil; o Início fica fixo na primeira posição; a ordem é do membro e vale em todos os aparelhos dele; \"Restaurar padrão\" volta à ordem de fábrica"
+      "id": "APP-P-09",
+      "titulo": "No computador (`web-app` em janela `expanded` ou maior, com mouse), como o membro força a atualização, já que puxar a tela é um gesto de toque?",
+      "sugestao": "Botão \"Atualizar\" (ícone) na TopBar de toda tela com dados, a partir de `expanded`; no celular e no tablet, puxar para atualizar; o atalho de teclado do navegador (F5) recarrega a página como hoje"
     },
     {
-      "id": "APP-P-08",
-      "titulo": "Rail e gaveta também usam \"Mais\"?",
-      "sugestao": "O rail mostra os mesmos itens da barra (até 4 destinos + \"Mais\"); a gaveta (`large`/`xlarge`) tem espaço e lista todos os destinos na ordem do membro, sem \"Mais\""
+      "id": "APP-P-10",
+      "titulo": "Quando a tela avisa que o dado pode estar desatualizado, com conexão?",
+      "sugestao": "Só quando a última atualização falhou ou está sem conexão (\"Sem conexão, mostrando dados de {hora}\"); com conexão e atualização em andamento, um indicador discreto de progresso no topo, sem texto"
     }
   ],
   "adiadas": [],
@@ -1406,9 +2047,9 @@
       "tipo": "MOD",
       "id": "MOD-APP",
       "titulo": "00-compartilhado",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-10-r01",
-      "invalida_aprovacao": false
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
+      "invalida_aprovacao": true
     },
     {
       "chave": "PQ:APP-P-01",
@@ -1465,39 +2106,30 @@
       "invalida_aprovacao": true
     },
     {
-      "chave": "RF:RF-APP-NAV-001",
-      "tipo": "RF",
-      "id": "RF-APP-NAV-001",
-      "titulo": "Destinos principais e ordem padrão",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-10-r01",
-      "invalida_aprovacao": false
-    },
-    {
-      "chave": "RF:RF-APP-NAV-003",
-      "tipo": "RF",
-      "id": "RF-APP-NAV-003",
-      "titulo": "Trocar de destino sem perder o lugar",
+      "chave": "PQ:APP-P-07",
+      "tipo": "PQ",
+      "id": "APP-P-07",
+      "titulo": "Onde fica \"Personalizar navegação\", o Início pode sair da primeira posição e a ordem vale em todos os aparelhos?",
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "invalida_aprovacao": true
     },
     {
-      "chave": "RF:RF-APP-NAV-007",
-      "tipo": "RF",
-      "id": "RF-APP-NAV-007",
-      "titulo": "Seções dentro de um destino, com voltar entre seções",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-10-r01",
-      "invalida_aprovacao": false
+      "chave": "PQ:APP-P-08",
+      "tipo": "PQ",
+      "id": "APP-P-08",
+      "titulo": "Rail e gaveta também usam \"Mais\"?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
+      "invalida_aprovacao": true
     },
     {
-      "chave": "RF:RF-APP-NAV-009",
+      "chave": "RF:RF-APP-NAV-010",
       "tipo": "RF",
-      "id": "RF-APP-NAV-009",
-      "titulo": "Endereços no navegador e \"voltar\"",
+      "id": "RF-APP-NAV-010",
+      "titulo": "Ordem dos destinos configurável e item \"Mais\"",
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "invalida_aprovacao": true
     },
     {
@@ -1506,8 +2138,17 @@
       "id": "CAP-APP-NAV",
       "titulo": "navegacao-principal",
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "invalida_aprovacao": true
+    },
+    {
+      "chave": "ADR:ADR-0042",
+      "tipo": "ADR",
+      "id": "ADR-0042",
+      "titulo": "Offline first para exibir, online first para agir",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-10-r02",
+      "invalida_aprovacao": false
     }
   ],
   "resolvidos": {
@@ -1517,11 +2158,17 @@
     "PQ:APP-P-04": "decidida (registrada no módulo)",
     "PQ:APP-P-05": "decidida (registrada no módulo)",
     "PQ:APP-P-06": "decidida (registrada no módulo)",
+    "PQ:APP-P-07": "decidida (registrada no módulo)",
+    "PQ:APP-P-08": "decidida (registrada no módulo)",
+    "RF:RF-APP-NAV-001": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-APP-NAV-002": "aprovado na rodada 2026-12-10-r01",
+    "RF:RF-APP-NAV-003": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-APP-NAV-004": "aprovado na rodada 2026-12-10-r01",
     "RF:RF-APP-NAV-005": "aprovado na rodada 2026-12-10-r01",
     "RF:RF-APP-NAV-006": "aprovado na rodada 2026-12-10-r01",
+    "RF:RF-APP-NAV-007": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-APP-NAV-008": "aprovado na rodada 2026-12-10-r01",
+    "RF:RF-APP-NAV-009": "aprovado na rodada 2026-12-10-r02",
     "ADR:ADR-0028": "aprovado (status `aprovado` no documento)",
     "ADR:ADR-0032": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
   }

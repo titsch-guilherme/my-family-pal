@@ -1,6 +1,7 @@
 ---
 id: CAP-INI-ATALHO
-status: proposto
+status: aprovado
+aprovado_em: 2026-12-10   # revisão r02
 deriva_de: [01-requisitos-funcionais/07-inicio, 01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-10
@@ -20,9 +21,9 @@ Membro adulto (o dependente com conta vinculada usa o Início do módulo 01).
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-INI-ATALHO-001 | Atalhos no Início | revisão r01 (APP-P-05); [sugestão INI-P-09] | proposto |
-| RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | revisão r01 (APP-P-05); [sugestão APP-P-07] | proposto |
-| RF-INI-ATALHO-003 | Atalhos padrão | [sugestão INI-P-09] | proposto |
+| RF-INI-ATALHO-001 | Atalhos no Início | revisão r01 (APP-P-05); (decidido em 2026-12-10, INI-P-09) | aprovado |
+| RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | revisão r01 (APP-P-05); (decidido em 2026-12-10, APP-P-07) | aprovado |
+| RF-INI-ATALHO-003 | Atalhos padrão | (decidido em 2026-12-10, INI-P-09) | aprovado |
 
 ## Documentos
 

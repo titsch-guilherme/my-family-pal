@@ -53,6 +53,11 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-APP-NAV-008 | Mesma navegação para o dependente | apps | — | — | — | 13 InicioDependente `familia` | NI |
 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | and, web | — | RNF-I18N-010, RNF-MANUT-015 | ADR-0032 | n/p | NI |
 | RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
+| RF-APP-DADOS-001 | Abrir com dados guardados e atualizar sozinho | apps | — | RNF-DISP-007 | ADR-0042 | Telas com dados dos módulos 01, 03 e 07 | NI |
+| RF-APP-DADOS-002 | Puxar para atualizar (e botão "Atualizar" em telas largas) | apps | — | RNF-DISP-007, RNF-USAB-010 | ADR-0042, ADR-0028 | Telas com dados dos módulos 01, 03 e 07 (revisão de design pendente) | NI |
+| RF-APP-DADOS-003 | Sem conexão, a tela continua legível | apps | — | RNF-DISP-007 | ADR-0042 | n/p | NI |
+| RF-APP-DADOS-004 | Sem conexão, ações da família ficam indisponíveis | apps | — | RNF-DISP-007 | ADR-0042 | n/p | NI |
+| RF-APP-DADOS-005 | Preferências e trabalho em andamento entram na fila | apps | — | RNF-DISP-007 | ADR-0042, ADR-0038 | n/p | NI |
 
 ### 1.1 Identidade e família (`RF-IDF-*`)
 

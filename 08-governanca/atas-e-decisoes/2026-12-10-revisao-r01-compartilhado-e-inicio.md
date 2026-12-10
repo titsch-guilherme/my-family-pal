@@ -34,4 +34,17 @@ O responsável revisou os dois módulos novos nas rodadas [`00-compartilhado` r0
 ## 3. Pendências
 
 - Design: o item "Mais" e "Personalizar navegação" mudam os componentes TabBar e NavigationRail (aprovados), que precisam de revisão; o Início do adulto ainda não tem tela.
-- ADR-0042: decidir se vira requisito genérico de conectividade em `00-compartilhado`.
+- ~~ADR-0042: decidir se vira requisito genérico de conectividade em `00-compartilhado`.~~ Resolvido na r02 (seção 4).
+
+## 4. Revisão r02 (2026-12-10)
+
+| Módulo | Item | Decisão | Retrabalho |
+|---|---|---|---|
+| `00-compartilhado` | Módulo, `navegacao-principal`, RFs, APP-P-07, 08 (PQ-263, 264) | Aprovados | Sugestões das perguntas viram decisão; capacidade `aprovado` |
+| `00-compartilhado` | ADR-0042 | Rejeitado com feedback: "Adicionar mecanismo de pull-to-refresh, para o usuário ter uma forma de forçar o update se houver algo stale, fazer o ripple effect em todas as telas já definidas" | Capacidade nova [`dados-e-conexao`](../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/README.md) (`RF-APP-DADOS-001` a `-005`), com a lista das telas já definidas (módulos 01, 03 e 07) que passam a seguir a regra; ADR-0042 ganha o pull-to-refresh. Perguntas novas APP-P-09 (PQ-268) e APP-P-10 (PQ-269) |
+| `07-inicio` | Módulo, capacidades e RFs, exceto `RF-INI-RESUMO-001`; INI-P-07, 09 (PQ-265, 267) | Aprovados | — |
+| `07-inicio` | `RF-INI-RESUMO-001` | Rejeitado: "Definir regra do que é bom dia, boa tarde e boa noite, baseado no horário local do usuário" | `RN-INI-RESUMO-001`: "Bom dia" 5h00–11h59, "Boa tarde" 12h00–17h59, "Boa noite" 18h00–4h59, pelo relógio do aparelho |
+| `07-inicio` | INI-P-08 (PQ-266) | Aprovada: "Lanche da noite" (pt-BR) e "Late-night snack" (en-US) | `RN-INI-RESUMO-003`; quinta refeição opcional no cardápio (`RN-ALI-CARDAPIO-003`, módulo 02) |
+| `07-inicio` | ADR-0042 | Rejeitado: seguir a definição do ADR no `00-compartilhado` | Mesmo retrabalho acima |
+
+Pendência nova: os protótipos aprovados das telas listadas em `dados-e-conexao` não mostram o pull-to-refresh nem o botão "Atualizar"; precisam de revisão de design.

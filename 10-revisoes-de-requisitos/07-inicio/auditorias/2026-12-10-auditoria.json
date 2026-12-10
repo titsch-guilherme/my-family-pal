@@ -3,7 +3,7 @@
   "titulo": "07-inicio",
   "sigla": "INI",
   "data": "2026-12-10",
-  "gerado_em": "2026-12-10T16:18:35",
+  "gerado_em": "2026-12-10T17:05:14",
   "total_rf": 14,
   "prontos": 0,
   "percentual": 0.0,
@@ -25,14 +25,14 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `proposto`"
+          "detalhe": "aprovado em 2026-12-10-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "INI-P-09"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -126,7 +126,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -147,14 +147,14 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `proposto`"
+          "detalhe": "aprovado em 2026-12-10-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "APP-P-07, INI-P-09"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -248,7 +248,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 3,
       "avisos": 1,
       "pronto": false
     },
@@ -269,14 +269,14 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `proposto`"
+          "detalhe": "aprovado em 2026-12-10-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "INI-P-09"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -370,7 +370,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -390,8 +390,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -492,7 +492,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -512,8 +512,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -614,7 +614,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -634,8 +634,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -736,7 +736,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -757,7 +757,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "detalhe": "status `proposto`"
         },
         {
           "grupo": "Requisito",
@@ -879,14 +879,14 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `proposto`)."
+          "detalhe": "aprovado em 2026-12-10-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "INI-P-07"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -980,7 +980,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 3,
       "avisos": 2,
       "pronto": false
     },
@@ -1001,14 +1001,14 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `proposto`)."
+          "detalhe": "aprovado em 2026-12-10-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "INI-P-08"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1102,7 +1102,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 3,
       "avisos": 2,
       "pronto": false
     },
@@ -1366,8 +1366,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1468,7 +1468,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -1488,8 +1488,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1590,7 +1590,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -1610,8 +1610,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-10-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `proposto`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1712,7 +1712,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     }
@@ -1743,36 +1743,6 @@
         "RESUMO-006 Sem módulos \"em breve\" no app",
         "RESUMO-007 Carregamento, erro e sem conexão",
         "RESUMO-008 Layout por tamanho de tela"
-      ]
-    },
-    {
-      "chave": "PQ:INI-P-09",
-      "tipo": "PQ",
-      "rotulo": "INI-P-09 — Quais são os atalhos padrão do Início e quantos cabem?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-ATALHO-001",
-        "RF-INI-ATALHO-002",
-        "RF-INI-ATALHO-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RFCAP:atalhos",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade atalhos",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-INI-ATALHO-001",
-        "RF-INI-ATALHO-002",
-        "RF-INI-ATALHO-003"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "ATALHO-001 `proposto`",
-        "ATALHO-002 `proposto`",
-        "ATALHO-003 `proposto`"
       ]
     },
     {
@@ -1838,10 +1808,34 @@
       "detalhes": []
     },
     {
-      "chave": "PQ:APP-P-07",
-      "tipo": "PQ",
-      "rotulo": "APP-P-07 — pergunta",
-      "situacao": "a confirmar",
+      "chave": "RFCAP:resumo-do-dia",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade resumo-do-dia",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-INI-RESUMO-001"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "RESUMO-001 `proposto`"
+      ]
+    },
+    {
+      "chave": "RF:RF-INI-ATALHO-001",
+      "tipo": "RF",
+      "rotulo": "RF-INI-ATALHO-001 — Atalhos no Início",
+      "situacao": "alterado depois da aprovação",
+      "rfs": [
+        "RF-INI-ATALHO-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RF:RF-INI-ATALHO-002",
+      "tipo": "RF",
+      "rotulo": "RF-INI-ATALHO-002 — Escolher os atalhos junto com a navegação",
+      "situacao": "alterado depois da aprovação",
       "rfs": [
         "RF-INI-ATALHO-002"
       ],
@@ -1849,67 +1843,12 @@
       "detalhes": []
     },
     {
-      "chave": "PQ:INI-P-07",
-      "tipo": "PQ",
-      "rotulo": "INI-P-07 — Um aviso dispensado volta? Quando?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-RESUMO-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:INI-P-08",
-      "tipo": "PQ",
-      "rotulo": "INI-P-08 — Como se chama a refeição de 22h01 a 4h, e ela entra no cardápio? O cardápio hoje tem só ca",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-RESUMO-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-INI-PASSOS-001",
+      "chave": "RF:RF-INI-ATALHO-003",
       "tipo": "RF",
-      "rotulo": "RF-INI-PASSOS-001 — Sugerir os primeiros passos",
+      "rotulo": "RF-INI-ATALHO-003 — Atalhos padrão",
       "situacao": "alterado depois da aprovação",
       "rfs": [
-        "RF-INI-PASSOS-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-INI-PASSOS-002",
-      "tipo": "RF",
-      "rotulo": "RF-INI-PASSOS-002 — Passo feito some da lista",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-INI-PASSOS-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-INI-PASSOS-003",
-      "tipo": "RF",
-      "rotulo": "RF-INI-PASSOS-003 — Dispensar os primeiros passos",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-INI-PASSOS-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-INI-RESUMO-001",
-      "tipo": "RF",
-      "rotulo": "RF-INI-RESUMO-001 — Saudação com o nome e a data",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-INI-RESUMO-001"
+        "RF-INI-ATALHO-003"
       ],
       "ausente": false,
       "detalhes": []
@@ -1935,50 +1874,16 @@
       ],
       "ausente": false,
       "detalhes": []
-    },
-    {
-      "chave": "RF:RF-INI-RESUMO-006",
-      "tipo": "RF",
-      "rotulo": "RF-INI-RESUMO-006 — Sem módulos \"em breve\" no app",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-INI-RESUMO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-INI-RESUMO-007",
-      "tipo": "RF",
-      "rotulo": "RF-INI-RESUMO-007 — Carregamento, erro e sem conexão",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-INI-RESUMO-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-INI-RESUMO-008",
-      "tipo": "RF",
-      "rotulo": "RF-INI-RESUMO-008 — Layout por tamanho de tela",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-INI-RESUMO-008"
-      ],
-      "ausente": false,
-      "detalhes": []
     }
   ],
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 1
+      "rev_aprovado": 1
     },
     "PQ": {
       "total": 9,
@@ -1987,24 +1892,24 @@
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 0,
-      "invalidado": 3
+      "invalidado": 6
     },
     "RF": {
       "total": 14,
-      "aprovado": 2,
-      "em_revisao": 12,
+      "aprovado": 8,
+      "em_revisao": 6,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 2,
-      "invalidado": 9
+      "rev_aprovado": 8,
+      "invalidado": 5
     },
     "CAP": {
       "total": 3,
-      "aprovado": 0,
-      "em_revisao": 3,
+      "aprovado": 1,
+      "em_revisao": 2,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
+      "rev_aprovado": 1,
       "invalidado": 2
     },
     "ADR": {
@@ -2017,42 +1922,16 @@
     }
   },
   "falhas_por_check": {
-    "Requisito aprovado": 12,
-    "Sem sugestão a confirmar": 5,
+    "Requisito aprovado": 6,
     "Tela desenhada": 14,
     "ADRs aprovados": 2,
     "Contratos no catálogo": 3
   },
-  "pqs_abertas": [
-    {
-      "id": "INI-P-07",
-      "titulo": "Um aviso dispensado volta? Quando?",
-      "sugestao": "Não volta enquanto o mesmo item continuar pendente; um item novo (outro convite que falhou, um novo rascunho de cardápio) entra na pilha mesmo que um aviso do mesmo tipo tenha sido dispensado; a dispensa vale para o membro, em todos os aparelhos dele"
-    },
-    {
-      "id": "INI-P-08",
-      "titulo": "Como se chama a refeição de 22h01 a 4h, e ela entra no cardápio? O cardápio hoje tem só café da manhã, almoço, lanche e jantar (`RN-ALI-CARDAPIO-003`)",
-      "sugestao": "\"Ceia\" em pt-BR e \"Late-night snack\" em en-US; entra como quinta refeição opcional do cardápio (decisão do módulo 02, ALI); até lá, na janela da ceia o Início mostra o café da manhã de amanhã"
-    },
-    {
-      "id": "INI-P-09",
-      "titulo": "Quais são os atalhos padrão do Início e quantos cabem?",
-      "sugestao": "Até quatro atalhos; podem ser destinos ou seções (ex.: Receitas, Medidas); padrão: os destinos que estão em \"Mais\"; sem \"Mais\" (cinco destinos ou menos), a área de atalhos só aparece quando o membro escolhe algum"
-    }
-  ],
+  "pqs_abertas": [],
   "adiadas": [],
   "avisos": [],
   "revisao_adiada": false,
   "alterados_desde_decisao": [
-    {
-      "chave": "MOD:07-inicio",
-      "tipo": "MOD",
-      "id": "MOD-INI",
-      "titulo": "07-inicio",
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
-      "invalida_aprovacao": true
-    },
     {
       "chave": "PQ:INI-P-01",
       "tipo": "PQ",
@@ -2108,39 +1987,66 @@
       "invalida_aprovacao": true
     },
     {
-      "chave": "RF:RF-INI-PASSOS-001",
-      "tipo": "RF",
-      "id": "RF-INI-PASSOS-001",
-      "titulo": "Sugerir os primeiros passos",
+      "chave": "PQ:INI-P-07",
+      "tipo": "PQ",
+      "id": "INI-P-07",
+      "titulo": "Um aviso dispensado volta? Quando?",
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "invalida_aprovacao": true
     },
     {
-      "chave": "RF:RF-INI-PASSOS-002",
-      "tipo": "RF",
-      "id": "RF-INI-PASSOS-002",
-      "titulo": "Passo feito some da lista",
+      "chave": "PQ:INI-P-08",
+      "tipo": "PQ",
+      "id": "INI-P-08",
+      "titulo": "Como se chama a refeição de 22h01 a 4h, e ela entra no cardápio? O cardápio hoje tem só café da manhã, almoço, lanche e jantar (`RN-ALI-CARDAPIO-003`)",
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "invalida_aprovacao": true
     },
     {
-      "chave": "RF:RF-INI-PASSOS-003",
-      "tipo": "RF",
-      "id": "RF-INI-PASSOS-003",
-      "titulo": "Dispensar os primeiros passos",
+      "chave": "PQ:INI-P-09",
+      "tipo": "PQ",
+      "id": "INI-P-09",
+      "titulo": "Quais são os atalhos padrão do Início e quantos cabem?",
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "invalida_aprovacao": true
     },
     {
-      "chave": "CAP:primeiros-passos",
+      "chave": "RF:RF-INI-ATALHO-001",
+      "tipo": "RF",
+      "id": "RF-INI-ATALHO-001",
+      "titulo": "Atalhos no Início",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "RF:RF-INI-ATALHO-002",
+      "tipo": "RF",
+      "id": "RF-INI-ATALHO-002",
+      "titulo": "Escolher os atalhos junto com a navegação",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "RF:RF-INI-ATALHO-003",
+      "tipo": "RF",
+      "id": "RF-INI-ATALHO-003",
+      "titulo": "Atalhos padrão",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "CAP:atalhos",
       "tipo": "CAP",
-      "id": "CAP-INI-PASSOS",
-      "titulo": "primeiros-passos",
+      "id": "CAP-INI-ATALHO",
+      "titulo": "atalhos",
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "invalida_aprovacao": true
     },
     {
@@ -2148,9 +2054,9 @@
       "tipo": "RF",
       "id": "RF-INI-RESUMO-001",
       "titulo": "Saudação com o nome e a data",
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
-      "invalida_aprovacao": true
+      "decisao": "rejeitado",
+      "rodada": "2026-12-10-r02",
+      "invalida_aprovacao": false
     },
     {
       "chave": "RF:RF-INI-RESUMO-002",
@@ -2158,7 +2064,7 @@
       "id": "RF-INI-RESUMO-002",
       "titulo": "Pilha de avisos que pedem ação",
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "invalida_aprovacao": true
     },
     {
@@ -2167,34 +2073,7 @@
       "id": "RF-INI-RESUMO-003",
       "titulo": "Próxima refeição da família",
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-INI-RESUMO-006",
-      "tipo": "RF",
-      "id": "RF-INI-RESUMO-006",
-      "titulo": "Sem módulos \"em breve\" no app",
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-INI-RESUMO-007",
-      "tipo": "RF",
-      "id": "RF-INI-RESUMO-007",
-      "titulo": "Carregamento, erro e sem conexão",
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-INI-RESUMO-008",
-      "tipo": "RF",
-      "id": "RF-INI-RESUMO-008",
-      "titulo": "Layout por tamanho de tela",
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "invalida_aprovacao": true
     },
     {
@@ -2203,19 +2082,39 @@
       "id": "CAP-INI-RESUMO",
       "titulo": "resumo-do-dia",
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "invalida_aprovacao": true
+    },
+    {
+      "chave": "ADR:ADR-0042",
+      "tipo": "ADR",
+      "id": "ADR-0042",
+      "titulo": "Offline first para exibir, online first para agir",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-10-r02",
+      "invalida_aprovacao": false
     }
   ],
   "resolvidos": {
+    "MOD:07-inicio": "aprovado na rodada 2026-12-10-r02",
     "PQ:INI-P-01": "decidida (registrada no módulo)",
     "PQ:INI-P-02": "decidida (registrada no módulo)",
     "PQ:INI-P-03": "decidida (registrada no módulo)",
     "PQ:INI-P-04": "decidida (registrada no módulo)",
     "PQ:INI-P-05": "decidida (registrada no módulo)",
     "PQ:INI-P-06": "decidida (registrada no módulo)",
+    "PQ:INI-P-07": "decidida (registrada no módulo)",
+    "PQ:INI-P-08": "decidida (registrada no módulo)",
+    "PQ:INI-P-09": "decidida (registrada no módulo)",
+    "RF:RF-INI-PASSOS-001": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-PASSOS-002": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-PASSOS-003": "aprovado na rodada 2026-12-10-r02",
+    "CAP:primeiros-passos": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-RESUMO-004": "aprovado na rodada 2026-12-10-r01",
     "RF:RF-INI-RESUMO-005": "aprovado na rodada 2026-12-10-r01",
+    "RF:RF-INI-RESUMO-006": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-RESUMO-007": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-RESUMO-008": "aprovado na rodada 2026-12-10-r02",
     "ADR:ADR-0028": "aprovado (status `aprovado` no documento)"
   }
 }

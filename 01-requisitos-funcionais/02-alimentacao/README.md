@@ -77,7 +77,7 @@ Decidido em 2026-12-07 (PQ-147, PQ-001): o app é multi-idioma desde o início (
 | Meta de macros | Gramas diárias de proteína, carboidrato e gordura de um membro; kcal derivada | `RN-ALI-MACRO-001` |
 | Cobertura | Quanto do alvo de cada macro, de cada membro, o cardápio atinge no dia (em %) | `RN-ALI-CARDAPIO-005` |
 | Cardápio semanal | Um por família e semana (segunda a domingo); estados **Rascunho** e **Aprovado** | `RN-ALI-CARDAPIO-001`, `-002` |
-| Refeição do cardápio | Café da manhã, almoço, lanche, jantar (sem tipo "sobra"; replicar é feature de backlog, PQ-145) | `RN-ALI-CARDAPIO-003` |
+| Refeição do cardápio | Café da manhã, almoço, lanche, jantar e, opcional, lanche da noite (INI-P-08; sem tipo "sobra"; replicar é feature de backlog, PQ-145) | `RN-ALI-CARDAPIO-003` |
 | Porção por membro | Fração de porção que cada membro com meta come em cada refeição | `RN-ALI-CARDAPIO-004` |
 
 Termos já definidos em `00-visao/glossario` (seção 3).

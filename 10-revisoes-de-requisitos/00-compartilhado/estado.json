@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-10T16:18:35",
+  "atualizado": "2026-12-10T17:05:14",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -14,14 +14,22 @@
           "decisao": "rejeitado",
           "feedback": "Revisitar com a resposta de APP-P-05",
           "hash": "bb0129a713eacff5"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "31b2f738dc136e13"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-10-r01",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "Revisitar com a resposta de APP-P-05",
-      "hash": "bb0129a713eacff5"
+      "feedback": "",
+      "hash": "31b2f738dc136e13"
     },
     "CAP:navegacao-principal": {
       "tipo": "CAP",
@@ -35,19 +43,27 @@
           "decisao": "aprovado",
           "feedback": "Revisitar com a resposta de APP-P-05",
           "hash": "3d297d0a38a1d16f"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c61dd0a39961a6dc"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "Revisitar com a resposta de APP-P-05",
-      "hash": "3d297d0a38a1d16f"
+      "feedback": "",
+      "hash": "c61dd0a39961a6dc"
     },
     "RF:RF-APP-NAV-001": {
       "tipo": "RF",
       "id": "RF-APP-NAV-001",
-      "titulo": "Cinco destinos principais, sempre na mesma ordem",
+      "titulo": "Destinos principais e ordem padrão",
       "historico": [
         {
           "rodada": "2026-12-10-r01",
@@ -56,14 +72,22 @@
           "decisao": "rejeitado",
           "feedback": "Revisitar com a resposta de APP-P-05",
           "hash": "3270d64dbb3e4b9e"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "406ff9f3f002d641"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-10-r01",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "Revisitar com a resposta de APP-P-05",
-      "hash": "3270d64dbb3e4b9e"
+      "feedback": "",
+      "hash": "406ff9f3f002d641"
     },
     "RF:RF-APP-NAV-002": {
       "tipo": "RF",
@@ -98,14 +122,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "490cdc118c485ae1"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "82862327078e1c59"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "490cdc118c485ae1"
+      "hash": "82862327078e1c59"
     },
     "RF:RF-APP-NAV-004": {
       "tipo": "RF",
@@ -173,7 +205,7 @@
     "RF:RF-APP-NAV-007": {
       "tipo": "RF",
       "id": "RF-APP-NAV-007",
-      "titulo": "Seções dentro de um destino",
+      "titulo": "Seções dentro de um destino, com voltar entre seções",
       "historico": [
         {
           "rodada": "2026-12-10-r01",
@@ -182,14 +214,22 @@
           "decisao": "rejeitado",
           "feedback": "Incluir cenarios para a navegação de back(browser, android) quando o usuário tocar no back ele volta para a sub-seçao anterior, a navegaçao principal so responde se o usário estiver na primeira sub-seçao aberta",
           "hash": "8f103da3fe1b1c97"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "009fe278c39ac5ef"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-10-r01",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "Incluir cenarios para a navegação de back(browser, android) quando o usuário tocar no back ele volta para a sub-seçao anterior, a navegaçao principal so responde se o usário estiver na primeira sub-seçao aberta",
-      "hash": "8f103da3fe1b1c97"
+      "feedback": "",
+      "hash": "009fe278c39ac5ef"
     },
     "RF:RF-APP-NAV-008": {
       "tipo": "RF",
@@ -224,14 +264,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1da8f445216c7298"
+        },
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a650c32425c58754"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r01",
+      "rodada": "2026-12-10-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1da8f445216c7298"
+      "hash": "a650c32425c58754"
     },
     "PQ:APP-P-01": {
       "tipo": "PQ",
@@ -358,6 +406,90 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "c3b3101bba14e04d"
+    },
+    "RF:RF-APP-NAV-010": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-010",
+      "titulo": "Ordem dos destinos configurável e item \"Mais\"",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ad19f0d3644e3ea4"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ad19f0d3644e3ea4"
+    },
+    "PQ:APP-P-07": {
+      "tipo": "PQ",
+      "id": "APP-P-07",
+      "titulo": "Onde fica \"Personalizar navegação\", o Início pode sair da primeira posição e a ordem vale em todos os aparelhos?",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "702fdf0a69de177d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "702fdf0a69de177d"
+    },
+    "PQ:APP-P-08": {
+      "tipo": "PQ",
+      "id": "APP-P-08",
+      "titulo": "Rail e gaveta também usam \"Mais\"?",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "24450fccae24761d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r02",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "24450fccae24761d"
+    },
+    "ADR:ADR-0042": {
+      "tipo": "ADR",
+      "id": "ADR-0042",
+      "titulo": "Offline first para exibir, online first para agir",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "Adicionar mecanismo de pull-to-refresh, para o usuário ter uma forma de forçar o update se houver algo stale, fazer o ripple effect em todas as telas ja definidas",
+          "hash": "39fe66232b401222"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-10-r02",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "Adicionar mecanismo de pull-to-refresh, para o usuário ter uma forma de forçar o update se houver algo stale, fazer o ripple effect em todas as telas ja definidas",
+      "hash": "39fe66232b401222"
     }
   },
   "rodadas": [
@@ -375,22 +507,32 @@
       "rodada": "2026-12-10-r02",
       "gerada_em": "2026-12-10T16:18:35",
       "itens": 23,
+      "registrada_em": "2026-12-10T17:01:15",
+      "revisor": "Guilherme",
+      "aprovados": 9,
+      "rejeitados": 1,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-10-r03",
+      "gerada_em": "2026-12-10T17:05:14",
+      "itens": 31,
       "registrada_em": null
     }
   ],
   "auditorias": [
     {
       "data": "2026-12-10",
-      "gerado_em": "2026-12-10T16:18:35",
-      "total_rf": 10,
+      "gerado_em": "2026-12-10T17:05:14",
+      "total_rf": 15,
       "prontos": 0,
       "percentual": 0.0,
-      "bloqueios": 7,
+      "bloqueios": 8,
       "arquivo": "2026-12-10-auditoria.html",
       "aprovados": {
         "MOD": 0,
         "PQ": 1,
-        "RF": 5,
+        "RF": 9,
         "CAP": 0,
         "ADR": 2
       }

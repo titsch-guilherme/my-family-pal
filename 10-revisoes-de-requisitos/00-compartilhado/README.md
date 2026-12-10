@@ -16,39 +16,41 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-10T16:18:35. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-10T17:05:14. Não edite à mão._
 
 ## Prontidão atual (2026-12-10)
 
-**0 de 10 RFs prontos para desenvolvimento (0.0%)**; 7 artefatos bloqueando.
+**0 de 15 RFs prontos para desenvolvimento (0.0%)**; 8 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 10 | 5 | 0 |
-| Pergunta em aberto | 8 | 1 | 0 |
+| Requisito | 15 | 9 | 0 |
+| Pergunta em aberto | 10 | 1 | 0 |
 | ADR | 3 | 2 | 0 |
 
 Principais bloqueios:
 
 - Telas da capacidade navegacao-principal (não desenhadas) — ausentes (10 RF)
-- Aprovação dos RFs da capacidade navegacao-principal — não aprovados (3 RF)
-- APP-P-07 — Onde fica "Personalizar navegação", o Início pode sair da primeira posição e a ordem vale  — a confirmar (1 RF)
-- APP-P-08 — Rail e gaveta também usam "Mais"? — a confirmar (1 RF)
-- RF-APP-NAV-003 — Trocar de destino sem perder o lugar — alterado depois da aprovação (1 RF)
-- RF-APP-NAV-009 — Endereços no navegador e "voltar" — alterado depois da aprovação (1 RF)
-- ADR-0042 — Offline first para exibir, online first para agir — proposto (1 RF)
+- ADR-0042 — Offline first para exibir, online first para agir — proposto (6 RF)
+- Aprovação dos RFs da capacidade dados-e-conexao — não aprovados (5 RF)
+- Telas da capacidade dados-e-conexao (não desenhadas) — ausentes (5 RF)
+- APP-P-09 — No computador (`web-app` em janela `expanded` ou maior, com mouse), como o membro força a  — a confirmar (1 RF)
+- APP-P-10 — Quando a tela avisa que o dado pode estar desatualizado, com conexão? — a confirmar (1 RF)
+- RF-APP-NAV-010 — Ordem dos destinos configurável e item "Mais" — alterado depois da aprovação (1 RF)
+- ADR-0038 (arquivo não encontrado) — ausente (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-10 | 0 / 10 | 0.0% | 7 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
+| 2026-12-10 | 0 / 15 | 0.0% | 8 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
 
 ## Rodadas de revisão
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-10-r02](revisoes/2026-12-10-r02/) | 2026-12-10 | — | — | — | — | — |
+| [2026-12-10-r03](revisoes/2026-12-10-r03/) | 2026-12-10 | — | — | — | — | — |
+| [2026-12-10-r02](revisoes/2026-12-10-r02/) | 2026-12-10 | 2026-12-10 | Guilherme | 9 | 1 | 0 |
 | [2026-12-10-r01](revisoes/2026-12-10-r01/) | 2026-12-10 | 2026-12-10 | Guilherme | 13 | 4 | 0 |
 
 <!-- gerado:fim -->

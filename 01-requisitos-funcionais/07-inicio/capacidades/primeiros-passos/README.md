@@ -1,6 +1,7 @@
 ---
 id: CAP-INI-PASSOS
-status: proposto
+status: aprovado
+aprovado_em: 2026-12-10   # revisão r02
 deriva_de: [01-requisitos-funcionais/07-inicio, 00-visao/personas-e-jornadas]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-10
@@ -20,8 +21,8 @@ Administrador de família nova; qualquer adulto que entra numa família sem card
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-INI-PASSOS-001 | Sugerir os primeiros passos | `VIS-JOR-01` (etapa 5); `RF-IDF-FAMILIA-001`; (decidido em 2026-12-10, INI-P-01) | proposto |
-| RF-INI-PASSOS-002 | Passo feito some da lista | (decidido em 2026-12-10, INI-P-01) | proposto |
+| RF-INI-PASSOS-001 | Sugerir os primeiros passos | `VIS-JOR-01` (etapa 5); `RF-IDF-FAMILIA-001`; (decidido em 2026-12-10, INI-P-01) | aprovado |
+| RF-INI-PASSOS-002 | Passo feito some da lista | (decidido em 2026-12-10, INI-P-01) | aprovado |
 | RF-INI-PASSOS-003 | Dispensar os primeiros passos | (decidido em 2026-12-10, INI-P-01) | aprovado |
 
 ## Documentos

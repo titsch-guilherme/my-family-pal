@@ -76,7 +76,7 @@ atualizado: 2026-12-10
 - Ator principal: membro.
 - Requisitos: RF-APP-NAV-010; atalhos do Início: RF-INI-ATALHO-002.
 - Pré-condições: membro com sessão.
-- Gatilho: o membro toca em "Personalizar navegação" (em "Mais" ou nas preferências do próprio perfil) [sugestão APP-P-07].
+- Gatilho: o membro toca em "Personalizar navegação" (em "Mais" ou nas preferências do próprio perfil) (decidido em 2026-12-10, APP-P-07).
 
 **Caminho feliz**
 1. O app mostra os destinos na ordem atual, com o Início fixo no topo, e indica quais cabem na barra e quais vão para "Mais".

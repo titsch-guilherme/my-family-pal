@@ -8,11 +8,11 @@ atualizado: 2026-12-10
 
 # historias-de-usuario
 
-### RF-INI-ATALHO-001 — Atalhos no Início [sugestão INI-P-09]
+### RF-INI-ATALHO-001 — Atalhos no Início (decidido em 2026-12-10, INI-P-09)
 
 **Como** membro, **quero** atalhos no Início para as áreas que uso e que não estão na barra, **para** chegar a elas com um toque.
 
-- Origem: revisão r01 (decidido em 2026-12-10, APP-P-05); quantidade e tipos: [sugestão INI-P-09].
+- Origem: revisão r01 (decidido em 2026-12-10, APP-P-05); quantidade e tipos: (decidido em 2026-12-10, INI-P-09).
 - Regras: `RN-INI-ATALHO-001`.
 - Componentes: app-android, app-ios, web-app.
 
@@ -35,11 +35,11 @@ Cenário: Sem atalhos
   Então o Início não mostra a área de atalhos
 ```
 
-### RF-INI-ATALHO-002 — Escolher os atalhos junto com a navegação [sugestão APP-P-07]
+### RF-INI-ATALHO-002 — Escolher os atalhos junto com a navegação (decidido em 2026-12-10, APP-P-07)
 
 **Como** membro, **quero** escolher os atalhos do Início na mesma tela em que ordeno a navegação, **para** organizar o acesso às áreas num lugar só.
 
-- Origem: revisão r01 (decidido em 2026-12-10, APP-P-05); onde fica a tela: [sugestão APP-P-07].
+- Origem: revisão r01 (decidido em 2026-12-10, APP-P-05); onde fica a tela: (decidido em 2026-12-10, APP-P-07).
 - Regras: `RN-INI-ATALHO-002`; navegação: `RN-APP-NAV-013`.
 - Fluxo: `FL-APP-NAV-04`.
 - Componentes: app-android, app-ios, web-app.
@@ -52,7 +52,7 @@ Cenário: Escolher atalhos
   Quando ele marca Receitas e Medidas como atalhos do Início e salva
   Então o Início mostra os atalhos Receitas e Medidas, nessa ordem
 
-Cenário: Limite de atalhos [sugestão INI-P-09]
+Cenário: Limite de atalhos (decidido em 2026-12-10, INI-P-09)
   Dado que o Guilherme já escolheu quatro atalhos
   Então as outras opções ficam indisponíveis até ele tirar um atalho
 
@@ -62,11 +62,11 @@ Cenário: Atalhos valem em todos os aparelhos do membro
   Então o Início mostra os mesmos atalhos
 ```
 
-### RF-INI-ATALHO-003 — Atalhos padrão [sugestão INI-P-09]
+### RF-INI-ATALHO-003 — Atalhos padrão (decidido em 2026-12-10, INI-P-09)
 
 **Como** membro que ainda não personalizou o Início, **quero** que os destinos que ficaram fora da barra apareçam como atalhos, **para** não depender só do "Mais".
 
-- Origem: [sugestão INI-P-09].
+- Origem: (decidido em 2026-12-10, INI-P-09).
 - Regras: `RN-INI-ATALHO-003`.
 - Componentes: app-android, app-ios, web-app.
 
