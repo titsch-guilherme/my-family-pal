@@ -2,7 +2,7 @@
 // invite and opens "Copiar link" (the web-app has no system share sheet). Dependent: adds the profile and opens it.
 
 import { ActionDock, Banner, Button, Checkbox, Field, useSnackbar } from '@mfp/ui';
-import { legalHref, routes, uiLocale, tr } from '@mfp/web-navigation';
+import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
@@ -81,7 +81,7 @@ export function AddMemberPage() {
             .
           </Banner>
         ) : null}
-        <ActionDock role="group" aria-label={tr('Ação principal', 'Main action')}>
+        <ActionDock role="group" aria-label={t.common.mainAction}>
           <Button type="submit" size="lg" disabled={!isValidName(name) || busy} busy={busy} icon={!dependent && !busy ? <ShareIcon /> : undefined}>
             {busy ? t.add.submitting : dependent ? t.add.submitDependent : t.add.submitAdult}
           </Button>

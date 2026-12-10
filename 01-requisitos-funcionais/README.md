@@ -27,6 +27,10 @@ Regras:
 - **URLs em inglês (HARD):** todo endereço citado num requisito (rota, slug, âncora, deep link, endpoint) é escrito em inglês, com en-US como idioma primário: `/features/`, `/privacy/`, `/delete-account/`, nunca `/recursos/` ou `/privacidade/`. A versão pt-BR de uma página pública usa o prefixo `/pt-br/` com os mesmos slugs. Endereços que dependem do ambiente usam `{domínio do ambiente}` (`my-family-pal.com` em prod, `dev.my-family-pal.com` em dev). Textos de interface, histórias e regras seguem em português, e o pt-BR é só um idioma de apresentação (`RNF-I18N-010`, `RNF-MANUT-015`, `AGENTS.md`).
 - Novo módulo: copie [`_template-modulo`](_template-modulo/README.md) com o próximo número livre e registre-o na tabela abaixo.
 
+## Artefatos anexos
+
+Dados que fazem parte do requisito e que o código consome como estão (catálogos, textos) ficam em [`_artefatos/`](_artefatos/README.md) quando são transversais, ou em `<modulo>/artefatos/` quando são de um módulo. O principal é o [catálogo de textos](_artefatos/catalogo-de-textos/README.md): todo texto visível ao usuário nos apps, em en-US e pt-BR, de onde são gerados os recursos de Android, iOS e web-app.
+
 ## Alterar um requisito já implementado ou validado
 
 Um RF com registro em [`06-qualidade/validacoes`](../06-qualidade/validacoes/README.md) foi provado contra uma **versão** da história, dos cenários, das regras, dos contratos e do design ligados a ele. Ao mudar qualquer um deles:

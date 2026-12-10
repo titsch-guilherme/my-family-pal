@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "catalogo-de-textos.schema.json",
+  "title": "Catálogo de textos dos apps (ART-TEXTOS)",
+  "description": "Cada texto visível ao usuário nos apps frontend, com a tradução de cada idioma e os destinos (plataforma e módulo) que o usam. Gera os recursos de Android, iOS e web-app (catalogo_de_textos.py gerar).",
+  "type": "object",
+  "required": ["id", "versao", "idiomas", "destinos", "grupos", "textos"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "const": "ART-TEXTOS" },
+    "versao": { "type": "integer", "minimum": 1 },
+    "idiomas": {
+      "type": "object",
+      "required": ["padrao", "traducoes", "android"],
+      "additionalProperties": false,
+      "properties": {
+        "padrao": { "const": "en-US", "description": "Idioma primário (RNF-I18N-001): o texto que a pessoa vê quando o idioma do aparelho ou do navegador não é suportado." },
+        "traducoes": { "type": "array", "items": { "$ref": "#/$defs/idioma" }, "uniqueItems": true },
+        "android": {
+          "type": "object",
+          "description": "Qualificador da pasta values-<q> de cada idioma no Android ('' para a pasta values padrão).",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "destinos": {
+      "type": "object",
+      "description": "Onde os textos são gerados. A chave é <plataforma>:<módulo>.",
+      "propertyNames": { "pattern": "^(android|ios|web):[a-z]+$" },
+      "additionalProperties": { "$ref": "#/$defs/destino" }
+    },
+    "grupos": {
+      "type": "object",
+      "description": "Primeiro segmento do id de cada texto: o que o grupo cobre e de que capacidades e telas vem.",
+      "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["descricao"],
+        "additionalProperties": false,
+        "properties": {
+          "descricao": { "type": "string" },
+          "capacidades": { "type": "array", "items": { "type": "string", "pattern": "^CAP-[A-Z]+-[A-Z]+$" } },
+          "telas": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "textos": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)*$" },
+      "additionalProperties": { "$ref": "#/$defs/texto" }
+    }
+  },
+  "$defs": {
+    "idioma": { "type": "string", "pattern": "^[a-z]{2}-[A-Z]{2}$" },
+    "destino": {
+      "type": "object",
+      "required": ["plataforma"],
+      "properties": {
+        "plataforma": { "enum": ["android", "ios", "web"] },
+        "res": { "type": "string", "description": "Android: pasta res do módulo." },
+        "arquivo": { "type": "string", "description": "iOS: Strings.swift; web: texts.generated.ts." },
+        "enum": { "type": "string", "description": "iOS: nome do enum gerado." },
+        "comentario": { "type": "string" }
+      }
+    },
+    "valor": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "description": "Lista (ex.: itens de um diálogo). No Android e no iOS, cada item vira <chave>Item<n>." }
+      ]
+    },
+    "texto": {
+      "type": "object",
+      "required": ["en-US", "pt-BR", "destinos"],
+      "properties": {
+        "en-US": { "$ref": "#/$defs/valor" },
+        "pt-BR": { "$ref": "#/$defs/valor" },
+        "parametros": {
+          "type": "array",
+          "description": "Parâmetros na ordem da chamada: {nome} no texto. 'nome:number' dá o tipo no web-app; no Android vira %<posição>$s.",
+          "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*(:number)?$" }
+        },
+        "destinos": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
+        "chaves": {
+          "type": "object",
+          "description": "Chave no destino (ou na plataforma) quando não é a derivada do id: Android snake_case, iOS camelCase da chave Android, web o próprio id.",
+          "additionalProperties": { "type": "string" }
+        },
+        "nota": { "type": "string", "description": "Contexto para quem traduz ou revisa." }
+      },
+      "patternProperties": { "^[a-z]{2}-[A-Z]{2}$": { "$ref": "#/$defs/valor" } },
+      "additionalProperties": false
+    }
+  }
+}

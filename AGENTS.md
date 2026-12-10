@@ -88,6 +88,7 @@ myfamilypal/
 ├── 00-visao/                      proposta de valor, glossário, personas e jornadas, roadmap
 ├── 01-requisitos-funcionais/      módulo > capacidade > funcionalidade
 │   ├── _template-modulo/
+│   ├── _artefatos/                artefatos anexos aos requisitos (catálogo de textos e traduções, catálogo de exercícios) e geradores
 │   ├── 01-identidade-e-familia/   02-alimentacao/   03-saude-e-exercicios/
 │   ├── 04-assistente-ia/          05-backoffice/
 │   └── 06-landing-page/
@@ -137,7 +138,7 @@ Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page
 | Pasta | Recebe | Não recebe |
 |---|---|---|
 | `00-visao` | Intenção, personas, jornadas, termos do domínio, fases | Detalhe de funcionalidade ou tecnologia |
-| `01-requisitos-funcionais` | Histórias, regras de negócio, fluxos e uso via assistente por capacidade | Escolhas de tecnologia; metas de desempenho |
+| `01-requisitos-funcionais` | Histórias, regras de negócio, fluxos e uso via assistente por capacidade; artefatos anexos (`_artefatos/` ou `<modulo>/artefatos/`): catálogos em JSON e o catálogo único de textos dos apps | Escolhas de tecnologia; metas de desempenho; texto de UI escrito direto no código dos apps |
 | `02-requisitos-nao-funcionais` | Atributos com métrica, meta e forma de verificação (sistema ou componente) | Comportamento de negócio |
 | `03-arquitetura` | Decisões estruturais (ADRs), catálogo de contratos, modelo de dados, fronteiras de confiança, infraestrutura; arquitetura interna de cada componente | Código; requisitos de negócio |
 | `04-componentes` | Ficha do componente (responsabilidade, URLs, links para RF/RNF/arquitetura/código), decisões locais de implementação, runbook | Código (vai em `codigo/`); arquitetura do componente (vai em `03/02-por-componente`) |
@@ -286,6 +287,7 @@ atualizado: 2026-12-07
 - [ ] "Uso via assistente" preenchido para toda capacidade nova ou alterada?
 - [ ] RNF afetados revisados (sistema e componente)?
 - [ ] Rastreabilidade, READMEs e índice de ADRs atualizados? Se implementou um RF: spec em `11-especificacoes` com o status certo e `especificacao.py verificar` sem erro? Se implementou ou testou um RF/RNF: registro em `06-qualidade/validacoes/` atualizado e `validacao.py verificar` sem erro? Se mudou história, regra, contrato, tela, componente ou fluxo: saída de `validacao.py impacto` no PR?
+- [ ] Se mudou ou criou texto visível ao usuário nos apps: mudou no catálogo de textos (`01-requisitos-funcionais/_artefatos/catalogo-de-textos`), nos dois idiomas, e rodou `catalogo_de_textos.py gerar` e `verificar`?
 - [ ] Se mexeu em código: testes e checagens de arquitetura da plataforma verdes (comandos em `07-devops/README.md`, "Comandos de verificação") e versões novas registradas em `09-modulos-e-camadas` §7?
 - [ ] Perguntas novas registradas em `08-governanca/backlog/perguntas-em-aberto.md`?
 - [ ] Log da iteração e `RESUMO.md` atualizados em `09-memoria-multi-sessao`? Decisões adiadas registradas em `decisoes-adiadas.md`?

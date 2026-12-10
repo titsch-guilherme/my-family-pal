@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Textos das telas de conta (pt-BR; en-US em values/), dos protótipos aprovados Login, Termos e PerfilAdulto. -->
+<!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (pt-BR). Não edite à mão. -->
 <resources>
     <string name="brand">My Family Pal</string>
-    <string name="common_retry">Tentar de novo</string>
+
     <string name="common_cancel">Cancelar</string>
+    <string name="common_retry">Tentar de novo</string>
 
     <string name="intro_continue">Continuar com Google</string>
     <string name="intro_signing_in">Entrando…</string>

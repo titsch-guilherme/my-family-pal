@@ -16,7 +16,7 @@ import {
   useSnackbar,
 } from '@mfp/ui';
 import { useSessionProvider } from '@mfp/web-auth/react';
-import { routes, tr } from '@mfp/web-navigation';
+import { routes } from '@mfp/web-navigation';
 import { useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
@@ -631,7 +631,7 @@ function PendingMember({ family, invites, profile, confirm, closeDialog, share, 
         </div>
       </div>
       {invite ? (
-        <ActionDock role="group" aria-label={tr('Ação principal', 'Main action')}>
+        <ActionDock role="group" aria-label={t.common.mainAction}>
           <Button size="lg" busy={renew.busy} icon={<ShareIcon />} onClick={() => void primary()}>
             {expired ? t.pending.renew : t.pending.shareAgain}
           </Button>

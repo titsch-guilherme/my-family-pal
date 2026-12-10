@@ -1,17 +1,18 @@
 // Exposto como `./Module` (Module Federation). Contrato: FeatureModule de @mfp/web-navigation/react.
 
-import { routes, tr } from '@mfp/web-navigation';
+import { routes } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Navigate, Outlet } from 'react-router';
 import { ProfilePage } from './adapters/inbound/ui/ProfilePage.tsx';
 import { StartPage } from './adapters/inbound/ui/StartPage.tsx';
 import { TermsPage } from './adapters/inbound/ui/TermsPage.tsx';
 import { AccountDependenciesProvider } from './di/account-dependencies.tsx';
+import { t } from './adapters/inbound/ui/texts.ts';
 
 const accountModule: FeatureModule<'account'> = {
   id: 'account',
   get title() {
-    return tr('Conta', 'Account');
+    return t.nav.account;
   },
   routes: [
     {

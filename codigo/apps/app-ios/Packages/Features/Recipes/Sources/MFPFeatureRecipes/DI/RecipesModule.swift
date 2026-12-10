@@ -6,7 +6,7 @@ public struct RecipesModule: Sendable {
     public init(repository: any RecipesRepository = FakeRecipesRepository()) { self.repository = repository }
 
     @MainActor public func makeRootView() -> some View {
-        RecipesPlaceholderView(title: "Receitas")
+        RecipesPlaceholderView(title: T.recipesTitle)
     }
 
     public func makeLoadOverview() -> LoadRecipesOverview { LoadRecipesOverview(repository: repository) }

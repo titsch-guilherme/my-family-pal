@@ -1,7 +1,7 @@
 // Exposto como `./Module` (Module Federation). Contrato: FeatureModule de @mfp/web-navigation/react.
 
 import { SnackbarProvider } from '@mfp/ui';
-import { routes, tr } from '@mfp/web-navigation';
+import { routes } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
 import { AcceptInvitePage } from './adapters/inbound/ui/AcceptInvitePage.tsx';
@@ -10,6 +10,7 @@ import { CreateFamilyPage } from './adapters/inbound/ui/CreateFamilyPage.tsx';
 import { FamilyPage } from './adapters/inbound/ui/FamilyPage.tsx';
 import { MemberPage } from './adapters/inbound/ui/MemberPage.tsx';
 import { FamilyDependenciesProvider } from './di/family-dependencies.tsx';
+import { t } from './adapters/inbound/ui/texts.ts';
 
 const layout = (
   <FamilyDependenciesProvider>
@@ -22,7 +23,7 @@ const layout = (
 const familyModule: FeatureModule<'family'> = {
   id: 'family',
   get title() {
-    return tr('Família', 'Family');
+    return t.nav.family;
   },
   routes: [
     {
@@ -43,7 +44,7 @@ const familyModule: FeatureModule<'family'> = {
     { path: 'invite', element: layout, children: [{ path: ':token', element: <AcceptInvitePage /> }] },
   ],
   navItems: [
-    { id: 'family', moduleId: 'family', get label() { return tr('Família', 'Family'); }, to: routes.family.root(), icon: 'family', order: 50, placement: 'primary' },
+    { id: 'family', moduleId: 'family', get label() { return t.nav.family; }, to: routes.family.root(), icon: 'family', order: 50, placement: 'primary' },
   ],
 };
 
