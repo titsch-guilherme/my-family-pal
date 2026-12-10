@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Checkbox-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Checkbox
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/Checkbox]
 afeta: [app-ios]
 base: f74b330d1c97359d
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Checkbox · app-ios
@@ -21,7 +21,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | Componente em `3-aprovado` | ✅ | etapa atual: 3-aprovado |
-| Já existe no código | — | não |
+| Já existe no código | ⚠️ | `codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Components.swift`: confira contra o README aprovado e complete variantes e estados |
 
 ## 2. O que implementar
 
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpCheckboxStyle` (`.mfpCheckbox`, caixa própria de 20 pt, linha inteira com 44 pt), `MfpCheckboxCardStyle` (`.mfpCheckboxCard`, cartão de 64 pt) e `MfpCheckbox` (descrição e erro com ícone e dica de acessibilidade) em `Components.swift`; `accessibilityRepresentation` como `Toggle`.
+Falta: teste de UI.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

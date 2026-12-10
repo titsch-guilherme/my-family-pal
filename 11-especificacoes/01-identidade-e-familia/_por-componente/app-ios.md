@@ -17,23 +17,23 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| ActionDock | [ActionDock/app-ios.md](../../00-design-system/ActionDock/app-ios.md) | a fazer | pronta |
-| Avatar | [Avatar/app-ios.md](../../00-design-system/Avatar/app-ios.md) | a fazer | pronta |
-| Badge | [Badge/app-ios.md](../../00-design-system/Badge/app-ios.md) | a fazer | pronta |
-| Banner | [Banner/app-ios.md](../../00-design-system/Banner/app-ios.md) | a fazer | pronta |
-| Button | [Button/app-ios.md](../../00-design-system/Button/app-ios.md) | a fazer | pronta |
-| Card | [Card/app-ios.md](../../00-design-system/Card/app-ios.md) | a fazer | pronta |
-| Checkbox | [Checkbox/app-ios.md](../../00-design-system/Checkbox/app-ios.md) | a fazer | pronta |
-| EmptyState | [EmptyState/app-ios.md](../../00-design-system/EmptyState/app-ios.md) | a fazer | pronta |
-| Field | [Field/app-ios.md](../../00-design-system/Field/app-ios.md) | a fazer | pronta |
-| IconButton | [IconButton/app-ios.md](../../00-design-system/IconButton/app-ios.md) | a fazer | pronta |
-| ListItem | [ListItem/app-ios.md](../../00-design-system/ListItem/app-ios.md) | a fazer | pronta |
-| NavigationRail | [NavigationRail/app-ios.md](../../00-design-system/NavigationRail/app-ios.md) | a fazer | pronta |
-| ProgressBar | [ProgressBar/app-ios.md](../../00-design-system/ProgressBar/app-ios.md) | a fazer | pronta |
-| Sheet | [Sheet/app-ios.md](../../00-design-system/Sheet/app-ios.md) | a fazer | pronta |
-| Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | a fazer | pronta |
-| TabBar | [TabBar/app-ios.md](../../00-design-system/TabBar/app-ios.md) | a fazer | pronta |
-| TopBar | [TopBar/app-ios.md](../../00-design-system/TopBar/app-ios.md) | a fazer | pronta |
+| ActionDock | [ActionDock/app-ios.md](../../00-design-system/ActionDock/app-ios.md) | em implementação | pronta |
+| Avatar | [Avatar/app-ios.md](../../00-design-system/Avatar/app-ios.md) | em implementação | pronta |
+| Badge | [Badge/app-ios.md](../../00-design-system/Badge/app-ios.md) | em implementação | pronta |
+| Banner | [Banner/app-ios.md](../../00-design-system/Banner/app-ios.md) | em implementação | pronta |
+| Button | [Button/app-ios.md](../../00-design-system/Button/app-ios.md) | em implementação | pronta |
+| Card | [Card/app-ios.md](../../00-design-system/Card/app-ios.md) | em implementação | pronta |
+| Checkbox | [Checkbox/app-ios.md](../../00-design-system/Checkbox/app-ios.md) | em implementação | pronta |
+| EmptyState | [EmptyState/app-ios.md](../../00-design-system/EmptyState/app-ios.md) | em implementação | pronta |
+| Field | [Field/app-ios.md](../../00-design-system/Field/app-ios.md) | em implementação | pronta |
+| IconButton | [IconButton/app-ios.md](../../00-design-system/IconButton/app-ios.md) | em implementação | pronta |
+| ListItem | [ListItem/app-ios.md](../../00-design-system/ListItem/app-ios.md) | em implementação | pronta |
+| NavigationRail | [NavigationRail/app-ios.md](../../00-design-system/NavigationRail/app-ios.md) | em implementação | pronta |
+| ProgressBar | [ProgressBar/app-ios.md](../../00-design-system/ProgressBar/app-ios.md) | em implementação | pronta |
+| Sheet | [Sheet/app-ios.md](../../00-design-system/Sheet/app-ios.md) | em implementação | pronta |
+| Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | em implementação | pronta |
+| TabBar | [TabBar/app-ios.md](../../00-design-system/TabBar/app-ios.md) | em implementação | pronta |
+| TopBar | [TopBar/app-ios.md](../../00-design-system/TopBar/app-ios.md) | em implementação | pronta |
 
 ## Requisitos
 

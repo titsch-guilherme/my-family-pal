@@ -25,7 +25,7 @@ struct IntroView: View {
             case .restricted: MfpBanner(A.introRestrictedBody, title: A.introRestrictedTitle, tone: .warning)
             default: EmptyView()
             }
-            MfpButton(model.busy ? A.introSigningIn : A.introContinue, variant: .outline, busy: model.busy, large: true) {
+            MfpButton(model.busy ? A.introSigningIn : A.introContinue, variant: .google, busy: model.busy, large: true) {
                 Task { await model.signIn() }
             }
             Text(A.introInviteHint).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)

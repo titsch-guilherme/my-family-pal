@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-ActionDock-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: ActionDock
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/ActionDock]
 afeta: [app-ios]
 base: 8a2ad10a8c81aa7f
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # ActionDock · app-ios
@@ -21,7 +21,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | Componente em `3-aprovado` | ✅ | etapa atual: 3-aprovado |
-| Já existe no código | — | não |
+| Já existe no código | ⚠️ | `codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Components.swift`: confira contra o README aprovado e complete variantes e estados |
 
 ## 2. O que implementar
 
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpActionDock` em `Components.swift`, para uso com `.safeAreaInset(edge: .bottom)`: degradê `bg-app` → transparente, 16/12 pt, largura total no compacto e largura do conteúdo (220–360 pt) alinhada ao fim no regular. Prévia "Buttons and cards".
+Falta: adotar nas telas de formulário (hoje os botões ficam no fim do `MfpScreen`) e teste de UI.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

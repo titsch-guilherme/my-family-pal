@@ -32,6 +32,7 @@ let package = Package(
         .testTarget(name: "MFPNetworkingTests", dependencies: ["MFPNetworking", "MFPTesting", "MFPContracts", "MFPAuth", "MFPCommon"]),
         .testTarget(name: "MFPNavigationTests", dependencies: ["MFPNavigation"]),
         .testTarget(name: "MFPAuthTests", dependencies: ["MFPAuth"]),
+        .testTarget(name: "MFPDesignSystemTests", dependencies: ["MFPDesignSystem"]),
     ],
     swiftLanguageModes: [.v6]
 )

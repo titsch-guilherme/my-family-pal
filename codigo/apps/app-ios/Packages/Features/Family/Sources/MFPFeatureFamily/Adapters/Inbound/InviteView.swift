@@ -30,7 +30,7 @@ struct InviteView: View {
                 }
             case .signedOut(let preview):
                 intro(preview)
-                MfpButton(isLink(preview) ? T.acceptSignInAndLink : T.acceptSignInAndAccept, variant: .outline, large: true) {
+                MfpButton(isLink(preview) ? T.acceptSignInAndLink : T.acceptSignInAndAccept, variant: .google, large: true) {
                     Task { await model.signInAndAccept() }
                 }
                 legalNotice

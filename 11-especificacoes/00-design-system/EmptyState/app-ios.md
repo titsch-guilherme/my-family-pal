@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-EmptyState-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: EmptyState
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/EmptyState]
 afeta: [app-ios]
 base: a5a47fe3a08e611b
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # EmptyState · app-ios
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpEmptyState` em `Feedback.swift`: ilustração de 96 pt com ícone de 40 pt no par do tom ou do módulo (`module:`), título em Fraunces marcado como cabeçalho, corpo e ações empilhadas até 320 pt.
+Falta: busca sem resultado com `ContentUnavailableView.search` nas telas que tiverem busca, e teste de UI.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

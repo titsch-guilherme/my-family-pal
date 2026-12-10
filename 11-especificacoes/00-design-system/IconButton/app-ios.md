@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-IconButton-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: IconButton
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/IconButton]
 afeta: [app-ios]
 base: 30ef186af3928928
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # IconButton · app-ios
@@ -21,7 +21,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | Componente em `3-aprovado` | ✅ | etapa atual: 3-aprovado |
-| Já existe no código | — | não |
+| Já existe no código | ⚠️ | `codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Components.swift`: confira contra o README aprovado e complete variantes e estados |
 
 ## 2. O que implementar
 
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpIconButton` e `MfpIconButtonStyle` (`.mfpIconOutline`, `.mfpIconTonal`, `.mfpIconFilled`, `.mfpIcon(_:large:)`) em `Components.swift`: 44 pt (48 no grande), rótulo acessível obrigatório, carregando. Voltar é o do `NavigationStack`; alternado é `Toggle(...).toggleStyle(.button)` do sistema.
+Falta: teste de UI.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

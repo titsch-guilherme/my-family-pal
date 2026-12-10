@@ -1,4 +1,0 @@
-module MFPCommon {
-header "MFPCommon-Swift.h"
-export *
-}

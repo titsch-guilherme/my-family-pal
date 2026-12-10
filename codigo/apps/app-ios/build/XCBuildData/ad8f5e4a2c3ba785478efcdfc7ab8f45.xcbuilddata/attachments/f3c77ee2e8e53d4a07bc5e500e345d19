@@ -1,4 +1,0 @@
-module MFPNavigation {
-header "MFPNavigation-Swift.h"
-export *
-}

@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Snackbar-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Snackbar
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/Snackbar]
 afeta: [app-ios]
 base: 742bc9c895be99fe
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Snackbar · app-ios
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpSnackbarCenter` (`@Observable`, uma por vez, 4 s sem ação, 10 s com ação, fixa no erro com ação e com VoiceOver ligado, anúncio) e `.mfpSnackbar(_:)` em `Feedback.swift`: `bg-inverse`/`text-inverse`, ação em `action-inverse`, cantos de 12 pt, até 560 pt, transição de baixo.
+Falta: instalar um centro no app e usá-lo nas ações de família (hoje elas mostram Banner) e teste de UI.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

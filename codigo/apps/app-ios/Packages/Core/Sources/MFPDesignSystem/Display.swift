@@ -1,7 +1,7 @@
 import SwiftUI
 
-// Componentes do design system usados por identidade e família (Button, Avatar, Badge, Banner, EmptyState, ListItem).
-// Espelham `design-system/componentes/3-aprovado` e o `@mfp/ui` do web-app.
+// Avatar, Badge, ListItem e ProgressBar (05-design/design-system/componentes/3-aprovado).
+// Espelham o `@mfp/ui` do web-app e o `:core:designsystem` do Android.
 
 /// Tons de feedback (`success`, `warning`, `danger`, `info`) e neutro.
 public enum MfpTone: Sendable {
@@ -26,198 +26,295 @@ public enum MfpTone: Sendable {
         case .info: MfpColor.infoFg
         }
     }
-}
 
-/// Variantes do botão de conteúdo. Liquid Glass fica só no chrome do sistema (ADR-0027).
-public enum MfpButtonVariant: Sendable { case primary, secondary, outline, text, danger }
-
-public struct MfpButtonStyle: ButtonStyle {
-    let variant: MfpButtonVariant
-    let large: Bool
-    @Environment(\.isEnabled) private var enabled
-
-    public init(_ variant: MfpButtonVariant = .primary, large: Bool = false) {
-        self.variant = variant; self.large = large
-    }
-
-    public func makeBody(configuration: Configuration) -> some View {
-        let (bg, fg, border): (Color, Color, Color?) = switch variant {
-        case .primary: (MfpColor.actionPrimaryBg, MfpColor.actionPrimaryFg, nil)
-        case .secondary: (MfpColor.actionSecondaryBg, MfpColor.actionSecondaryFg, nil)
-        case .outline: (.clear, MfpColor.textPrimary, MfpColor.borderDefault)
-        case .text: (.clear, MfpColor.textLink, nil)
-        case .danger: (MfpColor.dangerBg, MfpColor.dangerFg, nil)
+    /// Ícone do tom: a cor nunca é o único sinal.
+    public var systemImage: String {
+        switch self {
+        case .success: "checkmark.circle.fill"
+        case .warning, .danger: "exclamationmark.triangle.fill"
+        case .info, .neutral: "info.circle.fill"
         }
-        return configuration.label
-            .font(MfpFont.title)
-            .foregroundStyle(fg)
-            .padding(.horizontal, MfpSpace.s4)
-            .frame(maxWidth: .infinity, minHeight: large ? 52 : 44)
-            .background(bg.opacity(configuration.isPressed ? 0.85 : 1), in: .rect(cornerRadius: MfpRadius.md))
-            .overlay { if let border { RoundedRectangle(cornerRadius: MfpRadius.md).stroke(border) } }
-            .opacity(enabled ? 1 : 0.5)
-            .contentShape(.rect)
     }
 }
 
-extension ButtonStyle where Self == MfpButtonStyle {
-    public static func mfp(_ variant: MfpButtonVariant = .primary, large: Bool = false) -> MfpButtonStyle {
-        MfpButtonStyle(variant, large: large)
-    }
-}
+/// Módulos com par de cores próprio (pílula da navegação, selos, ilustrações, barras).
+public enum MfpModule: Sendable, CaseIterable {
+    case alimentacao, saude, assistente
 
-/// Botão com estado ocupado (spinner no lugar do texto).
-public struct MfpButton: View {
-    let title: String
-    let variant: MfpButtonVariant
-    let busy: Bool
-    let large: Bool
-    let systemImage: String?
-    let action: () -> Void
-
-    public init(_ title: String, variant: MfpButtonVariant = .primary, busy: Bool = false, large: Bool = false,
-                systemImage: String? = nil, action: @escaping () -> Void) {
-        self.title = title; self.variant = variant; self.busy = busy; self.large = large
-        self.systemImage = systemImage; self.action = action
-    }
-
-    public var body: some View {
-        Button(action: action) {
-            HStack(spacing: MfpSpace.s2) {
-                if busy { ProgressView().controlSize(.small) }
-                else if let systemImage { Image(systemName: systemImage) }
-                Text(title)
-            }
+    public var background: Color {
+        switch self {
+        case .alimentacao: MfpColor.moduleAlimentacaoBg
+        case .saude: MfpColor.moduleSaudeBg
+        case .assistente: MfpColor.moduleAssistenteBg
         }
-        .buttonStyle(.mfp(variant, large: large))
-        .disabled(busy)
-        .accessibilityAddTraits(busy ? .updatesFrequently : [])
+    }
+
+    public var foreground: Color {
+        switch self {
+        case .alimentacao: MfpColor.moduleAlimentacaoFg
+        case .saude: MfpColor.moduleSaudeFg
+        case .assistente: MfpColor.moduleAssistenteFg
+        }
     }
 }
 
-/// Avatar com a inicial do nome; o tom vem do id (estável entre telas).
+// MARK: - Avatar
+
+/// Avatar com a inicial do nome (padrão da política de privacidade); o tom (1–4) vem do id e é estável entre telas
+/// e plataformas.
 public struct MfpAvatar: View {
-    public enum Size: CGFloat, Sendable { case medium = 40, large = 56, xLarge = 72 }
+    public enum Size: CGFloat, Sendable { case small = 32, medium = 40, large = 56, xLarge = 72 }
     let name: String
     let tone: Int
     let size: Size
     let placeholder: Bool
+    let ring: Bool
+    let label: String?
 
-    public init(_ name: String, tone: Int = 0, size: Size = .medium, placeholder: Bool = false) {
-        self.name = name; self.tone = tone; self.size = size; self.placeholder = placeholder
+    /// - Parameters:
+    ///   - tone: 1 a 4 (valores fora do intervalo dão a volta).
+    ///   - label: nome acessível quando o avatar aparece sozinho; sem ele o avatar é decorativo (o nome está ao lado).
+    public init(_ name: String, tone: Int = 1, size: Size = .medium, placeholder: Bool = false, ring: Bool = false,
+                label: String? = nil) {
+        self.name = name; self.tone = tone; self.size = size; self.placeholder = placeholder; self.ring = ring
+        self.label = label
     }
 
-    public static func tone(for id: String) -> Int { id.unicodeScalars.reduce(0) { ($0 + Int($1.value)) % 5 } }
+    /// Mesmo cálculo do `avatarToneFor` do `@mfp/ui` (hash 31 em 32 bits sobre UTF-16, valor absoluto, mod 4, + 1).
+    public static func tone(for id: String) -> Int {
+        var hash: Int32 = 0
+        for unit in id.utf16 { hash = hash &* 31 &+ Int32(unit) }
+        return Int(Int(hash).magnitude % 4) + 1
+    }
 
-    private static let palette: [(Color, Color)] = [
-        (MfpColor.actionSecondaryBg, MfpColor.actionSecondaryFg), (MfpColor.accentBg, MfpColor.accentFg),
-        (MfpColor.infoBg, MfpColor.infoFg), (MfpColor.warningBg, MfpColor.warningFg), (MfpColor.successBg, MfpColor.successFg),
-    ]
+    /// Primeira letra do nome, em maiúscula; "?" quando não há nome.
+    public static func initial(_ name: String) -> String {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? "?" : String(trimmed.prefix(1)).uppercased()
+    }
+
+    static func colors(_ tone: Int) -> (Color, Color) {
+        switch ((tone - 1) % 4 + 4) % 4 {
+        case 0: (MfpColor.avatar1Bg, MfpColor.avatar1Fg)
+        case 1: (MfpColor.avatar2Bg, MfpColor.avatar2Fg)
+        case 2: (MfpColor.avatar3Bg, MfpColor.avatar3Fg)
+        default: (MfpColor.avatar4Bg, MfpColor.avatar4Fg)
+        }
+    }
 
     public var body: some View {
-        let (bg, fg) = Self.palette[abs(tone) % Self.palette.count]
-        Text(placeholder ? "?" : String(name.trimmingCharacters(in: .whitespaces).prefix(1)).uppercased())
-            .font(size == .medium ? MfpFont.title : MfpFont.h2)
-            .foregroundStyle(fg)
+        let (bg, fg) = Self.colors(tone)
+        Text(placeholder ? "?" : Self.initial(name))
+            .font(.system(size: size.rawValue * 0.4, weight: .bold))
+            .foregroundStyle(placeholder ? MfpColor.textSecondary : fg)
             .frame(width: size.rawValue, height: size.rawValue)
-            .background(bg, in: .circle)
-            .overlay { if placeholder { Circle().strokeBorder(MfpColor.borderDefault, style: StrokeStyle(lineWidth: 2, dash: [4])) } }
-            .accessibilityHidden(true)
+            .background(placeholder ? MfpColor.bgSubtle : bg, in: .circle)
+            .overlay {
+                if placeholder { Circle().strokeBorder(MfpColor.borderControl, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])) }
+            }
+            .overlay { if ring { Circle().stroke(MfpColor.bgApp, lineWidth: 3) } }
+            .accessibilityHidden(label == nil)
+            .accessibilityLabel(label ?? "")
     }
 }
 
+/// Pilha de avatares (participantes de um cardápio, membros): sobreposição de 22 % e "+N" além de `max`.
+public struct MfpAvatarStack: View {
+    public struct Person: Sendable, Hashable { public let id: String; public let name: String
+        public init(id: String, name: String) { self.id = id; self.name = name } }
+    let people: [Person]
+    let label: String
+    let size: MfpAvatar.Size
+    let max: Int
+
+    public init(_ people: [Person], label: String, size: MfpAvatar.Size = .small, max: Int = 4) {
+        self.people = people; self.label = label; self.size = size; self.max = max
+    }
+
+    public var body: some View {
+        let shown = people.prefix(people.count > max ? max - 1 : max)
+        HStack(spacing: -size.rawValue * 0.22) {
+            ForEach(shown, id: \.self) { MfpAvatar($0.name, tone: MfpAvatar.tone(for: $0.id), size: size, ring: true) }
+            if people.count > shown.count {
+                Text("+\(people.count - shown.count)")
+                    .font(.system(size: size.rawValue * 0.36, weight: .bold))
+                    .foregroundStyle(MfpColor.textSecondary)
+                    .frame(width: size.rawValue, height: size.rawValue)
+                    .background(MfpColor.bgSubtle, in: .circle)
+                    .overlay { Circle().stroke(MfpColor.bgApp, lineWidth: 3) }
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+    }
+}
+
+// MARK: - Badge
+
+/// Selo de estado ou de módulo: 12 pt 700, cantos de 12 pt (16 no grande), 10×4 pt. O texto diz o estado.
 public struct MfpBadge: View {
     let text: String
-    let tone: MfpTone
-    public init(_ text: String, tone: MfpTone = .neutral) { self.text = text; self.tone = tone }
-
-    public var body: some View {
-        Text(text)
-            .font(MfpFont.caption)
-            .foregroundStyle(tone.foreground)
-            .padding(.horizontal, MfpSpace.s2)
-            .padding(.vertical, 2)
-            .background(tone.background, in: .capsule)
-    }
-}
-
-public struct MfpBanner: View {
-    let title: String?
-    let message: String
-    let tone: MfpTone
-
-    public init(_ message: String, title: String? = nil, tone: MfpTone = .info) {
-        self.message = message; self.title = title; self.tone = tone
-    }
-
-    public var body: some View {
-        VStack(alignment: .leading, spacing: MfpSpace.s1) {
-            if let title { Text(title).font(MfpFont.title) }
-            Text(message).font(MfpFont.bodySm)
-        }
-        .foregroundStyle(tone.foreground)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(MfpSpace.s3)
-        .background(tone.background, in: .rect(cornerRadius: MfpRadius.md))
-        .accessibilityElement(children: .combine)
-    }
-}
-
-public struct MfpEmptyState<Actions: View>: View {
-    let title: String
-    let message: String?
+    let colors: (Color, Color)
+    let large: Bool
     let systemImage: String?
-    let tone: MfpTone
-    let actions: Actions
 
-    public init(_ title: String, message: String? = nil, systemImage: String? = nil, tone: MfpTone = .neutral,
-                @ViewBuilder actions: () -> Actions = { EmptyView() }) {
-        self.title = title; self.message = message; self.systemImage = systemImage; self.tone = tone; self.actions = actions()
+    public init(_ text: String, tone: MfpTone = .neutral, large: Bool = false, systemImage: String? = nil) {
+        self.text = text; self.colors = (tone.background, tone.foreground); self.large = large; self.systemImage = systemImage
+    }
+
+    public init(_ text: String, module: MfpModule, large: Bool = false, systemImage: String? = nil) {
+        self.text = text; self.colors = (module.background, module.foreground); self.large = large; self.systemImage = systemImage
     }
 
     public var body: some View {
-        VStack(spacing: MfpSpace.s3) {
-            if let systemImage {
-                Image(systemName: systemImage).font(.title).foregroundStyle(tone.foreground)
-                    .frame(width: 56, height: 56).background(tone.background, in: .circle)
-            }
-            Text(title).font(MfpFont.h2).foregroundStyle(MfpColor.textPrimary).multilineTextAlignment(.center)
-            if let message {
-                Text(message).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary).multilineTextAlignment(.center)
-            }
-            actions
+        HStack(spacing: 4) {
+            if let systemImage { Image(systemName: systemImage).font(.system(size: 12, weight: .bold)).accessibilityHidden(true) }
+            Text(text)
         }
-        .padding(MfpSpace.s6)
-        .frame(maxWidth: .infinity)
+        .font(large ? MfpFont.meta.weight(.bold) : MfpFont.badge)
+        .foregroundStyle(colors.1)
+        .padding(.horizontal, large ? 12 : 10)
+        .padding(.vertical, large ? 6 : 4)
+        .background(colors.0, in: .rect(cornerRadius: large ? 16 : 12))
     }
 }
 
-/// Linha de lista: avatar, título, meta e acessório à direita.
+// MARK: - ListItem
+
+/// Linha de lista em cartão: avatar/ícone, título 16 pt 700, meta 13 pt e acessório à direita. `divided` tira o
+/// cartão (para listas dentro de um Card ou de um `List` dividido); `selected` pinta a borda com `border-focus`.
+/// Em `NavigationLink` dentro de `List` o sistema já desenha o chevron: só passe `chevron` fora de `List`.
 public struct MfpListItem<Leading: View, Trailing: View>: View {
     let title: String
     let meta: String?
+    let overline: String?
+    let compact: Bool
+    let divided: Bool
+    let selected: Bool
+    let chevron: Bool
     let leading: Leading
     let trailing: Trailing
 
-    public init(_ title: String, meta: String? = nil, @ViewBuilder leading: () -> Leading = { EmptyView() },
-                @ViewBuilder trailing: () -> Trailing = { EmptyView() }) {
-        self.title = title; self.meta = meta; self.leading = leading(); self.trailing = trailing()
+    public init(_ title: String, meta: String? = nil, overline: String? = nil, compact: Bool = false, divided: Bool = true,
+                selected: Bool = false, chevron: Bool = false,
+                @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() }) {
+        self.title = title; self.meta = meta; self.overline = overline; self.compact = compact; self.divided = divided
+        self.selected = selected; self.chevron = chevron; self.leading = leading(); self.trailing = trailing()
     }
 
     public var body: some View {
-        HStack(spacing: MfpSpace.s3) {
+        let row = HStack(spacing: MfpSpace.s3) {
             leading
             VStack(alignment: .leading, spacing: 2) {
+                if let overline { Text(overline.uppercased()).font(MfpFont.badge).tracking(0.6).foregroundStyle(MfpColor.textSecondary) }
                 Text(title).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary)
-                if let meta { Text(meta).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary) }
+                if let meta { Text(meta).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
             }
             Spacer(minLength: MfpSpace.s2)
             trailing
+            if chevron { Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(MfpColor.textSecondary).accessibilityHidden(true) }
         }
-        .padding(.vertical, MfpSpace.s1)
+        .frame(minHeight: compact ? 48 : 64)
+        .contentShape(.rect)
         .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+
+        if divided {
+            row
+        } else {
+            row.padding(.horizontal, MfpSpace.s4)
+                .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+                .overlay {
+                    RoundedRectangle(cornerRadius: MfpRadius.lg)
+                        .strokeBorder(selected ? MfpColor.borderFocus : MfpColor.borderDefault, lineWidth: selected ? 2 : 1)
+                }
+        }
     }
 }
+
+// MARK: - ProgressBar
+
+/// Barra de progresso: determinada (8 pt; 12 pt no grande) ou indeterminada, com rótulo sempre visível. Acima de
+/// 100 % a barra fica cheia e o texto diz o excedente. Com Reduzir Movimento, a indeterminada fica estática.
+public struct MfpProgressBar: View {
+    let label: String
+    let value: Double?
+    let large: Bool
+    let module: MfpModule?
+    let showLabel: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var phase: CGFloat = -0.4
+
+    public init(_ label: String, value: Double? = nil, large: Bool = false, module: MfpModule? = nil, showLabel: Bool = true) {
+        self.label = label; self.value = value; self.large = large; self.module = module; self.showLabel = showLabel
+    }
+
+    public var body: some View {
+        let height: CGFloat = large ? 12 : 8
+        let fill = module?.foreground ?? MfpColor.progressFill
+        VStack(alignment: .leading, spacing: MfpSpace.s1) {
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(MfpColor.progressTrack)
+                    if let value {
+                        Capsule().fill(fill).frame(width: geo.size.width * min(max(value, 0), 1))
+                    } else if reduceMotion {
+                        Capsule().fill(fill).frame(width: geo.size.width * 0.4)
+                    } else {
+                        Capsule().fill(fill).frame(width: geo.size.width * 0.4).offset(x: geo.size.width * phase)
+                            .onAppear { withAnimation(.linear(duration: 1.4).repeatForever(autoreverses: false)) { phase = 1 } }
+                    }
+                }
+                .clipShape(.capsule)
+            }
+            .frame(height: height)
+            if showLabel { Text(label).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityValue(value.map { "\(Int(($0 * 100).rounded())) %" } ?? "")
+        .accessibilityAddTraits(value == nil ? .updatesFrequently : [])
+    }
+}
+
+/// Barra de macros: segmentos proporcionais com 2 pt entre eles, cores fixas dos macros e legenda abaixo.
+public struct MfpMacroBar: View {
+    public enum Kind: Sendable { case protein, carbs, fat
+        var color: Color { switch self { case .protein: MfpColor.macroProteina; case .carbs: MfpColor.macroCarboidrato; case .fat: MfpColor.macroGordura } }
+    }
+    public struct Macro: Sendable, Hashable { public let kind: Kind; public let label: String; public let grams: Double
+        public init(_ kind: Kind, label: String, grams: Double) { self.kind = kind; self.label = label; self.grams = grams } }
+    let macros: [Macro]
+    let label: String
+
+    public init(_ macros: [Macro], label: String) { self.macros = macros; self.label = label }
+
+    public var body: some View {
+        let total = max(macros.reduce(0) { $0 + $1.grams }, 1)
+        VStack(alignment: .leading, spacing: MfpSpace.s2) {
+            GeometryReader { geo in
+                HStack(spacing: 2) {
+                    ForEach(macros, id: \.self) { m in
+                        Rectangle().fill(m.kind.color).frame(width: max((geo.size.width - CGFloat(macros.count - 1) * 2) * m.grams / total, 0))
+                    }
+                }
+            }
+            .frame(height: 10)
+            .clipShape(.capsule)
+            HStack(spacing: MfpSpace.s3) {
+                ForEach(macros, id: \.self) { m in
+                    HStack(spacing: 4) { Circle().fill(m.kind.color).frame(width: 8, height: 8); Text("\(m.label) \(Int(m.grams.rounded())) g") }
+                        .font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary)
+                }
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityValue(macros.map { "\($0.label) \(Int($0.grams.rounded())) g" }.joined(separator: ", "))
+    }
+}
+
+// MARK: - Screen
 
 /// Coluna de leitura (largura de formulário) com rolagem, para telas de entrada e perfis.
 public struct MfpScreen<Content: View>: View {
@@ -234,4 +331,21 @@ public struct MfpScreen<Content: View>: View {
         }
         .background(MfpColor.bgApp)
     }
+}
+
+#Preview("Display") {
+    ScrollView {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack { MfpAvatar("Ana", tone: 1); MfpAvatar("Bia", tone: 2, size: .large); MfpAvatar("", size: .large, placeholder: true)
+                MfpAvatarStack([.init(id: "1", name: "Ana"), .init(id: "2", name: "Bia"), .init(id: "3", name: "Caio"), .init(id: "4", name: "Duda"), .init(id: "5", name: "Eva")], label: "5 pessoas") }
+            HStack { MfpBadge("Ativo", tone: .success); MfpBadge("Pendente", tone: .warning); MfpBadge("Alimentação", module: .alimentacao) }
+            MfpListItem("Ana", meta: "Administradora", divided: false, chevron: true) { MfpAvatar("Ana") }
+            MfpListItem("Selecionada", divided: false, selected: true)
+            MfpProgressBar("62 % da meta de proteína", value: 0.62)
+            MfpProgressBar("Carregando cardápio")
+            MfpMacroBar([.init(.protein, label: "Proteína", grams: 120), .init(.carbs, label: "Carboidrato", grams: 200), .init(.fat, label: "Gordura", grams: 60)], label: "Macros do dia")
+        }
+        .padding()
+    }
+    .background(MfpColor.bgApp)
 }

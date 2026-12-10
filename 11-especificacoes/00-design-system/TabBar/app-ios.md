@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-TabBar-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: TabBar
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/TabBar]
 afeta: [app-ios]
 base: b264746da9e1ecd3
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # TabBar · app-ios
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+Sistema: `TabView` com `Tab` em `RootView` (Liquid Glass do iOS 26). Conforme o README, a pílula de módulo não é personalizável na barra de vidro: `.tint(MfpColor.textPrimary)`; selo via `.badge` do `Tab`.
+Falta: ícones Lucide no asset catalog (ADR-0029).
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

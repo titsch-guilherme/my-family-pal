@@ -67,6 +67,8 @@ struct RootView: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        // TabBar aprovada: a pílula de módulo não existe na barra de vidro do sistema; o realce usa `text-primary`.
+        .tint(MfpColor.textPrimary)
     }
 
     private var inviteBinding: Binding<InviteItem?> {

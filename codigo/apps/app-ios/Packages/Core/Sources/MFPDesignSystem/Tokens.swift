@@ -5,15 +5,15 @@ import SwiftUI
 // Sem cor dinâmica do sistema (ADR-0027): a paleta é sempre a da marca; claro/escuro seguem a aparência.
 
 extension Color {
-    fileprivate init(hexLight: UInt32, hexDark: UInt32) {
+    fileprivate init(hexLight: UInt32, hexDark: UInt32, alphaLight: UInt32 = 0xFF, alphaDark: UInt32 = 0xFF) {
         #if canImport(UIKit)
         self.init(uiColor: UIColor { trait in
-            UIColor(hex: trait.userInterfaceStyle == .dark ? hexDark : hexLight)
+            trait.userInterfaceStyle == .dark ? UIColor(hex: hexDark, alpha: alphaDark) : UIColor(hex: hexLight, alpha: alphaLight)
         })
         #else
         self.init(nsColor: NSColor(name: nil) { appearance in
             let isDark = appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-            return NSColor(hex: isDark ? hexDark : hexLight)
+            return isDark ? NSColor(hex: hexDark, alpha: alphaDark) : NSColor(hex: hexLight, alpha: alphaLight)
         })
         #endif
     }
@@ -21,16 +21,16 @@ extension Color {
 
 #if canImport(UIKit)
 extension UIColor {
-    fileprivate convenience init(hex: UInt32) {
+    fileprivate convenience init(hex: UInt32, alpha: UInt32 = 0xFF) {
         self.init(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
-                  blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+                  blue: CGFloat(hex & 0xFF) / 255, alpha: CGFloat(alpha) / 255)
     }
 }
 #else
 extension NSColor {
-    fileprivate convenience init(hex: UInt32) {
+    fileprivate convenience init(hex: UInt32, alpha: UInt32 = 0xFF) {
         self.init(srgbRed: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
-                  blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+                  blue: CGFloat(hex & 0xFF) / 255, alpha: CGFloat(alpha) / 255)
     }
 }
 #endif
@@ -60,6 +60,38 @@ public enum MfpColor {
     public static let dangerFg = Color(hexLight: 0x841E27, hexDark: 0xF9D6D6)
     public static let infoBg = Color(hexLight: 0xEEF3F8, hexDark: 0x1A283A)
     public static let infoFg = Color(hexLight: 0x324C6B, hexDark: 0xB4C8DE)
+    public static let textDisabled = Color(hexLight: 0xA29E8F, hexDark: 0x5A5849)
+    public static let borderStrong = Color(hexLight: 0xCBC6B6, hexDark: 0x5A5849)
+    public static let borderFocus = Color(hexLight: 0x4A5539, hexDark: 0xA9B38A)
+    public static let actionPrimaryBgHover = Color(hexLight: 0x274936, hexDark: 0xA9C5B3)
+    public static let actionPrimaryBgPressed = Color(hexLight: 0x1B3626, hexDark: 0xD0E0D5)
+    public static let moduleAlimentacaoBg = Color(hexLight: 0xE1E6D3, hexDark: 0x272E1D)
+    public static let moduleAlimentacaoFg = Color(hexLight: 0x384129, hexDark: 0xC8D0B0)
+    public static let moduleSaudeBg = Color(hexLight: 0xEEF3F8, hexDark: 0x1A283A)
+    public static let moduleSaudeFg = Color(hexLight: 0x324C6B, hexDark: 0xB4C8DE)
+    public static let moduleAssistenteBg = Color(hexLight: 0xD0E0D5, hexDark: 0x112419)
+    public static let moduleAssistenteFg = Color(hexLight: 0x274936, hexDark: 0xA9C5B3)
+    public static let macroProteina = Color(hexLight: 0x5F6B48, hexDark: 0xA9B38A)
+    public static let macroCarboidrato = Color(hexLight: 0x8D6D52, hexDark: 0xC0A084)
+    public static let macroGordura = Color(hexLight: 0x52769D, hexDark: 0x8EABCB)
+    public static let bgSurfaceRaised = Color(hexLight: 0xFFFFFF, hexDark: 0x2F2E25)
+    public static let bgInverse = Color(hexLight: 0x201F18, hexDark: 0xEFEBE0)
+    public static let textInverse = Color(hexLight: 0xF8F5EE, hexDark: 0x201F18)
+    public static let actionInverse = Color(hexLight: 0x7FA78F, hexDark: 0x345C47)
+    public static let borderControl = Color(hexLight: 0x7A7869, hexDark: 0xA29E8F)
+    public static let scrim = Color(hexLight: 0x14140F, hexDark: 0x000000, alphaLight: 0x7A, alphaDark: 0xA3)
+    public static let stateHover = Color(hexLight: 0x201F18, hexDark: 0xF8F5EE, alphaLight: 0x14, alphaDark: 0x14)
+    public static let statePressed = Color(hexLight: 0x201F18, hexDark: 0xF8F5EE, alphaLight: 0x1F, alphaDark: 0x1F)
+    public static let progressFill = Color(hexLight: 0x5F6B48, hexDark: 0xA9B38A)
+    public static let progressTrack = Color(hexLight: 0xEFEBE0, hexDark: 0x2F2E25)
+    public static let avatar1Bg = Color(hexLight: 0xE1E6D3, hexDark: 0x384129)
+    public static let avatar1Fg = Color(hexLight: 0x384129, hexDark: 0xE1E6D3)
+    public static let avatar2Bg = Color(hexLight: 0xD8E3EF, hexDark: 0x263A53)
+    public static let avatar2Fg = Color(hexLight: 0x263A53, hexDark: 0xD8E3EF)
+    public static let avatar3Bg = Color(hexLight: 0xEADCCD, hexDark: 0x3E2F25)
+    public static let avatar3Fg = Color(hexLight: 0x3E2F25, hexDark: 0xEADCCD)
+    public static let avatar4Bg = Color(hexLight: 0xD0E0D5, hexDark: 0x1B3626)
+    public static let avatar4Fg = Color(hexLight: 0x1B3626, hexDark: 0xD0E0D5)
 }
 
 /// Escala de espaçamento (`space.*`, em pt).
@@ -77,6 +109,7 @@ public enum MfpRadius {
     public static let sm: CGFloat = 8
     public static let md: CGFloat = 12
     public static let lg: CGFloat = 16
+    public static let xl: CGFloat = 28
 }
 
 /// Tipografia: DM Sans (texto) e Fraunces (títulos), escalando com Dynamic Type.
@@ -90,4 +123,10 @@ public enum MfpFont {
     public static let bodySm = Font.custom("DM Sans", size: 14, relativeTo: .subheadline)
     public static let label = Font.custom("DM Sans", size: 13, relativeTo: .footnote).weight(.bold)
     public static let caption = Font.custom("DM Sans", size: 12, relativeTo: .caption).weight(.medium)
+    /// Rótulo de botão (15 pt 700; 16 pt no grande) e textos de apoio dos componentes.
+    public static let button = Font.custom("DM Sans", size: 15, relativeTo: .body).weight(.bold)
+    public static let buttonLarge = Font.custom("DM Sans", size: 16, relativeTo: .body).weight(.bold)
+    public static let meta = Font.custom("DM Sans", size: 13, relativeTo: .footnote)
+    public static let badge = Font.custom("DM Sans", size: 12, relativeTo: .caption).weight(.bold)
+    public static let h3 = Font.custom("Fraunces", size: 20, relativeTo: .title3).weight(.semibold)
 }

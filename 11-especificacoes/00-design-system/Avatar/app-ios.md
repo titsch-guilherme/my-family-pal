@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Avatar-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Avatar
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/Avatar]
 afeta: [app-ios]
 base: f8102e20985368ba
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Avatar · app-ios
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpAvatar` (32/40/56/72 pt, tons 1–4 com `avatar-N-bg/fg`, inicial a 40 %, `ring`, `placeholder` com borda tracejada `border-control`, `label` para avatar sozinho) e `MfpAvatarStack` (sobreposição de 22 %, "+N", rótulo único) em `Display.swift`. `MfpAvatar.tone(for:)` agora é idêntico ao `@mfp/ui`, coberto por `AvatarRulesTests` com os valores do web.
+Falta: foto (`AsyncImage`; a inicial é o padrão da política de privacidade) e teste de UI.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

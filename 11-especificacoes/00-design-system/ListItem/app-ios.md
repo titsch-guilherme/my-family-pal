@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-ListItem-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: ListItem
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/ListItem]
 afeta: [app-ios]
 base: e954aec0dc7c74cb
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # ListItem · app-ios
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpListItem` em `Display.swift`: sobrelinha, título 16 pt 700, meta 13 pt, acessórios, `compact` (48 pt) e padrão (64 pt), `divided` (padrão, para `List`/Card) ou em cartão (`divided: false`, `bg-surface`, borda, 16 pt), `selected` com borda `border-focus` e traço `isSelected`, `chevron` só fora de `List`.
+Falta: teste de UI.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

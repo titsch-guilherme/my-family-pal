@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Button-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Button
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/Button]
 afeta: [app-ios]
 base: 50714c72bb51274e
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Button · app-ios
@@ -21,7 +21,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | Componente em `3-aprovado` | ✅ | etapa atual: 3-aprovado |
-| Já existe no código | — | não |
+| Já existe no código | ⚠️ | `codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Components.swift`: confira contra o README aprovado e complete variantes e estados |
 
 ## 2. O que implementar
 
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpButton` e `MfpButtonStyle` em `Components.swift`: cápsula; primário, secundário, contorno (1,5 pt `border-strong`), texto (`action-secondary-fg`), perigo (`role: .destructive`, `danger-bg/fg`) e Google ("G" colorido sobre `bg-surface`); tamanhos 40/48/54 pt com alvo mínimo de 44 pt; desativado com `bg-subtle`, `text-disabled` e borda tracejada; carregando com indicador no lugar do ícone, sem aceitar novo toque. Atalhos `.mfpPrimary`, `.mfpSecondary`, `.mfpOutline`, `.mfpDanger`, `.mfp(_:)`. Login e "Entrar com Google e aceitar" usam a variante Google.
+Falta: teste de UI.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

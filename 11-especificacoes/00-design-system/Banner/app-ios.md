@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Banner-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Banner
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/Banner]
 afeta: [app-ios]
 base: f09fed74a5d24da1
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Banner · app-ios
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpBanner` em `Feedback.swift`: ícone por tom, título na cor do tom e corpo em `text-primary`, borda com 28 % do tom, cantos de 16 pt, ações (`actions`) e fechar (`onDismiss`, "Fechar aviso", 44 pt); anúncio ao aparecer (`AccessibilityNotification.Announcement`, prioridade alta no erro).
+Falta: teste de UI.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

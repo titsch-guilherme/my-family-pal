@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Field-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Field
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/Field]
 afeta: [app-ios]
 base: dcd7aad485e54dcb
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Field · app-ios
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpField` em `Feedback.swift`: rótulo sempre visível acima (13 pt 700) e "(opcional)", 48 pt, cantos de 12 pt, borda `border-control`/`border-focus` (2 pt)/`danger-fg`, ajuda substituída pelo erro com ícone, somente leitura e desativado em `bg-subtle`, `kind` (texto, nome, inteiro, decimal, e-mail, texto longo com 3–8 linhas) com teclado e `textContentType`, unidade dentro do campo e no nome acessível, ícone à esquerda e limite de caracteres.
+Falta: data (`DatePicker`), seleção (`Picker(.menu)`), formatação por idioma de números e teste de UI.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |
