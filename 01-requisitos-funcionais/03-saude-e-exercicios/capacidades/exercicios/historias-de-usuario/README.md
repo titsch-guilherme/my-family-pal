@@ -8,7 +8,7 @@ atualizado: 2026-12-09
 
 # historias-de-usuario — exercicios
 
-Histórico e recordes são dado de saúde: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`. Tela em rascunho: [`BibliotecaExercicios`](../../../../../05-design/telas/1-rascunho/saude-e-exercicios/BibliotecaExercicios/README.md).
+Histórico e recordes são dado de saúde: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`. Tela em rascunho: [`BibliotecaExercicios`](../../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md).
 
 ### RF-SAU-EXERCICIO-001 — Buscar e filtrar exercícios da biblioteca
 

@@ -1,11 +1,12 @@
 ---
 id: FLUXO-SAU-02
-status: rascunho
+status: aprovado
 modulo: saude-e-exercicios
 telas: [saude-e-exercicios/TreinosPlano, saude-e-exercicios/ExecucaoTreino, saude-e-exercicios/ResumoTreino, saude-e-exercicios/BibliotecaExercicios]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/fluxos, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
+aprovado_em: 2026-12-10
 ---
 
 # Fluxo 02. Fazer um treino guiado
@@ -13,7 +14,7 @@ atualizado: 2026-12-09
 | | |
 |---|---|
 | Módulo | Saúde e exercícios (execução de treino) |
-| Telas | [TreinosPlano](../../../../telas/1-rascunho/saude-e-exercicios/TreinosPlano/README.md) (`visaoGeral`, `emAndamento`), [ExecucaoTreino](../../../../telas/1-rascunho/saude-e-exercicios/ExecucaoTreino/README.md) (todos os estados), [ResumoTreino](../../../../telas/1-rascunho/saude-e-exercicios/ResumoTreino/README.md) (todos os estados), [BibliotecaExercicios](../../../../telas/1-rascunho/saude-e-exercicios/BibliotecaExercicios/README.md) (`trocar`, `historico`) |
+| Telas | [TreinosPlano](../../../../telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) (`visaoGeral`, `emAndamento`), [ExecucaoTreino](../../../../telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) (todos os estados), [ResumoTreino](../../../../telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) (todos os estados), [BibliotecaExercicios](../../../../telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) (`trocar`, `historico`) |
 | Requisitos | FL-SAU-EXECUCAO-01 a -03; RF-SAU-EXECUCAO-001 a -010 |
 
 ```

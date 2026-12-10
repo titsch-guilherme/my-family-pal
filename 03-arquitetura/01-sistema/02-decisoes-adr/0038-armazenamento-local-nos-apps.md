@@ -1,9 +1,10 @@
 ---
 id: ADR-0038
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/README.md (SAU-P-24, revisão r01 de 2026-12-09), RN-SAU-EXECUCAO-010, RNF-DISP-007, ADR-0022, ADR-0031, ADR-0032, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 03-arquitetura/02-por-componente/web-app]
 afeta: [app-android, app-ios, web-app, codigo/apps/app-android, codigo/apps/app-ios, codigo/apps/web-app, 03-arquitetura/01-sistema/09-modulos-e-camadas]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
+aprovado_em: 2026-12-10   # revisão holística (03-saude-e-exercicios)
 ---
 
 # ADR-0038 — Armazenamento local nos apps: o que fica no aparelho, onde e por quanto tempo

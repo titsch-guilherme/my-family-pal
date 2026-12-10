@@ -1,0 +1,547 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-09-r02",
+  "gerado_em": "2026-12-09T18:59:18",
+  "exportado_em": "2026-12-10T01:12:23.187Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Itens deixados em branco na página foram aprovados por instrução do responsável no thread do projeto (2026-12-10): \"considere todos os items em branco como aprovados, apenas esses pontos para melhorar\".",
+  "itens": {
+    "MOD:03-saude-e-exercicios": {
+      "decisao": "rejeitado",
+      "feedback": "nos usecases de progresso refinar a definição de medida, quais medidas são essas? quais as opcoes de medida serao oferecidas, 3 dobras, 7 dobras, circunferencias(quais delas) etc.",
+      "hash": "351013f5fc688a3c",
+      "tipo": "MOD",
+      "id": "MOD-SAU",
+      "titulo": "03-saude-e-exercicios"
+    },
+    "RF:RF-SAU-EXECUCAO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d2a3e76c1c88fe9c",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-001",
+      "titulo": "Iniciar sessão guiada"
+    },
+    "ADR:ADR-0038": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "17364cbd56b44095",
+      "tipo": "ADR",
+      "id": "ADR-0038",
+      "titulo": "Armazenamento local nos apps: o que fica no aparelho, onde e por quanto tempo"
+    },
+    "ADR:ADR-0039": {
+      "decisao": "rejeitado",
+      "feedback": "1 e 2 Para iOS vamos usar o Live Activity, no android use um work manager promovido para foreground e use a notificação fixa na barra do usuário para replicar o comportamento do live activity\nDeixe o web-app fora desse requisito, para execução em segundo plano só os apps mobile atendem",
+      "hash": "d9c55536c05bb574",
+      "tipo": "ADR",
+      "id": "ADR-0039",
+      "titulo": "Execução em segundo plano nos apps: o timer não roda em segundo plano, o aviso é agendado"
+    },
+    "RF:RF-SAU-EXECUCAO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f81d568c6d16601e",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-002",
+      "titulo": "Registrar série"
+    },
+    "RF:RF-SAU-EXECUCAO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1481b602f6c75704",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-003",
+      "titulo": "Ajustar séries durante a sessão"
+    },
+    "RF:RF-SAU-EXECUCAO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cf372d0810d867eb",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-004",
+      "titulo": "Timer de descanso"
+    },
+    "RF:RF-SAU-EXECUCAO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a0951d50001472a0",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-005",
+      "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão"
+    },
+    "RF:RF-SAU-EXECUCAO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "73a487a6d468b5a4",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-006",
+      "titulo": "Anotações da sessão"
+    },
+    "RF:RF-SAU-EXECUCAO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1fec28152e5029d9",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-007",
+      "titulo": "Resumo do treino concluído"
+    },
+    "RF:RF-SAU-EXECUCAO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f2b95ce17d592fd8",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-008",
+      "titulo": "Salvar ou descartar a sessão e atualizar o treino"
+    },
+    "RF:RF-SAU-EXECUCAO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c8889ced048030ca",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-009",
+      "titulo": "Retomar sessão interrompida"
+    },
+    "RF:RF-SAU-EXECUCAO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1f26e19419cb0b80",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-010",
+      "titulo": "Sessão guiada de um dependente"
+    },
+    "CAP:execucao-de-treino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8823b577ebb23cd4",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXECUCAO",
+      "titulo": "execucao-de-treino"
+    },
+    "RF:RF-SAU-EXERCICIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "760396384187e1ea",
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-001",
+      "titulo": "Buscar e filtrar exercícios da biblioteca"
+    },
+    "RF:RF-SAU-EXERCICIO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b75bb12a059324f6",
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-002",
+      "titulo": "Ver exercício"
+    },
+    "RF:RF-SAU-EXERCICIO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "197d7329c7a46e27",
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-003",
+      "titulo": "Criar exercício personalizado da família"
+    },
+    "RF:RF-SAU-EXERCICIO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f17838b2687e5420",
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-004",
+      "titulo": "Editar e excluir exercício personalizado"
+    },
+    "RF:RF-SAU-EXERCICIO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e3dc0fcec04397bd",
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-005",
+      "titulo": "Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico)"
+    },
+    "RF:RF-SAU-EXERCICIO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "10a75b071779cacf",
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-006",
+      "titulo": "Recordes pessoais por exercício"
+    },
+    "CAP:exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2057f014e48ef8e6",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXERCICIO",
+      "titulo": "exercicios"
+    },
+    "RF:RF-SAU-OBJETIVO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "060df55050e770a8",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-001",
+      "titulo": "Listar e ver os objetivos do membro"
+    },
+    "RF:RF-SAU-OBJETIVO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c54612477f4e32c3",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-002",
+      "titulo": "Criar objetivo"
+    },
+    "RF:RF-SAU-OBJETIVO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "edf83a745f0e8abd",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-003",
+      "titulo": "Ver andamento do objetivo"
+    },
+    "RF:RF-SAU-OBJETIVO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "500c5e86e69e2ae5",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-004",
+      "titulo": "Editar objetivo"
+    },
+    "RF:RF-SAU-OBJETIVO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f1fd34b5997cce3a",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-005",
+      "titulo": "Concluir e arquivar objetivo"
+    },
+    "RF:RF-SAU-OBJETIVO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6930f9942849e681",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-006",
+      "titulo": "Excluir objetivo"
+    },
+    "RF:RF-SAU-OBJETIVO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f2bfe21bf72de32d",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-007",
+      "titulo": "Gerenciar os objetivos de um dependente"
+    },
+    "CAP:objetivos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a7f6b4a9df2fe475",
+      "tipo": "CAP",
+      "id": "CAP-SAU-OBJETIVO",
+      "titulo": "objetivos"
+    },
+    "RF:RF-SAU-PROGRESSO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bd7a6b98574b86cb",
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-001",
+      "titulo": "Registrar progresso em um objetivo"
+    },
+    "RF:RF-SAU-PROGRESSO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5c0f5510ab916e35",
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-002",
+      "titulo": "Ver histórico e gráfico de progresso"
+    },
+    "RF:RF-SAU-PROGRESSO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d337c88370ef1ff8",
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-003",
+      "titulo": "Editar registro"
+    },
+    "RF:RF-SAU-PROGRESSO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "11437d11734b117d",
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-004",
+      "titulo": "Excluir registro"
+    },
+    "RF:RF-SAU-PROGRESSO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d4b5b04ea13c6433",
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-005",
+      "titulo": "Registrar medida sem objetivo"
+    },
+    "RF:RF-SAU-PROGRESSO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b7454609ecf49e84",
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-006",
+      "titulo": "Registrar progresso de um dependente e do próprio dependente com conta"
+    },
+    "CAP:progresso": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "16c6448c3db1cff1",
+      "tipo": "CAP",
+      "id": "CAP-SAU-PROGRESSO",
+      "titulo": "progresso"
+    },
+    "RF:RF-SAU-TREINO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c33ca4a39aa7db51",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-001",
+      "titulo": "Listar os treinos do membro"
+    },
+    "RF:RF-SAU-TREINO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "961253c8c4b81275",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-002",
+      "titulo": "Ver treino"
+    },
+    "RF:RF-SAU-TREINO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1564e25d5d68c1e2",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-003",
+      "titulo": "Criar treino"
+    },
+    "RF:RF-SAU-TREINO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "777cf66042b3b770",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-004",
+      "titulo": "Editar treino"
+    },
+    "RF:RF-SAU-TREINO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9a398df35c99c560",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-005",
+      "titulo": "Excluir treino"
+    },
+    "RF:RF-SAU-TREINO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e6b561f72e4321e8",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-006",
+      "titulo": "Plano semanal de treinos"
+    },
+    "RF:RF-SAU-TREINO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "887193761ac7b6b7",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-007",
+      "titulo": "Registrar sessão de treino realizada"
+    },
+    "RF:RF-SAU-TREINO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "400b0cee30cc6dbf",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-008",
+      "titulo": "Gerenciar os treinos de um dependente"
+    },
+    "RF:RF-SAU-TREINO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "794c571de91570b5",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-009",
+      "titulo": "Adulto vê e edita os treinos de outro adulto (sem delegação)"
+    },
+    "RF:RF-SAU-TREINO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9d05ea3dfaee1b43",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-010",
+      "titulo": "Plano de treino por estrutura (ciclo com folgas)"
+    },
+    "RF:RF-SAU-TREINO-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "522823cb86ba29c3",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-011",
+      "titulo": "Alvo por série (repetições e carga diferentes em cada série)"
+    },
+    "RF:RF-SAU-TREINO-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3d64acbbfd71047c",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-012",
+      "titulo": "Reordenar exercícios do treino"
+    },
+    "RF:RF-SAU-TREINO-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ff3403283be5554f",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-013",
+      "titulo": "Agrupar exercícios em superset"
+    },
+    "RF:RF-SAU-TREINO-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fd9617ff43a37c4e",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-014",
+      "titulo": "Trocar um exercício do treino por outro equivalente"
+    },
+    "RF:RF-SAU-TREINO-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "57aecc15ac416b21",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-015",
+      "titulo": "Descanso por exercício e duração estimada do treino"
+    },
+    "RF:RF-SAU-TREINO-016": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "86eee6513782b046",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-016",
+      "titulo": "Copiar treino ou plano para outro membro da família"
+    },
+    "CAP:treinos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "adf0aa18f9b7930d",
+      "tipo": "CAP",
+      "id": "CAP-SAU-TREINO",
+      "titulo": "treinos"
+    },
+    "ART:catalogo-de-exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5ddef18d47f3f7eb",
+      "tipo": "ART",
+      "id": "ART-EXERCICIOS",
+      "titulo": "Catálogo base de exercícios"
+    },
+    "TELA:saude-e-exercicios/BibliotecaExercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "412c782493e2a62e",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/BibliotecaExercicios",
+      "titulo": "Biblioteca de exercícios"
+    },
+    "TELA:saude-e-exercicios/ExecucaoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2c45cc604bf21b5e",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ExecucaoTreino",
+      "titulo": "Execução guiada do treino"
+    },
+    "TELA:saude-e-exercicios/ResumoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "69c9cbc9752bfe0e",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ResumoTreino",
+      "titulo": "Resumo do treino concluído"
+    },
+    "TELA:saude-e-exercicios/TreinosPlano": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f2043216af462b6c",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/TreinosPlano",
+      "titulo": "Treinos: plano e dias"
+    },
+    "FLUXO:saude-e-exercicios/01-montar-plano": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a04834253f9be624",
+      "tipo": "FLUXO",
+      "id": "saude-e-exercicios/01-montar-plano",
+      "titulo": "Fluxo 01. Montar o plano de treino"
+    },
+    "FLUXO:saude-e-exercicios/02-fazer-treino-guiado": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "20d9ff419a73878f",
+      "tipo": "FLUXO",
+      "id": "saude-e-exercicios/02-fazer-treino-guiado",
+      "titulo": "Fluxo 02. Fazer um treino guiado"
+    },
+    "COMP:Field": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d52ff7b13a7cc200",
+      "tipo": "COMP",
+      "id": "Field",
+      "titulo": "Field"
+    },
+    "COMP:MuscleMap": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e811b723aa42df93",
+      "tipo": "COMP",
+      "id": "MuscleMap",
+      "titulo": "MuscleMap"
+    },
+    "COMP:RestTimer": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "14d6d0372f28a999",
+      "tipo": "COMP",
+      "id": "RestTimer",
+      "titulo": "RestTimer"
+    },
+    "COMP:SegmentedControl": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7abe6fd2d73d2460",
+      "tipo": "COMP",
+      "id": "SegmentedControl",
+      "titulo": "SegmentedControl (e Tabs)"
+    },
+    "COMP:SetRow": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9b27b89f868bc0ca",
+      "tipo": "COMP",
+      "id": "SetRow",
+      "titulo": "SetRow (e SetTable)"
+    },
+    "COMP:StatGroup": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cc5cce7564c42049",
+      "tipo": "COMP",
+      "id": "StatGroup",
+      "titulo": "StatGroup"
+    },
+    "COMP:StepProgress": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "84ba4408cd950179",
+      "tipo": "COMP",
+      "id": "StepProgress",
+      "titulo": "StepProgress"
+    }
+  }
+}

@@ -1,9 +1,10 @@
 ---
 id: CAP-SAU-EXERCICIO
-status: rascunho
+status: aprovado
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 98-prompt/2026-12-09-001-treinos-expandidos.md]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude, web-admin-app]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
+aprovado_em: 2026-12-10   # revisão r02 do módulo 03
 ---
 
 # exercicios
@@ -22,12 +23,12 @@ Membro adulto e administrador (buscam, criam personalizados, veem o próprio his
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | pedido (2026-12-09); (decidido em 2026-12-09, SAU-P-17) | rascunho |
-| RF-SAU-EXERCICIO-002 | Ver exercício | pedido (2026-12-09) | rascunho |
-| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | pedido (2026-12-09); (decidido em 2026-12-09, SAU-P-17) | rascunho |
-| RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | derivado | rascunho |
-| RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | pedido (2026-12-09; referência: botão de gráfico na execução); (decidido em 2026-12-09, SAU-P-18) | rascunho |
-| RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | pedido (2026-12-09; referência: "Records" no resumo); (decidido em 2026-12-09, SAU-P-21) | rascunho |
+| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | pedido (2026-12-09); (decidido em 2026-12-09, SAU-P-17) | aprovado |
+| RF-SAU-EXERCICIO-002 | Ver exercício | pedido (2026-12-09) | aprovado |
+| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | pedido (2026-12-09); (decidido em 2026-12-09, SAU-P-17) | aprovado |
+| RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | derivado | aprovado |
+| RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | pedido (2026-12-09; referência: botão de gráfico na execução); (decidido em 2026-12-09, SAU-P-18) | aprovado |
+| RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | pedido (2026-12-09; referência: "Records" no resumo); (decidido em 2026-12-09, SAU-P-21) | aprovado |
 
 ## Documentos
 
@@ -38,7 +39,7 @@ Membro adulto e administrador (buscam, criam personalizados, veem o próprio his
 
 ## Relações
 
-- Design (rascunho): [`BibliotecaExercicios`](../../../../05-design/telas/1-rascunho/saude-e-exercicios/BibliotecaExercicios/README.md); componente [`MuscleMap`](../../../../05-design/design-system/componentes/1-rascunho/MuscleMap/README.md).
+- Design (rascunho): [`BibliotecaExercicios`](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md); componente [`MuscleMap`](../../../../05-design/design-system/componentes/3-aprovado/MuscleMap/README.md).
 - Treinos: [`treinos`](../treinos/README.md) (`RN-SAU-TREINO-003`, `-014`). Execução: [`execucao-de-treino`](../execucao-de-treino/README.md).
 - Catálogo base (anexo do requisito, decidido em 2026-12-09, `SAU-P-17`): [`_artefatos/catalogo-de-exercicios`](../../../_artefatos/catalogo-de-exercicios/README.md) (`ART-EXERCICIOS`), em `.json` com JSON Schema.
 - Backoffice: curadoria do catálogo base de exercícios ainda sem capacidade em `05-backoffice` (PQ-242); o padrão a seguir é `gestao-de-catalogo-base` (alimentos).

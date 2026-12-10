@@ -117,7 +117,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 | ADR | Título | Status |
 |---|---|---|
-| [ADR-0038](0038-armazenamento-local-nos-apps.md) | Armazenamento local nos apps: o que fica no aparelho (preferências, cache, trabalho em andamento, fila de envio), onde, com que proteção e por quanto tempo | `proposto` (2026-12-09, pedido na revisão r01 do módulo 03, `SAU-P-24`) |
+| [ADR-0038](0038-armazenamento-local-nos-apps.md) | Armazenamento local nos apps: o que fica no aparelho (preferências, cache, trabalho em andamento, fila de envio), onde, com que proteção e por quanto tempo | `aprovado` (2026-12-10, revisão holística) |
 | [ADR-0039](0039-execucao-em-segundo-plano-nos-apps.md) | Execução em segundo plano nos apps: o timer não roda em segundo plano; aviso por notificação local agendada, envio da fila por `WorkManager`/`BGTaskScheduler` | `proposto` (2026-12-09, pedido na revisão r01 do módulo 03, `SAU-P-24`) |
 
 ## Relações importantes entre ADRs

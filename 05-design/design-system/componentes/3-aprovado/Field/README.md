@@ -86,7 +86,7 @@ Pedido do responsável na revisão r01 do módulo 03 (2026-12-09).
 - A tecla mostra o rótulo certo: `enterkeyhint="done"` (web), `ImeAction.Done` com `KeyboardActions(onDone = …)` (Compose), `.submitLabel(.done)` com `.onSubmit { … }` (SwiftUI). O teclado numérico do iOS (`.decimalPad`) não tem tecla de envio: nele, a barra acima do teclado (`ToolbarItemGroup(placement: .keyboard)`) mostra o botão da ação principal.
 - Em formulários longos (cadastro com vários campos), a tecla de envio passa ao campo seguinte (`enterkeyhint="next"`, `ImeAction.Next`, `.submitLabel(.next)`) e só o último campo envia.
 - Erro de validação no envio pelo teclado: o foco fica no campo com erro e nada é enviado.
-- Quem usa o componente diz na tela qual é a ação principal. Exemplo: [SetRow](../../1-rascunho/SetRow/README.md) (a tecla de envio em qualquer campo da série registra a série, como o toque no check).
+- Quem usa o componente diz na tela qual é a ação principal. Exemplo: [SetRow](../SetRow/README.md) (a tecla de envio em qualquer campo da série registra a série, como o toque no check).
 
 ## Acessibilidade
 

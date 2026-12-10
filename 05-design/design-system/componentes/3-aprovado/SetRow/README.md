@@ -1,9 +1,10 @@
 ---
 id: DS-COMP-SETROW
-status: rascunho
+status: aprovado
 deriva_de: [05-design/design-system/README, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
+aprovado_em: 2026-12-10
 ---
 
 # SetRow (e SetTable)
@@ -30,18 +31,18 @@ Altura mínima de 56 px; números em `tabular-nums` para alinhar.
 | Estado | Como aparece |
 |---|---|
 | Pendente | Valores sugeridos (`RN-SAU-EXECUCAO-003`) em `text-secondary`; check com contorno |
-| Atual | Campos editáveis (teclado numérico), fundo `action-secondary-bg`, barra lateral `action-primary-bg`. Três formas equivalentes de registrar a série: o botão principal da tela ("Registrar série"), o **check** da linha e a **tecla de envio do teclado** em qualquer campo da linha ([Field, "Envio pelo teclado"](../../3-aprovado/Field/README.md#envio-pelo-teclado)) |
+| Atual | Campos editáveis (teclado numérico), fundo `action-secondary-bg`, barra lateral `action-primary-bg`. Três formas equivalentes de registrar a série: o botão principal da tela ("Registrar série"), o **check** da linha e a **tecla de envio do teclado** em qualquer campo da linha ([Field, "Envio pelo teclado"](../Field/README.md#envio-pelo-teclado)) |
 | Feita | Valores em `text-primary`; check em `success-bg`/`success-fg`; tocar reabre para corrigir |
 | Recorde | Selo "Recorde" em `accent-bg`/`accent-fg` (rosé: conquista, nunca botão) |
 | Pulada | Valores riscados em `text-disabled` |
-| Erro | Valor fora do limite: o campo usa o estado de erro do [Field](../../3-aprovado/Field/README.md) com a mensagem da regra |
+| Erro | Valor fora do limite: o campo usa o estado de erro do [Field](../Field/README.md) com a mensagem da regra |
 
 ## Acessibilidade
 
 - Tabela com `role="table"`/`row`/`cell` (ou `<table>` na web); cada campo com rótulo "Carga da série 2", e a unidade ("por halter", "kg"/"lb") anunciada.
 - O **check** da série atual é um botão ("Registrar série 2"), com área de toque de 48 × 48 px mesmo quando o desenho é menor; nas séries feitas, ele reabre a série para correção ("Corrigir série 1"). O botão principal da tela continua existindo, para quem não alcança o check com o polegar.
 - Campos da série atual com `enterkeyhint="done"` / `ImeAction.Done` / `.submitLabel(.done)`; a tecla de envio registra a série (revisão r01 do módulo 03, 2026-12-09). No iOS, o `.decimalPad` não tem tecla de envio: a barra acima do teclado mostra "Registrar série".
-- Remover série: ação com rótulo ("Remover série 3") e "Desfazer" no [Snackbar](../../3-aprovado/Snackbar/README.md).
+- Remover série: ação com rótulo ("Remover série 3") e "Desfazer" no [Snackbar](../Snackbar/README.md).
 
 ## Mapeamento
 

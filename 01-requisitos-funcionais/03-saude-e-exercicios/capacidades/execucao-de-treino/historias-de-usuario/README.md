@@ -8,7 +8,7 @@ atualizado: 2026-12-09
 
 # historias-de-usuario — execucao-de-treino
 
-Dado de saúde: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`. Telas em rascunho: [`ExecucaoTreino`](../../../../../05-design/telas/1-rascunho/saude-e-exercicios/ExecucaoTreino/README.md) e [`ResumoTreino`](../../../../../05-design/telas/1-rascunho/saude-e-exercicios/ResumoTreino/README.md).
+Dado de saúde: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`. Telas em rascunho: [`ExecucaoTreino`](../../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) e [`ResumoTreino`](../../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md).
 
 ### RF-SAU-EXECUCAO-001 — Iniciar sessão guiada
 

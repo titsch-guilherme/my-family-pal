@@ -73,7 +73,7 @@ atualizado: 2026-12-09
 
 - Ator principal: dono do plano, outro adulto ou responsável.
 - Requisitos: RF-SAU-TREINO-010 a -015.
-- Design: [`01-montar-plano`](../../../../../05-design/fluxos/1-rascunho/saude-e-exercicios/01-montar-plano/README.md).
+- Design: [`01-montar-plano`](../../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/01-montar-plano/README.md).
 
 **Caminho feliz**
 1. Em Saúde > Treinos, o usuário vê o plano ativo na **Visão geral**: no modelo por estrutura, cada posição do ciclo (treino ou folga) com número, nome, duração estimada, número de exercícios e há quanto tempo foi feito; no modelo semanal, os dias da semana com treino ou folga; o próximo treino em destaque.

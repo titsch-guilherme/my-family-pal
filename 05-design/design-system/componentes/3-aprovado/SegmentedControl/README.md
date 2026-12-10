@@ -1,9 +1,10 @@
 ---
 id: DS-COMP-SEGMENTEDCONTROL
-status: proposto
+status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/_arquivo/0-prototipo-inicial/Cardapio.dc.html, 05-design/_arquivo/0-prototipo-inicial/Objetivo.dc.html]
 afeta: [app-android, app-ios, web-app, web-admin-app]
-atualizado: 2026-12-08
+atualizado: 2026-12-10
+aprovado_em: 2026-12-10
 ---
 
 # SegmentedControl (e Tabs)
@@ -19,8 +20,8 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 | 2 a 4 vistas irmãs do mesmo destino, rótulos de 1 a 2 palavras | `mfp-segmented` com links (`aria-current="page"`) |
 | Filtro de **uma** opção sobre o mesmo conteúdo (objetivo exibido, período) | `mfp-segmented` com botões (`aria-pressed`) |
 | 5 ou mais opções, rótulos longos ou lista que rola (dias da semana, categorias) | `mfp-tabs` (`role="tablist"`) |
-| Filtros que se **combinam** (sem peixe + rápido) | [Chip](../../3-aprovado/Chip/README.md), não SegmentedControl |
-| Destinos principais do app | [TabBar](../../3-aprovado/TabBar/README.md) / [NavigationRail](../../3-aprovado/NavigationRail/README.md) |
+| Filtros que se **combinam** (sem peixe + rápido) | [Chip](../Chip/README.md), não SegmentedControl |
+| Destinos principais do app | [TabBar](../TabBar/README.md) / [NavigationRail](../NavigationRail/README.md) |
 
 ## Anatomia
 

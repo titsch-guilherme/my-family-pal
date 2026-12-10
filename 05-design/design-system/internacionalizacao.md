@@ -44,7 +44,7 @@ Decisões do responsável (2026-12-07): **multi-idioma desde o início** (PQ-147
 - Cada pessoa vê as unidades da própria preferência, mesmo na mesma família (ex.: Pedro em kg, Marina em lb).
 - **Arredondamento visível**: mostre a precisão apropriada à unidade (ex.: 54,2 kg; 119.5 lb) e não misture unidades na mesma linha (exceto ft/in).
 - Nutrientes continuam em g/kcal nos dois sistemas; onde o rótulo do alimento do catálogo dos EUA usa porções caseiras (cup, tbsp), a porção aparece como no catálogo, com o equivalente em gramas.
-- Componente: o seletor é um [SegmentedControl](componentes/2-em-revisao/SegmentedControl/README.md) (Métrico | Imperial) numa tela de configurações; a tela de configurações ainda precisa ser desenhada.
+- Componente: o seletor é um [SegmentedControl](componentes/3-aprovado/SegmentedControl/README.md) (Métrico | Imperial) numa tela de configurações; a tela de configurações ainda precisa ser desenhada.
 
 ## 5. Imagens, ícones e marca
 

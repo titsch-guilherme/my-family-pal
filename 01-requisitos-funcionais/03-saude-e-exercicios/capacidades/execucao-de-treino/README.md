@@ -1,9 +1,10 @@
 ---
 id: CAP-SAU-EXECUCAO
-status: rascunho
+status: aprovado
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 98-prompt/2026-12-09-001-treinos-expandidos.md]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
+aprovado_em: 2026-12-10   # revisão r02 do módulo 03
 ---
 
 # execucao-de-treino
@@ -22,16 +23,16 @@ Membro adulto e administrador (as próprias sessões e, sem delegação, as de o
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | pedido (2026-12-09; referência "Start Workout"); (decidido em 2026-12-09, SAU-P-16) | rascunho |
-| RF-SAU-EXECUCAO-002 | Registrar série | pedido (2026-12-09; referência "Log Set", "Per DB") | rascunho |
-| RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | pedido (2026-12-09; referência "+", "Delete") | rascunho |
-| RF-SAU-EXECUCAO-004 | Timer de descanso | pedido (2026-12-09; referência "Rest", "−15s", "+15s", "Skip Rest"); (decidido em 2026-12-09, SAU-P-20) | rascunho |
-| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | pedido (2026-12-09; referência barra de progresso, "Swap", "Add exercise") | rascunho |
-| RF-SAU-EXECUCAO-006 | Anotações da sessão | pedido (2026-12-09; referência botão de nota) | rascunho |
-| RF-SAU-EXECUCAO-007 | Resumo do treino concluído | pedido (2026-12-09; referência "Workout Complete": duração, volume, recordes, mapa muscular); (decidido em 2026-12-09, SAU-P-19), (decidido em 2026-12-09, SAU-P-21) | rascunho |
-| RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | pedido (2026-12-09; referência "End & Save Workout", lixeira) | rascunho |
-| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | derivado; (decidido em 2026-12-09, SAU-P-24) | rascunho |
-| RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | derivado (contexto familiar); `RN-SAU-TREINO-002` | rascunho |
+| RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | pedido (2026-12-09; referência "Start Workout"); (decidido em 2026-12-09, SAU-P-16) | aprovado |
+| RF-SAU-EXECUCAO-002 | Registrar série | pedido (2026-12-09; referência "Log Set", "Per DB") | aprovado |
+| RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | pedido (2026-12-09; referência "+", "Delete") | aprovado |
+| RF-SAU-EXECUCAO-004 | Timer de descanso | pedido (2026-12-09; referência "Rest", "−15s", "+15s", "Skip Rest"); (decidido em 2026-12-09, SAU-P-20) | aprovado |
+| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | pedido (2026-12-09; referência barra de progresso, "Swap", "Add exercise") | aprovado |
+| RF-SAU-EXECUCAO-006 | Anotações da sessão | pedido (2026-12-09; referência botão de nota) | aprovado |
+| RF-SAU-EXECUCAO-007 | Resumo do treino concluído | pedido (2026-12-09; referência "Workout Complete": duração, volume, recordes, mapa muscular); (decidido em 2026-12-09, SAU-P-19), (decidido em 2026-12-09, SAU-P-21) | aprovado |
+| RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | pedido (2026-12-09; referência "End & Save Workout", lixeira) | aprovado |
+| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | derivado; (decidido em 2026-12-09, SAU-P-24) | aprovado |
+| RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | derivado (contexto familiar); `RN-SAU-TREINO-002` | aprovado |
 
 ## Documentos
 
@@ -42,7 +43,7 @@ Membro adulto e administrador (as próprias sessões e, sem delegação, as de o
 
 ## Relações
 
-- Design (rascunho): [`ExecucaoTreino`](../../../../05-design/telas/1-rascunho/saude-e-exercicios/ExecucaoTreino/README.md), [`ResumoTreino`](../../../../05-design/telas/1-rascunho/saude-e-exercicios/ResumoTreino/README.md); componentes [`SetRow`](../../../../05-design/design-system/componentes/1-rascunho/SetRow/README.md), [`RestTimer`](../../../../05-design/design-system/componentes/1-rascunho/RestTimer/README.md), [`StepProgress`](../../../../05-design/design-system/componentes/1-rascunho/StepProgress/README.md), [`MuscleMap`](../../../../05-design/design-system/componentes/1-rascunho/MuscleMap/README.md); fluxo [`02-fazer-treino-guiado`](../../../../05-design/fluxos/1-rascunho/saude-e-exercicios/02-fazer-treino-guiado/README.md).
+- Design (rascunho): [`ExecucaoTreino`](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md), [`ResumoTreino`](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md); componentes [`SetRow`](../../../../05-design/design-system/componentes/3-aprovado/SetRow/README.md), [`RestTimer`](../../../../05-design/design-system/componentes/3-aprovado/RestTimer/README.md), [`StepProgress`](../../../../05-design/design-system/componentes/3-aprovado/StepProgress/README.md), [`MuscleMap`](../../../../05-design/design-system/componentes/3-aprovado/MuscleMap/README.md); fluxo [`02-fazer-treino-guiado`](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md).
 - Treinos e plano: [`treinos`](../treinos/README.md). Biblioteca, 1RM e recordes: [`exercicios`](../exercicios/README.md).
 - RNF: sessão sem rede e retomada (`RNF-DISP-007`, `RNF-ANDROID-DISP-001`), poucos toques por série (`RNF-USAB-010`), aviso local de descanso (`02-requisitos-nao-funcionais/02-por-componente/app-android` e `app-ios`, permissão de notificação, PQ-245).
 - **Dado sensível (saúde; dependentes):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.

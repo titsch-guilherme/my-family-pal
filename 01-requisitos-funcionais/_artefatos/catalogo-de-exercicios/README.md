@@ -1,12 +1,13 @@
 ---
 id: ART-EXERCICIOS
-status: rascunho
+status: aprovado
 titulo: Catálogo base de exercícios
 modulos: [03-saude-e-exercicios, 04-assistente-ia]
 requisitos: [RF-SAU-EXERCICIO-001, RF-SAU-EXERCICIO-002, RF-SAU-EXERCICIO-005, RF-SAU-TREINO-003, RF-SAU-TREINO-014, RF-IA-PLANOS-001]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios, 01-requisitos-funcionais/03-saude-e-exercicios/README.md]
 afeta: [servico-saude, app-android, app-ios, web-app, web-admin-app, api-agente]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
+aprovado_em: 2026-12-10   # revisão holística (03-saude-e-exercicios)
 ---
 
 # Catálogo base de exercícios

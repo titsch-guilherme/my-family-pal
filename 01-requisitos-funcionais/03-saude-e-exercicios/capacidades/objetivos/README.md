@@ -1,9 +1,10 @@
 ---
 id: CAP-SAU-OBJETIVO
-status: rascunho
+status: aprovado
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
-atualizado: 2026-12-07
+atualizado: 2026-12-10
+aprovado_em: 2026-12-10   # revisão r02 do módulo 03
 ---
 
 # objetivos
@@ -20,13 +21,13 @@ Membro adulto e administrador (os próprios objetivos), responsável (objetivos 
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | protótipo `Objetivo` | rascunho |
-| RF-SAU-OBJETIVO-002 | Criar objetivo | pedido (iteração 1: "cadastro de objetivos"); (decidido em 2026-12-09, SAU-P-06) | rascunho |
-| RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | protótipo `Objetivo` | rascunho |
-| RF-SAU-OBJETIVO-004 | Editar objetivo | derivado | rascunho |
-| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | derivado; (decidido em 2026-12-09, SAU-P-10) | rascunho |
-| RF-SAU-OBJETIVO-006 | Excluir objetivo | derivado; (decidido em 2026-12-09, SAU-P-12) | rascunho |
-| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | pedido (iteração 3); (decidido em 2026-12-09, SAU-P-11) | rascunho |
+| RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | protótipo `Objetivo` | aprovado |
+| RF-SAU-OBJETIVO-002 | Criar objetivo | pedido (iteração 1: "cadastro de objetivos"); (decidido em 2026-12-09, SAU-P-06) | aprovado |
+| RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | protótipo `Objetivo` | aprovado |
+| RF-SAU-OBJETIVO-004 | Editar objetivo | derivado | aprovado |
+| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | derivado; (decidido em 2026-12-09, SAU-P-10) | aprovado |
+| RF-SAU-OBJETIVO-006 | Excluir objetivo | derivado; (decidido em 2026-12-09, SAU-P-12) | aprovado |
+| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | pedido (iteração 3); (decidido em 2026-12-09, SAU-P-11) | aprovado |
 
 ## Documentos
 

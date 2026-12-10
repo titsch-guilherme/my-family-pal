@@ -1,14 +1,15 @@
 ---
 id: DS-COMP-STEPPROGRESS
-status: rascunho
+status: aprovado
 deriva_de: [05-design/design-system/README, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
+aprovado_em: 2026-12-10
 ---
 
 # StepProgress
 
-Barra de progresso **segmentada** da sessão guiada: um segmento por exercício, com o atual em destaque. Cada segmento é um botão que leva ao exercício (`RF-SAU-EXECUCAO-005`). Diferente do [ProgressBar](../../3-aprovado/ProgressBar/README.md), que mostra uma fração contínua. **Rascunho.**
+Barra de progresso **segmentada** da sessão guiada: um segmento por exercício, com o atual em destaque. Cada segmento é um botão que leva ao exercício (`RF-SAU-EXECUCAO-005`). Diferente do [ProgressBar](../ProgressBar/README.md), que mostra uma fração contínua. **Rascunho.**
 
 Prévia: [`preview.html`](preview.html). Classes `mfp-step-progress`, `__step` (`--done`, `--current`, `--skipped`), `__btn`, `__label` em [`../../mfp-components.css`](../../mfp-components.css) (seção "Treinos").
 

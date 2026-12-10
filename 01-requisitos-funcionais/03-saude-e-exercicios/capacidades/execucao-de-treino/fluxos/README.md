@@ -8,7 +8,7 @@ atualizado: 2026-12-09
 
 # fluxos — execucao-de-treino
 
-Design: [`02-fazer-treino-guiado`](../../../../../05-design/fluxos/1-rascunho/saude-e-exercicios/02-fazer-treino-guiado/README.md).
+Design: [`02-fazer-treino-guiado`](../../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md).
 
 ### FL-SAU-EXECUCAO-01 — Fazer um treino guiado
 
