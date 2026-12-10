@@ -47,7 +47,7 @@ Membro adulto e administrador (os próprios treinos), responsável (treinos do d
 
 ## Relações
 
-- Design (rascunho, 2026-12-09): [`TreinosPlano`](../../../../05-design/telas/2-em-revisao/saude-e-exercicios/TreinosPlano/README.md) e fluxo [`01-montar-plano`](../../../../05-design/fluxos/2-em-revisao/saude-e-exercicios/01-montar-plano/README.md).
+- Design (rascunho, 2026-12-09): [`TreinosPlano`](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) e fluxo [`01-montar-plano`](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/01-montar-plano/README.md).
 - Design arquivado: `05-design/_arquivo/0-prototipo-inicial/Saude.dc.html` (segmento Treinos: plano da semana A/B/C, próximo treino, exercícios, "Iniciar treino", "Editar", "Meus treinos", "Novo treino").
 - Matriz de permissões: `01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio`.
 - **Dado sensível (saúde; dependentes):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.

@@ -415,15 +415,15 @@ class Component extends DCLogic {
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value })
     };
-    const ex = '../../../3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html';
-    const lib = '../../../3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html';
+    const ex = '../ExecucaoTreino/ExecucaoTreino.dc.html';
+    const lib = '../BibliotecaExercicios/BibliotecaExercicios.dc.html';
     const dayLike = ['dia', 'acoes', 'series', 'trocar', 'removido'].indexOf(state) >= 0;
     const overlay = ['acoes', 'series', 'trocar', 'copiar'].indexOf(state) >= 0;
     const guardian = state === 'dependente';
     const who = guardian ? 'theo' : 'me';
     const members = [['me', 'Você', 'G', 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-1', 'visaoGeral'], ['marina', 'Marina', 'M', 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-2', 'visaoGeral'], ['theo', 'Theo', 'T', 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-3', 'dependente']]
       .map(([id, label, initial, avatar, s]) => ({ label, initial, avatar, href: self(s), pressed: String(id === who) }));
-    const goalsF = '../../../3-aprovado/saude-e-exercicios/Objetivos/Objetivos.dc.html', progF = '../../../3-aprovado/saude-e-exercicios/Progresso/Progresso.dc.html';
+    const goalsF = '../Objetivos/Objetivos.dc.html', progF = '../Progresso/Progresso.dc.html';
     const sections = [['Treinos', self(guardian ? 'dependente' : 'visaoGeral'), true], ['Objetivos', go(goalsF, guardian ? 'dependente' : 'lista'), false], ['Medidas', go(progF, guardian ? 'dependente' : 'medidas'), false]]
       .map(([label, href, on]) => ({ label, href, pressed: String(on) }));
     const snacks = { removido: 'Mesa flexora removida do Dia 3.', copiado: 'Plano copiado para Marina. As mudanças daqui em diante não se propagam.' };

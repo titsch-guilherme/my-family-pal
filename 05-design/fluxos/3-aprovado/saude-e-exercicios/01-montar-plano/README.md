@@ -1,11 +1,12 @@
 ---
 id: FLUXO-SAU-01
-status: proposto
+status: aprovado
 modulo: saude-e-exercicios
 telas: [saude-e-exercicios/TreinosPlano, saude-e-exercicios/BibliotecaExercicios, saude-e-exercicios/Objetivos, saude-e-exercicios/Progresso]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/fluxos, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/fluxos, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-10
+aprovado_em: 2026-12-10
 ---
 
 # Fluxo 01. Montar o plano de treino
@@ -13,7 +14,7 @@ atualizado: 2026-12-10
 | | |
 |---|---|
 | Módulo | Saúde e exercícios (treinos) |
-| Telas | [TreinosPlano](../../../../telas/2-em-revisao/saude-e-exercicios/TreinosPlano/README.md) (`vazio`, `visaoGeral`, `dia`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `dependente`), [BibliotecaExercicios](../../../../telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) (`lista`, `filtro`, `trocar`, `vazio`, `criar`, `detalhe`) |
+| Telas | [TreinosPlano](../../../../telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) (`vazio`, `visaoGeral`, `dia`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `dependente`), [BibliotecaExercicios](../../../../telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) (`lista`, `filtro`, `trocar`, `vazio`, `criar`, `detalhe`) |
 | Requisitos | FL-SAU-TREINO-05, FL-SAU-EXERCICIO-01; RF-SAU-TREINO-010 a -016; RF-SAU-EXERCICIO-001 a -003 |
 
 ```

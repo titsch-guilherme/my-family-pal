@@ -4,6 +4,6 @@ Fluxos em elaboração, por módulo (`1-rascunho/<modulo>/<NN-fluxo>/`). Ainda n
 
 Próximos candidatos: cardápio semanal, receitas, alimentos, objetivos e progresso, e a conversa com o assistente.
 
-Em elaboração (treinos, 2026-12-09): [`../2-em-revisao/saude-e-exercicios/01-montar-plano`](../2-em-revisao/saude-e-exercicios/01-montar-plano/README.md) e [`../2-em-revisao/saude-e-exercicios/02-fazer-treino-guiado`](../2-em-revisao/saude-e-exercicios/02-fazer-treino-guiado/README.md).
+Em elaboração (treinos, 2026-12-09): [`../3-aprovado/saude-e-exercicios/01-montar-plano`](../3-aprovado/saude-e-exercicios/01-montar-plano/README.md) e [`../3-aprovado/saude-e-exercicios/02-fazer-treino-guiado`](../3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md).
 
 Em elaboração: [`../3-aprovado/landing-page/01-visitante-ate-o-app`](../3-aprovado/landing-page/01-visitante-ate-o-app/README.md), [`../3-aprovado/landing-page/02-cookies-e-idioma`](../3-aprovado/landing-page/02-cookies-e-idioma/README.md) e [`../3-aprovado/landing-page/03-lista-de-espera`](../3-aprovado/landing-page/03-lista-de-espera/README.md).

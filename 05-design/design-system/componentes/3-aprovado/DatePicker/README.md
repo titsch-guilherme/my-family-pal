@@ -1,14 +1,15 @@
 ---
 id: DS-COMP-DATEPICKER
-status: proposto
+status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/design-system/internacionalizacao.md, 05-design/design-system/componentes/3-aprovado/Field/README.md, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos]
 afeta: [app-android, app-ios, web-app, web-admin-app]
 atualizado: 2026-12-10
+aprovado_em: 2026-12-10
 ---
 
 # DatePicker
 
-Escolha de **uma data**: um campo com a aparência do [Field](../../3-aprovado/Field/README.md) que abre um calendário do mês, com atalhos ("Hoje", "Ontem", "Em 3 meses"), limites (sem datas futuras num registro, só datas futuras num prazo) e a opção de digitar a data. Criado a pedido do responsável em 2026-12-10. **Em revisão.**
+Escolha de **uma data**: um campo com a aparência do [Field](../Field/README.md) que abre um calendário do mês, com atalhos ("Hoje", "Ontem", "Em 3 meses"), limites (sem datas futuras num registro, só datas futuras num prazo) e a opção de digitar a data. Criado a pedido do responsável em 2026-12-10. **Em revisão.**
 
 Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes `mfp-date-field__*`, `mfp-calendar__*` e `mfp-date-popover` em [`../../mfp-components.css`](../../mfp-components.css).
 
@@ -19,7 +20,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes `m
 | Data de um registro (medida, avaliação, treino feito em outro dia), quase sempre hoje ou dias recentes | DatePicker com "Hoje" e "Ontem" e o limite `max = hoje` |
 | Prazo de um objetivo, data no futuro | DatePicker com `min = amanhã` e atalhos em meses |
 | Data distante (nascimento do dependente) | DatePicker abrindo em mês e ano, ou digitando |
-| Período de um gráfico (2 meses, 6 meses, 1 ano) | [SegmentedControl](../../3-aprovado/SegmentedControl/README.md), não DatePicker |
+| Período de um gráfico (2 meses, 6 meses, 1 ano) | [SegmentedControl](../SegmentedControl/README.md), não DatePicker |
 | Intervalo de datas (de/até) | Fora deste componente por enquanto; sem caso nos requisitos atuais |
 
 ## Anatomia
@@ -51,7 +52,7 @@ Data do registro                          ← __label do Field
 
 | Variante | Onde | Comportamento |
 |---|---|---|
-| Folha | `compact` (celular) | [Sheet](../../3-aprovado/Sheet/README.md) com o calendário; tocar num dia seleciona e "Usar 8 de dezembro" confirma, porque a folha cobre o campo e um toque errado não deve fechar sozinho |
+| Folha | `compact` (celular) | [Sheet](../Sheet/README.md) com o calendário; tocar num dia seleciona e "Usar 8 de dezembro" confirma, porque a folha cobre o campo e um toque errado não deve fechar sozinho |
 | Painel ancorado | `medium`, `expanded`, `large` | `mfp-date-popover` logo abaixo do campo (acima, se não couber); tocar num dia seleciona e fecha |
 | Registro | campos de data de medidas, avaliações e treinos | `max = hoje`, atalhos "Hoje" e "Ontem", abre no mês da data atual do campo |
 | Prazo | prazo de objetivo | `min = amanhã`, atalhos "Em 1 mês", "Em 3 meses", "Em 6 meses" |
@@ -80,7 +81,7 @@ Data do registro                          ← __label do Field
 
 - Grade no padrão de calendário da WAI-ARIA (`role="grid"`, `gridcell`, *roving tabindex*): setas mudam 1 dia ou 1 semana; Home e End vão ao início e ao fim da semana; Page Up e Page Down mudam o mês; Shift + Page Up/Down mudam o ano; Enter ou Espaço escolhem; Esc fecha e devolve o foco ao campo.
 - Cada dia tem rótulo completo ("terça-feira, 8 de dezembro de 2026"), com ", hoje" no dia atual. O título do mês está em `aria-live="polite"`, para anunciar a troca de mês.
-- Hoje e selecionado não dependem só da cor: hoje tem anel e peso 700; selecionado tem fundo cheio e peso 700. Selecionado usa o par da ação primária, já validado no [Button](../../3-aprovado/Button/README.md).
+- Hoje e selecionado não dependem só da cor: hoje tem anel e peso 700; selecionado tem fundo cheio e peso 700. Selecionado usa o par da ação primária, já validado no [Button](../Button/README.md).
 - Datas desativadas ficam focáveis e anunciadas como indisponíveis, e a nota abaixo da grade diz a regra ("Datas futuras não podem ser escolhidas.").
 - Digitar a data é sempre possível (leitores de tela, teclado, datas distantes). O valor digitado passa pelos mesmos limites, com o erro no campo.
 - Com fonte grande, a grade mantém 7 colunas e os dias crescem até 48 px; se não couber, os nomes dos dias passam para uma letra ("d s t q q s s"), com o nome completo em `abbr`.
@@ -109,4 +110,4 @@ Nos apps, o calendário é o do sistema com as cores dos tokens: só os atalhos 
 
 ## Onde usar (próximo passo)
 
-Os campos de data das telas aprovadas usam hoje o `input type="date"` do [Field](../../3-aprovado/Field/README.md): Progresso (data do registro), AvaliacaoCorporal (data da avaliação) e Objetivos (prazo). Trocar esses campos pelo DatePicker e apontar a linha "Data" do Field para este componente são mudanças que levam essas telas e o Field de volta à revisão.
+Os campos de data das telas aprovadas usam hoje o `input type="date"` do [Field](../Field/README.md): Progresso (data do registro), AvaliacaoCorporal (data da avaliação) e Objetivos (prazo). Trocar esses campos pelo DatePicker e apontar a linha "Data" do Field para este componente são mudanças que levam essas telas e o Field de volta à revisão.

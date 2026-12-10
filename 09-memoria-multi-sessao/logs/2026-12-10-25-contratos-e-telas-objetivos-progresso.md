@@ -48,3 +48,7 @@ O responsável aprovou no thread os 4 itens da r05 e pediu dois ajustes: as tela
 - O DatePicker não entra na revisão do módulo enquanto nenhuma tela o usar; adotá-lo em Progresso, AvaliacaoCorporal e Objetivos e apontar a linha "Data" do Field para ele leva essas telas e o Field de volta à revisão.
 - `internacionalizacao.md` diz que a semana começa na segunda em pt-BR; o CLDR diz domingo.
 - Das telas Objetivos e Progresso, "Treinos" volta para o plano de quem usa o app, mesmo com o Theo selecionado.
+
+## Rodada r06 (2026-12-10)
+
+O responsável respondeu "aprovado" à r06 e à apresentação do DatePicker. A TreinosPlano e o fluxo 01 foram registrados e propagados para `3-aprovado`; o fluxo 02 voltou a `3-aprovado` (aprovação mantida, conteúdo igual), e o DatePicker foi para `3-aprovado`. Auditoria: **47 de 47 RFs do módulo 03 prontos para desenvolvimento**. Adotar o DatePicker nas telas com campo de data continua como próximo passo opcional.

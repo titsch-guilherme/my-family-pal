@@ -15,3 +15,7 @@ Depois da auditoria do módulo 03 (32 de 47 RFs bloqueados por contratos CQRS e 
 > todos os items estao aprovados, é preciso revisar as telas de treinos, agor como ha a navegacao por objetivo, e medidas tambem a tela precisa ser ajustada
 >
 > crie um componente de datepicker no design system
+
+## Rodada r06
+
+> aprovado

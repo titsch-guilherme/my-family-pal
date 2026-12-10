@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-10T11:51:52. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-10T12:21:27. Não edite à mão._
 
 ## Prontidão atual (2026-12-10)
 
-**33 de 47 RFs prontos para desenvolvimento (70.2%)**; 3 artefatos bloqueando.
+**47 de 47 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -28,28 +28,25 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-10T11:51:52. Não edite �
 | Pergunta em aberto | 25 | 6 | 0 |
 | ADR | 8 | 8 | 0 |
 | Componente | 25 | 25 | 0 |
-| Tela | 7 | 6 | 0 |
-| Fluxo | 2 | 0 | 0 |
+| Tela | 7 | 7 | 0 |
+| Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
-- Tela TreinosPlano — alterada depois da aprovação (14 RF)
-- Fluxo 01-montar-plano — alterado depois da aprovação (10 RF)
-- Fluxo 02-fazer-treino-guiado — em revisão (10 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-10 | 33 / 47 | 70.2% | 3 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
+| 2026-12-10 | 47 / 47 | 100.0% | 0 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
 | 2026-12-09 | 0 / 45 | 0.0% | 22 | [2026-12-09-auditoria.html](auditorias/2026-12-09-auditoria.html) |
 
 ## Rodadas de revisão
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-10-r06](revisoes/2026-12-10-r06/) | 2026-12-10 | — | — | — | — | — |
-| [2026-12-10-r06](revisoes/2026-12-10-r06/) | 2026-12-10 | — | — | — | — | — |
+| [2026-12-10-r06](revisoes/2026-12-10-r06/) | 2026-12-10 | 2026-12-10 | Guilherme | 2 | 0 | 0 |
+| [2026-12-10-r06](revisoes/2026-12-10-r06/) | 2026-12-10 | 2026-12-10 | Guilherme | 2 | 0 | 0 |
 | [2026-12-10-r05](revisoes/2026-12-10-r05/) | 2026-12-10 | 2026-12-10 | Guilherme | 4 | 0 | 0 |
 | [2026-12-10-r04](revisoes/2026-12-10-r04/) | 2026-12-10 | 2026-12-10 | Guilherme | 1 | 0 | 0 |
 | [2026-12-10-r04](revisoes/2026-12-10-r04/) | 2026-12-10 | 2026-12-10 | Guilherme | 1 | 0 | 0 |
