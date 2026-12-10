@@ -1,0 +1,147 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-10-r01",
+  "gerado_em": "2026-12-10T12:30:39",
+  "exportado_em": "2026-12-10T15:28:49.527Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "MOD:00-compartilhado": {
+      "decisao": "rejeitado",
+      "feedback": "Revisitar com a resposta de APP-P-05",
+      "hash": "bb0129a713eacff5",
+      "tipo": "MOD",
+      "id": "MOD-APP",
+      "titulo": "00-compartilhado"
+    },
+    "CAP:navegacao-principal": {
+      "decisao": "aprovado",
+      "feedback": "Revisitar com a resposta de APP-P-05",
+      "hash": "3d297d0a38a1d16f",
+      "tipo": "CAP",
+      "id": "CAP-APP-NAV",
+      "titulo": "navegacao-principal"
+    },
+    "RF:RF-APP-NAV-001": {
+      "decisao": "rejeitado",
+      "feedback": "Revisitar com a resposta de APP-P-05",
+      "hash": "3270d64dbb3e4b9e",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-001",
+      "titulo": "Cinco destinos principais, sempre na mesma ordem"
+    },
+    "RF:RF-APP-NAV-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8c968d5858787216",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-002",
+      "titulo": "Forma da navegação pela largura da janela"
+    },
+    "RF:RF-APP-NAV-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "490cdc118c485ae1",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-003",
+      "titulo": "Trocar de destino sem perder o lugar"
+    },
+    "RF:RF-APP-NAV-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9d2aa95759c838d7",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-004",
+      "titulo": "Destino atual visível e anunciado"
+    },
+    "RF:RF-APP-NAV-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9ef07a6a02b73625",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-005",
+      "titulo": "Onde a navegação aparece e onde some"
+    },
+    "RF:RF-APP-NAV-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0869c5cefb772064",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-006",
+      "titulo": "Selo de atenção num destino"
+    },
+    "RF:RF-APP-NAV-007": {
+      "decisao": "rejeitado",
+      "feedback": "Incluir cenarios para a navegação de back(browser, android) quando o usuário tocar no back ele volta para a sub-seçao anterior, a navegaçao principal so responde se o usário estiver na primeira sub-seçao aberta",
+      "hash": "8f103da3fe1b1c97",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-007",
+      "titulo": "Seções dentro de um destino"
+    },
+    "RF:RF-APP-NAV-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cbcaa365c3320001",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-008",
+      "titulo": "Mesma navegação para o dependente"
+    },
+    "RF:RF-APP-NAV-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1da8f445216c7298",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-009",
+      "titulo": "Endereços no navegador e \"voltar\""
+    },
+    "PQ:APP-P-01": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b594caf277805ce7",
+      "tipo": "PQ",
+      "id": "APP-P-01",
+      "titulo": "O que acontece ao tocar no destino que já está ativo?"
+    },
+    "PQ:APP-P-02": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f8df8ca4b79f12fa",
+      "tipo": "PQ",
+      "id": "APP-P-02",
+      "titulo": "O \"voltar\" do Android na tela raiz de um destino fecha o app ou leva ao Início?"
+    },
+    "PQ:APP-P-03": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a5a18dfa950d5e60",
+      "tipo": "PQ",
+      "id": "APP-P-03",
+      "titulo": "Alimentação tem seções, como Saúde? Quais e em que ordem?"
+    },
+    "PQ:APP-P-04": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8c6401dd9cb99acc",
+      "tipo": "PQ",
+      "id": "APP-P-04",
+      "titulo": "Qual o endereço de cada destino no `web-app`? Alimentação e Saúde têm rota própria?"
+    },
+    "PQ:APP-P-05": {
+      "decisao": "rejeitado",
+      "feedback": "ter uma configuração de ordenação na barra de navegaçao com item \"... more\" \nLinckar com customizaçao de atalhos na tela de inicio",
+      "hash": "324dc2824b391782",
+      "tipo": "PQ",
+      "id": "APP-P-05",
+      "titulo": "Onde entram os módulos futuros (calendário, tarefas, tarefas domésticas, medicação, plano de estudo, finanças), já que a barra tem cinco lugares?"
+    },
+    "PQ:APP-P-06": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c3b3101bba14e04d",
+      "tipo": "PQ",
+      "id": "APP-P-06",
+      "titulo": "Onde ficam o próprio perfil e a conta (sair, excluir conta, idioma)?"
+    }
+  }
+}

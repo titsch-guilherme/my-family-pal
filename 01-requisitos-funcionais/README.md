@@ -3,7 +3,7 @@ id: RF-README
 status: aprovado
 deriva_de: [00-visao/README.md, 00-visao/roadmap/README.md]
 afeta: [02-requisitos-nao-funcionais, 03-arquitetura, 04-componentes, 06-qualidade]
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -25,6 +25,7 @@ Regras:
 - Capacidades que tratam dados sensíveis (saúde, medicação, finanças, dependentes) apontam para [`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`](../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md).
 - Termos seguem o [`glossario`](../00-visao/glossario/README.md).
 - **URLs em inglês (HARD):** todo endereço citado num requisito (rota, slug, âncora, deep link, endpoint) é escrito em inglês, com en-US como idioma primário: `/features/`, `/privacy/`, `/delete-account/`, nunca `/recursos/` ou `/privacidade/`. A versão pt-BR de uma página pública usa o prefixo `/pt-br/` com os mesmos slugs. Endereços que dependem do ambiente usam `{domínio do ambiente}` (`my-family-pal.com` em prod, `dev.my-family-pal.com` em dev). Textos de interface, histórias e regras seguem em português, e o pt-BR é só um idioma de apresentação (`RNF-I18N-010`, `RNF-MANUT-015`, `AGENTS.md`).
+- **Requisito que vale para o app inteiro** (Android, iOS e `web-app`) e não pertence a um módulo de negócio, como a navegação principal, fica em [`00-compartilhado`](00-compartilhado/README.md) (sigla `APP`). Um módulo de negócio aponta para o `RF-APP-*` em vez de repetir o requisito, e só descreve o que é próprio dele.
 - Novo módulo: copie [`_template-modulo`](_template-modulo/README.md) com o próximo número livre e registre-o na tabela abaixo.
 
 ## Alterar um requisito já implementado ou validado
@@ -44,12 +45,14 @@ Um RF com registro em [`06-qualidade/validacoes`](../06-qualidade/validacoes/REA
 
 | Pasta | Módulo | Capacidades | Fase do roadmap |
 |---|---|---|---|
+| [`00-compartilhado`](00-compartilhado/README.md) | Requisitos genéricos do app, que todo módulo precisa conhecer (transversal; sigla `APP`) | navegação principal (destinos, barra/rail/gaveta, seções, endereços e voltar) | VIS-FASE-0 |
 | [`01-identidade-e-familia`](01-identidade-e-familia/README.md) | Identidade e família (transversal) | autenticação Google, gestão de família, cadastro de membros (inclui perfil gerenciado de dependente), convites | VIS-FASE-0 |
 | [`02-alimentacao`](02-alimentacao/README.md) | Alimentação | cardápio semanal, catálogo de receitas, catálogo de alimentos, macros por membro | VIS-FASE-1 |
 | [`03-saude-e-exercicios`](03-saude-e-exercicios/README.md) | Saúde e exercícios | treinos, objetivos, progresso | VIS-FASE-2 |
 | [`04-assistente-ia`](04-assistente-ia/README.md) | Assistente (transversal) | conversação, catálogo de ferramentas, confirmações e limites | VIS-FASE-0 em diante |
 | [`05-backoffice`](05-backoffice/README.md) | Backoffice (operação do produto) | gestão de usuários e famílias, gestão do catálogo base, monitoramento do assistente | VIS-FASE-0 em diante |
 | [`06-landing-page`](06-landing-page/README.md) | Landing page comercial (`my-family-pal.com`, pública, sem login; módulo aprovado na r01 de 2026-12-08, `conteudo-legal` em retrabalho) | página inicial, recursos, conteúdo legal (privacidade, termos, exclusão de conta), consentimento de cookies, idioma e região, lista de espera (modo de lançamento da landing), página não encontrada | VIS-FASE-0 |
+| [`07-inicio`](07-inicio/README.md) | Início (primeira tela e primeiro destino; sigla `INI`) | primeiros passos da família nova, resumo do dia (aviso que pede ação, próxima refeição, próximo treino, atalho do assistente) | VIS-FASE-0 |
 
 ## Módulos futuros planejados
 
