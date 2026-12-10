@@ -1,0 +1,4 @@
+# Configuração do workspace Maestro (ADR-0044). Rodar a partir de codigo/e2e-mobile.
+# Variáveis passadas com -e: APP_ID (com.myfamilypal.app.dev), PLAT (and|ios), OUT (pasta das capturas).
+flows:
+  - "flows/*/*"

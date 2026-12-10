@@ -43,17 +43,18 @@
 - [ ] Mudou história, cenário, regra, contrato, tela, componente ou fluxo de RF já validado? Saída de `validacao.py impacto` colada abaixo e critérios afetados revalidados (`validacao.py revalidar`) — ou N/A
 - [ ] Documentação atualizada no nível certo, com front matter (`id`, `status`, `deriva_de`, `afeta`, `atualizado`)
 - [ ] Nenhum segredo, token ou dado real de usuário (código, logs, capturas)
-- [ ] Testes locais exigidos pela aplicação executados e **evidência anexada** abaixo
+- [ ] Portão G0: `auditoria_dev.py gate <modulo>` sem bloqueio no último commit e **relatório da auditoria de desenvolvimento** linkado abaixo (ADR-0044)
 
 ## Evidências
 
-<!-- Obrigatória quando há teste com emulador/simulador, Mac/Xcode ou ambiente local. Anexe arquivos arrastando para cá.
-Informe: SHA do commit testado, ferramenta e versão, dispositivo/SO, perfil do ambiente local. Só dados sintéticos. -->
+<!-- PR que implementa RFs: o relatório da auditoria de desenvolvimento (06-qualidade/auditorias-de-desenvolvimento,
+ADR-0044) é a evidência; ele junta testes, capturas, vídeos e a aderência ao protótipo. Anexos avulsos só para o que não
+pertence a um módulo (build de loja, avaliação do assistente, infraestrutura). Só dados sintéticos. -->
 
 - SHA testado:
-- Ferramentas e versões:
-- Resultado:
-- Anexos:
+- Resultado do `gate`:
+- Relatório da auditoria (link ou pasta `--publicar` compactada):
+- Outros anexos (só fora de módulo):
 
 ## Como testar
 

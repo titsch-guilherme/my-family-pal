@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-010][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-006] membro-adulto"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Administrador vê o perfil de um membro adulto
+# Tela PerfilAdulto · estado adminVeMembro · como chegar: Família → membro adulto ativo
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Marina"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/${PLAT}-membro-adulto-compact

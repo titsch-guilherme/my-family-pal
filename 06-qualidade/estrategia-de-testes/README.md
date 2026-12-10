@@ -3,7 +3,7 @@ id: QUAL-ESTRATEGIA-TESTES
 status: rascunho
 deriva_de: [02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/09-modulos-e-camadas/README.md, 07-devops/ci-cd/README.md]
 afeta: [codigo, .github, codigo/ambiente-local, 07-devops/ci-cd, 06-qualidade/rastreabilidade, 06-qualidade/validacoes]
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Estratégia de testes
@@ -35,7 +35,7 @@ Define **o que** se testa em cada tipo de componente, **onde** cada teste roda (
 | Adaptadores e UI | Compose UI test na JVM (Robolectric) | Swift Testing + ViewInspector/snapshot (proposta) | Vitest + Testing Library | Vitest + `fastify.inject()` (rotas, erros RFC 9457, cabeçalhos); adaptadores DynamoDB com emulador/mocks |
 | Arquitetura (regras R1–R6 de [`09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras), RNF-MANUT-010) | `./gradlew verifyArchitecture` (task Gradle própria; sem Konsist) | `scripts/verify.sh` (manifests + imports por pasta) | Teste Vitest de imports e `package.json` (`pnpm --filter <app> lint`; sem ESLint por causa do TS 7) | Teste Vitest `tests/architecture.test.ts` em `pnpm test`; serviço não depende de outro serviço |
 | Contrato | Cliente contra `codigo/contratos` | Idem | Cliente contra os schemas + **contrato de remotes MF** (2.2) | Provedor contra os schemas (2.5) |
-| Ponta a ponta | Compose/Espresso instrumentado em emulador (**local**, evidência no PR) | XCUITest em simulador (**local**, evidência no PR) | Playwright (CI headless; `dev` após deploy; local na mudança transversal) | Ambiente local (mudança transversal) e integração em `dev` |
+| Ponta a ponta | **Maestro** em emulador (`codigo/e2e-mobile`, **local**, no relatório da auditoria) | **Maestro** em simulador (**local**, no relatório da auditoria) | Playwright (CI headless; `dev` após deploy; local na mudança transversal) | Ambiente local (mudança transversal) e integração em `dev` |
 | Onde roda | CI Linux: unidade, Compose na JVM, arquitetura, lint, build debug. Local: instrumentados, benchmark, build de loja | CI Linux: regras e pacotes compatíveis com Linux (se houver). Local (Mac): `verify.sh`, `xcodebuild`, testes, build de loja | CI | CI (com DynamoDB Local no runner); `dev` |
 
 
@@ -48,7 +48,7 @@ Coluna **Onde**: `CI` = workflow `ci-app-android`/`ci-app-ios` em runner Linux; 
 | Unidade (domínio, casos de uso, view models) | JUnit + kotlinx-coroutines-test + Turbine (fakes das portas; MockK só onde um fake não couber) | CI | Swift Testing (`scripts/verify.sh`) | Local; CI só para pacotes compatíveis com Linux, se houver |
 | Arquitetura (módulos e camadas) | `./gradlew verifyArchitecture`: `:feature:*` não depende de `:feature:*`; `domain`/`application` sem Android/Compose/Ktor/Hilt (ADR-0031) | CI | Regras de `scripts/verify.sh`: manifests das features só com `../../Core` e `import` por camada (ADR-0031) | CI (parte em shell) e local |
 | Lint e build | Android Lint; `assembleDevDebug` | CI | Lint de Swift (proposta); `generate-project.sh` + `xcodebuild` `Dev`/`Prod` | CI (lint); local (build) |
-| Componentes de UI e tokens | Compose UI tests na JVM (Robolectric); capturas Roborazzi (proposta) | CI | Previews renderizados pelo MCP do Xcode; snapshot de SwiftUI (proposta) | Local |
+| Componentes de UI e tokens | Compose UI tests na JVM (Robolectric); capturas **Roborazzi** por estado de tela (ADR-0044) | CI | Previews renderizados pelo MCP do Xcode; capturas **swift-snapshot-testing** por estado de tela (ADR-0044) | Local |
 | Dark mode e escala de fonte | Capturas por tema e escala máxima na JVM (RNF-USAB-003/005) | CI | Idem, com Dynamic Type (RNF-IOS-USAB-002) | Local |
 | Tablet, foldable e janela | Capturas por classe de largura na JVM; emulador de tablet/dobrável (Gradle Managed Devices) para postura e mudança de configuração (RNF-USAB-007, ADR-0028) | CI (capturas); local (emulador) | Simulador iPhone/iPad, Split View/Slide Over | Local |
 | Contrato (cliente) | Cliente validado contra `codigo/contratos` | CI | Idem | Local (CI se compatível com Linux) |
@@ -166,19 +166,22 @@ Jornadas E2E mínimas da Fase 0 (todas derivadas dos RF): (1) primeiro login e c
 
 O [ambiente local completo](../../codigo/ambiente-local/README.md) ([ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)) sobe serviços (processos Node), `api-agente` (LLM `mock` ou `dev`), frontends (dev servers), DynamoDB Local, ElasticMQ, um roteador de eventos e um emissor OIDC local com personas sintéticas, atrás de uma borda local com o mesmo mapa de paths do domínio real. É o back-end dos testes com dispositivo e das mudanças transversais. O que ele **não** reproduz (IAM, API Gateway, CloudFront/WAF, runtime Lambda/AgentCore, semântica exata de eventos, links universais, telemetria, desempenho) continua no portão G2 em `dev`.
 
-### 3.2 Evidências no PR
+### 3.2 Evidências no PR: o relatório da auditoria de desenvolvimento
 
-Regra completa: [ADR-0036 §7](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#7-evidências-no-pr). Resumo:
+Decisão do responsável (2026-12-10, [ADR-0044](../../03-arquitetura/01-sistema/02-decisoes-adr/0044-gate-de-auditoria-e-evidencias-moveis-automatizadas.md)): a evidência de um PR que implementa RFs é **um único relatório por módulo**, o da [auditoria de desenvolvimento](../auditorias-de-desenvolvimento/README.md), gerado pelo **portão G0** antes de abrir o PR. Ele substitui as capturas, vídeos e relatórios de teste avulsos que a ADR-0036 §7 pedia como anexos.
 
-| Teste local | Evidência mínima |
+| O que o relatório mostra | De onde vem |
 |---|---|
-| Android em emulador (Gradle Managed Devices) | Relatório HTML compactado (`app/build/reports/androidTests/managedDevice/...`), dispositivos e APIs, capturas (claro/escuro, celular/tablet) com `adb`, vídeo do fluxo novo |
-| iOS em simulador | Resumo dos testes devolvido pelo **MCP do Xcode** ou `.xcresult` compactado, versões do Xcode e do simulador, capturas (claro/escuro, iPhone/iPad, Dynamic Type) ou previews renderizados, vídeo do fluxo novo |
-| Ambiente local (transversal) | Perfil e componentes que subiram, fluxo verificado (saída das chamadas, logs), personas usadas |
-| Avaliação do assistente com `--llm dev` | Relatório da suíte (acerto por categoria, casos críticos, custo, latência) |
-| Build de loja | Versão/build, confirmação da faixa interna/TestFlight, mapeamento/dSYM enviado |
+| Testes de cada componente afetado, por RF (unidade, contrato, Compose na JVM, Swift Testing, Vitest) | Suítes da `config.json` do módulo (`testes --executar`), JUnit em `_local/testes/` |
+| Capturas de estado de tela nativas (tamanhos de tela, claro e escuro) | Roborazzi (Android, JVM) e swift-snapshot-testing (iOS, simulador), importados pelo nome |
+| Fluxos ponta a ponta nos apps, com captura e vídeo | Maestro em emulador e simulador ([`codigo/e2e-mobile`](../../codigo/e2e-mobile/README.md)) |
+| Capturas e vídeos do web | Playwright pelo `roteiro-de-captura.json` (`capturar-web.cjs`) |
+| Aderência de cada captura ao protótipo aprovado, com limiar mínimo | `comparar-design.cjs` (protótipo de `05-design/telas` × captura; `aderencia_minima` na `config.json`) |
+| Registro de validação, base e ⚠ revalidar, specs | `06-qualidade/validacoes`, `11-especificacoes` |
 
-Toda evidência traz o **SHA testado** e as versões das ferramentas, usa só dados sintéticos e fica **anexada ao PR** (não é versionada). Commit novo que altere o app exige evidência nova. Cada rodada vira uma linha de execução no [registro de validação](../validacoes/README.md) do RF, com o SHA, o resumo do resultado e o link para o PR. A [matriz](../rastreabilidade/README.md#onde-ficam-as-evidências) aponta para o registro.
+O relatório traz o **SHA testado**, a máquina e as versões; usa só dados sintéticos; os binários ficam em `_local/` (fora do git) e seguem na publicação do relatório (`--publicar`). Commit novo que altere o app exige rodar o G0 de novo (o `gate` acusa resultado e captura velhos). Cada rodada vira uma linha de execução no [registro de validação](../validacoes/README.md) do RF, com o link do relatório.
+
+Fora de módulo, a evidência continua no template: build de loja (versão/build, faixa interna/TestFlight, mapeamento/dSYM), avaliação do assistente com `--llm dev` (acerto por categoria, casos críticos, custo, latência) e mudança só de infraestrutura.
 
 ### 3.3 Definition of Done: templates de PR
 
@@ -191,7 +194,8 @@ Alinhados a [`07-devops/ci-cd`](../../07-devops/ci-cd/README.md), ao ADR-0009 e 
 | Portão | Posição | Critério para passar | Bloqueia |
 |---|---|---|---|
 | G1 — Pull request (CI) | Antes do merge | Job `resultado` verde em todos os `ci-<componente>.yml` afetados: unidade; **testes de arquitetura** (RNF-MANUT-010); **toolchain e lockfile** (RNF-MANUT-011); **contrato de remotes MF**; cobertura do domínio >= limiar; **contratos** (validade e retrocompatibilidade); adaptadores contra DynamoDB Local; `cdk synth` + `cdk-nag` + snapshot; gitleaks; dependências sem vulnerabilidade crítica; axe/Lighthouse CI nos web; capturas de UI na JVM (Android); tamanho de bundle; links e front matter (`ci-docs`) | Merge |
-| G1L — Pull request (local) | Antes do merge | Template da aplicação preenchido (Definition of Done) e **evidências anexadas**: instrumentados Android (API 30 e atual), testes iOS no simulador (iOS 26 e atual; MCP do Xcode ou `xcodebuild`), acessibilidade/dark mode/tablet quando há UI, fluxo transversal no ambiente local quando aplicável (RNF-MANUT-014) | Aprovação do revisor |
+| G0 — Antes de abrir o PR (local) | Máquina do desenvolvedor | `auditoria_dev.py gate <modulo>` sem bloqueio para os RFs que o diff toca: testes dos componentes afetados passando e gerados no código atual; registro de validação sem erro nem ⚠ revalidar; capturas do roteiro (nativas, Maestro, Playwright) atualizadas em cada plataforma de UI afetada; **aderência ao protótipo ≥ limiar** em cada captura (ADR-0044) | Abertura do PR |
+| G1L — Pull request (local) | Antes do merge | Template da aplicação preenchido (Definition of Done), **resultado do G0 e link do relatório da auditoria de desenvolvimento** no último commit; instrumentados Android (API 30 e atual) e iOS no simulador (iOS 26 e atual) cobertos pelas suítes do relatório; fluxo transversal no ambiente local quando aplicável (RNF-MANUT-014) | Aprovação do revisor |
 | G2 — Pós-deploy em `dev` | Após o merge (`deploy-dev.yml`) | Fumaça; integração e autorização; E2E web; segurança de borda; **avaliação do assistente** com o modelo real (limiares do [conjunto de avaliação](../avaliacao-do-assistente/README.md)); sintéticos | Promoção a `prod` |
 | G3 — Aprovação para `prod` | Antes do deploy em prod (`deploy-prod.yml`) | G2 verde no mesmo SHA; todo RF da entrega com [registro de validação](../validacoes/README.md) em `verificado em dev` (nenhum em `NI`, `EA`, `REG` ou `⚠ revalidar`) e `validacao.py verificar --estrito` sem erro; change set do CloudFormation revisado (GitHub Environment `prod`); checklist de privacidade quando há dado pessoal novo | Deploy em `prod` |
 | G4 — Deploy gradual em `prod` | Durante o deploy | Canário 10% por 5 a 10 min sem alarme de erro/latência | Rollback automático |

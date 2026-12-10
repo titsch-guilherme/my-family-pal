@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Seu perfil: Sair da conta e Excluir conta
+# Tela PerfilAdulto · estado semFamilia · como chegar: Avatar/Seu perfil
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Seu perfil"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/${PLAT}-perfil-proprio-compact

@@ -1,5 +1,6 @@
 {
-  "descricao": "Suítes que provam o módulo 01. `{saida}` é o XML JUnit em _local/testes; `resultados` junta vários XML (Gradle, swift test). `requer`: basta um (comando no PATH, arquivo na pasta ou $VARIAVEL).",
+  "descricao": "Suítes que provam o módulo 01. `{saida}` é o XML JUnit em _local/testes; `{saida_dir}` é a pasta da suíte ao lado dele; `resultados` junta vários XML (Gradle, swift test). `requer`: basta um (comando no PATH, arquivo na pasta ou $VARIAVEL). `capturas`: pasta onde a suíte grava imagens e vídeos com o nome <plataforma>-<id do roteiro>-<tamanho>[-escuro], importados no manifesto (ADR-0044). `aderencia_minima`: nota mínima de aderência de cada captura ao protótipo aprovado (comparar-design.cjs).",
+  "aderencia_minima": 0.75,
   "suites": [
     {
       "componente": "servico-identidade-familia",
@@ -51,8 +52,13 @@
         "$ANDROID_HOME",
         "local.properties"
       ],
-      "comando": "./gradlew --console=plain testDevDebugUnitTest testDebugUnitTest :core:common:test :core:contracts:test",
-      "resultados": "**/build/test-results/**/TEST-*.xml"
+      "comando": "./gradlew --console=plain testDevDebugUnitTest testDebugUnitTest :core:common:test :core:contracts:test -Proborazzi.test.record=true",
+      "resultados": "**/build/test-results/**/TEST-*.xml",
+      "capturas": {
+        "pasta": "feature",
+        "plataforma": "and",
+        "origem": "roborazzi"
+      }
     },
     {
       "componente": "app-ios",
@@ -77,6 +83,42 @@
       "requer": "xcrun",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "snapshots",
+      "pasta": "codigo/apps/app-ios",
+      "requer": "xcrun",
+      "comando": "scripts/snapshots.sh {saida_dir} {saida}",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "ios",
+        "origem": "swift-snapshot-testing"
+      }
+    },
+    {
+      "componente": "app-android",
+      "nome": "maestro",
+      "pasta": "codigo/e2e-mobile",
+      "requer": "maestro",
+      "comando": "maestro --platform android test flows/identidade-e-familia --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=and -e OUT={saida_dir} --include-tags=and --format JUNIT --output {saida} --test-output-dir {saida_dir}/depuracao",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "and",
+        "origem": "maestro"
+      }
+    },
+    {
+      "componente": "app-ios",
+      "nome": "maestro",
+      "pasta": "codigo/e2e-mobile",
+      "requer": "maestro",
+      "comando": "maestro --platform ios test flows/identidade-e-familia --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=ios -e OUT={saida_dir} --include-tags=ios --format JUNIT --output {saida} --test-output-dir {saida_dir}/depuracao",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "ios",
+        "origem": "maestro"
+      }
     }
   ]
 }

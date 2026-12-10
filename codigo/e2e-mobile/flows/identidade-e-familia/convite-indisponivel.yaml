@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "[RF-IDF-CONVITE-011] convite-indisponivel"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Convite expirado, usado, cancelado ou inexistente
+# Tela AceitarConvite · estado indisponivel · como chegar: Abrir um link de convite expirado
+- runFlow: ../../subflows/entrar.yaml
+- openLink: "https://dev.my-family-pal.com/invite/token-ana-00000000000000000"
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/${PLAT}-convite-indisponivel-compact

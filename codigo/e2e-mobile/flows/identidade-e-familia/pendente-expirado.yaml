@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "[RF-IDF-CONVITE-008][RF-IDF-CONVITE-005] pendente-expirado"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Convite expirado: gerar novo convite sem recadastrar
+# Tela MembroPendente · estado expirado · como chegar: Família → membro pendente com convite expirado
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Ana"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/${PLAT}-pendente-expirado-compact

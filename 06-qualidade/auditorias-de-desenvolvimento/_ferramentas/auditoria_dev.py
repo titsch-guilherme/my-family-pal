@@ -139,7 +139,11 @@ def cmd_testes(a) -> None:
             if s.get("resultados"):   # resultados antigos não entram na execução nova
                 for velho in glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True):
                     os.remove(velho)
-            cmd = s["comando"].replace("{saida}", arq)
+            pasta_saida = arq[:-4]   # pasta da suíte em _local/testes (capturas, saída de depuração)
+            if os.path.isdir(pasta_saida):
+                shutil.rmtree(pasta_saida)
+            os.makedirs(pasta_saida, exist_ok=True)
+            cmd = s["comando"].replace("{saida_dir}", pasta_saida).replace("{saida}", arq)
             print(f"▶ {s['componente']}/{s['nome']}: {cmd}")
             r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True)
             if s.get("resultados"):   # Gradle: vários XML; junta num só
@@ -152,6 +156,14 @@ def cmd_testes(a) -> None:
             print(f"  {tot['passou']} passou / {tot['falhou']} falhou / {tot['pulou']} pulou (saída {r.returncode})")
             if r.returncode and not tot["total"]:
                 print("  " + (r.stderr or r.stdout)[-800:].replace("\n", "\n  "))
+            if s.get("capturas"):   # testes de captura nativos e Maestro (ADR-0044)
+                cap = s["capturas"]
+                pasta_caps = cap["pasta"].replace("{saida_dir}", pasta_saida)
+                if not os.path.isabs(pasta_caps):
+                    pasta_caps = os.path.join(R, s["pasta"], pasta_caps)
+                n, ign = importar_capturas(mod, pasta_caps, cap["plataforma"], cap.get("origem", s["nome"]),
+                                           cap.get("dados", "app com adaptadores simulados"))
+                print(f"  capturas importadas: {n}" + (f" (ignoradas, fora da convenção: {', '.join(ign[:5])})" if ign else ""))
     xs = sorted(glob.glob(os.path.join(destino, "*.xml")))
     print(f"\nResultados em {os.path.relpath(destino, R)}: {len(xs)} arquivo(s)")
     for x in xs:
@@ -253,6 +265,15 @@ def carregar_testes(mod: str) -> dict:
 
 # ------------------------------------------------------------------ capturas
 
+def aderencia(mod: str) -> dict:
+    """Resultado do comparar-design.cjs, com o limiar da config.json (`aderencia_minima`, padrão 0,75)."""
+    a = ler_json(f"{pasta_mod(mod)}/aderencia-design.json", {"comparacoes": []})
+    a["limiar"] = float(config(mod).get("aderencia_minima", a.get("limiar", 0.75)))
+    for c in a["comparacoes"]:
+        c["status"] = "ok" if c["aderencia"] >= a["limiar"] else "abaixo"
+    return a
+
+
 def roteiro(mod: str) -> dict:
     return ler_json(f"{pasta_mod(mod)}/roteiro-de-captura.json", {"capturas": []})
 
@@ -265,31 +286,96 @@ def caminho_midia(mod: str, arquivo: str) -> str:
     return os.path.join(R, pasta_mod(mod), LOCAL, "midia", arquivo)
 
 
-def cmd_registrar_captura(a) -> None:
-    mod = rr.resolver_modulo(a.modulo)
-    origem = os.path.abspath(a.arquivo)
-    if not os.path.exists(origem):
-        sys.exit(f"arquivo não encontrado: {a.arquivo}")
-    nome = os.path.basename(origem)
+def registrar(mod: str, origem: str, campos: dict, nome: str | None = None) -> str:
+    """Copia a mídia para _local/midia (com `nome`, se dado) e faz upsert no manifesto."""
+    nome = nome or os.path.basename(origem)
     dest = caminho_midia(mod, nome)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
-    if os.path.abspath(dest) != origem:
+    if os.path.abspath(dest) != os.path.abspath(origem):
         shutil.copy2(origem, dest)
     man = manifesto(mod)
     man["capturas"] = [c for c in man["capturas"] if c["arquivo"] != nome]
     tipo = "video" if nome.lower().endswith((".mp4", ".webm", ".mov")) else "imagem"
     man["capturas"].append({
-        "arquivo": nome, "tipo": tipo, "plataforma": a.plataforma, "tela": a.tela, "estado": a.estado or "",
-        "rfs": [x.strip() for x in a.rfs.split(",") if x.strip()],
-        "criterios": [x.strip() for x in (a.criterios or "").split(",") if x.strip()],
-        "tamanho": a.tamanho or "", "tema": a.tema or "claro", "descricao": a.descricao or "",
-        "roteiro": a.roteiro or "", "dados": a.dados or "", "sha": sha_atual(), "capturado_em": agora(),
-        "origem": a.origem or "manual",
+        "arquivo": nome, "tipo": tipo, "plataforma": campos["plataforma"], "tela": campos["tela"],
+        "estado": campos.get("estado") or "", "rfs": campos.get("rfs") or [], "criterios": campos.get("criterios") or [],
+        "tamanho": campos.get("tamanho") or "", "tema": campos.get("tema") or "claro", "descricao": campos.get("descricao") or "",
+        "roteiro": campos.get("roteiro") or "", "dados": campos.get("dados") or "", "sha": sha_atual(), "capturado_em": agora(),
+        "origem": campos.get("origem") or "manual",
     })
     man["capturas"].sort(key=lambda c: (c["plataforma"], c["tela"], c["arquivo"]))
     man["atualizado"] = agora()
     gravar_json(f"{pasta_mod(mod)}/capturas.json", man)
+    return nome
+
+
+def cmd_registrar_captura(a) -> None:
+    mod = rr.resolver_modulo(a.modulo)
+    origem = os.path.abspath(a.arquivo)
+    if not os.path.exists(origem):
+        sys.exit(f"arquivo não encontrado: {a.arquivo}")
+    nome = registrar(mod, origem, {
+        "plataforma": a.plataforma, "tela": a.tela, "estado": a.estado,
+        "rfs": [x.strip() for x in a.rfs.split(",") if x.strip()],
+        "criterios": [x.strip() for x in (a.criterios or "").split(",") if x.strip()],
+        "tamanho": a.tamanho, "tema": a.tema, "descricao": a.descricao, "roteiro": a.roteiro, "dados": a.dados,
+        "origem": a.origem})
     print(f"registrada: {nome} ({a.plataforma}, {a.tela}, {a.rfs})")
+
+
+TAMANHOS = ("compact", "medium", "expanded", "large")
+ORIGENS_NATIVAS = {"roborazzi", "swift-snapshot-testing"}
+EXT_MIDIA = (".png", ".jpg", ".jpeg", ".mp4", ".webm", ".mov")
+
+
+def casar_roteiro(stem: str, plat: str, itens: list[dict]) -> tuple[dict, str, str] | None:
+    """`<plat>-<id>[-<tamanho>][-escuro]` (ADR-0044) -> (item do roteiro, tamanho, tema)."""
+    resto = stem[len(plat) + 1:] if stem.startswith(plat + "-") else stem
+    if resto.endswith("-nativo"):
+        resto = resto[:-7]
+    tema = "claro"
+    if resto.endswith("-escuro"):
+        resto, tema = resto[:-7], "escuro"
+    tamanho = "compact"
+    for t in TAMANHOS:
+        if resto.endswith("-" + t):
+            resto, tamanho = resto[:-len(t) - 1], t
+            break
+    item = next((i for i in itens if i["id"] == resto), None)
+    return (item, tamanho, tema) if item else None
+
+
+def importar_capturas(mod: str, pasta: str, plat: str, origem: str, dados: str) -> tuple[int, list[str]]:
+    """Registra as mídias de uma pasta (saída de Roborazzi, swift-snapshot-testing ou Maestro) pelo nome."""
+    itens = roteiro(mod).get("capturas", [])
+    n, ignoradas = 0, []
+    for arq in sorted(glob.glob(os.path.join(pasta, "**", "*"), recursive=True)):
+        ext = os.path.splitext(arq)[1].lower()
+        if not os.path.isfile(arq) or ext not in EXT_MIDIA:
+            continue
+        stem = os.path.splitext(os.path.basename(arq))[0]
+        m = casar_roteiro(stem, plat, itens)
+        if not m:
+            ignoradas.append(os.path.basename(arq))
+            continue
+        item, tamanho, tema = m
+        # testes de captura nativos ganham o sufixo -nativo para não sobrescrever o fluxo (Maestro, Playwright)
+        nome = (f"{plat}-{item['id']}-{tamanho}" + ("-escuro" if tema == "escuro" else "")
+                + ("-nativo" if origem in ORIGENS_NATIVAS else "") + ext)
+        registrar(mod, arq, {"plataforma": plat, "tela": item.get("tela", ""), "estado": item.get("estado", ""),
+                             "rfs": item.get("rfs", []), "criterios": item.get("criterios", []), "tamanho": tamanho,
+                             "tema": tema, "descricao": item.get("descricao", ""), "roteiro": item["id"],
+                             "dados": dados, "origem": origem}, nome)
+        n += 1
+    return n, ignoradas
+
+
+def cmd_importar_capturas(a) -> None:
+    mod = rr.resolver_modulo(a.modulo)
+    n, ign = importar_capturas(mod, os.path.abspath(a.pasta), a.plataforma, a.origem, a.dados or "app com adaptadores simulados")
+    print(f"{n} captura(s) importada(s) de {a.pasta}")
+    for x in ign:
+        print(f"  ignorada (nome fora da convenção <plataforma>-<id do roteiro>-<tamanho>[-escuro]): {x}")
 
 
 def cmd_capturas(a) -> None:
@@ -326,6 +412,8 @@ def coletar(mod: str) -> dict:
     man = manifesto(mod)
     rot = roteiro(mod)
     regs = {os.path.basename(p)[:-3]: p for p in val.registros_do_modulo(mod)}
+    ader = aderencia(mod)
+    comp_por_arq = {c["arquivo"]: c for c in ader["comparacoes"]}
     rfs = []
     for r in ctx["rfs"]:
         rid, rf = r["id"], r["rf"]
@@ -400,6 +488,20 @@ def coletar(mod: str) -> dict:
                        "status": NA if not plats_ui else (OK if not faltando else (AVISO if caps else FALHA)),
                        "detalhe": (f"{len(caps)} captura(s)" + (f"; faltam: {', '.join(faltando[:6])}" + ("…" if len(faltando) > 6 else "") if faltando else ""))})
 
+        # 9. Aderência ao design (protótipo aprovado × captura da implementação)
+        imgs = [c for c in caps if c["tipo"] == "imagem" and c.get("roteiro")]
+        comps_d = [comp_por_arq[c["arquivo"]] for c in imgs if c["arquivo"] in comp_por_arq]
+        abaixo = [x for x in comps_d if x["aderencia"] < ader["limiar"]]
+        sem_cmp = [c["arquivo"] for c in imgs if c["arquivo"] not in comp_por_arq]
+        media = sum(x["aderencia"] for x in comps_d) / len(comps_d) if comps_d else 0
+        checks.append({"chave": "design", "rotulo": f"Aderência ao protótipo ≥ {ader['limiar']:.0%} em cada captura",
+                       "status": NA if not plats_ui else (FALHA if abaixo or not comps_d else (AVISO if sem_cmp else OK)),
+                       "detalhe": ("sem comparação (`comparar-design.cjs`)" if not comps_d else
+                                   f"média {media:.0%} em {len(comps_d)} comparação(ões)"
+                                   + (f"; abaixo do limiar: " + ", ".join(f"{x['arquivo']} {x['aderencia']:.0%}" for x in sorted(abaixo, key=lambda x: x["aderencia"])[:4])
+                                      + ("…" if len(abaixo) > 4 else "") if abaixo else "")
+                                   + (f"; {len(sem_cmp)} captura(s) sem comparação" if sem_cmp else ""))})
+
         # Cenários: critérios do registro + testes executados + capturas, por cenário
         cens = []
         for i, (titulo, texto) in enumerate(val.cenarios_texto(rf.get("historia", "")), 1):
@@ -417,6 +519,7 @@ def coletar(mod: str) -> dict:
             "componentes": comps, "plataformas_ui": plats_ui, "telas": telas, "specs": specs,
             "registro": reg_p, "status_teste": st_teste, "execucoes": list((reg or {}).get("execucoes", {}).values()),
             "erros_registro": erros, "avisos_registro": avisos, "testes": exec_rf, "capturas": [c["arquivo"] for c in caps],
+            "design": [x["arquivo"] for x in sorted(comps_d, key=lambda x: x["aderencia"])],
             "cenarios": cens, "checks": checks,
             "veredito": "completo" if veredito == OK else ("não iniciado" if st_teste == "não iniciado" and not n_exec else "parcial"),
         })
@@ -434,7 +537,8 @@ def coletar(mod: str) -> dict:
             d[c["status"]] += 1
     return {"modulo": mod, "titulo": inv.get("titulo", mod), "gerado_em": agora(), "sha": sha_atual(),
             "rfs": rfs, "caps": inv["caps"], "resumo": resumo, "suites": testes["suites"],
-            "capturas": man["capturas"], "roteiro": rot.get("capturas", []), "ambiente": man.get("ambiente", {})}
+            "capturas": man["capturas"], "roteiro": rot.get("capturas", []), "ambiente": man.get("ambiente", {}),
+            "aderencia": ader}
 
 
 # ------------------------------------------------------------------ HTML
@@ -486,6 +590,15 @@ figure.cap .falta{height:260px;display:flex;align-items:center;justify-content:c
 #lb.on{display:flex}#lb img,#lb video{max-width:94vw;max-height:86vh;border-radius:8px;background:#fff}
 #lb p{color:#fff;font-size:13px;margin:0;max-width:90vw;text-align:center}
 .muted{color:var(--muted)}code{font-size:12.5px}
+.trio{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;margin:10px 0;padding:10px 12px}
+.trio.abaixo{border-left-color:var(--fail)}
+.trio-cab{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:13.5px}
+.nota{font-weight:700;border-radius:999px;padding:1px 10px}.nota.ok{background:var(--ok-soft);color:var(--ok)}.nota.abaixo{background:var(--fail-soft);color:var(--fail)}
+.barra{position:relative;display:inline-block;width:140px;height:8px;border-radius:99px;background:var(--na-soft)}
+.barra i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--brand)}
+.barra em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.trio-imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.trio-imgs figure.cap img{height:340px}
 .testes li{font-size:12.5px}.testes li.falhou{color:var(--fail)}.testes li.pulou{color:var(--warn)}
 """
 
@@ -499,6 +612,8 @@ $$('.filtros button[data-v]').forEach(b=>b.onclick=()=>{$$('.filtros button[data
 const q=$('#q');if(q)q.oninput=filtrar;
 function filtrarGal(){const p=($('.filtros button.on[data-p]')||{}).dataset?.p||'todas';$$('#galeria figure.cap').forEach(f=>f.style.display=p==='todas'||f.dataset.p===p?'':'none')}
 $$('.filtros button[data-p]').forEach(b=>b.onclick=()=>{$$('.filtros button[data-p]').forEach(x=>x.classList.toggle('on',x===b));filtrarGal()});
+function filtrarDesign(){const v=($('.filtros button.on[data-dp]')||{}).dataset?.dp||'todas';$$('#trios .trio').forEach(t=>t.style.display=v==='todas'||t.dataset.p===v||(v==='abaixo'&&t.dataset.st==='abaixo')?'':'none')}
+$$('.filtros button[data-dp]').forEach(b=>b.onclick=()=>{$$('.filtros button[data-dp]').forEach(x=>x.classList.toggle('on',x===b));filtrarDesign()});
 const lb=$('#lb');
 document.addEventListener('click',e=>{const f=e.target.closest('figure.cap');if(!f||!f.dataset.src)return;
  const v=f.dataset.tipo==='video';lb.innerHTML=(v?`<video src="${f.dataset.src}" controls autoplay></video>`:`<img src="${f.dataset.src}">`)+`<p>${f.dataset.leg}</p>`;lb.classList.add('on')});
@@ -542,9 +657,30 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
     CAPS_ARQ.clear()
     CAPS_ARQ.update(caps_por_arq)
     href = lambda arq: f"{midia_rel}/{arq}"
+    design_rel = midia_rel[: -len("midia")] + "design" if midia_rel.endswith("midia") else "design"
+    ader = d.get("aderencia") or {"limiar": 0.75, "comparacoes": []}
+    cmp_arq = {c["arquivo"]: c for c in ader["comparacoes"]}
+    n_ok_d = sum(1 for c in ader["comparacoes"] if c["aderencia"] >= ader["limiar"])
+    media_d = (sum(c["aderencia"] for c in ader["comparacoes"]) / len(ader["comparacoes"])) if ader["comparacoes"] else 0
+
+    def trio(c: dict) -> str:
+        """Protótipo × implementação × diferenças, com a nota de aderência."""
+        impl = caps_por_arq.get(c["arquivo"], {"arquivo": c["arquivo"], "tipo": "imagem", "tela": c["tela"], "plataforma": c["plataforma"]})
+        cls = "ok" if c["aderencia"] >= ader["limiar"] else "abaixo"
+        leg = f"{c['tela']} · {c.get('estado', '')} · {ROTULO_PLAT.get(c['plataforma'], c['plataforma'])} · {c.get('tamanho', '')}"
+        def fig(src, rot):
+            return (f'<figure class="cap" data-src="{esc(src)}" data-tipo="imagem" data-leg="{esc(rot + " — " + leg)}">'
+                    f'<img loading="lazy" src="{esc(src)}" alt="{esc(rot)}" onerror="this.outerHTML=\'<div class=falta>arquivo fora do repositório</div>\'">'
+                    f'<figcaption><b>{esc(rot)}</b></figcaption></figure>')
+        return (f'<div class="trio {cls}" data-p="{esc(c["plataforma"])}" data-st="{cls}"><div class="trio-cab"><b>{esc(leg)}</b>'
+                f'<span class="nota {cls}">{c["aderencia"]:.0%}</span>'
+                f'<span class="barra"><i style="width:{c["aderencia"] * 100:.0f}%"></i><em style="left:{ader["limiar"] * 100:.0f}%"></em></span>'
+                f'<span class="muted">estrutura {c["ssim"]:.0%} · cor {c["cor"]:.0%} · <a href="{esc(rr.rel_link(c["prototipo"], saida_dir))}?state={esc(c.get("estado", ""))}&amp;size={esc(c.get("tamanho", ""))}">protótipo</a></span></div>'
+                f'<div class="trio-imgs">{fig(f"{design_rel}/{c["prototipo_img"]}", "Protótipo (05-design)")}'
+                f'{fig(href(c["arquivo"]), "Implementação")}{fig(f"{design_rel}/{c["diff_img"]}", "Diferenças")}</div></div>')
     chaves = [c["chave"] for c in d["rfs"][0]["checks"]] if d["rfs"] else []
     rot_curto = {"requisito": "Requisito", "specs": "Specs", "registro": "Registro", "criterios": "Critérios",
-                 "status_teste": "Status", "base": "Base", "execucao": "Testes", "visual": "Capturas"}
+                 "status_teste": "Status", "base": "Base", "execucao": "Testes", "visual": "Capturas", "design": "Design"}
 
     out = [f'<div class="wrap"><div class="top"><h1>Auditoria de desenvolvimento — {esc(mod)}</h1>',
            f'<p>Gerada em {esc(d["gerado_em"].replace("T", " "))} no commit <code>{esc(d["sha"])}</code>. '
@@ -559,10 +695,11 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
                f'<div class="kpi"><b>{res["nao_iniciados"]}</b><span>RFs não iniciados</span></div>'
                f'<div class="kpi"><b>{res["cenarios_ok"]}/{res["cenarios"]}</b><span>cenários Gherkin com teste passando em todas as plataformas</span></div>'
                f'<div class="kpi"><b>{tot_t["passou"]}</b><span>testes passaram ({tot_t["falhou"]} falharam, {tot_t["pulou"]} pulados) em {len(d["suites"])} suítes</span></div>'
+               f'<div class="kpi"><b>{n_ok_d}/{len(ader["comparacoes"])}</b><span>capturas com aderência ao protótipo ≥ {ader["limiar"]:.0%} (média {media_d:.0%})</span></div>'
                f'<div class="kpi"><b>{len(d["capturas"])}</b><span>capturas e vídeos ({", ".join(f"{ROTULO_PLAT[p]} {sum(1 for c in d["capturas"] if c["plataforma"] == p)}" for p in ROTULO_PLAT)})</span></div>'
                '</div>')
     out.append('<nav class="tabs"><button class="on" data-aba="matriz">Visão geral</button><button data-aba="rfs">RFs e histórias</button>'
-               '<button data-aba="galeria-aba">Capturas e vídeos</button><button data-aba="testes">Execuções de teste</button>'
+               '<button data-aba="galeria-aba">Capturas e vídeos</button><button data-aba="design">Design × implementação</button><button data-aba="testes">Execuções de teste</button>'
                '<button data-aba="como">Como ler</button></nav>')
 
     # --- Visão geral
@@ -645,6 +782,10 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
                 out.append(f'<p><b>{esc(ROTULO_COMP.get(comp, comp))}</b> — {sum(1 for t in ts if t["status"] == "passou")}/{len(ts)} passaram</p><ul class="testes">')
                 out += [f'<li class="{t["status"]}">{"✓" if t["status"] == "passou" else ("✗" if t["status"] == "falhou" else "–")} {esc(t["nome"])}</li>' for t in ts]
                 out.append('</ul>')
+        # aderência ao design
+        if r.get("design"):
+            out.append(f'<h3>Design × implementação ({len(r["design"])}; limiar {ader["limiar"]:.0%})</h3>'
+                       + "".join(trio(cmp_arq[a]) for a in r["design"] if a in cmp_arq))
         # capturas do RF
         caps = [caps_por_arq[a] for a in r["capturas"] if a in caps_por_arq]
         out.append(f'<h3>Capturas e vídeos ({len(caps)})</h3>')
@@ -676,6 +817,21 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
         out.append('</table>')
     out.append('</div></section>')
 
+    # --- Design × implementação
+    out.append(f'<section class="aba" id="design"><h2>Aderência ao protótipo aprovado</h2>'
+               f'<p>Cada captura da implementação ao lado do protótipo de <code>05-design/telas</code> no mesmo estado, tamanho e tema, '
+               f'com o mapa de diferenças (vermelho: regiões que divergem). Limiar mínimo: <b>{ader["limiar"]:.0%}</b> '
+               f'(<code>aderencia_minima</code> na <code>config.json</code> do módulo). {n_ok_d} de {len(ader["comparacoes"])} acima; média {media_d:.0%}.</p>'
+               f'<p class="muted">Método: {esc(ader.get("metodo", ""))}. Gerado por <code>{PASTA}/_ferramentas/comparar-design.cjs</code>.</p>'
+               '<div class="filtros"><button class="on" data-dp="todas">Todas</button>'
+               + "".join(f'<button data-dp="{p}">{r}</button>' for p, r in ROTULO_PLAT.items())
+               + '<button data-dp="abaixo">Abaixo do limiar</button></div><div id="trios">')
+    if not ader["comparacoes"]:
+        out.append('<p class="muted">Sem comparações: rode <code>comparar-design.cjs &lt;modulo&gt;</code>.</p>')
+    for c in sorted(ader["comparacoes"], key=lambda x: (x["aderencia"], x["arquivo"])):
+        out.append(trio(c))
+    out.append('</div></section>')
+
     # --- Execuções
     out.append('<section class="aba" id="testes"><h2>Suítes executadas para esta auditoria</h2><table class="mx"><tr><th>Componente</th><th>Suíte</th>'
                '<th class="c">Passou</th><th class="c">Falhou</th><th class="c">Pulou</th><th>Commit</th><th>Quando</th><th>Máquina</th></tr>')
@@ -697,7 +853,9 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
                '<li><b>Status</b>: <code>status_teste</code> é <code>automatizado</code> ou acima.</li>'
                '<li><b>Base</b>: a base validada está fechada e nada mudou depois (sem ⚠ revalidar).</li>'
                '<li><b>Testes</b>: nesta auditoria, os testes que citam o RF rodaram em cada componente e passaram.</li>'
-               '<li><b>Capturas</b>: cada tela do RF tem captura em cada plataforma de interface do RF.</li></ol>'
+               '<li><b>Capturas</b>: cada tela do RF tem captura em cada plataforma de interface do RF.</li>'
+               f'<li><b>Design</b>: cada captura tem aderência ao protótipo aprovado de pelo menos {ader["limiar"]:.0%} '
+               '(70% estrutura, SSIM da luminância; 30% cor, histogramas RGB).</li></ol>'
                '<p>Verde: ok · amarelo: parcial · vermelho: falta · cinza: não se aplica. “Não iniciado”: sem registro e sem teste executado.</p>'
                '<p>As capturas vêm do roteiro versionado (<code>roteiro-de-captura.json</code>) e do manifesto (<code>capturas.json</code>), '
                'com o commit e os dados usados. Dados sempre sintéticos.</p></section>')
@@ -742,7 +900,9 @@ def cmd_auditar(a) -> None:
     print(f"Auditoria de desenvolvimento — {mod} ({d['sha']})")
     print(f"  RFs completos: {res['completos']}/{res['total']} · parciais: {res['parciais']} · não iniciados: {res['nao_iniciados']}")
     print(f"  Cenários com teste passando em todas as plataformas: {res['cenarios_ok']}/{res['cenarios']}")
-    print(f"  Suítes: {len(d['suites'])} · capturas: {len(d['capturas'])}")
+    ad = d["aderencia"]
+    print(f"  Suítes: {len(d['suites'])} · capturas: {len(d['capturas'])} · aderência ao design ≥ {ad['limiar']:.0%}: "
+          f"{sum(1 for c in ad['comparacoes'] if c['aderencia'] >= ad['limiar'])}/{len(ad['comparacoes'])}")
     for k, v in res["por_check"].items():
         print(f"  - {v['rotulo']}: ok {v[OK]} · parcial {v[AVISO]} · falta {v[FALHA]} · n/a {v[NA]}")
     print(f"\nRelatório: {html_p}")
@@ -761,7 +921,151 @@ def cmd_auditar(a) -> None:
             if os.path.exists(src):
                 shutil.copy2(src, os.path.join(dest, "midia", c["arquivo"]))
                 n += 1
-        print(f"Publicação: {dest}/index.html + {n} mídia(s) em midia/")
+        os.makedirs(os.path.join(dest, "design"), exist_ok=True)
+        for c in d["aderencia"]["comparacoes"]:
+            for k in ("prototipo_img", "diff_img"):
+                src = os.path.join(R, pasta_mod(mod), LOCAL, "design", c[k])
+                if os.path.exists(src):
+                    shutil.copy2(src, os.path.join(dest, "design", c[k]))
+        print(f"Publicação: {dest}/index.html + {n} mídia(s) em midia/ + comparações em design/")
+
+
+# ------------------------------------------------------------------ portão G0 (ADR-0044)
+
+RAIZ_COMP = {"app-android": "codigo/apps/app-android", "app-ios": "codigo/apps/app-ios", "web-app": "codigo/apps/web-app",
+             "landing-page": "codigo/apps/landing-page", "web-admin-app": "codigo/apps/web-admin-app",
+             "api-agente": "codigo/servicos/api-agente"}
+RAIZ_PLAT = {"web": ["codigo/apps/web-app", "codigo/pacotes/ui-web"], "and": ["codigo/apps/app-android"],
+             "ios": ["codigo/apps/app-ios"]}
+
+
+def git(*args: str) -> str:
+    return subprocess.run(["git", *args], cwd=R, capture_output=True, text=True).stdout
+
+
+def pastas_comp(cfg: dict) -> dict[str, set[str]]:
+    out: dict[str, set[str]] = {c: {p} for c, p in RAIZ_COMP.items()}
+    for s in cfg["suites"]:
+        out.setdefault(s["componente"], set()).add(s["pasta"])
+        if s["componente"].startswith("servico-"):
+            out[s["componente"]].add(os.path.dirname(s["pasta"]))
+    return out
+
+
+def mudou_desde(sha: str, pastas) -> bool:
+    """True se alguma pasta mudou entre `sha` e o estado atual (commits ou arquivos não commitados)."""
+    if not sha:
+        return True
+    pastas = [p for p in pastas if os.path.exists(os.path.join(R, p))]
+    if not pastas:
+        return False
+    r = subprocess.run(["git", "diff", "--quiet", sha, "--", *pastas], cwd=R)
+    if r.returncode != 0:
+        return True
+    return bool(git("status", "--porcelain", "--untracked-files=normal", "--", *pastas).strip())
+
+
+def cmd_gate(a) -> None:
+    mod = rr.resolver_modulo(a.modulo)
+    cfg = config(mod)
+    comp_p = pastas_comp(cfg)
+    base = git("merge-base", a.base, "HEAD").strip() or a.base
+    alterados = set(git("diff", "--name-only", base).split()) | {
+        l[3:] for l in git("status", "--porcelain").splitlines() if l[3:]}
+    afetados = sorted(c for c, ps in comp_p.items() if any(f == p or f.startswith(p.rstrip("/") + "/") for f in alterados for p in ps))
+    d = coletar(mod)
+    rfs_mod = {r["id"]: r for r in d["rfs"]}
+    if a.rfs:
+        tocados = [x.strip() for x in a.rfs.split(",") if x.strip()]
+    else:
+        diff = git("diff", "-U0", base)
+        citados = set(RF_ID.findall("\n".join(l for l in diff.splitlines() if l.startswith("+"))))
+        citados |= set(RF_ID.findall(" ".join(alterados)))
+        tocados = sorted(x for x in citados if x in rfs_mod)
+        if not tocados and afetados:
+            tocados = sorted(r["id"] for r in d["rfs"] if set(r["componentes"]) & set(afetados))
+    bloqueios, avisos = [], []
+    head = sha_atual()
+
+    # Suítes dos componentes afetados: existem, passam e são do código atual
+    for s in cfg["suites"]:
+        if s["componente"] not in afetados:
+            continue
+        rot = f"{s['componente']}/{s['nome']}"
+        arq = os.path.join(R, pasta_mod(mod), LOCAL, "testes", f"{s['componente']}__{s['nome']}.xml")
+        if not os.path.exists(arq):
+            bloqueios.append(f"suíte {rot}: sem resultado (rode `testes {mod} --executar --componentes {s['componente']}`)")
+            continue
+        meta = ler_json(os.path.relpath(arq + ".meta.json", R), {})
+        tot = resumo_junit([arq])
+        if tot["falhou"]:
+            bloqueios.append(f"suíte {rot}: {tot['falhou']} teste(s) falhando")
+        if not tot["total"]:
+            bloqueios.append(f"suíte {rot}: resultado vazio (saída {meta.get('codigo_saida')})")
+        if mudou_desde(meta.get("sha", ""), [s["pasta"]]):
+            bloqueios.append(f"suíte {rot}: resultado velho (gerado em {meta.get('sha', '?')}; a pasta mudou depois)")
+
+    # RFs tocados
+    plats_afetadas = {p for p, raizes in RAIZ_PLAT.items() if any(f.startswith(r + "/") for f in alterados for r in raizes)}
+    caps = d["capturas"]
+    cmp_g = {c["arquivo"]: c for c in d["aderencia"]["comparacoes"]}
+    for rid in tocados:
+        r = rfs_mod.get(rid)
+        if not r:
+            avisos.append(f"{rid}: não é do módulo {mod}")
+            continue
+        ck = {c["chave"]: c for c in r["checks"]}
+        if ck["registro"]["status"] == FALHA:
+            bloqueios.append(f"{rid}: registro de validação — {ck['registro']['detalhe']}")
+        if ck["base"]["status"] == FALHA:
+            bloqueios.append(f"{rid}: {ck['base']['detalhe']} (`validacao.py revalidar`)")
+        for c, ts in r["testes"].items():
+            for t in ts:
+                if t["status"] == "falhou":
+                    bloqueios.append(f"{rid}: teste falhando em {ROTULO_COMP.get(c, c)} — {t['nome'][:80]}")
+        for c in r["componentes"]:
+            if c in afetados and not r["testes"].get(c):
+                bloqueios.append(f"{rid}: nenhum teste executado em {ROTULO_COMP.get(c, c)} cita o RF")
+        for item in d["roteiro"]:
+            if rid not in item.get("rfs", []):
+                continue
+            for plat in item.get("plataformas", []):
+                if plat not in plats_afetadas or plat not in r["plataformas_ui"]:
+                    continue
+                cs = [c for c in caps if c.get("roteiro") == item["id"] and c["plataforma"] == plat]
+                if not cs:
+                    bloqueios.append(f"{rid}: falta captura `{item['id']}` ({ROTULO_PLAT[plat]})")
+                elif all(mudou_desde(c.get("sha", ""), RAIZ_PLAT[plat]) for c in cs):
+                    bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) é de antes da última mudança no app")
+                else:
+                    imgs = [c for c in cs if c["tipo"] == "imagem"]
+                    cmp = [cmp_g[c["arquivo"]] for c in imgs if c["arquivo"] in cmp_g]
+                    if imgs and not cmp:
+                        bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) sem comparação com o protótipo (`comparar-design.cjs`)")
+                    for x in cmp:
+                        if x["aderencia"] < d["aderencia"]["limiar"]:
+                            bloqueios.append(f"{rid}: `{x['arquivo']}` com aderência {x['aderencia']:.0%} ao protótipo (mínimo {d['aderencia']['limiar']:.0%})")
+                if cs and all(c.get("origem") in ("adb", "simctl", "manual") for c in cs):
+                    avisos.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) é assistida; automatizar (ADR-0044)")
+
+    bloqueios = list(dict.fromkeys(bloqueios))
+    res = {"modulo": mod, "sha": head, "base": a.base, "data": agora(), "componentes_afetados": afetados,
+           "plataformas_afetadas": sorted(plats_afetadas), "rfs_tocados": tocados,
+           "bloqueios": bloqueios, "avisos": avisos, "passou": not bloqueios}
+    gravar_json(f"{pasta_mod(mod)}/{LOCAL}/gate.json", res)
+    print(f"Portão G0 (auditoria de desenvolvimento) — {mod} @ {head} contra {a.base}")
+    print(f"  componentes afetados: {', '.join(afetados) or 'nenhum'}")
+    print(f"  RFs tocados ({len(tocados)}): {', '.join(tocados) or 'nenhum'}")
+    for b in bloqueios:
+        print(f"  ✗ {b}")
+    for w in avisos:
+        print(f"  ! {w}")
+    if not a.sem_relatorio:
+        a.modulo = mod
+        cmd_auditar(a)
+    print("\nResultado: " + ("PASSOU — pode abrir o PR; anexe ou linke o relatório." if not bloqueios else f"BLOQUEADO ({len(bloqueios)})"))
+    if bloqueios:
+        sys.exit(1)
 
 
 def main() -> None:
@@ -797,6 +1101,20 @@ def main() -> None:
     u.add_argument("modulo")
     u.add_argument("--publicar", help="pasta onde copiar index.html + midia/ para publicar ou anexar ao PR")
     u.set_defaults(f=cmd_auditar)
+    im = sub.add_parser("importar-capturas", help="registra as mídias de uma pasta pelo nome <plataforma>-<id>-<tamanho>[-escuro]")
+    im.add_argument("modulo")
+    im.add_argument("--pasta", required=True)
+    im.add_argument("--plataforma", required=True, choices=sorted(ROTULO_PLAT))
+    im.add_argument("--origem", required=True, help="roborazzi, swift-snapshot-testing, maestro, playwright…")
+    im.add_argument("--dados")
+    im.set_defaults(f=cmd_importar_capturas)
+    gt = sub.add_parser("gate", help="portão G0 antes de abrir o PR: bloqueia se o que o diff toca não está provado")
+    gt.add_argument("modulo")
+    gt.add_argument("--base", default="origin/main", help="ref de comparação (padrão origin/main)")
+    gt.add_argument("--rfs", help="RFs a conferir (padrão: os citados no diff)")
+    gt.add_argument("--publicar", help="pasta onde copiar o relatório e as mídias para anexar ao PR")
+    gt.add_argument("--sem-relatorio", action="store_true", help="não gera o relatório")
+    gt.set_defaults(f=cmd_gate)
     a = ap.parse_args()
     a.f(a)
 

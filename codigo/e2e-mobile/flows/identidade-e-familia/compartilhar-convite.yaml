@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: "[RF-IDF-CONVITE-015][RF-IDF-CONVITE-002][RF-IDF-CONVITE-001] compartilhar-convite"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)
+# Tela Compartilhar · estado web · como chegar: Família → Adicionar membro → nome → Compartilhar convite (gravar a folha nativa)
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- startRecording: ${OUT}/${PLAT}-compartilhar-convite-compact
+- tapOn: "Adicionar membro"
+- tapOn: "Nome"
+- inputText: "Rafa"
+- hideKeyboard
+- tapOn: "Compartilhar convite"
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/${PLAT}-compartilhar-convite-compact
+- stopRecording

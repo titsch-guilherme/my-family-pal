@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "[RF-IDF-MEMBRO-009] pendente-corrigir-nome"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Corrigir o nome de um membro pendente
+# Tela MembroPendente · estado corrigirNome · como chegar: Membro pendente → Corrigir nome
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Pedro"
+- tapOn: "Corrigir nome"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/${PLAT}-pendente-corrigir-nome-compact

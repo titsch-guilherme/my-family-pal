@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "[RF-IDF-CONVITE-001] adicionar-membro"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Formulário de adicionar membro (nome e É dependente)
+# Tela Convite · estado vazio · como chegar: Família → Adicionar membro
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Adicionar membro"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/${PLAT}-adicionar-membro-compact

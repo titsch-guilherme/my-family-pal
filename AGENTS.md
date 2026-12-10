@@ -31,7 +31,7 @@ Entrada: login com conta Google (por enquanto; e-mail e senha, vínculo de conta
 | Custos | AWS Budgets: `dev` US$ 20/mês, `prod` US$ 50/mês; custos fixos inevitáveis aceitos; LLM: meta US$ 1 e teto US$ 3 por família/mês; dashboard de custos |
 | Ambiente `dev` | Só contas Google convidadas (WAF/allowlist possível) |
 | IaC | AWS CDK (TypeScript) |
-| Testes e CI | Testes com emulador/simulador e builds de loja rodam **localmente**, com **evidência anexada ao PR**; a CI roda só o que não depende de Mac/emulador. Template de PR por aplicação = Definition of Done. iOS local com o MCP do Xcode. Ambiente local completo para mudanças transversais (ADR-0035, ADR-0036) |
+| Testes e CI | Testes com emulador/simulador e builds de loja rodam **localmente**; a evidência é o **relatório da auditoria de desenvolvimento**, gerado pelo portão G0 (`auditoria_dev.py gate`) antes de abrir o PR e linkado nele (ADR-0044); a CI roda só o que não depende de Mac/emulador. Template de PR por aplicação = Definition of Done. iOS local com o MCP do Xcode. Ambiente local completo para mudanças transversais (ADR-0035, ADR-0036) |
 | Permissões entre adultos | Todos os adultos da família veem e editam as informações uns dos outros; dependentes ficam com os responsáveis (todos os administradores) |
 | Código | Todo código fica em `codigo/`; `04-componentes` só tem documentação (ADR-0030) |
 
@@ -291,7 +291,7 @@ atualizado: 2026-12-07
 - [ ] Se mexeu em código: testes e checagens de arquitetura da plataforma verdes (comandos em `07-devops/README.md`, "Comandos de verificação") e versões novas registradas em `09-modulos-e-camadas` §7?
 - [ ] Perguntas novas registradas em `08-governanca/backlog/perguntas-em-aberto.md`?
 - [ ] Log da iteração e `RESUMO.md` atualizados em `09-memoria-multi-sessao`? Decisões adiadas registradas em `decisoes-adiadas.md`?
-- [ ] PR com o template da aplicação e, se houve teste local (emulador, simulador, ambiente local), evidências anexadas?
+- [ ] Portão G0 rodado (`auditoria_dev.py gate <modulo>` sem bloqueio, aderência ao protótipo acima do limiar) e o relatório da auditoria de desenvolvimento linkado no PR com o template da aplicação (ADR-0044)?
 - [ ] Código, rotas, URLs e mensagens de commit em inglês (`RNF-MANUT-015`, `RNF-I18N-010`)?
 - [ ] Nenhuma invariante violada?
 

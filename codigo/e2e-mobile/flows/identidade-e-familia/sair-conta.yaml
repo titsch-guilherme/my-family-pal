@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "[RF-IDF-AUTH-008] sair-conta"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Confirmação de sair da conta
+# Tela PerfilAdulto · estado confirmarSairConta · como chegar: Seu perfil → Sair da conta
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Seu perfil"
+- scrollUntilVisible:
+    element: "Sair da conta"
+- tapOn: "Sair da conta"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/${PLAT}-sair-conta-compact

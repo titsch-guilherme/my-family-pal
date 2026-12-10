@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "[RF-IDF-FAMILIA-003] familia-renomear"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Diálogo para renomear a família
+# Tela Familia · estado renomear · como chegar: Família → ícone de editar ao lado do nome
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Renomear a família"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/${PLAT}-familia-renomear-compact

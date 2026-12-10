@@ -44,21 +44,25 @@
 - [ ] `bundleProdRelease` assinado localmente com a chave de upload (fora do repositório); mapeamento enviado ao Crashlytics
 - [ ] Enviado à faixa interna da Play Console; versão e build informados abaixo
 
-## Evidências (obrigatória)
+## Evidências (obrigatória): relatório da auditoria de desenvolvimento
 
-<!-- Anexe arrastando os arquivos. Só dados sintéticos; nada de token ou e-mail real. -->
+<!-- Portão G0 (ADR-0044): rode o gate antes de abrir o PR. O relatório consolidado substitui capturas, vídeos e
+     relatórios de teste avulsos. Só dados sintéticos; nada de token ou e-mail real. -->
+
+```bash
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py testes <modulo> --executar
+node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/comparar-design.cjs <modulo>
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate <modulo> --publicar <pasta>
+```
 
 | Campo | Valor |
 |---|---|
+| Módulo(s) | ex.: `01-identidade-e-familia` |
 | SHA testado | |
-| AGP / Gradle / JDK | |
-| Dispositivos (perfil, API, imagem) | ex.: Pixel 6 API 30 (aosp-atd); Pixel Tablet API 36 (google) |
-| Back-end | ambiente local (`completo`/`hibrido-dev`) ou `dev` |
-| Resultado dos instrumentados | passou / falhou / pulou |
+| Resultado do `gate` | PASSOU / BLOQUEADO (cole os bloqueios e avisos) |
+| Relatório | link do relatório publicado, ou a pasta `--publicar` compactada |
+| Dispositivos (perfil, API) | ex.: Pixel 6 API 30; Pixel Tablet API 36 |
 
-- [ ] Relatório de Gradle Managed Devices compactado (`app/build/reports/androidTests/managedDevice/...`)
-- [ ] Capturas das telas alteradas: claro e escuro; celular e tablet/dobrável (`adb exec-out screencap -p`)
-- [ ] Vídeo curto do fluxo novo (`adb shell screenrecord`), quando houver fluxo
 - [ ] Release: versão/build e confirmação da faixa interna (sem dados da conta)
 
 ## Como testar

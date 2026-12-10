@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "[RF-IDF-FAMILIA-006] remover-membro"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Confirmação de remover membro adulto
+# Tela PerfilAdulto · estado confirmarRemover · como chegar: Família → membro adulto → Remover da família
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Marina"
+- tapOn: "Remover da família"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/${PLAT}-remover-membro-compact
