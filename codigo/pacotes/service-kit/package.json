@@ -2,6 +2,7 @@
   "name": "@mfp/service-kit",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Kit compartilhado dos microsserviços CQRS (ADR-0033): factory de app Fastify, contexto de requisição, autenticação por claims, erros RFC 9457 e idempotência.",
   "exports": {

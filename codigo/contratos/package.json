@@ -2,6 +2,7 @@
   "name": "@mfp/contracts",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Tipos de contrato compartilhados (ADR-0018). Os tipos por command/query/evento serão gerados a partir dos JSON Schema desta pasta; o núcleo comum é escrito à mão.",
   "exports": {

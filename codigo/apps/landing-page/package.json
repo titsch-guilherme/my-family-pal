@@ -2,6 +2,7 @@
   "name": "@mfp/landing-page",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Landing page comercial pré-renderizada (HTML estático por rota), página de fallback de convites /invite/:token e /.well-known/.",
   "scripts": {

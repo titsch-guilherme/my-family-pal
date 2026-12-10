@@ -2,6 +2,7 @@
   "name": "@mfp/web-app-assistant",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Remote do web-app: Assistente da família (chat e confirmações) (RF 04-assistente-ia/capacidades/*).",
   "scripts": {

@@ -2,6 +2,7 @@
   "name": "@mfp/web-navigation",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Contratos de rota entre módulos de domínio, deep links e base path dos frontends web; contrato FeatureModule (subpath ./react).",
   "sideEffects": false,

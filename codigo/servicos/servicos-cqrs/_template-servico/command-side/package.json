@@ -2,6 +2,7 @@
   "name": "@mfp/template-servico-command",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Lado command do serviço template-servico: Fastify hexagonal em Lambda (ADR-0033).",
   "scripts": {
