@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-NavigationRail-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: NavigationRail
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/NavigationRail]
 afeta: [web-app]
 base: 5986d9e2d2b44939
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # NavigationRail · web-app
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`NavigationRail` em `navigation.tsx` sobre `.mfp-nav-rail` (`expanded`, `header`, `footer`, selo), com o link do roteador por `renderLink`; o shell troca TabBar ↔ rail pela classe de largura (ADR-0028).
+Falta: teste visual no PR.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

@@ -48,10 +48,9 @@ export function SignInPage() {
         ) : null}
         <div className="mfp-stack">
           <Button
-            variant="outline"
+            variant="google"
             size="lg"
             block
-            className="mfp-button--google"
             busy={busy}
             disabled={busy}
             onClick={() => {

@@ -31,9 +31,9 @@ public struct MfpButtonStyle: ButtonStyle {
         case .primary: (MfpColor.actionPrimaryBg, MfpColor.actionPrimaryFg, nil)
         case .secondary: (MfpColor.actionSecondaryBg, MfpColor.actionSecondaryFg, nil)
         case .outline: (.clear, MfpColor.textPrimary, MfpColor.borderStrong)
-        case .google: (MfpColor.bgSurface, MfpColor.textPrimary, MfpColor.borderStrong)
+        case .google: (MfpColor.bgSurface, MfpColor.textPrimary, MfpColor.textPrimary)
         case .text: (.clear, MfpColor.actionSecondaryFg, nil)
-        case .danger: (MfpColor.dangerBg, MfpColor.dangerFg, nil)
+        case .danger: (MfpColor.dangerBg, MfpColor.dangerFg, MfpColor.dangerFg)
         }
     }
 

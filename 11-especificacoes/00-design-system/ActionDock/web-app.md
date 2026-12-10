@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-ActionDock-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: ActionDock
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/ActionDock]
 afeta: [web-app]
 base: 8a2ad10a8c81aa7f
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # ActionDock · web-app
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`ActionDock` em `pacotes/ui-web/src/navigation.tsx` sobre `.mfp-action-dock` (`withTabBar`, `overlay`), usado nas telas de entrada, aceite e criar família.
+Falta: teste visual (captura) no PR.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

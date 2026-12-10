@@ -17,29 +17,29 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | Componente | `app-android` | `app-ios` | `web-app` |
 |---|---|---|---|
 | Accordion | [OB](Accordion/app-android.md) | [OB](Accordion/app-ios.md) | [EI](Accordion/web-app.md) |
-| ActionDock | [EI](ActionDock/app-android.md) | [EI](ActionDock/app-ios.md) | [AF](ActionDock/web-app.md) |
-| Avatar | [EI](Avatar/app-android.md) | [EI](Avatar/app-ios.md) | [AF](Avatar/web-app.md) |
-| Badge | [EI](Badge/app-android.md) | [EI](Badge/app-ios.md) | [AF](Badge/web-app.md) |
+| ActionDock | [EI](ActionDock/app-android.md) | [EI](ActionDock/app-ios.md) | [EI](ActionDock/web-app.md) |
+| Avatar | [EI](Avatar/app-android.md) | [EI](Avatar/app-ios.md) | [EI](Avatar/web-app.md) |
+| Badge | [EI](Badge/app-android.md) | [EI](Badge/app-ios.md) | [EI](Badge/web-app.md) |
 | Banner | [EI](Banner/app-android.md) | [EI](Banner/app-ios.md) | [EI](Banner/web-app.md) |
-| Button | [EI](Button/app-android.md) | [EI](Button/app-ios.md) | [AF](Button/web-app.md) |
-| Card | [EI](Card/app-android.md) | [EI](Card/app-ios.md) | [AF](Card/web-app.md) |
+| Button | [EI](Button/app-android.md) | [EI](Button/app-ios.md) | [EI](Button/web-app.md) |
+| Card | [EI](Card/app-android.md) | [EI](Card/app-ios.md) | [EI](Card/web-app.md) |
 | ChatBubble |  |  | [AF](ChatBubble/web-app.md) |
 | Checkbox | [EI](Checkbox/app-android.md) | [EI](Checkbox/app-ios.md) | [EI](Checkbox/web-app.md) |
 | Chip |  |  | [AF](Chip/web-app.md) |
 | Composer |  |  | [AF](Composer/web-app.md) |
 | ConfirmCard |  |  | [AF](ConfirmCard/web-app.md) |
 | ConsentBanner | [OB](ConsentBanner/app-android.md) | [OB](ConsentBanner/app-ios.md) | [EI](ConsentBanner/web-app.md) |
-| EmptyState | [EI](EmptyState/app-android.md) | [EI](EmptyState/app-ios.md) | [AF](EmptyState/web-app.md) |
+| EmptyState | [EI](EmptyState/app-android.md) | [EI](EmptyState/app-ios.md) | [EI](EmptyState/web-app.md) |
 | Field | [EI](Field/app-android.md) | [EI](Field/app-ios.md) | [EI](Field/web-app.md) |
-| IconButton | [EI](IconButton/app-android.md) | [EI](IconButton/app-ios.md) | [AF](IconButton/web-app.md) |
-| ListItem | [EI](ListItem/app-android.md) | [EI](ListItem/app-ios.md) | [AF](ListItem/web-app.md) |
+| IconButton | [EI](IconButton/app-android.md) | [EI](IconButton/app-ios.md) | [EI](IconButton/web-app.md) |
+| ListItem | [EI](ListItem/app-android.md) | [EI](ListItem/app-ios.md) | [EI](ListItem/web-app.md) |
 | MealCard |  |  | [AF](MealCard/web-app.md) |
-| NavigationRail | [EI](NavigationRail/app-android.md) | [EI](NavigationRail/app-ios.md) | [AF](NavigationRail/web-app.md) |
-| ProgressBar | [EI](ProgressBar/app-android.md) | [EI](ProgressBar/app-ios.md) | [AF](ProgressBar/web-app.md) |
-| Sheet | [EI](Sheet/app-android.md) | [EI](Sheet/app-ios.md) | [AF](Sheet/web-app.md) |
+| NavigationRail | [EI](NavigationRail/app-android.md) | [EI](NavigationRail/app-ios.md) | [EI](NavigationRail/web-app.md) |
+| ProgressBar | [EI](ProgressBar/app-android.md) | [EI](ProgressBar/app-ios.md) | [EI](ProgressBar/web-app.md) |
+| Sheet | [EI](Sheet/app-android.md) | [EI](Sheet/app-ios.md) | [EI](Sheet/web-app.md) |
 | SiteFooter | [OB](SiteFooter/app-android.md) | [OB](SiteFooter/app-ios.md) | [EI](SiteFooter/web-app.md) |
 | SiteHeader | [OB](SiteHeader/app-android.md) | [OB](SiteHeader/app-ios.md) | [EI](SiteHeader/web-app.md) |
-| Snackbar | [EI](Snackbar/app-android.md) | [EI](Snackbar/app-ios.md) | [AF](Snackbar/web-app.md) |
+| Snackbar | [EI](Snackbar/app-android.md) | [EI](Snackbar/app-ios.md) | [EI](Snackbar/web-app.md) |
 | StoreBadge |  |  | [EI](StoreBadge/web-app.md) |
-| TabBar | [EI](TabBar/app-android.md) | [EI](TabBar/app-ios.md) | [AF](TabBar/web-app.md) |
-| TopBar | [EI](TopBar/app-android.md) | [EI](TopBar/app-ios.md) | [AF](TopBar/web-app.md) |
+| TabBar | [EI](TabBar/app-android.md) | [EI](TabBar/app-ios.md) | [EI](TabBar/web-app.md) |
+| TopBar | [EI](TopBar/app-android.md) | [EI](TopBar/app-ios.md) | [EI](TopBar/web-app.md) |

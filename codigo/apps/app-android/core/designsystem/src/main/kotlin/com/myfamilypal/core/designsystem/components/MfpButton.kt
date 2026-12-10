@@ -99,11 +99,12 @@ fun MfpButton(
         ) { content() }
         MfpButtonStyle.Danger -> Button(
             action, m.then(dashed), enabled, shape = MfpButtonShape, contentPadding = padding,
+            border = if (disabled) null else BorderStroke(1.5.dp, c.dangerFg),
             colors = disabledColors(ButtonDefaults.buttonColors(containerColor = c.dangerBg, contentColor = c.dangerFg)),
         ) { content() }
         MfpButtonStyle.Outline, MfpButtonStyle.Google -> OutlinedButton(
             action, m.then(dashed), enabled, shape = MfpButtonShape, contentPadding = padding,
-            border = if (disabled) null else BorderStroke(1.5.dp, c.borderStrong),
+            border = if (disabled) null else BorderStroke(1.5.dp, if (style == MfpButtonStyle.Google) c.textPrimary else c.borderStrong),
             colors = disabledColors(
                 ButtonDefaults.outlinedButtonColors(
                     containerColor = if (style == MfpButtonStyle.Google) c.bgSurface else Color.Transparent,

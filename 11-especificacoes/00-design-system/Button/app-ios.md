@@ -50,7 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-`MfpButton` e `MfpButtonStyle` em `Components.swift`: cápsula; primário, secundário, contorno (1,5 pt `border-strong`), texto (`action-secondary-fg`), perigo (`role: .destructive`, `danger-bg/fg`) e Google ("G" colorido sobre `bg-surface`); tamanhos 40/48/54 pt com alvo mínimo de 44 pt; desativado com `bg-subtle`, `text-disabled` e borda tracejada; carregando com indicador no lugar do ícone, sem aceitar novo toque. Atalhos `.mfpPrimary`, `.mfpSecondary`, `.mfpOutline`, `.mfpDanger`, `.mfp(_:)`. Login e "Entrar com Google e aceitar" usam a variante Google.
+`MfpButton` e `MfpButtonStyle` em `Components.swift`: cápsula; primário, secundário, contorno (1,5 pt `border-strong`), texto (`action-secondary-fg`), perigo (`role: .destructive`, `danger-bg/fg` com borda `danger-fg`) e Google ("G" colorido sobre `bg-surface`, borda `text-primary`); tamanhos 40/48/54 pt com alvo mínimo de 44 pt; desativado com `bg-subtle`, `text-disabled` e borda tracejada; carregando com indicador no lugar do ícone, sem aceitar novo toque. Atalhos `.mfpPrimary`, `.mfpSecondary`, `.mfpOutline`, `.mfpDanger`, `.mfp(_:)`. Login e "Entrar com Google e aceitar" usam a variante Google.
 Falta: teste de UI.
 <!-- manual:fim -->
 

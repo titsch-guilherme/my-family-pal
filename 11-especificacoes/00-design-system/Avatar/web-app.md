@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Avatar-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Avatar
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/Avatar]
 afeta: [web-app]
 base: f8102e20985368ba
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Avatar · web-app
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`Avatar` e `AvatarStack` em `display.tsx` sobre `.mfp-avatar` e `.mfp-avatar-stack`: 4 tamanhos, tons 1–4 por `avatarToneFor` (a mesma função agora usada no Android e no iOS, com os mesmos valores nos testes das três plataformas), foto, `placeholder`, `ring`, decorativo por padrão e `role="img"` quando sozinho; a pilha tem um único nome acessível e "+N". Testes em `tests/ui.test.tsx` e `app-components.test.tsx`.
+Falta: teste visual no PR.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

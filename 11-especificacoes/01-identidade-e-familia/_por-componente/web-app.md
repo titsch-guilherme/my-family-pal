@@ -17,23 +17,23 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| ActionDock | [ActionDock/web-app.md](../../00-design-system/ActionDock/web-app.md) | a fazer | pronta |
-| Avatar | [Avatar/web-app.md](../../00-design-system/Avatar/web-app.md) | a fazer | pronta |
-| Badge | [Badge/web-app.md](../../00-design-system/Badge/web-app.md) | a fazer | pronta |
+| ActionDock | [ActionDock/web-app.md](../../00-design-system/ActionDock/web-app.md) | em implementação | pronta |
+| Avatar | [Avatar/web-app.md](../../00-design-system/Avatar/web-app.md) | em implementação | pronta |
+| Badge | [Badge/web-app.md](../../00-design-system/Badge/web-app.md) | em implementação | pronta |
 | Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | em implementação | pronta |
-| Button | [Button/web-app.md](../../00-design-system/Button/web-app.md) | a fazer | pronta |
-| Card | [Card/web-app.md](../../00-design-system/Card/web-app.md) | a fazer | pronta |
+| Button | [Button/web-app.md](../../00-design-system/Button/web-app.md) | em implementação | pronta |
+| Card | [Card/web-app.md](../../00-design-system/Card/web-app.md) | em implementação | pronta |
 | Checkbox | [Checkbox/web-app.md](../../00-design-system/Checkbox/web-app.md) | em implementação | pronta |
-| EmptyState | [EmptyState/web-app.md](../../00-design-system/EmptyState/web-app.md) | a fazer | pronta |
+| EmptyState | [EmptyState/web-app.md](../../00-design-system/EmptyState/web-app.md) | em implementação | pronta |
 | Field | [Field/web-app.md](../../00-design-system/Field/web-app.md) | em implementação | pronta |
-| IconButton | [IconButton/web-app.md](../../00-design-system/IconButton/web-app.md) | a fazer | pronta |
-| ListItem | [ListItem/web-app.md](../../00-design-system/ListItem/web-app.md) | a fazer | pronta |
-| NavigationRail | [NavigationRail/web-app.md](../../00-design-system/NavigationRail/web-app.md) | a fazer | pronta |
-| ProgressBar | [ProgressBar/web-app.md](../../00-design-system/ProgressBar/web-app.md) | a fazer | pronta |
-| Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | a fazer | pronta |
-| Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | a fazer | pronta |
-| TabBar | [TabBar/web-app.md](../../00-design-system/TabBar/web-app.md) | a fazer | pronta |
-| TopBar | [TopBar/web-app.md](../../00-design-system/TopBar/web-app.md) | a fazer | pronta |
+| IconButton | [IconButton/web-app.md](../../00-design-system/IconButton/web-app.md) | em implementação | pronta |
+| ListItem | [ListItem/web-app.md](../../00-design-system/ListItem/web-app.md) | em implementação | pronta |
+| NavigationRail | [NavigationRail/web-app.md](../../00-design-system/NavigationRail/web-app.md) | em implementação | pronta |
+| ProgressBar | [ProgressBar/web-app.md](../../00-design-system/ProgressBar/web-app.md) | em implementação | pronta |
+| Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | em implementação | pronta |
+| Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | em implementação | pronta |
+| TabBar | [TabBar/web-app.md](../../00-design-system/TabBar/web-app.md) | em implementação | pronta |
+| TopBar | [TopBar/web-app.md](../../00-design-system/TopBar/web-app.md) | em implementação | pronta |
 
 ## Requisitos
 

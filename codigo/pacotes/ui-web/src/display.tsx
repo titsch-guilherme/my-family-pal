@@ -52,6 +52,39 @@ export function Avatar({ name, size = 'md', tone, src, placeholder, ring, decora
   );
 }
 
+export interface AvatarStackPerson {
+  readonly id: string;
+  readonly name: string;
+  readonly src?: string | undefined;
+}
+
+export interface AvatarStackProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
+  readonly people: ReadonlyArray<AvatarStackPerson>;
+  /** Accessible name of the whole group ("Ana, Bia e mais 3"). */
+  readonly label: string;
+  readonly size?: AvatarSize;
+  /** Avatars shown before "+N" (the last slot becomes "+N"). */
+  readonly max?: number;
+}
+
+/** Overlapping avatars (22 %) with "+N"; one accessible name for the group. */
+export function AvatarStack({ people, label, size = 'sm', max = 4, className, ...rest }: AvatarStackProps) {
+  const shown = people.slice(0, people.length > max ? max - 1 : max);
+  const extra = people.length - shown.length;
+  return (
+    <span className={cx('mfp-avatar-stack', className)} role="img" aria-label={label} {...rest}>
+      {shown.map((p) => (
+        <Avatar key={p.id} name={p.name} src={p.src} size={size} tone={avatarToneFor(p.id)} />
+      ))}
+      {extra > 0 ? (
+        <span className={cx('mfp-avatar', size !== 'md' && `mfp-avatar--${size}`, 'mfp-avatar--placeholder')} aria-hidden="true">
+          +{extra}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
 export type BadgeTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'module-alimentacao' | 'module-saude' | 'module-assistente';
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
@@ -102,6 +135,17 @@ interface ListItemContent {
   /** Shows the chevron of a row that opens a detail. */
   readonly chevron?: boolean | undefined;
   readonly compact?: boolean | undefined;
+  /** Selected row (`mfp-list-item--selected`); links use `aria-current` instead. */
+  readonly selected?: boolean | undefined;
+}
+
+/** Leading icon tile of a ListItem (44 px, module pair or neutral). */
+export function ListItemIcon({ module, children }: { readonly module?: 'alimentacao' | 'saude' | 'assistente'; readonly children: ReactNode }) {
+  return (
+    <span className={cx('mfp-list-item__icon', module && `mfp-list-item__icon--${module}`)} aria-hidden="true">
+      {children}
+    </span>
+  );
 }
 
 const Chevron = () => (
@@ -127,7 +171,8 @@ const listItemBody = ({ title, overline, meta, leading, trailing, chevron }: Lis
   </>
 );
 
-export const listItemClass = (compact?: boolean, className?: string) => cx('mfp-list-item', compact && 'mfp-list-item--compact', className);
+export const listItemClass = (compact?: boolean, className?: string, selected?: boolean) =>
+  cx('mfp-list-item', compact && 'mfp-list-item--compact', selected && 'mfp-list-item--selected', className);
 
 export type ListItemProps = ListItemContent &
   (
@@ -138,9 +183,9 @@ export type ListItemProps = ListItemContent &
 
 /** One row of a list (`<li>` goes outside). A single link or button per row; secondary actions go to the detail. */
 export function ListItem(props: ListItemProps) {
-  const { title, overline, meta, leading, trailing, chevron, compact, className, ...rest } = props;
+  const { title, overline, meta, leading, trailing, chevron, compact, selected, className, ...rest } = props;
   const body = listItemBody({ title, overline, meta, leading, trailing, chevron });
-  const classes = listItemClass(compact, className);
+  const classes = listItemClass(compact, className, selected);
   if (rest.as === 'button') {
     const { as: _as, type, ...button } = rest;
     return (
@@ -177,12 +222,19 @@ export interface ProgressBarProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   readonly valueText?: string;
   readonly tone?: 'default' | 'saude' | 'assistente';
   readonly size?: 'md' | 'lg';
+  /**
+   * Visible text under the bar (the README requires it next to every determinate bar): e.g. "62 g de 120 g". Above
+   * 100 % the bar stays full and this text says the excess.
+   */
+  readonly caption?: ReactNode;
+  /** Optional text on the right of the caption (e.g. "52 %"). */
+  readonly captionEnd?: ReactNode;
 }
 
-export function ProgressBar({ value, label, valueText, tone = 'default', size = 'md', className, style, ...rest }: ProgressBarProps) {
+export function ProgressBar({ value, label, valueText, tone = 'default', size = 'md', caption, captionEnd, className, style, ...rest }: ProgressBarProps) {
   const determinate = typeof value === 'number';
   const clamped = determinate ? Math.max(0, Math.min(100, value)) : undefined;
-  return (
+  const bar = (
     <div
       className={cx('mfp-progress', !determinate && 'mfp-progress--indeterminate', tone !== 'default' && `mfp-progress--${tone}`, size === 'lg' && 'mfp-progress--lg', className)}
       role="progressbar"
@@ -196,5 +248,72 @@ export function ProgressBar({ value, label, valueText, tone = 'default', size = 
     >
       <div className="mfp-progress__fill" />
     </div>
+  );
+  if (!caption && !captionEnd) return bar;
+  return (
+    <div>
+      {bar}
+      <p className="mfp-progress-label" aria-hidden="true">
+        <span>{caption}</span>
+        {captionEnd ? <span>{captionEnd}</span> : null}
+      </p>
+    </div>
+  );
+}
+
+export type MacroKind = 'proteina' | 'carboidrato' | 'gordura';
+
+export interface Macro {
+  readonly kind: MacroKind;
+  /** Legend text ("Proteína 32 g"). */
+  readonly label: string;
+  readonly grams: number;
+}
+
+export interface MacroBarProps extends Omit<HTMLAttributes<HTMLDivElement>, 'role'> {
+  readonly macros: ReadonlyArray<Macro>;
+  /** Accessible summary of the split ("Proteína 32 g, carboidrato 60 g, gordura 18 g"). */
+  readonly label: string;
+  readonly legend?: boolean;
+}
+
+/** Proportional macro split (2 px gaps, fixed macro colors) with an optional legend; one accessible description. */
+export function MacroBar({ macros, label, legend = true, className, ...rest }: MacroBarProps) {
+  const total = macros.reduce((sum, m) => sum + Math.max(m.grams, 0), 0) || 1;
+  return (
+    <div className={className} {...rest}>
+      <div className="mfp-macro-bar" role="img" aria-label={label}>
+        {macros.map((m) => (
+          <span
+            key={m.kind}
+            className={`mfp-macro-bar__seg mfp-macro-bar__seg--${m.kind}`}
+            style={{ ['--mfp-macro-value' as string]: `${(Math.max(m.grams, 0) / total) * 100}%` }}
+          />
+        ))}
+      </div>
+      {legend ? (
+        <ul className="mfp-macro-legend" aria-hidden="true">
+          {macros.map((m) => (
+            <li key={m.kind} className={`mfp-macro-legend__item mfp-macro-legend__item--${m.kind}`}>
+              {m.label}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
+  /** Accessible text; omit when the surrounding element already says it is loading (e.g. `aria-busy`). */
+  readonly label?: string;
+}
+
+/** Small circular indicator in the current text color (inside buttons, inline loading). */
+export function Spinner({ label, className, ...rest }: SpinnerProps) {
+  return label ? (
+    <span className={cx('mfp-spinner', className)} role="status" aria-label={label} {...rest} />
+  ) : (
+    <span className={cx('mfp-spinner', className)} aria-hidden="true" {...rest} />
   );
 }

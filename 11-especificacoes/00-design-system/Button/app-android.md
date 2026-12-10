@@ -50,7 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-`MfpButton` em `MfpButton.kt`: primário, secundário (`FilledTonalButton`), contorno (1,5 dp `border-strong`), texto (`action-secondary-fg`), perigo (`danger-bg`/`danger-fg`) e Google (fundo `bg-surface`, "G" colorido); tamanhos `Small` 40 dp (alvo de 48 dp), 48 dp e `Large` 54 dp; desativado com `bg-subtle`, `text-disabled` e borda tracejada; carregando com indicador no lugar do ícone e sem aceitar novo toque. Login e "Entrar com Google e aceitar" passaram a usar a variante Google.
+`MfpButton` em `MfpButton.kt`: primário, secundário (`FilledTonalButton`), contorno (1,5 dp `border-strong`), texto (`action-secondary-fg`), perigo (`danger-bg`/`danger-fg` com borda `danger-fg`) e Google (fundo `bg-surface`, borda `text-primary`, "G" colorido); tamanhos `Small` 40 dp (alvo de 48 dp), 48 dp e `Large` 54 dp; desativado com `bg-subtle`, `text-disabled` e borda tracejada; carregando com indicador no lugar do ícone e sem aceitar novo toque. Login e "Entrar com Google e aceitar" passaram a usar a variante Google.
 Falta: teste de UI instrumentado.
 <!-- manual:fim -->
 
