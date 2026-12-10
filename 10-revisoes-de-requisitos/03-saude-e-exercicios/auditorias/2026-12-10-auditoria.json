@@ -3,10 +3,10 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-10",
-  "gerado_em": "2026-12-10T01:55:59",
+  "gerado_em": "2026-12-10T02:03:37",
   "total_rf": 47,
-  "prontos": 0,
-  "percentual": 0.0,
+  "prontos": 32,
+  "percentual": 68.1,
   "rfs": [
     {
       "id": "RF-SAU-EXECUCAO-001",
@@ -73,14 +73,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `start_workout_session`, `get_active_workout_session`"
+          "status": "ok",
+          "detalhe": "CMD-StartWorkoutSession, EVT-WorkoutSessionStarted, QRY-GetActiveWorkoutSession"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -126,9 +126,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-002",
@@ -195,14 +195,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `log_workout_set`"
+          "status": "ok",
+          "detalhe": "CMD-LogWorkoutSet"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -248,9 +248,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-003",
@@ -317,14 +317,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `log_workout_set`"
+          "status": "ok",
+          "detalhe": "CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -370,9 +370,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-004",
@@ -439,8 +439,8 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); sem contrato (local no app)"
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
         },
         {
           "grupo": "Arquitetura",
@@ -492,9 +492,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-005",
@@ -561,14 +561,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); sem contrato até salvar (local no app)"
+          "status": "ok",
+          "detalhe": "CMD-UpdateWorkoutSessionDraft"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -614,9 +614,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-006",
@@ -683,14 +683,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `finish_workout_session`"
+          "status": "ok",
+          "detalhe": "CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -736,9 +736,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-007",
@@ -805,14 +805,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `finish_workout_session`"
+          "status": "ok",
+          "detalhe": "CMD-FinishWorkoutSession, EVT-WorkoutSessionCompleted, QRY-GetWorkoutSessionSummary, QRY-ListPersonalRecords"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -858,9 +858,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-008",
@@ -927,14 +927,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `finish_workout_session`, `discard_workout_session`, `update_workout`"
+          "status": "ok",
+          "detalhe": "CMD-DiscardWorkoutSession, CMD-FinishWorkoutSession, CMD-UpdateWorkout, EVT-WorkoutSessionCompleted, EVT-WorkoutSessionDiscarded"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -980,9 +980,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-009",
@@ -1049,14 +1049,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `finish_workout_session` (idempotente)"
+          "status": "ok",
+          "detalhe": "CMD-DiscardWorkoutSession, CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft, QRY-GetActiveWorkoutSession, QRY-GetExerciseHistory"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1102,9 +1102,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-010",
@@ -1171,14 +1171,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); ferramentas de execução com autorização `guardian`"
+          "status": "ok",
+          "detalhe": "CMD-FinishWorkoutSession, CMD-StartWorkoutSession"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1224,9 +1224,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXERCICIO-001",
@@ -1293,14 +1293,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `search_exercises`"
+          "status": "ok",
+          "detalhe": "QRY-SearchExercises"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1346,9 +1346,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXERCICIO-002",
@@ -1415,14 +1415,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `get_exercise`"
+          "status": "ok",
+          "detalhe": "QRY-GetExercise"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1468,9 +1468,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXERCICIO-003",
@@ -1537,14 +1537,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `create_custom_exercise`"
+          "status": "ok",
+          "detalhe": "CMD-CreateCustomExercise, EVT-CustomExerciseCreated"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1590,9 +1590,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXERCICIO-004",
@@ -1659,14 +1659,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `update_custom_exercise`, `delete_custom_exercise`"
+          "status": "ok",
+          "detalhe": "CMD-DeleteCustomExercise, CMD-UpdateCustomExercise, EVT-CustomExerciseDeleted, EVT-CustomExerciseUpdated"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1712,9 +1712,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXERCICIO-005",
@@ -1781,14 +1781,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `get_exercise_history`"
+          "status": "ok",
+          "detalhe": "QRY-GetExerciseHistory"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1834,9 +1834,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXERCICIO-006",
@@ -1903,14 +1903,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `list_personal_records`"
+          "status": "ok",
+          "detalhe": "CMD-DeleteWorkoutSession, CMD-UpdateWorkoutSession, QRY-ListPersonalRecords"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1956,9 +1956,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-OBJETIVO-001",
@@ -2025,14 +2025,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `list_goals`"
+          "status": "ok",
+          "detalhe": "QRY-ListGoals"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2078,7 +2078,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -2147,14 +2147,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `create_goal`"
+          "status": "ok",
+          "detalhe": "CMD-CreateGoal, EVT-GoalCreated, EVT-ProgressRecorded"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2200,7 +2200,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -2269,14 +2269,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `get_goal`"
+          "status": "ok",
+          "detalhe": "QRY-GetGoal, QRY-ListGoals"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2322,7 +2322,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -2391,14 +2391,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `update_goal`"
+          "status": "ok",
+          "detalhe": "CMD-UpdateGoal, EVT-GoalUpdated"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2444,7 +2444,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -2513,14 +2513,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `update_goal` (estado)"
+          "status": "ok",
+          "detalhe": "CMD-UpdateGoal, EVT-GoalUpdated"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2566,7 +2566,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -2635,14 +2635,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `delete_goal`"
+          "status": "ok",
+          "detalhe": "CMD-DeleteGoal, EVT-GoalDeleted"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2688,7 +2688,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -2757,14 +2757,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); ferramentas de objetivo com autorização `guardian`"
+          "status": "ok",
+          "detalhe": "CMD-CreateGoal, QRY-ListGoals"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2810,7 +2810,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -2879,14 +2879,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `record_progress`"
+          "status": "ok",
+          "detalhe": "CMD-RecordProgress, EVT-ProgressRecorded"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2932,7 +2932,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -3001,14 +3001,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `get_progress_history`"
+          "status": "ok",
+          "detalhe": "QRY-GetProgressHistory"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3054,7 +3054,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -3123,14 +3123,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `update_progress_entry`"
+          "status": "ok",
+          "detalhe": "CMD-UpdateProgressEntry, EVT-ProgressEntryUpdated"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3176,7 +3176,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -3245,14 +3245,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `delete_progress_entry`"
+          "status": "ok",
+          "detalhe": "CMD-DeleteProgressEntry, EVT-ProgressEntryDeleted"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3298,7 +3298,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -3367,14 +3367,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau; depende de SAU-P-07); `record_progress`"
+          "status": "ok",
+          "detalhe": "CMD-RecordProgress, EVT-ProgressRecorded"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3420,7 +3420,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -3489,14 +3489,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `record_progress` (autorização `guardian`/`dependent`)"
+          "status": "ok",
+          "detalhe": "CMD-RecordProgress"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3542,7 +3542,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -3611,14 +3611,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `record_body_assessment`; `ART-MEDIDAS`"
+          "status": "ok",
+          "detalhe": "CMD-DeleteBodyAssessment, CMD-RecordBodyAssessment, EVT-BodyAssessmentDeleted, EVT-BodyAssessmentRecorded, EVT-ProgressEntryDeleted, EVT-ProgressRecorded"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3664,7 +3664,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -3733,14 +3733,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau; depende de SAU-P-25); `record_body_assessment`"
+          "status": "ok",
+          "detalhe": "CMD-RecordBodyAssessment, EVT-BodyAssessmentRecorded"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3786,7 +3786,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -3855,14 +3855,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `list_workouts`"
+          "status": "ok",
+          "detalhe": "QRY-ListWorkouts"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3908,9 +3908,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-002",
@@ -3977,14 +3977,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `get_workout`"
+          "status": "ok",
+          "detalhe": "QRY-GetWorkout"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4030,9 +4030,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-003",
@@ -4099,14 +4099,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `create_workout`"
+          "status": "ok",
+          "detalhe": "CMD-CreateWorkout, EVT-WorkoutCreated"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4152,9 +4152,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-004",
@@ -4221,14 +4221,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `update_workout`"
+          "status": "ok",
+          "detalhe": "CMD-UpdateWorkout, EVT-WorkoutUpdated"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4274,9 +4274,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-005",
@@ -4343,14 +4343,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `delete_workout`"
+          "status": "ok",
+          "detalhe": "CMD-DeleteWorkout, EVT-WorkoutDeleted"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4396,9 +4396,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-006",
@@ -4465,14 +4465,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `get_workout_schedule`, `set_workout_schedule`"
+          "status": "ok",
+          "detalhe": "CMD-SetWorkoutPlan, EVT-WorkoutPlanSet, QRY-GetWorkoutPlan"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4518,9 +4518,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-007",
@@ -4587,14 +4587,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `log_workout_session`"
+          "status": "ok",
+          "detalhe": "CMD-DeleteWorkoutSession, CMD-LogWorkoutSession, CMD-UpdateWorkoutSession, EVT-WorkoutSessionCompleted, EVT-WorkoutSessionDeleted, EVT-WorkoutSessionUpdated"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4640,9 +4640,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-008",
@@ -4709,14 +4709,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); ferramentas de treino com autorização `guardian`"
+          "status": "ok",
+          "detalhe": "CMD-CreateWorkout, CMD-UpdateWorkout, QRY-ListWorkouts"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4762,9 +4762,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-009",
@@ -4831,8 +4831,8 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau; depende de SAU-P-02)"
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
         },
         {
           "grupo": "Arquitetura",
@@ -4884,9 +4884,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-010",
@@ -4953,14 +4953,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `get_workout_plan`, `set_workout_plan`"
+          "status": "ok",
+          "detalhe": "CMD-SetWorkoutPlan, EVT-WorkoutPlanSet, QRY-GetWorkoutPlan"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5006,9 +5006,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-011",
@@ -5075,14 +5075,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `update_workout`"
+          "status": "ok",
+          "detalhe": "CMD-CreateWorkout, CMD-UpdateWorkout, QRY-GetWorkout"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5128,9 +5128,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-012",
@@ -5197,14 +5197,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `update_workout`"
+          "status": "ok",
+          "detalhe": "CMD-UpdateWorkout"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5250,9 +5250,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-013",
@@ -5319,14 +5319,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `update_workout`"
+          "status": "ok",
+          "detalhe": "CMD-CreateWorkout, CMD-UpdateWorkout"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5372,9 +5372,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-014",
@@ -5441,14 +5441,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `search_exercises`, `update_workout`"
+          "status": "ok",
+          "detalhe": "CMD-UpdateWorkout, QRY-SearchExercises"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5494,9 +5494,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-015",
@@ -5563,14 +5563,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `update_workout`"
+          "status": "ok",
+          "detalhe": "CMD-CreateWorkout, CMD-UpdateWorkout, QRY-GetWorkout"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5616,9 +5616,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-016",
@@ -5685,14 +5685,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (cat. sau); `copy_workout`"
+          "status": "ok",
+          "detalhe": "CMD-CopyWorkout, EVT-WorkoutCopied, EVT-WorkoutCreated"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5738,74 +5738,12 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     }
   ],
   "bloqueios": [
-    {
-      "chave": "CAT:SAU",
-      "tipo": "CONTRATO",
-      "rotulo": "Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`)",
-      "situacao": "pendente / lacuna",
-      "rfs": [
-        "RF-SAU-EXECUCAO-001",
-        "RF-SAU-EXECUCAO-002",
-        "RF-SAU-EXECUCAO-003",
-        "RF-SAU-EXECUCAO-004",
-        "RF-SAU-EXECUCAO-005",
-        "RF-SAU-EXECUCAO-006",
-        "RF-SAU-EXECUCAO-007",
-        "RF-SAU-EXECUCAO-008",
-        "RF-SAU-EXECUCAO-009",
-        "RF-SAU-EXECUCAO-010",
-        "RF-SAU-EXERCICIO-001",
-        "RF-SAU-EXERCICIO-002",
-        "RF-SAU-EXERCICIO-003",
-        "RF-SAU-EXERCICIO-004",
-        "RF-SAU-EXERCICIO-005",
-        "RF-SAU-EXERCICIO-006",
-        "RF-SAU-OBJETIVO-001",
-        "RF-SAU-OBJETIVO-002",
-        "RF-SAU-OBJETIVO-003",
-        "RF-SAU-OBJETIVO-004",
-        "RF-SAU-OBJETIVO-005",
-        "RF-SAU-OBJETIVO-006",
-        "RF-SAU-OBJETIVO-007",
-        "RF-SAU-PROGRESSO-001",
-        "RF-SAU-PROGRESSO-002",
-        "RF-SAU-PROGRESSO-003",
-        "RF-SAU-PROGRESSO-004",
-        "RF-SAU-PROGRESSO-005",
-        "RF-SAU-PROGRESSO-006",
-        "RF-SAU-PROGRESSO-007",
-        "RF-SAU-PROGRESSO-008",
-        "RF-SAU-TREINO-001",
-        "RF-SAU-TREINO-002",
-        "RF-SAU-TREINO-003",
-        "RF-SAU-TREINO-004",
-        "RF-SAU-TREINO-005",
-        "RF-SAU-TREINO-006",
-        "RF-SAU-TREINO-007",
-        "RF-SAU-TREINO-008",
-        "RF-SAU-TREINO-009",
-        "RF-SAU-TREINO-010",
-        "RF-SAU-TREINO-011",
-        "RF-SAU-TREINO-012",
-        "RF-SAU-TREINO-013",
-        "RF-SAU-TREINO-014",
-        "RF-SAU-TREINO-015",
-        "RF-SAU-TREINO-016"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "pendente (cat. sau)",
-        "pendente (cat. sau; depende de SAU-P-07)",
-        "pendente (cat. sau; depende de SAU-P-25)",
-        "pendente (cat. sau; depende de SAU-P-02)"
-      ]
-    },
     {
       "chave": "TELA-AUSENTE:progresso",
       "tipo": "TELA",
@@ -5935,7 +5873,6 @@
     }
   },
   "falhas_por_check": {
-    "Contratos no catálogo": 47,
     "Tela desenhada": 15
   },
   "pqs_abertas": [],

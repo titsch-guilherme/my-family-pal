@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/queries/ListWorkouts.v1.json",
+  "title": "ListWorkouts",
+  "description": "Treinos do membro, com a duração estimada e a sessão mais recente.",
+  "x-contract": {
+    "id": "QRY-ListWorkouts",
+    "service": "health",
+    "route": "GET /api/health/v1/queries/ListWorkouts",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "requirements": [
+      "RF-SAU-TREINO-001",
+      "RF-SAU-TREINO-008"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "list_workouts",
+    "confirmation": "none",
+    "description": "Treinos do membro, com a duração estimada e a sessão mais recente."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "nextToken": {
+          "type": "string",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "workoutId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 60 caracteres, sem espaços nas pontas."
+              },
+              "exerciseCount": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50
+              },
+              "estimatedMinutes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 600
+              },
+              "lastSessionAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "inActivePlan": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "workoutId",
+              "name",
+              "exerciseCount",
+              "estimatedMinutes",
+              "lastSessionAt",
+              "inActivePlan"
+            ]
+          },
+          "minItems": 0
+        },
+        "nextToken": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

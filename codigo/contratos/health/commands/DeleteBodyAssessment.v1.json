@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/DeleteBodyAssessment.v1.json",
+  "title": "DeleteBodyAssessment",
+  "description": "Exclui a avaliação e os registros dela.",
+  "x-contract": {
+    "id": "CMD-DeleteBodyAssessment",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/DeleteBodyAssessment",
+    "authorization": "self; outro adulto da família; guardian (dependente). Dependente com conta não exclui",
+    "events": [
+      "EVT-BodyAssessmentDeleted",
+      "EVT-ProgressEntryDeleted"
+    ],
+    "requirements": [
+      "RF-SAU-PROGRESSO-007"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "simple",
+    "description": "Exclui a avaliação e os registros dela."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "assessmentId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "assessmentId"
+  ]
+}

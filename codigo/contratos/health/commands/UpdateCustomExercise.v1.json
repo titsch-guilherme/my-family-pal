@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/UpdateCustomExercise.v1.json",
+  "title": "UpdateCustomExercise",
+  "description": "Altera um exercício personalizado da família.",
+  "x-contract": {
+    "id": "CMD-UpdateCustomExercise",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/UpdateCustomExercise",
+    "authorization": "adulto da família; dependent com conta (os que criou)",
+    "events": [
+      "EVT-CustomExerciseUpdated"
+    ],
+    "requirements": [
+      "RF-SAU-EXERCICIO-004"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "update_custom_exercise",
+    "confirmation": "none",
+    "description": "Altera um exercício personalizado da família."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "exerciseId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 80 caracteres, sem espaços nas pontas."
+    },
+    "primaryMuscles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "chest",
+          "back",
+          "shoulders",
+          "biceps",
+          "triceps",
+          "forearms",
+          "abs",
+          "lower_back",
+          "glutes",
+          "quadriceps",
+          "hamstrings",
+          "calves",
+          "full_body",
+          "cardio"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 3
+    },
+    "secondaryMuscles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "chest",
+          "back",
+          "shoulders",
+          "biceps",
+          "triceps",
+          "forearms",
+          "abs",
+          "lower_back",
+          "glutes",
+          "quadriceps",
+          "hamstrings",
+          "calves",
+          "full_body",
+          "cardio"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 5
+    },
+    "equipment": {
+      "type": "string",
+      "enum": [
+        "barbell",
+        "dumbbell_pair",
+        "dumbbell_single",
+        "machine",
+        "cable",
+        "kettlebell",
+        "band",
+        "bodyweight",
+        "other"
+      ]
+    },
+    "logType": {
+      "type": "string",
+      "enum": [
+        "weight_reps",
+        "reps",
+        "duration",
+        "distance_duration"
+      ]
+    }
+  },
+  "required": [
+    "familyId",
+    "exerciseId"
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/queries/ListGoals.v1.json",
+  "title": "ListGoals",
+  "description": "Objetivos do membro por estado, com o andamento.",
+  "x-contract": {
+    "id": "QRY-ListGoals",
+    "service": "health",
+    "route": "GET /api/health/v1/queries/ListGoals",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "requirements": [
+      "RF-SAU-OBJETIVO-001",
+      "RF-SAU-OBJETIVO-003",
+      "RF-SAU-OBJETIVO-007"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "list_goals",
+    "confirmation": "none",
+    "description": "Objetivos do membro por estado, com o andamento."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "completed",
+            "archived"
+          ]
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "goalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "memberId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Membro-alvo (ULID)."
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "body_weight",
+                  "body_measure",
+                  "performance"
+                ]
+              },
+              "measureId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 64
+              },
+              "performanceName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 60
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16,
+                "description": "Unidade: a da medida do catálogo, ou livre no desempenho (ex.: min, m)."
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 80 caracteres, sem espaços nas pontas."
+              },
+              "initialValue": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 100000,
+                "multipleOf": 0.01,
+                "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+              },
+              "targetValue": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 100000,
+                "multipleOf": 0.01,
+                "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+              },
+              "currentValue": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 100000,
+                "multipleOf": 0.01,
+                "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "decrease",
+                  "increase"
+                ]
+              },
+              "percentComplete": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "remaining": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "deadline": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "completed",
+                  "archived"
+                ]
+              },
+              "targetReached": {
+                "type": "boolean",
+                "description": "Alvo atingido: o app oferece concluir (RN-SAU-OBJETIVO-005)."
+              },
+              "entryCount": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              }
+            },
+            "required": [
+              "goalId",
+              "memberId",
+              "type",
+              "unit",
+              "title",
+              "initialValue",
+              "targetValue",
+              "currentValue",
+              "direction",
+              "percentComplete",
+              "remaining",
+              "deadline",
+              "status",
+              "targetReached",
+              "entryCount"
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

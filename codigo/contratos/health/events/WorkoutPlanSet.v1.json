@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/events/WorkoutPlanSet.v1.json",
+  "title": "WorkoutPlanSet",
+  "description": "Plano criado, alterado ou reativado (passa a ser o ativo). Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-WorkoutPlanSet",
+    "service": "health",
+    "type": "mfp.health.WorkoutPlanSet.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-SAU-TREINO-006",
+      "RF-SAU-TREINO-010"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "planId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "model": {
+      "type": "string",
+      "enum": [
+        "weekly",
+        "cycle"
+      ]
+    },
+    "deactivatedPlanId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "planId",
+    "memberId",
+    "model"
+  ]
+}

@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-10T01:55:59. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-10T02:03:37. Não edite à mão._
 
 ## Prontidão atual (2026-12-10)
 
-**0 de 47 RFs prontos para desenvolvimento (0.0%)**; 3 artefatos bloqueando.
+**32 de 47 RFs prontos para desenvolvimento (68.1%)**; 2 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -33,7 +33,6 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-10T01:55:59. Não edite �
 
 Principais bloqueios:
 
-- Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`) — pendente / lacuna (47 RF)
 - Telas da capacidade progresso (não desenhadas) — ausentes (8 RF)
 - Telas da capacidade objetivos (não desenhadas) — ausentes (7 RF)
 
@@ -41,7 +40,7 @@ Principais bloqueios:
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-10 | 0 / 47 | 0.0% | 3 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
+| 2026-12-10 | 32 / 47 | 68.1% | 2 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
 | 2026-12-09 | 0 / 45 | 0.0% | 22 | [2026-12-09-auditoria.html](auditorias/2026-12-09-auditoria.html) |
 
 ## Rodadas de revisão

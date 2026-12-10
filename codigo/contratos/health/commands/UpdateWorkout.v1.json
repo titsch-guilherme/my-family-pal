@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/UpdateWorkout.v1.json",
+  "title": "UpdateWorkout",
+  "description": "Substitui nome, duração e a lista ordenada de exercícios do treino (alvos, reordenar, superset, trocar, descanso). Não altera sessões registradas.",
+  "x-contract": {
+    "id": "CMD-UpdateWorkout",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/UpdateWorkout",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "events": [
+      "EVT-WorkoutUpdated"
+    ],
+    "requirements": [
+      "RF-SAU-TREINO-004",
+      "RF-SAU-TREINO-008",
+      "RF-SAU-TREINO-011",
+      "RF-SAU-TREINO-012",
+      "RF-SAU-TREINO-013",
+      "RF-SAU-TREINO-014",
+      "RF-SAU-TREINO-015",
+      "RF-SAU-EXECUCAO-008"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "update_workout",
+    "confirmation": "none",
+    "description": "Substitui nome, duração e a lista ordenada de exercícios do treino (alvos, reordenar, superset, trocar, descanso). Não altera sessões registradas."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "workoutId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 60 caracteres, sem espaços nas pontas."
+    },
+    "estimatedMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 300,
+      "description": "Duração informada à mão; sem ela, vale a calculada (RN-SAU-TREINO-015)."
+    },
+    "exercises": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "exerciseId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Exercício da biblioteca: id do catálogo base (ART-EXERCICIOS, kebab-case) ou ULID de um personalizado da família."
+          },
+          "sets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reps": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200
+                },
+                "durationSeconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 7200,
+                  "description": "Duração em segundos."
+                },
+                "loadKg": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "multipleOf": 0.1,
+                  "description": "Carga em kg (SI), uma casa decimal; por halter em par de halteres (RN-SAU-TREINO-003)."
+                }
+              },
+              "required": [],
+              "description": "Alvo de uma série: repetições ou duração, conforme o tipo de registro do exercício, e carga opcional."
+            },
+            "minItems": 1,
+            "maxItems": 20
+          },
+          "restSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 600,
+            "description": "Descanso entre séries, em segundos (padrão 90)."
+          },
+          "supersetGroup": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "Exercícios consecutivos com o mesmo número formam um superset (2 a 4; RN-SAU-TREINO-013)."
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Até 500 caracteres."
+          }
+        },
+        "required": [
+          "exerciseId",
+          "sets"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 50
+    }
+  },
+  "required": [
+    "familyId",
+    "workoutId",
+    "name",
+    "exercises"
+  ]
+}
