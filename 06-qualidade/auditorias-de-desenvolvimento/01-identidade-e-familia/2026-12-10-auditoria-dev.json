@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-10T20:22:20",
-  "sha": "ef8aa28",
+  "gerado_em": "2026-12-10T20:25:35",
+  "sha": "491be9e",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -179,7 +179,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "sem comparação (`comparar-design.cjs`)"
         }
@@ -343,7 +343,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 45% em 2 comparação(ões); reprovadas: and-login-compact.png 41% (3 divergência(s) localizada(s)), ios-login-compact.png 48% (3 divergência(s) localizada(s))"
         }
@@ -571,7 +571,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 45% em 2 comparação(ões); reprovadas: and-login-compact.png 41% (3 divergência(s) localizada(s)), ios-login-compact.png 48% (3 divergência(s) localizada(s))"
         }
@@ -703,7 +703,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "na",
           "detalhe": "sem comparação (`comparar-design.cjs`)"
         }
@@ -1066,7 +1066,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "sem comparação (`comparar-design.cjs`)"
         }
@@ -1224,7 +1224,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "sem comparação (`comparar-design.cjs`)"
         }
@@ -1405,7 +1405,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "sem comparação (`comparar-design.cjs`)"
         }
@@ -1663,7 +1663,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 65% em 8 comparação(ões); reprovadas: ios-sair-conta-compact.png 55% (3 divergência(s) localizada(s)), web-perfil-proprio-compact.png 62% (1 divergência(s) localizada(s)), and-sair-conta-compact.png 63% (2 divergência(s) localizada(s)), ios-perfil-proprio-compact.png 64% (3 divergência(s) localizada(s))…"
         }
@@ -1855,7 +1855,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "sem comparação (`comparar-design.cjs`)"
         }
@@ -2315,7 +2315,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 62% em 8 comparação(ões); reprovadas: and-excluir-conta-compact.png 56% (2 divergência(s) localizada(s)), ios-excluir-conta-compact.png 57% (4 divergência(s) localizada(s)), web-excluir-conta-compact.png 60% (2 divergência(s) localizada(s)), web-perfil-proprio-compact.png 62% (1 divergência(s) localizada(s))…"
         }
@@ -2714,7 +2714,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 50% em 2 comparação(ões); reprovadas: web-termos-large.png 47% (3 divergência(s) localizada(s)), web-termos-compact.png 54% (2 divergência(s) localizada(s))"
         }
@@ -3072,7 +3072,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "sem comparação (`comparar-design.cjs`)"
         }
@@ -3433,7 +3433,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 69% em 6 comparação(ões); reprovadas: web-familia-admin-large.png 57% (6 divergência(s) localizada(s)), web-familia-admin-expanded.png 61% (3 divergência(s) localizada(s)), ios-familia-admin-compact.png 65% (2 divergência(s) localizada(s)), and-familia-admin-compact.png 68% (1 divergência(s) localizada(s))…"
         }
@@ -3721,7 +3721,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 65% em 4 comparação(ões); reprovadas: ios-familia-renomear-compact.png 47% (2 divergência(s) localizada(s)), and-familia-renomear-compact.png 59% (2 divergência(s) localizada(s)), web-familia-renomear-large.png 71% (1 divergência(s) localizada(s)), web-familia-renomear-compact.png 82% (2 divergência(s) localizada(s))"
         }
@@ -4013,7 +4013,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 71% em 5 comparação(ões); reprovadas: web-promover-admin-compact.png 53% (2 divergência(s) localizada(s)), web-membro-adulto-large.png 71% (4 divergência(s) localizada(s)), ios-membro-adulto-compact.png 74% (1 divergência(s) localizada(s)), and-membro-adulto-compact.png 76% (1 divergência(s) localizada(s))…"
         }
@@ -4272,7 +4272,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "sem comparação (`comparar-design.cjs`)"
         }
@@ -4658,7 +4658,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 72% em 8 comparação(ões); reprovadas: ios-remover-membro-compact.png 59% (3 divergência(s) localizada(s)), and-remover-membro-compact.png 62% (2 divergência(s) localizada(s)), web-remover-membro-large.png 68% (2 divergência(s) localizada(s)), web-membro-adulto-large.png 71% (4 divergência(s) localizada(s))…"
         }
@@ -4878,7 +4878,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 66% em 4 comparação(ões); reprovadas: ios-dependente-compact.png 64%, web-dependente-large.png 64% (4 divergência(s) localizada(s)), and-dependente-compact.png 64%, web-dependente-compact.png 73%"
         }
@@ -5276,7 +5276,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 65% em 4 comparação(ões); reprovadas: web-perfil-proprio-compact.png 62% (1 divergência(s) localizada(s)), ios-perfil-proprio-compact.png 64% (3 divergência(s) localizada(s)), and-perfil-proprio-compact.png 66% (3 divergência(s) localizada(s)), web-perfil-proprio-large.png 69% (3 divergência(s) localizada(s))"
         }
@@ -5597,7 +5597,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 62% em 4 comparação(ões); reprovadas: ios-adicionar-dependente-compact.png 56% (3 divergência(s) localizada(s)), and-adicionar-dependente-compact.png 60% (3 divergência(s) localizada(s)), web-adicionar-dependente-large.png 62% (3 divergência(s) localizada(s)), web-adicionar-dependente-compact.png 70% (1 divergência(s) localizada(s))"
         }
@@ -5824,7 +5824,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 66% em 4 comparação(ões); reprovadas: ios-dependente-compact.png 64%, web-dependente-large.png 64% (4 divergência(s) localizada(s)), and-dependente-compact.png 64%, web-dependente-compact.png 73%"
         }
@@ -6007,7 +6007,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "na",
           "detalhe": "média 66% em 4 comparação(ões); reprovadas: ios-dependente-compact.png 64%, web-dependente-large.png 64% (4 divergência(s) localizada(s)), and-dependente-compact.png 64%, web-dependente-compact.png 73%"
         }
@@ -6259,7 +6259,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 66% em 4 comparação(ões); reprovadas: ios-dependente-compact.png 64%, web-dependente-large.png 64% (4 divergência(s) localizada(s)), and-dependente-compact.png 64%, web-dependente-compact.png 73%"
         }
@@ -6561,7 +6561,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "sem comparação (`comparar-design.cjs`)"
         }
@@ -6787,7 +6787,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "sem comparação (`comparar-design.cjs`)"
         }
@@ -7123,7 +7123,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 66% em 4 comparação(ões); reprovadas: ios-dependente-compact.png 64%, web-dependente-large.png 64% (4 divergência(s) localizada(s)), and-dependente-compact.png 64%, web-dependente-compact.png 73%"
         }
@@ -7404,7 +7404,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 76% em 4 comparação(ões); reprovadas: web-membro-adulto-large.png 71% (4 divergência(s) localizada(s)), ios-membro-adulto-compact.png 74% (1 divergência(s) localizada(s)), and-membro-adulto-compact.png 76% (1 divergência(s) localizada(s)), web-membro-adulto-compact.png 83% (1 divergência(s) localizada(s))"
         }
@@ -7726,9 +7726,9 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 67% em 4 comparação(ões); reprovadas: and-pendente-corrigir-nome-compact.png 57% (2 divergência(s) localizada(s)), ios-pendente-corrigir-nome-compact.png 60% (2 divergência(s) localizada(s)), web-pendente-corrigir-nome-large.png 70% (1 divergência(s) localizada(s))"
+          "detalhe": "média 67% em 4 comparação(ões); reprovadas: and-pendente-corrigir-nome-compact.png 57% (2 divergência(s) localizada(s)), ios-pendente-corrigir-nome-compact.png 60% (2 divergência(s) localizada(s)), web-pendente-corrigir-nome-large.png 70% (1 divergência(s) localizada(s)), web-pendente-corrigir-nome-compact.png 81%"
         }
       ],
       "veredito": "parcial"
@@ -8046,7 +8046,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 76% em 4 comparação(ões); reprovadas: web-membro-adulto-large.png 71% (4 divergência(s) localizada(s)), ios-membro-adulto-compact.png 74% (1 divergência(s) localizada(s)), and-membro-adulto-compact.png 76% (1 divergência(s) localizada(s)), web-membro-adulto-compact.png 83% (1 divergência(s) localizada(s))"
         }
@@ -8464,7 +8464,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 66% em 9 comparação(ões); reprovadas: ios-adicionar-dependente-compact.png 56% (3 divergência(s) localizada(s)), and-adicionar-dependente-compact.png 60% (3 divergência(s) localizada(s)), web-adicionar-dependente-large.png 62% (3 divergência(s) localizada(s)), web-adicionar-membro-large.png 63% (3 divergência(s) localizada(s))…"
         }
@@ -8736,7 +8736,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 74% em 1 comparação(ões); reprovadas: web-compartilhar-convite-compact.png 74% (2 divergência(s) localizada(s))"
         }
@@ -9024,7 +9024,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 68% em 10 comparação(ões); reprovadas: web-familia-admin-large.png 57% (6 divergência(s) localizada(s)), and-pendente-valido-compact.png 60% (2 divergência(s) localizada(s)), web-familia-admin-expanded.png 61% (3 divergência(s) localizada(s)), ios-familia-admin-compact.png 65% (2 divergência(s) localizada(s))…"
         }
@@ -9410,7 +9410,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 44% em 3 comparação(ões); reprovadas: web-aceitar-convite-large.png 42% (3 divergência(s) localizada(s)), web-aceitar-convite-compact.png 43% (3 divergência(s) localizada(s)), and-aceitar-convite-compact.png 46% (3 divergência(s) localizada(s))"
         }
@@ -9615,7 +9615,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "na",
           "detalhe": "média 68% em 14 comparação(ões); reprovadas: web-familia-admin-large.png 57% (6 divergência(s) localizada(s)), and-pendente-valido-compact.png 60% (2 divergência(s) localizada(s)), web-familia-admin-expanded.png 61% (3 divergência(s) localizada(s)), and-pendente-expirado-compact.png 61% (2 divergência(s) localizada(s))…"
         }
@@ -9880,7 +9880,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 66% em 4 comparação(ões); reprovadas: and-pendente-valido-compact.png 60% (2 divergência(s) localizada(s)), web-pendente-valido-large.png 68% (4 divergência(s) localizada(s)), ios-pendente-valido-compact.png 69%, web-pendente-valido-compact.png 69%"
         }
@@ -10157,7 +10157,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 67% em 8 comparação(ões); reprovadas: and-pendente-cancelar-compact.png 57% (2 divergência(s) localizada(s)), and-pendente-valido-compact.png 60% (2 divergência(s) localizada(s)), ios-pendente-cancelar-compact.png 61% (4 divergência(s) localizada(s)), web-pendente-valido-large.png 68% (4 divergência(s) localizada(s))…"
         }
@@ -10377,7 +10377,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 66% em 4 comparação(ões); reprovadas: and-pendente-expirado-compact.png 61% (2 divergência(s) localizada(s)), ios-pendente-expirado-compact.png 66% (1 divergência(s) localizada(s)), web-pendente-expirado-large.png 69% (4 divergência(s) localizada(s)), web-pendente-expirado-compact.png 70% (1 divergência(s) localizada(s))"
         }
@@ -10637,7 +10637,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 44% em 3 comparação(ões); reprovadas: web-aceitar-convite-large.png 42% (3 divergência(s) localizada(s)), web-aceitar-convite-compact.png 43% (3 divergência(s) localizada(s)), and-aceitar-convite-compact.png 46% (3 divergência(s) localizada(s))"
         }
@@ -10987,7 +10987,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 35% em 1 comparação(ões); reprovadas: web-aceitar-convite-fluxo-compact.png 35% (4 divergência(s) localizada(s))"
         }
@@ -11222,7 +11222,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 44% em 3 comparação(ões); reprovadas: web-convite-indisponivel-compact.png 40% (4 divergência(s) localizada(s)), and-convite-indisponivel-compact.png 45% (3 divergência(s) localizada(s)), web-convite-indisponivel-large.png 46% (2 divergência(s) localizada(s))"
         }
@@ -11438,7 +11438,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 35% em 1 comparação(ões); reprovadas: web-aceitar-convite-fluxo-compact.png 35% (4 divergência(s) localizada(s))"
         }
@@ -11777,7 +11777,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "sem comparação (`comparar-design.cjs`)"
         }
@@ -12020,7 +12020,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "sem comparação (`comparar-design.cjs`)"
         }
@@ -12217,7 +12217,7 @@
         },
         {
           "chave": "design",
-          "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+          "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
           "detalhe": "média 74% em 1 comparação(ões); reprovadas: web-compartilhar-convite-compact.png 74% (2 divergência(s) localizada(s))"
         }
@@ -12296,7 +12296,7 @@
         "na": 3
       },
       "design": {
-        "rotulo": "Aderência ao protótipo ≥ 75% e sem divergência localizada, em cada captura",
+        "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
         "ok": 0,
         "aviso": 0,
         "falha": 41,
@@ -14050,7 +14050,7 @@
   "ambiente": {},
   "aderencia": {
     "modulo": "01-identidade-e-familia",
-    "limiar": 0.75,
+    "limiar": 0.95,
     "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
     "atualizado": "2026-12-10T20:22:20",
     "comparacoes": [
@@ -14097,7 +14097,7 @@
             "h": 0.133
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:48"
@@ -14145,7 +14145,7 @@
             "h": 0.076
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:50"
@@ -14185,7 +14185,7 @@
             "h": 0.076
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:50"
@@ -14233,7 +14233,7 @@
             "h": 0.066
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:49"
@@ -14256,7 +14256,7 @@
         "aderencia": 0.6434,
         "deslocamento": -16,
         "regioes": [],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:51"
@@ -14296,7 +14296,7 @@
             "h": 0.227
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:57"
@@ -14328,7 +14328,7 @@
             "h": 0.066
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:52"
@@ -14368,7 +14368,7 @@
             "h": 0.322
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:53"
@@ -14416,7 +14416,7 @@
             "h": 0.19
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:53"
@@ -14448,7 +14448,7 @@
             "h": 0.104
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:57"
@@ -14488,7 +14488,7 @@
             "h": 0.322
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:54"
@@ -14528,7 +14528,7 @@
             "h": 0.313
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:55"
@@ -14568,7 +14568,7 @@
             "h": 0.076
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:55"
@@ -14608,7 +14608,7 @@
             "h": 0.104
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:56"
@@ -14656,7 +14656,7 @@
             "h": 0.076
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:58"
@@ -14696,7 +14696,7 @@
             "h": 0.246
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:21:59"
@@ -14736,7 +14736,7 @@
             "h": 0.341
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:00"
@@ -14784,7 +14784,7 @@
             "h": 0.057
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:00"
@@ -14816,7 +14816,7 @@
             "h": 0.085
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:00"
@@ -14839,7 +14839,7 @@
         "aderencia": 0.6351,
         "deslocamento": 4,
         "regioes": [],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:00"
@@ -14895,7 +14895,7 @@
             "h": 0.152
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:01"
@@ -14935,7 +14935,7 @@
             "h": 0.076
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:00"
@@ -14975,7 +14975,7 @@
             "h": 0.199
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:00"
@@ -15023,7 +15023,7 @@
             "h": 0.095
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:00"
@@ -15055,7 +15055,7 @@
             "h": 0.066
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:01"
@@ -15111,7 +15111,7 @@
             "h": 0.152
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:01"
@@ -15151,7 +15151,7 @@
             "h": 0.313
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:01"
@@ -15183,7 +15183,7 @@
             "h": 0.066
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:01"
@@ -15206,7 +15206,7 @@
         "aderencia": 0.6854,
         "deslocamento": -4,
         "regioes": [],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:01"
@@ -15254,7 +15254,7 @@
             "h": 0.085
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:01"
@@ -15302,7 +15302,7 @@
             "h": 0.123
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:01"
@@ -15350,7 +15350,7 @@
             "h": 0.085
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:02"
@@ -15398,7 +15398,7 @@
             "h": 0.161
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:02"
@@ -15454,7 +15454,7 @@
             "h": 0.085
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:02"
@@ -15502,7 +15502,7 @@
             "h": 0.16
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:03"
@@ -15534,7 +15534,7 @@
             "h": 0.123
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:04"
@@ -15582,7 +15582,7 @@
             "h": 0.284
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:05"
@@ -15614,7 +15614,7 @@
             "h": 0.076
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:05"
@@ -15662,7 +15662,7 @@
             "h": 0.196
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:06"
@@ -15702,7 +15702,7 @@
             "h": 0.076
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:04"
@@ -15758,7 +15758,7 @@
             "h": 0.066
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:03"
@@ -15798,7 +15798,7 @@
             "h": 0.124
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:04"
@@ -15821,7 +15821,7 @@
         "aderencia": 0.7342,
         "deslocamento": 4,
         "regioes": [],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:06"
@@ -15877,7 +15877,7 @@
             "h": 0.347
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:07"
@@ -15917,7 +15917,7 @@
             "h": 0.085
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:14"
@@ -15965,7 +15965,7 @@
             "h": 0.089
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:14"
@@ -16005,7 +16005,7 @@
             "h": 0.095
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:07"
@@ -16053,7 +16053,7 @@
             "h": 0.167
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:08"
@@ -16125,7 +16125,7 @@
             "h": 0.08
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:08"
@@ -16165,7 +16165,7 @@
             "h": 0.086
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:09"
@@ -16205,7 +16205,7 @@
             "h": 0.038
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:09"
@@ -16237,7 +16237,7 @@
             "h": 0.187
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:10"
@@ -16269,7 +16269,7 @@
             "h": 0.095
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:14"
@@ -16325,7 +16325,7 @@
             "h": 0.32
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:15"
@@ -16348,8 +16348,8 @@
         "aderencia": 0.8218,
         "deslocamento": 0,
         "regioes": [],
-        "limiar": 0.75,
-        "status": "ok",
+        "limiar": 0.95,
+        "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:10"
       },
@@ -16388,7 +16388,7 @@
             "h": 0.204
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:11"
@@ -16411,8 +16411,8 @@
         "aderencia": 0.8086,
         "deslocamento": 0,
         "regioes": [],
-        "limiar": 0.75,
-        "status": "ok",
+        "limiar": 0.95,
+        "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:11"
       },
@@ -16443,7 +16443,7 @@
             "h": 0.187
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:12"
@@ -16475,7 +16475,7 @@
             "h": 0.057
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:12"
@@ -16531,7 +16531,7 @@
             "h": 0.187
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:13"
@@ -16554,7 +16554,7 @@
         "aderencia": 0.6864,
         "deslocamento": 8,
         "regioes": [],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:13"
@@ -16610,7 +16610,7 @@
             "h": 0.178
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:14"
@@ -16642,7 +16642,7 @@
             "h": 0.085
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:15"
@@ -16690,7 +16690,7 @@
             "h": 0.213
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:16"
@@ -16730,7 +16730,7 @@
             "h": 0.246
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:17"
@@ -16753,8 +16753,8 @@
         "aderencia": 0.8537,
         "deslocamento": 0,
         "regioes": [],
-        "limiar": 0.75,
-        "status": "ok",
+        "limiar": 0.95,
+        "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:17"
       },
@@ -16793,7 +16793,7 @@
             "h": 0.196
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:18"
@@ -16825,7 +16825,7 @@
             "h": 0.095
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:18"
@@ -16865,7 +16865,7 @@
             "h": 0.089
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:18"
@@ -16905,7 +16905,7 @@
             "h": 0.133
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:19"
@@ -16953,7 +16953,7 @@
             "h": 0.16
           }
         ],
-        "limiar": 0.75,
+        "limiar": 0.95,
         "status": "abaixo",
         "sha": "ef8aa28",
         "comparado_em": "2026-12-10T20:22:20"

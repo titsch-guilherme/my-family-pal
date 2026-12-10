@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "limiar": 0.75,
+  "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
   "atualizado": "2026-12-10T20:22:20",
   "comparacoes": [
@@ -47,7 +47,7 @@
           "h": 0.133
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:48"
@@ -95,7 +95,7 @@
           "h": 0.076
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:50"
@@ -135,7 +135,7 @@
           "h": 0.076
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:50"
@@ -183,7 +183,7 @@
           "h": 0.066
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:49"
@@ -206,7 +206,7 @@
       "aderencia": 0.6434,
       "deslocamento": -16,
       "regioes": [],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:51"
@@ -246,7 +246,7 @@
           "h": 0.227
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:57"
@@ -278,7 +278,7 @@
           "h": 0.066
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:52"
@@ -318,7 +318,7 @@
           "h": 0.322
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:53"
@@ -366,7 +366,7 @@
           "h": 0.19
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:53"
@@ -398,7 +398,7 @@
           "h": 0.104
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:57"
@@ -438,7 +438,7 @@
           "h": 0.322
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:54"
@@ -478,7 +478,7 @@
           "h": 0.313
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:55"
@@ -518,7 +518,7 @@
           "h": 0.076
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:55"
@@ -558,7 +558,7 @@
           "h": 0.104
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:56"
@@ -606,7 +606,7 @@
           "h": 0.076
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:58"
@@ -646,7 +646,7 @@
           "h": 0.246
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:21:59"
@@ -686,7 +686,7 @@
           "h": 0.341
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:00"
@@ -734,7 +734,7 @@
           "h": 0.057
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:00"
@@ -766,7 +766,7 @@
           "h": 0.085
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:00"
@@ -789,7 +789,7 @@
       "aderencia": 0.6351,
       "deslocamento": 4,
       "regioes": [],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:00"
@@ -845,7 +845,7 @@
           "h": 0.152
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:01"
@@ -885,7 +885,7 @@
           "h": 0.076
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:00"
@@ -925,7 +925,7 @@
           "h": 0.199
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:00"
@@ -973,7 +973,7 @@
           "h": 0.095
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:00"
@@ -1005,7 +1005,7 @@
           "h": 0.066
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:01"
@@ -1061,7 +1061,7 @@
           "h": 0.152
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:01"
@@ -1101,7 +1101,7 @@
           "h": 0.313
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:01"
@@ -1133,7 +1133,7 @@
           "h": 0.066
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:01"
@@ -1156,7 +1156,7 @@
       "aderencia": 0.6854,
       "deslocamento": -4,
       "regioes": [],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:01"
@@ -1204,7 +1204,7 @@
           "h": 0.085
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:01"
@@ -1252,7 +1252,7 @@
           "h": 0.123
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:01"
@@ -1300,7 +1300,7 @@
           "h": 0.085
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:02"
@@ -1348,7 +1348,7 @@
           "h": 0.161
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:02"
@@ -1404,7 +1404,7 @@
           "h": 0.085
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:02"
@@ -1452,7 +1452,7 @@
           "h": 0.16
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:03"
@@ -1484,7 +1484,7 @@
           "h": 0.123
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:04"
@@ -1532,7 +1532,7 @@
           "h": 0.284
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:05"
@@ -1564,7 +1564,7 @@
           "h": 0.076
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:05"
@@ -1612,7 +1612,7 @@
           "h": 0.196
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:06"
@@ -1652,7 +1652,7 @@
           "h": 0.076
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:04"
@@ -1708,7 +1708,7 @@
           "h": 0.066
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:03"
@@ -1748,7 +1748,7 @@
           "h": 0.124
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:04"
@@ -1771,7 +1771,7 @@
       "aderencia": 0.7342,
       "deslocamento": 4,
       "regioes": [],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:06"
@@ -1827,7 +1827,7 @@
           "h": 0.347
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:07"
@@ -1867,7 +1867,7 @@
           "h": 0.085
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:14"
@@ -1915,7 +1915,7 @@
           "h": 0.089
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:14"
@@ -1955,7 +1955,7 @@
           "h": 0.095
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:07"
@@ -2003,7 +2003,7 @@
           "h": 0.167
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:08"
@@ -2075,7 +2075,7 @@
           "h": 0.08
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:08"
@@ -2115,7 +2115,7 @@
           "h": 0.086
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:09"
@@ -2155,7 +2155,7 @@
           "h": 0.038
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:09"
@@ -2187,7 +2187,7 @@
           "h": 0.187
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:10"
@@ -2219,7 +2219,7 @@
           "h": 0.095
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:14"
@@ -2275,7 +2275,7 @@
           "h": 0.32
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:15"
@@ -2298,8 +2298,8 @@
       "aderencia": 0.8218,
       "deslocamento": 0,
       "regioes": [],
-      "limiar": 0.75,
-      "status": "ok",
+      "limiar": 0.95,
+      "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:10"
     },
@@ -2338,7 +2338,7 @@
           "h": 0.204
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:11"
@@ -2361,8 +2361,8 @@
       "aderencia": 0.8086,
       "deslocamento": 0,
       "regioes": [],
-      "limiar": 0.75,
-      "status": "ok",
+      "limiar": 0.95,
+      "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:11"
     },
@@ -2393,7 +2393,7 @@
           "h": 0.187
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:12"
@@ -2425,7 +2425,7 @@
           "h": 0.057
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:12"
@@ -2481,7 +2481,7 @@
           "h": 0.187
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:13"
@@ -2504,7 +2504,7 @@
       "aderencia": 0.6864,
       "deslocamento": 8,
       "regioes": [],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:13"
@@ -2560,7 +2560,7 @@
           "h": 0.178
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:14"
@@ -2592,7 +2592,7 @@
           "h": 0.085
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:15"
@@ -2640,7 +2640,7 @@
           "h": 0.213
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:16"
@@ -2680,7 +2680,7 @@
           "h": 0.246
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:17"
@@ -2703,8 +2703,8 @@
       "aderencia": 0.8537,
       "deslocamento": 0,
       "regioes": [],
-      "limiar": 0.75,
-      "status": "ok",
+      "limiar": 0.95,
+      "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:17"
     },
@@ -2743,7 +2743,7 @@
           "h": 0.196
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:18"
@@ -2775,7 +2775,7 @@
           "h": 0.095
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:18"
@@ -2815,7 +2815,7 @@
           "h": 0.089
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:18"
@@ -2855,7 +2855,7 @@
           "h": 0.133
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:19"
@@ -2903,7 +2903,7 @@
           "h": 0.16
         }
       ],
-      "limiar": 0.75,
+      "limiar": 0.95,
       "status": "abaixo",
       "sha": "ef8aa28",
       "comparado_em": "2026-12-10T20:22:20"

@@ -1,6 +1,6 @@
 {
   "descricao": "Suítes que provam o módulo 01. `{saida}` é o XML JUnit em _local/testes; `{saida_dir}` é a pasta da suíte ao lado dele; `resultados` junta vários XML (Gradle, swift test). `requer`: basta um (comando no PATH, arquivo na pasta ou $VARIAVEL). `capturas`: pasta onde a suíte grava imagens e vídeos com o nome <plataforma>-<id do roteiro>-<tamanho>[-escuro], importados no manifesto (ADR-0044). `aderencia_minima`: nota mínima de aderência de cada captura ao protótipo aprovado (comparar-design.cjs).",
-  "aderencia_minima": 0.75,
+  "aderencia_minima": 0.95,
   "suites": [
     {
       "componente": "servico-identidade-familia",

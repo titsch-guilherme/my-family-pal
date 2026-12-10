@@ -55,7 +55,7 @@ Pedido do responsável (2026-12-10): o relatório mostra o protótipo do design 
 - `comparar-design.cjs` abre o protótipo aprovado (`05-design/telas/<etapa>/<modulo>/<Tela>/<Tela>.dc.html`) no estado, tamanho e tema do item do roteiro (`estado_movel` quando o app usa outro estado), captura só a tela (`.proto-screen`) e compara com cada imagem do manifesto.
 - **Nota de aderência** (0 a 100%), calculada **só nas regiões com conteúdo** (janelas 8×8 com textura em alguma das imagens ou com fundo de tom diferente), depois de um desfoque leve que tolera poucos pixels de deslocamento e a renderização do texto: 50% estrutura (SSIM da luminância, com o melhor alinhamento vertical e sem as barras do sistema nos aparelhos) + 30% layout (onde cada imagem tem conteúdo e se a outra também tem ali) + 20% cor (histogramas RGB dos pixels com conteúdo). O fundo liso igual nas duas não conta, para que telas largas não pareçam aderentes (ajuste pedido pelo responsável em 2026-12-10).
 - **Divergências localizadas**: blocos conectados de pelo menos 2% da tela em que só uma imagem tem conteúdo (componente **a mais** ou **faltando**) ou o fundo tem **outro tom**. Uma média sempre dilui um componente inteiro (ex.: a barra de abas aparecendo onde o protótipo não tem), então qualquer divergência localizada reprova a captura, seja qual for a nota. O mapa de diferenças marca cada uma com um retângulo.
-- **Critério**: a captura passa com nota ≥ `aderencia_minima` (na `config.json` do módulo, **75%** no início) **e** nenhuma divergência localizada. Nova verificação por RF ("Design") e nova aba "Design × implementação" no relatório (protótipo, implementação e diferenças lado a lado, filtro "abaixo do limiar"). O `gate` bloqueia captura de RF tocado sem comparação, abaixo do limiar ou com divergência localizada.
+- **Critério**: a captura passa com nota ≥ `aderencia_minima` (na `config.json` do módulo; **95%**, decisão do responsável em 2026-12-10) **e** nenhuma divergência localizada. Nova verificação por RF ("Design") e nova aba "Design × implementação" no relatório (protótipo, implementação e diferenças lado a lado, filtro "abaixo do limiar"). O `gate` bloqueia captura de RF tocado sem comparação, abaixo do limiar ou com divergência localizada.
 - Baixar o limiar exige decisão do responsável; divergência aceita resolve-se atualizando o protótipo (revisão de design), não o limiar.
 
 ## Consequências
@@ -67,6 +67,6 @@ Pedido do responsável (2026-12-10): o relatório mostra o protótipo do design 
 
 ## Perguntas em aberto
 
-1. Calibrar o limiar de 75% depois das primeiras rodadas com capturas automatizadas, ou ter limiares por tamanho de tela (`aderencia_minima` aceita um número só por enquanto)?
+1. Limiares por tamanho de tela (`aderencia_minima` aceita um número só por enquanto)?
 2. Guardar referências das capturas nativas (fora do git, ex.: num bucket) e comparar a cada execução para detectar regressão visual?
 3. Rodar os testes de captura do Android na CI (já possível) e anexar o resultado ao relatório automaticamente?

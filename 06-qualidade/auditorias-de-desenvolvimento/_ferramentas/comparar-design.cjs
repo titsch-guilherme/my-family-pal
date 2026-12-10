@@ -172,7 +172,7 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, D
   const mod = resolverModulo(o.modulo);
   const pasta = path.join(BASE, mod);
   const cfg = JSON.parse(fs.readFileSync(path.join(pasta, 'config.json'), 'utf8'));
-  const limiar = Number(o.limiar || cfg.aderencia_minima || 0.75);
+  const limiar = Number(o.limiar || cfg.aderencia_minima || 0.95);
   const rot = JSON.parse(fs.readFileSync(path.join(pasta, 'roteiro-de-captura.json'), 'utf8')).capturas;
   const man = JSON.parse(fs.readFileSync(path.join(pasta, 'capturas.json'), 'utf8')).capturas;
   const moduloDesign = cfg.modulo_design || mod.replace(/^\d+-/, '');
