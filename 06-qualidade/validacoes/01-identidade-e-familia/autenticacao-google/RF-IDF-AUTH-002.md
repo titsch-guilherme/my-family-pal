@@ -34,7 +34,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-IDF-AUTH-002` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
 
-| Critério | Componente | Nível | Teste | — | Execução | Resultado |
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Conteúdo da introdução | and |  |  |  |  |  |
 | C01 Conteúdo da introdução | ios |  |  |  |  |  |

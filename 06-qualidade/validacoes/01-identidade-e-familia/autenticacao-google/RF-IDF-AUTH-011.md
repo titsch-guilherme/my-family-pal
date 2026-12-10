@@ -36,7 +36,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-IDF-AUTH-011` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
 
-| Critério | Componente | Nível | Teste | — | Execução | Resultado |
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Primeiro acesso | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-011.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Primeiro acesso | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E1 | passou |

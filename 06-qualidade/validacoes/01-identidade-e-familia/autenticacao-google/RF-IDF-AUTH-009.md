@@ -34,7 +34,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-IDF-AUTH-009` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
 
-| Critério | Componente | Nível | Teste | — | Execução | Resultado |
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Acesso ao web-app sem sessão em qualquer ambiente | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/app-shell.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Conta não convidada no ambiente dev | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/app-shell.test.tsx` | Local (Vitest) | E1 | passou |

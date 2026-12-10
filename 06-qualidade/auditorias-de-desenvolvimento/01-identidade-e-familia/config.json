@@ -1,0 +1,26 @@
+{
+  "descricao": "Suítes que provam o módulo 01. `{saida}` é o XML JUnit em _local/testes; `resultados` junta vários XML (Gradle, swift test). `requer`: basta um (comando no PATH, arquivo na pasta ou $VARIAVEL).",
+  "suites": [
+    {"componente": "servico-identidade-familia", "nome": "command-side", "pasta": "codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side",
+     "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"},
+    {"componente": "servico-identidade-familia", "nome": "query-side", "pasta": "codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side",
+     "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"},
+    {"componente": "web-app", "nome": "family", "pasta": "codigo/apps/web-app/modules/family",
+     "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"},
+    {"componente": "web-app", "nome": "account", "pasta": "codigo/apps/web-app/modules/account",
+     "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"},
+    {"componente": "web-app", "nome": "shell", "pasta": "codigo/apps/web-app/shell",
+     "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"},
+    {"componente": "web-app", "nome": "ui-web", "pasta": "codigo/pacotes/ui-web",
+     "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"},
+    {"componente": "app-android", "nome": "unit-jvm", "pasta": "codigo/apps/app-android", "requer": ["$ANDROID_HOME", "local.properties"],
+     "comando": "./gradlew --console=plain testDevDebugUnitTest testDebugUnitTest :core:common:test :core:contracts:test",
+     "resultados": "**/build/test-results/**/TEST-*.xml"},
+    {"componente": "app-ios", "nome": "core", "pasta": "codigo/apps/app-ios/Packages/Core", "requer": "xcrun",
+     "comando": "swift test --xunit-output .build/xunit.xml", "resultados": ".build/xunit*.xml"},
+    {"componente": "app-ios", "nome": "family", "pasta": "codigo/apps/app-ios/Packages/Features/Family", "requer": "xcrun",
+     "comando": "swift test --xunit-output .build/xunit.xml", "resultados": ".build/xunit*.xml"},
+    {"componente": "app-ios", "nome": "account", "pasta": "codigo/apps/app-ios/Packages/Features/Account", "requer": "xcrun",
+     "comando": "swift test --xunit-output .build/xunit.xml", "resultados": ".build/xunit*.xml"}
+  ]
+}
