@@ -3,7 +3,7 @@ id: MOD-SAU
 status: rascunho
 deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 98-prompt/2026-12-09-001-treinos-expandidos.md, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # 03-saude-e-exercicios
@@ -29,7 +29,8 @@ Dar a cada membro um lugar para seus **treinos** e **objetivos**, e um jeito rá
 | **Resumo do treino**: duração, volume, recordes, mapa muscular; **histórico por exercício** com 1RM estimado (decidido em 2026-12-09, SAU-P-18, SAU-P-19, SAU-P-21) | Compartilhar o resumo fora do app; mural de conquistas da família (decidido em 2026-12-09, SAU-P-21) |
 | Registro rápido de sessão sem execução guiada (`RF-SAU-TREINO-007`) | |
 | Copiar treino ou plano para outro membro da família (decidido em 2026-12-09, SAU-P-22) | |
-| Objetivos com valor inicial, valor-alvo e prazo opcional (peso, medidas, desempenho) | Fotos de progresso; cálculo de IMC, gordura corporal ou recomendações de saúde |
+| Objetivos com valor inicial, valor-alvo e prazo opcional (peso, medidas, desempenho) | Fotos de progresso; cálculo de IMC; interpretação ou recomendações de saúde (a gordura corporal entra só como **estimativa** pelas dobras, `SAU-P-25`) |
+| **Avaliação corporal** com medidas de uma lista fechada: peso, % de gordura, circunferências (pescoço, ombros, peitoral, cintura, abdômen, quadril; braço relaxado e contraído, antebraço, coxa e panturrilha, de cada lado) e dobras cutâneas nos protocolos de 3 e 7 dobras; catálogo em [`_artefatos/catalogo-de-medidas`](../_artefatos/catalogo-de-medidas/README.md) (pedido em 2026-12-10, revisão r02) | Medidas livres digitadas pela pessoa; bioimpedância e outros protocolos de dobras |
 | Registro e histórico de progresso de peso e medidas, **com ou sem objetivo** (decidido em 2026-12-09, SAU-P-07) | |
 | Gestão dos dados do dependente pelo responsável | Delegação e consentimento entre adultos (não há: adultos veem e editam tudo uns dos outros) (decidido em 2026-12-07, PQ-028 e PQ-144) |
 | Uso de todas as funcionalidades pelo assistente | Planos de treino sugeridos ou montados pela IA: requisito do módulo `04-assistente-ia` (decidido em 2026-12-09, SAU-P-14); metas de macros (módulo `02-alimentacao`) |
@@ -130,3 +131,4 @@ Todas as perguntas estão decididas: as de 2026-12-07 na revisão da iteração 
 | SAU-P-22 | Dá para copiar um treino ou plano para outro membro da família (ex.: o casal segue o mesmo plano; o responsável adapta um plano para o filho)? | **Decidido em 2026-12-09 (revisão r01):** sim, cópia independente (mudanças posteriores não se propagam), dentro das permissões de quem copia; o histórico não é copiado | `RF-SAU-TREINO-016`, `RN-SAU-TREINO-016` |
 | SAU-P-23 | Duas pessoas da família podem treinar juntas na mesma sessão, num só aparelho? | **Decidido em 2026-12-09 (revisão r01):** fora desta fase: cada um registra a própria sessão | escopo |
 | SAU-P-24 | O que acontece com uma sessão em andamento se o app fecha, o aparelho fica sem rede ou a pessoa esquece de concluir? | **Decidido em 2026-12-09 (revisão r01):** a sessão fica salva no aparelho e é retomada ao abrir; sem atividade por 6 horas, o app oferece concluir com o que foi registrado ou descartar; nada é perdido sem a escolha da pessoa. Como cada app guarda dados no aparelho e executa em segundo plano fica em ADRs: [ADR-0038](../../03-arquitetura/01-sistema/02-decisoes-adr/0038-armazenamento-local-nos-apps.md) e [ADR-0039](../../03-arquitetura/01-sistema/02-decisoes-adr/0039-execucao-em-segundo-plano-nos-apps.md) | `RF-SAU-EXECUCAO-009`, `RN-SAU-EXECUCAO-010` |
+| SAU-P-25 | O app calcula o % de gordura corporal a partir das dobras? | **Sugestão:** sim, só para adultos (18+), pelas equações de Jackson e Pollock (3 ou 7 dobras) e de Siri, arredondado a 0,1% e sempre exibido como "estimado"; pede sexo e idade se o perfil não tiver; sem estimativa para dependentes e sem interpretação de saúde | `RF-SAU-PROGRESSO-008`, `RN-SAU-PROGRESSO-010` |

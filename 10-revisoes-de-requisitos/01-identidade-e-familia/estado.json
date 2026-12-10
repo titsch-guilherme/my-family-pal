@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-08T17:02:35",
+  "atualizado": "2026-12-10T01:20:34",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -49,7 +49,7 @@
           "data": "2026-12-08",
           "revisor": "",
           "decisao": "invalidado",
-          "hash": "85c963a619fb237c",
+          "hash": "00ef9349e83d7698",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-07-r01 (d7c0a071 → 85c963a6)"
         },
         {
@@ -58,7 +58,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "85c963a619fb237c"
+          "hash": "00ef9349e83d7698"
         }
       ],
       "decisao": "aprovado",
@@ -66,7 +66,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "85c963a619fb237c"
+      "hash": "00ef9349e83d7698"
     },
     "RF:RF-IDF-AUTH-001": {
       "tipo": "RF",
@@ -116,7 +116,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "dd5e2c8772e5934b"
+          "hash": "0c36b1ab06adfd15"
         }
       ],
       "decisao": "aprovado",
@@ -124,7 +124,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "dd5e2c8772e5934b"
+      "hash": "0c36b1ab06adfd15"
     },
     "RF:RF-IDF-AUTH-003": {
       "tipo": "RF",
@@ -413,7 +413,7 @@
           "data": "2026-12-08",
           "revisor": "",
           "decisao": "invalidado",
-          "hash": "b97080950066eb05",
+          "hash": "b5cc87becc7d8f53",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-07-r01 (19fd9d77 → b9708095)"
         },
         {
@@ -422,7 +422,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "b97080950066eb05"
+          "hash": "b5cc87becc7d8f53"
         }
       ],
       "decisao": "aprovado",
@@ -430,7 +430,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "b97080950066eb05"
+      "hash": "b5cc87becc7d8f53"
     },
     "RF:RF-IDF-MEMBRO-001": {
       "tipo": "RF",
@@ -1292,7 +1292,7 @@
           "data": "2026-12-08",
           "revisor": "",
           "decisao": "invalidado",
-          "hash": "127b804372679cbe",
+          "hash": "72f10406be08ea72",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-07-r01 (ba245237 → 127b8043)"
         },
         {
@@ -1301,7 +1301,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "127b804372679cbe"
+          "hash": "72f10406be08ea72"
         }
       ],
       "decisao": "aprovado",
@@ -1309,7 +1309,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "127b804372679cbe"
+      "hash": "72f10406be08ea72"
     },
     "RF:RF-IDF-FAMILIA-001": {
       "tipo": "RF",
@@ -3091,7 +3091,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "7ac20c1407b91dbd"
+          "hash": "d67a1e89ba0e1c49"
         }
       ],
       "decisao": "aprovado",
@@ -3099,7 +3099,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "7ac20c1407b91dbd"
+      "hash": "d67a1e89ba0e1c49"
     },
     "TELA:identidade-e-familia/Compartilhar": {
       "tipo": "TELA",
@@ -3120,7 +3120,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "b84918dbea9ec030"
+          "hash": "c245e18cce07c180"
         }
       ],
       "decisao": "aprovado",
@@ -3128,7 +3128,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "b84918dbea9ec030"
+      "hash": "c245e18cce07c180"
     },
     "TELA:identidade-e-familia/Convite": {
       "tipo": "TELA",
@@ -3149,7 +3149,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "c3c345d238ac2367"
+          "hash": "f077822522bd4ad3"
         }
       ],
       "decisao": "aprovado",
@@ -3157,7 +3157,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "c3c345d238ac2367"
+      "hash": "f077822522bd4ad3"
     },
     "TELA:identidade-e-familia/ConviteWeb": {
       "tipo": "TELA",
@@ -3178,7 +3178,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "63aff9d332d8db16"
+          "hash": "e3096ba4b8f4b38e"
         }
       ],
       "decisao": "aprovado",
@@ -3186,7 +3186,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "63aff9d332d8db16"
+      "hash": "e3096ba4b8f4b38e"
     },
     "TELA:identidade-e-familia/CriarFamilia": {
       "tipo": "TELA",
@@ -3207,7 +3207,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "ac2b175fd1365f2f"
+          "hash": "1cebb4dac0faaf0d"
         }
       ],
       "decisao": "aprovado",
@@ -3215,7 +3215,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "ac2b175fd1365f2f"
+      "hash": "1cebb4dac0faaf0d"
     },
     "TELA:identidade-e-familia/Familia": {
       "tipo": "TELA",
@@ -3244,7 +3244,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "10c217d27ca396e3"
+          "hash": "15eae8104de9b7f2"
         }
       ],
       "decisao": "aprovado",
@@ -3252,7 +3252,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "10c217d27ca396e3"
+      "hash": "15eae8104de9b7f2"
     },
     "TELA:identidade-e-familia/FamiliaAdaptativa": {
       "tipo": "TELA",
@@ -3281,7 +3281,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "0606af764058dbcd"
+          "hash": "95474cacb955f42e"
         }
       ],
       "decisao": "aprovado",
@@ -3289,7 +3289,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "0606af764058dbcd"
+      "hash": "95474cacb955f42e"
     },
     "TELA:identidade-e-familia/Login": {
       "tipo": "TELA",
@@ -3310,7 +3310,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "72aeb84c9da191ae"
+          "hash": "5671854831596d38"
         }
       ],
       "decisao": "aprovado",
@@ -3318,7 +3318,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "72aeb84c9da191ae"
+      "hash": "5671854831596d38"
     },
     "TELA:identidade-e-familia/MembroPendente": {
       "tipo": "TELA",
@@ -3347,7 +3347,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "84b2d0cec63cd196"
+          "hash": "450bcbb1523d8417"
         }
       ],
       "decisao": "aprovado",
@@ -3355,7 +3355,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "84b2d0cec63cd196"
+      "hash": "450bcbb1523d8417"
     },
     "TELA:identidade-e-familia/Menor": {
       "tipo": "TELA",
@@ -3405,7 +3405,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "a16274fc6d1b8e61"
+          "hash": "121f43ebed18001f"
         }
       ],
       "decisao": "aprovado",
@@ -3413,7 +3413,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "a16274fc6d1b8e61"
+      "hash": "121f43ebed18001f"
     },
     "FLUXO:identidade-e-familia/01-entrada": {
       "tipo": "FLUXO",
@@ -3574,7 +3574,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "2a7d5478e00f8102"
+          "hash": "b95613b41e591c9c"
         }
       ],
       "decisao": "aprovado",
@@ -3582,7 +3582,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "2a7d5478e00f8102"
+      "hash": "b95613b41e591c9c"
     },
     "TELA:identidade-e-familia/InicioDependente": {
       "tipo": "TELA",
@@ -3616,7 +3616,7 @@
           "revisor": "Guilherme Titschkoski",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "0942bbe1f6ab1e14"
+          "hash": "8e122878645c8ee7"
         }
       ],
       "decisao": "aprovado",
@@ -3624,7 +3624,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "0942bbe1f6ab1e14"
+      "hash": "8e122878645c8ee7"
     },
     "COMP:ActionDock": {
       "tipo": "COMP",

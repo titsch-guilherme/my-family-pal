@@ -119,6 +119,16 @@ Cenário: Fim do descanso com o app em segundo plano
   Quando o descanso termina
   Então o aparelho mostra o aviso "Descanso acabou: série 3 de Pullover com halter"
 
+Cenário: Treino visível fora do app (apps mobile)
+  Dado uma sessão guiada em andamento no iOS ou no Android
+  Quando o usuário sai do app durante o descanso
+  Então a Live Activity (iOS) ou a notificação fixa (Android) mostra o exercício, a série e a contagem do descanso
+  E oferece "Pular descanso" e "+15 s" sem abrir o app
+
+Cenário: Web sem segundo plano
+  Dado uma sessão guiada no web-app
+  Então o aviso do fim do descanso aparece só dentro do app, com a aba aberta
+
 Cenário: Superset
   Dado um superset de "Rosca direta" (descanso 1:00) e "Tríceps corda" (descanso 1:30)
   Quando o usuário registra a série da rosca

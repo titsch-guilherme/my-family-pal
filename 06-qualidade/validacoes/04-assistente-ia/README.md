@@ -3,7 +3,7 @@ id: VAL-MOD-IA
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # Validações — 04-assistente-ia

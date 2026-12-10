@@ -3,7 +3,7 @@ id: QUAL-RASTREABILIDADE
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
 afeta: [06-qualidade/estrategia-de-testes, 06-qualidade/validacoes, 07-devops/ci-cd, .github]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # Rastreabilidade
@@ -280,6 +280,8 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-PROGRESSO-004 | Excluir registro | and, ios, web, sau, agente | pendente (cat. sau); `delete_progress_entry` | RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | n/p | NI |
 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | and, ios, web, sau, agente | pendente (cat. sau; depende de SAU-P-07); `record_progress` | RNF-PRIV-004 | — | P0 Assistente | NI |
 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | and, ios, web, sau, agente | pendente (cat. sau); `record_progress` (autorização `guardian`/`dependent`) | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | P0 Assistente | NI |
+| RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (3 ou 7 dobras, circunferências) | and, ios, web, sau, agente | pendente (cat. sau); `record_body_assessment`; `ART-MEDIDAS` | RNF-PRIV-004, RNF-USAB-010 | ADR-0018 | n/p | NI |
+| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | and, ios, web, sau, agente | pendente (cat. sau; depende de SAU-P-25); `record_body_assessment` | RNF-PRIV-004 | — | n/p | NI |
 
 ### 1.5 Backoffice (`RF-BKO-*`)
 

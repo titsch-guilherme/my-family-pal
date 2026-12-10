@@ -43,7 +43,7 @@ Cenário: Objetivo de peso
   E o valor 86 kg vira o primeiro registro de progresso, na data de hoje
 
 Cenário: Medida corporal
-  Quando escolhe "Medida corporal", nome "Cintura", valor 96 cm, alvo 86 cm
+  Quando escolhe "Medida corporal", a medida "Cintura" da lista, valor 96 cm, alvo 86 cm
   Então o objetivo "Reduzir a cintura para 86 cm" é criado
 
 Cenário: Desempenho
@@ -156,3 +156,4 @@ Cenário: Dependente com conta vinculada
   Dado que "Theo" tem conta vinculada
   Então ele vê e altera os objetivos dele (revisto em 2026-12-08, revisão r01)
 ```
+

@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # Resumo do estado do projeto
@@ -50,7 +50,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 
 ## Pendências abertas
 
-- **Perguntas ao responsável:** `08-governanca/backlog/perguntas-em-aberto.md`: 249 perguntas (PQ-001 a PQ-249). 33 respondidas e 6 adiadas; as demais seguem abertas ou encaminhadas e estão agrupadas por fase e prioridade em `decisoes-adiadas.md` §3. As 10 mais urgentes estão no topo do registro (PQ-148 `nodejs26.x` em `us-east-1`, PQ-191, PQ-180, PQ-182, PQ-188 …).
+- **Perguntas ao responsável:** `08-governanca/backlog/perguntas-em-aberto.md`: 250 perguntas (PQ-001 a PQ-250). 33 respondidas e 6 adiadas; as demais seguem abertas ou encaminhadas e estão agrupadas por fase e prioridade em `decisoes-adiadas.md` §3. As 10 mais urgentes estão no topo do registro (PQ-148 `nodejs26.x` em `us-east-1`, PQ-191, PQ-180, PQ-182, PQ-188 …).
 - **Decisões adiadas:** `09-memoria-multi-sessao/decisoes-adiadas.md`. **Confira os gatilhos antes de começar qualquer componente, épico ou fase.**
 - **Código pendente da iteração 07:** check da landing aceitar GA4 pós-consentimento; criar `.github/workflows/*.yml`, scripts do ambiente local e `codigo/infra/envs/*`; alinhar as portas do ADR-0035.
 - **Validação:** todo RF implementado ganha registro em `06-qualidade/validacoes/` (`/validar-requisito`); falta ligar `validacao.py verificar` no `ci-docs` e gerar o status dos RNF a partir de `validacoes/rnf/` (iteração 13).
@@ -91,3 +91,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 21 | 2026-12-09 | Revisão de requisitos não repete itens já aprovados ou decididos (inclusive em outro módulo) e audita artefatos anexos (`_artefatos/`) | [log](logs/2026-12-09-21-revisao-sem-repetir-aprovados.md) | ativo |
 | 22 | 2026-12-09 | Treinos expandidos (referência de funcionalidades: JEFIT): plano com dias, biblioteca de exercícios, execução guiada, resumo e recordes; 23 RFs e 4 telas em rascunho | [log](logs/2026-12-09-22-treinos-expandidos.md) | ativo |
 | 23 | 2026-12-09 | Auditoria e revisão r01 do módulo 03: todas as `SAU-P` decididas, dois modelos de plano, progresso sem objetivo, catálogo de exercícios como artefato, ADR-0038 e ADR-0039, `RF-IA-PLANOS-001` | [log](logs/2026-12-09-23-revisao-r01-modulo-03.md) | ativo |
+| 24 | 2026-12-10 | Revisão r02 do módulo 03: 65 itens aprovados e 2 em retrabalho; catálogo de medidas (`ART-MEDIDAS`: circunferências, 3 e 7 dobras) e gordura estimada; ADR-0039 com Live Activity (iOS) e notificação fixa (Android), web fora; rodada r03 | [log](logs/2026-12-10-24-revisao-r02-modulo-03.md) | ativo |

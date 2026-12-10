@@ -3,7 +3,7 @@ id: CAP-IA-FERRAMENTAS
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios]
 afeta: [api-agente, servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # catalogo-de-ferramentas
@@ -137,6 +137,7 @@ Derivado dos `uso-via-assistente` das capacidades de `01-requisitos-funcionais/0
 | `update_goal` | C | objetivos | MEM (de si ou de outro adulto), RESP | sim | nenhuma | — | S, M | RF-SAU-OBJETIVO-004, -005 |
 | `delete_goal` | C | objetivos | MEM (de si ou de outro adulto), RESP | sim | simples se só há o registro inicial; reforçada se há outros registros (`RN-SAU-OBJETIVO-007`, (decidido em 2026-12-09, SAU-P-12)) | — | S, M | RF-SAU-OBJETIVO-006 |
 | `record_progress` | C | [progresso](../../../03-saude-e-exercicios/capacidades/progresso/README.md) | MEM (de si ou de outro adulto), DEPENDENTE* (o próprio), RESP | sim | nenhuma | — | S, M | RF-SAU-PROGRESSO-001, -005, -006 |
+| `record_body_assessment` | C | progresso | MEM (de si ou de outro adulto), DEPENDENTE* (o próprio), RESP | sim | simples | — | S, M | RF-SAU-PROGRESSO-007, -008 |
 | `get_progress_history` | Q | progresso | MEM (de si ou de outro adulto), RESP, DEPENDENTE* (o próprio) | sim | nenhuma | — | S, M | RF-SAU-PROGRESSO-002 |
 | `update_progress_entry` | C | progresso | MEM (de si ou de outro adulto), RESP | sim | nenhuma | — | S, M | RF-SAU-PROGRESSO-003 |
 | `delete_progress_entry` | C | progresso | MEM (de si ou de outro adulto), RESP | sim | simples | — | S, M | RF-SAU-PROGRESSO-004 |

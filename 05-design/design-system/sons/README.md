@@ -24,9 +24,9 @@ Sons próprios do My Family Pal. **Rascunho.** O app só toca som quando um requ
 
 | Plataforma | Como tocar |
 |---|---|
-| Android | App aberto: `AudioAttributes` com `USAGE_ASSISTANCE_SONIFICATION` e foco transitório com abaixamento (`AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK`). App em segundo plano: notificação local num **canal de notificação próprio** ("Descanso do treino"), com este som e vibração, separado dos canais de lembretes |
+| Android | App aberto: `AudioAttributes` com `USAGE_ASSISTANCE_SONIFICATION` e foco transitório com abaixamento (`AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK`). App em segundo plano: o worker em primeiro plano da sessão (ADR-0039) dispara, a 3 s do fim, a notificação do **canal próprio** "Descanso do treino", com este som e vibração, separado dos canais de lembretes |
 | iOS | App aberto: `AVAudioSession` com a categoria `.playback` e as opções `.mixWithOthers` e `.duckOthers`, ativada só durante o som. App em segundo plano: notificação local agendada para o fim do descanso menos 3 s, com `UNNotificationSound(named: "rest-countdown.wav")` |
-| Web | `AudioContext` tocando o arquivo; com a aba em segundo plano, só o aviso dentro do app (sem notificação nesta fase) |
+| Web | `AudioContext` tocando o arquivo, só com a aba aberta: o web-app não executa em segundo plano (ADR-0039) |
 
 A execução em segundo plano de cada app está no [ADR-0039](../../../03-arquitetura/01-sistema/02-decisoes-adr/0039-execucao-em-segundo-plano-nos-apps.md).
 

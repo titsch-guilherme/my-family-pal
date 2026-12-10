@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-10T01:14:07",
+  "atualizado": "2026-12-10T01:21:09",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -106,14 +106,22 @@
           "decisao": "aprovado",
           "feedback": "Seguir SAU-P-16",
           "hash": "da4bd0e3ada739b4"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "b7b35c7f2829b0d9",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (da4bd0e3 → b7b35c7f)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "Seguir SAU-P-16",
-      "hash": "da4bd0e3ada739b4"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "b7b35c7f2829b0d9"
     },
     "PQ:SAU-P-05": {
       "tipo": "PQ",
@@ -127,14 +135,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "72b90b6f8ebfa256"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "f0f758ea8f602cfd",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (72b90b6f → f0f758ea)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "72b90b6f8ebfa256"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "f0f758ea8f602cfd"
     },
     "PQ:SAU-P-06": {
       "tipo": "PQ",
@@ -148,14 +164,22 @@
           "decisao": "aprovado",
           "feedback": "um exemplo na persona Guilherme para objetivo de desempenho: nadar 1500m em 30mins continuos, nadar 2Km continuos",
           "hash": "a182b849282b2044"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "5874408a006af912",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (a182b849 → 5874408a)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "um exemplo na persona Guilherme para objetivo de desempenho: nadar 1500m em 30mins continuos, nadar 2Km continuos",
-      "hash": "a182b849282b2044"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "5874408a006af912"
     },
     "PQ:SAU-P-07": {
       "tipo": "PQ",
@@ -190,14 +214,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bee0ecc91c56e287"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "229142534d2403b7",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (bee0ecc9 → 22914253)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "bee0ecc91c56e287"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "229142534d2403b7"
     },
     "PQ:SAU-P-09": {
       "tipo": "PQ",
@@ -232,14 +264,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a9e00760fceb9558"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "dd22344d5b5370dc",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (a9e00760 → dd22344d)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "a9e00760fceb9558"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "dd22344d5b5370dc"
     },
     "PQ:SAU-P-11": {
       "tipo": "PQ",
@@ -253,14 +293,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e990cd9c9c41f92e"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "a880e7fa76f323dd",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (e990cd9c → a880e7fa)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "e990cd9c9c41f92e"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "a880e7fa76f323dd"
     },
     "PQ:SAU-P-12": {
       "tipo": "PQ",
@@ -274,14 +322,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3f6db26fb08f2455"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "f811ecf9cfa13dff",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (3f6db26f → f811ecf9)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "3f6db26fb08f2455"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "f811ecf9cfa13dff"
     },
     "PQ:SAU-P-13": {
       "tipo": "PQ",
@@ -295,14 +351,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0ed021edfc6b2eb1"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "a42b861203626731",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (0ed021ed → a42b8612)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "0ed021edfc6b2eb1"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "a42b861203626731"
     },
     "PQ:SAU-P-14": {
       "tipo": "PQ",
@@ -337,14 +401,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b974a02a349827bb"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "acd4c94645e6f919",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (b974a02a → acd4c946)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "b974a02a349827bb"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "acd4c94645e6f919"
     },
     "PQ:SAU-P-16": {
       "tipo": "PQ",
@@ -358,14 +430,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "88703c5bf39771f8"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "d30028300c25bab6",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (88703c5b → d3002830)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "88703c5bf39771f8"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "d30028300c25bab6"
     },
     "PQ:SAU-P-17": {
       "tipo": "PQ",
@@ -379,14 +459,22 @@
           "decisao": "aprovado",
           "feedback": "dentro dos requisitos, ja vamos definir o catalogo de exercicios pre-definidos, e gerar um artefato .json com essas informaçoes, e tratar como anexo do requisito \nVamos atualizar a Estrutura de pastas e adicionar uma nova pasta de \"artefatos\" o catalogo de exercicio sendo um deles, outro artefato é padronizar a parte de \"copy\" ou conteúdo do app, vamos padronizar todas as strings usadas nas apps frontend derivando desse catalogo unico, tambem centralizando a traduçao de todas as strings, essa etapa deve fazer parte dos requisitos finais.\nAlterar o skill de auditoria e de revisão de requisitos para incluir eles também",
           "hash": "a92acc18a9f09532"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "70ed30d33caffc89",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (a92acc18 → 70ed30d3)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "dentro dos requisitos, ja vamos definir o catalogo de exercicios pre-definidos, e gerar um artefato .json com essas informaçoes, e tratar como anexo do requisito \nVamos atualizar a Estrutura de pastas e adicionar uma nova pasta de \"artefatos\" o catalogo de exercicio sendo um deles, outro artefato é padronizar a parte de \"copy\" ou conteúdo do app, vamos padronizar todas as strings usadas nas apps frontend derivando desse catalogo unico, tambem centralizando a traduçao de todas as strings, essa etapa deve fazer parte dos requisitos finais.\nAlterar o skill de auditoria e de revisão de requisitos para incluir eles também",
-      "hash": "a92acc18a9f09532"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "70ed30d33caffc89"
     },
     "PQ:SAU-P-18": {
       "tipo": "PQ",
@@ -400,14 +488,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "56bd466ce26ef0fe"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "5c1d68a9aaf7de6a",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (56bd466c → 5c1d68a9)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "56bd466ce26ef0fe"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "5c1d68a9aaf7de6a"
     },
     "PQ:SAU-P-19": {
       "tipo": "PQ",
@@ -421,14 +517,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b0c09f9b725dd51f"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "916223d48e648b56",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (b0c09f9b → 916223d4)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "b0c09f9b725dd51f"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "916223d48e648b56"
     },
     "PQ:SAU-P-20": {
       "tipo": "PQ",
@@ -442,14 +546,22 @@
           "decisao": "aprovado",
           "feedback": "definir asset de som com aviso sonoro, deve usar channel diferente do channel de musica nos apps,\npara o asset definir som com tres pulsos intervalados em 1 segundo cada nos ultimos 3 segundos do descanso",
           "hash": "7649f922e2822ed7"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "0820df256b666074",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (7649f922 → 0820df25)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "definir asset de som com aviso sonoro, deve usar channel diferente do channel de musica nos apps,\npara o asset definir som com tres pulsos intervalados em 1 segundo cada nos ultimos 3 segundos do descanso",
-      "hash": "7649f922e2822ed7"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "0820df256b666074"
     },
     "PQ:SAU-P-21": {
       "tipo": "PQ",
@@ -463,14 +575,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "08ca34d6160310d4"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "d277405a90c0d697",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (08ca34d6 → d277405a)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "08ca34d6160310d4"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "d277405a90c0d697"
     },
     "PQ:SAU-P-22": {
       "tipo": "PQ",
@@ -484,14 +604,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e5e354a606d6e1bf"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "c26b51bf265a4d86",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (e5e354a6 → c26b51bf)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "e5e354a606d6e1bf"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "c26b51bf265a4d86"
     },
     "PQ:SAU-P-23": {
       "tipo": "PQ",
@@ -505,14 +633,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e088e6260fa4c3cd"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "b569a5e0448113dc",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (e088e626 → b569a5e0)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "e088e6260fa4c3cd"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "b569a5e0448113dc"
     },
     "PQ:SAU-P-24": {
       "tipo": "PQ",
@@ -526,14 +662,22 @@
           "decisao": "aprovado",
           "feedback": "Definir ADR para armazenamendo da informação local em cada app\nDefinir ADR para como gerenciar a execução em  segundo plano em cada app",
           "hash": "b3edb240f7505c65"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "d0c6dff609749ef9",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r01 (b3edb240 → d0c6dff6)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r01",
-      "data": "2026-12-09",
+      "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "Definir ADR para armazenamendo da informação local em cada app\nDefinir ADR para como gerenciar a execução em  segundo plano em cada app",
-      "hash": "b3edb240f7505c65"
+      "feedback": "aprovação de 2026-12-09-r01 invalidada por alteração",
+      "hash": "d0c6dff609749ef9"
     },
     "ADR:ADR-0015": {
       "tipo": "ADR",
@@ -617,7 +761,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "412c782493e2a62e"
+          "hash": "69335f93bd3f8b34"
         }
       ],
       "decisao": "aprovado",
@@ -625,7 +769,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "412c782493e2a62e"
+      "hash": "69335f93bd3f8b34"
     },
     "TELA:saude-e-exercicios/ExecucaoTreino": {
       "tipo": "TELA",
@@ -646,7 +790,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "2c45cc604bf21b5e"
+          "hash": "0479847f51be1b8a"
         }
       ],
       "decisao": "aprovado",
@@ -654,7 +798,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2c45cc604bf21b5e"
+      "hash": "0479847f51be1b8a"
     },
     "TELA:saude-e-exercicios/ResumoTreino": {
       "tipo": "TELA",
@@ -675,7 +819,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "69c9cbc9752bfe0e"
+          "hash": "7767878ba6e05b0d"
         }
       ],
       "decisao": "aprovado",
@@ -683,7 +827,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "69c9cbc9752bfe0e"
+      "hash": "7767878ba6e05b0d"
     },
     "TELA:saude-e-exercicios/TreinosPlano": {
       "tipo": "TELA",
@@ -704,7 +848,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "f2043216af462b6c"
+          "hash": "a5af413d7abc6125"
         }
       ],
       "decisao": "aprovado",
@@ -712,7 +856,7 @@
       "data": "2026-12-10",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f2043216af462b6c"
+      "hash": "a5af413d7abc6125"
     },
     "RF:RF-SAU-EXECUCAO-001": {
       "tipo": "RF",
@@ -831,14 +975,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cf372d0810d867eb"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "6bb9aea145aa3f33",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r02 (cf372d08 → 6bb9aea1)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "cf372d0810d867eb"
+      "feedback": "aprovação de 2026-12-09-r02 invalidada por alteração",
+      "hash": "6bb9aea145aa3f33"
     },
     "RF:RF-SAU-EXECUCAO-005": {
       "tipo": "RF",
@@ -978,14 +1130,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8823b577ebb23cd4"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "754a3d1a786f18ab",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r02 (8823b577 → 754a3d1a)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "8823b577ebb23cd4"
+      "feedback": "aprovação de 2026-12-09-r02 invalidada por alteração",
+      "hash": "754a3d1a786f18ab"
     },
     "RF:RF-SAU-EXERCICIO-001": {
       "tipo": "RF",
@@ -1167,14 +1327,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c54612477f4e32c3"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "c398f52447ab8d63",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r02 (c5461247 → c398f524)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "c54612477f4e32c3"
+      "feedback": "aprovação de 2026-12-09-r02 invalidada por alteração",
+      "hash": "c398f52447ab8d63"
     },
     "RF:RF-SAU-OBJETIVO-003": {
       "tipo": "RF",
@@ -1293,14 +1461,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a7f6b4a9df2fe475"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "c56a656b8168b689",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r02 (a7f6b4a9 → c56a656b)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "a7f6b4a9df2fe475"
+      "feedback": "aprovação de 2026-12-09-r02 invalidada por alteração",
+      "hash": "c56a656b8168b689"
     },
     "RF:RF-SAU-PROGRESSO-001": {
       "tipo": "RF",
@@ -1440,14 +1616,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "16c6448c3db1cff1"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "3eab71bbdcc164bd",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r02 (16c6448c → 3eab71bb)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "16c6448c3db1cff1"
+      "feedback": "aprovação de 2026-12-09-r02 invalidada por alteração",
+      "hash": "3eab71bbdcc164bd"
     },
     "RF:RF-SAU-TREINO-001": {
       "tipo": "RF",
@@ -2037,6 +2221,12 @@
       "aprovados": 65,
       "rejeitados": 2,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-10-r03",
+      "gerada_em": "2026-12-10T01:21:09",
+      "itens": 116,
+      "registrada_em": null
     }
   ],
   "auditorias": [
@@ -2058,6 +2248,26 @@
         "FLUXO": 0,
         "COMP": 16,
         "ADR": 5
+      }
+    },
+    {
+      "data": "2026-12-10",
+      "gerado_em": "2026-12-10T01:21:07",
+      "total_rf": 47,
+      "prontos": 0,
+      "percentual": 0.0,
+      "bloqueios": 8,
+      "arquivo": "2026-12-10-auditoria.html",
+      "aprovados": {
+        "MOD": 0,
+        "PQ": 6,
+        "RF": 43,
+        "CAP": 2,
+        "ART": 1,
+        "TELA": 4,
+        "FLUXO": 2,
+        "COMP": 23,
+        "ADR": 6
       }
     }
   ]

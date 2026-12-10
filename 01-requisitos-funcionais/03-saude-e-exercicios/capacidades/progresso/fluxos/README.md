@@ -58,3 +58,19 @@ atualizado: 2026-12-07
 - A1 — o usuário escolhe "Agora não": o registro fica só no histórico.
 - A2 — o usuário escolhe "Criar objetivo": segue `FL-SAU-OBJETIVO-02`, com o valor registrado como valor inicial sugerido.
 - A3 — há objetivos ativos de peso: o registro conta para todos e o app mostra o andamento de cada um (`FL-SAU-PROGRESSO-01`).
+
+### FL-SAU-PROGRESSO-04 — Registrar uma avaliação corporal
+
+- Ator principal: membro adulto, responsável (dependente) ou avaliador da família usando o perfil do membro.
+- Requisitos: RF-SAU-PROGRESSO-007, -008.
+
+**Caminho feliz**
+1. Em Saúde > Progresso, o usuário toca em "Nova avaliação" e escolhe o protocolo (3 dobras, 7 dobras, circunferências completas) ou "Avaliação livre".
+2. O app mostra as medidas do protocolo, cada uma com o "como medir" e a unidade.
+3. O usuário preenche e salva; cada medida vira um registro, ligado à avaliação.
+4. Em avaliação de dobras de adulto, o app calcula e mostra a gordura corporal estimada (`RN-SAU-PROGRESSO-010`).
+5. Os objetivos ativos das medidas registradas são recalculados.
+
+**Alternativos**
+- A1 — falta sexo ou idade para a estimativa: o app pergunta; sem resposta, salva sem estimativa.
+- A2 — protocolo incompleto: o app oferece salvar como avaliação livre.

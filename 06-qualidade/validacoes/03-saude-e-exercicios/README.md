@@ -3,14 +3,14 @@ id: VAL-MOD-SAU
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # Validações — 03-saude-e-exercicios
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 0 de 45 RFs; a revalidar: 0.
+Registros: 0 de 47 RFs; a revalidar: 0.
 
 ### `execucao-de-treino`
 
@@ -60,6 +60,8 @@ Registros: 0 de 45 RFs; a revalidar: 0.
 | RF-SAU-PROGRESSO-004 | Excluir registro | não iniciado | — | — | — |
 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | não iniciado | — | — | — |
 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | não iniciado | — | — | — |
+| RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | não iniciado | — | — | — |
+| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras [sugestão SAU-P-25] | não iniciado | — | — | — |
 
 ### `treinos`
 

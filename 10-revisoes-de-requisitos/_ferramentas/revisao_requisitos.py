@@ -133,7 +133,7 @@ def titulo_h1(corpo: str, padrao: str = "") -> str:
     return m.group(1).strip() if m else padrao
 
 
-NORMALIZACAO = 3  # 1 = original; 2 = ignora profundidade de `../` e o aviso de revisão do módulo; 3 = também o aviso "Em revisão (rodada ...)"
+NORMALIZACAO = 4  # 1 = original; 2 = ignora profundidade de `../` e o aviso de revisão do módulo; 3 = também o aviso "Em revisão (rodada ...)"; 4 = também a pasta do módulo em links entre telas irmãs
 
 
 def normalizar_para_hash(txt: str) -> str:
@@ -146,6 +146,11 @@ def normalizar_para_hash(txt: str) -> str:
         corpo = re.sub(r"^> \*\*(?:Revisão do módulo em andamento|Módulo aprovado)\*\*.*$", "", corpo, flags=re.M)
     if NORMALIZACAO >= 3:
         corpo = re.sub(r"^> \*\*Em revisão[^*]*\*\*.*$", "", corpo, flags=re.M)
+    if NORMALIZACAO >= 4:
+        # telas irmãs em etapas diferentes se ligam por `../../../<etapa>/<modulo>/<Tela>/`; na mesma etapa, por `../<Tela>/`
+        corpo = re.sub(r"\.\./[a-z0-9-]+/(?=[A-Z][A-Za-z0-9]*/)", "../", corpo)
+        # e o link de uma tela para ela mesma pode vir como `../<Tela>/<Tela>.dc.html` ou só `<Tela>.dc.html`
+        corpo = re.sub(r"(?:\.\./)?([A-Z][A-Za-z0-9]*)/\1\.dc\.html", r"\1.dc.html", corpo)
     return re.sub(r"\s+", " ", corpo).strip()
 
 
