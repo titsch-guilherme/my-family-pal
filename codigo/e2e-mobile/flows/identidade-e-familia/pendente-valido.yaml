@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "[RF-IDF-CONVITE-003][RF-IDF-CONVITE-005][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007] pendente-valido"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Membro pendente com convite válido: validade, compartilhar de novo, cancelar
+# Tela MembroPendente · estado valido · como chegar: Família → membro pendente (convite válido)
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Pedro"
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-pendente-valido-compact

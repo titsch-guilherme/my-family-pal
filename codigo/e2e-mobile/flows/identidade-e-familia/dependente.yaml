@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover
+# Tela Dependente · estado semConta · como chegar: Família → dependente
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Lia"
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-dependente-compact

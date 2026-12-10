@@ -1,0 +1,12 @@
+[
+  {
+    "data": "2026-12-10",
+    "sha": "468fc4f0",
+    "completos": 0,
+    "total": 44,
+    "cenarios_ok": 57,
+    "cenarios": 116,
+    "capturas": 344,
+    "relatorio": "2026-12-10-auditoria-dev.html"
+  }
+]

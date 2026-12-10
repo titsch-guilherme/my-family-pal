@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-10-r03",
+  "gerado_em": "2026-12-10T19:02:38",
+  "exportado_em": "2026-12-10T19:37:14.613Z",
+  "revisor": "Guilherme Titschkoski",
+  "comentario_geral": "",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7ed6287a68041787",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ADR:ADR-0043": {
+      "decisao": "aprovado",
+      "feedback": "1. sim adicionar como gate do desenvolvimento para antes de abrir um pull request, e substituir as evidencias espalhadas em qualidade por esse relatorio consolidado \n2. sim gerar de forma automatizada, alem de ter os screenshots com os testes das stacks nativas , adicione uma stack para fazer teste E2E focado em mobile, minha ferramenta de escolha é o maestro https://github.com/mobile-dev-inc/maestro https://docs.maestro.dev/",
+      "hash": "35bb12968a6e10c2",
+      "tipo": "ADR",
+      "id": "ADR-0043",
+      "titulo": "Auditoria de desenvolvimento por RF: um relatório holístico por módulo, com mídias fora do git"
+    }
+  }
+}

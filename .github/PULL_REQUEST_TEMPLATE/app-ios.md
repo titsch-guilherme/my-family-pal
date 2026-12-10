@@ -47,23 +47,25 @@
 - [ ] Archive `Prod` assinado localmente; dSYM enviado ao Crashlytics
 - [ ] Enviado ao TestFlight; versão e build informados abaixo
 
-## Evidências (obrigatória)
+## Evidências (obrigatória): relatório da auditoria de desenvolvimento
 
-<!-- Anexe arrastando os arquivos. Só dados sintéticos; nada de token ou e-mail real. -->
+<!-- Portão G0 (ADR-0044): rode o gate antes de abrir o PR. O relatório consolidado substitui capturas, vídeos e
+     relatórios de teste avulsos. Só dados sintéticos; nada de token ou e-mail real. -->
+
+```bash
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py testes <modulo> --executar
+node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/comparar-design.cjs <modulo>
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate <modulo> --publicar <pasta>
+```
 
 | Campo | Valor |
 |---|---|
+| Módulo(s) | ex.: `01-identidade-e-familia` |
 | SHA testado | |
-| Xcode / Swift | ex.: Xcode 26.x, Swift 6.4.3 |
-| Simuladores (modelo, iOS) | ex.: iPhone 17 iOS 26.0; iPad Pro iOS 26.x |
-| Via | MCP do Xcode / `xcodebuild` |
-| Back-end | ambiente local (`completo`/`hibrido-dev`) ou `dev` |
-| Resultado | passou / falhou / pulou |
+| Resultado do `gate` | PASSOU / BLOQUEADO (cole os bloqueios e avisos) |
+| Relatório | link do relatório publicado, ou a pasta `--publicar` compactada |
+| Simuladores (modelo, iOS) e Xcode | ex.: iPhone 17 iOS 26.0; Xcode 26.x |
 
-- [ ] Saída do `scripts/verify.sh` (resumo)
-- [ ] Resultado dos testes: resumo devolvido pelo MCP do Xcode ou `.xcresult` compactado
-- [ ] Capturas das telas alteradas: claro e escuro; iPhone e iPad; Dynamic Type grande (`xcrun simctl io booted screenshot` ou previews renderizados pelo MCP)
-- [ ] Vídeo curto do fluxo novo (`xcrun simctl io booted recordVideo`), quando houver fluxo
 - [ ] Release: versão/build e confirmação do TestFlight (sem dados da conta)
 
 ## Como testar

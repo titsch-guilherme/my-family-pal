@@ -45,7 +45,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-IDF-CONVITE-003` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
 
-| Critério | Componente | Nível | Teste | — | Execução | Resultado |
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Membro pendente aparece na lista | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-003.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Membro pendente aparece na lista | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E1 | passou |

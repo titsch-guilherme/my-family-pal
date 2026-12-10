@@ -41,7 +41,7 @@ Para achar a prova de um requisito, basta o ID: `RF-IDF-CONVITE-001` fica em `va
 | Item | Onde fica | Por quê |
 |---|---|---|
 | Registro de validação: critérios, testes, execuções, resultados em texto, links | **Aqui**, versionado | É pequeno, em texto, e não tem dado pessoal. Sobrevive à expiração dos artefatos da CI. Mostra a história da validação no `git log` |
-| Relatórios, capturas, vídeos, `.xcresult`, `.zip` de testes locais | **Anexos do PR** (seção "Evidências") | ADR-0036 §7: binários incham o repositório e podem carregar dado pessoal |
+| Relatórios, capturas, vídeos, `.xcresult`, `.zip` de testes locais | `_local/` da [auditoria de desenvolvimento](../auditorias-de-desenvolvimento/README.md) do módulo, publicados com o relatório consolidado e linkados no PR (ADR-0044) | ADR-0036 §7: binários incham o repositório e podem carregar dado pessoal |
 | Relatórios dos testes da CI | Run do `ci-<componente>.yml` / `deploy-dev.yml` | Gerados pelo pipeline; o registro guarda o link e o resumo (passou/falhou) |
 | O teste em si | `codigo/<tipo>/<componente>/...` | ADR-0030 |
 
@@ -66,7 +66,7 @@ Gerado por `validacao.py novo <RF-ID>`, já com um critério por cenário Gherki
 | Onde roda | `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod` ([estratégia §3](../estrategia-de-testes/README.md#3-onde-cada-teste-roda-ci--local--dev--prod)) |
 | Execução / Resultado | ID da execução mais recente que cobre o critério (`E<n>`) e `passou` / `falhou` / `pulou` |
 
-**2. Execuções:** uma linha por rodada de testes, sem apagar as antigas: `E<n> | data | SHA | onde | resumo do resultado | registro e evidência`. Execução `Local` **precisa** apontar o PR com os anexos. Execução da CI aponta o run.
+**2. Execuções:** uma linha por rodada de testes, sem apagar as antigas: `E<n> | data | SHA | onde | resumo do resultado | registro e evidência`. Execução `Local` **precisa** apontar o relatório da auditoria de desenvolvimento (link publicado) ou o PR que o linka (ADR-0044). Execução da CI aponta o run.
 
 **3. RNF verificados junto** (opcional).
 

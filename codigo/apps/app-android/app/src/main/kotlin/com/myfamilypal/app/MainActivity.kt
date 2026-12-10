@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.app.di.DevLaunch
 import com.myfamilypal.app.ui.MfpApp
 import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -31,6 +32,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
+        // Antes do super.onCreate (injeção do Hilt): a persona simulada dos testes E2E escolhe a semente dos fakes.
+        if (BuildConfig.DEBUG) intent?.getStringExtra("mfp.persona")?.let { DevLaunch.persona = it }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         pendingDeepLink = parseDeepLink(intent)

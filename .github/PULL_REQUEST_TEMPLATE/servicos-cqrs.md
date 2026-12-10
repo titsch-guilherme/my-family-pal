@@ -40,18 +40,26 @@
 - [ ] Documentação atualizada (`04-componentes/servicos-cqrs/<servico>`, `03-arquitetura/02-por-componente/servicos-cqrs`), com front matter e `atualizado`
 - [ ] Nenhum segredo nem dado real
 
-## Evidências
+## Evidências (obrigatória): relatório da auditoria de desenvolvimento
 
-<!-- Obrigatória quando a mudança é transversal (vários serviços, eventos, agente ou frontends) e foi testada no ambiente local. -->
+<!-- Portão G0 (ADR-0044): rode o gate antes de abrir o PR. O relatório consolidado substitui capturas, vídeos e
+     relatórios de teste avulsos. Só dados sintéticos; nada de token ou e-mail real. -->
+
+```bash
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py testes <modulo> --executar
+node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/comparar-design.cjs <modulo>
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate <modulo> --publicar <pasta>
+```
 
 | Campo | Valor |
 |---|---|
+| Módulo(s) | ex.: `01-identidade-e-familia` |
 | SHA testado | |
+| Resultado do `gate` | PASSOU / BLOQUEADO (cole os bloqueios e avisos) |
+| Relatório | link do relatório publicado, ou a pasta `--publicar` compactada |
 | Perfil do ambiente local | `memoria` / `completo` |
-| Componentes que subiram | |
 
-- [ ] Fluxo ponta a ponta verificado (command → evento → projeção → query), com logs ou saída das chamadas
-- [ ] Recusas de autorização verificadas para as personas relevantes
+- [ ] Mudança transversal: fluxo ponta a ponta (command → evento → projeção → query) e recusas de autorização, com logs
 
 ## Como testar
 

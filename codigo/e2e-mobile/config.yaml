@@ -1,0 +1,6 @@
+# Configuração do workspace Maestro (ADR-0044). Rodar a partir de codigo/e2e-mobile, com o workspace = pasta do módulo
+# (ex.: flows/identidade-e-familia); os padrões abaixo são relativos a ela.
+# Variáveis passadas com -e: APP_ID (com.myfamilypal.app.dev), PLAT (and|ios). As capturas e os vídeos vão para
+# --test-output-dir (<pasta>/<data>/<nome do fluxo>/takeScreenshot|startRecording/<PLAT>-<id>-compact.*).
+flows:
+  - "*"

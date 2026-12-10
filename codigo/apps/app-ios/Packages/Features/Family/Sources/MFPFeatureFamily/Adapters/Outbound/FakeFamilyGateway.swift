@@ -35,6 +35,8 @@ public actor FakeFamilyGateway: FamilyGateway {
         }
     }
 
+    /// Usuário da persona "nova" dos testes E2E e das capturas: Guilherme ainda sem família.
+    public static let personaNova = "u-persona-nova"
     public static let pedroToken = "token-pedro-0000000000000"
     public static let anaToken = "token-ana-00000000000000000"
 
@@ -57,6 +59,8 @@ public actor FakeFamilyGateway: FamilyGateway {
             "u-casey": User("u-casey", "Casey Lima", "casey@example.test"),
             "u-pedro": User("u-pedro", "Pedro Alves", "pedro@example.test"),
         ]
+        // Persona "nova" dos testes E2E (ADR-0044): pessoa sem família (os termos ficam com o FakeAccountGateway).
+        if currentUserId == Self.personaNova { users[Self.personaNova] = User(Self.personaNova, "Guilherme Silva", "nova@example.test") }
         families = ["f-1": Family("f-1", "Família de Guilherme", [
             Member("m-guilherme", "Guilherme", .adult, .admin, .active, userId: "u-guilherme"),
             Member("m-marina", "Marina", .adult, .member, .active, userId: "u-marina"),

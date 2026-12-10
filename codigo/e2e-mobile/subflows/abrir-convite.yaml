@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: abrir o link de convite
+---
+# TOKEN: token do convite no seed dos adaptadores simulados (Pedro válido, Ana expirado).
+# Android: App Link (no emulador, habilite o domínio uma vez após instalar; ver codigo/e2e-mobile/README.md).
+# iOS: no simulador o link universal abre no Safari (o domínio do ambiente não é verificado), então o app Dev
+# recebe o mesmo link pelo argumento de lançamento `mfp.link`, lido só com os adaptadores simulados.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - openLink: "https://dev.my-family-pal.com/invite/${TOKEN}"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - launchApp:
+          appId: ${APP_ID}
+          stopApp: true
+          arguments:
+            mfp.link: "https://dev.my-family-pal.com/invite/${TOKEN}"

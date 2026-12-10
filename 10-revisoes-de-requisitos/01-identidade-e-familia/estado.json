@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-10T01:44:23",
+  "atualizado": "2026-12-10T19:39:04",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -3646,6 +3646,48 @@
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "8b6041c420c15255"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r03",
+          "data": "2026-12-10",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7ed6287a68041787"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r03",
+      "data": "2026-12-10",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "",
+      "hash": "7ed6287a68041787"
+    },
+    "ADR:ADR-0043": {
+      "tipo": "ADR",
+      "id": "ADR-0043",
+      "titulo": "Auditoria de desenvolvimento por RF: um relatório holístico por módulo, com mídias fora do git",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r03",
+          "data": "2026-12-10",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "feedback": "1. sim adicionar como gate do desenvolvimento para antes de abrir um pull request, e substituir as evidencias espalhadas em qualidade por esse relatorio consolidado \n2. sim gerar de forma automatizada, alem de ter os screenshots com os testes das stacks nativas , adicione uma stack para fazer teste E2E focado em mobile, minha ferramenta de escolha é o maestro https://github.com/mobile-dev-inc/maestro https://docs.maestro.dev/",
+          "hash": "35bb12968a6e10c2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r03",
+      "data": "2026-12-10",
+      "revisor": "Guilherme Titschkoski",
+      "feedback": "1. sim adicionar como gate do desenvolvimento para antes de abrir um pull request, e substituir as evidencias espalhadas em qualidade por esse relatorio consolidado \n2. sim gerar de forma automatizada, alem de ter os screenshots com os testes das stacks nativas , adicione uma stack para fazer teste E2E focado em mobile, minha ferramenta de escolha é o maestro https://github.com/mobile-dev-inc/maestro https://docs.maestro.dev/",
+      "hash": "35bb12968a6e10c2"
     }
   },
   "rodadas": [
@@ -3666,6 +3708,16 @@
       "registrada_em": "2026-12-08T16:55:11",
       "revisor": "Guilherme Titschkoski",
       "aprovados": 111,
+      "rejeitados": 0,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-10-r03",
+      "gerada_em": "2026-12-10T19:02:38",
+      "itens": 114,
+      "registrada_em": "2026-12-10T19:39:04",
+      "revisor": "Guilherme Titschkoski",
+      "aprovados": 2,
       "rejeitados": 0,
       "pendentes": 0
     }
