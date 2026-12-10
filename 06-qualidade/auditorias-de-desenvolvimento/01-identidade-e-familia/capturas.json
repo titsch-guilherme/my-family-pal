@@ -2,6 +2,749 @@
   "modulo": "01-identidade-e-familia",
   "capturas": [
     {
+      "arquivo": "and-aceitar-convite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AceitarConvite",
+      "estado": "valido",
+      "rfs": [
+        "RF-IDF-CONVITE-009",
+        "RF-IDF-CONVITE-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer)",
+      "roteiro": "aceitar-convite",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:56:53",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-aceitar-convite-fluxo-compact.mp4",
+      "tipo": "video",
+      "plataforma": "and",
+      "tela": "AceitarConvite",
+      "estado": "jaMembro",
+      "rfs": [
+        "RF-IDF-CONVITE-010",
+        "RF-IDF-CONVITE-012"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
+      "roteiro": "aceitar-convite-fluxo",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:57:05",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-convite-indisponivel-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:57:26",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-compartilhar-convite-compact.mp4",
+      "tipo": "video",
+      "plataforma": "and",
+      "tela": "Compartilhar",
+      "estado": "web",
+      "rfs": [
+        "RF-IDF-CONVITE-015",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
+      "roteiro": "compartilhar-convite",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:53:51",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-adicionar-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Convite",
+      "estado": "dependente",
+      "rfs": [
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
+      "roteiro": "adicionar-dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:53:33",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-adicionar-membro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Convite",
+      "estado": "vazio",
+      "rfs": [
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Formulário de adicionar membro (nome e É dependente)",
+      "roteiro": "adicionar-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:53:10",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Dependente",
+      "estado": "semConta",
+      "rfs": [
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-003",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-FAMILIA-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
+      "roteiro": "dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:56:44",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-familia-admin-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Familia",
+      "estado": "admin",
+      "rfs": [
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
+      "roteiro": "familia-admin",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:52:45",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-familia-renomear-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Familia",
+      "estado": "renomear",
+      "rfs": [
+        "RF-IDF-FAMILIA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Diálogo para renomear a família",
+      "roteiro": "familia-renomear",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:52:55",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-login-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Login",
+      "estado": "primeiro",
+      "rfs": [
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Introdução e Entrar com Google",
+      "roteiro": "login",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:52:22",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-pendente-cancelar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MembroPendente",
+      "estado": "cancelar",
+      "rfs": [
+        "RF-IDF-CONVITE-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de cancelar convite pendente",
+      "roteiro": "pendente-cancelar",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:55:53",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-pendente-corrigir-nome-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MembroPendente",
+      "estado": "corrigirNome",
+      "rfs": [
+        "RF-IDF-MEMBRO-009"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Corrigir o nome de um membro pendente",
+      "roteiro": "pendente-corrigir-nome",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:56:09",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-pendente-expirado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MembroPendente",
+      "estado": "expirado",
+      "rfs": [
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-CONVITE-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Convite expirado: gerar novo convite sem recadastrar",
+      "roteiro": "pendente-expirado",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:56:28",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-pendente-valido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MembroPendente",
+      "estado": "valido",
+      "rfs": [
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-005",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
+      "roteiro": "pendente-valido",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:55:43",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-excluir-conta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:57:51",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-membro-adulto-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:54:17",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-perfil-proprio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "semFamilia",
+      "rfs": [
+        "RF-IDF-AUTH-008",
+        "RF-IDF-AUTH-010",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Seu perfil: Sair da conta e Excluir conta",
+      "roteiro": "perfil-proprio",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:57:42",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-promover-admin-compact.mp4",
+      "tipo": "video",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarPromover",
+      "rfs": [
+        "RF-IDF-FAMILIA-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fluxo: tornar um membro administrador",
+      "roteiro": "promover-admin",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:55:11",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-remover-membro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarRemover",
+      "rfs": [
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de remover membro adulto",
+      "roteiro": "remover-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:54:27",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-sair-conta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarSairConta",
+      "rfs": [
+        "RF-IDF-AUTH-008"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de sair da conta",
+      "roteiro": "sair-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:58:03",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "ios-compartilhar-convite-compact.mp4",
+      "tipo": "video",
+      "plataforma": "ios",
+      "tela": "Compartilhar",
+      "estado": "web",
+      "rfs": [
+        "RF-IDF-CONVITE-015",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
+      "roteiro": "compartilhar-convite",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:01:22",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-adicionar-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Convite",
+      "estado": "dependente",
+      "rfs": [
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
+      "roteiro": "adicionar-dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:01:05",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-adicionar-membro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Convite",
+      "estado": "vazio",
+      "rfs": [
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Formulário de adicionar membro (nome e É dependente)",
+      "roteiro": "adicionar-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:00:50",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Dependente",
+      "estado": "semConta",
+      "rfs": [
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-003",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-FAMILIA-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
+      "roteiro": "dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:02:48",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-familia-admin-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Familia",
+      "estado": "admin",
+      "rfs": [
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
+      "roteiro": "familia-admin",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:00:29",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-familia-renomear-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Familia",
+      "estado": "renomear",
+      "rfs": [
+        "RF-IDF-FAMILIA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Diálogo para renomear a família",
+      "roteiro": "familia-renomear",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:00:36",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-login-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Login",
+      "estado": "primeiro",
+      "rfs": [
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Introdução e Entrar com Google",
+      "roteiro": "login",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:00:09",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-pendente-cancelar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "MembroPendente",
+      "estado": "cancelar",
+      "rfs": [
+        "RF-IDF-CONVITE-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de cancelar convite pendente",
+      "roteiro": "pendente-cancelar",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:02:22",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-pendente-corrigir-nome-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "MembroPendente",
+      "estado": "corrigirNome",
+      "rfs": [
+        "RF-IDF-MEMBRO-009"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Corrigir o nome de um membro pendente",
+      "roteiro": "pendente-corrigir-nome",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:02:32",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-pendente-expirado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "MembroPendente",
+      "estado": "expirado",
+      "rfs": [
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-CONVITE-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Convite expirado: gerar novo convite sem recadastrar",
+      "roteiro": "pendente-expirado",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:02:42",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-pendente-valido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "MembroPendente",
+      "estado": "valido",
+      "rfs": [
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-005",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
+      "roteiro": "pendente-valido",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:02:15",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-excluir-conta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:03:40",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-membro-adulto-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:01:42",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-perfil-proprio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "semFamilia",
+      "rfs": [
+        "RF-IDF-AUTH-008",
+        "RF-IDF-AUTH-010",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Seu perfil: Sair da conta e Excluir conta",
+      "roteiro": "perfil-proprio",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:03:32",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-promover-admin-compact.mp4",
+      "tipo": "video",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarPromover",
+      "rfs": [
+        "RF-IDF-FAMILIA-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fluxo: tornar um membro administrador",
+      "roteiro": "promover-admin",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:02:04",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-remover-membro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarRemover",
+      "rfs": [
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de remover membro adulto",
+      "roteiro": "remover-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:01:51",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-sair-conta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarSairConta",
+      "rfs": [
+        "RF-IDF-AUTH-008"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de sair da conta",
+      "roteiro": "sair-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:03:51",
+      "origem": "simctl"
+    },
+    {
       "arquivo": "web-aceitar-convite-compact.png",
       "tipo": "imagem",
       "plataforma": "web",

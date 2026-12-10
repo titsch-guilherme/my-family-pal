@@ -206,6 +206,20 @@ def resumo_junit(arqs: list[str]) -> dict:
     return t
 
 
+def nomes_swift() -> dict[str, str]:
+    """Nome da função -> nome de exibição do @Test("...") nos testes do app iOS.
+
+    O XML do `swift test` traz o nome da função, não o texto do @Test; o ID do RF fica no texto.
+    """
+    out: dict[str, str] = {}
+    pat = re.compile(r'@Test\(\s*"((?:[^"\\]|\\.)*)"[^)]*\)\s*(?:@\w+(?:\([^)]*\))?\s*)*(?:(?:private|internal|public|static|mutating|nonisolated|async|throws)\s+)*func\s+(\w+)', re.S)
+    for arq in glob.glob(os.path.join(R, "codigo/apps/app-ios/**/Tests/**/*.swift"), recursive=True):
+        with open(arq, encoding="utf-8") as f:
+            for m in pat.finditer(f.read()):
+                out.setdefault(m.group(2), m.group(1))
+    return out
+
+
 def carregar_testes(mod: str) -> dict:
     """{'suites': [...], 'por_rf': {rid: {componente: [casos]}}}"""
     pasta = os.path.join(R, pasta_mod(mod), LOCAL, "testes")
@@ -218,6 +232,12 @@ def carregar_testes(mod: str) -> dict:
             with open(x + ".meta.json", encoding="utf-8") as f:
                 meta = json.load(f)
         casos = casos_junit(x)
+        if comp == "app-ios":
+            mapa = nomes_swift()
+            for c in casos:
+                func = re.sub(r"\(.*$", "", c["nome"]).split(".")[-1].split("/")[-1]
+                if not RF_ID.search(c["nome"]) and func in mapa:
+                    c["nome"] = f"{mapa[func]} ({func})"
         tot = resumo_junit([x])
         suites.append({"componente": comp, "nome": nome or comp, "arquivo": os.path.relpath(x, R), **tot, **meta})
         for c in casos:
@@ -269,7 +289,7 @@ def cmd_registrar_captura(a) -> None:
     man["capturas"].sort(key=lambda c: (c["plataforma"], c["tela"], c["arquivo"]))
     man["atualizado"] = agora()
     gravar_json(f"{pasta_mod(mod)}/capturas.json", man)
-    print(f"registrada: {nome} ({a.plataforma}, {a.tela}, {', '.join(man['capturas'][-1]['rfs'])})")
+    print(f"registrada: {nome} ({a.plataforma}, {a.tela}, {a.rfs})")
 
 
 def cmd_capturas(a) -> None:
@@ -487,6 +507,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove
 """
 
 
+CAPS_ARQ: dict = {}
+
+
 def figura(c: dict, href: str) -> str:
     leg = f"{c['tela']}{(' · ' + c['estado']) if c.get('estado') else ''} · {ROTULO_PLAT.get(c['plataforma'], c['plataforma'])}" \
           f"{(' · ' + c['tamanho']) if c.get('tamanho') else ''}"
@@ -495,7 +518,9 @@ def figura(c: dict, href: str) -> str:
     titulo = f"{leg} — {desc} ({', '.join(c.get('rfs', []))}; {c.get('sha', '')}{'; ' + dados if dados else ''})"
     if c["tipo"] == "video":
         poster = re.sub(r"\.(webm|mp4|mov)$", ".png", href)
-        midia = f'<video src="{esc(href)}" poster="{esc(poster)}" muted preload="none"></video>'
+        tem_poster = re.sub(r"\.(webm|mp4|mov)$", ".png", c["arquivo"]) in CAPS_ARQ
+        midia = (f'<video src="{esc(href)}" poster="{esc(poster)}" muted preload="none"></video>' if tem_poster
+                 else f'<video src="{esc(href)}#t=1" muted preload="metadata"></video>')
     else:
         midia = f'<img loading="lazy" src="{esc(href)}" alt="{esc(leg)}" onerror="this.outerHTML=\'<div class=falta>arquivo fora do repositório:<br>{esc(c["arquivo"])}</div>\'">'
     return (f'<figure class="cap" data-p="{esc(c["plataforma"])}" data-src="{esc(href)}" data-tipo="{c["tipo"]}" data-leg="{esc(titulo)}">'
@@ -514,6 +539,8 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
     mod = d["modulo"]
     res = d["resumo"]
     caps_por_arq = {c["arquivo"]: c for c in d["capturas"]}
+    CAPS_ARQ.clear()
+    CAPS_ARQ.update(caps_por_arq)
     href = lambda arq: f"{midia_rel}/{arq}"
     chaves = [c["chave"] for c in d["rfs"][0]["checks"]] if d["rfs"] else []
     rot_curto = {"requisito": "Requisito", "specs": "Specs", "registro": "Registro", "criterios": "Critérios",

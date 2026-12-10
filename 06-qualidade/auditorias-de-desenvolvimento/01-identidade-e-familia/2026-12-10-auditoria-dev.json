@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-10T12:51:11",
-  "sha": "234eba8",
+  "gerado_em": "2026-12-10T16:12:31",
+  "sha": "32ec732",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -223,7 +223,10 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {},
-      "capturas": [],
+      "capturas": [
+        "and-login-compact.png",
+        "ios-login-compact.png"
+      ],
       "cenarios": [
         {
           "id": "C01",
@@ -324,8 +327,8 @@
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "falha",
-          "detalhe": "0 captura(s); faltam: Login (Android), Login (iOS)"
+          "status": "ok",
+          "detalhe": "2 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -381,6 +384,28 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-AUTH-003) C01 entrar com Google segue para o destino da conta",
+            "classe": "com.myfamilypal.feature.account.AccountTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-AUTH-003] C01 entrar com Google segue para o destino da conta (signsIn)",
+            "classe": "MFPFeatureAccountTests.AccountTests",
+            "status": "passou",
+            "tempo": "0.000408",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-AUTH-003 Entrar com conta Google > [RF-IDF-AUTH-003] Login bem-sucedido",
@@ -398,7 +423,10 @@
           }
         ]
       },
-      "capturas": [],
+      "capturas": [
+        "and-login-compact.png",
+        "ios-login-compact.png"
+      ],
       "cenarios": [
         {
           "id": "C01",
@@ -511,14 +539,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "4 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "falha",
-          "detalhe": "0 captura(s); faltam: Login (Android), Login (iOS)"
+          "status": "ok",
+          "detalhe": "2 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -708,6 +736,48 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-AUTH-005) C03 conta com família vai para o início",
+            "classe": "com.myfamilypal.feature.account.AccountTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C03"
+            ]
+          },
+          {
+            "nome": "(RF-IDF-AUTH-005) C02 conta sem família vai para \"Criar sua família\"",
+            "classe": "com.myfamilypal.feature.account.AccountTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C02"
+            ]
+          },
+          {
+            "nome": "(RF-IDF-AUTH-005) C01 primeiro acesso vai para os termos",
+            "classe": "com.myfamilypal.feature.account.AccountTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-AUTH-005] C01/C02/C03 termos, criar família ou início (destinations)",
+            "classe": "MFPFeatureAccountTests.AccountTests",
+            "status": "passou",
+            "tempo": "0.000510916",
+            "criterios": [
+              "C01",
+              "C02",
+              "C03"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-AUTH-005 Destino após o login > [RF-IDF-AUTH-005] Usuário que já participa de uma família",
@@ -950,8 +1020,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "8 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "12 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -1156,7 +1226,30 @@
       ],
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-AUTH-007) C01 cancelar o login volta sem erro",
+            "classe": "com.myfamilypal.feature.account.AccountTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-AUTH-007] C01 cancelar o login volta sem erro (cancels)",
+            "classe": "MFPFeatureAccountTests.AccountTests",
+            "status": "passou",
+            "tempo": "0.000459458",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ]
+      },
       "capturas": [],
       "cenarios": [
         {
@@ -1252,8 +1345,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "2 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -1317,6 +1410,42 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-AUTH-008) com família, o perfil é o do membro",
+            "classe": "com.myfamilypal.feature.account.AccountTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": []
+          },
+          {
+            "nome": "(RF-IDF-AUTH-008) C01 sair encerra a sessão e volta à introdução",
+            "classe": "com.myfamilypal.feature.account.AccountTest",
+            "status": "passou",
+            "tempo": "0.003",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-AUTH-008] C01 sair encerra a sessão e volta à introdução (signsOut)",
+            "classe": "MFPFeatureAccountTests.AccountTests",
+            "status": "passou",
+            "tempo": "0.000486833",
+            "criterios": [
+              "C01"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-AUTH-008] com família, o perfil é o do membro (profileWithFamily)",
+            "classe": "MFPFeatureAccountTests.AccountTests",
+            "status": "passou",
+            "tempo": "0.000367083",
+            "criterios": []
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-IDF-AUTH-008 Sair da conta > [RF-IDF-AUTH-008] C01 sair pede confirmação e encerra a sessão",
@@ -1337,6 +1466,10 @@
         ]
       },
       "capturas": [
+        "and-perfil-proprio-compact.png",
+        "and-sair-conta-compact.png",
+        "ios-perfil-proprio-compact.png",
+        "ios-sair-conta-compact.png",
         "web-perfil-proprio-compact.png",
         "web-perfil-proprio-large.png",
         "web-sair-conta-compact.png",
@@ -1454,14 +1587,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "6 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "4 captura(s); faltam: CriarFamilia (Android), PerfilAdulto (Android), CriarFamilia (iOS), PerfilAdulto (iOS), CriarFamilia (Web)"
+          "detalhe": "8 captura(s); faltam: CriarFamilia (Android), CriarFamilia (iOS), CriarFamilia (Web)"
         }
       ],
       "veredito": "parcial"
@@ -1502,6 +1635,28 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-AUTH-009) C01 conta não convidada no ambiente dev vê o aviso",
+            "classe": "com.myfamilypal.feature.account.AccountTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-AUTH-009] C01 conta não convidada no ambiente dev vê o aviso (restricted)",
+            "classe": "MFPFeatureAccountTests.AccountTests",
+            "status": "passou",
+            "tempo": "0.000457125",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "web-app": [
           {
             "nome": "shell > [RF-IDF-AUTH-009] C01 Acesso ao web-app sem sessão em qualquer ambiente",
@@ -1618,7 +1773,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "ok",
-          "detalhe": "2 teste(s) passaram"
+          "detalhe": "4 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -1688,6 +1843,82 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-AUTH-010) C01 exclui a conta e sai",
+            "classe": "com.myfamilypal.feature.account.AccountTest",
+            "status": "passou",
+            "tempo": "0.003",
+            "criterios": [
+              "C01"
+            ]
+          },
+          {
+            "nome": "(RF-IDF-AUTH-010) C04 login antigo pede para entrar de novo",
+            "classe": "com.myfamilypal.feature.account.AccountTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C04"
+            ]
+          },
+          {
+            "nome": "(RF-IDF-AUTH-010) C04 login antigo pede para entrar de novo",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C04"
+            ]
+          },
+          {
+            "nome": "(RF-IDF-AUTH-010) C01 excluir a conta encerra a sessão",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-AUTH-010] C01 exclui a conta e sai (deletes)",
+            "classe": "MFPFeatureAccountTests.AccountTests",
+            "status": "passou",
+            "tempo": "0.00047875",
+            "criterios": [
+              "C01"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo (reauth)",
+            "classe": "MFPFeatureAccountTests.AccountTests",
+            "status": "passou",
+            "tempo": "0.000549042",
+            "criterios": [
+              "C04"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo (reauth)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.004025208",
+            "criterios": [
+              "C04"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010] C01 excluir a conta encerra a sessão (deletesAccount)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.00423225",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-AUTH-010 Excluir conta > [RF-IDF-AUTH-010] Itens no perfil",
@@ -1740,6 +1971,10 @@
         ]
       },
       "capturas": [
+        "and-excluir-conta-compact.png",
+        "and-perfil-proprio-compact.png",
+        "ios-excluir-conta-compact.png",
+        "ios-perfil-proprio-compact.png",
         "web-excluir-conta-compact.png",
         "web-excluir-conta-large.png",
         "web-perfil-proprio-compact.png",
@@ -1981,14 +2216,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "14 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "aviso",
-          "detalhe": "4 captura(s); faltam: PerfilAdulto (Android), PerfilAdulto (iOS)"
+          "status": "ok",
+          "detalhe": "8 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -2052,6 +2287,64 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-AUTH-011) C01 aceitar cria a conta com a versão aceita",
+            "classe": "com.myfamilypal.feature.account.AccountTest",
+            "status": "passou",
+            "tempo": "0.004",
+            "criterios": [
+              "C01"
+            ]
+          },
+          {
+            "nome": "(RF-IDF-AUTH-011) C02 recusar sai da conta e não cria nada",
+            "classe": "com.myfamilypal.feature.account.AccountTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C02"
+            ]
+          },
+          {
+            "nome": "(RF-IDF-AUTH-011) C01 pessoa nova aceita os termos ao aceitar o convite",
+            "classe": "com.myfamilypal.feature.family.InvitesTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-AUTH-011] C01 aceitar cria a conta com a versão aceita (acceptsTerms)",
+            "classe": "MFPFeatureAccountTests.AccountTests",
+            "status": "passou",
+            "tempo": "0.000471416",
+            "criterios": [
+              "C01"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-AUTH-011] C02 recusar sai da conta e não cria nada (refusesTerms)",
+            "classe": "MFPFeatureAccountTests.AccountTests",
+            "status": "passou",
+            "tempo": "0.000460792",
+            "criterios": [
+              "C02"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-AUTH-011] C01 pessoa nova aceita os termos ao aceitar o convite (newPersonAccepts)",
+            "classe": "MFPFeatureFamilyTests.InviteTests",
+            "status": "passou",
+            "tempo": "0.004135042",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-AUTH-011 Aceitar Termos de Uso e Política de Privacidade no primeiro acesso > [RF-IDF-AUTH-011] Primeiro acesso",
@@ -2312,8 +2605,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "12 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -2383,6 +2676,60 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-FAMILIA-001) quem já tem família vai para o início",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": []
+          },
+          {
+            "nome": "(RF-IDF-FAMILIA-001) C01 cria a família e vai para o início",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ]
+          },
+          {
+            "nome": "(RF-IDF-FAMILIA-001) C03 nome vazio não cria",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C03"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-FAMILIA-001] C01 cria com o nome sugerido e vai para o início (createsFamily)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.004120625",
+            "criterios": [
+              "C01"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-FAMILIA-001] quem já tem família vai para o início; sem conta, para os termos (createRedirects)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.003759958",
+            "criterios": []
+          },
+          {
+            "nome": "[RF-IDF-FAMILIA-001] C03 nome vazio não cria (emptyName)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.003928041",
+            "criterios": [
+              "C03"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-FAMILIA-001] Tela de primeira família",
@@ -2609,8 +2956,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "12 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -2683,6 +3030,46 @@
         "a revalidar: Tela `identidade-e-familia/Familia` 10c217d2→15eae810; Tela `identidade-e-familia/FamiliaAdaptativa` 0606af76→95474cac; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-FAMILIA-002) C02 membro sem papel de administrador não vê convites",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C02"
+            ]
+          },
+          {
+            "nome": "(RF-IDF-FAMILIA-002) C01 lista você primeiro, com pendentes e dependentes",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-FAMILIA-002] C02 membro sem papel de administrador não vê convites (memberSeesNoInvites)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.0028705",
+            "criterios": [
+              "C02"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-FAMILIA-002] C01 lista você primeiro, com pendentes e dependentes (listsMembers)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.003515334",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-FAMILIA-002 Tela Família (gerenciar membros) > [RF-IDF-FAMILIA-002] Lista vista por um administrador",
@@ -2735,6 +3122,8 @@
         ]
       },
       "capturas": [
+        "and-familia-admin-compact.png",
+        "ios-familia-admin-compact.png",
         "web-familia-admin-compact.png",
         "web-familia-admin-expanded.png",
         "web-familia-admin-large.png",
@@ -2914,14 +3303,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "10 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "4 captura(s); faltam: Familia (Android), FamiliaAdaptativa (Android), Familia (iOS), FamiliaAdaptativa (iOS), FamiliaAdaptativa (Web)"
+          "detalhe": "6 captura(s); faltam: FamiliaAdaptativa (Android), FamiliaAdaptativa (iOS), FamiliaAdaptativa (Web)"
         }
       ],
       "veredito": "parcial"
@@ -2986,6 +3375,28 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-FAMILIA-003) C01 administrador renomeia",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-FAMILIA-003] C01 administrador renomeia (renamesFamily)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.003892708",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-FAMILIA-003 Nome da família > [RF-IDF-FAMILIA-003] Renomear",
@@ -3033,6 +3444,8 @@
         ]
       },
       "capturas": [
+        "and-familia-renomear-compact.png",
+        "ios-familia-renomear-compact.png",
         "web-familia-renomear-compact.png",
         "web-familia-renomear-large.png"
       ],
@@ -3166,14 +3579,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "7 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "2 captura(s); faltam: CriarFamilia (Android), Familia (Android), CriarFamilia (iOS), Familia (iOS), CriarFamilia (Web)"
+          "detalhe": "4 captura(s); faltam: CriarFamilia (Android), CriarFamilia (iOS), CriarFamilia (Web)"
         }
       ],
       "veredito": "parcial"
@@ -3237,6 +3650,28 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-FAMILIA-004) C01 promove membro a administrador",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-FAMILIA-004] C01 promove membro a administrador (promotes)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.004199708",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-FAMILIA-004 Promover membro a administrador > [RF-IDF-FAMILIA-004] Promover adulto ativo",
@@ -3284,6 +3719,10 @@
         ]
       },
       "capturas": [
+        "and-membro-adulto-compact.png",
+        "and-promover-admin-compact.mp4",
+        "ios-membro-adulto-compact.png",
+        "ios-promover-admin-compact.mp4",
         "web-membro-adulto-compact.png",
         "web-membro-adulto-large.png",
         "web-promover-admin-compact.png",
@@ -3419,14 +3858,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "7 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "aviso",
-          "detalhe": "4 captura(s); faltam: PerfilAdulto (Android), PerfilAdulto (iOS)"
+          "status": "ok",
+          "detalhe": "8 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -3490,6 +3929,28 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-FAMILIA-005) C02 único administrador não pode deixar o papel",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C02"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-FAMILIA-005] C02 único administrador não pode deixar o papel (lastAdmin)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.0038535",
+            "criterios": [
+              "C02"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-FAMILIA-005 Deixar de ser administrador (rebaixar) > [RF-IDF-FAMILIA-005] Rebaixar outro administrador",
@@ -3649,8 +4110,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "5 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -3720,6 +4181,28 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-FAMILIA-006) C01 remove membro adulto",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-FAMILIA-006] C01 remove membro adulto (removesAdult)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.004214959",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-FAMILIA-006 Remover membro adulto > [RF-IDF-FAMILIA-006] Remover adulto ativo",
@@ -3770,6 +4253,10 @@
         ]
       },
       "capturas": [
+        "and-membro-adulto-compact.png",
+        "and-remover-membro-compact.png",
+        "ios-membro-adulto-compact.png",
+        "ios-remover-membro-compact.png",
         "web-membro-adulto-compact.png",
         "web-membro-adulto-large.png",
         "web-remover-membro-compact.png",
@@ -3993,14 +4480,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "8 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "aviso",
-          "detalhe": "4 captura(s); faltam: PerfilAdulto (Android), PerfilAdulto (iOS)"
+          "status": "ok",
+          "detalhe": "8 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -4066,6 +4553,28 @@
         "a revalidar: Tela `identidade-e-familia/Dependente` 2a7d5478→b95613b4; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-FAMILIA-007) C01 remove e exclui o perfil do dependente",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-FAMILIA-007] C01 remove e exclui o perfil do dependente (removesDependent)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.004111208",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-FAMILIA-007 Remover perfil de dependente > [RF-IDF-FAMILIA-007] Remover dependente",
@@ -4088,6 +4597,8 @@
         ]
       },
       "capturas": [
+        "and-dependente-compact.png",
+        "ios-dependente-compact.png",
         "web-dependente-compact.png",
         "web-dependente-large.png"
       ],
@@ -4177,14 +4688,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "4 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "aviso",
-          "detalhe": "2 captura(s); faltam: Dependente (Android), Dependente (iOS)"
+          "status": "ok",
+          "detalhe": "4 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -4248,6 +4759,46 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-FAMILIA-008) C01 membro sai e vê \"Criar sua família\" com o aviso",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.005",
+            "criterios": [
+              "C01"
+            ]
+          },
+          {
+            "nome": "(RF-IDF-FAMILIA-008) C03 único administrador não sai enquanto houver outros adultos",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C03"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-FAMILIA-008] C03 único administrador não sai enquanto houver outros adultos (lastAdminCannotLeave)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.003828542",
+            "criterios": [
+              "C03"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-FAMILIA-008] C01 membro sai e vê \\\"Criar sua família\\\" com o aviso (leaves)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.004232042",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-FAMILIA-008 Sair da família > [RF-IDF-FAMILIA-008] Membro sai",
@@ -4300,6 +4851,8 @@
         ]
       },
       "capturas": [
+        "and-perfil-proprio-compact.png",
+        "ios-perfil-proprio-compact.png",
         "web-perfil-proprio-compact.png",
         "web-perfil-proprio-large.png"
       ],
@@ -4521,14 +5074,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "10 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "aviso",
-          "detalhe": "2 captura(s); faltam: PerfilAdulto (Android), PerfilAdulto (iOS)"
+          "status": "ok",
+          "detalhe": "4 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -4593,6 +5146,28 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-MEMBRO-001) C01 cria o perfil de dependente",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-MEMBRO-001] C01 cria o perfil de dependente (addsDependent)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.00384625",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-MEMBRO-001 Adicionar dependente > [RF-IDF-MEMBRO-001] Adicionar dependente",
@@ -4629,6 +5204,8 @@
         ]
       },
       "capturas": [
+        "and-adicionar-dependente-compact.png",
+        "ios-adicionar-dependente-compact.png",
         "web-adicionar-dependente-compact.png",
         "web-adicionar-dependente-large.png"
       ],
@@ -4806,14 +5383,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "6 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "2 captura(s); faltam: Convite (Android), Dependente (Android), Convite (iOS), Dependente (iOS), Dependente (Web)"
+          "detalhe": "4 captura(s); faltam: Dependente (Android), Dependente (iOS), Dependente (Web)"
         }
       ],
       "veredito": "parcial"
@@ -4877,6 +5454,28 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-MEMBRO-002) C02 adulto sem papel de administrador não gerencia o dependente",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C02"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-MEMBRO-002] C02 adulto sem papel de administrador não gerencia o dependente (memberCannotManageDependent)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.003972625",
+            "criterios": [
+              "C02"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-MEMBRO-002 Perfil do dependente > [RF-IDF-MEMBRO-002] Conteúdo do perfil",
@@ -4908,6 +5507,8 @@
         ]
       },
       "capturas": [
+        "and-dependente-compact.png",
+        "ios-dependente-compact.png",
         "web-dependente-compact.png",
         "web-dependente-large.png"
       ],
@@ -4997,14 +5598,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "5 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "aviso",
-          "detalhe": "2 captura(s); faltam: Dependente (Android), Dependente (iOS)"
+          "status": "ok",
+          "detalhe": "4 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -5070,6 +5671,8 @@
         ]
       },
       "capturas": [
+        "and-dependente-compact.png",
+        "ios-dependente-compact.png",
         "web-dependente-compact.png",
         "web-dependente-large.png"
       ],
@@ -5173,7 +5776,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "na",
-          "detalhe": "2 captura(s)"
+          "detalhe": "4 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -5254,6 +5857,8 @@
         ]
       },
       "capturas": [
+        "and-dependente-compact.png",
+        "ios-dependente-compact.png",
         "web-dependente-compact.png",
         "web-dependente-large.png"
       ],
@@ -5410,8 +6015,8 @@
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "aviso",
-          "detalhe": "2 captura(s); faltam: Dependente (Android), Dependente (iOS)"
+          "status": "ok",
+          "detalhe": "4 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -5467,6 +6072,24 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-MEMBRO-005) convite de vínculo do dependente abre a folha de compartilhamento",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": []
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-MEMBRO-005] convite de vínculo do dependente abre a folha de compartilhamento (linkInvite)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.004151417",
+            "criterios": []
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-MEMBRO-005 Uso do app pelo dependente com conta vinculada > [RF-IDF-MEMBRO-005] O que o dependente vê",
@@ -5681,8 +6304,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "6 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -5754,6 +6377,26 @@
         "a revalidar: Tela `identidade-e-familia/Dependente` 2a7d5478→b95613b4; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-MEMBRO-006, RF-IDF-MEMBRO-007) C01 desvincula e converte conforme a conta",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-MEMBRO-006, RF-IDF-MEMBRO-007] desvincula; converte só com conta vinculada (unlinkAndConvert)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.004262458",
+            "criterios": []
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-MEMBRO-006 Desvincular conta Google do dependente > [RF-IDF-MEMBRO-006] Desvincular",
@@ -5880,8 +6523,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "6 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -5951,6 +6594,35 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-MEMBRO-007) C02 sem conta vinculada não dá para converter em adulto",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C02"
+            ]
+          },
+          {
+            "nome": "(RF-IDF-MEMBRO-006, RF-IDF-MEMBRO-007) C01 desvincula e converte conforme a conta",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-MEMBRO-006, RF-IDF-MEMBRO-007] desvincula; converte só com conta vinculada (unlinkAndConvert)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.004262458",
+            "criterios": []
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-MEMBRO-007 Converter dependente em adulto > [RF-IDF-MEMBRO-007] Converter com conta vinculada",
@@ -5996,6 +6668,8 @@
         ]
       },
       "capturas": [
+        "and-dependente-compact.png",
+        "ios-dependente-compact.png",
         "web-dependente-compact.png",
         "web-dependente-large.png"
       ],
@@ -6173,14 +6847,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "8 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "aviso",
-          "detalhe": "2 captura(s); faltam: Dependente (Android), Dependente (iOS)"
+          "status": "ok",
+          "detalhe": "4 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -6246,6 +6920,29 @@
         "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→121f43eb; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-MEMBRO-008) C01 o próprio perfil mostra o e-mail, o de outro adulto não",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.051",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-MEMBRO-008] C01/C02 o próprio perfil mostra o e-mail, o de outro adulto não (email)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.003880917",
+            "criterios": [
+              "C01",
+              "C02"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-MEMBRO-008 Perfil de membro adulto > [RF-IDF-MEMBRO-008] Administrador abre perfil de adulto",
@@ -6284,6 +6981,8 @@
         ]
       },
       "capturas": [
+        "and-membro-adulto-compact.png",
+        "ios-membro-adulto-compact.png",
         "web-membro-adulto-compact.png",
         "web-membro-adulto-large.png"
       ],
@@ -6417,14 +7116,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "6 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "aviso",
-          "detalhe": "2 captura(s); faltam: PerfilAdulto (Android), PerfilAdulto (iOS)"
+          "status": "ok",
+          "detalhe": "4 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -6490,6 +7189,28 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-MEMBRO-009) C01 edita o próprio nome",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-MEMBRO-009] C01 edita o próprio nome (renamesSelf)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.004272459",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-MEMBRO-009 Editar nome de exibição > [RF-IDF-MEMBRO-009] Adulto edita o próprio nome",
@@ -6526,6 +7247,8 @@
         ]
       },
       "capturas": [
+        "and-pendente-corrigir-nome-compact.png",
+        "ios-pendente-corrigir-nome-compact.png",
         "web-pendente-corrigir-nome-compact.png",
         "web-pendente-corrigir-nome-large.png"
       ],
@@ -6703,14 +7426,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "6 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "2 captura(s); faltam: Dependente (Android), MembroPendente (Android), PerfilAdulto (Android), Dependente (iOS), MembroPendente (iOS), PerfilAdulto (iOS)…"
+          "detalhe": "4 captura(s); faltam: Dependente (Android), PerfilAdulto (Android), Dependente (iOS), PerfilAdulto (iOS), Dependente (Web), PerfilAdulto (Web)"
         }
       ],
       "veredito": "parcial"
@@ -6774,6 +7497,28 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-MEMBRO-010) C01 membro sem papel de administrador não muda outros adultos",
+            "classe": "com.myfamilypal.feature.family.FamilyAndMembersTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-MEMBRO-010] C01 membro sem papel de administrador não muda outros adultos (memberCannotChangeRoles)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.004008875",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-MEMBRO-010 Matriz de permissões em todos os canais > [RF-IDF-MEMBRO-010] Interface esconde ações não permitidas",
@@ -6810,6 +7555,8 @@
         ]
       },
       "capturas": [
+        "and-membro-adulto-compact.png",
+        "ios-membro-adulto-compact.png",
         "web-membro-adulto-compact.png",
         "web-membro-adulto-large.png"
       ],
@@ -6987,14 +7734,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "6 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "aviso",
-          "detalhe": "2 captura(s); faltam: PerfilAdulto (Android), PerfilAdulto (iOS)"
+          "status": "ok",
+          "detalhe": "4 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -7051,6 +7798,46 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-CONVITE-001, RF-IDF-CONVITE-002) C01 cria o convite e abre a folha de compartilhamento",
+            "classe": "com.myfamilypal.feature.family.InvitesTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ]
+          },
+          {
+            "nome": "(RF-IDF-CONVITE-001) C03 nome vazio não envia",
+            "classe": "com.myfamilypal.feature.family.InvitesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C03"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-CONVITE-001, RF-IDF-CONVITE-002] C01 cria o convite e abre a folha de compartilhamento (invitesAdult)",
+            "classe": "MFPFeatureFamilyTests.InviteTests",
+            "status": "passou",
+            "tempo": "0.003801583",
+            "criterios": [
+              "C01"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-CONVITE-001] C03 nome vazio não envia (emptyInvite)",
+            "classe": "MFPFeatureFamilyTests.InviteTests",
+            "status": "passou",
+            "tempo": "0.000842584",
+            "criterios": [
+              "C03"
+            ]
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-IDF-CONVITE-001/-015 Adicionar membro e compartilhar no web-app > [RF-IDF-CONVITE-001] C01 cria o convite e [RF-IDF-CONVITE-015] C01 copia o link",
@@ -7083,6 +7870,12 @@
         ]
       },
       "capturas": [
+        "and-compartilhar-convite-compact.mp4",
+        "and-adicionar-dependente-compact.png",
+        "and-adicionar-membro-compact.png",
+        "ios-compartilhar-convite-compact.mp4",
+        "ios-adicionar-dependente-compact.png",
+        "ios-adicionar-membro-compact.png",
         "web-compartilhar-convite-compact.png",
         "web-compartilhar-convite-compact.webm",
         "web-adicionar-dependente-compact.png",
@@ -7342,14 +8135,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "7 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "aviso",
-          "detalhe": "6 captura(s); faltam: Convite (Android), Convite (iOS)"
+          "status": "ok",
+          "detalhe": "12 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -7406,6 +8199,28 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-CONVITE-001, RF-IDF-CONVITE-002) C01 cria o convite e abre a folha de compartilhamento",
+            "classe": "com.myfamilypal.feature.family.InvitesTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-CONVITE-001, RF-IDF-CONVITE-002] C01 cria o convite e abre a folha de compartilhamento (invitesAdult)",
+            "classe": "MFPFeatureFamilyTests.InviteTests",
+            "status": "passou",
+            "tempo": "0.003801583",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-CONVITE-002 Compartilhar convite de adulto > [RF-IDF-CONVITE-002] Abrir a folha de compartilhamento",
@@ -7431,6 +8246,8 @@
         ]
       },
       "capturas": [
+        "and-compartilhar-convite-compact.mp4",
+        "ios-compartilhar-convite-compact.mp4",
         "web-compartilhar-convite-compact.png",
         "web-compartilhar-convite-compact.webm"
       ],
@@ -7581,14 +8398,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "5 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "2 captura(s); faltam: Compartilhar (Android), Convite (Android), Compartilhar (iOS), Convite (iOS)"
+          "detalhe": "4 captura(s); faltam: Convite (Android), Convite (iOS)"
         }
       ],
       "veredito": "parcial"
@@ -7652,6 +8469,28 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-CONVITE-003) C01 pendente mostra a validade",
+            "classe": "com.myfamilypal.feature.family.InvitesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-CONVITE-003, RF-IDF-CONVITE-006] C01 pendente mostra a validade; reenviar devolve o mesmo link, criado em outra sessão, sem mudar a validade (pendingInvite)",
+            "classe": "MFPFeatureFamilyTests.InviteTests",
+            "status": "passou",
+            "tempo": "0.004115542",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-CONVITE-003 Membro pendente na lista > [RF-IDF-CONVITE-003] Membro pendente aparece na lista",
@@ -7688,6 +8527,10 @@
         ]
       },
       "capturas": [
+        "and-familia-admin-compact.png",
+        "and-pendente-valido-compact.png",
+        "ios-familia-admin-compact.png",
+        "ios-pendente-valido-compact.png",
         "web-familia-admin-compact.png",
         "web-familia-admin-expanded.png",
         "web-familia-admin-large.png",
@@ -7825,14 +8668,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "6 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "aviso",
-          "detalhe": "6 captura(s); faltam: Familia (Android), Familia (iOS)"
+          "status": "ok",
+          "detalhe": "10 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -7896,6 +8739,22 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "landing-page": [
+          {
+            "nome": "InvitePage (tela ConviteWeb) > [RF-IDF-CONVITE-004] Android sem o app: convite, selo do Google Play com o token e \"Continue in the browser\"",
+            "classe": "tests/invite-fallback.test.tsx",
+            "status": "passou",
+            "tempo": "0.097556091",
+            "criterios": []
+          },
+          {
+            "nome": "InvitePage (tela ConviteWeb) > [RF-IDF-CONVITE-004] iPhone em pt-BR: selo da App Store e textos em português",
+            "classe": "tests/invite-fallback.test.tsx",
+            "status": "passou",
+            "tempo": "0.011503001",
+            "criterios": []
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-CONVITE-004 Abertura do link do convite > [RF-IDF-CONVITE-004] App instalado",
@@ -7928,6 +8787,7 @@
         ]
       },
       "capturas": [
+        "and-aceitar-convite-compact.png",
         "web-aceitar-convite-compact.png",
         "web-aceitar-convite-large.png"
       ],
@@ -8184,13 +9044,13 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS, Landing"
+          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "2 captura(s); faltam: AceitarConvite (Android), ConviteWeb (Android), AceitarConvite (iOS), ConviteWeb (iOS)"
+          "detalhe": "3 captura(s); faltam: ConviteWeb (Android), AceitarConvite (iOS), ConviteWeb (iOS)"
         }
       ],
       "veredito": "parcial"
@@ -8258,6 +9118,12 @@
         ]
       },
       "capturas": [
+        "and-familia-admin-compact.png",
+        "and-pendente-expirado-compact.png",
+        "and-pendente-valido-compact.png",
+        "ios-familia-admin-compact.png",
+        "ios-pendente-expirado-compact.png",
+        "ios-pendente-valido-compact.png",
         "web-familia-admin-compact.png",
         "web-familia-admin-expanded.png",
         "web-familia-admin-large.png",
@@ -8367,7 +9233,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "na",
-          "detalhe": "8 captura(s)"
+          "detalhe": "14 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -8434,6 +9300,28 @@
         "a revalidar: Tela `identidade-e-familia/MembroPendente` 84b2d0ce→450bcbb1; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-CONVITE-006) C01 Reenviar convite valido - o mesmo link, criado em outra sessao, e a validade nao muda",
+            "classe": "com.myfamilypal.feature.family.InvitesTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-CONVITE-003, RF-IDF-CONVITE-006] C01 pendente mostra a validade; reenviar devolve o mesmo link, criado em outra sessão, sem mudar a validade (pendingInvite)",
+            "classe": "MFPFeatureFamilyTests.InviteTests",
+            "status": "passou",
+            "tempo": "0.004115542",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-CONVITE-006 Compartilhar de novo um convite pendente (ADR-0041) > [RF-IDF-CONVITE-006] o token é guardado só cifrado, ligado à família e ao hash, e volta igual",
@@ -8491,6 +9379,8 @@
         ]
       },
       "capturas": [
+        "and-pendente-valido-compact.png",
+        "ios-pendente-valido-compact.png",
         "web-pendente-valido-compact.png",
         "web-pendente-valido-large.png"
       ],
@@ -8589,14 +9479,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "9 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "aviso",
-          "detalhe": "2 captura(s); faltam: MembroPendente (Android), MembroPendente (iOS)"
+          "status": "ok",
+          "detalhe": "4 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -8660,6 +9550,28 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-CONVITE-007) C01 cancela e o membro sai da lista",
+            "classe": "com.myfamilypal.feature.family.InvitesTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-CONVITE-007] C01 cancela e o membro sai da lista (revokes)",
+            "classe": "MFPFeatureFamilyTests.InviteTests",
+            "status": "passou",
+            "tempo": "0.004173958",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-CONVITE-007 Cancelar convite > [RF-IDF-CONVITE-007] Cancelar convite",
@@ -8689,6 +9601,10 @@
         ]
       },
       "capturas": [
+        "and-pendente-cancelar-compact.png",
+        "and-pendente-valido-compact.png",
+        "ios-pendente-cancelar-compact.png",
+        "ios-pendente-valido-compact.png",
         "web-pendente-cancelar-compact.png",
         "web-pendente-cancelar-large.png",
         "web-pendente-valido-compact.png",
@@ -8824,14 +9740,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "5 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "aviso",
-          "detalhe": "4 captura(s); faltam: MembroPendente (Android), MembroPendente (iOS)"
+          "status": "ok",
+          "detalhe": "8 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -8897,6 +9813,28 @@
         "a revalidar: Tela `identidade-e-familia/MembroPendente` 84b2d0ce→450bcbb1; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-CONVITE-008) C01 expirado gera um novo link",
+            "classe": "com.myfamilypal.feature.family.InvitesTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-CONVITE-008] C01 expirado gera um novo link (renews)",
+            "classe": "MFPFeatureFamilyTests.InviteTests",
+            "status": "passou",
+            "tempo": "0.0041285",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-CONVITE-008 Gerar novo convite para pendente com convite expirado > [RF-IDF-CONVITE-008] Gerar novo convite",
@@ -8919,6 +9857,8 @@
         ]
       },
       "capturas": [
+        "and-pendente-expirado-compact.png",
+        "ios-pendente-expirado-compact.png",
         "web-pendente-expirado-compact.png",
         "web-pendente-expirado-large.png"
       ],
@@ -9008,14 +9948,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "4 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
-          "status": "aviso",
-          "detalhe": "2 captura(s); faltam: MembroPendente (Android), MembroPendente (iOS)"
+          "status": "ok",
+          "detalhe": "4 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -9079,6 +10019,28 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-CONVITE-009) C01 sem sessão mostra quem convidou e o nome",
+            "classe": "com.myfamilypal.feature.family.InvitesTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-CONVITE-009] C01 sem sessão mostra quem convidou e o nome (signedOut)",
+            "classe": "MFPFeatureFamilyTests.InviteTests",
+            "status": "passou",
+            "tempo": "0.003833375",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-IDF-CONVITE-009/-010 Tela de aceite e aceitar > [RF-IDF-CONVITE-009] C01 sem sessão mostra quem convidou, o nome e \"Entrar com Google e aceitar\"",
@@ -9119,6 +10081,7 @@
         ]
       },
       "capturas": [
+        "and-aceitar-convite-compact.png",
         "web-aceitar-convite-compact.png",
         "web-aceitar-convite-large.png"
       ],
@@ -9235,13 +10198,13 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS, Landing"
+          "detalhe": "6 teste(s) passaram; sem resultado de: Landing"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "2 captura(s); faltam: AceitarConvite (Android), AceitarConvite (iOS)"
+          "detalhe": "3 captura(s); faltam: AceitarConvite (iOS)"
         }
       ],
       "veredito": "parcial"
@@ -9305,6 +10268,46 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-CONVITE-010) C01 com sessão e sem família aceita e entra",
+            "classe": "com.myfamilypal.feature.family.InvitesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C01"
+            ]
+          },
+          {
+            "nome": "(RF-IDF-CONVITE-010) C02 entrar com Google aceita sem segundo toque",
+            "classe": "com.myfamilypal.feature.family.InvitesTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C02"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-CONVITE-010] C01 com sessão e sem família aceita e entra (accepts)",
+            "classe": "MFPFeatureFamilyTests.InviteTests",
+            "status": "passou",
+            "tempo": "0.004073208",
+            "criterios": [
+              "C01"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-CONVITE-010] C02 entrar com Google aceita sem segundo toque (signInAccepts)",
+            "classe": "MFPFeatureFamilyTests.InviteTests",
+            "status": "passou",
+            "tempo": "0.004202625",
+            "criterios": [
+              "C02"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-CONVITE-010 Aceitar convite > [RF-IDF-CONVITE-010] Aceite com login",
@@ -9357,6 +10360,7 @@
         ]
       },
       "capturas": [
+        "and-aceitar-convite-fluxo-compact.mp4",
         "web-aceitar-convite-fluxo-compact.png",
         "web-aceitar-convite-fluxo-compact.webm"
       ],
@@ -9534,14 +10538,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "10 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "2 captura(s); faltam: AceitarConvite (Android), AceitarConvite (iOS)"
+          "detalhe": "3 captura(s); faltam: AceitarConvite (iOS)"
         }
       ],
       "veredito": "parcial"
@@ -9607,6 +10611,28 @@
         "a revalidar: Tela `identidade-e-familia/AceitarConvite` 7ac20c14→d67a1e89 → critérios C01, C02"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-CONVITE-011) C01 expirado e inexistente mostram a mesma tela",
+            "classe": "com.myfamilypal.feature.family.InvitesTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-CONVITE-011] C01 expirado e inexistente mostram a mesma tela (unavailable)",
+            "classe": "MFPFeatureFamilyTests.InviteTests",
+            "status": "passou",
+            "tempo": "0.003916334",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-IDF-CONVITE-011 Convite indisponível > [RF-IDF-CONVITE-011] C01 expirado e inexistente mostram a mesma tela",
@@ -9620,6 +10646,7 @@
         ]
       },
       "capturas": [
+        "and-convite-indisponivel-compact.png",
         "web-convite-indisponivel-compact.png",
         "web-convite-indisponivel-large.png"
       ],
@@ -9736,13 +10763,13 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "1 teste(s) passaram; sem resultado de: Android, iOS, Landing"
+          "detalhe": "3 teste(s) passaram; sem resultado de: Landing"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "2 captura(s); faltam: AceitarConvite (Android), AceitarConvite (iOS)"
+          "detalhe": "3 captura(s); faltam: AceitarConvite (iOS)"
         }
       ],
       "veredito": "parcial"
@@ -9808,6 +10835,28 @@
         "a revalidar: Tela `identidade-e-familia/AceitarConvite` 7ac20c14→d67a1e89 → critérios C01"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-CONVITE-012) C01 já faz parte desta família",
+            "classe": "com.myfamilypal.feature.family.InvitesTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-CONVITE-012] C01 já faz parte desta família (alreadyMember)",
+            "classe": "MFPFeatureFamilyTests.InviteTests",
+            "status": "passou",
+            "tempo": "0.004119833",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-CONVITE-012 Conta já é membro da família do convite > [RF-IDF-CONVITE-012] Conta já pertence à família do convite",
@@ -9830,6 +10879,7 @@
         ]
       },
       "capturas": [
+        "and-aceitar-convite-fluxo-compact.mp4",
         "web-aceitar-convite-fluxo-compact.png",
         "web-aceitar-convite-fluxo-compact.webm"
       ],
@@ -9919,14 +10969,14 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "4 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "2 captura(s); faltam: AceitarConvite (Android), AceitarConvite (iOS)"
+          "detalhe": "3 captura(s); faltam: AceitarConvite (iOS)"
         }
       ],
       "veredito": "parcial"
@@ -9992,6 +11042,46 @@
         "a revalidar: Tela `identidade-e-familia/AceitarConvite` 7ac20c14→d67a1e89 → critérios C01, C02, C03"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-IDF-CONVITE-013) C03 único administrador com outros adultos é bloqueado",
+            "classe": "com.myfamilypal.feature.family.InvitesTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C03"
+            ]
+          },
+          {
+            "nome": "(RF-IDF-CONVITE-013) C01 sai da família atual e aceita",
+            "classe": "com.myfamilypal.feature.family.InvitesTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-CONVITE-013] C03 único administrador com outros adultos é bloqueado (blocked)",
+            "classe": "MFPFeatureFamilyTests.InviteTests",
+            "status": "passou",
+            "tempo": "0.004223167",
+            "criterios": [
+              "C03"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-CONVITE-013] C01 sai da família atual e aceita (switchesFamily)",
+            "classe": "MFPFeatureFamilyTests.InviteTests",
+            "status": "passou",
+            "tempo": "0.004387708",
+            "criterios": [
+              "C01"
+            ]
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "RF-IDF-CONVITE-013 Conta que já participa de outra família > [RF-IDF-CONVITE-013] Conta participa de outra família",
@@ -10211,8 +11301,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "9 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -10520,6 +11610,8 @@
         ]
       },
       "capturas": [
+        "and-compartilhar-convite-compact.mp4",
+        "ios-compartilhar-convite-compact.mp4",
         "web-compartilhar-convite-compact.png",
         "web-compartilhar-convite-compact.webm"
       ],
@@ -10640,7 +11732,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "ok",
-          "detalhe": "2 captura(s)"
+          "detalhe": "4 captura(s)"
         }
       ],
       "veredito": "parcial"
@@ -10704,21 +11796,91 @@
       },
       "execucao": {
         "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-        "ok": 5,
-        "aviso": 35,
-        "falha": 4,
+        "ok": 36,
+        "aviso": 5,
+        "falha": 3,
         "na": 0
       },
       "visual": {
         "rotulo": "Capturas de cada tela do RF em cada plataforma",
-        "ok": 1,
-        "aviso": 27,
-        "falha": 13,
+        "ok": 18,
+        "aviso": 12,
+        "falha": 11,
         "na": 3
       }
     }
   },
   "suites": [
+    {
+      "componente": "app-android",
+      "nome": "unit-jvm",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/app-android__unit-jvm.xml",
+      "passou": 79,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 79,
+      "sha": "da12c81b",
+      "data": "2026-12-10T07:49:13",
+      "comando": "./gradlew --console=plain testDevDebugUnitTest testDebugUnitTest :core:common:test :core:contracts:test",
+      "codigo_saida": 0,
+      "maquina": "Darwin"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "account",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/app-ios__account.xml",
+      "passou": 12,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 12,
+      "sha": "da12c81b",
+      "data": "2026-12-10T07:49:43",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "codigo_saida": 0,
+      "maquina": "Darwin"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "core",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/app-ios__core.xml",
+      "passou": 13,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 13,
+      "sha": "da12c81b",
+      "data": "2026-12-10T07:49:25",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "codigo_saida": 0,
+      "maquina": "Darwin"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "family",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/app-ios__family.xml",
+      "passou": 35,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 35,
+      "sha": "da12c81b",
+      "data": "2026-12-10T07:49:35",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "codigo_saida": 0,
+      "maquina": "Darwin"
+    },
+    {
+      "componente": "landing-page",
+      "nome": "landing",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/landing-page__landing.xml",
+      "passou": 156,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 156,
+      "sha": "32ec732",
+      "data": "2026-12-10T16:12:05",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/myfamilypal/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/landing-page__landing.xml",
+      "codigo_saida": 0,
+      "maquina": "Linux"
+    },
     {
       "componente": "servico-identidade-familia",
       "nome": "command-side",
@@ -10805,6 +11967,749 @@
     }
   ],
   "capturas": [
+    {
+      "arquivo": "and-aceitar-convite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AceitarConvite",
+      "estado": "valido",
+      "rfs": [
+        "RF-IDF-CONVITE-009",
+        "RF-IDF-CONVITE-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer)",
+      "roteiro": "aceitar-convite",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:56:53",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-aceitar-convite-fluxo-compact.mp4",
+      "tipo": "video",
+      "plataforma": "and",
+      "tela": "AceitarConvite",
+      "estado": "jaMembro",
+      "rfs": [
+        "RF-IDF-CONVITE-010",
+        "RF-IDF-CONVITE-012"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
+      "roteiro": "aceitar-convite-fluxo",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:57:05",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-convite-indisponivel-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:57:26",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-compartilhar-convite-compact.mp4",
+      "tipo": "video",
+      "plataforma": "and",
+      "tela": "Compartilhar",
+      "estado": "web",
+      "rfs": [
+        "RF-IDF-CONVITE-015",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
+      "roteiro": "compartilhar-convite",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:53:51",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-adicionar-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Convite",
+      "estado": "dependente",
+      "rfs": [
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
+      "roteiro": "adicionar-dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:53:33",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-adicionar-membro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Convite",
+      "estado": "vazio",
+      "rfs": [
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Formulário de adicionar membro (nome e É dependente)",
+      "roteiro": "adicionar-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:53:10",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Dependente",
+      "estado": "semConta",
+      "rfs": [
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-003",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-FAMILIA-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
+      "roteiro": "dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:56:44",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-familia-admin-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Familia",
+      "estado": "admin",
+      "rfs": [
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
+      "roteiro": "familia-admin",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:52:45",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-familia-renomear-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Familia",
+      "estado": "renomear",
+      "rfs": [
+        "RF-IDF-FAMILIA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Diálogo para renomear a família",
+      "roteiro": "familia-renomear",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:52:55",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-login-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Login",
+      "estado": "primeiro",
+      "rfs": [
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Introdução e Entrar com Google",
+      "roteiro": "login",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:52:22",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-pendente-cancelar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MembroPendente",
+      "estado": "cancelar",
+      "rfs": [
+        "RF-IDF-CONVITE-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de cancelar convite pendente",
+      "roteiro": "pendente-cancelar",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:55:53",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-pendente-corrigir-nome-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MembroPendente",
+      "estado": "corrigirNome",
+      "rfs": [
+        "RF-IDF-MEMBRO-009"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Corrigir o nome de um membro pendente",
+      "roteiro": "pendente-corrigir-nome",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:56:09",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-pendente-expirado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MembroPendente",
+      "estado": "expirado",
+      "rfs": [
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-CONVITE-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Convite expirado: gerar novo convite sem recadastrar",
+      "roteiro": "pendente-expirado",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:56:28",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-pendente-valido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "MembroPendente",
+      "estado": "valido",
+      "rfs": [
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-005",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
+      "roteiro": "pendente-valido",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:55:43",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-excluir-conta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:57:51",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-membro-adulto-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:54:17",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-perfil-proprio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "semFamilia",
+      "rfs": [
+        "RF-IDF-AUTH-008",
+        "RF-IDF-AUTH-010",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Seu perfil: Sair da conta e Excluir conta",
+      "roteiro": "perfil-proprio",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:57:42",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-promover-admin-compact.mp4",
+      "tipo": "video",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarPromover",
+      "rfs": [
+        "RF-IDF-FAMILIA-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fluxo: tornar um membro administrador",
+      "roteiro": "promover-admin",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:55:11",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-remover-membro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarRemover",
+      "rfs": [
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de remover membro adulto",
+      "roteiro": "remover-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:54:27",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "and-sair-conta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarSairConta",
+      "rfs": [
+        "RF-IDF-AUTH-008"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de sair da conta",
+      "roteiro": "sair-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T07:58:03",
+      "origem": "adb"
+    },
+    {
+      "arquivo": "ios-compartilhar-convite-compact.mp4",
+      "tipo": "video",
+      "plataforma": "ios",
+      "tela": "Compartilhar",
+      "estado": "web",
+      "rfs": [
+        "RF-IDF-CONVITE-015",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
+      "roteiro": "compartilhar-convite",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:01:22",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-adicionar-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Convite",
+      "estado": "dependente",
+      "rfs": [
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
+      "roteiro": "adicionar-dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:01:05",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-adicionar-membro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Convite",
+      "estado": "vazio",
+      "rfs": [
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Formulário de adicionar membro (nome e É dependente)",
+      "roteiro": "adicionar-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:00:50",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Dependente",
+      "estado": "semConta",
+      "rfs": [
+        "RF-IDF-MEMBRO-002",
+        "RF-IDF-MEMBRO-003",
+        "RF-IDF-MEMBRO-004",
+        "RF-IDF-MEMBRO-007",
+        "RF-IDF-FAMILIA-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
+      "roteiro": "dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:02:48",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-familia-admin-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Familia",
+      "estado": "admin",
+      "rfs": [
+        "RF-IDF-FAMILIA-002",
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
+      "roteiro": "familia-admin",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:00:29",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-familia-renomear-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Familia",
+      "estado": "renomear",
+      "rfs": [
+        "RF-IDF-FAMILIA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Diálogo para renomear a família",
+      "roteiro": "familia-renomear",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:00:36",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-login-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Login",
+      "estado": "primeiro",
+      "rfs": [
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Introdução e Entrar com Google",
+      "roteiro": "login",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:00:09",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-pendente-cancelar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "MembroPendente",
+      "estado": "cancelar",
+      "rfs": [
+        "RF-IDF-CONVITE-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de cancelar convite pendente",
+      "roteiro": "pendente-cancelar",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:02:22",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-pendente-corrigir-nome-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "MembroPendente",
+      "estado": "corrigirNome",
+      "rfs": [
+        "RF-IDF-MEMBRO-009"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Corrigir o nome de um membro pendente",
+      "roteiro": "pendente-corrigir-nome",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:02:32",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-pendente-expirado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "MembroPendente",
+      "estado": "expirado",
+      "rfs": [
+        "RF-IDF-CONVITE-008",
+        "RF-IDF-CONVITE-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Convite expirado: gerar novo convite sem recadastrar",
+      "roteiro": "pendente-expirado",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:02:42",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-pendente-valido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "MembroPendente",
+      "estado": "valido",
+      "rfs": [
+        "RF-IDF-CONVITE-003",
+        "RF-IDF-CONVITE-005",
+        "RF-IDF-CONVITE-006",
+        "RF-IDF-CONVITE-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
+      "roteiro": "pendente-valido",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:02:15",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-excluir-conta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:03:40",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-membro-adulto-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:01:42",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-perfil-proprio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "semFamilia",
+      "rfs": [
+        "RF-IDF-AUTH-008",
+        "RF-IDF-AUTH-010",
+        "RF-IDF-FAMILIA-008"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Seu perfil: Sair da conta e Excluir conta",
+      "roteiro": "perfil-proprio",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:03:32",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-promover-admin-compact.mp4",
+      "tipo": "video",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarPromover",
+      "rfs": [
+        "RF-IDF-FAMILIA-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fluxo: tornar um membro administrador",
+      "roteiro": "promover-admin",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:02:04",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-remover-membro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarRemover",
+      "rfs": [
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de remover membro adulto",
+      "roteiro": "remover-membro",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:01:51",
+      "origem": "simctl"
+    },
+    {
+      "arquivo": "ios-sair-conta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarSairConta",
+      "rfs": [
+        "RF-IDF-AUTH-008"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de sair da conta",
+      "roteiro": "sair-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "da12c81b",
+      "capturado_em": "2026-12-10T08:03:51",
+      "origem": "simctl"
+    },
     {
       "arquivo": "web-aceitar-convite-compact.png",
       "tipo": "imagem",

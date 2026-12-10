@@ -39,7 +39,7 @@ atualizado: 2026-12-10
 
 - O responsável valida um módulo abrindo uma página, sem percorrer pastas.
 - Registros de validação incoerentes aparecem na auditoria (na primeira rodada do módulo 01, o cabeçalho "Onde roda" dos 44 registros estava como "—" e foi corrigido).
-- Testes que não citam o ID do RF no nome não contam como prova (mesma regra de `06-qualidade/validacoes`). O nome do teste no XML do `swift test` precisa trazer o ID.
+- Testes que não citam o ID do RF no nome não contam como prova (mesma regra de `06-qualidade/validacoes`). O XML do `swift test` traz só o nome da função; a ferramenta busca o texto do `@Test("[RF-…] …")` no código do app iOS para ligar o teste ao RF.
 - O relatório versionado mostra as mídias só onde `_local/` existe (máquina que capturou) ou na publicação; no repositório, cada mídia aparece como "arquivo fora do repositório".
 - Capturas web rodam em qualquer máquina com o web-app de pé; Android e iOS dependem do Mac (ADR-0036), como os testes instrumentados.
 
