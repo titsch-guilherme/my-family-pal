@@ -32,6 +32,7 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCheckboxCard
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpListItem
@@ -91,10 +92,12 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
         large = true,
         back = false,
         snackbar = snackbar,
-        actions = if (ready?.viewer?.isAdmin == true) ({ MfpIconButton(Icons.Filled.Edit, stringResource(R.string.family_rename), onClick = { renaming = true }) }) else null,
+        actions = if (ready?.viewer?.isAdmin == true) ({ MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.family_rename), onClick = { renaming = true }) }) else null,
+        gap = 12.dp,
+        maxWidth = 560.dp,
         dock = if (ready?.viewer?.isAdmin == true) ({
-            MfpActionDock {
-                MfpButton(stringResource(R.string.family_add), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = Icons.Filled.Add, large = true)
+            MfpActionDock(withTabBar = true) {
+                MfpButton(stringResource(R.string.family_add), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true)
             }
         }) else null,
     ) {
@@ -107,8 +110,8 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
             )
             is Load.Ready -> {
                 val data = s.value
-                if (data.viewer.isAdmin) Text(stringResource(R.string.family_admin_help), style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.textSecondary)
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (data.viewer.isAdmin) Text(stringResource(R.string.family_admin_help), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     data.members.forEach { member ->
                         val self = member.memberId == data.viewer.memberId
                         MfpListItem(
@@ -151,6 +154,8 @@ fun AddMemberRoute(viewModel: AddMemberViewModel = hiltViewModel()) {
     FamilyFrame(
         title = stringResource(R.string.add_title),
         snackbar = snackbar,
+        gap = 20.dp,
+        maxWidth = 560.dp,
         dock = {
             MfpActionDock {
                 MfpButton(
@@ -251,4 +256,4 @@ fun CreateFamilyRoute(viewModel: CreateFamilyViewModel = hiltViewModel()) {
 
 /** Estado vazio do painel de detalhe em telas largas. */
 @Composable
-internal fun ChooseMember() = MfpEmptyState(stringResource(R.string.family_choose_member), body = stringResource(R.string.family_choose_member_body), icon = Icons.Filled.Person)
+internal fun ChooseMember() = MfpEmptyState(stringResource(R.string.family_choose_member), body = stringResource(R.string.family_choose_member_body), icon = MfpGlyphs.Person)

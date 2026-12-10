@@ -19,9 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
@@ -39,6 +36,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
@@ -116,11 +116,11 @@ fun MfpAvatar(
     val a11y = if (label != null) Modifier.semantics { contentDescription = label; role = Role.Image } else Modifier.clearAndSetSemantics {}
     Box(
         modifier
-            .then(if (ring) Modifier.border(2.dp, c.borderFocus, CircleShape).padding(3.dp) else Modifier)
+            .then(if (ring) Modifier.border(2.dp, c.borderFocus, CircleShape).padding(2.dp).border(2.dp, c.bgApp, CircleShape).padding(2.dp) else Modifier)
             .size(size.dp)
             .clip(CircleShape)
             .background(if (placeholder) c.bgSubtle else bg)
-            .then(if (placeholder) Modifier.border(1.dp, c.borderControl, CircleShape) else Modifier)
+            .then(if (placeholder) Modifier.dashedCircle(c.borderControl) else Modifier)
             .then(a11y),
         contentAlignment = Alignment.Center,
     ) {
@@ -190,12 +190,12 @@ fun MfpBadge(
 ) {
     val (bg, fg) = if (module != null) moduleColors(module) else toneColors(tone)
     Row(
-        modifier.background(bg, RoundedCornerShape(if (large) 16.dp else 12.dp)).padding(horizontal = 10.dp, vertical = 4.dp),
+        modifier.background(bg, RoundedCornerShape(if (large) 16.dp else 12.dp)).padding(horizontal = if (large) 16.dp else 10.dp, vertical = if (large) 10.dp else 4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(14.dp))
-        Text(text, color = fg, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = if (large) 14.sp else 12.sp))
+        Text(text, color = fg, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = if (large) 14.sp else 12.sp, lineHeight = if (large) 18.sp else 16.sp))
     }
 }
 
@@ -302,18 +302,32 @@ fun MfpListItem(
             .then(container)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .semantics(mergeDescendants = true) { if (selected) stateDescription = "selecionado" }
-            .padding(horizontal = 16.dp, vertical = if (compact) 6.dp else 10.dp),
+            .padding(horizontal = 14.dp, vertical = if (compact) 6.dp else 10.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         leading?.invoke()
-        Column(Modifier.weight(1f)) {
-            if (overline != null) Text(overline.uppercase(), style = MaterialTheme.typography.labelSmall, color = c.textSecondary)
-            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            if (overline != null) Text(overline, style = MaterialTheme.typography.labelSmall, color = c.textSecondary)
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
         }
-        trailing?.invoke()
-        if (chevron) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(20.dp))
+        if (trailing != null || chevron) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                trailing?.invoke()
+                if (chevron) Icon(MfpIcons.ChevronRight, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(20.dp))
+            }
+        }
+    }
+}
+
+/** Leading icon tile of a ListItem: 44 dp, radius-md, `bg-subtle` (or the module pair), 22 dp glyph. */
+@Composable
+fun MfpListItemIcon(icon: ImageVector, modifier: Modifier = Modifier, module: MfpModule? = null) {
+    val c = MfpTheme.colors
+    val (bg, fg) = if (module != null) moduleColors(module) else c.bgSubtle to c.textPrimary
+    Box(modifier.size(44.dp).background(bg, RoundedCornerShape(12.dp)).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
+        Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(22.dp))
     }
 }
 
@@ -437,18 +451,21 @@ fun MfpTopBar(
     scrolled: Boolean = false,
 ) {
     val c = MfpTheme.colors
-    Column(modifier.fillMaxWidth().background(c.bgApp)) {
+    BoxWithConstraints(modifier.fillMaxWidth().background(c.bgApp)) {
+      // Side margin: layout-margin-compact 16, medium and wider 24 (mfp-top-bar).
+      val margin = if (maxWidth < 600.dp) 16.dp else 24.dp
+      Column(Modifier.fillMaxWidth()) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 8.dp, vertical = 8.dp),
+            Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = margin, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             when {
                 navigation != null -> navigation()
-                onBack != null -> MfpIconButton(Icons.AutoMirrored.Filled.ArrowBack, backLabel, onBack, style = MfpIconButtonStyle.Outline)
+                onBack != null -> MfpIconButton(MfpIcons.ChevronLeft, backLabel, onBack, style = MfpIconButtonStyle.Outline)
             }
-            Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
-                if (overline != null) Text(overline, style = MaterialTheme.typography.labelMedium, color = c.textSecondary)
+            Column(Modifier.weight(1f)) {
+                if (overline != null) Text(overline, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, fontWeight = FontWeight.Medium), color = c.textSecondary)
                 Text(
                     title,
                     style = if (large) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.headlineMedium,
@@ -456,11 +473,12 @@ fun MfpTopBar(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
+                if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 17.5.sp, fontWeight = FontWeight.Normal), color = c.textSecondary, modifier = Modifier.padding(top = 2.dp))
             }
             if (actions != null) Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) { actions() }
         }
         if (scrolled) HorizontalDivider(color = c.borderDefault)
+      }
     }
 }
 
@@ -477,15 +495,16 @@ fun MfpActionDock(modifier: Modifier = Modifier, withTabBar: Boolean = false, co
     BoxWithConstraints(
         modifier
             .fillMaxWidth()
-            .background(Brush.verticalGradient(0f to Color.Transparent, 0.35f to bg, 1f to bg))
-            .then(if (withTabBar) Modifier else Modifier.navigationBarsPadding())
-            .padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 12.dp),
+            // mfp-action-dock: bg-app from the bottom up to 72 % of the height, fading to transparent at the top.
+            .background(Brush.verticalGradient(0f to Color.Transparent, 0.28f to bg, 1f to bg))
+            .then(if (withTabBar) Modifier else Modifier.navigationBarsPadding()),
         contentAlignment = Alignment.CenterEnd,
     ) {
         val compact = maxWidth < 600.dp
         Row(
-            if (compact) Modifier.fillMaxWidth() else Modifier.widthIn(min = 220.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            (if (compact) Modifier.fillMaxWidth() else Modifier.widthIn(min = 220.dp))
+                .padding(horizontal = if (compact) 16.dp else 24.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (compact) Box(Modifier.weight(1f)) { DockFill { content() } } else content()
@@ -526,4 +545,11 @@ private fun MfpDisplayPreview() {
             MfpActionDock { MfpButton("Adicionar membro", onClick = {}, large = true) }
         }
     }
+}
+
+/** Dashed 1.5 dp circle of the placeholder avatar (`border: 1.5px dashed border-control`). */
+private fun Modifier.dashedCircle(color: Color): Modifier = drawWithContent {
+    drawContent()
+    val stroke = 1.5.dp.toPx()
+    drawCircle(color, radius = (size.minDimension - stroke) / 2, style = Stroke(width = stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx()))))
 }

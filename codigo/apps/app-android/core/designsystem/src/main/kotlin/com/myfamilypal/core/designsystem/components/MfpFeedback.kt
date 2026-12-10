@@ -67,7 +67,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 
 private fun toneIcon(tone: MfpTone): ImageVector = when (tone) {
     MfpTone.Success -> Icons.Filled.CheckCircle
-    MfpTone.Warning, MfpTone.Danger -> Icons.Filled.Warning
+    MfpTone.Warning, MfpTone.Danger -> MfpIcons.Alert
     MfpTone.Info, MfpTone.Neutral -> Icons.Filled.Info
 }
 
@@ -93,12 +93,13 @@ fun MfpBanner(
         shape = RoundedCornerShape(16.dp),
         border = BorderStroke(1.dp, fg.copy(alpha = .28f)),
     ) {
-        Row(Modifier.padding(start = 14.dp, top = 14.dp, bottom = 14.dp, end = if (onDismiss != null) 4.dp else 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Icon(toneIcon(tone), contentDescription = null, tint = fg, modifier = Modifier.size(20.dp))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (title != null) Text(title, style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold), color = fg)
-                Text(text, style = MaterialTheme.typography.bodyMedium, color = if (title != null) MfpTheme.colors.textPrimary else fg)
-                if (actions != null) Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
+        // mfp-banner: padding 14/16, gap 12, icon 20 (1 dp down), title 15/1.4 in the tone colour, body 14/1.5 text-primary.
+        Row(Modifier.padding(start = 16.dp, top = 14.dp, bottom = 14.dp, end = if (onDismiss != null) 6.dp else 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Icon(toneIcon(tone), contentDescription = null, tint = fg, modifier = Modifier.padding(top = 1.dp).size(20.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                if (title != null) Text(title, style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp, lineHeight = 21.sp, fontWeight = FontWeight.Bold), color = fg)
+                Text(text, style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = MfpTheme.colors.textPrimary)
+                if (actions != null) Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
             }
             if (onDismiss != null) MfpIconButton(Icons.Filled.Close, dismissLabel, onDismiss)
         }
@@ -205,7 +206,7 @@ fun MfpEmptyState(
 ) {
     val (bg, fg) = if (module != null) moduleColors(module) else toneColors(tone)
     Column(
-        modifier.fillMaxWidth().padding(vertical = 32.dp, horizontal = 16.dp)
+        modifier.fillMaxWidth().widthIn(max = 400.dp).padding(vertical = 32.dp, horizontal = 24.dp)
             .semantics { if (tone == MfpTone.Danger) liveRegion = LiveRegionMode.Polite },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -215,10 +216,10 @@ fun MfpEmptyState(
                 Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(40.dp))
             }
         }
-        Text(title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-        if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp), color = MfpTheme.colors.textSecondary, textAlign = TextAlign.Center)
+        Text(title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
+        if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp), color = MfpTheme.colors.textSecondary, textAlign = TextAlign.Center)
         if (actions != null) {
-            Column(Modifier.widthIn(max = 320.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { actions(this) }
+            Column(Modifier.padding(top = 8.dp).widthIn(max = 320.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { actions(this) }
         }
     }
 }
@@ -352,8 +353,9 @@ fun MfpDialog(
         title = { Text(title, style = MaterialTheme.typography.headlineSmall) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium)
-                items.forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
+                // mfp-dialog__body: 15/1.5 text-secondary.
+                if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp), color = MfpTheme.colors.textSecondary)
+                items.forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp), color = MfpTheme.colors.textSecondary) }
                 content?.invoke()
             }
         },

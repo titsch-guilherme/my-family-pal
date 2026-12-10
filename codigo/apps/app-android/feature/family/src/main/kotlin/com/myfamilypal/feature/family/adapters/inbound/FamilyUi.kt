@@ -2,6 +2,7 @@ package com.myfamilypal.feature.family.adapters.inbound
 
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -11,8 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
@@ -28,13 +27,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpField
-import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.MfpTopBar
@@ -87,7 +87,11 @@ internal fun CollectEffects(effects: Flow<FamilyEffect>, snackbar: SnackbarHostS
     }
 }
 
-/** Moldura de uma tela: TopBar, conteúdo rolável (largura de leitura) e dock opcional. */
+/**
+ * Moldura de uma tela, como nos protótipos aprovados: TopBar fixa, corpo rolável (8/16/24 dp no celular, margens de
+ * 24 dp a partir de 600 dp) e dock opcional ancorado embaixo. `gap` é o espaçamento do corpo (12 nas telas principais,
+ * 16 no detalhe, 20 nos formulários) e `maxWidth` a coluna de leitura (560 dp de formulário/lista, 720 dp de detalhe).
+ */
 @Composable
 internal fun FamilyFrame(
     title: String,
@@ -98,28 +102,35 @@ internal fun FamilyFrame(
     large: Boolean = false,
     actions: (@Composable () -> Unit)? = null,
     dock: (@Composable () -> Unit)? = null,
+    gap: Dp = 16.dp,
+    maxWidth: Dp = 720.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
     Scaffold(
         modifier = modifier,
+        containerColor = MfpTheme.colors.bgApp,
         topBar = {
             MfpTopBar(
                 title = title,
                 overline = overline,
                 large = large,
-                navigation = if (back) ({ MfpIconButton(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.common_back), onClick = navigator::back) }) else null,
+                onBack = if (back) navigator::back else null,
+                backLabel = stringResource(R.string.common_back),
                 actions = actions,
             )
         },
         bottomBar = { dock?.invoke() },
         snackbarHost = { MfpSnackbarHost(snackbar) },
     ) { padding ->
-        Column(
-            Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Column(Modifier.widthIn(max = 640.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp), content = content)
+        BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
+            val margin = if (this.maxWidth < 600.dp) 16.dp else 24.dp
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Column(Modifier.widthIn(max = maxWidth).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap), content = content)
+            }
         }
     }
 }

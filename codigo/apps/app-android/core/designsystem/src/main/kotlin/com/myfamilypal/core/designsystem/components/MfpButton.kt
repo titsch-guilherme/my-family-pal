@@ -47,7 +47,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 enum class MfpButtonStyle { Primary, Secondary, Outline, Text, Danger, Google }
 
 /** Alturas: `Small` 40 dp (só listas e cartões densos; o alvo de toque continua 48 dp), padrão 48 dp, `Large` 54 dp. */
-enum class MfpButtonSize(internal val height: Dp, internal val labelSize: Int) { Small(40.dp, 15), Medium(48.dp, 15), Large(54.dp, 16) }
+enum class MfpButtonSize(internal val height: Dp, internal val labelSize: Int, internal val paddingX: Dp) { Small(40.dp, 14, 16.dp), Medium(48.dp, 15, 22.dp), Large(54.dp, 16, 26.dp) }
 
 /**
  * Botão do design system: pílula, borda de 1,5 dp nas variantes de contorno e alvo de toque de 48 dp. `busy` mostra o
@@ -69,7 +69,7 @@ fun MfpButton(
     val c = MfpTheme.colors
     val disabled = !enabled
     val content: @Composable () -> Unit = {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(if (style == MfpButtonStyle.Google) 12.dp else 8.dp), verticalAlignment = Alignment.CenterVertically) {
             when {
                 busy -> CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = LocalContentColor.current)
                 style == MfpButtonStyle.Google -> GoogleMark(Modifier.size(20.dp))
@@ -85,7 +85,8 @@ fun MfpButton(
         .semantics { if (busy) stateDescription = "carregando" }
     // `busy` keeps the button enabled for focus and reading but ignores the tap (no second submit).
     val action = { if (!busy) onClick() }
-    val padding = PaddingValues(horizontal = if (size == MfpButtonSize.Small) 16.dp else 24.dp)
+    // Side padding of mfp-button: 22 (md), 26 (lg), 16 (sm and the text variant).
+    val padding = PaddingValues(horizontal = if (style == MfpButtonStyle.Text) 16.dp else size.paddingX)
     val disabledColors: @Composable (ButtonColors) -> ButtonColors = { it.copy(disabledContainerColor = c.bgSubtle, disabledContentColor = c.textDisabled) }
     val dashed = if (disabled && style != MfpButtonStyle.Text) Modifier.dashedPill(c.borderStrong) else Modifier
     when (style) {

@@ -85,7 +85,7 @@ fun MfpApp(
     val bare = MfpRoute.isBare(current)
     MfpNavigationSuite(
         destinations = TopLevelDestination.entries.map { d ->
-            MfpNavDestination(key = d.route, label = stringResource(d.label), icon = d.icon, module = d.module)
+            MfpNavDestination(key = d.route, label = stringResource(d.label), icon = d.icon, module = d.module, selectedIcon = d.selectedIcon)
         },
         selected = current,
         onSelect = { destination ->
@@ -94,6 +94,7 @@ fun MfpApp(
             backStack.add(destination.key as NavKey)
         },
         visible = !bare,
+        showTabBar = TopLevelDestination.entries.any { it.route == current },
     ) {
         CompositionLocalProvider(LocalMfpNavigator provides navigator) {
             // Edge-to-edge: o conteúdo respeita a status bar e o recorte de câmera.

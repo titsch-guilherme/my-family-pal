@@ -15,6 +15,9 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import com.myfamilypal.core.designsystem.components.MfpModule
+import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
+import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
@@ -57,7 +60,7 @@ enum class Tamanho(val qualifiers: String) {
  * Um estado de tela do `roteiro-de-captura.json` do módulo 01 (ADR-0044). `nome` cita os RFs, como os demais testes,
  * para a auditoria ligar o resultado ao RF; `id` é o mesmo do roteiro e do fluxo Maestro.
  */
-class Caso(val rfs: List<String>, val id: String, val montar: (World) -> @Composable () -> Unit, val agir: ComposeContentTestRule.() -> Unit = {}, val usuario: String = "u-guilherme") {
+class Caso(val rfs: List<String>, val id: String, val montar: (World) -> @Composable () -> Unit, val agir: ComposeContentTestRule.() -> Unit = {}, val usuario: String = "u-guilherme", val destino: Boolean = false) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
 }
 
@@ -110,7 +113,14 @@ class FamilyScreenshotTest(private val v: Variante) {
             CompositionLocalProvider(LocalMfpNavigator provides SemNavegacao) {
                 // Fundo do app (no app, a moldura de navegação o desenha) e tema explícito
                 MfpTheme(darkTheme = v.escuro) {
-                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { tela() }
+                    // Main destination (Família): inside the app frame, with the TabBar (compact) or the rail, as in the app.
+                    if (v.caso.destino) {
+                        MfpNavigationSuite(destinations = destinos, selected = "familia", onSelect = {}) {
+                            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { tela() }
+                        }
+                    } else {
+                        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { tela() }
+                    }
                 }
             }
         }
@@ -126,6 +136,13 @@ class FamilyScreenshotTest(private val v: Variante) {
     }
 
     companion object {
+        private val destinos = listOf(
+            MfpNavGlyphs.destination("inicio", "Início", MfpNavGlyphs.HOME),
+            MfpNavGlyphs.destination("alimentacao", "Alimentação", MfpNavGlyphs.FOOD, MfpModule.Alimentacao),
+            MfpNavGlyphs.destination("saude", "Saúde", MfpNavGlyphs.HEALTH, MfpModule.Saude),
+            MfpNavGlyphs.destination("assistente", "Assistente", MfpNavGlyphs.ASSISTANT, MfpModule.Assistente),
+            MfpNavGlyphs.destination("familia", "Família", MfpNavGlyphs.FAMILY),
+        )
         private fun familia(w: World): @Composable () -> Unit = { FamilyRoute(FamilyViewModel(w.useCases)) }
         private fun membro(id: String): (World) -> @Composable () -> Unit = { w -> { MemberRoute(id, MemberViewModel(w.useCases, w.session)) } }
         private fun convite(token: String): (World) -> @Composable () -> Unit = { w -> { InviteRoute(token, InviteViewModel(w.useCases, w.session, testConfig)) } }
@@ -133,8 +150,8 @@ class FamilyScreenshotTest(private val v: Variante) {
         private fun toque(texto: String): ComposeContentTestRule.() -> Unit = { onNodeWithText(texto).performScrollTo().performClick() }
 
         val casos = listOf(
-            Caso(listOf("RF-IDF-FAMILIA-002", "RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005"), "familia-admin", ::familia),
-            Caso(listOf("RF-IDF-FAMILIA-003"), "familia-renomear", ::familia, { onNodeWithContentDescription("Renomear a família").performClick() }),
+            Caso(listOf("RF-IDF-FAMILIA-002", "RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005"), "familia-admin", ::familia, destino = true),
+            Caso(listOf("RF-IDF-FAMILIA-003"), "familia-renomear", ::familia, { onNodeWithContentDescription("Renomear a família").performClick() }, destino = true),
             Caso(listOf("RF-IDF-CONVITE-001"), "adicionar-membro", ::adicionar),
             Caso(listOf("RF-IDF-MEMBRO-001", "RF-IDF-CONVITE-001"), "adicionar-dependente", ::adicionar, {
                 onNodeWithText("Como a família vai ver").performTextInput("Teo")
