@@ -88,10 +88,12 @@ myfamilypal/
 ├── 00-visao/                      proposta de valor, glossário, personas e jornadas, roadmap
 ├── 01-requisitos-funcionais/      módulo > capacidade > funcionalidade
 │   ├── _template-modulo/
+│   ├── 00-compartilhado/          requisitos genéricos que todo módulo precisa conhecer (navegação principal)
 │   ├── _artefatos/                artefatos anexos aos requisitos (catálogo de textos e traduções, catálogo de exercícios) e geradores
 │   ├── 01-identidade-e-familia/   02-alimentacao/   03-saude-e-exercicios/
 │   ├── 04-assistente-ia/          05-backoffice/
-│   └── 06-landing-page/
+│   ├── 06-landing-page/
+│   └── 07-inicio/                 Início (primeira tela do app)
 ├── 02-requisitos-nao-funcionais/
 │   ├── _template-atributo/
 │   ├── 01-sistema/                um atributo de qualidade por pasta (compartilhado)
@@ -240,7 +242,7 @@ Quando a implementação revela algo que os níveis superiores não previam:
 
 Estados de pergunta consolidada: `aberta`, `encaminhada` (há resposta proposta em RNF/ADR aguardando aprovação) e `respondida` (decisão registrada em ata). Logs de `09-memoria-multi-sessao` têm estados próprios (`ativo`, `consolidado`, `compactado`), definidos no README da pasta.
 
-Siglas de módulo: `IDF` (identidade e família), `ALI` (alimentação), `SAU` (saúde e exercícios), `IA` (assistente), `BKO` (backoffice), `LND` (landing page).
+Siglas de módulo: `APP` (requisitos genéricos do app, `00-compartilhado`), `IDF` (identidade e família), `ALI` (alimentação), `SAU` (saúde e exercícios), `IA` (assistente), `BKO` (backoffice), `LND` (landing page), `INI` (Início).
 
 ### Cabeçalho mínimo dos documentos (front matter)
 

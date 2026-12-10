@@ -1,0 +1,31 @@
+---
+id: TELA-SAU-PROGRESSO
+status: aprovado
+modulo: saude-e-exercicios
+componentes: [Button, IconButton, Banner, Avatar, Chip, Card, Field, ListItem, ProgressBar, SegmentedControl, StatGroup, TopBar, TabBar, NavigationRail, ActionDock, Sheet, Snackbar, ProgressChart]
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/telas/saude-e-exercicios.md]
+afeta: [app-android, app-ios, web-app]
+atualizado: 2026-12-10
+aprovado_em: 2026-12-10
+---
+
+# Progresso e medidas
+
+Protótipo: [`Progresso.dc.html`](Progresso.dc.html) (abrir por um servidor local, ver [como abrir](../../../saude-e-exercicios.md#como-abrir)). **Em revisão**: aguarda a revisão do responsável (rodada r05 do módulo 03).
+
+| | |
+|---|---|
+| Estados (`?state=`) | `medidas`, `objetivo`, `foco`, `tabela`, `registrar`, `registrado`, `erro`, `registro`, `partida`, `excluir`, `semObjetivo`, `dependente`, `dependenteConta` |
+| Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): uma coluna no celular; a partir de `expanded`, gráfico e lista de registros lado a lado; o gráfico ocupa a largura disponível e mantém 4 datas no eixo |
+| Requisitos | RF-SAU-OBJETIVO-003; RF-SAU-PROGRESSO-001, -002, -003, -004, -005, -006 |
+| Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [StatGroup](../../../../design-system/componentes/3-aprovado/StatGroup/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [ProgressChart](../../../../design-system/componentes/3-aprovado/ProgressChart/README.md) |
+
+"Medidas" lista as medidas registradas da pessoa, com o último valor e a data. Ao abrir uma medida ligada a objetivo, o StatGroup mostra partida, atual e alvo, e o [ProgressChart](../../../../design-system/componentes/3-aprovado/ProgressChart/README.md) mostra a linha do tempo com o alvo tracejado e rótulo direto; o foco (toque ou ponteiro) abre a dica com valor e data, e "Ver como tabela" é a alternativa acessível. Registrar abre um Sheet com valor, unidade da preferência da pessoa (`SAU-P-09`) e data; vários registros no mesmo dia são permitidos, e o valor atual é o de data mais recente (`SAU-P-08`). Medida sem objetivo é permitida e vira só histórico, com o convite opcional para criar um objetivo (`SAU-P-07`). Editar e excluir registro ficam no detalhe; o registro de partida de um objetivo pode ser corrigido, mas só sai com o objetivo. No dependente, o responsável registra e vê; o dependente com conta vinculada vê os próprios registros.
+
+Visão do módulo, rastreabilidade e decisões aplicadas: [`saude-e-exercicios.md`](../../../saude-e-exercicios.md).
+
+## Critério para aprovar
+
+- Todos os componentes acima estão em `design-system/componentes/3-aprovado/` (o ProgressChart está em `2-em-revisao`, na mesma rodada).
+- Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos de tela.
+- As perguntas que a tela desenha já foram decididas (`SAU-P-07`, `SAU-P-08`, `SAU-P-09`); o selo "Decidido" da barra do protótipo cita cada uma.

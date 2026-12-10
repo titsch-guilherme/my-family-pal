@@ -3,7 +3,7 @@ id: DS-ADAPTATIVIDADE
 status: proposto
 deriva_de: [98-prompt/2026-12-07-001-initial-review (itens 6 e 7), 05-design/design-system/README, 02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade, 02-requisitos-nao-funcionais/01-sistema/compatibilidade]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, 05-design/telas]
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Adaptatividade: tema escuro, tablets, foldables, orientação e escala de texto
@@ -106,6 +106,7 @@ Regra no SwiftUI: `horizontalSizeClass == .compact` → layout `compact`; com `.
 
 - Android: `NavigationSuiteScaffold` faz a troca automaticamente; iOS: `TabView` com `.tabViewStyle(.sidebarAdaptable)` (vira barra lateral no iPad); web: `.mfp-shell` em [`mfp-components.css`](componentes/mfp-components.css).
 - A **ordem e os nomes** dos destinos são os mesmos em todas as formas.
+- O comportamento da navegação (destinos, quando aparece e some, estado preservado, selo, seções, endereços e voltar) é requisito em [`01-requisitos-funcionais/00-compartilhado` → `navegacao-principal`](../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/README.md) (`RF-APP-NAV-*`); esta seção fica com o layout.
 - O destino ativo usa o par do módulo (`module-*-bg`/`-fg`) no indicador.
 
 ### 3.2 Lista-detalhe

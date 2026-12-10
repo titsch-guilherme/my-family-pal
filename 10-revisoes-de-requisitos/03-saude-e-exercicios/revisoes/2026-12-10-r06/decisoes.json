@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-10-r06",
+  "gerado_em": "2026-12-10T11:51:52",
+  "exportado_em": "2026-12-10T12:21:00Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação dada pelo responsável no thread do projeto (2026-12-10): \"aprovado\". Arquivo montado a partir dessa mensagem.",
+  "itens": {
+    "TELA:saude-e-exercicios/TreinosPlano": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a1e975c6e0e2a84a",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/TreinosPlano",
+      "titulo": "Treinos: plano e dias"
+    },
+    "FLUXO:saude-e-exercicios/01-montar-plano": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "415a47ffec9d1de4",
+      "tipo": "FLUXO",
+      "id": "saude-e-exercicios/01-montar-plano",
+      "titulo": "Fluxo 01. Montar o plano de treino"
+    }
+  }
+}

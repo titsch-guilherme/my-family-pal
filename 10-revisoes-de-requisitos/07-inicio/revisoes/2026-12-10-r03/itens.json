@@ -1,0 +1,239 @@
+{
+  "modulo": "07-inicio",
+  "rodada": "2026-12-10-r03",
+  "gerado_em": "2026-12-10T17:05:14",
+  "itens": {
+    "MOD:07-inicio": {
+      "tipo": "MOD",
+      "id": "MOD-INI",
+      "titulo": "07-inicio",
+      "hash": "11a55f520ae47d73",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "PQ:INI-P-01": {
+      "tipo": "PQ",
+      "id": "INI-P-01",
+      "titulo": "Quais são os primeiros passos e quando somem?",
+      "hash": "9e254f9325debf41",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-02": {
+      "tipo": "PQ",
+      "id": "INI-P-02",
+      "titulo": "Que avisos que pedem ação o Início mostra, e em que ordem, se houver mais de um?",
+      "hash": "563649ba671b565e",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-03": {
+      "tipo": "PQ",
+      "id": "INI-P-03",
+      "titulo": "A próxima refeição mostra o horário? O cardápio hoje não tem horário de refeição",
+      "hash": "374cc890f69a8cd7",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-04": {
+      "tipo": "PQ",
+      "id": "INI-P-04",
+      "titulo": "O Início mostra \"Módulos da família\" com os módulos futuros \"em breve\", como no protótipo?",
+      "hash": "62acefc33dbeec82",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-05": {
+      "tipo": "PQ",
+      "id": "INI-P-05",
+      "titulo": "Sem conexão, o Início mostra o último conteúdo carregado?",
+      "hash": "54c3859b9db775c7",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-06": {
+      "tipo": "PQ",
+      "id": "INI-P-06",
+      "titulo": "O avatar no topo leva aonde?",
+      "hash": "42c5477a7e410b57",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-07": {
+      "tipo": "PQ",
+      "id": "INI-P-07",
+      "titulo": "Um aviso dispensado volta? Quando?",
+      "hash": "43416b11049ef853",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-08": {
+      "tipo": "PQ",
+      "id": "INI-P-08",
+      "titulo": "Como se chama a refeição de 22h01 a 4h, e ela entra no cardápio? O cardápio hoje tem só café da manhã, almoço, lanche e jantar (`RN-ALI-CARDAPIO-003`)",
+      "hash": "b0543b77d5a9acfd",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-09": {
+      "tipo": "PQ",
+      "id": "INI-P-09",
+      "titulo": "Quais são os atalhos padrão do Início e quantos cabem?",
+      "hash": "15b9c66929ee9c62",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "RF:RF-INI-ATALHO-001": {
+      "tipo": "RF",
+      "id": "RF-INI-ATALHO-001",
+      "titulo": "Atalhos no Início",
+      "hash": "e3df3a39da76c421",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "RF:RF-INI-ATALHO-002": {
+      "tipo": "RF",
+      "id": "RF-INI-ATALHO-002",
+      "titulo": "Escolher os atalhos junto com a navegação",
+      "hash": "511f273eced2e413",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "RF:RF-INI-ATALHO-003": {
+      "tipo": "RF",
+      "id": "RF-INI-ATALHO-003",
+      "titulo": "Atalhos padrão",
+      "hash": "f5158320d0a6853c",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "CAP:atalhos": {
+      "tipo": "CAP",
+      "id": "CAP-INI-ATALHO",
+      "titulo": "atalhos",
+      "hash": "75f28c550d83f392",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "RF:RF-INI-PASSOS-001": {
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-001",
+      "titulo": "Sugerir os primeiros passos",
+      "hash": "c6b8968e4f7f2277",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-INI-PASSOS-002": {
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-002",
+      "titulo": "Passo feito some da lista",
+      "hash": "68aecdf5bc81651a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-INI-PASSOS-003": {
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-003",
+      "titulo": "Dispensar os primeiros passos",
+      "hash": "3fe004a97c719c68",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "CAP:primeiros-passos": {
+      "tipo": "CAP",
+      "id": "CAP-INI-PASSOS",
+      "titulo": "primeiros-passos",
+      "hash": "8f31f6589a6ea5e9",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-INI-RESUMO-001": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-001",
+      "titulo": "Saudação com o nome e a data",
+      "hash": "725917430e3d4ac4",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-INI-RESUMO-002": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-002",
+      "titulo": "Pilha de avisos que pedem ação",
+      "hash": "0f46ad8a6a63f346",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "RF:RF-INI-RESUMO-003": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-003",
+      "titulo": "Próxima refeição da família",
+      "hash": "0631dd0212946abc",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "RF:RF-INI-RESUMO-004": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-004",
+      "titulo": "Próximo treino de quem está usando",
+      "hash": "f038961f08ab00cc",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r01"
+    },
+    "RF:RF-INI-RESUMO-005": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-005",
+      "titulo": "Atalho para o assistente",
+      "hash": "8f37f3db671c321e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r01"
+    },
+    "RF:RF-INI-RESUMO-006": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-006",
+      "titulo": "Sem módulos \"em breve\" no app",
+      "hash": "194711fa89f8bc16",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-INI-RESUMO-007": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-007",
+      "titulo": "Carregamento, erro e sem conexão",
+      "hash": "64c061d0a8240f1e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-INI-RESUMO-008": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-008",
+      "titulo": "Layout por tamanho de tela",
+      "hash": "84ec21e35ab55bba",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "CAP:resumo-do-dia": {
+      "tipo": "CAP",
+      "id": "CAP-INI-RESUMO",
+      "titulo": "resumo-do-dia",
+      "hash": "1b7ecbdc7adb91c0",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "ADR:ADR-0028": {
+      "tipo": "ADR",
+      "id": "ADR-0028",
+      "titulo": "Layout adaptativo por classes de largura de janela",
+      "hash": "04c17e5ea0a1a7a4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (status `aprovado` no documento)"
+    },
+    "ADR:ADR-0042": {
+      "tipo": "ADR",
+      "id": "ADR-0042",
+      "titulo": "Offline first para exibir, online first para agir",
+      "hash": "6d30463c52031789",
+      "status_doc": "proposto",
+      "resolvido": ""
+    }
+  }
+}

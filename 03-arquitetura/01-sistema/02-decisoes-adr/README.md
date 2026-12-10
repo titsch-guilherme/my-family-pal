@@ -29,6 +29,7 @@ Para permitir escrita em paralelo, os números foram reservados por tema. Novos 
 | ADR-0035 e ADR-0036 | Iteração 07 — ambiente local, workflows de CI, templates de PR e testes de dispositivo locais | `07-devops/`, `06-qualidade/`, seção "CI e testes" de cada `03-arquitetura/02-por-componente/<c>` |
 | ADR-0037 | Landing page (2026-12-08): lista de espera (PQ-009 decidida: a landing é lançada antes do app) | `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md`, `codigo/contratos/waitlist/` |
 | ADR-0038 | Identidade e família (2026-12-09): token de convite cifrado para compartilhar de novo | `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md`, `codigo/servicos/servicos-cqrs/servico-identidade-familia` |
+| ADR-0042 | Início e requisitos compartilhados (2026-12-10): offline first para exibir, online first para agir. ADR-0041 e ADR-0043 estão nas seções do módulo 01 e de qualidade | `01-requisitos-funcionais/07-inicio`, `09-modulos-e-camadas` |
 
 ## Índice
 
@@ -121,6 +122,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0038](0038-armazenamento-local-nos-apps.md) | Armazenamento local nos apps: o que fica no aparelho (preferências, cache, trabalho em andamento, fila de envio), onde, com que proteção e por quanto tempo | `aprovado` (2026-12-10, revisão holística) |
 | [ADR-0039](0039-execucao-em-segundo-plano-nos-apps.md) | Execução em segundo plano nos apps mobile: Live Activity no iOS; worker do WorkManager em primeiro plano (tipo `health`) com notificação fixa no Android; web-app fora | `aprovado` (2026-12-10, revisão holística); permissões do Android substituídas pelo ADR-0040 |
 | [ADR-0040](0040-privacidade-do-treino-em-segundo-plano.md) | Privacidade do treino em segundo plano: `HIGH_SAMPLING_RATE_SENSORS` no lugar de `ACTIVITY_RECOGNITION` no Android; conteúdo mínimo na tela de bloqueio, sem cargas nem nome do dependente | `aprovado` (2026-12-10, revisão holística) |
+| [ADR-0042](0042-offline-first-para-leitura-online-first-para-acoes.md) | Offline first para exibir dados do usuário (cache de leitura, atualização em segundo plano) e online first para ações; sem rede, só preferências do próprio membro e trabalho em andamento previsto em requisito são enfileirados | `proposto` (2026-12-10, pedido na revisão r01 de `07-inicio`, INI-P-05) |
 
 ### Identidade e família (2026-12-09)
 
