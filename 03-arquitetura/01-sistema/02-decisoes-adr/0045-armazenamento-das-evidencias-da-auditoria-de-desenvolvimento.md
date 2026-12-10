@@ -119,7 +119,7 @@ s3://mfp-dev-evidencias-<conta>/
 
 ## Perguntas em aberto
 
-1. Conta do bucket: começar em `mfp-dev` (proposta) ou criar a `mfp-shared` agora e já nascer lá?
-2. Retenção da `main`: permanente com revisão em 1 ano (proposta), ou só a rodada de cada release (tag de versão) depois de 1 ano?
-3. Retenção das rodadas de PR: 90 dias (proposta) ou 30 dias?
-4. Publicar no artefato miniaturas WebP em vez dos originais para caber em menos chamadas?
+1. Conta do bucket: começar em `mfp-dev` (proposta) ou criar a `mfp-shared` agora e já nascer lá? (PQ-270)
+2. Retenção da `main`: permanente com revisão em 1 ano (proposta), ou só a rodada de cada release (tag de versão) depois de 1 ano? (PQ-271)
+3. Retenção das rodadas de PR: 90 dias (proposta) ou 30 dias? (PQ-272)
+4. Publicar no artefato miniaturas WebP em vez dos originais para caber em menos chamadas? (PQ-273)

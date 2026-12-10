@@ -223,6 +223,10 @@ Seguem de perto: PQ-204 (excluir conta do único administrador; nova, Alta), PQ-
 | PQ-104 | Suporte a Android sem Google Play Services (Crashlytics/login) fora de escopo? Navegadores desktop: só N e N-1 ou também ESR do Firefox? | RNF-S/compatibilidade #2, #3 | VIS-FASE-0 | Baixa |
 | PQ-105 | Formato de medidas (g, ml, xícara; kg/cm vs lb/in) e fuso por família | RNF-S/internacionalizacao #3; ALI-P-09 (sugestão: só g e ml, sem medidas caseiras); SAU-P-09 (sugestão: só métrico) | VIS-FASE-1 | Baixa |
 | PQ-106 | **[respondida — AWS CDK. Decidido em 2026-12-07 pelo responsável.]** Ferramenta de IaC: AWS CDK, Terraform/OpenTofu ou SST? **[encaminhada — proposta em ADR-0008 (AWS CDK v2 em TypeScript), aguarda aprovação]** | RNF-S/manutenibilidade #2; ADR-0008 | VIS-FASE-0 | Alta |
+| PQ-270 <a id="pq-270"></a> | Em que conta fica o bucket das evidências da auditoria de desenvolvimento: `mfp-dev` agora (pilha própria, migra depois) ou criar a `mfp-shared` já? Sugestão: `mfp-dev`. | ADR-0045 (2026-12-10) | VIS-FASE-0 | Média |
+| PQ-271 <a id="pq-271"></a> | Retenção das evidências da `main`: permanente com revisão em 1 ano, ou só a rodada de cada release depois de 1 ano? Sugestão: permanente, revisar em 1 ano. | ADR-0045 (2026-12-10) | VIS-FASE-0 | Baixa |
+| PQ-272 <a id="pq-272"></a> | Retenção das evidências de rodadas de PR: 90 ou 30 dias? Sugestão: 90 dias. | ADR-0045 (2026-12-10) | VIS-FASE-0 | Baixa |
+| PQ-273 <a id="pq-273"></a> | O relatório publicado como artefato leva miniaturas WebP em vez das mídias originais (originais só no S3)? Sugestão: manter originais até o limite de publicação incomodar. | ADR-0045 (2026-12-10) | VIS-FASE-0 | Baixa |
 
 ### 11. Alimentação (`02-alimentacao`)
 
