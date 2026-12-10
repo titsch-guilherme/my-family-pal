@@ -6,7 +6,7 @@ import type { FeatureModule } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { cleanup, render, screen, within } from '@testing-library/react';
-import { MemoryRouter, useParams } from 'react-router';
+import { MemoryRouter, Navigate, useParams } from 'react-router';
 import { safeReturnTo } from '../src/auth/auth-pages.tsx';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AppRoutes } from '../src/app/App.tsx';
@@ -24,6 +24,13 @@ function InvitePage() {
 }
 
 const modules: Partial<Record<ModuleId, FeatureModule>> = {
+  account: {
+    id: 'account',
+    title: 'Conta',
+    // Stand-in for the real `/account/start`, which routes by GetMyContext.
+    routes: [{ path: 'account', children: [{ path: 'start', element: <Navigate to="/home" replace /> }] }],
+    navItems: [],
+  },
   home: {
     id: 'home',
     title: 'Início',
@@ -48,7 +55,7 @@ async function renderShell(path: string, options: { anonymous?: boolean; broken?
       return modules[id];
     },
   };
-  const registry = createRemoteRegistry({ loader, configured: ['home', 'family', 'menu'] });
+  const registry = createRemoteRegistry({ loader, configured: ['account', 'home', 'family', 'menu'] });
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' } });
   const session = createDevSessionProvider({ autoSignIn: !options.anonymous });
   await session.initialize();
@@ -67,7 +74,7 @@ async function renderShell(path: string, options: { anonymous?: boolean; broken?
 }
 
 describe('shell', () => {
-  it('redireciona / para o início e monta a navegação com os navItems dos remotes', async () => {
+  it('[RF-IDF-AUTH-005] / passa pelo destino de entrada e monta a navegação com os navItems dos remotes', async () => {
     await renderShell('/');
     expect(await screen.findByRole('heading', { name: 'Hoje' })).toBeTruthy();
     const nav = screen.getByRole('navigation', { name: 'Navegação principal' });

@@ -22,7 +22,8 @@ export function AppRoutes() {
       <Route path="auth/callback" element={<AuthCallbackPage />} />
       <Route path="auth/sign-in" element={<SignInPage />} />
       <Route element={<AppLayout />}>
-        <Route index element={<Navigate to={routes.home.root()} replace />} />
+        {/* RF-IDF-AUTH-005: the entry goes through `/account/start`, which routes by the person's context. */}
+        <Route index element={<Navigate to={routes.account.start()} replace />} />
         {MOUNTS.map(({ moduleId, mount }) => {
           const remote = <RemoteRoutes moduleId={moduleId} mount={mount} />;
           return (

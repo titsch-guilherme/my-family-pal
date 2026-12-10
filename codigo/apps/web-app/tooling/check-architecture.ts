@@ -4,7 +4,7 @@
 //
 // Regras:
 //  R1 módulo de domínio não importa outro módulo de domínio (nem `@mfp/web-app-*`, nem caminho relativo fora da sua pasta);
-//  R2 `domain/` só importa `domain/` (sem React, HTTP, adapters, pacotes) e não usa fetch/DOM/storage;
+//  R2 `domain/` só importa `domain/` (sem React, HTTP, adapters, pacotes; exceto JSON de `@mfp/contracts`) e não usa fetch/DOM/storage;
 //  R3 `application/` só importa `domain/` e `application/`;
 //  R4 `adapters/outbound/` não importa UI (`adapters/inbound/`) nem `di/`;
 //  R5 o shell não importa remotes estaticamente (só via Module Federation em runtime);
@@ -13,6 +13,8 @@
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
+
+const CONTRACT_DATA = /^@mfp\/contracts\/.+\.json$/;
 
 export interface SourceFile {
   /** Caminho POSIX relativo à raiz analisada, ex.: `modules/family/src/domain/family-member.ts`. */
@@ -81,7 +83,8 @@ export function checkSources(files: readonly SourceFile[]): Violation[] {
       if (target && !target.startsWith(moduleRoot)) add('R1', file.path, `caminho sai do módulo: ${spec}`);
 
       if (layer === 'domain') {
-        if (!relative) add('R2', file.path, `domain importa pacote: ${spec}`);
+        // Pure contract data (e.g. the legal versions JSON) is allowed: it carries no I/O or framework.
+        if (!relative && !CONTRACT_DATA.test(spec)) add('R2', file.path, `domain importa pacote: ${spec}`);
         else if (target && !target.startsWith(`${srcRoot}domain/`)) add('R2', file.path, `domain importa fora de domain: ${spec}`);
       }
       if (layer === 'application') {
