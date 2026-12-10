@@ -1,4 +1,7 @@
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#endif
 
 // Valores transcritos de 05-design/design-system/tokens/tokens.json (semantic.light/dark).
 // TODO(ADR-0025): substituir por geração automática com Style Dictionary.
@@ -100,6 +103,7 @@ public enum MfpSpace {
     public static let s2: CGFloat = 8
     public static let s3: CGFloat = 12
     public static let s4: CGFloat = 16
+    public static let s5: CGFloat = 20
     public static let s6: CGFloat = 24
     public static let s8: CGFloat = 32
 }
@@ -113,20 +117,62 @@ public enum MfpRadius {
 }
 
 /// Tipografia: DM Sans (texto) e Fraunces (títulos), escalando com Dynamic Type.
-/// Se as fontes empacotadas (ADR-0029) ainda não estiverem no bundle, o sistema usa a fonte padrão.
+/// Enquanto as fontes da marca (ADR-0029) não estão no bundle, cai para a fonte do sistema no mesmo tamanho e peso
+/// (um `Font.custom` de família ausente perde o peso: títulos e rótulos sairiam regulares) e para uma serifada nos títulos.
 public enum MfpFont {
-    public static let display = Font.custom("Fraunces", size: 38, relativeTo: .largeTitle).weight(.semibold)
-    public static let h1 = Font.custom("Fraunces", size: 28, relativeTo: .title).weight(.semibold)
-    public static let h2 = Font.custom("Fraunces", size: 22, relativeTo: .title2).weight(.semibold)
-    public static let title = Font.custom("DM Sans", size: 17, relativeTo: .headline).weight(.bold)
-    public static let body = Font.custom("DM Sans", size: 16, relativeTo: .body)
-    public static let bodySm = Font.custom("DM Sans", size: 14, relativeTo: .subheadline)
-    public static let label = Font.custom("DM Sans", size: 13, relativeTo: .footnote).weight(.bold)
-    public static let caption = Font.custom("DM Sans", size: 12, relativeTo: .caption).weight(.medium)
+    public static var display: Font { serif(38, .largeTitle) }
+    public static var h1: Font { serif(28, .title) }
+    public static var h2: Font { serif(22, .title2) }
+    public static var h3: Font { serif(20, .title3) }
+    public static var title: Font { sans(17, .headline, .bold) }
+    public static var body: Font { sans(16, .body) }
+    public static var bodySm: Font { sans(14, .subheadline) }
+    public static var label: Font { sans(13, .footnote, .bold) }
+    public static var caption: Font { sans(12, .caption, .medium) }
     /// Rótulo de botão (15 pt 700; 16 pt no grande) e textos de apoio dos componentes.
-    public static let button = Font.custom("DM Sans", size: 15, relativeTo: .body).weight(.bold)
-    public static let buttonLarge = Font.custom("DM Sans", size: 16, relativeTo: .body).weight(.bold)
-    public static let meta = Font.custom("DM Sans", size: 13, relativeTo: .footnote)
-    public static let badge = Font.custom("DM Sans", size: 12, relativeTo: .caption).weight(.bold)
-    public static let h3 = Font.custom("Fraunces", size: 20, relativeTo: .title3).weight(.semibold)
+    public static var button: Font { sans(15, .body, .bold) }
+    public static var buttonLarge: Font { sans(16, .body, .bold) }
+    public static var meta: Font { sans(13, .footnote) }
+    public static var badge: Font { sans(12, .caption, .bold) }
+
+    /// DM Sans no tamanho do token, escalado pelo estilo de texto.
+    public static func sans(_ size: CGFloat, _ style: Font.TextStyle, _ weight: Font.Weight = .regular) -> Font {
+        if available("DM Sans") { return Font.custom("DM Sans", size: size, relativeTo: style).weight(weight) }
+        return Font.system(size: scaled(size, style), weight: weight)
+    }
+
+    /// Fraunces semibold no tamanho do token, escalado pelo estilo de texto.
+    public static func serif(_ size: CGFloat, _ style: Font.TextStyle) -> Font {
+        if available("Fraunces") { return Font.custom("Fraunces", size: size, relativeTo: style).weight(.semibold) }
+        return Font.system(size: scaled(size, style), weight: .semibold, design: .serif)
+    }
+
+    private static func available(_ family: String) -> Bool {
+        #if canImport(UIKit)
+        return !UIFont.fontNames(forFamilyName: family).isEmpty
+        #else
+        return false
+        #endif
+    }
+
+    private static func scaled(_ size: CGFloat, _ style: Font.TextStyle) -> CGFloat {
+        #if canImport(UIKit)
+        let ui: UIFont.TextStyle = switch style {
+        case .largeTitle: .largeTitle
+        case .title: .title1
+        case .title2: .title2
+        case .title3: .title3
+        case .headline: .headline
+        case .subheadline: .subheadline
+        case .footnote: .footnote
+        case .caption: .caption1
+        case .caption2: .caption2
+        case .callout: .callout
+        default: .body
+        }
+        return UIFontMetrics(forTextStyle: ui).scaledValue(for: size)
+        #else
+        return size
+        #endif
+    }
 }

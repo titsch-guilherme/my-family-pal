@@ -12,6 +12,8 @@ public enum MfpButtonVariant: Sendable { case primary, secondary, outline, text,
 public enum MfpButtonSize: Sendable {
     case small, medium, large
     var height: CGFloat { switch self { case .small: 40; case .medium: 48; case .large: 54 } }
+    /// Side padding of mfp-button: 16 (sm), 22 (md), 26 (lg).
+    var paddingX: CGFloat { switch self { case .small: 16; case .medium: 22; case .large: 26 } }
 }
 
 /// Estilo de botão em cápsula. Desativado: `bg-subtle`, `text-disabled` e borda tracejada (a cor nunca é o único sinal).
@@ -40,9 +42,9 @@ public struct MfpButtonStyle: ButtonStyle {
     public func makeBody(configuration: Configuration) -> some View {
         let c = colors
         return configuration.label
-            .font(size == .large ? MfpFont.buttonLarge : MfpFont.button)
+            .font(size == .large ? MfpFont.buttonLarge : size == .small ? MfpFont.sans(14, .body, .bold) : MfpFont.button)
             .foregroundStyle(c.fg)
-            .padding(.horizontal, variant == .text ? MfpSpace.s3 : MfpSpace.s6)
+            .padding(.horizontal, variant == .text ? MfpSpace.s4 : size.paddingX)
             .frame(maxWidth: fullWidth && variant != .text ? .infinity : nil, minHeight: size.height)
             .background(c.bg, in: .capsule)
             .overlay {
@@ -90,20 +92,24 @@ public struct MfpButton: View {
     let busy: Bool
     let size: MfpButtonSize
     let systemImage: String?
+    /// Stroke glyph of the prototype (`MfpGlyph`), 20 pt; preferred over `systemImage`.
+    let glyph: String?
     let fullWidth: Bool
     let action: () -> Void
 
     public init(_ title: String, variant: MfpButtonVariant = .primary, busy: Bool = false, large: Bool = false,
-                size: MfpButtonSize? = nil, systemImage: String? = nil, fullWidth: Bool = true, action: @escaping () -> Void) {
+                size: MfpButtonSize? = nil, systemImage: String? = nil, glyph: String? = nil, fullWidth: Bool = true,
+                action: @escaping () -> Void) {
         self.title = title; self.variant = variant; self.busy = busy; self.size = size ?? (large ? .large : .medium)
-        self.systemImage = systemImage; self.fullWidth = fullWidth; self.action = action
+        self.systemImage = systemImage; self.glyph = glyph; self.fullWidth = fullWidth; self.action = action
     }
 
     public var body: some View {
         Button(role: variant == .danger ? .destructive : nil) { if !busy { action() } } label: {
-            HStack(spacing: MfpSpace.s2) {
+            HStack(spacing: variant == .google ? MfpSpace.s3 : MfpSpace.s2) {
                 if busy { ProgressView().controlSize(.small).tint(variant == .primary ? MfpColor.actionPrimaryFg : MfpColor.textPrimary) }
                 else if variant == .google { GoogleMark() }
+                else if let glyph { StrokeGlyph(glyph, lineWidth: 2.2).frame(width: 20, height: 20).accessibilityHidden(true) }
                 else if let systemImage { Image(systemName: systemImage).font(.system(size: 18, weight: .semibold)) }
                 Text(title)
             }
@@ -188,7 +194,8 @@ public struct MfpIconButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         let (bg, fg): (Color, Color) = switch variant {
-        case .standard, .outline: (.clear, MfpColor.textPrimary)
+        case .standard: (.clear, MfpColor.textPrimary)
+        case .outline: (MfpColor.bgSurface, MfpColor.textPrimary)
         case .tonal: (MfpColor.actionSecondaryBg, MfpColor.actionSecondaryFg)
         case .filled: (MfpColor.actionPrimaryBg, MfpColor.actionPrimaryFg)
         }
@@ -197,8 +204,8 @@ public struct MfpIconButtonStyle: ButtonStyle {
             .font(.system(size: 20, weight: .semibold))
             .foregroundStyle(enabled ? fg : MfpColor.textDisabled)
             .frame(width: large ? 48 : 44, height: large ? 48 : 44)
-            .background(enabled ? bg : (variant == .standard || variant == .outline ? .clear : MfpColor.bgSubtle), in: .circle)
-            .overlay { if variant == .outline { Circle().strokeBorder(MfpColor.borderStrong, lineWidth: 1.5) } }
+            .background(enabled ? bg : MfpColor.bgSubtle, in: .circle)
+            .overlay { if variant == .outline && enabled { Circle().strokeBorder(MfpColor.borderDefault, lineWidth: 1) } }
             .overlay { if configuration.isPressed { Circle().fill(MfpColor.statePressed) } }
             .contentShape(.circle)
     }
@@ -221,6 +228,7 @@ public struct MfpIconButton: View {
     let large: Bool
     let busy: Bool
     let action: () -> Void
+    private var glyph: String?
 
     public init(_ label: String, systemImage: String, variant: MfpIconButtonVariant = .standard, large: Bool = false,
                 busy: Bool = false, action: @escaping () -> Void) {
@@ -228,9 +236,18 @@ public struct MfpIconButton: View {
         self.action = action
     }
 
+    /// Same, with a stroke glyph of the prototype (`MfpGlyph`) at 22 pt.
+    public init(_ label: String, glyph: String, variant: MfpIconButtonVariant = .standard, large: Bool = false,
+                busy: Bool = false, action: @escaping () -> Void) {
+        self.init(label, systemImage: "", variant: variant, large: large, busy: busy, action: action)
+        self.glyph = glyph
+    }
+
     public var body: some View {
         Button { if !busy { action() } } label: {
-            if busy { ProgressView().controlSize(.small) } else { Label(label, systemImage: systemImage) }
+            if busy { ProgressView().controlSize(.small) }
+            else if let glyph { StrokeGlyph(glyph).frame(width: 22, height: 22) }
+            else { Label(label, systemImage: systemImage) }
         }
         .buttonStyle(.mfpIcon(variant, large: large))
         .accessibilityLabel(label)
@@ -335,29 +352,6 @@ public struct MfpCheckbox: View {
             if let error { MfpFieldMessage(error, error: true).padding(.leading, 32) }
         }
         .accessibilityHint(error ?? "")
-    }
-}
-
-// MARK: - ActionDock
-
-/// Faixa de ação no rodapé (formulários, aceite de convite, criar família): degradê de `bg-app` para transparente,
-/// 16/12 pt; botão de largura total no compacto e largura do conteúdo (mín. 220 pt) alinhada ao fim no regular.
-/// Use com `.safeAreaInset(edge: .bottom) { MfpActionDock { ... } }`.
-public struct MfpActionDock<Content: View>: View {
-    private let content: Content
-    @Environment(\.horizontalSizeClass) private var sizeClass
-    public init(@ViewBuilder content: () -> Content) { self.content = content() }
-
-    public var body: some View {
-        HStack {
-            if sizeClass == .regular { Spacer(minLength: 0) }
-            VStack(spacing: MfpSpace.s2) { content }
-                .frame(minWidth: sizeClass == .regular ? 220 : nil, maxWidth: sizeClass == .regular ? 360 : .infinity)
-        }
-        .padding(.horizontal, MfpSpace.s4)
-        .padding(.top, MfpSpace.s4)
-        .padding(.bottom, MfpSpace.s3)
-        .background(LinearGradient(colors: [MfpColor.bgApp.opacity(0), MfpColor.bgApp], startPoint: .top, endPoint: .center))
     }
 }
 

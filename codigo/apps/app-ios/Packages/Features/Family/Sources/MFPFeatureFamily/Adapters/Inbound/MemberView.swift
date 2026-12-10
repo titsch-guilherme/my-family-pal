@@ -24,6 +24,8 @@ struct MemberView: View {
             }
         }
         .navigationTitle(title)
+        .mfpInlineTitle()
+        .mfpHidesTabBarOnPhone()
         .task { await model.refresh() }
         .onChange(of: model.noFamily) { _, none in if none { navigator.go(to: .familyCreate) } }
         .confirmHost($confirm)

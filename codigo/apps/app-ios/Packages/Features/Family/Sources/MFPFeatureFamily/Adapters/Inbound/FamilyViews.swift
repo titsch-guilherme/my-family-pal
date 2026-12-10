@@ -20,37 +20,47 @@ struct FamilyListView: View {
                     if error.kind != .forbidden { MfpButton(T.commonRetry, variant: .outline) { Task { await model.refresh() } } }
                 }
             case .ready(let data):
-                List {
+                // As in the prototype: help text and the member cards (8 pt apart) in a 560 pt column, 12 pt between
+                // blocks; "Adicionar membro" anchored in the ActionDock.
+                MfpScreen(maxWidth: 560, spacing: MfpSpace.s3) {
                     if data.viewer.isAdmin {
-                        Text(T.familyAdminHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).listRowBackground(Color.clear)
+                        Text(T.familyAdminHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
                     }
-                    ForEach(data.members) { member in
-                        let row = MfpListItem(member.memberId == data.viewer.memberId ? T.commonYou(member.displayName) : member.displayName,
-                                              meta: memberMeta(member, viewer: data.viewer, invites: data.invites)) {
-                            MfpAvatar(member.displayName, tone: MfpAvatar.tone(for: member.memberId))
-                        } trailing: { StatusBadge(member: member) }
-                        if FamilyRules.canOpen(data.viewer, member) {
-                            NavigationLink(value: Route.familyMember(id: member.memberId)) { row }
-                        } else {
-                            row
+                    VStack(spacing: MfpSpace.s2) {
+                        ForEach(data.members) { member in
+                            let row = MfpListItem(member.memberId == data.viewer.memberId ? T.commonYou(member.displayName) : member.displayName,
+                                                  meta: memberMeta(member, viewer: data.viewer, invites: data.invites)) {
+                                MfpAvatar(member.displayName, tone: MfpAvatar.tone(for: member.memberId))
+                            } trailing: { StatusBadge(member: member) }
+                            if FamilyRules.canOpen(data.viewer, member) {
+                                NavigationLink(value: Route.familyMember(id: member.memberId)) { row }.buttonStyle(.plain)
+                            } else {
+                                row
+                            }
                         }
                     }
-                    .listRowBackground(MfpColor.bgSurface)
-                }
-                .scrollContentBackground(.hidden)
-                .refreshable { await model.refresh() }
-                .safeAreaInset(edge: .bottom) {
+                } dock: {
                     if data.viewer.isAdmin {
-                        NavigationLink(value: Route.familyAdd) { Label(T.familyAdd, systemImage: "plus") }
+                        MfpActionDock {
+                            NavigationLink(value: Route.familyAdd) {
+                                HStack(spacing: MfpSpace.s2) {
+                                    StrokeGlyph(MfpGlyph.add, lineWidth: 2.2).frame(width: 20, height: 20).accessibilityHidden(true)
+                                    Text(T.familyAdd)
+                                }
+                            }
                             .buttonStyle(.mfp(.primary, large: true))
-                            .padding(MfpSpace.s4)
-                            .frame(maxWidth: 480)
+                        }
                     }
                 }
+                .refreshable { await model.refresh() }
+                .navigationSubtitle(data.family.name)
                 .toolbar {
                     if data.viewer.isAdmin {
                         ToolbarItem(placement: .primaryAction) {
-                            Button(T.familyRename, systemImage: "pencil") { renaming = true }
+                            Button { renaming = true } label: {
+                                StrokeGlyph(MfpGlyph.edit).frame(width: 22, height: 22).foregroundStyle(MfpColor.textPrimary)
+                            }
+                            .accessibilityLabel(T.familyRename)
                         }
                     }
                 }
@@ -76,27 +86,13 @@ struct AddMemberView: View {
     @State private var share: ShareRequest?
 
     var body: some View {
-        MfpScreen {
+        MfpScreen(maxWidth: 560, spacing: MfpSpace.s5) {
             if model.actionError != nil {
                 MfpBanner(model.dependent ? T.addErrorDependent : T.addErrorAdult, tone: .danger)
             }
-            VStack(alignment: .leading, spacing: MfpSpace.s1) {
-                Text(T.commonName).font(MfpFont.label)
-                TextField(T.addPlaceholder, text: $model.name)
-                    .textFieldStyle(.roundedBorder)
-                    .submitLabel(.done)
-                    .onSubmit { submit() }
-                    .onChange(of: model.name) { _, v in if v.count > nameMaxLength { model.name = String(v.prefix(nameMaxLength)) } }
-                Text(T.commonNameHelp).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary)
-            }
-            Toggle(isOn: $model.dependent) {
-                VStack(alignment: .leading) {
-                    Text(T.addDependent).font(MfpFont.title)
-                    Text(T.addDependentHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
-                }
-            }
-            .padding(MfpSpace.s3)
-            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
+            MfpField(T.commonName, text: $model.name, help: T.commonNameHelp, placeholder: T.addPlaceholder, kind: .name,
+                     maxLength: nameMaxLength, onSubmit: { submit() })
+            MfpCheckbox(T.addDependent, isOn: $model.dependent, description: T.addDependentHelp, card: true)
             if model.dependent {
                 MfpBanner(T.addDependentNoteBody, title: T.addDependentNoteTitle)
                 MfpBanner(T.addDependentWarningBody, title: T.addDependentWarningTitle, tone: .warning)
@@ -104,10 +100,15 @@ struct AddMemberView: View {
             } else {
                 MfpBanner(T.addAdultNoteBody, title: T.addAdultNoteTitle)
             }
-            MfpButton(model.busy ? T.addSubmitting : model.dependent ? T.addSubmitDependent : T.addSubmitAdult,
-                      busy: model.busy, large: true, systemImage: model.dependent ? nil : "square.and.arrow.up") { submit() }
-            .disabled(!model.valid)
+        } dock: {
+            MfpActionDock {
+                MfpButton(model.busy ? T.addSubmitting : model.dependent ? T.addSubmitDependent : T.addSubmitAdult,
+                          busy: model.busy, large: true, systemImage: model.dependent ? nil : "square.and.arrow.up") { submit() }
+                .disabled(!model.valid)
+            }
         }
+        .mfpInlineTitle()
+        .mfpHidesTabBarOnPhone()
         .navigationTitle(T.addTitle)
         .sheet(item: $share, onDismiss: { dismiss() }) { ShareInviteSheet(request: $0) }
     }

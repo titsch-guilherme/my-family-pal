@@ -22,12 +22,17 @@ public struct MfpBanner<Actions: View>: View {
     }
 
     public var body: some View {
-        HStack(alignment: .top, spacing: 10) {
-            Image(systemName: tone.systemImage).font(.system(size: 18)).foregroundStyle(tone.foreground).accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: MfpSpace.s1) {
+        // mfp-banner: 14/16 pt padding, 12 pt gap, 20 pt icon, title 15/1.4 in the tone colour, body 14/1.5 text-primary.
+        HStack(alignment: .top, spacing: MfpSpace.s3) {
+            Group {
+                if tone == .warning || tone == .danger { StrokeGlyph(MfpGlyph.alert).frame(width: 20, height: 20) }
+                else { Image(systemName: tone.systemImage).font(.system(size: 18)) }
+            }
+            .foregroundStyle(tone.foreground).padding(.top, 1).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
                 if let title { Text(title).font(MfpFont.button).foregroundStyle(tone.foreground) }
-                Text(message).font(MfpFont.bodySm).foregroundStyle(title == nil ? tone.foreground : MfpColor.textPrimary)
-                HStack(spacing: MfpSpace.s2) { actions }.padding(.top, 2)
+                Text(message).font(MfpFont.bodySm).lineSpacing(3).foregroundStyle(MfpColor.textPrimary)
+                HStack(spacing: MfpSpace.s2) { actions }.padding(.top, 10)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
@@ -38,7 +43,8 @@ public struct MfpBanner<Actions: View>: View {
                     .accessibilityLabel(dismissLabel)
             }
         }
-        .padding(14)
+        .padding(.vertical, 14)
+        .padding(.horizontal, MfpSpace.s4)
         .background(tone.background, in: .rect(cornerRadius: MfpRadius.lg))
         .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(tone.foreground.opacity(0.28)) }
         .onAppear {
@@ -79,15 +85,18 @@ public struct MfpEmptyState<Actions: View>: View {
                     .frame(width: 96, height: 96).background(colors.0, in: .circle)
                     .accessibilityHidden(true)
             }
-            Text(title).font(MfpFont.h2).foregroundStyle(MfpColor.textPrimary).multilineTextAlignment(.center)
+            // mfp-empty-state: title h3 (Fraunces 20), body 15/1.5, actions up to 320 pt; column of 400 pt.
+            Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary).multilineTextAlignment(.center)
+                .padding(.top, MfpSpace.s2)
                 .accessibilityAddTraits(.isHeader)
             if let message {
-                Text(message).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary).multilineTextAlignment(.center)
+                Text(message).font(MfpFont.sans(15, .body)).lineSpacing(4).foregroundStyle(MfpColor.textSecondary).multilineTextAlignment(.center)
             }
-            VStack(spacing: MfpSpace.s2) { actions }.frame(maxWidth: 320)
+            VStack(spacing: MfpSpace.s2) { actions }.frame(maxWidth: 320).padding(.top, MfpSpace.s2)
         }
+        .frame(maxWidth: 400)
         .padding(.vertical, MfpSpace.s8)
-        .padding(.horizontal, MfpSpace.s4)
+        .padding(.horizontal, MfpSpace.s6)
         .frame(maxWidth: .infinity)
     }
 }

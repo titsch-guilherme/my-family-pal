@@ -112,7 +112,9 @@ public struct MfpAvatar: View {
             .overlay {
                 if placeholder { Circle().strokeBorder(MfpColor.borderControl, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])) }
             }
-            .overlay { if ring { Circle().stroke(MfpColor.bgApp, lineWidth: 3) } }
+            // Focus ring of mfp-avatar--ring: 2 pt gap in bg-app, then 2 pt border-focus.
+            .overlay { if ring { Circle().inset(by: -3).stroke(MfpColor.bgApp, lineWidth: 2) } }
+            .overlay { if ring { Circle().inset(by: -5).stroke(MfpColor.borderFocus, lineWidth: 2) } }
             .accessibilityHidden(label == nil)
             .accessibilityLabel(label ?? "")
     }
@@ -134,7 +136,10 @@ public struct MfpAvatarStack: View {
     public var body: some View {
         let shown = people.prefix(people.count > max ? max - 1 : max)
         HStack(spacing: -size.rawValue * 0.22) {
-            ForEach(shown, id: \.self) { MfpAvatar($0.name, tone: MfpAvatar.tone(for: $0.id), size: size, ring: true) }
+            ForEach(shown, id: \.self) {
+                MfpAvatar($0.name, tone: MfpAvatar.tone(for: $0.id), size: size)
+                    .overlay { Circle().inset(by: -1.5).stroke(MfpColor.bgApp, lineWidth: 3) }
+            }
             if people.count > shown.count {
                 Text("+\(people.count - shown.count)")
                     .font(.system(size: size.rawValue * 0.36, weight: .bold))
@@ -171,10 +176,10 @@ public struct MfpBadge: View {
             if let systemImage { Image(systemName: systemImage).font(.system(size: 12, weight: .bold)).accessibilityHidden(true) }
             Text(text)
         }
-        .font(large ? MfpFont.meta.weight(.bold) : MfpFont.badge)
+        .font(large ? MfpFont.sans(14, .footnote, .bold) : MfpFont.badge)
         .foregroundStyle(colors.1)
-        .padding(.horizontal, large ? 12 : 10)
-        .padding(.vertical, large ? 6 : 4)
+        .padding(.horizontal, large ? 16 : 10)
+        .padding(.vertical, large ? 10 : 4)
         .background(colors.0, in: .rect(cornerRadius: large ? 16 : 12))
     }
 }
@@ -195,7 +200,7 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
     let leading: Leading
     let trailing: Trailing
 
-    public init(_ title: String, meta: String? = nil, overline: String? = nil, compact: Bool = false, divided: Bool = true,
+    public init(_ title: String, meta: String? = nil, overline: String? = nil, compact: Bool = false, divided: Bool = false,
                 selected: Bool = false, chevron: Bool = false,
                 @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() }) {
         self.title = title; self.meta = meta; self.overline = overline; self.compact = compact; self.divided = divided
@@ -206,14 +211,19 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
         let row = HStack(spacing: MfpSpace.s3) {
             leading
             VStack(alignment: .leading, spacing: 2) {
-                if let overline { Text(overline.uppercased()).font(MfpFont.badge).tracking(0.6).foregroundStyle(MfpColor.textSecondary) }
-                Text(title).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary)
+                if let overline { Text(overline).font(MfpFont.badge).foregroundStyle(MfpColor.textSecondary) }
+                Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary).lineLimit(1)
                 if let meta { Text(meta).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
             }
-            Spacer(minLength: MfpSpace.s2)
-            trailing
-            if chevron { Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(MfpColor.textSecondary).accessibilityHidden(true) }
+            Spacer(minLength: 0)
+            HStack(spacing: MfpSpace.s2) {
+                trailing
+                if chevron { MfpChevron().foregroundStyle(MfpColor.textSecondary) }
+            }
         }
+        // mfp-list-item: 10/14 pt padding, 64 pt minimum (48 compact).
+        .padding(.horizontal, 14)
+        .padding(.vertical, compact ? 6 : 10)
         .frame(minHeight: compact ? 48 : 64)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
@@ -222,13 +232,37 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
         if divided {
             row
         } else {
-            row.padding(.horizontal, MfpSpace.s4)
+            row
                 .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
                 .overlay {
                     RoundedRectangle(cornerRadius: MfpRadius.lg)
                         .strokeBorder(selected ? MfpColor.borderFocus : MfpColor.borderDefault, lineWidth: selected ? 2 : 1)
                 }
         }
+    }
+}
+
+/// Chevron of the ListItem (`M9 6l6 6-6 6`, 2 pt stroke, 20 pt), as the prototypes draw it.
+public struct MfpChevron: View {
+    var back = false
+    public init(back: Bool = false) { self.back = back }
+    public var body: some View {
+        StrokeGlyph(back ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6").frame(width: back ? 22 : 20, height: back ? 22 : 20).accessibilityHidden(true)
+    }
+}
+
+/// Leading icon tile of a ListItem: 44 pt, radius-md, `bg-subtle` (or the module pair), 22 pt glyph.
+public struct MfpListItemIcon: View {
+    let path: String
+    let module: MfpModule?
+    public init(path: String, module: MfpModule? = nil) { self.path = path; self.module = module }
+    public var body: some View {
+        StrokeGlyph(path)
+            .frame(width: 22, height: 22)
+            .foregroundStyle(module?.foreground ?? MfpColor.textPrimary)
+            .frame(width: 44, height: 44)
+            .background(module?.background ?? MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
+            .accessibilityHidden(true)
     }
 }
 
@@ -316,22 +350,86 @@ public struct MfpMacroBar: View {
 
 // MARK: - Screen
 
-/// Coluna de leitura (largura de formulário) com rolagem, para telas de entrada e perfis.
-public struct MfpScreen<Content: View>: View {
+/// Corpo de uma tela, como nos protótipos (`mfp-screen__body`): rolagem com 8/16/24 pt (margens de 24 pt em largura
+/// regular), coluna de leitura (`maxWidth`: 560 de formulário e lista, 720 de detalhe) e `spacing` entre os blocos
+/// (12 nas telas principais, 16 no detalhe, 20 nos formulários). `dock` fica ancorado embaixo, fora da rolagem.
+public struct MfpScreen<Content: View, Dock: View>: View {
     let maxWidth: CGFloat
+    let spacing: CGFloat
     let content: Content
-    public init(maxWidth: CGFloat = 640, @ViewBuilder content: () -> Content) { self.maxWidth = maxWidth; self.content = content() }
+    let dock: Dock
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    public init(maxWidth: CGFloat = 720, spacing: CGFloat = MfpSpace.s4, @ViewBuilder content: () -> Content,
+                @ViewBuilder dock: () -> Dock = { EmptyView() }) {
+        self.maxWidth = maxWidth; self.spacing = spacing; self.content = content(); self.dock = dock()
+    }
 
     public var body: some View {
+        let margin = sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4
         ScrollView {
-            VStack(alignment: .leading, spacing: MfpSpace.s4) { content }
-                .frame(maxWidth: maxWidth)
-                .padding(MfpSpace.s4)
+            VStack(alignment: .leading, spacing: spacing) { content }
+                .frame(maxWidth: maxWidth, alignment: .leading)
+                .padding(.horizontal, margin)
+                .padding(.top, MfpSpace.s2)
+                .padding(.bottom, MfpSpace.s6)
                 .frame(maxWidth: .infinity)
         }
         // Rolar fecha o teclado (o retorno do teclado executa a ação principal; sem isso não há como só fechá-lo).
         .scrollDismissesKeyboard(.immediately)
+        .safeAreaInset(edge: .bottom, spacing: 0) { dock }
         .background(MfpColor.bgApp)
+    }
+}
+
+/// Detail and form screens take the whole height on the phone: the TabBar shows only at the main destinations.
+private struct HidesTabBarOnPhone: ViewModifier {
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    func body(content: Content) -> some View {
+        #if os(iOS)
+        content.toolbar(sizeClass == .compact ? .hidden : .automatic, for: .tabBar)
+        #else
+        content
+        #endif
+    }
+}
+
+extension View {
+    /// Hides the TabBar on the phone (detail screens), as the approved prototypes do.
+    public func mfpHidesTabBarOnPhone() -> some View { modifier(HidesTabBarOnPhone()) }
+
+    /// Detail and form screens: standard (inline) title, as the TopBar mapping for iOS says.
+    @ViewBuilder public func mfpInlineTitle() -> some View {
+        #if os(iOS)
+        navigationBarTitleDisplayMode(.inline)
+        #else
+        self
+        #endif
+    }
+}
+
+/// Faixa inferior com a ação primária (`mfp-action-dock`): não rola com o conteúdo, degradê de `bg-app` (opaco até
+/// 72 % da altura), 12/16 pt de respiro. Em largura compacta o botão ocupa a largura toda; em regular, alinhado ao fim
+/// com no mínimo 220 pt.
+public struct MfpActionDock<Content: View>: View {
+    let content: Content
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    public init(@ViewBuilder content: () -> Content) { self.content = content() }
+
+    public var body: some View {
+        let regular = sizeClass == .regular
+        HStack(spacing: MfpSpace.s3) {
+            if regular { Spacer(minLength: 0) }
+            content
+                .frame(minWidth: regular ? 220 : nil, maxWidth: regular ? nil : .infinity)
+                .shadow(color: .black.opacity(0.08), radius: 6, y: 2)
+        }
+        .padding(.horizontal, regular ? MfpSpace.s6 : MfpSpace.s4)
+        .padding(.vertical, MfpSpace.s3)
+        .background(
+            LinearGradient(stops: [.init(color: MfpColor.bgApp.opacity(0), location: 0), .init(color: MfpColor.bgApp, location: 0.28)],
+                           startPoint: .top, endPoint: .bottom)
+        )
     }
 }
 

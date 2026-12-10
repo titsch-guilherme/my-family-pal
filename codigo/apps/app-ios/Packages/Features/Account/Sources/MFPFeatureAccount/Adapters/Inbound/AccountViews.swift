@@ -62,31 +62,42 @@ struct TermsView: View {
     let navigator: any Navigator
 
     var body: some View {
-        MfpScreen(maxWidth: 480) {
-            if model.refused {
-                MfpEmptyState(A.termsRefusedTitle, message: A.termsRefusedBody, systemImage: "xmark") {
-                    MfpButton(A.termsBackToStart, variant: .outline) { Task { await model.backToStart() } }
+        Group {
+        if model.refused {
+            MfpEntryScreen {
+                MfpBrandLogo(A.brand)
+                MfpBanner(A.termsRefusedBody, title: A.termsRefusedTitle, tone: .warning)
+            } bottom: {
+                MfpButton(A.termsBackToStart, large: true) { Task { await model.backToStart() } }
+            }
+        } else {
+            MfpEntryScreen {
+                MfpBrandLogo(A.brand)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(A.termsTitle).font(MfpFont.h1).foregroundStyle(MfpColor.textPrimary).padding(.top, 6)
+                    Text(A.termsLead).font(MfpFont.body).lineSpacing(4).foregroundStyle(MfpColor.textSecondary).padding(.top, 10)
                 }
-            } else {
-                Text(A.brand).font(MfpFont.label).foregroundStyle(MfpColor.textSecondary)
-                Text(A.termsTitle).font(MfpFont.h1).foregroundStyle(MfpColor.textPrimary)
-                Text(A.termsLead).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
-                MfpCard {
-                    VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                        Link(destination: legal.terms) {
-                            MfpListItem(A.termsTerms, meta: A.termsVersion) { EmptyView() } trailing: { Image(systemName: "chevron.right") }
-                        }
-                        Divider()
-                        Link(destination: legal.privacy) {
-                            MfpListItem(A.termsPolicy, meta: A.termsVersion) { EmptyView() } trailing: { Image(systemName: "chevron.right") }
-                        }
+                VStack(spacing: 0) {
+                    Link(destination: legal.terms) {
+                        MfpListItem(A.termsTerms, meta: A.termsVersion, divided: true, chevron: true) { MfpListItemIcon(path: MfpGlyph.document) }
+                    }
+                    Divider().overlay(MfpColor.borderDefault)
+                    Link(destination: legal.privacy) {
+                        MfpListItem(A.termsPolicy, meta: A.termsVersion, divided: true, chevron: true) { MfpListItemIcon(path: MfpGlyph.document) }
                     }
                 }
-                MfpBanner(A.termsPending)
+                .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+                .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+                Text(A.termsPending).font(MfpFont.bodySm).lineSpacing(4).foregroundStyle(MfpColor.textSecondary)
+                    .padding(.vertical, 14).padding(.horizontal, MfpSpace.s4)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderControl, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])) }
+            } bottom: {
                 if model.error { MfpBanner(A.termsError, tone: .danger) }
                 MfpButton(model.busy ? A.termsAccepting : A.termsAccept, busy: model.busy, large: true) { Task { await model.accept() } }
                 MfpButton(A.termsRefuse, variant: .text) { model.refused = true }
             }
+        }
         }
         .follow(model.next, navigator)
     }
