@@ -10,7 +10,7 @@ atualizado: 2026-12-09
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 01-identidade-e-familia`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**145 specs** em 44 RFs, **145 prontas** para implementar (3 a fazer, 82 em implementação, 60 implementada).
+**145 specs** em 44 RFs, **145 prontas** para implementar (3 a fazer, 81 em implementação, 61 implementada).
 
 **Filas por componente:** [`servico-identidade-familia`](_por-componente/servico-identidade-familia.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · [`landing-page`](_por-componente/landing-page.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -50,7 +50,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-IDF-CONVITE-001](convites/RF-IDF-CONVITE-001/README.md) | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) |  | [EI](convites/RF-IDF-CONVITE-001/app-android.md) | [EI](convites/RF-IDF-CONVITE-001/app-ios.md) | [EI](convites/RF-IDF-CONVITE-001/web-app.md) |  |
 | [RF-IDF-CONVITE-002](convites/RF-IDF-CONVITE-002/README.md) | Compartilhar convite pela folha nativa | [OK](convites/RF-IDF-CONVITE-002/servico-identidade-familia.md) | [EI](convites/RF-IDF-CONVITE-002/app-android.md) | [EI](convites/RF-IDF-CONVITE-002/app-ios.md) |  |  |
 | [RF-IDF-CONVITE-003](convites/RF-IDF-CONVITE-003/README.md) | Membro pendente após compartilhar | [OK](convites/RF-IDF-CONVITE-003/servico-identidade-familia.md) | [EI](convites/RF-IDF-CONVITE-003/app-android.md) | [EI](convites/RF-IDF-CONVITE-003/app-ios.md) | [EI](convites/RF-IDF-CONVITE-003/web-app.md) |  |
-| [RF-IDF-CONVITE-004](convites/RF-IDF-CONVITE-004/README.md) | Abertura do link (app instalado ou não) | [EI](convites/RF-IDF-CONVITE-004/servico-identidade-familia.md) | [EI](convites/RF-IDF-CONVITE-004/app-android.md) | [EI](convites/RF-IDF-CONVITE-004/app-ios.md) |  | [AF](convites/RF-IDF-CONVITE-004/landing-page.md) |
+| [RF-IDF-CONVITE-004](convites/RF-IDF-CONVITE-004/README.md) | Abertura do link (app instalado ou não) | [OK](convites/RF-IDF-CONVITE-004/servico-identidade-familia.md) | [EI](convites/RF-IDF-CONVITE-004/app-android.md) | [EI](convites/RF-IDF-CONVITE-004/app-ios.md) |  | [AF](convites/RF-IDF-CONVITE-004/landing-page.md) |
 | [RF-IDF-CONVITE-005](convites/RF-IDF-CONVITE-005/README.md) | Validade e uso único do convite | [OK](convites/RF-IDF-CONVITE-005/servico-identidade-familia.md) |  |  |  |  |
 | [RF-IDF-CONVITE-006](convites/RF-IDF-CONVITE-006/README.md) | Compartilhar de novo um convite pendente |  | [OK](convites/RF-IDF-CONVITE-006/app-android.md) | [OK](convites/RF-IDF-CONVITE-006/app-ios.md) | [OK](convites/RF-IDF-CONVITE-006/web-app.md) |  |
 | [RF-IDF-CONVITE-007](convites/RF-IDF-CONVITE-007/README.md) | Cancelar convite pendente | [OK](convites/RF-IDF-CONVITE-007/servico-identidade-familia.md) | [EI](convites/RF-IDF-CONVITE-007/app-android.md) | [EI](convites/RF-IDF-CONVITE-007/app-ios.md) | [EI](convites/RF-IDF-CONVITE-007/web-app.md) |  |

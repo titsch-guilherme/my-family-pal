@@ -91,7 +91,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- 2026-12-09: a versão vigente vem de `codigo/contratos/legal/legal-versions.json` (`acceptanceVersion`), a mesma que a landing publica (RF-LND-LEGAL-003). C01 e C02 implementados.
+- Falta C03 (nova versão para conta existente): hoje `RegisterUserAccount` numa conta existente não troca a versão aceita. Precisa de um command/evento novo (ex.: `AcceptTerms` / `UserTermsAccepted`) e da projeção; fica para quando a segunda versão dos textos existir (PQ-051), porque muda contrato.
 <!-- manual:fim -->
 
 ## Histórico

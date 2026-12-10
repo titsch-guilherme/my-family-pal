@@ -17,7 +17,7 @@ Requisito: [RF-IDF-CONVITE-004](../../../../01-requisitos-funcionais/01-identida
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | em implementação | pronta |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | implementada | pronta |
 | `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
 | `landing-page` | [landing-page.md](landing-page.md) | a fazer | pronta |

@@ -44,7 +44,7 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 | 23 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/servico-identidade-familia.md) | implementada | pronta |  |
 | 24 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/servico-identidade-familia.md) | implementada | pronta |  |
 | 25 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/servico-identidade-familia.md) | implementada | pronta |  |
-| 26 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/servico-identidade-familia.md) | em implementação | pronta |  |
+| 26 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/servico-identidade-familia.md) | implementada | pronta |  |
 | 27 | RF-IDF-CONVITE-005 | Validade e uso único do convite | [spec](../convites/RF-IDF-CONVITE-005/servico-identidade-familia.md) | implementada | pronta |  |
 | 28 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/servico-identidade-familia.md) | implementada | pronta |  |
 | 29 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | [spec](../convites/RF-IDF-CONVITE-008/servico-identidade-familia.md) | implementada | pronta |  |

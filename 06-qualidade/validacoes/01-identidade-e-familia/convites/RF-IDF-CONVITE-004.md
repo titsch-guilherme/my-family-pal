@@ -52,16 +52,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 App não instalado em celular | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts` | Local (Vitest) | E1 | passou |
 | C02 App não instalado em celular | and |  |  |  |  |  |
 | C02 App não instalado em celular | ios |  |  |  |  |  |
-| C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | id-fam |  |  |  |  |  |
+| C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | id-fam | — | N/A — recuperar o link após a instalação é do app (Install Referrer / área de transferência); o serviço só responde à prévia pelo token, já coberta em C01/C02 | — | — | — |
 | C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | and |  |  |  |  |  |
 | C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | ios |  |  |  |  |  |
 | C04 O link funciona em qualquer ambiente | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts` | Local (Vitest) | E1 | passou |
 | C04 O link funciona em qualquer ambiente | and |  |  |  |  |  |
 | C04 O link funciona em qualquer ambiente | ios |  |  |  |  |  |
-| C05 App de outro ambiente instalado | id-fam |  |  |  |  |  |
+| C05 App de outro ambiente instalado | id-fam | — | N/A — o roteamento é dos App Links/universal links por host de ambiente (assetlinks/AASA) e do link com o host do ambiente (C04); o serviço de cada ambiente só conhece os próprios convites | — | — | — |
 | C05 App de outro ambiente instalado | and |  |  |  |  |  |
 | C05 App de outro ambiente instalado | ios |  |  |  |  |  |
-| C06 Continuar no navegador ou link aberto no computador | id-fam |  |  |  |  |  |
+| C06 Continuar no navegador ou link aberto no computador | id-fam | — | N/A — a tela de aceite é do web-app; o serviço usa as mesmas rotas `GetInvitePreview`/`AcceptInvite` já cobertas em C01/C02 | — | — | — |
 | C06 Continuar no navegador ou link aberto no computador | and |  |  |  |  |  |
 | C06 Continuar no navegador ou link aberto no computador | ios |  |  |  |  |  |
 
