@@ -3,7 +3,7 @@ id: MOD-IA
 status: rascunho
 deriva_de: [00-visao/proposta-de-valor, 98-prompt/2026-12-07-001-initial-review.md, 01-requisitos-funcionais/01-identidade-e-familia]
 afeta: [api-agente, app-android, app-ios, web-app, servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-07
+atualizado: 2026-12-09
 ---
 
 # 04-assistente-ia
@@ -46,6 +46,7 @@ Papéis e matriz de permissões: `01-requisitos-funcionais/01-identidade-e-famil
 | [conversacao](capacidades/conversacao/README.md) | Acesso, conversa, identidade, referência a membros, cartões de resultado, sugestões, erros, histórico, ações de dispositivo | `RF-IA-CONVERSA-001` a `RF-IA-CONVERSA-010` |
 | [catalogo-de-ferramentas](capacidades/catalogo-de-ferramentas/README.md) | Regras do catálogo e lista de ferramentas por módulo (identidade completo; alimentação e saúde como placeholders) | `RF-IA-FERRAMENTAS-001` a `RF-IA-FERRAMENTAS-006` |
 | [confirmacoes-e-limites](capacidades/confirmacoes-e-limites/README.md) | Agir com as capacidades do usuário, autorização, confirmação, dependentes, auditoria, injeção de instruções | `RF-IA-LIMITES-001` a `RF-IA-LIMITES-012` |
+| [planos-de-treino](capacidades/planos-de-treino/README.md) | Sugerir e montar planos de treino a pedido, com revisão e confirmação (decidido em 2026-12-09, `SAU-P-14`) | `RF-IA-PLANOS-001` |
 
 ## Dependências
 
@@ -75,3 +76,4 @@ O assistente lê e escreve **dados de saúde** (peso, medidas, metas, treinos) e
 | IA-P-10 | Por quanto tempo uma confirmação pendente vale? | **Decidido em 2026-12-07 (PQ-040):** Até 5 minutos ou até o usuário enviar outro pedido | `RF-IA-LIMITES-005` |
 | IA-P-11 | Quem vê o registro de ações do assistente? | O usuário vê as ações feitas em seu nome; responsáveis veem ações sobre seus dependentes; o backoffice vê conforme `05-backoffice/capacidades/monitoramento-do-assistente` | `RF-IA-LIMITES-008` |
 | IA-P-12 | Operadores do backoffice usam o assistente? | Não; o assistente é só do app da família | escopo |
+| IA-P-13 | Como o assistente sugere planos de treino: só a pedido, com quais dados, e com que limites (cargas, dor e lesão, dependentes)? (vem de `SAU-P-14`, 2026-12-09) | Só a pedido; usa o pedido, os treinos, o histórico e a biblioteca; proposta revisável salva só com "Salvar plano"; sem carga sem histórico; com dor ou lesão, não monta e orienta procurar profissional; aviso de que não substitui profissional | `RF-IA-PLANOS-001` |

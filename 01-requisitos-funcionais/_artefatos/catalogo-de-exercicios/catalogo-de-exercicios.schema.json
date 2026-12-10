@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/schemas/exercise-catalog.schema.json",
+  "title": "Exercise catalog (ART-EXERCICIOS)",
+  "type": "object",
+  "required": ["id", "version", "locales", "muscleGroups", "equipment", "logTypes", "exercises"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "const": "ART-EXERCICIOS" },
+    "version": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "locales": { "type": "array", "items": { "enum": ["pt-BR", "en-US"] }, "minItems": 2, "uniqueItems": true },
+    "muscleGroups": { "type": "array", "items": { "$ref": "#/$defs/option" } },
+    "equipment": { "type": "array", "items": { "$ref": "#/$defs/option" } },
+    "logTypes": { "type": "array", "items": { "$ref": "#/$defs/option" } },
+    "exercises": { "type": "array", "items": { "$ref": "#/$defs/exercise" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$" },
+    "localizedText": {
+      "type": "object",
+      "required": ["pt-BR", "en-US"],
+      "additionalProperties": false,
+      "properties": {
+        "pt-BR": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "en-US": { "type": "string", "minLength": 1, "maxLength": 80 }
+      }
+    },
+    "localizedList": {
+      "type": "object",
+      "required": ["pt-BR", "en-US"],
+      "additionalProperties": false,
+      "properties": {
+        "pt-BR": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 200 } },
+        "en-US": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 200 } }
+      }
+    },
+    "option": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "$ref": "#/$defs/localizedText" } }
+    },
+    "muscle": {
+      "enum": ["chest", "back", "shoulders", "biceps", "triceps", "forearms", "abs", "lower_back", "glutes", "quadriceps", "hamstrings", "calves", "full_body", "cardio"]
+    },
+    "exercise": {
+      "type": "object",
+      "required": ["id", "status", "name", "synonyms", "primaryMuscles", "secondaryMuscles", "equipment", "logType", "steps", "illustration"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "status": { "enum": ["active", "inactive"] },
+        "name": { "$ref": "#/$defs/localizedText" },
+        "synonyms": { "$ref": "#/$defs/localizedList" },
+        "primaryMuscles": { "type": "array", "items": { "$ref": "#/$defs/muscle" }, "minItems": 0, "maxItems": 3, "uniqueItems": true },
+        "secondaryMuscles": { "type": "array", "items": { "$ref": "#/$defs/muscle" }, "maxItems": 5, "uniqueItems": true },
+        "equipment": { "enum": ["barbell", "dumbbell_pair", "dumbbell_single", "machine", "cable", "kettlebell", "band", "bodyweight", "other"] },
+        "logType": { "enum": ["weight_reps", "reps", "duration", "distance_duration"] },
+        "steps": { "$ref": "#/$defs/localizedList" },
+        "illustration": { "type": ["string", "null"], "description": "Path of the product's own static illustration; null until drawn" }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/events/WorkoutDeleted.v1.json",
+  "title": "WorkoutDeleted",
+  "description": "Treino excluído (sai do plano; sessões ficam). Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-WorkoutDeleted",
+    "service": "health",
+    "type": "mfp.health.WorkoutDeleted.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-SAU-TREINO-005"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "workoutId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    }
+  },
+  "required": [
+    "workoutId",
+    "memberId"
+  ]
+}

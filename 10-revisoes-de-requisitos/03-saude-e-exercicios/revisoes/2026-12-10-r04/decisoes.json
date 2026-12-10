@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-10-r04",
+  "gerado_em": "2026-12-10T01:47:13",
+  "exportado_em": "2026-12-10T01:55:39Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação dada pelo responsável no thread do projeto (2026-12-10): \"aprovado\". Arquivo montado a partir dessa mensagem, porque a rodada tinha um único item.",
+  "itens": {
+    "ADR:ADR-0040": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "41af8b2b5fe573bf",
+      "tipo": "ADR",
+      "id": "ADR-0040",
+      "titulo": "Privacidade do treino em segundo plano: permissão mínima no Android e conteúdo mínimo na tela de bloqueio"
+    }
+  }
+}

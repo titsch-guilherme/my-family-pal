@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/queries/SearchExercises.v1.json",
+  "title": "SearchExercises",
+  "description": "Busca na biblioteca (base e personalizados da família) por nome e sinônimos, com filtros.",
+  "x-contract": {
+    "id": "QRY-SearchExercises",
+    "service": "health",
+    "route": "GET /api/health/v1/queries/SearchExercises",
+    "authorization": "qualquer membro da família",
+    "requirements": [
+      "RF-SAU-EXERCICIO-001",
+      "RF-SAU-TREINO-014"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "search_exercises",
+    "confirmation": "none",
+    "description": "Busca na biblioteca (base e personalizados da família) por nome e sinônimos, com filtros."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro para ordenar pelos já usados (opcional)."
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "muscle": {
+          "type": "string",
+          "enum": [
+            "chest",
+            "back",
+            "shoulders",
+            "biceps",
+            "triceps",
+            "forearms",
+            "abs",
+            "lower_back",
+            "glutes",
+            "quadriceps",
+            "hamstrings",
+            "calves",
+            "full_body",
+            "cardio"
+          ]
+        },
+        "equipment": {
+          "type": "string",
+          "enum": [
+            "barbell",
+            "dumbbell_pair",
+            "dumbbell_single",
+            "machine",
+            "cable",
+            "kettlebell",
+            "band",
+            "bodyweight",
+            "other"
+          ]
+        },
+        "similarTo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Sugestões para trocar este exercício (RN-SAU-TREINO-014)."
+        },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "pt-BR",
+            "en-US"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "nextToken": {
+          "type": "string",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "familyId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "exerciseId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Exercício da biblioteca: id do catálogo base (ART-EXERCICIOS, kebab-case) ou ULID de um personalizado da família."
+              },
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "base",
+                  "family"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 80 caracteres, sem espaços nas pontas."
+              },
+              "primaryMuscles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "chest",
+                    "back",
+                    "shoulders",
+                    "biceps",
+                    "triceps",
+                    "forearms",
+                    "abs",
+                    "lower_back",
+                    "glutes",
+                    "quadriceps",
+                    "hamstrings",
+                    "calves",
+                    "full_body",
+                    "cardio"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 3
+              },
+              "equipment": {
+                "type": "string",
+                "enum": [
+                  "barbell",
+                  "dumbbell_pair",
+                  "dumbbell_single",
+                  "machine",
+                  "cable",
+                  "kettlebell",
+                  "band",
+                  "bodyweight",
+                  "other"
+                ]
+              },
+              "logType": {
+                "type": "string",
+                "enum": [
+                  "weight_reps",
+                  "reps",
+                  "duration",
+                  "distance_duration"
+                ]
+              },
+              "lastUsedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "exerciseId",
+              "origin",
+              "name",
+              "primaryMuscles",
+              "equipment",
+              "logType"
+            ]
+          },
+          "minItems": 0
+        },
+        "nextToken": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

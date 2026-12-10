@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/queries/GetExercise.v1.json",
+  "title": "GetExercise",
+  "description": "Exercício com músculos, equipamento, tipo de registro e passos.",
+  "x-contract": {
+    "id": "QRY-GetExercise",
+    "service": "health",
+    "route": "GET /api/health/v1/queries/GetExercise",
+    "authorization": "qualquer membro da família",
+    "requirements": [
+      "RF-SAU-EXERCICIO-002"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "get_exercise",
+    "confirmation": "none",
+    "description": "Exercício com músculos, equipamento, tipo de registro e passos."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "exerciseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Exercício da biblioteca: id do catálogo base (ART-EXERCICIOS, kebab-case) ou ULID de um personalizado da família."
+        },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "pt-BR",
+            "en-US"
+          ]
+        }
+      },
+      "required": [
+        "familyId",
+        "exerciseId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "exerciseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Exercício da biblioteca: id do catálogo base (ART-EXERCICIOS, kebab-case) ou ULID de um personalizado da família."
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "base",
+            "family"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 80 caracteres, sem espaços nas pontas."
+        },
+        "primaryMuscles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "chest",
+              "back",
+              "shoulders",
+              "biceps",
+              "triceps",
+              "forearms",
+              "abs",
+              "lower_back",
+              "glutes",
+              "quadriceps",
+              "hamstrings",
+              "calves",
+              "full_body",
+              "cardio"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 3
+        },
+        "secondaryMuscles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "chest",
+              "back",
+              "shoulders",
+              "biceps",
+              "triceps",
+              "forearms",
+              "abs",
+              "lower_back",
+              "glutes",
+              "quadriceps",
+              "hamstrings",
+              "calves",
+              "full_body",
+              "cardio"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 5
+        },
+        "equipment": {
+          "type": "string",
+          "enum": [
+            "barbell",
+            "dumbbell_pair",
+            "dumbbell_single",
+            "machine",
+            "cable",
+            "kettlebell",
+            "band",
+            "bodyweight",
+            "other"
+          ]
+        },
+        "logType": {
+          "type": "string",
+          "enum": [
+            "weight_reps",
+            "reps",
+            "duration",
+            "distance_duration"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "minItems": 0,
+          "maxItems": 10
+        },
+        "illustration": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive"
+          ]
+        },
+        "createdBy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "exerciseId",
+        "origin",
+        "name",
+        "primaryMuscles",
+        "secondaryMuscles",
+        "equipment",
+        "logType",
+        "status"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

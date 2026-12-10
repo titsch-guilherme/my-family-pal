@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Resumo do treino</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+
+.proto-shell__body > * { flex-shrink: 0; }
+.rs-hero { display: flex; align-items: flex-start; gap: 12px; }
+.rs-hero__text { flex: 1; min-width: 0; }
+.rs-title { margin: 0; font: 600 30px/1.1 var(--mfp-font-display); }
+.rs-sub { margin: 6px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+@container proto (min-width: 600px) { .mfp-stat-group { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.rs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+@container proto (min-width: 840px) { .rs-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.rs-ex { padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); }
+.rs-ex h3 { margin: 0; font: 700 15px/1.3 var(--mfp-font-sans); display: flex; justify-content: space-between; gap: 8px; }
+.rs-ex h3 span { font-weight: 400; color: var(--mfp-text-secondary); font-size: 13px; }
+.rs-sets { width: 100%; margin-top: 8px; border-collapse: collapse; font: 400 14px/1.3 var(--mfp-font-sans); font-variant-numeric: tabular-nums; }
+.rs-sets th { text-align: left; font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); padding: 4px 0; }
+.rs-sets td { padding: 6px 0; border-top: 1px solid var(--mfp-border-default); }
+.rs-sets td:last-child, .rs-sets th:last-child { text-align: right; }
+.rs-list { display: flex; flex-direction: column; gap: 10px; }
+.rs-swapped { font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-info-fg); }
+.rs-dock { display: flex; gap: 10px; align-items: center; }
+.rs-dock .mfp-button--primary { flex: 1; }
+@container proto (min-width: 600px) { .rs-dock { justify-content: flex-end; } .rs-dock .mfp-button--primary { flex: none; min-width: 280px; } }
+
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+   <div class="proto-shell">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main">
+      <header class="mfp-top-bar proto-center">
+        <a class="mfp-icon-button mfp-icon-button--outline" href="{{backHref}}" aria-label="Voltar ao treino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+        <div class="mfp-top-bar__titles"><p class="mfp-top-bar__overline">Puxar 1 · terça, 9 de dezembro</p></div>
+      </header>
+      <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
+        <sc-if value="{{isOffline}}">
+          <div class="mfp-banner mfp-banner--warning"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18"></path></svg>
+            <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Treino salvo no aparelho. Vamos enviar quando a conexão voltar; até lá ele aparece como “Não sincronizado”.</p></div>
+          </div>
+        </sc-if>
+        <div class="rs-hero">
+          <div class="rs-hero__text">
+            <h1 class="rs-title">{{heroTitle}}</h1>
+            <p class="rs-sub">{{heroSub}}</p>
+          </div>
+        </div>
+        <dl class="mfp-stat-group">
+          <div class="mfp-stat"><dt>Duração</dt><dd>58 min</dd></div>
+          <div class="mfp-stat"><dt>Volume</dt><dd>{{volume}}</dd></div>
+          <div class="mfp-stat"><dt>Séries</dt><dd>{{sets}}</dd></div>
+          <div class="{{recCls}}"><dt>Recordes</dt><dd>{{records}}</dd></div>
+        </dl>
+        <div class="rs-grid">
+          <section class="mfp-card" aria-labelledby="mm-t">
+            <h2 class="mfp-card__title" id="mm-t">Músculos trabalhados</h2>
+            <div class="mfp-muscle-map" style="margin-top:12px"><figure><svg viewBox="0 0 120 256" role="img" aria-label="Frente: peito em tom claro, ombros e antebraços em tom claro, bíceps em destaque"><circle class="mm-body" cx="60" cy="20" r="13"></circle><rect class="mm-body" x="53" y="31" width="14" height="10" rx="3"></rect><path class="mm-body" d="M30 42 Q60 34 90 42 L92 70 L86 128 L34 128 L28 70 Z"></path><rect class="mm-body" x="13" y="44" width="17" height="94" rx="8"></rect><rect class="mm-body" x="90" y="44" width="17" height="94" rx="8"></rect><rect class="mm-body" x="35" y="124" width="24" height="126" rx="10"></rect><rect class="mm-body" x="61" y="124" width="24" height="126" rx="10"></rect><ellipse class="{{mm.shoulders}}" cx="31" cy="50" rx="10" ry="9"></ellipse><ellipse class="{{mm.shoulders}}" cx="89" cy="50" rx="10" ry="9"></ellipse><rect class="{{mm.chest}}" x="37" y="47" width="22" height="22" rx="7"></rect><rect class="{{mm.chest}}" x="61" y="47" width="22" height="22" rx="7"></rect><rect class="{{mm.biceps}}" x="15" y="62" width="13" height="32" rx="6"></rect><rect class="{{mm.biceps}}" x="92" y="62" width="13" height="32" rx="6"></rect><rect class="{{mm.forearms}}" x="15" y="98" width="13" height="36" rx="6"></rect><rect class="{{mm.forearms}}" x="92" y="98" width="13" height="36" rx="6"></rect><rect class="{{mm.abs}}" x="46" y="73" width="28" height="48" rx="7"></rect><rect class="{{mm.quads}}" x="37" y="134" width="20" height="58" rx="9"></rect><rect class="{{mm.quads}}" x="63" y="134" width="20" height="58" rx="9"></rect><rect class="{{mm.calves}}" x="39" y="198" width="16" height="44" rx="7"></rect><rect class="{{mm.calves}}" x="65" y="198" width="16" height="44" rx="7"></rect></svg><figcaption>Frente</figcaption></figure><figure><svg viewBox="0 0 120 256" role="img" aria-label="Costas: costas em destaque; ombros, tríceps e lombar em tom claro"><circle class="mm-body" cx="60" cy="20" r="13"></circle><rect class="mm-body" x="53" y="31" width="14" height="10" rx="3"></rect><path class="mm-body" d="M30 42 Q60 34 90 42 L92 70 L86 128 L34 128 L28 70 Z"></path><rect class="mm-body" x="13" y="44" width="17" height="94" rx="8"></rect><rect class="mm-body" x="90" y="44" width="17" height="94" rx="8"></rect><rect class="mm-body" x="35" y="124" width="24" height="126" rx="10"></rect><rect class="mm-body" x="61" y="124" width="24" height="126" rx="10"></rect><ellipse class="{{mb.shoulders}}" cx="31" cy="50" rx="10" ry="9"></ellipse><ellipse class="{{mb.shoulders}}" cx="89" cy="50" rx="10" ry="9"></ellipse><path class="{{mb.back}}" d="M42 45 L78 45 L72 68 L48 68 Z"></path><path class="{{mb.back}}" d="M38 56 L50 72 L52 104 L41 98 Z"></path><path class="{{mb.back}}" d="M82 56 L70 72 L68 104 L79 98 Z"></path><rect class="{{mb.triceps}}" x="15" y="60" width="13" height="34" rx="6"></rect><rect class="{{mb.triceps}}" x="92" y="60" width="13" height="34" rx="6"></rect><rect class="{{mb.forearms}}" x="15" y="98" width="13" height="36" rx="6"></rect><rect class="{{mb.forearms}}" x="92" y="98" width="13" height="36" rx="6"></rect><rect class="{{mb.lowerBack}}" x="51" y="102" width="18" height="20" rx="5"></rect><rect class="{{mb.glutes}}" x="37" y="126" width="22" height="24" rx="10"></rect><rect class="{{mb.glutes}}" x="61" y="126" width="22" height="24" rx="10"></rect><rect class="{{mb.hamstrings}}" x="38" y="154" width="19" height="42" rx="8"></rect><rect class="{{mb.hamstrings}}" x="63" y="154" width="19" height="42" rx="8"></rect><rect class="{{mb.calves}}" x="39" y="200" width="16" height="42" rx="8"></rect><rect class="{{mb.calves}}" x="65" y="200" width="16" height="42" rx="8"></rect></svg><figcaption>Costas</figcaption></figure></div>
+            <ul class="mfp-muscle-legend"><li><i></i>Principal</li><li><i class="is-secondary"></i>Auxiliar</li></ul>
+          </section>
+          <div class="rs-list">
+            <h2 class="mfp-text-title" style="margin:0">{{exCount}}</h2>
+            <section class="rs-ex"><h3>Barra fixa <span>4 séries</span></h3>
+            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td>6 repetições</td><td>—</td></tr><tr><td>2</td><td>5 repetições</td><td>—</td></tr><tr><td>3</td><td>7 repetições <span class="mfp-set-row__record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>Recorde</span></td><td>—</td></tr><tr><td>4</td><td>5 repetições</td><td>—</td></tr></tbody></table></section><section class="rs-ex"><h3>Remada unilateral com halter <span>3 séries</span></h3><p class="rs-swapped">Trocada hoje: no treino é “Remada curvada com barra”</p>
+            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td>26 kg × 10</td><td>34,5 kg</td></tr><tr><td>2</td><td>26 kg × 10</td><td>34,5 kg</td></tr><tr><td>3</td><td>26 kg × 9</td><td>34 kg</td></tr></tbody></table></section><section class="rs-ex"><h3>Pullover com halter <span>3 séries · por halter</span></h3>
+            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td>14 kg × 14 <span class="mfp-set-row__record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>Recorde</span></td><td>— (mais de 12)</td></tr><tr><td>2</td><td>14 kg × 12</td><td>19,5 kg</td></tr><tr><td>3</td><td>14 kg × 12</td><td>19,5 kg</td></tr></tbody></table></section>
+            <a class="mfp-button mfp-button--text" href="{{resumoHref}}">Ver os outros 4 exercícios</a>
+          </div>
+        </div>
+        <section class="mfp-card" aria-labelledby="sv-t">
+          <h2 class="mfp-card__title" id="sv-t">Antes de salvar</h2>
+          <div class="mfp-field" style="margin-top:12px"><label class="mfp-field__label" for="nt">Nota do treino <span class="mfp-field__optional">(opcional)</span></label><input class="mfp-field__input" id="nt" placeholder="Ex.: dormi mal, ombro incomodou"></div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+            <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Atualizar o treino com essas mudanças</span><span class="mfp-checkbox__description">Remada curvada com barra vira Remada unilateral com halter em “Puxar 1”</span></span></label>
+            <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Usar as cargas de hoje como alvo</span></span></label>
+          </div>
+        </section>
+      </main>
+      <div class="mfp-action-dock" role="group" aria-label="Salvar ou descartar">
+        <div class="rs-dock" style="width:100%">
+          <a class="mfp-icon-button mfp-icon-button--outline mfp-icon-button--lg" href="{{discardHref}}" aria-label="Descartar treino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></a>
+          <sc-if value="{{canSave}}"><a class="mfp-button mfp-button--primary mfp-button--lg" href="{{saveHref}}">Salvar treino</a></sc-if>
+          <sc-if value="{{cannotSave}}"><button type="button" class="mfp-button mfp-button--primary mfp-button--lg" disabled>Salvar treino</button></sc-if>
+        </div>
+      </div>
+    </div>
+   </div>
+
+    <sc-if value="{{isIncomplete}}">
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained"></div>
+        <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="in-t" aria-describedby="in-b">
+          <h2 class="mfp-dialog__title" id="in-t">Concluir com 18 de 24 séries?</h2>
+          <p class="mfp-dialog__body" id="in-b">Faltam Rosca direta e Tríceps corda. Você ainda pode voltar e terminar.</p>
+          <div class="mfp-dialog__actions">
+            <a class="mfp-button mfp-button--text" href="{{backHref}}">Voltar ao treino</a>
+            <a class="mfp-button mfp-button--primary" href="{{resumoHref}}">Concluir</a>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+    <sc-if value="{{isDiscard}}">
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained"></div>
+        <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="dc-t" aria-describedby="dc-b">
+          <h2 class="mfp-dialog__title" id="dc-t">Descartar este treino?</h2>
+          <p class="mfp-dialog__body" id="dc-b">Nada do que você registrou hoje será guardado, e o plano continua no Dia 2.</p>
+          <div class="mfp-dialog__actions">
+            <a class="mfp-button mfp-button--text" href="{{resumoHref}}">Cancelar</a>
+            <a class="mfp-button mfp-button--danger" href="{{planHref}}">Descartar</a>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+    <sc-if value="{{isSaved}}">
+      <div class="proto-snackbar proto-snackbar--no-tabbar"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">Treino salvo. Próximo: Dia 3, Pernas 1.</p></div></div>
+    </sc-if>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo · rascunho</p><sc-if value="{{tbc}}"><span class="proto-tbc">Decidido: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const state = st.state || q.get('state') || 'resumo';
+    const defs = [
+      ['resumo', 'Resumo com recordes e mapa muscular (RF-SAU-EXECUCAO-007)'],
+      ['incompleto', 'Concluir com séries por fazer'],
+      ['descartar', 'Descartar o treino (RF-SAU-EXECUCAO-008)'],
+      ['salvo', 'Treino salvo (Snackbar)'],
+      ['semRede', 'Salvo sem rede (RF-SAU-EXECUCAO-009)'],
+      ['semRecorde', 'Sem recordes e sem séries: só descartar']
+    ];
+    const self = (s) => keep('ResumoTreino.dc.html?state=' + s);
+    const go = (path, s) => keep(path + '?state=' + s);
+    const base = '../../../../_arquivo/0-prototipo-inicial/';
+    const tabs = [
+      { id: 'home', label: 'Início', href: base + 'Main.dc.html', module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', href: base + 'Cardapio.dc.html', module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
+      { id: 'health', label: 'Saúde', href: keep('../TreinosPlano/TreinosPlano.dc.html'), module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
+      { id: 'family', label: 'Família', href: base + 'Familia.dc.html', module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, current: t.id === 'health' ? 'page' : 'false' }));
+    const common = {
+      theme, themes, size, sizes, state, tabs,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value })
+    };
+    const ex = '../ExecucaoTreino/ExecucaoTreino.dc.html';
+    const plan = '../TreinosPlano/TreinosPlano.dc.html';
+    const P = 'mm-part mm-part--primary', S = 'mm-part mm-part--secondary', N = 'mm-part';
+    const mm = { shoulders: S, chest: S, biceps: P, forearms: S, abs: N, quads: N, calves: N };
+    const mb = { shoulders: S, back: P, triceps: N, forearms: S, lowerBack: S, glutes: N, hamstrings: N, calves: N };
+    const none = state === 'semRecorde';
+    return {
+      ...common, mm, mb,
+      tbc: 'SAU-P-19 (volume), SAU-P-21 (recordes)',
+      heroTitle: none ? 'Nenhuma série registrada' : 'Treino concluído',
+      heroSub: none ? 'Este treino não tem séries feitas, então não pode ser salvo. Volte ao treino ou descarte.' : 'Mandou bem, Guilherme. Você bateu 2 recordes hoje.',
+      volume: none ? '0 kg' : '6.418 kg', sets: none ? '0' : '24', records: none ? '0' : '2',
+      recCls: none ? 'mfp-stat' : 'mfp-stat mfp-stat--accent',
+      exCount: '7 exercícios',
+      canSave: !none, cannotSave: none,
+      isIncomplete: state === 'incompleto', isDiscard: state === 'descartar', isSaved: state === 'salvo', isOffline: state === 'semRede',
+      backHref: go(ex, 'serie'), resumoHref: self('resumo'), discardHref: self('descartar'),
+      saveHref: self('salvo'), planHref: go(plan, 'visaoGeral')
+    };
+
+  }
+}
+</script>
+</body>
+</html>

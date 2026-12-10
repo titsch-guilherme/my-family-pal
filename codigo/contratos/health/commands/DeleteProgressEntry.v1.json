@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/DeleteProgressEntry.v1.json",
+  "title": "DeleteProgressEntry",
+  "description": "Exclui um registro (não o inicial de um objetivo).",
+  "x-contract": {
+    "id": "CMD-DeleteProgressEntry",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/DeleteProgressEntry",
+    "authorization": "self; outro adulto da família; guardian (dependente). Dependente com conta não exclui",
+    "events": [
+      "EVT-ProgressEntryDeleted"
+    ],
+    "requirements": [
+      "RF-SAU-PROGRESSO-004"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "delete_progress_entry",
+    "confirmation": "simple",
+    "description": "Exclui um registro (não o inicial de um objetivo)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "entryId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "entryId"
+  ]
+}

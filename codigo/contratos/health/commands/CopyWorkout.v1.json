@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/CopyWorkout.v1.json",
+  "title": "CopyWorkout",
+  "description": "Copia um treino ou o plano (com os treinos dele) para outro membro, como cópia independente; para dependente, cargas em branco.",
+  "x-contract": {
+    "id": "CMD-CopyWorkout",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/CopyWorkout",
+    "authorization": "quem pode alterar o membro de origem e o de destino (RN-SAU-TREINO-016)",
+    "events": [
+      "EVT-WorkoutCopied",
+      "EVT-WorkoutCreated",
+      "EVT-WorkoutPlanSet"
+    ],
+    "requirements": [
+      "RF-SAU-TREINO-016"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "copy_workout",
+    "confirmation": "simple",
+    "description": "Copia um treino ou o plano (com os treinos dele) para outro membro, como cópia independente; para dependente, cargas em branco."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "workout",
+        "plan"
+      ]
+    },
+    "sourceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Treino ou plano de origem."
+    },
+    "targetMemberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "scope",
+    "sourceId",
+    "targetMemberId"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "workoutIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "minItems": 1,
+        "maxItems": 28
+      },
+      "planId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "workoutIds"
+    ]
+  }
+}

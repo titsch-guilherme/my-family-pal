@@ -1,0 +1,99 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-10-r03",
+  "gerado_em": "2026-12-10T01:21:09",
+  "exportado_em": "2026-12-10T01:42:31.137Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "MOD:03-saude-e-exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bc8768d75d52afc5",
+      "tipo": "MOD",
+      "id": "MOD-SAU",
+      "titulo": "03-saude-e-exercicios"
+    },
+    "CAP:execucao-de-treino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "754a3d1a786f18ab",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXECUCAO",
+      "titulo": "execucao-de-treino"
+    },
+    "RF:RF-SAU-EXECUCAO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6bb9aea145aa3f33",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-004",
+      "titulo": "Timer de descanso"
+    },
+    "CAP:objetivos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c56a656b8168b689",
+      "tipo": "CAP",
+      "id": "CAP-SAU-OBJETIVO",
+      "titulo": "objetivos"
+    },
+    "RF:RF-SAU-OBJETIVO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c398f52447ab8d63",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-002",
+      "titulo": "Criar objetivo"
+    },
+    "CAP:progresso": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3eab71bbdcc164bd",
+      "tipo": "CAP",
+      "id": "CAP-SAU-PROGRESSO",
+      "titulo": "progresso"
+    },
+    "RF:RF-SAU-PROGRESSO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5c7408a7943fc3fc",
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-007",
+      "titulo": "Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências)"
+    },
+    "RF:RF-SAU-PROGRESSO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5de7fbc9dd80a8ea",
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-008",
+      "titulo": "Gordura corporal estimada pelas dobras [sugestão SAU-P-25]"
+    },
+    "ART:catalogo-de-medidas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "70461be4027b1e99",
+      "tipo": "ART",
+      "id": "ART-MEDIDAS",
+      "titulo": "Catálogo de medidas corporais"
+    },
+    "PQ:SAU-P-25": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ac2bd4f47e24ee73",
+      "tipo": "PQ",
+      "id": "SAU-P-25",
+      "titulo": "O app calcula o % de gordura corporal a partir das dobras?"
+    },
+    "ADR:ADR-0039": {
+      "decisao": "aprovado",
+      "feedback": "fazer a revisão recomendada em 1.",
+      "hash": "0e03f9a5ce0ce310",
+      "tipo": "ADR",
+      "id": "ADR-0039",
+      "titulo": "Execução em segundo plano nos apps mobile: Live Activity no iOS, worker em primeiro plano com notificação fixa no Android"
+    }
+  }
+}

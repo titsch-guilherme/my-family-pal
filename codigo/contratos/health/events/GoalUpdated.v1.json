@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/events/GoalUpdated.v1.json",
+  "title": "GoalUpdated",
+  "description": "Objetivo alterado ou mudou de estado. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-GoalUpdated",
+    "service": "health",
+    "type": "mfp.health.GoalUpdated.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-SAU-OBJETIVO-004",
+      "RF-SAU-OBJETIVO-005"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "goalId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed",
+        "archived"
+      ]
+    }
+  },
+  "required": [
+    "goalId",
+    "memberId",
+    "status"
+  ]
+}

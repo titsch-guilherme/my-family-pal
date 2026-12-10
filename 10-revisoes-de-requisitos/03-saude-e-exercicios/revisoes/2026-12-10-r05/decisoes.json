@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-10-r05",
+  "gerado_em": "2026-12-10T05:18:32",
+  "exportado_em": "2026-12-10T11:46:33Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação dada pelo responsável no thread do projeto (2026-12-10): \"todos os items estao aprovados\". Arquivo montado a partir dessa mensagem.",
+  "itens": {
+    "TELA:saude-e-exercicios/AvaliacaoCorporal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "66468fd73c503bc3",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/AvaliacaoCorporal",
+      "titulo": "Avaliação corporal"
+    },
+    "TELA:saude-e-exercicios/Objetivos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "60836eb130a1cd7c",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Objetivos",
+      "titulo": "Objetivos"
+    },
+    "TELA:saude-e-exercicios/Progresso": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "55e67860abf59e4e",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Progresso",
+      "titulo": "Progresso e medidas"
+    },
+    "COMP:ProgressChart": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ef28c8f9dbbe13b6",
+      "tipo": "COMP",
+      "id": "ProgressChart",
+      "titulo": "ProgressChart"
+    }
+  }
+}

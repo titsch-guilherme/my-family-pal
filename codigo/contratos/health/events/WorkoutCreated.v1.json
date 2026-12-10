@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/events/WorkoutCreated.v1.json",
+  "title": "WorkoutCreated",
+  "description": "Treino criado (inclui cópia). Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-WorkoutCreated",
+    "service": "health",
+    "type": "mfp.health.WorkoutCreated.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-SAU-TREINO-003",
+      "RF-SAU-TREINO-016"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "workoutId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 60 caracteres, sem espaços nas pontas."
+    },
+    "exerciseCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "copiedFrom": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "workoutId",
+    "memberId",
+    "name",
+    "exerciseCount"
+  ]
+}

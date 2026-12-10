@@ -3,7 +3,7 @@ id: QUAL-RASTREABILIDADE
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/06-landing-page, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design/telas/identidade-e-familia.md, 03-arquitetura/01-sistema/09-modulos-e-camadas, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, codigo]
 afeta: [06-qualidade/estrategia-de-testes, 06-qualidade/validacoes, 07-devops/ci-cd, .github]
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Rastreabilidade
@@ -17,7 +17,7 @@ Matriz que liga **requisito → quem o implementa → contrato → qualidade exi
 - **Componentes:** `and` = `app-android`, `ios` = `app-ios`, `web` = `web-app`, `id-fam` = serviço `identidade-família` (`servicos-cqrs`), `agente` = `api-agente`, `land` = `landing-page` (página `/invite/{token}`), `espera` = `servico-lista-de-espera` (proposto no ADR-0037, condicional à PQ-009), `ali` = `servico-alimentacao`, `sau` = `servico-saude`, `admin` = `web-admin-app`, `apps` = `and, ios, web`.
 - **RNF:** IDs de `02-requisitos-nao-funcionais/`. RNF transversais a quase todas as linhas (`RNF-SEG-008`, `RNF-OBS-001`, `RNF-OBS-003`, `RNF-USAB-001`, `RNF-USAB-003`, `RNF-COMPAT-004`) valem para tudo e são citados só onde pesam mais.
 - **ADRs:** todos `proposto`. Os que valem para todas as linhas: ADR-0006 (Lambda), ADR-0016 (TypeScript), ADR-0018 (contratos), ADR-0020 (DynamoDB).
-- **Tela:** número, nome e estado (`?state=`) da tela em `05-design/telas/identidade-e-familia.md` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Dependente, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite, 12 Termos, 13 InicioDependente), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/_arquivo/0-prototipo-inicial/`. `n/p` = não prototipada.
+- **Tela:** número, nome e estado (`?state=`) da tela em `05-design/telas/identidade-e-familia.md` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Dependente, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite, 12 Termos, 13 InicioDependente), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/_arquivo/0-prototipo-inicial/`; `R1 <Tela>` = tela em rascunho em `05-design/telas/1-rascunho/<modulo>/<Tela>/` (treinos, desde 2026-12-09). `n/p` = não prototipada.
 
 Fluxo de uso: ao implementar um RF, **não edite a coluna "Teste" à mão**. Crie o registro do RF em [`../validacoes/`](../validacoes/README.md) com `validacao.py novo <RF>`. Nele, cada cenário Gherkin aponta o teste em `codigo/`, onde ele roda (`CI <workflow>` ou `Local <dispositivo>`) e a execução, com o SHA, o resultado e o run da CI ou o `PR #<n>` com a evidência. Depois rode `validacao.py indice <modulo> --matriz` para atualizar esta coluna. Processo completo em [`validacoes` → Processo](../validacoes/README.md#processo-sempre-que-um-requisito-for-implementado-e-validado).
 
@@ -132,6 +132,7 @@ Telas: o assistente não está no protótipo 1; há só o esboço `05-design/_ar
 | RF-IA-LIMITES-010 | Permissões atuais a cada pedido | agente, id-fam | QRY-GetMyContext | RNF-AGENTE-SEG-003, RNF-AGENTE-SEG-004 | ADR-0015, ADR-0017 | — | NI |
 | RF-IA-LIMITES-011 | Pedidos em lote | agente | vários CMD | RNF-AGENTE-SEG-010, RNF-AGENTE-CUSTOS-001 | ADR-0017 | n/p | NI |
 | RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-008 | ADR-0017 | — | NI |
+| RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | agente, sau | `get_workout_plan`, `list_workouts`, `search_exercises`, `get_exercise_history`, `create_workout`, `set_workout_plan` | RNF-AGENTE-SEG-004 | ADR-0017 | — | NI |
 
 #### Conversação (`conversacao`)
 
@@ -214,38 +215,73 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | and, ios, web, sau, agente | pendente (cat. sau); `list_goals` | RNF-CQRS-DESEMP-001, RNF-AGENTE-SEG-008 | ADR-0020 | P0 Objetivo | NI |
-| RF-SAU-OBJETIVO-002 | Criar objetivo | and, ios, web, sau, agente | pendente (cat. sau); `create_goal` | RNF-PRIV-002, RNF-CQRS-DISP-001 | ADR-0018, ADR-0019 | P0 Objetivo | NI |
-| RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | and, ios, web, sau, agente | pendente (cat. sau); `get_goal` | RNF-CQRS-CONS-001 | ADR-0020 | P0 Objetivo | NI |
-| RF-SAU-OBJETIVO-004 | Editar objetivo | and, ios, web, sau, agente | pendente (cat. sau); `update_goal` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
-| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo [sugestão SAU-P-10] | and, ios, web, sau, agente | pendente (cat. sau); `update_goal` (estado) | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
-| RF-SAU-OBJETIVO-006 | Excluir objetivo [sugestão SAU-P-12] | and, ios, web, sau, agente | pendente (cat. sau); `delete_goal` | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | n/p | NI |
-| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | and, ios, web, sau, agente | pendente (cat. sau); ferramentas de objetivo com autorização `guardian` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
+| RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | and, ios, web, sau, agente | QRY-ListGoals | RNF-CQRS-DESEMP-001, RNF-AGENTE-SEG-008 | ADR-0020 | R1 Objetivos | NI |
+| RF-SAU-OBJETIVO-002 | Criar objetivo | and, ios, web, sau, agente | CMD-CreateGoal, EVT-GoalCreated, EVT-ProgressRecorded | RNF-PRIV-002, RNF-CQRS-DISP-001 | ADR-0018, ADR-0019 | R1 Objetivos | NI |
+| RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | and, ios, web, sau, agente | QRY-GetGoal, QRY-ListGoals | RNF-CQRS-CONS-001 | ADR-0020 | R1 Progresso | NI |
+| RF-SAU-OBJETIVO-004 | Editar objetivo | and, ios, web, sau, agente | CMD-UpdateGoal, EVT-GoalUpdated | RNF-CQRS-SEG-001 | ADR-0018 | R1 Objetivos | NI |
+| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | and, ios, web, sau, agente | CMD-UpdateGoal, EVT-GoalUpdated | RNF-CQRS-SEG-001 | ADR-0018 | R1 Objetivos | NI |
+| RF-SAU-OBJETIVO-006 | Excluir objetivo | and, ios, web, sau, agente | CMD-DeleteGoal, EVT-GoalDeleted | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | R1 Objetivos | NI |
+| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | and, ios, web, sau, agente | CMD-CreateGoal, QRY-ListGoals | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 Objetivos | NI |
 
 #### Treinos (`treinos`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-SAU-TREINO-001 | Listar os treinos do membro | and, ios, web, sau, agente | pendente (cat. sau); `list_workouts` | RNF-CQRS-DESEMP-001, RNF-AGENTE-SEG-008 | ADR-0020 | P0 Saude | NI |
-| RF-SAU-TREINO-002 | Ver treino | and, ios, web, sau, agente | pendente (cat. sau); `get_workout` | RNF-CQRS-DESEMP-001 | ADR-0020 | P0 Saude | NI |
-| RF-SAU-TREINO-003 | Criar treino | and, ios, web, sau, agente | pendente (cat. sau); `create_workout` | RNF-CQRS-SEG-001, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude | NI |
-| RF-SAU-TREINO-004 | Editar treino | and, ios, web, sau, agente | pendente (cat. sau); `update_workout` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
-| RF-SAU-TREINO-005 | Excluir treino | and, ios, web, sau, agente | pendente (cat. sau); `delete_workout` | RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
-| RF-SAU-TREINO-006 | Plano semanal de treinos [sugestão SAU-P-03] | and, ios, web, sau, agente | pendente (cat. sau); `get_workout_schedule`, `set_workout_schedule` | RNF-CQRS-SEG-001 | ADR-0018 | P0 Saude | NI |
-| RF-SAU-TREINO-007 | Registrar sessão de treino realizada [sugestão SAU-P-04] | and, ios, web, sau, agente | pendente (cat. sau); `log_workout_session` | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude | NI |
-| RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | and, ios, web, sau, agente | pendente (cat. sau); ferramentas de treino com autorização `guardian` | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
-| RF-SAU-TREINO-009 | Gerenciar treinos de outro adulto por delegação [sugestão SAU-P-02] | sau, agente | pendente (cat. sau; depende de SAU-P-02) | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | NI |
+| RF-SAU-TREINO-001 | Listar os treinos do membro | and, ios, web, sau, agente | QRY-ListWorkouts | RNF-CQRS-DESEMP-001, RNF-AGENTE-SEG-008 | ADR-0020 | P0 Saude | NI |
+| RF-SAU-TREINO-002 | Ver treino | and, ios, web, sau, agente | QRY-GetWorkout | RNF-CQRS-DESEMP-001 | ADR-0020 | P0 Saude | NI |
+| RF-SAU-TREINO-003 | Criar treino | and, ios, web, sau, agente | CMD-CreateWorkout, EVT-WorkoutCreated | RNF-CQRS-SEG-001, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude | NI |
+| RF-SAU-TREINO-004 | Editar treino | and, ios, web, sau, agente | CMD-UpdateWorkout, EVT-WorkoutUpdated | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-005 | Excluir treino | and, ios, web, sau, agente | CMD-DeleteWorkout, EVT-WorkoutDeleted | RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
+| RF-SAU-TREINO-006 | Plano semanal de treinos | and, ios, web, sau, agente | CMD-SetWorkoutPlan, QRY-GetWorkoutPlan, EVT-WorkoutPlanSet | RNF-CQRS-SEG-001 | ADR-0018 | P0 Saude | NI |
+| RF-SAU-TREINO-007 | Registrar sessão de treino realizada | and, ios, web, sau, agente | CMD-DeleteWorkoutSession, CMD-LogWorkoutSession, CMD-UpdateWorkoutSession, EVT-WorkoutSessionCompleted, EVT-WorkoutSessionDeleted, EVT-WorkoutSessionUpdated | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude, R1 ExecucaoTreino, R1 ResumoTreino | NI |
+| RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | and, ios, web, sau, agente | CMD-CreateWorkout, CMD-UpdateWorkout, QRY-ListWorkouts | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
+| RF-SAU-TREINO-009 | Gerenciar treinos de outro adulto por delegação | sau, agente | sem contrato próprio (sem delegação, SAU-P-02): contratos de treino com o autor registrado | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | NI |
+| RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | and, ios, web, sau, agente | CMD-SetWorkoutPlan, QRY-GetWorkoutPlan, EVT-WorkoutPlanSet | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-011 | Alvo por série | and, ios, web, sau, agente | CMD-CreateWorkout, CMD-UpdateWorkout, QRY-GetWorkout | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-012 | Reordenar exercícios do treino | and, ios, web, sau, agente | CMD-UpdateWorkout | RNF-USAB-010 | ADR-0018 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-013 | Agrupar exercícios em superset | and, ios, web, sau, agente | CMD-CreateWorkout, CMD-UpdateWorkout | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | and, ios, web, sau, agente | CMD-UpdateWorkout, QRY-SearchExercises | RNF-CQRS-DESEMP-001 | ADR-0018 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | and, ios, web, sau, agente | CMD-CreateWorkout, CMD-UpdateWorkout, QRY-GetWorkout | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | NI |
+| RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | and, ios, web, sau, agente | CMD-CopyWorkout, EVT-WorkoutCopied, EVT-WorkoutCreated | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0017 | R1 TreinosPlano | NI |
+
+#### Exercícios (`exercicios`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | and, ios, web, sau, agente | QRY-SearchExercises | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020 | R1 BibliotecaExercicios | NI |
+| RF-SAU-EXERCICIO-002 | Ver exercício | and, ios, web, sau, agente | QRY-GetExercise | RNF-CQRS-DESEMP-001 | ADR-0020 | R1 BibliotecaExercicios | NI |
+| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | and, ios, web, sau, agente | CMD-CreateCustomExercise, EVT-CustomExerciseCreated | RNF-CQRS-SEG-001 | ADR-0018 | R1 BibliotecaExercicios | NI |
+| RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | and, ios, web, sau, agente | CMD-DeleteCustomExercise, CMD-UpdateCustomExercise, EVT-CustomExerciseDeleted, EVT-CustomExerciseUpdated | RNF-AGENTE-SEG-007 | ADR-0017 | R1 BibliotecaExercicios | NI |
+| RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro | and, ios, web, sau, agente | QRY-GetExerciseHistory | RNF-CQRS-DESEMP-001, RNF-USAB-008 | ADR-0020 | R1 BibliotecaExercicios | NI |
+| RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | and, ios, web, sau, agente | CMD-DeleteWorkoutSession, CMD-UpdateWorkoutSession, QRY-ListPersonalRecords | RNF-CQRS-CONS-001 | ADR-0020 | R1 ResumoTreino | NI |
+
+#### Execução de treino (`execucao-de-treino`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | and, ios, web, sau, agente | CMD-StartWorkoutSession, QRY-GetActiveWorkoutSession, EVT-WorkoutSessionStarted | RNF-USAB-010 | ADR-0018 | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-002 | Registrar série | and, ios, web, sau, agente | CMD-LogWorkoutSet | RNF-USAB-010, RNF-DISP-007 | ADR-0018 | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | and, ios, web, sau, agente | CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft | RNF-USAB-010 | ADR-0018 | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-004 | Timer de descanso | and, ios, web, sau, agente | sem contrato (timer no aparelho, ADR-0039) | RNF-USAB-010 | n/a | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | and, ios, web, sau, agente | CMD-UpdateWorkoutSessionDraft | RNF-USAB-010 | n/a | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-006 | Anotações da sessão | and, ios, web, sau, agente | CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft | RNF-CQRS-SEG-001 | ADR-0018 | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-007 | Resumo do treino concluído | and, ios, web, sau, agente | CMD-FinishWorkoutSession, QRY-GetWorkoutSessionSummary, QRY-ListPersonalRecords, EVT-WorkoutSessionCompleted | RNF-CQRS-CONS-001 | ADR-0020 | R1 ResumoTreino | NI |
+| RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | and, ios, web, sau, agente | CMD-DiscardWorkoutSession, CMD-FinishWorkoutSession, CMD-UpdateWorkout, EVT-WorkoutSessionCompleted, EVT-WorkoutSessionDiscarded | RNF-CQRS-DISP-001, RNF-AGENTE-SEG-007 | ADR-0017, ADR-0018 | R1 ResumoTreino | NI |
+| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | and, ios, web, sau, agente | CMD-DiscardWorkoutSession, CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft, QRY-GetActiveWorkoutSession, QRY-GetExerciseHistory | RNF-DISP-007, RNF-ANDROID-DISP-001 | ADR-0018 | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | and, ios, web, sau, agente | CMD-FinishWorkoutSession, CMD-StartWorkoutSession | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 ExecucaoTreino | NI |
 
 #### Progresso (`progresso`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | and, ios, web, sau, agente | pendente (cat. sau); `record_progress` | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018, ADR-0019 | P0 Objetivo | NI |
-| RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | and, ios, web, sau, agente | pendente (cat. sau); `get_progress_history` | RNF-CQRS-DESEMP-001, RNF-USAB-008 | ADR-0020 | P0 Objetivo | NI |
-| RF-SAU-PROGRESSO-003 | Editar registro | and, ios, web, sau, agente | pendente (cat. sau); `update_progress_entry` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
-| RF-SAU-PROGRESSO-004 | Excluir registro | and, ios, web, sau, agente | pendente (cat. sau); `delete_progress_entry` | RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | n/p | NI |
-| RF-SAU-PROGRESSO-005 | Registrar medida quando não há objetivo [sugestão SAU-P-07] | and, ios, web, sau, agente | pendente (cat. sau; depende de SAU-P-07); `record_progress` | RNF-PRIV-004 | — | P0 Assistente | NI |
-| RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | and, ios, web, sau, agente | pendente (cat. sau); `record_progress` (autorização `guardian`/`dependent`) | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | P0 Assistente | NI |
+| RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | and, ios, web, sau, agente | CMD-RecordProgress, EVT-ProgressRecorded | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018, ADR-0019 | R1 Progresso | NI |
+| RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | and, ios, web, sau, agente | QRY-GetProgressHistory | RNF-CQRS-DESEMP-001, RNF-USAB-008 | ADR-0020 | R1 Progresso | NI |
+| RF-SAU-PROGRESSO-003 | Editar registro | and, ios, web, sau, agente | CMD-UpdateProgressEntry, EVT-ProgressEntryUpdated | RNF-CQRS-SEG-001 | ADR-0018 | R1 Progresso | NI |
+| RF-SAU-PROGRESSO-004 | Excluir registro | and, ios, web, sau, agente | CMD-DeleteProgressEntry, EVT-ProgressEntryDeleted | RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | R1 Progresso | NI |
+| RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | and, ios, web, sau, agente | CMD-RecordProgress, EVT-ProgressRecorded | RNF-PRIV-004 | — | R1 Progresso | NI |
+| RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | and, ios, web, sau, agente | CMD-RecordProgress | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 Progresso | NI |
+| RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (3 ou 7 dobras, circunferências) | and, ios, web, sau, agente | CMD-DeleteBodyAssessment, CMD-RecordBodyAssessment, EVT-BodyAssessmentDeleted, EVT-BodyAssessmentRecorded, EVT-ProgressEntryDeleted, EVT-ProgressRecorded | RNF-PRIV-004, RNF-USAB-010 | ADR-0018 | R1 AvaliacaoCorporal | NI |
+| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | and, ios, web, sau, agente | CMD-RecordBodyAssessment, EVT-BodyAssessmentRecorded | RNF-PRIV-004 | — | R1 AvaliacaoCorporal | NI |
 
 ### 1.5 Backoffice (`RF-BKO-*`)
 
