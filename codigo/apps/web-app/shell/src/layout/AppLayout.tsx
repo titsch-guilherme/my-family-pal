@@ -17,7 +17,7 @@ export function useNavItems(): { primary: NavItem[]; secondary: NavItem[] } {
 
 /**
  * Entry flows without app navigation (Login, Termos, Criar sua família, Aceitar convite): the person has no
- * family yet, so the destinations would lead nowhere. Content column limited to the form width.
+ * family yet, so the destinations would lead nowhere. Each page lays itself out with `EntryScreen`.
  */
 const BARE_PREFIXES = ['/account/start', '/account/terms', '/family/create', '/invite/'];
 export const isBarePath = (pathname: string): boolean => BARE_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(prefix.endsWith('/') ? prefix : `${prefix}/`));
@@ -33,13 +33,9 @@ export function AppLayout() {
 
   if (isBarePath(pathname)) {
     return (
-      <div className="mfp-app">
-        <main className="mfp-screen" id="conteudo">
-          <div className="mfp-screen__body mfp-screen__body--form">
-            <Outlet />
-          </div>
-        </main>
-      </div>
+      <main className="mfp-app mfp-entry-host" id="conteudo">
+        <Outlet />
+      </main>
     );
   }
 

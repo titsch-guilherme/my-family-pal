@@ -2,7 +2,7 @@
 // preview is public; after "Entrar com Google e aceitar" the user comes back here with `?accept=1` and the
 // invite is accepted without a second click. Expired, used, cancelled and unknown links look the same.
 
-import { Avatar, Banner, Button, EmptyState, ProgressBar } from '@mfp/ui';
+import { Avatar, Banner, BrandLogo, Button, EmptyState, EntryScreen, ProgressBar } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -16,22 +16,23 @@ import { t } from './texts.ts';
 
 type Valid = Extract<InvitePreview, { state: 'valid' }>;
 
+/** Entry screen of the invite (AceitarConvite): logo on top, the invite in the middle, actions at the bottom. */
 function Frame(props: { readonly children: React.ReactNode; readonly actions?: React.ReactNode }) {
   return (
-    <div className="mfp-stack" style={{ ['--mfp-stack-gap' as string]: 'var(--mfp-space-6)' }}>
-      <p className="mfp-text-label">My Family Pal</p>
+    <EntryScreen>
+      <BrandLogo />
       <div className="mfp-stack" style={{ ['--mfp-stack-gap' as string]: 'var(--mfp-space-5)' }}>
         {props.children}
       </div>
-      {props.actions ? <div className="mfp-stack">{props.actions}</div> : null}
-    </div>
+      {props.actions ? <div className="mfp-stack">{props.actions}</div> : <span aria-hidden="true" />}
+    </EntryScreen>
   );
 }
 
 function Legal() {
   const [before, terms, middle, policy, after] = t.accept.legal;
   return (
-    <p className="mfp-text-body-sm mfp-text-secondary">
+    <p className="mfp-text-caption mfp-text-secondary" style={{ textAlign: 'center', lineHeight: 1.5 }}>
       {before}
       <a className="mfp-link" href={legalHref('terms', uiLocale())} target="_blank" rel="noreferrer">
         {terms}
@@ -48,18 +49,18 @@ function Legal() {
 function Intro({ preview }: { readonly preview: Valid }) {
   const link = preview.type === 'link';
   return (
-    <div className="mfp-stack" style={{ alignItems: 'flex-start', ['--mfp-stack-gap' as string]: 'var(--mfp-space-4)' }}>
+    <div className="mfp-accept-hero">
       <span className="mfp-avatar-stack" aria-hidden="true">
         <Avatar name={preview.inviterFirstName} size="xl" />
         <Avatar name={preview.invitedName} size="xl" placeholder={!link} />
       </span>
       <div>
         <p className="mfp-text-label mfp-text-secondary">{link ? t.accept.linkOverline(preview.inviterFirstName) : t.accept.overline(preview.inviterFirstName)}</p>
-        <h1 className="mfp-text-h1" style={{ marginTop: 6 }}>
+        <h1 className="mfp-text-h1" style={{ marginTop: 6, fontSize: 30 }}>
           {link ? t.accept.linkTitle(preview.invitedName) : t.accept.title(preview.inviterFirstName)}
         </h1>
-        <p className="mfp-text-body mfp-text-secondary" style={{ marginTop: 10 }}>
-          {link ? t.accept.linkLead(preview.inviterFirstName) : t.accept.lead} <strong>{preview.invitedName}</strong>
+        <p className="mfp-text-body mfp-text-secondary" style={{ marginTop: 12 }}>
+          {link ? t.accept.linkLead(preview.inviterFirstName) : t.accept.lead} <strong style={{ color: 'var(--mfp-text-primary)' }}>{preview.invitedName}</strong>
           {link ? t.accept.linkLeadEnd : t.accept.leadEnd}
         </p>
       </div>
@@ -69,8 +70,15 @@ function Intro({ preview }: { readonly preview: Valid }) {
 
 function Outcome(props: { readonly tone?: 'danger' | 'success'; readonly icon: React.ReactNode; readonly title: string; readonly body: string; readonly actions: React.ReactNode }) {
   return (
-    <Frame>
-      <EmptyState {...(props.tone ? { tone: props.tone } : {})} illustration={props.icon} title={props.title} body={props.body} actions={props.actions} role={props.tone === 'danger' ? 'alert' : undefined} />
+    <Frame actions={props.actions}>
+      <EmptyState
+        {...(props.tone ? { tone: props.tone } : {})}
+        illustration={props.icon}
+        title={props.title}
+        body={props.body}
+        role={props.tone === 'danger' ? 'alert' : undefined}
+        style={{ padding: 'var(--mfp-space-6) 0' }}
+      />
     </Frame>
   );
 }

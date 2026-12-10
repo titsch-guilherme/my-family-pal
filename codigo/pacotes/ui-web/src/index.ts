@@ -99,3 +99,4 @@ export {
   type SnackbarMessage,
   type SnackbarProps,
 } from './overlays.tsx';
+export { BrandArt, BrandLogo, BrandSymbol, EntryScreen, type EntryScreenProps } from './brand.tsx';

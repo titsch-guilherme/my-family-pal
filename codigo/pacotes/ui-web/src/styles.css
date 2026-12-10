@@ -31,3 +31,52 @@ body,
   .mfp-pane--centered > .mfp-top-bar,
   .mfp-pane--centered > .mfp-screen__body { padding-inline: max(var(--mfp-space-6), calc((100% - 720px) / 2)); }
 }
+
+/* Entry screens (Login, Termos, Criar sua família, Aceitar convite), as the approved prototypes lay them out
+   (proto-entry in 05-design/telas/_compartilhado/proto.css): content on top and actions at the bottom in compact;
+   a centered column from medium; the cover illustration beside the form from expanded. */
+.mfp-entry-host { height: 100%; min-height: 0; display: flex; flex-direction: column; background: var(--mfp-bg-app); color: var(--mfp-text-primary); }
+.mfp-entry { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.mfp-entry__art { display: none; }
+.mfp-entry__pane {
+  min-height: 0; overflow-y: auto; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--mfp-space-4);
+  padding: 36px var(--mfp-space-6) var(--mfp-space-8);
+}
+.mfp-entry__top, .mfp-entry__bottom { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+.mfp-entry__inline-art { height: 220px; flex: none; }
+@media (min-width: 600px) {
+  .mfp-entry__pane { width: 100%; max-width: var(--mfp-size-form-max); margin: 0 auto; justify-content: center; gap: var(--mfp-space-8); padding: 48px 32px; }
+  .mfp-entry__inline-art { height: 260px; }
+}
+@media (min-width: 840px) {
+  .mfp-entry { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .mfp-entry__art { display: block; padding: var(--mfp-space-6); }
+  .mfp-entry__art .mfp-brand-art { height: 100%; }
+  .mfp-entry__inline-art { display: none; }
+  .mfp-entry__pane { max-width: 480px; }
+}
+@media (min-width: 1200px) {
+  .mfp-entry { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .mfp-entry__pane { max-width: 520px; }
+}
+
+.mfp-brand-art { position: relative; overflow: hidden; border-radius: var(--mfp-radius-2xl); background: var(--mfp-bg-app); border: 1px solid var(--mfp-border-default); }
+.mfp-brand-art svg { display: block; width: 100%; height: 100%; }
+.mfp-brand-art .a { fill: var(--mfp-color-salvia-700); }
+.mfp-brand-art .b { fill: var(--mfp-color-rose-400); }
+.mfp-brand-art .c { fill: var(--mfp-color-abeto-500); }
+.mfp-brand-art .n { fill: var(--mfp-color-nogueira-500); }
+.mfp-brand-art .e { fill: var(--mfp-bg-subtle); }
+.mfp-brand-art .d { fill: var(--mfp-color-rose-300); }
+.mfp-brand-lockup { display: inline-flex; align-items: center; gap: var(--mfp-space-3); font: 600 22px/1 var(--mfp-font-display); color: var(--mfp-text-primary); }
+.mfp-brand-lockup__symbol { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--mfp-radius-md); background: var(--mfp-bg-brand); flex: none; }
+.mfp-brand-lockup__symbol svg { width: 62%; height: 62%; }
+.mfp-brand-wordmark { margin: 0; font: 600 44px/.95 var(--mfp-font-display); color: var(--mfp-text-primary); }
+/* Pending-content note of the entry screens (Termos: texts to be defined) */
+.mfp-entry-note { margin: 0; padding: 14px var(--mfp-space-4); border: 1.5px dashed var(--mfp-border-control); border-radius: var(--mfp-radius-lg); font: 400 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-entry__brand-row { display: flex; align-items: center; justify-content: space-between; gap: var(--mfp-space-3); }
+/* Invite hero (AceitarConvite): both avatars and the invite, centered */
+.mfp-accept-hero { display: flex; flex-direction: column; gap: var(--mfp-space-5); text-align: center; }
+.mfp-accept-hero .mfp-avatar-stack { align-self: center; }
+.mfp-accept-hero .mfp-avatar--xl { font-size: 28px; }

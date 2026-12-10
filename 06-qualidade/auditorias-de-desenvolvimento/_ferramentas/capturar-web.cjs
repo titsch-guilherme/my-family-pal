@@ -102,6 +102,8 @@ async function fecharCookies(page) {
           await passo(page, p);
           await page.waitForTimeout(c.video ? 900 : 300);
         }
+        // Screen at rest: the pointer of the last click (cookie banner, steps) would leave a hover on what is under it.
+        await page.mouse.move(0, 0);
         await page.waitForTimeout(c.video ? 1200 : 400);
         const png = path.join(midia, nome + '.png');
         await page.screenshot({ path: png });

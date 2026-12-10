@@ -1,6 +1,6 @@
 // `/account/start` (RF-IDF-AUTH-005): after signing in, sends the person to the terms (no account yet), to
 // "Criar sua família" (account without family) or to the start of the app.
-import { Button, EmptyState, ProgressBar } from '@mfp/ui';
+import { BrandLogo, Button, EmptyState, EntryScreen, ProgressBar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useQuery } from '@tanstack/react-query';
 import { Navigate } from 'react-router';
@@ -12,9 +12,19 @@ const TARGET = { terms: routes.account.terms(), 'create-family': routes.family.c
 export function StartPage() {
   const useCases = useAccountUseCases();
   const start = useQuery({ queryKey: ['account', 'start'], queryFn: ({ signal }) => useCases.start({ signal }), retry: false, gcTime: 0 });
-  if (start.isPending) return <ProgressBar label={t.start.loading} />;
+  if (start.isPending) {
+    return (
+      <EntryScreen top={<BrandLogo />}>
+        <ProgressBar label={t.start.loading} />
+      </EntryScreen>
+    );
+  }
   if (start.error) {
-    return <EmptyState role="alert" tone="danger" title={t.start.error} actions={<Button onClick={() => void start.refetch()}>{t.start.retry}</Button>} />;
+    return (
+      <EntryScreen top={<BrandLogo />} bottom={<Button size="lg" block onClick={() => void start.refetch()}>{t.start.retry}</Button>}>
+        <EmptyState role="alert" tone="danger" title={t.start.error} />
+      </EntryScreen>
+    );
   }
   return <Navigate to={TARGET[start.data]} replace />;
 }

@@ -47,7 +47,7 @@ export function Avatar({ name, size = 'md', tone, src, placeholder, ring, decora
       {...a11y}
       {...rest}
     >
-      {src && !placeholder ? <img src={src} alt="" /> : avatarInitial(name)}
+      {placeholder ? '?' : src ? <img src={src} alt="" /> : avatarInitial(name)}
     </span>
   );
 }
@@ -149,8 +149,8 @@ export function ListItemIcon({ module, children }: { readonly module?: 'alimenta
 }
 
 const Chevron = () => (
-  <svg className="mfp-list-item__chevron" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M8 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+  <svg className="mfp-list-item__chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 

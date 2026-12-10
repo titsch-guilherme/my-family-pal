@@ -874,6 +874,14 @@
         "web:account"
       ]
     },
+    "terms.documents": {
+      "pt-BR": "Documentos",
+      "en-US": "Documents",
+      "destinos": [
+        "web:account"
+      ],
+      "nota": "Rótulo acessível da lista com os dois documentos (Termos e Política)."
+    },
     "terms.version": {
       "en-US": "Version 1",
       "pt-BR": "Versão 1",
