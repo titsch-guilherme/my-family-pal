@@ -723,7 +723,11 @@ def cmd_auditar(a) -> None:
         dest = os.path.abspath(a.publicar)
         os.makedirs(os.path.join(dest, "midia"), exist_ok=True)
         with open(os.path.join(dest, "index.html"), "w", encoding="utf-8") as f:
-            f.write(html_relatorio(d, saida, "midia"))
+            pub = html_relatorio(d, saida, "midia")
+            busca = ("Relatório de auditoria de desenvolvimento de um módulo do app: por requisito funcional e história de usuário, "
+                     "mostra se a implementação está completa, com specs, registro de validação, testes executados e uma galeria de "
+                     "capturas e vídeos por tela e plataforma. Matriz de rastreabilidade com semáforo por verificação.")
+            f.write(pub.replace("</title>", f'</title><meta name="claude:search" content="{esc(busca)}">', 1))
         n = 0
         for c in d["capturas"]:
             src = caminho_midia(mod, c["arquivo"])
