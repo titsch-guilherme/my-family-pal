@@ -48,3 +48,5 @@ O responsável revisou os dois módulos novos nas rodadas [`00-compartilhado` r0
 | `07-inicio` | ADR-0042 | Rejeitado: seguir a definição do ADR no `00-compartilhado` | Mesmo retrabalho acima |
 
 Pendência nova: os protótipos aprovados das telas listadas em `dados-e-conexao` não mostram o pull-to-refresh nem o botão "Atualizar"; precisam de revisão de design.
+
+Depois da r03 (2026-12-10), o responsável aprovou as duas perguntas novas: APP-P-09 (PQ-268, botão "Atualizar" no desktop) e APP-P-10 (PQ-269, aviso de dado antigo só sem conexão ou após falha).

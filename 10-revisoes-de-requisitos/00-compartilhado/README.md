@@ -16,16 +16,16 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-10T17:05:14. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-10T18:59:42. Não edite à mão._
 
 ## Prontidão atual (2026-12-10)
 
-**0 de 15 RFs prontos para desenvolvimento (0.0%)**; 8 artefatos bloqueando.
+**0 de 15 RFs prontos para desenvolvimento (0.0%)**; 6 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 15 | 9 | 0 |
-| Pergunta em aberto | 10 | 1 | 0 |
+| Pergunta em aberto | 10 | 3 | 0 |
 | ADR | 3 | 2 | 0 |
 
 Principais bloqueios:
@@ -34,8 +34,6 @@ Principais bloqueios:
 - ADR-0042 — Offline first para exibir, online first para agir — proposto (6 RF)
 - Aprovação dos RFs da capacidade dados-e-conexao — não aprovados (5 RF)
 - Telas da capacidade dados-e-conexao (não desenhadas) — ausentes (5 RF)
-- APP-P-09 — No computador (`web-app` em janela `expanded` ou maior, com mouse), como o membro força a  — a confirmar (1 RF)
-- APP-P-10 — Quando a tela avisa que o dado pode estar desatualizado, com conexão? — a confirmar (1 RF)
 - RF-APP-NAV-010 — Ordem dos destinos configurável e item "Mais" — alterado depois da aprovação (1 RF)
 - ADR-0038 (arquivo não encontrado) — ausente (1 RF)
 
@@ -43,7 +41,7 @@ Principais bloqueios:
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-10 | 0 / 15 | 0.0% | 8 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
+| 2026-12-10 | 0 / 15 | 0.0% | 6 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
 
 ## Rodadas de revisão
 

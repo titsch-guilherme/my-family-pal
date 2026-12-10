@@ -55,5 +55,5 @@ atualizado: 2026-12-10
 ## Perguntas
 
 1. ~~Expandir para um requisito genérico em `00-compartilhado`?~~ Feito na revisão r02: capacidade `dados-e-conexao`.
-2. Alternativa ao gesto no desktop: botão "Atualizar" na barra do topo a partir de `expanded` (APP-P-09, sugestão).
-3. Aviso de dado antigo só sem conexão ou após falha, sem aviso por idade com rede (APP-P-10, sugestão).
+2. Alternativa ao gesto no desktop: botão "Atualizar" na barra do topo a partir de `expanded` (APP-P-09, decidido em 2026-12-10).
+3. Aviso de dado antigo só sem conexão ou após falha, sem aviso por idade com rede (APP-P-10, decidido em 2026-12-10).

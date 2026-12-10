@@ -21,8 +21,8 @@ Membro adulto e dependente com conta vinculada.
 | ID | Título | Origem | Status |
 |---|---|---|---|
 | RF-APP-DADOS-001 | Abrir com o que está guardado e atualizar sozinho | INI-P-05 (r01 do `07-inicio`); ADR-0042; `RNF-DISP-007` | proposto |
-| RF-APP-DADOS-002 | Puxar para atualizar | revisão r02 do `00-compartilhado` (ADR-0042); [sugestão APP-P-09] | proposto |
-| RF-APP-DADOS-003 | Sem conexão: a tela continua legível | INI-P-05; ADR-0042; [sugestão APP-P-10] | proposto |
+| RF-APP-DADOS-002 | Puxar para atualizar | revisão r02 do `00-compartilhado` (ADR-0042); (decidido em 2026-12-10, APP-P-09) | proposto |
+| RF-APP-DADOS-003 | Sem conexão: a tela continua legível | INI-P-05; ADR-0042; (decidido em 2026-12-10, APP-P-10) | proposto |
 | RF-APP-DADOS-004 | Sem conexão: ações da família ficam indisponíveis | INI-P-05; ADR-0042 | proposto |
 | RF-APP-DADOS-005 | Preferências e trabalho em andamento sem conexão | ADR-0042; ADR-0038 (PR 14) | proposto |
 

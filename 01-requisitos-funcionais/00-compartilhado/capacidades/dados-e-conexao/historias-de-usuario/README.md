@@ -40,11 +40,11 @@ Cenário: Navegador
   E, depois de recarregar a página, os dados são buscados de novo (nada de saúde fica guardado no navegador)
 ```
 
-### RF-APP-DADOS-002 — Puxar para atualizar [sugestão APP-P-09]
+### RF-APP-DADOS-002 — Puxar para atualizar (decidido em 2026-12-10, APP-P-09)
 
 **Como** membro, **quero** puxar a tela para baixo para forçar a atualização, **para** ter certeza de que estou vendo o mais recente quando desconfio que algo está desatualizado.
 
-- Origem: revisão r02 do `00-compartilhado` (pedido do responsável em 2026-12-10, no ADR-0042); computador: [sugestão APP-P-09].
+- Origem: revisão r02 do `00-compartilhado` (pedido do responsável em 2026-12-10, no ADR-0042); computador: (decidido em 2026-12-10, APP-P-09).
 - Regras: `RN-APP-DADOS-003`.
 - Fluxo: `FL-APP-DADOS-02`.
 - Componentes: app-android, app-ios, web-app.
@@ -69,7 +69,7 @@ Cenário: Leitor de tela
   Então a tela oferece a ação "Atualizar" sem precisar do gesto de puxar
   E anuncia "Atualizado" quando termina
 
-Cenário: Computador [sugestão APP-P-09]
+Cenário: Computador (decidido em 2026-12-10, APP-P-09)
   Dado que o Guilherme usa o web-app numa janela expanded ou maior
   Então a TopBar das telas com dados mostra o botão "Atualizar"
   E tocar nele atualiza a tela como o gesto de puxar
@@ -86,11 +86,11 @@ Cenário: Tela de tarefa em andamento não tem puxar
   Então nada é atualizado e a sessão continua como está
 ```
 
-### RF-APP-DADOS-003 — Sem conexão: a tela continua legível [sugestão APP-P-10]
+### RF-APP-DADOS-003 — Sem conexão: a tela continua legível (decidido em 2026-12-10, APP-P-10)
 
 **Como** membro, **quero** continuar vendo minhas informações sem conexão e saber de quando elas são, **para** usar o app mesmo com rede ruim.
 
-- Origem: INI-P-05; ADR-0042; quando avisar: [sugestão APP-P-10].
+- Origem: INI-P-05; ADR-0042; quando avisar: (decidido em 2026-12-10, APP-P-10).
 - Regras: `RN-APP-DADOS-004`.
 - Componentes: app-android, app-ios, web-app.
 
@@ -108,7 +108,7 @@ Cenário: A conexão volta
   Quando a conexão volta
   Então a tela se atualiza sozinha e o aviso some
 
-Cenário: Com conexão, sem aviso de dado antigo [sugestão APP-P-10]
+Cenário: Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10)
   Dado que o Guilherme está com conexão e a atualização está em andamento
   Então a tela mostra só um indicador discreto de progresso no topo, sem texto
 ```

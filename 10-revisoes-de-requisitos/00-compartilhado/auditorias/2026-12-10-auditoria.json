@@ -3,7 +3,7 @@
   "titulo": "00-compartilhado",
   "sigla": "APP",
   "data": "2026-12-10",
-  "gerado_em": "2026-12-10T17:05:14",
+  "gerado_em": "2026-12-10T18:59:42",
   "total_rf": 15,
   "prontos": 0,
   "percentual": 0.0,
@@ -153,8 +153,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "APP-P-09"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -248,7 +248,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 3,
       "avisos": 1,
       "pronto": false
     },
@@ -275,8 +275,8 @@
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "APP-P-10"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -370,7 +370,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 3,
       "avisos": 1,
       "pronto": false
     },
@@ -1930,28 +1930,6 @@
       ]
     },
     {
-      "chave": "PQ:APP-P-09",
-      "tipo": "PQ",
-      "rotulo": "APP-P-09 — No computador (`web-app` em janela `expanded` ou maior, com mouse), como o membro força a ",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-APP-DADOS-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:APP-P-10",
-      "tipo": "PQ",
-      "rotulo": "APP-P-10 — Quando a tela avisa que o dado pode estar desatualizado, com conexão?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-APP-DADOS-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "RF:RF-APP-NAV-010",
       "tipo": "RF",
       "rotulo": "RF-APP-NAV-010 — Ordem dos destinos configurável e item \"Mais\"",
@@ -1986,8 +1964,8 @@
     },
     "PQ": {
       "total": 10,
-      "aprovado": 1,
-      "em_revisao": 9,
+      "aprovado": 3,
+      "em_revisao": 7,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 0,
@@ -2023,21 +2001,9 @@
   "falhas_por_check": {
     "Requisito aprovado": 6,
     "ADRs aprovados": 6,
-    "Tela desenhada": 15,
-    "Sem sugestão a confirmar": 2
+    "Tela desenhada": 15
   },
-  "pqs_abertas": [
-    {
-      "id": "APP-P-09",
-      "titulo": "No computador (`web-app` em janela `expanded` ou maior, com mouse), como o membro força a atualização, já que puxar a tela é um gesto de toque?",
-      "sugestao": "Botão \"Atualizar\" (ícone) na TopBar de toda tela com dados, a partir de `expanded`; no celular e no tablet, puxar para atualizar; o atalho de teclado do navegador (F5) recarrega a página como hoje"
-    },
-    {
-      "id": "APP-P-10",
-      "titulo": "Quando a tela avisa que o dado pode estar desatualizado, com conexão?",
-      "sugestao": "Só quando a última atualização falhou ou está sem conexão (\"Sem conexão, mostrando dados de {hora}\"); com conexão e atualização em andamento, um indicador discreto de progresso no topo, sem texto"
-    }
-  ],
+  "pqs_abertas": [],
   "adiadas": [],
   "avisos": [],
   "revisao_adiada": false,
@@ -2160,6 +2126,8 @@
     "PQ:APP-P-06": "decidida (registrada no módulo)",
     "PQ:APP-P-07": "decidida (registrada no módulo)",
     "PQ:APP-P-08": "decidida (registrada no módulo)",
+    "PQ:APP-P-09": "decidida (registrada no módulo)",
+    "PQ:APP-P-10": "decidida (registrada no módulo)",
     "RF:RF-APP-NAV-001": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-APP-NAV-002": "aprovado na rodada 2026-12-10-r01",
     "RF:RF-APP-NAV-003": "aprovado na rodada 2026-12-10-r02",
