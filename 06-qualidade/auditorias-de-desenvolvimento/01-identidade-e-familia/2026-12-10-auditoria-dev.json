@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-10T12:47:25",
-  "sha": "7b327aa",
+  "gerado_em": "2026-12-10T12:50:23",
+  "sha": "da12c81",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -409,7 +409,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-003.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -418,7 +418,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -427,7 +427,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -444,7 +444,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-003.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -587,7 +587,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-004.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -786,7 +786,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-005.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -795,7 +795,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -804,7 +804,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -813,7 +813,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -830,7 +830,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-005.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -874,7 +874,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-005.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -883,7 +883,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -892,7 +892,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -901,7 +901,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -1168,7 +1168,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -1177,7 +1177,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -1352,7 +1352,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -1361,7 +1361,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -1370,7 +1370,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -1534,7 +1534,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/shell/tests/app-shell.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -1551,7 +1551,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/shell/tests/app-shell.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -1755,7 +1755,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -1799,7 +1799,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -1808,7 +1808,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -1817,7 +1817,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -1826,7 +1826,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -1835,7 +1835,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -1844,7 +1844,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -1861,7 +1861,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -1905,7 +1905,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2121,7 +2121,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-011.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2130,7 +2130,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2139,7 +2139,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2148,7 +2148,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2157,7 +2157,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2166,7 +2166,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2175,7 +2175,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -2192,7 +2192,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-011.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2201,7 +2201,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2210,7 +2210,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2219,7 +2219,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -2445,7 +2445,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-001.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2454,7 +2454,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2472,7 +2472,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -2489,7 +2489,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-001.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2498,7 +2498,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2507,7 +2507,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2516,7 +2516,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -2533,7 +2533,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-001.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2750,7 +2750,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-familia-002.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2759,7 +2759,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2768,7 +2768,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2777,7 +2777,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -2794,7 +2794,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-familia-002.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2803,7 +2803,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2812,7 +2812,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2821,7 +2821,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -2838,7 +2838,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-familia-002.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2847,7 +2847,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2856,7 +2856,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -2865,7 +2865,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -3046,7 +3046,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-003.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3055,7 +3055,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3064,7 +3064,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3073,7 +3073,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -3090,7 +3090,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-003.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3299,7 +3299,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-004.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3308,7 +3308,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3317,7 +3317,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3326,7 +3326,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -3343,7 +3343,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-004.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3529,7 +3529,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-005.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3573,7 +3573,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-005.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3582,7 +3582,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3591,7 +3591,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3600,7 +3600,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -3785,7 +3785,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-006.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3794,7 +3794,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3803,7 +3803,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3812,7 +3812,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -3829,7 +3829,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-006.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3873,7 +3873,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-006.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -3917,7 +3917,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-006.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4101,7 +4101,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-007.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4110,7 +4110,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4119,7 +4119,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4128,7 +4128,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -4313,7 +4313,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-008.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4322,7 +4322,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4331,7 +4331,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4340,7 +4340,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -4357,7 +4357,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-008.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4366,7 +4366,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4375,7 +4375,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4384,7 +4384,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -4401,7 +4401,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-008.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4445,7 +4445,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-008.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4642,7 +4642,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-001.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4651,7 +4651,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4660,7 +4660,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4669,7 +4669,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -4686,7 +4686,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-001.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4695,7 +4695,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4730,7 +4730,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-001.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4921,7 +4921,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-membro-002.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -4930,7 +4930,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -5083,7 +5083,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-003.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -5100,7 +5100,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-003.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -5117,7 +5117,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-003.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -5267,7 +5267,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-004.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -5302,7 +5302,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-004.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -5337,7 +5337,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-004.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -5509,7 +5509,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-005.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -5544,7 +5544,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-005.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -5579,7 +5579,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-005.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -5614,7 +5614,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-005.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -5804,7 +5804,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-006.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -5813,7 +5813,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -5822,7 +5822,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -5831,7 +5831,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -6009,7 +6009,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-007.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6018,7 +6018,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6027,7 +6027,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6036,7 +6036,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -6053,7 +6053,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-007.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6062,7 +6062,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6071,7 +6071,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6080,7 +6080,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -6097,7 +6097,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-007.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6297,7 +6297,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-membro-008.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6306,7 +6306,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6315,7 +6315,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6324,7 +6324,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -6341,7 +6341,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-membro-008.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6350,7 +6350,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6359,7 +6359,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6368,7 +6368,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -6539,7 +6539,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-009.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6548,7 +6548,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6557,7 +6557,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6566,7 +6566,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -6583,7 +6583,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-009.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6627,7 +6627,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-009.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6823,7 +6823,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-010.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6832,7 +6832,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6841,7 +6841,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6850,7 +6850,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -6867,7 +6867,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-010.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -6911,7 +6911,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-010.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7100,7 +7100,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7109,7 +7109,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7118,7 +7118,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -7135,7 +7135,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7144,7 +7144,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7153,7 +7153,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -7240,7 +7240,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7249,7 +7249,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7258,7 +7258,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -7444,7 +7444,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-002.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7453,7 +7453,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7462,7 +7462,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -7479,7 +7479,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-002.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7514,7 +7514,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-002.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7705,7 +7705,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-003.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7714,7 +7714,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7723,7 +7723,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7732,7 +7732,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -7749,7 +7749,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-003.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7941,7 +7941,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -7976,7 +7976,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -8011,7 +8011,7 @@
               "componente": "id-fam",
               "nivel": "—",
               "teste": "N/A — recuperar o link após a instalação é do app (Install Referrer / área de transferência); o serviço só responde à prévia pelo token, já coberta em C01/C02",
-              "onde": "",
+              "onde": "—",
               "execucao": "—",
               "resultado": "—"
             },
@@ -8046,7 +8046,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -8081,7 +8081,7 @@
               "componente": "id-fam",
               "nivel": "—",
               "teste": "N/A — o roteamento é dos App Links/universal links por host de ambiente (assetlinks/AASA) e do link com o host do ambiente (C04); o serviço de cada ambiente só conhece os próprios convites",
-              "onde": "",
+              "onde": "—",
               "execucao": "—",
               "resultado": "—"
             },
@@ -8116,7 +8116,7 @@
               "componente": "id-fam",
               "nivel": "—",
               "teste": "N/A — a tela de aceite é do web-app; o serviço usa as mesmas rotas `GetInvitePreview`/`AcceptInvite` já cobertas em C01/C02",
-              "onde": "",
+              "onde": "—",
               "execucao": "—",
               "resultado": "—"
             },
@@ -8277,7 +8277,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-005.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -8294,7 +8294,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-005.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -8311,7 +8311,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-005.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -8504,7 +8504,7 @@
               "componente": "id-fam",
               "nivel": "integração (command + projetor + query, memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-006.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E2",
               "resultado": "passou"
             },
@@ -8513,7 +8513,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + cifra local)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-006.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E2",
               "resultado": "passou"
             },
@@ -8522,7 +8522,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E2",
               "resultado": "passou"
             },
@@ -8531,7 +8531,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (Gradle JVM)",
               "execucao": "E2",
               "resultado": "passou"
             },
@@ -8540,7 +8540,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E2",
               "resultado": "passou"
             }
@@ -8704,7 +8704,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-007.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -8713,7 +8713,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -8722,7 +8722,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -8731,7 +8731,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -8748,7 +8748,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-007.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -8932,7 +8932,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-008.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -8941,7 +8941,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -8950,7 +8950,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -8959,7 +8959,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -9132,7 +9132,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9141,7 +9141,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9150,7 +9150,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -9370,7 +9370,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-010.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9379,7 +9379,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9388,7 +9388,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9397,7 +9397,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -9414,7 +9414,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-010.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9423,7 +9423,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9432,7 +9432,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9441,7 +9441,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -9458,7 +9458,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-010.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9633,7 +9633,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9642,7 +9642,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9651,7 +9651,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -9668,7 +9668,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9677,7 +9677,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9686,7 +9686,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -9843,7 +9843,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-012.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9852,7 +9852,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9861,7 +9861,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -9870,7 +9870,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -10047,7 +10047,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-013.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -10056,7 +10056,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -10065,7 +10065,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -10074,7 +10074,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -10091,7 +10091,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-013.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -10100,7 +10100,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -10109,7 +10109,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -10118,7 +10118,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -10135,7 +10135,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-013.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -10144,7 +10144,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -10153,7 +10153,7 @@
               "componente": "and",
               "nivel": "unidade (ViewModel + gateway em memória)",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt`",
-              "onde": "",
+              "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -10162,7 +10162,7 @@
               "componente": "ios",
               "nivel": "unidade (modelo + gateway em memória)",
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift`",
-              "onde": "",
+              "onde": "Local (swift test, macOS)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -10310,7 +10310,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-014.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -10345,7 +10345,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-014.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -10380,7 +10380,7 @@
               "componente": "id-fam",
               "nivel": "unidade (handlers + DynamoDB em memória)",
               "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-014.test.ts`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             },
@@ -10533,7 +10533,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -10550,7 +10550,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -10567,7 +10567,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             }
@@ -10584,7 +10584,7 @@
               "componente": "web",
               "nivel": "unidade + UI (jsdom)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx`",
-              "onde": "",
+              "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
             }
