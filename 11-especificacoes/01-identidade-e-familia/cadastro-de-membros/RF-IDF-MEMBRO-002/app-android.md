@@ -7,8 +7,8 @@ rf: RF-IDF-MEMBRO-002
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: e5a005575c9f366b
-atualizado: 2026-12-09
+base: 88743fcf85100d11
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-MEMBRO-002 · app-android — Perfil do dependente
@@ -110,12 +110,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Conteúdo do perfil` | `54c88ad8b048b840` |
 | RN | `RN-IDF-MEMBRO-005` | `5d7b906bb180b129` |
 | Contrato | `codigo/contratos/family/queries/GetMemberProfile.v1.json` | `4c12e8e393560f1b` |
-| Tela | `identidade-e-familia/Dependente` | `2a7d5478e00f8102` |
+| Tela | `identidade-e-familia/Dependente` | `b95613b41e591c9c` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `b02205848c0fef54` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -138,3 +138,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Dependente` (2a7d5478→b95613b4) |
+| 2026-12-10 | status a atualizar → em implementação |  |

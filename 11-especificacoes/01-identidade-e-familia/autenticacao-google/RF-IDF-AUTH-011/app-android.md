@@ -7,8 +7,8 @@ rf: RF-IDF-AUTH-011
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: eb2a289c096be1d4
-atualizado: 2026-12-09
+base: 2f3222973546dfac
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-AUTH-011 · app-android — Aceitar Termos de Uso e Política de Privacidade no primeiro acesso
@@ -108,7 +108,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-AUTH-011` | `48b549b4b25bf456` |
 | Contrato | `codigo/contratos/family/commands/RegisterUserAccount.v1.json` | `3ea0e95221951c68` |
 | Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `d9f9324f04285dd2` |
-| Tela | `identidade-e-familia/Termos` | `0942bbe1f6ab1e14` |
+| Tela | `identidade-e-familia/Termos` | `8e122878645c8ee7` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
@@ -129,3 +129,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/commands/RegisterUserAccount.v1.json` (647f9c3c→3ea0e952) |
 | 2026-12-09 | status a atualizar → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/Termos` (0942bbe1→8e122878) |
+| 2026-12-10 | status a atualizar → em implementação |  |

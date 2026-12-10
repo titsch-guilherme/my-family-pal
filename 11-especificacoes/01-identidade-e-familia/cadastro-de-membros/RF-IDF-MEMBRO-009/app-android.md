@@ -7,8 +7,8 @@ rf: RF-IDF-MEMBRO-009
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 9658beb4f25b4a59
-atualizado: 2026-12-09
+base: 8c9b7d260debfc98
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-MEMBRO-009 · app-android — Editar nome de exibição
@@ -119,16 +119,16 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-MEMBRO-010` | `881088228745fc93` |
 | Contrato | `codigo/contratos/family/commands/UpdateMemberProfile.v1.json` | `7a060f738496c00f` |
 | Contrato | `codigo/contratos/family/events/MemberProfileUpdated.v1.json` | `22372e0e58dbbc79` |
-| Tela | `identidade-e-familia/Dependente` | `2a7d5478e00f8102` |
-| Tela | `identidade-e-familia/MembroPendente` | `84b2d0cec63cd196` |
-| Tela | `identidade-e-familia/PerfilAdulto` | `a16274fc6d1b8e61` |
+| Tela | `identidade-e-familia/Dependente` | `b95613b41e591c9c` |
+| Tela | `identidade-e-familia/MembroPendente` | `450bcbb1523d8417` |
+| Tela | `identidade-e-familia/PerfilAdulto` | `121f43ebed18001f` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `b02205848c0fef54` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -151,3 +151,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Dependente` (2a7d5478→b95613b4); Tela `identidade-e-familia/MembroPendente` (84b2d0ce→450bcbb1); Tela `identidade-e-familia/PerfilAdulto` (a16274fc→121f43eb) |
+| 2026-12-10 | status a atualizar → em implementação |  |

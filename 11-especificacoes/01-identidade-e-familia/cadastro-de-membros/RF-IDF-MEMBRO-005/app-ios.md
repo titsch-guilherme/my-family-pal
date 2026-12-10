@@ -7,8 +7,8 @@ rf: RF-IDF-MEMBRO-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 513813300ef272b4
-atualizado: 2026-12-09
+base: faad271c5ab9e376
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-MEMBRO-005 · app-ios — Uso do app pelo dependente com conta vinculada
@@ -121,7 +121,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `b02205848c0fef54` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -143,3 +143,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1) |
+| 2026-12-10 | status a atualizar → em implementação |  |

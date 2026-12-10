@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-INEXISTENTE-001
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-nao-encontrada]
 afeta: [landing-page]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # RF-LND-INEXISTENTE-001 — Página 404 própria com caminhos de volta

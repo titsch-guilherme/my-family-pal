@@ -7,8 +7,8 @@ rf: RF-IDF-FAMILIA-007
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: ffad18c42263c1cc
-atualizado: 2026-12-09
+base: 445cd606d289e2b7
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-FAMILIA-007 · app-ios — Remover perfil de dependente
@@ -113,12 +113,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-FAMILIA-008` | `dcb6808bca47ef07` |
 | Contrato | `codigo/contratos/family/commands/RemoveMember.v1.json` | `294d5a832793b4b2` |
 | Contrato | `codigo/contratos/family/events/MemberRemoved.v1.json` | `c6c9f3e88a6daaef` |
-| Tela | `identidade-e-familia/Dependente` | `2a7d5478e00f8102` |
+| Tela | `identidade-e-familia/Dependente` | `b95613b41e591c9c` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `b02205848c0fef54` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -141,3 +141,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-10 | base alterada; status implementada → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Dependente` (2a7d5478→b95613b4) |
+| 2026-12-10 | status a atualizar → implementada |  |

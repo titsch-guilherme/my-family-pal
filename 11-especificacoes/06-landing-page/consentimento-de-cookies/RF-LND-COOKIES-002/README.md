@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-COOKIES-002
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/consentimento-de-cookies]
 afeta: [landing-page]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # RF-LND-COOKIES-002 — Aceitar ou recusar com o mesmo esforço

@@ -3,7 +3,7 @@ id: ESP-LND
 status: gerado
 deriva_de: [01-requisitos-funcionais/06-landing-page, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app, landing-page]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # Specs de implementação — 06-landing-page

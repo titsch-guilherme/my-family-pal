@@ -2,7 +2,7 @@
 id: ESP-FILA-ID-FAM-LND
 status: gerado
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # Fila de `servico-identidade-familia` — 06-landing-page

@@ -7,8 +7,8 @@ rf: RF-IDF-FAMILIA-004
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 7f680816102612be
-atualizado: 2026-12-09
+base: a62b7129b5771572
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-FAMILIA-004 · app-android — Promover membro a administrador
@@ -113,13 +113,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-FAMILIA-005` | `b1359f86392d270e` |
 | Contrato | `codigo/contratos/family/commands/ChangeMemberRole.v1.json` | `c5357a6350380d02` |
 | Contrato | `codigo/contratos/family/events/MemberRoleChanged.v1.json` | `6ae7d9fe1b2c8f64` |
-| Tela | `identidade-e-familia/PerfilAdulto` | `a16274fc6d1b8e61` |
+| Tela | `identidade-e-familia/PerfilAdulto` | `121f43ebed18001f` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `b02205848c0fef54` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
 | Componente | `Sheet` | `893ee580fec3df97` |
@@ -140,3 +140,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/PerfilAdulto` (a16274fc→121f43eb) |
+| 2026-12-10 | status a atualizar → em implementação |  |

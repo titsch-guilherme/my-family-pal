@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-LND
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # Fila de `app-ios` — 06-landing-page
@@ -17,15 +17,15 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| Accordion | [Accordion/app-ios.md](../../00-design-system/Accordion/app-ios.md) | a fazer | pronta |
-| ActionDock | [ActionDock/app-ios.md](../../00-design-system/ActionDock/app-ios.md) | a fazer | pronta |
-| Banner | [Banner/app-ios.md](../../00-design-system/Banner/app-ios.md) | a fazer | pronta |
-| Button | [Button/app-ios.md](../../00-design-system/Button/app-ios.md) | a fazer | pronta |
-| Card | [Card/app-ios.md](../../00-design-system/Card/app-ios.md) | a fazer | pronta |
-| Checkbox | [Checkbox/app-ios.md](../../00-design-system/Checkbox/app-ios.md) | a fazer | pronta |
-| ConsentBanner | [ConsentBanner/app-ios.md](../../00-design-system/ConsentBanner/app-ios.md) | a fazer | pronta |
-| SiteFooter | [SiteFooter/app-ios.md](../../00-design-system/SiteFooter/app-ios.md) | a fazer | pronta |
-| SiteHeader | [SiteHeader/app-ios.md](../../00-design-system/SiteHeader/app-ios.md) | a fazer | pronta |
+| Accordion | [Accordion/app-ios.md](../../00-design-system/Accordion/app-ios.md) | obsoleta | pronta |
+| ActionDock | [ActionDock/app-ios.md](../../00-design-system/ActionDock/app-ios.md) | em implementação | pronta |
+| Banner | [Banner/app-ios.md](../../00-design-system/Banner/app-ios.md) | em implementação | pronta |
+| Button | [Button/app-ios.md](../../00-design-system/Button/app-ios.md) | em implementação | pronta |
+| Card | [Card/app-ios.md](../../00-design-system/Card/app-ios.md) | em implementação | pronta |
+| Checkbox | [Checkbox/app-ios.md](../../00-design-system/Checkbox/app-ios.md) | em implementação | pronta |
+| ConsentBanner | [ConsentBanner/app-ios.md](../../00-design-system/ConsentBanner/app-ios.md) | obsoleta | pronta |
+| SiteFooter | [SiteFooter/app-ios.md](../../00-design-system/SiteFooter/app-ios.md) | obsoleta | pronta |
+| SiteHeader | [SiteHeader/app-ios.md](../../00-design-system/SiteHeader/app-ios.md) | obsoleta | pronta |
 
 ## Requisitos
 

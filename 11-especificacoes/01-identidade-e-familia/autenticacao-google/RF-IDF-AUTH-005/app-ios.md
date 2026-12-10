@@ -7,8 +7,8 @@ rf: RF-IDF-AUTH-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 699294c4bf47a7fb
-atualizado: 2026-12-09
+base: a7b13696b9d9bc05
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-AUTH-005 · app-ios — Destino após o login
@@ -113,12 +113,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-AUTH-004` | `08cea709e135a000` |
 | RN | `RN-IDF-AUTH-005` | `fcdacab553983b0f` |
 | Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `d9f9324f04285dd2` |
-| Tela | `identidade-e-familia/CriarFamilia` | `ac2b175fd1365f2f` |
-| Tela | `identidade-e-familia/Login` | `72aeb84c9da191ae` |
+| Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` |
+| Tela | `identidade-e-familia/Login` | `5671854831596d38` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `Sheet` | `893ee580fec3df97` |
@@ -138,3 +138,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/CriarFamilia` (ac2b175f→1cebb4da); Tela `identidade-e-familia/Login` (72aeb84c→56718548) |
+| 2026-12-10 | status a atualizar → em implementação |  |

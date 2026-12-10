@@ -7,8 +7,8 @@ rf: RF-LND-LEGAL-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [web-app]
-base: 5697b412cecd7a1a
-atualizado: 2026-12-09
+base: 43b2dc8643beb1d7
+atualizado: 2026-12-10
 ---
 
 # RF-LND-LEGAL-002 · web-app — Termos de uso públicos
@@ -100,13 +100,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-LND-LEGAL-002` | `7a0b25a0327684b9` |
+| RF | `RF-LND-LEGAL-002` | `9bb65b1545043c11` |
 | Cenário | `Link do aceite no primeiro acesso` | `43263ff79cb0533e` |
 | Cenário | `Página pública` | `9d99aff137e10efd` |
 | RN | `RN-LND-LEGAL-001` | `2461e043000e6d44` |
 | RN | `RN-LND-LEGAL-002` | `02cfdaab2c3711b5` |
 | RN | `RN-LND-LEGAL-003` | `2518ec70b2b3c721` |
-| Tela | `landing-page/LandingPrivacidade` | `4b8f05e92d4adf3d` |
+| Tela | `landing-page/LandingPrivacidade` | `79274577d03c826b` |
 | Componente | `Accordion` | `630532d0a271b2d3` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -129,3 +129,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
+| 2026-12-10 | base alterada; status implementada → a atualizar | RF `RF-LND-LEGAL-002` (7a0b25a0→9bb65b15); Tela `landing-page/LandingPrivacidade` (4b8f05e9→79274577) |
+| 2026-12-10 | status a atualizar → implementada |  |

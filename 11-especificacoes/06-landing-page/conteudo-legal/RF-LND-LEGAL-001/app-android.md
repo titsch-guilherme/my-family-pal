@@ -7,8 +7,8 @@ rf: RF-LND-LEGAL-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [app-android]
-base: 46f1e5b1a8b59568
-atualizado: 2026-12-09
+base: 61924745fed06914
+atualizado: 2026-12-10
 ---
 
 # RF-LND-LEGAL-001 · app-android — Política de privacidade pública
@@ -104,7 +104,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-LND-LEGAL-001` | `8c73272371fe58fd` |
+| RF | `RF-LND-LEGAL-001` | `515c0febfbf1a1dd` |
 | Cenário | `Idiomas` | `e50d95c600398e9f` |
 | Cenário | `Mesmo comportamento em todos os ambientes` | `a46e1f99353ab011` |
 | Cenário | `Página pública` | `6e066d3cd08b6307` |
@@ -114,7 +114,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-LND-LEGAL-002` | `02cfdaab2c3711b5` |
 | RN | `RN-LND-LEGAL-003` | `2518ec70b2b3c721` |
 | RN | `RN-LND-LEGAL-007` | `c9f0b351242ca079` |
-| Tela | `landing-page/LandingPrivacidade` | `4b8f05e92d4adf3d` |
+| Tela | `landing-page/LandingPrivacidade` | `79274577d03c826b` |
 | Componente | `Accordion` | `630532d0a271b2d3` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -137,3 +137,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
+| 2026-12-10 | base alterada; status implementada → a atualizar | RF `RF-LND-LEGAL-001` (8c732723→515c0feb); Tela `landing-page/LandingPrivacidade` (4b8f05e9→79274577) |
+| 2026-12-10 | status a atualizar → implementada |  |

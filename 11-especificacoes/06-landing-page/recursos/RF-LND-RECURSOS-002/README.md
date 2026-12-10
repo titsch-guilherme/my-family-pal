@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-RECURSOS-002
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/recursos]
 afeta: [landing-page]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # RF-LND-RECURSOS-002 — Seção Família e convites

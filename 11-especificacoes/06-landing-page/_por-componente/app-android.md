@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-LND
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # Fila de `app-android` — 06-landing-page
@@ -17,15 +17,15 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| Accordion | [Accordion/app-android.md](../../00-design-system/Accordion/app-android.md) | a fazer | pronta |
-| ActionDock | [ActionDock/app-android.md](../../00-design-system/ActionDock/app-android.md) | a fazer | pronta |
-| Banner | [Banner/app-android.md](../../00-design-system/Banner/app-android.md) | a fazer | pronta |
-| Button | [Button/app-android.md](../../00-design-system/Button/app-android.md) | a fazer | pronta |
-| Card | [Card/app-android.md](../../00-design-system/Card/app-android.md) | a fazer | pronta |
-| Checkbox | [Checkbox/app-android.md](../../00-design-system/Checkbox/app-android.md) | a fazer | pronta |
-| ConsentBanner | [ConsentBanner/app-android.md](../../00-design-system/ConsentBanner/app-android.md) | a fazer | pronta |
-| SiteFooter | [SiteFooter/app-android.md](../../00-design-system/SiteFooter/app-android.md) | a fazer | pronta |
-| SiteHeader | [SiteHeader/app-android.md](../../00-design-system/SiteHeader/app-android.md) | a fazer | pronta |
+| Accordion | [Accordion/app-android.md](../../00-design-system/Accordion/app-android.md) | obsoleta | pronta |
+| ActionDock | [ActionDock/app-android.md](../../00-design-system/ActionDock/app-android.md) | em implementação | pronta |
+| Banner | [Banner/app-android.md](../../00-design-system/Banner/app-android.md) | em implementação | pronta |
+| Button | [Button/app-android.md](../../00-design-system/Button/app-android.md) | em implementação | pronta |
+| Card | [Card/app-android.md](../../00-design-system/Card/app-android.md) | em implementação | pronta |
+| Checkbox | [Checkbox/app-android.md](../../00-design-system/Checkbox/app-android.md) | em implementação | pronta |
+| ConsentBanner | [ConsentBanner/app-android.md](../../00-design-system/ConsentBanner/app-android.md) | obsoleta | pronta |
+| SiteFooter | [SiteFooter/app-android.md](../../00-design-system/SiteFooter/app-android.md) | obsoleta | pronta |
+| SiteHeader | [SiteHeader/app-android.md](../../00-design-system/SiteHeader/app-android.md) | obsoleta | pronta |
 
 ## Requisitos
 

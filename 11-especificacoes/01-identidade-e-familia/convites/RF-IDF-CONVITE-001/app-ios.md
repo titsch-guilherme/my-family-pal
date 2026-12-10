@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: e41ac55b93642d0a
-atualizado: 2026-12-09
+base: ce279e3d7710542f
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-CONVITE-001 · app-ios — Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)
@@ -128,14 +128,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-003` | `4d55e34b38dfcebe` |
 | Contrato | `codigo/contratos/family/commands/AddDependent.v1.json` | `ec0b850ec2956441` |
 | Contrato | `codigo/contratos/family/commands/CreateInvite.v1.json` | `d0743132c43a4cd1` |
-| Tela | `identidade-e-familia/Convite` | `c3c345d238ac2367` |
+| Tela | `identidade-e-familia/Convite` | `f077822522bd4ad3` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -158,3 +158,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Convite` (c3c345d2→f0778225) |
+| 2026-12-10 | status a atualizar → em implementação |  |

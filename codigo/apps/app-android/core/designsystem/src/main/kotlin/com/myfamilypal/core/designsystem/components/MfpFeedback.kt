@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
@@ -51,6 +52,7 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -238,6 +240,10 @@ private fun FieldError(text: String, modifier: Modifier = Modifier) {
  * Campo de texto: rótulo sempre visível acima (13 sp 700; o exemplo nunca o substitui), "(opcional)" quando for o
  * caso, 48 dp de altura, borda de `border-control` e foco `border-focus`. O erro substitui a ajuda no mesmo lugar, diz
  * como corrigir e é anunciado. `unit` mostra a unidade dentro do campo, à direita, e entra no nome acessível.
+ *
+ * Envio pelo teclado (Field, "Envio pelo teclado"): com `onSubmit`, a tecla de envio do teclado dispara a ação
+ * principal da tela, como o toque no botão; a tecla mostra `imeAction` ("Concluído" por padrão; `ImeAction.Next`
+ * em formulários longos, onde só o último campo envia). Quem chama só envia se os valores forem válidos.
  */
 @Composable
 fun MfpField(
@@ -256,6 +262,8 @@ fun MfpField(
     unit: String? = null,
     leadingIcon: ImageVector? = null,
     trailing: (@Composable () -> Unit)? = null,
+    onSubmit: (() -> Unit)? = null,
+    imeAction: ImeAction = if (onSubmit != null) ImeAction.Done else ImeAction.Default,
 ) {
     val c = MfpTheme.colors
     Column(modifier.fillMaxWidth()) {
@@ -290,7 +298,13 @@ fun MfpField(
                 MfpFieldKind.Search -> KeyboardOptions(keyboardType = KeyboardType.Text)
                 MfpFieldKind.Text -> KeyboardOptions(capitalization = KeyboardCapitalization.Words)
                 MfpFieldKind.LongText -> KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
-            },
+            }.copy(imeAction = imeAction),
+            keyboardActions = if (onSubmit == null) KeyboardActions.Default else KeyboardActions(
+                onDone = { onSubmit() },
+                onGo = { onSubmit() },
+                onSend = { onSubmit() },
+                onSearch = { onSubmit() },
+            ),
             shape = RoundedCornerShape(12.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 unfocusedContainerColor = if (readOnly) c.bgSubtle else c.bgSurface,

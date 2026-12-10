@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-ESPERA-006
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/lista-de-espera]
 afeta: [landing-page]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # RF-LND-ESPERA-006 — Fim do modo lista de espera e retenção da inscrição

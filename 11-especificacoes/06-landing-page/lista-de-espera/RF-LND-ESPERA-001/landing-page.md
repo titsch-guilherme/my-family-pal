@@ -7,8 +7,8 @@ rf: RF-LND-ESPERA-001
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/lista-de-espera/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: 3a9b06df63da5ade
-atualizado: 2026-12-08
+base: 193b79996988831c
+atualizado: 2026-12-10
 ---
 
 # RF-LND-ESPERA-001 · landing-page — Modo lista de espera no lugar dos selos das lojas
@@ -115,14 +115,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-LND-ESPERA-001` | `975d8e4cb4680e1c` |
+| RF | `RF-LND-ESPERA-001` | `71ce81524c5bfb64` |
 | Cenário | `Entrar continua disponível` | `57fe466a3a18ec5f` |
 | Cenário | `Hero no modo lista de espera` | `bb3bc5ac8df6f7bd` |
 | Cenário | `Troca de modo sem mudar o conteúdo` | `d5bf48c7aa54ca72` |
 | RN | `RN-LND-ESPERA-001` | `25d69edca01765f3` |
 | RN | `RN-LND-ESPERA-002` | `b7515baabf3639bc` |
-| Tela | `landing-page/LandingInicio` | `31f9e42945d3774f` |
-| Tela | `landing-page/LandingRecursos` | `41ddf95fb745f0e9` |
+| Tela | `landing-page/LandingInicio` | `ee0f9928865469c4` |
+| Tela | `landing-page/LandingRecursos` | `01d85fc04a690b43` |
 | Componente | `Accordion` | `630532d0a271b2d3` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -136,7 +136,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Composer` | `87b07821f778a31d` |
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `ConsentBanner` | `96b2177a2d454a24` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MealCard` | `9641d3c1801d0c47` |
@@ -162,3 +162,5 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-08 | status a fazer → implementada | Claude (thread do projeto) |
+| 2026-12-10 | base alterada; status implementada → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); RF `RF-LND-ESPERA-001` (975d8e4c→71ce8152); Tela `landing-page/LandingInicio` (31f9e429→ee0f9928); Tela `landing-page/LandingRecursos` (41ddf95f→01d85fc0) |
+| 2026-12-10 | status a atualizar → implementada |  |

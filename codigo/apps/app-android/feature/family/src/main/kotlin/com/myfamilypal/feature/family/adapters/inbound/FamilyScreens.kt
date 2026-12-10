@@ -176,6 +176,7 @@ fun AddMemberRoute(viewModel: AddMemberViewModel = hiltViewModel()) {
             placeholder = stringResource(R.string.add_placeholder),
             help = stringResource(R.string.common_name_help),
             maxLength = NAME_MAX_LENGTH,
+            onSubmit = { if (form.valid && !busy) viewModel.submit() },
         )
         MfpCheckboxCard(stringResource(R.string.add_dependent), form.dependent, viewModel::setDependent, description = stringResource(R.string.add_dependent_help))
         if (form.dependent) {
@@ -217,6 +218,7 @@ fun CreateFamilyRoute(viewModel: CreateFamilyViewModel = hiltViewModel()) {
                     onValueChange = viewModel::setName,
                     help = stringResource(R.string.create_name_help),
                     maxLength = NAME_MAX_LENGTH,
+                    onSubmit = { if (!busy && FamilyRules.isValidName(name.orEmpty())) viewModel.create() },
                 )
                 MfpBanner(stringResource(R.string.create_invite_body), title = stringResource(R.string.create_invite_title))
                 if (error != null) MfpBanner(errorText(error) ?: stringResource(R.string.create_error), tone = MfpTone.Danger)

@@ -7,8 +7,8 @@ rf: RF-IDF-FAMILIA-003
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 0e6b63051d238243
-atualizado: 2026-12-09
+base: f825993b2799ab71
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-FAMILIA-003 · app-ios — Nome da família
@@ -115,14 +115,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-FAMILIA-004` | `751a1cd166b2d585` |
 | Contrato | `codigo/contratos/family/commands/RenameFamily.v1.json` | `99e662feb161bfe3` |
 | Contrato | `codigo/contratos/family/events/FamilyRenamed.v1.json` | `a5c6fe3c8c6d18fd` |
-| Tela | `identidade-e-familia/CriarFamilia` | `ac2b175fd1365f2f` |
-| Tela | `identidade-e-familia/Familia` | `10c217d27ca396e3` |
+| Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` |
+| Tela | `identidade-e-familia/Familia` | `15eae8104de9b7f2` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -146,3 +146,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/CriarFamilia` (ac2b175f→1cebb4da); Tela `identidade-e-familia/Familia` (10c217d2→15eae810) |
+| 2026-12-10 | status a atualizar → em implementação |  |

@@ -41,12 +41,13 @@ import com.myfamilypal.core.designsystem.components.MfpTopBar
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.feature.family.R
 import com.myfamilypal.feature.family.application.FamilyUseCases
+import com.myfamilypal.feature.family.domain.FamilyRules
 import com.myfamilypal.feature.family.domain.NAME_MAX_LENGTH
-import kotlinx.coroutines.flow.Flow
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlinx.coroutines.flow.Flow
 
 // Peças compartilhadas pelas telas de família: efeitos, moldura, diálogos de nome e de confirmação.
 
@@ -156,7 +157,16 @@ internal fun NameDialog(
         onDismiss = onDismiss,
         busy = busy,
     ) {
-        MfpField(label = label, value = value, onValueChange = { value = it }, help = help(value.trim().ifEmpty { "…" }), error = errorText(error), maxLength = NAME_MAX_LENGTH)
+        MfpField(
+            label = label,
+            value = value,
+            onValueChange = { value = it },
+            help = help(value.trim().ifEmpty { "…" }),
+            error = errorText(error),
+            maxLength = NAME_MAX_LENGTH,
+            // Envio pelo teclado: "Concluído" salva, como o botão; nome inválido não envia nada.
+            onSubmit = { if (!busy && FamilyRules.isValidName(value)) onSave(value) },
+        )
     }
 }
 

@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-015
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: dce6652e44d2885a
-atualizado: 2026-12-09
+base: 0df24a51552f81a3
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-CONVITE-015 · web-app — Compartilhar convite no web-app
@@ -114,12 +114,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Navegador sem compartilhamento do sistema` | `da8cce46de5bdd79` |
 | RN | `RN-IDF-CONVITE-005` | `f731c2078bb1d55e` |
 | Contrato | `codigo/contratos/family/commands/CreateInvite.v1.json` | `d0743132c43a4cd1` |
-| Tela | `identidade-e-familia/Compartilhar` | `b84918dbea9ec030` |
+| Tela | `identidade-e-familia/Compartilhar` | `c245e18cce07c180` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -141,3 +141,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-10 | base alterada; status implementada → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Compartilhar` (b84918db→c245e18c) |
+| 2026-12-10 | status a atualizar → implementada |  |

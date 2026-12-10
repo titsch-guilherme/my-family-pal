@@ -7,8 +7,8 @@ rf: RF-LND-IDIOMA-002
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/idioma-e-regiao/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: d749ba91ff5351a0
-atualizado: 2026-12-08
+base: be567173d4eaa60c
+atualizado: 2026-12-10
 ---
 
 # RF-LND-IDIOMA-002 · landing-page — Idioma da primeira visita
@@ -117,7 +117,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-LND-IDIOMA-002` | `a22ff1bede066c3d` |
+| RF | `RF-LND-IDIOMA-002` | `5a1af0ea8dc3867d` |
 | Cenário | `Endereço com idioma explícito` | `3fb7bcbcf8d5d75b` |
 | Cenário | `Endereço sem idioma, navegador em inglês` | `1cea5c65a8e47b41` |
 | Cenário | `Endereço sem idioma, navegador em português` | `a609bf283d57eb31` |
@@ -126,7 +126,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-LND-IDIOMA-001` | `61030b3ac2a66959` |
 | RN | `RN-LND-IDIOMA-004` | `fd7571da904b491a` |
 | RN | `RN-LND-IDIOMA-005` | `a1a91b0c2cc9bb9b` |
-| Tela | `landing-page/LandingInicio` | `31f9e42945d3774f` |
+| Tela | `landing-page/LandingInicio` | `ee0f9928865469c4` |
 | Componente | `Accordion` | `630532d0a271b2d3` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -140,7 +140,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Composer` | `87b07821f778a31d` |
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `ConsentBanner` | `96b2177a2d454a24` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MealCard` | `9641d3c1801d0c47` |
@@ -165,3 +165,5 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-08 | status a fazer → implementada | Claude (thread do projeto) |
+| 2026-12-10 | base alterada; status implementada → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); RF `RF-LND-IDIOMA-002` (a22ff1be→5a1af0ea); Tela `landing-page/LandingInicio` (31f9e429→ee0f9928) |
+| 2026-12-10 | status a atualizar → implementada |  |

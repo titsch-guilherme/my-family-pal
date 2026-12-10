@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-IDIOMA-001
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/idioma-e-regiao]
 afeta: [landing-page]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # RF-LND-IDIOMA-001 — Todo o conteúdo em en-US e pt-BR

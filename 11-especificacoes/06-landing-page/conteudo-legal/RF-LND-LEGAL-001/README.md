@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-LEGAL-001
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal]
 afeta: [app-android, app-ios, web-app, landing-page]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # RF-LND-LEGAL-001 — Política de privacidade pública

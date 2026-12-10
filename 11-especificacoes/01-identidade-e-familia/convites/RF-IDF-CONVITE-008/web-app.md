@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-008
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: 80b2b04ff8009a73
-atualizado: 2026-12-09
+base: e9739e79ed3eaf50
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-CONVITE-008 · web-app — Gerar novo convite após expirar
@@ -113,14 +113,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-012` | `b7bb1a56aa1b48c3` |
 | Contrato | `codigo/contratos/family/commands/RenewInvite.v1.json` | `a54a456a1fb9ed47` |
 | Contrato | `codigo/contratos/family/events/InviteCreated.v1.json` | `df66881664bfc5c7` |
-| Tela | `identidade-e-familia/MembroPendente` | `84b2d0cec63cd196` |
+| Tela | `identidade-e-familia/MembroPendente` | `450bcbb1523d8417` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `b02205848c0fef54` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
 | Componente | `Sheet` | `893ee580fec3df97` |
@@ -141,3 +141,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-10 | base alterada; status implementada → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/MembroPendente` (84b2d0ce→450bcbb1) |
+| 2026-12-10 | status a atualizar → implementada |  |

@@ -7,8 +7,8 @@ rf: RF-IDF-MEMBRO-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: e2b43a10aa631a4d
-atualizado: 2026-12-09
+base: 6883c4e6e7be38a2
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-MEMBRO-001 · web-app — Adicionar dependente (com aviso ao marcar "dependente", proposto)
@@ -122,8 +122,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/family/commands/AddDependent.v1.json` | `ec0b850ec2956441` |
 | Contrato | `codigo/contratos/family/events/DependentAdded.v1.json` | `f4c34692b21243cc` |
 | Contrato | `codigo/contratos/family/events/MemberJoined.v1.json` | `007709ef73a7b995` |
-| Tela | `identidade-e-familia/Convite` | `c3c345d238ac2367` |
-| Tela | `identidade-e-familia/Dependente` | `2a7d5478e00f8102` |
+| Tela | `identidade-e-familia/Convite` | `f077822522bd4ad3` |
+| Tela | `identidade-e-familia/Dependente` | `b95613b41e591c9c` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -131,7 +131,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `b02205848c0fef54` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -156,3 +156,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Convite` (c3c345d2→f0778225); Tela `identidade-e-familia/Dependente` (2a7d5478→b95613b4) |
+| 2026-12-10 | status a atualizar → em implementação |  |

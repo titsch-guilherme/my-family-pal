@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-014
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 6d070bc4c93fa64d
-atualizado: 2026-12-09
+base: 964aa8f0992c3270
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-CONVITE-014 · app-ios — Convite de vínculo de conta Google a perfil de dependente
@@ -124,15 +124,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/family/commands/AcceptInvite.v1.json` | `e1b297f5a9fd0c31` |
 | Contrato | `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` | `7ce058333fc92f14` |
 | Contrato | `codigo/contratos/family/events/AccountLinkedToMember.v1.json` | `3738b24f5a6c202f` |
-| Tela | `identidade-e-familia/AceitarConvite` | `7ac20c1407b91dbd` |
-| Tela | `identidade-e-familia/Dependente` | `2a7d5478e00f8102` |
+| Tela | `identidade-e-familia/AceitarConvite` | `d67a1e89ba0e1c49` |
+| Tela | `identidade-e-familia/Dependente` | `b95613b41e591c9c` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `b02205848c0fef54` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -156,3 +156,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/AceitarConvite` (7ac20c14→d67a1e89); Tela `identidade-e-familia/Dependente` (2a7d5478→b95613b4) |
+| 2026-12-10 | status a atualizar → em implementação |  |

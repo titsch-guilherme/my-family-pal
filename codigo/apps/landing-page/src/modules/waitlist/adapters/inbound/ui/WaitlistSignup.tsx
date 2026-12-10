@@ -70,6 +70,7 @@ export function WaitlistSignup({ locale, policyHref, idPrefix, ariaLabel, onJoin
             type="email"
             autoComplete="email"
             inputMode="email"
+            enterKeyHint="send"
             placeholder={t.placeholder}
             value={email}
             onChange={(event) => setEmail(event.currentTarget.value)}

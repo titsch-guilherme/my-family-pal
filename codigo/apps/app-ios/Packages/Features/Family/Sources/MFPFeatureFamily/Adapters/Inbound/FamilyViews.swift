@@ -84,6 +84,8 @@ struct AddMemberView: View {
                 Text(T.commonName).font(MfpFont.label)
                 TextField(T.addPlaceholder, text: $model.name)
                     .textFieldStyle(.roundedBorder)
+                    .submitLabel(.done)
+                    .onSubmit { submit() }
                     .onChange(of: model.name) { _, v in if v.count > nameMaxLength { model.name = String(v.prefix(nameMaxLength)) } }
                 Text(T.commonNameHelp).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary)
             }
@@ -103,19 +105,23 @@ struct AddMemberView: View {
                 MfpBanner(T.addAdultNoteBody, title: T.addAdultNoteTitle)
             }
             MfpButton(model.busy ? T.addSubmitting : model.dependent ? T.addSubmitDependent : T.addSubmitAdult,
-                      busy: model.busy, large: true, systemImage: model.dependent ? nil : "square.and.arrow.up") {
-                Task {
-                    switch await model.submit() {
-                    case .shared(let request): share = request
-                    case .dependent(let id): onDependentCreated(id)
-                    case nil: break
-                    }
-                }
-            }
+                      busy: model.busy, large: true, systemImage: model.dependent ? nil : "square.and.arrow.up") { submit() }
             .disabled(!model.valid)
         }
         .navigationTitle(T.addTitle)
         .sheet(item: $share, onDismiss: { dismiss() }) { ShareInviteSheet(request: $0) }
+    }
+
+    /// The main action, from the button or the keyboard's return key (Field, "Envio pelo teclado").
+    private func submit() {
+        guard model.valid, !model.busy else { return }
+        Task {
+            switch await model.submit() {
+            case .shared(let request): share = request
+            case .dependent(let id): onDependentCreated(id)
+            case nil: break
+            }
+        }
     }
 }
 
@@ -140,6 +146,8 @@ struct CreateFamilyView: View {
                 VStack(alignment: .leading, spacing: MfpSpace.s1) {
                     Text(T.createNameLabel).font(MfpFont.label)
                     TextField(T.createNameLabel, text: $model.name).textFieldStyle(.roundedBorder)
+                        .submitLabel(.done)
+                        .onSubmit { if FamilyRules.isValidName(model.name), !model.busy { Task { await model.create() } } }
                     Text(T.createNameHelp).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary)
                 }
                 MfpBanner(T.createInviteBody, title: T.createInviteTitle)

@@ -59,6 +59,13 @@ private struct NameDialog: ViewModifier {
             .onChange(of: isPresented) { _, shown in if shown { value = initial } }
             .alert(title, isPresented: $isPresented) {
                 TextField(T.commonName, text: $value)
+                    .submitLabel(.done)
+                    // Return saves, like the Save button; an invalid name sends nothing (Field, "Envio pelo teclado").
+                    .onSubmit {
+                        guard FamilyRules.isValidName(value) else { return }
+                        isPresented = false
+                        Task { _ = await save(String(value.prefix(nameMaxLength))) }
+                    }
                 Button(T.commonSave) { Task { _ = await save(String(value.prefix(nameMaxLength))) } }
                     .disabled(!FamilyRules.isValidName(value))
                 Button(T.commonCancel, role: .cancel) {}

@@ -7,8 +7,8 @@ rf: RF-IDF-FAMILIA-008
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: 8960fafb90874ee5
-atualizado: 2026-12-09
+base: 3b4cde3f4e0be06e
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-FAMILIA-008 · web-app — Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`)
@@ -120,13 +120,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-FAMILIA-011` | `0671181a6632a238` |
 | Contrato | `codigo/contratos/family/commands/LeaveFamily.v1.json` | `fbc1f421ad05e4ad` |
 | Contrato | `codigo/contratos/family/events/MemberLeft.v1.json` | `1879332691fb9709` |
-| Tela | `identidade-e-familia/PerfilAdulto` | `a16274fc6d1b8e61` |
+| Tela | `identidade-e-familia/PerfilAdulto` | `121f43ebed18001f` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `b02205848c0fef54` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
 | Componente | `Sheet` | `893ee580fec3df97` |
@@ -147,3 +147,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/PerfilAdulto` (a16274fc→121f43eb) |
+| 2026-12-10 | status a atualizar → em implementação |  |

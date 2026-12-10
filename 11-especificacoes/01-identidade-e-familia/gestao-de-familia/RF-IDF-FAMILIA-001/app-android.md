@@ -7,8 +7,8 @@ rf: RF-IDF-FAMILIA-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 68250d07fc0f8b28
-atualizado: 2026-12-09
+base: 61e8163ec77d000d
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-FAMILIA-001 · app-android — Criar a primeira família
@@ -117,11 +117,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/family/commands/CreateFamily.v1.json` | `b2a4155066766cc1` |
 | Contrato | `codigo/contratos/family/events/FamilyCreated.v1.json` | `168e3bfc0be588d6` |
 | Contrato | `codigo/contratos/family/events/MemberJoined.v1.json` | `007709ef73a7b995` |
-| Tela | `identidade-e-familia/CriarFamilia` | `ac2b175fd1365f2f` |
+| Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `Sheet` | `893ee580fec3df97` |
@@ -141,3 +141,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/CriarFamilia` (ac2b175f→1cebb4da) |
+| 2026-12-10 | status a atualizar → em implementação |  |

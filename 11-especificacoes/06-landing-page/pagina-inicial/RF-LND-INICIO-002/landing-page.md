@@ -7,8 +7,8 @@ rf: RF-LND-INICIO-002
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: 5440a661999be1f8
-atualizado: 2026-12-08
+base: 621f078ee33fa8a2
+atualizado: 2026-12-10
 ---
 
 # RF-LND-INICIO-002 · landing-page — Proposta de valor e chamada principal (hero)
@@ -126,7 +126,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-LND-INICIO-007` | `97891c865a6b1062` |
 | RN | `RN-LND-INICIO-008` | `870723dc1830654c` |
 | RN | `RN-LND-INICIO-010` | `abae1b3dbc65bbe4` |
-| Tela | `landing-page/LandingInicio` | `31f9e42945d3774f` |
+| Tela | `landing-page/LandingInicio` | `ee0f9928865469c4` |
 | Componente | `Accordion` | `630532d0a271b2d3` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -140,7 +140,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Composer` | `87b07821f778a31d` |
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `ConsentBanner` | `96b2177a2d454a24` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MealCard` | `9641d3c1801d0c47` |
@@ -165,3 +165,5 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-08 | status a fazer → implementada | Claude (thread do projeto) |
+| 2026-12-10 | base alterada; status implementada → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `landing-page/LandingInicio` (31f9e429→ee0f9928) |
+| 2026-12-10 | status a atualizar → implementada |  |

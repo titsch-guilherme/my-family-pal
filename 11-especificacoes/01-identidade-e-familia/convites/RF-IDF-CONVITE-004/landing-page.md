@@ -7,7 +7,7 @@ rf: RF-IDF-CONVITE-004
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [landing-page]
-base: 8ff5a6821b0328b2
+base: e6d7f138af5667cb
 atualizado: 2026-12-10
 ---
 
@@ -119,8 +119,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-006` | `731fdeb4cbf85be1` |
 | RN | `RN-IDF-CONVITE-018` | `4e2b9fc8e8eabb51` |
 | Contrato | `codigo/contratos/family/queries/GetInvitePreview.v1.json` | `80234b6d0ef06489` |
-| Tela | `identidade-e-familia/AceitarConvite` | `7ac20c1407b91dbd` |
-| Tela | `identidade-e-familia/ConviteWeb` | `63aff9d332d8db16` |
+| Tela | `identidade-e-familia/AceitarConvite` | `d67a1e89ba0e1c49` |
+| Tela | `identidade-e-familia/ConviteWeb` | `e3096ba4b8f4b38e` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -144,3 +144,5 @@ Falta: o roteamento do CloudFront (`/invite/*` → `/invite/index.html`) e os un
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-10 | status a fazer → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/AceitarConvite` (7ac20c14→d67a1e89); Tela `identidade-e-familia/ConviteWeb` (63aff9d3→e3096ba4) |
+| 2026-12-10 | status a atualizar → em implementação |  |

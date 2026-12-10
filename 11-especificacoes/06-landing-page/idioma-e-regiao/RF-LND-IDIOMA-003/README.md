@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-IDIOMA-003
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/idioma-e-regiao]
 afeta: [landing-page]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # RF-LND-IDIOMA-003 — Trocar o idioma na mesma página

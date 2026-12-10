@@ -7,8 +7,8 @@ rf: RF-IDF-AUTH-007
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: eaa89fcbfe2e4803
-atualizado: 2026-12-09
+base: 713b6ae314ea4c67
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-AUTH-007 · app-ios — Login cancelado ou com falha
@@ -92,7 +92,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-IDF-AUTH-007` | `e5bc9b765db9be4f` |
 | Cenário | `Falha de rede ou do provedor` | `01f778e0b72421ee` |
 | Cenário | `Usuário cancela a tela do Google` | `f1b3f76599939cb2` |
-| Tela | `identidade-e-familia/Login` | `72aeb84c9da191ae` |
+| Tela | `identidade-e-familia/Login` | `5671854831596d38` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` |
@@ -111,3 +111,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/Login` (72aeb84c→56718548) |
+| 2026-12-10 | status a atualizar → em implementação |  |

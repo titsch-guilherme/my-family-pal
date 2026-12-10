@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-LEGAL-003
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal]
 afeta: [servico-identidade-familia, landing-page]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # RF-LND-LEGAL-003 — Versão e data de vigência dos textos legais

@@ -7,8 +7,8 @@ rf: RF-LND-LEGAL-005
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: 9b911959f1855f05
-atualizado: 2026-12-08
+base: da766c33d62d6c15
+atualizado: 2026-12-10
 ---
 
 # RF-LND-LEGAL-005 · landing-page — Endereços legais estáveis para apps e lojas
@@ -107,8 +107,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Endereços publicados` | `57706086966c2f02` |
 | Cenário | `Indexação` | `1bbd087126e73380` |
 | RN | `RN-LND-LEGAL-006` | `7a338e9d89ed2470` |
-| Tela | `landing-page/LandingExcluirConta` | `df3d19e240f7468b` |
-| Tela | `landing-page/LandingPrivacidade` | `4b8f05e92d4adf3d` |
+| Tela | `landing-page/LandingExcluirConta` | `617fa1551cdc48ab` |
+| Tela | `landing-page/LandingPrivacidade` | `79274577d03c826b` |
 | Componente | `Accordion` | `630532d0a271b2d3` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -135,3 +135,5 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-08 | status a fazer → implementada | Claude (thread do projeto) |
+| 2026-12-10 | base alterada; status implementada → a atualizar | Tela `landing-page/LandingExcluirConta` (df3d19e2→617fa155); Tela `landing-page/LandingPrivacidade` (4b8f05e9→79274577) |
+| 2026-12-10 | status a atualizar → implementada |  |

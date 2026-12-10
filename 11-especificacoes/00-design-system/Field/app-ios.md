@@ -7,7 +7,7 @@ componente_ds: Field
 componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/Field]
 afeta: [app-ios]
-base: dcd7aad485e54dcb
+base: 24d2ca5dc2fae035
 atualizado: 2026-12-10
 ---
 
@@ -44,7 +44,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -52,6 +52,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 <!-- manual:inicio -->
 `MfpField` em `Feedback.swift`: rótulo sempre visível acima (13 pt 700) e "(opcional)", 48 pt, cantos de 12 pt, borda `border-control`/`border-focus` (2 pt)/`danger-fg`, ajuda substituída pelo erro com ícone, somente leitura e desativado em `bg-subtle`, `kind` (texto, nome, inteiro, decimal, e-mail, texto longo com 3–8 linhas) com teclado e `textContentType`, unidade dentro do campo e no nome acessível, ícone à esquerda e limite de caracteres.
 Falta: data (`DatePicker`), seleção (`Picker(.menu)`), formatação por idioma de números e teste de UI.
+Envio pelo teclado (2026-12-10): `MfpField(submitLabel:onSubmit:)`; as telas de criar família, adicionar membro e o diálogo de nome usam `.submitLabel(.done)` + `.onSubmit`. A barra do teclado para `.decimalPad` fica para quando houver campo numérico.
+
 <!-- manual:fim -->
 
 ## Histórico
@@ -60,3 +62,5 @@ Falta: data (`DatePicker`), seleção (`Picker(.menu)`), formatação por idioma
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
 | 2026-12-10 | status a fazer → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1) |
+| 2026-12-10 | status a atualizar → em implementação |  |

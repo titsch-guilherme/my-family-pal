@@ -7,7 +7,7 @@ componente_ds: Field
 componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/Field]
 afeta: [app-android]
-base: dcd7aad485e54dcb
+base: 24d2ca5dc2fae035
 atualizado: 2026-12-10
 ---
 
@@ -44,7 +44,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -52,6 +52,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 <!-- manual:inicio -->
 `MfpField` em `MfpFeedback.kt`: rótulo sempre visível acima (13 sp 700) com "(opcional)", 48 dp, `radius-md`, bordas `border-control`/`border-focus`/`danger-fg`, ajuda substituída pelo erro com ícone, somente leitura e desativado, `kind` (texto, inteiro, decimal, e-mail, busca, texto longo), unidade dentro do campo (`unit`, também no nome acessível) e ícone à esquerda.
 Falta: variantes data (`DatePicker`) e seleção (`ExposedDropdownMenuBox`), formatação por idioma de números e teste de UI instrumentado.
+Envio pelo teclado (2026-12-10): `MfpField(onSubmit, imeAction)`; com `onSubmit`, a tecla mostra "Concluído" (`ImeAction.Done`) e dispara a ação principal; criar família, adicionar membro e o diálogo de nome usam.
+
 <!-- manual:fim -->
 
 ## Histórico
@@ -60,3 +62,5 @@ Falta: variantes data (`DatePicker`) e seleção (`ExposedDropdownMenuBox`), for
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
 | 2026-12-10 | status a fazer → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1) |
+| 2026-12-10 | status a atualizar → em implementação |  |

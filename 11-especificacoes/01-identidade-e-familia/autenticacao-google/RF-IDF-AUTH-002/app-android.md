@@ -7,8 +7,8 @@ rf: RF-IDF-AUTH-002
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 77e5b278053d6117
-atualizado: 2026-12-09
+base: c1d40fd1a60a7b20
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-AUTH-002 · app-android — Tela de introdução
@@ -95,13 +95,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IDF-AUTH-002` | `d419b6c8bc2aade8` |
+| RF | `RF-IDF-AUTH-002` | `a026694830f5b0cb` |
 | Cenário | `Conteúdo da introdução` | `24a6e90fa46da14d` |
 | Cenário | `Não há outros meios de entrada` | `48027e31d5da5602` |
 | RN | `RN-IDF-AUTH-001` | `bd6e07f9746474f5` |
 | RN | `RN-IDF-AUTH-008` | `28ce40c144227371` |
 | RN | `RN-IDF-AUTH-011` | `48b549b4b25bf456` |
-| Tela | `identidade-e-familia/Login` | `72aeb84c9da191ae` |
+| Tela | `identidade-e-familia/Login` | `5671854831596d38` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` |
@@ -120,3 +120,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | RF `RF-IDF-AUTH-002` (d419b6c8→a0266948); Tela `identidade-e-familia/Login` (72aeb84c→56718548) |
+| 2026-12-10 | status a atualizar → em implementação |  |

@@ -7,8 +7,8 @@ rf: RF-LND-LEGAL-003
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: 48cd0e2ea7563fb8
-atualizado: 2026-12-08
+base: 23b22eca274b589c
+atualizado: 2026-12-10
 ---
 
 # RF-LND-LEGAL-003 · landing-page — Versão e data de vigência dos textos legais
@@ -106,7 +106,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Versão visível` | `fcf26fa8f05ab3f1` |
 | RN | `RN-LND-LEGAL-003` | `2518ec70b2b3c721` |
 | RN | `RN-LND-LEGAL-004` | `0bd0a257c01cec67` |
-| Tela | `landing-page/LandingPrivacidade` | `4b8f05e92d4adf3d` |
+| Tela | `landing-page/LandingPrivacidade` | `79274577d03c826b` |
 | Componente | `Accordion` | `630532d0a271b2d3` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -131,3 +131,5 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-08 | status a fazer → implementada | Claude (thread do projeto) |
+| 2026-12-10 | base alterada; status implementada → a atualizar | Tela `landing-page/LandingPrivacidade` (4b8f05e9→79274577) |
+| 2026-12-10 | status a atualizar → implementada |  |

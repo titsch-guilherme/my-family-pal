@@ -92,6 +92,13 @@ export function NameDialog(props: {
   }, [props.open, props.initial]);
   const valid = isValidName(value);
   const code = problemCode(props.error);
+  const save = async () => {
+    if (!valid || busy) return;
+    setBusy(true);
+    const ok = await props.onSave(value);
+    setBusy(false);
+    if (ok) props.onClose();
+  };
   return (
     <Dialog
       open={props.open}
@@ -104,16 +111,7 @@ export function NameDialog(props: {
           <Button variant="text" onClick={props.onClose} disabled={busy}>
             {t.common.cancel}
           </Button>
-          <Button
-            busy={busy}
-            disabled={!valid || busy}
-            onClick={async () => {
-              setBusy(true);
-              const ok = await props.onSave(value);
-              setBusy(false);
-              if (ok) props.onClose();
-            }}
-          >
+          <Button busy={busy} disabled={!valid || busy} onClick={() => void save()}>
             {t.common.save}
           </Button>
         </>
@@ -126,6 +124,13 @@ export function NameDialog(props: {
         onChange={(event) => setValue(event.target.value)}
         help={props.help(value.trim() || '…')}
         error={code ? (code === 'invalid-name' ? t.common.nameInvalid : t.common.network) : undefined}
+        enterKeyHint="done"
+        // Field "Envio pelo teclado": Enter saves, like the dialog's main button; an invalid name sends nothing.
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
+          event.preventDefault();
+          void save();
+        }}
         data-autofocus
       />
     </Dialog>

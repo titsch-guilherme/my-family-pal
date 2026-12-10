@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-LEGAL-005
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal]
 afeta: [app-android, app-ios, web-app, landing-page]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # RF-LND-LEGAL-005 — Endereços legais estáveis para apps e lojas

@@ -61,7 +61,7 @@ export function CreateFamilyPage() {
           if (result.ok) navigate(routes.home.root(), { replace: true, state: { familyCreated: true } });
         }}
       >
-        <Field label={t.create.nameLabel} value={value} maxLength={NAME_MAX_LENGTH} onChange={(event) => setName(event.target.value)} help={t.create.nameHelp} />
+        <Field label={t.create.nameLabel} value={value} maxLength={NAME_MAX_LENGTH} onChange={(event) => setName(event.target.value)} help={t.create.nameHelp} enterKeyHint="done" />
         <Banner tone="info" title={t.create.inviteTitle}>
           {t.create.inviteBody}
         </Banner>

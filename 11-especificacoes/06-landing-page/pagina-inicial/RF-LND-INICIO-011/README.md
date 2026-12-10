@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-INICIO-011
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial]
 afeta: [landing-page]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # RF-LND-INICIO-011 — Rodapé

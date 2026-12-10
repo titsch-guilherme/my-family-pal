@@ -7,8 +7,8 @@ componente_ds: Field
 componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/Field]
 afeta: [web-app]
-base: dcd7aad485e54dcb
-atualizado: 2026-12-08
+base: 24d2ca5dc2fae035
+atualizado: 2026-12-10
 ---
 
 # Field · web-app
@@ -44,13 +44,15 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
 
 <!-- manual:inicio -->
 Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+Envio pelo teclado (2026-12-10): `Field` repassa `enterKeyHint`; formulários curtos usam `enterKeyHint="done"` dentro de `<form>` (Enter envia) e o diálogo de nome salva no Enter (`onKeyDown`), sem enviar nome inválido.
+
 <!-- manual:fim -->
 
 ## Histórico
@@ -59,3 +61,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
 | 2026-12-08 | status a fazer → em implementação | Claude (thread Guilherme) |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1) |
+| 2026-12-10 | status a atualizar → em implementação |  |

@@ -66,6 +66,7 @@ export function AddMemberPage() {
           autoComplete="off"
           onChange={(event) => setName(event.target.value)}
           help={t.common.nameHelpRequired}
+          enterKeyHint="done"
           data-autofocus
         />
         <Checkbox card label={t.add.dependent} description={t.add.dependentHelp} checked={dependent} onChange={(event) => setDependent(event.target.checked)} />

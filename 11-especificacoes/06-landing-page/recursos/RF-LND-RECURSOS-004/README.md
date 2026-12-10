@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-RECURSOS-004
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/recursos]
 afeta: [landing-page]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # RF-LND-RECURSOS-004 — Seção Saúde e exercícios

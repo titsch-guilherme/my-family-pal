@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-002
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: cc1f0d5e7139c11e
-atualizado: 2026-12-09
+base: 38504515118215cb
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-CONVITE-002 · app-android — Compartilhar convite pela folha nativa
@@ -125,15 +125,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-006` | `731fdeb4cbf85be1` |
 | Contrato | `codigo/contratos/family/commands/CreateInvite.v1.json` | `d0743132c43a4cd1` |
 | Contrato | `codigo/contratos/family/events/InviteCreated.v1.json` | `df66881664bfc5c7` |
-| Tela | `identidade-e-familia/Compartilhar` | `b84918dbea9ec030` |
-| Tela | `identidade-e-familia/Convite` | `c3c345d238ac2367` |
+| Tela | `identidade-e-familia/Compartilhar` | `c245e18cce07c180` |
+| Tela | `identidade-e-familia/Convite` | `f077822522bd4ad3` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -158,3 +158,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Compartilhar` (b84918db→c245e18c); Tela `identidade-e-familia/Convite` (c3c345d2→f0778225) |
+| 2026-12-10 | status a atualizar → em implementação |  |

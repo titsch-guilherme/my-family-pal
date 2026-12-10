@@ -7,8 +7,8 @@ rf: RF-LND-ESPERA-002
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/lista-de-espera/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: 43773ed93956c126
-atualizado: 2026-12-08
+base: 435fa84931e640ed
+atualizado: 2026-12-10
 ---
 
 # RF-LND-ESPERA-002 · landing-page — Inscrever o e-mail
@@ -124,7 +124,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-LND-ESPERA-002` | `2cee9a18ecc23918` |
+| RF | `RF-LND-ESPERA-002` | `af3fef520121d382` |
 | Cenário | `E-mail inválido` | `b63ddf36ad198005` |
 | Cenário | `E-mail já inscrito` | `0af77f99e11e01dc` |
 | Cenário | `Falha ao enviar` | `3a4df64933c942b0` |
@@ -135,9 +135,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-LND-ESPERA-009` | `3bda6ab83f4dd288` |
 | Contrato | `codigo/contratos/waitlist/commands/JoinWaitlist.v1.json` | `0174eefb880ff7a7` |
 | Contrato | `codigo/contratos/waitlist/events/WaitlistSignupRequested.v1.json` | `593cc21066cdf2b4` |
-| Tela | `landing-page/LandingInicio` | `31f9e42945d3774f` |
-| Tela | `landing-page/LandingListaDeEspera` | `64871ea4ea77c7f1` |
-| Tela | `landing-page/LandingRecursos` | `41ddf95fb745f0e9` |
+| Tela | `landing-page/LandingInicio` | `ee0f9928865469c4` |
+| Tela | `landing-page/LandingListaDeEspera` | `43e2afb4d9dc8d48` |
+| Tela | `landing-page/LandingRecursos` | `01d85fc04a690b43` |
 | Componente | `Accordion` | `630532d0a271b2d3` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -151,7 +151,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Composer` | `87b07821f778a31d` |
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `ConsentBanner` | `96b2177a2d454a24` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MealCard` | `9641d3c1801d0c47` |
@@ -177,3 +177,5 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-08 | status a fazer → implementada | Claude (thread do projeto) |
+| 2026-12-10 | base alterada; status implementada → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); RF `RF-LND-ESPERA-002` (2cee9a18→af3fef52); Tela `landing-page/LandingInicio` (31f9e429→ee0f9928); Tela `landing-page/LandingListaDeEspera` (64871ea4→43e2afb4); Tela `landing-page/LandingRecursos` (41ddf95f→01d85fc0) |
+| 2026-12-10 | status a atualizar → implementada |  |

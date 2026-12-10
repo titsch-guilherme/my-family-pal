@@ -7,8 +7,8 @@ rf: RF-IDF-AUTH-009
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: 959064678003fd89
-atualizado: 2026-12-09
+base: 650d0cf45b43527b
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-AUTH-009 · web-app — Login no web-app
@@ -105,7 +105,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Mesma regra de destino` | `162ef0250b38b3f6` |
 | RN | `RN-IDF-AUTH-002` | `ed5e6982b5f26e31` |
 | Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `d9f9324f04285dd2` |
-| Tela | `identidade-e-familia/Login` | `72aeb84c9da191ae` |
+| Tela | `identidade-e-familia/Login` | `5671854831596d38` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` |
@@ -124,3 +124,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/Login` (72aeb84c→56718548) |
+| 2026-12-10 | status a atualizar → em implementação |  |

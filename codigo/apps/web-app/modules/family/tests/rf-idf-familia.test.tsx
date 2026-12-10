@@ -70,6 +70,26 @@ describe('RF-IDF-FAMILIA-003 Nome da família', () => {
     fireEvent.click(await button('Salvar'));
     await waitFor(() => expect(family(state).name).toBe('Casa Silva'));
   });
+  it('[RF-IDF-FAMILIA-003] C01 Enter no campo salva, como o botão (Field: envio pelo teclado)', async () => {
+    const { state } = await renderFamily('/family');
+    fireEvent.click(await button('Renomear a família'));
+    const field = await screen.findByLabelText('Nome');
+    expect(field.getAttribute('enterkeyhint')).toBe('done');
+    fireEvent.change(field, { target: { value: 'Casa Souza' } });
+    fireEvent.keyDown(field, { key: 'Enter' });
+    await waitFor(() => expect(family(state).name).toBe('Casa Souza'));
+  });
+
+  it('[RF-IDF-FAMILIA-003] C02 Enter com nome inválido não envia nada', async () => {
+    const { state } = await renderFamily('/family');
+    const before = family(state).name;
+    fireEvent.click(await button('Renomear a família'));
+    const field = await screen.findByLabelText('Nome');
+    fireEvent.change(field, { target: { value: '   ' } });
+    fireEvent.keyDown(field, { key: 'Enter' });
+    expect(await screen.findByRole('dialog')).toBeTruthy();
+    expect(family(state).name).toBe(before);
+  });
 });
 
 describe('RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção', () => {
