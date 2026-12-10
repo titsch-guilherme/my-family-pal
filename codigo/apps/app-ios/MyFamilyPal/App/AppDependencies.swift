@@ -40,8 +40,11 @@ final class AppDependencies {
     let workouts: WorkoutsModule
     let goals: GoalsModule
     let assistant: AssistantModule
+    /// Link aberto ao iniciar (testes E2E com os adaptadores simulados): no simulador o link universal de convite
+    /// abre no Safari, porque o domínio do ambiente não é verificado (ADR-0044).
+    private let launchLink: URL?
 
-    init(config: AppConfig, session inner: any SessionProvider, useFakes: Bool) {
+    init(config: AppConfig, session inner: any SessionProvider, useFakes: Bool, persona: String = "admin", launchLink: URL? = nil) {
         let router = AppRouter()
         let session = AppSession(inner: inner) { await router.sessionEnded() }
         self.config = config
@@ -49,11 +52,12 @@ final class AppDependencies {
         self.telemetry = NoopTelemetry()
         self.cache = InMemoryCacheStore()
         self.router = router
+        self.launchLink = launchLink
         self.apiClient = APIClient(baseURL: config.baseURL, middlewares: .standard(session: session))
 
         let environment = config.environment
-        account = useFakes ? .fake(session: session, environment: environment) : AccountModule(client: apiClient, session: session, environment: environment)
-        family = useFakes ? .fake(session: session, environment: environment) : FamilyModule(client: apiClient, session: session, environment: environment)
+        account = useFakes ? .fake(session: session, environment: environment, persona: persona) : AccountModule(client: apiClient, session: session, environment: environment)
+        family = useFakes ? .fake(session: session, environment: environment, persona: persona) : FamilyModule(client: apiClient, session: session, environment: environment)
         home = HomeModule()
         foods = FoodsModule()
         recipes = RecipesModule()
@@ -70,7 +74,9 @@ final class AppDependencies {
         let info = { (key: String) in (bundle.object(forInfoDictionaryKey: key) as? String) ?? "" }
         let useFakes = info("MFPUseFakes") == "YES"
         guard !useFakes, let domain = URL(string: info("MFPAuthDomain")), domain.host() != nil else {
-            return AppDependencies(config: config, session: InMemorySessionProvider(defaultsKey: "mfp.session.user"), useFakes: true)
+            return AppDependencies(config: config, session: InMemorySessionProvider(defaultsKey: "mfp.session.user"), useFakes: true,
+                                   persona: useFakes ? launchArgument("mfp.persona") ?? "admin" : "admin",
+                                   launchLink: useFakes ? launchArgument("mfp.link").flatMap { URL(string: $0) } : nil)
         }
         let cognito = CognitoConfig(domain: domain, clientId: info("MFPAuthClientId"), redirectURI: info("MFPAuthRedirectURI"))
         let session = CognitoSessionProvider(config: cognito, endpoint: HTTPTokenEndpoint(config: cognito),
@@ -79,10 +85,22 @@ final class AppDependencies {
         return AppDependencies(config: config, session: session, useFakes: false)
     }
 
+    /// Argumentos de lançamento dos testes E2E (Maestro, ADR-0044), lidos só com os adaptadores em memória:
+    /// `mfp.persona` (`admin` ou `nova`) e `mfp.link` (link de convite). Aceita `-chave valor`, `chave=valor` e `chave valor`.
+    static func launchArgument(_ key: String, arguments: [String] = ProcessInfo.processInfo.arguments) -> String? {
+        for (i, arg) in arguments.enumerated() {
+            let bare = arg.hasPrefix("-") ? String(arg.drop { $0 == "-" }) : arg
+            if bare.hasPrefix(key + "=") { return String(bare.dropFirst(key.count + 1)) }
+            if bare == key, i + 1 < arguments.count { return arguments[i + 1] }
+        }
+        return UserDefaults.standard.string(forKey: key)
+    }
+
     /// Primeira tela: introdução sem sessão; com sessão, o destino da conta (RF-IDF-AUTH-005/-006).
     func launch() async {
         guard !router.launched else { return }
         router.go(to: await session.currentSession() == nil ? .intro : .accountStart)
+        if let launchLink { handle(url: launchLink) }
     }
 
     func handle(url: URL) {

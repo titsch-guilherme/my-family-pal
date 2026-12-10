@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+# Testes de captura nativos do iOS (swift-snapshot-testing, ADR-0044) no simulador.
+#
+#   scripts/snapshots.sh <pasta_saida> <junit_saida>
+#
+# Roda as suítes *SnapshotTests dos pacotes de features (Family, Account) com `xcodebuild test`, grava as imagens
+# ios-<id do roteiro>-<tamanho>[-escuro].png em <pasta_saida> e um JUnit em <junit_saida> com os nomes dos testes
+# (que citam os RFs). Simulador: $MFP_IOS_DEVICE (nome ou UDID); senão, o primeiro iPhone ligado; senão, o primeiro
+# iPhone disponível. Use o simulador em português (Brasil).
+set -euo pipefail
+
+[ $# -eq 2 ] || { echo "uso: $0 <pasta_saida> <junit_saida>" >&2; exit 2; }
+SAIDA=$(mkdir -p "$1" && cd "$1" && pwd)
+JUNIT=$2
+RAIZ=$(cd "$(dirname "$0")/.." && pwd)
+
+DEVICE=${MFP_IOS_DEVICE:-}
+if [ -z "$DEVICE" ]; then
+  DEVICE=$(xcrun simctl list devices booted -j | python3 -I -c '
+import json, sys
+ds = [d for r in json.load(sys.stdin)["devices"].values() for d in r if d["name"].startswith("iPhone") and "Duo" not in d["name"]]
+print(ds[0]["udid"] if ds else "")')
+fi
+if [ -z "$DEVICE" ]; then
+  DEVICE=$(xcrun simctl list devices available -j | python3 -I -c '
+import json, sys
+ds = [d for r in json.load(sys.stdin)["devices"].values() for d in r if d["name"].startswith("iPhone")]
+print(ds[-1]["udid"] if ds else "")')
+fi
+[ -n "$DEVICE" ] || { echo "nenhum simulador de iPhone encontrado" >&2; exit 1; }
+case "$DEVICE" in
+  *-*-*-*-*) DEST="id=$DEVICE" ;;
+  *) DEST="platform=iOS Simulator,name=$DEVICE" ;;
+esac
+
+TMP=$(mktemp -d "${TMPDIR:-/tmp}/mfp-snapshots.XXXXXX")
+trap 'rm -rf "$TMP"' EXIT
+STATUS=0
+RESULTADOS=()
+for PACOTE in Family Account; do
+  ESQUEMA="MFPFeature$PACOTE"
+  BUNDLE="$TMP/$PACOTE.xcresult"
+  echo "▶ $ESQUEMA ($DEST)"
+  ( cd "$RAIZ/Packages/Features/$PACOTE" && \
+    TEST_RUNNER_MFP_SNAPSHOTS_DIR="$SAIDA" xcodebuild test -quiet \
+      -scheme "$ESQUEMA" -destination "$DEST" \
+      -only-testing "${ESQUEMA}Tests/${PACOTE}SnapshotTests" \
+      -derivedDataPath "$TMP/dd-$PACOTE" -resultBundlePath "$BUNDLE" ) || STATUS=$?
+  [ -d "$BUNDLE" ] && RESULTADOS+=("$BUNDLE")
+done
+
+# JUnit a partir dos .xcresult: um <testcase> por teste, com o nome de exibição (que cita os RFs).
+python3 -I - "$JUNIT" "${RESULTADOS[@]}" <<'PY'
+import json, subprocess, sys
+from xml.sax.saxutils import quoteattr, escape
+
+saida, bundles = sys.argv[1], sys.argv[2:]
+casos = []
+
+def visitar(no, suite):
+    tipo = no.get("nodeType")
+    if tipo == "Test Suite":
+        suite = no.get("name", suite)
+    if tipo == "Test Case":
+        falhas = [f.get("name", "") for f in no.get("children", []) if f.get("nodeType") == "Failure Message"]
+        dur = no.get("durationInSeconds", 0) or 0
+        casos.append((suite, no.get("name", ""), no.get("result", ""), falhas, dur))
+        return
+    for f in no.get("children", []):
+        visitar(f, suite)
+
+for b in bundles:
+    out = subprocess.run(["xcrun", "xcresulttool", "get", "test-results", "tests", "--path", b],
+                         capture_output=True, text=True, check=True).stdout
+    for no in json.loads(out).get("testNodes", []):
+        visitar(no, "")
+
+falhou = sum(1 for c in casos if c[2] == "Failed")
+pulou = sum(1 for c in casos if c[2] == "Skipped")
+with open(saida, "w", encoding="utf-8") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+    f.write(f'<testsuites name="ios-snapshots" tests="{len(casos)}" failures="{falhou}" skipped="{pulou}">\n')
+    f.write(f'  <testsuite name="ios-snapshots" tests="{len(casos)}" failures="{falhou}" skipped="{pulou}">\n')
+    for suite, nome, res, falhas, dur in casos:
+        f.write(f'    <testcase classname={quoteattr(suite)} name={quoteattr(nome)} time="{dur:.3f}"')
+        if res == "Failed":
+            f.write(f'>\n      <failure message={quoteattr("; ".join(falhas)[:500])}>{escape(chr(10).join(falhas))}</failure>\n    </testcase>\n')
+        elif res == "Skipped":
+            f.write('>\n      <skipped/>\n    </testcase>\n')
+        else:
+            f.write('/>\n')
+    f.write('  </testsuite>\n</testsuites>\n')
+print(f"{len(casos)} teste(s), {falhou} falha(s); JUnit em {saida}")
+PY
+
+echo "capturas: $(ls "$SAIDA"/ios-*.png 2>/dev/null | wc -l | tr -d ' ') em $SAIDA"
+exit $STATUS

@@ -266,9 +266,9 @@ def carregar_testes(mod: str) -> dict:
 # ------------------------------------------------------------------ capturas
 
 def aderencia(mod: str) -> dict:
-    """Resultado do comparar-design.cjs, com o limiar da config.json (`aderencia_minima`, padrão 0,75)."""
+    """Resultado do comparar-design.cjs, com o limiar da config.json (`aderencia_minima`, padrão 0,95)."""
     a = ler_json(f"{pasta_mod(mod)}/aderencia-design.json", {"comparacoes": []})
-    a["limiar"] = float(config(mod).get("aderencia_minima", a.get("limiar", 0.75)))
+    a["limiar"] = float(config(mod).get("aderencia_minima", a.get("limiar", 0.95)))
     for c in a["comparacoes"]:
         c["status"] = "ok" if c["aderencia"] >= a["limiar"] else "abaixo"
     return a
@@ -351,8 +351,8 @@ def importar_capturas(mod: str, pasta: str, plat: str, origem: str, dados: str) 
     n, ignoradas = 0, []
     for arq in sorted(glob.glob(os.path.join(pasta, "**", "*"), recursive=True)):
         ext = os.path.splitext(arq)[1].lower()
-        if not os.path.isfile(arq) or ext not in EXT_MIDIA:
-            continue
+        if not os.path.isfile(arq) or ext not in EXT_MIDIA or f"{os.sep}intermediates{os.sep}" in arq:
+            continue   # build/intermediates: cópias internas do Roborazzi (as imagens valem em build/outputs)
         stem = os.path.splitext(os.path.basename(arq))[0]
         m = casar_roteiro(stem, plat, itens)
         if not m:
@@ -658,7 +658,7 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
     CAPS_ARQ.update(caps_por_arq)
     href = lambda arq: f"{midia_rel}/{arq}"
     design_rel = midia_rel[: -len("midia")] + "design" if midia_rel.endswith("midia") else "design"
-    ader = d.get("aderencia") or {"limiar": 0.75, "comparacoes": []}
+    ader = d.get("aderencia") or {"limiar": 0.95, "comparacoes": []}
     cmp_arq = {c["arquivo"]: c for c in ader["comparacoes"]}
     n_ok_d = sum(1 for c in ader["comparacoes"] if c["aderencia"] >= ader["limiar"])
     media_d = (sum(c["aderencia"] for c in ader["comparacoes"]) / len(ader["comparacoes"])) if ader["comparacoes"] else 0
@@ -675,9 +675,9 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
         return (f'<div class="trio {cls}" data-p="{esc(c["plataforma"])}" data-st="{cls}"><div class="trio-cab"><b>{esc(leg)}</b>'
                 f'<span class="nota {cls}">{c["aderencia"]:.0%}</span>'
                 f'<span class="barra"><i style="width:{c["aderencia"] * 100:.0f}%"></i><em style="left:{ader["limiar"] * 100:.0f}%"></em></span>'
-                f'<span class="muted">estrutura {c["ssim"]:.0%} · cor {c["cor"]:.0%} · <a href="{esc(rr.rel_link(c["prototipo"], saida_dir))}?state={esc(c.get("estado", ""))}&amp;size={esc(c.get("tamanho", ""))}">protótipo</a></span></div>'
-                f'<div class="trio-imgs">{fig(f"{design_rel}/{c["prototipo_img"]}", "Protótipo (05-design)")}'
-                f'{fig(href(c["arquivo"]), "Implementação")}{fig(f"{design_rel}/{c["diff_img"]}", "Diferenças")}</div></div>')
+                f'<span class="muted">estrutura {c["ssim"]:.0%} · cobertura {c.get("cobertura", 1):.0%} (falta {c.get("falta", 0):.0%}, sobra {c.get("sobra", 0):.0%}) · cor {c["cor"]:.0%} · <a href="{esc(rr.rel_link(c["prototipo"], saida_dir))}?state={esc(c.get("estado", ""))}&amp;size={esc(c.get("tamanho", ""))}">protótipo</a></span></div>'
+                f'<div class="trio-imgs">{fig(design_rel + "/" + c["prototipo_img"], "Protótipo (05-design)")}'
+                f'{fig(href(c["arquivo"]), "Implementação")}{fig(design_rel + "/" + c["diff_img"], "Diferenças")}</div></div>')
     chaves = [c["chave"] for c in d["rfs"][0]["checks"]] if d["rfs"] else []
     rot_curto = {"requisito": "Requisito", "specs": "Specs", "registro": "Registro", "criterios": "Critérios",
                  "status_teste": "Status", "base": "Base", "execucao": "Testes", "visual": "Capturas", "design": "Design"}
@@ -696,7 +696,7 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
                f'<div class="kpi"><b>{res["cenarios_ok"]}/{res["cenarios"]}</b><span>cenários Gherkin com teste passando em todas as plataformas</span></div>'
                f'<div class="kpi"><b>{tot_t["passou"]}</b><span>testes passaram ({tot_t["falhou"]} falharam, {tot_t["pulou"]} pulados) em {len(d["suites"])} suítes</span></div>'
                f'<div class="kpi"><b>{n_ok_d}/{len(ader["comparacoes"])}</b><span>capturas com aderência ao protótipo ≥ {ader["limiar"]:.0%} (média {media_d:.0%})</span></div>'
-               f'<div class="kpi"><b>{len(d["capturas"])}</b><span>capturas e vídeos ({", ".join(f"{ROTULO_PLAT[p]} {sum(1 for c in d["capturas"] if c["plataforma"] == p)}" for p in ROTULO_PLAT)})</span></div>'
+               f'<div class="kpi"><b>{len(d["capturas"])}</b><span>capturas e vídeos ({", ".join(ROTULO_PLAT[p] + " " + str(sum(1 for c in d["capturas"] if c["plataforma"] == p)) for p in ROTULO_PLAT)})</span></div>'
                '</div>')
     out.append('<nav class="tabs"><button class="on" data-aba="matriz">Visão geral</button><button data-aba="rfs">RFs e histórias</button>'
                '<button data-aba="galeria-aba">Capturas e vídeos</button><button data-aba="design">Design × implementação</button><button data-aba="testes">Execuções de teste</button>'
@@ -820,7 +820,7 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
     # --- Design × implementação
     out.append(f'<section class="aba" id="design"><h2>Aderência ao protótipo aprovado</h2>'
                f'<p>Cada captura da implementação ao lado do protótipo de <code>05-design/telas</code> no mesmo estado, tamanho e tema, '
-               f'com o mapa de diferenças (vermelho: regiões que divergem). Limiar mínimo: <b>{ader["limiar"]:.0%}</b> '
+               f'com o mapa de diferenças (vermelho: estrutura divergente; laranja: sobra na implementação; azul: falta em relação ao protótipo). Limiar mínimo: <b>{ader["limiar"]:.0%}</b> '
                f'(<code>aderencia_minima</code> na <code>config.json</code> do módulo). {n_ok_d} de {len(ader["comparacoes"])} acima; média {media_d:.0%}.</p>'
                f'<p class="muted">Método: {esc(ader.get("metodo", ""))}. Gerado por <code>{PASTA}/_ferramentas/comparar-design.cjs</code>.</p>'
                '<div class="filtros"><button class="on" data-dp="todas">Todas</button>'
@@ -855,7 +855,8 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
                '<li><b>Testes</b>: nesta auditoria, os testes que citam o RF rodaram em cada componente e passaram.</li>'
                '<li><b>Capturas</b>: cada tela do RF tem captura em cada plataforma de interface do RF.</li>'
                f'<li><b>Design</b>: cada captura tem aderência ao protótipo aprovado de pelo menos {ader["limiar"]:.0%} '
-               '(70% estrutura, SSIM da luminância; 30% cor, histogramas RGB).</li></ol>'
+               'medida só no conteúdo, sem o fundo igual nas duas imagens (50% estrutura, SSIM da luminância; 30% cobertura: componentes que faltam ou sobram; '
+               '20% cor). No mapa de diferenças: vermelho = estrutura divergente, laranja = sobra na implementação, azul = falta.</li></ol>'
                '<p>Verde: ok · amarelo: parcial · vermelho: falta · cinza: não se aplica. “Não iniciado”: sem registro e sem teste executado.</p>'
                '<p>As capturas vêm do roteiro versionado (<code>roteiro-de-captura.json</code>) e do manifesto (<code>capturas.json</code>), '
                'com o commit e os dados usados. Dados sempre sintéticos.</p></section>')

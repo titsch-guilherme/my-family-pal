@@ -6,24 +6,36 @@ Fluxos [Maestro](https://docs.maestro.dev/) que percorrem os apps Android e iOS 
 
 ```
 e2e-mobile/
-├── config.yaml                      # workspace: flows/*/*
-├── subflows/                        # entrar (persona simulada), abrir a aba Família…
+├── config.yaml                      # workspace = pasta do módulo (flows/<modulo>)
+├── subflows/                        # entrar (persona simulada), abrir a aba Família, abrir o link de convite
 └── flows/<modulo>/<id do roteiro>.yaml
 ```
 
 - **Um fluxo por item** do `roteiro-de-captura.json` do módulo em `06-qualidade/auditorias-de-desenvolvimento/<modulo>/`, com o mesmo `id`.
 - O `name` do fluxo cita os RFs (`"[RF-IDF-FAMILIA-002] familia-admin"`): o JUnit do Maestro liga o resultado ao RF na auditoria.
-- Captura: `takeScreenshot: ${OUT}/${PLAT}-<id>-compact`; itens com `video` gravam com `startRecording`/`stopRecording` no mesmo nome. A auditoria importa pela convenção `<plataforma>-<id>-<tamanho>[-escuro]`.
+- Captura: `takeScreenshot: ${PLAT}-<id>-compact` (o Maestro 2 só grava dentro de `--test-output-dir`: `<pasta>/<data>/<nome do fluxo>/takeScreenshot/`); itens com vídeo gravam com `startRecording`/`stopRecording` no mesmo nome (`.mp4`). A auditoria importa a pasta inteira pela convenção `<plataforma>-<id>-<tamanho>[-escuro]`.
+- Seletores: textos reais do app em pt-BR (os mesmos nos dois apps); campo de texto pelo placeholder (`"Como a família vai ver"`), não pelo rótulo. Feche o teclado (`hideKeyboard`) antes de `takeScreenshot`.
 - Tags: o módulo e as plataformas (`and`, `ios`) do item; use `--include-tags` para filtrar.
 - Textos em pt-BR: o emulador e o simulador precisam estar em português (Brasil).
-- Dados sempre sintéticos: o seed dos adaptadores simulados (família de Guilherme, Marina, Pedro pendente, Ana expirada, Lia dependente). A persona sai do argumento de lançamento `mfp.persona` (`admin` ou `nova`).
+- Dados sempre sintéticos: o seed dos adaptadores simulados (família de Guilherme, Marina, Pedro pendente, Ana expirada, Lia dependente). A persona sai do argumento de lançamento `mfp.persona` (`admin`, padrão, ou `nova`: conta sem termos aceitos e sem família), lido só na wiring dos adaptadores simulados (Android: extra do intent em debug; iOS: argumento de lançamento com `MFPUseFakes`). Produção não lê esses argumentos.
+- Link de convite: no Android, `openLink` com o App Link `https://dev.my-family-pal.com/invite/<token>` (no emulador o domínio não é verificado; o comando da auditoria habilita o link para o app com `pm set-app-links-user-selection`). No iOS, o simulador abre o link universal no Safari (o domínio não é verificado), então o app Dev recebe o mesmo link pelo argumento de lançamento `mfp.link` (subfluxo `abrir-convite.yaml`).
 
 ## Instalar
 
 ```bash
-curl -fsSL "https://get.maestro.mobile.dev" | bash     # ou: brew tap mobile-dev-inc/tap && brew install maestro
-maestro --version                                       # precisa de Java 17+
+brew tap mobile-dev-inc/tap && brew install mobile-dev-inc/tap/maestro   # ou: curl -fsSL "https://get.maestro.mobile.dev" | bash
+maestro --version                                                        # precisa de Java 17+ (testado com 2.13.0)
+export MAESTRO_CLI_NO_ANALYTICS=1                                        # sem telemetria do Maestro
 ```
+
+Aparelhos em português (Brasil):
+
+- **Simulador iOS:** `xcrun simctl spawn <udid> defaults write -g AppleLanguages -array pt-BR en-US`, `... defaults write -g AppleLocale pt_BR` e reinicie o simulador.
+- **Emulador Android:** imagens Google Play não têm root (`setprop` e `-change-locale` não valem); mude em Configurações → Sistema → Idioma e região → Adicionar idioma → Português (Brasil) e confirme "Mudar" (uma vez por emulador). O idioma por app (`cmd locale set-app-locales`) se perde no `clearState`.
+
+Apps: Android `./gradlew :app:installDevDebug` (em `codigo/apps/app-android`); iOS esquema `MyFamilyPal-Dev` (`xcodebuild -scheme MyFamilyPal-Dev -configuration Dev -destination 'id=<udid>' build` e `xcrun simctl install <udid> "<...>/My Family Pal Dev.app"`).
+
+Com mais de um aparelho ligado (ex.: dois simuladores), defina `MFP_ANDROID_DEVICE` e `MFP_IOS_DEVICE` (serial/UDID): a auditoria passa `--device` ao Maestro.
 
 ## Rodar
 
@@ -38,8 +50,8 @@ Direto, com um emulador Android ligado e o app `devDebug` instalado:
 ```bash
 cd codigo/e2e-mobile
 maestro --platform android test flows/identidade-e-familia --config config.yaml \
-  -e APP_ID=com.myfamilypal.app.dev -e PLAT=and -e OUT=/tmp/maestro-and \
-  --format JUNIT --output /tmp/maestro-and.xml
+  -e APP_ID=com.myfamilypal.app.dev -e PLAT=and --include-tags=and \
+  --format JUNIT --output /tmp/maestro-and.xml --test-output-dir /tmp/maestro-and
 ```
 
 iOS: o mesmo com `--platform ios -e PLAT=ios`, um simulador ligado e o app `Dev` instalado (`xcrun simctl install booted <MyFamilyPal.app>`).

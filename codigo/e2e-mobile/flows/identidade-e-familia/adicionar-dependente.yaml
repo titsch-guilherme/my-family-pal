@@ -10,9 +10,9 @@ tags:
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Adicionar membro"
-- tapOn: "Nome"
+- tapOn: "Como a família vai ver"
 - inputText: "Teo"
 - hideKeyboard
 - tapOn: "É dependente"
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-adicionar-dependente-compact
+- takeScreenshot: ${PLAT}-adicionar-dependente-compact

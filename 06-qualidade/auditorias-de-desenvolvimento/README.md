@@ -52,7 +52,7 @@ Na raiz do repositório (Python 3.9+; no macOS, `python3.14 -I ...` também serv
    ```sh
    node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/comparar-design.cjs 01 [--plataforma and] [--so id1,id2]
    ```
-   Nota = 70% estrutura (SSIM da luminância em janelas 8×8, com alinhamento vertical e sem as barras do sistema nos aparelhos) + 30% cor (histogramas RGB). O limiar mínimo é `aderencia_minima` na `config.json` (padrão 75%).
+   A nota mede **só o conteúdo**: áreas de fundo da mesma cor nas duas imagens não contam (numa tela grande, quase tudo é fundo e a nota ficava alta com o conteúdo muito diferente). Nota = 50% estrutura (SSIM da luminância nas janelas 8×8 com conteúdo em alguma das imagens, com alinhamento vertical e sem as barras do sistema nas capturas de aparelho) + 30% cobertura (conteúdo do protótipo presente na implementação e vice-versa, tolerância de 8 px: um componente que falta ou sobra derruba a nota) + 20% cor (histogramas RGB do conteúdo e cor de fundo). O mapa de diferenças marca estrutura divergente (vermelho), sobra (laranja) e falta (azul). O limiar mínimo é `aderencia_minima` na `config.json` (95% no módulo 01, decisão do responsável em 2026-12-10).
 4. **Portão e relatório.**
    ```sh
    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate 01 [--base origin/main] --publicar /tmp/auditoria-dev-01

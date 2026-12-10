@@ -1,0 +1,166 @@
+package com.myfamilypal.feature.family.capturas
+
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
+import com.github.takahirom.roborazzi.captureScreenRoboImage
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.family.World
+import com.myfamilypal.feature.family.adapters.inbound.AddMemberRoute
+import com.myfamilypal.feature.family.adapters.inbound.AddMemberViewModel
+import com.myfamilypal.feature.family.adapters.inbound.CreateFamilyRoute
+import com.myfamilypal.feature.family.adapters.inbound.CreateFamilyViewModel
+import com.myfamilypal.feature.family.adapters.inbound.FamilyRoute
+import com.myfamilypal.feature.family.adapters.inbound.FamilyViewModel
+import com.myfamilypal.feature.family.adapters.inbound.InviteRoute
+import com.myfamilypal.feature.family.adapters.inbound.InviteViewModel
+import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
+import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
+import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway
+import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway.FakeState
+import com.myfamilypal.feature.family.testConfig
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.RuleChain
+import org.junit.rules.TestRule
+import org.junit.runner.Description
+import org.junit.runner.RunWith
+import org.junit.runners.model.Statement
+import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
+
+/** Tamanhos de tela do roteiro (mesmas larguras do comparar-design.cjs) e densidade fixa (2x). */
+enum class Tamanho(val qualifiers: String) {
+    compact("w390dp-h844dp-port"),
+    medium("w673dp-h841dp-port"),
+    expanded("w1024dp-h768dp-land"),
+}
+
+/**
+ * Um estado de tela do `roteiro-de-captura.json` do módulo 01 (ADR-0044). `nome` cita os RFs, como os demais testes,
+ * para a auditoria ligar o resultado ao RF; `id` é o mesmo do roteiro e do fluxo Maestro.
+ */
+class Caso(val rfs: List<String>, val id: String, val montar: (World) -> @Composable () -> Unit, val agir: ComposeContentTestRule.() -> Unit = {}, val usuario: String = "u-guilherme") {
+    override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
+}
+
+class Variante(val caso: Caso, val tamanho: Tamanho, val escuro: Boolean) {
+    /** `<plataforma>-<id>-<tamanho>[-escuro]`, a convenção que a auditoria importa. */
+    val arquivo get() = "and-${caso.id}-${tamanho.name}" + if (escuro) "-escuro" else ""
+    override fun toString() = "$caso ${tamanho.name}" + if (escuro) " escuro" else ""
+}
+
+/** Aplica idioma, tamanho e tema antes de a regra do Compose abrir a Activity. */
+class QualifiersRule(private val v: Variante) : TestRule {
+    override fun apply(base: Statement, description: Description) = object : Statement() {
+        override fun evaluate() {
+            RuntimeEnvironment.setQualifiers("pt-rBR-${v.tamanho.qualifiers}-${if (v.escuro) "night" else "notnight"}-xhdpi")
+            base.evaluate()
+        }
+    }
+}
+
+private object SemNavegacao : MfpNavigator {
+    override fun navigate(route: MfpRoute) = Unit
+    override fun back() = Unit
+}
+
+/**
+ * Testes de captura nativos do módulo 01 no Android (ADR-0044): cada estado do roteiro com os adaptadores simulados
+ * (família semente de Guilherme, data fixa), nos tamanhos compact, medium e expanded, claro e escuro. Grava em
+ * build/outputs/roborazzi/and-<id>-<tamanho>[-escuro].png com `-Proborazzi.test.record=true`.
+ *
+ * Fora daqui: `compartilhar-convite` (a folha de compartilhamento é do sistema; o fluxo Maestro a grava) e os itens
+ * da conta (`login`, `termos`), em feature/account.
+ */
+@OptIn(ExperimentalRoborazziApi::class)
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36])
+class FamilyScreenshotTest(private val v: Variante) {
+    private val compose = createComposeRule()
+
+    @get:Rule
+    val regras: RuleChain = RuleChain.outerRule(QualifiersRule(v)).around(compose)
+
+    @Test
+    fun captura() {
+        val world = World(v.caso.usuario)
+        // Persona "nova" (como na variante dev): Guilherme ainda sem família.
+        world.state.users.getOrPut("u-nova") { FakeFamilyGateway.FakeUser("u-nova", "Guilherme Silva", "nova@example.test") }
+        val tela = v.caso.montar(world)
+        compose.setContent {
+            CompositionLocalProvider(LocalMfpNavigator provides SemNavegacao) {
+                // Fundo do app (no app, a moldura de navegação o desenha) e tema explícito
+                MfpTheme(darkTheme = v.escuro) {
+                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { tela() }
+                }
+            }
+        }
+        compose.waitForIdle()
+        // Relógio manual depois da ação: o cursor do campo em foco (diálogos de nome) pisca sem parar e nunca fica ocioso.
+        compose.mainClock.autoAdvance = false
+        v.caso.agir(compose)
+        repeat(4) {
+            compose.mainClock.advanceTimeBy(500)
+            ShadowLooper.idleMainLooper()   // anexa a janela do diálogo
+        }
+        captureScreenRoboImage("build/outputs/roborazzi/${v.arquivo}.png")
+    }
+
+    companion object {
+        private fun familia(w: World): @Composable () -> Unit = { FamilyRoute(FamilyViewModel(w.useCases)) }
+        private fun membro(id: String): (World) -> @Composable () -> Unit = { w -> { MemberRoute(id, MemberViewModel(w.useCases, w.session)) } }
+        private fun convite(token: String): (World) -> @Composable () -> Unit = { w -> { InviteRoute(token, InviteViewModel(w.useCases, w.session, testConfig)) } }
+        private fun adicionar(w: World): @Composable () -> Unit = { AddMemberRoute(AddMemberViewModel(w.useCases, testConfig)) }
+        private fun toque(texto: String): ComposeContentTestRule.() -> Unit = { onNodeWithText(texto).performScrollTo().performClick() }
+
+        val casos = listOf(
+            Caso(listOf("RF-IDF-FAMILIA-002", "RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005"), "familia-admin", ::familia),
+            Caso(listOf("RF-IDF-FAMILIA-003"), "familia-renomear", ::familia, { onNodeWithContentDescription("Renomear a família").performClick() }),
+            Caso(listOf("RF-IDF-CONVITE-001"), "adicionar-membro", ::adicionar),
+            Caso(listOf("RF-IDF-MEMBRO-001", "RF-IDF-CONVITE-001"), "adicionar-dependente", ::adicionar, {
+                onNodeWithText("Como a família vai ver").performTextInput("Teo")
+                onNodeWithText("É dependente").performClick()
+            }),
+            Caso(listOf("RF-IDF-MEMBRO-008", "RF-IDF-MEMBRO-010", "RF-IDF-FAMILIA-004", "RF-IDF-FAMILIA-006"), "membro-adulto", membro("m-marina")),
+            Caso(listOf("RF-IDF-FAMILIA-004"), "promover-admin", membro("m-marina"), toque("Tornar administrador")),
+            Caso(listOf("RF-IDF-FAMILIA-006"), "remover-membro", membro("m-marina"), toque("Remover da família")),
+            Caso(listOf("RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005", "RF-IDF-CONVITE-006", "RF-IDF-CONVITE-007"), "pendente-valido", membro("m-pedro")),
+            Caso(listOf("RF-IDF-CONVITE-007"), "pendente-cancelar", membro("m-pedro"), toque("Cancelar convite")),
+            Caso(listOf("RF-IDF-MEMBRO-009"), "pendente-corrigir-nome", membro("m-pedro"), toque("Corrigir nome")),
+            Caso(listOf("RF-IDF-CONVITE-008", "RF-IDF-CONVITE-005"), "pendente-expirado", membro("m-ana")),
+            Caso(listOf("RF-IDF-MEMBRO-002", "RF-IDF-MEMBRO-003", "RF-IDF-MEMBRO-004", "RF-IDF-MEMBRO-007", "RF-IDF-FAMILIA-007"), "dependente", membro("m-lia")),
+            Caso(listOf("RF-IDF-CONVITE-009", "RF-IDF-CONVITE-004"), "aceitar-convite", convite(FakeState.PEDRO_TOKEN)),
+            Caso(listOf("RF-IDF-CONVITE-010", "RF-IDF-CONVITE-012"), "aceitar-convite-fluxo", convite(FakeState.PEDRO_TOKEN), toque("Aceitar convite")),
+            Caso(listOf("RF-IDF-CONVITE-011"), "convite-indisponivel", convite(FakeState.ANA_TOKEN)),
+            Caso(listOf("RF-IDF-AUTH-008", "RF-IDF-AUTH-010", "RF-IDF-FAMILIA-008"), "perfil-proprio", membro("m-guilherme")),
+            Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta", membro("m-guilherme"), toque("Excluir conta")),
+            Caso(listOf("RF-IDF-AUTH-008"), "sair-conta", membro("m-guilherme"), toque("Sair da conta")),
+            // Persona "nova": Guilherme ainda sem família; o nome sugerido vem do primeiro nome.
+            Caso(listOf("RF-IDF-FAMILIA-001", "RF-IDF-AUTH-005"), "criar-familia", { w -> { CreateFamilyRoute(CreateFamilyViewModel(w.useCases, w.session)) } }, usuario = "u-nova"),
+        )
+
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun variantes(): List<Array<Any>> =
+            casos.flatMap { c -> Tamanho.entries.flatMap { t -> listOf(false, true).map { e -> arrayOf<Any>(Variante(c, t, e)) } } }
+    }
+}

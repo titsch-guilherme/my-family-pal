@@ -9,9 +9,9 @@ tags:
 # Tela PerfilAdulto · estado confirmarSairConta · como chegar: Seu perfil → Sair da conta
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
-- tapOn: "Seu perfil"
+- tapOn: "Guilherme \\(você\\)"
 - scrollUntilVisible:
     element: "Sair da conta"
 - tapOn: "Sair da conta"
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-sair-conta-compact
+- takeScreenshot: ${PLAT}-sair-conta-compact

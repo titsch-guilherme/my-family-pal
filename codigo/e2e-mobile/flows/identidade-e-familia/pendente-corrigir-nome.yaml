@@ -12,4 +12,4 @@ tags:
 - tapOn: "Pedro"
 - tapOn: "Corrigir nome"
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-pendente-corrigir-nome-compact
+- takeScreenshot: ${PLAT}-pendente-corrigir-nome-compact

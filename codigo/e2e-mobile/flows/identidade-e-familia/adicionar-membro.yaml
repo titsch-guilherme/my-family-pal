@@ -11,4 +11,4 @@ tags:
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Adicionar membro"
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-adicionar-membro-compact
+- takeScreenshot: ${PLAT}-adicionar-membro-compact

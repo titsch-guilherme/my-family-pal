@@ -26,7 +26,12 @@ object AccountModule {
     @Provides
     @Singleton
     fun provideAccountGateway(flags: FeatureFlags, http: Provider<HttpAccountGateway>): AccountGateway =
-        if (flags.isEnabled("dev.fakeAdapters")) FakeAccountGateway() else http.get()
+        when {
+            !flags.isEnabled("dev.fakeAdapters") -> http.get()
+            // Persona simulada "nova" (E2E): conta sem termos aceitos e sem família.
+            flags.isEnabled("dev.persona.nova") -> FakeAccountGateway(context = null)
+            else -> FakeAccountGateway()
+        }
 
     @Provides
     fun provideAccountUseCases(gateway: AccountGateway) = AccountUseCases(gateway)

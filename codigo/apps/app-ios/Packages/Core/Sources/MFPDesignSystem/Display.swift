@@ -329,6 +329,8 @@ public struct MfpScreen<Content: View>: View {
                 .padding(MfpSpace.s4)
                 .frame(maxWidth: .infinity)
         }
+        // Rolar fecha o teclado (o retorno do teclado executa a ação principal; sem isso não há como só fechá-lo).
+        .scrollDismissesKeyboard(.immediately)
         .background(MfpColor.bgApp)
     }
 }

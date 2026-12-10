@@ -11,4 +11,4 @@ tags:
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Renomear a família"
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-familia-renomear-compact
+- takeScreenshot: ${PLAT}-familia-renomear-compact

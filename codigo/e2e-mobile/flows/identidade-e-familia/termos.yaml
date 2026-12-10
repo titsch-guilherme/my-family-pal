@@ -11,9 +11,8 @@ tags:
     file: ../../subflows/entrar.yaml
     env:
       PERSONA: nova
-      PARAR_NOS_TERMOS: "sim"
 - extendedWaitUntil:
-    visible: "Aceitar e continuar"
+    visible: "Aceitar e criar conta"
     timeout: 15000
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-termos-compact
+- takeScreenshot: ${PLAT}-termos-compact

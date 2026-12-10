@@ -1,6 +1,6 @@
 {
-  "descricao": "Suítes que provam o módulo 01. `{saida}` é o XML JUnit em _local/testes; `{saida_dir}` é a pasta da suíte ao lado dele; `resultados` junta vários XML (Gradle, swift test). `requer`: basta um (comando no PATH, arquivo na pasta ou $VARIAVEL). `capturas`: pasta onde a suíte grava imagens e vídeos com o nome <plataforma>-<id do roteiro>-<tamanho>[-escuro], importados no manifesto (ADR-0044). `aderencia_minima`: nota mínima de aderência de cada captura ao protótipo aprovado (comparar-design.cjs).",
-  "aderencia_minima": 0.75,
+  "descricao": "Suítes que provam o módulo 01. `{saida}` é o XML JUnit em _local/testes; `{saida_dir}` é a pasta da suíte ao lado dele; `resultados` junta vários XML (Gradle, swift test). `requer`: basta um (comando no PATH, arquivo na pasta ou $VARIAVEL). `capturas`: pasta onde a suíte grava imagens e vídeos com o nome <plataforma>-<id do roteiro>-<tamanho>[-escuro], importados no manifesto (ADR-0044). `aderencia_minima`: nota mínima de aderência de cada captura ao protótipo aprovado (comparar-design.cjs). Máquina com mais de um aparelho ligado: MFP_ANDROID_DEVICE e MFP_IOS_DEVICE (serial ou UDID) escolhem o emulador e o simulador do Maestro e dos testes de captura do iOS.",
+  "aderencia_minima": 0.95,
   "suites": [
     {
       "componente": "servico-identidade-familia",
@@ -101,7 +101,7 @@
       "nome": "maestro",
       "pasta": "codigo/e2e-mobile",
       "requer": "maestro",
-      "comando": "maestro --platform android test flows/identidade-e-familia --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=and -e OUT={saida_dir} --include-tags=and --format JUNIT --output {saida} --test-output-dir {saida_dir}/depuracao",
+      "comando": "adb=${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb; $adb ${MFP_ANDROID_DEVICE:+-s $MFP_ANDROID_DEVICE} shell pm set-app-links-user-selection --user 0 --package com.myfamilypal.app.dev true dev.my-family-pal.com || true; MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_ANDROID_DEVICE:+--device $MFP_ANDROID_DEVICE} --platform android test flows/identidade-e-familia --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=and --include-tags=and --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
       "capturas": {
         "pasta": "{saida_dir}",
         "plataforma": "and",
@@ -113,7 +113,7 @@
       "nome": "maestro",
       "pasta": "codigo/e2e-mobile",
       "requer": "maestro",
-      "comando": "maestro --platform ios test flows/identidade-e-familia --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=ios -e OUT={saida_dir} --include-tags=ios --format JUNIT --output {saida} --test-output-dir {saida_dir}/depuracao",
+      "comando": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_IOS_DEVICE:+--device $MFP_IOS_DEVICE} --platform ios test flows/identidade-e-familia --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=ios --include-tags=ios --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
       "capturas": {
         "pasta": "{saida_dir}",
         "plataforma": "ios",

@@ -12,4 +12,4 @@ tags:
 - tapOn: "Pedro"
 - tapOn: "Cancelar convite"
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-pendente-cancelar-compact
+- takeScreenshot: ${PLAT}-pendente-cancelar-compact

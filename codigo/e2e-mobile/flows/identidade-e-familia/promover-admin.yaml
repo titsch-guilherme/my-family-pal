@@ -9,12 +9,17 @@ tags:
 # Tela PerfilAdulto · estado confirmarPromover · como chegar: Família → membro adulto → Tornar administrador → confirmar
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
-- startRecording: ${OUT}/${PLAT}-promover-admin-compact
+- startRecording: ${PLAT}-promover-admin-compact
 - tapOn: "Marina"
 - tapOn: "Tornar administrador"
-- tapOn:
-    text: "Tornar administrador"
-    index: 1
+- extendedWaitUntil:
+    visible: "Tornar Marina administrador\\?"
+    timeout: 10000
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-promover-admin-compact
+- takeScreenshot: ${PLAT}-promover-admin-compact
+- tapOn: "Tornar administrador"
+- extendedWaitUntil:
+    notVisible: "Tornar Marina administrador\\?"
+    timeout: 10000
+- waitForAnimationToEnd
 - stopRecording

@@ -12,7 +12,11 @@ tags:
     env:
       PERSONA: nova
 - extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 15000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
     visible: "Criar família"
     timeout: 15000
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-criar-familia-compact
+- takeScreenshot: ${PLAT}-criar-familia-compact

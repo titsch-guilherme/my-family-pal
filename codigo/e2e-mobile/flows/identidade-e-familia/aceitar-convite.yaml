@@ -8,9 +8,12 @@ tags:
 # Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer)
 # Tela AceitarConvite · estado valido · como chegar: Abrir o link de convite do seed (deep link)
 - runFlow: ../../subflows/entrar.yaml
-- openLink: "https://dev.my-family-pal.com/invite/token-pedro-0000000000000"
+- runFlow:
+    file: ../../subflows/abrir-convite.yaml
+    env:
+      TOKEN: token-pedro-0000000000000
 - extendedWaitUntil:
     visible: "Aceitar convite"
     timeout: 15000
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-aceitar-convite-compact
+- takeScreenshot: ${PLAT}-aceitar-convite-compact

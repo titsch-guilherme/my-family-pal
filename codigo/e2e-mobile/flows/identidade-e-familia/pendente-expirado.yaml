@@ -11,4 +11,4 @@ tags:
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Ana"
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-pendente-expirado-compact
+- takeScreenshot: ${PLAT}-pendente-expirado-compact

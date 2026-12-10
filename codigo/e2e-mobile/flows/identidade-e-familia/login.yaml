@@ -14,4 +14,4 @@ tags:
     visible: "Continuar com Google"
     timeout: 15000
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-login-compact
+- takeScreenshot: ${PLAT}-login-compact

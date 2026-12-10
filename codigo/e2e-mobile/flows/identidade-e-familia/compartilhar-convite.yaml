@@ -9,13 +9,13 @@ tags:
 # Tela Compartilhar · estado web · como chegar: Família → Adicionar membro → nome → Compartilhar convite (gravar a folha nativa)
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
-- startRecording: ${OUT}/${PLAT}-compartilhar-convite-compact
+- startRecording: ${PLAT}-compartilhar-convite-compact
 - tapOn: "Adicionar membro"
-- tapOn: "Nome"
+- tapOn: "Como a família vai ver"
 - inputText: "Rafa"
 - hideKeyboard
 - tapOn: "Compartilhar convite"
 - waitForAnimationToEnd
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-compartilhar-convite-compact
+- takeScreenshot: ${PLAT}-compartilhar-convite-compact
 - stopRecording

@@ -10,4 +10,4 @@ tags:
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-familia-admin-compact
+- takeScreenshot: ${PLAT}-familia-admin-compact

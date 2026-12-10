@@ -29,8 +29,10 @@ final class AppRouter: Navigator {
         default:
             break
         }
+        // Saindo do destino da conta (abertura com sessão), um convite recebido na abertura (link frio) continua na
+        // frente; nas demais navegações (inclusive as do próprio convite) ele fecha.
+        if entry != .accountStart { pendingInviteToken = nil }
         entry = nil
-        pendingInviteToken = nil
         showingAccount = false
         switch route {
         case .home: selectedTab = .home

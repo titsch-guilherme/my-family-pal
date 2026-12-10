@@ -11,4 +11,4 @@ tags:
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Marina"
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-membro-adulto-compact
+- takeScreenshot: ${PLAT}-membro-adulto-compact

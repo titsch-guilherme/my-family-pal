@@ -9,6 +9,6 @@ tags:
 # Tela PerfilAdulto · estado semFamilia · como chegar: Avatar/Seu perfil
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
-- tapOn: "Seu perfil"
+- tapOn: "Guilherme \\(você\\)"
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-perfil-proprio-compact
+- takeScreenshot: ${PLAT}-perfil-proprio-compact

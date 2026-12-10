@@ -27,7 +27,17 @@ object FamilyModule {
     @Provides
     @Singleton
     fun provideFamilyGateway(flags: FeatureFlags, http: Provider<HttpFamilyGateway>): FamilyGateway =
-        if (flags.isEnabled(FAKE_ADAPTERS)) FakeFamilyGateway() else http.get()
+        when {
+            !flags.isEnabled(FAKE_ADAPTERS) -> http.get()
+            // Persona simulada "nova" (E2E): pessoa sem família (os termos ficam com o FakeAccountGateway).
+            flags.isEnabled(PERSONA_NOVA) -> FakeFamilyGateway(
+                FakeFamilyGateway.FakeState.seed().also {
+                    it.users["u-nova"] = FakeFamilyGateway.FakeUser("u-nova", "Guilherme Silva", "nova@example.test")
+                    it.currentUserId = "u-nova"
+                },
+            )
+            else -> FakeFamilyGateway()
+        }
 
     @Provides
     fun provideFamilyUseCases(gateway: FamilyGateway) = FamilyUseCases(gateway)
@@ -44,4 +54,5 @@ object FamilyModule {
     }
 
     const val FAKE_ADAPTERS = "dev.fakeAdapters"
+    const val PERSONA_NOVA = "dev.persona.nova"
 }

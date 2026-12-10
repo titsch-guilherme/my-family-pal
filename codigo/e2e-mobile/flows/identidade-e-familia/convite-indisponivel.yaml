@@ -8,7 +8,12 @@ tags:
 # Convite expirado, usado, cancelado ou inexistente
 # Tela AceitarConvite · estado indisponivel · como chegar: Abrir um link de convite expirado
 - runFlow: ../../subflows/entrar.yaml
-- openLink: "https://dev.my-family-pal.com/invite/token-ana-00000000000000000"
+- runFlow:
+    file: ../../subflows/abrir-convite.yaml
+    env:
+      TOKEN: token-ana-00000000000000000
+- extendedWaitUntil:
+    visible: "Este convite não está mais disponível"
+    timeout: 15000
 - waitForAnimationToEnd
-- waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-convite-indisponivel-compact
+- takeScreenshot: ${PLAT}-convite-indisponivel-compact

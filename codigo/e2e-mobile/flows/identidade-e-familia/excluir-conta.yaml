@@ -9,9 +9,9 @@ tags:
 # Tela PerfilAdulto · estado confirmarExcluirConta · como chegar: Seu perfil → Excluir conta
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
-- tapOn: "Seu perfil"
+- tapOn: "Guilherme \\(você\\)"
 - scrollUntilVisible:
     element: "Excluir conta"
 - tapOn: "Excluir conta"
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-excluir-conta-compact
+- takeScreenshot: ${PLAT}-excluir-conta-compact

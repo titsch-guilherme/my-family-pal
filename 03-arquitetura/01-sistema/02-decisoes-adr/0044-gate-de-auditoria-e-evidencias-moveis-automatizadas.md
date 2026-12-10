@@ -53,8 +53,8 @@ aprovado_em: 2026-12-10   # decisão do responsável nas perguntas em aberto do 
 Pedido do responsável (2026-12-10): o relatório mostra o protótipo do design ao lado da captura implementada e exige uma aderência mínima.
 
 - `comparar-design.cjs` abre o protótipo aprovado (`05-design/telas/<etapa>/<modulo>/<Tela>/<Tela>.dc.html`) no estado, tamanho e tema do item do roteiro (`estado_movel` quando o app usa outro estado), captura só a tela (`.proto-screen`) e compara com cada imagem do manifesto.
-- **Nota de aderência** (0 a 100%) = 70% similaridade estrutural (SSIM da luminância em janelas 8×8, com a melhor alinhamento vertical e sem as barras de status e de gestos dos aparelhos) + 30% semelhança de cor (interseção de histogramas RGB 4×4×4). Grava o protótipo e um mapa de diferenças em `_local/design/` e as notas em `aderencia-design.json` (versionado).
-- **Limiar mínimo**: `aderencia_minima` na `config.json` do módulo, **75%** no início. Nova verificação por RF ("Design") e nova aba "Design × implementação" no relatório (protótipo, implementação e diferenças lado a lado, filtro "abaixo do limiar"). O `gate` bloqueia captura de RF tocado sem comparação ou abaixo do limiar.
+- **Nota de aderência** (0 a 100%), medida **só no conteúdo** (revisão do responsável em 2026-12-10: telas grandes passavam porque a maior parte é fundo da mesma cor, e um componente inteiro sobrando não derrubava a nota) = 50% estrutura (SSIM da luminância nas janelas 8×8 com conteúdo em alguma das imagens, com o melhor alinhamento vertical e sem as barras de status e de gestos dos aparelhos) + 30% cobertura (conteúdo do protótipo presente na implementação e vice-versa, tolerância de 8 px: falta ou sobra de componente) + 20% cor (interseção de histogramas RGB 4×4×4 do conteúdo e distância entre as cores de fundo). Grava o protótipo e um mapa de diferenças (vermelho: estrutura; laranja: sobra; azul: falta) em `_local/design/` e as notas em `aderencia-design.json` (versionado).
+- **Limiar mínimo**: `aderencia_minima` na `config.json` do módulo, **95%** (decisão do responsável em 2026-12-10; era 75%). Nova verificação por RF ("Design") e nova aba "Design × implementação" no relatório (protótipo, implementação e diferenças lado a lado, filtro "abaixo do limiar"). O `gate` bloqueia captura de RF tocado sem comparação ou abaixo do limiar.
 - Baixar o limiar exige decisão do responsável; divergência aceita resolve-se atualizando o protótipo (revisão de design), não o limiar.
 
 ## Consequências
@@ -66,6 +66,6 @@ Pedido do responsável (2026-12-10): o relatório mostra o protótipo do design 
 
 ## Perguntas em aberto
 
-1. Calibrar o limiar de 75% depois das primeiras rodadas com capturas automatizadas (na primeira medição do módulo 01, 28 de 71 capturas passaram; as telas grandes do web ficaram em 80% a 90% e os diálogos com teclado ou fonte do sistema abaixo de 50%)?
+1. Com a nota só no conteúdo e o limiar de 95%, nenhuma das 332 capturas do módulo 01 passou na primeira medição (2026-12-10: web até 88%, Android até 78%, iOS até 72%). Corrigir as telas, atualizar os protótipos onde a diferença é aceita, ou ajustar o método (ex.: tolerância a fonte e anti-aliasing do sistema)?
 2. Guardar referências das capturas nativas (fora do git, ex.: num bucket) e comparar a cada execução para detectar regressão visual?
 3. Rodar os testes de captura do Android na CI (já possível) e anexar o resultado ao relatório automaticamente?

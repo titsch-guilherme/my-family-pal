@@ -8,13 +8,16 @@ tags:
 # Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê "Você já faz parte desta família")
 # Tela AceitarConvite · estado jaMembro · como chegar: Link de convite → Aceitar convite
 - runFlow: ../../subflows/entrar.yaml
-- startRecording: ${OUT}/${PLAT}-aceitar-convite-fluxo-compact
-- openLink: "https://dev.my-family-pal.com/invite/token-pedro-0000000000000"
+- startRecording: ${PLAT}-aceitar-convite-fluxo-compact
+- runFlow:
+    file: ../../subflows/abrir-convite.yaml
+    env:
+      TOKEN: token-pedro-0000000000000
 - extendedWaitUntil:
     visible: "Aceitar convite"
     timeout: 15000
 - tapOn: "Aceitar convite"
 - waitForAnimationToEnd
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-aceitar-convite-fluxo-compact
+- takeScreenshot: ${PLAT}-aceitar-convite-fluxo-compact
 - stopRecording

@@ -11,4 +11,4 @@ tags:
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Lia"
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-dependente-compact
+- takeScreenshot: ${PLAT}-dependente-compact

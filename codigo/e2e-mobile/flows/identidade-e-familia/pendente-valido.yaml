@@ -11,4 +11,4 @@ tags:
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Pedro"
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-pendente-valido-compact
+- takeScreenshot: ${PLAT}-pendente-valido-compact

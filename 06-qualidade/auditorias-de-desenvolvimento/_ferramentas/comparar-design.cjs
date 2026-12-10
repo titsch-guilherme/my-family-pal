@@ -7,11 +7,12 @@
 //      e captura só a tela do dispositivo (`.proto-screen`), sem a doca de controles;
 //   2. descarta a barra de status e a de gestos das capturas de aparelho, normaliza as duas imagens para a
 //      largura do protótipo e alinha na vertical (procura o melhor deslocamento em ±48 px);
-//   3. calcula a aderência = 70% similaridade estrutural (SSIM da luminância, janelas 8×8) +
-//      30% semelhança de cor (interseção de histogramas RGB 4×4×4), de 0 a 100%;
+//   3. calcula a aderência só sobre o conteúdo (o fundo da mesma cor nas duas imagens não conta), de 0 a 100%:
+//      50% estrutura (SSIM da luminância nas janelas 8×8 com conteúdo) + 30% cobertura (componentes que faltam
+//      ou sobram) + 20% cor (histogramas RGB do conteúdo e cor de fundo);
 //   4. grava o protótipo e um mapa de diferenças em `<modulo>/_local/design/` e o resultado em
 //      `<modulo>/aderencia-design.json` (versionado; só números e caminhos).
-// O limiar mínimo vem de `config.json` (`aderencia_minima`, padrão 0,75) ou de `--limiar`.
+// O limiar mínimo vem de `config.json` (`aderencia_minima`, padrão 0,95) ou de `--limiar`.
 //
 // Uso (na raiz do repositório):
 //   node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/comparar-design.cjs <modulo> [--limiar 0.75] [--so id1,id2] [--plataforma web|and|ios]
@@ -25,6 +26,9 @@ const url = require('node:url');
 
 const TAMANHOS = { compact: [390, 844], medium: [673, 841], expanded: [1024, 768], large: [1440, 900] };
 const ETAPAS = ['3-aprovado', '2-em-revisao', '1-rascunho'];
+// Nota só sobre o conteúdo (o fundo igual nas duas imagens não conta), pedido do responsável em 2026-12-10.
+const PESOS = { estrutura: 0.5, cobertura: 0.3, cor: 0.2 };
+const METODO = '0,5 × estrutura (SSIM da luminância nas janelas 8×8 com conteúdo em alguma das imagens, alinhamento vertical) + 0,3 × cobertura (conteúdo do protótipo presente na implementação e vice-versa, tolerância de 8 px: falta ou sobra de componente) + 0,2 × cor (histogramas RGB 4×4×4 só do conteúdo, mais a cor de fundo); áreas de fundo iguais não contam';
 
 function args() {
   const a = process.argv.slice(2);
@@ -92,21 +96,49 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte })
   let melhor = { off: 0, s: -1 };
   const passo = 2, lim = Math.round(busca / 2);
   for (let off = -lim; off <= lim; off += passo) { const s = ssim(off); if (s > melhor.s) melhor = { off, s }; }
-  // Cor: histogramas RGB 4×4×4 da região sobreposta
-  const hist = (d, y0, y1) => { const h = new Float64Array(64); let n = 0;
-    for (let y = y0; y < y1; y++) for (let x = 0; x < W; x++) { const k = 4 * (y * W + x); h[(d[k] >> 6) * 16 + (d[k + 1] >> 6) * 4 + (d[k + 2] >> 6)]++; n++; }
-    return h.map((v) => v / n); };
   const off = melhor.off, y0 = Math.max(0, -off), y1 = Math.min(hP, hM - off);
-  const hp = hist(dp, y0, y1), hm = hist(dm, y0 + off, y1 + off);
-  let cor = 0; for (let i = 0; i < 64; i++) cor += Math.min(hp[i], hm[i]);
-  // Mapa de diferenças: implementação em cinza claro, janelas divergentes em vermelho
+
+  // Fundo de cada imagem: a cor mais frequente (balde de 4 bits por canal). Áreas de fundo iguais nas duas não contam:
+  // numa tela grande quase tudo é fundo, e a nota ficava alta mesmo com o conteúdo muito diferente.
+  const fundo = (d, n) => { const h = new Map(); for (let i = 0; i < n; i++) { const k = ((d[4 * i] >> 4) << 8) | ((d[4 * i + 1] >> 4) << 4) | (d[4 * i + 2] >> 4); h.set(k, (h.get(k) || 0) + 1); }
+    let mk = 0, mv = -1; for (const [k, v] of h) if (v > mv) { mk = k; mv = v; }
+    let r = 0, g = 0, b = 0, c = 0; for (let i = 0; i < n; i++) { const k = ((d[4 * i] >> 4) << 8) | ((d[4 * i + 1] >> 4) << 4) | (d[4 * i + 2] >> 4); if (k === mk) { r += d[4 * i]; g += d[4 * i + 1]; b += d[4 * i + 2]; c++; } }
+    return [r / c, g / c, b / c]; };
+  const fP = fundo(dp, W * hP), fM = fundo(dm, W * hM);
+  const eFundo = (d, k, f) => Math.max(Math.abs(d[k] - f[0]), Math.abs(d[k + 1] - f[1]), Math.abs(d[k + 2] - f[2])) <= 14;
+  // Janela 8×8 com conteúdo: algum pixel fora do fundo (texto, borda, superfície de outra cor).
+  const conteudo = (d, f, yy, x) => { let n = 0; for (let j = 0; j < J; j++) for (let i = 0; i < J; i++) if (!eFundo(d, 4 * ((yy + j) * W + x + i), f)) n++; return n >= 3; };
   const mapa = []; ssim(off, mapa);
-  const c = new OffscreenCanvas(W, y1 - y0); const x = c.getContext('2d');
+  const jan = mapa.map(([x, y, s]) => ({ x, y, s, p: conteudo(dp, fP, y, x), m: conteudo(dm, fM, y + off, x) }));
+  const grade = (k) => new Set(jan.filter((w) => w[k]).map((w) => `${w.x},${w.y}`));
+  const gP = grade('p'), gM = grade('m');
+  // Tolerância de posição: uma janela vizinha (4 px na escala de comparação) ainda conta como coincidente.
+  const perto = (g, w) => { for (let dy = -8; dy <= 8; dy += 4) for (let dx = -8; dx <= 8; dx += 4) if (g.has(`${w.x + dx},${w.y + dy}`)) return true; return false; };
+  const soP = jan.filter((w) => w.p && !perto(gM, w)), soM = jan.filter((w) => w.m && !perto(gP, w));
+  const nP = gP.size, nM = gM.size;
+  // Cobertura: quanto do conteúdo do protótipo aparece na implementação e vice-versa (falta e sobra de componentes).
+  const cobertura = nP + nM ? 1 - (soP.length + soM.length) / (nP + nM) : 1;
+  const uniao = jan.filter((w) => w.p || w.m);
+  const estrutura = uniao.length ? uniao.reduce((a, w) => a + Math.max(0, w.s), 0) / uniao.length : melhor.s;
+  // Cor: histogramas RGB 4×4×4 só dos pixels de conteúdo (fora do fundo de cada imagem), mais a distância entre os fundos.
+  const hist = (d, f, ya, yb) => { const h = new Float64Array(64); let n = 0;
+    for (let y = ya; y < yb; y++) for (let x = 0; x < W; x++) { const k = 4 * (y * W + x); if (eFundo(d, k, f)) continue; h[(d[k] >> 6) * 16 + (d[k + 1] >> 6) * 4 + (d[k + 2] >> 6)]++; n++; }
+    return n ? h.map((v) => v / n) : h; };
+  const hp = hist(dp, fP, y0, y1), hm = hist(dm, fM, y0 + off, y1 + off);
+  let corConteudo = 0; for (let i = 0; i < 64; i++) corConteudo += Math.min(hp[i], hm[i]);
+  const corFundo = 1 - Math.min(1, Math.hypot(fP[0] - fM[0], fP[1] - fM[1], fP[2] - fM[2]) / 120);
+  const cor = 0.8 * corConteudo + 0.2 * corFundo;
+  // Mapa de diferenças: implementação em cinza; vermelho = estrutura divergente; laranja = sobra na implementação;
+  // azul = falta (está no protótipo e não na implementação).
+  const c = new OffscreenCanvas(2 * W, 2 * (y1 - y0)); const x = c.getContext('2d'); x.scale(2, 2);   // mapa na largura real
   x.filter = 'grayscale(1) opacity(.45)'; x.drawImage(m, 0, cT, m.width, mh, 0, -(y0 + off), W, hM); x.filter = 'none';
-  for (const [mx, my, s] of mapa) { const a = Math.max(0, Math.min(1, (0.6 - s) / 0.6)); if (a > 0.1) { x.fillStyle = `rgba(214,40,57,${(a * 0.35).toFixed(3)})`; x.fillRect(mx + J / 4, my - y0 + J / 4, J / 2, J / 2); } }
+  for (const w of uniao) { const a = Math.max(0, Math.min(1, (0.6 - w.s) / 0.6)); if (a > 0.1) { x.fillStyle = `rgba(214,40,57,${(a * 0.35).toFixed(3)})`; x.fillRect(w.x + J / 4, w.y - y0 + J / 4, J / 2, J / 2); } }
+  x.fillStyle = 'rgba(234,120,20,.45)'; for (const w of soM) x.fillRect(w.x, w.y - y0, J / 2, J / 2);
+  x.fillStyle = 'rgba(40,90,220,.45)'; for (const w of soP) x.fillRect(w.x, w.y - y0, J / 2, J / 2);
   const blob = await c.convertToBlob({ type: 'image/png' });
   const buf = new Uint8Array(await blob.arrayBuffer()); let bin = ''; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
-  return { ssim: melhor.s, cor, deslocamento: off * 2, diff: btoa(bin) };
+  return { ssim: estrutura, cobertura, cor, deslocamento: off * 2, conteudo: uniao.length / Math.max(1, jan.length),
+           falta: nP ? soP.length / nP : 0, sobra: nM ? soM.length / nM : 0, diff: btoa(bin) };
 }
 
 (async () => {
@@ -114,7 +146,7 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte })
   const mod = resolverModulo(o.modulo);
   const pasta = path.join(BASE, mod);
   const cfg = JSON.parse(fs.readFileSync(path.join(pasta, 'config.json'), 'utf8'));
-  const limiar = Number(o.limiar || cfg.aderencia_minima || 0.75);
+  const limiar = Number(o.limiar || cfg.aderencia_minima || 0.95);
   const rot = JSON.parse(fs.readFileSync(path.join(pasta, 'roteiro-de-captura.json'), 'utf8')).capturas;
   const man = JSON.parse(fs.readFileSync(path.join(pasta, 'capturas.json'), 'utf8')).capturas;
   const moduloDesign = cfg.modulo_design || mod.replace(/^\d+-/, '');
@@ -162,24 +194,25 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte })
     const dataUrl = (p) => 'data:image/png;base64,' + fs.readFileSync(p).toString('base64');
     const r = await calc.evaluate(compararNoNavegador, {
       protoUrl: dataUrl(protoPng), implUrl: dataUrl(impl), largura: TAMANHOS[tamanho][0], busca: c.plataforma === 'web' ? 8 : 48,
-      corte: c.plataforma === 'and' ? [0.052, 0.022] : c.plataforma === 'ios' ? [0.056, 0.035] : [0, 0],
+      // Roborazzi renderiza só o app (sem barras do sistema); swift-snapshot-testing reserva a área segura do iPhone.
+      corte: c.origem === 'roborazzi' ? [0, 0] : c.plataforma === 'and' ? [0.052, 0.022] : c.plataforma === 'ios' ? [0.056, 0.035] : [0, 0],
     });
     const diffPng = path.join(saida, `diff-${c.arquivo.replace(/\.[a-z]+$/, '')}.png`);
     fs.writeFileSync(diffPng, Buffer.from(r.diff, 'base64'));
-    const aderencia = Math.max(0, 0.7 * r.ssim + 0.3 * r.cor);
+    const aderencia = Math.max(0, PESOS.estrutura * r.ssim + PESOS.cobertura * r.cobertura + PESOS.cor * r.cor);
     resultado.set(c.arquivo, {
       arquivo: c.arquivo, plataforma: c.plataforma, roteiro: c.roteiro, tela, estado, tamanho, tema: c.tema || 'claro',
       prototipo: path.relative(raiz, proto), prototipo_img: path.basename(protoPng), diff_img: path.basename(diffPng),
-      ssim: +r.ssim.toFixed(4), cor: +r.cor.toFixed(4), aderencia: +aderencia.toFixed(4), deslocamento: r.deslocamento,
+      ssim: +r.ssim.toFixed(4), cobertura: +r.cobertura.toFixed(4), cor: +r.cor.toFixed(4), falta: +r.falta.toFixed(4), sobra: +r.sobra.toFixed(4), conteudo: +r.conteudo.toFixed(4), aderencia: +aderencia.toFixed(4), deslocamento: r.deslocamento,
       limiar, status: aderencia >= limiar ? 'ok' : 'abaixo', sha, comparado_em: new Date().toISOString().slice(0, 19),
     });
     n++;
-    console.log(`${aderencia >= limiar ? '✓' : '✗'} ${c.arquivo}: ${(aderencia * 100).toFixed(1)}% (estrutura ${(r.ssim * 100).toFixed(1)}%, cor ${(r.cor * 100).toFixed(1)}%)`);
+    console.log(`${aderencia >= limiar ? '✓' : '✗'} ${c.arquivo}: ${(aderencia * 100).toFixed(1)}% (estrutura ${(r.ssim * 100).toFixed(1)}%, cobertura ${(r.cobertura * 100).toFixed(1)}%, cor ${(r.cor * 100).toFixed(1)}%)`);
   }
   await browser.close();
   const comparacoes = [...resultado.values()].filter((c) => man.some((m) => m.arquivo === c.arquivo))
     .sort((a, b) => a.arquivo.localeCompare(b.arquivo));
-  fs.writeFileSync(jsonP, JSON.stringify({ modulo: mod, limiar, metodo: '0,7 × SSIM da luminância (janelas 8×8, alinhamento vertical) + 0,3 × interseção de histogramas RGB 4×4×4', atualizado: new Date().toISOString().slice(0, 19), comparacoes }, null, 2) + '\n');
+  fs.writeFileSync(jsonP, JSON.stringify({ modulo: mod, limiar, metodo: METODO, atualizado: new Date().toISOString().slice(0, 19), comparacoes }, null, 2) + '\n');
   const abaixo = comparacoes.filter((c) => c.aderencia < limiar).length;
   console.log(`\n${n} comparação(ões) nesta rodada; ${comparacoes.length - abaixo}/${comparacoes.length} acima do limiar de ${(limiar * 100).toFixed(0)}%. Resultado em ${path.relative(raiz, jsonP)}`);
 })().catch((e) => { console.error(e); process.exit(1); });

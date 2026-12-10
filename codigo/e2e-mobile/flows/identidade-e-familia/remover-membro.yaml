@@ -12,4 +12,4 @@ tags:
 - tapOn: "Marina"
 - tapOn: "Remover da família"
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/${PLAT}-remover-membro-compact
+- takeScreenshot: ${PLAT}-remover-membro-compact
