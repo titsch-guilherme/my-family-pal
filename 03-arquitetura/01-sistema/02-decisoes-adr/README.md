@@ -3,7 +3,7 @@ id: ARQ-ADR-INDICE
 status: proposto
 deriva_de: [03-arquitetura/README.md]
 afeta: [03-arquitetura, 04-componentes, codigo]
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Decisões de arquitetura (ADR)
@@ -16,7 +16,7 @@ Status possíveis: `proposto` → `aprovado` → (`substituido` | `obsoleto`).
 
 ## Faixas reservadas (iteração 4)
 
-Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. **Próximo número livre: ADR-0045.**
+Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044; o armazenamento das evidências da auditoria, ADR-0045. **Próximo número livre: ADR-0046.**
 
 | Faixa | Tema | Onde o detalhe mora |
 |---|---|---|
@@ -134,6 +134,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 |---|---|---|
 | [ADR-0043](0043-auditoria-de-desenvolvimento-por-rf.md) | Auditoria de desenvolvimento por RF: um relatório holístico por módulo (requisito, specs, registro de validação, testes executados e capturas), com mídias fora do git | `aprovado` (2026-12-10, revisão holística) |
 | [ADR-0044](0044-gate-de-auditoria-e-evidencias-moveis-automatizadas.md) | Auditoria de desenvolvimento como portão antes do PR (substitui as evidências avulsas) e evidências móveis automatizadas: testes de captura nativos (Roborazzi, swift-snapshot-testing) e E2E móvel com Maestro | `aprovado` (2026-12-10, decisão do responsável na revisão r03) |
+| [ADR-0045](0045-armazenamento-das-evidencias-da-auditoria-de-desenvolvimento.md) | Armazenamento de longo prazo das evidências da auditoria: S3 endereçado por conteúdo (pilha própria em `dev`), manifesto por rodada, 90 dias para PR e `main` permanente; o artefato segue como vitrine | `proposto` (2026-12-10) |
 
 ## Relações importantes entre ADRs
 
