@@ -53,7 +53,7 @@ aprovado_em: 2026-12-10   # decisão do responsável nas perguntas em aberto do 
 Pedido do responsável (2026-12-10): o relatório mostra o protótipo do design ao lado da captura implementada e exige uma aderência mínima.
 
 - `comparar-design.cjs` abre o protótipo aprovado (`05-design/telas/<etapa>/<modulo>/<Tela>/<Tela>.dc.html`) no estado, tamanho e tema do item do roteiro (`estado_movel` quando o app usa outro estado), captura só a tela (`.proto-screen`) e compara com cada imagem do manifesto.
-- **Nota de aderência** (0 a 100%) = 70% similaridade estrutural (SSIM da luminância em janelas 8×8, com a melhor alinhamento vertical e sem as barras de status e de gestos dos aparelhos) + 30% semelhança de cor (interseção de histogramas RGB 4×4×4). Grava o protótipo e um mapa de diferenças em `_local/design/` e as notas em `aderencia-design.json` (versionado).
+- **Nota de aderência** (0 a 100%), calculada **só nas regiões com conteúdo**: janelas 8×8 com textura em alguma das imagens ou com fundo de tom diferente. O fundo liso igual nas duas não conta, para que telas largas, com muito fundo, não pareçam aderentes (ajuste pedido pelo responsável em 2026-12-10). As imagens passam por um desfoque leve, que tolera poucos pixels de deslocamento e a renderização do texto, mas acusa elemento faltando, trocado de lugar ou de tamanho. Nota = 70% similaridade estrutural (SSIM da luminância, com o melhor alinhamento vertical e sem as barras de status e de gestos dos aparelhos) + 30% semelhança de cor (interseção de histogramas RGB 4×4×4 dos pixels com conteúdo). Grava o protótipo e um mapa de diferenças em `_local/design/` e as notas em `aderencia-design.json` (versionado).
 - **Limiar mínimo**: `aderencia_minima` na `config.json` do módulo, **75%** no início. Nova verificação por RF ("Design") e nova aba "Design × implementação" no relatório (protótipo, implementação e diferenças lado a lado, filtro "abaixo do limiar"). O `gate` bloqueia captura de RF tocado sem comparação ou abaixo do limiar.
 - Baixar o limiar exige decisão do responsável; divergência aceita resolve-se atualizando o protótipo (revisão de design), não o limiar.
 
@@ -66,6 +66,6 @@ Pedido do responsável (2026-12-10): o relatório mostra o protótipo do design 
 
 ## Perguntas em aberto
 
-1. Calibrar o limiar de 75% depois das primeiras rodadas com capturas automatizadas (na primeira medição do módulo 01, 28 de 71 capturas passaram; as telas grandes do web ficaram em 80% a 90% e os diálogos com teclado ou fonte do sistema abaixo de 50%)?
+1. Calibrar o limiar de 75% depois das primeiras rodadas com capturas automatizadas, ou ter limiares por tamanho de tela (`aderencia_minima` aceita um número só por enquanto)?
 2. Guardar referências das capturas nativas (fora do git, ex.: num bucket) e comparar a cada execução para detectar regressão visual?
 3. Rodar os testes de captura do Android na CI (já possível) e anexar o resultado ao relatório automaticamente?
