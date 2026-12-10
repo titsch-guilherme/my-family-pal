@@ -1,9 +1,10 @@
 ---
 id: DS-COMP-PROGRESSCHART
-status: proposto
+status: aprovado
 deriva_de: [05-design/design-system/README, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-10
+aprovado_em: 2026-12-10
 ---
 
 # ProgressChart

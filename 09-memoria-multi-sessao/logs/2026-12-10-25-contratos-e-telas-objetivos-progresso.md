@@ -30,3 +30,21 @@ Com o módulo 03 aprovado, a auditoria mostrava os RFs bloqueados por três falt
 
 - Rodada r05 aguarda o responsável. Aprovar o ProgressChart e as três telas libera os 15 RFs restantes (47 de 47).
 - TreinosPlano (aprovada) ainda não tem o seletor de seção das telas novas; a mudança volta para revisão.
+
+## Rodada r05 e retrabalho (2026-12-10)
+
+O responsável aprovou no thread os 4 itens da r05 e pediu dois ajustes: as telas de treino precisam da navegação para objetivos e medidas, e o design system precisa de um DatePicker.
+
+| Pasta | Mudança |
+|---|---|
+| `10-revisoes-de-requisitos/03-saude-e-exercicios` | r05 registrada e propagada (`decisoes.json` montado a partir da mensagem do responsável): ProgressChart, Objetivos, Progresso e AvaliacaoCorporal em `3-aprovado`. TreinosPlano e o fluxo 01 alterados, com a aprovação invalidada (`reabrir --propagar`). Rodada r06 com os dois |
+| `05-design/telas/2-em-revisao/saude-e-exercicios/TreinosPlano` | Seletor de seção "Treinos · Objetivos · Medidas" acima dos Chips de membro; com o Theo selecionado, Objetivos e Medidas abrem no Theo |
+| `05-design/fluxos/2-em-revisao/saude-e-exercicios` | Fluxo 01 com a troca de seção. O fluxo 02 voltou para `2-em-revisao` só pela regra de dependência (conteúdo igual, aprovação mantida); volta a `3-aprovado` quando a TreinosPlano for aprovada |
+| `05-design/design-system/componentes/2-em-revisao/DatePicker` | Componente novo: campo que abre um calendário (folha no celular, painel ancorado a partir do foldable), atalhos, limites `min`/`max`, mês e ano, digitação, teclado no padrão de grade da WAI-ARIA, mapeamento Compose/SwiftUI/React |
+
+## Pendências (r05)
+
+- r06 aguarda o responsável (TreinosPlano e fluxo 01).
+- O DatePicker não entra na revisão do módulo enquanto nenhuma tela o usar; adotá-lo em Progresso, AvaliacaoCorporal e Objetivos e apontar a linha "Data" do Field para ele leva essas telas e o Field de volta à revisão.
+- `internacionalizacao.md` diz que a semana começa na segunda em pt-BR; o CLDR diz domingo.
+- Das telas Objetivos e Progresso, "Treinos" volta para o plano de quem usa o app, mesmo com o Theo selecionado.

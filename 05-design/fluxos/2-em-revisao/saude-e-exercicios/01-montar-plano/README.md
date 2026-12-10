@@ -1,12 +1,11 @@
 ---
 id: FLUXO-SAU-01
-status: aprovado
+status: proposto
 modulo: saude-e-exercicios
-telas: [saude-e-exercicios/TreinosPlano, saude-e-exercicios/BibliotecaExercicios]
+telas: [saude-e-exercicios/TreinosPlano, saude-e-exercicios/BibliotecaExercicios, saude-e-exercicios/Objetivos, saude-e-exercicios/Progresso]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/fluxos, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/fluxos, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-10
-aprovado_em: 2026-12-10
 ---
 
 # Fluxo 01. Montar o plano de treino
@@ -14,11 +13,13 @@ aprovado_em: 2026-12-10
 | | |
 |---|---|
 | Módulo | Saúde e exercícios (treinos) |
-| Telas | [TreinosPlano](../../../../telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) (`vazio`, `visaoGeral`, `dia`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `dependente`), [BibliotecaExercicios](../../../../telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) (`lista`, `filtro`, `trocar`, `vazio`, `criar`, `detalhe`) |
+| Telas | [TreinosPlano](../../../../telas/2-em-revisao/saude-e-exercicios/TreinosPlano/README.md) (`vazio`, `visaoGeral`, `dia`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `dependente`), [BibliotecaExercicios](../../../../telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) (`lista`, `filtro`, `trocar`, `vazio`, `criar`, `detalhe`) |
 | Requisitos | FL-SAU-TREINO-05, FL-SAU-EXERCICIO-01; RF-SAU-TREINO-010 a -016; RF-SAU-EXERCICIO-001 a -003 |
 
 ```
-Saúde > Treinos  (Chips: Você | Marina | Theo)
+Saúde (seletor de seção: Treinos | Objetivos | Medidas; abre em Treinos)
+ > Treinos  (Chips: Você | Marina | Theo)
+   ├─ "Objetivos" ou "Medidas" ──▶ [Objetivos `lista`] ou [Progresso `medidas`] (com o Theo: `dependente`)
    ├─ sem plano ──▶ [TreinosPlano `vazio`] "Criar plano" | "Copiar de alguém da família" | "Fazer um treino livre"
    └─ com plano ──▶ [TreinosPlano `visaoGeral`] ciclo de treinos e folgas (ou semana), próximo treino em destaque
           │ toca num dia (ou, a partir do tablet, o detalhe já está ao lado)
@@ -40,6 +41,7 @@ Saúde > Treinos  (Chips: Você | Marina | Theo)
 ## Desvios e erros
 
 - Sem rede: a mudança fica pendente e o dia mostra "Não sincronizado" (FL-SAU-TREINO-05, E1).
+- Em Treinos com o Theo selecionado, "Objetivos" e "Medidas" abrem já no Theo. Das telas de objetivos e medidas, "Treinos" volta para o plano de quem usa o app.
 - Dependente com conta: vê só o próprio perfil nos Chips; "Copiar para…" oferece só ele mesmo.
 
 ## Telas grandes

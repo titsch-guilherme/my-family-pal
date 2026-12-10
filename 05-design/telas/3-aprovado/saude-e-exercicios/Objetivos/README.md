@@ -1,11 +1,12 @@
 ---
 id: TELA-SAU-OBJETIVOS
-status: proposto
+status: aprovado
 modulo: saude-e-exercicios
 componentes: [Button, IconButton, Banner, Badge, Avatar, Chip, Field, Checkbox, ListItem, EmptyState, ProgressBar, SegmentedControl, TopBar, TabBar, NavigationRail, ActionDock, Sheet, Snackbar]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-10
+aprovado_em: 2026-12-10
 ---
 
 # Objetivos

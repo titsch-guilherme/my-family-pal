@@ -198,7 +198,7 @@ class Component extends DCLogic {
     const tabs = [
       { id: 'home', label: 'Início', href: base + 'Main.dc.html', module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
       { id: 'food', label: 'Alimentação', href: base + 'Cardapio.dc.html', module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
-      { id: 'health', label: 'Saúde', href: keep('../TreinosPlano/TreinosPlano.dc.html'), module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'health', label: 'Saúde', href: keep('../../../2-em-revisao/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html'), module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
       { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
       { id: 'family', label: 'Família', href: base + 'Familia.dc.html', module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
     ].map((t) => ({ ...t, current: t.id === 'health' ? 'page' : 'false' }));
@@ -208,7 +208,7 @@ class Component extends DCLogic {
       onState: (e) => this.setState({ state: e.target.value })
     };
     const ex = '../ExecucaoTreino/ExecucaoTreino.dc.html';
-    const plan = '../TreinosPlano/TreinosPlano.dc.html';
+    const plan = '../../../2-em-revisao/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html';
     const P = 'mm-part mm-part--primary', S = 'mm-part mm-part--secondary', N = 'mm-part';
     const mm = { shoulders: S, chest: S, biceps: P, forearms: S, abs: N, quads: N, calves: N };
     const mb = { shoulders: S, back: P, triceps: N, forearms: S, lowerBack: S, glutes: N, hamstrings: N, calves: N };

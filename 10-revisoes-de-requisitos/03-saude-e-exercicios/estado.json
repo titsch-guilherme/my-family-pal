@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-10T05:18:32",
+  "atualizado": "2026-12-10T11:51:52",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -857,14 +857,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a5af413d7abc6125"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "a1e975c6e0e2a84a",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r02 (a5af413d → a1e975c6)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "a5af413d7abc6125"
+      "feedback": "aprovação de 2026-12-09-r02 invalidada por alteração",
+      "hash": "a1e975c6e0e2a84a"
     },
     "RF:RF-SAU-EXECUCAO-001": {
       "tipo": "RF",
@@ -2079,14 +2087,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a04834253f9be624"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-10",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "415a47ffec9d1de4",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r02 (a0483425 → 415a47ff)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-09-r02",
       "data": "2026-12-10",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "a04834253f9be624"
+      "feedback": "aprovação de 2026-12-09-r02 invalidada por alteração",
+      "hash": "415a47ffec9d1de4"
     },
     "FLUXO:saude-e-exercicios/02-fazer-treino-guiado": {
       "tipo": "FLUXO",
@@ -2368,6 +2384,90 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "41af8b2b5fe573bf"
+    },
+    "TELA:saude-e-exercicios/AvaliacaoCorporal": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/AvaliacaoCorporal",
+      "titulo": "Avaliação corporal",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r05",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "66468fd73c503bc3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r05",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "66468fd73c503bc3"
+    },
+    "TELA:saude-e-exercicios/Objetivos": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Objetivos",
+      "titulo": "Objetivos",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r05",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "60836eb130a1cd7c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r05",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "60836eb130a1cd7c"
+    },
+    "TELA:saude-e-exercicios/Progresso": {
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Progresso",
+      "titulo": "Progresso e medidas",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r05",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "55e67860abf59e4e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r05",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "55e67860abf59e4e"
+    },
+    "COMP:ProgressChart": {
+      "tipo": "COMP",
+      "id": "ProgressChart",
+      "titulo": "ProgressChart",
+      "historico": [
+        {
+          "rodada": "2026-12-10-r05",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ef28c8f9dbbe13b6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r05",
+      "data": "2026-12-10",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ef28c8f9dbbe13b6"
     }
   },
   "rodadas": [
@@ -2425,6 +2525,22 @@
       "rodada": "2026-12-10-r05",
       "gerada_em": "2026-12-10T05:18:32",
       "itens": 122,
+      "registrada_em": "2026-12-10T11:46:54",
+      "revisor": "Guilherme",
+      "aprovados": 4,
+      "rejeitados": 0,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-10-r06",
+      "gerada_em": "2026-12-10T11:51:40",
+      "itens": 122,
+      "registrada_em": null
+    },
+    {
+      "rodada": "2026-12-10-r06",
+      "gerada_em": "2026-12-10T11:51:52",
+      "itens": 122,
       "registrada_em": null
     }
   ],
@@ -2451,11 +2567,11 @@
     },
     {
       "data": "2026-12-10",
-      "gerado_em": "2026-12-10T05:18:32",
+      "gerado_em": "2026-12-10T11:51:52",
       "total_rf": 47,
-      "prontos": 32,
-      "percentual": 68.1,
-      "bloqueios": 4,
+      "prontos": 33,
+      "percentual": 70.2,
+      "bloqueios": 3,
       "arquivo": "2026-12-10-auditoria.html",
       "aprovados": {
         "MOD": 1,
@@ -2463,9 +2579,9 @@
         "RF": 47,
         "CAP": 5,
         "ART": 2,
-        "TELA": 4,
-        "FLUXO": 2,
-        "COMP": 24,
+        "TELA": 6,
+        "FLUXO": 0,
+        "COMP": 25,
         "ADR": 8
       }
     }

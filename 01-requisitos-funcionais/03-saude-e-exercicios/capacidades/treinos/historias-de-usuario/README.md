@@ -173,7 +173,7 @@ Cenário: Adulto edita o treino de outro adulto
 
 ## Expansão de 2026-12-09 (plano com dias, alvo por série, superset, troca, cópia)
 
-Pedido do responsável: expandir a área de treinos usando funcionalidades de um app de musculação de mercado como referência. Telas em rascunho: [`TreinosPlano`](../../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md).
+Pedido do responsável: expandir a área de treinos usando funcionalidades de um app de musculação de mercado como referência. Telas em rascunho: [`TreinosPlano`](../../../../../05-design/telas/2-em-revisao/saude-e-exercicios/TreinosPlano/README.md).
 
 ### RF-SAU-TREINO-010 — Plano de treino por estrutura (ciclo com folgas)
 

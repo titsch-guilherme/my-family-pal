@@ -1,11 +1,12 @@
 ---
 id: TELA-SAU-AVALIACAOCORPORAL
-status: proposto
+status: aprovado
 modulo: saude-e-exercicios
 componentes: [Button, IconButton, Banner, Field, Checkbox, ListItem, SegmentedControl, TopBar, TabBar, NavigationRail, ActionDock]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/_artefatos/catalogo-de-medidas, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-10
+aprovado_em: 2026-12-10
 ---
 
 # Avaliação corporal
