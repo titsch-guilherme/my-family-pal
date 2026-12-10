@@ -21,7 +21,7 @@ atualizado: 2026-12-10
 ## O que não é feito pelo assistente
 
 - Trocar o destino ou a seção do app do membro: é um gesto da interface, sem dado envolvido, e o assistente não controla a tela do aparelho.
-- Mudar a ordem ou os destinos da navegação: são fixos (`RN-APP-NAV-001`).
+- Mudar a ordem da navegação ou os atalhos do Início: é uma preferência de exibição, feita em "Personalizar navegação" (`RN-APP-NAV-013`), onde o membro vê o resultado na hora.
 
 ## Critérios de aceite
 

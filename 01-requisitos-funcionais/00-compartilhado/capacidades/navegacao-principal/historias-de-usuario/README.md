@@ -10,19 +10,20 @@ atualizado: 2026-12-10
 
 Requisitos funcionais da navegação principal. Os nomes dos destinos aparecem em pt-BR (idioma de apresentação); em en-US eles vêm do catálogo de textos. Larguras de janela seguem as classes do ADR-0028: `compact` < 600, `medium` 600–839, `expanded` 840–1199, `large` 1200–1599, `xlarge` ≥ 1600.
 
-### RF-APP-NAV-001 — Cinco destinos principais, sempre na mesma ordem
+### RF-APP-NAV-001 — Destinos principais e ordem padrão
 
-**Como** membro, **quero** ter sempre à mão as cinco áreas principais do app, na mesma ordem, **para** ir a qualquer uma delas sem procurar.
+**Como** membro, **quero** ter sempre à mão as áreas principais do app, numa ordem previsível, **para** ir a qualquer uma delas sem procurar.
 
-- Origem: ADR-0028 (decisão 2); TabBar e NavigationRail aprovados em 2026-12-08.
+- Origem: ADR-0028 (decisão 2); TabBar e NavigationRail aprovados em 2026-12-08; ordem configurável e "Mais": revisão r01 (decidido em 2026-12-10, APP-P-05), detalhada em `RF-APP-NAV-010`.
 - Regras: `RN-APP-NAV-001`, `RN-APP-NAV-002`.
 - Componentes: app-android, app-ios, web-app.
 
 **Critérios de aceite**
 
 ```gherkin
-Cenário: Os cinco destinos
-  Dado que o membro está na tela raiz de qualquer destino
+Cenário: Os cinco destinos de hoje, na ordem padrão
+  Dado que o membro nunca mudou a ordem da navegação
+  Quando ele está na tela raiz de qualquer destino
   Então a navegação mostra Início, Alimentação, Saúde, Assistente e Família, nessa ordem
   E cada destino tem ícone e rótulo escrito
 
@@ -34,6 +35,12 @@ Cenário: Mesma ordem em todas as plataformas e formas
 Cenário: Módulo que ainda não existe não aparece
   Dado que um módulo do roadmap ainda não foi lançado
   Então ele não aparece na navegação, nem como destino desativado
+
+Cenário: Módulo novo entra no fim da ordem
+  Dado que um módulo novo foi lançado e o app passou a ter seis destinos
+  E o membro nunca mudou a ordem da navegação
+  Então o módulo novo entra depois de Família
+  E, na barra, ele aparece dentro de "Mais" (RF-APP-NAV-010)
 ```
 
 ### RF-APP-NAV-002 — Forma da navegação pela largura da janela
@@ -75,7 +82,7 @@ Cenário: Mudar a largura não perde o lugar
 
 **Como** membro, **quero** voltar a um destino e encontrá-lo como deixei, **para** alternar entre áreas (ex.: cardápio e assistente) sem refazer o caminho.
 
-- Origem: TabBar ("a troca preserva o destino ativo e o estado de cada destino: pilha de navegação, rolagem, rascunhos"); tocar no destino ativo: [sugestão APP-P-01].
+- Origem: TabBar ("a troca preserva o destino ativo e o estado de cada destino: pilha de navegação, rolagem, rascunhos"); tocar no destino ativo: (decidido em 2026-12-10, APP-P-01).
 - Regras: `RN-APP-NAV-004`, `RN-APP-NAV-005`.
 - Fluxo: `FL-APP-NAV-01`.
 - Componentes: app-android, app-ios, web-app.
@@ -93,12 +100,12 @@ Cenário: Rascunho não se perde ao trocar de destino
   Quando ele vai a Família e volta ao Assistente
   Então o texto que ele escreveu continua no campo
 
-Cenário: Tocar no destino atual volta à raiz [sugestão APP-P-01]
+Cenário: Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01)
   Dado que o membro está numa tela interna de Família
   Quando ele toca em Família na navegação
   Então ele volta à tela raiz de Família
 
-Cenário: Tocar no destino atual já na raiz rola ao topo [sugestão APP-P-01]
+Cenário: Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01)
   Dado que o membro está na tela raiz do Início, rolada para baixo
   Quando ele toca em Início na navegação
   Então a tela rola até o topo
@@ -201,12 +208,12 @@ Cenário: Selo some quando resolvido
   Então o selo some
 ```
 
-### RF-APP-NAV-007 — Seções dentro de um destino
+### RF-APP-NAV-007 — Seções dentro de um destino, com voltar entre seções
 
-**Como** membro, **quero** alternar entre as partes de uma área (ex.: Treinos, Objetivos e Medidas em Saúde) no topo da tela, **para** não precisar de mais destinos na navegação principal.
+**Como** membro, **quero** alternar entre as partes de uma área (ex.: Treinos, Objetivos e Medidas em Saúde) no topo da tela e voltar pela seção anterior, **para** não precisar de mais destinos na navegação principal nem me perder ao voltar.
 
-- Origem: telas de Saúde do módulo 03 (TreinosPlano, Objetivos, Progresso e AvaliacaoCorporal, com o seletor "Treinos · Objetivos · Medidas"; PR 14, em revisão em 2026-12-10); subseções na gaveta: `adaptatividade.md` §3.1; Alimentação: [sugestão APP-P-03].
-- Regras: `RN-APP-NAV-008`.
+- Origem: telas de Saúde do módulo 03 (TreinosPlano, Objetivos, Progresso e AvaliacaoCorporal, com o seletor "Treinos · Objetivos · Medidas"; PR 14, em revisão em 2026-12-10); subseções na gaveta: `adaptatividade.md` §3.1; Alimentação: (decidido em 2026-12-10, APP-P-03); voltar entre seções: revisão r01 (feedback do responsável em 2026-12-10).
+- Regras: `RN-APP-NAV-008`, `RN-APP-NAV-011`.
 - Componentes: app-android, app-ios, web-app.
 
 **Critérios de aceite**
@@ -232,10 +239,32 @@ Cenário: Seções na gaveta
   Então a gaveta pode listar as seções abaixo do destino atual
   E tocar numa seção abre o destino nessa seção
 
-Cenário: Seções de Alimentação [sugestão APP-P-03]
+Cenário: Seções de Alimentação (decidido em 2026-12-10, APP-P-03)
   Dado que o membro toca em Alimentação
   Então a tela raiz mostra o seletor de seção "Cardápio · Receitas · Alimentos"
   E abre em Cardápio
+
+Cenário: Voltar do Android leva à seção anterior
+  Dado que o membro abriu Saúde em Treinos, trocou para Objetivos e depois para Medidas
+  Quando ele usa o voltar do Android
+  Então Saúde mostra Objetivos
+  E, no voltar seguinte, mostra Treinos
+
+Cenário: Voltar do navegador leva à seção anterior
+  Dado que no web-app o membro abriu /app/workouts e depois trocou para /app/goals
+  Quando ele usa o voltar do navegador
+  Então o web-app mostra Saúde na seção Treinos, em /app/workouts
+
+Cenário: Na primeira seção aberta, vale o voltar da navegação principal
+  Dado que o membro abriu Saúde em Treinos, trocou para Objetivos e voltou a Treinos pelo voltar
+  Quando ele usa o voltar do Android de novo
+  Então vale a regra da navegação principal: o app vai ao Início (RF-APP-NAV-009)
+
+Cenário: Trocar de seção pelo seletor também empilha
+  Dado que o membro está em Objetivos, depois de abrir Saúde em Treinos
+  Quando ele toca em Treinos no seletor
+  E usa o voltar do Android
+  Então Saúde mostra Objetivos
 ```
 
 ### RF-APP-NAV-008 — Mesma navegação para o dependente
@@ -263,7 +292,7 @@ Cenário: O conteúdo segue as permissões do módulo
 
 **Como** membro, **quero** que cada destino e seção tenha um endereço próprio no navegador e que o "voltar" leve aonde eu espero, **para** recarregar, guardar um link ou voltar sem perder o caminho.
 
-- Origem: contrato de rotas de `@mfp/web-navigation` (`routes.ts`); endereços dos destinos: [sugestão APP-P-04]; "voltar" do Android: [sugestão APP-P-02].
+- Origem: contrato de rotas de `@mfp/web-navigation` (`routes.ts`); endereços dos destinos: (decidido em 2026-12-10, APP-P-04); "voltar" do Android: (decidido em 2026-12-10, APP-P-02).
 - Regras: `RN-APP-NAV-010`, `RN-APP-NAV-011`.
 - Fluxo: `FL-APP-NAV-03`.
 - Componentes: app-android, web-app.
@@ -271,7 +300,7 @@ Cenário: O conteúdo segue as permissões do módulo
 **Critérios de aceite**
 
 ```gherkin
-Cenário: Endereço de cada destino [sugestão APP-P-04]
+Cenário: Endereço de cada destino (decidido em 2026-12-10, APP-P-04)
   Dado que o membro está no web-app
   Quando ele toca em Início, Alimentação, Saúde, Assistente ou Família
   Então o endereço passa a ser /app/home, /app/menu, /app/workouts, /app/assistant ou /app/family, respectivamente
@@ -291,9 +320,61 @@ Cenário: Voltar do Android numa tela interna
   Quando ele usa o gesto ou o botão voltar
   Então ele volta à tela anterior dentro de Família
 
-Cenário: Voltar do Android na raiz de um destino [sugestão APP-P-02]
+Cenário: Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02)
   Dado que o membro está na tela raiz de Saúde no Android
   Quando ele usa o voltar
   Então ele vai ao Início
   E, no Início, o voltar seguinte fecha o app
+```
+
+### RF-APP-NAV-010 — Ordem dos destinos configurável e item "Mais"
+
+**Como** membro, **quero** escolher a ordem dos destinos e deixar os que uso menos em "Mais", **para** ter à mão as áreas que mais uso quando o app tiver mais módulos do que cabem na barra.
+
+- Origem: revisão r01 (decidido em 2026-12-10, APP-P-05: "configuração de ordenação na barra de navegação com item '... Mais', ligada à customização de atalhos do Início"); onde configurar e Início fixo: [sugestão APP-P-07]; rail e gaveta: [sugestão APP-P-08].
+- Regras: `RN-APP-NAV-002`, `RN-APP-NAV-013`.
+- Fluxo: `FL-APP-NAV-04`.
+- Ligado a: atalhos do Início (`RF-INI-ATALHO-001` a `-003`, módulo `07-inicio`).
+- Componentes: app-android, app-ios, web-app.
+
+**Critérios de aceite**
+
+```gherkin
+Cenário: Reordenar os destinos [sugestão APP-P-07]
+  Dado que o membro abre "Personalizar navegação"
+  Quando ele arrasta Assistente para a segunda posição e salva
+  Então a navegação mostra Início, Assistente, Alimentação, Saúde e Família
+  E a mesma ordem aparece nos outros aparelhos em que ele entrar
+
+Cenário: Início fica fixo na primeira posição [sugestão APP-P-07]
+  Dado que o membro está em "Personalizar navegação"
+  Então o Início aparece na primeira posição, sem a opção de mover
+
+Cenário: Mais de cinco destinos na barra
+  Dado que o app tem sete destinos e a janela tem a largura compact
+  Então a barra mostra os quatro primeiros destinos da ordem do membro e o item "Mais"
+  E tocar em "Mais" lista os outros destinos, na ordem do membro, e a opção "Personalizar navegação"
+
+Cenário: Cinco destinos ou menos
+  Dado que o app tem cinco destinos
+  Então a barra mostra os cinco e não mostra "Mais"
+
+Cenário: Destino atual dentro de "Mais"
+  Dado que o membro abriu Calendário pelo "Mais"
+  Então o item "Mais" aparece como atual na barra
+  E a tela do Calendário mostra o nome do destino no topo
+
+Cenário: Gaveta mostra todos [sugestão APP-P-08]
+  Dado que o app tem sete destinos e a janela tem a largura large
+  Então a gaveta lista os sete destinos na ordem do membro, sem "Mais"
+
+Cenário: Restaurar a ordem padrão
+  Dado que o membro mudou a ordem da navegação
+  Quando ele toca em "Restaurar padrão" e confirma
+  Então a navegação volta à ordem padrão (RN-APP-NAV-001)
+
+Cenário: A ordem é de cada membro
+  Dado que o Guilherme pôs Assistente em segundo lugar
+  Quando a Jessica entra no app
+  Então a navegação dela continua na ordem que ela escolheu ou na ordem padrão
 ```

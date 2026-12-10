@@ -1,6 +1,6 @@
 ---
 id: UA-INI-RESUMO
-status: rascunho
+status: proposto
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia, 01-requisitos-funcionais/04-assistente-ia]
 afeta: [api-agente]
 atualizado: 2026-12-10

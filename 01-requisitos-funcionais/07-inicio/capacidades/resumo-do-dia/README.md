@@ -1,6 +1,6 @@
 ---
 id: CAP-INI-RESUMO
-status: rascunho
+status: proposto
 deriva_de: [01-requisitos-funcionais/07-inicio, 05-design/_arquivo/0-prototipo-inicial/Main.dc.html]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-10
@@ -10,7 +10,7 @@ atualizado: 2026-12-10
 
 ## Resumo
 
-O resumo do dia é o conteúdo do Início: saudação, um aviso que pede ação, a próxima refeição da família, o próximo treino de quem está usando e o atalho para o assistente. Cada cartão vem de um módulo dono e leva à tela dele; o Início não decide nada sobre cardápio, treino ou convite. Origem: protótipo inicial arquivado [`Main.dc.html`](../../../../05-design/_arquivo/0-prototipo-inicial/Main.dc.html) ("Boa tarde, Guilherme"; "O rascunho do cardápio está pronto para você revisar"; "Próxima refeição · Jantar 19:30"; "Próximo treino · Amanhã 18:00"; "Peça algo ao assistente…").
+O resumo do dia é o conteúdo do Início: saudação, a pilha de avisos que pedem ação, a próxima refeição da família, o próximo treino de quem está usando e o atalho para o assistente. Cada cartão vem de um módulo dono e leva à tela dele; o Início não decide nada sobre cardápio, treino ou convite. Origem: protótipo inicial arquivado [`Main.dc.html`](../../../../05-design/_arquivo/0-prototipo-inicial/Main.dc.html) ("Boa tarde, Guilherme"; "O rascunho do cardápio está pronto para você revisar"; "Próxima refeição · Jantar 19:30"; "Próximo treino · Amanhã 18:00"; "Peça algo ao assistente…").
 
 ## Atores
 
@@ -20,14 +20,14 @@ Membro adulto.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-INI-RESUMO-001 | Saudação com o nome e a data | protótipo `Main`; avatar: [sugestão INI-P-06] | aprovado |
-| RF-INI-RESUMO-002 | Aviso que pede ação | protótipo `Main` (cardápio em rascunho); [sugestão INI-P-02] | aprovado |
-| RF-INI-RESUMO-003 | Próxima refeição da família | protótipo `Main`; `RF-ALI-CARDAPIO-011`; [sugestão INI-P-03] | aprovado |
+| RF-INI-RESUMO-001 | Saudação com o nome e a data | protótipo `Main`; avatar: (decidido em 2026-12-10, INI-P-06) | aprovado |
+| RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | protótipo `Main` (cardápio em rascunho); revisão r01 (decidido em 2026-12-10, INI-P-02); [sugestão INI-P-07] | proposto |
+| RF-INI-RESUMO-003 | Próxima refeição da família | protótipo `Main`; `RF-ALI-CARDAPIO-011`; revisão r01 (decidido em 2026-12-10, INI-P-03); [sugestão INI-P-08] | proposto |
 | RF-INI-RESUMO-004 | Próximo treino de quem está usando | protótipo `Main`; `RF-SAU-TREINO-006` | aprovado |
 | RF-INI-RESUMO-005 | Atalho para o assistente | protótipo `Main`; `Composer --entry` | aprovado |
-| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | protótipo `Main` ("Módulos da família"); [sugestão INI-P-04] | aprovado |
-| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | [sugestão INI-P-05] | aprovado |
-| RF-INI-RESUMO-008 | Layout por tamanho de tela | ADR-0028; padrão da InicioDependente (aprovada) | aprovado |
+| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | protótipo `Main` ("Módulos da família"); (decidido em 2026-12-10, INI-P-04) | aprovado |
+| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | (decidido em 2026-12-10, INI-P-05); ADR-0042 | proposto |
+| RF-INI-RESUMO-008 | Layout por tamanho de tela | ADR-0028; padrão da InicioDependente (aprovada) | proposto |
 
 ## Documentos
 

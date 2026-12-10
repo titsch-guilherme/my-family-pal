@@ -43,15 +43,16 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-APP-NAV-001 | Cinco destinos principais, sempre na mesma ordem | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | TabBar, NavigationRail; 3 Familia, 13 InicioDependente | NI |
+| RF-APP-NAV-001 | Destinos principais e ordem padrão | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | TabBar, NavigationRail; 3 Familia, 13 InicioDependente | NI |
 | RF-APP-NAV-002 | Forma da navegação pela largura da janela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | 9 FamiliaAdaptativa (`?size=`) | NI |
 | RF-APP-NAV-003 | Trocar de destino sem perder o lugar | apps | — | RNF-USAB-010 | ADR-0028 | n/p | NI |
 | RF-APP-NAV-004 | Destino atual visível e anunciado | apps | — | RNF-USAB-001, RNF-USAB-004, RNF-USAB-005, RNF-USAB-006, RNF-USAB-009 | ADR-0028 | TabBar, NavigationRail (estados) | NI |
 | RF-APP-NAV-005 | Onde a navegação aparece e onde some | apps | — | RNF-USAB-007 | ADR-0028 | 1 Login, 2 CriarFamilia, 4 Convite, 7 PerfilAdulto, 8 Dependente | NI |
 | RF-APP-NAV-006 | Selo de atenção num destino | apps | — | RNF-USAB-006, RNF-USAB-008 | — | TabBar (variante com selo) | NI |
-| RF-APP-NAV-007 | Seções dentro de um destino | apps | — | RNF-USAB-010 | ADR-0028 | Saúde: TreinosPlano, Objetivos, Progresso (módulo 03) | NI |
+| RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | apps | — | RNF-USAB-010 | ADR-0028 | Saúde: TreinosPlano, Objetivos, Progresso (módulo 03) | NI |
 | RF-APP-NAV-008 | Mesma navegação para o dependente | apps | — | — | — | 13 InicioDependente `familia` | NI |
 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | and, web | — | RNF-I18N-010, RNF-MANUT-015 | ADR-0032 | n/p | NI |
+| RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
 
 ### 1.1 Identidade e família (`RF-IDF-*`)
 
@@ -402,13 +403,21 @@ O Início não tem contrato próprio: cada cartão usa as consultas do módulo d
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
 | RF-INI-RESUMO-001 | Saudação com o nome e a data | apps | QRY-GetMyContext | RNF-I18N-010 | — | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-002 | Aviso que pede ação | apps | pendente (cat. ali) | RNF-USAB-011 | — | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | apps | pendente (cat. ali) | RNF-USAB-011 | — | P0 Main.dc.html | NI |
 | RF-INI-RESUMO-003 | Próxima refeição da família | apps | pendente (cat. ali) | RNF-DESEMP-001 | — | P0 Main.dc.html | NI |
 | RF-INI-RESUMO-004 | Próximo treino de quem está usando | apps | pendente (cat. sau) | RNF-DESEMP-001 | — | P0 Main.dc.html | NI |
 | RF-INI-RESUMO-005 | Atalho para o assistente | apps | — | RNF-USAB-012 | — | P0 Main.dc.html | NI |
 | RF-INI-RESUMO-006 | Sem módulos "em breve" no app | apps | — | — | — | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | apps | — | RNF-USAB-011 | — | n/p | NI |
+| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | apps | — | RNF-USAB-011, RNF-DISP-007 | ADR-0042 | n/p | NI |
 | RF-INI-RESUMO-008 | Layout por tamanho de tela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | n/p | NI |
+
+#### Atalhos (`atalhos`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-INI-ATALHO-001 | Atalhos no Início | apps | — | RNF-USAB-010 | — | n/p | NI |
+| RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
+| RF-INI-ATALHO-003 | Atalhos padrão | apps | — | RNF-USAB-010 | — | n/p | NI |
 
 ## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
 

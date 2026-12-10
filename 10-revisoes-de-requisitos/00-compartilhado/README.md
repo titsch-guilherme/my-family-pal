@@ -16,34 +16,39 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-10T16:13:38. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-10T16:18:35. Não edite à mão._
 
 ## Prontidão atual (2026-12-10)
 
-**0 de 9 RFs prontos para desenvolvimento (0.0%)**; 3 artefatos bloqueando.
+**0 de 10 RFs prontos para desenvolvimento (0.0%)**; 7 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 9 | 7 | 2 |
-| Pergunta em aberto | 6 | 6 | 1 |
-| ADR | 2 | 2 | 0 |
+| Requisito | 10 | 5 | 0 |
+| Pergunta em aberto | 8 | 1 | 0 |
+| ADR | 3 | 2 | 0 |
 
 Principais bloqueios:
 
-- Telas da capacidade navegacao-principal (não desenhadas) — ausentes (9 RF)
-- RF-APP-NAV-001 — Cinco destinos principais, sempre na mesma ordem — rejeitado (retrabalho) (1 RF)
-- RF-APP-NAV-007 — Seções dentro de um destino — rejeitado (retrabalho) (1 RF)
+- Telas da capacidade navegacao-principal (não desenhadas) — ausentes (10 RF)
+- Aprovação dos RFs da capacidade navegacao-principal — não aprovados (3 RF)
+- APP-P-07 — Onde fica "Personalizar navegação", o Início pode sair da primeira posição e a ordem vale  — a confirmar (1 RF)
+- APP-P-08 — Rail e gaveta também usam "Mais"? — a confirmar (1 RF)
+- RF-APP-NAV-003 — Trocar de destino sem perder o lugar — alterado depois da aprovação (1 RF)
+- RF-APP-NAV-009 — Endereços no navegador e "voltar" — alterado depois da aprovação (1 RF)
+- ADR-0042 — Offline first para exibir, online first para agir — proposto (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-10 | 0 / 9 | 0.0% | 8 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
+| 2026-12-10 | 0 / 10 | 0.0% | 7 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
 
 ## Rodadas de revisão
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-10-r02](revisoes/2026-12-10-r02/) | 2026-12-10 | — | — | — | — | — |
 | [2026-12-10-r01](revisoes/2026-12-10-r01/) | 2026-12-10 | 2026-12-10 | Guilherme | 13 | 4 | 0 |
 
 <!-- gerado:fim -->

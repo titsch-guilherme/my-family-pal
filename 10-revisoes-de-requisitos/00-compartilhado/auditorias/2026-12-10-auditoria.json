@@ -3,14 +3,14 @@
   "titulo": "00-compartilhado",
   "sigla": "APP",
   "data": "2026-12-10",
-  "gerado_em": "2026-12-10T12:30:39",
-  "total_rf": 9,
+  "gerado_em": "2026-12-10T16:18:35",
+  "total_rf": 10,
   "prontos": 0,
   "percentual": 0.0,
   "rfs": [
     {
       "id": "RF-APP-NAV-001",
-      "titulo": "Cinco destinos principais, sempre na mesma ordem",
+      "titulo": "Destinos principais e ordem padrão",
       "capacidade": "navegacao-principal",
       "checks": [
         {
@@ -146,8 +146,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -248,7 +248,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -269,14 +269,14 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `proposto`"
+          "detalhe": "aprovado em 2026-12-10-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "APP-P-01"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -370,7 +370,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -390,8 +390,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -492,7 +492,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -512,8 +512,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -614,7 +614,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -634,8 +634,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -736,13 +736,13 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
     {
       "id": "RF-APP-NAV-007",
-      "titulo": "Seções dentro de um destino",
+      "titulo": "Seções dentro de um destino, com voltar entre seções",
       "capacidade": "navegacao-principal",
       "checks": [
         {
@@ -757,14 +757,14 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `rascunho`"
+          "detalhe": "status `proposto`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "APP-P-03"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -858,7 +858,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -878,8 +878,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -980,7 +980,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -1001,14 +1001,14 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `rascunho`"
+          "detalhe": "aprovado em 2026-12-10-r01 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "APP-P-02, APP-P-04"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1102,41 +1102,134 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 2,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-APP-NAV-010",
+      "titulo": "Ordem dos destinos configurável e item \"Mais\"",
+      "capacidade": "navegacao-principal",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "APP-P-07, APP-P-08"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-APP-NAV-001, RN-APP-NAV-002, RN-APP-NAV-013"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0042 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-010"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/compartilhado/ cita o RF. Matriz: n/p"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     }
   ],
   "bloqueios": [
-    {
-      "chave": "RFCAP:navegacao-principal",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade navegacao-principal",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-APP-NAV-001",
-        "RF-APP-NAV-002",
-        "RF-APP-NAV-003",
-        "RF-APP-NAV-004",
-        "RF-APP-NAV-005",
-        "RF-APP-NAV-006",
-        "RF-APP-NAV-007",
-        "RF-APP-NAV-008",
-        "RF-APP-NAV-009"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "NAV-001 `proposto`",
-        "NAV-002 `proposto`",
-        "NAV-003 `proposto`",
-        "NAV-004 `proposto`",
-        "NAV-005 `proposto`",
-        "NAV-006 `proposto`",
-        "NAV-007 `rascunho`",
-        "NAV-008 `proposto`",
-        "NAV-009 `rascunho`"
-      ]
-    },
     {
       "chave": "TELA-AUSENTE:navegacao-principal",
       "tipo": "TELA",
@@ -1151,26 +1244,67 @@
         "RF-APP-NAV-006",
         "RF-APP-NAV-007",
         "RF-APP-NAV-008",
-        "RF-APP-NAV-009"
+        "RF-APP-NAV-009",
+        "RF-APP-NAV-010"
       ],
       "ausente": true,
       "detalhes": [
-        "NAV-001 Cinco destinos principais, sempre na mesma ordem",
+        "NAV-001 Destinos principais e ordem padrão",
         "NAV-002 Forma da navegação pela largura da janela",
         "NAV-003 Trocar de destino sem perder o lugar",
         "NAV-004 Destino atual visível e anunciado",
         "NAV-005 Onde a navegação aparece e onde some",
         "NAV-006 Selo de atenção num destino",
-        "NAV-007 Seções dentro de um destino",
+        "NAV-007 Seções dentro de um destino, com voltar entre seções",
         "NAV-008 Mesma navegação para o dependente",
-        "NAV-009 Endereços no navegador e \"voltar\""
+        "NAV-009 Endereços no navegador e \"voltar\"",
+        "NAV-010 Ordem dos destinos configurável e item \"Mais\""
       ]
     },
     {
-      "chave": "PQ:APP-P-01",
+      "chave": "RFCAP:navegacao-principal",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade navegacao-principal",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-007",
+        "RF-APP-NAV-010"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "NAV-001 `proposto`",
+        "NAV-007 `proposto`",
+        "NAV-010 `proposto`"
+      ]
+    },
+    {
+      "chave": "PQ:APP-P-07",
       "tipo": "PQ",
-      "rotulo": "APP-P-01 — O que acontece ao tocar no destino que já está ativo?",
+      "rotulo": "APP-P-07 — Onde fica \"Personalizar navegação\", o Início pode sair da primeira posição e a ordem vale ",
       "situacao": "a confirmar",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:APP-P-08",
+      "tipo": "PQ",
+      "rotulo": "APP-P-08 — Rail e gaveta também usam \"Mais\"?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RF:RF-APP-NAV-003",
+      "tipo": "RF",
+      "rotulo": "RF-APP-NAV-003 — Trocar de destino sem perder o lugar",
+      "situacao": "alterado depois da aprovação",
       "rfs": [
         "RF-APP-NAV-003"
       ],
@@ -1178,10 +1312,10 @@
       "detalhes": []
     },
     {
-      "chave": "PQ:APP-P-02",
-      "tipo": "PQ",
-      "rotulo": "APP-P-02 — O \"voltar\" do Android na tela raiz de um destino fecha o app ou leva ao Início?",
-      "situacao": "a confirmar",
+      "chave": "RF:RF-APP-NAV-009",
+      "tipo": "RF",
+      "rotulo": "RF-APP-NAV-009 — Endereços no navegador e \"voltar\"",
+      "situacao": "alterado depois da aprovação",
       "rfs": [
         "RF-APP-NAV-009"
       ],
@@ -1189,44 +1323,15 @@
       "detalhes": []
     },
     {
-      "chave": "PQ:APP-P-03",
-      "tipo": "PQ",
-      "rotulo": "APP-P-03 — Alimentação tem seções, como Saúde? Quais e em que ordem?",
-      "situacao": "a confirmar",
+      "chave": "ADR:ADR-0042",
+      "tipo": "ADR",
+      "rotulo": "ADR-0042 — Offline first para exibir, online first para agir",
+      "situacao": "proposto",
       "rfs": [
-        "RF-APP-NAV-007"
+        "RF-APP-NAV-010"
       ],
       "ausente": false,
       "detalhes": []
-    },
-    {
-      "chave": "PQ:APP-P-04",
-      "tipo": "PQ",
-      "rotulo": "APP-P-04 — Qual o endereço de cada destino no `web-app`? Alimentação e Saúde têm rota própria?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-APP-NAV-009"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:APP-P-06",
-      "tipo": "PQ",
-      "rotulo": "APP-P-06 — Onde ficam o próprio perfil e a conta (sair, excluir conta, idioma)?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-APP-NAV-001"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:APP-P-05",
-      "tipo": "PQ",
-      "rotulo": "APP-P-05 — Onde entram os módulos futuros (calendário, tarefas, tarefas domésticas, medicação, plano ",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
     }
   ],
   "por_tipo": {
@@ -1239,20 +1344,22 @@
       "rev_aprovado": 0
     },
     "PQ": {
-      "total": 6,
-      "aprovado": 0,
-      "em_revisao": 6,
+      "total": 8,
+      "aprovado": 1,
+      "em_revisao": 7,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 0,
+      "invalidado": 5
     },
     "RF": {
-      "total": 9,
-      "aprovado": 0,
-      "em_revisao": 7,
-      "rascunho": 2,
+      "total": 10,
+      "aprovado": 5,
+      "em_revisao": 5,
+      "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 5,
+      "invalidado": 2
     },
     "CAP": {
       "total": 1,
@@ -1260,59 +1367,161 @@
       "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 0,
+      "invalidado": 1
     },
     "ADR": {
-      "total": 2,
+      "total": 3,
       "aprovado": 2,
-      "em_revisao": 0,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 1
     }
   },
   "falhas_por_check": {
-    "Requisito aprovado": 9,
-    "Tela desenhada": 9,
-    "Sem sugestão a confirmar": 3
+    "Requisito aprovado": 5,
+    "Tela desenhada": 10,
+    "Sem sugestão a confirmar": 1,
+    "ADRs aprovados": 1
   },
   "pqs_abertas": [
     {
-      "id": "APP-P-01",
-      "titulo": "O que acontece ao tocar no destino que já está ativo?",
-      "sugestao": "Leva à tela raiz do destino; se já estiver na raiz, rola até o topo (padrão do Android e do iOS)"
+      "id": "APP-P-07",
+      "titulo": "Onde fica \"Personalizar navegação\", o Início pode sair da primeira posição e a ordem vale em todos os aparelhos?",
+      "sugestao": "Em \"Mais\" (quando existe) e nas preferências do próprio perfil; o Início fica fixo na primeira posição; a ordem é do membro e vale em todos os aparelhos dele; \"Restaurar padrão\" volta à ordem de fábrica"
     },
     {
-      "id": "APP-P-02",
-      "titulo": "O \"voltar\" do Android na tela raiz de um destino fecha o app ou leva ao Início?",
-      "sugestao": "Na raiz de um destino que não é o Início, vai ao Início; no Início, sai do app (padrão do Material 3)"
-    },
-    {
-      "id": "APP-P-03",
-      "titulo": "Alimentação tem seções, como Saúde? Quais e em que ordem?",
-      "sugestao": "Sim: Cardápio · Receitas · Alimentos, abrindo em Cardápio (são as subseções que a gaveta já lista em `adaptatividade.md` §3.1)"
-    },
-    {
-      "id": "APP-P-04",
-      "titulo": "Qual o endereço de cada destino no `web-app`? Alimentação e Saúde têm rota própria?",
-      "sugestao": "Sem rota própria: cada destino abre a rota da primeira seção (`/app/home`, `/app/menu`, `/app/workouts`, `/app/assistant`, `/app/family`), o que já é o contrato de `@mfp/web-navigation`"
-    },
-    {
-      "id": "APP-P-05",
-      "titulo": "Onde entram os módulos futuros (calendário, tarefas, tarefas domésticas, medicação, plano de estudo, finanças), já que a barra tem cinco lugares?",
-      "sugestao": "Sem sugestão fechada; decidir antes do primeiro módulo da `VIS-FASE-3`. Opções: seção de um destino existente, trocar um destino, ou um destino \"Mais\""
-    },
-    {
-      "id": "APP-P-06",
-      "titulo": "Onde ficam o próprio perfil e a conta (sair, excluir conta, idioma)?",
-      "sugestao": "Em Família, no próprio perfil, como nos protótipos aprovados (PerfilAdulto `proprio*`); sem destino próprio. No rail expandido, \"Conta\" pode aparecer como item secundário (`placement: secondary` em `@mfp/web-navigation`)"
+      "id": "APP-P-08",
+      "titulo": "Rail e gaveta também usam \"Mais\"?",
+      "sugestao": "O rail mostra os mesmos itens da barra (até 4 destinos + \"Mais\"); a gaveta (`large`/`xlarge`) tem espaço e lista todos os destinos na ordem do membro, sem \"Mais\""
     }
   ],
   "adiadas": [],
   "avisos": [],
   "revisao_adiada": false,
-  "alterados_desde_decisao": [],
+  "alterados_desde_decisao": [
+    {
+      "chave": "MOD:00-compartilhado",
+      "tipo": "MOD",
+      "id": "MOD-APP",
+      "titulo": "00-compartilhado",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-10-r01",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "PQ:APP-P-01",
+      "tipo": "PQ",
+      "id": "APP-P-01",
+      "titulo": "O que acontece ao tocar no destino que já está ativo?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:APP-P-02",
+      "tipo": "PQ",
+      "id": "APP-P-02",
+      "titulo": "O \"voltar\" do Android na tela raiz de um destino fecha o app ou leva ao Início?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:APP-P-03",
+      "tipo": "PQ",
+      "id": "APP-P-03",
+      "titulo": "Alimentação tem seções, como Saúde? Quais e em que ordem?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:APP-P-04",
+      "tipo": "PQ",
+      "id": "APP-P-04",
+      "titulo": "Qual o endereço de cada destino no `web-app`? Alimentação e Saúde têm rota própria?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:APP-P-05",
+      "tipo": "PQ",
+      "id": "APP-P-05",
+      "titulo": "Onde entram os módulos futuros (calendário, tarefas, tarefas domésticas, medicação, plano de estudo, finanças), já que a barra tem cinco lugares?",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-10-r01",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "PQ:APP-P-06",
+      "tipo": "PQ",
+      "id": "APP-P-06",
+      "titulo": "Onde ficam o próprio perfil e a conta (sair, excluir conta, idioma)?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "RF:RF-APP-NAV-001",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-001",
+      "titulo": "Destinos principais e ordem padrão",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-10-r01",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "RF:RF-APP-NAV-003",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-003",
+      "titulo": "Trocar de destino sem perder o lugar",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "RF:RF-APP-NAV-007",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-007",
+      "titulo": "Seções dentro de um destino, com voltar entre seções",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-10-r01",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "RF:RF-APP-NAV-009",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-009",
+      "titulo": "Endereços no navegador e \"voltar\"",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r01",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "CAP:navegacao-principal",
+      "tipo": "CAP",
+      "id": "CAP-APP-NAV",
+      "titulo": "navegacao-principal",
+      "decisao": "aprovado",
+      "rodada": "2026-12-10-r01",
+      "invalida_aprovacao": true
+    }
+  ],
   "resolvidos": {
+    "PQ:APP-P-01": "decidida (registrada no módulo)",
+    "PQ:APP-P-02": "decidida (registrada no módulo)",
+    "PQ:APP-P-03": "decidida (registrada no módulo)",
+    "PQ:APP-P-04": "decidida (registrada no módulo)",
+    "PQ:APP-P-05": "decidida (registrada no módulo)",
+    "PQ:APP-P-06": "decidida (registrada no módulo)",
+    "RF:RF-APP-NAV-002": "aprovado na rodada 2026-12-10-r01",
+    "RF:RF-APP-NAV-004": "aprovado na rodada 2026-12-10-r01",
+    "RF:RF-APP-NAV-005": "aprovado na rodada 2026-12-10-r01",
+    "RF:RF-APP-NAV-006": "aprovado na rodada 2026-12-10-r01",
+    "RF:RF-APP-NAV-008": "aprovado na rodada 2026-12-10-r01",
     "ADR:ADR-0028": "aprovado (status `aprovado` no documento)",
     "ADR:ADR-0032": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
   }

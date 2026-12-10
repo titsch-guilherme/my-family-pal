@@ -1,6 +1,6 @@
 ---
 id: HU-INI-PASSOS
-status: rascunho
+status: proposto
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-10
@@ -8,11 +8,11 @@ atualizado: 2026-12-10
 
 # historias-de-usuario
 
-### RF-INI-PASSOS-001 — Sugerir os primeiros passos [sugestão INI-P-01]
+### RF-INI-PASSOS-001 — Sugerir os primeiros passos (decidido em 2026-12-10, INI-P-01)
 
 **Como** administrador que acabou de criar a família, **quero** ver o que fazer em seguida, **para** começar a usar o app sem procurar.
 
-- Origem: `VIS-JOR-01` (etapa 5: "próximos passos sugeridos: adicionar membros, cadastrar receitas, falar com o assistente"); `RF-IDF-FAMILIA-001` ("o Início sugere 'Adicionar membros', que leva à tela Família"); lista e regras: [sugestão INI-P-01].
+- Origem: `VIS-JOR-01` (etapa 5: "próximos passos sugeridos: adicionar membros, cadastrar receitas, falar com o assistente"); `RF-IDF-FAMILIA-001` ("o Início sugere 'Adicionar membros', que leva à tela Família"); lista e regras: (decidido em 2026-12-10, INI-P-01), com o passo de treino acrescentado pelo responsável na revisão r01.
 - Regras: `RN-INI-PASSOS-001`, `RN-INI-PASSOS-002`.
 - Fluxo: `FL-INI-PASSOS-01`.
 - Componentes: app-android, app-ios, web-app.
@@ -23,7 +23,7 @@ atualizado: 2026-12-10
 Cenário: Família recém-criada
   Dado que o Guilherme acabou de criar a família "Família Titschkoski"
   Quando o app mostra o Início
-  Então ele vê os primeiros passos "Adicionar membros", "Cadastrar a primeira receita" e "Falar com o assistente"
+  Então ele vê os primeiros passos "Adicionar membros", "Cadastrar a primeira receita", "Cadastrar o primeiro treino" e "Falar com o assistente"
 
 Cenário: Cada passo leva à tela certa
   Dado que o Início mostra os primeiros passos
@@ -32,12 +32,13 @@ Cenário: Cada passo leva à tela certa
   E a navegação marca Família como destino atual
 
 Cenário: Membro que entra numa família já organizada
-  Dado que a Jessica aceitou o convite de uma família que já tem membros, receitas e conversas com o assistente
+  Dado que a Jessica aceitou o convite de uma família que já tem membros e receitas
+  E ela já tem um treino e já conversou com o assistente
   Quando o app mostra o Início
   Então ela não vê os primeiros passos
 ```
 
-### RF-INI-PASSOS-002 — Passo feito some da lista [sugestão INI-P-01]
+### RF-INI-PASSOS-002 — Passo feito some da lista (decidido em 2026-12-10, INI-P-01)
 
 **Como** administrador, **quero** que o passo que já fiz saia da lista, **para** ver só o que falta.
 
@@ -48,17 +49,24 @@ Cenário: Membro que entra numa família já organizada
 
 ```gherkin
 Cenário: Passo concluído
-  Dado que o Início mostra os três primeiros passos
+  Dado que o Início mostra os quatro primeiros passos
   Quando o Guilherme cadastra a primeira receita da família
   E volta ao Início
   Então "Cadastrar a primeira receita" não aparece mais
 
+Cenário: Treino cadastrado
+  Dado que o Início mostra "Cadastrar o primeiro treino"
+  Quando o Guilherme cria o treino "Treino A" em Saúde
+  E volta ao Início
+  Então "Cadastrar o primeiro treino" não aparece mais
+
 Cenário: Todos os passos concluídos
-  Dado que a família tem outro membro, uma receita e uma conversa com o assistente
+  Dado que a família tem outro membro e uma receita
+  E o Guilherme tem um treino e uma conversa com o assistente
   Então o Início não mostra a área de primeiros passos
 ```
 
-### RF-INI-PASSOS-003 — Dispensar os primeiros passos [sugestão INI-P-01]
+### RF-INI-PASSOS-003 — Dispensar os primeiros passos (decidido em 2026-12-10, INI-P-01)
 
 **Como** administrador que já sabe o que fazer, **quero** esconder os primeiros passos, **para** ir direto ao resumo do dia.
 

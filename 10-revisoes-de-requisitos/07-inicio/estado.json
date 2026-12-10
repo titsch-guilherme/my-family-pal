@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-10T16:13:38",
+  "atualizado": "2026-12-10T16:18:35",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -433,21 +433,27 @@
       "aprovados": 17,
       "rejeitados": 3,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-10-r02",
+      "gerada_em": "2026-12-10T16:18:35",
+      "itens": 29,
+      "registrada_em": null
     }
   ],
   "auditorias": [
     {
       "data": "2026-12-10",
-      "gerado_em": "2026-12-10T12:30:39",
-      "total_rf": 11,
+      "gerado_em": "2026-12-10T16:18:35",
+      "total_rf": 14,
       "prontos": 0,
       "percentual": 0.0,
-      "bloqueios": 11,
+      "bloqueios": 19,
       "arquivo": "2026-12-10-auditoria.html",
       "aprovados": {
         "MOD": 0,
-        "PQ": 0,
-        "RF": 0,
+        "PQ": 3,
+        "RF": 2,
         "CAP": 0,
         "ADR": 1
       }

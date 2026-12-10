@@ -1,6 +1,6 @@
 ---
 id: UA-INI-PASSOS
-status: rascunho
+status: proposto
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos, 01-requisitos-funcionais/04-assistente-ia]
 afeta: [api-agente]
 atualizado: 2026-12-10
@@ -10,7 +10,7 @@ atualizado: 2026-12-10
 
 ## Ferramentas
 
-**Nenhuma nova.** Os primeiros passos só levam a ações que já são ferramentas dos módulos donos (`create_invite`, `add_dependent_member`, `create_recipe`). Dispensar a área é uma preferência de interface, sem efeito nos dados da família.
+**Nenhuma nova.** Os primeiros passos só levam a ações que já são ferramentas dos módulos donos (`create_invite`, `add_dependent_member`, `create_recipe`, `create_workout`). Dispensar a área é uma preferência de interface, sem efeito nos dados da família.
 
 ## Exemplos de pedidos
 

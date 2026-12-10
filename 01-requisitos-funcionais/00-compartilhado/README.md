@@ -20,7 +20,7 @@ Antes desta pasta, a navegação estava só no design (TabBar, NavigationRail, a
 
 | Entra | Não entra (nesta fase) |
 |---|---|
-| Navegação principal: destinos, ordem, forma adaptativa (barra, rail, gaveta), destino ativo, selo, onde a navegação aparece, seções dentro de um destino, endereços no `web-app` e "voltar" | Cabeçalho e menu da landing page (`RF-LND-INICIO-001`, módulo 06) |
+| Navegação principal: destinos, ordem configurável com "Mais", forma adaptativa (barra, rail, gaveta), destino ativo, selo, onde a navegação aparece, seções dentro de um destino, endereços no `web-app` e "voltar" | Cabeçalho e menu da landing page (`RF-LND-INICIO-001`, módulo 06) |
 | | Navegação do backoffice (`web-admin-app`, módulo 05), que tem público e densidade próprios |
 | | Conteúdo de cada destino (vive no módulo dono: Início no 07, Família no 01, Alimentação no 02, Saúde no 03, Assistente no 04) |
 | | Destino depois do login (`RF-IDF-AUTH-005`, módulo 01) |
@@ -38,7 +38,7 @@ Candidatos a capacidades futuras desta pasta, se passarem no critério acima: co
 
 | Capacidade | Resumo | Requisitos |
 |---|---|---|
-| [navegacao-principal](capacidades/navegacao-principal/README.md) | Os cinco destinos do app, a barra/rail/gaveta conforme a largura da janela, destino ativo, selo, seções internas, endereços e "voltar" | `RF-APP-NAV-001` a `-009` |
+| [navegacao-principal](capacidades/navegacao-principal/README.md) | Os cinco destinos do app, a barra/rail/gaveta conforme a largura da janela, destino ativo, selo, seções internas, endereços e "voltar" | `RF-APP-NAV-001` a `-010` |
 
 ## Estados e termos do módulo
 
@@ -65,9 +65,11 @@ A navegação não guarda nem mostra dados pessoais. O selo de um destino diz s�
 
 | # | Pergunta | Sugestão registrada | Afeta |
 |---|---|---|---|
-| APP-P-01 | O que acontece ao tocar no destino que já está ativo? | Leva à tela raiz do destino; se já estiver na raiz, rola até o topo (padrão do Android e do iOS) | `RF-APP-NAV-003`, `RN-APP-NAV-005`; PQ-251 |
-| APP-P-02 | O "voltar" do Android na tela raiz de um destino fecha o app ou leva ao Início? | Na raiz de um destino que não é o Início, vai ao Início; no Início, sai do app (padrão do Material 3) | `RF-APP-NAV-009`, `RN-APP-NAV-011`; PQ-252 |
-| APP-P-03 | Alimentação tem seções, como Saúde? Quais e em que ordem? | Sim: Cardápio · Receitas · Alimentos, abrindo em Cardápio (são as subseções que a gaveta já lista em `adaptatividade.md` §3.1) | `RF-APP-NAV-007`, `RN-APP-NAV-008`; PQ-253 |
-| APP-P-04 | Qual o endereço de cada destino no `web-app`? Alimentação e Saúde têm rota própria? | Sem rota própria: cada destino abre a rota da primeira seção (`/app/home`, `/app/menu`, `/app/workouts`, `/app/assistant`, `/app/family`), o que já é o contrato de `@mfp/web-navigation` | `RF-APP-NAV-009`, `RN-APP-NAV-010`; PQ-254 |
-| APP-P-05 | Onde entram os módulos futuros (calendário, tarefas, tarefas domésticas, medicação, plano de estudo, finanças), já que a barra tem cinco lugares? | Sem sugestão fechada; decidir antes do primeiro módulo da `VIS-FASE-3`. Opções: seção de um destino existente, trocar um destino, ou um destino "Mais" | `RN-APP-NAV-002`; PQ-255 |
-| APP-P-06 | Onde ficam o próprio perfil e a conta (sair, excluir conta, idioma)? | Em Família, no próprio perfil, como nos protótipos aprovados (PerfilAdulto `proprio*`); sem destino próprio. No rail expandido, "Conta" pode aparecer como item secundário (`placement: secondary` em `@mfp/web-navigation`) | `RF-APP-NAV-001`; PQ-256 |
+| APP-P-01 | O que acontece ao tocar no destino que já está ativo? | **Decidido em 2026-12-10 (r01): aceita a sugestão.** Leva à tela raiz do destino; se já estiver na raiz, rola até o topo (padrão do Android e do iOS) | `RF-APP-NAV-003`, `RN-APP-NAV-005`; PQ-251 |
+| APP-P-02 | O "voltar" do Android na tela raiz de um destino fecha o app ou leva ao Início? | **Decidido em 2026-12-10 (r01): aceita a sugestão.** Na raiz de um destino que não é o Início, vai ao Início; no Início, sai do app (padrão do Material 3) | `RF-APP-NAV-009`, `RN-APP-NAV-011`; PQ-252 |
+| APP-P-03 | Alimentação tem seções, como Saúde? Quais e em que ordem? | **Decidido em 2026-12-10 (r01): aceita a sugestão.** Sim: Cardápio · Receitas · Alimentos, abrindo em Cardápio (são as subseções que a gaveta já lista em `adaptatividade.md` §3.1) | `RF-APP-NAV-007`, `RN-APP-NAV-008`; PQ-253 |
+| APP-P-04 | Qual o endereço de cada destino no `web-app`? Alimentação e Saúde têm rota própria? | **Decidido em 2026-12-10 (r01): aceita a sugestão.** Sem rota própria: cada destino abre a rota da primeira seção (`/app/home`, `/app/menu`, `/app/workouts`, `/app/assistant`, `/app/family`), o que já é o contrato de `@mfp/web-navigation` | `RF-APP-NAV-009`, `RN-APP-NAV-010`; PQ-254 |
+| APP-P-05 | Onde entram os módulos futuros (calendário, tarefas, tarefas domésticas, medicação, plano de estudo, finanças), já que a barra tem cinco lugares? | **Decidido em 2026-12-10 (r01):** o membro configura a ordem dos destinos; o que não cabe na barra vai para o item "Mais"; a mesma configuração escolhe os atalhos do Início (`RF-APP-NAV-010`, `RF-INI-ATALHO-*`). | `RF-APP-NAV-001`, `RF-APP-NAV-010`, `RN-APP-NAV-002`; PQ-255 |
+| APP-P-06 | Onde ficam o próprio perfil e a conta (sair, excluir conta, idioma)? | **Decidido em 2026-12-10 (r01): aceita a sugestão.** Em Família, no próprio perfil, como nos protótipos aprovados (PerfilAdulto `proprio*`); sem destino próprio. No rail expandido, "Conta" pode aparecer como item secundário (`placement: secondary` em `@mfp/web-navigation`) | `RF-APP-NAV-001`; PQ-256 |
+| APP-P-07 | Onde fica "Personalizar navegação", o Início pode sair da primeira posição e a ordem vale em todos os aparelhos? | Em "Mais" (quando existe) e nas preferências do próprio perfil; o Início fica fixo na primeira posição; a ordem é do membro e vale em todos os aparelhos dele; "Restaurar padrão" volta à ordem de fábrica | `RF-APP-NAV-010`, `RN-APP-NAV-013`; PQ-263 |
+| APP-P-08 | Rail e gaveta também usam "Mais"? | O rail mostra os mesmos itens da barra (até 4 destinos + "Mais"); a gaveta (`large`/`xlarge`) tem espaço e lista todos os destinos na ordem do membro, sem "Mais" | `RF-APP-NAV-010`, `RN-APP-NAV-002`; PQ-264 |

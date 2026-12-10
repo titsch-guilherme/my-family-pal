@@ -23,9 +23,18 @@ atualizado: 2026-12-10
 | `01-requisitos-funcionais/07-inicio` | Pedido seguinte do responsável: "mapeie o início como uma área nova, deixe o 00-compartilhado apenas para requisitos realmente genéricos a todos os módulos e que todos precisam ter awareness". Módulo `MOD-INI` (sigla `INI`) com `primeiros-passos` (`RF-INI-PASSOS-001` a `-003`) e `resumo-do-dia` (`RF-INI-RESUMO-001` a `-008`), a partir do protótipo arquivado `Main.dc.html`, da `VIS-JOR-01` e dos RF dos módulos 01 a 03. Perguntas `INI-P-01` a `-06` (PQ-257 a PQ-262). O Início do dependente continua no módulo 01. O README do `00-compartilhado` ganhou o critério de entrada. |
 | `10-revisoes-de-requisitos/00-compartilhado` e `07-inicio` | Auditorias de 2026-12-10 (00: 0/9; 07: 0/11; RFs não aprovados, sem tela, sugestões a confirmar) e rodadas r01 (00: 17 itens; 07: 20 itens). |
 
+## Revisão r01 (mesmo dia)
+
+Decisões registradas (`registrar --propagar`) e retrabalho, detalhado na [ata](../../08-governanca/atas-e-decisoes/2026-12-10-revisao-r01-compartilhado-e-inicio.md):
+- Navegação: ordem dos destinos configurável com item "Mais" (APP-P-05) → `RF-APP-NAV-010`, `RN-APP-NAV-013`, `FL-APP-NAV-04`; voltar entre seções em `RF-APP-NAV-007`.
+- Início: passo "Cadastrar o primeiro treino"; pilha de avisos; janelas de refeição; capacidade nova `atalhos` (`RF-INI-ATALHO-001` a `-003`), escolhidos em "Personalizar navegação".
+- ADR-0042 (proposto): offline first para exibir, online first para agir (INI-P-05).
+- Perguntas novas: PQ-263 a PQ-267 (APP-P-07, 08; INI-P-07 a 09).
+- Rodadas r02 geradas. Itens aprovados cuja única mudança foi trocar `[sugestão X]` por `(decidido em ..., X)` voltam como alterados porque a normalização 5 do hash ainda está só na branch do PR 14; depois do merge, `rebasear` restaura essas aprovações.
+
 ## Pendências
 
-- Responder APP-P-01 a APP-P-06 e INI-P-01 a INI-P-06 nas rodadas r01.
+- Rodadas r02 dos dois módulos.
 - Desenhar a tela do Início do adulto (`05-design/telas/1-rascunho/inicio/`), que a auditoria do 07 pede.
 - A auditoria pede telas em `05-design/telas/<etapa>/compartilhado/` que citem os `RF-APP-NAV-*`; hoje o comportamento aparece só nos componentes e nas telas de outros módulos. Um protótipo da "moldura" do app (barra, rail, gaveta, seções) resolveria.
 - Quando o PR 14 for mergeado, conferir que as telas de Saúde citam `RF-APP-NAV-007` e que TreinosPlano ganhou o seletor.
