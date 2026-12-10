@@ -20,14 +20,14 @@ Membro adulto.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-INI-RESUMO-001 | Saudação com o nome e a data | protótipo `Main`; avatar: [sugestão INI-P-06] | rascunho |
-| RF-INI-RESUMO-002 | Aviso que pede ação | protótipo `Main` (cardápio em rascunho); [sugestão INI-P-02] | rascunho |
-| RF-INI-RESUMO-003 | Próxima refeição da família | protótipo `Main`; `RF-ALI-CARDAPIO-011`; [sugestão INI-P-03] | rascunho |
-| RF-INI-RESUMO-004 | Próximo treino de quem está usando | protótipo `Main`; `RF-SAU-TREINO-006` | rascunho |
-| RF-INI-RESUMO-005 | Atalho para o assistente | protótipo `Main`; `Composer --entry` | rascunho |
-| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | protótipo `Main` ("Módulos da família"); [sugestão INI-P-04] | rascunho |
-| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | [sugestão INI-P-05] | rascunho |
-| RF-INI-RESUMO-008 | Layout por tamanho de tela | ADR-0028; padrão da InicioDependente (aprovada) | rascunho |
+| RF-INI-RESUMO-001 | Saudação com o nome e a data | protótipo `Main`; avatar: [sugestão INI-P-06] | aprovado |
+| RF-INI-RESUMO-002 | Aviso que pede ação | protótipo `Main` (cardápio em rascunho); [sugestão INI-P-02] | aprovado |
+| RF-INI-RESUMO-003 | Próxima refeição da família | protótipo `Main`; `RF-ALI-CARDAPIO-011`; [sugestão INI-P-03] | aprovado |
+| RF-INI-RESUMO-004 | Próximo treino de quem está usando | protótipo `Main`; `RF-SAU-TREINO-006` | aprovado |
+| RF-INI-RESUMO-005 | Atalho para o assistente | protótipo `Main`; `Composer --entry` | aprovado |
+| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | protótipo `Main` ("Módulos da família"); [sugestão INI-P-04] | aprovado |
+| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | [sugestão INI-P-05] | aprovado |
+| RF-INI-RESUMO-008 | Layout por tamanho de tela | ADR-0028; padrão da InicioDependente (aprovada) | aprovado |
 
 ## Documentos
 

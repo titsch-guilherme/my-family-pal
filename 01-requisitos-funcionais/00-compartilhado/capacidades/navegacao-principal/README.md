@@ -21,14 +21,14 @@ Membro e dependente com conta vinculada.
 | ID | Título | Origem | Status |
 |---|---|---|---|
 | RF-APP-NAV-001 | Cinco destinos principais, sempre na mesma ordem | ADR-0028; TabBar e NavigationRail (aprovados em 2026-12-08) | proposto |
-| RF-APP-NAV-002 | Forma da navegação pela largura da janela | ADR-0028; `adaptatividade.md` §3.1 | proposto |
-| RF-APP-NAV-003 | Trocar de destino sem perder o lugar | TabBar ("a troca preserva o destino ativo e o estado de cada destino"); [sugestão APP-P-01] para tocar no destino ativo | proposto |
-| RF-APP-NAV-004 | Destino atual visível e anunciado | TabBar e NavigationRail (estados e acessibilidade) | proposto |
-| RF-APP-NAV-005 | Onde a navegação aparece e onde some | protótipos aprovados do módulo 01 (Login, Termos, CriarFamilia, AceitarConvite, Convite, Dependente, PerfilAdulto) e do módulo 03 (TreinoGuiado); `plataformas.md` (teclado) | proposto |
-| RF-APP-NAV-006 | Selo de atenção num destino | TabBar (variante "com selo") | proposto |
+| RF-APP-NAV-002 | Forma da navegação pela largura da janela | ADR-0028; `adaptatividade.md` §3.1 | aprovado |
+| RF-APP-NAV-003 | Trocar de destino sem perder o lugar | TabBar ("a troca preserva o destino ativo e o estado de cada destino"); [sugestão APP-P-01] para tocar no destino ativo | aprovado |
+| RF-APP-NAV-004 | Destino atual visível e anunciado | TabBar e NavigationRail (estados e acessibilidade) | aprovado |
+| RF-APP-NAV-005 | Onde a navegação aparece e onde some | protótipos aprovados do módulo 01 (Login, Termos, CriarFamilia, AceitarConvite, Convite, Dependente, PerfilAdulto) e do módulo 03 (TreinoGuiado); `plataformas.md` (teclado) | aprovado |
+| RF-APP-NAV-006 | Selo de atenção num destino | TabBar (variante "com selo") | aprovado |
 | RF-APP-NAV-007 | Seções dentro de um destino | telas de Saúde do módulo 03 (seletor "Treinos · Objetivos · Medidas", PR 14, em revisão); `adaptatividade.md` §3.1 (subseções na gaveta); [sugestão APP-P-03] para Alimentação | rascunho |
-| RF-APP-NAV-008 | Mesma navegação para o dependente | InicioDependente (aprovada); `RF-IDF-MEMBRO-005` | proposto |
-| RF-APP-NAV-009 | Endereços no navegador e "voltar" | `@mfp/web-navigation`; [sugestão APP-P-02], [sugestão APP-P-04] | rascunho |
+| RF-APP-NAV-008 | Mesma navegação para o dependente | InicioDependente (aprovada); `RF-IDF-MEMBRO-005` | aprovado |
+| RF-APP-NAV-009 | Endereços no navegador e "voltar" | `@mfp/web-navigation`; [sugestão APP-P-02], [sugestão APP-P-04] | aprovado |
 
 ## Documentos
 

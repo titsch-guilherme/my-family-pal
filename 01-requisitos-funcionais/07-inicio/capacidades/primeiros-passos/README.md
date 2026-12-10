@@ -20,9 +20,9 @@ Administrador de família nova; qualquer adulto que entra numa família sem card
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-INI-PASSOS-001 | Sugerir os primeiros passos | `VIS-JOR-01` (etapa 5); `RF-IDF-FAMILIA-001`; [sugestão INI-P-01] | rascunho |
-| RF-INI-PASSOS-002 | Passo feito some da lista | [sugestão INI-P-01] | rascunho |
-| RF-INI-PASSOS-003 | Dispensar os primeiros passos | [sugestão INI-P-01] | rascunho |
+| RF-INI-PASSOS-001 | Sugerir os primeiros passos | `VIS-JOR-01` (etapa 5); `RF-IDF-FAMILIA-001`; [sugestão INI-P-01] | aprovado |
+| RF-INI-PASSOS-002 | Passo feito some da lista | [sugestão INI-P-01] | aprovado |
+| RF-INI-PASSOS-003 | Dispensar os primeiros passos | [sugestão INI-P-01] | aprovado |
 
 ## Documentos
 

@@ -16,28 +16,23 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-10T12:30:39. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-10T16:13:38. Não edite à mão._
 
 ## Prontidão atual (2026-12-10)
 
-**0 de 9 RFs prontos para desenvolvimento (0.0%)**; 8 artefatos bloqueando.
+**0 de 9 RFs prontos para desenvolvimento (0.0%)**; 3 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 9 | 0 | 0 |
-| Pergunta em aberto | 6 | 0 | 0 |
+| Requisito | 9 | 7 | 2 |
+| Pergunta em aberto | 6 | 6 | 1 |
 | ADR | 2 | 2 | 0 |
 
 Principais bloqueios:
 
-- Aprovação dos RFs da capacidade navegacao-principal — não aprovados (9 RF)
 - Telas da capacidade navegacao-principal (não desenhadas) — ausentes (9 RF)
-- APP-P-01 — O que acontece ao tocar no destino que já está ativo? — a confirmar (1 RF)
-- APP-P-02 — O "voltar" do Android na tela raiz de um destino fecha o app ou leva ao Início? — a confirmar (1 RF)
-- APP-P-03 — Alimentação tem seções, como Saúde? Quais e em que ordem? — a confirmar (1 RF)
-- APP-P-04 — Qual o endereço de cada destino no `web-app`? Alimentação e Saúde têm rota própria? — a confirmar (1 RF)
-- APP-P-06 — Onde ficam o próprio perfil e a conta (sair, excluir conta, idioma)? — a confirmar (1 RF)
-- APP-P-05 — Onde entram os módulos futuros (calendário, tarefas, tarefas domésticas, medicação, plano  — a confirmar (0 RF)
+- RF-APP-NAV-001 — Cinco destinos principais, sempre na mesma ordem — rejeitado (retrabalho) (1 RF)
+- RF-APP-NAV-007 — Seções dentro de um destino — rejeitado (retrabalho) (1 RF)
 
 ## Auditorias
 
@@ -49,6 +44,6 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-10-r01](revisoes/2026-12-10-r01/) | 2026-12-10 | — | — | — | — | — |
+| [2026-12-10-r01](revisoes/2026-12-10-r01/) | 2026-12-10 | 2026-12-10 | Guilherme | 13 | 4 | 0 |
 
 <!-- gerado:fim -->
