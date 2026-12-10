@@ -86,7 +86,7 @@ fun IntroRoute(viewModel: IntroViewModel = hiltViewModel()) {
             stringResource(if (busy) R.string.intro_signing_in else R.string.intro_continue),
             viewModel::signIn,
             Modifier.fillMaxWidth(),
-            MfpButtonStyle.Outline,
+            MfpButtonStyle.Google,
             busy = busy,
             large = true,
         )
@@ -130,8 +130,8 @@ fun TermsRoute(viewModel: TermsViewModel = hiltViewModel()) {
         Text(stringResource(R.string.terms_lead), style = MaterialTheme.typography.bodyLarge, color = MfpTheme.colors.textSecondary)
         MfpCard(Modifier.fillMaxWidth()) {
             val uriHandler = LocalUriHandler.current
-            MfpListItem(stringResource(R.string.terms_terms), meta = stringResource(R.string.terms_version), chevron = true, onClick = { uriHandler.openUri(viewModel.termsUrl) })
-            MfpListItem(stringResource(R.string.terms_policy), meta = stringResource(R.string.terms_version), chevron = true, onClick = { uriHandler.openUri(viewModel.policyUrl) })
+            MfpListItem(stringResource(R.string.terms_terms), meta = stringResource(R.string.terms_version), chevron = true, divided = true, onClick = { uriHandler.openUri(viewModel.termsUrl) })
+            MfpListItem(stringResource(R.string.terms_policy), meta = stringResource(R.string.terms_version), chevron = true, divided = true, onClick = { uriHandler.openUri(viewModel.policyUrl) })
         }
         MfpBanner(stringResource(R.string.terms_pending))
         if (error) MfpBanner(stringResource(R.string.terms_error), tone = MfpTone.Danger)

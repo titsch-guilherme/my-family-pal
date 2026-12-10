@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Button-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Button
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/Button]
 afeta: [app-android]
 base: 50714c72bb51274e
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Button · app-android
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpButton` em `MfpButton.kt`: primário, secundário (`FilledTonalButton`), contorno (1,5 dp `border-strong`), texto (`action-secondary-fg`), perigo (`danger-bg`/`danger-fg`) e Google (fundo `bg-surface`, "G" colorido); tamanhos `Small` 40 dp (alvo de 48 dp), 48 dp e `Large` 54 dp; desativado com `bg-subtle`, `text-disabled` e borda tracejada; carregando com indicador no lugar do ícone e sem aceitar novo toque. Login e "Entrar com Google e aceitar" passaram a usar a variante Google.
+Falta: teste de UI instrumentado.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

@@ -3,7 +3,7 @@ id: ESP-IDF
 status: gerado
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app, landing-page]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # Specs de implementação — 01-identidade-e-familia

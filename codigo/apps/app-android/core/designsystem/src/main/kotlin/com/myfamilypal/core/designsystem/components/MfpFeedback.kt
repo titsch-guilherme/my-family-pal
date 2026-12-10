@@ -1,31 +1,44 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarData
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,55 +46,151 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 
-// Banner, Card de opção (Checkbox), EmptyState, Field, Dialog, Sheet e Snackbar.
+// Banner, Checkbox, EmptyState, Field, Dialog, Sheet e Snackbar (05-design/design-system/componentes/3-aprovado).
 
-/** Aviso dentro do conteúdo. Erros (`Danger`) são anunciados como região viva. */
-@Composable
-fun MfpBanner(text: String, modifier: Modifier = Modifier, tone: MfpTone = MfpTone.Info, title: String? = null) {
-    val (bg, fg) = toneColors(tone)
-    Column(
-        modifier
-            .fillMaxWidth()
-            .background(bg, RoundedCornerShape(12.dp))
-            .padding(14.dp)
-            .semantics { if (tone == MfpTone.Danger) liveRegion = LiveRegionMode.Assertive },
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        if (title != null) Text(title, style = MaterialTheme.typography.titleSmall, color = fg)
-        Text(text, style = MaterialTheme.typography.bodyMedium, color = if (title != null) MfpTheme.colors.textPrimary else fg)
-    }
+// ---------------------------------------------------------------------------------------------- Banner
+
+private fun toneIcon(tone: MfpTone): ImageVector = when (tone) {
+    MfpTone.Success -> Icons.Filled.CheckCircle
+    MfpTone.Warning, MfpTone.Danger -> Icons.Filled.Warning
+    MfpTone.Info, MfpTone.Neutral -> Icons.Filled.Info
 }
 
-/** Checkbox em cartão (rótulo + descrição): a linha inteira alterna. */
+/**
+ * Aviso dentro do conteúdo: ícone obrigatório (a cor nunca é o único sinal), título opcional na cor do tom, corpo em
+ * `text-primary`, até duas ações e fechar opcional (só para avisos que não bloqueiam nada). Anunciado como região viva:
+ * educada, ou assertiva no erro.
+ */
 @Composable
-fun MfpCheckboxCard(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, description: String? = null) {
-    val c = MfpTheme.colors
-    Row(
-        modifier
-            .fillMaxWidth()
-            .border(1.dp, if (checked) c.borderFocus else c.borderDefault, RoundedCornerShape(12.dp))
-            .clickable(role = Role.Checkbox) { onCheckedChange(!checked) }
-            .padding(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+fun MfpBanner(
+    text: String,
+    modifier: Modifier = Modifier,
+    tone: MfpTone = MfpTone.Info,
+    title: String? = null,
+    actions: (@Composable () -> Unit)? = null,
+    onDismiss: (() -> Unit)? = null,
+    dismissLabel: String = "Fechar aviso",
+) {
+    val (bg, fg) = toneColors(tone)
+    Surface(
+        modifier = modifier.fillMaxWidth().semantics { liveRegion = if (tone == MfpTone.Danger) LiveRegionMode.Assertive else LiveRegionMode.Polite },
+        color = bg,
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, fg.copy(alpha = .28f)),
     ) {
-        Checkbox(checked = checked, onCheckedChange = null)
-        Column(Modifier.weight(1f)) {
-            Text(label, style = MaterialTheme.typography.bodyLarge)
-            if (description != null) Text(description, style = MaterialTheme.typography.bodySmall, color = c.textSecondary)
+        Row(Modifier.padding(start = 14.dp, top = 14.dp, bottom = 14.dp, end = if (onDismiss != null) 4.dp else 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Icon(toneIcon(tone), contentDescription = null, tint = fg, modifier = Modifier.size(20.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (title != null) Text(title, style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold), color = fg)
+                Text(text, style = MaterialTheme.typography.bodyMedium, color = if (title != null) MfpTheme.colors.textPrimary else fg)
+                if (actions != null) Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
+            }
+            if (onDismiss != null) MfpIconButton(Icons.Filled.Close, dismissLabel, onDismiss)
         }
     }
 }
 
-/** Estado vazio, de erro ou de resultado: ícone, título, texto e ações. */
+// ---------------------------------------------------------------------------------------------- Checkbox
+
+@Composable
+private fun mfpCheckboxColors() = CheckboxDefaults.colors(
+    checkedColor = MfpTheme.colors.actionPrimaryBg,
+    uncheckedColor = MfpTheme.colors.borderControl,
+    checkmarkColor = MfpTheme.colors.actionPrimaryFg,
+    disabledCheckedColor = MfpTheme.colors.textDisabled,
+    disabledUncheckedColor = MfpTheme.colors.borderStrong,
+)
+
+/**
+ * Checkbox em linha (opções em lista, aceite de termos): a linha inteira alterna e tem alvo mínimo de 44 dp. `error`
+ * pinta a caixa com `danger-fg` e mostra abaixo a mensagem dizendo o que fazer.
+ */
+@Composable
+fun MfpCheckbox(
+    label: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    description: String? = null,
+    error: String? = null,
+    enabled: Boolean = true,
+) {
+    val c = MfpTheme.colors
+    Column(modifier.fillMaxWidth()) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 44.dp)
+                .toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange)
+                .semantics { if (error != null) error(error) },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Checkbox(
+                checked = checked,
+                onCheckedChange = null,
+                enabled = enabled,
+                colors = if (error != null) CheckboxDefaults.colors(uncheckedColor = c.dangerFg, checkedColor = c.dangerFg, checkmarkColor = c.bgSurface) else mfpCheckboxColors(),
+            )
+            Column(Modifier.weight(1f)) {
+                Text(label, style = MaterialTheme.typography.bodyLarge, color = if (enabled) c.textPrimary else c.textDisabled)
+                if (description != null) Text(description, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
+            }
+        }
+        if (error != null) FieldError(error, Modifier.padding(start = 48.dp))
+    }
+}
+
+/** Checkbox em cartão (uma decisão que altera o resto do formulário, "É dependente"): a linha inteira (64 dp) alterna. */
+@Composable
+fun MfpCheckboxCard(
+    label: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    description: String? = null,
+    enabled: Boolean = true,
+) {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .background(c.bgSurface, shape)
+            .border(if (checked) 1.5.dp else 1.dp, if (checked) c.actionPrimaryBg else c.borderDefault, shape)
+            .toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange)
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Checkbox(checked = checked, onCheckedChange = null, enabled = enabled, colors = mfpCheckboxColors())
+        Column(Modifier.weight(1f)) {
+            Text(label, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold), color = if (enabled) c.textPrimary else c.textDisabled)
+            if (description != null) Text(description, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------- EmptyState
+
+/**
+ * Estado vazio, de erro de tela ou de busca sem resultado: ilustração de 96 dp (ícone de 40 dp no par do módulo, ou
+ * neutro), título em Fraunces, até duas frases e até duas ações empilhadas (largura máxima 320 dp).
+ */
 @Composable
 fun MfpEmptyState(
     title: String,
@@ -89,9 +198,10 @@ fun MfpEmptyState(
     body: String? = null,
     icon: ImageVector? = null,
     tone: MfpTone = MfpTone.Neutral,
+    module: MfpModule? = null,
     actions: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
-    val (bg, fg) = toneColors(tone)
+    val (bg, fg) = if (module != null) moduleColors(module) else toneColors(tone)
     Column(
         modifier.fillMaxWidth().padding(vertical = 32.dp, horizontal = 16.dp)
             .semantics { if (tone == MfpTone.Danger) liveRegion = LiveRegionMode.Polite },
@@ -99,17 +209,36 @@ fun MfpEmptyState(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (icon != null) {
-            Box(Modifier.size(64.dp).background(bg, CircleShape), contentAlignment = Alignment.Center) {
-                Icon(icon, contentDescription = null, tint = fg)
+            Box(Modifier.size(96.dp).background(bg, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(40.dp))
             }
         }
-        Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
-        if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary, textAlign = TextAlign.Center)
-        actions?.invoke(this)
+        Text(title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp), color = MfpTheme.colors.textSecondary, textAlign = TextAlign.Center)
+        if (actions != null) {
+            Column(Modifier.widthIn(max = 320.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { actions(this) }
+        }
     }
 }
 
-/** Campo de texto com rótulo, ajuda e erro (o erro substitui a ajuda e é anunciado). */
+// ---------------------------------------------------------------------------------------------- Field
+
+/** Tipos de entrada do Field. Números usam teclado numérico e a unidade aparece dentro do campo. */
+enum class MfpFieldKind { Text, Integer, Decimal, Email, Search, LongText }
+
+@Composable
+private fun FieldError(text: String, modifier: Modifier = Modifier) {
+    Row(modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Filled.Warning, contentDescription = null, tint = MfpTheme.colors.dangerFg, modifier = Modifier.size(14.dp))
+        Text(text, style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.dangerFg)
+    }
+}
+
+/**
+ * Campo de texto: rótulo sempre visível acima (13 sp 700; o exemplo nunca o substitui), "(opcional)" quando for o
+ * caso, 48 dp de altura, borda de `border-control` e foco `border-focus`. O erro substitui a ajuda no mesmo lugar, diz
+ * como corrigir e é anunciado. `unit` mostra a unidade dentro do campo, à direita, e entra no nome acessível.
+ */
 @Composable
 fun MfpField(
     label: String,
@@ -121,25 +250,72 @@ fun MfpField(
     placeholder: String? = null,
     maxLength: Int? = null,
     readOnly: Boolean = false,
+    enabled: Boolean = true,
+    optionalLabel: String? = null,
+    kind: MfpFieldKind = MfpFieldKind.Text,
+    unit: String? = null,
+    leadingIcon: ImageVector? = null,
+    trailing: (@Composable () -> Unit)? = null,
 ) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = { next -> onValueChange(if (maxLength != null) next.take(maxLength) else next) },
-        modifier = modifier.fillMaxWidth().semantics { if (error != null) error(error) },
-        label = { Text(label) },
-        placeholder = placeholder?.let { { Text(it) } },
-        supportingText = (error ?: help)?.let { { Text(it) } },
-        isError = error != null,
-        singleLine = true,
-        readOnly = readOnly,
-        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
-        shape = RoundedCornerShape(12.dp),
-    )
+    val c = MfpTheme.colors
+    Column(modifier.fillMaxWidth()) {
+        Row(Modifier.padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(label, style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
+            if (optionalLabel != null) Text(optionalLabel, style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
+        }
+        OutlinedTextField(
+            value = value,
+            onValueChange = { next -> onValueChange(if (maxLength != null) next.take(maxLength) else next) },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics {
+                // The label sits above the field, so the field carries it (and the unit) as its accessible name.
+                contentDescription = if (unit != null) "$label, $unit" else label
+                if (error != null) error(error)
+            },
+            placeholder = placeholder?.let { { Text(it) } },
+            leadingIcon = leadingIcon?.let { { Icon(it, contentDescription = null) } },
+            trailingIcon = when {
+                trailing != null -> trailing
+                unit != null -> ({ Text(unit, style = MaterialTheme.typography.bodyLarge, color = c.textSecondary, modifier = Modifier.padding(end = 12.dp)) })
+                else -> null
+            },
+            isError = error != null,
+            singleLine = kind != MfpFieldKind.LongText,
+            minLines = if (kind == MfpFieldKind.LongText) 3 else 1,
+            readOnly = readOnly,
+            enabled = enabled,
+            keyboardOptions = when (kind) {
+                MfpFieldKind.Integer -> KeyboardOptions(keyboardType = KeyboardType.Number)
+                MfpFieldKind.Decimal -> KeyboardOptions(keyboardType = KeyboardType.Decimal)
+                MfpFieldKind.Email -> KeyboardOptions(keyboardType = KeyboardType.Email)
+                MfpFieldKind.Search -> KeyboardOptions(keyboardType = KeyboardType.Text)
+                MfpFieldKind.Text -> KeyboardOptions(capitalization = KeyboardCapitalization.Words)
+                MfpFieldKind.LongText -> KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
+            },
+            shape = RoundedCornerShape(12.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                unfocusedContainerColor = if (readOnly) c.bgSubtle else c.bgSurface,
+                focusedContainerColor = c.bgSurface,
+                disabledContainerColor = c.bgSubtle,
+                errorContainerColor = c.bgSurface,
+                unfocusedBorderColor = if (readOnly) c.borderDefault else c.borderControl,
+                focusedBorderColor = c.borderFocus,
+                disabledBorderColor = c.borderStrong,
+                errorBorderColor = c.dangerFg,
+                disabledTextColor = c.textDisabled,
+            ),
+        )
+        when {
+            error != null -> FieldError(error)
+            help != null -> Text(help, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Normal), color = c.textSecondary)
+        }
+    }
 }
 
+// ---------------------------------------------------------------------------------------------- Dialog e Sheet
+
 /**
- * Confirmação (decisão 7 do design de identidade e família): simples = título e uma frase; reforçada =
- * ícone de alerta, lista do que muda e botão de perigo com o verbo.
+ * Confirmação (Dialog do Sheet aprovado): simples = título em pergunta e uma frase; reforçada = ícone de alerta, lista
+ * do que muda e botão de perigo com o verbo. Confirmatória à direita; a ação destrutiva não fecha pelo véu.
  */
 @Composable
 fun MfpDialog(
@@ -155,13 +331,15 @@ fun MfpDialog(
     content: (@Composable () -> Unit)? = null,
 ) {
     AlertDialog(
-        onDismissRequest = { if (!busy) onDismiss() },
+        onDismissRequest = { if (!busy && !danger) onDismiss() },
+        containerColor = MfpTheme.colors.bgSurfaceRaised,
+        shape = RoundedCornerShape(28.dp),
         icon = if (items.isNotEmpty()) ({ Icon(Icons.Filled.Warning, contentDescription = null, tint = MfpTheme.colors.dangerFg) }) else null,
-        title = { Text(title) },
+        title = { Text(title, style = MaterialTheme.typography.headlineSmall) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (body != null) Text(body)
-                items.forEach { Text("• $it") }
+                if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium)
+                items.forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
                 content?.invoke()
             }
         },
@@ -170,18 +348,109 @@ fun MfpDialog(
     )
 }
 
-/** Folha inferior modal (ações e formulários curtos). */
+/**
+ * Folha inferior modal (opções de um item, formulário curto): `bg-surface-raised`, cantos de 28 dp, alça e véu do
+ * design system; título com fechar quando `onClose` é dado. Não feche em caso de erro: mostre um Banner dentro dela.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MfpSheet(onDismiss: () -> Unit, title: String? = null, content: @Composable ColumnScope.() -> Unit) {
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (title != null) Text(title, style = MaterialTheme.typography.titleLarge)
+fun MfpSheet(
+    onDismiss: () -> Unit,
+    title: String? = null,
+    closeLabel: String = "Fechar",
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val c = MfpTheme.colors
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = c.bgSurfaceRaised,
+        scrimColor = c.scrim,
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        dragHandle = { BottomSheetDefaults.DragHandle() },
+    ) {
+        Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (title != null) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+                    MfpIconButton(Icons.Filled.Close, closeLabel, onDismiss)
+                }
+            }
             content()
         }
     }
 }
 
-/** Snackbar do design system (mensagens curtas após uma ação). */
+// ---------------------------------------------------------------------------------------------- Snackbar
+
+/** Conteúdo da Snackbar do design system; `error = true` mostra o ícone de alerta e o fechar. Duração conforme o README. */
+data class MfpSnackbarVisuals(
+    override val message: String,
+    override val actionLabel: String? = null,
+    val error: Boolean = false,
+    override val withDismissAction: Boolean = error,
+    override val duration: androidx.compose.material3.SnackbarDuration =
+        when {
+            error && actionLabel != null -> androidx.compose.material3.SnackbarDuration.Indefinite
+            actionLabel != null -> androidx.compose.material3.SnackbarDuration.Long
+            else -> androidx.compose.material3.SnackbarDuration.Short
+        },
+) : androidx.compose.material3.SnackbarVisuals
+
+/**
+ * Snackbar do design system: superfície inversa, cantos de 12 dp, até 560 dp de largura, ação em `action-inverse`.
+ * Uma por vez (o `SnackbarHostState` já substitui). Erro: passe [MfpSnackbarVisuals] com `error = true`, que mostra o
+ * ícone de alerta e o fechar e não some sozinho quando tem "Tentar de novo".
+ */
 @Composable
-fun MfpSnackbarHost(state: SnackbarHostState, modifier: Modifier = Modifier) = SnackbarHost(state, modifier)
+fun MfpSnackbarHost(state: SnackbarHostState, modifier: Modifier = Modifier) {
+    SnackbarHost(state, modifier.padding(horizontal = 16.dp)) { data -> MfpSnackbar(data) }
+}
+
+@Composable
+private fun MfpSnackbar(data: SnackbarData) {
+    val c = MfpTheme.colors
+    val error = (data.visuals as? MfpSnackbarVisuals)?.error == true
+    Snackbar(
+        modifier = Modifier.widthIn(max = 560.dp),
+        shape = RoundedCornerShape(12.dp),
+        containerColor = c.bgInverse,
+        contentColor = c.textInverse,
+        actionContentColor = c.actionInverse,
+        dismissActionContentColor = c.textInverse,
+        action = data.visuals.actionLabel?.let { label ->
+            { TextButton(onClick = { data.performAction() }) { Text(label, fontWeight = FontWeight.Bold, color = c.actionInverse) } }
+        },
+        dismissAction = if (data.visuals.withDismissAction) ({
+            MfpIconButtonInverse(onClick = { data.dismiss() })
+        }) else null,
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (error) Icon(Icons.Filled.Warning, contentDescription = null, tint = c.textInverse, modifier = Modifier.size(20.dp))
+            Text(data.visuals.message, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+@Composable
+private fun MfpIconButtonInverse(onClick: () -> Unit) {
+    androidx.compose.material3.IconButton(onClick = onClick, modifier = Modifier.size(44.dp)) {
+        Icon(Icons.Filled.Close, contentDescription = "Fechar", tint = MfpTheme.colors.textInverse)
+    }
+}
+
+@Preview
+@Composable
+private fun MfpFeedbackPreview() {
+    MfpTheme {
+        Column(Modifier.background(MfpTheme.colors.bgApp).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            MfpBanner("Pedro ainda não tem metas de macros.", tone = MfpTone.Warning, title = "Metas incompletas", actions = { MfpButton("Definir", {}, style = MfpButtonStyle.Text, size = MfpButtonSize.Small) })
+            MfpBanner("Este convite expirou.", tone = MfpTone.Danger)
+            MfpCheckbox("Aceito os termos", checked = false, onCheckedChange = {}, error = "Marque para continuar.")
+            MfpCheckboxCard("É dependente", checked = true, onCheckedChange = {}, description = "Você gerencia o perfil.")
+            MfpField("Peso", "54,2", {}, unit = "kg", kind = MfpFieldKind.Decimal, help = "Use o último registro.")
+            MfpField("Nome", "", {}, error = "Informe um nome.")
+            MfpEmptyState("Nenhuma receita ainda", body = "Crie a primeira.", icon = Icons.Filled.Info, module = MfpModule.Alimentacao)
+        }
+    }
+}

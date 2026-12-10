@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-IDF
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # Fila de `app-ios` — 01-identidade-e-familia

@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Accordion-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: obsoleta   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Accordion
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/Accordion]
 afeta: [app-android]
 base: 43c785259c9fbfae
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Accordion · app-android
@@ -50,7 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+Não se aplica ao Android: o README aprovado (Mapeamento) diz "Android / iOS: Não previsto". Se um dia houver ajuda no app, usar a lista expansível nativa. Status `obsoleta` para tirar da fila.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +58,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → obsoleta |  |

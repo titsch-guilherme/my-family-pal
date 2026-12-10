@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-CONVITE-008
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # RF-IDF-CONVITE-008 — Gerar novo convite após expirar

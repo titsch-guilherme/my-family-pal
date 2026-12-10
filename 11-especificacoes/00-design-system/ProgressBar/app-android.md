@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-ProgressBar-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: ProgressBar
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/ProgressBar]
 afeta: [app-android]
 base: c3ae9fdec35eee39
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # ProgressBar · app-android
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpProgressBar` (indeterminado; determinado com `value`, 8 dp ou 12 dp com `large`, texto obrigatório abaixo, cheio acima de 100 %, `module`), `MfpMacroBar` (segmentos com 2 dp e legenda) e `MfpSpinner` em `MfpDisplay.kt`.
+Falta: barra estática com movimento reduzido e teste de UI instrumentado.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

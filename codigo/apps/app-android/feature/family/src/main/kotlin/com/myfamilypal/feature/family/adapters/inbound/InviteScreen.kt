@@ -67,7 +67,7 @@ fun InviteRoute(token: String, viewModel: InviteViewModel = hiltViewModel()) {
             }
             is InviteViewModel.State.SignedOut -> {
                 Intro(s.preview)
-                MfpButton(stringResource(if (s.preview.type == InviteType.Link) R.string.accept_sign_in_and_link else R.string.accept_sign_in_and_accept), viewModel::signInAndAccept, full, MfpButtonStyle.Outline, large = true)
+                MfpButton(stringResource(if (s.preview.type == InviteType.Link) R.string.accept_sign_in_and_link else R.string.accept_sign_in_and_accept), viewModel::signInAndAccept, full, MfpButtonStyle.Google, large = true)
                 Legal(viewModel)
             }
             is InviteViewModel.State.Ready -> {

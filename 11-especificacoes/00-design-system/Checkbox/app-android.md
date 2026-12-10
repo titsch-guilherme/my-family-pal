@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Checkbox-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Checkbox
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/Checkbox]
 afeta: [app-android]
 base: f74b330d1c97359d
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Checkbox · app-android
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpCheckbox` (em linha, alvo de 44 dp, erro com `danger-fg` e mensagem) e `MfpCheckboxCard` (cartão de 64 dp, borda `action-primary-bg` quando marcado) em `MfpFeedback.kt`, com `toggleable` e `Role.Checkbox`.
+Falta: teste de UI instrumentado.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

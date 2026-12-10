@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-EmptyState-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: EmptyState
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/EmptyState]
 afeta: [app-android]
 base: a5a47fe3a08e611b
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # EmptyState · app-android
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpEmptyState` em `MfpFeedback.kt`: ilustração de 96 dp com ícone de 40 dp no par do módulo (`module`) ou do tom, título em Fraunces (`headlineSmall`), corpo de 15 sp e ações empilhadas até 320 dp.
+Falta: teste de UI instrumentado.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

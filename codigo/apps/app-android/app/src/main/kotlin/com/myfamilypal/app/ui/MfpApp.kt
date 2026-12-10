@@ -7,12 +7,6 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.ui.Modifier
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -24,6 +18,8 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import androidx.compose.runtime.CompositionLocalProvider
+import com.myfamilypal.core.designsystem.components.MfpNavDestination
+import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -87,22 +83,17 @@ fun MfpApp(
 
     // Fluxos de entrada (introdução, termos, criar família, convite) não mostram a navegação do app.
     val bare = MfpRoute.isBare(current)
-    NavigationSuiteScaffold(
-        layoutType = if (bare) NavigationSuiteType.None else NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(currentWindowAdaptiveInfo()),
-        navigationSuiteItems = {
-            TopLevelDestination.entries.forEach { destination ->
-                item(
-                    selected = current == destination.route,
-                    onClick = {
-                        // Trocar de aba reinicia a pilha na raiz da aba.
-                        backStack.clear()
-                        backStack.add(destination.route)
-                    },
-                    icon = { Icon(destination.icon, contentDescription = null) },
-                    label = { Text(stringResource(destination.label)) },
-                )
-            }
+    MfpNavigationSuite(
+        destinations = TopLevelDestination.entries.map { d ->
+            MfpNavDestination(key = d.route, label = stringResource(d.label), icon = d.icon, module = d.module)
         },
+        selected = current,
+        onSelect = { destination ->
+            // Trocar de aba reinicia a pilha na raiz da aba.
+            backStack.clear()
+            backStack.add(destination.key as NavKey)
+        },
+        visible = !bare,
     ) {
         CompositionLocalProvider(LocalMfpNavigator provides navigator) {
             // Edge-to-edge: o conteúdo respeita a status bar e o recorte de câmera.

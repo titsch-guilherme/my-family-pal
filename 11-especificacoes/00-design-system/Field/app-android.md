@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Field-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Field
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/Field]
 afeta: [app-android]
 base: dcd7aad485e54dcb
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Field · app-android
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpField` em `MfpFeedback.kt`: rótulo sempre visível acima (13 sp 700) com "(opcional)", 48 dp, `radius-md`, bordas `border-control`/`border-focus`/`danger-fg`, ajuda substituída pelo erro com ícone, somente leitura e desativado, `kind` (texto, inteiro, decimal, e-mail, busca, texto longo), unidade dentro do campo (`unit`, também no nome acessível) e ícone à esquerda.
+Falta: variantes data (`DatePicker`) e seleção (`ExposedDropdownMenuBox`), formatação por idioma de números e teste de UI instrumentado.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

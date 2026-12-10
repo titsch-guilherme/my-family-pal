@@ -227,9 +227,9 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
     MfpCard(Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.dependent_control_title), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.dependent_control_body, name), style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.textSecondary)
-        MfpListItem(stringResource(R.string.dependent_goals), chevron = true, onClick = { navigator.navigate(MfpRoute.Goals) })
-        MfpListItem(stringResource(R.string.dependent_objectives), chevron = true, onClick = { navigator.navigate(MfpRoute.Goals) })
-        MfpListItem(stringResource(R.string.dependent_workouts), chevron = true, onClick = { navigator.navigate(MfpRoute.Workouts) })
+        MfpListItem(stringResource(R.string.dependent_goals), chevron = true, divided = true, onClick = { navigator.navigate(MfpRoute.Goals) })
+        MfpListItem(stringResource(R.string.dependent_objectives), chevron = true, divided = true, onClick = { navigator.navigate(MfpRoute.Goals) })
+        MfpListItem(stringResource(R.string.dependent_workouts), chevron = true, divided = true, onClick = { navigator.navigate(MfpRoute.Workouts) })
     }
     MfpCard(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {

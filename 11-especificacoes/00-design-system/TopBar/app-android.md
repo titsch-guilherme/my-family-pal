@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-TopBar-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: TopBar
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/TopBar]
 afeta: [app-android]
 base: 0ffe56982cbd2166
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # TopBar · app-android
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpTopBar` em `MfpDisplay.kt`: 64 dp, título em Fraunces (22 sp; 28 sp com `large`), sobrelinha e subtítulo, voltar como IconButton de contorno com rótulo do destino (`onBack`, `backLabel`), até duas ações e linha inferior quando `scrolled`.
+Falta: comportamento de recolher ao rolar (`exitUntilCollapsedScrollBehavior`) e teste de UI instrumentado.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

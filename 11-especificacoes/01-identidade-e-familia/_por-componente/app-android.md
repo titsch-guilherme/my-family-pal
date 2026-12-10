@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-IDF
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # Fila de `app-android` — 01-identidade-e-familia
@@ -17,23 +17,23 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| ActionDock | [ActionDock/app-android.md](../../00-design-system/ActionDock/app-android.md) | a fazer | pronta |
-| Avatar | [Avatar/app-android.md](../../00-design-system/Avatar/app-android.md) | a fazer | pronta |
-| Badge | [Badge/app-android.md](../../00-design-system/Badge/app-android.md) | a fazer | pronta |
-| Banner | [Banner/app-android.md](../../00-design-system/Banner/app-android.md) | a fazer | pronta |
-| Button | [Button/app-android.md](../../00-design-system/Button/app-android.md) | a fazer | pronta |
-| Card | [Card/app-android.md](../../00-design-system/Card/app-android.md) | a fazer | pronta |
-| Checkbox | [Checkbox/app-android.md](../../00-design-system/Checkbox/app-android.md) | a fazer | pronta |
-| EmptyState | [EmptyState/app-android.md](../../00-design-system/EmptyState/app-android.md) | a fazer | pronta |
-| Field | [Field/app-android.md](../../00-design-system/Field/app-android.md) | a fazer | pronta |
-| IconButton | [IconButton/app-android.md](../../00-design-system/IconButton/app-android.md) | a fazer | pronta |
-| ListItem | [ListItem/app-android.md](../../00-design-system/ListItem/app-android.md) | a fazer | pronta |
-| NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | a fazer | pronta |
-| ProgressBar | [ProgressBar/app-android.md](../../00-design-system/ProgressBar/app-android.md) | a fazer | pronta |
-| Sheet | [Sheet/app-android.md](../../00-design-system/Sheet/app-android.md) | a fazer | pronta |
-| Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | a fazer | pronta |
-| TabBar | [TabBar/app-android.md](../../00-design-system/TabBar/app-android.md) | a fazer | pronta |
-| TopBar | [TopBar/app-android.md](../../00-design-system/TopBar/app-android.md) | a fazer | pronta |
+| ActionDock | [ActionDock/app-android.md](../../00-design-system/ActionDock/app-android.md) | em implementação | pronta |
+| Avatar | [Avatar/app-android.md](../../00-design-system/Avatar/app-android.md) | em implementação | pronta |
+| Badge | [Badge/app-android.md](../../00-design-system/Badge/app-android.md) | em implementação | pronta |
+| Banner | [Banner/app-android.md](../../00-design-system/Banner/app-android.md) | em implementação | pronta |
+| Button | [Button/app-android.md](../../00-design-system/Button/app-android.md) | em implementação | pronta |
+| Card | [Card/app-android.md](../../00-design-system/Card/app-android.md) | em implementação | pronta |
+| Checkbox | [Checkbox/app-android.md](../../00-design-system/Checkbox/app-android.md) | em implementação | pronta |
+| EmptyState | [EmptyState/app-android.md](../../00-design-system/EmptyState/app-android.md) | em implementação | pronta |
+| Field | [Field/app-android.md](../../00-design-system/Field/app-android.md) | em implementação | pronta |
+| IconButton | [IconButton/app-android.md](../../00-design-system/IconButton/app-android.md) | em implementação | pronta |
+| ListItem | [ListItem/app-android.md](../../00-design-system/ListItem/app-android.md) | em implementação | pronta |
+| NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | em implementação | pronta |
+| ProgressBar | [ProgressBar/app-android.md](../../00-design-system/ProgressBar/app-android.md) | em implementação | pronta |
+| Sheet | [Sheet/app-android.md](../../00-design-system/Sheet/app-android.md) | em implementação | pronta |
+| Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | em implementação | pronta |
+| TabBar | [TabBar/app-android.md](../../00-design-system/TabBar/app-android.md) | em implementação | pronta |
+| TopBar | [TopBar/app-android.md](../../00-design-system/TopBar/app-android.md) | em implementação | pronta |
 
 ## Requisitos
 

@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-TabBar-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: TabBar
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/TabBar]
 afeta: [app-android]
 base: b264746da9e1ecd3
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # TabBar · app-android
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpNavigationSuite` em `MfpNavigation.kt`: `NavigationBar` em compact sobre `bg-surface`, pílula do ativo com o par do módulo (Cardápio → Alimentação, Treinos → Saúde, Assistente → Assistente; Início e Família com `bg-subtle`), rótulo sempre visível (700 no ativo) e selo de falha (`badge`, `danger`). Escondida nos fluxos de entrada (`visible = false`).
+Falta: ícones Lucide (ADR-0029) e teste de UI instrumentado.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

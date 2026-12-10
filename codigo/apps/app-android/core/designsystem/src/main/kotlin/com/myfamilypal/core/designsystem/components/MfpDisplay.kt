@@ -1,54 +1,111 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 
 // Avatar, Badge, IconButton, ListItem, ProgressBar, TopBar e ActionDock (05-design/design-system/componentes/3-aprovado).
 
+/** Módulos com par de cores próprio (`module-*-bg/fg`). */
+enum class MfpModule { Alimentacao, Saude, Assistente }
+
+@Composable
+internal fun moduleColors(module: MfpModule): Pair<Color, Color> {
+    val c = MfpTheme.colors
+    return when (module) {
+        MfpModule.Alimentacao -> c.moduleAlimentacaoBg to c.moduleAlimentacaoFg
+        MfpModule.Saude -> c.moduleSaudeBg to c.moduleSaudeFg
+        MfpModule.Assistente -> c.moduleAssistenteBg to c.moduleAssistenteFg
+    }
+}
+
+// ---------------------------------------------------------------------------------------------- Avatar
+
 enum class MfpAvatarSize(val dp: Dp) { Small(32.dp), Medium(40.dp), Large(56.dp), XLarge(72.dp) }
 
-/** Tom estável por pessoa (1..4), a partir do id: a mesma pessoa tem a mesma cor em toda tela. */
-fun avatarToneFor(id: String): Int = (id.fold(0) { acc, ch -> (acc * 31 + ch.code) and 0x7fffffff } % 4) + 1
+/**
+ * Tom estável por pessoa (1..4), a partir do id do membro: a mesma pessoa tem a mesma cor em toda tela e em toda
+ * plataforma. Mesma conta do `avatarToneFor` de `@mfp/ui` (hash 31 em 32 bits com sinal, valor absoluto, mod 4).
+ */
+fun avatarToneFor(id: String): Int {
+    var hash = 0
+    for (ch in id) hash = hash * 31 + ch.code
+    return Math.floorMod(kotlin.math.abs(hash), 4) + 1
+}
 
 fun avatarInitial(name: String): String = name.trim().firstOrNull()?.uppercase() ?: "?"
 
-/** Avatar com a inicial do nome. Decorativo por padrão: o nome ao lado já é lido. */
+/**
+ * Avatar com a inicial do nome sobre um dos quatro tons. Decorativo por padrão (o nome ao lado já é lido); passe
+ * `label` quando o avatar aparece sozinho (pilha, porções). `ring` destaca "você" ou o membro em foco; `placeholder`
+ * é o convidado sem perfil ("?" com borda tracejada).
+ */
 @Composable
-fun MfpAvatar(name: String, modifier: Modifier = Modifier, tone: Int = 1, size: MfpAvatarSize = MfpAvatarSize.Medium, placeholder: Boolean = false) {
+fun MfpAvatar(
+    name: String,
+    modifier: Modifier = Modifier,
+    tone: Int = 1,
+    size: MfpAvatarSize = MfpAvatarSize.Medium,
+    placeholder: Boolean = false,
+    ring: Boolean = false,
+    label: String? = null,
+) {
     val c = MfpTheme.colors
     val (bg, fg) = when (tone) {
         2 -> c.avatar2Bg to c.avatar2Fg
@@ -56,18 +113,53 @@ fun MfpAvatar(name: String, modifier: Modifier = Modifier, tone: Int = 1, size: 
         4 -> c.avatar4Bg to c.avatar4Fg
         else -> c.avatar1Bg to c.avatar1Fg
     }
+    val a11y = if (label != null) Modifier.semantics { contentDescription = label; role = Role.Image } else Modifier.clearAndSetSemantics {}
     Box(
         modifier
+            .then(if (ring) Modifier.border(2.dp, c.borderFocus, CircleShape).padding(3.dp) else Modifier)
             .size(size.dp)
             .clip(CircleShape)
             .background(if (placeholder) c.bgSubtle else bg)
-            .then(if (placeholder) Modifier.border(1.dp, c.borderStrong, CircleShape) else Modifier)
-            .clearAndSetSemantics {},
+            .then(if (placeholder) Modifier.border(1.dp, c.borderControl, CircleShape) else Modifier)
+            .then(a11y),
         contentAlignment = Alignment.Center,
     ) {
-        Text(avatarInitial(name), color = if (placeholder) c.textSecondary else fg, style = MaterialTheme.typography.titleMedium)
+        Text(
+            if (placeholder) "?" else avatarInitial(name),
+            color = if (placeholder) c.textSecondary else fg,
+            fontSize = (size.dp.value * 0.4f).sp,
+            fontWeight = FontWeight.Bold,
+        )
     }
 }
+
+/** Uma pessoa da pilha de avatares. */
+data class MfpAvatarPerson(val id: String, val name: String)
+
+/**
+ * Pilha de avatares (família inteira em pouco espaço): sobreposição de 22 %, aro na cor do fundo e "+N" quando passa de
+ * `max`. A pilha inteira tem um rótulo só (`label`), por exemplo "Família Silva: Ana, Bia e Caio".
+ */
+@Composable
+fun MfpAvatarStack(people: List<MfpAvatarPerson>, label: String, modifier: Modifier = Modifier, size: MfpAvatarSize = MfpAvatarSize.Large, max: Int = 4, ring: Color = MfpTheme.colors.bgApp) {
+    val shown = people.take(max)
+    val overlap = size.dp * 0.22f
+    Row(modifier.semantics(mergeDescendants = true) { contentDescription = label }, horizontalArrangement = Arrangement.spacedBy(-overlap)) {
+        shown.forEach { person ->
+            Box(Modifier.border(3.dp, ring, CircleShape)) {
+                MfpAvatar(person.name, tone = avatarToneFor(person.id), size = size)
+            }
+        }
+        if (people.size > max) {
+            Box(
+                Modifier.border(3.dp, ring, CircleShape).size(size.dp).clip(CircleShape).background(MfpTheme.colors.bgSubtle).clearAndSetSemantics {},
+                contentAlignment = Alignment.Center,
+            ) { Text("+${people.size - max}", color = MfpTheme.colors.textSecondary, fontWeight = FontWeight.Bold, fontSize = (size.dp.value * 0.32f).sp) }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------- Badge
 
 enum class MfpTone { Neutral, Success, Warning, Info, Danger }
 
@@ -83,28 +175,103 @@ internal fun toneColors(tone: MfpTone): Pair<Color, Color> {
     }
 }
 
-/** Selo de status curto (Ativo, Pendente, Dependente). A cor nunca é a única pista: o texto vem junto. */
+/**
+ * Selo de estado (Ativo, Pendente, Dependente) ou de módulo. Não é interativo e a cor nunca é a única pista: o texto
+ * diz o estado. `module` troca o par de cores pelo do módulo; `large` é o selo de módulo de cabeçalhos.
+ */
 @Composable
-fun MfpBadge(text: String, modifier: Modifier = Modifier, tone: MfpTone = MfpTone.Neutral) {
-    val (bg, fg) = toneColors(tone)
-    Text(
-        text,
-        modifier = modifier.background(bg, RoundedCornerShape(999.dp)).padding(horizontal = 8.dp, vertical = 2.dp),
-        color = fg,
-        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-        maxLines = 1,
-    )
-}
-
-/** Botão só de ícone: rótulo acessível obrigatório, alvo de 48 dp. */
-@Composable
-fun MfpIconButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
-    IconButton(onClick = onClick, modifier = modifier.size(48.dp), enabled = enabled) {
-        Icon(icon, contentDescription = label)
+fun MfpBadge(
+    text: String,
+    modifier: Modifier = Modifier,
+    tone: MfpTone = MfpTone.Neutral,
+    module: MfpModule? = null,
+    large: Boolean = false,
+    icon: ImageVector? = null,
+) {
+    val (bg, fg) = if (module != null) moduleColors(module) else toneColors(tone)
+    Row(
+        modifier.background(bg, RoundedCornerShape(if (large) 16.dp else 12.dp)).padding(horizontal = 10.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon != null) Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(14.dp))
+        Text(text, color = fg, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = if (large) 14.sp else 12.sp))
     }
 }
 
-/** Uma linha de lista: um único alvo clicável; ações secundárias ficam no detalhe. */
+// ---------------------------------------------------------------------------------------------- IconButton
+
+/** Variantes do IconButton: simples (TopBar, cartões), contorno (voltar), tonal (ação secundária em destaque) e cheio (enviar). */
+enum class MfpIconButtonStyle { Standard, Outline, Tonal, Filled }
+
+/**
+ * Botão só de ícone: círculo de 44 dp (48 dp com `large`), ícone de 22 dp e rótulo acessível obrigatório e específico
+ * ("Trocar receita do jantar"). Com `checked` vira alternado (o rótulo não muda entre ligado e desligado); `busy` troca o
+ * ícone pelo indicador.
+ */
+@Composable
+fun MfpIconButton(
+    icon: ImageVector,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    style: MfpIconButtonStyle = MfpIconButtonStyle.Standard,
+    large: Boolean = false,
+    busy: Boolean = false,
+    checked: Boolean? = null,
+) {
+    val c = MfpTheme.colors
+    val m = modifier.size(if (large) 48.dp else 44.dp).semantics { if (busy) stateDescription = "carregando" }
+    val glyph: @Composable () -> Unit = {
+        if (busy) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = LocalContentColor.current)
+        else Icon(icon, contentDescription = label, modifier = Modifier.size(22.dp))
+    }
+    val action = { if (!busy) onClick() }
+    if (checked != null) {
+        IconToggleButton(
+            checked = checked,
+            onCheckedChange = { if (!busy) onClick() },
+            modifier = m,
+            enabled = enabled,
+            colors = IconButtonDefaults.iconToggleButtonColors(
+                contentColor = c.textPrimary,
+                checkedContainerColor = c.actionSecondaryBg,
+                checkedContentColor = c.actionSecondaryFg,
+                disabledContainerColor = c.bgSubtle,
+                disabledContentColor = c.textDisabled,
+            ),
+        ) { glyph() }
+        return
+    }
+    when (style) {
+        MfpIconButtonStyle.Standard -> IconButton(
+            action, m, enabled,
+            colors = IconButtonDefaults.iconButtonColors(contentColor = c.textPrimary, disabledContainerColor = c.bgSubtle, disabledContentColor = c.textDisabled),
+        ) { glyph() }
+        MfpIconButtonStyle.Outline -> OutlinedIconButton(
+            action, m, enabled,
+            border = if (enabled) BorderStroke(1.dp, c.borderDefault) else null,
+            colors = IconButtonDefaults.outlinedIconButtonColors(containerColor = c.bgSurface, contentColor = c.textPrimary, disabledContainerColor = c.bgSubtle, disabledContentColor = c.textDisabled),
+        ) { glyph() }
+        MfpIconButtonStyle.Tonal -> FilledTonalIconButton(
+            action, m, enabled,
+            colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = c.actionSecondaryBg, contentColor = c.actionSecondaryFg, disabledContainerColor = c.bgSubtle, disabledContentColor = c.textDisabled),
+        ) { glyph() }
+        MfpIconButtonStyle.Filled -> FilledIconButton(
+            action, m, enabled,
+            colors = IconButtonDefaults.filledIconButtonColors(containerColor = c.actionPrimaryBg, contentColor = c.actionPrimaryFg, disabledContainerColor = c.bgSubtle, disabledContentColor = c.textDisabled),
+        ) { glyph() }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------- ListItem
+
+/**
+ * Uma linha de lista: um único alvo clicável (ações secundárias ficam no detalhe). Em cartão (padrão) cada linha é um
+ * cartão `bg-surface` com borda; `divided = true` é a linha dentro de um [MfpDividedList]. `compact` reduz a 48 dp e
+ * `selected` marca o item aberto no painel de detalhe.
+ */
 @Composable
 fun MfpListItem(
     title: String,
@@ -115,39 +282,147 @@ fun MfpListItem(
     chevron: Boolean = false,
     selected: Boolean = false,
     onClick: (() -> Unit)? = null,
+    overline: String? = null,
+    compact: Boolean = false,
+    divided: Boolean = false,
 ) {
     val c = MfpTheme.colors
+    val shape = RoundedCornerShape(16.dp)
+    val container = when {
+        divided -> Modifier.background(if (selected) c.stateHover else Color.Transparent)
+        else -> Modifier
+            .background(c.bgSurface, shape)
+            .border(1.dp, if (selected) c.borderFocus else c.borderDefault, shape)
+            .clip(shape)
+    }
     Row(
         modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .background(if (selected) c.stateHover else Color.Transparent, RoundedCornerShape(12.dp))
+            .heightIn(min = if (compact) 48.dp else 64.dp)
+            .then(container)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .semantics(mergeDescendants = true) { if (selected) stateDescription = "selecionado" }
+            .padding(horizontal = 16.dp, vertical = if (compact) 6.dp else 10.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         leading?.invoke()
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall, color = c.textSecondary)
+            if (overline != null) Text(overline.uppercase(), style = MaterialTheme.typography.labelSmall, color = c.textSecondary)
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
         }
         trailing?.invoke()
-        if (chevron) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = c.textSecondary)
+        if (chevron) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(20.dp))
     }
 }
 
-/** Progresso indeterminado com rótulo para o leitor de tela (carregamento de tela ou seção). */
+/** Lista dividida: um cartão com divisórias entre as linhas (grupos de configurações e atalhos). Use `divided = true` nas linhas. */
 @Composable
-fun MfpProgressBar(label: String, modifier: Modifier = Modifier) {
-    LinearProgressIndicator(
-        modifier.fillMaxWidth().semantics { contentDescription = label },
-        color = MfpTheme.colors.progressFill,
-        trackColor = MfpTheme.colors.progressTrack,
-    )
+fun MfpDividedList(modifier: Modifier = Modifier, items: List<@Composable () -> Unit>) {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(16.dp)
+    Column(modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).clip(shape)) {
+        items.forEachIndexed { index, item ->
+            if (index > 0) HorizontalDivider(color = c.borderDefault)
+            item()
+        }
+    }
 }
 
-/** Barra superior: título (cabeçalho para acessibilidade), sobrelinha opcional, navegação e ações. */
+// ---------------------------------------------------------------------------------------------- ProgressBar
+
+/**
+ * Progresso. Sem `value`: indeterminado (duração desconhecida), com o rótulo para o leitor de tela. Com `value` (0..1+):
+ * determinado de 8 dp (12 dp com `large`), cantos arredondados e o texto obrigatório (`label`) abaixo. Acima de 100 % a
+ * barra fica cheia e o texto diz o excedente. `module` pinta o preenchimento com a cor do módulo.
+ */
+@Composable
+fun MfpProgressBar(
+    label: String,
+    modifier: Modifier = Modifier,
+    value: Float? = null,
+    large: Boolean = false,
+    module: MfpModule? = null,
+    showLabel: Boolean = value != null,
+) {
+    val c = MfpTheme.colors
+    val fill = when (module) {
+        MfpModule.Saude -> c.moduleSaudeFg
+        MfpModule.Assistente -> c.moduleAssistenteFg
+        MfpModule.Alimentacao, null -> c.progressFill
+    }
+    val height = if (large) 12.dp else 8.dp
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (value == null) {
+            LinearProgressIndicator(
+                Modifier.fillMaxWidth().height(height).clip(CircleShape).semantics { contentDescription = label },
+                color = fill,
+                trackColor = c.progressTrack,
+                strokeCap = StrokeCap.Round,
+            )
+        } else {
+            LinearProgressIndicator(
+                progress = { value.coerceIn(0f, 1f) },
+                modifier = Modifier.fillMaxWidth().height(height).clip(CircleShape).semantics {
+                    contentDescription = label
+                    progressBarRangeInfo = ProgressBarRangeInfo(value.coerceIn(0f, 1f), 0f..1f)
+                },
+                color = fill,
+                trackColor = c.progressTrack,
+                strokeCap = StrokeCap.Round,
+                gapSize = 0.dp,
+                drawStopIndicator = {},
+            )
+        }
+        if (showLabel) Text(label, style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.clearAndSetSemantics {})
+    }
+}
+
+/** Um segmento da MacroBar: nutriente, fração (0..1) e o texto da legenda ("Proteína 28%"). */
+data class MfpMacro(val kind: Kind, val fraction: Float, val legend: String) {
+    enum class Kind { Proteina, Carboidrato, Gordura }
+}
+
+/** Distribuição de nutrientes em segmentos com 2 dp de separação e legenda sempre visível. */
+@Composable
+fun MfpMacroBar(macros: List<MfpMacro>, label: String, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    val color = { k: MfpMacro.Kind ->
+        when (k) {
+            MfpMacro.Kind.Proteina -> c.macroProteina
+            MfpMacro.Kind.Carboidrato -> c.macroCarboidrato
+            MfpMacro.Kind.Gordura -> c.macroGordura
+        }
+    }
+    Column(modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = label }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            macros.filter { it.fraction > 0f }.forEach { Box(Modifier.weight(it.fraction).height(8.dp).background(color(it.kind))) }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            macros.forEach { m ->
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Box(Modifier.size(8.dp).background(color(m.kind), CircleShape))
+                    Text(m.legend, style = MaterialTheme.typography.bodySmall, color = c.textSecondary)
+                }
+            }
+        }
+    }
+}
+
+/** Espera curta dentro de outro componente (herda a cor do conteúdo). */
+@Composable
+fun MfpSpinner(modifier: Modifier = Modifier) {
+    CircularProgressIndicator(modifier.size(18.dp), strokeWidth = 2.dp, color = LocalContentColor.current)
+}
+
+// ---------------------------------------------------------------------------------------------- TopBar
+
+/**
+ * Barra superior: título em Fraunces (cabeçalho para acessibilidade; 28 sp com `large`, telas raiz), sobrelinha e
+ * subtítulo opcionais, voltar e até duas ações. Com `onBack`, desenha o IconButton de contorno com `backLabel` (que diz o
+ * destino, "Voltar para Família"); `navigation` continua aceito para casos próprios. `scrolled` mostra a linha inferior.
+ */
 @Composable
 fun MfpTopBar(
     title: String,
@@ -156,32 +431,99 @@ fun MfpTopBar(
     large: Boolean = false,
     navigation: (@Composable () -> Unit)? = null,
     actions: (@Composable () -> Unit)? = null,
+    subtitle: String? = null,
+    onBack: (() -> Unit)? = null,
+    backLabel: String = "Voltar",
+    scrolled: Boolean = false,
 ) {
-    Row(
-        modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 4.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        navigation?.invoke()
-        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-            if (overline != null) Text(overline, style = MaterialTheme.typography.labelMedium, color = MfpTheme.colors.textSecondary)
-            Text(
-                title,
-                style = if (large) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.titleLarge,
-                modifier = Modifier.semantics { heading() },
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+    val c = MfpTheme.colors
+    Column(modifier.fillMaxWidth().background(c.bgApp)) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 8.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            when {
+                navigation != null -> navigation()
+                onBack != null -> MfpIconButton(Icons.AutoMirrored.Filled.ArrowBack, backLabel, onBack, style = MfpIconButtonStyle.Outline)
+            }
+            Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
+                if (overline != null) Text(overline, style = MaterialTheme.typography.labelMedium, color = c.textSecondary)
+                Text(
+                    title,
+                    style = if (large) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.headlineMedium,
+                    modifier = Modifier.semantics { heading() },
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
+            }
+            if (actions != null) Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) { actions() }
         }
-        actions?.invoke()
+        if (scrolled) HorizontalDivider(color = c.borderDefault)
     }
 }
 
-/** Faixa inferior com a ação primária da tela (fica acima da barra de navegação e do teclado). */
+// ---------------------------------------------------------------------------------------------- ActionDock
+
+/**
+ * Faixa inferior com a ação primária da tela; não rola com o conteúdo e tem degradê de `bg-app` para transparente. Em
+ * `compact` a ação ocupa a largura toda; a partir de 600 dp fica com a largura do conteúdo (mín. 220 dp), alinhada ao fim.
+ * `withTabBar = true` quando a TabBar logo abaixo já trata a área segura.
+ */
 @Composable
-fun MfpActionDock(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Box(
-        modifier.fillMaxWidth().background(MfpTheme.colors.bgApp).padding(horizontal = 16.dp, vertical = 12.dp),
+fun MfpActionDock(modifier: Modifier = Modifier, withTabBar: Boolean = false, content: @Composable () -> Unit) {
+    val bg = MfpTheme.colors.bgApp
+    BoxWithConstraints(
+        modifier
+            .fillMaxWidth()
+            .background(Brush.verticalGradient(0f to Color.Transparent, 0.35f to bg, 1f to bg))
+            .then(if (withTabBar) Modifier else Modifier.navigationBarsPadding())
+            .padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 12.dp),
         contentAlignment = Alignment.CenterEnd,
-    ) { content() }
+    ) {
+        val compact = maxWidth < 600.dp
+        Row(
+            if (compact) Modifier.fillMaxWidth() else Modifier.widthIn(min = 220.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (compact) Box(Modifier.weight(1f)) { DockFill { content() } } else content()
+        }
+    }
+}
+
+/** In compact the dock's button takes the whole width: children get `fillMaxWidth` through a wrapping Box. */
+@Composable
+private fun DockFill(content: @Composable () -> Unit) {
+    Box(Modifier.fillMaxWidth(), propagateMinConstraints = true) { content() }
+}
+
+@Preview
+@Composable
+private fun MfpDisplayPreview() {
+    MfpTheme {
+        Column(Modifier.background(MfpTheme.colors.bgApp).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            MfpTopBar("Família", large = true, onBack = {}, backLabel = "Voltar para Início", subtitle = "4 membros")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MfpAvatar("Guilherme", tone = 1, ring = true)
+                MfpAvatar("Lia", tone = 2)
+                MfpAvatar("Pedro", placeholder = true)
+            }
+            MfpAvatarStack(listOf(MfpAvatarPerson("1", "Ana"), MfpAvatarPerson("2", "Bia"), MfpAvatarPerson("3", "Caio")), label = "Ana, Bia e Caio")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MfpBadge("Ativo", tone = MfpTone.Success)
+                MfpBadge("Pendente", tone = MfpTone.Warning)
+                MfpBadge("Alimentação", module = MfpModule.Alimentacao)
+            }
+            MfpListItem("Guilherme (você)", meta = "Conta Google · Administrador", leading = { MfpAvatar("Guilherme") }, trailing = { MfpBadge("Ativo", tone = MfpTone.Success) }, chevron = true, onClick = {})
+            MfpProgressBar("62% concluído", value = 0.62f)
+            MfpMacroBar(
+                listOf(MfpMacro(MfpMacro.Kind.Proteina, .28f, "Proteína 28%"), MfpMacro(MfpMacro.Kind.Carboidrato, .42f, "Carboidrato 42%"), MfpMacro(MfpMacro.Kind.Gordura, .30f, "Gordura 30%")),
+                label = "Proteína 28%, carboidrato 42%, gordura 30%",
+            )
+            Spacer(Modifier.height(8.dp))
+            MfpActionDock { MfpButton("Adicionar membro", onClick = {}, large = true) }
+        }
+    }
 }

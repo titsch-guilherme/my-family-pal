@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-ListItem-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: ListItem
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/ListItem]
 afeta: [app-android]
 base: e954aec0dc7c74cb
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # ListItem · app-android
@@ -50,7 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpListItem` em `MfpDisplay.kt`: em cartão (`bg-surface`, borda, 16 dp, 64 dp de altura), `compact` (48 dp), `selected` (borda `border-focus`), `overline`, título 16 sp 700 e meta 13 sp, chevron; `divided = true` + `MfpDividedList` para a lista dividida. Termos e "Controle do dependente" usam linhas divididas dentro do cartão.
+Falta: teste de UI instrumentado.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +59,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |
