@@ -52,7 +52,7 @@ Na raiz do repositório (Python 3.9+; no macOS, `python3.14 -I ...` também serv
    ```sh
    node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/comparar-design.cjs 01 [--plataforma and] [--so id1,id2]
    ```
-   A nota mede **só o conteúdo**: áreas de fundo da mesma cor nas duas imagens não contam (numa tela grande, quase tudo é fundo e a nota ficava alta com o conteúdo muito diferente). Nota = 50% estrutura (SSIM da luminância nas janelas 8×8 com conteúdo em alguma das imagens, com alinhamento vertical e sem as barras do sistema nas capturas de aparelho) + 30% cobertura (conteúdo do protótipo presente na implementação e vice-versa, tolerância de 8 px: um componente que falta ou sobra derruba a nota) + 20% cor (histogramas RGB do conteúdo e cor de fundo). O mapa de diferenças marca estrutura divergente (vermelho), sobra (laranja) e falta (azul). O limiar mínimo é `aderencia_minima` na `config.json` (95% no módulo 01, decisão do responsável em 2026-12-10).
+   A nota considera **só as regiões com conteúdo** (o fundo liso igual nas duas imagens é ignorado, senão telas largas pareceriam aderentes), depois de um desfoque leve que tolera poucos pixels de deslocamento: 50% estrutura (SSIM da luminância) + 30% layout (onde há conteúdo em cada imagem) + 20% cor. A captura passa com nota ≥ `aderencia_minima` (na `config.json`; 95% no módulo 01, decisão do responsável) **e** sem **divergência localizada**: bloco de pelo menos 2% da tela com componente a mais, faltando ou fundo de outro tom (a média diluiria um componente inteiro, como uma barra de abas que não deveria estar lá).
 4. **Portão e relatório.**
    ```sh
    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate 01 [--base origin/main] --publicar /tmp/auditoria-dev-01
@@ -75,7 +75,7 @@ Todas as verificações abaixo ok (verde). Amarelo é parcial, vermelho é falta
 | Base | Seção 0 do registro | Fechada (`revalidar`) e sem mudança depois (sem ⚠ revalidar) |
 | Testes | `_local/testes/*.xml` desta auditoria | Testes que citam o ID do RF no nome rodaram em cada componente do RF e passaram |
 | Capturas | `capturas.json` | Cada tela do RF (linha "Requisitos" da tela) capturada em cada plataforma de interface do RF |
-| Design | `aderencia-design.json` | Cada captura do RF comparada ao protótipo, com aderência ≥ `aderencia_minima` |
+| Design | `aderencia-design.json` | Cada captura do RF comparada ao protótipo, com aderência ≥ `aderencia_minima` e sem divergência localizada |
 
 Veredito: `completo` (tudo ok), `não iniciado` (sem registro e sem teste executado) ou `parcial`.
 
