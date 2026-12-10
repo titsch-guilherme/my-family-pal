@@ -21,14 +21,14 @@ function toDomain(dto: InvitePreviewDto): InvitePreview {
   return { state: 'unavailable' };
 }
 
-/** `GET /api/family/v1/queries/GetInvitePreview?token=...` — única rota pública (sem Authorization). */
+/** `GET /api/family/v1/queries/GetInvitePreview?inviteToken=...` — única rota pública (sem Authorization). */
 export function createHttpInvitePreviewGateway(http: HttpClient): InvitePreviewGateway {
   return {
     async getPreview(token, signal) {
       const dto = await query<InvitePreviewDto>(http, {
         service: 'family',
         name: 'GetInvitePreview',
-        params: { token },
+        params: { inviteToken: token },
         ...(signal ? { signal } : {}),
       });
       return toDomain(dto);

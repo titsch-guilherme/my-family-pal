@@ -61,7 +61,7 @@ Pacotes usados: `@mfp/ui` (tema, componentes e peças do site público), `@mfp/w
 ## `/invite/:token` (ADR-0023)
 
 1. O shell é pré-renderizado em `/invite/index.html` (estado "Verificando o convite…", igual para qualquer token; a CDN reescreve `/invite/<token>` para ele).
-2. Após a hidratação a página lê o token, valida o **formato** (`parseInviteToken`) e chama `GET /api/family/v1/queries/GetInvitePreview?token=…` (`QRY-GetInvitePreview`, pública, sem `Authorization`).
+2. Após a hidratação a página lê o token, valida o **formato** (`parseInviteToken`) e chama `GET /api/family/v1/queries/GetInvitePreview?inviteToken=…` (`QRY-GetInvitePreview`, pública, sem `Authorization`).
 3. `valid`: mostra família e quem convidou e oferece Android (Play Store com `referrer=invite_token%3D…`, Play Install Referrer), iOS (App Store), "Já instalei, abrir convite no app" (link canônico) e "Aceitar pela web" (`/app/invite/<token>`). `unavailable` (mesma resposta para expirado/usado/cancelado/inexistente) e `error` têm mensagens próprias.
 4. O token nunca vai para telemetria: `pageView` usa `toRouteTemplate` (`/invite/:token`) e o evento `invite.preview` leva só o estado. Sem scripts de terceiros; `<meta name="referrer" content="no-referrer">` no HTML (e o cabeçalho `Referrer-Policy: no-referrer` deve ser aplicado pela CDN, ver runbook).
 

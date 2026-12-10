@@ -216,6 +216,12 @@ describe('hybrid-dev profile (real login of the dev Cognito pool)', () => {
     expect(admin.auth.clientId).toBe('mfp-local-web-admin-app');
   });
 
+  it('gives the landing (invite preview) the dev API only with --api dev', () => {
+    const hybridEnv = { ...env, MFP_LOCAL_LOGIN: 'cognito-dev', MFP_LOCAL_API: 'local' };
+    expect((localRuntimeConfig('landing-page', hybridEnv, hybrid) as { apiBaseUrl: string }).apiBaseUrl).toBe('');
+    expect((localRuntimeConfig('landing-page', { ...hybridEnv, MFP_LOCAL_API: 'dev' }, hybrid) as { apiBaseUrl: string }).apiBaseUrl).toBe('https://api.example');
+  });
+
   it('hybrid-dev runs the full set; with --api dev only the edge and the web frontends', () => {
     const local = processesFor('hybrid-dev', services, env);
     expect(local.find((p) => p.name === 'gateway')?.env).toEqual({ MFP_LOCAL_LOGIN: 'cognito-dev', MFP_LOCAL_API: 'local' });

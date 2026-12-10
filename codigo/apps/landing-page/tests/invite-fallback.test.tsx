@@ -43,7 +43,7 @@ describe('adaptador HTTP', () => {
     const preview = await createHttpInvitePreviewGateway(http).getPreview(parseInviteToken(TOKEN)!);
     expect(preview).toEqual({ state: 'valid', familyName: 'Silva', inviterFirstName: 'Ana', invitedName: 'Beto' });
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
-    expect(url).toContain('/api/family/v1/queries/GetInvitePreview?token=');
+    expect(url).toContain('/api/family/v1/queries/GetInvitePreview?inviteToken=');
     expect(new Headers(init.headers).has('authorization')).toBe(false);
   });
 

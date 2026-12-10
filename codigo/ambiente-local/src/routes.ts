@@ -85,7 +85,11 @@ export const localRuntimeConfig = (
     flags: {},
     telemetry: { sink: 'console', sampleRate: 1 },
   };
-  if (app === 'landing-page') return { ...base, auth: { mode: 'dev' }, remotes: {} };
+  if (app === 'landing-page') {
+    // With --api dev there are no local services: the invite page (public QRY-GetInvitePreview) must reach the dev API too.
+    const devApi = loginMode(env) === 'cognito-dev' && apiMode(env) === 'dev' ? hybrid().devApiBaseUrl : base.apiBaseUrl;
+    return { ...base, apiBaseUrl: devApi, auth: { mode: 'dev' }, remotes: {} };
+  }
   const cognito = app === 'web-app' && loginMode(env) === 'cognito-dev' ? hybrid() : undefined;
   if (cognito && apiMode(env) === 'dev') base.apiBaseUrl = cognito.devApiBaseUrl;
   const auth = {
