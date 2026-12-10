@@ -49,7 +49,9 @@ export class DynamoItemRepository implements ItemRepository {
         Put: {
           TableName: table,
           Item: idempotencyItem(commit.idempotency),
-          ConditionExpression: 'attribute_not_exists(PK)',
+          // An expired key may still be in the table (DynamoDB TTL deletes late): the read ignores it, so the write takes it over.
+          ConditionExpression: 'attribute_not_exists(PK) OR expiresAt <= :nowSeconds',
+          ExpressionAttributeValues: { ':nowSeconds': Math.floor(Date.now() / 1000) },
         },
       },
     ];

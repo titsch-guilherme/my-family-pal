@@ -1,9 +1,9 @@
 import { generateKeyPairSync, sign } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { consumersFor, outboxEvent, toEventBridgeEnvelope } from '../src/event-router.ts';
-import { actorFromClaims } from '../src/gateway.ts';
+import { actorFromClaims, createTokenVerifier } from '../src/gateway.ts';
 import { createJwtVerifier, JwtError } from '../src/jwt.ts';
-import { processesFor, selectProcesses } from '../src/processes.ts';
+import { needsDocker, processesFor, selectProcesses } from '../src/processes.ts';
 import { succeededMessages } from '../src/projector-runner.ts';
 import { localRuntimeConfig, resolveRoute } from '../src/routes.ts';
 import { port, serviceEnv, type ServiceDefinition } from '../src/settings.ts';
@@ -172,5 +172,58 @@ describe('profiles', () => {
     const selected = selectProcesses(processesFor('full', services, env), ['servico-identidade-familia']);
     expect(new Set(selected.map((p) => p.component))).toEqual(new Set(['gateway', 'event-router', 'servico-identidade-familia']));
     expect(() => selectProcesses(processesFor('full', services, env), ['nope'])).toThrow(/unknown component/);
+  });
+});
+
+describe('hybrid-dev profile (real login of the dev Cognito pool)', () => {
+  const issuer = 'https://cognito-idp.us-east-1.amazonaws.com/us-east-1_pool';
+  const hybrid = () => ({
+    cognito: { region: 'us-east-1', userPoolId: 'us-east-1_pool', domain: 'https://auth.example', clients: { 'web-app': 'web', 'app-android': 'and', 'app-ios': 'ios' } },
+    devApiBaseUrl: 'https://api.example',
+  });
+  const unsigned = (claims: Record<string, unknown>) =>
+    `${Buffer.from('{"alg":"RS256"}').toString('base64url')}.${Buffer.from(JSON.stringify(claims)).toString('base64url')}.sig`;
+
+  it('routes Cognito tokens to the Cognito verifier and checks token use and client', async () => {
+    const local = async () => ({ sub: 'admin-a1', iss: 'local' });
+    const cognito = { issuer, clients: ['web', 'and'], verify: async (token: string) => JSON.parse(Buffer.from(token.split('.')[1] ?? '', 'base64url').toString()) };
+    const verify = createTokenVerifier(local, cognito);
+    await expect(verify(unsigned({ iss: 'http://localhost:4010/mfp-local', sub: 'admin-a1' }))).resolves.toEqual({ sub: 'admin-a1', iss: 'local' });
+    const access = { iss: issuer, sub: 'u1', token_use: 'access', client_id: 'web', 'mfp:uid': 'u1' };
+    await expect(verify(unsigned(access))).resolves.toMatchObject({ 'mfp:uid': 'u1' });
+    await expect(verify(unsigned({ ...access, token_use: 'id' }))).rejects.toBeInstanceOf(JwtError);
+    await expect(verify(unsigned({ ...access, client_id: 'other' }))).rejects.toBeInstanceOf(JwtError);
+    // Without the hybrid profile a Cognito token goes to the local issuer, which does not know its key.
+    await expect(createTokenVerifier(async () => { throw new JwtError('unknown-key'); })(unsigned(access))).rejects.toBeInstanceOf(JwtError);
+  });
+
+  it('takes the actor from mfp:uid and drops the dev memberships', () => {
+    const actor = actorFromClaims(
+      { sub: 'cognito-sub', 'mfp:uid': 'cognito-sub', 'mfp:memberships': '01FAM:admin', email: 'a@example.com', name: 'Ana', auth_time: 10 },
+      {},
+    );
+    expect(actor).toEqual({ userId: 'cognito-sub', memberships: {}, type: 'user', email: 'a@example.com', name: 'Ana', authTime: 10 });
+  });
+
+  it('gives the web-app the dev Cognito login and, with --api dev, the dev API', () => {
+    const hybridEnv = { ...env, MFP_LOCAL_LOGIN: 'cognito-dev', MFP_LOCAL_API: 'local' };
+    const web = localRuntimeConfig('web-app', hybridEnv, hybrid) as { apiBaseUrl: string; auth: Record<string, unknown> };
+    expect(web.apiBaseUrl).toBe('');
+    expect(web.auth).toMatchObject({ domain: 'https://auth.example', clientId: 'web', identityProvider: 'Google', redirectPath: '/app/auth/callback' });
+    const remote = localRuntimeConfig('web-app', { ...hybridEnv, MFP_LOCAL_API: 'dev' }, hybrid) as { apiBaseUrl: string };
+    expect(remote.apiBaseUrl).toBe('https://api.example');
+    const admin = localRuntimeConfig('web-admin-app', hybridEnv, hybrid) as { auth: Record<string, unknown> };
+    expect(admin.auth.clientId).toBe('mfp-local-web-admin-app');
+  });
+
+  it('hybrid-dev runs the full set; with --api dev only the edge and the web frontends', () => {
+    const local = processesFor('hybrid-dev', services, env);
+    expect(local.find((p) => p.name === 'gateway')?.env).toEqual({ MFP_LOCAL_LOGIN: 'cognito-dev', MFP_LOCAL_API: 'local' });
+    expect(local.some((p) => p.name === 'servico-identidade-familia-command')).toBe(true);
+    const remote = processesFor('hybrid-dev', services, env, { api: 'dev' });
+    expect(remote.some((p) => p.name.startsWith('servico-') || p.name === 'event-router' || p.name === 'web-admin-app')).toBe(false);
+    expect(remote.find((p) => p.name === 'gateway')?.env).toMatchObject({ MFP_LOCAL_API: 'dev' });
+    expect(needsDocker('hybrid-dev')).toBe(true);
+    expect(needsDocker('hybrid-dev', { api: 'dev' })).toBe(false);
   });
 });

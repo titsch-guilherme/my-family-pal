@@ -24,7 +24,10 @@ android {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
             buildConfigField("String", "ENVIRONMENT", "\"dev\"")
-            buildConfigField("String", "API_BASE_URL", "\"https://dev.my-family-pal.com\"")
+            // `-Pmfp.apiBaseUrl=...` troca a API em testes locais: a borda local (http://10.0.2.2:4000) ou o API
+            // Gateway de dev (codigo/ambiente-local/config/hybrid-dev.json). Sem ela, dev.my-family-pal.com.
+            val apiBaseUrl = providers.gradleProperty("mfp.apiBaseUrl").orNull ?: "https://dev.my-family-pal.com"
+            buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
             manifestPlaceholders["inviteHost"] = "dev.my-family-pal.com"
             manifestPlaceholders["authRedirectScheme"] = "com.myfamilypal.app.dev"
             // Cognito de dev (pilha mfp-dev-identity): ids públicos, sem segredo (app client público + PKCE).

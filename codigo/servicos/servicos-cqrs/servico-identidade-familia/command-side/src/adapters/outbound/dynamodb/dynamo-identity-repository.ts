@@ -186,7 +186,11 @@ export class DynamoIdentityRepository implements IdentityRepository {
     for (const event of change.events) {
       put({ ...toOutboxItem(event, toCloudEvent(event, meta), now) });
     }
-    put(idempotencyItem(idempotency), { expr: 'attribute_not_exists(PK)' });
+    // An expired key may still be in the table (DynamoDB TTL deletes late): the read ignores it, so the write takes it over.
+    put(idempotencyItem(idempotency), {
+      expr: 'attribute_not_exists(PK) OR expiresAt <= :nowSeconds',
+      values: { ':nowSeconds': Math.floor(now.getTime() / 1000) },
+    });
     const idempotencyIndex = items.length - 1;
 
     try {

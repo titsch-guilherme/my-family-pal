@@ -76,6 +76,31 @@ export interface Persona {
 export const loadPersonas = (file = path.join(LOCAL_ROOT, 'config/personas.json')): Record<string, Persona> =>
   (JSON.parse(readFileSync(file, 'utf8')) as { personas: Record<string, Persona> }).personas;
 
+/** Dev Cognito and API used by the hybrid-dev profile (real login, ADR-0035 §1). */
+export interface HybridDevConfig {
+  readonly cognito: {
+    readonly region: string;
+    readonly userPoolId: string;
+    readonly domain: string;
+    readonly clients: Readonly<Record<'web-app' | 'app-android' | 'app-ios', string>>;
+  };
+  readonly devApiBaseUrl: string;
+}
+
+export const loadHybridDev = (file = path.join(LOCAL_ROOT, 'config/hybrid-dev.json')): HybridDevConfig =>
+  JSON.parse(readFileSync(file, 'utf8')) as HybridDevConfig;
+
+export const cognitoIssuer = (config: HybridDevConfig): string =>
+  `https://cognito-idp.${config.cognito.region}.amazonaws.com/${config.cognito.userPoolId}`;
+
+/** How the processes of a run log in and where the web-app sends API calls (set by the orchestrator). */
+export const LOGIN_ENV = 'MFP_LOCAL_LOGIN';
+export const API_ENV = 'MFP_LOCAL_API';
+export type LoginMode = 'local' | 'cognito-dev';
+export type ApiMode = 'local' | 'dev';
+export const loginMode = (env: NodeJS.ProcessEnv = process.env): LoginMode => (env[LOGIN_ENV] === 'cognito-dev' ? 'cognito-dev' : 'local');
+export const apiMode = (env: NodeJS.ProcessEnv = process.env): ApiMode => (env[API_ENV] === 'dev' ? 'dev' : 'local');
+
 export const tableName = (service: string, side: 'write' | 'read'): string => `mfp-local-${service}-${side}`;
 export const queueName = (consumer: string): string => `mfp-local-${consumer}-projector`;
 export const deadLetterQueueName = (consumer: string): string => `${queueName(consumer)}-dlq`;

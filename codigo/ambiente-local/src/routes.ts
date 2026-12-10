@@ -1,5 +1,5 @@
 // Path map of the local edge, the same as the real edge (ADR-0003): one origin, routing by path.
-import { OIDC_ISSUER_ID, port, type ServiceDefinition } from './settings.ts';
+import { apiMode, loadHybridDev, loginMode, OIDC_ISSUER_ID, port, type HybridDevConfig, type ServiceDefinition } from './settings.ts';
 
 export type Route =
   | { readonly kind: 'proxy'; readonly target: string; readonly path: string; readonly api: boolean }
@@ -67,10 +67,18 @@ export const resolveRoute = (
   return { kind: 'proxy', target: local(port('landingPage', env)), path: input.url, api: false };
 };
 
-/** `config.json` of the full profile: same-origin API, login at the local issuer through the gateway. */
-export const localRuntimeConfig = (app: LocalApp, env: NodeJS.ProcessEnv = process.env): Record<string, unknown> => {
+/**
+ * `config.json` of each app. Full profile: same-origin API, login at the local issuer through the gateway.
+ * Hybrid-dev: the web-app logs in at the dev Cognito pool with Google (the backoffice keeps the local issuer), and
+ * with `--api dev` it calls the dev API instead of the local services.
+ */
+export const localRuntimeConfig = (
+  app: LocalApp,
+  env: NodeJS.ProcessEnv = process.env,
+  hybrid: () => HybridDevConfig = loadHybridDev,
+): Record<string, unknown> => {
   const origin = app === 'web-admin-app' ? `http://localhost:${port('gatewayAdmin', env)}` : `http://localhost:${port('gateway', env)}`;
-  const base = {
+  const base: Record<string, unknown> & { apiBaseUrl: string } = {
     environment: 'local',
     apiBaseUrl: '',
     agentBaseUrl: '',
@@ -78,10 +86,13 @@ export const localRuntimeConfig = (app: LocalApp, env: NodeJS.ProcessEnv = proce
     telemetry: { sink: 'console', sampleRate: 1 },
   };
   if (app === 'landing-page') return { ...base, auth: { mode: 'dev' }, remotes: {} };
+  const cognito = app === 'web-app' && loginMode(env) === 'cognito-dev' ? hybrid() : undefined;
+  if (cognito && apiMode(env) === 'dev') base.apiBaseUrl = cognito.devApiBaseUrl;
   const auth = {
     mode: 'cognito',
-    domain: origin,
-    clientId: `mfp-local-${app}`,
+    domain: cognito ? cognito.cognito.domain : origin,
+    clientId: cognito ? cognito.cognito.clients['web-app'] : `mfp-local-${app}`,
+    ...(cognito ? { identityProvider: 'Google' } : {}),
     redirectPath: app === 'web-app' ? '/app/auth/callback' : '/auth/callback',
     logoutPath: app === 'web-app' ? '/app/' : '/',
     scopes: ['openid', 'email', 'profile'],

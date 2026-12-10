@@ -10,7 +10,7 @@ atualizado: 2026-12-09
 
 Ambiente local completo do My Family Pal: sobe serviços, `api-agente`, frontends e emuladores na máquina do desenvolvedor, para mudanças transversais e testes com dispositivo **sem depender do `dev`**. Decisão: [ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md) (proposto). Uso nos PRs: [ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) (evidências).
 
-> **Implementado (perfis `full` e `memory`).** Pendentes: o perfil `hibrido-dev` e a opção `--llm` (dependem do pool Cognito de `dev` e da `api-agente`, que ainda não existem) e a leitura das pertenças pelo gateway (ver abaixo). Os nomes de perfis, personas e opções estão em inglês, como todo o código (`RNF-MANUT-015`).
+> **Implementado (perfis `full`, `memory` e `hybrid-dev`).** Pendentes: a opção `--llm` (depende da `api-agente`, que ainda não existe) e a leitura das pertenças pelo gateway (ver abaixo). Os nomes de perfis, personas e opções estão em inglês, como todo o código (`RNF-MANUT-015`).
 
 ## Estrutura
 
@@ -24,6 +24,7 @@ codigo/ambiente-local/
 │   ├── services.json       serviços do perfil full: portas, slug e assinaturas de eventos (fonte única local;
 │   │                       pergunta 2 do ADR-0035 continua aberta até a primeira pilha do CDK)
 │   ├── personas.json       personas sintéticas (claims iguais às do gatilho pre-token do Cognito)
+│   ├── hybrid-dev.json     ids públicos do pool Cognito e da API de dev (perfil hybrid-dev; sem segredo)
 │   └── oidc.json           configuração do emissor (login interativo)
 ├── src/
 │   ├── cli.ts              orquestrador: up, down, status, logs, seed, reset
@@ -72,7 +73,9 @@ pnpm local:up --profile memory --only servico-identidade-familia,web-app   # sem
 pnpm local:up --only servico-identidade-familia,landing-page                 # gateway e roteador vêm sempre juntos
 pnpm local:logs servico-identidade-familia-command                           # segue um log (sem nome: todos)
 MFP_LOCAL_PORT_OFFSET=100 pnpm local:up   # segundo ambiente em paralelo (outro worktree/agente)
-# planejado: --llm dev e --profile hybrid-dev (pendentes, ver o aviso no topo)
+pnpm local:up --profile hybrid-dev          # login Google real (Cognito de dev) com serviços e banco locais
+pnpm local:up --profile hybrid-dev --api dev  # web-app local, login real e a API de dev (sem Docker)
+# planejado: --llm dev (pendente, ver o aviso no topo)
 ```
 
 ## Perfis
@@ -81,7 +84,7 @@ MFP_LOCAL_PORT_OFFSET=100 pnpm local:up   # segundo ambiente em paralelo (outro 
 |---|---|---|
 | `memory` | Só os processos pedidos, `STORE=memory`, login de desenvolvimento (`auth.mode: "dev"`); sem Docker | Trabalho dentro de um serviço ou frontend |
 | `full` (padrão) | Emuladores + gateway + roteador de eventos + serviços + projetores + frontends (`api-agente` com LLM `mock` quando existir) | Mudanças transversais, testes com dispositivo, E2E local |
-| `hybrid-dev` (planejado) | `full` com o pool Cognito de `dev` e/ou o LLM de `dev` | Conferir login real ou comportamento do modelo |
+| `hybrid-dev` | `full` com o login Google real do pool Cognito de `dev` no web-app. O gateway aceita os access tokens dos três app clients de `dev` (web-app, Android, iOS) e os do emissor local (seed e backoffice continuam com personas). Com `--api dev`, o web-app chama a API de `dev` e só sobem a borda, a landing e o web-app | Testar com o mínimo de simulação: login real com o código local, ou tudo real menos o frontend |
 
 ## URLs e portas (perfil `full`)
 
@@ -103,6 +106,14 @@ MFP_LOCAL_PORT_OFFSET=100 pnpm local:up   # segundo ambiente em paralelo (outro 
 | Apps nativos | Emulador Android: `http://10.0.2.2:4000`; simulador iOS: `http://localhost:4000` |
 
 Variáveis dos serviços no perfil `full`: `SERVICE_ENV=local`, `STORE=dynamodb`, `TABLE_NAME=mfp-local-<servico>-write|read`, `PORT=<tabela acima>`, `AWS_ENDPOINT_URL_DYNAMODB=http://localhost:8000`, `AWS_ENDPOINT_URL_SQS=http://localhost:9324`, `AWS_REGION=us-east-1` e credenciais fictícias (só letras e números, exigência do DynamoDB Local).
+
+## Login real (perfil `hybrid-dev`)
+
+- Precisa das portas padrão (sem `MFP_LOCAL_PORT_OFFSET`): os app clients de `dev` e o CORS da API de `dev` só conhecem `http://localhost:4000` (`codigo/infra/envs/dev.ts`).
+- O e-mail Google precisa estar na allowlist de `dev` (SSM `/mfp/dev/auth/allowed-emails`); o gatilho pre-token de `dev` valida a cada token.
+- O gateway valida a assinatura pelo JWKS do pool, exige `token_use=access` e um dos app clients de `dev`, e usa `mfp:uid`, `email`, `name` e `auth_time` do token. As pertenças do token vêm da base de `dev` e são descartadas: o serviço local autoriza pelo próprio estado.
+- A conta real começa sem nada no banco local: o primeiro acesso passa pelos termos e por "Criar sua família", ou pelo link de convite que o seed imprime (entra na família A com as personas).
+- Apps nativos com login real: Android `./gradlew installDevDebug -Pmfp.fakeAdapters=false -Pmfp.apiBaseUrl=http://10.0.2.2:4000` (o debug libera http só para `10.0.2.2` e `localhost`); iOS `xcodebuild ... MFP_USE_FAKES=NO MFP_API_BASE_URL=http://localhost:4000`. Com a URL do API Gateway de `dev` (`config/hybrid-dev.json`) no lugar, os apps falam com `dev` inteiro.
 
 ## Login e personas
 
@@ -130,4 +141,4 @@ A família A também tem um dependente sem conta e um convite pendente. Tudo é 
 
 ## O que não dá para testar aqui
 
-Login gerenciado do Cognito com Google (só no perfil `hybrid-dev`, planejado), IAM, API Gateway, CloudFront/WAF, runtime Lambda e AgentCore reais, semântica exata de Streams/Pipes/EventBridge/SQS, App Links/Universal Links, telemetria real, desempenho e custo. Lista completa e motivos: [ADR-0035, seção 7](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md#7-limites-o-que-só-se-verifica-no-dev). Esses pontos são verificados em `dev` (portão G2, [`06-qualidade/estrategia-de-testes`](../../06-qualidade/estrategia-de-testes/README.md)).
+Login gerenciado do Cognito com Google (só no perfil `hybrid-dev`), IAM, API Gateway, CloudFront/WAF, runtime Lambda e AgentCore reais, semântica exata de Streams/Pipes/EventBridge/SQS, App Links/Universal Links, telemetria real, desempenho e custo. Lista completa e motivos: [ADR-0035, seção 7](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md#7-limites-o-que-só-se-verifica-no-dev). Esses pontos são verificados em `dev` (portão G2, [`06-qualidade/estrategia-de-testes`](../../06-qualidade/estrategia-de-testes/README.md)).

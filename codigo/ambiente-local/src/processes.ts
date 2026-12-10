@@ -1,8 +1,22 @@
 // Which processes each profile starts, with command, environment and health check (ADR-0035 §1-§2).
 import path from 'node:path';
-import { CODE_ROOT, LOCAL_ROOT, port, serviceEnv, servicePath, type ServiceDefinition } from './settings.ts';
+import { API_ENV, CODE_ROOT, LOCAL_ROOT, LOGIN_ENV, port, serviceEnv, servicePath, type ApiMode, type ServiceDefinition } from './settings.ts';
 
-export type Profile = 'full' | 'memory';
+/**
+ * - `memory`: only the processes asked for, in memory, no Docker.
+ * - `full`: emulators, edge, event router, services, projectors and frontends; login at the local issuer.
+ * - `hybrid-dev`: `full` with the real Google login of the dev Cognito pool in the web-app (personas still work for
+ *   the seed and the backoffice). With `api: 'dev'` the web-app calls the dev API: no local services nor Docker.
+ */
+export type Profile = 'full' | 'memory' | 'hybrid-dev';
+
+export interface ProfileOptions {
+  readonly api?: ApiMode;
+}
+
+/** Docker (emulators and local issuer) is needed unless nothing local stores data. */
+export const needsDocker = (profile: Profile, options: ProfileOptions = {}): boolean =>
+  profile === 'full' || (profile === 'hybrid-dev' && options.api !== 'dev');
 
 export interface ProcessSpec {
   /** Unique name, also the log file name. */
@@ -34,16 +48,20 @@ export const processesFor = (
   profile: Profile,
   services: readonly ServiceDefinition[],
   env: NodeJS.ProcessEnv = process.env,
+  options: ProfileOptions = {},
 ): ProcessSpec[] => {
-  const full = profile === 'full';
+  const hybrid = profile === 'hybrid-dev';
+  const remoteApi = hybrid && options.api === 'dev';
+  const full = profile === 'full' || hybrid;
   const specs: ProcessSpec[] = [];
+  const edgeEnv: Record<string, string> = hybrid ? { [LOGIN_ENV]: 'cognito-dev', [API_ENV]: remoteApi ? 'dev' : 'local' } : {};
 
   if (full) {
-    specs.push({ name: 'gateway', component: 'gateway', cwd: LOCAL_ROOT, ...node('gateway.ts'), env: {}, health: `http://127.0.0.1:${port('gateway', env)}/config.json` });
-    specs.push({ name: 'event-router', component: 'event-router', cwd: LOCAL_ROOT, ...node('event-router.ts'), env: {}, health: undefined });
+    specs.push({ name: 'gateway', component: 'gateway', cwd: LOCAL_ROOT, ...node('gateway.ts'), env: edgeEnv, health: `http://127.0.0.1:${port('gateway', env)}/config.json` });
+    if (!remoteApi) specs.push({ name: 'event-router', component: 'event-router', cwd: LOCAL_ROOT, ...node('event-router.ts'), env: {}, health: undefined });
   }
 
-  for (const service of services) {
+  for (const service of remoteApi ? [] : services) {
     for (const side of ['command', 'query'] as const) {
       const vars = serviceEnv(service, side, env);
       const memoryVars: Record<string, string> = { SERVICE_ENV: 'local', STORE: 'memory', PORT: vars.PORT ?? '' };
@@ -80,7 +98,8 @@ export const processesFor = (
     health: `http://127.0.0.1:${targetPort}/`,
   });
   specs.push(vite('landing-page', port('landingPage', env), 'landing-page'));
-  specs.push(vite('web-admin-app', port('webAdminApp', env), 'web-admin-app'));
+  // The backoffice logs in at the local issuer only: not started when nothing local runs.
+  if (!remoteApi) specs.push(vite('web-admin-app', port('webAdminApp', env), 'web-admin-app'));
 
   const webpack = (dir: string, name: string, health: string): ProcessSpec => ({
     name,

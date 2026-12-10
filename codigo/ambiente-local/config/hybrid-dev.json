@@ -1,0 +1,14 @@
+{
+  "$comment": "Public ids of the dev Cognito pool and API (stacks mfp-dev-identity and mfp-dev-api). No secrets: the app clients are public (PKCE).",
+  "cognito": {
+    "region": "us-east-1",
+    "userPoolId": "us-east-1_vnG1NRt2i",
+    "domain": "https://mfp-dev-auth.auth.us-east-1.amazoncognito.com",
+    "clients": {
+      "web-app": "1s9enm42mi0n2tahndkhtkj4ic",
+      "app-android": "391nk9e2e3cjafobnnuf5kq9tk",
+      "app-ios": "2acru92ip3drqgno4818622n3f"
+    }
+  },
+  "devApiBaseUrl": "https://fkrd999cyc.execute-api.us-east-1.amazonaws.com"
+}

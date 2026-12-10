@@ -40,7 +40,7 @@ const commitOfCreateFamily = (): Commit => {
 };
 
 const recorder = (fail?: unknown) => {
-  const sent: Array<{ input: { TransactItems: Array<Record<string, { Item?: Record<string, unknown>; ConditionExpression?: string }>> } }> = [];
+  const sent: Array<{ input: { TransactItems: Array<Record<string, { Item?: Record<string, unknown>; ConditionExpression?: string; ExpressionAttributeValues?: Record<string, unknown> }>> } }> = [];
   return {
     sent,
     client: {
@@ -76,6 +76,9 @@ describe('DynamoIdentityRepository (tabela -write, uma TransactWriteItems)', () 
     expect(items[1]?.Put?.Item).toMatchObject({ GSI1PK: 'USER#U1', GSI1SK: 'FAMILY#ID1' });
     expect(items[2]?.Put?.ConditionExpression).toBe('version = :v');
     expect(items[3]?.Put?.Item).toMatchObject({ entity: 'Event', detailType: 'mfp.family.FamilyCreated.v1' });
+    // An expired Idempotency-Key still in the table (late TTL) is taken over, as the read already ignores it.
+    expect(items[5]?.Put?.ConditionExpression).toBe('attribute_not_exists(PK) OR expiresAt <= :nowSeconds');
+    expect(items[5]?.Put?.ExpressionAttributeValues).toEqual({ ':nowSeconds': Math.floor(NOW.getTime() / 1000) });
   });
 
   it('mapeia o cancelamento: idempotência -> DuplicateRequestError; versão -> ConcurrentUpdateError', async () => {

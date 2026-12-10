@@ -77,7 +77,7 @@ describe('DynamoItemRepository (client mockado)', () => {
     expect(puts[1]!.Item).toMatchObject({ PK: `FAMILY#${FAMILY}`, SK: 'EVENT#EVT1', detailType: 'mfp.template.ItemCreated.v1' });
     expect(puts[1]!.Item.expiresAt).toBe(Math.floor(now.getTime() / 1000) + 90 * 24 * 3600);
     expect(puts[2]!.Item).toMatchObject({ PK: `IDEMP#user-1#${KEY}`, SK: 'IDEMP' });
-    expect(puts[2]!.ConditionExpression).toBe('attribute_not_exists(PK)');
+    expect(puts[2]!.ConditionExpression).toBe('attribute_not_exists(PK) OR expiresAt <= :nowSeconds');
   });
 
   it('chave de idempotência já gravada -> DuplicateRequestError', async () => {

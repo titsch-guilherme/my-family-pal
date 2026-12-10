@@ -20,13 +20,21 @@ public enum AppEnvironment: String, Sendable {
 
 public struct AppConfig: Sendable, Equatable {
     public let environment: AppEnvironment
-    public var baseURL: URL { environment.baseURL }
-    public init(environment: AppEnvironment) { self.environment = environment }
+    /// API base for local tests (the local edge or the dev API Gateway); `nil` uses the environment's own host.
+    public let apiBaseOverride: URL?
+    /// Base of the API calls. Legal links and invite hosts keep using `environment`.
+    public var baseURL: URL { apiBaseOverride ?? environment.baseURL }
+    public init(environment: AppEnvironment, apiBaseOverride: URL? = nil) {
+        self.environment = environment
+        self.apiBaseOverride = environment == .prod ? nil : apiBaseOverride
+    }
 
-    /// Lê `MFPEnvironment` do Info.plist do app (definido por configuração Debug/Release).
+    /// Lê `MFPEnvironment` e `MFPApiBaseURL` (vazio = sem troca) do Info.plist do app.
     public static func fromBundle(_ bundle: Bundle = .main) -> AppConfig {
         let raw = bundle.object(forInfoDictionaryKey: "MFPEnvironment") as? String
-        return AppConfig(environment: raw.flatMap(AppEnvironment.init(rawValue:)) ?? .dev)
+        let api = (bundle.object(forInfoDictionaryKey: "MFPApiBaseURL") as? String)
+            .flatMap { $0.isEmpty ? nil : URL(string: $0) }
+        return AppConfig(environment: raw.flatMap(AppEnvironment.init(rawValue:)) ?? .dev, apiBaseOverride: api)
     }
 }
 

@@ -1,11 +1,23 @@
 // Local edge (ADR-0035 §1): one origin with the real path map, and the role of the API Gateway JWT
-// authorizer: validates the local issuer token and forwards the actor in `x-dev-actor` (accepted by
-// the services only with SERVICE_ENV=local|test).
+// authorizer: validates the token and forwards the actor in `x-dev-actor` (accepted by the services only with
+// SERVICE_ENV=local|test). The local issuer is always accepted; in the hybrid-dev profile the access tokens of
+// the dev Cognito pool are accepted too (real Google login against the local services).
 import { createServer, request as httpRequest, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { connect } from 'node:net';
 import { createJwtVerifier, httpJwksFetcher, JwtError, type JwtClaims } from './jwt.ts';
 import { localRuntimeConfig, resolveRoute, type Route } from './routes.ts';
-import { loadPersonas, loadServices, OIDC_ISSUER_ID, port, type Persona, type ServiceDefinition } from './settings.ts';
+import {
+  cognitoIssuer,
+  loadHybridDev,
+  loadPersonas,
+  loadServices,
+  loginMode,
+  OIDC_ISSUER_ID,
+  port,
+  type HybridDevConfig,
+  type Persona,
+  type ServiceDefinition,
+} from './settings.ts';
 
 export const DEV_ACTOR_HEADER = 'x-dev-actor';
 
@@ -19,12 +31,31 @@ export interface DevActor {
   readonly authTime?: number;
 }
 
-/** Same claims the Cognito pre-token trigger produces (ADR-0015), keyed by the persona typed at login. */
+const text = (value: unknown): string | undefined => (typeof value === 'string' && value.length > 0 ? value : undefined);
+
+/**
+ * Actor of a token. A dev Cognito token carries `mfp:uid` and the Google profile (pre-token trigger, ADR-0015);
+ * its `mfp:memberships` come from the dev read model, not the local one, so they are dropped (the service
+ * authorizes by its own state, RN-IDF-MEMBRO-013). A local issuer token is completed by the persona typed at login.
+ */
 export const actorFromClaims = (claims: JwtClaims, personas: Readonly<Record<string, Persona>>): DevActor | undefined => {
   const subject = claims.sub;
   if (typeof subject !== 'string' || subject.length === 0) return undefined;
-  const persona = Object.hasOwn(personas, subject) ? personas[subject] : undefined;
   const authTime = typeof claims.auth_time === 'number' ? claims.auth_time : typeof claims.iat === 'number' ? claims.iat : undefined;
+  const cognitoUid = text(claims['mfp:uid']);
+  if (cognitoUid) {
+    const email = text(claims.email);
+    const name = text(claims.name);
+    return {
+      userId: cognitoUid,
+      memberships: {},
+      type: 'user',
+      ...(email ? { email } : {}),
+      ...(name ? { name } : {}),
+      ...(authTime !== undefined ? { authTime } : {}),
+    };
+  }
+  const persona = Object.hasOwn(personas, subject) ? personas[subject] : undefined;
   return {
     userId: persona?.uid ?? subject,
     memberships: persona?.memberships ?? {},
@@ -41,6 +72,42 @@ const problem = (res: ServerResponse, status: number, title: string, type: strin
 
 const HOP_BY_HOP = new Set(['connection', 'keep-alive', 'transfer-encoding', 'upgrade', 'proxy-connection']);
 
+const issuerOf = (token: string): string | undefined => {
+  try {
+    const payload = JSON.parse(Buffer.from(token.split('.')[1] ?? '', 'base64url').toString('utf8')) as { iss?: unknown };
+    return typeof payload.iss === 'string' ? payload.iss : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+/**
+ * Verifier of the run: the local issuer, plus the dev Cognito pool when `cognito` is given. A Cognito token must be
+ * an access token of one of the dev app clients, as the API Gateway JWT authorizer requires.
+ */
+export const createTokenVerifier = (
+  local: (token: string) => Promise<JwtClaims>,
+  cognito?: { readonly issuer: string; readonly clients: readonly string[]; readonly verify: (token: string) => Promise<JwtClaims> },
+) =>
+  async (token: string): Promise<JwtClaims> => {
+    if (!cognito || issuerOf(token) !== cognito.issuer) return local(token);
+    const claims = await cognito.verify(token);
+    if (claims.iss !== cognito.issuer) throw new JwtError('malformed');
+    if (claims.token_use !== 'access' || typeof claims.client_id !== 'string' || !cognito.clients.includes(claims.client_id)) {
+      throw new JwtError('malformed');
+    }
+    return claims;
+  };
+
+const cognitoVerifier = (config: HybridDevConfig) => {
+  const issuer = cognitoIssuer(config);
+  return {
+    issuer,
+    clients: Object.values(config.cognito.clients),
+    verify: createJwtVerifier(httpJwksFetcher(`${issuer}/.well-known/jwks.json`)),
+  };
+};
+
 export interface GatewayOptions {
   readonly services?: readonly ServiceDefinition[];
   readonly personas?: Readonly<Record<string, Persona>>;
@@ -53,7 +120,11 @@ export const createGateway = (options: GatewayOptions = {}) => {
   const services = options.services ?? loadServices();
   const personas = options.personas ?? loadPersonas();
   const verify =
-    options.verify ?? createJwtVerifier(httpJwksFetcher(`http://127.0.0.1:${port('oidc', env)}/${OIDC_ISSUER_ID}/jwks`));
+    options.verify ??
+    createTokenVerifier(
+      createJwtVerifier(httpJwksFetcher(`http://127.0.0.1:${port('oidc', env)}/${OIDC_ISSUER_ID}/jwks`)),
+      loginMode(env) === 'cognito-dev' ? cognitoVerifier(loadHybridDev()) : undefined,
+    );
 
   const siteOf = (req: IncomingMessage, admin: boolean): 'main' | 'admin' =>
     admin || (req.headers.host ?? '').startsWith('admin.localhost') ? 'admin' : 'main';
@@ -81,7 +152,7 @@ export const createGateway = (options: GatewayOptions = {}) => {
           headers[DEV_ACTOR_HEADER] = JSON.stringify(actor);
         } catch (error) {
           if (error instanceof JwtError) return problem(res, 401, 'Unauthorized', 'invalid-token');
-          return problem(res, 502, 'Local issuer unavailable', 'issuer-unavailable');
+          return problem(res, 502, 'Token issuer unavailable', 'issuer-unavailable');
         }
       }
     }

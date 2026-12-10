@@ -32,6 +32,9 @@ settings:
       MFP_AUTH_REDIRECT_URI: "com.myfamilypal.app.dev:/oauth2redirect"
       # YES: Account e Family em memória com a sessão falsa; NO: login real e o serviço em dev.
       MFP_USE_FAKES: "YES"
+      # Empty: the API at dev.my-family-pal.com. For local tests: http://localhost:4000 (local edge) or the dev API
+      # Gateway URL (codigo/ambiente-local/config/hybrid-dev.json); pass it to xcodebuild as MFP_API_BASE_URL=...
+      MFP_API_BASE_URL: ""
       PRODUCT_NAME: "My Family Pal Dev"
     Prod:
       PRODUCT_BUNDLE_IDENTIFIER: com.myfamilypal.app
@@ -41,6 +44,7 @@ settings:
       MFP_AUTH_CLIENT_ID: ""
       MFP_AUTH_REDIRECT_URI: "com.myfamilypal.app:/oauth2redirect"
       MFP_USE_FAKES: "NO"
+      MFP_API_BASE_URL: ""
       PRODUCT_NAME: "My Family Pal"
 
 # Só o app conhece todos os módulos (composition root).
@@ -70,6 +74,10 @@ targets:
         MFPAuthClientId: $(MFP_AUTH_CLIENT_ID)
         MFPAuthRedirectURI: $(MFP_AUTH_REDIRECT_URI)
         MFPUseFakes: $(MFP_USE_FAKES)
+        MFPApiBaseURL: $(MFP_API_BASE_URL)
+        # Only loopback and local-network hosts may use plain http (the local edge at http://localhost:4000).
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
