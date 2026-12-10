@@ -132,7 +132,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 | ADR | Título | Status |
 |---|---|---|
-| [ADR-0043](0043-auditoria-de-desenvolvimento-por-rf.md) | Auditoria de desenvolvimento por RF: um relatório holístico por módulo (requisito, specs, registro de validação, testes executados e capturas), com mídias fora do git | `proposto` |
+| [ADR-0043](0043-auditoria-de-desenvolvimento-por-rf.md) | Auditoria de desenvolvimento por RF: um relatório holístico por módulo (requisito, specs, registro de validação, testes executados e capturas), com mídias fora do git | `aprovado` (2026-12-10, revisão holística) |
 
 ## Relações importantes entre ADRs
 

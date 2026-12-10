@@ -1,9 +1,10 @@
 ---
 id: ADR-0043
-status: proposto
+status: aprovado
 deriva_de: [06-qualidade/README.md, 06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia (primeiro módulo auditado; 01-requisitos-funcionais/01-identidade-e-familia), 06-qualidade/validacoes/README.md, 10-revisoes-de-requisitos/README.md, 11-especificacoes/README.md, ADR-0035, ADR-0036]
 afeta: [06-qualidade, .claude/skills, codigo/ambiente-local]
 atualizado: 2026-12-10
+aprovado_em: 2026-12-10   # revisão holística (01-identidade-e-familia)
 ---
 
 # ADR-0043 — Auditoria de desenvolvimento por RF: um relatório holístico por módulo, com mídias fora do git
