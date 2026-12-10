@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Captura do emulador Android (adb) ou do simulador iOS (simctl) para a auditoria de desenvolvimento (ADR-0042).
+# Captura do emulador Android (adb) ou do simulador iOS (simctl) para a auditoria de desenvolvimento (ADR-0043).
 #
 # Navegue até a tela descrita em `como_chegar` no roteiro e rode, na raiz do repositório:
 #   06-qualidade/auditorias-de-desenvolvimento/_ferramentas/capturar-dispositivo.sh <modulo> <and|ios> <id-do-roteiro> [--video <segundos>]

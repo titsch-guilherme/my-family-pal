@@ -5,7 +5,7 @@ description: Audita o desenvolvimento de um módulo do My Family Pal (ex. 01-ide
 
 # Auditar desenvolvimento (implementação completa por RF)
 
-Gera o relatório holístico de **o que foi implementado e provado** num módulo. Processo, critérios e estrutura: `06-qualidade/auditorias-de-desenvolvimento/README.md` (decisão: ADR-0042). Leia o README antes da primeira vez.
+Gera o relatório holístico de **o que foi implementado e provado** num módulo. Processo, critérios e estrutura: `06-qualidade/auditorias-de-desenvolvimento/README.md` (decisão: ADR-0043). Leia o README antes da primeira vez.
 
 ## Entrada
 

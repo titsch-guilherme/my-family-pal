@@ -1,14 +1,14 @@
 ---
 id: QUAL-AUDITORIAS-DEV
 status: proposto
-deriva_de: [06-qualidade/README.md, 06-qualidade/validacoes/README.md, 03-arquitetura/01-sistema/02-decisoes-adr/0042-auditoria-de-desenvolvimento-por-rf.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md]
+deriva_de: [06-qualidade/README.md, 06-qualidade/validacoes/README.md, 03-arquitetura/01-sistema/02-decisoes-adr/0043-auditoria-de-desenvolvimento-por-rf.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md]
 afeta: [06-qualidade/validacoes, 11-especificacoes, .claude/skills/auditar-desenvolvimento]
 atualizado: 2026-12-10
 ---
 
 # Auditorias de desenvolvimento
 
-A contraparte da [auditoria de requisitos](../../10-revisoes-de-requisitos/README.md). Aquela mostra se um RF está pronto para desenvolvimento; esta mostra, **num único relatório por módulo**, se o desenvolvimento de cada RF está **completo** e com que prova: requisito, specs, registro de validação, testes executados e capturas de cada tela em cada plataforma. Decisão: [ADR-0042](../../03-arquitetura/01-sistema/02-decisoes-adr/0042-auditoria-de-desenvolvimento-por-rf.md). Skill: `/auditar-desenvolvimento`.
+A contraparte da [auditoria de requisitos](../../10-revisoes-de-requisitos/README.md). Aquela mostra se um RF está pronto para desenvolvimento; esta mostra, **num único relatório por módulo**, se o desenvolvimento de cada RF está **completo** e com que prova: requisito, specs, registro de validação, testes executados e capturas de cada tela em cada plataforma. Decisão: [ADR-0043](../../03-arquitetura/01-sistema/02-decisoes-adr/0043-auditoria-de-desenvolvimento-por-rf.md). Skill: `/auditar-desenvolvimento`.
 
 ## Estrutura
 

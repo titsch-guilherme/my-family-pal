@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-10T01:44:23",
+  "atualizado": "2026-12-10T19:02:39",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -3668,6 +3668,12 @@
       "aprovados": 111,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-10-r03",
+      "gerada_em": "2026-12-10T19:02:38",
+      "itens": 114,
+      "registrada_em": null
     }
   ],
   "auditorias": [

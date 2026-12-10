@@ -16,7 +16,7 @@ HTML, por RF e por história de usuário:
 O que fica no repositório: o roteiro de captura, o manifesto das capturas (`capturas.json`),
 o relatório (`AAAA-MM-DD-auditoria-dev.html` e `.json`) e o histórico no README do módulo.
 Imagens, vídeos e XML de testes ficam em `<modulo>/_local/` (ignorado pelo git; ADR-0036 §7 e
-ADR-0042) e seguem no PR e na publicação do relatório (`--publicar`).
+ADR-0043) e seguem no PR e na publicação do relatório (`--publicar`).
 
 Uso (a partir da raiz do repositório; só biblioteca padrão, Python 3.9+):
 
@@ -550,7 +550,7 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
            f'<p>Gerada em {esc(d["gerado_em"].replace("T", " "))} no commit <code>{esc(d["sha"])}</code>. '
            f'Por RF e por história: requisito, specs, registro de validação, testes executados e capturas.</p>',
            f'<p class="muted">Ferramenta: <code>{PASTA}/_ferramentas/auditoria_dev.py</code> · critérios em '
-           f'<code>{PASTA}/README.md</code> · ADR-0042.</p></div>']
+           f'<code>{PASTA}/README.md</code> · ADR-0043.</p></div>']
     tot_t = {"passou": sum(s["passou"] for s in d["suites"]), "falhou": sum(s["falhou"] for s in d["suites"]),
              "pulou": sum(s["pulou"] for s in d["suites"])}
     out.append('<div class="kpis">'
@@ -721,7 +721,7 @@ def atualizar_readme(mod: str, d: dict, html_p: str) -> None:
         linhas.append(f"| {h['data']} | `{h['sha']}` | {h['completos']}/{h['total']} | {h['cenarios_ok']}/{h['cenarios']} | {h['capturas']} | "
                       f"[{h['relatorio']}]({h['relatorio']}) |")
     linhas += ["", "Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), "
-               "`historico.json`. Mídias e XML de testes ficam em `_local/` (fora do git; ADR-0042).", ""]
+               "`historico.json`. Mídias e XML de testes ficam em `_local/` (fora do git; ADR-0043).", ""]
     rr.escrever(p, "\n".join(linhas))
 
 

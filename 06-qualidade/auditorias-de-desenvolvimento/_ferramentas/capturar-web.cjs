@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Capturas do web-app para a auditoria de desenvolvimento (ADR-0042).
+// Capturas do web-app para a auditoria de desenvolvimento (ADR-0043).
 //
 // Lê `<modulo>/roteiro-de-captura.json`, abre cada captura com plataforma "web" no Playwright,
 // em cada tamanho de tela pedido (compact 390, medium 673, expanded 1024, large 1440), executa os
