@@ -6,7 +6,7 @@ componentes: [Button, IconButton, Field, Badge, Avatar, Card, TopBar, Banner, Sh
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-11
-aprovado_em: 2026-12-08
+aprovado_em: 2026-12-11
 reaprovar: "2026-12-11: estado confirmarExcluirContaUltimoAdmin acrescentado (decisão do responsável, rodada da auditoria do iOS); seta de \"Personalizar navegação\" na mesma linha (sem mfp-card), estado confirmarSairContaUltimoAdmin (sair da conta sendo o único administrador, o seed do app) e e-mails de exemplo em example.test como no seed do app (decisão do responsável, 2026-12-11); entra na próxima revisão"
 ---
 

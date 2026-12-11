@@ -1,0 +1,23 @@
+{
+  "$schema": "./dados-de-exemplo.schema.json",
+  "data_de_referencia": "2026-12-08",
+  "observacao": "Synthetic data only. Prototypes, fakes, local seed, Maestro flows and snapshot tests use these values so captures compare like for like with the approved prototypes.",
+  "familias": [
+    {
+      "id": "familia-guilherme",
+      "nome": { "pt-BR": "Família de Guilherme", "en-US": "Guilherme's family" },
+      "membros": [
+        { "id": "guilherme", "nome": "Guilherme", "inicial": "G", "tom_avatar": 1, "papel": "admin", "situacao": "ativo", "conta": "google", "email": "guilherme@exemplo.com" },
+        { "id": "marina", "nome": "Marina", "inicial": "M", "tom_avatar": 2, "papel": "membro", "situacao": "ativo", "conta": "google", "email": "marina@exemplo.com" },
+        { "id": "pedro", "nome": "Pedro", "inicial": "P", "tom_avatar": 3, "papel": "membro", "situacao": "pendente", "convite": { "valido_ate": "2026-12-13" } },
+        { "id": "ana", "nome": "Ana", "inicial": "A", "tom_avatar": 2, "papel": "membro", "situacao": "pendente", "convite": { "expirou_em": "2026-12-05" } },
+        { "id": "lia", "nome": "Lia", "inicial": "L", "tom_avatar": 4, "papel": "dependente", "situacao": "ativo", "conta": "nenhuma", "email_vinculo_exemplo": "lia.exemplo@gmail.com" }
+      ]
+    }
+  ],
+  "sessoes": {
+    "admin": { "familia": "familia-guilherme", "membro": "guilherme" },
+    "membro": { "familia": "familia-guilherme", "membro": "marina" },
+    "dependente": { "familia": "familia-guilherme", "membro": "lia" }
+  }
+}

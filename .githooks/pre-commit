@@ -1,0 +1,5 @@
+#!/bin/sh
+# Refuses commits with conflict markers (AGENTS.md section 7, rule 17).
+# Enable once per clone: git config core.hooksPath .githooks
+PY=$(command -v python3.14 || command -v python3)
+exec "$PY" -I 07-devops/ci-cd/_ferramentas/verificar_merge.py marcadores --staged

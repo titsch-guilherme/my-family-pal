@@ -21,9 +21,14 @@ Uso (a partir da raiz do repositório; só biblioteca padrão):
 
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py auditar 01-identidade-e-familia
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py revisar 01-identidade-e-familia [--revisor "Nome"]
-    python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar 01-identidade-e-familia <decisoes.json> [--propagar]
-    python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir 01-identidade-e-familia [--propagar]
+    python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar 01-identidade-e-familia <decisoes.json> [--propagar --confirmado-por "<quem, onde, quando>"]
+    python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir 01-identidade-e-familia [--propagar --confirmado-por "<quem, onde, quando>"]
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py coletar 01-identidade-e-familia   # JSON do inventário
+    python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py consolidar 06-landing-page [--saida <arquivo.html>]
+
+`consolidar` gera, no mesmo modelo da página de revisão, um relatório só de leitura com todos os
+itens do módulo (inclusive os já aprovados) e o histórico de decisões de cada um. Para levar a
+outra máquina, empacote-o com `empacotar_standalone.py` (tudo embutido num só HTML).
 
 Um item aprovado numa rodada e alterado depois (hash diferente do aprovado) perde a
 aprovação: a auditoria deixa de contá-lo como aprovado, mesmo que o documento ainda
@@ -883,6 +888,9 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         rf["adrs"] = adrs
         if not mtz:
             ck("Arquitetura", "adr", "ADRs aprovados", NA)
+        elif not adrs and mtz.get("adr", "").strip().lower().startswith("n/a ("):
+            # "n/a (decidido em …)": decisão registrada de que nenhum ADR se aplica ao RF
+            ck("Arquitetura", "adr", "ADRs aprovados", NA, mtz["adr"].strip())
         elif not adrs:
             ck("Arquitetura", "adr", "ADRs aprovados", AVISO, "Nenhum ADR na matriz.")
         else:
@@ -1053,6 +1061,28 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         for c in r["checks"]:
             if c["status"] == FALHA:
                 contagem_checks[c["rotulo"]] = contagem_checks.get(c["rotulo"], 0) + 1
+    # Tela ou fluxo aprovado cujo RF mudou (ou foi aprovado) depois: o protótipo precisa ser atualizado antes de
+    # implementar (decisão DEC-003, BKL-007). Com `rfs_hash` gravado na aprovação, compara hashes; sem ele
+    # (aprovações antigas), compara a rodada de aprovação do RF com a da tela.
+    a_atualizar = []
+    for k, v in itens.items():
+        if v["tipo"] not in ("TELA", "FLUXO") or invalidada(k) or not (v.get("etapa") == "3-aprovado" or aprovado_rev(k)):
+            continue
+        reg = est.get("itens", {}).get(k) or {}
+        for rid in v.get("rfs", []):
+            rv = itens.get(f"RF:{rid}")
+            if not rv:
+                continue
+            motivo = ""
+            if rid in (reg.get("rfs_hash") or {}):
+                if reg["rfs_hash"][rid] and reg["rfs_hash"][rid] != rv["hash"]:
+                    motivo = f"RF alterado depois da aprovação da tela ({reg['rfs_hash'][rid][:8]} → {rv['hash'][:8]})"
+            elif reg.get("decisao") == "aprovado":
+                rr = est.get("itens", {}).get(f"RF:{rid}") or {}
+                if rr.get("decisao") == "aprovado" and (rr.get("data", ""), rr.get("rodada", "")) > (reg.get("data", ""), reg.get("rodada", "")):
+                    motivo = f"RF aprovado em {rr.get('rodada') or rr.get('data')}, depois da tela ({reg.get('rodada') or reg.get('data')})"
+            if motivo:
+                a_atualizar.append({"chave": k, "tipo": v["tipo"], "id": v["id"], "rf": rid, "motivo": motivo})
     alteradas = [{"chave": k, "tipo": v["tipo"], "id": v["id"], "titulo": v.get("titulo", ""), "decisao": sit[k]["decisao"], "rodada": sit[k]["rodada"],
                   "invalida_aprovacao": sit[k]["decisao"] == "aprovado"}
                  for k, v in itens.items() if sit[k]["decisao"] and sit[k]["alterado"]]
@@ -1064,6 +1094,7 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         "pqs_abertas": [{"id": v["id"], "titulo": v["titulo"], "sugestao": v["sugestao"]} for v in pqs_abertas],
         "adiadas": inv["adiadas"], "avisos": inv["avisos"], "revisao_adiada": mod_item.get("revisao_adiada"),
         "alterados_desde_decisao": alteradas,
+        "telas_a_atualizar": a_atualizar,
         "resolvidos": resolvidos,
     }
 
@@ -1372,6 +1403,12 @@ def html_auditoria(inv: dict, aud: dict, historico: list[dict], saida_dir: str) 
             inv_txt = " — <strong>aprovação invalidada</strong> (`reabrir --propagar` volta o status; registros de validação ficam ⚠ revalidar)" if a.get("invalida_aprovacao") else ""
             corpo.append(f"<li><strong>{esc(a['id'])}</strong> {esc(a['titulo'])} — {esc(a['decisao'])} na rodada {esc(a['rodada'])}{inv_txt}</li>")
         corpo.append("</ul>")
+    if aud.get("telas_a_atualizar"):
+        corpo.append("<h2>Telas a atualizar (requisito mais novo que o protótipo)</h2><p class='small muted'>O RF mudou ou foi aprovado depois da tela. "
+                     "O protótipo muda (uma vez, para as três plataformas) e volta para reaprovação junto com o RF: skill <code>/sincronizar-prototipo</code> (DEC-003).</p><ul>")
+        for a in aud["telas_a_atualizar"]:
+            corpo.append(f"<li><strong>{esc(a['id'])}</strong> × {esc(a['rf'])} — {esc(a['motivo'])}</li>")
+        corpo.append("</ul>")
     if aud["avisos"]:
         corpo.append("<h2>Avisos da coleta</h2><ul>" + "".join(f"<li>{md_inline(a, {'fonte':'','saida':''})}</li>" for a in aud["avisos"]) + "</ul>")
     corpo.append("</main>")
@@ -1493,6 +1530,9 @@ document.getElementById('bimp').addEventListener('change', async e => {
   rev.value = st.revisor; cg.value = st.comentario_geral;
 });
 document.getElementById('blimpar').addEventListener('click', () => { if (confirm('Apagar todas as decisões desta rodada salvas no navegador?')) { st = {revisor: st.revisor, comentario_geral: '', itens: {}}; itens.forEach(aplicar); salvar(); cg.value=''; }});
+"""
+
+JS_FRAMES = r"""
 const comSize = (url, fr) => { const box = fr.parentElement; if (!box.classList.contains('proto')) return url;
   return url + (url.indexOf('?') < 0 ? '?' : '&') + 'size=' + (box.dataset.size || 'compact'); };
 const ajustar = (fr) => { const box = fr.parentElement; if (!box.classList.contains('proto')) return;
@@ -1515,7 +1555,10 @@ window.addEventListener('resize', () => document.querySelectorAll('.frame.proto 
 document.querySelectorAll('details.lazy').forEach(d => d.addEventListener('toggle', () => {
   const fr = d.querySelector('iframe'); if (d.open && fr && !fr.src) { fr.src = fr.dataset.src; ajustar(fr); }
 }));
+// details que já vêm abertos: o "toggle" do parser pode disparar antes deste script
+document.querySelectorAll('details.lazy[open]').forEach(d => d.dispatchEvent(new Event('toggle')));
 """
+JS_REV = JS_REV + JS_FRAMES
 
 
 def previa_dados(arquivo: str, max_linhas: int = 40) -> str:
@@ -1549,8 +1592,11 @@ def previa_dados(arquivo: str, max_linhas: int = 40) -> str:
     return f"<details><summary>Prévia</summary>{tabela}</details>"
 
 
-def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, revisor: str) -> str:
+def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, revisor: str,
+                 consolidado: bool = False, est_global: dict | None = None) -> str:
+    """Página de revisão de uma rodada. Com `consolidado`, só leitura: todos os itens, com o histórico de decisões."""
     itens = inv["itens"]
+    hist_global = (est_global or {}).get("itens", {})
     rfs_por_tela, rfs_por_fluxo = {}, {}
     for rid in inv["rfs"]:
         for t in itens[f"RF:{rid}"].get("telas", []):
@@ -1590,6 +1636,13 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
                     f'{" — <strong>o conteúdo mudou desde então</strong>" if s["alterado"] else ""}'
                     f'{"<br>Feedback: " + esc(s["feedback"]) if s.get("feedback") else ""}</div>')
         tit = v.get("titulo", "")
+        if consolidado:
+            dec, bloco = historico_item(chave)
+            return (f'<section class="item dec-{esc(dec)}" id="{anc(chave)}" data-key="{esc(chave)}" data-tipo="{esc(v["tipo"])}" '
+                    f'data-dec="{esc(dec)}" data-alterado="{"1" if s.get("alterado") else "0"}">'
+                    f'<header><span class="pill rose">{esc(TIPO_ROTULO[v["tipo"]])}</span><h3>{esc(v["id"])}{(" — " + esc(tit)) if tit and tit != v["id"] else ""}</h3>'
+                    f'<span class="pill na">doc: {esc(v.get("status_doc", "?"))}</span>{cab_extra}{pill_decisao(dec)}</header>'
+                    f'<div class="ibody">{corpo}</div>{bloco}</section>')
         return (f'<section class="item" id="{anc(chave)}" data-key="{esc(chave)}" data-hash="{esc(v["hash"])}" data-tipo="{esc(v["tipo"])}" '
                 f'data-id="{esc(v["id"])}" data-titulo="{esc(tit)}" data-alterado="{"1" if s.get("alterado") else "0"}">'
                 f'<header><span class="pill rose">{esc(TIPO_ROTULO[v["tipo"]])}</span><h3>{esc(v["id"])}{(" — " + esc(tit)) if tit and tit != v["id"] else ""}</h3>'
@@ -1605,6 +1658,38 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
     nav: dict[str, list[str]] = {t: [] for t in ORDEM_TIPOS}
     resolv: dict[str, list[str]] = {t: [] for t in ORDEM_TIPOS}
     resolvidos = aud.get("resolvidos", {})
+    dec_item: dict[str, str] = {}
+
+    def pill_decisao(dec: str) -> str:
+        cls = {"aprovado": "ok", "rejeitado": "falha", "invalidado": "aviso"}.get(dec, "na")
+        return f' <span class="pill {cls}">{esc(ROTULO_DECISAO.get(dec, dec))}</span>'
+
+    def historico_item(chave: str) -> tuple[str, str]:
+        """Decisão vigente e o bloco (só leitura) com o histórico das rodadas."""
+        v = itens[chave]
+        reg = hist_global.get(chave) or {}
+        hist = reg.get("historico") or ([reg] if reg.get("decisao") else [])
+        sit = v.get("revisao") or {}
+        dec = reg.get("decisao") or ""
+        if sit.get("alterado") and dec == "aprovado":
+            dec = "invalidado"
+        if not dec:
+            dec = "documento" if chave in resolvidos else "sem-decisao"
+        dec_item[chave] = dec
+        origem = (f' (decidido no módulo {esc(reg["modulo"])})' if reg.get("modulo") and reg["modulo"] != inv["modulo"] else "")
+        linhas = "".join(
+            f'<tr><td>{esc(h.get("rodada") or "—")}</td><td>{esc(h.get("data", ""))}</td><td>{esc(h.get("revisor") or "—")}</td>'
+            f'<td>{pill_decisao(h.get("decisao", ""))}</td><td>{esc(h.get("feedback") or "")}</td></tr>' for h in hist)
+        nota = ""
+        if chave in resolvidos and not hist:
+            nota = f'<p class="small">Decidido fora das rodadas: {md_inline(resolvidos[chave], {"fonte": "", "saida": ""})}</p>'
+        elif not hist:
+            nota = '<p class="small muted">Sem decisão registrada em rodada de revisão.</p>'
+        if sit.get("alterado"):
+            nota += '<p class="small"><strong>O conteúdo mudou depois da última decisão.</strong></p>'
+        tabela = (f'<div class="tw"><table><thead><tr><th>Rodada</th><th>Data</th><th>Revisor</th><th>Decisão</th><th>Feedback</th></tr></thead>'
+                  f'<tbody>{linhas}</tbody></table></div>') if hist else ""
+        return dec, f'<div class="decide hist"><strong class="small">Histórico de decisões{origem}</strong>{tabela}{nota}</div>'
 
     def linha_resolvida(chave: str) -> str:
         v = itens[chave]
@@ -1616,11 +1701,11 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
 
     def add(chave: str, html_sec: str, rot_nav: str) -> None:
         t = itens[chave]["tipo"]
-        if chave in resolvidos:
+        if chave in resolvidos and not consolidado:
             resolv[t].append(linha_resolvida(chave))
             return
         blocos[t][chave] = html_sec
-        nav[t].append(f'<a href="#{anc(chave)}"><span>{esc(rot_nav)}</span><span class="d"></span></a>')
+        nav[t].append(f'<a href="#{anc(chave)}"><span>{esc(rot_nav)}</span><span class="d {esc(dec_item.get(chave, ""))}"></span></a>')
 
     def bloco_resolvidos(tipos: list[str]) -> str:
         linhas = [l for t in tipos for l in resolv[t]]
@@ -1742,7 +1827,8 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
 
     def n_resolv(t: str) -> int:
         return sum(len(resolv[x]) for x in grupo(t))
-    nav_html = [f'<h1>Revisão holística</h1><div class="small muted">{esc(inv["titulo"])}<br>Rodada {esc(rodada)}</div>']
+    nav_html = [f'<h1>{"Revisão consolidada" if consolidado else "Revisão holística"}</h1><div class="small muted">{esc(inv["titulo"])}<br>'
+                f'{("Rodadas " + esc(rodada)) if consolidado else ("Rodada " + esc(rodada))}</div>']
     for t in ORDEM_TIPOS:
         if t == "RF":
             continue
@@ -1756,9 +1842,9 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
                 pend_rfs = [r for r in itens[ck_]["rfs"] if "RF:" + r in blocos["RF"]]
                 if ck_ not in blocos["CAP"] and not pend_rfs:
                     continue
-                nav_html.append(f'<a href="#{anc(ck_)}"><span><strong>{esc(cap)}</strong></span><span class="d"></span></a>')
+                nav_html.append(f'<a href="#{anc(ck_)}"><span><strong>{esc(cap)}</strong></span><span class="d {esc(dec_item.get(ck_, ""))}"></span></a>')
                 for rid in pend_rfs:
-                    nav_html.append(f'<a href="#{anc("RF:" + rid)}" style="padding-left:18px"><span>{esc(rid.split("-", 2)[-1])} <span class="muted small">{esc(itens["RF:" + rid]["titulo"][:28])}</span></span><span class="d"></span></a>')
+                    nav_html.append(f'<a href="#{anc("RF:" + rid)}" style="padding-left:18px"><span>{esc(rid.split("-", 2)[-1])} <span class="muted small">{esc(itens["RF:" + rid]["titulo"][:28])}</span></span><span class="d {esc(dec_item.get("RF:" + rid, ""))}"></span></a>')
         else:
             nav_html.extend(nav[t])
         if n_resolv(t):
@@ -1782,6 +1868,8 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
             conteudo.extend(blocos[t].values())
         conteudo.append(bloco_resolvidos(grupo(t)))
 
+    if consolidado:
+        return pagina_consolidada(inv, aud, est, nav_html, conteudo, dec_item)
     meta = {"modulo": inv["modulo"], "rodada": rodada, "gerado_em": inv["gerado_em"], "revisor": revisor}
     n_res = sum(len(x) for x in resolv.values())
     resumo = (f'<p>Esta página reúne, para revisão de uma só vez, o requisito, os artefatos anexos, as perguntas em aberto, os ADRs, os componentes, as telas e os fluxos do módulo. '
@@ -1806,6 +1894,65 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
              f'<h2>Como revisar</h2>{resumo}{"".join(conteudo)}</div></div>'
              f'<script type="application/json" id="meta">{json.dumps(meta, ensure_ascii=False)}</script>')
     return pagina(f"Revisão {rodada} — {inv['titulo']}", corpo, CSS_REV, JS_REV)
+
+
+ROTULO_DECISAO = {"aprovado": "aprovado", "rejeitado": "rejeitado", "invalidado": "aprovação invalidada",
+                  "pendente": "pendente", "documento": "decidido no documento", "sem-decisao": "sem decisão"}
+
+JS_CONS = r"""
+const itens = [...document.querySelectorAll('section.item')];
+function filtrar(){
+  const tipo = document.getElementById('ftipo').value, dec = document.getElementById('fdec').value, q = document.getElementById('fq').value.toLowerCase();
+  let n = 0;
+  itens.forEach(s => {
+    const ok = (!tipo || s.dataset.tipo === tipo) && (!dec || s.dataset.dec === dec) && (!q || s.textContent.toLowerCase().includes(q));
+    s.classList.toggle('hide', !ok); if (ok) n++;
+  });
+  document.getElementById('progtxt').textContent = n + ' de ' + itens.length + ' itens';
+}
+['ftipo','fdec'].forEach(id => document.getElementById(id).addEventListener('change', filtrar));
+document.getElementById('fq').addEventListener('input', filtrar);
+filtrar();
+"""
+
+
+def pagina_consolidada(inv: dict, aud: dict, est: dict, nav_html: list[str], conteudo: list[str], dec_item: dict[str, str]) -> str:
+    """Relatório só de leitura: todos os itens do módulo, com a decisão vigente e o histórico das rodadas."""
+    cont: dict[str, int] = {}
+    for d in dec_item.values():
+        cont[d] = cont.get(d, 0) + 1
+    rods = est.get("rodadas", [])
+    linhas_rod = "".join(
+        f'<tr><td>{esc(r["rodada"])}</td><td>{esc((r.get("gerada_em") or "")[:10])}</td><td>{esc((r.get("registrada_em") or "—")[:10])}</td>'
+        f'<td>{esc(r.get("revisor") or "—")}</td><td>{r.get("aprovados", "—")}</td><td>{r.get("rejeitados", "—")}</td><td>{r.get("pendentes", "—")}</td></tr>'
+        for r in rods)
+    kpis = "".join(f'<div class="kpi"><div class="v">{n}</div><div class="l">{esc(ROTULO_DECISAO.get(d, d))}</div></div>'
+                   for d, n in sorted(cont.items(), key=lambda x: -x[1]))
+    tipos = {}
+    for k in dec_item:
+        t = inv["itens"][k]["tipo"]
+        tipos[t] = tipos.get(t, 0) + 1
+    resumo = (f'<p>Relatório consolidado, só de leitura, de todas as decisões de revisão do módulo <strong>{esc(inv["titulo"])}</strong>: '
+              f'o módulo, as capacidades e os RFs, os artefatos, as perguntas, os ADRs, os componentes (com a prévia clara e escura), '
+              f'as telas (com o protótipo navegável por estado e tamanho) e os fluxos. Cada item mostra a decisão vigente e o histórico das rodadas '
+              f'(rodada, data, revisor e feedback).</p>'
+              f'<p class="small muted">Gerado em {esc(inv["gerado_em"])}. {len(dec_item)} itens: '
+              + ", ".join(f'{n} {esc(TIPO_ROTULO[t].lower())}' for t, n in sorted(tipos.items(), key=lambda x: ORDEM_TIPOS.index(x[0])))
+              + f'. Prontidão: {aud["prontos"]} de {aud["total_rf"]} RFs prontos para desenvolvimento ({aud["percentual"]}%).</p>'
+              f'<div class="cards">{kpis}</div>'
+              f'<h3>Rodadas de revisão</h3><div class="tw"><table><thead><tr><th>Rodada</th><th>Gerada</th><th>Registrada</th><th>Revisor</th>'
+              f'<th>Aprovados</th><th>Rejeitados</th><th>Pendentes</th></tr></thead><tbody>{linhas_rod}</tbody></table></div>')
+    decs = [d for d in ROTULO_DECISAO if d in cont]
+    toolbar = ('<div class="toolbar">'
+               '<select id="ftipo"><option value="">Todos os tipos</option>' + "".join(f'<option value="{t}">{TIPO_ROTULO[t]}</option>' for t in ORDEM_TIPOS) + '</select>'
+               '<select id="fdec"><option value="">Todas as decisões</option>' + "".join(f'<option value="{d}">{esc(ROTULO_DECISAO[d])}</option>' for d in decs) + '</select>'
+               '<input type="text" id="fq" placeholder="Buscar…" style="width:180px"><div class="prog"><div class="small" id="progtxt"></div></div></div>')
+    corpo = (f'<div class="layout"><nav class="side">{"".join(nav_html)}</nav><div class="content">{toolbar}'
+             f'<h2>Resumo</h2>{resumo}{"".join(conteudo)}</div></div>')
+    css = CSS_REV + (".decide.hist{display:block}.decide.hist table{margin-top:6px}section.item.dec-invalidado{border-left:6px solid var(--warn)}"
+                     "section.item.dec-documento{border-left:6px solid var(--ok)}nav.side a .d.invalidado{background:var(--warn)}"
+                     "nav.side a .d.documento{background:var(--ok)}")
+    return pagina(f"Revisão consolidada — {inv['titulo']}", corpo, css, JS_CONS + JS_FRAMES)
 
 
 # ---------------------------------------------------------------- README do módulo
@@ -1895,6 +2042,10 @@ def cmd_auditar(a) -> None:
     if inval:
         print(f"Aprovações invalidadas (alterados depois de aprovados): {', '.join(x['id'] for x in inval)}")
         print(f"  → `revisao_requisitos.py reabrir {mod}` mostra o que volta; `--propagar` aplica. Depois: `validacao.py impacto`.")
+    if aud.get("telas_a_atualizar"):
+        print(f"Telas a atualizar (RF mais novo que o protótipo; /sincronizar-prototipo): {len(aud['telas_a_atualizar'])}")
+        for x in aud["telas_a_atualizar"][:12]:
+            print(f"  - {x['id']} × {x['rf']}: {x['motivo']}")
     if aud["adiadas"]:
         print("Decisões adiadas relacionadas: " + ", ".join(x["id"] for x in aud["adiadas"]))
     for av in aud["avisos"]:
@@ -1948,6 +2099,7 @@ def cmd_registrar(a) -> None:
         escrever(destino, json.dumps(dec, ensure_ascii=False, indent=2) + "\n")
     data = (dec.get("exportado_em") or agora())[:10]
     aprov, rej, pend, mudou, desconhecidos = [], [], [], [], []
+    snap = json.loads(ler(f"{pasta}/itens.json") or "{}").get("itens", {})
     for chave, d in dec.get("itens", {}).items():
         item = inv["itens"].get(chave)
         if not item:
@@ -1964,10 +2116,13 @@ def cmd_registrar(a) -> None:
         if decisao in ("aprovado", "rejeitado"):
             reg.update({"decisao": decisao, "rodada": rodada, "data": data, "revisor": dec.get("revisor", ""),
                         "feedback": d.get("feedback", ""), "hash": d.get("hash")})
+            if decisao == "aprovado" and item["tipo"] in ("TELA", "FLUXO"):
+                # Hash de cada RF citado, como estava na geração da página: RF que muda depois deixa a tela "a atualizar".
+                reg["rfs_hash"] = {rid: (snap.get(f"RF:{rid}") or inv["itens"].get(f"RF:{rid}") or {}).get("hash")
+                                   for rid in item.get("rfs", []) if f"RF:{rid}" in inv["itens"]}
             (aprov if decisao == "aprovado" else rej).append(chave)
         else:
             pend.append(chave)
-    snap = json.loads(ler(f"{pasta}/itens.json") or "{}").get("itens", {})
     # itens já resolvidos na geração da página não pediam decisão: não contam como pendentes
     total_itens = len([k for k, v in snap.items() if not v.get("resolvido")]) if snap else len(inv["itens"])
     for r in est.get("rodadas", []):
@@ -2016,7 +2171,11 @@ def cmd_registrar(a) -> None:
             for x in acoes["manual"]:
                 print("  [manual] " + x)
     else:
-        print("\nPropagando:")
+        print(f"\nPropagando (confirmado por: {a.confirmado_por}):")
+        for r in est.get("rodadas", []):
+            if r["rodada"] == rodada:
+                r["propagado"] = {"em": agora(), "confirmado_por": a.confirmado_por}
+        salvar_estado(mod, est)
         for desc, fn in acoes["auto"]:
             try:
                 fn()
@@ -2072,6 +2231,7 @@ def cmd_reabrir(a) -> None:
             tocados.add(origem)
             reg.setdefault("historico", []).append({
                 "rodada": "", "data": data, "revisor": "", "decisao": "invalidado", "hash": v["hash"],
+                "confirmado_por": a.confirmado_por,
                 "feedback": f"conteúdo alterado depois da aprovação na rodada {reg.get('rodada')} ({reg.get('hash', '')[:8]} → {v['hash'][:8]})"})
             reg.update({"decisao": "invalidado", "data": data, "hash": v["hash"],
                         "feedback": f"aprovação de {reg.get('rodada')} invalidada por alteração"})
@@ -2281,6 +2441,20 @@ def cmd_rebasear(a) -> None:
         print("(simulação: nada foi gravado; use --aplicar)")
 
 
+def cmd_consolidar(a) -> None:
+    mod, inv, est, aud = preparar(a.modulo)
+    saida = a.saida or f"{PASTA_REV}/{mod}/consolidado/revisao-consolidada.html"
+    if os.path.isabs(saida):
+        saida = os.path.relpath(saida, R)
+    rods = [r["rodada"] for r in est.get("rodadas", []) if r.get("registrada_em")]
+    rotulo = f"{rods[0]} a {rods[-1]}" if len(rods) > 1 else (rods[0] if rods else "nenhuma registrada")
+    escrever(saida, html_revisao(inv, aud, est, rotulo, posixpath.dirname(saida), "", consolidado=True,
+                                 est_global=carregar_estado_global(mod)))
+    print(f"Revisão consolidada: {saida}")
+    print(f"Itens: {len(inv['itens'])}; rodadas registradas: {', '.join(rods) or 'nenhuma'}")
+    print("Para outra máquina: empacotar_standalone.py " + saida + " <saida.html>")
+
+
 def cmd_coletar(a) -> None:
     mod, inv, est, aud = preparar(a.modulo)
     inv = {k: v for k, v in inv.items() if not k.startswith("_")}
@@ -2306,20 +2480,30 @@ def main() -> None:
     s.add_argument("modulo")
     s.add_argument("arquivo")
     s.add_argument("--propagar", action="store_true", help="aplica status aprovados nos documentos e move designs com design_status.py")
+    s.add_argument("--confirmado-por", default="", metavar="TEXTO",
+                   help="obrigatório com --propagar: onde e quando o responsável confirmou (ex.: 'Guilherme, thread de 2026-12-11 15:59')")
     s.set_defaults(f=cmd_registrar)
     s = sub.add_parser("reabrir", help="lista itens aprovados e alterados depois; --propagar registra a invalidação e volta o status")
     s.add_argument("modulo")
     s.add_argument("--propagar", action="store_true", help="grava `invalidado` no estado.json e volta status (RF → proposto, design → em revisão)")
+    s.add_argument("--confirmado-por", default="", metavar="TEXTO",
+                   help="obrigatório com --propagar: onde e quando o responsável confirmou (ex.: 'Guilherme, thread de 2026-12-11 15:59')")
     s.set_defaults(f=cmd_reabrir)
     s = sub.add_parser("rebasear", help="migra hashes registrados para a normalização atual, com uma revisão git como referência")
     s.add_argument("modulo")
     s.add_argument("--rev", default="HEAD", help="revisão git cuja árvore corresponde ao conteúdo aprovado (padrão: HEAD)")
     s.add_argument("--aplicar", action="store_true")
     s.set_defaults(f=cmd_rebasear)
+    s = sub.add_parser("consolidar", help="gera o relatório consolidado (só leitura) com todos os itens e o histórico de decisões")
+    s.add_argument("modulo")
+    s.add_argument("--saida", default="", help="arquivo HTML (padrão: 10-revisoes-de-requisitos/<modulo>/consolidado/revisao-consolidada.html)")
+    s.set_defaults(f=cmd_consolidar)
     s = sub.add_parser("coletar", help="imprime o inventário e a auditoria em JSON")
     s.add_argument("modulo")
     s.set_defaults(f=cmd_coletar)
     a = ap.parse_args()
+    if getattr(a, "propagar", False) and not getattr(a, "confirmado_por", "").strip():
+        ap.error("--propagar exige --confirmado-por: a propagação só roda com a confirmação explícita do responsável, registrada no estado.json")
     a.f(a)
 
 

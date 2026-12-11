@@ -59,6 +59,8 @@ Na raiz do repositório (Python 3.9+; no macOS, `python3.14 -I ...` também serv
    ```
    O `gate` descobre os componentes e os RFs que o diff toca e bloqueia quando: um teste falha; falta resultado de um componente afetado; o resultado ou a captura é de antes da última mudança na pasta; o registro tem erro ou ⚠ revalidar; falta captura do roteiro numa plataforma de UI afetada; ou a aderência de uma captura ao protótipo está abaixo do limiar. Gera o relatório (como `auditar`) e `_local/gate.json`. A pasta de `--publicar` (`index.html`, `midia/`, `design/`) é publicada e linkada no PR, na seção "Evidências".
 
+   Para levar o relatório a outra máquina num só arquivo (capturas e protótipos embutidos, abre sem servidor e sem internet): `python3 -I 10-revisoes-de-requisitos/_ferramentas/empacotar_standalone.py 06-qualidade/auditorias-de-desenvolvimento/<modulo>/<data>-auditoria-dev.html <saida.html>`.
+
 Captura assistida (`capturar-dispositivo.sh 01 and|ios <id> [--video 12]`) fica só para o que ainda não tem teste; o `gate` aceita, com aviso.
 
 ## Quando um RF tem o desenvolvimento completo

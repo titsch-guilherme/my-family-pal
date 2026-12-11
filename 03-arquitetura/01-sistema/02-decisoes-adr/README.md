@@ -122,7 +122,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0038](0038-armazenamento-local-nos-apps.md) | Armazenamento local nos apps: o que fica no aparelho (preferências, cache, trabalho em andamento, fila de envio), onde, com que proteção e por quanto tempo | `aprovado` (2026-12-10, revisão holística) |
 | [ADR-0039](0039-execucao-em-segundo-plano-nos-apps.md) | Execução em segundo plano nos apps mobile: Live Activity no iOS; worker do WorkManager em primeiro plano (tipo `health`) com notificação fixa no Android; web-app fora | `aprovado` (2026-12-10, revisão holística); permissões do Android substituídas pelo ADR-0040 |
 | [ADR-0040](0040-privacidade-do-treino-em-segundo-plano.md) | Privacidade do treino em segundo plano: `HIGH_SAMPLING_RATE_SENSORS` no lugar de `ACTIVITY_RECOGNITION` no Android; conteúdo mínimo na tela de bloqueio, sem cargas nem nome do dependente | `aprovado` (2026-12-10, revisão holística) |
-| [ADR-0042](0042-offline-first-para-leitura-online-first-para-acoes.md) | Offline first para exibir dados do usuário (cache de leitura, atualização em segundo plano) e online first para ações; sem rede, só preferências do próprio membro e trabalho em andamento previsto em requisito são enfileirados | `proposto` (2026-12-10, pedido na revisão r01 de `07-inicio`, INI-P-05) |
+| [ADR-0042](0042-offline-first-para-leitura-online-first-para-acoes.md) | Offline first para exibir dados do usuário (cache de leitura, atualização em segundo plano) e online first para ações; sem rede, só preferências do próprio membro e trabalho em andamento previsto em requisito são enfileirados | `aprovado` (2026-12-11, revisão holística) |
 
 ### Identidade e família (2026-12-09)
 

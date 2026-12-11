@@ -1,7 +1,7 @@
 {
   "modulo": "01-identidade-e-familia",
   "rodada": "2026-12-11-r05",
-  "gerado_em": "2026-12-11T16:52:54",
+  "gerado_em": "2026-12-11T11:26:56",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -543,8 +543,48 @@
       "tipo": "ART",
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
-      "hash": "48fea649a5e2f3f7",
+      "hash": "dd6ec2806665e71f",
       "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "TELA:identidade-e-familia/Compartilhar": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Compartilhar",
+      "titulo": "5. Marcador da folha nativa; \"Copiar link\" no web-app",
+      "hash": "e72db56ee8751372",
+      "status_doc": "em revisão",
+      "resolvido": ""
+    },
+    "TELA:identidade-e-familia/Convite": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Convite",
+      "titulo": "4. Adicionar membro (Nome + \"É dependente\")",
+      "hash": "234aa23a7130c69b",
+      "status_doc": "em revisão",
+      "resolvido": ""
+    },
+    "TELA:identidade-e-familia/FamiliaAdaptativa": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/FamiliaAdaptativa",
+      "titulo": "9. Família adaptativa: TabBar → NavigationRail → lista-detalhe",
+      "hash": "ae4f16db0e6c5bc1",
+      "status_doc": "em revisão",
+      "resolvido": ""
+    },
+    "TELA:identidade-e-familia/MembroPendente": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/MembroPendente",
+      "titulo": "6. Detalhe do membro pendente",
+      "hash": "6a530bf60f8b36c7",
+      "status_doc": "em revisão",
+      "resolvido": ""
+    },
+    "TELA:identidade-e-familia/PerfilAdulto": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/PerfilAdulto",
+      "titulo": "7. Perfil de adulto (de outro e o próprio)",
+      "hash": "733fcc3f37501418",
+      "status_doc": "em revisão",
       "resolvido": ""
     },
     "TELA:identidade-e-familia/AceitarConvite": {
@@ -554,22 +594,6 @@
       "hash": "d67a1e89ba0e1c49",
       "status_doc": "aprovado",
       "resolvido": "aprovado na rodada 2026-12-08-r02"
-    },
-    "TELA:identidade-e-familia/Compartilhar": {
-      "tipo": "TELA",
-      "id": "identidade-e-familia/Compartilhar",
-      "titulo": "5. Marcador da folha nativa; \"Copiar link\" no web-app",
-      "hash": "e72db56ee8751372",
-      "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-11-r04"
-    },
-    "TELA:identidade-e-familia/Convite": {
-      "tipo": "TELA",
-      "id": "identidade-e-familia/Convite",
-      "titulo": "4. Adicionar membro (Nome + \"É dependente\")",
-      "hash": "234aa23a7130c69b",
-      "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-11-r04"
     },
     "TELA:identidade-e-familia/ConviteWeb": {
       "tipo": "TELA",
@@ -603,14 +627,6 @@
       "status_doc": "aprovado",
       "resolvido": "aprovado na rodada 2026-12-08-r02"
     },
-    "TELA:identidade-e-familia/FamiliaAdaptativa": {
-      "tipo": "TELA",
-      "id": "identidade-e-familia/FamiliaAdaptativa",
-      "titulo": "9. Família adaptativa: TabBar → NavigationRail → lista-detalhe",
-      "hash": "bfade68c94e1a078",
-      "status_doc": "aprovado",
-      "resolvido": ""
-    },
     "TELA:identidade-e-familia/InicioDependente": {
       "tipo": "TELA",
       "id": "identidade-e-familia/InicioDependente",
@@ -626,22 +642,6 @@
       "hash": "5671854831596d38",
       "status_doc": "aprovado",
       "resolvido": "aprovado na rodada 2026-12-08-r02"
-    },
-    "TELA:identidade-e-familia/MembroPendente": {
-      "tipo": "TELA",
-      "id": "identidade-e-familia/MembroPendente",
-      "titulo": "6. Detalhe do membro pendente",
-      "hash": "21453ae31220c328",
-      "status_doc": "aprovado",
-      "resolvido": ""
-    },
-    "TELA:identidade-e-familia/PerfilAdulto": {
-      "tipo": "TELA",
-      "id": "identidade-e-familia/PerfilAdulto",
-      "titulo": "7. Perfil de adulto (de outro e o próprio)",
-      "hash": "23edcbd6085df679",
-      "status_doc": "aprovado",
-      "resolvido": ""
     },
     "TELA:identidade-e-familia/Termos": {
       "tipo": "TELA",

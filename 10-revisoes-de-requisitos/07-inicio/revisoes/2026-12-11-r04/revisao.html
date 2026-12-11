@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revisão 2026-12-11-r04 — 07-inicio</title><style>
+:root{--bg:#f6f4ef;--surface:#fff;--ink:#1f2a27;--muted:#5d6b66;--line:#e2ded4;--brand:#2f5d50;--brand-soft:#e3eee9;
+--rose:#c97b7b;--rose-soft:#f8e9e7;--ok:#2e7d4f;--ok-soft:#e1f2e7;--warn:#a26a00;--warn-soft:#fbf0d9;--fail:#b3261e;--fail-soft:#fbe4e2;
+--na:#8a948f;--na-soft:#eef0ef;--radius:12px;--font:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141a18;--surface:#1d2522;--ink:#e7ece9;--muted:#9fb0a9;--line:#2f3a36;--brand:#8cc3b0;
+--brand-soft:#23352f;--rose:#e3a3a3;--rose-soft:#3a2828;--ok:#7fd3a0;--ok-soft:#1f3328;--warn:#f0c06a;--warn-soft:#3a3020;--fail:#ff9c94;
+--fail-soft:#3d2422;--na:#8a948f;--na-soft:#252c29}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font)}
+a{color:var(--brand)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--na-soft);padding:.05em .35em;border-radius:5px}
+pre.code{background:var(--na-soft);padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45}pre.code code{background:none;padding:0}
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header.top h1{font-size:18px;margin:0;font-weight:700}header.top .sub{color:var(--muted);font-size:13px}
+main{max-width:1320px;margin:0 auto;padding:24px}
+h2{font-size:20px;margin:32px 0 12px}h3{font-size:16px;margin:20px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.kpi .v{font-size:28px;font-weight:700;line-height:1.1}.kpi .l{color:var(--muted);font-size:13px}
+.bar{height:8px;border-radius:99px;background:var(--na-soft);overflow:hidden;display:flex}.bar>span{display:block;height:100%}
+.tw{overflow:auto}table{border-collapse:collapse;width:100%;background:var(--surface);font-size:13.5px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--na-soft);font-weight:600}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.ok{background:var(--ok-soft);color:var(--ok)}.aviso{background:var(--warn-soft);color:var(--warn)}.falha{background:var(--fail-soft);color:var(--fail)}
+.na{background:var(--na-soft);color:var(--na)}.brand{background:var(--brand-soft);color:var(--brand)}.rose{background:var(--rose-soft);color:var(--rose)}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+td.c{text-align:center;width:34px;padding:4px}td.c span{display:inline-block;width:18px;height:18px;border-radius:5px}
+td.c .ok{background:var(--ok)}td.c .aviso{background:var(--warn)}td.c .falha{background:var(--fail)}td.c .na{background:var(--line)}
+details.rf{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:8px 0;padding:0}
+details.rf>summary{cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.rf>div{padding:0 14px 12px}
+.legend span{margin-right:10px}
+blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid var(--rose);background:var(--rose-soft);border-radius:0 8px 8px 0}
+
+details.resolvidos{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+details.resolvidos summary{cursor:pointer;color:var(--muted);font-size:13.5px}details.resolvidos td{vertical-align:top}
+details.resolvidos tr:target{outline:2px solid var(--brand)}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:0;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--surface);padding:14px 12px;font-size:13.5px}
+nav.side h1{font-size:15px;margin:0 0 4px}nav.side .grp{margin-top:14px;font-weight:700;color:var(--muted);text-transform:uppercase;font-size:11.5px;letter-spacing:.05em}
+nav.side a{display:flex;justify-content:space-between;gap:6px;text-decoration:none;color:var(--ink);padding:3px 6px;border-radius:6px}
+nav.side a:hover{background:var(--na-soft)}nav.side a .d{width:9px;height:9px;border-radius:50%;flex:none;margin-top:6px;background:var(--line)}
+nav.side a .d.aprovado{background:var(--ok)}nav.side a .d.rejeitado{background:var(--fail)}
+.content{padding:0 24px 80px;min-width:0}
+.toolbar{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar input[type=text]{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.toolbar select{padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+button{font:inherit;cursor:pointer;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 14px}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){button.primary{color:#0e1513}}
+.prog{flex:1;min-width:200px}
+section.item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:14px 0;scroll-margin-top:80px}
+section.item.dec-aprovado{border-left:6px solid var(--ok)}section.item.dec-rejeitado{border-left:6px solid var(--fail)}
+section.item>header{padding:12px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+section.item>header h3{margin:0;font-size:16px}
+.ibody{padding:4px 16px 8px}
+.ibody details{margin:8px 0}.ibody details>summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.doc{border:1px solid var(--line);border-radius:8px;padding:4px 14px;margin-top:6px;max-height:640px;overflow:auto}
+.rel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rel a{text-decoration:none}
+.decide{display:grid;grid-template-columns:1fr;gap:8px;padding:12px 16px;background:var(--na-soft);border-radius:0 0 var(--radius) var(--radius)}
+.decide .opts{display:flex;gap:6px;flex-wrap:wrap}.decide label.opt{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600}
+.decide label.opt input{accent-color:var(--brand)}
+.decide label.opt.sel-aprovado{border-color:var(--ok);color:var(--ok)}.decide label.opt.sel-rejeitado{border-color:var(--fail);color:var(--fail)}
+.decide textarea{width:100%;min-height:62px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.prev{font-size:12.5px;color:var(--muted)}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin-top:6px}
+.frame iframe{width:100%;height:1000px;border:0;display:block}.frame.comp iframe{height:640px}
+.frame.proto{background:var(--bg,#f6f6f6);overflow:hidden}.frame.proto iframe{transform-origin:0 0;width:390px;height:1104px}
+.states{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.states button{padding:2px 10px;font-size:12.5px}.states button.on{background:var(--brand-soft);border-color:var(--brand)}
+.hide{display:none!important}
+@media (max-width:900px){.layout{grid-template-columns:1fr}nav.side{position:static;height:auto}}
+</style></head><body><div class="layout"><nav class="side"><h1>Revisão holística</h1><div class="small muted">07-inicio<br>Rodada 2026-12-11-r04</div><div class="grp">Módulo</div><a href="#res-MOD" class="small muted"><span>✓ 1 já aprovado(s) ou decidido(s)</span></a><div class="grp">Requisitos (capacidades e RFs)</div><a href="#i-CAP_resumo-do-dia"><span><strong>resumo-do-dia</strong></span><span class="d"></span></a><a href="#i-RF_RF-INI-RESUMO-001" style="padding-left:18px"><span>RESUMO-001 <span class="muted small">Saudação com o nome e a data</span></span><span class="d"></span></a><a href="#i-RF_RF-INI-RESUMO-003" style="padding-left:18px"><span>RESUMO-003 <span class="muted small">Próxima refeição da família</span></span><span class="d"></span></a><a href="#res-CAP" class="small muted"><span>✓ 14 já aprovado(s) ou decidido(s)</span></a><div class="grp">Artefatos anexos aos requisitos</div><a href="#i-ART_catalogo-de-textos"><span>catalogo-de-textos</span><span class="d"></span></a><div class="grp">Perguntas em aberto</div><a href="#res-PQ" class="small muted"><span>✓ 9 já aprovado(s) ou decidido(s)</span></a><div class="grp">ADRs relacionados</div><a href="#i-ADR_ADR-0042"><span>ADR-0042 Offline first para exibir,</span><span class="d"></span></a><a href="#res-ADR" class="small muted"><span>✓ 2 já aprovado(s) ou decidido(s)</span></a></nav><div class="content"><div class="toolbar"><input type="text" id="revisor" placeholder="Seu nome (revisor)" style="width:180px"><select id="ftipo"><option value="">Todos os tipos</option><option value="MOD">Módulo</option><option value="CAP">Capacidade</option><option value="RF">Requisito</option><option value="ART">Artefato</option><option value="PQ">Pergunta em aberto</option><option value="ADR">ADR</option><option value="COMP">Componente</option><option value="TELA">Tela</option><option value="FLUXO">Fluxo</option></select><select id="fdec"><option value="">Todas as decisões</option><option value="pendente">Pendentes</option><option value="aprovado">Aprovados</option><option value="rejeitado">Rejeitados</option><option value="alterado">Alterados desde a última decisão</option></select><input type="text" id="fq" placeholder="Buscar…" style="width:150px"><div class="prog"><div class="small" id="progtxt"></div><div class="bar"><span id="pa" style="background:var(--ok)"></span><span id="pr" style="background:var(--fail)"></span></div><div class="small muted" id="salvo"></div></div><button class="primary" id="bexp">Exportar decisões</button><button id="bcopy">Copiar JSON</button><label class="small"><input type="file" id="bimp" accept="application/json" class="hide"><span class="pill na" style="cursor:pointer" onclick="this.previousElementSibling.click()">Importar</span></label><button id="blimpar">Limpar</button></div><h2>Como revisar</h2><p>Esta página reúne, para revisão de uma só vez, o requisito, os artefatos anexos, as perguntas em aberto, os ADRs, os componentes, as telas e os fluxos do módulo. Para cada item, escolha <strong>Aprovar</strong>, <strong>Rejeitar (retrabalho)</strong> ou deixe <strong>Pendente</strong> e escreva o feedback. 26 item(ns) já aprovados ou decididos (numa rodada anterior, deste ou de outro módulo, ou no próprio documento) aparecem em listas recolhidas "Já aprovados ou decididos", com o status, e não pedem decisão: só voltam se o conteúdo mudar. As decisões ficam salvas neste navegador; ao terminar, clique em <strong>Exportar decisões</strong> e salve o arquivo como <code>10-revisoes-de-requisitos/07-inicio/revisoes/2026-12-11-r04/decisoes.json</code> (ou peça ao Claude para registrar o arquivo baixado).</p><p class="small muted">Prontidão no momento da geração: 0 de 14 RFs prontos para desenvolvimento (0.0%). Lembre: tela só pode ser aprovada com os componentes aprovados; fluxo, com as telas aprovadas (<code>05-design/README.md</code>).</p><label class="small"><strong>Comentário geral da rodada</strong></label><textarea id="comentario" style="width:100%;min-height:60px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"></textarea><h2 id="sec-MOD">Módulo</h2><details class="resolvidos" id="res-MOD"><summary>Já aprovados ou decididos: 1 (não pedem nova decisão; voltam só se o conteúdo mudar)</summary><div class="tw"><table><tbody><tr id="i-MOD_07-inicio"><td><span class="pill na">Módulo</span></td><td><strong>MOD-INI</strong> — 07-inicio</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr></tbody></table></div></details><h2 id="sec-CAP">Requisitos (capacidades e RFs)</h2><section class="item" id="i-CAP_resumo-do-dia" data-key="CAP:resumo-do-dia" data-hash="c282d0043fad2786" data-tipo="CAP" data-id="CAP-INI-RESUMO" data-titulo="resumo-do-dia" data-alterado="0"><header><span class="pill rose">Capacidade</span><h3>CAP-INI-RESUMO — resumo-do-dia</h3><span class="pill na">doc: aprovado</span></header><div class="ibody"><div class="rel"><a class="pill brand" href="#i-RF_RF-INI-RESUMO-001">RESUMO-001</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-002">RESUMO-002</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-003">RESUMO-003</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-004">RESUMO-004</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-005">RESUMO-005</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-006">RESUMO-006</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-007">RESUMO-007</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-008">RESUMO-008</a></div><details open><summary>Resumo da capacidade</summary><div class="small muted">Fonte: <a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md</a></div><div class="doc"><h2>resumo-do-dia</h2>
+<h3>Resumo</h3>
+<p>O resumo do dia é o conteúdo do Início: saudação, a pilha de avisos que pedem ação, a próxima refeição da família, o próximo treino de quem está usando e o atalho para o assistente. Cada cartão vem de um módulo dono e leva à tela dele; o Início não decide nada sobre cardápio, treino ou convite. Origem: protótipo inicial arquivado <a href="../../../../05-design/_arquivo/0-prototipo-inicial/Main.dc.html" target="_blank" rel="noopener"><code>Main.dc.html</code></a> ("Boa tarde, Guilherme"; "O rascunho do cardápio está pronto para você revisar"; "Próxima refeição · Jantar 19:30"; "Próximo treino · Amanhã 18:00"; "Peça algo ao assistente…").</p>
+<h3>Atores</h3>
+<p>Membro adulto.</p>
+<h3>Requisitos</h3>
+<div class='tw'><table><thead><tr><th>ID</th><th>Título</th><th>Origem</th><th>Status</th></tr></thead><tbody><tr><td>RF-INI-RESUMO-001</td><td>Saudação com o nome e a data</td><td>protótipo <code>Main</code>; saudação pelo horário local: revisão r02; avatar: (decidido em 2026-12-10, INI-P-06)</td><td>proposto</td></tr><tr><td>RF-INI-RESUMO-002</td><td>Pilha de avisos que pedem ação</td><td>protótipo <code>Main</code> (cardápio em rascunho); revisão r01 (decidido em 2026-12-10, INI-P-02); (decidido em 2026-12-10, INI-P-07)</td><td>aprovado</td></tr><tr><td>RF-INI-RESUMO-003</td><td>Próxima refeição da família</td><td>protótipo <code>Main</code>; <code>RF-ALI-CARDAPIO-011</code>; revisão r01 (decidido em 2026-12-10, INI-P-03); (decidido em 2026-12-10, INI-P-08)</td><td>proposto</td></tr><tr><td>RF-INI-RESUMO-004</td><td>Próximo treino de quem está usando</td><td>protótipo <code>Main</code>; <code>RF-SAU-TREINO-006</code></td><td>aprovado</td></tr><tr><td>RF-INI-RESUMO-005</td><td>Atalho para o assistente</td><td>protótipo <code>Main</code>; <code>Composer --entry</code></td><td>aprovado</td></tr><tr><td>RF-INI-RESUMO-006</td><td>Sem módulos "em breve" no app</td><td>protótipo <code>Main</code> ("Módulos da família"); (decidido em 2026-12-10, INI-P-04)</td><td>aprovado</td></tr><tr><td>RF-INI-RESUMO-007</td><td>Carregamento, erro e sem conexão</td><td>(decidido em 2026-12-10, INI-P-05); ADR-0042</td><td>aprovado</td></tr><tr><td>RF-INI-RESUMO-008</td><td>Layout por tamanho de tela</td><td>ADR-0028; padrão da InicioDependente (aprovada)</td><td>aprovado</td></tr></tbody></table></div>
+<h3>Documentos</h3>
+<ul><li><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md" target="_blank" rel="noopener">Histórias de usuário</a></li><li><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/regras-de-negocio/README.md" target="_blank" rel="noopener">Regras de negócio</a></li><li><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/fluxos/README.md" target="_blank" rel="noopener">Fluxos</a></li><li><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/uso-via-assistente/README.md" target="_blank" rel="noopener">Uso via assistente</a></li></ul>
+<h3>Relações</h3>
+<ul><li>Design: protótipo arquivado <a href="../../../../05-design/_arquivo/0-prototipo-inicial/Main.dc.html" target="_blank" rel="noopener"><code>Main.dc.html</code></a>; padrão de cartões e colunas da <a href="../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md" target="_blank" rel="noopener">InicioDependente</a>; atalho do assistente no <a href="../../../../05-design/design-system/componentes/3-aprovado/Composer/README.md" target="_blank" rel="noopener">Composer</a> (<code>--entry</code>). Falta desenhar a tela do Início do adulto.</li><li>Requisitos ligados: <code>RF-ALI-CARDAPIO-005</code>, <code>RF-ALI-CARDAPIO-011</code>, <code>RN-ALI-CARDAPIO-002</code> (módulo 02); <code>RF-SAU-TREINO-006</code>, <code>RN-SAU-TREINO-005</code> (módulo 03); <code>RF-IA-CONVERSA-*</code> (módulo 04); navegação em <code>00-compartilhado</code>.</li><li>RNF: <code>RNF-DESEMP-001</code>, <code>RNF-USAB-007</code>, <code>RNF-USAB-010</code>, <code>RNF-USAB-011</code>; dados de saúde → <code>privacidade-e-conformidade</code>.</li><li>Validação: <code>06-qualidade/validacoes/07-inicio/resumo-do-dia/</code>.</li></ul></div></details><details><summary>Regras de negócio</summary><div class="small muted">Fonte: <a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/regras-de-negocio/README.md" target="_blank">01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/regras-de-negocio/README.md</a></div><div class="doc"><h2>regras-de-negocio</h2>
+<h3>Regras</h3>
+<div class='tw'><table><thead><tr><th>ID</th><th>Regra</th><th>Origem</th><th>Requisitos</th></tr></thead><tbody><tr><td>RN-INI-RESUMO-001</td><td><strong>Saudação pelo horário local</strong> do aparelho (o fuso em que o membro está, não o da família nem o do servidor): <strong>"Bom dia"</strong> de 5h00 até 11h59; <strong>"Boa tarde"</strong> de 12h00 até 17h59; <strong>"Boa noite"</strong> de 18h00 até 4h59. Em en-US: "Good morning", "Good afternoon", "Good evening". Usa o primeiro nome de quem está usando e muda sozinha quando o relógio passa de uma faixa para outra com a tela aberta. A data aparece por extenso no idioma do app, também no horário local. O avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06).</td><td>protótipo <code>Main</code>; revisão r02</td><td>RF-INI-RESUMO-001</td></tr><tr><td>RN-INI-RESUMO-002</td><td>Os avisos que pedem ação formam uma <strong>pilha</strong>, na ordem: (1) convite que falhou (só administradores; o mesmo item do selo de Família, <code>RN-APP-NAV-007</code>); (2) cardápio da semana atual em <strong>Rascunho</strong> ("Revisar cardápio"); (3) semana atual sem cardápio ("Gerar cardápio"). O Início mostra o aviso do topo e quantos há na pilha; <strong>dispensar</strong> ou <strong>resolver</strong> o aviso do topo mostra o próximo. Um aviso some quando o item deixa de se aplicar.</td><td>protótipo <code>Main</code> (item 2); revisão r01 (decidido em 2026-12-10, INI-P-02)</td><td>RF-INI-RESUMO-002</td></tr><tr><td>RN-INI-RESUMO-003</td><td><strong>Janelas de refeição</strong> pelo horário local do aparelho: café da manhã de 4h01 até 11h; almoço de 11h01 até 14h; lanche da tarde de 14h01 até 17h; jantar de 17h01 até 22h; <strong>lanche da noite</strong> de 22h01 até 4h, quinta refeição opcional do cardápio (<code>RN-ALI-CARDAPIO-003</code>; decidido em 2026-12-10, INI-P-08). A <strong>próxima refeição</strong> é a da janela atual; se ela não estiver no cardápio de hoje, é a seguinte que estiver (passando para amanhã depois da última). O cartão mostra o nome da refeição, sem horário. Cardápio em Rascunho aparece com o selo "Rascunho". Sem cardápio, o cartão não aparece.</td><td>protótipo <code>Main</code>; <code>RF-ALI-CARDAPIO-011</code>; revisão r01 (decidido em 2026-12-10, INI-P-03)</td><td>RF-INI-RESUMO-003</td></tr><tr><td>RN-INI-RESUMO-004</td><td>O <strong>próximo treino</strong> é o de quem está usando, como o módulo 03 o calcula a partir do plano (<code>RN-SAU-TREINO-005</code>), com dia e horário se o plano tiver. Sem plano, o cartão não aparece. O Início nunca mostra treino, objetivo ou medida de outro membro.</td><td>protótipo <code>Main</code>; módulo 03; <code>privacidade-e-conformidade</code></td><td>RF-INI-RESUMO-004</td></tr><tr><td>RN-INI-RESUMO-005</td><td>O atalho "Peça algo ao assistente…" abre o destino Assistente com o foco no campo; não envia nada sozinho.</td><td>protótipo <code>Main</code>; <code>Composer --entry</code></td><td>RF-INI-RESUMO-005</td></tr><tr><td>RN-INI-RESUMO-006</td><td>O Início não mostra módulos que ainda não existem, nem como "em breve". (decidido em 2026-12-10, INI-P-04)</td><td><code>RN-APP-NAV-002</code>; PQ-236 (landing)</td><td>RF-INI-RESUMO-006</td></tr><tr><td>RN-INI-RESUMO-007</td><td><strong>Offline first para exibir, online first para agir</strong> (<a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md" target="_blank" rel="noopener">ADR-0042</a>) e <a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/README.md" target="_blank" rel="noopener"><code>dados-e-conexao</code></a> (<code>RF-APP-DADOS-*</code>, inclusive puxar para atualizar): o Início abre com o último resumo guardado neste aparelho e atualiza cada cartão quando os dados chegam; sem conexão, mostra o resumo guardado com "Sem conexão, mostrando dados de {hora}". Cada cartão carrega e falha <strong>de forma independente</strong>, com "Tentar de novo". Preferências do próprio membro (dispensar aviso ou primeiros passos) valem na hora e são enviadas quando a conexão voltar; ações que mudam dados da família ficam indisponíveis sem conexão. Ao sair da conta, o resumo guardado é apagado.</td><td>revisão r01 (decidido em 2026-12-10, INI-P-05); <code>RNF-USAB-011</code></td><td>RF-INI-RESUMO-007</td></tr><tr><td>RN-INI-RESUMO-008</td><td>Ordem dos cartões: saudação, primeiros passos (se houver), avisos, próxima refeição, próximo treino, atalhos (se houver, <code>RN-INI-ATALHO-001</code>), atalho do assistente. Uma coluna em <code>compact</code> e <code>medium</code>; duas colunas de <code>expanded</code> em diante, sem mudar a ordem de leitura.</td><td>ADR-0028; InicioDependente</td><td>RF-INI-RESUMO-008</td></tr><tr><td>RN-INI-RESUMO-009</td><td>Tocar num cartão abre a tela do módulo dono <strong>no destino dono</strong> (Alimentação, Saúde, Família, Assistente), e a navegação passa a marcar esse destino (<code>RN-APP-NAV-004</code>). O Início não tem cópia dos dados: cada cartão consulta o módulo dono.</td><td><code>00-compartilhado</code></td><td>RF-INI-RESUMO-002 a -005</td></tr><tr><td>RN-INI-RESUMO-010</td><td>Um aviso <strong>dispensado</strong> não volta enquanto o mesmo item continuar pendente; um item novo (outro convite que falhou, um novo rascunho de cardápio) entra na pilha. A dispensa é do membro e vale em todos os aparelhos dele. (decidido em 2026-12-10, INI-P-07)</td><td>revisão r01 (INI-P-02)</td><td>RF-INI-RESUMO-002</td></tr></tbody></table></div>
+<h3>Mensagens ao usuário</h3>
+<div class='tw'><table><thead><tr><th>Situação</th><th>Texto (sugerido)</th></tr></thead><tbody><tr><td>Saudação</td><td>"Bom dia, {nome}" · "Boa tarde, {nome}" · "Boa noite, {nome}" (en-US: "Good morning, {name}" · "Good afternoon, {name}" · "Good evening, {name}")</td></tr><tr><td>Pilha de avisos</td><td>"1 de {n}" · ação "Dispensar"</td></tr><tr><td>Cardápio em rascunho</td><td>"O rascunho do cardápio está pronto para você revisar" · ação "Revisar cardápio"</td></tr><tr><td>Semana sem cardápio</td><td>"Ainda não há cardápio para esta semana" · ação "Gerar cardápio"</td></tr><tr><td>Convite que falhou</td><td>"O convite para {nome} não foi entregue" · ação "Ver convite"</td></tr><tr><td>Próxima refeição</td><td>"Próxima refeição · {refeição}"</td></tr><tr><td>Próximo treino</td><td>"Próximo treino · {dia} {hora}"</td></tr><tr><td>Atalho do assistente</td><td>"Peça algo ao assistente…"</td></tr><tr><td>Cartão com erro</td><td>"Não foi possível carregar {item}" · "Tentar de novo"</td></tr><tr><td>Sem conexão</td><td>"Sem conexão, mostrando dados de {hora}"</td></tr><tr><td>Ação indisponível sem conexão</td><td>"Sem conexão. Tente quando estiver online"</td></tr><tr><td>Nomes das refeições</td><td>"Café da manhã" · "Almoço" · "Lanche da tarde" · "Jantar" · "Lanche da noite" (en-US: "Breakfast" · "Lunch" · "Afternoon snack" · "Dinner" · "Late-night snack"; decidido em 2026-12-10, INI-P-08)</td></tr></tbody></table></div></div></details><details><summary>Fluxos (requisito)</summary><div class="small muted">Fonte: <a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/fluxos/README.md" target="_blank">01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/fluxos/README.md</a></div><div class="doc"><h2>fluxos</h2>
+<h4>FL-INI-RESUMO-01 — Abrir o Início e seguir um cartão</h4>
+<ul><li>Ator principal: membro adulto.</li><li>Requisitos: RF-INI-RESUMO-001 a RF-INI-RESUMO-005, RF-INI-RESUMO-007.</li><li>Pré-condições: membro com sessão e família (<code>RF-IDF-AUTH-005</code>).</li><li>Gatilho: o app abre depois do login, ou o membro toca em Início na navegação.</li></ul>
+<p><strong>Caminho feliz</strong></p>
+<ol><li>O app mostra a saudação e o último resumo guardado neste aparelho (ADR-0042); na primeira vez, reserva o lugar dos cartões.</li><li>Cada cartão consulta o módulo dono (cardápio, plano de treino, convites) e se atualiza quando os dados chegam.</li><li>O membro toca num cartão (ex.: "Revisar cardápio").</li><li>O app abre a tela do módulo dono, no destino dono, e a navegação marca esse destino.</li><li>O membro resolve o item (ex.: aprova o cardápio) e volta ao Início, que já não mostra o aviso.</li></ol>
+<p><strong>Caminhos alternativos</strong></p>
+<ul><li>A1 — no passo 2, a família é nova: aparecem os primeiros passos (<code>FL-INI-PASSOS-01</code>).</li><li>A2 — no passo 2, um módulo não tem o que mostrar (sem cardápio, sem plano): o cartão não aparece.</li><li>A3 — no passo 3, o membro toca em "Peça algo ao assistente…": abre o Assistente com o foco no campo.</li><li>A4 — no passo 3, o membro dispensa o aviso do topo da pilha: aparece o próximo (<code>RN-INI-RESUMO-002</code>, <code>-010</code>).</li><li>A5 — no passo 3, o membro toca num atalho: abre o destino ou a seção escolhida (<code>RN-INI-ATALHO-001</code>).</li></ul>
+<p><strong>Erros</strong></p>
+<ul><li>E1 — no passo 2, um módulo não responde: só esse cartão mostra erro com "Tentar de novo" (<code>RN-INI-RESUMO-007</code>).</li><li>E2 — no passo 2, o aparelho está sem conexão: o resumo guardado continua, com "Sem conexão, mostrando dados de {hora}"; ações que mudam dados da família ficam indisponíveis (<code>RN-INI-RESUMO-007</code>).</li></ul>
+<p><strong>Pós-condições</strong></p>
+<ul><li>O Início reflete o estado atual dos módulos donos.</li></ul></div></details><details><summary>Uso via assistente</summary><div class="small muted">Fonte: <a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/uso-via-assistente/README.md" target="_blank">01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/uso-via-assistente/README.md</a></div><div class="doc"><h2>uso-via-assistente</h2>
+<h3>Ferramentas</h3>
+<p><strong>Nenhuma nova.</strong> O resumo do dia é uma composição de consultas que já são ferramentas dos módulos donos: <code>get_weekly_menu</code> (cardápio da semana ou do dia, módulo 02) e <code>get_workout_schedule</code> (plano e próximo treino, módulo 03). O assistente responde as mesmas perguntas com essas ferramentas, com as permissões de quem está no chat.</p>
+<h3>Exemplos de pedidos</h3>
+<div class='tw'><table><thead><tr><th>Pedido do usuário</th><th>Comportamento esperado</th></tr></thead><tbody><tr><td>"O que tenho hoje?"</td><td>Chama <code>get_weekly_menu</code> (hoje) e <code>get_workout_schedule</code> (próprio membro); responde com a próxima refeição e o próximo treino, como o Início</td></tr><tr><td>"O que tem para o jantar?"</td><td><code>RF-ALI-CARDAPIO-011</code></td></tr><tr><td>"Tem alguma coisa pendente para mim?"</td><td>Informa os mesmos avisos que pedem ação do Início (cardápio em Rascunho, convite que falhou para administrador), com atalho para a tela</td></tr></tbody></table></div>
+<h3>Permissões e limites</h3>
+<ul><li>O assistente não mostra treino, objetivo ou medida de outro membro num "resumo do dia" pedido por quem está no chat, igual ao Início (<code>RN-INI-RESUMO-004</code>). Pedidos explícitos sobre outro membro seguem as regras do módulo 03.</li></ul>
+<h3>O que não é feito pelo assistente</h3>
+<ul><li>Mudar o que o Início mostra: a tela não é personalizável nesta fase.</li></ul>
+<h3>Critérios de aceite</h3>
+<pre class="code lang-gherkin"><code>Cenário: Resumo do dia pela conversa
+  Dado que o jantar de hoje é &quot;Frango ao curry com arroz integral&quot; e o próximo treino do Guilherme é amanhã às 18:00
+  Quando o Guilherme pergunta ao assistente &quot;o que tenho hoje?&quot;
+  Então o assistente responde com o jantar e o próximo treino
+  E oferece atalhos para o cardápio e para o treino</code></pre></div></details><div class="prev">Última decisão: <strong>aprovação invalidada (conteúdo alterado depois de aprovado)</strong> na rodada 2026-12-10-r02 por Guilherme (2026-12-11)<br>Feedback: aprovação de 2026-12-10-r02 invalidada por alteração</div></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-CAP_resumo-do-dia" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-CAP_resumo-do-dia" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-CAP_resumo-do-dia" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><section class="item" id="i-RF_RF-INI-RESUMO-001" data-key="RF:RF-INI-RESUMO-001" data-hash="8e07b5107af6658e" data-tipo="RF" data-id="RF-INI-RESUMO-001" data-titulo="Saudação com o nome e a data" data-alterado="1"><header><span class="pill rose">Requisito</span><h3>RF-INI-RESUMO-001 — Saudação com o nome e a data</h3><span class="pill na">doc: proposto</span> <span class="pill falha">3 falta(s) p/ dev</span></header><div class="ibody"><div class="small muted">Capacidade resumo-do-dia · Origem: protótipo <code>Main</code>; saudação pelo horário local: revisão r02; avatar: (decidido em 2026-12-10, INI-P-06)</div><div class="rel"><a class="pill brand" href="#i-ADR_ADR-0042">ADR-0042</a><a class="pill brand" href="#i-ADR_ADR-0015">ADR-0015</a><span class="pill na">QRY-GetMyContext</span><span class="pill na">RNF-I18N-010</span></div><div class="doc"><h4>RF-INI-RESUMO-001 — Saudação com o nome e a data</h4>
+<p><strong>Como</strong> membro, <strong>quero</strong> ser recebido pelo nome, com a saudação certa para a hora em que estou e a data de hoje, <strong>para</strong> saber que estou na minha família e no dia certo.</p>
+<ul><li>Origem: protótipo <code>Main</code> ("Domingo, 6 de dezembro"; "Boa tarde, Guilherme"; avatar "G"); regra da saudação pelo horário local: revisão r02 (pedido do responsável em 2026-12-10); avatar: (decidido em 2026-12-10, INI-P-06).</li><li>Regras: <code>RN-INI-RESUMO-001</code>.</li><li>Componentes: app-android, app-ios, web-app.</li></ul>
+<p><strong>Critérios de aceite</strong></p>
+<pre class="code lang-gherkin"><code>Cenário: Bom dia
+  Dado que são 7h no horário local do aparelho do Guilherme
+  Quando ele abre o Início
+  Então ele vê &quot;Bom dia, Guilherme&quot;
+
+Cenário: Boa tarde
+  Dado que são 12h no horário local do aparelho do Guilherme
+  Quando ele abre o Início
+  Então ele vê &quot;Boa tarde, Guilherme&quot;
+
+Cenário: Boa noite
+  Dado que são 18h no horário local do aparelho do Guilherme
+  Quando ele abre o Início
+  Então ele vê &quot;Boa noite, Guilherme&quot;
+
+Cenário: Madrugada ainda é noite
+  Dado que são 3h no horário local do aparelho do Guilherme
+  Quando ele abre o Início
+  Então ele vê &quot;Boa noite, Guilherme&quot;
+
+Cenário: Vale o horário de onde o membro está
+  Dado que o Guilherme viajou e o aparelho está no fuso de Lisboa, onde são 9h
+  E em Nova York são 4h
+  Quando ele abre o Início
+  Então ele vê &quot;Bom dia, Guilherme&quot; e a data de hoje em Lisboa
+
+Cenário: A saudação muda com o Início aberto
+  Dado que o Guilherme está com o Início aberto às 11h59
+  Quando o relógio local passa para 12h
+  Então a saudação passa a &quot;Boa tarde, Guilherme&quot; sem ele precisar sair da tela
+
+Cenário: Data por extenso no idioma do app
+  Dado que o app está em pt-BR e hoje é domingo, 6 de dezembro
+  Então o Início mostra &quot;Domingo, 6 de dezembro&quot;
+
+Cenário: Avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06)
+  Quando o Guilherme toca no avatar dele no topo do Início
+  Então o app abre o próprio perfil em Família</code></pre></div><details><summary>Regras de negócio ligadas (1)</summary><div class='tw'><table><tbody><tr><td>RN-INI-RESUMO-001</td><td><strong>Saudação pelo horário local</strong> do aparelho (o fuso em que o membro está, não o da família nem o do servidor): <strong>"Bom dia"</strong> de 5h00 até 11h59; <strong>"Boa tarde"</strong> de 12h00 até 17h59; <strong>"Boa noite"</strong> de 18h00 até 4h59. Em en-US: "Good morning", "Good afternoon", "Good evening". Usa o primeiro nome de quem está usando e muda sozinha quando o relógio passa de uma faixa para outra com a tela aberta. A data aparece por extenso no idioma do app, também no horário local. O avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06).</td></tr></tbody></table></div></details><details><summary>O que falta para desenvolvimento</summary><ul class='small'><li><strong>Requisito aprovado</strong>: status <code>proposto</code></li><li><strong>ADRs aprovados</strong>: ADR-0042 (proposto)</li><li><strong>Tela desenhada</strong>: Nenhuma tela em 05-design/telas/&lt;etapa&gt;/inicio/ cita o RF. Matriz: P0 Main.dc.html</li></ul></details><div class="prev">Última decisão: <strong>rejeitado</strong> na rodada 2026-12-10-r02 por Guilherme (2026-12-10) — <strong>o conteúdo mudou desde então</strong><br>Feedback: Definir regra do que é bom dia boa tarde e boa noite, baseado no horario local do usuário</div></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-RF_RF-INI-RESUMO-001" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-RF_RF-INI-RESUMO-001" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-RF_RF-INI-RESUMO-001" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><section class="item" id="i-RF_RF-INI-RESUMO-003" data-key="RF:RF-INI-RESUMO-003" data-hash="a76d31d6775fb94c" data-tipo="RF" data-id="RF-INI-RESUMO-003" data-titulo="Próxima refeição da família" data-alterado="0"><header><span class="pill rose">Requisito</span><h3>RF-INI-RESUMO-003 — Próxima refeição da família</h3><span class="pill na">doc: proposto</span> <span class="pill falha">4 falta(s) p/ dev</span></header><div class="ibody"><div class="small muted">Capacidade resumo-do-dia · Origem: protótipo <code>Main</code>; <code>RF-ALI-CARDAPIO-011</code>; revisão r01 (decidido em 2026-12-10, INI-P-03); (decidido em 2026-12-10, INI-P-08)</div><div class="rel"><a class="pill brand" href="#i-ADR_ADR-0042">ADR-0042</a><span class="pill na">RNF-DESEMP-001</span></div><div class="doc"><h4>RF-INI-RESUMO-003 — Próxima refeição da família</h4>
+<p><strong>Como</strong> membro, <strong>quero</strong> ver a refeição da hora pelo cardápio, <strong>para</strong> saber o que preparar sem abrir a semana.</p>
+<ul><li>Origem: protótipo <code>Main</code> ("Próxima refeição · Jantar 19:30 · Frango ao curry com arroz integral"); consulta de hoje: <code>RF-ALI-CARDAPIO-011</code>; janelas de horário: revisão r01 (decidido em 2026-12-10, INI-P-03); lanche da noite: (decidido em 2026-12-10, INI-P-08).</li><li>Regras: <code>RN-INI-RESUMO-003</code>.</li><li>Componentes: app-android, app-ios, web-app.</li></ul>
+<p><strong>Critérios de aceite</strong></p>
+<pre class="code lang-gherkin"><code>Cenário: Refeição da janela atual
+  Dado que são 13h no fuso do aparelho
+  E o almoço de hoje no cardápio é &quot;Arroz, feijão e frango grelhado&quot;
+  Então o Início mostra &quot;Próxima refeição · Almoço&quot; e &quot;Arroz, feijão e frango grelhado&quot;
+  E tocar no cartão abre essa refeição no cardápio, em Alimentação
+
+Cenário: Troca de janela
+  Dado que são 14h01 no fuso do aparelho
+  E o cardápio de hoje tem lanche e jantar
+  Então o Início mostra &quot;Próxima refeição · Lanche&quot;
+
+Cenário: Jantar até as 22h
+  Dado que são 19h30
+  E o jantar de hoje é &quot;Frango ao curry com arroz integral&quot;
+  Então o Início mostra &quot;Próxima refeição · Jantar&quot; e &quot;Frango ao curry com arroz integral&quot;
+
+Cenário: Refeição da janela que não está no cardápio
+  Dado que são 15h e o cardápio de hoje não tem lanche
+  Então o Início mostra o jantar de hoje
+
+Cenário: Janela da noite (decidido em 2026-12-10, INI-P-08)
+  Dado que são 23h e o cardápio de hoje não tem lanche da noite
+  Então o Início mostra o café da manhã de amanhã
+
+Cenário: Lanche da noite no cardápio (decidido em 2026-12-10, INI-P-08)
+  Dado que são 23h e o cardápio de hoje tem lanche da noite com &quot;Iogurte com granola&quot;
+  Então o Início mostra &quot;Próxima refeição · Lanche da noite&quot; e &quot;Iogurte com granola&quot;
+
+Cenário: Cardápio ainda em rascunho
+  Dado que o cardápio da semana está em Rascunho
+  Então o cartão da próxima refeição mostra o selo &quot;Rascunho&quot; (RF-ALI-CARDAPIO-011)
+
+Cenário: Semana sem cardápio
+  Dado que a semana atual não tem cardápio
+  Então o cartão da próxima refeição não aparece</code></pre></div><details><summary>Regras de negócio ligadas (2)</summary><div class='tw'><table><tbody><tr><td>RN-INI-RESUMO-003</td><td><strong>Janelas de refeição</strong> pelo horário local do aparelho: café da manhã de 4h01 até 11h; almoço de 11h01 até 14h; lanche da tarde de 14h01 até 17h; jantar de 17h01 até 22h; <strong>lanche da noite</strong> de 22h01 até 4h, quinta refeição opcional do cardápio (<code>RN-ALI-CARDAPIO-003</code>; decidido em 2026-12-10, INI-P-08). A <strong>próxima refeição</strong> é a da janela atual; se ela não estiver no cardápio de hoje, é a seguinte que estiver (passando para amanhã depois da última). O cartão mostra o nome da refeição, sem horário. Cardápio em Rascunho aparece com o selo "Rascunho". Sem cardápio, o cartão não aparece.</td></tr><tr><td>RN-INI-RESUMO-009</td><td>Tocar num cartão abre a tela do módulo dono <strong>no destino dono</strong> (Alimentação, Saúde, Família, Assistente), e a navegação passa a marcar esse destino (<code>RN-APP-NAV-004</code>). O Início não tem cópia dos dados: cada cartão consulta o módulo dono.</td></tr></tbody></table></div></details><details><summary>O que falta para desenvolvimento</summary><ul class='small'><li><strong>Requisito aprovado</strong>: aprovação invalidada em 2026-12-11 (alterado depois de aprovado); aguarda nova rodada de revisão (doc: <code>proposto</code>).</li><li><strong>ADRs aprovados</strong>: ADR-0042 (proposto)</li><li><strong>Contratos no catálogo</strong>: pendente (cat. ali)</li><li><strong>Tela desenhada</strong>: Nenhuma tela em 05-design/telas/&lt;etapa&gt;/inicio/ cita o RF. Matriz: P0 Main.dc.html</li></ul></details><div class="prev">Última decisão: <strong>aprovação invalidada (conteúdo alterado depois de aprovado)</strong> na rodada 2026-12-10-r02 por Guilherme (2026-12-11)<br>Feedback: aprovação de 2026-12-10-r02 invalidada por alteração</div></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-RF_RF-INI-RESUMO-003" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-RF_RF-INI-RESUMO-003" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-RF_RF-INI-RESUMO-003" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><details class="resolvidos" id="res-CAP"><summary>Já aprovados ou decididos: 14 (não pedem nova decisão; voltam só se o conteúdo mudar)</summary><div class="tw"><table><tbody><tr id="i-CAP_atalhos"><td><span class="pill na">Capacidade</span></td><td><strong>CAP-INI-ATALHO</strong> — atalhos</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/atalhos/README.md" target="_blank">fonte</a></td></tr><tr id="i-CAP_primeiros-passos"><td><span class="pill na">Capacidade</span></td><td><strong>CAP-INI-PASSOS</strong> — primeiros-passos</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-ATALHO-001"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-ATALHO-001</strong> — Atalhos no Início</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/atalhos/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-ATALHO-002"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-ATALHO-002</strong> — Escolher os atalhos junto com a navegação</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/atalhos/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-ATALHO-003"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-ATALHO-003</strong> — Atalhos padrão</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/atalhos/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-PASSOS-001"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-PASSOS-001</strong> — Sugerir os primeiros passos</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-PASSOS-002"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-PASSOS-002</strong> — Passo feito some da lista</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-PASSOS-003"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-PASSOS-003</strong> — Dispensar os primeiros passos</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-RESUMO-002"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-RESUMO-002</strong> — Pilha de avisos que pedem ação</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-RESUMO-004"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-RESUMO-004</strong> — Próximo treino de quem está usando</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r01</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-RESUMO-005"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-RESUMO-005</strong> — Atalho para o assistente</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r01</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-RESUMO-006"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-RESUMO-006</strong> — Sem módulos &quot;em breve&quot; no app</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-RESUMO-007"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-RESUMO-007</strong> — Carregamento, erro e sem conexão</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-RESUMO-008"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-RESUMO-008</strong> — Layout por tamanho de tela</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">fonte</a></td></tr></tbody></table></div></details><h2 id="sec-ART">Artefatos anexos aos requisitos</h2><section class="item" id="i-ART_catalogo-de-textos" data-key="ART:catalogo-de-textos" data-hash="dd6ec2806665e71f" data-tipo="ART" data-id="ART-TEXTOS" data-titulo="Catálogo de textos dos apps" data-alterado="1"><header><span class="pill rose">Artefato</span><h3>ART-TEXTOS — Catálogo de textos dos apps</h3><span class="pill na">doc: aprovado</span> <span class="pill ok">aprovado</span></header><div class="ibody"><div class="small muted">Requisitos que o artefato atende:</div><div class="rel"><span class="pill na">nenhum RF do módulo no front matter</span></div><div class="small muted">Arquivos de dados:</div><ul class="small"><li><a href="../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json" target="_blank">catalogo-de-textos/catalogo-de-textos.json</a> <span class="muted">(102 KB; objeto com <code>$schema</code>, <code>id</code>, <code>versao</code>, <code>idiomas</code>: 3, <code>destinos</code>: 30, <code>grupos</code>: 27, <code>textos</code>: 353)</span><details><summary>Prévia</summary><pre>{
+  &quot;$schema&quot;: &quot;./catalogo-de-textos.schema.json&quot;,
+  &quot;id&quot;: &quot;ART-TEXTOS&quot;,
+  &quot;versao&quot;: 1,
+  &quot;idiomas&quot;: {
+    &quot;padrao&quot;: &quot;en-US&quot;,
+    &quot;traducoes&quot;: [
+      &quot;pt-BR&quot;
+    ],
+    &quot;android&quot;: {
+      &quot;en-US&quot;: &quot;&quot;,
+      &quot;pt-BR&quot;: &quot;pt&quot;
+    }
+  },
+  &quot;destinos&quot;: {
+    &quot;android:app&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/app/src/main/res&quot;,
+      &quot;comentario&quot;: &quot;app_name vem dos flavors (resValue).&quot;
+    },
+    &quot;android:home&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/home/src/main/res&quot;
+    },
+    &quot;android:menu&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/menu/src/main/res&quot;
+    },
+    &quot;android:workouts&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/workouts/src/main/res&quot;
+    },
+    &quot;android:goals&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/goals/src/main/res&quot;
+    },
+    &quot;android:recipes&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/recipes/src/main/res&quot;
+    },
+    &quot;android:foods&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/foods/src/main/res&quot;
+    },
+    &quot;android:assistant&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/assistant/src/main/res&quot;
+    },
+    &quot;android:family&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/family/src/main/res&quot;
+    },
+    &quot;android:account&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/account/src/main/res&quot;
+    },
+    &quot;ios:app&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/MyFamilyPal/App/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;AppText&quot;
+    },
+    &quot;ios:home&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Home/Sources/MFPFeatureHome/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:menu&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Menu/Sources/MFPFeatureMenu/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:workouts&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Workouts/Sources/MFPFeatureWorkouts/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:goals&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Goals/Sources/MFPFeatureGoals/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:recipes&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Recipes/Sources/MFPFeatureRecipes/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:foods&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Foods/Sources/MFPFeatureFoods/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:assistant&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Assistant/Sources/MFPFeatureAssistant/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:family&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Family/Sources/MFPFeatureFamily/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:account&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Account/Sources/MFPFeatureAccount/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;A&quot;
+    },
+    &quot;web:shell&quot;: {
+      &quot;plataforma&quot;: &quot;web&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/web-app/shell/src/texts.generated.ts&quot;
+    },
+    &quot;web:home&quot;: {
+      &quot;plataforma&quot;: &quot;web&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/web-app/modules/home/src/adapters/inbound/ui/texts.generated.ts&quot;
+    },
+    &quot;web:menu&quot;: {
+      &quot;plataforma&quot;: &quot;web&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/web-app/modules/menu/src/adapters/inbound/ui/texts.generated.ts&quot;
+    },
+    &quot;web:workouts&quot;: {
+      &quot;plataforma&quot;: &quot;web&quot;,</pre><div class='small muted'>… 3744 linha(s) a mais.</div></details></li><li><a href="../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.schema.json" target="_blank">catalogo-de-textos/catalogo-de-textos.schema.json</a> <span class="muted">(4 KB; objeto com <code>$schema</code>, <code>$id</code>, <code>title</code>, <code>description</code>, <code>type</code>, <code>required</code>: 6, <code>additionalProperties</code>, <code>properties</code>: 7 …)</span><details><summary>Prévia</summary><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;$id&quot;: &quot;catalogo-de-textos.schema.json&quot;,
+  &quot;title&quot;: &quot;Catálogo de textos dos apps (ART-TEXTOS)&quot;,
+  &quot;description&quot;: &quot;Cada texto visível ao usuário nos apps frontend, com a tradução de cada idioma e os destinos (plataforma e módulo) que o usam. Gera os recursos de Android, iOS e web-app (catalogo_de_textos.py gerar).&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [
+    &quot;id&quot;,
+    &quot;versao&quot;,
+    &quot;idiomas&quot;,
+    &quot;destinos&quot;,
+    &quot;grupos&quot;,
+    &quot;textos&quot;
+  ],
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;$schema&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: {
+      &quot;const&quot;: &quot;ART-TEXTOS&quot;
+    },
+    &quot;versao&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 1
+    },
+    &quot;idiomas&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [
+        &quot;padrao&quot;,
+        &quot;traducoes&quot;,
+        &quot;android&quot;
+      ],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;padrao&quot;: {
+          &quot;const&quot;: &quot;en-US&quot;,
+          &quot;description&quot;: &quot;Idioma primário (RNF-I18N-001): o texto que a pessoa vê quando o idioma do aparelho ou do navegador não é suportado.&quot;
+        },
+        &quot;traducoes&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/idioma&quot;
+          },
+          &quot;uniqueItems&quot;: true
+        },
+        &quot;android&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;description&quot;: &quot;Qualificador da pasta values-&lt;q&gt; de cada idioma no Android (&#x27;&#x27; para a pasta values padrão).&quot;,
+          &quot;additionalProperties&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        }
+      }
+    },
+    &quot;destinos&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;description&quot;: &quot;Onde os textos são gerados. A chave é &lt;plataforma&gt;:&lt;módulo&gt;.&quot;,
+      &quot;propertyNames&quot;: {
+        &quot;pattern&quot;: &quot;^(android|ios|web):[a-z]+$&quot;
+      },
+      &quot;additionalProperties&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/destino&quot;
+      }
+    },
+    &quot;grupos&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;description&quot;: &quot;Primeiro segmento do id de cada texto: o que o grupo cobre e de que capacidades e telas vem.&quot;,
+      &quot;propertyNames&quot;: {
+        &quot;pattern&quot;: &quot;^[a-z][A-Za-z0-9]*$&quot;
+      },
+      &quot;additionalProperties&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [
+          &quot;descricao&quot;
+        ],
+        &quot;additionalProperties&quot;: false,
+        &quot;properties&quot;: {
+          &quot;descricao&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;capacidades&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;pattern&quot;: &quot;^CAP-[A-Z]+-[A-Z]+$&quot;
+            }
+          },
+          &quot;telas&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          }
+        }
+      }
+    },
+    &quot;textos&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;propertyNames&quot;: {
+        &quot;pattern&quot;: &quot;^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)*$&quot;
+      },
+      &quot;additionalProperties&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/texto&quot;
+      }
+    }
+  },
+  &quot;$defs&quot;: {
+    &quot;idioma&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[a-z]{2}-[A-Z]{2}$&quot;
+    },
+    &quot;destino&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [
+        &quot;plataforma&quot;
+      ],
+      &quot;properties&quot;: {
+        &quot;plataforma&quot;: {
+          &quot;enum&quot;: [</pre><div class='small muted'>… 90 linha(s) a mais.</div></details></li></ul><details open><summary>Descrição do artefato (README)</summary><div class="small muted">Fonte: <a href="../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/README.md" target="_blank">01-requisitos-funcionais/_artefatos/catalogo-de-textos/README.md</a></div><div class="doc"><h2>Catálogo de textos dos apps</h2>
+<p>Uma fonte para todos os textos visíveis ao usuário nos apps frontend (Android, iOS e web-app) e para as suas traduções: <strong>en-US</strong> (idioma primário) e <strong>pt-BR</strong>. Os recursos de cada plataforma são gerados a partir de <a href="../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json" target="_blank" rel="noopener"><code>catalogo-de-textos.json</code></a> e não se editam à mão. Pedido na revisão r01 do módulo 03 (<code>SAU-P-17</code>): "padronizar todas as strings usadas nas apps frontend derivando desse catálogo único, também centralizando a tradução".</p>
+<p>Hoje o catálogo cobre o que já está implementado: identidade e família (módulo 01), o shell e a navegação de cada app e as telas esqueleto dos módulos ainda não implementados. A landing page e o web-admin-app ainda têm os textos no próprio código (próximos passos, abaixo).</p>
+<h3>Formato</h3>
+<pre class="code lang-jsonc"><code>&quot;textos&quot;: {
+  &quot;family.metaAdult&quot;: {
+    &quot;en-US&quot;: &quot;Google account · {role}&quot;,
+    &quot;pt-BR&quot;: &quot;Conta Google · {role}&quot;,
+    &quot;parametros&quot;: [&quot;role&quot;],
+    &quot;destinos&quot;: [&quot;android:family&quot;, &quot;ios:family&quot;, &quot;web:family&quot;]
+  },
+  &quot;adult.leaveItems&quot;: {                       // lista: itens de um diálogo
+    &quot;en-US&quot;: [&quot;You lose access…&quot;, &quot;…&quot;],
+    &quot;pt-BR&quot;: [&quot;Você perde o acesso…&quot;, &quot;…&quot;],
+    &quot;destinos&quot;: [&quot;android:family&quot;, &quot;ios:family&quot;, &quot;web:family&quot;]
+  }
+}</code></pre>
+<div class='tw'><table><thead><tr><th>Campo</th><th>O que é</th></tr></thead><tbody><tr><td>id (chave do objeto)</td><td><code>&lt;grupo&gt;.&lt;nome&gt;</code> em camelCase, em inglês. O grupo (primeiro segmento) está descrito em <code>grupos</code>, com as capacidades e telas de onde vem</td></tr><tr><td><code>en-US</code>, <code>pt-BR</code></td><td>O texto em cada idioma. Texto ou lista de textos do mesmo tamanho nos dois</td></tr><tr><td><code>parametros</code></td><td><code>{nome}</code> no texto, na ordem da chamada. <code>nome:number</code> só muda o tipo no web-app</td></tr><tr><td><code>destinos</code></td><td><code>&lt;plataforma&gt;:&lt;módulo&gt;</code> onde o texto é gerado (lista em <code>destinos</code> no topo do arquivo)</td></tr><tr><td><code>chaves</code></td><td>Só quando a chave no destino não é a derivada do id (ex.: <code>{&quot;web:account&quot;: &quot;start.retry&quot;}</code>)</td></tr><tr><td><code>nota</code></td><td>Contexto para quem traduz ou revisa</td></tr></tbody></table></div>
+<p>O <a href="../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.schema.json" target="_blank" rel="noopener">JSON Schema</a> descreve o formato completo.</p>
+<h3>O que é gerado</h3>
+<div class='tw'><table><thead><tr><th>Plataforma</th><th>Arquivo</th><th>Chave</th><th>Parâmetro</th></tr></thead><tbody><tr><td>Android</td><td><code>&lt;módulo&gt;/src/main/res/values/strings.xml</code> (en-US) e <code>values-pt/strings.xml</code> (pt-BR)</td><td>id em snake_case (<code>family_meta_adult</code>); item de lista <code>&lt;base&gt;_item&lt;n&gt;</code></td><td><code>%1$s</code>, <code>%2$s</code>…</td></tr><tr><td>iOS</td><td><code>Strings.swift</code> do pacote (<code>enum T</code>; <code>A</code> em Account; <code>AppText</code> no app)</td><td>chave Android em camelCase (<code>familyMetaAdult</code>)</td><td>função <code>(_ role: String)</code></td></tr><tr><td>web-app</td><td><code>texts.generated.ts</code> do módulo ou do shell (<code>PT_BR</code>, <code>EN_US</code>, tipo <code>Texts</code>)</td><td>o id como caminho (<code>t.family.metaAdult</code>)</td><td>função <code>(role: string) =&gt;</code></td></tr></tbody></table></div>
+<p>No web-app, o <code>texts.ts</code> de cada módulo só escolhe o idioma (<code>localized</code>, segue o <code>&lt;html lang&gt;</code>). O da família também monta os dois textos que escolhem uma variante em tempo de execução (<code>dependent.linkedBody</code> e <code>adult.deleteFamilyItems</code>).</p>
+<h3>Como mudar um texto</h3>
+<ol><li>Edite <code>catalogo-de-textos.json</code>: o texto nos <strong>dois</strong> idiomas, os parâmetros e os destinos. Texto novo de tela vem do protótipo aprovado em <code>05-design/telas/3-aprovado/</code>.</li><li>Gere e confira (da raiz do repositório):</li></ol>
+<pre class="code lang-bash"><code>   python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py gerar
+   python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py verificar</code></pre>
+<ol><li>Faça commit do catálogo junto com os arquivos gerados. <code>verificar</code> falha se faltar um idioma, se os parâmetros divergirem entre idiomas, se uma chave se repetir num destino ou se algum arquivo gerado estiver diferente do catálogo.</li></ol>
+<p><code>status</code> lista quantos textos cada destino tem e os textos iguais com ids diferentes.</p>
+<h3>Divergências encontradas na migração</h3>
+<p>O catálogo nasceu dos textos que já estavam nos apps (branch de en-US e pt-BR), sem mudar o que a pessoa vê, com uma exceção:</p>
+<ul><li><strong>Aba e título de Treinos no Android em pt-BR:</strong> eram "Exercícios" (com en-US "Workouts"), enquanto o iOS e o web-app usam "Treinos". Passaram a "Treinos" (<code>nav.workouts</code>).</li></ul>
+<p>Ficaram como estão, para decisão:</p>
+<ul><li>O web-app quebra alguns textos em pedaços para pôr um link ou um nome em negrito no meio (<code>add.dependentWarningBodyLead</code>, <code>accept.leadPrefix</code>, <code>accept.linkLeadPrefix</code>, <code>accept.legalParts</code>, <code>common.youSuffix</code>); Android e iOS usam a frase inteira. O ideal é uma frase só, com marcação para o trecho destacado.</li><li>Textos com a mesma redação em mais de um id (26 grupos, ex.: <code>profile.deleteTitle</code> e <code>adult.deleteTitle</code>). Alguns são o mesmo texto em telas diferentes e podem continuar separados; outros podem virar um só (<code>status</code> lista todos).</li><li>Itens de diálogo diferentes entre plataformas: <code>adult.deleteFamilyItems</code> e <code>accept.switchItems</code> têm mais itens no web-app do que no Android e no iOS.</li><li><code>add.adultNoteBodyCopyLink</code> (web, "Você copia o link…") e <code>add.adultNoteBody</code> (apps, "Você envia o link…"): o web-app copia o link, os apps abrem o compartilhamento do sistema.</li><li>Telas esqueleto: o web-app mostra "(esqueleto)" no texto e o iOS não; os textos saem quando as telas forem implementadas.</li></ul>
+<h3>Próximos passos</h3>
+<ul><li>Landing page (<code>codigo/apps/landing-page</code>): migrar os textos de <code>src/modules/*/domain</code> para o catálogo (destinos <code>web:landing-*</code>).</li><li>web-admin-app: hoje só em pt-BR.</li><li>Rodar <code>verificar</code> na CI e no hook de pre-commit quando os workflows de verificação forem criados (ADR-0036).</li><li>Módulo 03 (treinos): os textos das telas aprovadas entram no catálogo quando forem implementados; o catálogo de exercícios (ART-EXERCICIOS) guarda os nomes dos exercícios.</li></ul></div></details><div class="prev">Última decisão: <strong>aprovação invalidada (conteúdo alterado depois de aprovado)</strong> na rodada 2026-12-10-r03 por Guilherme Titschkoski (2026-12-11) — <strong>o conteúdo mudou desde então</strong><br>Feedback: aprovação de 2026-12-10-r03 invalidada por alteração</div></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-ART_catalogo-de-textos" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-ART_catalogo-de-textos" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-ART_catalogo-de-textos" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><h2 id="sec-PQ">Perguntas em aberto</h2><details class="resolvidos" id="res-PQ"><summary>Já aprovados ou decididos: 9 (não pedem nova decisão; voltam só se o conteúdo mudar)</summary><div class="tw"><table><tbody><tr id="i-PQ_INI-P-01"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-01</strong> — Quais são os primeiros passos e quando somem?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-02"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-02</strong> — Que avisos que pedem ação o Início mostra, e em que ordem, se houver mais de um?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-03"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-03</strong> — A próxima refeição mostra o horário? O cardápio hoje não tem horário de refeição</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-04"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-04</strong> — O Início mostra &quot;Módulos da família&quot; com os módulos futuros &quot;em breve&quot;, como no protótipo?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-05"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-05</strong> — Sem conexão, o Início mostra o último conteúdo carregado?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-06"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-06</strong> — O avatar no topo leva aonde?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-07"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-07</strong> — Um aviso dispensado volta? Quando?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-08"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-08</strong> — Como se chama a refeição de 22h01 a 4h, e ela entra no cardápio? O cardápio hoje tem só café da manhã, almoço, lanche e jantar (`RN-ALI-CARDAPIO-003`)</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-09"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-09</strong> — Quais são os atalhos padrão do Início e quantos cabem?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr></tbody></table></div></details><h2 id="sec-ADR">ADRs relacionados</h2><section class="item" id="i-ADR_ADR-0042" data-key="ADR:ADR-0042" data-hash="9a65e9cabe7b5052" data-tipo="ADR" data-id="ADR-0042" data-titulo="Offline first para exibir, online first para agir" data-alterado="1"><header><span class="pill rose">ADR</span><h3>ADR-0042 — Offline first para exibir, online first para agir</h3><span class="pill na">doc: proposto</span></header><div class="ibody"><div class="small muted">Por que está aqui: matriz: RF-INI-ATALHO-001; matriz: RF-INI-ATALHO-002; matriz: RF-INI-ATALHO-003; matriz: RF-INI-PASSOS-001; matriz: RF-INI-PASSOS-002; matriz: RF-INI-PASSOS-003</div><div class="rel"><a class="pill brand" href="#i-RF_RF-INI-ATALHO-001">ATALHO-001</a><a class="pill brand" href="#i-RF_RF-INI-ATALHO-002">ATALHO-002</a><a class="pill brand" href="#i-RF_RF-INI-ATALHO-003">ATALHO-003</a><a class="pill brand" href="#i-RF_RF-INI-PASSOS-001">PASSOS-001</a><a class="pill brand" href="#i-RF_RF-INI-PASSOS-002">PASSOS-002</a><a class="pill brand" href="#i-RF_RF-INI-PASSOS-003">PASSOS-003</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-001">RESUMO-001</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-002">RESUMO-002</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-003">RESUMO-003</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-004">RESUMO-004</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-007">RESUMO-007</a></div><details><summary>Texto do ADR</summary><div class="small muted">Fonte: <a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md" target="_blank">03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md</a></div><div class="doc"><h2>ADR-0042 — Offline first para exibir, online first para agir</h2>
+<h3>Contexto</h3>
+<ul><li>Na revisão r01 do módulo <code>07-inicio</code> (2026-12-10), o responsável aprovou a INI-P-05 (o Início mostra o último conteúdo carregado quando está sem conexão) e pediu um ADR para o <strong>armazenamento e o carregamento</strong> do Início, "talvez expandindo para toda a app". A regra dada: <strong>a app segue o padrão offline first para exibir informações do usuário e online first para executar ações; se o usuário fica offline, a experiência degrada, mas a app continua usável</strong>.</li><li><code>RNF-DISP-007</code> (proposto) já pede "dados recentes em cache legíveis offline; escritas enfileiradas ou erro claro", sem dizer qual dos dois.</li><li>O ADR-0038 (armazenamento local nos apps, aprovado na branch do módulo 03, PR 14, ainda não mergeado) define <strong>onde</strong> e <strong>com que proteção</strong> cada classe de dado fica no aparelho: credenciais, preferências, cache de leitura, trabalho em andamento e fila de envio. Este ADR define <strong>quando</strong> se lê do aparelho e quando uma ação pode acontecer sem rede. Os dois se complementam.</li></ul>
+<h3>Decisão</h3>
+<h4>1. Exibir: offline first</h4>
+<ul><li>Toda tela que mostra dados do usuário ou da família <strong>abre com o que está guardado no aparelho</strong> (cache de leitura) e atualiza em segundo plano: <em>stale-while-revalidate</em>. O membro nunca espera a rede para ver algo que já viu.</li><li>Sem conexão, a tela mostra o conteúdo guardado com a indicação da hora ("Sem conexão, mostrando dados de {hora}"). Uma parte sem cache mostra o próprio estado vazio ou de erro, sem derrubar o resto da tela (ex.: cartões do Início, <code>RN-INI-RESUMO-007</code>).</li><li>O cache de leitura segue as regras de proteção, expiração e limpeza do ADR-0038 (dono, apagado ao sair da conta ou da família).</li><li><strong>Atualizar sob demanda (pull-to-refresh):</strong> toda tela que mostra dados do usuário ou da família deixa o membro forçar a atualização, para quando suspeita de algo desatualizado. No celular é o gesto de puxar a lista para baixo; em telas largas (a partir de <code>expanded</code>, ADR-0028) há também o botão "Atualizar" na barra do topo. A atualização forçada ignora a idade do cache, mostra um indicador enquanto busca e, se falhar, mantém o conteúdo guardado com o aviso da hora. Telas que só registram trabalho em andamento (ex.: execução do treino) não têm o gesto. Requisito: <code>RF-APP-DADOS-002</code> (<a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/README.md" target="_blank" rel="noopener"><code>dados-e-conexao</code></a>).</li><li><strong>web-app:</strong> o cache de leitura fica em memória durante a sessão da aba (regra do <code>web-app</code> de não persistir dados sensíveis no navegador, mantida pelo ADR-0038). Na web, "offline first" vale enquanto a aba está aberta; recarregar sem rede mostra o estado sem conexão.</li></ul>
+<h4>2. Agir: online first</h4>
+<ul><li>Ações que <strong>mudam dados da família ou de outro membro</strong> (aprovar cardápio, convidar, criar ou excluir receita, alterar treino de outro membro) <strong>exigem conexão</strong>. Sem rede, a ação fica indisponível com a mensagem "Sem conexão. Tente quando estiver online"; nada é enfileirado para depois.</li><li>Exceções, que valem na hora no aparelho e são enviadas quando a conexão volta (fila de envio do ADR-0038, com chave de idempotência):</li></ul>
+<ol><li><strong>Preferências do próprio membro</strong>: dispensar aviso ou primeiros passos, ordem da navegação, atalhos do Início, idioma, tema. Conflito entre aparelhos: vale a mais recente.</li><li><strong>Trabalho em andamento</strong> que o requisito do módulo já permite offline (ex.: séries da sessão de treino em andamento, <code>RN-SAU-EXECUCAO-010</code> no PR 14).</li></ol>
+<ul><li>Uma exceção nova precisa de requisito no módulo dono e de mudança neste ADR.</li></ul>
+<h4>3. Onde fica o código</h4>
+<ul><li>Repositórios dos módulos de domínio leem primeiro do cache (<code>core:storage</code> no Android, <code>MFPStorage</code> no iOS, cache do TanStack Query no <code>web-app</code>) e expõem um estado com a idade do dado. O estado de conectividade vem de <code>core:networking</code> (Android), do pacote de rede do <code>Core</code> (iOS) e de <code>@mfp/web-networking</code> (web) (<a href="../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md" target="_blank" rel="noopener"><code>09-modulos-e-camadas</code></a>).</li></ul>
+<h3>Alternativas consideradas</h3>
+<div class='tw'><table><thead><tr><th>Opção</th><th>Prós</th><th>Contras</th></tr></thead><tbody><tr><td><strong>Offline first para exibir, online first para agir</strong> (escolhida)</td><td>Abertura instantânea; sem conflito de escrita em dados compartilhados da família; simples de testar</td><td>Ações ficam indisponíveis sem rede</td></tr><tr><td>Offline first completo (escritas enfileiradas)</td><td>Funciona tudo sem rede</td><td>Conflitos em dados compartilhados (dois adultos editam o mesmo cardápio); resolução complexa; contraria a regra do responsável</td></tr><tr><td>Online first para tudo</td><td>Mais simples</td><td>Tela vazia sem rede; abertura lenta; contraria <code>RNF-DISP-007</code> e a INI-P-05</td></tr></tbody></table></div>
+<h3>Consequências</h3>
+<ul><li><code>RNF-DISP-007</code> fica respondido: leitura com cache; escrita com erro claro, salvo as exceções do item 2.</li><li>Todo módulo com tela precisa conhecer esta regra. Ela virou requisito genérico em <a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/README.md" target="_blank" rel="noopener"><code>00-compartilhado/capacidades/dados-e-conexao</code></a> (<code>RF-APP-DADOS-001</code> a <code>-005</code>), que lista as telas já definidas que passam a segui-la (módulos 01, 03 e 07).</li><li>Os protótipos aprovados dessas telas ainda não mostram o pull-to-refresh nem o botão "Atualizar": precisam de revisão de design (não foram editados para não invalidar a aprovação).</li><li>Testes: cada tela com dados é testada com rede desligada (cache presente e ausente) e cada ação com rede desligada (indisponível ou enfileirada, conforme o item 2).</li><li>O componente de aviso de "sem conexão" precisa de desenho no design system.</li></ul>
+<h3>Perguntas</h3>
+<ol><li>~~Expandir para um requisito genérico em <code>00-compartilhado</code>?~~ Feito na revisão r02: capacidade <code>dados-e-conexao</code>.</li><li>Alternativa ao gesto no desktop: botão "Atualizar" na barra do topo a partir de <code>expanded</code> (APP-P-09, decidido em 2026-12-10).</li><li>Aviso de dado antigo só sem conexão ou após falha, sem aviso por idade com rede (APP-P-10, decidido em 2026-12-10).</li></ol></div></details><div class="prev">Última decisão: <strong>rejeitado</strong> na rodada 2026-12-10-r02 por Guilherme (2026-12-10) — <strong>o conteúdo mudou desde então</strong><br>Feedback: seguir definiçao no ADR no 00-compartilhado</div></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-ADR_ADR-0042" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-ADR_ADR-0042" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-ADR_ADR-0042" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><details class="resolvidos" id="res-ADR"><summary>Já aprovados ou decididos: 2 (não pedem nova decisão; voltam só se o conteúdo mudar)</summary><div class="tw"><table><tbody><tr id="i-ADR_ADR-0015"><td><span class="pill na">ADR</span></td><td><strong>ADR-0015</strong> — Identidade com Amazon Cognito, Google federado e claims de família</td><td><span class="pill ok">aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios</span></td><td class="small"><a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md" target="_blank">fonte</a></td></tr><tr id="i-ADR_ADR-0028"><td><span class="pill na">ADR</span></td><td><strong>ADR-0028</strong> — Layout adaptativo por classes de largura de janela</td><td><span class="pill ok">aprovado (status <code>aprovado</code> no documento)</span></td><td class="small"><a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0028-layout-adaptativo-por-classes-de-janela.md" target="_blank">fonte</a></td></tr></tbody></table></div></details></div></div><script type="application/json" id="meta">{"modulo": "07-inicio", "rodada": "2026-12-11-r04", "gerado_em": "2026-12-11T11:26:56", "revisor": "Guilherme"}</script><script>
+const META = JSON.parse(document.getElementById('meta').textContent);
+const KEY = 'mfp-revisao:' + META.modulo + ':' + META.rodada;
+const itens = [...document.querySelectorAll('section.item')];
+let st = {revisor: META.revisor || '', comentario_geral: '', itens: {}};
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) st = s; } catch (e) {}
+let semStorage = false;
+function salvar(){
+  st.salvo_em = new Date().toISOString();
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { semStorage = true; }
+  atualizar();
+}
+function aplicar(sec){
+  const k = sec.dataset.key, d = st.itens[k] || {};
+  const v = d.decisao || 'pendente';
+  sec.querySelectorAll('input[type=radio]').forEach(r => { r.checked = (r.value === v); r.closest('label').className = 'opt' + (r.checked && v !== 'pendente' ? ' sel-' + v : ''); });
+  sec.querySelector('textarea').value = d.feedback || '';
+  sec.classList.remove('dec-aprovado', 'dec-rejeitado');
+  if (v !== 'pendente') sec.classList.add('dec-' + v);
+  const dot = document.querySelector('nav.side a[href="#' + CSS.escape(sec.id) + '"] .d');
+  if (dot) dot.className = 'd ' + (v !== 'pendente' ? v : '');
+}
+itens.forEach(sec => {
+  sec.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', () => {
+    const k = sec.dataset.key; st.itens[k] = st.itens[k] || {}; st.itens[k].decisao = r.value; aplicar(sec); salvar();
+  }));
+  sec.querySelector('textarea').addEventListener('input', e => {
+    const k = sec.dataset.key; st.itens[k] = st.itens[k] || {}; st.itens[k].feedback = e.target.value; salvar();
+  });
+  aplicar(sec);
+});
+const rev = document.getElementById('revisor'); rev.value = st.revisor || ''; rev.addEventListener('input', e => { st.revisor = e.target.value; salvar(); });
+const cg = document.getElementById('comentario'); cg.value = st.comentario_geral || ''; cg.addEventListener('input', e => { st.comentario_geral = e.target.value; salvar(); });
+function atualizar(){
+  let a = 0, r = 0; itens.forEach(s => { const d = (st.itens[s.dataset.key] || {}).decisao; if (d === 'aprovado') a++; else if (d === 'rejeitado') r++; });
+  const t = itens.length;
+  document.getElementById('progtxt').textContent = `${a} aprovados · ${r} rejeitados · ${t - a - r} pendentes de ${t}`;
+  document.getElementById('pa').style.width = (100 * a / t) + '%'; document.getElementById('pr').style.width = (100 * r / t) + '%';
+  document.getElementById('salvo').textContent = semStorage ? 'este navegador não guarda as decisões: exporte antes de fechar' :
+    (st.salvo_em ? 'salvo no navegador ' + new Date(st.salvo_em).toLocaleTimeString() : '');
+}
+atualizar();
+function filtrar(){
+  const tipo = document.getElementById('ftipo').value, dec = document.getElementById('fdec').value, q = document.getElementById('fq').value.toLowerCase();
+  itens.forEach(s => {
+    const d = (st.itens[s.dataset.key] || {}).decisao || 'pendente';
+    const ok = (!tipo || s.dataset.tipo === tipo) && (!dec || d === dec || (dec === 'alterado' && s.dataset.alterado === '1')) && (!q || s.textContent.toLowerCase().includes(q));
+    s.classList.toggle('hide', !ok);
+  });
+}
+['ftipo','fdec'].forEach(id => document.getElementById(id).addEventListener('change', filtrar));
+document.getElementById('fq').addEventListener('input', filtrar);
+function exportar(){
+  const out = {formato: 'mfp-revisao/1', modulo: META.modulo, rodada: META.rodada, gerado_em: META.gerado_em, exportado_em: new Date().toISOString(),
+    revisor: st.revisor || '', comentario_geral: st.comentario_geral || '', itens: {}};
+  itens.forEach(s => { const d = st.itens[s.dataset.key]; if (d && ((d.decisao && d.decisao !== 'pendente') || (d.feedback || '').trim()))
+    out.itens[s.dataset.key] = {decisao: d.decisao || 'pendente', feedback: (d.feedback || '').trim(), hash: s.dataset.hash, tipo: s.dataset.tipo, id: s.dataset.id, titulo: s.dataset.titulo}; });
+  return out;
+}
+document.getElementById('bexp').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(exportar(), null, 2)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'decisoes.json'; a.click();
+});
+document.getElementById('bcopy').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(JSON.stringify(exportar(), null, 2)); alert('JSON das decisões copiado.');
+});
+document.getElementById('bimp').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return; const j = JSON.parse(await f.text());
+  st.revisor = j.revisor || st.revisor; st.comentario_geral = j.comentario_geral || st.comentario_geral;
+  Object.entries(j.itens || {}).forEach(([k, v]) => st.itens[k] = {decisao: v.decisao, feedback: v.feedback}); itens.forEach(aplicar); salvar();
+  rev.value = st.revisor; cg.value = st.comentario_geral;
+});
+document.getElementById('blimpar').addEventListener('click', () => { if (confirm('Apagar todas as decisões desta rodada salvas no navegador?')) { st = {revisor: st.revisor, comentario_geral: '', itens: {}}; itens.forEach(aplicar); salvar(); cg.value=''; }});
+const comSize = (url, fr) => { const box = fr.parentElement; if (!box.classList.contains('proto')) return url;
+  return url + (url.indexOf('?') < 0 ? '?' : '&') + 'size=' + (box.dataset.size || 'compact'); };
+const ajustar = (fr) => { const box = fr.parentElement; if (!box.classList.contains('proto')) return;
+  const w = +(box.dataset.w || 390), h = +(box.dataset.h || 844) + 260, sc = Math.min(1, box.clientWidth / w);
+  fr.style.width = w + 'px'; fr.style.height = h + 'px'; fr.style.transform = 'scale(' + sc + ')'; box.style.height = (h * sc) + 'px'; };
+document.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => {
+  const fr = b.closest('.ibody').querySelector('iframe'); fr.src = comSize(b.dataset.src, fr); fr.dataset.cur = b.dataset.src;
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+}));
+document.querySelectorAll('[data-size]').forEach(b => { if (b.tagName !== 'BUTTON') return; b.addEventListener('click', () => {
+  const fr = b.closest('.ibody').querySelector('iframe'), box = fr.parentElement;
+  box.dataset.size = b.dataset.size; box.dataset.w = b.dataset.w; box.dataset.h = b.dataset.h;
+  fr.src = comSize(fr.dataset.cur || fr.dataset.base, fr); ajustar(fr);
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+}); });
+function abrirAlvo(){ const id = decodeURIComponent(location.hash.slice(1)); const el = id && document.getElementById(id);
+  if (el){ const d = el.closest('details'); if (d && !d.open){ d.open = true; el.scrollIntoView(); } } }
+window.addEventListener('hashchange', abrirAlvo); abrirAlvo();
+window.addEventListener('resize', () => document.querySelectorAll('.frame.proto iframe').forEach(ajustar));
+document.querySelectorAll('details.lazy').forEach(d => d.addEventListener('toggle', () => {
+  const fr = d.querySelector('iframe'); if (d.open && fr && !fr.src) { fr.src = fr.dataset.src; ajustar(fr); }
+}));
+</script></body></html>

@@ -48,9 +48,9 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-APP-NAV-003 | Trocar de destino sem perder o lugar | apps | — | RNF-USAB-010 | ADR-0028 | n/p | NI |
 | RF-APP-NAV-004 | Destino atual visível e anunciado | apps | — | RNF-USAB-001, RNF-USAB-004, RNF-USAB-005, RNF-USAB-006, RNF-USAB-009 | ADR-0028 | TabBar, NavigationRail (estados) | NI |
 | RF-APP-NAV-005 | Onde a navegação aparece e onde some | apps | — | RNF-USAB-007 | ADR-0028 | 1 Login, 2 CriarFamilia, 4 Convite, 7 PerfilAdulto, 8 Dependente | NI |
-| RF-APP-NAV-006 | Selo de atenção num destino | apps | — | RNF-USAB-006, RNF-USAB-008 | — | TabBar (variante com selo) | NI |
+| RF-APP-NAV-006 | Selo de atenção num destino | apps | — | RNF-USAB-006, RNF-USAB-008 | ADR-0028, ADR-0026 | TabBar (variante com selo) | NI |
 | RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | apps | — | RNF-USAB-010 | ADR-0028 | Saúde: TreinosPlano, Objetivos, Progresso (módulo 03) | NI |
-| RF-APP-NAV-008 | Mesma navegação para o dependente | apps | — | — | — | 13 InicioDependente `familia` | NI |
+| RF-APP-NAV-008 | Mesma navegação para o dependente | apps | — | — | ADR-0028, ADR-0015 | 13 InicioDependente `familia` | NI |
 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | and, web | — | RNF-I18N-010, RNF-MANUT-015 | ADR-0032 | n/p | NI |
 | RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
 | RF-APP-DADOS-001 | Abrir com dados guardados e atualizar sozinho | apps | — | RNF-DISP-007 | ADR-0042 | Telas com dados dos módulos 01, 03 e 07 | NI |
@@ -100,7 +100,7 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | and, ios, id-fam | CMD-CreateAccountLinkInvite, EVT-AccountLinkedToMember | RNF-PRIV-003 | ADR-0015, ADR-0023 | 8 `semConta`, `vinculoPendente`, `vinculada` | EA 3/9 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-004.md)) |
 | RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | and, ios, id-fam, agente | autorização `dependent` em todos os contratos | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | 13 InicioDependente `inicio`, `familia`, `editarMeta`, `semPermissao` | EA 4/12 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-005.md)) |
 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | and, ios, web, id-fam | CMD-UnlinkAccountFromMember, EVT-AccountUnlinkedFromMember | RNF-PRIV-003 | ADR-0015 | 8 `confirmarDesvincular` | AUT 4/4 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-006.md)) |
-| RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | and, ios, web, id-fam | CMD-ConvertDependentToAdult, EVT-DependentConvertedToAdult | RNF-PRIV-003 | — | 8 `vinculada`, `confirmarConverter`; aviso em `semConta` | EA 9/12 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-007.md)) |
+| RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | and, ios, web, id-fam | CMD-ConvertDependentToAdult, EVT-DependentConvertedToAdult | RNF-PRIV-003 | ADR-0018, ADR-0015 | 8 `vinculada`, `confirmarConverter`; aviso em `semConta` | EA 9/12 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-007.md)) |
 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | and, ios, web, id-fam | QRY-GetMemberProfile | RNF-PRIV-004 | ADR-0020 | 7 | AUT 8/8 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-008.md)) |
 | RF-IDF-MEMBRO-009 | Editar nome de exibição | and, ios, web, id-fam | CMD-UpdateMemberProfile, EVT-MemberProfileUpdated | RNF-CQRS-SEG-001 | ADR-0018 | 7 `editarNome`; 8 `editarNome`; 6 `corrigirNome` | EA 6/12 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-009.md)) |
 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | id-fam, agente, apps | autorização em todos os CMD/QRY | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-004 | ADR-0017 | 3 `membro` (sem Adicionar, sem pendentes); 7 `membroVeOutro` (sem ações) | EA 6/12 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-010.md)) |
@@ -227,7 +227,7 @@ Contratos: `servico-alimentacao` ainda **não tem catálogo** em `03-arquitetura
 | RF-ALI-CARDAPIO-006 | Gerar de novo, substituindo o cardápio existente | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` | RNF-DESEMP-008, RNF-AGENTE-SEG-002 | ADR-0017 | n/p | NI |
 | RF-ALI-CARDAPIO-007 | Gerar com preferências pontuais | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` (opções) | RNF-DESEMP-008 | ADR-0017 | P0 Assistente | NI |
 | RF-ALI-CARDAPIO-008 | Navegar entre semanas e consultar semanas passadas | and, ios, web, ali, agente | pendente (cat. ali); `get_weekly_menu` | RNF-CQRS-DESEMP-001 | ADR-0020 | n/p | NI |
-| RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` | RNF-USAB-011 | — | n/p | NI |
+| RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` | RNF-USAB-011 | ADR-0018, ADR-0017 | n/p | NI |
 | RF-ALI-CARDAPIO-010 | Marcar uma refeição como sobra de outra [sugestão ALI-P-01] | and, ios, web, ali, agente | pendente (cat. ali); `update_menu_meal` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | and, ios, web, ali, agente | pendente (cat. ali); `get_weekly_menu(day)` | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020 | n/p | NI |
 
@@ -286,8 +286,8 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | and, ios, web, sau, agente | CMD-StartWorkoutSession, QRY-GetActiveWorkoutSession, EVT-WorkoutSessionStarted | RNF-USAB-010 | ADR-0018 | R1 ExecucaoTreino | NI |
 | RF-SAU-EXECUCAO-002 | Registrar série | and, ios, web, sau, agente | CMD-LogWorkoutSet | RNF-USAB-010, RNF-DISP-007 | ADR-0018 | R1 ExecucaoTreino | NI |
 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | and, ios, web, sau, agente | CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft | RNF-USAB-010 | ADR-0018 | R1 ExecucaoTreino | NI |
-| RF-SAU-EXECUCAO-004 | Timer de descanso | and, ios, web, sau, agente | sem contrato (timer no aparelho, ADR-0039) | RNF-USAB-010 | n/a | R1 ExecucaoTreino | NI |
-| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | and, ios, web, sau, agente | CMD-UpdateWorkoutSessionDraft | RNF-USAB-010 | n/a | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-004 | Timer de descanso | and, ios, web, sau, agente | sem contrato (timer no aparelho, ADR-0039) | RNF-USAB-010 | ADR-0039, ADR-0040 | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | and, ios, web, sau, agente | CMD-UpdateWorkoutSessionDraft | RNF-USAB-010 | ADR-0018, ADR-0038 | R1 ExecucaoTreino | NI |
 | RF-SAU-EXECUCAO-006 | Anotações da sessão | and, ios, web, sau, agente | CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft | RNF-CQRS-SEG-001 | ADR-0018 | R1 ExecucaoTreino | NI |
 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | and, ios, web, sau, agente | CMD-FinishWorkoutSession, QRY-GetWorkoutSessionSummary, QRY-ListPersonalRecords, EVT-WorkoutSessionCompleted | RNF-CQRS-CONS-001 | ADR-0020 | R1 ResumoTreino | NI |
 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | and, ios, web, sau, agente | CMD-DiscardWorkoutSession, CMD-FinishWorkoutSession, CMD-UpdateWorkout, EVT-WorkoutSessionCompleted, EVT-WorkoutSessionDiscarded | RNF-CQRS-DISP-001, RNF-AGENTE-SEG-007 | ADR-0017, ADR-0018 | R1 ResumoTreino | NI |
@@ -302,10 +302,10 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | and, ios, web, sau, agente | QRY-GetProgressHistory | RNF-CQRS-DESEMP-001, RNF-USAB-008 | ADR-0020 | R1 Progresso | NI |
 | RF-SAU-PROGRESSO-003 | Editar registro | and, ios, web, sau, agente | CMD-UpdateProgressEntry, EVT-ProgressEntryUpdated | RNF-CQRS-SEG-001 | ADR-0018 | R1 Progresso | NI |
 | RF-SAU-PROGRESSO-004 | Excluir registro | and, ios, web, sau, agente | CMD-DeleteProgressEntry, EVT-ProgressEntryDeleted | RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | R1 Progresso | NI |
-| RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | and, ios, web, sau, agente | CMD-RecordProgress, EVT-ProgressRecorded | RNF-PRIV-004 | — | R1 Progresso | NI |
+| RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | and, ios, web, sau, agente | CMD-RecordProgress, EVT-ProgressRecorded | RNF-PRIV-004 | ADR-0018, ADR-0019 | R1 Progresso | NI |
 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | and, ios, web, sau, agente | CMD-RecordProgress | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 Progresso | NI |
 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (3 ou 7 dobras, circunferências) | and, ios, web, sau, agente | CMD-DeleteBodyAssessment, CMD-RecordBodyAssessment, EVT-BodyAssessmentDeleted, EVT-BodyAssessmentRecorded, EVT-ProgressEntryDeleted, EVT-ProgressRecorded | RNF-PRIV-004, RNF-USAB-010 | ADR-0018 | R1 AvaliacaoCorporal | NI |
-| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | and, ios, web, sau, agente | CMD-RecordBodyAssessment, EVT-BodyAssessmentRecorded | RNF-PRIV-004 | — | R1 AvaliacaoCorporal | NI |
+| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | and, ios, web, sau, agente | CMD-RecordBodyAssessment, EVT-BodyAssessmentRecorded | RNF-PRIV-004 | ADR-0018, ADR-0019 | R1 AvaliacaoCorporal | NI |
 
 ### 1.5 Backoffice (`RF-BKO-*`)
 
@@ -357,33 +357,33 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 | RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | land, web | — | RNF-LANDING-USAB-001, RNF-LANDING-I18N-001 | ADR-0003 | LandingInicio (cabeçalho em todas) | AUT 12/12 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-001.md)) |
 | RF-LND-INICIO-002 | Proposta de valor e chamada principal (hero) | land | — | RNF-LANDING-DESEMP-001, RNF-LANDING-DESEMP-002 | ADR-0004, ADR-0027 | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-002.md)) |
 | RF-LND-INICIO-003 | Obter o app conforme o dispositivo | land, web | — | RNF-LANDING-USAB-001 | ADR-0003 | LandingInicio | AUT 14/14 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-003.md)) |
-| RF-LND-INICIO-004 | Como funciona em 3 passos | land | — | RNF-LANDING-SEO-001 | — | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-004.md)) |
-| RF-LND-INICIO-005 | Módulos do produto | land | — | RNF-LANDING-SEO-001 | — | LandingInicio | EA 4/4 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-005.md)) |
+| RF-LND-INICIO-004 | Como funciona em 3 passos | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-004.md)) |
+| RF-LND-INICIO-005 | Módulos do produto | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 4/4 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-005.md)) |
 | RF-LND-INICIO-006 | Destaque do assistente AI Native | land | — | RNF-LANDING-SEO-001 | ADR-0017 | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-006.md)) |
-| RF-LND-INICIO-007 | Privacidade e dependentes | land | — | RNF-PRIV-011, RNF-PRIV-016 | — | LandingInicio | EA 2/2 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-007.md)) |
-| RF-LND-INICIO-008 | Em breve: módulos futuros | land | — | RNF-LANDING-SEO-001 | — | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-008.md)) |
-| RF-LND-INICIO-009 | Perguntas frequentes | land | — | RNF-LANDING-DESEMP-002, RNF-LANDING-USAB-001 | — | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-009.md)) |
-| RF-LND-INICIO-010 | Chamada final | land | — | RNF-LANDING-USAB-001 | — | LandingInicio | EA 2/2 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-010.md)) |
-| RF-LND-INICIO-011 | Rodapé | land | — | RNF-PRIV-011, RNF-PRIV-014 | — | LandingInicio (rodapé em todas) | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-011.md)) |
+| RF-LND-INICIO-007 | Privacidade e dependentes | land | — | RNF-PRIV-011, RNF-PRIV-016 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 2/2 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-007.md)) |
+| RF-LND-INICIO-008 | Em breve: módulos futuros | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-008.md)) |
+| RF-LND-INICIO-009 | Perguntas frequentes | land | — | RNF-LANDING-DESEMP-002, RNF-LANDING-USAB-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-009.md)) |
+| RF-LND-INICIO-010 | Chamada final | land | — | RNF-LANDING-USAB-001 | ADR-0013 | LandingInicio | EA 2/2 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-010.md)) |
+| RF-LND-INICIO-011 | Rodapé | land | — | RNF-PRIV-011, RNF-PRIV-014 | ADR-0012, ADR-0003 | LandingInicio (rodapé em todas) | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-011.md)) |
 
 #### Recursos (`recursos`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
 | RF-LND-RECURSOS-001 | Página de recursos com seções por módulo | land | — | RNF-LANDING-SEO-001, RNF-LANDING-DESEMP-001 | ADR-0032 | LandingRecursos | EA 3/3 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-001.md)) |
-| RF-LND-RECURSOS-002 | Seção Família e convites | land | — | RNF-LANDING-SEO-001 | — | LandingRecursos | EA 1/1 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-002.md)) |
-| RF-LND-RECURSOS-003 | Seção Alimentação | land | — | RNF-LANDING-SEO-001 | — | LandingRecursos | EA 3/3 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-003.md)) |
-| RF-LND-RECURSOS-004 | Seção Saúde e exercícios | land | — | RNF-LANDING-SEO-001 | — | LandingRecursos | EA 3/3 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-004.md)) |
+| RF-LND-RECURSOS-002 | Seção Família e convites | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingRecursos | EA 1/1 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-002.md)) |
+| RF-LND-RECURSOS-003 | Seção Alimentação | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingRecursos | EA 3/3 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-003.md)) |
+| RF-LND-RECURSOS-004 | Seção Saúde e exercícios | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingRecursos | EA 3/3 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-004.md)) |
 | RF-LND-RECURSOS-005 | Seção Assistente | land | — | RNF-LANDING-SEO-001 | ADR-0017 | LandingRecursos | EA 3/3 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-005.md)) |
-| RF-LND-RECURSOS-006 | Chamada para obter o app no fim da página | land, web | — | RNF-LANDING-USAB-001 | — | LandingRecursos | AUT 4/4 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-006.md)) |
+| RF-LND-RECURSOS-006 | Chamada para obter o app no fim da página | land, web | — | RNF-LANDING-USAB-001 | ADR-0013 | LandingRecursos | AUT 4/4 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-006.md)) |
 
 #### Conteúdo legal (`conteudo-legal`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-LEGAL-001 | Política de privacidade pública | land, and, ios, web | — | RNF-PRIV-011, RNF-PRIV-015, RNF-LANDING-SEO-001 | — | LandingPrivacidade | AUT 20/20 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-001.md)) |
-| RF-LND-LEGAL-002 | Termos de uso públicos | land, and, ios, web | — | RNF-PRIV-011 | — | LandingPrivacidade (modelo) | AUT 9/9 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-002.md)) |
-| RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | land, id-fam | — | RNF-PRIV-011, RNF-I18N-003 | — | LandingPrivacidade | EA 6/6 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-003.md)) |
+| RF-LND-LEGAL-001 | Política de privacidade pública | land, and, ios, web | — | RNF-PRIV-011, RNF-PRIV-015, RNF-LANDING-SEO-001 | ADR-0021, ADR-0003 | LandingPrivacidade | AUT 20/20 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-001.md)) |
+| RF-LND-LEGAL-002 | Termos de uso públicos | land, and, ios, web | — | RNF-PRIV-011 | ADR-0021, ADR-0003 | LandingPrivacidade (modelo) | AUT 9/9 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-002.md)) |
+| RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | land, id-fam | — | RNF-PRIV-011, RNF-I18N-003 | ADR-0021, ADR-0018 | LandingPrivacidade | EA 6/6 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-003.md)) |
 | RF-LND-LEGAL-004 | Página pública de exclusão de conta | land, web | — (exclusão por CMD-DeleteUserAccount no web-app, RF-IDF-AUTH-010) | RNF-PRIV-006, RNF-PRIV-012 | ADR-0015 | LandingExcluirConta | AUT 10/10 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-004.md)) |
 | RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | land, and, ios, web | — | RNF-PRIV-011, RNF-LANDING-COMPAT-001, RNF-I18N-010 | ADR-0003 | n/p | AUT 12/12 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-005.md)) |
 
@@ -396,18 +396,18 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 | RF-LND-COOKIES-003 | Medição só depois do consentimento | land | — | RNF-OBS-009, RNF-PRIV-008, RNF-LANDING-PRIV-001, RNF-LANDING-MANUT-001 | ADR-0012, ADR-0014, ADR-0023 | LandingInicio (estado recusado) | EA 3/3 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-003.md)) |
 | RF-LND-COOKIES-004 | Rever a escolha pelo rodapé | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (painel de preferências) | EA 3/3 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-004.md)) |
 | RF-LND-COOKIES-005 | Escolha lembrada e renovada | land, web | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado preferencias) | AUT 6/6 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-005.md)) |
-| RF-LND-COOKIES-006 | Landing completa sem consentimento | land | — | RNF-PRIV-014, RNF-LANDING-ESCAL-001 | — | LandingInicio (estado recusado) | EA 1/1 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-006.md)) |
+| RF-LND-COOKIES-006 | Landing completa sem consentimento | land | — | RNF-PRIV-014, RNF-LANDING-ESCAL-001 | ADR-0012, ADR-0021 | LandingInicio (estado recusado) | EA 1/1 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-006.md)) |
 
 #### Idioma e região (`idioma-e-regiao`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-IDIOMA-001 | Todo o conteúdo em en-US e pt-BR | land | — | RNF-I18N-001, RNF-LANDING-I18N-001 | — | todas | EA 3/3 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-001.md)) |
-| RF-LND-IDIOMA-002 | Idioma da primeira visita | land | — | RNF-LANDING-I18N-001 | — | LandingInicio (estado sugestao-idioma) | EA 5/5 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-002.md)) |
-| RF-LND-IDIOMA-003 | Trocar o idioma na mesma página | land | — | RNF-LANDING-I18N-001 | — | todas (cabeçalho e rodapé) | EA 3/3 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-003.md)) |
+| RF-LND-IDIOMA-001 | Todo o conteúdo em en-US e pt-BR | land | — | RNF-I18N-001, RNF-LANDING-I18N-001 | ADR-0021, ADR-0003 | todas | EA 3/3 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-001.md)) |
+| RF-LND-IDIOMA-002 | Idioma da primeira visita | land | — | RNF-LANDING-I18N-001 | ADR-0003 | LandingInicio (estado sugestao-idioma) | EA 5/5 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-002.md)) |
+| RF-LND-IDIOMA-003 | Trocar o idioma na mesma página | land | — | RNF-LANDING-I18N-001 | ADR-0003 | todas (cabeçalho e rodapé) | EA 3/3 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-003.md)) |
 | RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores | land | — | RNF-LANDING-I18N-001, RNF-LANDING-SEO-001, RNF-I18N-010 | ADR-0003 | LandingInicio | EA 4/4 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-004.md)) |
-| RF-LND-IDIOMA-005 | Idioma levado ao app | land, web | — | RNF-I18N-001 | — | LandingInicio | AUT 2/2 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-005.md)) |
-| RF-LND-IDIOMA-006 | Selos das lojas e formatos por idioma | land | — | RNF-I18N-003 | — | LandingInicio, LandingPrivacidade | EA 2/2 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-006.md)) |
+| RF-LND-IDIOMA-005 | Idioma levado ao app | land, web | — | RNF-I18N-001 | ADR-0003, ADR-0032 | LandingInicio | AUT 2/2 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-005.md)) |
+| RF-LND-IDIOMA-006 | Selos das lojas e formatos por idioma | land | — | RNF-I18N-003 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio, LandingPrivacidade | EA 2/2 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-006.md)) |
 
 #### Lista de espera (`lista-de-espera`, hipótese)
 
@@ -435,20 +435,20 @@ O Início não tem contrato próprio: cada cartão usa as consultas do módulo d
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-PASSOS-001 | Sugerir os primeiros passos | apps | — (consultas dos módulos 01, 02 e 04) | RNF-USAB-010 | — | n/p | NI |
-| RF-INI-PASSOS-002 | Passo feito some da lista | apps | — (consultas dos módulos 01, 02 e 04) | RNF-USAB-010 | — | n/p | NI |
-| RF-INI-PASSOS-003 | Dispensar os primeiros passos | apps | — | RNF-USAB-010 | — | n/p | NI |
+| RF-INI-PASSOS-001 | Sugerir os primeiros passos | apps | — (consultas dos módulos 01, 02 e 04) | RNF-USAB-010 | ADR-0042 | n/p | NI |
+| RF-INI-PASSOS-002 | Passo feito some da lista | apps | — (consultas dos módulos 01, 02 e 04) | RNF-USAB-010 | ADR-0042 | n/p | NI |
+| RF-INI-PASSOS-003 | Dispensar os primeiros passos | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
 
 #### Resumo do dia (`resumo-do-dia`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-RESUMO-001 | Saudação com o nome e a data | apps | QRY-GetMyContext | RNF-I18N-010 | — | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | apps | pendente (cat. ali) | RNF-USAB-011 | — | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-003 | Próxima refeição da família | apps | pendente (cat. ali) | RNF-DESEMP-001 | — | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-004 | Próximo treino de quem está usando | apps | pendente (cat. sau) | RNF-DESEMP-001 | — | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-005 | Atalho para o assistente | apps | — | RNF-USAB-012 | — | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | apps | — | — | — | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-001 | Saudação com o nome e a data | apps | QRY-GetMyContext | RNF-I18N-010 | ADR-0042, ADR-0015 | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | apps | pendente (cat. ali) | RNF-USAB-011 | ADR-0042 | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-003 | Próxima refeição da família | apps | pendente (cat. ali) | RNF-DESEMP-001 | ADR-0042 | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-004 | Próximo treino de quem está usando | apps | pendente (cat. sau) | RNF-DESEMP-001 | ADR-0042 | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-005 | Atalho para o assistente | apps | — | RNF-USAB-012 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | apps | — | — | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | P0 Main.dc.html | NI |
 | RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | apps | — | RNF-USAB-011, RNF-DISP-007 | ADR-0042 | n/p | NI |
 | RF-INI-RESUMO-008 | Layout por tamanho de tela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | n/p | NI |
 
@@ -456,9 +456,9 @@ O Início não tem contrato próprio: cada cartão usa as consultas do módulo d
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-ATALHO-001 | Atalhos no Início | apps | — | RNF-USAB-010 | — | n/p | NI |
+| RF-INI-ATALHO-001 | Atalhos no Início | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
 | RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
-| RF-INI-ATALHO-003 | Atalhos padrão | apps | — | RNF-USAB-010 | — | n/p | NI |
+| RF-INI-ATALHO-003 | Atalhos padrão | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
 
 ## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
 
