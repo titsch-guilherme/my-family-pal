@@ -3123,6 +3123,14 @@
           "hash": "c245e18cce07c180"
         },
         {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e72db56ee8751372"
+        },
+        {
           "rodada": "",
           "data": "2026-12-11",
           "revisor": "",
@@ -3166,6 +3174,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f077822522bd4ad3"
+        },
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "234aa23a7130c69b"
         },
         {
           "rodada": "",
@@ -3316,6 +3332,14 @@
           "hash": "95474cacb955f42e"
         },
         {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ae4f16db0e6c5bc1"
+        },
+        {
           "rodada": "",
           "data": "2026-12-11",
           "revisor": "",
@@ -3398,6 +3422,14 @@
           "hash": "450bcbb1523d8417"
         },
         {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6a530bf60f8b36c7"
+        },
+        {
           "rodada": "",
           "data": "2026-12-11",
           "revisor": "",
@@ -3470,6 +3502,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "121f43ebed18001f"
+        },
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "733fcc3f37501418"
         },
         {
           "rodada": "",
@@ -3749,6 +3789,14 @@
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r03 (7ed6287a → 4cda9dd3)"
         },
         {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dd6ec2806665e71f"
+        },
+        {
           "rodada": "2026-12-11-r05",
           "data": "2026-12-11",
           "revisor": "Guilherme",
@@ -3821,7 +3869,11 @@
       "rodada": "2026-12-11-r04",
       "gerada_em": "2026-12-11T14:50:11",
       "itens": 115,
-      "registrada_em": null
+      "registrada_em": "2026-12-11T11:00:11",
+      "revisor": "Guilherme",
+      "aprovados": 6,
+      "rejeitados": 0,
+      "pendentes": 0
     },
     {
       "rodada": "2026-12-11-r05",
