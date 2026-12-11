@@ -1,0 +1,62 @@
+#!/bin/sh
+# Checks where a session is working and which local toolchains are present
+# (skill /iniciar-trabalho, AGENTS.md section 7, rule 14). Read-only.
+# Usage: sh 07-devops/ci-cd/_ferramentas/verificar_ambiente.sh [android|ios|web|servicos|docs]...
+MAIN_CLONE="/Users/jessicatitschkoski/projects/my-family-pal"
+TOOLS_DIR="$HOME/projects/.mfp-tools"
+fail=0
+
+ok()   { printf 'ok    %s\n' "$1"; }
+warn() { printf 'WARN  %s\n' "$1"; }
+err()  { printf 'ERROR %s\n' "$1"; fail=1; }
+
+top=$(git rev-parse --show-toplevel 2>/dev/null) || { err "not inside a git repository"; exit 1; }
+common=$(cd "$(git rev-parse --git-common-dir)" && pwd)
+if [ "$common" = "$MAIN_CLONE/.git" ]; then
+  ok "repository: main clone ($MAIN_CLONE)"
+else
+  err "repository is $common, not the main clone $MAIN_CLONE/.git (create a worktree there: git -C $MAIN_CLONE worktree add .claude/worktrees/<name> -b <branch> origin/<base>)"
+fi
+case "$top" in
+  "$MAIN_CLONE") warn "working in the main clone itself; use a worktree under $MAIN_CLONE/.claude/worktrees/<name> for thread work" ;;
+  "$MAIN_CLONE"/.claude/worktrees/*) ok "worktree: $top" ;;
+  *) err "working copy $top is outside $MAIN_CLONE/.claude/worktrees" ;;
+esac
+remote=$(git remote get-url origin 2>/dev/null)
+case "$remote" in
+  *titsch-guilherme/my-family-pal*) ok "origin: $remote" ;;
+  *) warn "origin is $remote (expected titsch-guilherme/my-family-pal)" ;;
+esac
+hooks=$(git config core.hooksPath)
+[ "$hooks" = ".githooks" ] && ok "pre-commit hook enabled" || warn "pre-commit hook off (enable: git config core.hooksPath .githooks)"
+
+has() { command -v "$1" >/dev/null 2>&1; }
+need() { if has "$1"; then ok "$1: $($1 $2 2>&1 | grep -v WARNING | head -1)"; else err "$1 missing ($3)"; fi; }
+
+need python3.14 --version "tools use python3.14; the system python3 (3.9) fails"
+for area in "$@"; do
+  case "$area" in
+    web|servicos)
+      need node --version "Node 26.14.0, see .nvmrc"
+      need pnpm --version "corepack enable"
+      if [ -d "$TOOLS_DIR/node_modules/playwright" ]; then ok "playwright in $TOOLS_DIR (NODE_PATH=$TOOLS_DIR/node_modules)"; else warn "playwright not in $TOOLS_DIR (mkdir -p $TOOLS_DIR && cd $TOOLS_DIR && npm i playwright && npx playwright install chromium)"; fi ;;
+    android)
+      need java -version "JDK 17"
+      sdk="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
+      [ -d "$sdk" ] && ok "Android SDK: $sdk" || err "Android SDK not found (set ANDROID_HOME or sdk.dir in codigo/apps/app-android/local.properties)"
+      need maestro --version "Maestro CLI for codigo/e2e-mobile"
+      if [ -d "$TOOLS_DIR/node_modules/playwright" ]; then ok "playwright in $TOOLS_DIR"; else warn "playwright not in $TOOLS_DIR (needed by comparar-design.cjs)"; fi ;;
+    ios)
+      need xcodebuild -version "Xcode"
+      need xcodegen --version "brew install xcodegen"
+      need maestro --version "Maestro CLI for codigo/e2e-mobile"
+      if [ -d "$TOOLS_DIR/node_modules/playwright" ]; then ok "playwright in $TOOLS_DIR"; else warn "playwright not in $TOOLS_DIR (needed by comparar-design.cjs)"; fi ;;
+    docs) : ;;
+    *) warn "unknown area: $area" ;;
+  esac
+done
+
+echo
+echo "Worktrees of the main clone:"
+git -C "$MAIN_CLONE" worktree list 2>/dev/null | sed 's/^/      /'
+exit $fail

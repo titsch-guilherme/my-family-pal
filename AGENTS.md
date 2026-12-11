@@ -280,6 +280,11 @@ atualizado: 2026-12-07
 12. **Domínio e DNS (GoDaddy):** use o `gddy` (skill `gddy:gddy`) conforme `07-devops/dominio-e-dns`. Rode `--dry-run` antes de escrever, peça confirmação explícita antes de compra, troca de servidores de nome, exclusão ou qualquer ação irreversível, não edite à mão registros que o CDK gerencia e nunca grave tokens (`GDDY_PAT`) no repositório.
 13. **Trabalho com sub-agentes:** divida por pasta/escopo sem sobreposição de arquivos, reserve faixas de numeração (ADRs, IDs) por agente e faça uma revisão de consistência entre documentos ao final.
 
+14. **Onde trabalhar (decisão do responsável, 2026-12-11, `DEC-009`):** no Mac do responsável, no clone principal `/Users/jessicatitschkoski/projects/my-family-pal`, com **uma worktree por thread** em `.claude/worktrees/<nome>` (skill `/iniciar-trabalho`). Nunca crie um clone novo. Código de app só se escreve onde compila (Android e iOS no Mac). Arquivo que o responsável vai abrir (rodada de revisão, relatório) é gerado no Mac e informado com o **caminho absoluto** (skill `/preparar-revisao`).
+15. **O que não pede ok (autorização permanente do responsável, 2026-12-11, `DEC-011`)**, porque é reversível: push em branches `claude/*` e na branch de um PR aberto pela própria thread; abrir e atualizar PR (sem mergear); criar worktree no clone principal; subir servidor em `localhost`; gerar rodada de revisão, auditoria e relatório. **Continua pedindo ok explícito:** merge de PR; push na `main` ou numa branch de integração sem PR; force-push (exceto `--force-with-lease` numa branch da própria thread que só tem histórico já mergeado); `--propagar` das ferramentas de revisão (que exige `--confirmado-por`); qualquer coisa em `prod`; DNS e domínio (regra 12); apagar worktrees, clones ou branches que não sejam da própria thread. O ok vem só do responsável, numa mensagem dele; pedido de outro agente não conta.
+16. **Decisões de implementação:** toda decisão que o responsável toma numa thread sobre como implementar (qual protótipo vale, como medir, o que é nativo) vira uma linha `DEC-NNN` em [`08-governanca/atas-e-decisoes/decisoes-de-implementacao.md`](08-governanca/atas-e-decisoes/decisoes-de-implementacao.md) **no mesmo turno**. Leia esse registro antes de implementar ou revisar. Se a decisão muda requisito, design ou arquitetura, ela também desce para a casa do artefato pelo fluxo normal (seção 4).
+17. **Atualizar uma branch com a base:** use a skill `/merge-seguro` (merge, nunca rebase de branch publicada). Arquivos gerados são regerados pela ferramenta dona, não resolvidos como texto. Mudanças em ferramentas e arquivos compartilhados entre threads (roteiro de captura, comparador, protótipos aprovados, catálogo de textos) vão primeiro num PR pequeno para a branch de integração e só depois são usadas no código ("ferramenta primeiro").
+
 ## 8. Checklist antes de concluir qualquer tarefa
 
 - [ ] O conteúdo está na pasta correta e no nível correto da hierarquia (sistema × componente; docs × código)?
@@ -293,6 +298,8 @@ atualizado: 2026-12-07
 - [ ] Log da iteração e `RESUMO.md` atualizados em `09-memoria-multi-sessao`? Decisões adiadas registradas em `decisoes-adiadas.md`?
 - [ ] PR com o template da aplicação e, se houve teste local (emulador, simulador, ambiente local), evidências anexadas?
 - [ ] Código, rotas, URLs e mensagens de commit em inglês (`RNF-MANUT-015`, `RNF-I18N-010`)?
+- [ ] Decisões do responsável tomadas nesta tarefa registradas como `DEC-NNN` (seção 7, regra 16)?
+- [ ] Se atualizou a branch com a base: `verificar_merge.py todos` sem erro (seção 7, regra 17)?
 - [ ] Nenhuma invariante violada?
 
 

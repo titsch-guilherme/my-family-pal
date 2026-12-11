@@ -312,6 +312,33 @@ Melhorias nas ferramentas que o responsável usa para revisar e acompanhar o pro
 
 Depende de: nada (pode começar já). Afeta: `10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py`, `estado.json` de todos os módulos, skills `revisar-requisito` e `auditar-requisito`.
 
+### EP-22 — Fluxo de implementação e entrega
+
+Propostas da [análise do vai e volta nos módulos 01 e 06](../atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md) (2026-12-11). Todas com status **proposto**: entram como trabalho quando o responsável aceitar (o merge do PR da análise aceita a lista; ele pode recusar item a item). A coluna "Seção" aponta o detalhe na análise.
+
+| Item | Prioridade | Esforço | Seção | Situação |
+|---|---|---|---|---|
+| **BKL-002 — Skill `implementar-rf`.** RF × plataforma de ponta a ponta no Mac: worktree, spec `em implementação`, playbook da plataforma, capturas, iteração até 95% pelos componentes do design system, G0 e PR | 8 | M | §2.1 | feito (skill; o template por stack segue em BKL-013) |
+| **BKL-003 — Skill `sincronizar-prototipo`.** RF mais novo que a tela vira atualização única do protótipo para as três plataformas, com consistência entre protótipos irmãos e rodada de reaprovação só com o que mudou | 6 | M | §2.1 | feito (skill; a checagem automática segue em BKL-007) |
+| **BKL-004 — Skill `preparar-revisao`.** Rodada gerada no Mac com caminho absoluto, servidor local e pacote standalone; `registrar` sem propagar; `--propagar` passa a exigir `--confirmado-por <mensagem ou data>` gravado no histórico | 4 | P | §2.1 | feito |
+| **BKL-005 — Skill `merge-seguro` e hook de pre-commit.** Arquivos gerados são regerados, não resolvidos como texto; checagem de marcadores, de aprovações perdidas e de PRs da base contidos; regra "ferramenta primeiro" para roteiro, comparador, protótipos e catálogo | 3 | P | §2.1 | feito |
+| **BKL-006 — Skill `iniciar-trabalho`.** Worktree no clone principal, conferência da toolchain do Mac e lista de worktrees para limpar | 13 | P | §2.1 | feito |
+| **BKL-007 — Impacto de RF na tela.** A aprovação da tela guarda o hash dos RFs citados; RF alterado deixa a tela "a atualizar" e a rodada traz os dois juntos | 7 | M | §2.2 | proposto |
+| **BKL-008 — Protótipo governante no front matter da tela.** `design_por_tamanho` e `design_por_plataforma` no README da tela; roteiro de captura e spec derivam dele | 5 | P | §2.2 | proposto |
+| **BKL-009 — Dados de exemplo canônicos.** `01-requisitos-funcionais/_artefatos/dados-de-exemplo.json` usado por protótipos, fakes, seed, Maestro e snapshots | 10 | P | §2.2 | proposto |
+| **BKL-010 — Todo elemento visível tem origem.** Marcação `data-rf`/`data-dec` nos protótipos e checagem de elemento órfão na auditoria de requisito | 16 | M | §2.2 | proposto |
+| **BKL-011 — Texto por chave do catálogo** no Gherkin e no protótipo, que passa a carregar o catálogo | 14 | M | §2.2 | proposto |
+| **BKL-012 — Exceções de plataforma declaradas.** Partes nativas permitidas por tela e tags `@android`/`@ios`/`@web` nos cenários; o roteiro marca essas capturas como `so_evidencia` | 11 | P | §2.2 | proposto |
+| **BKL-013 — Templates de spec por stack** (Compose, SwiftUI, React `web-app`, landing SSG, serviço Fastify) com mapa de elementos (componente, variante, props, chave de texto, dado de exemplo) e capturas esperadas | 9 | G | §2.3 | proposto |
+| **BKL-014 — Medidas do protótipo na spec.** Espaçamentos, alturas de linha, ancoragem e larguras por tamanho, extraídos do CSS do protótipo | 15 | M | §2.3 | proposto |
+| **BKL-015 — Autorização permanente do que é reversível.** `AGENTS.md` e allowlist em `.claude/settings.json`: push em `claude/*` e na branch do PR da thread, worktree no clone principal, servidor em `localhost`; merge, `main`, propagação, `prod` e DNS seguem pedindo ok | 1 | P | §2.4 | feito |
+| **BKL-016 — Perfis de dispositivo do comparador.** `dispositivos.json` com geometria medida de cada aparelho de referência; o comparador só lê dali | 12 | P | §2.4 | proposto |
+| **BKL-017 — Registro de decisões de implementação.** `08-governanca/atas-e-decisoes/decisoes-de-implementacao.md` (`DEC-NNN`), escrito no turno da decisão e lido pelas skills | 2 | P | §2.4 | feito |
+
+Em 2026-12-11 o responsável mandou seguir com as melhorias (iteração 29). Os itens marcados como feito estão no mesmo PR da análise. Os que seguem propostos mexem em ferramentas que só existem na branch de integração do módulo 01 (roteiro de captura, `comparar-design.cjs`, READMEs de tela aprovados): entram depois que ela chegar à `main` (ver o [log da iteração 29](../../09-memoria-multi-sessao/logs/2026-12-11-29-melhorias-ep-22.md)).
+
+Prioridade = ordem sugerida na análise (impacto sobre esforço). Esforço: P pequeno, M médio, G grande (sem estimativa em horas, como o resto do backlog). Depende de: nada para BKL-015 e BKL-017; BKL-002 depende de BKL-013; BKL-003 depende de BKL-007 e BKL-008; BKL-014 depende de BKL-010. Afeta: `.claude/skills`, `.claude/settings.json`, `AGENTS.md`, `10-revisoes-de-requisitos/_ferramentas`, `11-especificacoes/_ferramentas`, `06-qualidade/auditorias-de-desenvolvimento`, `05-design/telas`.
+
 ## Fases 1 e 2 (ainda sem backlog)
 
 As capacidades de `01-requisitos-funcionais/02-alimentacao` (`VIS-FASE-1`) e `01-requisitos-funcionais/03-saude-e-exercicios` (`VIS-FASE-2`), e a gestão do catálogo base em `05-backoffice`, já estão escritas em `rascunho`, mas dependem das perguntas PQ-107 a PQ-136 (e de PQ-018, PQ-019, PQ-028) do [registro](perguntas-em-aberto.md). Os épicos dessas fases entram aqui quando as sugestões forem confirmadas e os contratos dos serviços `servico-alimentacao` e `servico-saude` estiverem no catálogo de `03-arquitetura/01-sistema/03-cqrs-e-eventos`.
@@ -325,6 +352,7 @@ EP-01 ─► EP-02 ─► EP-03 ─► EP-04 ─► EP-05 ─► EP-06
                      └─► EP-10       EP-12 e EP-13 em paralelo
                                     EP-14 a EP-20 (iteração 07): ver a seção própria
                                     EP-21 (ferramentas) sem dependência
+                                    EP-22 (fluxo de implementação) sem dependência
 ```
 
 ## Perguntas em aberto
