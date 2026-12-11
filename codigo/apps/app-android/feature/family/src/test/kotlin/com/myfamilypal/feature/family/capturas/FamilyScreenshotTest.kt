@@ -193,7 +193,7 @@ class FamilyScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-IDF-CONVITE-011"), "convite-indisponivel", convite(FakeState.ANA_TOKEN)),
             // Seu perfil with a family, as its only admin (PerfilAdulto · proprioUltimoAdmin); "Avatar/Seu perfil".
             Caso(listOf("RF-IDF-AUTH-008", "RF-IDF-AUTH-010", "RF-IDF-FAMILIA-008"), "perfil-proprio", membro("m-guilherme"), detalhe = true),
-            Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta", membro("m-guilherme"), toque("Excluir conta"), preparar = outroAdmin, detalhe = true),
+            Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta", membro("m-guilherme"), toque("Excluir conta"), detalhe = true),
             Caso(listOf("RF-IDF-AUTH-008"), "sair-conta", membro("m-guilherme"), toque("Sair da conta"), preparar = outroAdmin, detalhe = true),
             // Persona "nova": Guilherme ainda sem família; o nome sugerido vem do primeiro nome.
             Caso(listOf("RF-IDF-FAMILIA-001", "RF-IDF-AUTH-005"), "criar-familia", { w -> { CreateFamilyRoute(CreateFamilyViewModel(w.useCases, w.session)) } }, usuario = "u-nova"),

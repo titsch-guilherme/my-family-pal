@@ -2556,6 +2556,7 @@
         "adults"
       ],
       "destinos": [
+        "android:family",
         "web:family"
       ],
       "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
@@ -2564,6 +2565,7 @@
       "en-US": "Pending invites stop working.",
       "pt-BR": "Os convites pendentes deixam de funcionar.",
       "destinos": [
+        "android:family",
         "web:family"
       ],
       "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
@@ -2575,6 +2577,7 @@
         "dependents"
       ],
       "destinos": [
+        "android:family",
         "web:family"
       ],
       "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
@@ -2583,6 +2586,7 @@
       "en-US": "The invites and all of the family's data are deleted.",
       "pt-BR": "São excluídos os convites e todos os dados da família.",
       "destinos": [
+        "android:family",
         "web:family"
       ],
       "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
@@ -2594,6 +2598,28 @@
         "web:family"
       ],
       "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+    },
+    "adult.deleteFamilyAdultName": {
+      "en-US": "{name} (adult)",
+      "pt-BR": "{name} (adulta)",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family"
+      ],
+      "nota": "Cada adulto que perde o acesso em adult.deleteFamilyLosingAccess (PerfilAdulto · confirmarExcluirContaUltimoAdmin); \"adulta\" concorda com \"pessoa\"."
+    },
+    "adult.deleteFamilyDependentProfile": {
+      "en-US": "{name}'s profile (dependent)",
+      "pt-BR": "o perfil de {name} (dependente)",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family"
+      ],
+      "nota": "Cada dependente excluído em adult.deleteFamilyDeleted (PerfilAdulto · confirmarExcluirContaUltimoAdmin)."
     },
     "dependent.meta": {
       "en-US": "Minor · managed by you",

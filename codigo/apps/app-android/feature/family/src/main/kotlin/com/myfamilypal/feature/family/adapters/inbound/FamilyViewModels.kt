@@ -214,6 +214,12 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
         act({ useCases.rename(c.data.viewer.familyId, c.member.memberId, name) }) { onDone() }
     }
 
+    /** Renomear a família pelo lápis da TopBar da lista-detalhe (FamiliaAdaptativa · renomear, RF-IDF-FAMILIA-003). */
+    fun renameFamily(name: String, onDone: () -> Unit) {
+        val c = content ?: return
+        act({ useCases.renameFamily(c.data.viewer.familyId, name) }) { onDone() }
+    }
+
     fun changeRole(role: MemberRole) {
         val c = content ?: return
         act({ useCases.changeRole(c.data.viewer.familyId, c.member.memberId, role) }) {

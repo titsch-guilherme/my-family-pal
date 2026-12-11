@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import com.myfamilypal.core.designsystem.components.MfpIconButton
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.foundation.layout.FlowRow
@@ -80,6 +81,7 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
     val navigator = LocalMfpNavigator.current
     val confirm = rememberConfirm()
     var renaming by remember { mutableStateOf(false) }
+    var renamingFamily by remember { mutableStateOf(false) }
     var unknownLink by remember { mutableStateOf(false) }
     val content = (state as? Load.Ready)?.value
     CollectEffects(viewModel.effect, snackbar, onShareUnknown = { unknownLink = true }, messageArg = { content?.member?.displayName.orEmpty() })
@@ -101,6 +103,8 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
         large = wide,
         back = !wide,
         side = if (wide) ({ FamilyListPane(content!!.data, selected = memberId) }) else null,
+        // The family's rename pencil stays in the TopBar of the list-detail, over any profile (FamiliaAdaptativa).
+        actions = if (wide && content!!.data.viewer.isAdmin) ({ MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.family_rename), onClick = { renamingFamily = true }) }) else null,
         snackbar = snackbar,
         dock = if (wide && content!!.data.viewer.isAdmin) ({
             MfpActionDock(withTabBar = true) {
@@ -147,6 +151,21 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
             onDismiss = {
                 viewModel.clearError()
                 renaming = false
+            },
+        )
+    }
+    if (renamingFamily && content != null) {
+        val renameHelp = stringResource(R.string.family_rename_help)
+        NameDialog(
+            title = stringResource(R.string.family_rename_title),
+            initial = content.data.family.name,
+            help = { renameHelp },
+            busy = busy,
+            error = error,
+            onSave = { viewModel.renameFamily(it) { renamingFamily = false } },
+            onDismiss = {
+                viewModel.clearError()
+                renamingFamily = false
             },
         )
     }
@@ -226,7 +245,23 @@ private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confir
     val leaveOnly = Confirm(stringResource(R.string.adult_leave_only_title), stringResource(R.string.adult_leave_only_confirm), vm::leave, items = listOf(stringResource(R.string.adult_leave_only_item1), stringResource(R.string.adult_leave_only_item2), stringResource(R.string.adult_leave_only_item3)))
     val leave = Confirm(stringResource(R.string.adult_leave_title, c.data.family.name), stringResource(R.string.adult_leave), vm::leave, items = listOf(stringResource(R.string.adult_leave_item1), stringResource(R.string.adult_leave_item2), stringResource(R.string.adult_leave_item3)))
     val signOut = Confirm(stringResource(R.string.adult_sign_out_title), stringResource(R.string.common_sign_out), vm::signOut, body = stringResource(R.string.adult_sign_out_body))
-    val deleteFamily = Confirm(stringResource(R.string.adult_delete_family_title), stringResource(R.string.adult_delete_family_confirm), vm::deleteAccount, items = listOf(stringResource(R.string.adult_delete_family_item1, c.data.family.name), stringResource(R.string.adult_delete_family_item2), stringResource(R.string.adult_delete_item4)))
+    // Who loses access (the other active adults) and what is deleted (the dependents' profiles), one item each,
+    // as in PerfilAdulto · confirmarExcluirContaUltimoAdmin.
+    val losing = c.data.members.filter { it.kind == MemberKind.Adult && it.status == MemberStatus.Active && it.memberId != m.memberId }
+        .map { stringResource(R.string.adult_delete_family_adult_name, it.displayName) }
+    val deleted = c.data.members.filter { it.kind == MemberKind.Dependent }
+        .map { stringResource(R.string.adult_delete_family_dependent_profile, it.displayName) }
+    val deleteFamily = Confirm(
+        stringResource(R.string.adult_delete_family_title),
+        stringResource(R.string.adult_delete_family_confirm),
+        vm::deleteAccount,
+        items = listOf(
+            stringResource(R.string.adult_delete_family_item1, c.data.family.name),
+            if (losing.isEmpty()) stringResource(R.string.adult_delete_family_pending_invites) else stringResource(R.string.adult_delete_family_losing_access, losing.joinToString(", ")),
+            if (deleted.isEmpty()) stringResource(R.string.adult_delete_family_deleted_no_dependents) else stringResource(R.string.adult_delete_family_deleted, deleted.joinToString(", ")),
+            stringResource(R.string.adult_delete_item4),
+        ),
+    )
     val delete = Confirm(stringResource(R.string.adult_delete_title), stringResource(R.string.adult_delete_confirm), vm::deleteAccount, items = listOf(stringResource(R.string.adult_delete_item1), stringResource(R.string.adult_delete_item2), stringResource(R.string.adult_delete_item3), stringResource(R.string.adult_delete_item4)))
     val demoteSelf = Confirm(stringResource(R.string.adult_demote_self_title), stringResource(R.string.adult_demote_self_confirm), { vm.changeRole(MemberRole.Member) }, body = stringResource(R.string.adult_demote_self_body))
     val promote = Confirm(stringResource(R.string.adult_promote_title, name), stringResource(R.string.adult_promote), { vm.changeRole(MemberRole.Admin) }, body = stringResource(R.string.adult_promote_body, name))
