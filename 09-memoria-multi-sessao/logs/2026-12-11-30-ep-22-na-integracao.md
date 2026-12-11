@@ -42,5 +42,6 @@ Testar a análise e as melhorias (iterações 28 e 29) junto com a branch de int
 ## Próximos passos sugeridos
 
 - Depois do merge dos PRs 24 e 26: `especificacao.py gerar <modulo>` (com `/merge-seguro`), tirar `APARELHOS` para `dispositivos.json` (BKL-016) e as tags de plataforma no Gherkin (BKL-012).
-- Na próxima reaprovação do módulo 01: BKL-008 (front matter da tela), BKL-010 e BKL-011; e a tela Família ainda diz "Menor de idade" onde a r01 pediu "Dependente" (achado ao montar os dados de exemplo).
-- Módulo 03: `/sincronizar-prototipo` para ExecucaoTreino × RF-SAU-EXECUCAO-004.
+- Na próxima reaprovação do módulo 01: BKL-008 (front matter da tela), BKL-010 e BKL-011. (O "Menor de idade" da tela Família não é divergência: é a descrição aprovada em `RN-IDF-MEMBRO-002` e no catálogo, `family.metaDependent`; o selo é "Dependente".)
+- Módulo 03: o RF-SAU-EXECUCAO-004 ganhou na r03 os cenários de treino fora do app (Live Activity no iOS, notificação fixa no Android, aviso só dentro do app no web), que a tela ExecucaoTreino (aprovada na r02) não mostra.
+- O PR 24 (iOS) já conflita com a integração em arquivos da r05 (READMEs de tela, `estado.json`, `itens.json`), antes deste PR: resolver com `/merge-seguro`.
