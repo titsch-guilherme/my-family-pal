@@ -163,7 +163,6 @@ class FamilyScreenshotTest(private val v: Variante) {
         private fun toque(texto: String): ComposeContentTestRule.() -> Unit = { onNodeWithText(texto).performScrollTo().performClick() }
 
         /** PerfilAdulto · proprioAdmin: Guilherme is an admin but not the only one (Marina is admin too). */
-        private val outroAdmin: (World) -> Unit = { w -> w.member("m-marina1")!!.role = com.myfamilypal.feature.family.domain.MemberRole.Admin }
 
         /**
          * Dialogs over Família and the member profiles: from 840 dp the screen under them is the list-detail
@@ -194,7 +193,7 @@ class FamilyScreenshotTest(private val v: Variante) {
             // Seu perfil with a family, as its only admin (PerfilAdulto · proprioUltimoAdmin); "Avatar/Seu perfil".
             Caso(listOf("RF-IDF-AUTH-008", "RF-IDF-AUTH-010", "RF-IDF-FAMILIA-008"), "perfil-proprio", membro("m-guilherme"), detalhe = true),
             Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta", membro("m-guilherme"), toque("Excluir conta"), detalhe = true),
-            Caso(listOf("RF-IDF-AUTH-008"), "sair-conta", membro("m-guilherme"), toque("Sair da conta"), preparar = outroAdmin, detalhe = true),
+            Caso(listOf("RF-IDF-AUTH-008"), "sair-conta", membro("m-guilherme"), toque("Sair da conta"), detalhe = true),
             // Persona "nova": Guilherme ainda sem família; o nome sugerido vem do primeiro nome.
             Caso(listOf("RF-IDF-FAMILIA-001", "RF-IDF-AUTH-005"), "criar-familia", { w -> { CreateFamilyRoute(CreateFamilyViewModel(w.useCases, w.session)) } }, usuario = "u-nova"),
         )
