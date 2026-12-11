@@ -16,7 +16,7 @@ O módulo aceita `01-identidade-e-familia`, `identidade-e-familia`, `01`, `IDF` 
 
 ## Fase A — gerar a rodada
 
-0. Antes de gerar, rode `python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir <modulo>`. Se houver itens aprovados que mudaram depois, a aprovação deles não vale mais: mostre a lista e, com o OK do responsável, rode `reabrir <modulo> --propagar` (RF → `proposto`, design → `2-em-revisao`, `invalidado` no histórico) para que entrem nesta rodada já no status certo. Se algum desses RFs tem registro em `06-qualidade/validacoes`, rode `validacao.py impacto <modulo>` e informe os RFs que ficam ⚠ revalidar.
+0. Antes de gerar, rode `python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir <modulo>`. Se houver itens aprovados que mudaram depois, a aprovação deles não vale mais: mostre a lista e, com o OK do responsável, rode `reabrir <modulo> --propagar --confirmado-por "<nome, onde, quando>"` (RF → `proposto`, design → `2-em-revisao`, `invalidado` no histórico) para que entrem nesta rodada já no status certo. Se algum desses RFs tem registro em `06-qualidade/validacoes`, rode `validacao.py impacto <modulo>` e informe os RFs que ficam ⚠ revalidar.
 1. Rode na raiz do repositório:
    ```sh
    python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py revisar <modulo> [--revisor "Nome"]
@@ -42,7 +42,7 @@ O módulo aceita `01-identidade-e-familia`, `identidade-e-familia`, `01`, `IDF` 
 3. Mostre o resultado: aprovados, rejeitados com o feedback (lista de retrabalho), itens que mudaram entre a geração e o registro, e as ações de propagação listadas como `[auto]` e `[manual]`.
 4. **Peça confirmação explícita** antes de propagar: a propagação muda o status de RFs na tabela da capacidade, aprova ADRs (front matter e índice) e artefatos (front matter do README do artefato) e move componentes, telas e fluxos de etapa com `05-design/_ferramentas/design_status.py` (que faz `git mv` e reescreve links). Com o "sim":
    ```sh
-   python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar <modulo> <decisoes.json> --propagar
+   python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar <modulo> <decisoes.json> --propagar --confirmado-por "<nome, mensagem ou thread, data e hora>"
    ```
    Erros de dependência do `design_status.py` (tela com componente não aprovado, fluxo com tela não aprovada) são esperados: informe quais itens ficaram para a próxima rodada.
 5. Ações `[manual]` (perguntas em aberto aceitas ou respondidas no feedback de uma rejeição, capacidade e módulo aprovados): ofereça fazê-las seguindo o `AGENTS.md` — decisão no README do módulo e em `08-governanca/backlog/perguntas-em-aberto.md`/ata, retirar `[sugestão XXX-P-NN]` dos RFs, atualizar `09-memoria-multi-sessao/decisoes-adiadas.md` (ex.: linha de revisão do módulo). Não as faça sem o OK.
