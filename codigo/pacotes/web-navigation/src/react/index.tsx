@@ -2,7 +2,8 @@
 // No web-app é o contrato de cada remote (Module Federation, `./Module`); no web-admin-app pode ser
 // usado para compor módulos internos estaticamente, com a mesma forma.
 
-import { Navigate, Outlet, useRoutes, type RouteObject } from 'react-router';
+import { createContext, useContext, type ReactNode } from 'react';
+import { Link, Navigate, Outlet, useRoutes, type RouteObject } from 'react-router';
 import type { NavItem } from '../nav-item.ts';
 import { MODULE_MOUNTS, type ModuleId } from '../modules.ts';
 
@@ -74,4 +75,47 @@ export function featureModuleRouteObjects(module: FeatureModule<string>): RouteO
 export function StandaloneModuleRoutes(props: { readonly module: FeatureModule<string> }) {
   const first = props.module.navItems[0]?.to ?? `/${props.module.routes[0]?.path ?? ''}`;
   return useRoutes([...featureModuleRouteObjects(props.module), { path: '*', element: <Navigate to={first} replace /> }]);
+}
+
+// ---------------------------------------------------------------- Seções do destino (RN-APP-NAV-008)
+
+/** Seções do destino atual, como o shell as conhece (rótulos no idioma da UI, rotas e a atual). */
+export interface DestinationSectionsValue {
+  /** Nome acessível do seletor (ex.: "Seções de saúde"). */
+  readonly label: string;
+  readonly sections: ReadonlyArray<{ readonly id: string; readonly label: string; readonly to: string; readonly current: boolean }>;
+}
+
+const DestinationSectionsContext = createContext<DestinationSectionsValue | null>(null);
+
+/** Fornecido pelo shell em volta das rotas dos módulos. */
+export function DestinationSectionsProvider(props: { readonly value: DestinationSectionsValue | null; readonly children?: ReactNode }) {
+  return <DestinationSectionsContext.Provider value={props.value}>{props.children}</DestinationSectionsContext.Provider>;
+}
+
+/**
+ * Seções do destino em que a tela está, para o seletor no topo da tela raiz (Saúde: Treinos · Objetivos · Medidas).
+ * `null` fora de um destino com seções ou sem o shell (remote standalone).
+ */
+export function useDestinationSections(): DestinationSectionsValue | null {
+  return useContext(DestinationSectionsContext);
+}
+
+/**
+ * Seletor de seção no topo da tela raiz (SegmentedControl, variante navegação: `<nav>` + links com
+ * `aria-current="page"`). Cada troca de seção é uma navegação, então entra no histórico e o voltar do navegador
+ * volta à seção anterior (RN-APP-NAV-008). Nada aparece fora de um destino com seções.
+ */
+export function DestinationSectionNav(props: { readonly className?: string }) {
+  const value = useDestinationSections();
+  if (!value) return null;
+  return (
+    <nav className={props.className ? `mfp-segmented ${props.className}` : 'mfp-segmented'} aria-label={value.label}>
+      {value.sections.map((s) => (
+        <Link key={s.id} to={s.to} className="mfp-segmented__item" aria-current={s.current ? 'page' : undefined}>
+          {s.label}
+        </Link>
+      ))}
+    </nav>
+  );
 }

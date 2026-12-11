@@ -236,4 +236,6 @@
     <string name="accept_other_account">Entrar com outra conta Google</string>
     <string name="accept_network_title">Não foi possível carregar o convite</string>
     <string name="accept_network_body">Verifique a conexão e tente de novo.</string>
+
+    <string name="navigation_customize">Personalizar navegação</string>
 </resources>

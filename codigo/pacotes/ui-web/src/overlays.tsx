@@ -118,10 +118,16 @@ export interface DialogProps {
   /** Confirmation: `role="alertdialog"`. */
   readonly alert?: boolean;
   readonly dismissible?: boolean;
+  /** Reinforced (destructive) confirmation: alert icon in the danger color above the title. */
+  readonly danger?: boolean;
+  /** What changes, one item per line (`mfp-dialog__consequences`), after the body. */
+  readonly consequences?: ReadonlyArray<ReactNode>;
+  /** Extra class on `.mfp-dialog`, for a screen-specific width (e.g. the share dialog). */
+  readonly className?: string;
   readonly children?: ReactNode;
 }
 
-export function Dialog({ open, title, body, onClose, actions, alert = true, dismissible = true, children }: DialogProps) {
+export function Dialog({ open, title, body, onClose, actions, alert = true, dismissible = true, danger, consequences, className, children }: DialogProps) {
   const titleId = useId();
   const bodyId = useId();
   const ref = useModal(open, onClose, dismissible);
@@ -130,13 +136,19 @@ export function Dialog({ open, title, body, onClose, actions, alert = true, dism
     <div className="mfp-scrim" style={{ zIndex: 30, display: 'grid', placeItems: 'center' }} onClick={(e) => e.target === e.currentTarget && dismissible && onClose()}>
       <section
         ref={ref}
-        className="mfp-dialog"
+        className={className ? `mfp-dialog ${className}` : 'mfp-dialog'}
         role={alert ? 'alertdialog' : 'dialog'}
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={body ? bodyId : undefined}
         tabIndex={-1}
       >
+        {danger ? (
+          <svg className="mfp-dialog__icon" style={{ color: 'var(--mfp-danger-fg)' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3 2 21h20z" />
+            <path d="M12 10v5M12 18v.5" />
+          </svg>
+        ) : null}
         <h2 className="mfp-dialog__title" id={titleId}>
           {title}
         </h2>
@@ -144,6 +156,13 @@ export function Dialog({ open, title, body, onClose, actions, alert = true, dism
           <p className="mfp-dialog__body" id={bodyId}>
             {body}
           </p>
+        ) : null}
+        {consequences ? (
+          <ul className="mfp-dialog__consequences">
+            {consequences.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ul>
         ) : null}
         {children}
         <div className="mfp-dialog__actions">{actions}</div>

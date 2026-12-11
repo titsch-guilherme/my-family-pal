@@ -1,5 +1,5 @@
 {
-  "descricao": "O que capturar para provar visualmente o módulo 01. `tela` = nome da tela em 05-design/telas; `estado` = estado do protótipo; `rfs`/`criterios` ligam a captura ao RF e ao cenário. `web` é executado pelo capturar-web.cjs; `como_chegar` orienta a captura no Android e no iOS (capturar-dispositivo.sh). Dados sempre sintéticos. `estado_movel`: estado do protótipo a comparar nos apps quando difere do web.",
+  "descricao": "O que capturar para provar visualmente o módulo 01. `tela` = nome da tela em 05-design/telas; `estado` = estado do protótipo; `rfs`/`criterios` ligam a captura ao RF e ao cenário. `web` é executado pelo capturar-web.cjs; `como_chegar` orienta a captura no Android e no iOS (capturar-dispositivo.sh). Dados sempre sintéticos. `estado_movel`: estado do protótipo a comparar nos apps quando difere do web. `design_por_tamanho`: noutro tamanho a tela segue outro protótipo aprovado (`tela`, `estado`); `navegacao` descarta a navegação das duas imagens quando o protótipo desenha outra que a do 00-compartilhado (decisão de 2026-12-11: Família e perfis no tablet e no web seguem o FamiliaAdaptativa, lista-detalhe; diálogos sobre a lista-detalhe não têm protótipo e ficam provados no compact).",
   "capturas": [
     {
       "id": "familia-admin",
@@ -26,7 +26,21 @@
           "large"
         ]
       },
-      "como_chegar": "Aba Família, logado como administrador"
+      "como_chegar": "Aba Família, logado como administrador",
+      "design_por_tamanho": {
+        "expanded": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "nenhum"
+        },
+        "large": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "nenhum",
+          "navegacao": {
+            "prototipo": 80,
+            "implementacao": 320
+          }
+        }
+      }
     },
     {
       "id": "familia-renomear",
@@ -47,6 +61,9 @@
           {
             "clicar": "Renomear a família"
           }
+        ],
+        "tamanhos": [
+          "compact"
         ]
       },
       "como_chegar": "Família → ícone de editar ao lado do nome"
@@ -54,7 +71,7 @@
     {
       "id": "adicionar-membro",
       "tela": "Convite",
-      "estado": "vazio",
+      "estado": "vazioWeb",
       "rfs": [
         "RF-IDF-CONVITE-001"
       ],
@@ -67,7 +84,8 @@
       "web": {
         "rota": "family/add"
       },
-      "como_chegar": "Família → Adicionar membro"
+      "como_chegar": "Família → Adicionar membro",
+      "estado_movel": "vazio"
     },
     {
       "id": "adicionar-dependente",
@@ -127,7 +145,7 @@
           {
             "preencher": {
               "campo": "Nome",
-              "valor": "Rafa"
+              "valor": "Pedro"
             }
           },
           {
@@ -135,6 +153,9 @@
           },
           {
             "esperar": "Link do convite"
+          },
+          {
+            "capturar": true
           },
           {
             "clicar": "Copiar link"
@@ -163,7 +184,17 @@
       "web": {
         "rota": "family/members/m-marina"
       },
-      "como_chegar": "Família → membro adulto ativo"
+      "como_chegar": "Família → membro adulto ativo",
+      "design_por_tamanho": {
+        "large": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "marina",
+          "navegacao": {
+            "prototipo": 80,
+            "implementacao": 320
+          }
+        }
+      }
     },
     {
       "id": "promover-admin",
@@ -190,6 +221,9 @@
           },
           {
             "pausa": 600
+          },
+          {
+            "capturar": true
           },
           {
             "clicar": {
@@ -220,6 +254,9 @@
           {
             "clicar": "Remover da família"
           }
+        ],
+        "tamanhos": [
+          "compact"
         ]
       },
       "como_chegar": "Família → membro adulto → Remover da família"
@@ -243,7 +280,17 @@
       "web": {
         "rota": "family/members/m-pedro"
       },
-      "como_chegar": "Família → membro pendente (convite válido)"
+      "como_chegar": "Família → membro pendente (convite válido)",
+      "design_por_tamanho": {
+        "large": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "pedro",
+          "navegacao": {
+            "prototipo": 80,
+            "implementacao": 320
+          }
+        }
+      }
     },
     {
       "id": "pendente-cancelar",
@@ -264,6 +311,9 @@
           {
             "clicar": "Cancelar convite"
           }
+        ],
+        "tamanhos": [
+          "compact"
         ]
       },
       "como_chegar": "Membro pendente → Cancelar convite"
@@ -287,6 +337,9 @@
           {
             "clicar": "Corrigir nome"
           }
+        ],
+        "tamanhos": [
+          "compact"
         ]
       },
       "como_chegar": "Membro pendente → Corrigir nome"
@@ -308,7 +361,17 @@
       "web": {
         "rota": "family/members/m-ana"
       },
-      "como_chegar": "Família → membro pendente com convite expirado"
+      "como_chegar": "Família → membro pendente com convite expirado",
+      "design_por_tamanho": {
+        "large": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "ana",
+          "navegacao": {
+            "prototipo": 80,
+            "implementacao": 320
+          }
+        }
+      }
     },
     {
       "id": "dependente",
@@ -334,7 +397,17 @@
           "large"
         ]
       },
-      "como_chegar": "Família → dependente"
+      "como_chegar": "Família → dependente",
+      "design_por_tamanho": {
+        "large": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "lia",
+          "navegacao": {
+            "prototipo": 80,
+            "implementacao": 320
+          }
+        }
+      }
     },
     {
       "id": "aceitar-convite",
@@ -344,14 +417,34 @@
         "RF-IDF-CONVITE-009",
         "RF-IDF-CONVITE-004"
       ],
-      "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer)",
+      "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "plataformas": [
         "web",
         "and",
         "ios"
       ],
       "web": {
-        "rota": "invite/token-pedro-0000000000000"
+        "rota": "account/profile",
+        "passos": [
+          {
+            "clicar": "Sair da conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Sair da conta",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "ir": "invite/token-pedro-0000000000000"
+          }
+        ]
       },
       "como_chegar": "Abrir o link de convite do seed (deep link)"
     },
@@ -446,15 +539,42 @@
       "rfs": [
         "RF-IDF-AUTH-010"
       ],
-      "descricao": "Confirmação de excluir conta",
+      "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "plataformas": [
         "web",
         "and",
         "ios"
       ],
       "web": {
-        "rota": "account/profile",
+        "rota": "family/members/m-marina",
+        "tamanhos": [
+          "compact"
+        ],
         "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
           {
             "clicar": "Excluir conta"
           }
@@ -469,15 +589,42 @@
       "rfs": [
         "RF-IDF-AUTH-008"
       ],
-      "descricao": "Confirmação de sair da conta",
+      "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "plataformas": [
         "web",
         "and",
         "ios"
       ],
       "web": {
-        "rota": "account/profile",
+        "rota": "family/members/m-marina",
+        "tamanhos": [
+          "compact"
+        ],
         "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
           {
             "clicar": "Sair da conta"
           }

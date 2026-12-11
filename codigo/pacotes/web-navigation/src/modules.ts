@@ -20,7 +20,7 @@ export const MODULE_MOUNTS: Readonly<Record<ModuleId, readonly string[]>> = {
   recipes: ['recipes'],
   menu: ['menu'],
   workouts: ['workouts'],
-  goals: ['goals'],
+  goals: ['goals', 'measurements'],
   assistant: ['assistant'],
 };
 

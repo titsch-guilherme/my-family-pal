@@ -4,4 +4,7 @@
     <string name="goals_error">Couldn\'t load. Try again in a moment.</string>
 
     <string name="goals_title">Goals</string>
+    <string name="nav_measurements">Measurements</string>
+
+    <string name="goals_measurements_empty">No measurements recorded</string>
 </resources>

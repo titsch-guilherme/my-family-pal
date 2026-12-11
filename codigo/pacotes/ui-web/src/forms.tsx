@@ -92,15 +92,35 @@ export interface BannerProps {
   readonly actions?: ReactNode;
   /** `status` (polite) by default; `alert` for errors that need immediate attention. */
   readonly role?: 'status' | 'alert' | 'region';
-  readonly className?: string;
-  /** Leading icon (`mfp-banner__icon`), as in the reference sheet's banners with an icon. */
+  /**
+   * 20 px icon in the tone color (Banner anatomy: mandatory, color is never the only signal). Defaults to the
+   * tone's icon, as the approved prototypes draw it; pass another (e.g. a clock for "expired") to replace it.
+   */
   readonly icon?: ReactNode;
+  readonly className?: string;
 }
 
-export function Banner({ tone = 'info', title, children, actions, role = 'status', className, icon }: BannerProps) {
+const BANNER_ICON: Readonly<Record<BannerTone, string>> = {
+  info: 'M12 11v5M12 7.5v.5',
+  success: 'M8 12.5l2.5 2.5L16 9.5',
+  warning: 'M12 7v6M12 16.5v.5',
+  danger: 'M12 7v6M12 16.5v.5',
+};
+
+/** Line icon of the banner (circle + mark), `mfp-banner__icon`. */
+export function BannerIcon({ path, circle = true }: { readonly path: string; readonly circle?: boolean }) {
+  return (
+    <svg className="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {circle ? <circle cx="12" cy="12" r="9" /> : null}
+      <path d={path} />
+    </svg>
+  );
+}
+
+export function Banner({ tone = 'info', title, children, actions, role = 'status', icon, className }: BannerProps) {
   return (
     <section className={cx('mfp-banner', `mfp-banner--${tone}`, className)} role={role}>
-      {icon}
+      {icon ?? <BannerIcon path={BANNER_ICON[tone]} />}
       <div className="mfp-banner__content">
         {title ? <p className="mfp-banner__title">{title}</p> : null}
         {children ? <div className="mfp-banner__body">{children}</div> : null}

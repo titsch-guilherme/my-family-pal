@@ -140,7 +140,7 @@ interface ListItemContent {
 }
 
 /** Leading icon tile of a ListItem (44 px, module pair or neutral). */
-export function ListItemIcon({ module, children }: { readonly module?: 'alimentacao' | 'saude' | 'assistente'; readonly children: ReactNode }) {
+export function ListItemIcon({ module, children }: { readonly module?: 'alimentacao' | 'saude' | 'assistente' | undefined; readonly children: ReactNode }) {
   return (
     <span className={cx('mfp-list-item__icon', module && `mfp-list-item__icon--${module}`)} aria-hidden="true">
       {children}

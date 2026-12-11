@@ -40,8 +40,10 @@
         <aside class="proto-ld__list" aria-label="Membros da família">
           <p class="mfp-text-label mfp-text-secondary" style="margin:8px 0">Família de Guilherme</p>
           <ul class="mfp-list">
-            <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-1" aria-hidden="true">G</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Guilherme (você)</span><span class="mfp-list-item__meta">Conta Google · Administrador</span></span></div></li>
-            <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-2" aria-hidden="true">M</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Marina</span><span class="mfp-list-item__meta">Conta Google · Membro</span></span></div></li>
+            <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-1" aria-hidden="true">G</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Guilherme (você)</span><span class="mfp-list-item__meta">Conta Google · Administrador</span></span><span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--success">Ativo</span></span></div></li>
+            <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-2" aria-hidden="true">M</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Marina</span><span class="mfp-list-item__meta">Conta Google · Membro</span></span><span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--success">Ativo</span></span></div></li>
+            <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-3" aria-hidden="true">P</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Pedro</span><span class="mfp-list-item__meta">Convite compartilhado · aguardando</span></span><span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--warning">Pendente</span></span></div></li>
+            <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-2" aria-hidden="true">A</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Ana</span><span class="mfp-list-item__meta">Convite expirado · gere um novo</span></span><span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--warning">Pendente</span></span></div></li>
             <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-4" aria-hidden="true">L</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Lia</span><span class="mfp-list-item__meta">Menor de idade · gerenciado por você</span></span><span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--info">Dependente</span></span></div></li>
             <li><div class="mfp-list-item mfp-list-item--selected" aria-current="true"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--placeholder" aria-hidden="true">+</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Novo membro</span><span class="mfp-list-item__meta">Preenchendo à direita</span></span></div></li>
           </ul>
@@ -161,13 +163,15 @@ class Component extends DCLogic {
     const state = st.state || q.get('state') || 'vazio';
     const defs = [
       ['vazio', 'Formulário vazio (botão desativado)'],
+      ['vazioWeb', 'Formulário vazio no web (copiar link)'],
       ['adulto', 'Adulto preenchido (Pedro)'],
       ['dependente', 'Dependente marcado (Lia)'],
       ['enviando', 'Criando o convite'],
       ['erroAdulto', 'Falha de rede ao criar o convite'],
       ['erroMenor', 'Falha de rede ao adicionar dependente']
     ];
-    const presetName = { vazio: '', adulto: 'Pedro', dependente: 'Lia', enviando: 'Pedro', erroAdulto: 'Pedro', erroMenor: 'Lia' }[state] || '';
+    const web = state === 'vazioWeb';
+    const presetName = { vazio: '', vazioWeb: '', adulto: 'Pedro', dependente: 'Lia', enviando: 'Pedro', erroAdulto: 'Pedro', erroMenor: 'Lia' }[state] || '';
     const presetDependent = state === 'dependente' || state === 'erroMenor';
     const name = st.name !== undefined ? st.name : presetName;
     const dependent = st.dependent !== undefined ? st.dependent : presetDependent;
@@ -189,10 +193,12 @@ class Component extends DCLogic {
       errorText: dependent
         ? 'Não foi possível adicionar agora. Verifique a conexão e tente de novo.'
         : 'Não foi possível criar o convite. Verifique a conexão e tente de novo.',
-      noteTitle: dependent ? 'Perfil gerenciado por você' : 'Convite pelo compartilhamento do celular',
+      noteTitle: dependent ? 'Perfil gerenciado por você' : 'Convite por link',
       noteBody: dependent
         ? 'Não precisa de conta Google nem de convite. Se a criança ou adolescente tiver uma conta, você pode vincular depois, no perfil.'
-        : 'Você escolhe no menu do próprio celular como enviar o link (WhatsApp, SMS, e-mail ou outro app). A pessoa entra com a conta Google dela.',
+        : (web
+          ? 'Você copia o link e envia pelo app que preferir (WhatsApp, SMS, e-mail ou outro). A pessoa entra com a conta Google dela.'
+          : 'Você envia o link pelo app que preferir (WhatsApp, SMS, e-mail ou outro). A pessoa entra com a conta Google dela.'),
       primaryLabel: busy ? 'Criando convite…' : (dependent ? 'Adicionar à família' : 'Compartilhar convite'),
       showShareIcon: !dependent && !busy,
       isBusy: busy,

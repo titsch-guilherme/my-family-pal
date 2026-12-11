@@ -19,6 +19,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpCard
+import com.myfamilypal.core.designsystem.components.MfpSectionNav
+import com.myfamilypal.core.navigation.LocalDestinationSections
+import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.domain.Workout
@@ -34,6 +37,7 @@ fun WorkoutsRoute(viewModel: WorkoutsViewModel = hiltViewModel()) {
 internal fun WorkoutsScreen(state: WorkoutsUiState, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(R.string.workouts_title), style = MaterialTheme.typography.headlineLarge)
+        SectionNav()
         when (state) {
             WorkoutsUiState.Loading -> CircularProgressIndicator()
             is WorkoutsUiState.Content -> LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -55,4 +59,12 @@ private fun WorkoutsScreenPreview() {
     MfpTheme {
         WorkoutsScreen(WorkoutsUiState.Content(listOf(Workout("1", "Exemplo", "Texto de exemplo"))))
     }
+}
+
+/** Seletor de seção do destino (RN-APP-NAV-008), fornecido pelo shell; trocar de seção empilha no destino. */
+@Composable
+private fun SectionNav() {
+    val sections = LocalDestinationSections.current ?: return
+    val navigator = LocalMfpNavigator.current
+    MfpSectionNav(sections.label, sections.items.map { it.label to it.selected }, { navigator.navigate(sections.items[it].route) })
 }

@@ -19,14 +19,25 @@ body,
 .mfp-shell { height: 100%; min-height: 0; }
 .mfp-shell > .mfp-screen { min-height: 0; overflow: hidden; }
 .mfp-shell > .mfp-tab-bar { grid-column: 1 / -1; }
+/* Large/xlarge: the drawer (NavigationRail --expanded, size-nav-drawer) takes its own width in the grid; the
+   reference sheet sizes the column for the 80 px rail only. */
+@media (min-width: 600px) {
+  .mfp-shell:has(> .mfp-nav-rail--expanded) { grid-template-columns: var(--mfp-size-nav-drawer) minmax(0, 1fr); }
+}
 .mfp-pane { display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; }
 .mfp-pane > .mfp-top-bar, .mfp-pane > .mfp-action-dock { flex: none; }
 .mfp-list-detail { height: 100%; min-height: 0; }
 .mfp-list-detail__list, .mfp-list-detail__detail { height: 100%; min-height: 0; min-width: 0; }
-@media (min-width: 840px) {
-  .mfp-list-detail { gap: 0; }
-  .mfp-list-detail .mfp-list-detail__list { border-right: 1px solid var(--mfp-border-default); }
-}
+/* Family list-detail from expanded (FamiliaAdaptativa): one TopBar over both panes; list and profile share one
+   scrolling area with the screen margins; the list stays in place while a long profile scrolls. */
+.mfp-family-wide__panes { flex: 1; min-height: 0; overflow-y: auto; padding: var(--mfp-space-2) var(--mfp-layout-margin-medium) var(--mfp-space-6); }
+.mfp-family-wide .mfp-list-detail { height: auto; align-items: start; }
+.mfp-family-wide .mfp-list-detail__list { position: sticky; top: 0; height: auto; }
+.mfp-family-wide .mfp-list-detail__detail { height: auto; }
+.mfp-family-add { display: grid; grid-template-columns: var(--mfp-size-list-pane) minmax(0, 1fr); height: 100%; min-height: 0; }
+.mfp-family-add__list { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; border-right: 1px solid var(--mfp-border-default); padding: 8px 16px; }
+.mfp-family-add__detail { min-width: 0; min-height: 0; }
+.mfp-family-detail { display: flex; flex-direction: column; gap: var(--mfp-space-4); max-width: var(--mfp-size-content-max); }
 /* Detail screen on its own from medium up: bar and body share a centered 720 px column. */
 @media (min-width: 600px) {
   .mfp-pane--centered > .mfp-top-bar,
@@ -81,3 +92,25 @@ body,
 .mfp-accept-hero { display: flex; flex-direction: column; gap: var(--mfp-space-5); text-align: center; }
 .mfp-accept-hero .mfp-avatar-stack { align-self: center; }
 .mfp-accept-hero .mfp-avatar--xl { font-size: 28px; }
+
+/* Gaveta (NavigationRail --expanded): seções do destino atual listadas abaixo dele (adaptatividade.md §3.1,
+   RN-APP-NAV-008). Linha de 48 px alinhada ao rótulo do destino; a seção atual em text-primary 700. */
+.mfp-nav-rail__section {
+  display: flex; align-items: center; min-height: 48px; padding: 0 var(--mfp-space-4) 0 52px; border-radius: var(--mfp-radius-full);
+  color: var(--mfp-text-secondary); font: 500 14px/1.2 var(--mfp-font-sans); text-decoration: none;
+}
+.mfp-nav-rail__section:hover { background-color: var(--mfp-state-hover); }
+.mfp-nav-rail__section:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: -2px; }
+.mfp-nav-rail__section[aria-current="page"] { color: var(--mfp-text-primary); font-weight: 700; }
+
+/* Fact list of the profile cards (term · value), the `proto-facts` of the approved prototypes
+   (05-design/telas/_compartilhado/proto.css): 14 px, term in the secondary color. */
+.mfp-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font: 400 14px/1.45 var(--mfp-font-sans); color: var(--mfp-text-primary); }
+.mfp-facts dt { color: var(--mfp-text-secondary); }
+.mfp-facts dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Reinforced confirmation: list of what changes (the `proto-consequences` of the approved prototypes). */
+.mfp-dialog__consequences { margin: 0; padding-left: 20px; font: 400 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-primary); display: flex; flex-direction: column; gap: 4px; }
+
+/* Compartilhar convite (web): diálogo mais largo, como o protótipo Compartilhar (share-dialog). */
+.mfp-dialog.mfp-share-dialog { width: min(480px, calc(100% - 32px)); }

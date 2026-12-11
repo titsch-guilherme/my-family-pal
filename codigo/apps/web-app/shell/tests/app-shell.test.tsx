@@ -74,11 +74,11 @@ async function renderShell(path: string, options: { anonymous?: boolean; broken?
 }
 
 describe('shell', () => {
-  it('[RF-IDF-AUTH-005] / passa pelo destino de entrada e monta a navegação com os navItems dos remotes', async () => {
+  it('[RF-IDF-AUTH-005] / passa pelo destino de entrada e monta a navegação com os destinos configurados', async () => {
     await renderShell('/');
     expect(await screen.findByRole('heading', { name: 'Hoje' })).toBeTruthy();
     const nav = screen.getByRole('navigation', { name: 'Navegação principal' });
-    expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(['Início', 'Família']);
+    expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(['Início', 'Alimentação', 'Família']);
     expect(within(nav).getByRole('link', { name: 'Início' }).getAttribute('aria-current')).toBe('page');
   });
 

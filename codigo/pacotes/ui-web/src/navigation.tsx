@@ -3,7 +3,7 @@
 // router through `renderLink`, so the package does not depend on react-router.
 
 import type React from 'react';
-import type { HTMLAttributes, ReactNode } from 'react';
+import { Fragment, type HTMLAttributes, type ReactNode } from 'react';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
@@ -35,20 +35,30 @@ export function TopBar({ title, overline, subtitle, navigation, actions, large, 
 
 export type NavAccent = 'alimentacao' | 'saude' | 'assistente';
 
+export interface NavBadge {
+  /** Number shown on the icon (items to resolve). */
+  readonly count: number;
+  /** Text for screen readers, e.g. "1 convite falhou" (read after the label). */
+  readonly label: string;
+}
+
 export interface NavDestination {
   readonly id: string;
   readonly label: string;
   readonly href: string;
   readonly icon: ReactNode;
   readonly accent?: NavAccent | undefined;
-  /** Error badge (e.g. "1 convite falhou"); read by screen readers, the dot is decorative. */
-  readonly badge?: string | undefined;
+  /** Error badge: only for something that failed and needs action (TabBar, "Com selo"). */
+  readonly badge?: NavBadge | undefined;
+  /** Current destination (`aria-current="page"`); routers that set it themselves can leave it out. */
+  readonly current?: boolean | undefined;
 }
 
 export interface NavLinkRenderProps {
   readonly className: string;
   readonly href: string;
   readonly 'data-module'?: NavAccent | undefined;
+  readonly 'aria-current'?: 'page' | undefined;
   readonly children: ReactNode;
 }
 
@@ -61,18 +71,30 @@ const anchor: RenderNavLink = (destination, { href, children, ...props }) => (
   </a>
 );
 
-const itemChildren = (destination: NavDestination, iconClass: string) => (
+const itemChildren = (destination: NavDestination, part: 'mfp-tab-bar' | 'mfp-nav-rail') => (
   <>
-    <span className={iconClass}>{destination.icon}</span>
-    <span>{destination.label}</span>
-    {destination.badge ? (
-      <>
-        <span className="mfp-tab-bar__badge" aria-hidden="true" />
-        <span className="mfp-visually-hidden">, {destination.badge}</span>
-      </>
-    ) : null}
+    <span className={`${part}__icon`}>
+      {destination.icon}
+      {destination.badge ? (
+        <span className={`${part}__badge`} aria-hidden="true">
+          {destination.badge.count}
+        </span>
+      ) : null}
+    </span>
+    <span>
+      {destination.label}
+      {destination.badge ? <span className="mfp-visually-hidden">, {destination.badge.label}</span> : null}
+    </span>
   </>
 );
+
+const linkProps = (d: NavDestination, part: 'mfp-tab-bar' | 'mfp-nav-rail', extra?: string): NavLinkRenderProps => ({
+  className: cx(`${part}__item`, extra),
+  href: d.href,
+  'data-module': d.accent,
+  ...(d.current ? { 'aria-current': 'page' as const } : {}),
+  children: itemChildren(d, part),
+});
 
 export interface TabBarProps {
   readonly destinations: ReadonlyArray<NavDestination>;
@@ -81,15 +103,20 @@ export interface TabBarProps {
   readonly className?: string;
 }
 
-/** Compact width (ADR-0028): up to five destinations, written labels. */
+/** Compact width (ADR-0028): up to five items (four destinations and "Mais" past five), written labels. */
 export function TabBar({ destinations, renderLink = anchor, label = 'Navegação principal', className }: TabBarProps) {
   return (
     <nav className={cx('mfp-tab-bar', className)} aria-label={label}>
-      {destinations.map((d) =>
-        renderLink(d, { className: 'mfp-tab-bar__item', href: d.href, 'data-module': d.accent, children: itemChildren(d, 'mfp-tab-bar__icon') }),
-      )}
+      {destinations.map((d) => renderLink(d, linkProps(d, 'mfp-tab-bar')))}
     </nav>
   );
+}
+
+export interface NavSection {
+  readonly id: string;
+  readonly label: string;
+  readonly href: string;
+  readonly current?: boolean | undefined;
 }
 
 export interface NavigationRailProps extends TabBarProps {
@@ -97,17 +124,68 @@ export interface NavigationRailProps extends TabBarProps {
   readonly expanded?: boolean;
   readonly header?: ReactNode;
   readonly footer?: ReactNode;
+  /** Drawer only: sections of the current destination, listed under it (`adaptatividade.md` §3.1). */
+  readonly sections?: ReadonlyArray<NavSection> | undefined;
+  readonly renderSectionLink?: (section: NavSection, props: { readonly className: string; readonly href: string; readonly 'aria-current'?: 'page' | undefined; readonly children: ReactNode }) => ReactNode;
 }
 
+const sectionAnchor: NonNullable<NavigationRailProps['renderSectionLink']> = (section, { href, children, ...props }) => (
+  <a key={section.id} href={href} {...props}>
+    {children}
+  </a>
+);
+
 /** Medium and wider: same order and label as the TabBar. */
-export function NavigationRail({ destinations, renderLink = anchor, label = 'Navegação principal', expanded, header, footer, className }: NavigationRailProps) {
+export function NavigationRail({ destinations, renderLink = anchor, label = 'Navegação principal', expanded, header, footer, sections, renderSectionLink = sectionAnchor, className }: NavigationRailProps) {
   return (
     <nav className={cx('mfp-nav-rail', expanded && 'mfp-nav-rail--expanded', className)} aria-label={label}>
       {header ? <div className="mfp-nav-rail__header">{header}</div> : null}
-      {destinations.map((d) =>
-        renderLink(d, { className: 'mfp-nav-rail__item', href: d.href, 'data-module': d.accent, children: itemChildren(d, 'mfp-nav-rail__icon') }),
-      )}
+      {destinations.map((d) => {
+        const link = renderLink(d, linkProps(d, 'mfp-nav-rail'));
+        if (!expanded || !d.current || !sections?.length) return link;
+        return (
+          <Fragment key={d.id}>
+            {link}
+            {sections.map((s) =>
+              renderSectionLink(s, {
+                className: 'mfp-nav-rail__section',
+                href: s.href,
+                ...(s.current ? { 'aria-current': 'page' as const } : {}),
+                children: s.label,
+              }),
+            )}
+          </Fragment>
+        );
+      })}
       {footer ? <div className="mfp-nav-rail__footer">{footer}</div> : null}
+    </nav>
+  );
+}
+
+export interface SectionNavProps {
+  /** Accessible name, e.g. "Seções de saúde". */
+  readonly label: string;
+  readonly sections: ReadonlyArray<NavSection>;
+  readonly renderLink?: NavigationRailProps['renderSectionLink'];
+  readonly inline?: boolean;
+  readonly className?: string;
+}
+
+/**
+ * SegmentedControl, navigation variant: sections of a destination at the top of its root screen
+ * (`<nav>` + links with `aria-current="page"`, RN-APP-NAV-008).
+ */
+export function SectionNav({ label, sections, renderLink = sectionAnchor, inline, className }: SectionNavProps) {
+  return (
+    <nav className={cx('mfp-segmented', inline && 'mfp-segmented--inline', className)} aria-label={label}>
+      {sections.map((s) =>
+        renderLink(s, {
+          className: 'mfp-segmented__item',
+          href: s.href,
+          ...(s.current ? { 'aria-current': 'page' as const } : {}),
+          children: s.label,
+        }),
+      )}
     </nav>
   );
 }

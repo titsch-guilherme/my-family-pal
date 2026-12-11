@@ -10,4 +10,6 @@ enum T {
 
     static var goalsTitle: String { pick("Objetivos", "Goals") }
     static var goalsPlaceholderBody: String { pick("Objetivos e progresso.", "Goals and progress.") }
+    static var navMeasurements: String { pick("Medidas", "Measurements") }
+    static var goalsMeasurementsEmpty: String { pick("Nenhuma medida registrada", "No measurements recorded") }
 }

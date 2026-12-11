@@ -31,6 +31,7 @@ export const PT_BR = {
     renameHelp: 'Aparece para todos os membros e nos próximos convites.',
     chooseMember: 'Escolha um membro',
     chooseMemberBody: 'O perfil aparece aqui.',
+    chooseMemberBodyWide: 'O perfil aparece aqui, ao lado da lista.',
     loadError: 'Não foi possível carregar os membros',
     noAccess: 'Você não tem acesso a esta família',
     metaAdult: (role: string) => `Conta Google · ${role}`,
@@ -74,6 +75,8 @@ export const PT_BR = {
     placeholder: 'Como a família vai ver',
     dependent: 'É dependente',
     dependentHelp: 'Menor de idade; você gerencia o perfil com total autonomia',
+    newMember: 'Novo membro',
+    newMemberMeta: 'Preenchendo à direita',
     adultNoteTitle: 'Convite por link',
     dependentNoteTitle: 'Perfil gerenciado por você',
     dependentNoteBody: 'Não precisa de conta Google nem de convite. Se a criança ou adolescente tiver uma conta, você pode vincular depois, no perfil.',
@@ -254,6 +257,9 @@ export const PT_BR = {
     linkLead: (inviter: string) => `Na família de ${inviter}, você aparece como`,
     linkLeadEnd: '. Depois do vínculo, você entra com a sua conta, e quem é responsável por você na família continua cuidando do seu perfil.',
   },
+  navigation: {
+    customize: 'Personalizar navegação',
+  },
 };
 
 export type Texts = typeof PT_BR;
@@ -288,6 +294,7 @@ export const EN_US: Texts = {
     renameHelp: 'Everyone in the family sees it, and so do the next invites.',
     chooseMember: 'Choose a member',
     chooseMemberBody: 'Their profile shows up here.',
+    chooseMemberBodyWide: 'Their profile shows up here, next to the list.',
     loadError: "Couldn't load the members",
     noAccess: "You don't have access to this family",
     metaAdult: (role: string) => `Google account · ${role}`,
@@ -331,6 +338,8 @@ export const EN_US: Texts = {
     placeholder: 'How the family will see them',
     dependent: 'Dependent',
     dependentHelp: 'A minor; you manage the profile with full autonomy',
+    newMember: 'New member',
+    newMemberMeta: 'Filling in on the right',
     adultNoteTitle: 'Invite by link',
     dependentNoteTitle: 'Profile managed by you',
     dependentNoteBody: 'No Google account or invite needed. If the child or teen has an account, you can link it later, on the profile.',
@@ -510,5 +519,8 @@ export const EN_US: Texts = {
     switchOnlyItems: (current: string, inviter: string) => [`Leaving deletes ${current}, the dependents' profiles, the pending invites and all data.`, "This can't be undone.", `Then you join ${inviter}'s family as a Member.`],
     linkLead: (inviter: string) => `In ${inviter}'s family, you appear as`,
     linkLeadEnd: '. After linking, you sign in with your own account, and the person responsible for you in the family keeps looking after your profile.',
+  },
+  navigation: {
+    customize: 'Customize navigation',
   },
 };

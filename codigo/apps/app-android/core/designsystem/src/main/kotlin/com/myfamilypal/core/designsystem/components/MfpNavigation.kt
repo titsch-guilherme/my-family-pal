@@ -34,6 +34,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
@@ -104,12 +106,18 @@ fun MfpNavigationSuite(
     modifier: Modifier = Modifier,
     visible: Boolean = true,
     showTabBar: Boolean = true,
+    /** Gaveta (`large`/`xlarge`): todos os destinos, sem "Mais" (APP-P-08). Barra e rail usam [destinations]. */
+    drawerDestinations: List<MfpNavDestination> = destinations,
+    /** Destino selecionado na gaveta (o "Mais" não existe nela). */
+    drawerSelected: Any? = selected,
     content: @Composable () -> Unit,
 ) {
     val c = MfpTheme.colors
     // Item colors are read in composition here: the `navigationSuiteItems` builder is not composable.
     val colorsByModule = listOf<MfpModule?>(null, *MfpModule.entries.toTypedArray()).associateWith { itemColors(it) }
-    val adaptive = NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(currentWindowAdaptiveInfo())
+    // ADR-0028 / RN-APP-NAV-003: barra < 600, rail 600–1199, gaveta permanente ≥ 1200 (pela largura da janela).
+    val windowWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
+    val adaptive = if (windowWidth >= 1200.dp) NavigationSuiteType.NavigationDrawer else NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(currentWindowAdaptiveInfo())
     // The TabBar shows only at the main destinations (detail screens take the whole height); the rail stays.
     val layoutType = if (!visible || (adaptive == NavigationSuiteType.NavigationBar && !showTabBar)) NavigationSuiteType.None else adaptive
     if (layoutType == NavigationSuiteType.NavigationBar) {
@@ -131,8 +139,9 @@ fun MfpNavigationSuite(
         ),
         containerColor = c.bgApp,
         navigationSuiteItems = {
-            destinations.forEach { d ->
-                val active = d.key == selected
+            val drawer = layoutType == NavigationSuiteType.NavigationDrawer
+            (if (drawer) drawerDestinations else destinations).forEach { d ->
+                val active = d.key == (if (drawer) drawerSelected else selected)
                 item(
                     selected = active,
                     onClick = { onSelect(d) },
@@ -196,6 +205,47 @@ fun MfpTabBar(destinations: List<MfpNavDestination>, selected: Any?, onSelect: (
                         maxLines = 1,
                     )
                 }
+            }
+        }
+    }
+}
+
+/**
+ * SegmentedControl, variante navegação (mfp-segmented): seções de um destino no topo da tela raiz (RN-APP-NAV-008).
+ * Trilha `bg-subtle` em pílula com 4 dp de respiro; segmento de 40 dp (alvo de 48 dp), 14 sp 500; o selecionado em
+ * `action-secondary-bg/-fg`, 700. O leitor de tela ouve o nome do seletor e "selecionado" no atual.
+ */
+@Composable
+fun MfpSectionNav(label: String, sections: List<Pair<String, Boolean>>, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    Row(
+        modifier
+            .fillMaxWidth()
+            .background(c.bgSubtle, CircleShape)
+            .padding(4.dp)
+            .semantics { contentDescription = label }
+            .selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        sections.forEachIndexed { index, (text, selected) ->
+            Box(
+                Modifier
+                    .weight(1f)
+                    .heightIn(min = 40.dp)
+                    .clip(CircleShape)
+                    .background(if (selected) c.actionSecondaryBg else Color.Transparent)
+                    .selectable(selected = selected, onClick = { onSelect(index) }, role = Role.Tab)
+                    .padding(horizontal = 16.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text,
+                    color = if (selected) c.actionSecondaryFg else c.textSecondary,
+                    fontSize = 14.sp,
+                    lineHeight = 16.8.sp,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                    maxLines = 1,
+                )
             }
         }
     }

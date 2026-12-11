@@ -1,3 +1,4 @@
+import { DestinationSectionNav } from '@mfp/web-navigation/react';
 import { Card, EmptyState } from '@mfp/ui';
 import { usePlannedMeals } from './use-planned-meals.ts';
 import { t } from './texts.ts';
@@ -12,6 +13,7 @@ export function MenuPage() {
       <h1 id="menu-title" className="mfp-text-h1">
         {t.nav.menu}
       </h1>
+      <DestinationSectionNav />
       <p className="mfp-text-body-sm mfp-text-secondary">{t.menu.skeletonBody}</p>
       {data.length === 0 ? (
         <EmptyState title={t.menu.empty} tone="alimentacao" />

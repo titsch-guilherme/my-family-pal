@@ -12,6 +12,7 @@ import {
   ProgressBar,
   Sheet,
   SnackbarProvider,
+  SectionNav,
   TabBar,
   TopBar,
   avatarToneFor,
@@ -65,16 +66,33 @@ describe('ListItem', () => {
 describe('navegação', () => {
   const destinations = [
     { id: 'home', label: 'Início', href: '/app/home', icon: <svg /> },
-    { id: 'family', label: 'Família', href: '/app/family', icon: <svg />, badge: '1 convite falhou' },
+    { id: 'family', label: 'Família', href: '/app/family', icon: <svg />, badge: { count: 1, label: '1 convite falhou' }, current: true },
   ];
 
   it('TabBar e NavigationRail têm a mesma ordem e rótulos escritos', () => {
     render(<TabBar destinations={destinations} />);
     const nav = screen.getByRole('navigation', { name: 'Navegação principal' });
-    expect([...nav.querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Início', 'Família, 1 convite falhou']);
+    expect([...nav.querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Início', '1Família, 1 convite falhou']);
+    expect(nav.querySelector('.mfp-tab-bar__badge')?.getAttribute('aria-hidden')).toBe('true');
+    expect(nav.querySelector('[aria-current="page"]')?.textContent).toContain('Família');
     cleanup();
     render(<NavigationRail destinations={destinations} expanded footer={<span>perfil</span>} />);
     expect(screen.getByRole('navigation').className).toBe('mfp-nav-rail mfp-nav-rail--expanded');
+    expect(screen.getByRole('navigation').querySelector('.mfp-nav-rail__badge')?.textContent).toBe('1');
+  });
+
+  it('gaveta lista as seções do destino atual; SectionNav marca a seção atual', () => {
+    const sections = [
+      { id: 'workouts', label: 'Treinos', href: '/app/workouts' },
+      { id: 'goals', label: 'Objetivos', href: '/app/goals', current: true },
+    ];
+    render(<NavigationRail destinations={destinations} expanded sections={sections} />);
+    expect([...document.querySelectorAll('.mfp-nav-rail__section')].map((a) => a.textContent)).toEqual(['Treinos', 'Objetivos']);
+    cleanup();
+    render(<SectionNav label="Seções de saúde" sections={sections} />);
+    const nav = screen.getByRole('navigation', { name: 'Seções de saúde' });
+    expect(nav.className).toBe('mfp-segmented');
+    expect(nav.querySelector('[aria-current="page"]')?.textContent).toBe('Objetivos');
   });
 
   it('TopBar tem o h1 da tela; ActionDock segura a ação principal', () => {

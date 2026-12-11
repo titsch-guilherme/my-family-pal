@@ -8,6 +8,31 @@ export {
   withBasePath,
   type DeepLinkOptions,
 } from './base-path.ts';
+export {
+  arrangeDestinations,
+  DEFAULT_ORDER,
+  DESTINATIONS,
+  destinationOf,
+  FIXED_FIRST,
+  isDefaultOrder,
+  isDestinationRoot,
+  MAX_BAR_ITEMS,
+  moveDestination,
+  normalizeOrder,
+  placeDestination,
+  sectionOf,
+  type ArrangedNavigation,
+  type Destination,
+  type DestinationId,
+  type DestinationSection,
+} from './destinations.ts';
+export {
+  getDestinationBadges,
+  publishDestinationBadge,
+  subscribeDestinationBadges,
+  type DestinationBadge,
+  type DestinationBadges,
+} from './badges.ts';
 export { arrangeNavItems, MAX_PRIMARY_DESTINATIONS, type NavAccent, type NavIcon, type NavItem } from './nav-item.ts';
 export {
   DEFAULT_SITE_LOCALE,

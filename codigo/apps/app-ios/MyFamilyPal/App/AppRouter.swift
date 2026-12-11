@@ -1,3 +1,4 @@
+import Foundation
 import MFPNavigation
 import Observation
 
@@ -12,6 +13,37 @@ final class AppRouter: Navigator {
     var familyPath: [Route] = []
     var showingAccount = false
     var pendingInviteToken: String?
+    /// "Mais" (RN-APP-NAV-002) e Personalizar navegação (RF-APP-NAV-010).
+    var showingMore = false
+    var showingNavigationSettings = false
+    /// Última seção usada em cada destino com seções (RN-APP-NAV-008); abre na primeira na primeira visita.
+    var sections: [Tab: Route] = [:]
+    /// Aumenta quando o membro toca no destino atual já na raiz: a tela rola ao topo (APP-P-01).
+    var reselections = 0
+
+    /// Ordem dos destinos do membro (RN-APP-NAV-013), guardada no aparelho. Valer em todos os aparelhos dele depende do
+    /// endpoint de preferências do membro (adaptador remoto a fazer).
+    var navigationOrder: [Tab] = Tab.normalize(UserDefaults.standard.stringArray(forKey: AppRouter.orderKey))
+
+    static let orderKey = "mfp.navigation.order"
+
+    func saveNavigationOrder(_ order: [Tab]?) {
+        if let order { UserDefaults.standard.set(order.map(\.rawValue), forKey: Self.orderKey) } else { UserDefaults.standard.removeObject(forKey: Self.orderKey) }
+        navigationOrder = Tab.normalize(order?.map(\.rawValue))
+    }
+
+    /// Seção atual de um destino com seções.
+    func section(of tab: Tab) -> Route { sections[tab] ?? tab.root }
+
+    /// Toque num destino da navegação (RF-APP-NAV-003): troca, preservando o estado; no atual, volta à raiz ou rola ao topo.
+    func select(_ tab: Tab) {
+        showingMore = false
+        guard tab == selectedTab else { selectedTab = tab; return }
+        if tab == .family && !familyPath.isEmpty { familyPath = [] } else { reselections += 1 }
+    }
+
+    /// Tela raiz do destino atual (a barra aparece só nela, RN-APP-NAV-006).
+    var atRoot: Bool { selectedTab != .family || familyPath.isEmpty }
 
     func go(to route: Route) {
         launched = true
@@ -26,6 +58,10 @@ final class AppRouter: Navigator {
         case .account:
             showingAccount = true
             return
+        case .navigationSettings:
+            showingMore = false
+            showingNavigationSettings = true
+            return
         default:
             break
         }
@@ -36,8 +72,12 @@ final class AppRouter: Navigator {
         showingAccount = false
         switch route {
         case .home: selectedTab = .home
-        case .foods, .recipes, .menu: selectedTab = .nutrition
-        case .workouts, .goals: selectedTab = .health
+        case .foods, .recipes, .menu:
+            selectedTab = .nutrition
+            sections[.nutrition] = route
+        case .workouts, .goals, .measurements:
+            selectedTab = .health
+            sections[.health] = route
         case .assistant: selectedTab = .assistant
         case .family:
             selectedTab = .family

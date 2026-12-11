@@ -14,7 +14,7 @@ const fail = (status: number, code: string): never => {
   throw new HttpError({ kind: 'http', status, correlationId: 'fake', problem: { type: 'about:blank', title: code, status, code } });
 };
 
-export const createFakeAccountState = (account: AccountContext | null = { userId: 'u-casey', displayName: 'Casey Lima', family: null }): FakeAccountState => ({
+export const createFakeAccountState = (account: AccountContext | null = { userId: 'u-guilherme', displayName: 'Guilherme', family: null }): FakeAccountState => ({
   account,
   signedInSecondsAgo: 10,
 });

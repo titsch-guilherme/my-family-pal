@@ -14,6 +14,7 @@ export {
 } from './components.tsx';
 export {
   Banner,
+  BannerIcon,
   Checkbox,
   Field,
   type BannerProps,
@@ -76,10 +77,14 @@ export {
   ActionDock,
   NavigationRail,
   Screen,
+  SectionNav,
   TabBar,
   TopBar,
   type ActionDockProps,
   type NavAccent,
+  type NavBadge,
+  type NavSection,
+  type SectionNavProps,
   type NavDestination,
   type NavLinkRenderProps,
   type NavigationRailProps,

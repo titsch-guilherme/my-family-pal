@@ -3,6 +3,10 @@
 
 export const PT_BR = {
   common: {
+    cancel: 'Cancelar',
+    save: 'Salvar',
+    close: 'Fechar',
+    back: 'Voltar',
     retry: 'Tentar de novo',
   },
   nav: {
@@ -15,6 +19,12 @@ export const PT_BR = {
     foods: 'Alimentos',
     recipes: 'Receitas',
     goals: 'Objetivos',
+    nutrition: 'Alimentação',
+    health: 'Saúde',
+    workoutsSection: 'Treinos',
+    measurements: 'Medidas',
+    menuSection: 'Cardápio',
+    more: 'Mais',
   },
   shell: {
     mainNavigation: 'Navegação principal',
@@ -36,12 +46,34 @@ export const PT_BR = {
     restrictedTitle: 'Ambiente restrito',
     restrictedBody: 'Esta conta não foi convidada para o ambiente de desenvolvimento.',
   },
+  navigation: {
+    healthSections: 'Seções de saúde',
+    nutritionSections: 'Seções de alimentação',
+    customize: 'Personalizar navegação',
+    customizeBody: 'Arraste para mudar a ordem. O Início fica sempre em primeiro.',
+    inBar: 'Na barra',
+    inMore: 'Em Mais',
+    fixed: 'Sempre em primeiro',
+    moveUp: (name: string) => `Mover ${name} para cima`,
+    moveDown: (name: string) => `Mover ${name} para baixo`,
+    moved: (name: string, position: string) => `${name}, posição ${position}`,
+    restore: 'Restaurar padrão',
+    restoreTitle: 'Restaurar a ordem padrão?',
+    restoreBody: 'A navegação volta para Início, Alimentação, Saúde, Assistente e Família.',
+    restoreConfirm: 'Restaurar',
+    saved: 'Ordem da navegação salva',
+    dragHandle: (name: string) => `Arrastar ${name}`,
+  },
 };
 
 export type Texts = typeof PT_BR;
 
 export const EN_US: Texts = {
   common: {
+    cancel: 'Cancel',
+    save: 'Save',
+    close: 'Close',
+    back: 'Back',
     retry: 'Try again',
   },
   nav: {
@@ -54,6 +86,12 @@ export const EN_US: Texts = {
     foods: 'Foods',
     recipes: 'Recipes',
     goals: 'Goals',
+    nutrition: 'Nutrition',
+    health: 'Health',
+    workoutsSection: 'Workouts',
+    measurements: 'Measurements',
+    menuSection: 'Menu',
+    more: 'More',
   },
   shell: {
     mainNavigation: 'Main navigation',
@@ -74,5 +112,23 @@ export const EN_US: Texts = {
     expired: 'Your session ended. Sign in again.',
     restrictedTitle: 'Restricted environment',
     restrictedBody: "This account wasn't invited to the development environment.",
+  },
+  navigation: {
+    healthSections: 'Health sections',
+    nutritionSections: 'Food sections',
+    customize: 'Customize navigation',
+    customizeBody: 'Drag to change the order. Home always stays first.',
+    inBar: 'In the bar',
+    inMore: 'In More',
+    fixed: 'Always first',
+    moveUp: (name: string) => `Move ${name} up`,
+    moveDown: (name: string) => `Move ${name} down`,
+    moved: (name: string, position: string) => `${name}, position ${position}`,
+    restore: 'Restore default',
+    restoreTitle: 'Restore the default order?',
+    restoreBody: 'The navigation goes back to Home, Food, Health, Assistant and Family.',
+    restoreConfirm: 'Restore',
+    saved: 'Navigation order saved',
+    dragHandle: (name: string) => `Drag ${name}`,
   },
 };
