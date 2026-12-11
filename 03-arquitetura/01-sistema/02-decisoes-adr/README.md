@@ -29,7 +29,7 @@ Para permitir escrita em paralelo, os números foram reservados por tema. Novos 
 | ADR-0035 e ADR-0036 | Iteração 07 — ambiente local, workflows de CI, templates de PR e testes de dispositivo locais | `07-devops/`, `06-qualidade/`, seção "CI e testes" de cada `03-arquitetura/02-por-componente/<c>` |
 | ADR-0037 | Landing page (2026-12-08): lista de espera (PQ-009 decidida: a landing é lançada antes do app) | `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md`, `codigo/contratos/waitlist/` |
 | ADR-0038 | Identidade e família (2026-12-09): token de convite cifrado para compartilhar de novo | `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md`, `codigo/servicos/servicos-cqrs/servico-identidade-familia` |
-| ADR-0042 | Início e requisitos compartilhados (2026-12-10): offline first para exibir, online first para agir. ADR-0041 está na branch do módulo 01; ADR-0043 no PR da auditoria de desenvolvimento | `01-requisitos-funcionais/07-inicio`, `09-modulos-e-camadas` |
+| ADR-0042 | Início e requisitos compartilhados (2026-12-10): offline first para exibir, online first para agir. ADR-0041 e ADR-0043 estão nas seções do módulo 01 e de qualidade | `01-requisitos-funcionais/07-inicio`, `09-modulos-e-camadas` |
 
 ## Índice
 

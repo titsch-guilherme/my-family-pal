@@ -3,6 +3,7 @@
    Quando o gerador de @mfp/design-tokens existir, o primeiro @import passa a apontar para o CSS gerado.
    Importe uma única vez, no app hospedeiro (shell do web-app, web-admin-app, landing-page). */
 @import "../../../../05-design/design-system/tokens/tokens.css";
+@import "./fonts/fonts.css";
 @import "../../../../05-design/design-system/componentes/mfp-components.css";
 
 html,

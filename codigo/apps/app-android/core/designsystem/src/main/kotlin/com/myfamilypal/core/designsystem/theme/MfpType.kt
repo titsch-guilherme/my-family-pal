@@ -5,15 +5,21 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.myfamilypal.core.designsystem.R
 
-// Fontes da marca: Fraunces (títulos) e DM Sans (texto), ADR-0029. Ainda não empacotadas:
-// enquanto isso usamos as famílias genéricas do sistema (Serif/SansSerif).
-private val Display = FontFamily.Serif
-private val Sans = FontFamily.SansSerif
+// Fontes da marca empacotadas (ADR-0029): Fraunces 600 (títulos) e DM Sans 400/500/700 (texto), as mesmas instâncias
+// que os protótipos aprovados carregam. Licença SIL OFL 1.1 em assets/licenses.
+private val Display = FontFamily(Font(R.font.fraunces_semibold, FontWeight.SemiBold))
+private val Sans = FontFamily(
+    Font(R.font.dm_sans_regular, FontWeight.Normal),
+    Font(R.font.dm_sans_medium, FontWeight.Medium),
+    Font(R.font.dm_sans_bold, FontWeight.Bold),
+)
 
 private fun style(family: FontFamily, size: Int, lineHeight: Double, weight: Int) = TextStyle(
     fontFamily = family,

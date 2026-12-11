@@ -88,8 +88,8 @@ myfamilypal/
 ├── 00-visao/                      proposta de valor, glossário, personas e jornadas, roadmap
 ├── 01-requisitos-funcionais/      módulo > capacidade > funcionalidade
 │   ├── _template-modulo/
-│   ├── _artefatos/                artefatos anexos aos requisitos (catálogo de textos e traduções, catálogo de exercícios) e geradores
 │   ├── 00-compartilhado/          requisitos genéricos que todo módulo precisa conhecer (navegação principal)
+│   ├── _artefatos/                artefatos anexos aos requisitos (catálogo de textos e traduções, catálogo de exercícios) e geradores
 │   ├── 01-identidade-e-familia/   02-alimentacao/   03-saude-e-exercicios/
 │   ├── 04-assistente-ia/          05-backoffice/
 │   ├── 06-landing-page/
