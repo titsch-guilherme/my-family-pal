@@ -69,10 +69,14 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
    * cartão todo leva a um destino e não há outras ações dentro dele.
    */
   readonly interactive?: boolean;
+  /** Texto de apoio do cartão (`mfp-card__body`: body-sm, cor secundária). Conteúdo rico vai em `children`, direto no cartão. */
+  readonly body?: ReactNode;
+  /** Nível do título (`h2` nas telas, como os protótipos; `h3` dentro de seções). */
+  readonly titleAs?: 'h2' | 'h3';
 }
 
-export function Card({ variant = 'outlined', overline, title, actions, as: Tag = 'section', displayTitle, leading, interactive, className, children, ...rest }: CardProps) {
-  const heading = title ? <h3 className={cx('mfp-card__title', displayTitle && 'mfp-card__title--display')}>{title}</h3> : null;
+export function Card({ variant = 'outlined', overline, title, actions, as: Tag = 'section', displayTitle, leading, interactive, body, titleAs: Heading = 'h3', className, children, ...rest }: CardProps) {
+  const heading = title ? <Heading className={cx('mfp-card__title', displayTitle && 'mfp-card__title--display')}>{title}</Heading> : null;
   return (
     <Tag className={cx('mfp-card', variant !== 'outlined' && `mfp-card--${variant}`, interactive && 'mfp-card--interactive', className)} {...rest}>
       {overline ? <p className="mfp-card__overline">{overline}</p> : null}
@@ -84,7 +88,8 @@ export function Card({ variant = 'outlined', overline, title, actions, as: Tag =
       ) : (
         heading
       )}
-      {children ? <div className="mfp-card__body">{children}</div> : null}
+      {body ? <div className="mfp-card__body">{body}</div> : null}
+      {children}
       {actions ? <div className="mfp-card__actions">{actions}</div> : null}
     </Tag>
   );

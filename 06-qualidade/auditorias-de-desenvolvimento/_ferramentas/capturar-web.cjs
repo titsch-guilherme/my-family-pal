@@ -9,6 +9,7 @@
 // Uso (na raiz do repositório, com o web-app de pé, ex.: `pnpm local:up --profile memory --only web-app`):
 //   node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/capturar-web.cjs <modulo> \
 //        [--base http://localhost:3000/app] [--so id1,id2] [--dados "adaptadores simulados"] [--tema claro|escuro]
+// Passos: clicar, preencher, marcar, esperar, tecla, pausa, ir; `capturar` marca onde a imagem é tirada num fluxo com vídeo.
 // Precisa do pacote `playwright` resolvível (global, NODE_PATH ou `pnpm dlx`). Dados sempre sintéticos.
 'use strict';
 const { chromium } = require('playwright');
@@ -51,7 +52,7 @@ async function localizar(page, alvo) {
   return page.getByText(nome, { exact: !!exato }).first();
 }
 
-async function passo(page, p) {
+async function passo(page, p, base) {
   if (p.clicar) return (await localizar(page, p.clicar)).click();
   if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).first().fill(p.preencher.valor);
   if (p.marcar) {
@@ -61,7 +62,8 @@ async function passo(page, p) {
   if (p.esperar) return page.getByText(p.esperar).first().waitFor({ timeout: 8000 });
   if (p.tecla) return page.keyboard.press(p.tecla);
   if (p.pausa) return page.waitForTimeout(p.pausa);
-  if (p.ir) return page.goto(p.ir, { waitUntil: 'networkidle' });
+  if (p.ir) return page.goto(/^https?:/.test(p.ir) ? p.ir : base.replace(/\/$/, '') + '/' + p.ir.replace(/^\//, ''), { waitUntil: 'networkidle' });
+  if (p.capturar) return undefined; // marca de onde sai a imagem; tratada no laço principal
   throw new Error('passo desconhecido: ' + JSON.stringify(p));
 }
 
@@ -98,15 +100,26 @@ async function fecharCookies(page) {
         await page.goto(o.base.replace(/\/$/, '') + '/' + (web.rota || '').replace(/^\//, ''), { waitUntil: 'networkidle' });
         await page.waitForTimeout(600);
         await fecharCookies(page);
+        const png = path.join(midia, nome + '.png');
+        // Screen at rest: the pointer of the last click (cookie banner, steps) would leave a hover on what is under it.
+        const fotografar = async () => {
+          await page.mouse.move(0, 0);
+          await page.waitForTimeout(c.video ? 1200 : 400);
+          await page.screenshot({ path: png });
+        };
+        // `{"capturar": true}` no meio dos passos: a imagem sai ali (o estado do protótipo) e o vídeo segue o fluxo até o fim.
+        let fotografado = false;
         for (const p of web.passos || []) {
-          await passo(page, p);
+          if (p.capturar) {
+            await fotografar();
+            fotografado = true;
+            continue;
+          }
+          await passo(page, p, o.base);
           await page.waitForTimeout(c.video ? 900 : 300);
         }
-        // Screen at rest: the pointer of the last click (cookie banner, steps) would leave a hover on what is under it.
-        await page.mouse.move(0, 0);
-        await page.waitForTimeout(c.video ? 1200 : 400);
-        const png = path.join(midia, nome + '.png');
-        await page.screenshot({ path: png });
+        if (!fotografado) await fotografar();
+        else await page.waitForTimeout(1200);
         const registrar = (arquivo, extra = []) => {
           const r = spawnSync(PY, ['-I', FERRAMENTA, 'registrar-captura', mod, '--arquivo', arquivo, '--plataforma', 'web',
             '--tela', c.tela, '--estado', c.estado || '', '--rfs', (c.rfs || []).join(','), '--criterios', (c.criterios || []).join(','),

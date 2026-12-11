@@ -58,14 +58,16 @@ describe('componentes', () => {
   it('Card e EmptyState usam a anatomia do design system', () => {
     render(
       <>
-        <Card variant="filled" overline="Hoje" title="Cardápio">
-          Almoço
+        <Card variant="filled" overline="Hoje" title="Cardápio" body="Almoço">
+          <span>Conteúdo rico</span>
         </Card>
         <EmptyState title="Nada aqui" body="Adicione algo" tone="saude" illustration={<svg />} />
       </>,
     );
     expect(screen.getByRole('heading', { name: 'Cardápio' }).className).toBe('mfp-card__title');
     expect(screen.getByText('Almoço').className).toBe('mfp-card__body');
+    // Conteúdo rico vai direto no cartão, como nos protótipos (sem o texto de apoio em volta).
+    expect(screen.getByText('Conteúdo rico').parentElement?.className).toContain('mfp-card');
     expect(screen.getByRole('heading', { name: 'Nada aqui' }).className).toBe('mfp-empty-state__title');
     expect(document.querySelector('.mfp-empty-state__illustration--saude')).not.toBeNull();
   });

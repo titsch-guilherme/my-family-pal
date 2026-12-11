@@ -1,7 +1,7 @@
 // Adicionar membro (RF-IDF-CONVITE-001/-015, RF-IDF-MEMBRO-001): name + "É dependente". Adult: creates the
 // invite and opens "Copiar link" (the web-app has no system share sheet). Dependent: adds the profile and opens it.
 
-import { ActionDock, Banner, Button, Checkbox, Field, Screen, useSnackbar } from '@mfp/ui';
+import { ActionDock, Banner, BannerIcon, Button, Checkbox, Field, Screen, useSnackbar } from '@mfp/ui';
 import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
@@ -92,11 +92,16 @@ export function AddMemberPage() {
           data-autofocus
         />
         <Checkbox card label={t.add.dependent} description={t.add.dependentHelp} checked={dependent} onChange={(event) => setDependent(event.target.checked)} />
-        <Banner tone="info" title={dependent ? t.add.dependentNoteTitle : t.add.adultNoteTitle}>
+        <Banner
+          tone="info"
+          title={dependent ? t.add.dependentNoteTitle : t.add.adultNoteTitle}
+          // Convite: shield for the dependent profile, share arrow for the adult invite.
+          icon={<BannerIcon circle={false} path={dependent ? 'M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z' : 'M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7'} />}
+        >
           {dependent ? t.add.dependentNoteBody : t.add.adultNoteBody}
         </Banner>
         {dependent ? (
-          <Banner tone="warning" role="region" title={t.add.dependentWarningTitle}>
+          <Banner tone="warning" role="region" title={t.add.dependentWarningTitle} icon={<BannerIcon circle={false} path="M12 3 2 21h20zM12 10v5M12 18v.5" />}>
             {t.add.dependentWarningBody}{' '}
             <a className="mfp-link" href={legalHref('privacy', uiLocale(), 'dependents')} target="_blank" rel="noreferrer">
               {t.add.privacyPolicy}

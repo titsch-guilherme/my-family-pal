@@ -14,6 +14,7 @@ export {
 } from './components.tsx';
 export {
   Banner,
+  BannerIcon,
   Checkbox,
   Field,
   type BannerProps,

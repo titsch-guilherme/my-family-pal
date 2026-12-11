@@ -59,20 +59,23 @@ function prototipo(moduloDesign, tela) {
 }
 
 // Executado no navegador: compara duas imagens (data URLs) e devolve as notas e o mapa de diferenças.
-async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, DESFOQUE, AREA_MIN }) {
+async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, esquerda = [0, 0], DESFOQUE, AREA_MIN }) {
   const carregar = (src) => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = src; });
   const [p, m] = await Promise.all([carregar(protoUrl), carregar(implUrl)]);
   const W = Math.round(largura / 2);                          // metade da largura: rápido e estável
-  const hP = Math.round(p.height * W / p.width);
+  // esquerda: px a descartar à esquerda de cada imagem [protótipo, implementação] (a navegação, quando o protótipo
+  // desenha outra que a do 00-compartilhado; as duas ficam com a mesma largura de conteúdo).
+  const [eP, eM] = esquerda;
+  const hP = Math.round(p.height * W / (p.width - eP));
   // corte: frações [topo, base] da captura do aparelho a descartar (barra de status e de gestos do sistema)
   const cT = Math.round(m.height * corte[0]), cB = Math.round(m.height * corte[1]);
   const mh = m.height - cT - cB;
-  const hM2 = Math.round(mh * W / m.width);
+  const hM2 = Math.round(mh * W / (m.width - eM));
   // Desfoque leve antes de comparar: tolera deslocamentos de poucos pixels e diferenças de renderização
   // do texto, mas ainda acusa elemento faltando, trocado de lugar ou de tamanho diferente.
-  const pixels = (img, h, sy = 0, sh = img.height) => { const c = new OffscreenCanvas(W, h); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, h); x.filter = `blur(${DESFOQUE}px)`; x.drawImage(img, 0, sy, img.width, sh, 0, 0, W, h); return x.getImageData(0, 0, W, h).data; };
+  const pixels = (img, h, sy = 0, sh = img.height, sx = 0) => { const c = new OffscreenCanvas(W, h); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, h); x.filter = `blur(${DESFOQUE}px)`; x.drawImage(img, sx, sy, img.width - sx, sh, 0, 0, W, h); return x.getImageData(0, 0, W, h).data; };
   const hM = hM2;
-  const dp = pixels(p, hP), dm = pixels(m, hM, cT, mh);
+  const dp = pixels(p, hP, 0, p.height, eP), dm = pixels(m, hM, cT, mh, eM);
   const lum = (d, n) => { const l = new Float32Array(n); for (let i = 0; i < n; i++) l[i] = 0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2]; return l; };
   const lp = lum(dp, W * hP), lm = lum(dm, W * hM);
   const C1 = (0.005 * 255) ** 2, C2 = (0.01 * 255) ** 2, J = 8, VAR_MIN = 2, DIF_FUNDO = 6, DIF_TOM = 8;
@@ -157,7 +160,7 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, D
   regioes.sort((a, b) => b.area - a.area);
   // Mapa de diferenças: implementação em cinza claro, janelas divergentes em vermelho
   const c = new OffscreenCanvas(W, y1 - y0); const x = c.getContext('2d');
-  x.filter = 'grayscale(1) opacity(.45)'; x.drawImage(m, 0, cT, m.width, mh, 0, -(y0 + off), W, hM); x.filter = 'none';
+  x.filter = 'grayscale(1) opacity(.45)'; x.drawImage(m, eM, cT, m.width - eM, mh, 0, -(y0 + off), W, hM); x.filter = 'none';
   for (const [mx, my, s] of mapa) { const a = Math.max(0, Math.min(1, (0.6 - s) / 0.6)); if (a > 0.1) { x.fillStyle = `rgba(214,40,57,${(a * 0.35).toFixed(3)})`; x.fillRect(mx + J / 4, my - y0 + J / 4, J / 2, J / 2); } }
   const COR_REG = { 'a mais': '#1f6feb', 'faltando': '#d97706', 'tom diferente': '#8250df' };
   x.lineWidth = 2;
@@ -197,13 +200,18 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, D
     const item = rot.find((r) => r.id === c.roteiro);
     const impl = path.join(pasta, '_local/midia', c.arquivo);
     if (!item || !fs.existsSync(impl)) continue;
-    const tela = item.tela;
-    const estado = (c.plataforma !== 'web' && item.estado_movel) || item.estado || '';
     const tamanho = TAMANHOS[c.tamanho] ? c.tamanho : 'compact';
+    // `design_por_tamanho`: noutro tamanho a tela segue outro protótipo aprovado (ex.: a lista-detalhe do
+    // FamiliaAdaptativa em expanded/large); `navegacao` = largura da navegação no protótipo e na implementação,
+    // descartada das duas (a navegação é do 00-compartilhado) com o protótipo aberto na mesma largura de conteúdo.
+    const outro = (item.design_por_tamanho || {})[tamanho] || {};
+    const tela = outro.tela || item.tela;
+    const estado = outro.estado ?? ((c.plataforma !== 'web' && item.estado_movel) || item.estado || '');
+    const nav = c.plataforma === 'web' && outro.navegacao ? outro.navegacao : null;
     const tema = c.tema === 'escuro' ? 'dark' : 'light';
     const proto = prototipo(moduloDesign, tela);
     if (!proto) { console.log(`– ${c.arquivo}: sem protótipo da tela ${tela}`); continue; }
-    const chave = `${tela}-${estado || 'padrao'}-${tamanho}-${tema}`;
+    const chave = `${tela}-${estado || 'padrao'}-${tamanho}-${tema}${nav ? `-nav${nav.prototipo}` : ''}`;
     const protoPng = path.join(saida, `proto-${chave}.png`);
     if (!cacheProto.has(chave)) {
       const [w, h] = TAMANHOS[tamanho];
@@ -213,18 +221,30 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, D
       await page.setViewportSize({ width: w + 80, height: h + 400 });
       const q = new URLSearchParams({ state: estado, size: tamanho, theme: tema });
       await page.goto(url.pathToFileURL(proto).href + '?' + q.toString(), { waitUntil: 'load' });
+      await page.waitForTimeout(600);
       const el = page.locator('.proto-screen').first();
-      await el.waitFor({ timeout: 15000 });
-      await page.waitForTimeout(400);
-      await el.screenshot({ path: protoPng });
+      if (await el.count()) {
+        await el.waitFor({ timeout: 15000 });
+        await page.waitForTimeout(400);
+        await el.screenshot({ path: protoPng });
+      } else {
+        // Protótipo que responde à largura da janela (sem moldura de aparelho): a janela é a tela; os controles
+        // do protótipo (proto-dock) não fazem parte dela.
+        const wp = nav ? w - nav.implementacao + nav.prototipo : w;
+        await page.setViewportSize({ width: wp, height: h });
+        await page.addStyleTag({ content: '.proto-dock { display: none !important; }' });
+        await page.waitForTimeout(400);
+        await page.screenshot({ path: protoPng });
+      }
       await page.close();
       cacheProto.set(chave, protoPng);
     }
     const dataUrl = (p) => 'data:image/png;base64,' + fs.readFileSync(p).toString('base64');
     const r = await calc.evaluate(compararNoNavegador, {
-      protoUrl: dataUrl(protoPng), implUrl: dataUrl(impl), largura: TAMANHOS[tamanho][0], busca: c.plataforma === 'web' ? 8 : 48, DESFOQUE: Number(o.desfoque || 3), AREA_MIN,
+      protoUrl: dataUrl(protoPng), implUrl: dataUrl(impl), largura: TAMANHOS[tamanho][0] - (nav ? nav.implementacao : 0), busca: c.plataforma === 'web' ? 8 : 48, DESFOQUE: Number(o.desfoque || 3), AREA_MIN,
       // Roborazzi renderiza só o app (sem barras do sistema); swift-snapshot-testing reserva a área segura do iPhone.
       corte: c.origem === 'roborazzi' ? [0, 0] : c.plataforma === 'and' ? [0.052, 0.022] : c.plataforma === 'ios' ? [0.056, 0.035] : [0, 0],
+      esquerda: nav ? [nav.prototipo, nav.implementacao] : [0, 0],
     });
     const diffPng = path.join(saida, `diff-${c.arquivo.replace(/\.[a-z]+$/, '')}.png`);
     fs.writeFileSync(diffPng, Buffer.from(r.diff, 'base64'));
