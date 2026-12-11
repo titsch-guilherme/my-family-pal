@@ -11,6 +11,6 @@ Gerado por `auditoria_dev.py auditar 06-landing-page` (não edite à mão). Proc
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-11 | `d34cab8` | 0/42 | 131/132 | 30 | [2026-12-11-auditoria-dev.html](2026-12-11-auditoria-dev.html) |
+| 2026-12-11 | `3593143` | 0/42 | 131/132 | 30 | [2026-12-11-auditoria-dev.html](2026-12-11-auditoria-dev.html) |
 
 Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), `historico.json`. Mídias e XML de testes ficam em `_local/` (fora do git; ADR-0043).

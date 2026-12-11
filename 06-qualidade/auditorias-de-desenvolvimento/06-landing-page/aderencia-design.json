@@ -2,7 +2,7 @@
   "modulo": "06-landing-page",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-11T03:21:24",
+  "atualizado": "2026-12-11T04:19:18",
   "comparacoes": [
     {
       "arquivo": "web-espera-confirmado-compact.png",
@@ -15,34 +15,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/LandingListaDeEspera.dc.html",
       "prototipo_img": "proto-LandingListaDeEspera-confirmado-compact-light.png",
       "diff_img": "diff-web-espera-confirmado-compact.png",
-      "ssim": 0.4526,
-      "layout": 0.9673,
-      "cor": 0.9736,
-      "conteudo": 0.8371,
-      "aderencia": 0.7112,
+      "ssim": 1,
+      "layout": 1,
+      "cor": 1,
+      "conteudo": 0.5835,
+      "aderencia": 1,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.1046,
-          "x": 0,
-          "y": 0.283,
-          "w": 0.985,
-          "h": 0.298
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0719,
-          "x": 0.021,
-          "y": 0.04,
-          "w": 0.964,
-          "h": 0.228
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:19:06"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:18:17"
     },
     {
       "arquivo": "web-espera-confirmado-large.png",
@@ -55,26 +38,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/LandingListaDeEspera.dc.html",
       "prototipo_img": "proto-LandingListaDeEspera-confirmado-large-light.png",
       "diff_img": "diff-web-espera-confirmado-large.png",
-      "ssim": 0.6526,
-      "layout": 0.8733,
-      "cor": 0.9675,
-      "conteudo": 0.7896,
-      "aderencia": 0.7818,
+      "ssim": 1,
+      "layout": 1,
+      "cor": 1,
+      "conteudo": 0.3343,
+      "aderencia": 1,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.4177,
-          "x": 0,
-          "y": 0.05,
-          "w": 1,
-          "h": 0.619
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:19:11"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:18:22"
     },
     {
       "arquivo": "web-espera-link-expirado-compact.png",
@@ -87,34 +61,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/LandingListaDeEspera.dc.html",
       "prototipo_img": "proto-LandingListaDeEspera-link-expirado-compact-light.png",
       "diff_img": "diff-web-espera-link-expirado-compact.png",
-      "ssim": 0.6322,
-      "layout": 0.9711,
-      "cor": 0.9806,
-      "conteudo": 0.8081,
-      "aderencia": 0.8035,
-      "deslocamento": 4,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0887,
-          "x": 0.021,
-          "y": 0.041,
-          "w": 0.964,
-          "h": 0.214
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.08,
-          "x": 0,
-          "y": 0.316,
-          "w": 0.985,
-          "h": 0.254
-        }
-      ],
+      "ssim": 1,
+      "layout": 1,
+      "cor": 1,
+      "conteudo": 0.5717,
+      "aderencia": 1,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:19:17"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:18:28"
     },
     {
       "arquivo": "web-espera-link-expirado-large.png",
@@ -127,26 +84,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/LandingListaDeEspera.dc.html",
       "prototipo_img": "proto-LandingListaDeEspera-link-expirado-large-light.png",
       "diff_img": "diff-web-espera-link-expirado-large.png",
-      "ssim": 0.678,
-      "layout": 0.8198,
-      "cor": 0.939,
-      "conteudo": 0.8006,
-      "aderencia": 0.7728,
+      "ssim": 1,
+      "layout": 1,
+      "cor": 1,
+      "conteudo": 0.3075,
+      "aderencia": 1,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.431,
-          "x": 0,
-          "y": 0.051,
-          "w": 1,
-          "h": 0.646
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:19:22"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:18:33"
     },
     {
       "arquivo": "web-espera-saiu-da-lista-compact.png",
@@ -159,34 +107,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/LandingListaDeEspera.dc.html",
       "prototipo_img": "proto-LandingListaDeEspera-saiu-da-lista-compact-light.png",
       "diff_img": "diff-web-espera-saiu-da-lista-compact.png",
-      "ssim": 0.4486,
-      "layout": 0.9773,
-      "cor": 0.9785,
-      "conteudo": 0.8122,
-      "aderencia": 0.7132,
-      "deslocamento": 8,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.1163,
-          "x": 0.021,
-          "y": 0.043,
-          "w": 0.964,
-          "h": 0.502
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0495,
-          "x": 0,
-          "y": 0.304,
-          "w": 0.738,
-          "h": 0.24
-        }
-      ],
+      "ssim": 1,
+      "layout": 1,
+      "cor": 1,
+      "conteudo": 0.5632,
+      "aderencia": 1,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:19:28"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:18:39"
     },
     {
       "arquivo": "web-espera-saiu-da-lista-large.png",
@@ -199,34 +130,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/LandingListaDeEspera.dc.html",
       "prototipo_img": "proto-LandingListaDeEspera-saiu-da-lista-large-light.png",
       "diff_img": "diff-web-espera-saiu-da-lista-large.png",
-      "ssim": 0.5444,
-      "layout": 0.6689,
-      "cor": 0.9366,
-      "conteudo": 0.7985,
-      "aderencia": 0.6602,
-      "deslocamento": -4,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.4345,
-          "x": 0,
-          "y": 0.059,
-          "w": 1,
-          "h": 0.6
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.034,
-          "x": 0.022,
-          "y": 0.935,
-          "w": 0.956,
-          "h": 0.063
-        }
-      ],
+      "ssim": 1,
+      "layout": 1,
+      "cor": 1,
+      "conteudo": 0.3411,
+      "aderencia": 1,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:19:33"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:18:44"
     },
     {
       "arquivo": "web-excluir-conta-compact.png",
@@ -239,58 +153,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingExcluirConta/LandingExcluirConta.dc.html",
       "prototipo_img": "proto-LandingExcluirConta-padrao-compact-light.png",
       "diff_img": "diff-web-excluir-conta-compact.png",
-      "ssim": 0.4416,
-      "layout": 0.9211,
-      "cor": 0.8729,
-      "conteudo": 0.9444,
-      "aderencia": 0.6717,
+      "ssim": 1,
+      "layout": 1,
+      "cor": 1,
+      "conteudo": 0.6485,
+      "aderencia": 1,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0766,
-          "x": 0,
-          "y": 0.581,
-          "w": 0.985,
-          "h": 0.247
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0439,
-          "x": 0.021,
-          "y": 0.285,
-          "w": 0.964,
-          "h": 0.195
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0275,
-          "x": 0.021,
-          "y": 0.097,
-          "w": 0.964,
-          "h": 0.146
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0253,
-          "x": 0.021,
-          "y": 0.028,
-          "w": 0.964,
-          "h": 0.059
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0203,
-          "x": 0.472,
-          "y": 0.894,
-          "w": 0.451,
-          "h": 0.066
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:17:31"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:16:42"
     },
     {
       "arquivo": "web-excluir-conta-large.png",
@@ -303,26 +176,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingExcluirConta/LandingExcluirConta.dc.html",
       "prototipo_img": "proto-LandingExcluirConta-padrao-large-light.png",
       "diff_img": "diff-web-excluir-conta-large.png",
-      "ssim": 0.4879,
-      "layout": 0.7457,
-      "cor": 0.8535,
-      "conteudo": 0.9009,
-      "aderencia": 0.6383,
-      "deslocamento": 4,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.5099,
-          "x": 0,
-          "y": 0.036,
-          "w": 1,
-          "h": 0.836
-        }
-      ],
+      "ssim": 1,
+      "layout": 1,
+      "cor": 1,
+      "conteudo": 0.3553,
+      "aderencia": 1,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:17:36"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:16:48"
     },
     {
       "arquivo": "web-inicio-consentimento-compact.png",
@@ -335,17 +199,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
       "prototipo_img": "proto-LandingInicio-consentimento-compact-light.png",
       "diff_img": "diff-web-inicio-consentimento-compact.png",
-      "ssim": 0.2689,
-      "layout": 0.9157,
-      "cor": 0.9798,
-      "conteudo": 0.9344,
-      "aderencia": 0.6051,
-      "deslocamento": -4,
+      "ssim": 0.9706,
+      "layout": 0.9988,
+      "cor": 0.9962,
+      "conteudo": 0.7035,
+      "aderencia": 0.9842,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:17:42"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:16:54"
     },
     {
       "arquivo": "web-inicio-consentimento-large.png",
@@ -358,34 +222,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
       "prototipo_img": "proto-LandingInicio-consentimento-large-light.png",
       "diff_img": "diff-web-inicio-consentimento-large.png",
-      "ssim": 0.5579,
-      "layout": 0.8126,
-      "cor": 0.9761,
-      "conteudo": 0.8765,
-      "aderencia": 0.7179,
-      "deslocamento": -8,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.301,
-          "x": 0,
-          "y": 0.012,
-          "w": 1,
-          "h": 0.635
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.1618,
-          "x": 0,
-          "y": 0.74,
-          "w": 1,
-          "h": 0.214
-        }
-      ],
+      "ssim": 0.9912,
+      "layout": 0.9999,
+      "cor": 0.999,
+      "conteudo": 0.3808,
+      "aderencia": 0.9954,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:17:48"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:17:00"
     },
     {
       "arquivo": "web-inicio-en-us-compact.png",
@@ -398,26 +245,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
       "prototipo_img": "proto-LandingInicio-en-US-compact-light.png",
       "diff_img": "diff-web-inicio-en-us-compact.png",
-      "ssim": 0.2766,
-      "layout": 0.911,
-      "cor": 0.9772,
-      "conteudo": 0.9248,
-      "aderencia": 0.607,
+      "ssim": 0.9987,
+      "layout": 1,
+      "cor": 0.9997,
+      "conteudo": 0.6831,
+      "aderencia": 0.9993,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0326,
-          "x": 0,
-          "y": 0.793,
-          "w": 0.985,
-          "h": 0.091
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:17:54"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:17:06"
     },
     {
       "arquivo": "web-inicio-en-us-large.png",
@@ -430,34 +268,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
       "prototipo_img": "proto-LandingInicio-en-US-large-light.png",
       "diff_img": "diff-web-inicio-en-us-large.png",
-      "ssim": 0.557,
-      "layout": 0.8658,
-      "cor": 0.9772,
-      "conteudo": 0.8635,
-      "aderencia": 0.7337,
-      "deslocamento": 8,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.279,
-          "x": 0,
-          "y": 0.009,
-          "w": 1,
-          "h": 0.619
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.155,
-          "x": 0,
-          "y": 0.739,
-          "w": 1,
-          "h": 0.21
-        }
-      ],
+      "ssim": 0.9989,
+      "layout": 1,
+      "cor": 0.9998,
+      "conteudo": 0.3711,
+      "aderencia": 0.9994,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:18:00"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:17:12"
     },
     {
       "arquivo": "web-inicio-lista-de-espera-compact.png",
@@ -470,17 +291,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
       "prototipo_img": "proto-LandingInicio-lista-de-espera-compact-light.png",
       "diff_img": "diff-web-inicio-lista-de-espera-compact.png",
-      "ssim": 0.2708,
-      "layout": 0.9145,
-      "cor": 0.9737,
-      "conteudo": 0.9328,
-      "aderencia": 0.6045,
-      "deslocamento": -4,
+      "ssim": 0.9988,
+      "layout": 1,
+      "cor": 0.9998,
+      "conteudo": 0.6963,
+      "aderencia": 0.9994,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:20:54"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:17:17"
     },
     {
       "arquivo": "web-inicio-lista-de-espera-expanded.png",
@@ -493,50 +314,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
       "prototipo_img": "proto-LandingInicio-lista-de-espera-expanded-light.png",
       "diff_img": "diff-web-inicio-lista-de-espera-expanded.png",
-      "ssim": 0.4385,
-      "layout": 0.809,
-      "cor": 0.9711,
-      "conteudo": 0.8952,
-      "aderencia": 0.6562,
-      "deslocamento": -8,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.1482,
-          "x": 0,
-          "y": 0.745,
-          "w": 1,
-          "h": 0.213
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.082,
-          "x": 0,
-          "y": 0.123,
-          "w": 1,
-          "h": 0.146
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0631,
-          "x": 0,
-          "y": 0.526,
-          "w": 1,
-          "h": 0.115
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.026,
-          "x": 0,
-          "y": 0.012,
-          "w": 1,
-          "h": 0.075
-        }
-      ],
+      "ssim": 0.9989,
+      "layout": 1,
+      "cor": 0.9998,
+      "conteudo": 0.4962,
+      "aderencia": 0.9994,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:21:00"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:17:23"
     },
     {
       "arquivo": "web-inicio-lista-de-espera-large.png",
@@ -549,34 +337,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
       "prototipo_img": "proto-LandingInicio-lista-de-espera-large-light.png",
       "diff_img": "diff-web-inicio-lista-de-espera-large.png",
-      "ssim": 0.5612,
-      "layout": 0.8056,
-      "cor": 0.9757,
-      "conteudo": 0.8784,
-      "aderencia": 0.7174,
-      "deslocamento": -8,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.3106,
-          "x": 0,
-          "y": 0.012,
-          "w": 1,
-          "h": 0.635
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.1618,
-          "x": 0,
-          "y": 0.74,
-          "w": 1,
-          "h": 0.214
-        }
-      ],
+      "ssim": 0.9991,
+      "layout": 1,
+      "cor": 0.9999,
+      "conteudo": 0.3766,
+      "aderencia": 0.9995,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:21:07"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:17:29"
     },
     {
       "arquivo": "web-inicio-lista-de-espera-medium.png",
@@ -589,50 +360,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
       "prototipo_img": "proto-LandingInicio-lista-de-espera-medium-light.png",
       "diff_img": "diff-web-inicio-lista-de-espera-medium.png",
-      "ssim": 0.3201,
-      "layout": 0.9298,
-      "cor": 0.9831,
-      "conteudo": 0.8698,
-      "aderencia": 0.6356,
-      "deslocamento": 8,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0373,
-          "x": 0.309,
-          "y": 0.6,
-          "w": 0.688,
-          "h": 0.109
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0341,
-          "x": 0.012,
-          "y": 0.007,
-          "w": 0.985,
-          "h": 0.163
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0218,
-          "x": 0.083,
-          "y": 0.878,
-          "w": 0.914,
-          "h": 0.062
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0214,
-          "x": 0,
-          "y": 0.795,
-          "w": 0.997,
-          "h": 0.081
-        }
-      ],
+      "ssim": 0.9989,
+      "layout": 1,
+      "cor": 0.9998,
+      "conteudo": 0.58,
+      "aderencia": 0.9994,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:21:13"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:17:35"
     },
     {
       "arquivo": "web-inicio-preferencias-compact.png",
@@ -645,17 +383,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
       "prototipo_img": "proto-LandingInicio-preferencias-compact-light.png",
       "diff_img": "diff-web-inicio-preferencias-compact.png",
-      "ssim": 0.2759,
-      "layout": 0.9191,
-      "cor": 0.9807,
-      "conteudo": 0.9328,
-      "aderencia": 0.6098,
+      "ssim": 0.9573,
+      "layout": 0.9996,
+      "cor": 0.9998,
+      "conteudo": 0.7044,
+      "aderencia": 0.9785,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:18:30"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:17:41"
     },
     {
       "arquivo": "web-inicio-preferencias-large.png",
@@ -668,34 +406,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
       "prototipo_img": "proto-LandingInicio-preferencias-large-light.png",
       "diff_img": "diff-web-inicio-preferencias-large.png",
-      "ssim": 0.5515,
-      "layout": 0.8147,
-      "cor": 0.9759,
-      "conteudo": 0.8754,
-      "aderencia": 0.7153,
-      "deslocamento": -8,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.296,
-          "x": 0,
-          "y": 0.012,
-          "w": 1,
-          "h": 0.635
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.1618,
-          "x": 0,
-          "y": 0.74,
-          "w": 1,
-          "h": 0.214
-        }
-      ],
+      "ssim": 0.9609,
+      "layout": 0.9991,
+      "cor": 0.9999,
+      "conteudo": 0.3885,
+      "aderencia": 0.9801,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:18:36"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:17:47"
     },
     {
       "arquivo": "web-inicio-recusado-compact.png",
@@ -708,17 +429,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
       "prototipo_img": "proto-LandingInicio-recusado-compact-light.png",
       "diff_img": "diff-web-inicio-recusado-compact.png",
-      "ssim": 0.2708,
-      "layout": 0.9145,
-      "cor": 0.9737,
-      "conteudo": 0.9328,
-      "aderencia": 0.6045,
-      "deslocamento": -4,
+      "ssim": 0.9988,
+      "layout": 1,
+      "cor": 0.9998,
+      "conteudo": 0.6963,
+      "aderencia": 0.9994,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:18:42"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:17:53"
     },
     {
       "arquivo": "web-inicio-recusado-large.png",
@@ -731,34 +452,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
       "prototipo_img": "proto-LandingInicio-recusado-large-light.png",
       "diff_img": "diff-web-inicio-recusado-large.png",
-      "ssim": 0.5612,
-      "layout": 0.8056,
-      "cor": 0.9757,
-      "conteudo": 0.8784,
-      "aderencia": 0.7174,
-      "deslocamento": -8,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.3106,
-          "x": 0,
-          "y": 0.012,
-          "w": 1,
-          "h": 0.635
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.1618,
-          "x": 0,
-          "y": 0.74,
-          "w": 1,
-          "h": 0.214
-        }
-      ],
+      "ssim": 0.9991,
+      "layout": 1,
+      "cor": 0.9999,
+      "conteudo": 0.3766,
+      "aderencia": 0.9995,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:18:48"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:17:59"
     },
     {
       "arquivo": "web-inicio-sugestao-idioma-compact.png",
@@ -771,26 +475,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
       "prototipo_img": "proto-LandingInicio-sugestao-idioma-compact-light.png",
       "diff_img": "diff-web-inicio-sugestao-idioma-compact.png",
-      "ssim": 0.2802,
-      "layout": 0.9114,
-      "cor": 0.9787,
-      "conteudo": 0.924,
-      "aderencia": 0.6093,
+      "ssim": 0.9941,
+      "layout": 1,
+      "cor": 0.9969,
+      "conteudo": 0.6863,
+      "aderencia": 0.9964,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.033,
-          "x": 0,
-          "y": 0.795,
-          "w": 0.985,
-          "h": 0.09
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:18:54"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:18:05"
     },
     {
       "arquivo": "web-inicio-sugestao-idioma-large.png",
@@ -803,34 +498,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html",
       "prototipo_img": "proto-LandingInicio-sugestao-idioma-large-light.png",
       "diff_img": "diff-web-inicio-sugestao-idioma-large.png",
-      "ssim": 0.5577,
-      "layout": 0.8763,
-      "cor": 0.9794,
-      "conteudo": 0.86,
-      "aderencia": 0.7376,
-      "deslocamento": 8,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.2717,
-          "x": 0,
-          "y": 0.026,
-          "w": 1,
-          "h": 0.607
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.1537,
-          "x": 0,
-          "y": 0.741,
-          "w": 1,
-          "h": 0.209
-        }
-      ],
+      "ssim": 0.9954,
+      "layout": 1,
+      "cor": 0.9978,
+      "conteudo": 0.3734,
+      "aderencia": 0.9972,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:19:00"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:18:11"
     },
     {
       "arquivo": "web-pagina-nao-encontrada-compact.png",
@@ -843,50 +521,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/Landing404/Landing404.dc.html",
       "prototipo_img": "proto-Landing404-padrao-compact-light.png",
       "diff_img": "diff-web-pagina-nao-encontrada-compact.png",
-      "ssim": 0.4484,
-      "layout": 0.9114,
-      "cor": 0.9788,
-      "conteudo": 0.8263,
-      "aderencia": 0.6934,
-      "deslocamento": 4,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.1106,
-          "x": 0.021,
-          "y": 0.04,
-          "w": 0.964,
-          "h": 0.447
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0428,
-          "x": 0.123,
-          "y": 0.377,
-          "w": 0.759,
-          "h": 0.09
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0379,
-          "x": 0.144,
-          "y": 0.477,
-          "w": 0.718,
-          "h": 0.065
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0214,
-          "x": 0,
-          "y": 0.528,
-          "w": 0.985,
-          "h": 0.045
-        }
-      ],
+      "ssim": 1,
+      "layout": 1,
+      "cor": 1,
+      "conteudo": 0.5455,
+      "aderencia": 1,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:17:20"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:16:31"
     },
     {
       "arquivo": "web-pagina-nao-encontrada-large.png",
@@ -899,26 +544,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/Landing404/Landing404.dc.html",
       "prototipo_img": "proto-Landing404-padrao-large-light.png",
       "diff_img": "diff-web-pagina-nao-encontrada-large.png",
-      "ssim": 0.6195,
-      "layout": 0.874,
-      "cor": 0.9831,
-      "conteudo": 0.7433,
-      "aderencia": 0.7686,
-      "deslocamento": -8,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.3834,
-          "x": 0,
-          "y": 0.063,
-          "w": 1,
-          "h": 0.56
-        }
-      ],
+      "ssim": 1,
+      "layout": 1,
+      "cor": 1,
+      "conteudo": 0.3091,
+      "aderencia": 1,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:17:25"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:16:37"
     },
     {
       "arquivo": "web-privacidade-compact.png",
@@ -931,42 +567,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingPrivacidade/LandingPrivacidade.dc.html",
       "prototipo_img": "proto-LandingPrivacidade-privacidade-compact-light.png",
       "diff_img": "diff-web-privacidade-compact.png",
-      "ssim": 0.818,
-      "layout": 0.9849,
-      "cor": 0.9804,
-      "conteudo": 0.944,
-      "aderencia": 0.9006,
+      "ssim": 0.9911,
+      "layout": 0.9998,
+      "cor": 1,
+      "conteudo": 0.7148,
+      "aderencia": 0.9955,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0349,
-          "x": 0.021,
-          "y": 0.713,
-          "w": 0.964,
-          "h": 0.136
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0324,
-          "x": 0.021,
-          "y": 0.093,
-          "w": 0.964,
-          "h": 0.06
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0302,
-          "x": 0.021,
-          "y": 0.324,
-          "w": 0.964,
-          "h": 0.12
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:19:39"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:18:50"
     },
     {
       "arquivo": "web-privacidade-large.png",
@@ -979,26 +590,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingPrivacidade/LandingPrivacidade.dc.html",
       "prototipo_img": "proto-LandingPrivacidade-privacidade-large-light.png",
       "diff_img": "diff-web-privacidade-large.png",
-      "ssim": 0.551,
-      "layout": 0.7524,
-      "cor": 0.9615,
-      "conteudo": 0.9472,
-      "aderencia": 0.6935,
+      "ssim": 0.995,
+      "layout": 0.9997,
+      "cor": 1,
+      "conteudo": 0.3557,
+      "aderencia": 0.9974,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.6016,
-          "x": 0,
-          "y": 0.019,
-          "w": 1,
-          "h": 0.897
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:19:45"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:18:56"
     },
     {
       "arquivo": "web-recursos-compact.png",
@@ -1011,34 +613,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingRecursos/LandingRecursos.dc.html",
       "prototipo_img": "proto-LandingRecursos-lista-de-espera-compact-light.png",
       "diff_img": "diff-web-recursos-compact.png",
-      "ssim": 0.3779,
-      "layout": 0.9134,
-      "cor": 0.9284,
-      "conteudo": 0.9738,
-      "aderencia": 0.6487,
-      "deslocamento": 4,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0254,
-          "x": 0.021,
-          "y": 0.262,
-          "w": 0.964,
-          "h": 0.073
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0211,
-          "x": 0.226,
-          "y": 0.454,
-          "w": 0.759,
-          "h": 0.083
-        }
-      ],
+      "ssim": 0.999,
+      "layout": 1,
+      "cor": 0.9999,
+      "conteudo": 0.6709,
+      "aderencia": 0.9995,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:21:18"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:19:13"
     },
     {
       "arquivo": "web-recursos-large.png",
@@ -1051,26 +636,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingRecursos/LandingRecursos.dc.html",
       "prototipo_img": "proto-LandingRecursos-lista-de-espera-large-light.png",
       "diff_img": "diff-web-recursos-large.png",
-      "ssim": 0.6473,
-      "layout": 0.7699,
-      "cor": 0.9099,
-      "conteudo": 0.9807,
-      "aderencia": 0.7366,
+      "ssim": 0.9992,
+      "layout": 1,
+      "cor": 0.9999,
+      "conteudo": 0.3449,
+      "aderencia": 0.9996,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.6455,
-          "x": 0,
-          "y": 0.016,
-          "w": 1,
-          "h": 0.975
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:21:24"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:19:18"
     },
     {
       "arquivo": "web-termos-compact.png",
@@ -1083,34 +659,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingPrivacidade/LandingPrivacidade.dc.html",
       "prototipo_img": "proto-LandingPrivacidade-termos-compact-light.png",
       "diff_img": "diff-web-termos-compact.png",
-      "ssim": 0.9299,
-      "layout": 0.9959,
-      "cor": 0.9841,
-      "conteudo": 0.8771,
-      "aderencia": 0.9605,
+      "ssim": 0.9794,
+      "layout": 0.9997,
+      "cor": 0.9989,
+      "conteudo": 0.5976,
+      "aderencia": 0.9894,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.1361,
-          "x": 0.021,
-          "y": 0.406,
-          "w": 0.964,
-          "h": 0.332
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0954,
-          "x": 0.021,
-          "y": 0.145,
-          "w": 0.964,
-          "h": 0.255
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:19:50"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:19:01"
     },
     {
       "arquivo": "web-termos-large.png",
@@ -1123,26 +682,17 @@
       "prototipo": "05-design/telas/3-aprovado/landing-page/LandingPrivacidade/LandingPrivacidade.dc.html",
       "prototipo_img": "proto-LandingPrivacidade-termos-large-light.png",
       "diff_img": "diff-web-termos-large.png",
-      "ssim": 0.9501,
-      "layout": 0.9639,
-      "cor": 0.9932,
-      "conteudo": 0.8606,
-      "aderencia": 0.9628,
+      "ssim": 0.9864,
+      "layout": 0.9994,
+      "cor": 0.9987,
+      "conteudo": 0.2924,
+      "aderencia": 0.9928,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.5626,
-          "x": 0,
-          "y": 0.03,
-          "w": 1,
-          "h": 0.769
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d34cab8",
-      "comparado_em": "2026-12-11T03:19:56"
+      "status": "ok",
+      "sha": "3593143",
+      "comparado_em": "2026-12-11T04:19:07"
     }
   ]
 }

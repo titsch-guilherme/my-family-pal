@@ -93,11 +93,14 @@ export interface BannerProps {
   /** `status` (polite) by default; `alert` for errors that need immediate attention. */
   readonly role?: 'status' | 'alert' | 'region';
   readonly className?: string;
+  /** Leading icon (`mfp-banner__icon`), as in the reference sheet's banners with an icon. */
+  readonly icon?: ReactNode;
 }
 
-export function Banner({ tone = 'info', title, children, actions, role = 'status', className }: BannerProps) {
+export function Banner({ tone = 'info', title, children, actions, role = 'status', className, icon }: BannerProps) {
   return (
     <section className={cx('mfp-banner', `mfp-banner--${tone}`, className)} role={role}>
+      {icon}
       <div className="mfp-banner__content">
         {title ? <p className="mfp-banner__title">{title}</p> : null}
         {children ? <div className="mfp-banner__body">{children}</div> : null}

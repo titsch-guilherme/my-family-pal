@@ -5,7 +5,7 @@ modulo: landing-page
 componentes: [SiteHeader, SiteFooter, Accordion, Banner, ConsentBanner, Button, Checkbox]
 deriva_de: [01-requisitos-funcionais/06-landing-page, 00-visao/proposta-de-valor, 00-visao/roadmap, 05-design/marca, 05-design/telas/landing-page.md]
 afeta: [landing-page]
-atualizado: 2026-12-09
+atualizado: 2026-12-11
 aprovado_em: 2026-12-09
 ---
 

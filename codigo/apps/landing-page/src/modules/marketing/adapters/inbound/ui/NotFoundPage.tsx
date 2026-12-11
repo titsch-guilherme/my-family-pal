@@ -8,6 +8,7 @@ export function NotFoundPage() {
   const site = useSite();
   const t = NOT_FOUND[site.locale];
   return (
+    <>
     <section className="lp-wrap lp-404" aria-labelledby="nf-t">
       <div className="lp-404__text">
         <p className="lp-404__code">{t.code}</p>
@@ -16,14 +17,6 @@ export function NotFoundPage() {
         </h1>
         <p className="lp-lead">{t.lead}</p>
         <p className="lp-body">{t.invite}</p>
-        <div className="lp-cta">
-          <a className="mfp-button mfp-button--primary mfp-button--lg" href={site.localize(PAGE_PATHS.home)}>
-            {t.home}
-          </a>
-          <a className="mfp-button mfp-button--secondary mfp-button--lg" href={site.localize(PAGE_PATHS.features)}>
-            {t.features}
-          </a>
-        </div>
       </div>
       <div className="lp-404__art" aria-hidden="true">
         <span />
@@ -32,5 +25,15 @@ export function NotFoundPage() {
         <i />
       </div>
     </section>
+    {/* ActionDock (rule 11): the ways back stay fixed at the bottom of the page, secondary first. */}
+    <div className="mfp-action-dock lp-action-dock">
+      <a className="mfp-button mfp-button--outline mfp-button--lg" href={site.localize(PAGE_PATHS.features)}>
+        {t.features}
+      </a>
+      <a className="mfp-button mfp-button--primary mfp-button--lg" href={site.localize(PAGE_PATHS.home)}>
+        {t.home}
+      </a>
+    </div>
+    </>
   );
 }

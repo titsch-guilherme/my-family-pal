@@ -32,7 +32,7 @@ export function SiteLayout({ banner, overlay, children }: SiteLayoutProps) {
   };
 
   return (
-    <div className="lp-page" onClickCapture={onClickCapture}>
+    <div className="lp-page mfp-app" onClickCapture={onClickCapture}>
       <SiteHeader
         logo={{ light: site.logos.light, dark: site.logos.dark }}
         homeLabel={t.homeLabel}

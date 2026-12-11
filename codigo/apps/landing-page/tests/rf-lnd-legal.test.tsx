@@ -81,7 +81,9 @@ describe('RF-LND-LEGAL-004 exclusão de conta', () => {
   it('[RF-LND-LEGAL-004] Conteúdo da página', async () => {
     await renderSite('/delete-account/');
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(t.title);
-    for (const title of [t.steps.title, t.help.title, t.lastAdult.title, t.dependents.title, t.deleted.title, t.kept.title]) expect(screen.getByRole('heading', { name: title })).toBeTruthy();
+    for (const title of [t.steps.title, t.help.title, t.dependents.title, t.deleted.title, t.kept.title]) expect(screen.getByRole('heading', { name: title })).toBeTruthy();
+    // Last admin or adult: warning Banner, as on LandingExcluirConta.
+    expect(screen.getByText(t.lastAdult.title).closest('.mfp-banner--warning')).toBeTruthy();
   });
 
   it('[RF-LND-LEGAL-004] Excluir pelo navegador', async () => {

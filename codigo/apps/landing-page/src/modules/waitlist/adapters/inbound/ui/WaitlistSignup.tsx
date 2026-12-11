@@ -16,11 +16,16 @@ export interface WaitlistSignupProps {
   readonly ariaLabel?: string;
   /** Conversion event without the email (RN-LND-ESPERA-009); measured only with consent. */
   readonly onJoined?: () => void;
+  /** Submit lives in the page's ActionDock (`<button form>`), as on LandingListaDeEspera: no inline button. */
+  readonly submitInDock?: boolean;
 }
+
+/** Id of the form, for a submit button outside it (ActionDock). */
+export const waitlistFormId = (idPrefix: string) => `${idPrefix}-form`;
 
 type Status = { readonly kind: 'idle' } | { readonly kind: 'sending' } | { readonly kind: 'invalid' } | { readonly kind: 'error' } | { readonly kind: 'sent'; readonly email: string } | { readonly kind: 'closed' };
 
-export function WaitlistSignup({ locale, policyHref, idPrefix, ariaLabel, onJoined }: WaitlistSignupProps) {
+export function WaitlistSignup({ locale, policyHref, idPrefix, ariaLabel, onJoined, submitInDock = false }: WaitlistSignupProps) {
   const t = WAITLIST_TEXTS[locale];
   const { join } = useWaitlist();
   const [email, setEmail] = useState('');
@@ -52,7 +57,7 @@ export function WaitlistSignup({ locale, policyHref, idPrefix, ariaLabel, onJoin
   }
 
   return (
-    <form className="lp-waitlist" onSubmit={onSubmit} aria-label={ariaLabel ?? t.formLabel} noValidate data-waitlist-form>
+    <form className={submitInDock ? 'lp-wl__form' : 'lp-waitlist'} id={waitlistFormId(idPrefix)} onSubmit={onSubmit} aria-label={ariaLabel ?? t.formLabel} noValidate data-waitlist-form>
       {status.kind === 'error' ? (
         <Banner tone="danger" role="alert" title={t.errorTitle}>
           {t.errorBody}
@@ -62,7 +67,7 @@ export function WaitlistSignup({ locale, policyHref, idPrefix, ariaLabel, onJoin
         <label className="mfp-field__label" htmlFor={`${idPrefix}-email`}>
           {t.label}
         </label>
-        <div className="lp-waitlist__row">
+        <div className={submitInDock ? 'lp-wl__row' : 'lp-waitlist__row'}>
           <input
             className="mfp-field__input"
             id={`${idPrefix}-email`}
@@ -77,9 +82,11 @@ export function WaitlistSignup({ locale, policyHref, idPrefix, ariaLabel, onJoin
             aria-invalid={status.kind === 'invalid' || undefined}
             aria-describedby={status.kind === 'invalid' ? `${idPrefix}-error` : helpId}
           />
-          <button type="submit" className="mfp-button mfp-button--primary mfp-button--lg" aria-busy={status.kind === 'sending' || undefined}>
-            {status.kind === 'sending' ? t.sending : t.submit}
-          </button>
+          {submitInDock ? null : (
+            <button type="submit" className="mfp-button mfp-button--primary mfp-button--lg" aria-busy={status.kind === 'sending' || undefined}>
+              {status.kind === 'sending' ? t.sending : t.submit}
+            </button>
+          )}
         </div>
         {status.kind === 'invalid' ? (
           <p className="mfp-field__error" id={`${idPrefix}-error`} role="alert">
