@@ -38,6 +38,7 @@ import argparse
 import copy
 import datetime as dt
 import glob
+import hashlib
 import html
 import importlib.util
 import json
@@ -269,10 +270,43 @@ def aderencia(mod: str) -> dict:
     """Resultado do comparar-design.cjs, com o limiar da config.json (`aderencia_minima`, padrão 0,75)."""
     a = ler_json(f"{pasta_mod(mod)}/aderencia-design.json", {"comparacoes": []})
     a["limiar"] = float(config(mod).get("aderencia_minima", a.get("limiar", 0.75)))
+    excecoes = {e["arquivo"]: e for e in config(mod).get("excecoes_aderencia", [])}
     for c in a["comparacoes"]:
         c.setdefault("regioes", [])
         c["status"] = "ok" if c["aderencia"] >= a["limiar"] and not c["regioes"] else "abaixo"
+        e = excecoes.get(c["arquivo"])
+        if c["status"] == "abaixo" and e:
+            motivo = motivo_excecao_invalida(c, e)
+            if motivo:
+                c["excecao_invalida"] = f'{e["decisao"]}: {motivo}'
+            else:
+                c["status"], c["excecao"] = "excecao", e["decisao"]
     return a
+
+
+def hash_prototipo(rel: str) -> str:
+    """Hash do arquivo do protótipo (16 hex), para a exceção de aderência valer só para o protótipo que foi aceito."""
+    try:
+        with open(os.path.join(R, rel), "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()[:16]
+    except OSError:
+        return ""
+
+
+def motivo_excecao_invalida(c: dict, e: dict) -> str:
+    """Exceção de aderência aceita pelo responsável (`excecoes_aderencia` na config.json, com a DEC): vale só com o
+    mesmo protótipo e estado, a nota no máximo 1 ponto abaixo da registrada e nenhuma divergência localizada nova."""
+    if c.get("estado") != e.get("estado"):
+        return f'estado mudou ({e.get("estado")} → {c.get("estado")})'
+    if hash_prototipo(c["prototipo"]) != e.get("prototipo_hash"):
+        return "o protótipo mudou desde a exceção"
+    if c["aderencia"] < float(e["aderencia"]) - 0.01:
+        return f'nota caiu de {float(e["aderencia"]):.1%} para {c["aderencia"]:.1%}'
+    aceitas = e.get("regioes", [])
+    for g in c.get("regioes", []):
+        if not any(g["tipo"] == h["tipo"] and abs(g["y"] - h["y"]) <= 0.05 and g["area"] <= h["area"] + 0.02 for h in aceitas):
+            return f'divergência localizada nova ({g["tipo"]}, {g["area"]:.0%} da tela, a {g["y"]:.0%} do topo)'
+    return ""
 
 
 def descrever_regioes(c: dict) -> str:
@@ -601,7 +635,7 @@ figure.cap .falta{height:260px;display:flex;align-items:center;justify-content:c
 .trio{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;margin:10px 0;padding:10px 12px}
 .trio.abaixo{border-left-color:var(--fail)}
 .trio-cab{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:13.5px}
-.nota{font-weight:700;border-radius:999px;padding:1px 10px}.nota.ok{background:var(--ok-soft);color:var(--ok)}.nota.abaixo{background:var(--fail-soft);color:var(--fail)}
+.nota{font-weight:700;border-radius:999px;padding:1px 10px}.nota.ok{background:var(--ok-soft);color:var(--ok)}.nota.abaixo{background:var(--fail-soft);color:var(--fail)}.nota.excecao{background:#fff3d6;color:#7a5200}.trio.excecao{border-left-color:#c58a00}
 .barra{position:relative;display:inline-block;width:140px;height:8px;border-radius:99px;background:var(--na-soft)}
 .barra i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--brand)}
 .barra em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
@@ -671,6 +705,7 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
     ader = d.get("aderencia") or {"limiar": 0.75, "comparacoes": []}
     cmp_arq = {c["arquivo"]: c for c in ader["comparacoes"]}
     n_ok_d = sum(1 for c in ader["comparacoes"] if c.get("status") == "ok")
+    n_exc_d = sum(1 for c in ader["comparacoes"] if c.get("status") == "excecao")
     media_d = (sum(c["aderencia"] for c in ader["comparacoes"]) / len(ader["comparacoes"])) if ader["comparacoes"] else 0
 
     def trio(c: dict) -> str:
@@ -684,7 +719,9 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
                     f'<figcaption><b>{esc(rot)}</b></figcaption></figure>')
         return (f'<div class="trio {cls}" data-p="{esc(c["plataforma"])}" data-st="{cls}"><div class="trio-cab"><b>{esc(leg)}</b>'
                 f'<span class="nota {cls}">{c["aderencia"]:.0%}</span>'
-                f'<span class="barra"><i style="width:{c["aderencia"] * 100:.0f}%"></i><em style="left:{ader["limiar"] * 100:.0f}%"></em></span>'
+                + (f'<span class="nota excecao">aceita por exceção ({esc(c["excecao"])})</span>' if c.get("excecao") else "")
+                + (f'<span class="nota abaixo">perdeu a exceção {esc(c["excecao_invalida"])}</span>' if c.get("excecao_invalida") else "")
+                + f'<span class="barra"><i style="width:{c["aderencia"] * 100:.0f}%"></i><em style="left:{ader["limiar"] * 100:.0f}%"></em></span>'
                 f'<span class="muted">estrutura {c["ssim"]:.0%} · layout {c.get("layout", 0):.0%} · cor {c["cor"]:.0%} · <a href="{esc(rr.rel_link(c["prototipo"], saida_dir))}?state={esc(c.get("estado", ""))}&amp;size={esc(c.get("tamanho", ""))}">protótipo</a></span></div>'
                 + (f'<div class="regs">Divergências localizadas: ' + "".join(f'<span class="reg {esc(g["tipo"].replace(" ", "-"))}">{esc(g["tipo"])} · {g["area"]:.0%} da tela · a {g["y"]:.0%} do topo</span>' for g in c["regioes"]) + '</div>' if c.get("regioes") else '')
                 + f'<div class="trio-imgs">{fig(f"{design_rel}/{c["prototipo_img"]}", "Protótipo (05-design)")}'
@@ -706,7 +743,8 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
                f'<div class="kpi"><b>{res["nao_iniciados"]}</b><span>RFs não iniciados</span></div>'
                f'<div class="kpi"><b>{res["cenarios_ok"]}/{res["cenarios"]}</b><span>cenários Gherkin com teste passando em todas as plataformas</span></div>'
                f'<div class="kpi"><b>{tot_t["passou"]}</b><span>testes passaram ({tot_t["falhou"]} falharam, {tot_t["pulou"]} pulados) em {len(d["suites"])} suítes</span></div>'
-               f'<div class="kpi"><b>{n_ok_d}/{len(ader["comparacoes"])}</b><span>capturas aprovadas contra o protótipo: aderência ≥ {ader["limiar"]:.0%} e sem divergência localizada (média {media_d:.0%})</span></div>'
+               f'<div class="kpi"><b>{n_ok_d}/{len(ader["comparacoes"])}</b><span>capturas aprovadas contra o protótipo: aderência ≥ {ader["limiar"]:.0%} e sem divergência localizada (média {media_d:.0%})'
+               + (f'; {n_exc_d} aceita(s) por exceção' if n_exc_d else '') + '</span></div>'
                f'<div class="kpi"><b>{len(d["capturas"])}</b><span>capturas e vídeos ({", ".join(f"{ROTULO_PLAT[p]} {sum(1 for c in d["capturas"] if c["plataforma"] == p)}" for p in ROTULO_PLAT)})</span></div>'
                '</div>')
     out.append('<nav class="tabs"><button class="on" data-aba="matriz">Visão geral</button><button data-aba="rfs">RFs e histórias</button>'
@@ -1055,6 +1093,11 @@ def cmd_gate(a) -> None:
                     if imgs and not cmp:
                         bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) sem comparação com o protótipo (`comparar-design.cjs`)")
                     for x in cmp:
+                        if x.get("status") == "excecao":
+                            avisos.append(f"{rid}: `{x['arquivo']}` aceita por exceção ({x['excecao']}), aderência {x['aderencia']:.1%}")
+                            continue
+                        if x.get("excecao_invalida"):
+                            bloqueios.append(f"{rid}: `{x['arquivo']}` perdeu a exceção {x['excecao_invalida']}")
                         if x["aderencia"] < d["aderencia"]["limiar"]:
                             bloqueios.append(f"{rid}: `{x['arquivo']}` com aderência {x['aderencia']:.0%} ao protótipo (mínimo {d['aderencia']['limiar']:.0%})")
                         if x.get("regioes"):

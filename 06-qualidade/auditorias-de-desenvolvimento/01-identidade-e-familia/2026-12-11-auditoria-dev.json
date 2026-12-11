@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-11T18:43:34",
-  "sha": "3e1123c2",
+  "gerado_em": "2026-12-11T18:47:40",
+  "sha": "1fc858f6",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -4835,8 +4835,8 @@
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "média 97% em 14 comparação(ões); reprovadas: and-familia-renomear-compact.png 95%"
+          "status": "ok",
+          "detalhe": "média 97% em 14 comparação(ões)"
         }
       ],
       "veredito": "parcial"
@@ -6062,7 +6062,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 92% em 26 comparação(ões); reprovadas: web-membro-adulto-large.png 58% (3 divergência(s) localizada(s)), web-membro-adulto-large-escuro.png 63% (3 divergência(s) localizada(s)), and-remover-membro-compact-nativo.png 76% (1 divergência(s) localizada(s)), and-remover-membro-compact-escuro-nativo.png 79% (1 divergência(s) localizada(s))…"
+          "detalhe": "média 92% em 26 comparação(ões); reprovadas: web-membro-adulto-large.png 58% (3 divergência(s) localizada(s)), web-membro-adulto-large-escuro.png 63% (3 divergência(s) localizada(s)), web-remover-membro-compact-escuro.png 87%, web-remover-membro-compact.png 89%…"
         }
       ],
       "veredito": "parcial"
@@ -7288,7 +7288,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 92% em 18 comparação(ões); reprovadas: web-adicionar-dependente-large.png 64% (4 divergência(s) localizada(s)), web-adicionar-dependente-large-escuro.png 68% (4 divergência(s) localizada(s)), web-adicionar-dependente-compact-escuro.png 85%, web-adicionar-dependente-compact.png 88%…"
+          "detalhe": "média 92% em 18 comparação(ões); reprovadas: web-adicionar-dependente-large.png 64% (4 divergência(s) localizada(s)), web-adicionar-dependente-large-escuro.png 68% (4 divergência(s) localizada(s)), web-adicionar-dependente-compact-escuro.png 85%, web-adicionar-dependente-compact.png 88%"
         }
       ],
       "veredito": "parcial"
@@ -12227,7 +12227,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 93% em 18 comparação(ões); reprovadas: web-aceitar-convite-compact.png 62% (1 divergência(s) localizada(s)), web-aceitar-convite-compact-escuro.png 65% (1 divergência(s) localizada(s)), web-aceitar-convite-large.png 84%, web-aceitar-convite-large-escuro.png 86%…"
+          "detalhe": "média 93% em 18 comparação(ões); reprovadas: web-aceitar-convite-compact.png 62% (1 divergência(s) localizada(s)), web-aceitar-convite-compact-escuro.png 65% (1 divergência(s) localizada(s)), web-aceitar-convite-large.png 84%, web-aceitar-convite-large-escuro.png 86%"
         }
       ],
       "veredito": "parcial"
@@ -13089,7 +13089,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 93% em 18 comparação(ões); reprovadas: web-pendente-valido-large.png 60% (4 divergência(s) localizada(s)), web-pendente-valido-large-escuro.png 63% (5 divergência(s) localizada(s)), web-pendente-valido-compact-escuro.png 94%, and-pendente-valido-medium-nativo.png 94%…"
+          "detalhe": "média 93% em 18 comparação(ões); reprovadas: web-pendente-valido-large.png 60% (4 divergência(s) localizada(s)), web-pendente-valido-large-escuro.png 63% (5 divergência(s) localizada(s)), web-pendente-valido-compact-escuro.png 94%"
         }
       ],
       "veredito": "parcial"
@@ -13507,7 +13507,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 94% em 26 comparação(ões); reprovadas: web-pendente-valido-large.png 60% (4 divergência(s) localizada(s)), web-pendente-valido-large-escuro.png 63% (5 divergência(s) localizada(s)), web-pendente-valido-compact-escuro.png 94%, and-pendente-valido-medium-nativo.png 94%…"
+          "detalhe": "média 94% em 26 comparação(ões); reprovadas: web-pendente-valido-large.png 60% (4 divergência(s) localizada(s)), web-pendente-valido-large-escuro.png 63% (5 divergência(s) localizada(s)), web-pendente-valido-compact-escuro.png 94%"
         }
       ],
       "veredito": "parcial"
@@ -14192,7 +14192,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 93% em 18 comparação(ões); reprovadas: web-aceitar-convite-compact.png 62% (1 divergência(s) localizada(s)), web-aceitar-convite-compact-escuro.png 65% (1 divergência(s) localizada(s)), web-aceitar-convite-large.png 84%, web-aceitar-convite-large-escuro.png 86%…"
+          "detalhe": "média 93% em 18 comparação(ões); reprovadas: web-aceitar-convite-compact.png 62% (1 divergência(s) localizada(s)), web-aceitar-convite-compact-escuro.png 65% (1 divergência(s) localizada(s)), web-aceitar-convite-large.png 84%, web-aceitar-convite-large-escuro.png 86%"
         }
       ],
       "veredito": "parcial"
@@ -16262,9 +16262,9 @@
       },
       "design": {
         "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-        "ok": 7,
+        "ok": 8,
         "aviso": 0,
-        "falha": 34,
+        "falha": 33,
         "na": 3
       }
     }
@@ -23394,9 +23394,10 @@
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "19af37aa",
-        "comparado_em": "2026-12-11T23:34:37"
+        "comparado_em": "2026-12-11T23:34:37",
+        "excecao": "DEC-018"
       },
       {
         "arquivo": "and-adicionar-dependente-compact-escuro-nativo.png",
@@ -23465,9 +23466,10 @@
         "barras": "cortadas",
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "19af37aa",
-        "comparado_em": "2026-12-11T23:34:49"
+        "comparado_em": "2026-12-11T23:34:49",
+        "excecao": "DEC-018"
       },
       {
         "arquivo": "and-adicionar-dependente-expanded-escuro-nativo.png",
@@ -24606,9 +24608,10 @@
         "barras": "cortadas",
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "19af37aa",
-        "comparado_em": "2026-12-11T23:35:31"
+        "comparado_em": "2026-12-11T23:35:31",
+        "excecao": "DEC-018"
       },
       {
         "arquivo": "and-familia-renomear-medium-escuro-nativo.png",
@@ -25515,9 +25518,10 @@
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "19af37aa",
-        "comparado_em": "2026-12-11T23:36:09"
+        "comparado_em": "2026-12-11T23:36:09",
+        "excecao": "DEC-018"
       },
       {
         "arquivo": "and-pendente-valido-medium-nativo.png",
@@ -25538,9 +25542,10 @@
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "19af37aa",
-        "comparado_em": "2026-12-11T23:36:10"
+        "comparado_em": "2026-12-11T23:36:10",
+        "excecao": "DEC-018"
       },
       {
         "arquivo": "and-perfil-proprio-compact-escuro-nativo.png",
@@ -25850,9 +25855,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "19af37aa",
-        "comparado_em": "2026-12-11T23:36:42"
+        "comparado_em": "2026-12-11T23:36:42",
+        "excecao": "DEC-018"
       },
       {
         "arquivo": "and-remover-membro-compact-nativo.png",
@@ -25882,9 +25888,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "19af37aa",
-        "comparado_em": "2026-12-11T23:36:44"
+        "comparado_em": "2026-12-11T23:36:44",
+        "excecao": "DEC-018"
       },
       {
         "arquivo": "and-remover-membro-compact.png",
