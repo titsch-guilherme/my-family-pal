@@ -121,7 +121,7 @@
           {
             "preencher": {
               "campo": "Nome",
-              "valor": "Teo"
+              "valor": "Lia"
             }
           },
           {
@@ -200,7 +200,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-marina"
+        "rota": "family/members/m-marina1"
       },
       "como_chegar": "Família → membro adulto ativo",
       "design_por_tamanho": {
@@ -233,7 +233,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-marina",
+        "rota": "family/members/m-marina1",
         "tamanhos": [
           "compact"
         ],
@@ -271,7 +271,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-marina",
+        "rota": "family/members/m-marina1",
         "passos": [
           {
             "clicar": "Remover da família"
@@ -300,7 +300,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-pedro"
+        "rota": "family/members/m-pedro2"
       },
       "como_chegar": "Família → membro pendente (convite válido)",
       "design_por_tamanho": {
@@ -332,7 +332,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-pedro",
+        "rota": "family/members/m-pedro2",
         "passos": [
           {
             "clicar": "Cancelar convite"
@@ -358,7 +358,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-pedro",
+        "rota": "family/members/m-pedro2",
         "passos": [
           {
             "clicar": "Corrigir nome"
@@ -385,7 +385,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-ana"
+        "rota": "family/members/m-ana3"
       },
       "como_chegar": "Família → membro pendente com convite expirado",
       "design_por_tamanho": {
@@ -421,7 +421,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-lia",
+        "rota": "family/members/m-lia1",
         "tamanhos": [
           "compact",
           "large"
@@ -591,7 +591,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-marina",
+        "rota": "family/members/m-marina1",
         "tamanhos": [
           "compact"
         ],
@@ -649,7 +649,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-marina",
+        "rota": "family/members/m-marina1",
         "tamanhos": [
           "compact"
         ],

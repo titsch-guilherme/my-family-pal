@@ -29,14 +29,14 @@ describe('RF-LND-LEGAL-001 Política de privacidade', () => {
 
 describe('RF-IDF-MEMBRO-002 Perfil do dependente', () => {
   it('[RF-IDF-MEMBRO-002] C01 responsável vê o que gerencia e a conta opcional', async () => {
-    await renderFamily('/family/members/m-lia');
+    await renderFamily('/family/members/m-lia1');
     expect(await screen.findByText('Você controla tudo')).toBeTruthy();
     expect(screen.getByText('Sem conta')).toBeTruthy();
     expect(screen.getByRole('button', { name: /Compartilhar convite de vínculo/ })).toBeTruthy();
   });
 
   it('[RF-IDF-MEMBRO-002] C02 adulto sem papel de administrador não vê ações do dependente', async () => {
-    await renderFamily('/family/members/m-lia', { as: 'u-marina' });
+    await renderFamily('/family/members/m-lia1', { as: 'u-marina' });
     await screen.findAllByText('Menor de idade');
     expect(screen.queryByRole('button', { name: 'Remover da família' })).toBeNull();
   });
@@ -44,7 +44,7 @@ describe('RF-IDF-MEMBRO-002 Perfil do dependente', () => {
 
 describe('RF-IDF-MEMBRO-006/-007 Conta do dependente', () => {
   const linked = async () => {
-    const harness = await renderFamily('/family/members/m-lia');
+    const harness = await renderFamily('/family/members/m-lia1');
     return harness;
   };
 
@@ -52,16 +52,16 @@ describe('RF-IDF-MEMBRO-006/-007 Conta do dependente', () => {
     const { createFakeState } = await import('../src/adapters/outbound/fake-family-gateway.ts');
     const state = createFakeState(() => new Date('2026-12-09T12:00:00Z'));
     state.users.set('u-lia', { userId: 'u-lia', name: 'Lia', email: 'lia@example.test', familyId: 'f-1' });
-    state.families.get('f-1')!.members.find((m) => m.memberId === 'm-lia')!.userId = 'u-lia';
-    await renderFamily('/family/members/m-lia', { state });
+    state.families.get('f-1')!.members.find((m) => m.memberId === 'm-lia1')!.userId = 'u-lia';
+    await renderFamily('/family/members/m-lia1', { state });
     fireEvent.click(await button('Desvincular'));
     fireEvent.click(within(await dialog()).getByRole('button', { name: 'Desvincular' }));
-    await waitFor(() => expect(member(state, 'm-lia')?.userId).toBeUndefined());
+    await waitFor(() => expect(member(state, 'm-lia1')?.userId).toBeUndefined());
     void linked;
   });
 
   it('[RF-IDF-MEMBRO-007] C02 sem conta vinculada não dá para converter em adulto', async () => {
-    await renderFamily('/family/members/m-lia');
+    await renderFamily('/family/members/m-lia1');
     await screen.findByText('Você controla tudo');
     expect(screen.queryByRole('button', { name: 'Converter em perfil adulto' })).toBeNull();
     expect(screen.getByText(/vincule uma conta Google antes/)).toBeTruthy();
@@ -71,20 +71,20 @@ describe('RF-IDF-MEMBRO-006/-007 Conta do dependente', () => {
     const { createFakeState } = await import('../src/adapters/outbound/fake-family-gateway.ts');
     const state = createFakeState(() => new Date('2026-12-09T12:00:00Z'));
     state.users.set('u-lia', { userId: 'u-lia', name: 'Lia', email: 'lia@example.test', familyId: 'f-1' });
-    state.families.get('f-1')!.members.find((m) => m.memberId === 'm-lia')!.userId = 'u-lia';
-    await renderFamily('/family/members/m-lia', { state });
+    state.families.get('f-1')!.members.find((m) => m.memberId === 'm-lia1')!.userId = 'u-lia';
+    await renderFamily('/family/members/m-lia1', { state });
     fireEvent.click(await button('Converter em perfil adulto'));
     fireEvent.click(within(await dialog()).getByRole('button', { name: 'Converter em adulto' }));
-    await waitFor(() => expect(member(state, 'm-lia')?.kind).toBe('adult'));
+    await waitFor(() => expect(member(state, 'm-lia1')?.kind).toBe('adult'));
   });
 });
 
 describe('RF-IDF-FAMILIA-007 Remover dependente', () => {
   it('[RF-IDF-FAMILIA-007] C01 remove e exclui o perfil do dependente', async () => {
-    const { state } = await renderFamily('/family/members/m-lia');
+    const { state } = await renderFamily('/family/members/m-lia1');
     fireEvent.click(await button('Remover da família'));
     fireEvent.click(within(await dialog()).getByRole('button', { name: 'Remover e excluir' }));
-    await waitFor(() => expect(member(state, 'm-lia')).toBeUndefined());
+    await waitFor(() => expect(member(state, 'm-lia1')).toBeUndefined());
   });
 });
 
@@ -97,7 +97,7 @@ describe('RF-IDF-MEMBRO-008 Perfil de membro adulto', () => {
   });
 
   it('[RF-IDF-MEMBRO-008] C02 perfil de outro adulto não mostra o e-mail', async () => {
-    await renderFamily('/family/members/m-marina');
+    await renderFamily('/family/members/m-marina1');
     await screen.findByText(/Os adultos da família veem/);
     expect(screen.queryByText('marina@example.test')).toBeNull();
   });

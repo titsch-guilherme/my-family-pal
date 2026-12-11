@@ -42,7 +42,7 @@ describe('RF-IDF-CONVITE-001/-015 Adicionar membro e compartilhar no web-app', (
 
 describe('RF-IDF-CONVITE-003 Membro pendente', () => {
   it('[RF-IDF-CONVITE-003] C01 pendente aparece com validade e sem link guardado', async () => {
-    await renderFamily('/family/members/m-pedro');
+    await renderFamily('/family/members/m-pedro2');
     expect(await screen.findByText(/Vale até/)).toBeTruthy();
     expect(screen.getByText(/por segurança, não fica guardado/)).toBeTruthy();
   });
@@ -50,12 +50,12 @@ describe('RF-IDF-CONVITE-003 Membro pendente', () => {
 
 describe('RF-IDF-CONVITE-006 Compartilhar de novo', () => {
   it('[RF-IDF-CONVITE-006] C01 Reenviar convite válido: o mesmo link, mesmo criado em outra sessão, e a validade não muda', async () => {
-    const { state } = await renderFamily('/family/members/m-pedro');
-    const before = family(state).invites.find((i) => i.targetMemberId === 'm-pedro' && i.status === 'open');
+    const { state } = await renderFamily('/family/members/m-pedro2');
+    const before = family(state).invites.find((i) => i.targetMemberId === 'm-pedro2' && i.status === 'open');
     fireEvent.click(await button(/Compartilhar convite/));
     const box = await screen.findByRole('dialog');
     expect((within(box).getByLabelText('Link do convite') as HTMLInputElement).value).toBe(`https://dev.my-family-pal.com/invite/${before?.token}`);
-    const after = family(state).invites.filter((i) => i.targetMemberId === 'm-pedro' && i.status === 'open');
+    const after = family(state).invites.filter((i) => i.targetMemberId === 'm-pedro2' && i.status === 'open');
     expect(after).toHaveLength(1);
     expect(after[0]?.expiresAt).toBe(before?.expiresAt);
   });
@@ -63,20 +63,20 @@ describe('RF-IDF-CONVITE-006 Compartilhar de novo', () => {
 
 describe('RF-IDF-CONVITE-007 Cancelar convite', () => {
   it('[RF-IDF-CONVITE-007] C01 cancela e o membro sai da lista', async () => {
-    const { state } = await renderFamily('/family/members/m-pedro');
+    const { state } = await renderFamily('/family/members/m-pedro2');
     fireEvent.click(await button('Cancelar convite'));
     fireEvent.click(within(await dialog()).getByRole('button', { name: 'Cancelar convite' }));
-    await waitFor(() => expect(member(state, 'm-pedro')).toBeUndefined());
+    await waitFor(() => expect(member(state, 'm-pedro2')).toBeUndefined());
   });
 });
 
 describe('RF-IDF-CONVITE-008 Gerar novo convite após expirar', () => {
   it('[RF-IDF-CONVITE-008] C01 expirado mostra o aviso e gera um novo link', async () => {
-    const { state } = await renderFamily('/family/members/m-ana');
+    const { state } = await renderFamily('/family/members/m-ana3');
     expect(await screen.findByText('Convite expirado')).toBeTruthy();
     fireEvent.click(await button(/Gerar novo convite/));
     const box = await screen.findByRole('dialog');
     expect((within(box).getByLabelText('Link do convite') as HTMLInputElement).value).toMatch(/\/invite\//);
-    expect(family(state).invites.filter((i) => i.targetMemberId === 'm-ana' && i.status === 'open')).toHaveLength(1);
+    expect(family(state).invites.filter((i) => i.targetMemberId === 'm-ana3' && i.status === 'open')).toHaveLength(1);
   });
 });

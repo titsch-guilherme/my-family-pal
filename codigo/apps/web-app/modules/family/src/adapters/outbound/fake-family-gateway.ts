@@ -60,6 +60,17 @@ export interface FakeState {
 }
 
 const DAY = 86_400_000;
+
+/** Reference date of the canonical sample data (`dados-de-exemplo.json`, `data_de_referencia`), as on Android and iOS. */
+export const PROTOTYPE_NOW = Date.parse('2026-12-08T15:00:00Z');
+
+/**
+ * Clock of the dev fake (`dev.fakeAdapters`, memory profile only): starts at the prototype date and runs from page
+ * load, so dates on screen ("Expirou em 5 de dezembro", "válido até 13 de dezembro") match the prototypes.
+ */
+export function prototypeClock(start: number = Date.now()): () => Date {
+  return () => new Date(PROTOTYPE_NOW + (Date.now() - start));
+}
 const fail = (status: number, code: string, title = code): never => {
   throw new HttpError({ kind: 'http', status, correlationId: 'fake', problem: { type: 'about:blank', title, status, code } });
 };
@@ -85,14 +96,14 @@ export function createFakeState(now: () => Date = () => new Date()): FakeState {
     name: 'Família de Guilherme',
     members: [
       { memberId: 'm-guilherme', displayName: 'Guilherme', kind: 'adult', role: 'admin', status: 'active', userId: 'u-guilherme', joinedAt: iso(-30) },
-      { memberId: 'm-marina', displayName: 'Marina', kind: 'adult', role: 'member', status: 'active', userId: 'u-marina', joinedAt: iso(-20) },
-      { memberId: 'm-pedro', displayName: 'Pedro', kind: 'adult', role: 'member', status: 'pending', joinedAt: iso(-2) },
-      { memberId: 'm-ana', displayName: 'Ana', kind: 'adult', role: 'member', status: 'pending', joinedAt: iso(-10) },
-      { memberId: 'm-lia', displayName: 'Lia', kind: 'dependent', role: null, status: 'active', joinedAt: iso(-25) },
+      { memberId: 'm-marina1', displayName: 'Marina', kind: 'adult', role: 'member', status: 'active', userId: 'u-marina', joinedAt: iso(-20) },
+      { memberId: 'm-pedro2', displayName: 'Pedro', kind: 'adult', role: 'member', status: 'pending', joinedAt: iso(-2) },
+      { memberId: 'm-ana3', displayName: 'Ana', kind: 'adult', role: 'member', status: 'pending', joinedAt: iso(-10) },
+      { memberId: 'm-lia1', displayName: 'Lia', kind: 'dependent', role: null, status: 'active', joinedAt: iso(-25) },
     ],
     invites: [
-      { inviteId: 'i-pedro', type: 'join', targetMemberId: 'm-pedro', token: 'token-pedro-0000000000000', status: 'open', expiresAt: iso(5), createdBy: 'm-guilherme' },
-      { inviteId: 'i-ana', type: 'join', targetMemberId: 'm-ana', token: 'token-ana-00000000000000000', status: 'open', expiresAt: iso(-3), createdBy: 'm-guilherme' },
+      { inviteId: 'i-pedro', type: 'join', targetMemberId: 'm-pedro2', token: 'token-pedro-0000000000000', status: 'open', expiresAt: iso(5), createdBy: 'm-guilherme' },
+      { inviteId: 'i-ana', type: 'join', targetMemberId: 'm-ana3', token: 'token-ana-00000000000000000', status: 'open', expiresAt: iso(-3), createdBy: 'm-guilherme' },
     ],
   };
   return { users, families: new Map([[family.familyId, family]]), currentUserId: 'u-guilherme', now };

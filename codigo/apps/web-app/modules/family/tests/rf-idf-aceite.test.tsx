@@ -20,13 +20,13 @@ describe('RF-IDF-CONVITE-009/-010 Tela de aceite e aceitar', () => {
     const { state } = await renderFamily(`/invite/${TOKEN}`, { as: 'u-pedro' });
     fireEvent.click(await button('Aceitar convite'));
     expect(await screen.findByText('Início')).toBeTruthy();
-    expect(member(state, 'm-pedro')?.status).toBe('active');
+    expect(member(state, 'm-pedro2')?.status).toBe('active');
   });
 
   it('[RF-IDF-CONVITE-010] C02 volta do login com ?accept=1 e aceita sem segundo clique', async () => {
     const { state } = await renderFamily(`/invite/${TOKEN}?accept=1`, { as: 'u-pedro' });
     expect(await screen.findByText('Início')).toBeTruthy();
-    expect(member(state, 'm-pedro')?.status).toBe('active');
+    expect(member(state, 'm-pedro2')?.status).toBe('active');
   });
 
   it('[RF-IDF-AUTH-011] C01 pessoa nova aceita os termos ao aceitar o convite (conta criada antes)', async () => {

@@ -4,7 +4,7 @@
 import { useFlag } from '@mfp/web-config/react';
 import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { createFakeFamilyGateway } from '../adapters/outbound/fake-family-gateway.ts';
+import { createFakeFamilyGateway, createFakeState, prototypeClock } from '../adapters/outbound/fake-family-gateway.ts';
 import { createHttpFamilyGateway } from '../adapters/outbound/http-family-gateway.ts';
 import { createFamilyUseCases, type FamilyUseCases } from '../application/family-use-cases.ts';
 import type { FamilyGateway } from '../domain/family-gateway.ts';
@@ -13,7 +13,7 @@ const FamilyContext = createContext<FamilyUseCases | null>(null);
 
 // One fake per page load, so /family and /invite see the same data with `dev.fakeAdapters`.
 let fake: FamilyGateway | undefined;
-const sharedFake = () => (fake ??= createFakeFamilyGateway(undefined, 150));
+const sharedFake = () => (fake ??= createFakeFamilyGateway(createFakeState(prototypeClock()), 150));
 
 /**
  * Provider of the module. `gateway` lets tests inject a fake; without it, a provider nested in another one
