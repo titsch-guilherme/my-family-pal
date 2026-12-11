@@ -1,11 +1,12 @@
 ---
 id: TELA-LND-INICIO
-status: proposto
+status: aprovado
 modulo: landing-page
 componentes: [SiteHeader, SiteFooter, StoreBadge, Accordion, ActionDock, Button, IconButton, Badge, Avatar, Card, MealCard, ProgressBar, ListItem, Chip, Composer, ChatBubble, ConfirmCard, Banner, Field, Checkbox, ConsentBanner]
 deriva_de: [01-requisitos-funcionais/06-landing-page, 00-visao/proposta-de-valor, 00-visao/roadmap, 05-design/marca, 05-design/telas/landing-page.md]
 afeta: [landing-page]
 atualizado: 2026-12-11
+aprovado_em: 2026-12-11
 ---
 
 # Página inicial (`/`)
@@ -44,7 +45,7 @@ Visão do módulo, rastreabilidade e pontos a confirmar: [`landing-page.md`](../
 
 A ordem dos estados segue a vida da landing: ela é o **primeiro artefato lançado** e entra no ar **antes do app**, no modo lista de espera; os selos das lojas só aparecem depois do lançamento do app.
 
-- **`lista-de-espera` (padrão, lançamento inicial):** selo "Em breve para Android e iPhone", campo de e-mail e "Quero ser avisado" (primária) no hero e na chamada final (`#waitlist`); "Entrar" continua no cabeçalho, para quem já foi convidado a testar (RF-LND-ESPERA-001). Enviar mostra Banner `--success` "Confira seu e-mail" (resposta igual para e-mail novo ou já inscrito; duplo opt-in, RN-LND-ESPERA-005/-009). A inscrição confirmada **não tem data de vencimento**; o aviso de lançamento será definido por requisito futuro. A confirmação, o link vencido e a saída ficam em [LandingListaDeEspera](../LandingListaDeEspera/README.md); os e-mails, em [EmailListaDeEspera](../../../3-aprovado/landing-page/EmailListaDeEspera/README.md). Os estados `consentimento`, `preferencias`, `recusado`, `sugestao-idioma` e `en-US` mostram a página neste modo. `?state=padrao` e `?state=pre-lancamento` (nomes antigos) abrem este estado.
+- **`lista-de-espera` (padrão, lançamento inicial):** selo "Em breve para Android e iPhone", campo de e-mail e "Quero ser avisado" (primária) no hero e na chamada final (`#waitlist`); "Entrar" continua no cabeçalho, para quem já foi convidado a testar (RF-LND-ESPERA-001). Enviar mostra Banner `--success` "Confira seu e-mail" (resposta igual para e-mail novo ou já inscrito; duplo opt-in, RN-LND-ESPERA-005/-009). A inscrição confirmada **não tem data de vencimento**; o aviso de lançamento será definido por requisito futuro. A confirmação, o link vencido e a saída ficam em [LandingListaDeEspera](../LandingListaDeEspera/README.md); os e-mails, em [EmailListaDeEspera](../EmailListaDeEspera/README.md). Os estados `consentimento`, `preferencias`, `recusado`, `sugestao-idioma` e `en-US` mostram a página neste modo. `?state=padrao` e `?state=pre-lancamento` (nomes antigos) abrem este estado.
 - **ActionDock no celular (regra 11, a confirmar):** no `compact`, "Quero ser avisado" fica num [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md) fixo no rodapé, que leva à inscrição da chamada final (`#waitlist`). Ele aparece quando o hero (que já tem o formulário) sai da tela e some quando a chamada final entra, para não repetir o botão ao lado do campo. A partir de `medium` não há dock: a página tem várias chamadas e o hero e a chamada final já seguram a inscrição.
 - **`lojas` (depois do lançamento do app):** ordem dos destinos é a do computador (RN-LND-INICIO-005: dois selos e "Usar no navegador" como primária). No Android/iPhone a loja da plataforma vem em destaque; o protótipo não desenha essa variação (ver pontos a confirmar no índice). Sem ActionDock: a ação são os selos, que não são botão.
 - **`consentimento`:** ConsentBanner fixo na base (compact: largura total; ≥ 600: cartão de até 560 px à esquerda). "Recusar" e "Aceitar" têm o **mesmo peso** (`--secondary`), "Personalizar" abre as categorias (Necessários, sempre ativo; Análise, desmarcado). Tocar em qualquer um fecha o aviso e grava a escolha (RN-LND-COOKIES-003).

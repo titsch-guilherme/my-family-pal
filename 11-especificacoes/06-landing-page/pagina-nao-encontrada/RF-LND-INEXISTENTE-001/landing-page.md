@@ -47,7 +47,7 @@ Sem contrato próprio. Matriz: —.
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Landing404](../../../../05-design/telas/2-em-revisao/landing-page/Landing404/README.md) | `padrao` | compact, medium, expanded, large | [Landing404.dc.html](../../../../05-design/telas/2-em-revisao/landing-page/Landing404/Landing404.dc.html) | 3-aprovado |
+| [Landing404](../../../../05-design/telas/3-aprovado/landing-page/Landing404/README.md) | `padrao` | compact, medium, expanded, large | [Landing404.dc.html](../../../../05-design/telas/3-aprovado/landing-page/Landing404/Landing404.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 

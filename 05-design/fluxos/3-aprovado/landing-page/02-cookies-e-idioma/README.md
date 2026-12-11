@@ -14,7 +14,7 @@ aprovado_em: 2026-12-09
 | | |
 |---|---|
 | Módulo | Landing-page (`my-family-pal.com`) |
-| Telas | [LandingInicio](../../../../telas/2-em-revisao/landing-page/LandingInicio/README.md) (`consentimento`, `preferencias`, `recusado`, `sugestao-idioma`, `en-US`), [LandingRecursos](../../../../telas/2-em-revisao/landing-page/LandingRecursos/README.md), [LandingPrivacidade](../../../../telas/2-em-revisao/landing-page/LandingPrivacidade/README.md), [LandingExcluirConta](../../../../telas/2-em-revisao/landing-page/LandingExcluirConta/README.md), [Landing404](../../../../telas/2-em-revisao/landing-page/Landing404/README.md) (`rotas-reservadas`) |
+| Telas | [LandingInicio](../../../../telas/3-aprovado/landing-page/LandingInicio/README.md) (`consentimento`, `preferencias`, `recusado`, `sugestao-idioma`, `en-US`), [LandingRecursos](../../../../telas/3-aprovado/landing-page/LandingRecursos/README.md), [LandingPrivacidade](../../../../telas/3-aprovado/landing-page/LandingPrivacidade/README.md), [LandingExcluirConta](../../../../telas/3-aprovado/landing-page/LandingExcluirConta/README.md), [Landing404](../../../../telas/3-aprovado/landing-page/Landing404/README.md) (`rotas-reservadas`) |
 | Fora da landing | [Login](../../../../telas/3-aprovado/identidade-e-familia/Login/README.md) do web-app (`/app`, com o idioma da página); convite em [ConviteWeb](../../../../telas/3-aprovado/identidade-e-familia/ConviteWeb/README.md) |
 | Requisitos | FL-LND-COOKIES-01 e -02; FL-LND-IDIOMA-01 e -02; RF-LND-COOKIES-001 a -006; RF-LND-IDIOMA-001 a -006; RF-LND-LEGAL-005; RF-LND-INEXISTENTE-001, -002 |
 

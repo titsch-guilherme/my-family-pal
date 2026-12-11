@@ -122,7 +122,7 @@
       </nav>
       <div class="mfp-site-header__actions">
         <button type="button" class="mfp-site-header__link mfp-site-header__lang" lang="{{c.otherCode}}" aria-label="{{c.langAria}}" onClick="{{c.switchLang}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"></path></svg>{{c.otherLabel}}</button>
-        <sc-if value="{{c.showSignIn}}"><a class="mfp-button mfp-button--secondary mfp-button--sm" href="../../../3-aprovado/identidade-e-familia/Login/Login.dc.html">{{c.signIn}}</a></sc-if>
+        <sc-if value="{{c.showSignIn}}"><a class="mfp-button mfp-button--secondary mfp-button--sm" href="../../identidade-e-familia/Login/Login.dc.html">{{c.signIn}}</a></sc-if>
         <button type="button" class="mfp-icon-button mfp-site-header__menu" aria-expanded="{{c.menuOpen}}" aria-controls="site-menu" aria-label="{{c.menuAria}}" onClick="{{c.toggleMenu}}"><sc-if value="{{c.menuIsOpen}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></sc-if><sc-if value="{{c.menuClosed}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if></button>
       </div>
     </div>
@@ -203,7 +203,7 @@
               <a class="mfp-store-badge" href="#" aria-label="{{t.playAria}}"><svg class="mfp-store-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5v17l9-8.5zM5 3.5l11.5 6.4L14 12M5 20.5l11.5-6.4L14 12M16.5 9.9 20 12l-3.5 2.1"></path></svg><span><span class="mfp-store-badge__small">{{t.playSmall}}</span>Google Play</span></a>
               <a class="mfp-store-badge" href="#" aria-label="{{t.appAria}}"><svg class="mfp-store-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-1-2.5 1-4 2.5-4 .2 1.6-1 3.6-2.5 4zM7.5 8c1.6 0 2.6.8 4.5.8S15 8 16.5 8c1.3 0 2.7.7 3.5 2-3 1.7-2.6 6 .5 7-.7 2-2 4-3.6 4-1.3 0-1.8-.8-3.4-.8s-2.2.8-3.4.8C8 21 4 15.7 4 12.3 4 9.6 5.6 8 7.5 8z"></path></svg><span><span class="mfp-store-badge__small">{{t.appSmall}}</span>App Store</span></a>
             </div>
-            <a class="mfp-button mfp-button--primary mfp-button--lg" href="../../../3-aprovado/identidade-e-familia/Login/Login.dc.html">{{t.web}}</a>
+            <a class="mfp-button mfp-button--primary mfp-button--lg" href="../../identidade-e-familia/Login/Login.dc.html">{{t.web}}</a>
           </div>
           </sc-if>
           <sc-if value="{{prelaunch}}">
@@ -334,7 +334,7 @@ class Component extends DCLogic {
       termos: '../LandingPrivacidade/LandingPrivacidade.dc.html?state=termos',
       excluir: '../LandingExcluirConta/LandingExcluirConta.dc.html',
       faq: '../LandingInicio/LandingInicio.dc.html#faq',
-      app: '../../../3-aprovado/identidade-e-familia/Login/Login.dc.html'
+      app: '../../identidade-e-familia/Login/Login.dc.html'
     };
     const cur = (id) => (id === 'recursos' ? 'page' : 'false');
     const CT = en ? {

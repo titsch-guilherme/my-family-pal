@@ -1,11 +1,12 @@
 ---
 id: TELA-LND-404
-status: proposto
+status: aprovado
 modulo: landing-page
 componentes: [SiteHeader, SiteFooter, ActionDock, Button, ConsentBanner, Banner, Checkbox]
 deriva_de: [01-requisitos-funcionais/06-landing-page, 00-visao/proposta-de-valor, 00-visao/roadmap, 05-design/marca, 05-design/telas/landing-page.md]
 afeta: [landing-page]
 atualizado: 2026-12-11
+aprovado_em: 2026-12-11
 ---
 
 # Página não encontrada (404)
@@ -33,8 +34,8 @@ O estado `rotas-reservadas` acrescenta, abaixo da página, um quadro tracejado m
 
 | Endereço | Destino |
 |---|---|
-| `/invite/{token}` | Página de convite ([ConviteWeb](../../../3-aprovado/identidade-e-familia/ConviteWeb/README.md)), mesmo com token inválido ou vencido |
-| `/app` e `/app/*` | Web-app ([Login](../../../3-aprovado/identidade-e-familia/Login/README.md)); ele trata as próprias rotas inexistentes |
+| `/invite/{token}` | Página de convite ([ConviteWeb](../../identidade-e-familia/ConviteWeb/README.md)), mesmo com token inválido ou vencido |
+| `/app` e `/app/*` | Web-app ([Login](../../identidade-e-familia/Login/README.md)); ele trata as próprias rotas inexistentes |
 | `/api/*`, `/agent/*` | Erro próprio da API e do agente, sem página HTML da landing |
 | `/.well-known/*` | Arquivos de verificação (App Links, Universal Links) |
 | `/privacy/`, `/terms/`, `/delete-account/` (e `/pt-br/privacy/` etc.) | Endereços legais estáveis, com caminhos em inglês nos dois idiomas; se um mudar, o antigo redireciona de forma permanente (RF-LND-LEGAL-005), nunca cai no 404 |

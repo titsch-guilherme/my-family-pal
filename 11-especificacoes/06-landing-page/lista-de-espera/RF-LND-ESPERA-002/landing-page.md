@@ -52,9 +52,9 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [LandingInicio](../../../../05-design/telas/2-em-revisao/landing-page/LandingInicio/README.md) | `lojas`, `consentimento`, `preferencias`, `recusado` | compact, medium, expanded, large | [LandingInicio.dc.html](../../../../05-design/telas/2-em-revisao/landing-page/LandingInicio/LandingInicio.dc.html) | 3-aprovado |
-| [LandingListaDeEspera](../../../../05-design/telas/2-em-revisao/landing-page/LandingListaDeEspera/README.md) | `confirmado`, `erro`, `lancado`, `confirmado` | compact, medium, expanded, large | [LandingListaDeEspera.dc.html](../../../../05-design/telas/2-em-revisao/landing-page/LandingListaDeEspera/LandingListaDeEspera.dc.html) | 3-aprovado |
-| [LandingRecursos](../../../../05-design/telas/2-em-revisao/landing-page/LandingRecursos/README.md) | `padrao`, `lojas`, `consentimento` | compact, medium, expanded, large | [LandingRecursos.dc.html](../../../../05-design/telas/2-em-revisao/landing-page/LandingRecursos/LandingRecursos.dc.html) | 3-aprovado |
+| [LandingInicio](../../../../05-design/telas/3-aprovado/landing-page/LandingInicio/README.md) | `lojas`, `consentimento`, `preferencias`, `recusado` | compact, medium, expanded, large | [LandingInicio.dc.html](../../../../05-design/telas/3-aprovado/landing-page/LandingInicio/LandingInicio.dc.html) | 3-aprovado |
+| [LandingListaDeEspera](../../../../05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/README.md) | `confirmado`, `erro`, `lancado`, `confirmado` | compact, medium, expanded, large | [LandingListaDeEspera.dc.html](../../../../05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/LandingListaDeEspera.dc.html) | 3-aprovado |
+| [LandingRecursos](../../../../05-design/telas/3-aprovado/landing-page/LandingRecursos/README.md) | `padrao`, `lojas`, `consentimento` | compact, medium, expanded, large | [LandingRecursos.dc.html](../../../../05-design/telas/3-aprovado/landing-page/LandingRecursos/LandingRecursos.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 

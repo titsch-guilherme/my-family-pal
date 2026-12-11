@@ -147,12 +147,12 @@ class Component extends DCLogic {
     }));
     const langs = [['pt', 'pt-BR'], ['en', 'en-US']].map(([id, label]) => ({ label, pressed: String(id === lang), pick: () => this.setState({ lang: id }) }));
     const sfx = en ? '&lang=en' : '';
-    const LE = '../../../2-em-revisao/landing-page/LandingListaDeEspera/LandingListaDeEspera.dc.html';
+    const LE = '../LandingListaDeEspera/LandingListaDeEspera.dc.html';
     const links = {
-      inicio: '../../../2-em-revisao/landing-page/LandingInicio/LandingInicio.dc.html' + (en ? '?state=en-US' : ''),
+      inicio: '../LandingInicio/LandingInicio.dc.html' + (en ? '?state=en-US' : ''),
       confirmar: LE + '?state=' + (en ? 'en-US' : 'confirmado'),
       sair: LE + '?state=saiu-da-lista' + sfx,
-      privacidade: '../../../2-em-revisao/landing-page/LandingPrivacidade/LandingPrivacidade.dc.html' + (en ? '?state=en-US' : '') + '#waitlist',
+      privacidade: '../LandingPrivacidade/LandingPrivacidade.dc.html' + (en ? '?state=en-US' : '') + '#waitlist',
       app: '../../identidade-e-familia/Login/Login.dc.html?lang=' + (en ? 'en-US' : 'pt-BR')
     };
     const store = en

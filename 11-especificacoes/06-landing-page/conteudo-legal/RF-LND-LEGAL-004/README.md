@@ -31,4 +31,4 @@ Requisito: [RF-LND-LEGAL-004](../../../../01-requisitos-funcionais/06-landing-pa
 
 ## Design
 
-[LandingExcluirConta](../../../../05-design/telas/2-em-revisao/landing-page/LandingExcluirConta/README.md) · fluxos: [01-visitante-ate-o-app](../../../../05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/README.md) · componentes do design system: ActionDock, Banner, Button, Card, Checkbox, ConsentBanner, SiteFooter, SiteHeader
+[LandingExcluirConta](../../../../05-design/telas/3-aprovado/landing-page/LandingExcluirConta/README.md) · fluxos: [01-visitante-ate-o-app](../../../../05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/README.md) · componentes do design system: ActionDock, Banner, Button, Card, Checkbox, ConsentBanner, SiteFooter, SiteHeader

@@ -31,4 +31,4 @@ Requisito: [RF-LND-INEXISTENTE-002](../../../../01-requisitos-funcionais/06-land
 
 ## Design
 
-[Landing404](../../../../05-design/telas/2-em-revisao/landing-page/Landing404/README.md) · fluxos: [02-cookies-e-idioma](../../../../05-design/fluxos/3-aprovado/landing-page/02-cookies-e-idioma/README.md) · componentes do design system: ActionDock, Banner, Button, Checkbox, ConsentBanner, SiteFooter, SiteHeader
+[Landing404](../../../../05-design/telas/3-aprovado/landing-page/Landing404/README.md) · fluxos: [02-cookies-e-idioma](../../../../05-design/fluxos/3-aprovado/landing-page/02-cookies-e-idioma/README.md) · componentes do design system: ActionDock, Banner, Button, Checkbox, ConsentBanner, SiteFooter, SiteHeader

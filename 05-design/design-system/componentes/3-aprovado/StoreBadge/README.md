@@ -22,7 +22,7 @@ Em produção, **o selo é a arte oficial** de cada loja (Google Play badge e "D
 
 ## Estados
 
-Padrão, hover (camada de 12% de `text-inverse`), foco (anel global). Sem estado desativado: se a loja ainda não tem o app, o selo não aparece (ver o estado `lista-de-espera`, padrão, da [LandingInicio](../../../../telas/2-em-revisao/landing-page/LandingInicio/README.md)).
+Padrão, hover (camada de 12% de `text-inverse`), foco (anel global). Sem estado desativado: se a loja ainda não tem o app, o selo não aparece (ver o estado `lista-de-espera`, padrão, da [LandingInicio](../../../../telas/3-aprovado/landing-page/LandingInicio/README.md)).
 
 ## Tokens usados
 

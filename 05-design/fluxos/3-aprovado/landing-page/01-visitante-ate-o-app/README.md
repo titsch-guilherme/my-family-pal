@@ -14,7 +14,7 @@ aprovado_em: 2026-12-09
 | | |
 |---|---|
 | Módulo | Landing-page (`my-family-pal.com`) |
-| Telas | [LandingInicio](../../../../telas/2-em-revisao/landing-page/LandingInicio/README.md), [LandingRecursos](../../../../telas/2-em-revisao/landing-page/LandingRecursos/README.md), [LandingPrivacidade](../../../../telas/2-em-revisao/landing-page/LandingPrivacidade/README.md), [LandingExcluirConta](../../../../telas/2-em-revisao/landing-page/LandingExcluirConta/README.md), [Landing404](../../../../telas/2-em-revisao/landing-page/Landing404/README.md) |
+| Telas | [LandingInicio](../../../../telas/3-aprovado/landing-page/LandingInicio/README.md), [LandingRecursos](../../../../telas/3-aprovado/landing-page/LandingRecursos/README.md), [LandingPrivacidade](../../../../telas/3-aprovado/landing-page/LandingPrivacidade/README.md), [LandingExcluirConta](../../../../telas/3-aprovado/landing-page/LandingExcluirConta/README.md), [Landing404](../../../../telas/3-aprovado/landing-page/Landing404/README.md) |
 | Fora da landing | Ficha do Google Play ou da App Store; [Login](../../../../telas/3-aprovado/identidade-e-familia/Login/README.md) do web-app (`/app`); convite em [ConviteWeb](../../../../telas/3-aprovado/identidade-e-familia/ConviteWeb/README.md) |
 | Requisitos | FL-LND-INICIO-01 e -02; RF-LND-INICIO-001 a -011; RF-LND-RECURSOS-001 a -006; RF-LND-COOKIES-001 a -004; RF-LND-IDIOMA-001, -003; RF-LND-ESPERA-001 a -003; RF-LND-LEGAL-001 a -004; RF-LND-INEXISTENTE-001 |
 

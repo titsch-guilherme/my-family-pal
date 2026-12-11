@@ -1,18 +1,19 @@
 ---
 id: TELA-LND-LISTA-DE-ESPERA
-status: proposto
+status: aprovado
 modulo: landing-page
 componentes: [SiteHeader, SiteFooter, StoreBadge, ActionDock, Button, Badge, Banner, Field, ConsentBanner, Checkbox]
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/lista-de-espera, 03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 05-design/marca, 05-design/telas/landing-page.md]
 afeta: [landing-page]
 atualizado: 2026-12-11
+aprovado_em: 2026-12-11
 ---
 
 # Lista de espera: confirmação e saída (`/waitlist/confirm`, `/waitlist/leave`)
 
 Protótipo: [`LandingListaDeEspera.dc.html`](LandingListaDeEspera.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). Página inteira e responsiva. A barra "Protótipo" flutuante troca estado, tema e tamanho e pode ser ocultada; `&dock=0` abre sem ela.
 
-A landing é o primeiro artefato lançado e entra no ar antes do app, no modo lista de espera (decisão do responsável na rodada r01 da landing, 2026-12-08). Esta é a página que abre pelos links dos e-mails da lista ([EmailListaDeEspera](../../../3-aprovado/landing-page/EmailListaDeEspera/README.md)); a inscrição em si fica no estado `lista-de-espera` (padrão) de [LandingInicio](../LandingInicio/README.md) e na chamada final de [LandingRecursos](../LandingRecursos/README.md). A inscrição confirmada não tem data de vencimento; o aviso de lançamento será definido por requisito futuro.
+A landing é o primeiro artefato lançado e entra no ar antes do app, no modo lista de espera (decisão do responsável na rodada r01 da landing, 2026-12-08). Esta é a página que abre pelos links dos e-mails da lista ([EmailListaDeEspera](../EmailListaDeEspera/README.md)); a inscrição em si fica no estado `lista-de-espera` (padrão) de [LandingInicio](../LandingInicio/README.md) e na chamada final de [LandingRecursos](../LandingRecursos/README.md). A inscrição confirmada não tem data de vencimento; o aviso de lançamento será definido por requisito futuro.
 
 | | |
 |---|---|

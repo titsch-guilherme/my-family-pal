@@ -36,7 +36,7 @@ Visitante.
 
 ## Relações
 
-- Design: tela `05-design/telas/2-em-revisao/landing-page/LandingRecursos/`; fluxo `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/`.
+- Design: tela `05-design/telas/3-aprovado/landing-page/LandingRecursos/`; fluxo `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/`.
 - RNF: `RNF-LANDING-DESEMP-001`, `RNF-LANDING-SEO-001`, `RNF-LANDING-USAB-001`, `RNF-LANDING-I18N-001`.
 - Arquitetura: [`03-arquitetura/02-por-componente/landing-page`](../../../../03-arquitetura/02-por-componente/landing-page/README.md).
 - Validação: `06-qualidade/validacoes/06-landing-page/recursos/`.

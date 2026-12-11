@@ -68,12 +68,12 @@ A marca nasceu de uma cozinha (armários verde-sálvia ripados, bancada de nogue
 
 | # | Tela (pasta) | Rota | Estados (`?state=`) | Requisitos |
 |---|---|---|---|---|
-| 1 | [LandingInicio](2-em-revisao/landing-page/LandingInicio/README.md) | `/` (`/pt-br/`) | `lista-de-espera` (padrão, lançamento inicial), `lojas` (depois do app), `consentimento`, `preferencias`, `recusado`, `sugestao-idioma`, `en-US` | RF-LND-INICIO-001 a -011; RF-LND-ESPERA-001 a -003; RF-LND-COOKIES-001 a -006; RF-LND-IDIOMA-001 a -006 |
-| 2 | [LandingRecursos](2-em-revisao/landing-page/LandingRecursos/README.md) | `/features/` | `lista-de-espera` (padrão), `lojas`, `consentimento`, `en-US` | RF-LND-RECURSOS-001 a -006; RF-LND-ESPERA-001, -002 |
-| 3 | [LandingPrivacidade](2-em-revisao/landing-page/LandingPrivacidade/README.md) | `/privacy/` e `/terms/` | `privacidade`, `termos`, `consentimento`, `en-US` | RF-LND-LEGAL-001 a -003, -005 |
-| 4 | [LandingExcluirConta](2-em-revisao/landing-page/LandingExcluirConta/README.md) | `/delete-account/` | `padrao`, `consentimento`, `en-US` | RF-LND-LEGAL-004, -005 |
-| 5 | [Landing404](2-em-revisao/landing-page/Landing404/README.md) | qualquer endereço não reservado | `padrao`, `en-US`, `rotas-reservadas` | RF-LND-INEXISTENTE-001, -002 |
-| 6 | [LandingListaDeEspera](2-em-revisao/landing-page/LandingListaDeEspera/README.md) | `/waitlist/confirm`, `/waitlist/leave` | `confirmado`, `link-expirado`, `erro`, `saiu-da-lista`, `lancado`, `en-US` | RF-LND-ESPERA-004, -005; -002, -003, -006 |
+| 1 | [LandingInicio](3-aprovado/landing-page/LandingInicio/README.md) | `/` (`/pt-br/`) | `lista-de-espera` (padrão, lançamento inicial), `lojas` (depois do app), `consentimento`, `preferencias`, `recusado`, `sugestao-idioma`, `en-US` | RF-LND-INICIO-001 a -011; RF-LND-ESPERA-001 a -003; RF-LND-COOKIES-001 a -006; RF-LND-IDIOMA-001 a -006 |
+| 2 | [LandingRecursos](3-aprovado/landing-page/LandingRecursos/README.md) | `/features/` | `lista-de-espera` (padrão), `lojas`, `consentimento`, `en-US` | RF-LND-RECURSOS-001 a -006; RF-LND-ESPERA-001, -002 |
+| 3 | [LandingPrivacidade](3-aprovado/landing-page/LandingPrivacidade/README.md) | `/privacy/` e `/terms/` | `privacidade`, `termos`, `consentimento`, `en-US` | RF-LND-LEGAL-001 a -003, -005 |
+| 4 | [LandingExcluirConta](3-aprovado/landing-page/LandingExcluirConta/README.md) | `/delete-account/` | `padrao`, `consentimento`, `en-US` | RF-LND-LEGAL-004, -005 |
+| 5 | [Landing404](3-aprovado/landing-page/Landing404/README.md) | qualquer endereço não reservado | `padrao`, `en-US`, `rotas-reservadas` | RF-LND-INEXISTENTE-001, -002 |
+| 6 | [LandingListaDeEspera](3-aprovado/landing-page/LandingListaDeEspera/README.md) | `/waitlist/confirm`, `/waitlist/leave` | `confirmado`, `link-expirado`, `erro`, `saiu-da-lista`, `lancado`, `en-US` | RF-LND-ESPERA-004, -005; -002, -003, -006 |
 | 7 | [EmailListaDeEspera](3-aprovado/landing-page/EmailListaDeEspera/README.md) | e-mail (fora do site) | `confirmacao`, `aviso-lancamento` (a definir por requisito futuro), `en-US` | RF-LND-ESPERA-004 a -006 |
 
 A página `/invite/{token}` é da landing na infraestrutura, mas o desenho é a tela [ConviteWeb](3-aprovado/identidade-e-familia/ConviteWeb/README.md) de identidade e família (`RF-IDF-CONVITE-004`). Não foi redesenhada aqui; quando ela for revisada, vale trocar a marca provisória dela (`proto-brand`) pelo logotipo oficial e pelo [SiteFooter](../design-system/componentes/3-aprovado/SiteFooter/README.md).

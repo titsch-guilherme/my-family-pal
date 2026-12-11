@@ -29,4 +29,4 @@ Sem contrato: os componentes (`landing-page`) são independentes entre si.
 
 ## Design
 
-[Landing404](../../../../05-design/telas/2-em-revisao/landing-page/Landing404/README.md) · fluxos: [01-visitante-ate-o-app](../../../../05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/README.md), [02-cookies-e-idioma](../../../../05-design/fluxos/3-aprovado/landing-page/02-cookies-e-idioma/README.md) · componentes do design system: ActionDock, Banner, Button, Checkbox, ConsentBanner, SiteFooter, SiteHeader
+[Landing404](../../../../05-design/telas/3-aprovado/landing-page/Landing404/README.md) · fluxos: [01-visitante-ate-o-app](../../../../05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/README.md), [02-cookies-e-idioma](../../../../05-design/fluxos/3-aprovado/landing-page/02-cookies-e-idioma/README.md) · componentes do design system: ActionDock, Banner, Button, Checkbox, ConsentBanner, SiteFooter, SiteHeader

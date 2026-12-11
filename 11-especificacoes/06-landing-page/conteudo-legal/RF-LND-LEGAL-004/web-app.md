@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [LandingExcluirConta](../../../../05-design/telas/2-em-revisao/landing-page/LandingExcluirConta/README.md) | `padrao`, `consentimento` | compact, medium, expanded, large | [LandingExcluirConta.dc.html](../../../../05-design/telas/2-em-revisao/landing-page/LandingExcluirConta/LandingExcluirConta.dc.html) | 3-aprovado |
+| [LandingExcluirConta](../../../../05-design/telas/3-aprovado/landing-page/LandingExcluirConta/README.md) | `padrao`, `consentimento` | compact, medium, expanded, large | [LandingExcluirConta.dc.html](../../../../05-design/telas/3-aprovado/landing-page/LandingExcluirConta/LandingExcluirConta.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 

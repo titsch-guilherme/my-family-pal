@@ -37,7 +37,7 @@ Visitante, usuário existente, responsável por dependente, lojas (Google Play e
 
 ## Relações
 
-- Design: `05-design/telas/2-em-revisao/landing-page/LandingPrivacidade/` (modelo também para Termos de uso) e `05-design/telas/2-em-revisao/landing-page/LandingExcluirConta/`.
+- Design: `05-design/telas/3-aprovado/landing-page/LandingPrivacidade/` (modelo também para Termos de uso) e `05-design/telas/3-aprovado/landing-page/LandingExcluirConta/`.
 - RNF: `RNF-PRIV-006` (exclusão), `RNF-PRIV-011` (termos e política), `RNF-PRIV-012` (canal do titular), `RNF-PRIV-016` (COPPA), `RNF-LANDING-SEO-001`, `RNF-LANDING-USAB-001` em [`privacidade-e-conformidade`](../../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md) e [`landing-page`](../../../../02-requisitos-nao-funcionais/02-por-componente/landing-page/README.md).
 - Requisitos ligados: `RF-IDF-AUTH-010` (excluir conta), `RF-IDF-AUTH-011` (aceite), `RF-IDF-CONVITE-001` (aviso de dependente), `RF-IDF-FAMILIA-007` (remover perfil de dependente).
 - Arquitetura: [`03-arquitetura/02-por-componente/landing-page`](../../../../03-arquitetura/02-por-componente/landing-page/README.md) ("Lojas: página pública de exclusão de conta").
