@@ -7,7 +7,6 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/id
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-11
 aprovado_em: 2026-12-11
-reaprovar: "2026-12-11: avatar da Ana (convite expirado) no tom 2, o mesmo da lista da Família; Pedro continua no tom 3 (decisão do responsável); entra na próxima revisão"
 ---
 
 # 6. Detalhe do membro pendente

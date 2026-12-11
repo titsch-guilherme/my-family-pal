@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-11T16:41:50",
-  "sha": "cce1210e",
+  "gerado_em": "2026-12-11T17:14:43",
+  "sha": "001b03c",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -2002,8 +2002,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Telas aprovadas"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
@@ -2743,8 +2743,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Telas aprovadas"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
@@ -3990,8 +3990,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Telas aprovadas"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
@@ -4733,8 +4733,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Telas aprovadas"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
@@ -4965,8 +4965,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Telas aprovadas"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
@@ -5462,8 +5462,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Telas aprovadas"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
@@ -6192,8 +6192,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Telas aprovadas"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
@@ -8618,8 +8618,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Telas aprovadas"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
@@ -8974,8 +8974,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Telas aprovadas"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
@@ -9351,8 +9351,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Telas aprovadas"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
@@ -11850,8 +11850,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Telas aprovadas"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
@@ -12259,8 +12259,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Telas aprovadas"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
@@ -12550,8 +12550,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Telas aprovadas"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
@@ -14683,9 +14683,9 @@
     "por_check": {
       "requisito": {
         "rotulo": "Requisito pronto para desenvolvimento",
-        "ok": 31,
+        "ok": 44,
         "aviso": 0,
-        "falha": 13,
+        "falha": 0,
         "na": 0
       },
       "specs": {
