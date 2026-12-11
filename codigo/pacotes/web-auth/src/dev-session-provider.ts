@@ -11,7 +11,8 @@ export interface DevSessionProviderOptions {
   readonly autoSignIn?: boolean;
 }
 
-const DEFAULT_USER: SessionUser = { subject: 'dev-user', name: 'Pessoa de Teste' };
+// Persona dos protótipos aprovados (05-design): dados sintéticos.
+const DEFAULT_USER: SessionUser = { subject: 'dev-user', name: 'Guilherme', email: 'guilherme@exemplo.com' };
 
 export function createDevSessionProvider(options: DevSessionProviderOptions = {}): SessionProvider {
   const store = createInMemorySessionStore();

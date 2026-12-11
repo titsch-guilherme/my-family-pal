@@ -4,7 +4,7 @@
 // navegacao-principal): destinos na ordem do membro com "Mais", destino atual, selo, onde a navegação aparece,
 // último lugar de cada destino e tocar no destino atual.
 
-import { ListItem, ListItemContent, ListItemIcon, listItemClass, NavigationRail, Sheet, TabBar, useWindowSizeClass, type NavDestination, type NavSection } from '@mfp/ui';
+import { BrandLogo, ListItem, ListItemContent, ListItemIcon, listItemClass, NavigationRail, Sheet, TabBar, useWindowSizeClass, type NavDestination, type NavSection } from '@mfp/ui';
 import { arrangeDestinations, destinationOf, isDestinationRoot, routes, sectionOf, type Destination, type DestinationId } from '@mfp/web-navigation';
 import { DestinationSectionsProvider, type DestinationSectionsValue } from '@mfp/web-navigation/react';
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
@@ -156,6 +156,8 @@ export function AppLayout() {
         <NavigationRail
           destinations={items}
           expanded={drawer}
+          // The drawer opens with the brand (symbol on the brand tile + name), as the module prototypes draw it.
+          header={drawer ? <BrandLogo /> : undefined}
           label={t.shell.mainNavigation}
           renderLink={renderLink}
           sections={drawerSections}

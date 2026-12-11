@@ -302,6 +302,181 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-convite-indisponivel-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-convite-indisponivel-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-convite-indisponivel-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:17:54",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "and-convite-indisponivel-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-convite-indisponivel-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-convite-indisponivel-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-convite-indisponivel-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-compartilhar-convite-compact.mp4",
+      "tipo": "video",
+      "plataforma": "and",
+      "tela": "Compartilhar",
+      "estado": "web",
+      "rfs": [
+        "RF-IDF-CONVITE-015",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
+      "roteiro": "compartilhar-convite",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:17:54",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "and-compartilhar-convite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Compartilhar",
+      "estado": "web",
+      "rfs": [
+        "RF-IDF-CONVITE-015",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
+      "roteiro": "compartilhar-convite",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:17:55",
+      "origem": "maestro"
+    },
+    {
       "arquivo": "and-adicionar-dependente-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -569,181 +744,6 @@
       "tema": "claro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-compartilhar-convite-compact.mp4",
-      "tipo": "video",
-      "plataforma": "and",
-      "tela": "Compartilhar",
-      "estado": "web",
-      "rfs": [
-        "RF-IDF-CONVITE-015",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-001"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
-      "roteiro": "compartilhar-convite",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:17:54",
-      "origem": "maestro"
-    },
-    {
-      "arquivo": "and-compartilhar-convite-compact.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Compartilhar",
-      "estado": "web",
-      "rfs": [
-        "RF-IDF-CONVITE-015",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-001"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
-      "roteiro": "compartilhar-convite",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:17:55",
-      "origem": "maestro"
-    },
-    {
-      "arquivo": "and-convite-indisponivel-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
-      "rfs": [
-        "RF-IDF-CONVITE-011"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-convite-indisponivel-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
-      "rfs": [
-        "RF-IDF-CONVITE-011"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-convite-indisponivel-compact.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
-      "rfs": [
-        "RF-IDF-CONVITE-011"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:17:54",
-      "origem": "maestro"
-    },
-    {
-      "arquivo": "and-convite-indisponivel-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
-      "rfs": [
-        "RF-IDF-CONVITE-011"
-      ],
-      "criterios": [],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-convite-indisponivel-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
-      "rfs": [
-        "RF-IDF-CONVITE-011"
-      ],
-      "criterios": [],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-convite-indisponivel-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
-      "rfs": [
-        "RF-IDF-CONVITE-011"
-      ],
-      "criterios": [],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-convite-indisponivel-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
-      "rfs": [
-        "RF-IDF-CONVITE-011"
-      ],
-      "criterios": [],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
       "sha": "71eb8178",
       "capturado_em": "2026-12-10T22:12:35",
@@ -1045,139 +1045,6 @@
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-excluir-conta-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "PerfilAdulto",
-      "estado": "confirmarExcluirConta",
-      "rfs": [
-        "RF-IDF-AUTH-010"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Confirmação de excluir conta",
-      "roteiro": "excluir-conta",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-excluir-conta-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "PerfilAdulto",
-      "estado": "confirmarExcluirConta",
-      "rfs": [
-        "RF-IDF-AUTH-010"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Confirmação de excluir conta",
-      "roteiro": "excluir-conta",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-excluir-conta-compact.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "PerfilAdulto",
-      "estado": "confirmarExcluirConta",
-      "rfs": [
-        "RF-IDF-AUTH-010"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Confirmação de excluir conta",
-      "roteiro": "excluir-conta",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:17:54",
-      "origem": "maestro"
-    },
-    {
-      "arquivo": "and-excluir-conta-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "PerfilAdulto",
-      "estado": "confirmarExcluirConta",
-      "rfs": [
-        "RF-IDF-AUTH-010"
-      ],
-      "criterios": [],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Confirmação de excluir conta",
-      "roteiro": "excluir-conta",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-excluir-conta-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "PerfilAdulto",
-      "estado": "confirmarExcluirConta",
-      "rfs": [
-        "RF-IDF-AUTH-010"
-      ],
-      "criterios": [],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Confirmação de excluir conta",
-      "roteiro": "excluir-conta",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-excluir-conta-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "PerfilAdulto",
-      "estado": "confirmarExcluirConta",
-      "rfs": [
-        "RF-IDF-AUTH-010"
-      ],
-      "criterios": [],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Confirmação de excluir conta",
-      "roteiro": "excluir-conta",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-excluir-conta-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "PerfilAdulto",
-      "estado": "confirmarExcluirConta",
-      "rfs": [
-        "RF-IDF-AUTH-010"
-      ],
-      "criterios": [],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Confirmação de excluir conta",
-      "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
       "sha": "71eb8178",
       "capturado_em": "2026-12-10T22:12:35",
@@ -1601,160 +1468,6 @@
       "dados": "app com adaptadores simulados",
       "sha": "71eb8178",
       "capturado_em": "2026-12-10T22:12:34",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-membro-adulto-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-membro-adulto-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-membro-adulto-compact.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:17:55",
-      "origem": "maestro"
-    },
-    {
-      "arquivo": "and-membro-adulto-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-membro-adulto-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-membro-adulto-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-membro-adulto-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:12:35",
       "origem": "roborazzi"
     },
     {
@@ -2312,6 +2025,293 @@
       "tema": "claro",
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:17:54",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "and-excluir-conta-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-membro-adulto-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-membro-adulto-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-membro-adulto-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:17:55",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "and-membro-adulto-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-membro-adulto-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-membro-adulto-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:12:35",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-membro-adulto-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
       "sha": "71eb8178",
       "capturado_em": "2026-12-10T22:12:35",
@@ -3316,6 +3316,181 @@
       "origem": "swift-snapshot-testing"
     },
     {
+      "arquivo": "ios-convite-indisponivel-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:13:18",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-convite-indisponivel-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:13:18",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-convite-indisponivel-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:21:59",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-convite-indisponivel-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:13:18",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-convite-indisponivel-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:13:18",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-convite-indisponivel-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:13:18",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-convite-indisponivel-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:13:18",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compartilhar-convite-compact.mp4",
+      "tipo": "video",
+      "plataforma": "ios",
+      "tela": "Compartilhar",
+      "estado": "web",
+      "rfs": [
+        "RF-IDF-CONVITE-015",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
+      "roteiro": "compartilhar-convite",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:21:59",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-compartilhar-convite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Compartilhar",
+      "estado": "web",
+      "rfs": [
+        "RF-IDF-CONVITE-015",
+        "RF-IDF-CONVITE-002",
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
+      "roteiro": "compartilhar-convite",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:21:59",
+      "origem": "maestro"
+    },
+    {
       "arquivo": "ios-adicionar-dependente-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -3583,181 +3758,6 @@
       "tema": "claro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:13:18",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-compartilhar-convite-compact.mp4",
-      "tipo": "video",
-      "plataforma": "ios",
-      "tela": "Compartilhar",
-      "estado": "web",
-      "rfs": [
-        "RF-IDF-CONVITE-015",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-001"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
-      "roteiro": "compartilhar-convite",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:21:59",
-      "origem": "maestro"
-    },
-    {
-      "arquivo": "ios-compartilhar-convite-compact.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "Compartilhar",
-      "estado": "web",
-      "rfs": [
-        "RF-IDF-CONVITE-015",
-        "RF-IDF-CONVITE-002",
-        "RF-IDF-CONVITE-001"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
-      "roteiro": "compartilhar-convite",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:21:59",
-      "origem": "maestro"
-    },
-    {
-      "arquivo": "ios-convite-indisponivel-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
-      "rfs": [
-        "RF-IDF-CONVITE-011"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:13:18",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-convite-indisponivel-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
-      "rfs": [
-        "RF-IDF-CONVITE-011"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:13:18",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-convite-indisponivel-compact.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
-      "rfs": [
-        "RF-IDF-CONVITE-011"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:21:59",
-      "origem": "maestro"
-    },
-    {
-      "arquivo": "ios-convite-indisponivel-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
-      "rfs": [
-        "RF-IDF-CONVITE-011"
-      ],
-      "criterios": [],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:13:18",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-convite-indisponivel-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
-      "rfs": [
-        "RF-IDF-CONVITE-011"
-      ],
-      "criterios": [],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:13:18",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-convite-indisponivel-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
-      "rfs": [
-        "RF-IDF-CONVITE-011"
-      ],
-      "criterios": [],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:13:18",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-convite-indisponivel-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
-      "rfs": [
-        "RF-IDF-CONVITE-011"
-      ],
-      "criterios": [],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
       "sha": "71eb8178",
       "capturado_em": "2026-12-10T22:13:18",
@@ -4065,25 +4065,6 @@
       "origem": "swift-snapshot-testing"
     },
     {
-      "arquivo": "ios-excluir-conta-compact.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "PerfilAdulto",
-      "estado": "confirmarExcluirConta",
-      "rfs": [
-        "RF-IDF-AUTH-010"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Confirmação de excluir conta",
-      "roteiro": "excluir-conta",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:21:59",
-      "origem": "maestro"
-    },
-    {
       "arquivo": "ios-familia-admin-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -4384,160 +4365,6 @@
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:13:18",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-membro-adulto-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:13:18",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-membro-adulto-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:13:18",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-membro-adulto-compact.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:21:59",
-      "origem": "maestro"
-    },
-    {
-      "arquivo": "ios-membro-adulto-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:13:18",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-membro-adulto-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:13:18",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-membro-adulto-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "app com adaptadores simulados",
-      "sha": "71eb8178",
-      "capturado_em": "2026-12-10T22:13:18",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-membro-adulto-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
       "sha": "71eb8178",
       "capturado_em": "2026-12-10T22:13:18",
@@ -4870,6 +4697,179 @@
       "tema": "claro",
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:13:18",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-excluir-conta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:21:59",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-membro-adulto-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:13:18",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-membro-adulto-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:13:18",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-membro-adulto-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:21:59",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-membro-adulto-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:13:18",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-membro-adulto-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:13:18",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-membro-adulto-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "app com adaptadores simulados",
+      "sha": "71eb8178",
+      "capturado_em": "2026-12-10T22:13:18",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-membro-adulto-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
       "sha": "71eb8178",
       "capturado_em": "2026-12-10T22:13:18",
@@ -5247,8 +5247,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer)",
       "roteiro": "aceitar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:25",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:42",
       "origem": "playwright"
     },
     {
@@ -5267,8 +5267,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer)",
       "roteiro": "aceitar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:28",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:40:43",
       "origem": "playwright"
     },
     {
@@ -5287,8 +5287,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:31",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:48",
       "origem": "playwright"
     },
     {
@@ -5307,8 +5307,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:31",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:48",
       "origem": "playwright"
     },
     {
@@ -5327,8 +5327,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:34",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:40:50",
       "origem": "playwright"
     },
     {
@@ -5347,8 +5347,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:34",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:40:50",
       "origem": "playwright"
     },
     {
@@ -5367,8 +5367,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer)",
       "roteiro": "aceitar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:27",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:44",
       "origem": "playwright"
     },
     {
@@ -5387,164 +5387,84 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer)",
       "roteiro": "aceitar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:30",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:40:46",
       "origem": "playwright"
     },
     {
-      "arquivo": "web-adicionar-dependente-compact-escuro.png",
+      "arquivo": "web-convite-indisponivel-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
-      "tela": "Convite",
-      "estado": "dependente",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-011"
       ],
       "criterios": [],
       "tamanho": "compact",
       "tema": "escuro",
-      "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
-      "roteiro": "adicionar-dependente",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:33",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:51",
       "origem": "playwright"
     },
     {
-      "arquivo": "web-adicionar-dependente-compact.png",
+      "arquivo": "web-convite-indisponivel-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
-      "tela": "Convite",
-      "estado": "dependente",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-011"
       ],
       "criterios": [],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
-      "roteiro": "adicionar-dependente",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:36",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:40:53",
       "origem": "playwright"
     },
     {
-      "arquivo": "web-adicionar-dependente-large-escuro.png",
+      "arquivo": "web-convite-indisponivel-large-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
-      "tela": "Convite",
-      "estado": "dependente",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-011"
       ],
       "criterios": [],
       "tamanho": "large",
       "tema": "escuro",
-      "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
-      "roteiro": "adicionar-dependente",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:36",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:53",
       "origem": "playwright"
     },
     {
-      "arquivo": "web-adicionar-dependente-large.png",
+      "arquivo": "web-convite-indisponivel-large.png",
       "tipo": "imagem",
       "plataforma": "web",
-      "tela": "Convite",
-      "estado": "dependente",
+      "tela": "AceitarConvite",
+      "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-011"
       ],
       "criterios": [],
       "tamanho": "large",
       "tema": "claro",
-      "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
-      "roteiro": "adicionar-dependente",
+      "descricao": "Convite expirado, usado, cancelado ou inexistente",
+      "roteiro": "convite-indisponivel",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:39",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-adicionar-membro-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Convite",
-      "estado": "vazio",
-      "rfs": [
-        "RF-IDF-CONVITE-001"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Formulário de adicionar membro (nome e É dependente)",
-      "roteiro": "adicionar-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:28",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-adicionar-membro-compact.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Convite",
-      "estado": "vazio",
-      "rfs": [
-        "RF-IDF-CONVITE-001"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Formulário de adicionar membro (nome e É dependente)",
-      "roteiro": "adicionar-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:31",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-adicionar-membro-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Convite",
-      "estado": "vazio",
-      "rfs": [
-        "RF-IDF-CONVITE-001"
-      ],
-      "criterios": [],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Formulário de adicionar membro (nome e É dependente)",
-      "roteiro": "adicionar-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:30",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-adicionar-membro-large.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "Convite",
-      "estado": "vazio",
-      "rfs": [
-        "RF-IDF-CONVITE-001"
-      ],
-      "criterios": [],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Formulário de adicionar membro (nome e É dependente)",
-      "roteiro": "adicionar-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:34",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:40:55",
       "origem": "playwright"
     },
     {
@@ -5564,8 +5484,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:43",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:53",
       "origem": "playwright"
     },
     {
@@ -5585,8 +5505,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:44",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:53",
       "origem": "playwright"
     },
     {
@@ -5606,8 +5526,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:47",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:39:54",
       "origem": "playwright"
     },
     {
@@ -5627,84 +5547,164 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:47",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:39:54",
       "origem": "playwright"
     },
     {
-      "arquivo": "web-convite-indisponivel-compact-escuro.png",
+      "arquivo": "web-adicionar-dependente-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
+      "tela": "Convite",
+      "estado": "dependente",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-CONVITE-001"
       ],
       "criterios": [],
       "tamanho": "compact",
       "tema": "escuro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
+      "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
+      "roteiro": "adicionar-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:33",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:41",
       "origem": "playwright"
     },
     {
-      "arquivo": "web-convite-indisponivel-compact.png",
+      "arquivo": "web-adicionar-dependente-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
+      "tela": "Convite",
+      "estado": "dependente",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-CONVITE-001"
       ],
       "criterios": [],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
+      "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
+      "roteiro": "adicionar-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:36",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:39:42",
       "origem": "playwright"
     },
     {
-      "arquivo": "web-convite-indisponivel-large-escuro.png",
+      "arquivo": "web-adicionar-dependente-large-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
+      "tela": "Convite",
+      "estado": "dependente",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-CONVITE-001"
       ],
       "criterios": [],
       "tamanho": "large",
       "tema": "escuro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
+      "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
+      "roteiro": "adicionar-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:35",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:45",
       "origem": "playwright"
     },
     {
-      "arquivo": "web-convite-indisponivel-large.png",
+      "arquivo": "web-adicionar-dependente-large.png",
       "tipo": "imagem",
       "plataforma": "web",
-      "tela": "AceitarConvite",
-      "estado": "indisponivel",
+      "tela": "Convite",
+      "estado": "dependente",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-CONVITE-001"
       ],
       "criterios": [],
       "tamanho": "large",
       "tema": "claro",
-      "descricao": "Convite expirado, usado, cancelado ou inexistente",
-      "roteiro": "convite-indisponivel",
+      "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
+      "roteiro": "adicionar-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:38",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:39:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-membro-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Convite",
+      "estado": "vazio",
+      "rfs": [
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Formulário de adicionar membro (nome e É dependente)",
+      "roteiro": "adicionar-membro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-membro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Convite",
+      "estado": "vazio",
+      "rfs": [
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Formulário de adicionar membro (nome e É dependente)",
+      "roteiro": "adicionar-membro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:39:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-membro-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Convite",
+      "estado": "vazio",
+      "rfs": [
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Formulário de adicionar membro (nome e É dependente)",
+      "roteiro": "adicionar-membro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-membro-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Convite",
+      "estado": "vazio",
+      "rfs": [
+        "RF-IDF-CONVITE-001"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Formulário de adicionar membro (nome e É dependente)",
+      "roteiro": "adicionar-membro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:39:39",
       "origem": "playwright"
     },
     {
@@ -5726,8 +5726,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:21",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:36",
       "origem": "playwright"
     },
     {
@@ -5749,8 +5749,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:24",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T04:05:24",
       "origem": "playwright"
     },
     {
@@ -5772,8 +5772,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:23",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:39",
       "origem": "playwright"
     },
     {
@@ -5795,84 +5795,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:26",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-excluir-conta-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "PerfilAdulto",
-      "estado": "confirmarExcluirConta",
-      "rfs": [
-        "RF-IDF-AUTH-010"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Confirmação de excluir conta",
-      "roteiro": "excluir-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:46",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-excluir-conta-compact.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "PerfilAdulto",
-      "estado": "confirmarExcluirConta",
-      "rfs": [
-        "RF-IDF-AUTH-010"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Confirmação de excluir conta",
-      "roteiro": "excluir-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:49",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-excluir-conta-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "PerfilAdulto",
-      "estado": "confirmarExcluirConta",
-      "rfs": [
-        "RF-IDF-AUTH-010"
-      ],
-      "criterios": [],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Confirmação de excluir conta",
-      "roteiro": "excluir-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:49",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-excluir-conta-large.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "PerfilAdulto",
-      "estado": "confirmarExcluirConta",
-      "rfs": [
-        "RF-IDF-AUTH-010"
-      ],
-      "criterios": [],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Confirmação de excluir conta",
-      "roteiro": "excluir-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:51",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T04:05:27",
       "origem": "playwright"
     },
     {
@@ -5892,8 +5816,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:15",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:19",
       "origem": "playwright"
     },
     {
@@ -5913,8 +5837,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:18",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T04:04:58",
       "origem": "playwright"
     },
     {
@@ -5934,8 +5858,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:19",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:25",
       "origem": "playwright"
     },
     {
@@ -5955,8 +5879,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:22",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T04:05:03",
       "origem": "playwright"
     },
     {
@@ -5976,8 +5900,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:21",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:27",
       "origem": "playwright"
     },
     {
@@ -5997,8 +5921,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:24",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T04:05:05",
       "origem": "playwright"
     },
     {
@@ -6018,8 +5942,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:17",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:22",
       "origem": "playwright"
     },
     {
@@ -6039,8 +5963,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:20",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T04:05:00",
       "origem": "playwright"
     },
     {
@@ -6058,8 +5982,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:24",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:30",
       "origem": "playwright"
     },
     {
@@ -6077,8 +6001,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:27",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:39:30",
       "origem": "playwright"
     },
     {
@@ -6096,8 +6020,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:26",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:33",
       "origem": "playwright"
     },
     {
@@ -6115,96 +6039,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:29",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-membro-adulto-compact-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:46",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-membro-adulto-compact.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:49",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-membro-adulto-large-escuro.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:48",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-membro-adulto-large.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
-      "rfs": [
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
-      ],
-      "criterios": [],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Administrador vê o perfil de um membro adulto",
-      "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:51",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:39:33",
       "origem": "playwright"
     },
     {
@@ -6222,8 +6058,8 @@
       "descricao": "Confirmação de cancelar convite pendente",
       "roteiro": "pendente-cancelar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:07",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:20",
       "origem": "playwright"
     },
     {
@@ -6241,8 +6077,8 @@
       "descricao": "Confirmação de cancelar convite pendente",
       "roteiro": "pendente-cancelar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:10",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:40:21",
       "origem": "playwright"
     },
     {
@@ -6260,8 +6096,8 @@
       "descricao": "Confirmação de cancelar convite pendente",
       "roteiro": "pendente-cancelar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:10",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:23",
       "origem": "playwright"
     },
     {
@@ -6279,8 +6115,8 @@
       "descricao": "Confirmação de cancelar convite pendente",
       "roteiro": "pendente-cancelar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:12",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:40:24",
       "origem": "playwright"
     },
     {
@@ -6298,8 +6134,8 @@
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:12",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:26",
       "origem": "playwright"
     },
     {
@@ -6317,8 +6153,8 @@
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:15",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:40:27",
       "origem": "playwright"
     },
     {
@@ -6336,8 +6172,8 @@
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:15",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:29",
       "origem": "playwright"
     },
     {
@@ -6355,8 +6191,8 @@
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:17",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:40:30",
       "origem": "playwright"
     },
     {
@@ -6375,8 +6211,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:17",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:31",
       "origem": "playwright"
     },
     {
@@ -6395,8 +6231,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:20",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T04:05:19",
       "origem": "playwright"
     },
     {
@@ -6415,8 +6251,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:19",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:34",
       "origem": "playwright"
     },
     {
@@ -6435,8 +6271,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:22",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T04:05:21",
       "origem": "playwright"
     },
     {
@@ -6457,8 +6293,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:02",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:14",
       "origem": "playwright"
     },
     {
@@ -6479,8 +6315,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:05",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T04:05:14",
       "origem": "playwright"
     },
     {
@@ -6501,8 +6337,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:04",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:17",
       "origem": "playwright"
     },
     {
@@ -6523,8 +6359,172 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:07",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T04:05:16",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-excluir-conta-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:43:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-excluir-conta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:08",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-excluir-conta-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:43:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-excluir-conta-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarExcluirConta",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Confirmação de excluir conta",
+      "roteiro": "excluir-conta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-membro-adulto-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-membro-adulto-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T04:05:08",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-membro-adulto-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-membro-adulto-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-010",
+        "RF-IDF-FAMILIA-004",
+        "RF-IDF-FAMILIA-006"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Administrador vê o perfil de um membro adulto",
+      "roteiro": "membro-adulto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T04:05:11",
       "origem": "playwright"
     },
     {
@@ -6544,8 +6544,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:42",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:43:01",
       "origem": "playwright"
     },
     {
@@ -6565,8 +6565,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:44",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T04:05:29",
       "origem": "playwright"
     },
     {
@@ -6586,8 +6586,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:44",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:43:03",
       "origem": "playwright"
     },
     {
@@ -6607,8 +6607,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:46",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T04:05:32",
       "origem": "playwright"
     },
     {
@@ -6626,8 +6626,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:55",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:05",
       "origem": "playwright"
     },
     {
@@ -6645,8 +6645,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:55",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:05",
       "origem": "playwright"
     },
     {
@@ -6664,8 +6664,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:58",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:40:06",
       "origem": "playwright"
     },
     {
@@ -6683,8 +6683,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:18:58",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:40:06",
       "origem": "playwright"
     },
     {
@@ -6702,8 +6702,8 @@
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:33:57",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:08",
       "origem": "playwright"
     },
     {
@@ -6721,8 +6721,8 @@
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:00",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:40:10",
       "origem": "playwright"
     },
     {
@@ -6740,8 +6740,8 @@
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:00",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:11",
       "origem": "playwright"
     },
     {
@@ -6759,8 +6759,8 @@
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:03",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:40:13",
       "origem": "playwright"
     },
     {
@@ -6778,8 +6778,8 @@
       "descricao": "Confirmação de sair da conta",
       "roteiro": "sair-conta",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:51",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:43:12",
       "origem": "playwright"
     },
     {
@@ -6797,8 +6797,8 @@
       "descricao": "Confirmação de sair da conta",
       "roteiro": "sair-conta",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:53",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:14",
       "origem": "playwright"
     },
     {
@@ -6816,8 +6816,8 @@
       "descricao": "Confirmação de sair da conta",
       "roteiro": "sair-conta",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:53",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:43:15",
       "origem": "playwright"
     },
     {
@@ -6835,8 +6835,8 @@
       "descricao": "Confirmação de sair da conta",
       "roteiro": "sair-conta",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:56",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:16",
       "origem": "playwright"
     },
     {
@@ -6854,8 +6854,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:37",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:56",
       "origem": "playwright"
     },
     {
@@ -6873,8 +6873,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:40",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:40:58",
       "origem": "playwright"
     },
     {
@@ -6892,8 +6892,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:34:39",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:42:58",
       "origem": "playwright"
     },
     {
@@ -6911,10 +6911,10 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "a1b771fd",
-      "capturado_em": "2026-12-10T21:19:42",
+      "sha": "5bd1182",
+      "capturado_em": "2026-12-11T03:41:00",
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-10T22:21:59"
+  "atualizado": "2026-12-11T04:05:32"
 }

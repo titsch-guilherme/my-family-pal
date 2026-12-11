@@ -22,8 +22,11 @@ export const PT_BR = {
   },
   profile: {
     cancel: 'Cancelar',
+    back: 'Voltar',
+    you: '(você)',
     title: 'Seu perfil',
     noFamily: 'Sem família',
+    familyNone: 'nenhuma ainda',
     createFamily: 'Criar sua família',
     signOut: 'Sair da conta',
     signOutTitle: 'Sair da conta neste dispositivo?',
@@ -36,6 +39,9 @@ export const PT_BR = {
     reauthBody: 'Por segurança, entre de novo com a sua conta Google e repita a exclusão logo em seguida.',
     reauthConfirm: 'Entrar de novo',
     error: 'Não foi possível concluir. Verifique a conexão e tente de novo.',
+    email: 'E-mail',
+    family: 'Família',
+    googleAccount: 'Conta Google',
   },
   start: {
     retry: 'Tentar de novo',
@@ -70,8 +76,11 @@ export const EN_US: Texts = {
   },
   profile: {
     cancel: 'Cancel',
+    back: 'Back',
+    you: '(you)',
     title: 'Your profile',
     noFamily: 'No family',
+    familyNone: 'none yet',
     createFamily: 'Create your family',
     signOut: 'Sign out',
     signOutTitle: 'Sign out on this device?',
@@ -84,6 +93,9 @@ export const EN_US: Texts = {
     reauthBody: 'For security, sign in again with your Google account and repeat the deletion right after.',
     reauthConfirm: 'Sign in again',
     error: "Couldn't finish. Check your connection and try again.",
+    email: 'Email',
+    family: 'Family',
+    googleAccount: 'Google account',
   },
   start: {
     retry: 'Try again',

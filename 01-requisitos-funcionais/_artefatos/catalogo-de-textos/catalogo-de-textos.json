@@ -375,8 +375,12 @@
         "web:family",
         "android:app",
         "ios:app",
-        "web:shell"
-      ]
+        "web:shell",
+        "web:account"
+      ],
+      "chaves": {
+        "web:account": "profile.back"
+      }
     },
     "common.retry": {
       "en-US": "Try again",
@@ -483,10 +487,12 @@
       "en-US": "(you)",
       "pt-BR": "(você)",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:account"
       ],
       "chaves": {
-        "web:family": "common.you"
+        "web:family": "common.you",
+        "web:account": "profile.you"
       }
     },
     "common.loadErrorRetry": {
@@ -1007,6 +1013,13 @@
         "web:account"
       ]
     },
+    "profile.familyNone": {
+      "en-US": "none yet",
+      "pt-BR": "nenhuma ainda",
+      "destinos": [
+        "web:account"
+      ]
+    },
     "profile.createFamily": {
       "en-US": "Create your family",
       "pt-BR": "Criar sua família",
@@ -1199,8 +1212,8 @@
       ]
     },
     "family.chooseMemberBody": {
-      "en-US": "Their profile shows up here.",
-      "pt-BR": "O perfil aparece aqui.",
+      "en-US": "Their profile shows up here, next to the list.",
+      "pt-BR": "O perfil aparece aqui, ao lado da lista.",
       "destinos": [
         "android:family",
         "ios:family",
@@ -2002,8 +2015,12 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
-      ]
+        "web:family",
+        "web:account"
+      ],
+      "chaves": {
+        "web:account": "profile.email"
+      }
     },
     "adult.role": {
       "en-US": "Role",
@@ -2029,8 +2046,12 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
-      ]
+        "web:family",
+        "web:account"
+      ],
+      "chaves": {
+        "web:account": "profile.family"
+      }
     },
     "adult.privacy": {
       "en-US": "Adults in the family see and edit each other's information, including measurements. Dependents' profiles stay with their guardians.",
@@ -2877,10 +2898,12 @@
       "en-US": "Google account",
       "pt-BR": "Conta Google",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:account"
       ],
       "chaves": {
-        "web:family": "dependent.accountTitle"
+        "web:family": "dependent.accountTitle",
+        "web:account": "profile.googleAccount"
       }
     },
     "dependent.optional": {

@@ -7,16 +7,19 @@ import {
   Avatar,
   Badge,
   Banner,
+  BannerIcon,
   Button,
   Card,
   EmptyState,
   ListItem,
   ListItemContent,
+  ListItemIcon,
   listItemClass,
   ProgressBar,
   Screen,
   avatarToneFor,
   useSnackbar,
+  useWindowSizeClass,
 } from '@mfp/ui';
 import { useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
@@ -39,7 +42,7 @@ import {
 } from '../../../domain/family.ts';
 import { DetailBar } from './DetailBar.tsx';
 import { ConfirmDialog, NameDialog, ShareInviteDialog, type ConfirmSpec } from './dialogs.tsx';
-import { ShareIcon } from './icons.tsx';
+import { FoodIcon, HealthIcon, ShareIcon, WorkoutIcon } from './icons.tsx';
 import { forgetFamily, problemCode, useAction, useFamilySummary, useMemberProfile, useMembers, useMyContext, usePendingInvites, type Outcome } from './state.ts';
 import { formatDate, t } from './texts.ts';
 
@@ -63,20 +66,40 @@ const errorText = (error: unknown): string | undefined => {
   return t.common.network;
 };
 
-function Facts(props: { readonly rows: ReadonlyArray<readonly [string, ReactNode]> }) {
+/** Term · value list of the profile cards (`proto-facts`): 16 px below the header in PerfilAdulto, 10 px below a card title. */
+function Facts(props: { readonly rows: ReadonlyArray<readonly [string, ReactNode]>; readonly gap?: 10 | 16 }) {
   return (
-    <dl style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '6px 16px', margin: '10px 0 0' }} className="mfp-text-body-sm">
+    <dl className="mfp-facts" style={{ marginTop: props.gap ?? 10 }}>
       {props.rows.map(([key, value]) => (
         <div key={key} style={{ display: 'contents' }}>
-          <dt className="mfp-text-secondary">{key}</dt>
-          <dd style={{ margin: 0, overflowWrap: 'anywhere' }}>{value}</dd>
+          <dt>{key}</dt>
+          <dd>{value}</dd>
         </div>
       ))}
     </dl>
   );
 }
 
-function Header(props: { readonly member: MemberItem; readonly name: string; readonly meta: string; readonly badge: ReactNode }) {
+/** Profile beside the list from `expanded` (FamiliaAdaptativa); below that the profile is a screen of its own. */
+const useWide = (): boolean => {
+  const size = useWindowSizeClass();
+  return size !== 'compact' && size !== 'medium';
+};
+
+/** Profile in the detail pane (FamiliaAdaptativa): h2 title, cards, the actions side by side and the note. */
+function WideDetail(props: { readonly title: ReactNode; readonly children: ReactNode; readonly actions: ReadonlyArray<ReactNode>; readonly note?: ReactNode; readonly overlays?: ReactNode }) {
+  return (
+    <div className="mfp-family-detail">
+      <h2 className="mfp-text-h2">{props.title}</h2>
+      {props.children}
+      {props.actions.length > 0 ? <div className="mfp-cluster">{props.actions}</div> : null}
+      {props.note}
+      {props.overlays}
+    </div>
+  );
+}
+
+function Header(props: { readonly member: MemberItem; readonly name: string; readonly meta: string; readonly badge: ReactNode; readonly facts?: ReadonlyArray<readonly [string, ReactNode]> | undefined }) {
   return (
     <Card>
       <div className="mfp-card__header">
@@ -91,6 +114,7 @@ function Header(props: { readonly member: MemberItem; readonly name: string; rea
         </span>
         {props.badge}
       </div>
+      {props.facts ? <Facts rows={props.facts} gap={16} /> : null}
     </Card>
   );
 }
@@ -123,6 +147,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
   const navigate = useNavigate();
   const location = useLocation();
   const own = profile.memberId === viewer.memberId;
+  const wide = useWide();
   const isAdmin = profile.role === 'admin';
   const onlyAdmin = isOnlyAdmin(family, profile.memberId);
   const onlyAdult = isOnlyActiveAdult(members, profile.memberId);
@@ -209,7 +234,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
   const actions: ReactNode[] = [];
   if (own) {
     actions.push(
-      <Button key="name" variant="outline" block onClick={rename.open}>
+      <Button key="name" variant="outline" block={!wide} onClick={rename.open}>
         {t.adult.editName}
       </Button>,
     );
@@ -218,7 +243,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
         <Button
           key="demote"
           variant="outline"
-          block
+          block={!wide}
           onClick={() =>
             ask({
               title: t.adult.demoteSelfTitle,
@@ -233,18 +258,18 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
       );
     }
     actions.push(
-      <Button key="leave" variant="danger" block onClick={leaveFamily}>
+      <Button key="leave" variant="danger" block={!wide} onClick={leaveFamily}>
         {t.adult.leave}
       </Button>,
       <Button
         key="signout"
         variant="text"
-        block
+        block={!wide}
         onClick={() => ask({ title: t.adult.signOutTitle, body: t.adult.signOutBody, confirm: t.common.signOut, onConfirm: () => session.signOut() })}
       >
         {t.common.signOut}
       </Button>,
-      <Button key="delete" variant="danger" block onClick={removeAccount}>
+      <Button key="delete" variant="danger" block={!wide} onClick={removeAccount}>
         {t.adult.deleteAccount}
       </Button>,
     );
@@ -254,7 +279,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
         <Button
           key="demote"
           variant="outline"
-          block
+          block={!wide}
           onClick={() =>
             ask({
               title: t.adult.demoteTitle(profile.displayName),
@@ -270,7 +295,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
         <Button
           key="promote"
           variant="secondary"
-          block
+          block={!wide}
           onClick={() =>
             ask({
               title: t.adult.promoteTitle(profile.displayName),
@@ -286,7 +311,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
       <Button
         key="remove"
         variant="danger"
-        block
+        block={!wide}
         onClick={() =>
           ask({
             title: t.adult.removeTitle(profile.displayName),
@@ -313,38 +338,61 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
         [t.adult.status, t.badge.active],
       ];
 
+  const card = (
+    <Card>
+      <div className="mfp-card__header">
+        <Avatar name={profile.displayName} size="lg" tone={avatarToneFor(profile.memberId)} />
+        <span style={{ flex: 1, minWidth: 0 }}>
+          <span className="mfp-text-title" style={{ display: 'block' }}>
+            {own ? `${profile.displayName} ${t.common.you}` : profile.displayName}
+          </span>
+          <span className="mfp-text-body-sm mfp-text-secondary" style={{ display: 'block' }}>
+            {t.family.metaAdult(roleLabel)}
+          </span>
+        </span>
+        <Badge tone="success">{t.badge.active}</Badge>
+      </div>
+      <Facts rows={facts} gap={16} />
+    </Card>
+  );
+  const notes = (
+    <>
+      {own && onlyAdmin && !onlyAdult ? <Banner tone="info">{t.adult.onlyAdminNote}</Banner> : null}
+      {own && onlyAdult ? <Banner tone="info">{t.adult.onlyAdultNote}</Banner> : null}
+      {failure ? (
+        <Banner tone="danger" role="alert">
+          {failure}
+        </Banner>
+      ) : null}
+      {own ? (
+        // Preferências do próprio perfil: Personalizar navegação (RF-APP-NAV-010, APP-P-07).
+        <Link to={routes.navigation.customize()} className={listItemClass(false, 'mfp-card')}>
+          <ListItemContent title={t.navigation.customize} chevron />
+        </Link>
+      ) : null}
+    </>
+  );
+  const privacy = own ? null : (
+    <p className="mfp-text-caption mfp-text-secondary" style={{ lineHeight: 1.5 }}>
+      {t.adult.privacy}
+    </p>
+  );
+
+  if (wide) {
+    return (
+      <WideDetail title={own ? t.adult.ownTitle : profile.displayName} actions={actions} note={privacy} overlays={rename.dialog}>
+        {card}
+        {notes}
+      </WideDetail>
+    );
+  }
+
   return (
     <Screen centered gap={4} topBar={<DetailBar title={own ? t.adult.ownTitle : profile.displayName} />} overlays={rename.dialog}>
-        <Card>
-          <div className="mfp-card__header">
-            <Avatar name={profile.displayName} size="lg" tone={avatarToneFor(profile.memberId)} />
-            <span style={{ flex: 1, minWidth: 0 }}>
-              <span className="mfp-text-title" style={{ display: 'block' }}>
-                {own ? `${profile.displayName} ${t.common.you}` : profile.displayName}
-              </span>
-              <span className="mfp-text-body-sm mfp-text-secondary" style={{ display: 'block' }}>
-                {t.family.metaAdult(roleLabel)}
-              </span>
-            </span>
-            <Badge tone="success">{t.badge.active}</Badge>
-          </div>
-          <Facts rows={facts} />
-        </Card>
-        {own && onlyAdmin && !onlyAdult ? <Banner tone="info">{t.adult.onlyAdminNote}</Banner> : null}
-        {own && onlyAdult ? <Banner tone="info">{t.adult.onlyAdultNote}</Banner> : null}
-        {failure ? (
-          <Banner tone="danger" role="alert">
-            {failure}
-          </Banner>
-        ) : null}
-        {own ? (
-          // Preferências do próprio perfil: Personalizar navegação (RF-APP-NAV-010, APP-P-07).
-          <Link to={routes.navigation.customize()} className={listItemClass(false, 'mfp-card')}>
-            <ListItemContent title={t.navigation.customize} chevron />
-          </Link>
-        ) : null}
-        {actions.length > 0 ? <div className="mfp-stack">{actions}</div> : null}
-        {own ? null : <p className="mfp-text-body-sm mfp-text-secondary">{t.adult.privacy}</p>}
+      {card}
+      {notes}
+      {actions.length > 0 ? <div className="mfp-stack">{actions}</div> : null}
+      {privacy}
     </Screen>
   );
 }
@@ -355,6 +403,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
   const snackbar = useSnackbar();
   const name = profile.displayName;
   const guardian = viewer.isAdmin;
+  const wide = useWide();
   const linkInvite = inviteOf(invites, profile.memberId, 'link');
   const createLink = useAction(useCases.inviteAccountLink);
   const renew = useAction(useCases.renewInvite);
@@ -396,7 +445,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
   if (guardian) {
     if (linkState === 'none') {
       linkActions.push(
-        <Button key="share" block busy={createLink.busy} icon={<ShareIcon />} onClick={async () => {
+        <Button key="share" block={!wide} busy={createLink.busy} onClick={async () => {
           const result = await createLink.run(family.familyId, profile.memberId);
           if (result.ok) shareLink(result.value);
           else setFailure(errorText(result.error));
@@ -407,14 +456,14 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
     }
     if (linkState === 'pending' && linkInvite) {
       linkActions.push(
-        <Button key="again" block icon={<ShareIcon />} onClick={() => void shareAgain(name, linkInvite.inviteId, t.share.linkTitle)}>
+        <Button key="again" block={!wide} onClick={() => void shareAgain(name, linkInvite.inviteId, t.share.linkTitle)}>
           {t.dependent.shareAgain}
         </Button>,
       );
     }
     if (linkState === 'expired') {
       linkActions.push(
-        <Button key="renew" block busy={renew.busy} onClick={async () => {
+        <Button key="renew" block={!wide} busy={renew.busy} onClick={async () => {
           const result = await renew.run(family.familyId, profile.memberId);
           if (result.ok) shareLink(result.value);
           else setFailure(errorText(result.error));
@@ -428,7 +477,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
         <Button
           key="cancel"
           variant="outline"
-          block
+          block={!wide}
           onClick={() =>
             confirm({
               title: t.dependent.cancelLinkTitle,
@@ -448,7 +497,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
         <Button
           key="unlink"
           variant="outline"
-          block
+          block={!wide}
           onClick={() =>
             confirm({
               title: t.dependent.unlinkTitle(name),
@@ -463,7 +512,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
         <Button
           key="convert"
           variant="secondary"
-          block
+          block={!wide}
           onClick={() =>
             confirm({
               title: t.dependent.convertTitle(name),
@@ -479,77 +528,99 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
     }
   }
 
+  const title = profile.memberId === viewer.memberId ? `${name} ${t.common.you}` : name;
+  const meta = guardian ? t.dependent.meta : t.dependent.metaOther;
+  const badge = <Badge tone="info">{t.badge.dependent}</Badge>;
+  // "Você controla tudo" (Dependente): display title, body and the three areas with the module icons.
+  const control = guardian ? (
+    <Card titleAs="h2" displayTitle title={t.dependent.controlTitle} body={t.dependent.controlBody(name)}>
+      <ul className="mfp-list mfp-list--divided" aria-label={t.dependent.manages} style={{ marginTop: 12 }}>
+        <li>
+          <ListItem as="a" href={`/app${routes.goals.root()}`} leading={<ListItemIcon module="alimentacao"><FoodIcon /></ListItemIcon>} title={t.dependent.goals} chevron compact />
+        </li>
+        <li>
+          <ListItem as="a" href={`/app${routes.goals.root()}`} leading={<ListItemIcon module="saude"><HealthIcon /></ListItemIcon>} title={t.dependent.objectives} chevron compact />
+        </li>
+        <li>
+          <ListItem as="a" href={`/app${routes.workouts.root()}`} leading={<ListItemIcon module="saude"><WorkoutIcon /></ListItemIcon>} title={t.dependent.workouts} chevron compact />
+        </li>
+      </ul>
+    </Card>
+  ) : null;
+  const failureBanner = failure ? (
+    <Banner tone="danger" role="alert">
+      {failure}
+    </Banner>
+  ) : null;
+  const profileActions = guardian
+    ? [
+        <Button key="name" variant="outline" block={!wide} onClick={rename.open}>
+          {t.adult.editName}
+        </Button>,
+        <Button
+          key="remove"
+          variant="danger"
+          block={!wide}
+          onClick={() =>
+            confirm({
+              title: t.dependent.removeTitle(name),
+              items: t.dependent.removeItems(name),
+              confirm: t.dependent.removeConfirm,
+              onConfirm: () =>
+                run(remove.run(family.familyId, profile.memberId), () => {
+                  snackbar({ text: t.dependent.removed(name) });
+                  navigate(routes.family.root(), { replace: true });
+                }),
+            })
+          }
+        >
+          {t.adult.remove}
+        </Button>,
+      ]
+    : [];
+
+  if (wide) {
+    // FamiliaAdaptativa: the account situation is a fact of the profile card; its actions join the profile's.
+    const accountFact = { linked: t.dependent.linked, pending: t.dependent.linkPending, expired: t.dependent.linkPending, none: `${t.dependent.noAccount} ${t.dependent.optional}` }[linkState];
+    return (
+      <WideDetail title={name} actions={[...linkActions, ...profileActions]} overlays={rename.dialog}>
+        <Header member={profile} name={title} meta={meta} badge={badge} facts={guardian ? [[t.dependent.accountTitle, accountFact]] : undefined} />
+        {control}
+        {failureBanner}
+      </WideDetail>
+    );
+  }
+
   return (
     <Screen centered gap={4} topBar={<DetailBar title={name} />} overlays={rename.dialog}>
-        <Header
-          member={profile}
-          name={profile.memberId === viewer.memberId ? `${name} ${t.common.you}` : name}
-          meta={guardian ? t.dependent.meta : t.dependent.metaOther}
-          badge={<Badge tone="info">{t.badge.dependent}</Badge>}
-        />
-        {guardian ? (
-          <Card title={t.dependent.controlTitle}>
-            <p className="mfp-text-body-sm mfp-text-secondary">{t.dependent.controlBody(name)}</p>
-            <ul className="mfp-list mfp-list--divided" aria-label={t.dependent.manages} style={{ marginTop: 12 }}>
-              <li>
-                <ListItem as="a" href={`/app${routes.goals.root()}`} title={t.dependent.goals} chevron compact />
-              </li>
-              <li>
-                <ListItem as="a" href={`/app${routes.goals.root()}`} title={t.dependent.objectives} chevron compact />
-              </li>
-              <li>
-                <ListItem as="a" href={`/app${routes.workouts.root()}`} title={t.dependent.workouts} chevron compact />
-              </li>
-            </ul>
-          </Card>
-        ) : null}
-        {guardian ? (
-          <Card>
-            <div className="mfp-card__header" style={{ justifyContent: 'space-between' }}>
-              <h2 className="mfp-card__title" style={{ margin: 0 }}>
-                {t.dependent.accountTitle} <span className="mfp-text-secondary">{t.dependent.optional}</span>
-              </h2>
-              {linkBadge}
-            </div>
-            <p className="mfp-text-body-sm mfp-text-secondary" style={{ marginTop: 8 }}>
-              {linkBody}
-            </p>
-            <div className="mfp-stack" style={{ marginTop: 12 }}>
+      <Header member={profile} name={title} meta={meta} badge={badge} />
+      {control}
+      {guardian ? (
+        <section className="mfp-card">
+          <div className="mfp-card__header" style={{ justifyContent: 'space-between' }}>
+            <h2 className="mfp-card__title mfp-card__title--display">
+              {t.dependent.accountTitle}{' '}
+              <span className="mfp-text-body-sm mfp-text-secondary" style={{ fontFamily: 'var(--mfp-font-sans)' }}>
+                {t.dependent.optional}
+              </span>
+            </h2>
+            {linkBadge}
+          </div>
+          <p className="mfp-card__body">{linkBody}</p>
+          {linkActions.length > 0 ? (
+            <div className="mfp-card__actions" style={{ flexDirection: 'column' }}>
               {linkActions}
             </div>
-            {linkState !== 'linked' ? <p className="mfp-text-body-sm mfp-text-secondary" style={{ marginTop: 8 }}>{t.dependent.convertHelp}</p> : null}
-          </Card>
-        ) : null}
-        {failure ? (
-          <Banner tone="danger" role="alert">
-            {failure}
-          </Banner>
-        ) : null}
-        {guardian ? (
-          <div className="mfp-stack">
-            <Button variant="outline" block onClick={rename.open}>
-              {t.adult.editName}
-            </Button>
-            <Button
-              variant="danger"
-              block
-              onClick={() =>
-                confirm({
-                  title: t.dependent.removeTitle(name),
-                  items: t.dependent.removeItems(name),
-                  confirm: t.dependent.removeConfirm,
-                  onConfirm: () =>
-                    run(remove.run(family.familyId, profile.memberId), () => {
-                      snackbar({ text: t.dependent.removed(name) });
-                      navigate(routes.family.root(), { replace: true });
-                    }),
-                })
-              }
-            >
-              {t.adult.remove}
-            </Button>
-          </div>
-        ) : null}
+          ) : null}
+          {linkState !== 'linked' ? (
+            <p className="mfp-text-caption mfp-text-secondary" style={{ marginTop: 12, lineHeight: 1.5 }}>
+              {t.dependent.convertHelp}
+            </p>
+          ) : null}
+        </section>
+      ) : null}
+      {failureBanner}
+      {profileActions.length > 0 ? <div className="mfp-stack">{profileActions}</div> : null}
     </Screen>
   );
 }
@@ -561,6 +632,7 @@ function PendingMember({ family, invites, profile, confirm, closeDialog, share, 
   const name = profile.displayName;
   const invite = inviteOf(invites, profile.memberId, 'join');
   const expired = invite?.state === 'expired';
+  const wide = useWide();
   const renew = useAction(useCases.renewInvite);
   const revoke = useAction(useCases.revokeInvite);
   const [failure, setFailure] = useState<string | undefined>();
@@ -574,53 +646,30 @@ function PendingMember({ family, invites, profile, confirm, closeDialog, share, 
     else setFailure(errorText(result.error));
   };
 
-  return (
-    <Screen
-      centered
-      gap={4}
-      topBar={<DetailBar title={name} />}
-      overlays={rename.dialog}
-      dock={
-        invite ? (
-          <ActionDock role="group" aria-label={t.common.mainAction}>
-            <Button size="lg" busy={renew.busy} icon={<ShareIcon />} onClick={() => void primary()}>
-              {expired ? t.pending.renew : t.pending.shareAgain}
-            </Button>
-          </ActionDock>
-        ) : undefined
-      }
-    >
-        <Header member={profile} name={name} meta={expired ? t.family.metaPendingExpired : t.family.metaPendingOpen} badge={<Badge tone="warning">{t.pending.pending}</Badge>} />
-        {expired ? (
-          <Banner tone="warning" title={t.pending.expiredTitle}>
-            {t.pending.expiredBody(name)}
-          </Banner>
-        ) : null}
-        {invite ? (
-          <Card title={t.pending.invite}>
-            <Facts
-              rows={[
-                [t.pending.situation, expired ? t.pending.expiredOn(formatDate(invite.expiresAt)) : t.pending.validUntil(formatDate(invite.expiresAt))],
-                [t.pending.link, t.pending.linkHidden],
-                [t.pending.sees(name), t.pending.seesValue(name)],
-              ]}
-            />
-          </Card>
-        ) : null}
-        {failure ? (
-          <Banner tone="danger" role="alert">
-            {failure}
-          </Banner>
-        ) : null}
-        <div className="mfp-stack">
-          <p className="mfp-text-body-sm mfp-text-secondary">{expired ? t.pending.renewHelp : t.pending.shareAgainHelp}</p>
-          <Button variant="outline" block onClick={rename.open}>
-            {t.pending.fixName}
-          </Button>
-          {invite ? (
+  const situation = invite ? (expired ? t.pending.expiredOn(formatDate(invite.expiresAt)) : t.pending.validUntil(formatDate(invite.expiresAt))) : '';
+  const header = (facts?: ReadonlyArray<readonly [string, ReactNode]>) => (
+    <Header member={profile} name={name} meta={expired ? t.family.metaPendingExpired : t.family.metaPendingOpen} badge={<Badge tone="warning">{t.pending.pending}</Badge>} {...(facts ? { facts } : {})} />
+  );
+  const expiredBanner = expired ? (
+    <Banner tone="warning" title={t.pending.expiredTitle} icon={<BannerIcon path="M12 7v5l3 2" />}>
+      {t.pending.expiredBody(name)}
+    </Banner>
+  ) : null;
+  const failureBanner = failure ? (
+    <Banner tone="danger" role="alert">
+      {failure}
+    </Banner>
+  ) : null;
+  const fixName = (
+    <Button key="name" variant="outline" block={!wide} onClick={rename.open}>
+      {t.pending.fixName}
+    </Button>
+  );
+  const cancel = invite ? (
             <Button
+              key="cancel"
               variant="danger"
-              block
+              block={!wide}
               onClick={() =>
                 confirm({
                   title: t.pending.cancelTitle(name),
@@ -640,8 +689,69 @@ function PendingMember({ family, invites, profile, confirm, closeDialog, share, 
             >
               {t.pending.cancel}
             </Button>
-          ) : null}
-        </div>
+  ) : null;
+  const primaryLabel = expired ? t.pending.renew : t.pending.shareAgain;
+
+  if (wide) {
+    // FamiliaAdaptativa: situation and link in the profile card; the main action joins the others, side by side.
+    return (
+      <WideDetail
+        title={name}
+        actions={[
+          ...(invite
+            ? [
+                <Button key="primary" busy={renew.busy} icon={<ShareIcon />} onClick={() => void primary()}>
+                  {primaryLabel}
+                </Button>,
+              ]
+            : []),
+          fixName,
+          ...(cancel ? [cancel] : []),
+        ]}
+        overlays={rename.dialog}
+      >
+        {header(invite ? (expired ? [[t.pending.situation, situation]] : [[t.pending.situation, situation], [t.pending.link, t.pending.linkHidden]]) : undefined)}
+        {expiredBanner}
+        {failureBanner}
+      </WideDetail>
+    );
+  }
+
+  return (
+    <Screen
+      centered
+      gap={4}
+      topBar={<DetailBar title={name} />}
+      overlays={rename.dialog}
+      dock={
+        invite ? (
+          <ActionDock role="group" aria-label={t.common.mainAction}>
+            <Button size="lg" busy={renew.busy} icon={<ShareIcon />} onClick={() => void primary()}>
+              {primaryLabel}
+            </Button>
+          </ActionDock>
+        ) : undefined
+      }
+    >
+      {header()}
+      {expiredBanner}
+      {invite ? (
+        <Card title={t.pending.invite} titleAs="h2">
+          <Facts
+            rows={[
+              [t.pending.situation, situation],
+              [t.pending.link, t.pending.linkHidden],
+              [t.pending.sees(name), t.pending.seesValue(name)],
+            ]}
+          />
+        </Card>
+      ) : null}
+      {failureBanner}
+      <div className="mfp-stack" style={{ marginTop: 4 }}>
+        <p className="mfp-text-body-sm mfp-text-secondary">{expired ? t.pending.renewHelp : t.pending.shareAgainHelp}</p>
+        {fixName}
+        {cancel}
+      </div>
     </Screen>
   );
 }
