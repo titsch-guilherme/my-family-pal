@@ -1,12 +1,13 @@
 ---
 id: ART-DADOS-EXEMPLO
-status: rascunho
+status: aprovado
 titulo: Dados de exemplo canônicos
 modulos: [01-identidade-e-familia]
 requisitos: []
 deriva_de: [08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md]
 afeta: [05-design/telas, codigo/apps, codigo/e2e-mobile, codigo/ambiente-local]
 atualizado: 2026-12-11
+aprovado_em: 2026-12-11   # revisão holística (01-identidade-e-familia)
 ---
 
 # Dados de exemplo canônicos
