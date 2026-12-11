@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-11T12:40:53",
-  "sha": "06484cae",
+  "gerado_em": "2026-12-11T12:56:17",
+  "sha": "93d83f89",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -48,10 +48,19 @@
       "testes": {
         "app-ios": [
           {
+            "nome": "[RF-IDF-AUTH-001] C01 a splash é a padrão do sistema, sem tela de abertura própria (systemSplash)",
+            "classe": "MFPFeatureAccountTests.LaunchTests",
+            "status": "passou",
+            "tempo": "0.002363709",
+            "criterios": [
+              "C01"
+            ]
+          },
+          {
             "nome": "[RF-IDF-AUTH-001] C02 fim da splash sem sessão mostra a introdução (withoutSession)",
             "classe": "MFPFeatureAccountTests.LaunchTests",
             "status": "passou",
-            "tempo": "0.002338875",
+            "tempo": "0.001912584",
             "criterios": [
               "C02"
             ]
@@ -60,18 +69,9 @@
             "nome": "[RF-IDF-AUTH-001][RF-IDF-AUTH-006] C03/C01 com sessão válida vai ao destino da conta sem a introdução (withSession)",
             "classe": "MFPFeatureAccountTests.LaunchTests",
             "status": "passou",
-            "tempo": "0.0025275",
+            "tempo": "0.002411916",
             "criterios": [
               "C03",
-              "C01"
-            ]
-          },
-          {
-            "nome": "[RF-IDF-AUTH-001] C01 a splash é a padrão do sistema, sem tela de abertura própria (systemSplash)",
-            "classe": "MFPFeatureAccountTests.LaunchTests",
-            "status": "passou",
-            "tempo": "0.002483084",
-            "criterios": [
               "C01"
             ]
           }
@@ -317,14 +317,14 @@
             "nome": "[RF-IDF-AUTH-002][RF-IDF-AUTH-003] login",
             "classe": "[RF-IDF-AUTH-002][RF-IDF-AUTH-003] login",
             "status": "passou",
-            "tempo": "5.301",
+            "tempo": "10.299",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-AUTH-002][RF-IDF-AUTH-003] login",
             "classe": "AccountSnapshotTests",
             "status": "passou",
-            "tempo": "0.333",
+            "tempo": "0.314",
             "criterios": []
           }
         ]
@@ -589,7 +589,7 @@
             "nome": "[RF-IDF-AUTH-003] C01 entrar com Google segue para o destino da conta (signsIn)",
             "classe": "MFPFeatureAccountTests.AccountTests",
             "status": "passou",
-            "tempo": "0.002175916",
+            "tempo": "0.002331708",
             "criterios": [
               "C01"
             ]
@@ -598,14 +598,14 @@
             "nome": "[RF-IDF-AUTH-002][RF-IDF-AUTH-003] login",
             "classe": "[RF-IDF-AUTH-002][RF-IDF-AUTH-003] login",
             "status": "passou",
-            "tempo": "5.301",
+            "tempo": "10.299",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-AUTH-002][RF-IDF-AUTH-003] login",
             "classe": "AccountSnapshotTests",
             "status": "passou",
-            "tempo": "0.333",
+            "tempo": "0.314",
             "criterios": []
           }
         ]
@@ -1030,7 +1030,7 @@
             "nome": "[RF-IDF-AUTH-005] C01/C02/C03 termos, criar família ou início (destinations)",
             "classe": "MFPFeatureAccountTests.AccountTests",
             "status": "passou",
-            "tempo": "0.002655542",
+            "tempo": "0.002374333",
             "criterios": [
               "C01",
               "C02",
@@ -1041,14 +1041,14 @@
             "nome": "[RF-IDF-FAMILIA-001][RF-IDF-AUTH-005] criar-familia",
             "classe": "[RF-IDF-FAMILIA-001][RF-IDF-AUTH-005] criar-familia",
             "status": "passou",
-            "tempo": "14.638",
+            "tempo": "7.504",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-FAMILIA-001][RF-IDF-AUTH-005] criar-familia",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.206",
+            "tempo": "0.208",
             "criterios": []
           }
         ]
@@ -1323,38 +1323,38 @@
       "testes": {
         "app-ios": [
           {
-            "nome": "[RF-IDF-AUTH-006] C02 sessão expirada ou revogada mostra a introdução e, após novo login, o início (endedSession)",
+            "nome": "[RF-IDF-AUTH-006] C01 a sessão fica guardada entre aberturas (keptBetweenLaunches)",
             "classe": "MFPFeatureAccountTests.LaunchTests",
             "status": "passou",
-            "tempo": "0.002675208",
+            "tempo": "0.003160917",
             "criterios": [
-              "C02"
+              "C01"
             ]
           },
           {
             "nome": "[RF-IDF-AUTH-001][RF-IDF-AUTH-006] C03/C01 com sessão válida vai ao destino da conta sem a introdução (withSession)",
             "classe": "MFPFeatureAccountTests.LaunchTests",
             "status": "passou",
-            "tempo": "0.0025275",
+            "tempo": "0.002411916",
             "criterios": [
               "C03",
               "C01"
             ]
           },
           {
-            "nome": "[RF-IDF-AUTH-006] C01 a sessão fica guardada entre aberturas (keptBetweenLaunches)",
+            "nome": "[RF-IDF-AUTH-006] C02 sessão expirada ou revogada mostra a introdução e, após novo login, o início (endedSession)",
             "classe": "MFPFeatureAccountTests.LaunchTests",
             "status": "passou",
-            "tempo": "0.002645666",
+            "tempo": "0.002551167",
             "criterios": [
-              "C01"
+              "C02"
             ]
           },
           {
             "nome": "[RF-IDF-AUTH-006] C01/C02 token vencido é renovado; renovação recusada (revogada) encerra a sessão (expiredTokenIsRefreshedAndARefusedRefreshEndsTheSession)",
             "classe": "MFPAuthTests.CognitoSessionProviderTests",
             "status": "passou",
-            "tempo": "0.000616667",
+            "tempo": "0.000237708",
             "criterios": [
               "C01",
               "C02"
@@ -1536,7 +1536,7 @@
             "nome": "[RF-IDF-AUTH-007] C01 cancelar o login volta sem erro (cancels)",
             "classe": "MFPFeatureAccountTests.AccountTests",
             "status": "passou",
-            "tempo": "0.002522167",
+            "tempo": "0.002444833",
             "criterios": [
               "C01"
             ]
@@ -1831,14 +1831,14 @@
             "nome": "[RF-IDF-AUTH-008] com família, o perfil é o do membro (profileWithFamily)",
             "classe": "MFPFeatureAccountTests.AccountTests",
             "status": "passou",
-            "tempo": "0.002550041",
+            "tempo": "0.002381792",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-AUTH-008] C01 sair encerra a sessão e volta à introdução (signsOut)",
             "classe": "MFPFeatureAccountTests.AccountTests",
             "status": "passou",
-            "tempo": "0.002715",
+            "tempo": "0.002506542",
             "criterios": [
               "C01"
             ]
@@ -1847,21 +1847,21 @@
             "nome": "[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio",
             "classe": "[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio",
             "status": "passou",
-            "tempo": "13.727",
+            "tempo": "11.397",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-AUTH-008] sair-conta",
             "classe": "[RF-IDF-AUTH-008] sair-conta",
             "status": "passou",
-            "tempo": "11.314",
+            "tempo": "10.602",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.216",
+            "tempo": "0.215",
             "criterios": []
           }
         ]
@@ -2002,8 +2002,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -2108,7 +2108,7 @@
             "nome": "[RF-IDF-AUTH-009] C01 conta não convidada no ambiente dev vê o aviso (restricted)",
             "classe": "MFPFeatureAccountTests.AccountTests",
             "status": "passou",
-            "tempo": "0.002620416",
+            "tempo": "0.002347",
             "criterios": [
               "C01"
             ]
@@ -2425,60 +2425,60 @@
         ],
         "app-ios": [
           {
+            "nome": "[RF-IDF-AUTH-010] C01 exclui a conta e sai (deletes)",
+            "classe": "MFPFeatureAccountTests.AccountTests",
+            "status": "passou",
+            "tempo": "0.002468958",
+            "criterios": [
+              "C01"
+            ]
+          },
+          {
             "nome": "[RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo (reauth)",
             "classe": "MFPFeatureAccountTests.AccountTests",
             "status": "passou",
-            "tempo": "0.002570625",
+            "tempo": "0.002374541",
             "criterios": [
               "C04"
             ]
           },
           {
-            "nome": "[RF-IDF-AUTH-010] C01 exclui a conta e sai (deletes)",
-            "classe": "MFPFeatureAccountTests.AccountTests",
+            "nome": "[RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo (reauth)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.002701834",
+            "tempo": "0.004871917",
             "criterios": [
-              "C01"
+              "C04"
             ]
           },
           {
             "nome": "[RF-IDF-AUTH-010] C01 excluir a conta encerra a sessão (deletesAccount)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.00851775",
+            "tempo": "0.004952667",
             "criterios": [
               "C01"
-            ]
-          },
-          {
-            "nome": "[RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo (reauth)",
-            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
-            "status": "passou",
-            "tempo": "0.008500584",
-            "criterios": [
-              "C04"
             ]
           },
           {
             "nome": "[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio",
             "classe": "[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio",
             "status": "passou",
-            "tempo": "13.727",
+            "tempo": "11.397",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-AUTH-010] excluir-conta",
             "classe": "[RF-IDF-AUTH-010] excluir-conta",
             "status": "passou",
-            "tempo": "11.404",
+            "tempo": "10.539",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.216",
+            "tempo": "0.215",
             "criterios": []
           }
         ]
@@ -2523,13 +2523,13 @@
         "and-perfil-proprio-compact-nativo.png",
         "and-perfil-proprio-compact-escuro-nativo.png",
         "and-excluir-conta-medium-escuro-nativo.png",
+        "ios-excluir-conta-compact.png",
         "and-perfil-proprio-medium-nativo.png",
         "and-perfil-proprio-compact.png",
         "and-perfil-proprio-medium-escuro-nativo.png",
         "and-perfil-proprio-expanded-nativo.png",
         "and-perfil-proprio-expanded-escuro-nativo.png",
         "ios-perfil-proprio-compact.png",
-        "ios-excluir-conta-compact.png",
         "ios-perfil-proprio-medium-nativo.png",
         "ios-perfil-proprio-medium-escuro-nativo.png",
         "ios-perfil-proprio-expanded-escuro-nativo.png",
@@ -2743,8 +2743,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -2936,28 +2936,28 @@
         ],
         "app-ios": [
           {
-            "nome": "[RF-IDF-AUTH-011] C01 aceitar cria a conta com a versão aceita (acceptsTerms)",
-            "classe": "MFPFeatureAccountTests.AccountTests",
-            "status": "passou",
-            "tempo": "0.002687917",
-            "criterios": [
-              "C01"
-            ]
-          },
-          {
             "nome": "[RF-IDF-AUTH-011] C02 recusar sai da conta e não cria nada (refusesTerms)",
             "classe": "MFPFeatureAccountTests.AccountTests",
             "status": "passou",
-            "tempo": "0.002648833",
+            "tempo": "0.002462042",
             "criterios": [
               "C02"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-AUTH-011] C01 aceitar cria a conta com a versão aceita (acceptsTerms)",
+            "classe": "MFPFeatureAccountTests.AccountTests",
+            "status": "passou",
+            "tempo": "0.002381125",
+            "criterios": [
+              "C01"
             ]
           },
           {
             "nome": "[RF-IDF-AUTH-011] C01 pessoa nova aceita os termos ao aceitar o convite (newPersonAccepts)",
             "classe": "MFPFeatureFamilyTests.InviteTests",
             "status": "passou",
-            "tempo": "0.008415208",
+            "tempo": "0.004904292",
             "criterios": [
               "C01"
             ]
@@ -2966,14 +2966,14 @@
             "nome": "[RF-IDF-AUTH-011] termos",
             "classe": "[RF-IDF-AUTH-011] termos",
             "status": "passou",
-            "tempo": "6.756",
+            "tempo": "6.679",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-AUTH-011] termos",
             "classe": "AccountSnapshotTests",
             "status": "passou",
-            "tempo": "0.287",
+            "tempo": "0.237",
             "criterios": []
           }
         ]
@@ -3377,39 +3377,39 @@
             "nome": "[RF-IDF-FAMILIA-001] C01 cria com o nome sugerido e vai para o início (createsFamily)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.007989166",
+            "tempo": "0.004604125",
             "criterios": [
               "C01"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-FAMILIA-001] C03 nome vazio não cria (emptyName)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.00440225",
+            "criterios": [
+              "C03"
             ]
           },
           {
             "nome": "[RF-IDF-FAMILIA-001] quem já tem família vai para o início; sem conta, para os termos (createRedirects)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.008007791",
+            "tempo": "0.004487916",
             "criterios": []
-          },
-          {
-            "nome": "[RF-IDF-FAMILIA-001] C03 nome vazio não cria (emptyName)",
-            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
-            "status": "passou",
-            "tempo": "0.007698417",
-            "criterios": [
-              "C03"
-            ]
           },
           {
             "nome": "[RF-IDF-FAMILIA-001][RF-IDF-AUTH-005] criar-familia",
             "classe": "[RF-IDF-FAMILIA-001][RF-IDF-AUTH-005] criar-familia",
             "status": "passou",
-            "tempo": "14.638",
+            "tempo": "7.504",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-FAMILIA-001][RF-IDF-AUTH-005] criar-familia",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.206",
+            "tempo": "0.208",
             "criterios": []
           }
         ]
@@ -3771,35 +3771,35 @@
         ],
         "app-ios": [
           {
-            "nome": "[RF-IDF-FAMILIA-002] C01 lista você primeiro, com pendentes e dependentes (listsMembers)",
-            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
-            "status": "passou",
-            "tempo": "0.007760291",
-            "criterios": [
-              "C01"
-            ]
-          },
-          {
             "nome": "[RF-IDF-FAMILIA-002] C02 membro sem papel de administrador não vê convites (memberSeesNoInvites)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.002641834",
+            "tempo": "0.004210333",
             "criterios": [
               "C02"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-FAMILIA-002] C01 lista você primeiro, com pendentes e dependentes (listsMembers)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.004288542",
+            "criterios": [
+              "C01"
             ]
           },
           {
             "nome": "[RF-IDF-FAMILIA-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-005] familia-admin",
             "classe": "[RF-IDF-FAMILIA-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-005] familia-admin",
             "status": "passou",
-            "tempo": "15.419",
+            "tempo": "8.182",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-FAMILIA-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-005] familia-admin",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "1.356",
+            "tempo": "1.326",
             "criterios": []
           }
         ]
@@ -4169,7 +4169,7 @@
             "nome": "[RF-IDF-FAMILIA-003] C01 administrador renomeia (renamesFamily)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.008192917",
+            "tempo": "0.004573",
             "criterios": [
               "C01"
             ]
@@ -4178,7 +4178,7 @@
             "nome": "[RF-IDF-FAMILIA-003] familia-renomear",
             "classe": "[RF-IDF-FAMILIA-003] familia-renomear",
             "status": "passou",
-            "tempo": "11.137",
+            "tempo": "9.009",
             "criterios": []
           }
         ]
@@ -4528,7 +4528,7 @@
             "nome": "[RF-IDF-FAMILIA-004] C01 promove membro a administrador (promotes)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.008393292",
+            "tempo": "0.0047205",
             "criterios": [
               "C01"
             ]
@@ -4537,21 +4537,21 @@
             "nome": "[RF-IDF-FAMILIA-004] promover-admin",
             "classe": "[RF-IDF-FAMILIA-004] promover-admin",
             "status": "passou",
-            "tempo": "13.7",
+            "tempo": "13.342",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-010][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-006] membro-adulto",
             "classe": "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-010][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-006] membro-adulto",
             "status": "passou",
-            "tempo": "10.072",
+            "tempo": "16.864",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-010][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-006] membro-adulto",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.344",
+            "tempo": "0.330",
             "criterios": []
           }
         ]
@@ -4714,8 +4714,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -4843,7 +4843,7 @@
             "nome": "[RF-IDF-FAMILIA-005] C02 único administrador não pode deixar o papel (lastAdmin)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.008342666",
+            "tempo": "0.004669042",
             "criterios": [
               "C02"
             ]
@@ -4946,8 +4946,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -5173,7 +5173,7 @@
             "nome": "[RF-IDF-FAMILIA-006] C01 remove membro adulto (removesAdult)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.008535125",
+            "tempo": "0.0048845",
             "criterios": [
               "C01"
             ]
@@ -5182,21 +5182,21 @@
             "nome": "[RF-IDF-FAMILIA-006] remover-membro",
             "classe": "[RF-IDF-FAMILIA-006] remover-membro",
             "status": "passou",
-            "tempo": "10.912",
+            "tempo": "10.396",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-010][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-006] membro-adulto",
             "classe": "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-010][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-006] membro-adulto",
             "status": "passou",
-            "tempo": "10.072",
+            "tempo": "16.864",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-010][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-006] membro-adulto",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.344",
+            "tempo": "0.330",
             "criterios": []
           }
         ]
@@ -5443,8 +5443,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -5623,7 +5623,7 @@
             "nome": "[RF-IDF-FAMILIA-007] C01 remove e exclui o perfil do dependente (removesDependent)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.008747083",
+            "tempo": "0.004949875",
             "criterios": [
               "C01"
             ]
@@ -5632,14 +5632,14 @@
             "nome": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "classe": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "status": "passou",
-            "tempo": "9.542",
+            "tempo": "9.838",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.377",
+            "tempo": "0.389",
             "criterios": []
           }
         ]
@@ -5676,8 +5676,8 @@
         "ios-dependente-medium-escuro-nativo.png",
         "ios-dependente-compact.png",
         "ios-dependente-compact-nativo.png",
-        "ios-dependente-expanded-nativo.png",
         "ios-dependente-compact-escuro-nativo.png",
+        "ios-dependente-expanded-nativo.png",
         "ios-dependente-expanded-escuro-nativo.png",
         "web-dependente-large-escuro.png",
         "web-dependente-large.png",
@@ -5918,35 +5918,35 @@
         ],
         "app-ios": [
           {
-            "nome": "[RF-IDF-FAMILIA-008] C03 único administrador não sai enquanto houver outros adultos (lastAdminCannotLeave)",
-            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
-            "status": "passou",
-            "tempo": "0.008187833",
-            "criterios": [
-              "C03"
-            ]
-          },
-          {
             "nome": "[RF-IDF-FAMILIA-008] C01 membro sai e vê \\\"Criar sua família\\\" com o aviso (leaves)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.008223875",
+            "tempo": "0.004690333",
             "criterios": [
               "C01"
+            ]
+          },
+          {
+            "nome": "[RF-IDF-FAMILIA-008] C03 único administrador não sai enquanto houver outros adultos (lastAdminCannotLeave)",
+            "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
+            "status": "passou",
+            "tempo": "0.004556375",
+            "criterios": [
+              "C03"
             ]
           },
           {
             "nome": "[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio",
             "classe": "[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio",
             "status": "passou",
-            "tempo": "13.727",
+            "tempo": "11.397",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.216",
+            "tempo": "0.215",
             "criterios": []
           }
         ]
@@ -6173,8 +6173,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -6352,7 +6352,7 @@
             "nome": "[RF-IDF-MEMBRO-001] C01 cria o perfil de dependente (addsDependent)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.007916666",
+            "tempo": "0.004640625",
             "criterios": [
               "C01"
             ]
@@ -6361,14 +6361,14 @@
             "nome": "[RF-IDF-MEMBRO-001][RF-IDF-CONVITE-001] adicionar-dependente",
             "classe": "[RF-IDF-MEMBRO-001][RF-IDF-CONVITE-001] adicionar-dependente",
             "status": "passou",
-            "tempo": "19.048",
+            "tempo": "21.78",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-MEMBRO-001][RF-IDF-CONVITE-001] adicionar-dependente",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.479",
+            "tempo": "0.414",
             "criterios": []
           }
         ]
@@ -6729,7 +6729,7 @@
             "nome": "[RF-IDF-MEMBRO-002] C02 adulto sem papel de administrador não gerencia o dependente (memberCannotManageDependent)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.0081315",
+            "tempo": "0.0046225",
             "criterios": [
               "C02"
             ]
@@ -6738,14 +6738,14 @@
             "nome": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "classe": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "status": "passou",
-            "tempo": "9.542",
+            "tempo": "9.838",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.377",
+            "tempo": "0.389",
             "criterios": []
           }
         ]
@@ -6782,8 +6782,8 @@
         "ios-dependente-medium-escuro-nativo.png",
         "ios-dependente-compact.png",
         "ios-dependente-compact-nativo.png",
-        "ios-dependente-expanded-nativo.png",
         "ios-dependente-compact-escuro-nativo.png",
+        "ios-dependente-expanded-nativo.png",
         "ios-dependente-expanded-escuro-nativo.png",
         "web-dependente-large-escuro.png",
         "web-dependente-large.png",
@@ -6986,14 +6986,14 @@
             "nome": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "classe": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "status": "passou",
-            "tempo": "9.542",
+            "tempo": "9.838",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.377",
+            "tempo": "0.389",
             "criterios": []
           }
         ]
@@ -7030,8 +7030,8 @@
         "ios-dependente-medium-escuro-nativo.png",
         "ios-dependente-compact.png",
         "ios-dependente-compact-nativo.png",
-        "ios-dependente-expanded-nativo.png",
         "ios-dependente-compact-escuro-nativo.png",
+        "ios-dependente-expanded-nativo.png",
         "ios-dependente-expanded-escuro-nativo.png",
         "web-dependente-large-escuro.png",
         "web-dependente-large.png",
@@ -7256,14 +7256,14 @@
             "nome": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "classe": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "status": "passou",
-            "tempo": "9.542",
+            "tempo": "9.838",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.377",
+            "tempo": "0.389",
             "criterios": []
           }
         ]
@@ -7300,8 +7300,8 @@
         "ios-dependente-medium-escuro-nativo.png",
         "ios-dependente-compact.png",
         "ios-dependente-compact-nativo.png",
-        "ios-dependente-expanded-nativo.png",
         "ios-dependente-compact-escuro-nativo.png",
+        "ios-dependente-expanded-nativo.png",
         "ios-dependente-expanded-escuro-nativo.png",
         "web-dependente-large-escuro.png",
         "web-dependente-large.png",
@@ -7538,7 +7538,7 @@
             "nome": "[RF-IDF-MEMBRO-005] convite de vínculo do dependente abre a folha de compartilhamento (linkInvite)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.008532291",
+            "tempo": "0.004684875",
             "criterios": []
           }
         ]
@@ -7822,7 +7822,7 @@
             "nome": "[RF-IDF-MEMBRO-006, RF-IDF-MEMBRO-007] desvincula; converte só com conta vinculada (unlinkAndConvert)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.008794459",
+            "tempo": "0.00500825",
             "criterios": []
           }
         ]
@@ -8066,21 +8066,21 @@
             "nome": "[RF-IDF-MEMBRO-006, RF-IDF-MEMBRO-007] desvincula; converte só com conta vinculada (unlinkAndConvert)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.008794459",
+            "tempo": "0.00500825",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "classe": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "status": "passou",
-            "tempo": "9.542",
+            "tempo": "9.838",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.377",
+            "tempo": "0.389",
             "criterios": []
           }
         ]
@@ -8117,8 +8117,8 @@
         "ios-dependente-medium-escuro-nativo.png",
         "ios-dependente-compact.png",
         "ios-dependente-compact-nativo.png",
-        "ios-dependente-expanded-nativo.png",
         "ios-dependente-compact-escuro-nativo.png",
+        "ios-dependente-expanded-nativo.png",
         "ios-dependente-expanded-escuro-nativo.png",
         "web-dependente-large-escuro.png",
         "web-dependente-large.png",
@@ -8375,7 +8375,7 @@
       ],
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→733fcc3f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+        "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→cbb732bf; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
       ],
       "testes": {
         "app-android": [
@@ -8443,7 +8443,7 @@
             "nome": "[RF-IDF-MEMBRO-008] C01/C02 o próprio perfil mostra o e-mail, o de outro adulto não (email)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.008437666",
+            "tempo": "0.004821666",
             "criterios": [
               "C01",
               "C02"
@@ -8453,14 +8453,14 @@
             "nome": "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-010][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-006] membro-adulto",
             "classe": "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-010][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-006] membro-adulto",
             "status": "passou",
-            "tempo": "10.072",
+            "tempo": "16.864",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-010][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-006] membro-adulto",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.344",
+            "tempo": "0.330",
             "criterios": []
           }
         ]
@@ -8599,8 +8599,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -8612,7 +8612,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→733fcc3f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→cbb732bf; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
         },
         {
           "chave": "criterios",
@@ -8630,7 +8630,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→733fcc3f; Componente `Field` d0756c9f→d52ff7b1"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→cbb732bf; Componente `Field` d0756c9f→d52ff7b1"
         },
         {
           "chave": "execucao",
@@ -8779,7 +8779,7 @@
             "nome": "[RF-IDF-MEMBRO-009] C01 edita o próprio nome (renamesSelf)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.008744791",
+            "tempo": "0.004789041",
             "criterios": [
               "C01"
             ]
@@ -8788,7 +8788,7 @@
             "nome": "[RF-IDF-MEMBRO-009] pendente-corrigir-nome",
             "classe": "[RF-IDF-MEMBRO-009] pendente-corrigir-nome",
             "status": "passou",
-            "tempo": "10.388",
+            "tempo": "18.735",
             "criterios": []
           }
         ]
@@ -8955,8 +8955,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -9133,7 +9133,7 @@
             "nome": "[RF-IDF-MEMBRO-010] C01 membro sem papel de administrador não muda outros adultos (memberCannotChangeRoles)",
             "classe": "MFPFeatureFamilyTests.FamilyAndMembersTests",
             "status": "passou",
-            "tempo": "0.008092666",
+            "tempo": "0.004584375",
             "criterios": [
               "C01"
             ]
@@ -9142,14 +9142,14 @@
             "nome": "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-010][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-006] membro-adulto",
             "classe": "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-010][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-006] membro-adulto",
             "status": "passou",
-            "tempo": "10.072",
+            "tempo": "16.864",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-010][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-006] membro-adulto",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.344",
+            "tempo": "0.330",
             "criterios": []
           }
         ]
@@ -9332,8 +9332,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -9568,7 +9568,7 @@
             "nome": "[RF-IDF-CONVITE-001, RF-IDF-CONVITE-002] C01 cria o convite e abre a folha de compartilhamento (invitesAdult)",
             "classe": "MFPFeatureFamilyTests.InviteTests",
             "status": "passou",
-            "tempo": "0.007915",
+            "tempo": "0.004576375",
             "criterios": [
               "C01"
             ]
@@ -9577,7 +9577,7 @@
             "nome": "[RF-IDF-CONVITE-001] C03 nome vazio não envia (emptyInvite)",
             "classe": "MFPFeatureFamilyTests.InviteTests",
             "status": "passou",
-            "tempo": "0.002274",
+            "tempo": "0.000622375",
             "criterios": [
               "C03"
             ]
@@ -9586,35 +9586,35 @@
             "nome": "[RF-IDF-CONVITE-001] adicionar-membro",
             "classe": "[RF-IDF-CONVITE-001] adicionar-membro",
             "status": "passou",
-            "tempo": "10.55",
+            "tempo": "9.276",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-015][RF-IDF-CONVITE-002][RF-IDF-CONVITE-001] compartilhar-convite",
             "classe": "[RF-IDF-CONVITE-015][RF-IDF-CONVITE-002][RF-IDF-CONVITE-001] compartilhar-convite",
             "status": "passou",
-            "tempo": "24.034",
+            "tempo": "27.026",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-MEMBRO-001][RF-IDF-CONVITE-001] adicionar-dependente",
             "classe": "[RF-IDF-MEMBRO-001][RF-IDF-CONVITE-001] adicionar-dependente",
             "status": "passou",
-            "tempo": "19.048",
+            "tempo": "21.78",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-001] adicionar-membro",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.684",
+            "tempo": "0.688",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-MEMBRO-001][RF-IDF-CONVITE-001] adicionar-dependente",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.479",
+            "tempo": "0.414",
             "criterios": []
           }
         ]
@@ -9666,10 +9666,8 @@
         "web-adicionar-membro-large.png"
       ],
       "design": [
-        "and-compartilhar-convite-compact.png",
         "and-adicionar-dependente-expanded-nativo.png",
         "and-adicionar-dependente-compact.png",
-        "ios-compartilhar-convite-compact.png",
         "and-adicionar-dependente-expanded-escuro-nativo.png",
         "and-adicionar-membro-expanded-nativo.png",
         "and-adicionar-membro-expanded-escuro-nativo.png",
@@ -9972,7 +9970,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 85% em 40 comparação(ões); reprovadas: and-compartilhar-convite-compact.png 58% (3 divergência(s) localizada(s)), and-adicionar-dependente-expanded-nativo.png 64% (1 divergência(s) localizada(s)), and-adicionar-dependente-compact.png 65% (1 divergência(s) localizada(s)), ios-compartilhar-convite-compact.png 65% (3 divergência(s) localizada(s))…"
+          "detalhe": "média 86% em 38 comparação(ões); reprovadas: and-adicionar-dependente-expanded-nativo.png 64% (1 divergência(s) localizada(s)), and-adicionar-dependente-compact.png 65% (1 divergência(s) localizada(s)), and-adicionar-dependente-expanded-escuro-nativo.png 66% (2 divergência(s) localizada(s)), and-adicionar-membro-expanded-nativo.png 67% (1 divergência(s) localizada(s))…"
         }
       ],
       "veredito": "parcial"
@@ -10052,7 +10050,7 @@
             "nome": "[RF-IDF-CONVITE-001, RF-IDF-CONVITE-002] C01 cria o convite e abre a folha de compartilhamento (invitesAdult)",
             "classe": "MFPFeatureFamilyTests.InviteTests",
             "status": "passou",
-            "tempo": "0.007915",
+            "tempo": "0.004576375",
             "criterios": [
               "C01"
             ]
@@ -10061,7 +10059,7 @@
             "nome": "[RF-IDF-CONVITE-015][RF-IDF-CONVITE-002][RF-IDF-CONVITE-001] compartilhar-convite",
             "classe": "[RF-IDF-CONVITE-015][RF-IDF-CONVITE-002][RF-IDF-CONVITE-001] compartilhar-convite",
             "status": "passou",
-            "tempo": "24.034",
+            "tempo": "27.026",
             "criterios": []
           }
         ]
@@ -10077,8 +10075,6 @@
         "web-compartilhar-convite-compact.webm"
       ],
       "design": [
-        "and-compartilhar-convite-compact.png",
-        "ios-compartilhar-convite-compact.png",
         "web-compartilhar-convite-compact.png",
         "web-compartilhar-convite-compact-escuro.png"
       ],
@@ -10241,8 +10237,8 @@
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "média 80% em 4 comparação(ões); reprovadas: and-compartilhar-convite-compact.png 58% (3 divergência(s) localizada(s)), ios-compartilhar-convite-compact.png 65% (3 divergência(s) localizada(s))"
+          "status": "ok",
+          "detalhe": "média 99% em 2 comparação(ões)"
         }
       ],
       "veredito": "parcial"
@@ -10420,7 +10416,7 @@
             "nome": "[RF-IDF-CONVITE-003, RF-IDF-CONVITE-006] C01 pendente mostra a validade; reenviar devolve o mesmo link, criado em outra sessão, sem mudar a validade (pendingInvite)",
             "classe": "MFPFeatureFamilyTests.InviteTests",
             "status": "passou",
-            "tempo": "0.00859375",
+            "tempo": "0.004778166",
             "criterios": [
               "C01"
             ]
@@ -10429,28 +10425,28 @@
             "nome": "[RF-IDF-FAMILIA-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-005] familia-admin",
             "classe": "[RF-IDF-FAMILIA-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-005] familia-admin",
             "status": "passou",
-            "tempo": "15.419",
+            "tempo": "8.182",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-003][RF-IDF-CONVITE-005][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007] pendente-valido",
             "classe": "[RF-IDF-CONVITE-003][RF-IDF-CONVITE-005][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007] pendente-valido",
             "status": "passou",
-            "tempo": "12.46",
+            "tempo": "13.533",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-FAMILIA-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-005] familia-admin",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "1.356",
+            "tempo": "1.326",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-003][RF-IDF-CONVITE-005][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007] pendente-valido",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.495",
+            "tempo": "0.471",
             "criterios": []
           }
         ]
@@ -10516,8 +10512,8 @@
         "ios-familia-admin-compact.png",
         "ios-pendente-valido-expanded-nativo.png",
         "ios-pendente-valido-medium-escuro-nativo.png",
-        "ios-familia-admin-expanded-nativo.png",
         "ios-pendente-valido-medium-nativo.png",
+        "ios-familia-admin-expanded-nativo.png",
         "ios-pendente-valido-expanded-escuro-nativo.png",
         "ios-familia-admin-compact-nativo.png",
         "ios-pendente-valido-compact-nativo.png",
@@ -10803,14 +10799,14 @@
             "nome": "[RF-IDF-CONVITE-009][RF-IDF-CONVITE-004] aceitar-convite",
             "classe": "[RF-IDF-CONVITE-009][RF-IDF-CONVITE-004] aceitar-convite",
             "status": "passou",
-            "tempo": "12.036",
+            "tempo": "10.468",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-009][RF-IDF-CONVITE-004] aceitar-convite",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.335",
+            "tempo": "0.293",
             "criterios": []
           }
         ]
@@ -11120,7 +11116,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 75% em 18 comparação(ões); reprovadas: and-aceitar-convite-medium-nativo.png 42% (5 divergência(s) localizada(s)), and-aceitar-convite-expanded-escuro-nativo.png 43% (3 divergência(s) localizada(s)), and-aceitar-convite-expanded-nativo.png 44% (5 divergência(s) localizada(s)), and-aceitar-convite-compact.png 47% (3 divergência(s) localizada(s))…"
+          "detalhe": "média 76% em 18 comparação(ões); reprovadas: and-aceitar-convite-medium-nativo.png 42% (5 divergência(s) localizada(s)), and-aceitar-convite-expanded-escuro-nativo.png 43% (3 divergência(s) localizada(s)), and-aceitar-convite-expanded-nativo.png 44% (5 divergência(s) localizada(s)), and-aceitar-convite-compact.png 47% (3 divergência(s) localizada(s))…"
         }
       ],
       "veredito": "parcial"
@@ -11317,42 +11313,42 @@
             "nome": "[RF-IDF-FAMILIA-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-005] familia-admin",
             "classe": "[RF-IDF-FAMILIA-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-005] familia-admin",
             "status": "passou",
-            "tempo": "15.419",
+            "tempo": "8.182",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-008][RF-IDF-CONVITE-005] pendente-expirado",
             "classe": "[RF-IDF-CONVITE-008][RF-IDF-CONVITE-005] pendente-expirado",
             "status": "passou",
-            "tempo": "12.027",
+            "tempo": "8.971",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-003][RF-IDF-CONVITE-005][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007] pendente-valido",
             "classe": "[RF-IDF-CONVITE-003][RF-IDF-CONVITE-005][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007] pendente-valido",
             "status": "passou",
-            "tempo": "12.46",
+            "tempo": "13.533",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-FAMILIA-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-005] familia-admin",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "1.356",
+            "tempo": "1.326",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-003][RF-IDF-CONVITE-005][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007] pendente-valido",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.495",
+            "tempo": "0.471",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-008][RF-IDF-CONVITE-005] pendente-expirado",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.479",
+            "tempo": "0.442",
             "criterios": []
           }
         ]
@@ -11450,8 +11446,8 @@
         "ios-pendente-valido-expanded-nativo.png",
         "ios-pendente-expirado-expanded-escuro-nativo.png",
         "ios-pendente-valido-medium-escuro-nativo.png",
-        "ios-familia-admin-expanded-nativo.png",
         "ios-pendente-valido-medium-nativo.png",
+        "ios-familia-admin-expanded-nativo.png",
         "ios-pendente-valido-expanded-escuro-nativo.png",
         "ios-familia-admin-compact-nativo.png",
         "ios-pendente-valido-compact-nativo.png",
@@ -11715,7 +11711,7 @@
             "nome": "[RF-IDF-CONVITE-003, RF-IDF-CONVITE-006] C01 pendente mostra a validade; reenviar devolve o mesmo link, criado em outra sessão, sem mudar a validade (pendingInvite)",
             "classe": "MFPFeatureFamilyTests.InviteTests",
             "status": "passou",
-            "tempo": "0.00859375",
+            "tempo": "0.004778166",
             "criterios": [
               "C01"
             ]
@@ -11724,14 +11720,14 @@
             "nome": "[RF-IDF-CONVITE-003][RF-IDF-CONVITE-005][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007] pendente-valido",
             "classe": "[RF-IDF-CONVITE-003][RF-IDF-CONVITE-005][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007] pendente-valido",
             "status": "passou",
-            "tempo": "12.46",
+            "tempo": "13.533",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-003][RF-IDF-CONVITE-005][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007] pendente-valido",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.495",
+            "tempo": "0.471",
             "criterios": []
           }
         ]
@@ -12062,7 +12058,7 @@
             "nome": "[RF-IDF-CONVITE-007] C01 cancela e o membro sai da lista (revokes)",
             "classe": "MFPFeatureFamilyTests.InviteTests",
             "status": "passou",
-            "tempo": "0.008550875",
+            "tempo": "0.004903125",
             "criterios": [
               "C01"
             ]
@@ -12071,21 +12067,21 @@
             "nome": "[RF-IDF-CONVITE-007] pendente-cancelar",
             "classe": "[RF-IDF-CONVITE-007] pendente-cancelar",
             "status": "passou",
-            "tempo": "13.045",
+            "tempo": "10.22",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-003][RF-IDF-CONVITE-005][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007] pendente-valido",
             "classe": "[RF-IDF-CONVITE-003][RF-IDF-CONVITE-005][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007] pendente-valido",
             "status": "passou",
-            "tempo": "12.46",
+            "tempo": "13.533",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-003][RF-IDF-CONVITE-005][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007] pendente-valido",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.495",
+            "tempo": "0.471",
             "criterios": []
           }
         ]
@@ -12424,7 +12420,7 @@
             "nome": "[RF-IDF-CONVITE-008] C01 expirado gera um novo link (renews)",
             "classe": "MFPFeatureFamilyTests.InviteTests",
             "status": "passou",
-            "tempo": "0.008106",
+            "tempo": "0.004799959",
             "criterios": [
               "C01"
             ]
@@ -12433,14 +12429,14 @@
             "nome": "[RF-IDF-CONVITE-008][RF-IDF-CONVITE-005] pendente-expirado",
             "classe": "[RF-IDF-CONVITE-008][RF-IDF-CONVITE-005] pendente-expirado",
             "status": "passou",
-            "tempo": "12.027",
+            "tempo": "8.971",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-008][RF-IDF-CONVITE-005] pendente-expirado",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.479",
+            "tempo": "0.442",
             "criterios": []
           }
         ]
@@ -12713,7 +12709,7 @@
             "nome": "[RF-IDF-CONVITE-009] C01 sem sessão mostra quem convidou e o nome (signedOut)",
             "classe": "MFPFeatureFamilyTests.InviteTests",
             "status": "passou",
-            "tempo": "0.007864375",
+            "tempo": "0.004472375",
             "criterios": [
               "C01"
             ]
@@ -12722,14 +12718,14 @@
             "nome": "[RF-IDF-CONVITE-009][RF-IDF-CONVITE-004] aceitar-convite",
             "classe": "[RF-IDF-CONVITE-009][RF-IDF-CONVITE-004] aceitar-convite",
             "status": "passou",
-            "tempo": "12.036",
+            "tempo": "10.468",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-009][RF-IDF-CONVITE-004] aceitar-convite",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.335",
+            "tempo": "0.293",
             "criterios": []
           }
         ]
@@ -12899,7 +12895,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 75% em 18 comparação(ões); reprovadas: and-aceitar-convite-medium-nativo.png 42% (5 divergência(s) localizada(s)), and-aceitar-convite-expanded-escuro-nativo.png 43% (3 divergência(s) localizada(s)), and-aceitar-convite-expanded-nativo.png 44% (5 divergência(s) localizada(s)), and-aceitar-convite-compact.png 47% (3 divergência(s) localizada(s))…"
+          "detalhe": "média 76% em 18 comparação(ões); reprovadas: and-aceitar-convite-medium-nativo.png 42% (5 divergência(s) localizada(s)), and-aceitar-convite-expanded-escuro-nativo.png 43% (3 divergência(s) localizada(s)), and-aceitar-convite-expanded-nativo.png 44% (5 divergência(s) localizada(s)), and-aceitar-convite-compact.png 47% (3 divergência(s) localizada(s))…"
         }
       ],
       "veredito": "parcial"
@@ -13037,7 +13033,7 @@
             "nome": "[RF-IDF-CONVITE-010] C02 entrar com Google aceita sem segundo toque (signInAccepts)",
             "classe": "MFPFeatureFamilyTests.InviteTests",
             "status": "passou",
-            "tempo": "0.008862542",
+            "tempo": "0.004817291",
             "criterios": [
               "C02"
             ]
@@ -13046,7 +13042,7 @@
             "nome": "[RF-IDF-CONVITE-010] C01 com sessão e sem família aceita e entra (accepts)",
             "classe": "MFPFeatureFamilyTests.InviteTests",
             "status": "passou",
-            "tempo": "0.008703375",
+            "tempo": "0.004848584",
             "criterios": [
               "C01"
             ]
@@ -13055,14 +13051,14 @@
             "nome": "[RF-IDF-CONVITE-010][RF-IDF-CONVITE-012] aceitar-convite-fluxo",
             "classe": "[RF-IDF-CONVITE-010][RF-IDF-CONVITE-012] aceitar-convite-fluxo",
             "status": "passou",
-            "tempo": "14.515",
+            "tempo": "12.447",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-010][RF-IDF-CONVITE-012] aceitar-convite-fluxo",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.147",
+            "tempo": "0.144",
             "criterios": []
           }
         ]
@@ -13425,7 +13421,7 @@
             "nome": "[RF-IDF-CONVITE-011] C01 expirado e inexistente mostram a mesma tela (unavailable)",
             "classe": "MFPFeatureFamilyTests.InviteTests",
             "status": "passou",
-            "tempo": "0.007856333",
+            "tempo": "0.004457042",
             "criterios": [
               "C01"
             ]
@@ -13434,14 +13430,14 @@
             "nome": "[RF-IDF-CONVITE-011] convite-indisponivel",
             "classe": "[RF-IDF-CONVITE-011] convite-indisponivel",
             "status": "passou",
-            "tempo": "11.549",
+            "tempo": "11.448",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-011] convite-indisponivel",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.147",
+            "tempo": "0.149",
             "criterios": []
           }
         ]
@@ -13742,7 +13738,7 @@
             "nome": "[RF-IDF-CONVITE-012] C01 já faz parte desta família (alreadyMember)",
             "classe": "MFPFeatureFamilyTests.InviteTests",
             "status": "passou",
-            "tempo": "0.007951042",
+            "tempo": "0.004746625",
             "criterios": [
               "C01"
             ]
@@ -13751,14 +13747,14 @@
             "nome": "[RF-IDF-CONVITE-010][RF-IDF-CONVITE-012] aceitar-convite-fluxo",
             "classe": "[RF-IDF-CONVITE-010][RF-IDF-CONVITE-012] aceitar-convite-fluxo",
             "status": "passou",
-            "tempo": "14.515",
+            "tempo": "12.447",
             "criterios": []
           },
           {
             "nome": "[RF-IDF-CONVITE-010][RF-IDF-CONVITE-012] aceitar-convite-fluxo",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.147",
+            "tempo": "0.144",
             "criterios": []
           }
         ]
@@ -13993,7 +13989,7 @@
             "nome": "[RF-IDF-CONVITE-013] C01 sai da família atual e aceita (switchesFamily)",
             "classe": "MFPFeatureFamilyTests.InviteTests",
             "status": "passou",
-            "tempo": "0.008730333",
+            "tempo": "0.004933417",
             "criterios": [
               "C01"
             ]
@@ -14002,7 +13998,7 @@
             "nome": "[RF-IDF-CONVITE-013] C03 único administrador com outros adultos é bloqueado (blocked)",
             "classe": "MFPFeatureFamilyTests.InviteTests",
             "status": "passou",
-            "tempo": "0.008888333",
+            "tempo": "0.00505975",
             "criterios": [
               "C03"
             ]
@@ -14257,30 +14253,30 @@
       "testes": {
         "app-ios": [
           {
-            "nome": "[RF-IDF-CONVITE-014] C02 conta sem família aceita o vínculo e Lia continua dependente (acceptsLinkInvite)",
+            "nome": "[RF-IDF-CONVITE-014] C03 conta que já participa de família não é vinculada (linkInviteForAccountInFamily)",
             "classe": "MFPFeatureFamilyTests.AccountLinkInviteTests",
             "status": "passou",
-            "tempo": "0.008574125",
+            "tempo": "0.004957208",
             "criterios": [
-              "C02"
+              "C03"
             ]
           },
           {
             "nome": "[RF-IDF-CONVITE-014] C01 criar convite de vínculo abre o compartilhamento e o perfil mostra vínculo pendente (createsLinkInvite)",
             "classe": "MFPFeatureFamilyTests.AccountLinkInviteTests",
             "status": "passou",
-            "tempo": "0.008647167",
+            "tempo": "0.004863042",
             "criterios": [
               "C01"
             ]
           },
           {
-            "nome": "[RF-IDF-CONVITE-014] C03 conta que já participa de família não é vinculada (linkInviteForAccountInFamily)",
+            "nome": "[RF-IDF-CONVITE-014] C02 conta sem família aceita o vínculo e Lia continua dependente (acceptsLinkInvite)",
             "classe": "MFPFeatureFamilyTests.AccountLinkInviteTests",
             "status": "passou",
-            "tempo": "0.008567417",
+            "tempo": "0.004977667",
             "criterios": [
-              "C03"
+              "C02"
             ]
           }
         ]
@@ -14504,7 +14500,7 @@
             "nome": "[RF-IDF-CONVITE-015][RF-IDF-CONVITE-002][RF-IDF-CONVITE-001] compartilhar-convite",
             "classe": "[RF-IDF-CONVITE-015][RF-IDF-CONVITE-002][RF-IDF-CONVITE-001] compartilhar-convite",
             "status": "passou",
-            "tempo": "24.034",
+            "tempo": "27.026",
             "criterios": []
           }
         ]
@@ -14520,8 +14516,6 @@
         "web-compartilhar-convite-compact.webm"
       ],
       "design": [
-        "and-compartilhar-convite-compact.png",
-        "ios-compartilhar-convite-compact.png",
         "web-compartilhar-convite-compact.png",
         "web-compartilhar-convite-compact-escuro.png"
       ],
@@ -14647,8 +14641,8 @@
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "média 80% em 4 comparação(ões); reprovadas: and-compartilhar-convite-compact.png 58% (3 divergência(s) localizada(s)), ios-compartilhar-convite-compact.png 65% (3 divergência(s) localizada(s))"
+          "status": "ok",
+          "detalhe": "média 99% em 2 comparação(ões)"
         }
       ],
       "veredito": "parcial"
@@ -14670,9 +14664,9 @@
     "por_check": {
       "requisito": {
         "rotulo": "Requisito pronto para desenvolvimento",
-        "ok": 44,
+        "ok": 35,
         "aviso": 0,
-        "falha": 0,
+        "falha": 9,
         "na": 0
       },
       "specs": {
@@ -14726,9 +14720,9 @@
       },
       "design": {
         "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-        "ok": 0,
+        "ok": 2,
         "aviso": 0,
-        "falha": 41,
+        "falha": 39,
         "na": 3
       }
     }
@@ -14770,8 +14764,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 17,
-      "sha": "06484cae",
-      "data": "2026-12-11T12:32:19",
+      "sha": "93d83f89",
+      "data": "2026-12-11T12:48:03",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -14784,8 +14778,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 17,
-      "sha": "06484cae",
-      "data": "2026-12-11T12:32:16",
+      "sha": "93d83f89",
+      "data": "2026-12-11T12:47:59",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -14798,8 +14792,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 38,
-      "sha": "06484cae",
-      "data": "2026-12-11T12:32:18",
+      "sha": "93d83f89",
+      "data": "2026-12-11T12:48:02",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -14812,8 +14806,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 22,
-      "sha": "06484cae",
-      "data": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "data": "2026-12-11T12:53:23",
       "comando": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_IOS_DEVICE:+--device $MFP_IOS_DEVICE} --platform ios test flows/identidade-e-familia --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=ios --include-tags=ios --format JUNIT --output /Users/jessicatitschkoski/projects/myfamilypal-ios-01/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/app-ios__maestro.xml --test-output-dir /Users/jessicatitschkoski/projects/myfamilypal-ios-01/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/app-ios__maestro/maestro",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -14826,8 +14820,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 14,
-      "sha": "06484cae",
-      "data": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "data": "2026-12-11T12:48:41",
       "comando": "scripts/snapshots.sh /Users/jessicatitschkoski/projects/myfamilypal-ios-01/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/app-ios__snapshots /Users/jessicatitschkoski/projects/myfamilypal-ios-01/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/app-ios__snapshots.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -17864,8 +17858,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -17884,8 +17878,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -17904,8 +17898,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -17924,8 +17918,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -17944,8 +17938,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -17964,8 +17958,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -17984,8 +17978,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18004,8 +17998,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -18024,8 +18018,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -18044,8 +18038,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18064,8 +18058,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18084,8 +18078,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18104,8 +18098,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18124,8 +18118,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18144,8 +18138,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18163,8 +18157,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18182,8 +18176,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18201,8 +18195,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -18220,8 +18214,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18239,8 +18233,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18258,8 +18252,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18277,8 +18271,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18298,8 +18292,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -18319,8 +18313,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -18339,8 +18333,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18359,8 +18353,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18379,8 +18373,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -18399,8 +18393,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18419,8 +18413,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18439,8 +18433,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18459,8 +18453,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18478,8 +18472,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18497,8 +18491,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18516,8 +18510,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -18535,8 +18529,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18554,8 +18548,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18573,8 +18567,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18592,8 +18586,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18612,8 +18606,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18632,8 +18626,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18652,8 +18646,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -18672,8 +18666,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18692,8 +18686,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18712,8 +18706,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18732,8 +18726,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18755,8 +18749,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18778,8 +18772,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:02",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18801,8 +18795,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -18824,8 +18818,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18847,8 +18841,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18870,8 +18864,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:41",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18893,8 +18887,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18914,8 +18908,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18935,8 +18929,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18956,8 +18950,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -18977,8 +18971,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -18998,8 +18992,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19019,8 +19013,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19040,8 +19034,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19059,8 +19053,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -19079,8 +19073,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19099,8 +19093,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19119,8 +19113,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -19139,8 +19133,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19159,8 +19153,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19179,8 +19173,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19199,8 +19193,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19218,8 +19212,8 @@
       "descricao": "Confirmação de cancelar convite pendente",
       "roteiro": "pendente-cancelar",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -19237,8 +19231,8 @@
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -19257,8 +19251,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19277,8 +19271,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19297,8 +19291,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -19317,8 +19311,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19337,8 +19331,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19357,8 +19351,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19377,8 +19371,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19399,8 +19393,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19421,8 +19415,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19443,8 +19437,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -19465,8 +19459,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19487,8 +19481,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19509,8 +19503,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19531,8 +19525,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19550,8 +19544,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -19572,8 +19566,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19594,8 +19588,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19616,8 +19610,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -19638,8 +19632,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19660,8 +19654,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19682,8 +19676,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19704,8 +19698,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19725,8 +19719,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19746,8 +19740,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19767,8 +19761,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -19788,8 +19782,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19809,8 +19803,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19830,8 +19824,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19851,8 +19845,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19870,8 +19864,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -19889,8 +19883,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -19908,8 +19902,8 @@
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -19927,8 +19921,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -19946,8 +19940,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19965,8 +19959,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19984,8 +19978,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:37:50",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:53:23",
       "origem": "maestro"
     },
     {
@@ -20003,8 +19997,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20022,8 +20016,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20041,8 +20035,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20060,8 +20054,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "06484cae",
-      "capturado_em": "2026-12-11T12:33:03",
+      "sha": "93d83f89",
+      "capturado_em": "2026-12-11T12:48:42",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21526,7 +21520,7 @@
     "modulo": "01-identidade-e-familia",
     "limiar": 0.95,
     "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-    "atualizado": "2026-12-11T17:40:30",
+    "atualizado": "2026-12-11T17:55:58",
     "comparacoes": [
       {
         "arquivo": "and-aceitar-convite-compact-escuro-nativo.png",
@@ -27417,8 +27411,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:37:59"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:30"
       },
       {
         "arquivo": "ios-aceitar-convite-compact-nativo.png",
@@ -27440,50 +27434,33 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:00"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:32"
       },
       {
         "arquivo": "ios-aceitar-convite-compact.png",
         "plataforma": "ios",
         "roteiro": "aceitar-convite",
         "tela": "AceitarConvite",
-        "estado": "valido",
+        "estado": "validoConectado",
         "tamanho": "compact",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/AceitarConvite/AceitarConvite.dc.html",
-        "prototipo_img": "proto-AceitarConvite-valido-compact-light-402x778.png",
+        "prototipo_img": "proto-AceitarConvite-validoConectado-compact-light-402x874.png",
         "diff_img": "diff-ios-aceitar-convite-compact.png",
-        "ssim": 0.5153,
-        "layout": 0.9069,
-        "cor": 0.8883,
-        "conteudo": 0.4837,
-        "aderencia": 0.7073,
-        "deslocamento": 24,
+        "ssim": 0.5284,
+        "layout": 0.9991,
+        "cor": 0.9785,
+        "conteudo": 0.3772,
+        "aderencia": 0.7596,
+        "deslocamento": 12,
         "aparelho": "iPhone 17 Pro / 18 Pro",
-        "barras": "cortadas",
-        "regioes": [
-          {
-            "tipo": "faltando",
-            "area": 0.0496,
-            "x": 0.06,
-            "y": 0.802,
-            "w": 0.935,
-            "h": 0.072
-          },
-          {
-            "tipo": "faltando",
-            "area": 0.0305,
-            "x": 0.06,
-            "y": 0.041,
-            "w": 0.557,
-            "h": 0.093
-          }
-        ],
+        "barras": "mascaradas",
+        "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:03"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:34"
       },
       {
         "arquivo": "ios-aceitar-convite-expanded-escuro-nativo.png",
@@ -27505,8 +27482,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:04"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:35"
       },
       {
         "arquivo": "ios-aceitar-convite-expanded-nativo.png",
@@ -27528,8 +27505,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:05"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:36"
       },
       {
         "arquivo": "ios-aceitar-convite-fluxo-compact-escuro-nativo.png",
@@ -27551,8 +27528,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:06"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:37"
       },
       {
         "arquivo": "ios-aceitar-convite-fluxo-compact-nativo.png",
@@ -27574,8 +27551,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:07"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:39"
       },
       {
         "arquivo": "ios-aceitar-convite-fluxo-compact.png",
@@ -27599,8 +27576,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:10"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:41"
       },
       {
         "arquivo": "ios-aceitar-convite-fluxo-expanded-escuro-nativo.png",
@@ -27622,8 +27599,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:11"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:42"
       },
       {
         "arquivo": "ios-aceitar-convite-fluxo-expanded-nativo.png",
@@ -27645,8 +27622,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:12"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:43"
       },
       {
         "arquivo": "ios-aceitar-convite-fluxo-medium-escuro-nativo.png",
@@ -27668,8 +27645,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:13"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:44"
       },
       {
         "arquivo": "ios-aceitar-convite-fluxo-medium-nativo.png",
@@ -27691,8 +27668,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:14"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:46"
       },
       {
         "arquivo": "ios-aceitar-convite-medium-escuro-nativo.png",
@@ -27714,8 +27691,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:16"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:47"
       },
       {
         "arquivo": "ios-aceitar-convite-medium-nativo.png",
@@ -27737,8 +27714,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:17"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:48"
       },
       {
         "arquivo": "ios-adicionar-dependente-compact-escuro-nativo.png",
@@ -27760,8 +27737,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:30"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:59"
       },
       {
         "arquivo": "ios-adicionar-dependente-compact-nativo.png",
@@ -27783,8 +27760,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:31"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:00"
       },
       {
         "arquivo": "ios-adicionar-dependente-compact.png",
@@ -27808,8 +27785,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:33"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:02"
       },
       {
         "arquivo": "ios-adicionar-dependente-expanded-escuro-nativo.png",
@@ -27831,8 +27808,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:35"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:03"
       },
       {
         "arquivo": "ios-adicionar-dependente-expanded-nativo.png",
@@ -27854,8 +27831,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:36"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:05"
       },
       {
         "arquivo": "ios-adicionar-dependente-medium-escuro-nativo.png",
@@ -27877,8 +27854,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:37"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:06"
       },
       {
         "arquivo": "ios-adicionar-dependente-medium-nativo.png",
@@ -27900,8 +27877,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:38"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:07"
       },
       {
         "arquivo": "ios-adicionar-membro-compact-escuro-nativo.png",
@@ -27923,8 +27900,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:39"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:08"
       },
       {
         "arquivo": "ios-adicionar-membro-compact-nativo.png",
@@ -27946,8 +27923,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:40"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:09"
       },
       {
         "arquivo": "ios-adicionar-membro-compact.png",
@@ -27971,8 +27948,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:43"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:12"
       },
       {
         "arquivo": "ios-adicionar-membro-expanded-escuro-nativo.png",
@@ -27994,8 +27971,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:44"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:13"
       },
       {
         "arquivo": "ios-adicionar-membro-expanded-nativo.png",
@@ -28017,8 +27994,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:45"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:14"
       },
       {
         "arquivo": "ios-adicionar-membro-medium-escuro-nativo.png",
@@ -28040,8 +28017,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:46"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:15"
       },
       {
         "arquivo": "ios-adicionar-membro-medium-nativo.png",
@@ -28063,58 +28040,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:48"
-      },
-      {
-        "arquivo": "ios-compartilhar-convite-compact.png",
-        "plataforma": "ios",
-        "roteiro": "compartilhar-convite",
-        "tela": "Compartilhar",
-        "estado": "nativo",
-        "tamanho": "compact",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Compartilhar/Compartilhar.dc.html",
-        "prototipo_img": "proto-Compartilhar-nativo-compact-light-402x778.png",
-        "diff_img": "diff-ios-compartilhar-convite-compact.png",
-        "ssim": 0.4418,
-        "layout": 0.8989,
-        "cor": 0.7976,
-        "conteudo": 0.9998,
-        "aderencia": 0.6501,
-        "deslocamento": 0,
-        "aparelho": "iPhone 17 Pro / 18 Pro",
-        "barras": "cortadas",
-        "regioes": [
-          {
-            "tipo": "faltando",
-            "area": 0.1739,
-            "x": 0.478,
-            "y": 0.329,
-            "w": 0.517,
-            "h": 0.668
-          },
-          {
-            "tipo": "tom diferente",
-            "area": 0.0487,
-            "x": 0.04,
-            "y": 0.021,
-            "w": 0.915,
-            "h": 0.103
-          },
-          {
-            "tipo": "tom diferente",
-            "area": 0.0234,
-            "x": 0.478,
-            "y": 0.175,
-            "w": 0.478,
-            "h": 0.072
-          }
-        ],
-        "limiar": 0.95,
-        "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:29"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:17"
       },
       {
         "arquivo": "ios-convite-indisponivel-compact-escuro-nativo.png",
@@ -28136,8 +28063,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:18"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:49"
       },
       {
         "arquivo": "ios-convite-indisponivel-compact-nativo.png",
@@ -28159,8 +28086,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:19"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:50"
       },
       {
         "arquivo": "ios-convite-indisponivel-compact.png",
@@ -28184,8 +28111,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:21"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:53"
       },
       {
         "arquivo": "ios-convite-indisponivel-expanded-escuro-nativo.png",
@@ -28207,8 +28134,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:23"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:54"
       },
       {
         "arquivo": "ios-convite-indisponivel-expanded-nativo.png",
@@ -28230,8 +28157,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:24"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:55"
       },
       {
         "arquivo": "ios-convite-indisponivel-medium-escuro-nativo.png",
@@ -28253,8 +28180,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:25"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:56"
       },
       {
         "arquivo": "ios-convite-indisponivel-medium-nativo.png",
@@ -28276,8 +28203,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:26"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:53:57"
       },
       {
         "arquivo": "ios-criar-familia-compact-escuro-nativo.png",
@@ -28299,8 +28226,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:49"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:18"
       },
       {
         "arquivo": "ios-criar-familia-compact-nativo.png",
@@ -28322,8 +28249,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:50"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:19"
       },
       {
         "arquivo": "ios-criar-familia-compact.png",
@@ -28347,8 +28274,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:52"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:21"
       },
       {
         "arquivo": "ios-criar-familia-expanded-escuro-nativo.png",
@@ -28370,8 +28297,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:53"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:22"
       },
       {
         "arquivo": "ios-criar-familia-expanded-nativo.png",
@@ -28393,8 +28320,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:55"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:24"
       },
       {
         "arquivo": "ios-criar-familia-medium-escuro-nativo.png",
@@ -28416,8 +28343,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:56"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:25"
       },
       {
         "arquivo": "ios-criar-familia-medium-nativo.png",
@@ -28439,8 +28366,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:57"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:26"
       },
       {
         "arquivo": "ios-dependente-compact-escuro-nativo.png",
@@ -28462,8 +28389,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:58"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:27"
       },
       {
         "arquivo": "ios-dependente-compact-nativo.png",
@@ -28485,8 +28412,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:38:59"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:29"
       },
       {
         "arquivo": "ios-dependente-compact.png",
@@ -28510,8 +28437,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:02"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:31"
       },
       {
         "arquivo": "ios-dependente-expanded-escuro-nativo.png",
@@ -28524,17 +28451,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html",
         "prototipo_img": "proto-FamiliaAdaptativa-lia-expanded-dark.png",
         "diff_img": "diff-ios-dependente-expanded-escuro-nativo.png",
-        "ssim": 0.8628,
-        "layout": 0.9973,
-        "cor": 0.9966,
-        "conteudo": 0.5852,
-        "aderencia": 0.9299,
+        "ssim": 0.8658,
+        "layout": 0.9982,
+        "cor": 0.9968,
+        "conteudo": 0.5828,
+        "aderencia": 0.9317,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:03"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:32"
       },
       {
         "arquivo": "ios-dependente-expanded-nativo.png",
@@ -28547,17 +28474,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html",
         "prototipo_img": "proto-FamiliaAdaptativa-lia-expanded-light.png",
         "diff_img": "diff-ios-dependente-expanded-nativo.png",
-        "ssim": 0.8432,
-        "layout": 0.9952,
+        "ssim": 0.8462,
+        "layout": 0.9967,
         "cor": 0.9966,
-        "conteudo": 0.5717,
-        "aderencia": 0.9195,
+        "conteudo": 0.569,
+        "aderencia": 0.9214,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:04"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:33"
       },
       {
         "arquivo": "ios-dependente-medium-escuro-nativo.png",
@@ -28579,8 +28506,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:05"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:34"
       },
       {
         "arquivo": "ios-dependente-medium-nativo.png",
@@ -28602,42 +28529,33 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:06"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:36"
       },
       {
         "arquivo": "ios-excluir-conta-compact.png",
         "plataforma": "ios",
         "roteiro": "excluir-conta",
         "tela": "PerfilAdulto",
-        "estado": "confirmarExcluirConta",
+        "estado": "confirmarExcluirContaUltimoAdmin",
         "tamanho": "compact",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html",
-        "prototipo_img": "proto-PerfilAdulto-confirmarExcluirConta-compact-light-402x778.png",
+        "prototipo_img": "proto-PerfilAdulto-confirmarExcluirContaUltimoAdmin-compact-light-402x778.png",
         "diff_img": "diff-ios-excluir-conta-compact.png",
-        "ssim": 0.6592,
-        "layout": 0.935,
-        "cor": 0.9207,
-        "conteudo": 0.7912,
-        "aderencia": 0.7943,
-        "deslocamento": -4,
+        "ssim": 0.4959,
+        "layout": 0.9477,
+        "cor": 0.9335,
+        "conteudo": 0.837,
+        "aderencia": 0.719,
+        "deslocamento": 24,
         "aparelho": "iPhone 17 Pro / 18 Pro",
         "barras": "cortadas",
-        "regioes": [
-          {
-            "tipo": "a mais",
-            "area": 0.0662,
-            "x": 0.08,
-            "y": 0.797,
-            "w": 0.836,
-            "h": 0.144
-          }
-        ],
+        "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:54"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:23"
       },
       {
         "arquivo": "ios-familia-admin-compact-escuro-nativo.png",
@@ -28659,8 +28577,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:08"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:37"
       },
       {
         "arquivo": "ios-familia-admin-compact-nativo.png",
@@ -28682,8 +28600,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:09"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:38"
       },
       {
         "arquivo": "ios-familia-admin-compact.png",
@@ -28707,8 +28625,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:11"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:40"
       },
       {
         "arquivo": "ios-familia-admin-expanded-escuro-nativo.png",
@@ -28721,17 +28639,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html",
         "prototipo_img": "proto-FamiliaAdaptativa-nenhum-expanded-dark.png",
         "diff_img": "diff-ios-familia-admin-expanded-escuro-nativo.png",
-        "ssim": 0.9123,
-        "layout": 0.9965,
-        "cor": 0.9927,
-        "conteudo": 0.3479,
-        "aderencia": 0.9536,
+        "ssim": 0.9177,
+        "layout": 0.998,
+        "cor": 0.9924,
+        "conteudo": 0.3455,
+        "aderencia": 0.9567,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:12"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:42"
       },
       {
         "arquivo": "ios-familia-admin-expanded-nativo.png",
@@ -28744,17 +28662,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html",
         "prototipo_img": "proto-FamiliaAdaptativa-nenhum-expanded-light.png",
         "diff_img": "diff-ios-familia-admin-expanded-nativo.png",
-        "ssim": 0.8822,
-        "layout": 0.9928,
-        "cor": 0.9955,
-        "conteudo": 0.3392,
-        "aderencia": 0.9381,
+        "ssim": 0.8877,
+        "layout": 0.9954,
+        "cor": 0.9953,
+        "conteudo": 0.3364,
+        "aderencia": 0.9415,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:13"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:43"
       },
       {
         "arquivo": "ios-familia-admin-medium-escuro-nativo.png",
@@ -28776,8 +28694,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:15"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:44"
       },
       {
         "arquivo": "ios-familia-admin-medium-nativo.png",
@@ -28799,8 +28717,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:16"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:45"
       },
       {
         "arquivo": "ios-familia-renomear-compact.png",
@@ -28824,8 +28742,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:18"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:47"
       },
       {
         "arquivo": "ios-login-compact-escuro-nativo.png",
@@ -28847,8 +28765,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:19"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:49"
       },
       {
         "arquivo": "ios-login-compact-nativo.png",
@@ -28870,8 +28788,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:21"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:50"
       },
       {
         "arquivo": "ios-login-compact.png",
@@ -28895,8 +28813,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:23"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:52"
       },
       {
         "arquivo": "ios-login-expanded-escuro-nativo.png",
@@ -28918,8 +28836,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:24"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:53"
       },
       {
         "arquivo": "ios-login-expanded-nativo.png",
@@ -28941,8 +28859,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:25"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:55"
       },
       {
         "arquivo": "ios-login-medium-escuro-nativo.png",
@@ -28964,8 +28882,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:26"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:56"
       },
       {
         "arquivo": "ios-login-medium-nativo.png",
@@ -28987,8 +28905,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:28"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:57"
       },
       {
         "arquivo": "ios-membro-adulto-compact-escuro-nativo.png",
@@ -29010,8 +28928,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:55"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:24"
       },
       {
         "arquivo": "ios-membro-adulto-compact-nativo.png",
@@ -29033,8 +28951,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:56"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:25"
       },
       {
         "arquivo": "ios-membro-adulto-compact.png",
@@ -29058,8 +28976,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:59"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:28"
       },
       {
         "arquivo": "ios-membro-adulto-expanded-escuro-nativo.png",
@@ -29072,17 +28990,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html",
         "prototipo_img": "proto-FamiliaAdaptativa-marina-expanded-dark.png",
         "diff_img": "diff-ios-membro-adulto-expanded-escuro-nativo.png",
-        "ssim": 0.8779,
-        "layout": 0.9938,
-        "cor": 0.9917,
-        "conteudo": 0.4604,
-        "aderencia": 0.9354,
+        "ssim": 0.8818,
+        "layout": 0.9949,
+        "cor": 0.9915,
+        "conteudo": 0.458,
+        "aderencia": 0.9376,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:00"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:29"
       },
       {
         "arquivo": "ios-membro-adulto-expanded-nativo.png",
@@ -29095,17 +29013,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html",
         "prototipo_img": "proto-FamiliaAdaptativa-marina-expanded-light.png",
         "diff_img": "diff-ios-membro-adulto-expanded-nativo.png",
-        "ssim": 0.8493,
-        "layout": 0.9904,
+        "ssim": 0.8532,
+        "layout": 0.9923,
         "cor": 0.996,
-        "conteudo": 0.452,
-        "aderencia": 0.921,
+        "conteudo": 0.4492,
+        "aderencia": 0.9235,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:01"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:30"
       },
       {
         "arquivo": "ios-membro-adulto-medium-escuro-nativo.png",
@@ -29127,8 +29045,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:02"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:31"
       },
       {
         "arquivo": "ios-membro-adulto-medium-nativo.png",
@@ -29150,8 +29068,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:03"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:32"
       },
       {
         "arquivo": "ios-pendente-cancelar-compact.png",
@@ -29175,8 +29093,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:30"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:54:59"
       },
       {
         "arquivo": "ios-pendente-corrigir-nome-compact.png",
@@ -29200,8 +29118,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:32"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:02"
       },
       {
         "arquivo": "ios-pendente-expirado-compact-escuro-nativo.png",
@@ -29223,8 +29141,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:34"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:03"
       },
       {
         "arquivo": "ios-pendente-expirado-compact-nativo.png",
@@ -29246,8 +29164,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:35"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:04"
       },
       {
         "arquivo": "ios-pendente-expirado-compact.png",
@@ -29271,8 +29189,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:37"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:06"
       },
       {
         "arquivo": "ios-pendente-expirado-expanded-escuro-nativo.png",
@@ -29285,17 +29203,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html",
         "prototipo_img": "proto-FamiliaAdaptativa-ana-expanded-dark.png",
         "diff_img": "diff-ios-pendente-expirado-expanded-escuro-nativo.png",
-        "ssim": 0.8759,
-        "layout": 0.9979,
-        "cor": 0.9899,
-        "conteudo": 0.5106,
-        "aderencia": 0.9353,
+        "ssim": 0.8794,
+        "layout": 0.9989,
+        "cor": 0.9902,
+        "conteudo": 0.5082,
+        "aderencia": 0.9374,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:38"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:08"
       },
       {
         "arquivo": "ios-pendente-expirado-expanded-nativo.png",
@@ -29308,17 +29226,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html",
         "prototipo_img": "proto-FamiliaAdaptativa-ana-expanded-light.png",
         "diff_img": "diff-ios-pendente-expirado-expanded-nativo.png",
-        "ssim": 0.8524,
-        "layout": 0.9948,
-        "cor": 0.9959,
-        "conteudo": 0.4636,
-        "aderencia": 0.9238,
+        "ssim": 0.8562,
+        "layout": 0.9967,
+        "cor": 0.9958,
+        "conteudo": 0.4608,
+        "aderencia": 0.9263,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:39"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:09"
       },
       {
         "arquivo": "ios-pendente-expirado-medium-escuro-nativo.png",
@@ -29340,8 +29258,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:40"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:10"
       },
       {
         "arquivo": "ios-pendente-expirado-medium-nativo.png",
@@ -29363,8 +29281,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:42"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:11"
       },
       {
         "arquivo": "ios-pendente-valido-compact-escuro-nativo.png",
@@ -29386,8 +29304,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:43"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:12"
       },
       {
         "arquivo": "ios-pendente-valido-compact-nativo.png",
@@ -29409,8 +29327,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:44"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:13"
       },
       {
         "arquivo": "ios-pendente-valido-compact.png",
@@ -29434,8 +29352,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:47"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:16"
       },
       {
         "arquivo": "ios-pendente-valido-expanded-escuro-nativo.png",
@@ -29448,17 +29366,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html",
         "prototipo_img": "proto-FamiliaAdaptativa-pedro-expanded-dark.png",
         "diff_img": "diff-ios-pendente-valido-expanded-escuro-nativo.png",
-        "ssim": 0.8916,
-        "layout": 0.9974,
-        "cor": 0.9943,
-        "conteudo": 0.4741,
-        "aderencia": 0.9439,
+        "ssim": 0.8954,
+        "layout": 0.9985,
+        "cor": 0.9944,
+        "conteudo": 0.4717,
+        "aderencia": 0.9461,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:48"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:17"
       },
       {
         "arquivo": "ios-pendente-valido-expanded-nativo.png",
@@ -29471,17 +29389,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html",
         "prototipo_img": "proto-FamiliaAdaptativa-pedro-expanded-light.png",
         "diff_img": "diff-ios-pendente-valido-expanded-nativo.png",
-        "ssim": 0.8635,
-        "layout": 0.9946,
-        "cor": 0.9964,
-        "conteudo": 0.4514,
-        "aderencia": 0.9294,
+        "ssim": 0.8675,
+        "layout": 0.9965,
+        "cor": 0.9962,
+        "conteudo": 0.4487,
+        "aderencia": 0.9319,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:49"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:18"
       },
       {
         "arquivo": "ios-pendente-valido-medium-escuro-nativo.png",
@@ -29503,8 +29421,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:50"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:19"
       },
       {
         "arquivo": "ios-pendente-valido-medium-nativo.png",
@@ -29526,8 +29444,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:39:51"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:20"
       },
       {
         "arquivo": "ios-perfil-proprio-compact-escuro-nativo.png",
@@ -29549,8 +29467,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:05"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:33"
       },
       {
         "arquivo": "ios-perfil-proprio-compact-nativo.png",
@@ -29572,8 +29490,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:06"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:35"
       },
       {
         "arquivo": "ios-perfil-proprio-compact.png",
@@ -29597,8 +29515,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:08"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:37"
       },
       {
         "arquivo": "ios-perfil-proprio-expanded-escuro-nativo.png",
@@ -29620,8 +29538,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:09"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:38"
       },
       {
         "arquivo": "ios-perfil-proprio-expanded-nativo.png",
@@ -29643,8 +29561,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:11"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:39"
       },
       {
         "arquivo": "ios-perfil-proprio-medium-escuro-nativo.png",
@@ -29666,8 +29584,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:12"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:41"
       },
       {
         "arquivo": "ios-perfil-proprio-medium-nativo.png",
@@ -29689,8 +29607,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:13"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:42"
       },
       {
         "arquivo": "ios-promover-admin-compact.png",
@@ -29714,8 +29632,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:15"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:44"
       },
       {
         "arquivo": "ios-remover-membro-compact.png",
@@ -29739,8 +29657,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:18"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:47"
       },
       {
         "arquivo": "ios-sair-conta-compact.png",
@@ -29773,8 +29691,8 @@
         ],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:20"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:49"
       },
       {
         "arquivo": "ios-termos-compact-escuro-nativo.png",
@@ -29796,8 +29714,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:21"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:50"
       },
       {
         "arquivo": "ios-termos-compact-nativo.png",
@@ -29819,8 +29737,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:22"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:51"
       },
       {
         "arquivo": "ios-termos-compact.png",
@@ -29844,8 +29762,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:25"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:54"
       },
       {
         "arquivo": "ios-termos-expanded-escuro-nativo.png",
@@ -29867,8 +29785,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:26"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:55"
       },
       {
         "arquivo": "ios-termos-expanded-nativo.png",
@@ -29890,8 +29808,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:28"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:56"
       },
       {
         "arquivo": "ios-termos-medium-escuro-nativo.png",
@@ -29913,8 +29831,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:29"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:57"
       },
       {
         "arquivo": "ios-termos-medium-nativo.png",
@@ -29936,8 +29854,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "06484cae",
-        "comparado_em": "2026-12-11T17:40:30"
+        "sha": "93d83f89",
+        "comparado_em": "2026-12-11T17:55:58"
       },
       {
         "arquivo": "web-aceitar-convite-compact-escuro.png",
