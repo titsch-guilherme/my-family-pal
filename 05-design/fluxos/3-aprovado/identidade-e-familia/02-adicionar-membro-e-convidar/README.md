@@ -14,7 +14,7 @@ aprovado_em: 2026-12-08
 | | |
 |---|---|
 | Módulo | Identidade e família |
-| Telas | [Familia](../../../../telas/3-aprovado/identidade-e-familia/Familia/README.md), [Convite](../../../../telas/2-em-revisao/identidade-e-familia/Convite/README.md), [Compartilhar](../../../../telas/2-em-revisao/identidade-e-familia/Compartilhar/README.md), [MembroPendente](../../../../telas/2-em-revisao/identidade-e-familia/MembroPendente/README.md), [Dependente](../../../../telas/3-aprovado/identidade-e-familia/Dependente/README.md), [FamiliaAdaptativa](../../../../telas/2-em-revisao/identidade-e-familia/FamiliaAdaptativa/README.md) |
+| Telas | [Familia](../../../../telas/3-aprovado/identidade-e-familia/Familia/README.md), [Convite](../../../../telas/3-aprovado/identidade-e-familia/Convite/README.md), [Compartilhar](../../../../telas/3-aprovado/identidade-e-familia/Compartilhar/README.md), [MembroPendente](../../../../telas/3-aprovado/identidade-e-familia/MembroPendente/README.md), [Dependente](../../../../telas/3-aprovado/identidade-e-familia/Dependente/README.md), [FamiliaAdaptativa](../../../../telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md) |
 | Requisitos | RF-IDF-CONVITE-001 a 008, RF-IDF-MEMBRO-001 a 004, RF-IDF-FAMILIA-002 |
 
 

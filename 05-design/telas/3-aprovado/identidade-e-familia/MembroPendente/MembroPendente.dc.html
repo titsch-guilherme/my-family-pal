@@ -37,7 +37,7 @@
     </nav>
     <div class="proto-shell__main">
     <header class="mfp-top-bar proto-center">
-      <a class="mfp-icon-button mfp-icon-button--outline" href="../../../3-aprovado/identidade-e-familia/Familia/Familia.dc.html" aria-label="Voltar para Família">
+      <a class="mfp-icon-button mfp-icon-button--outline" href="../Familia/Familia.dc.html" aria-label="Voltar para Família">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
       </a>
       <div class="mfp-top-bar__titles"><h1 class="mfp-top-bar__title">{{name}}</h1></div>
@@ -95,7 +95,7 @@
           <p class="mfp-dialog__body" id="dlg-b">O link deixa de funcionar e {{name}} sai da lista.</p>
           <div class="mfp-dialog__actions">
             <button type="button" class="mfp-button mfp-button--text" onClick="{{closeDialog}}">Manter convite</button>
-            <a class="mfp-button mfp-button--danger" href="../../../3-aprovado/identidade-e-familia/Familia/Familia.dc.html">Cancelar convite</a>
+            <a class="mfp-button mfp-button--danger" href="../Familia/Familia.dc.html">Cancelar convite</a>
           </div>
         </section>
       </div>
@@ -162,7 +162,7 @@ class Component extends DCLogic {
       { id: 'food', label: 'Alimentação', href: base + 'Cardapio.dc.html', module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
       { id: 'health', label: 'Saúde', href: base + 'Saude.dc.html', module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
       { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
-      { id: 'family', label: 'Família', href: keep('../../../3-aprovado/identidade-e-familia/Familia/Familia.dc.html'), module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+      { id: 'family', label: 'Família', href: keep('../Familia/Familia.dc.html'), module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
     ].map((t) => ({ ...t, current: t.id === 'family' ? 'page' : 'false' }));
     const state = st.state || q.get('state') || 'valido';
     const defs = [

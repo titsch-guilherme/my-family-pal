@@ -1,9 +1,10 @@
 ---
 id: MOD-APP
-status: rascunho
+status: aprovado
 deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 03-arquitetura/01-sistema/02-decisoes-adr/0028-layout-adaptativo-por-classes-de-janela.md, 05-design/design-system/adaptatividade.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
+aprovado_em: 2026-12-11   # revisão r04 do 00-compartilhado
 ---
 
 # 00-compartilhado

@@ -34,4 +34,4 @@ Requisito: [RF-IDF-FAMILIA-004](../../../../01-requisitos-funcionais/01-identida
 
 ## Design
 
-[PerfilAdulto](../../../../05-design/telas/2-em-revisao/identidade-e-familia/PerfilAdulto/README.md) · fluxos: [04-perfil-sair-e-excluir-conta](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Field, IconButton, NavigationRail, Sheet, TopBar
+[PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) · fluxos: [04-perfil-sair-e-excluir-conta](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Field, IconButton, NavigationRail, Sheet, TopBar

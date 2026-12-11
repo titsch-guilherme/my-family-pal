@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-11T11:26:56",
+  "atualizado": "2026-12-11T11:43:57",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -3129,13 +3129,21 @@
           "decisao": "invalidado",
           "hash": "e72db56ee8751372",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (c245e18c → e72db56e)"
+        },
+        {
+          "rodada": "2026-12-11-r05",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e72db56ee8751372"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r02",
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r05",
       "data": "2026-12-11",
-      "revisor": "Guilherme Titschkoski",
-      "feedback": "aprovação de 2026-12-08-r02 invalidada por alteração",
+      "revisor": "Guilherme",
+      "feedback": "",
       "hash": "e72db56ee8751372"
     },
     "TELA:identidade-e-familia/Convite": {
@@ -3166,13 +3174,21 @@
           "decisao": "invalidado",
           "hash": "234aa23a7130c69b",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (f0778225 → 234aa23a)"
+        },
+        {
+          "rodada": "2026-12-11-r05",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "234aa23a7130c69b"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r02",
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r05",
       "data": "2026-12-11",
-      "revisor": "Guilherme Titschkoski",
-      "feedback": "aprovação de 2026-12-08-r02 invalidada por alteração",
+      "revisor": "Guilherme",
+      "feedback": "",
       "hash": "234aa23a7130c69b"
     },
     "TELA:identidade-e-familia/ConviteWeb": {
@@ -3306,13 +3322,21 @@
           "decisao": "invalidado",
           "hash": "ae4f16db0e6c5bc1",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (95474cac → ae4f16db)"
+        },
+        {
+          "rodada": "2026-12-11-r05",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ae4f16db0e6c5bc1"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r02",
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r05",
       "data": "2026-12-11",
-      "revisor": "Guilherme Titschkoski",
-      "feedback": "aprovação de 2026-12-08-r02 invalidada por alteração",
+      "revisor": "Guilherme",
+      "feedback": "",
       "hash": "ae4f16db0e6c5bc1"
     },
     "TELA:identidade-e-familia/Login": {
@@ -3380,13 +3404,21 @@
           "decisao": "invalidado",
           "hash": "6a530bf60f8b36c7",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (450bcbb1 → 6a530bf6)"
+        },
+        {
+          "rodada": "2026-12-11-r05",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6a530bf60f8b36c7"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r02",
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r05",
       "data": "2026-12-11",
-      "revisor": "Guilherme Titschkoski",
-      "feedback": "aprovação de 2026-12-08-r02 invalidada por alteração",
+      "revisor": "Guilherme",
+      "feedback": "",
       "hash": "6a530bf60f8b36c7"
     },
     "TELA:identidade-e-familia/Menor": {
@@ -3446,13 +3478,21 @@
           "decisao": "invalidado",
           "hash": "733fcc3f37501418",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (121f43eb → 733fcc3f)"
+        },
+        {
+          "rodada": "2026-12-11-r05",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "733fcc3f37501418"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-08-r02",
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r05",
       "data": "2026-12-11",
-      "revisor": "Guilherme Titschkoski",
-      "feedback": "aprovação de 2026-12-08-r02 invalidada por alteração",
+      "revisor": "Guilherme",
+      "feedback": "",
       "hash": "733fcc3f37501418"
     },
     "FLUXO:identidade-e-familia/01-entrada": {
@@ -3707,14 +3747,22 @@
           "decisao": "invalidado",
           "hash": "4cda9dd3e3a660f2",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r03 (7ed6287a → 4cda9dd3)"
+        },
+        {
+          "rodada": "2026-12-11-r05",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dd6ec2806665e71f"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-10-r03",
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r05",
       "data": "2026-12-11",
-      "revisor": "Guilherme Titschkoski",
-      "feedback": "aprovação de 2026-12-10-r03 invalidada por alteração",
-      "hash": "4cda9dd3e3a660f2"
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "dd6ec2806665e71f"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -3779,7 +3827,11 @@
       "rodada": "2026-12-11-r05",
       "gerada_em": "2026-12-11T11:26:56",
       "itens": 115,
-      "registrada_em": null
+      "registrada_em": "2026-12-11T11:43:57",
+      "revisor": "Guilherme",
+      "aprovados": 6,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [

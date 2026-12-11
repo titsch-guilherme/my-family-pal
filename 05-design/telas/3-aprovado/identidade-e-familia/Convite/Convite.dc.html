@@ -158,7 +158,7 @@ class Component extends DCLogic {
       { id: 'food', label: 'Alimentação', href: base + 'Cardapio.dc.html', module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
       { id: 'health', label: 'Saúde', href: base + 'Saude.dc.html', module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
       { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
-      { id: 'family', label: 'Família', href: keep('../../../3-aprovado/identidade-e-familia/Familia/Familia.dc.html'), module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+      { id: 'family', label: 'Família', href: keep('../Familia/Familia.dc.html'), module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
     ].map((t) => ({ ...t, current: t.id === 'family' ? 'page' : 'false' }));
     const state = st.state || q.get('state') || 'vazio';
     const defs = [
@@ -180,7 +180,7 @@ class Component extends DCLogic {
     const isError = state === 'erroAdulto' || state === 'erroMenor';
     return {
       theme, themes, size, sizes, state, tabs,
-      backHref: keep('../../../3-aprovado/identidade-e-familia/Familia/Familia.dc.html'),
+      backHref: keep('../Familia/Familia.dc.html'),
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value, name: undefined, dependent: undefined }),
       tbc: 'PQ-051 (texto do aviso)',
@@ -204,7 +204,7 @@ class Component extends DCLogic {
       isBusy: busy,
       busy: String(busy),
       disabled: empty,
-      go: () => { window.location.href = dependent ? keep('../../../3-aprovado/identidade-e-familia/Dependente/Dependente.dc.html?state=criado') : keep('../Compartilhar/Compartilhar.dc.html?state=nativo'); }
+      go: () => { window.location.href = dependent ? keep('../Dependente/Dependente.dc.html?state=criado') : keep('../Compartilhar/Compartilhar.dc.html?state=nativo'); }
     };
 
   }

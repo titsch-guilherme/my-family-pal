@@ -1,9 +1,10 @@
 ---
 id: CAP-APP-DADOS
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/00-compartilhado, 03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
+aprovado_em: 2026-12-11   # revisão r04 do 00-compartilhado
 ---
 
 # dados-e-conexao
@@ -20,11 +21,11 @@ Membro adulto e dependente com conta vinculada.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-APP-DADOS-001 | Abrir com o que está guardado e atualizar sozinho | INI-P-05 (r01 do `07-inicio`); ADR-0042; `RNF-DISP-007` | proposto |
-| RF-APP-DADOS-002 | Puxar para atualizar | revisão r02 do `00-compartilhado` (ADR-0042); (decidido em 2026-12-10, APP-P-09) | proposto |
-| RF-APP-DADOS-003 | Sem conexão: a tela continua legível | INI-P-05; ADR-0042; (decidido em 2026-12-10, APP-P-10) | proposto |
-| RF-APP-DADOS-004 | Sem conexão: ações da família ficam indisponíveis | INI-P-05; ADR-0042 | proposto |
-| RF-APP-DADOS-005 | Preferências e trabalho em andamento sem conexão | ADR-0042; ADR-0038 (PR 14) | proposto |
+| RF-APP-DADOS-001 | Abrir com o que está guardado e atualizar sozinho | INI-P-05 (r01 do `07-inicio`); ADR-0042; `RNF-DISP-007` | aprovado |
+| RF-APP-DADOS-002 | Puxar para atualizar | revisão r02 do `00-compartilhado` (ADR-0042); (decidido em 2026-12-10, APP-P-09) | aprovado |
+| RF-APP-DADOS-003 | Sem conexão: a tela continua legível | INI-P-05; ADR-0042; (decidido em 2026-12-10, APP-P-10) | aprovado |
+| RF-APP-DADOS-004 | Sem conexão: ações da família ficam indisponíveis | INI-P-05; ADR-0042 | aprovado |
+| RF-APP-DADOS-005 | Preferências e trabalho em andamento sem conexão | ADR-0042; ADR-0038 (PR 14) | aprovado |
 
 ## Documentos
 
@@ -39,8 +40,8 @@ O pedido da r02 foi levar o puxar para atualizar a **todas as telas já definida
 
 | Módulo | Tela | Etapa hoje | O que muda |
 |---|---|---|---|
-| 01 | [Familia](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/README.md), [FamiliaAdaptativa](../../../../05-design/telas/2-em-revisao/identidade-e-familia/FamiliaAdaptativa/README.md) | aprovado | Puxar para atualizar a lista de membros; "Adicionar membro" indisponível sem conexão |
-| 01 | [PerfilAdulto](../../../../05-design/telas/2-em-revisao/identidade-e-familia/PerfilAdulto/README.md), [MembroPendente](../../../../05-design/telas/2-em-revisao/identidade-e-familia/MembroPendente/README.md), [Dependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/Dependente/README.md) | aprovado | Puxar para atualizar; ações (promover, remover, reenviar convite) indisponíveis sem conexão |
+| 01 | [Familia](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/README.md), [FamiliaAdaptativa](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md) | aprovado | Puxar para atualizar a lista de membros; "Adicionar membro" indisponível sem conexão |
+| 01 | [PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md), [MembroPendente](../../../../05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/README.md), [Dependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/Dependente/README.md) | aprovado | Puxar para atualizar; ações (promover, remover, reenviar convite) indisponíveis sem conexão |
 | 01 | [InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md) | aprovado | Puxar para atualizar os cartões; "Salvar metas" indisponível sem conexão |
 | 03 (PR 14) | TreinosPlano | em revisão | Puxar para atualizar o plano |
 | 03 (PR 14) | Objetivos, Progresso, AvaliacaoCorporal, BibliotecaExercicios, ResumoTreino | aprovado | Puxar para atualizar; registrar medida e criar objetivo indisponíveis sem conexão |

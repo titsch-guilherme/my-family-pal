@@ -1,7 +1,7 @@
 ---
 id: DS-COMP-TOPBAR
 status: aprovado
-deriva_de: [05-design/design-system/README, 05-design/_arquivo/0-prototipo-inicial/Main.dc.html, 05-design/telas/3-aprovado/identidade-e-familia/Familia/Familia.dc.html, 05-design/telas/2-em-revisao/identidade-e-familia/Convite/Convite.dc.html]
+deriva_de: [05-design/design-system/README, 05-design/_arquivo/0-prototipo-inicial/Main.dc.html, 05-design/telas/3-aprovado/identidade-e-familia/Familia/Familia.dc.html, 05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html]
 afeta: [app-android, app-ios, web-app, web-admin-app]
 atualizado: 2026-12-08
 aprovado_em: 2026-12-08

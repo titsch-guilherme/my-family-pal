@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-11T11:26:56",
+  "atualizado": "2026-12-11T11:48:57",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -175,13 +175,21 @@
           "decisao": "invalidado",
           "hash": "c282d0043fad2786",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r02 (d7122498 → c282d004)"
+        },
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c282d0043fad2786"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-10-r02",
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r04",
       "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "aprovação de 2026-12-10-r02 invalidada por alteração",
+      "feedback": "",
       "hash": "c282d0043fad2786"
     },
     "RF:RF-INI-RESUMO-001": {
@@ -204,14 +212,22 @@
           "decisao": "rejeitado",
           "feedback": "Definir regra do que é bom dia boa tarde e boa noite, baseado no horario local do usuário",
           "hash": "7053a8ebd549e37a"
+        },
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8e07b5107af6658e"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r04",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "Definir regra do que é bom dia boa tarde e boa noite, baseado no horario local do usuário",
-      "hash": "7053a8ebd549e37a"
+      "feedback": "",
+      "hash": "8e07b5107af6658e"
     },
     "RF:RF-INI-RESUMO-002": {
       "tipo": "RF",
@@ -270,13 +286,21 @@
           "decisao": "invalidado",
           "hash": "a76d31d6775fb94c",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r02 (567f8d89 → a76d31d6)"
+        },
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a76d31d6775fb94c"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-10-r02",
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r04",
       "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "aprovação de 2026-12-10-r02 invalidada por alteração",
+      "feedback": "",
       "hash": "a76d31d6775fb94c"
     },
     "RF:RF-INI-RESUMO-004": {
@@ -741,14 +765,43 @@
           "decisao": "rejeitado",
           "feedback": "seguir definiçao no ADR no 00-compartilhado",
           "hash": "39fe66232b401222"
+        },
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9a65e9cabe7b5052"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r04",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "seguir definiçao no ADR no 00-compartilhado",
-      "hash": "39fe66232b401222"
+      "feedback": "",
+      "hash": "9a65e9cabe7b5052"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "historico": [
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dd6ec2806665e71f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r04",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "dd6ec2806665e71f"
     }
   },
   "rodadas": [
@@ -782,7 +835,11 @@
       "rodada": "2026-12-11-r04",
       "gerada_em": "2026-12-11T11:26:56",
       "itens": 31,
-      "registrada_em": null
+      "registrada_em": "2026-12-11T11:48:57",
+      "revisor": "Guilherme",
+      "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [

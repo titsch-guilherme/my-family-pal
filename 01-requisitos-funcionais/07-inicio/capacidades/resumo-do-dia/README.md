@@ -21,9 +21,9 @@ Membro adulto.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-INI-RESUMO-001 | Saudação com o nome e a data | protótipo `Main`; saudação pelo horário local: revisão r02; avatar: (decidido em 2026-12-10, INI-P-06) | proposto |
+| RF-INI-RESUMO-001 | Saudação com o nome e a data | protótipo `Main`; saudação pelo horário local: revisão r02; avatar: (decidido em 2026-12-10, INI-P-06) | aprovado |
 | RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | protótipo `Main` (cardápio em rascunho); revisão r01 (decidido em 2026-12-10, INI-P-02); (decidido em 2026-12-10, INI-P-07) | aprovado |
-| RF-INI-RESUMO-003 | Próxima refeição da família | protótipo `Main`; `RF-ALI-CARDAPIO-011`; revisão r01 (decidido em 2026-12-10, INI-P-03); (decidido em 2026-12-10, INI-P-08) | proposto |
+| RF-INI-RESUMO-003 | Próxima refeição da família | protótipo `Main`; `RF-ALI-CARDAPIO-011`; revisão r01 (decidido em 2026-12-10, INI-P-03); (decidido em 2026-12-10, INI-P-08) | aprovado |
 | RF-INI-RESUMO-004 | Próximo treino de quem está usando | protótipo `Main`; `RF-SAU-TREINO-006` | aprovado |
 | RF-INI-RESUMO-005 | Atalho para o assistente | protótipo `Main`; `Composer --entry` | aprovado |
 | RF-INI-RESUMO-006 | Sem módulos "em breve" no app | protótipo `Main` ("Módulos da família"); (decidido em 2026-12-10, INI-P-04) | aprovado |

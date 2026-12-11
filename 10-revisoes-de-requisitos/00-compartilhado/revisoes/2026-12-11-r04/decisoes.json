@@ -1,0 +1,83 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-11-r04",
+  "gerado_em": "2026-12-11T11:26:56",
+  "exportado_em": "2026-12-11T16:42:45.092Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "MOD:00-compartilhado": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "29807c3fe45c7c48",
+      "tipo": "MOD",
+      "id": "MOD-APP",
+      "titulo": "00-compartilhado"
+    },
+    "CAP:dados-e-conexao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3049de056df69634",
+      "tipo": "CAP",
+      "id": "CAP-APP-DADOS",
+      "titulo": "dados-e-conexao"
+    },
+    "RF:RF-APP-DADOS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "def6c0b3ad0549ef",
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-001",
+      "titulo": "Abrir com o que está guardado e atualizar sozinho"
+    },
+    "RF:RF-APP-DADOS-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "443f9b4de2d3856d",
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-002",
+      "titulo": "Puxar para atualizar"
+    },
+    "RF:RF-APP-DADOS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "326ab0a489740e6d",
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-003",
+      "titulo": "Sem conexão: a tela continua legível"
+    },
+    "RF:RF-APP-DADOS-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f05e0727c32ab673",
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-004",
+      "titulo": "Sem conexão: ações da família ficam indisponíveis"
+    },
+    "RF:RF-APP-DADOS-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "99b73486fa33a773",
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-005",
+      "titulo": "Preferências e trabalho em andamento sem conexão"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dd6ec2806665e71f",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ADR:ADR-0042": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9a65e9cabe7b5052",
+      "tipo": "ADR",
+      "id": "ADR-0042",
+      "titulo": "Offline first para exibir, online first para agir"
+    }
+  }
+}

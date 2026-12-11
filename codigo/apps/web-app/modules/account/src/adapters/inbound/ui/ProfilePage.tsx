@@ -1,6 +1,6 @@
 // `/account/profile`: with a family, the profile is the member profile of the family module; without one,
 // this screen keeps "Sair da conta" (RF-IDF-AUTH-008) and "Excluir conta" (RF-IDF-AUTH-010) reachable.
-// Layout: PerfilAdulto, state `semFamilia` (05-design/telas/2-em-revisao/identidade-e-familia/PerfilAdulto).
+// Layout: PerfilAdulto, state `semFamilia` (05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto).
 import { Avatar, Banner, Button, Card, Dialog, ProgressBar, Screen, TopBar, avatarToneFor, iconButtonClass } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';

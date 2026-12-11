@@ -211,7 +211,7 @@ class Component extends DCLogic {
           actions: [btn('mfp-button--primary', 'Gerar novo convite', '../Compartilhar/Compartilhar.dc.html?state=nativo'), btn('mfp-button--outline', 'Corrigir nome', '../MembroPendente/MembroPendente.dc.html?state=corrigirNome'), btn('mfp-button--danger', 'Cancelar convite', '../MembroPendente/MembroPendente.dc.html?state=cancelar')] } },
       { id: 'lia', init: 'L', tone: 4, name: 'Lia', meta: 'Menor de idade · gerenciado por você', ...kid,
         detail: { title: 'Lia', isDependent: true, facts: [{ k: 'Conta Google', v: 'Sem conta (opcional)' }],
-          actions: [btn('mfp-button--primary', 'Compartilhar convite de vínculo', '../Compartilhar/Compartilhar.dc.html?state=nativo'), btn('mfp-button--outline', 'Editar nome', '../../../3-aprovado/identidade-e-familia/Dependente/Dependente.dc.html?state=editarNome'), btn('mfp-button--danger', 'Remover da família', '../../../3-aprovado/identidade-e-familia/Dependente/Dependente.dc.html?state=confirmarRemover')] } }
+          actions: [btn('mfp-button--primary', 'Compartilhar convite de vínculo', '../Compartilhar/Compartilhar.dc.html?state=nativo'), btn('mfp-button--outline', 'Editar nome', '../Dependente/Dependente.dc.html?state=editarNome'), btn('mfp-button--danger', 'Remover da família', '../Dependente/Dependente.dc.html?state=confirmarRemover')] } }
     ];
     const pick = (id) => () => this.setState({ sel: id, pane: 'detail' });
     const members = M.map((m) => ({ ...m, avatar: av(m.tone), current: m.id === sel ? 'true' : 'false', pick: pick(m.id) }));
