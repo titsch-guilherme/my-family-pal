@@ -1,5 +1,5 @@
 {
-  "descricao": "O que capturar para provar visualmente o módulo 01. `tela` = nome da tela em 05-design/telas; `estado` = estado do protótipo; `rfs`/`criterios` ligam a captura ao RF e ao cenário. `web` é executado pelo capturar-web.cjs; `como_chegar` orienta a captura no Android e no iOS (capturar-dispositivo.sh). Dados sempre sintéticos. `estado_movel`: estado do protótipo a comparar nos apps quando difere do web. `design_por_plataforma`: `{ \"web\" | \"and\" | \"ios\": { \"estado\", \"tela\"? } }`, estado (ou tela) do protótipo para uma plataforma, só onde o sistema impõe algo que o app não controla (folha de compartilhar nativa, teclado, voltar) ou o produto decidiu diferente por plataforma; sem entrada vale o protótipo único (decisão do responsável em 2026-12-11). Precedência: `design_por_tamanho` > `design_por_plataforma` > `estado_movel`/`estado`. `design_por_tamanho`: noutro tamanho a tela segue outro protótipo aprovado (`tela`, `estado`); `navegacao` descarta a navegação das duas imagens quando o protótipo desenha outra que a do 00-compartilhado (decisão de 2026-12-11: Família e perfis no tablet e no web seguem o FamiliaAdaptativa, lista-detalhe; diálogos sobre a lista-detalhe não têm protótipo e ficam provados no compact).",
+  "descricao": "O que capturar para provar visualmente o módulo 01. `tela` = nome da tela em 05-design/telas; `estado` = estado do protótipo; `rfs`/`criterios` ligam a captura ao RF e ao cenário. `web` é executado pelo capturar-web.cjs; `como_chegar` orienta a captura no Android e no iOS (capturar-dispositivo.sh). Dados sempre sintéticos. `estado_movel`: estado do protótipo a comparar nos apps quando difere do web. `design_por_plataforma`: `{ \"web\" | \"and\" | \"ios\": { \"estado\", \"tela\"?, \"origem\"? } }` (`origem` limita a um tipo de captura, ex.: `maestro`), estado (ou tela) do protótipo para uma plataforma, só onde o sistema impõe algo que o app não controla (folha de compartilhar nativa, teclado, voltar) ou o produto decidiu diferente por plataforma; sem entrada vale o protótipo único (decisão do responsável em 2026-12-11). Precedência: `design_por_tamanho` > `design_por_plataforma` > `estado_movel`/`estado`. `so_evidencia`: plataformas em que a captura só prova o fluxo, sem nota de aderência e sem bloquear o gate (folha de compartilhar do sistema, decisão de 2026-12-11). `design_por_tamanho`: noutro tamanho a tela segue outro protótipo aprovado (`tela`, `estado`); `navegacao` descarta a navegação das duas imagens quando o protótipo desenha outra que a do 00-compartilhado (decisão de 2026-12-11: Família e perfis no tablet e no web seguem o FamiliaAdaptativa, lista-detalhe; diálogos sobre a lista-detalhe não têm protótipo e ficam provados no compact).",
   "capturas": [
     {
       "id": "familia-admin",
@@ -163,7 +163,11 @@
         ]
       },
       "como_chegar": "Família → Adicionar membro → nome → Compartilhar convite (gravar a folha nativa)",
-      "estado_movel": "nativo"
+      "estado_movel": "nativo",
+      "so_evidencia": [
+        "and",
+        "ios"
+      ]
     },
     {
       "id": "membro-adulto",
@@ -462,7 +466,17 @@
           }
         ]
       },
-      "como_chegar": "Abrir o link de convite do seed (deep link)"
+      "como_chegar": "Abrir o link de convite do seed (deep link)",
+      "design_por_plataforma": {
+        "and": {
+          "estado": "validoConectado",
+          "origem": "maestro"
+        },
+        "ios": {
+          "estado": "validoConectado",
+          "origem": "maestro"
+        }
+      }
     },
     {
       "id": "aceitar-convite-fluxo",
@@ -597,7 +611,15 @@
           }
         ]
       },
-      "como_chegar": "Seu perfil → Excluir conta"
+      "como_chegar": "Seu perfil → Excluir conta",
+      "design_por_plataforma": {
+        "and": {
+          "estado": "confirmarExcluirContaUltimoAdmin"
+        },
+        "ios": {
+          "estado": "confirmarExcluirContaUltimoAdmin"
+        }
+      }
     },
     {
       "id": "sair-conta",

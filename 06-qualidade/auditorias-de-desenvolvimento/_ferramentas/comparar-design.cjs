@@ -216,6 +216,8 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
     const item = rot.find((r) => r.id === c.roteiro);
     const impl = path.join(pasta, '_local/midia', c.arquivo);
     if (!item || !fs.existsSync(impl)) continue;
+    // `so_evidencia`: nessa plataforma a captura só prova o fluxo, sem nota (ex.: folha de compartilhar do sistema).
+    if ((item.so_evidencia || []).includes(c.plataforma)) { resultado.delete(c.arquivo); continue; }
     const tamanho = TAMANHOS[c.tamanho] ? c.tamanho : 'compact';
     // `design_por_tamanho`: noutro tamanho a tela segue outro protótipo aprovado (ex.: a lista-detalhe do
     // FamiliaAdaptativa em expanded/large); `navegacao` = largura da navegação no protótipo e na implementação,
@@ -225,7 +227,9 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
     // diferente por plataforma. Chaves: web, and (ou android), ios. Sem entrada, vale o protótipo único.
     // Precedência: design_por_tamanho > design_por_plataforma > estado_movel/estado do item.
     const dpp = item.design_por_plataforma || {};
-    const daPlat = dpp[c.plataforma] || (c.plataforma === 'and' ? dpp.android : null) || {};
+    // `origem` (opcional) limita a entrada a um tipo de captura (ex.: só as do Maestro, que abrem o app com sessão).
+    const dp0 = dpp[c.plataforma] || (c.plataforma === 'and' ? dpp.android : null) || {};
+    const daPlat = !dp0.origem || dp0.origem === c.origem ? dp0 : {};
     const outro = (item.design_por_tamanho || {})[tamanho] || {};
     const tela = outro.tela || daPlat.tela || item.tela;
     const estado = outro.estado ?? daPlat.estado ?? ((c.plataforma !== 'web' && item.estado_movel) || item.estado || '');

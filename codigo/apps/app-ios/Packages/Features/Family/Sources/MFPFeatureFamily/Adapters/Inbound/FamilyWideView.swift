@@ -53,7 +53,6 @@ struct FamilyWideView: View {
     /// Modelos já carregados (testes de captura); no app são criados ao escolher.
     var member: MemberModel? = nil
     var add: AddMemberModel? = nil
-    @State private var renaming = false
     /// Modelo do membro aberto e do formulário em uso (um por vez; o formulário recomeça a cada "Adicionar membro").
     @State private var cache = Models()
     final class Models { var member: MemberModel?; var add: AddMemberModel? }
@@ -119,14 +118,9 @@ struct FamilyWideView: View {
                 }
             }
         }
-        .mfpTopBar(T.familyTitle, overline: list.state.value?.family.name, large: true, back: false) {
-            if list.state.value?.viewer.isAdmin == true {
-                MfpIconButton(T.familyRename, glyph: MfpGlyph.edit) { renaming = true }
-            }
-        }
-        .nameDialog(T.familyRenameTitle, isPresented: $renaming, initial: list.state.value?.family.name ?? "", help: T.familyRenameHelp) { name in
-            await list.rename(name)
-        }
+        // Sem o lápis de renomear: a lista-detalhe segue o FamiliaAdaptativa, que não o desenha (decisão do responsável
+        // em 2026-12-11). Renomear continua na Família em coluna (celular e foldable).
+        .mfpTopBar(T.familyTitle, overline: list.state.value?.family.name, large: true, back: false)
     }
 
     // MARK: Adicionar membro

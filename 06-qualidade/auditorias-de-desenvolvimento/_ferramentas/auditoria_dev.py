@@ -494,7 +494,10 @@ def coletar(mod: str) -> dict:
                        "detalhe": (f"{len(caps)} captura(s)" + (f"; faltam: {', '.join(faltando[:6])}" + ("…" if len(faltando) > 6 else "") if faltando else ""))})
 
         # 9. Aderência ao design (protótipo aprovado × captura da implementação)
-        imgs = [c for c in caps if c["tipo"] == "imagem" and c.get("roteiro")]
+        # `so_evidencia` no item do roteiro: nessas plataformas a captura prova o fluxo, sem nota de aderência (ex.: a
+        # folha de compartilhar do sistema, que o app não desenha; decisão do responsável em 2026-12-11).
+        so_ev = {(i["id"], p) for i in rot.get("capturas", []) for p in i.get("so_evidencia", [])}
+        imgs = [c for c in caps if c["tipo"] == "imagem" and c.get("roteiro") and (c["roteiro"], c["plataforma"]) not in so_ev]
         comps_d = [comp_por_arq[c["arquivo"]] for c in imgs if c["arquivo"] in comp_por_arq]
         abaixo = [x for x in comps_d if x["status"] == "abaixo"]
         sem_cmp = [c["arquivo"] for c in imgs if c["arquivo"] not in comp_por_arq]
@@ -1047,7 +1050,7 @@ def cmd_gate(a) -> None:
                 elif all(mudou_desde(c.get("sha", ""), RAIZ_PLAT[plat]) for c in cs):
                     bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) é de antes da última mudança no app")
                 else:
-                    imgs = [c for c in cs if c["tipo"] == "imagem"]
+                    imgs = [] if plat in item.get("so_evidencia", []) else [c for c in cs if c["tipo"] == "imagem"]
                     cmp = [cmp_g[c["arquivo"]] for c in imgs if c["arquivo"] in cmp_g]
                     if imgs and not cmp:
                         bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) sem comparação com o protótipo (`comparar-design.cjs`)")

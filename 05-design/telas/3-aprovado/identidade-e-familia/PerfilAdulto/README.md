@@ -7,6 +7,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/id
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-11
 aprovado_em: 2026-12-08
+reaprovar: "2026-12-11: estado confirmarExcluirContaUltimoAdmin acrescentado (decisão do responsável, rodada da auditoria do iOS); entra na próxima revisão"
 ---
 
 # 7. Perfil de adulto (de outro e o próprio)
@@ -15,7 +16,7 @@ Protótipo: [`PerfilAdulto.dc.html`](PerfilAdulto.dc.html) (abrir por um servido
 
 | | |
 |---|---|
-| Estados (`?state=`) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `confirmarExcluirConta`, `confirmarExcluirContaUnico` (único administrador ou adulto: a família deixa de existir), `editarNome` |
+| Estados (`?state=`) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `confirmarExcluirConta`, `confirmarExcluirContaUnico` (único administrador ou adulto: a família deixa de existir), `confirmarExcluirContaUltimoAdmin` (mesmo diálogo a partir de `proprioUltimoAdmin`, com outro adulto na família; acrescentado em 2026-12-11, **a reaprovar**), `editarNome` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): coluna centralizada de até 720 px com NavigationRail a partir do foldable; em tablet e web, o mesmo conteúdo aparece no painel de detalhe da [FamiliaAdaptativa](../FamiliaAdaptativa/README.md) (estados `guilherme`, `marina`) |
 | Requisitos | RF-IDF-FAMILIA-004 a -006, -008; RF-IDF-MEMBRO-008 a -010; RF-IDF-AUTH-008, RF-IDF-AUTH-010; PQ-030 |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md) |
