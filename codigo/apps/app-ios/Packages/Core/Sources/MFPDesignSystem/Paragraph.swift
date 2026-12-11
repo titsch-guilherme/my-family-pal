@@ -60,7 +60,8 @@ public struct MfpParagraph: UIViewRepresentable {
 
     public func updateUIView(_ label: UILabel, context: Context) {
         let font = self.font
-        let line = (font.pointSize * lineHeight).rounded(.toNearestOrAwayFromZero)
+        // Altura de linha fracionária, como o navegador (30 × 1,15 = 34,5, sem arredondar).
+        let line = font.pointSize * lineHeight
         let paragraph = NSMutableParagraphStyle()
         paragraph.lineBreakStrategy = []
         paragraph.lineBreakMode = .byWordWrapping
@@ -79,7 +80,10 @@ public struct MfpParagraph: UIViewRepresentable {
     public func sizeThatFits(_ proposal: ProposedViewSize, uiView: UILabel, context: Context) -> CGSize? {
         let width = proposal.width ?? .greatestFiniteMagnitude
         let fit = uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
-        return CGSize(width: proposal.width ?? ceil(fit.width), height: ceil(fit.height))
+        // A altura é linhas × altura de linha exata: o UILabel arredonda para cima, o CSS não.
+        let line = font.pointSize * lineHeight
+        let lines = max(1, (fit.height / line).rounded())
+        return CGSize(width: proposal.width ?? ceil(fit.width), height: lines * line)
     }
 }
 #else

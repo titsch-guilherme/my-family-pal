@@ -119,7 +119,8 @@ public struct MfpLegalNotice: View {
 
     public var body: some View {
         Text(attributed)
-            .font(small ? MfpFont.caption.weight(.regular) : MfpFont.bodySm)
+            // mfp-text-caption é 12 pt peso 500 (medium), como MfpFont.caption.
+            .font(small ? MfpFont.caption : MfpFont.bodySm)
             // mfp-text-caption / body-sm com altura de linha 1,5 (12 → 18 pt; 14 → 21 pt).
             .mfpLineHeight(1.5, size: small ? 12 : 14)
             .foregroundStyle(MfpColor.textSecondary)
