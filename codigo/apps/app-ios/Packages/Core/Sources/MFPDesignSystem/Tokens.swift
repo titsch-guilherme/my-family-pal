@@ -138,6 +138,8 @@ public enum MfpFont {
 
     /// Altura de linha natural da DM Sans (ascendente 992 + descendente 310, sem lineGap, em 1000 unidades).
     public static let sansNaturalLineHeight: CGFloat = 1.302
+    /// Altura de linha natural da Fraunces (ascendente 1956 + descendente 510, sem lineGap, em 2000 unidades).
+    public static let serifNaturalLineHeight: CGFloat = 1.233
 
     /// DM Sans no tamanho do token, escalado pelo estilo de texto (pesos empacotados: 400, 500 e 700).
     public static func sans(_ size: CGFloat, _ style: Font.TextStyle, _ weight: Font.Weight = .regular) -> Font {
@@ -198,8 +200,10 @@ public enum MfpFont {
 public extension View {
     /// `line-height` do CSS para um texto em DM Sans de `size` pt: o espaço a mais vai entre as linhas e, pela metade,
     /// em cima e embaixo da primeira e da última (a meia entrelinha do navegador), que o `lineSpacing` sozinho não põe.
-    func mfpLineHeight(_ ratio: CGFloat, size: CGFloat) -> some View {
-        let extra = max(0, size * (ratio - MfpFont.sansNaturalLineHeight))
-        return lineSpacing(extra).padding(.vertical, extra / 2)
+    /// Com `serif`, mede pela Fraunces; quando o CSS pede menos que a altura natural (títulos 1.15–1.2), a caixa encolhe
+    /// como no navegador (meia entrelinha negativa).
+    func mfpLineHeight(_ ratio: CGFloat, size: CGFloat, serif: Bool = false) -> some View {
+        let extra = size * (ratio - (serif ? MfpFont.serifNaturalLineHeight : MfpFont.sansNaturalLineHeight))
+        return lineSpacing(max(0, extra)).padding(.vertical, extra / 2)
     }
 }

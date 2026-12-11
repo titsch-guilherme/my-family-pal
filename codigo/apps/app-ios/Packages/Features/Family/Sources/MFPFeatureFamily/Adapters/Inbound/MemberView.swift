@@ -20,7 +20,8 @@ struct MemberView: View {
             if pane {
                 ScrollView {
                     VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                        Text(title).font(MfpFont.h2).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+                        Text(title).font(MfpFont.h2).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.2, size: 22, serif: true)
+                            .accessibilityAddTraits(.isHeader)
                         content
                     }
                     .frame(maxWidth: 1040, alignment: .leading)
@@ -101,7 +102,8 @@ struct MemberView: View {
           VStack(alignment: .leading, spacing: MfpSpace.s4) {
             HStack(spacing: MfpSpace.s3) {
                 MfpAvatar(c.member.displayName, tone: MfpAvatar.tone(for: c.member.memberId), size: .large)
-                VStack(alignment: .leading, spacing: 2) {
+                // Título e meta em blocos seguidos, sem vão (spans display:block do protótipo).
+                VStack(alignment: .leading, spacing: 0) {
                     Text(name).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary)
                     Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.bodySm)
                         .foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)

@@ -85,7 +85,7 @@ struct FamilyWideView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     if list.state.value?.viewer.isAdmin == true {
-                        Text(T.familyAdminHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+                        Text(T.familyAdminHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
                     }
                     rows(newMember: false)
                 }

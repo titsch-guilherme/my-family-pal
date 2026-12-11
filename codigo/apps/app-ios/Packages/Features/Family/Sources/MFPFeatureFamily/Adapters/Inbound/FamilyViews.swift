@@ -25,7 +25,7 @@ struct FamilyListView: View {
                 // blocks; "Adicionar membro" anchored in the ActionDock.
                 MfpScreen(maxWidth: 560, spacing: MfpSpace.s3) {
                     if data.viewer.isAdmin {
-                        Text(T.familyAdminHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+                        Text(T.familyAdminHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
                     }
                     VStack(spacing: MfpSpace.s2) {
                         ForEach(data.members) { member in

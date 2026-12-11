@@ -218,6 +218,7 @@ public struct MfpTopBar<Actions: View>: View {
                     .font(large ? MfpFont.h1 : MfpFont.h2)
                     .foregroundStyle(MfpColor.textPrimary)
                     .lineLimit(large ? 2 : 1)
+                    .mfpLineHeight(large ? 1.15 : 1.2, size: large ? 28 : 22, serif: true)
                     .accessibilityAddTraits(.isHeader)
                 if let subtitle { Text(subtitle).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary).padding(.top, 2) }
             }
