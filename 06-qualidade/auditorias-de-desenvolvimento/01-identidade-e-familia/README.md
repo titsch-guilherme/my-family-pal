@@ -11,7 +11,7 @@ Gerado por `auditoria_dev.py auditar 01-identidade-e-familia` (não edite à mã
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-11 | `30cf931b` | 0/44 | 57/116 | 338 | [2026-12-11-auditoria-dev.html](2026-12-11-auditoria-dev.html) |
+| 2026-12-11 | `cce1210e` | 0/44 | 57/116 | 338 | [2026-12-11-auditoria-dev.html](2026-12-11-auditoria-dev.html) |
 | 2026-12-10 | `8aa28f7f` | 0/44 | 57/116 | 344 | [2026-12-10-auditoria-dev.html](2026-12-10-auditoria-dev.html) |
 
 Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), `historico.json`. Mídias e XML de testes ficam em `_local/` (fora do git; ADR-0043).
