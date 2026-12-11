@@ -4,7 +4,7 @@ status: aprovado
 aprovado_em: 2026-12-10   # revisão r02
 deriva_de: [01-requisitos-funcionais/07-inicio, 05-design/_arquivo/0-prototipo-inicial/Main.dc.html]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # resumo-do-dia
@@ -21,7 +21,7 @@ Membro adulto.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-INI-RESUMO-001 | Saudação com o nome e a data | protótipo `Main`; saudação pelo horário local: revisão r02; avatar: (decidido em 2026-12-10, INI-P-06) | proposto |
+| RF-INI-RESUMO-001 | Saudação com o nome e a data | protótipo `Main`; saudação pelo horário local: revisão r02; avatar: (decidido em 2026-12-10, INI-P-06) | aprovado |
 | RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | protótipo `Main` (cardápio em rascunho); revisão r01 (decidido em 2026-12-10, INI-P-02); (decidido em 2026-12-10, INI-P-07) | aprovado |
 | RF-INI-RESUMO-003 | Próxima refeição da família | protótipo `Main`; `RF-ALI-CARDAPIO-011`; revisão r01 (decidido em 2026-12-10, INI-P-03); (decidido em 2026-12-10, INI-P-08) | aprovado |
 | RF-INI-RESUMO-004 | Próximo treino de quem está usando | protótipo `Main`; `RF-SAU-TREINO-006` | aprovado |
