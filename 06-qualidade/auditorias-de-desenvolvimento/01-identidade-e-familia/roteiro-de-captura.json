@@ -71,7 +71,7 @@
     {
       "id": "adicionar-membro",
       "tela": "Convite",
-      "estado": "vazio",
+      "estado": "vazioWeb",
       "rfs": [
         "RF-IDF-CONVITE-001"
       ],
@@ -84,7 +84,8 @@
       "web": {
         "rota": "family/add"
       },
-      "como_chegar": "Família → Adicionar membro"
+      "como_chegar": "Família → Adicionar membro",
+      "estado_movel": "vazio"
     },
     {
       "id": "adicionar-dependente",

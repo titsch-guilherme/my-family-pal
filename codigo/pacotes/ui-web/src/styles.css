@@ -111,3 +111,6 @@ body,
 
 /* Reinforced confirmation: list of what changes (the `proto-consequences` of the approved prototypes). */
 .mfp-dialog__consequences { margin: 0; padding-left: 20px; font: 400 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-primary); display: flex; flex-direction: column; gap: 4px; }
+
+/* Compartilhar convite (web): diálogo mais largo, como o protótipo Compartilhar (share-dialog). */
+.mfp-dialog.mfp-share-dialog { width: min(480px, calc(100% - 32px)); }

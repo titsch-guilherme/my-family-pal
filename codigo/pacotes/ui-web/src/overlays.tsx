@@ -122,10 +122,12 @@ export interface DialogProps {
   readonly danger?: boolean;
   /** What changes, one item per line (`mfp-dialog__consequences`), after the body. */
   readonly consequences?: ReadonlyArray<ReactNode>;
+  /** Extra class on `.mfp-dialog`, for a screen-specific width (e.g. the share dialog). */
+  readonly className?: string;
   readonly children?: ReactNode;
 }
 
-export function Dialog({ open, title, body, onClose, actions, alert = true, dismissible = true, danger, consequences, children }: DialogProps) {
+export function Dialog({ open, title, body, onClose, actions, alert = true, dismissible = true, danger, consequences, className, children }: DialogProps) {
   const titleId = useId();
   const bodyId = useId();
   const ref = useModal(open, onClose, dismissible);
@@ -134,7 +136,7 @@ export function Dialog({ open, title, body, onClose, actions, alert = true, dism
     <div className="mfp-scrim" style={{ zIndex: 30, display: 'grid', placeItems: 'center' }} onClick={(e) => e.target === e.currentTarget && dismissible && onClose()}>
       <section
         ref={ref}
-        className="mfp-dialog"
+        className={className ? `mfp-dialog ${className}` : 'mfp-dialog'}
         role={alert ? 'alertdialog' : 'dialog'}
         aria-modal="true"
         aria-labelledby={titleId}

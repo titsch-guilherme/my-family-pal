@@ -5484,8 +5484,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:38",
+      "sha": "416e9da",
+      "capturado_em": "2026-12-11T04:48:31",
       "origem": "playwright"
     },
     {
@@ -5505,8 +5505,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:38",
+      "sha": "416e9da",
+      "capturado_em": "2026-12-11T04:48:31",
       "origem": "playwright"
     },
     {
@@ -5526,8 +5526,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:43",
+      "sha": "416e9da",
+      "capturado_em": "2026-12-11T04:48:18",
       "origem": "playwright"
     },
     {
@@ -5547,8 +5547,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:43",
+      "sha": "416e9da",
+      "capturado_em": "2026-12-11T04:48:18",
       "origem": "playwright"
     },
     {
@@ -6688,5 +6688,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-11T04:32:58"
+  "atualizado": "2026-12-11T04:48:31"
 }

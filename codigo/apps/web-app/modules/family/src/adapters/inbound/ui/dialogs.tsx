@@ -165,6 +165,7 @@ export function ShareInviteDialog(props: {
       open={props.open}
       alert={false}
       title={props.title ?? t.share.title}
+      className="mfp-share-dialog"
       body={props.url ? t.share.body(props.name, props.validityDays ?? 7) : t.share.unknownLink}
       onClose={props.onClose}
       actions={

@@ -121,6 +121,7 @@
                   <sc-for list="{{d.actions}}" as="a"><a class="{{a.cls}}" href="{{a.href}}">{{a.label}}</a></sc-for>
                 </div>
                 <sc-if value="{{d.privacy}}"><p class="mfp-text-caption mfp-text-secondary">{{d.privacy}}</p></sc-if>
+                <sc-if value="{{d.prefs}}"><a class="mfp-list-item mfp-card" href="#personalizar-navegacao"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></sc-if>
               </div>
             </sc-if>
             <sc-if value="{{noSel}}">
@@ -203,7 +204,7 @@ class Component extends DCLogic {
           actions: [btn('mfp-button--secondary', 'Tornar administrador', '../PerfilAdulto/PerfilAdulto.dc.html?state=confirmarPromover'), btn('mfp-button--danger', 'Remover da família', '../PerfilAdulto/PerfilAdulto.dc.html?state=confirmarRemover')],
           privacy: 'Metas, objetivos, progresso e treinos de Marina não aparecem para outros adultos.' } },
       { id: 'pedro', init: 'P', tone: 3, name: 'Pedro', meta: 'Convite compartilhado · aguardando', ...wait,
-        detail: { title: 'Pedro', facts: [{ k: 'Situação', v: 'Compartilhado em 6 de dezembro · vale até 13 de dezembro' }, { k: 'Link', v: 'my-family-pal.com/invite/k7Q2xR…' }],
+        detail: { title: 'Pedro', facts: [{ k: 'Situação', v: 'Vale até 13 de dezembro' }, { k: 'Link', v: 'enviado no convite (por segurança, não fica guardado)' }],
           actions: [btn('mfp-button--primary', 'Compartilhar convite', '../Compartilhar/Compartilhar.dc.html?state=nativo'), btn('mfp-button--outline', 'Corrigir nome', '../MembroPendente/MembroPendente.dc.html?state=corrigirNome'), btn('mfp-button--danger', 'Cancelar convite', '../MembroPendente/MembroPendente.dc.html?state=cancelar')] } },
       { id: 'ana', init: 'A', tone: 2, name: 'Ana', meta: 'Convite expirado · gere um novo', ...wait,
         detail: { title: 'Ana', hasBanner: true, facts: [{ k: 'Situação', v: 'Expirou em 5 de dezembro' }],
@@ -218,7 +219,7 @@ class Component extends DCLogic {
     const d = cur ? {
       title: cur.detail.title, avatar: av(cur.tone, 'lg'), init: cur.init, name: cur.name, meta: cur.meta, badge: cur.badge, chip: cur.chip,
       facts: cur.detail.facts, hasBanner: !!cur.detail.hasBanner, isDependent: !!cur.detail.isDependent,
-      actions: cur.detail.actions, privacy: cur.detail.privacy || ''
+      actions: cur.detail.actions, privacy: cur.detail.privacy || '', prefs: cur.id === 'guilherme'
     } : { facts: [], actions: [] };
     const states = [['nenhum', 'Nenhum membro aberto']].concat(M.map((m) => [m.id, m.name])).map(([id, label]) => ({ id, label }));
     return {
