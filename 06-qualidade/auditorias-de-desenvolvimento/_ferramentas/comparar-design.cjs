@@ -39,7 +39,7 @@ const APARELHOS = {
   '1320x2868': { nome: 'iPhone 17 Pro Max / 18 Pro Max', escala: 3, largura: 440, altura: 956, topo: 62, base: 34 },
   '1179x2556': { nome: 'iPhone 15 / 16 / 17', escala: 3, largura: 393, altura: 852, topo: 59, base: 34 },
   '1170x2532': { nome: 'iPhone 12 a 14', escala: 3, largura: 390, altura: 844, topo: 47, base: 34 },
-  '1080x2424': { nome: 'Pixel 9 (420 dpi)', escala: 2.625, largura: 411, altura: 923, topo: 48, base: 20 },
+  '1080x2424': { nome: 'Pixel 9 (420 dpi; emulador sdk_gphone64, barras medidas no dumpsys)', escala: 2.625, largura: 411, altura: 923, topo: 54, base: 24 },
 };
 function tamanhoPng(arq) { const b = fs.readFileSync(arq); return [b.readUInt32BE(16), b.readUInt32BE(20)]; }
 const ETAPAS = ['3-aprovado', '2-em-revisao', '1-rascunho'];
