@@ -157,11 +157,11 @@ class FamilyScreenshotTest(private val v: Variante) {
         val casos = listOf(
             Caso(listOf("RF-IDF-FAMILIA-002", "RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005"), "familia-admin", ::familia, destino = true),
             Caso(listOf("RF-IDF-FAMILIA-003"), "familia-renomear", ::familia, { onNodeWithContentDescription("Renomear a família").performClick() }, destino = true),
-            Caso(listOf("RF-IDF-CONVITE-001"), "adicionar-membro", ::adicionar),
+            Caso(listOf("RF-IDF-CONVITE-001"), "adicionar-membro", ::adicionar, detalhe = true),
             Caso(listOf("RF-IDF-MEMBRO-001", "RF-IDF-CONVITE-001"), "adicionar-dependente", ::adicionar, {
                 onNodeWithText("Como a família vai ver").performTextInput("Teo")
                 onNodeWithText("É dependente").performClick()
-            }),
+            }, detalhe = true),
             Caso(listOf("RF-IDF-MEMBRO-008", "RF-IDF-MEMBRO-010", "RF-IDF-FAMILIA-004", "RF-IDF-FAMILIA-006"), "membro-adulto", membro("m-marina"), detalhe = true),
             Caso(listOf("RF-IDF-FAMILIA-004"), "promover-admin", membro("m-marina"), toque("Tornar administrador"), detalhe = true),
             Caso(listOf("RF-IDF-FAMILIA-006"), "remover-membro", membro("m-marina"), toque("Remover da família"), detalhe = true),

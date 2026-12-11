@@ -1,5 +1,12 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -163,12 +170,76 @@ fun AddMemberRoute(viewModel: AddMemberViewModel = hiltViewModel()) {
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.actionError.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
+    val family by viewModel.family.collectAsStateWithLifecycle()
     CollectEffects(viewModel.effect, snackbar, messageArg = { FamilyRules.normalizeName(form.name) })
+    // Expanded (≥ 840 dp): list-detail, the family on the left and the form on the right, without "back" (Convite).
+    val listDetail = LocalConfiguration.current.screenWidthDp >= 840
+    Row(Modifier.fillMaxSize()) {
+        if (listDetail) AddMemberListPane(family)
+        AddMemberForm(viewModel, form, busy, error, snackbar, back = !listDetail, modifier = Modifier.weight(1f))
+    }
+}
+
+/**
+ * List pane of the add-member list-detail (Convite, expanded): 360 dp with a line on the right, padding 8/16, the family
+ * name, its members (badge only when not active) and the selected "Novo membro" row with the dashed avatar.
+ */
+@Composable
+private fun AddMemberListPane(data: FamilyData?) {
+    val c = MfpTheme.colors
+    val label = stringResource(R.string.family_list_label)
+    Row(Modifier.fillMaxHeight()) {
+        Column(
+            Modifier
+                .width(359.dp)
+                .fillMaxHeight()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .semantics { contentDescription = label },
+        ) {
+            if (data != null) {
+                Text(data.family.name, Modifier.padding(vertical = 8.dp), style = MaterialTheme.typography.labelLarge, color = c.textSecondary)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    data.members.forEach { member ->
+                        val self = member.memberId == data.viewer.memberId
+                        MfpListItem(
+                            title = if (self) stringResource(R.string.common_you, member.displayName) else member.displayName,
+                            meta = memberMeta(member, data.viewer, data.invites),
+                            leading = { MfpAvatar(member.displayName, tone = avatarToneFor(member.memberId)) },
+                            trailing = if (member.status == MemberStatus.Active && member.kind == MemberKind.Adult) null else ({ StatusBadge(member) }),
+                        )
+                    }
+                    MfpListItem(
+                        title = stringResource(R.string.add_list_new_title),
+                        meta = stringResource(R.string.add_list_new_meta),
+                        leading = { MfpAvatar("", placeholder = true, placeholderText = "+") },
+                        selected = true,
+                    )
+                }
+            }
+        }
+        VerticalDivider(color = c.borderDefault)
+    }
+}
+
+@Composable
+private fun AddMemberForm(
+    viewModel: AddMemberViewModel,
+    form: AddMemberViewModel.Form,
+    busy: Boolean,
+    error: MfpError?,
+    snackbar: SnackbarHostState,
+    back: Boolean,
+    modifier: Modifier,
+) {
     FamilyFrame(
         title = stringResource(R.string.add_title),
+        modifier = modifier,
+        back = back,
         snackbar = snackbar,
         gap = 20.dp,
-        maxWidth = 560.dp,
+        // mfp-screen__body--form: 560 including its 24 dp padding, so a 512 dp column.
+        maxWidth = 512.dp,
         dock = {
             MfpActionDock {
                 MfpButton(

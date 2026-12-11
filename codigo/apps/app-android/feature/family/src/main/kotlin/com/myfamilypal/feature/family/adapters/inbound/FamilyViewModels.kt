@@ -326,7 +326,17 @@ class AddMemberViewModel @Inject constructor(useCases: FamilyUseCases, config: A
     private val _form = MutableStateFlow(Form())
     val form: StateFlow<Form> = _form.asStateFlow()
 
-    override fun refresh() = Unit
+    /** The family beside the form in expanded windows (list-detail, Convite); null while loading or on failure. */
+    private val _family = MutableStateFlow<FamilyData?>(null)
+    val family: StateFlow<FamilyData?> = _family.asStateFlow()
+
+    init {
+        refresh()
+    }
+
+    override fun refresh() {
+        viewModelScope.launch { (useCases.loadFamily() as? MfpResult.Success)?.let { _family.value = it.value } }
+    }
 
     fun setName(value: String) = _form.update { it.copy(name = value) }
     fun setDependent(value: Boolean) = _form.update { it.copy(dependent = value) }

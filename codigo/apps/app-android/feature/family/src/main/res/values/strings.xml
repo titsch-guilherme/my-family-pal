@@ -31,6 +31,7 @@
     <string name="family_meta_dependent_guardian">Minor · managed by you</string>
     <string name="family_meta_dependent">Minor</string>
     <string name="family_after_share">Invite ready for %1$s. Shows as Pending until accepted.</string>
+    <string name="family_list_label">Family members</string>
 
     <string name="create_hello">Hi, %1$s</string>
     <string name="create_title">Create your family</string>
@@ -58,6 +59,8 @@
     <string name="member_not_found">Member not found</string>
 
     <string name="add_title">Add member</string>
+    <string name="add_list_new_title">New member</string>
+    <string name="add_list_new_meta">Filling in on the right</string>
     <string name="add_placeholder">How the family will see them</string>
     <string name="add_dependent">Dependent</string>
     <string name="add_dependent_help">A minor; you manage the profile with full autonomy</string>

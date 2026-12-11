@@ -1318,6 +1318,7 @@
       "en-US": "Family members",
       "pt-BR": "Membros da família",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },
@@ -1541,6 +1542,20 @@
         "android:family",
         "ios:family",
         "web:family"
+      ]
+    },
+    "add.listNewTitle": {
+      "en-US": "New member",
+      "pt-BR": "Novo membro",
+      "destinos": [
+        "android:family"
+      ]
+    },
+    "add.listNewMeta": {
+      "en-US": "Filling in on the right",
+      "pt-BR": "Preenchendo à direita",
+      "destinos": [
+        "android:family"
       ]
     },
     "add.placeholder": {

@@ -1,5 +1,6 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.runtime.remember
@@ -155,20 +156,12 @@ fun MfpCheckbox(
                 .toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange)
                 .semantics { if (error != null) error(error) },
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Checkbox(
-                checked = checked,
-                onCheckedChange = null,
-                enabled = enabled,
-                colors = if (error != null) CheckboxDefaults.colors(uncheckedColor = c.dangerFg, checkedColor = c.dangerFg, checkmarkColor = c.bgSurface) else mfpCheckboxColors(),
-            )
-            Column(Modifier.weight(1f)) {
-                Text(label, style = MaterialTheme.typography.bodyLarge, color = if (enabled) c.textPrimary else c.textDisabled)
-                if (description != null) Text(description, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
-            }
+            MfpCheckboxBox(checked, enabled, error = error != null)
+            CheckboxText(label, description, enabled, bold = false)
         }
-        if (error != null) FieldError(error, Modifier.padding(start = 48.dp))
+        if (error != null) FieldError(error, Modifier.padding(start = 36.dp))
     }
 }
 
@@ -184,22 +177,51 @@ fun MfpCheckboxCard(
 ) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
+    // mfp-checkbox--card: 64 dp, padding 10/16 inside a 1.5 dp border (action-primary-bg when checked), 12 apart.
     Row(
         modifier
             .fillMaxWidth()
             .heightIn(min = 64.dp)
             .background(c.bgSurface, shape)
-            .border(if (checked) 1.5.dp else 1.dp, if (checked) c.actionPrimaryBg else c.borderDefault, shape)
+            .border(1.5.dp, if (checked) c.actionPrimaryBg else c.borderDefault, shape)
             .toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange)
-            .padding(12.dp),
+            .padding(horizontal = 17.5.dp, vertical = 11.5.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Checkbox(checked = checked, onCheckedChange = null, enabled = enabled, colors = mfpCheckboxColors())
-        Column(Modifier.weight(1f)) {
-            Text(label, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold), color = if (enabled) c.textPrimary else c.textDisabled)
-            if (description != null) Text(description, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
-        }
+        MfpCheckboxBox(checked, enabled)
+        CheckboxText(label, description, enabled, bold = true)
+    }
+}
+
+/** mfp-checkbox__box: 24 dp, 2 dp `border-control` border, radius 7, `bg-surface`; checked fills with the primary action. */
+@Composable
+private fun MfpCheckboxBox(checked: Boolean, enabled: Boolean, error: Boolean = false) {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(7.dp)
+    val fill = when {
+        !enabled -> c.bgSubtle
+        checked -> if (error) c.dangerFg else c.actionPrimaryBg
+        else -> c.bgSurface
+    }
+    val line = when {
+        !enabled -> c.borderStrong
+        error -> c.dangerFg
+        checked -> c.actionPrimaryBg
+        else -> c.borderControl
+    }
+    Box(Modifier.size(24.dp).background(fill, shape).border(2.dp, line, shape), contentAlignment = Alignment.Center) {
+        if (checked) Icon(MfpGlyphs.Check, contentDescription = null, tint = if (enabled) c.actionPrimaryFg else c.textDisabled, modifier = Modifier.size(16.dp))
+    }
+}
+
+/** mfp-checkbox__label 16/1.35 (700 in the card, 500 inline) and description 13/1.4 secondary. */
+@Composable
+private fun RowScope.CheckboxText(label: String, description: String?, enabled: Boolean, bold: Boolean) {
+    val c = MfpTheme.colors
+    Column(Modifier.weight(1f)) {
+        Text(label, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = if (bold) FontWeight.Bold else FontWeight.Medium, lineHeight = 21.6.sp), color = if (enabled) c.textPrimary else c.textDisabled)
+        if (description != null) Text(description, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = if (enabled) c.textSecondary else c.textDisabled)
     }
 }
 

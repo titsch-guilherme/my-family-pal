@@ -31,6 +31,7 @@
     <string name="family_meta_dependent_guardian">Menor de idade · gerenciado por você</string>
     <string name="family_meta_dependent">Menor de idade</string>
     <string name="family_after_share">Convite pronto para %1$s. Aparece como Pendente até aceitar.</string>
+    <string name="family_list_label">Membros da família</string>
 
     <string name="create_hello">Olá, %1$s</string>
     <string name="create_title">Criar sua família</string>
@@ -58,6 +59,8 @@
     <string name="member_not_found">Membro não encontrado</string>
 
     <string name="add_title">Adicionar membro</string>
+    <string name="add_list_new_title">Novo membro</string>
+    <string name="add_list_new_meta">Preenchendo à direita</string>
     <string name="add_placeholder">Como a família vai ver</string>
     <string name="add_dependent">É dependente</string>
     <string name="add_dependent_help">Menor de idade; você gerencia o perfil com total autonomia</string>

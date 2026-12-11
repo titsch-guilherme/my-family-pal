@@ -106,6 +106,8 @@ fun MfpAvatar(
     placeholder: Boolean = false,
     ring: Boolean = false,
     label: String? = null,
+    /** What the dashed placeholder shows: "?" for someone not yet known, "+" for a row being added. */
+    placeholderText: String = "?",
 ) {
     val c = MfpTheme.colors
     val (bg, fg) = when (tone) {
@@ -126,7 +128,7 @@ fun MfpAvatar(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            if (placeholder) "?" else avatarInitial(name),
+            if (placeholder) placeholderText else avatarInitial(name),
             color = if (placeholder) c.textSecondary else fg,
             fontSize = (size.dp.value * 0.4f).sp,
             fontWeight = FontWeight.Bold,
