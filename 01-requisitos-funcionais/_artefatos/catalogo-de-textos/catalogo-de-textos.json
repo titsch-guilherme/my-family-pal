@@ -2509,7 +2509,6 @@
       "en-US": "Pending invites stop working and all of the family's data is deleted.",
       "pt-BR": "Os convites pendentes deixam de funcionar e todos os dados da família são excluídos.",
       "destinos": [
-        "android:family",
         "ios:family"
       ]
     },
@@ -2559,7 +2558,7 @@
         "android:family",
         "web:family"
       ],
-      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+      "nota": "Item da lista de excluir conta e família (web: adult.deleteFamilyItems em texts.ts; iOS: MemberView; Android: MemberScreen)."
     },
     "adult.deleteFamilyPendingInvites": {
       "en-US": "Pending invites stop working.",
@@ -2568,7 +2567,7 @@
         "android:family",
         "web:family"
       ],
-      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+      "nota": "Item da lista de excluir conta e família (web: adult.deleteFamilyItems em texts.ts; iOS: MemberView; Android: MemberScreen)."
     },
     "adult.deleteFamilyDeleted": {
       "en-US": "Deleted: {dependents}, the invites and all of the family's data.",
@@ -2580,7 +2579,7 @@
         "android:family",
         "web:family"
       ],
-      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+      "nota": "Item da lista de excluir conta e família (web: adult.deleteFamilyItems em texts.ts; iOS: MemberView; Android: MemberScreen)."
     },
     "adult.deleteFamilyDeletedNoDependents": {
       "en-US": "The invites and all of the family's data are deleted.",
@@ -2589,37 +2588,16 @@
         "android:family",
         "web:family"
       ],
-      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+      "nota": "Item da lista de excluir conta e família (web: adult.deleteFamilyItems em texts.ts; iOS: MemberView; Android: MemberScreen)."
     },
     "adult.deleteFamilyCantUndo": {
       "en-US": "This can't be undone.",
       "pt-BR": "Não dá para desfazer.",
       "destinos": [
+        "android:family",
         "web:family"
       ],
-      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
-    },
-    "adult.deleteFamilyAdultName": {
-      "en-US": "{name} (adult)",
-      "pt-BR": "{name} (adulta)",
-      "parametros": [
-        "name"
-      ],
-      "destinos": [
-        "android:family"
-      ],
-      "nota": "Cada adulto que perde o acesso em adult.deleteFamilyLosingAccess (PerfilAdulto · confirmarExcluirContaUltimoAdmin); \"adulta\" concorda com \"pessoa\"."
-    },
-    "adult.deleteFamilyDependentProfile": {
-      "en-US": "{name}'s profile (dependent)",
-      "pt-BR": "o perfil de {name} (dependente)",
-      "parametros": [
-        "name"
-      ],
-      "destinos": [
-        "android:family"
-      ],
-      "nota": "Cada dependente excluído em adult.deleteFamilyDeleted (PerfilAdulto · confirmarExcluirContaUltimoAdmin)."
+      "nota": "Item da lista de excluir conta e família (web: adult.deleteFamilyItems em texts.ts; iOS: MemberView; Android: MemberScreen)."
     },
     "dependent.meta": {
       "en-US": "Minor · managed by you",

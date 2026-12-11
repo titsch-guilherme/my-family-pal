@@ -246,12 +246,12 @@ private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confir
     val leaveOnly = Confirm(stringResource(R.string.adult_leave_only_title), stringResource(R.string.adult_leave_only_confirm), vm::leave, items = listOf(stringResource(R.string.adult_leave_only_item1), stringResource(R.string.adult_leave_only_item2), stringResource(R.string.adult_leave_only_item3)))
     val leave = Confirm(stringResource(R.string.adult_leave_title, c.data.family.name), stringResource(R.string.adult_leave), vm::leave, items = listOf(stringResource(R.string.adult_leave_item1), stringResource(R.string.adult_leave_item2), stringResource(R.string.adult_leave_item3)))
     val signOut = Confirm(stringResource(R.string.adult_sign_out_title), stringResource(R.string.common_sign_out), vm::signOut, body = stringResource(R.string.adult_sign_out_body))
-    // Who loses access (the other active adults) and what is deleted (the dependents' profiles), one item each,
-    // as in PerfilAdulto · confirmarExcluirContaUltimoAdmin.
+    // Who loses access (the other active adults) and what is deleted (the dependents), one item each, as in
+    // PerfilAdulto · confirmarExcluirContaUltimoAdmin and in the web and iOS apps (adult.deleteFamily* of the catalog).
     val losing = c.data.members.filter { it.kind == MemberKind.Adult && it.status == MemberStatus.Active && it.memberId != m.memberId }
-        .map { stringResource(R.string.adult_delete_family_adult_name, it.displayName) }
+        .map { it.displayName }
     val deleted = c.data.members.filter { it.kind == MemberKind.Dependent }
-        .map { stringResource(R.string.adult_delete_family_dependent_profile, it.displayName) }
+        .map { it.displayName }
     val deleteFamily = Confirm(
         stringResource(R.string.adult_delete_family_title),
         stringResource(R.string.adult_delete_family_confirm),

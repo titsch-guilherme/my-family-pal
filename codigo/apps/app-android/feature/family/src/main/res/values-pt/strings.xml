@@ -156,7 +156,6 @@
     <string name="adult_delete_confirm">Excluir minha conta</string>
     <string name="adult_delete_family_title">Excluir sua conta e a família?</string>
     <string name="adult_delete_family_item1">Você é o único administrador ou o único adulto ativo: a %1$s deixa de existir.</string>
-    <string name="adult_delete_family_item2">Os convites pendentes deixam de funcionar e todos os dados da família são excluídos.</string>
     <string name="adult_delete_family_confirm">Excluir conta e família</string>
     <string name="adult_reauth_title">Confirme que é você</string>
     <string name="adult_reauth_body">Por segurança, entre de novo com a sua conta Google e repita a exclusão logo em seguida.</string>
@@ -165,8 +164,7 @@
     <string name="adult_delete_family_pending_invites">Os convites pendentes deixam de funcionar.</string>
     <string name="adult_delete_family_deleted">São excluídos: %1$s, os convites e todos os dados da família.</string>
     <string name="adult_delete_family_deleted_no_dependents">São excluídos os convites e todos os dados da família.</string>
-    <string name="adult_delete_family_adult_name">%1$s (adulta)</string>
-    <string name="adult_delete_family_dependent_profile">o perfil de %1$s (dependente)</string>
+    <string name="adult_delete_family_cant_undo">Não dá para desfazer.</string>
 
     <string name="dependent_meta">Menor de idade · gerenciado por você</string>
     <string name="dependent_meta_other">Menor de idade</string>
