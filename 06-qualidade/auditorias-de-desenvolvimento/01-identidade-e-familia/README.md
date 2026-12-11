@@ -11,7 +11,7 @@ Gerado por `auditoria_dev.py auditar 01-identidade-e-familia` (não edite à mã
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-11 | `cd3918f` | 0/44 | 57/116 | 334 | [2026-12-11-auditoria-dev.html](2026-12-11-auditoria-dev.html) |
+| 2026-12-11 | `b77ef7d` | 0/44 | 57/116 | 334 | [2026-12-11-auditoria-dev.html](2026-12-11-auditoria-dev.html) |
 | 2026-12-10 | `3e8806c9` | 0/44 | 57/116 | 344 | [2026-12-10-auditoria-dev.html](2026-12-10-auditoria-dev.html) |
 | 2026-12-10 | `a1b771fd` | 0/44 | 57/116 | 344 | [2026-12-10-auditoria-dev.html](2026-12-10-auditoria-dev.html) |
 
