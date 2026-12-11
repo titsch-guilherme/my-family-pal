@@ -252,21 +252,24 @@ internal fun Facts(rows: List<Pair<String, String>>, modifier: Modifier = Modifi
         },
     ) { measurables, constraints ->
         val gapX = 16.dp.roundToPx()
-        val gapY = 6.dp.roundToPx()
         val keys = measurables.filterIndexed { i, _ -> i % 2 == 0 }
         val values = measurables.filterIndexed { i, _ -> i % 2 == 1 }
         val keyWidth = keys.maxOfOrNull { it.maxIntrinsicWidth(constraints.maxHeight) }?.coerceAtMost(constraints.maxWidth / 2) ?: 0
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val kp = keys.map { it.measure(loose.copy(maxWidth = keyWidth)) }
         val vp = values.map { it.measure(loose.copy(maxWidth = (constraints.maxWidth - keyWidth - gapX).coerceAtLeast(0))) }
-        val heights = kp.indices.map { maxOf(kp[it].height, vp[it].height) }
-        val total = heights.sum() + gapY * (heights.size - 1).coerceAtLeast(0)
+        // CSS stacks the rows at their exact heights (20.3 dp a line); each Text rounds up to whole pixels, which adds
+        // up to a dp over four rows. Rows go at the CSS positions, rounded once.
+        val line = style.lineHeight.toPx()
+        val exact = kp.indices.map { i -> (maxOf(kp[i].height, vp[i].height) / line).let { kotlin.math.round(it) } * line }
+        val gap = 6.dp.toPx()
+        val total = (exact.sum() + gap * (exact.size - 1).coerceAtLeast(0)).let { kotlin.math.round(it).toInt() }
         layout(constraints.maxWidth, total) {
-            var y = 0
+            var y = 0f
             kp.indices.forEach { i ->
-                kp[i].place(0, y)
-                vp[i].place(keyWidth + gapX, y)
-                y += heights[i] + gapY
+                kp[i].place(0, kotlin.math.round(y).toInt())
+                vp[i].place(keyWidth + gapX, kotlin.math.round(y).toInt())
+                y += exact[i] + gap
             }
         }
     }

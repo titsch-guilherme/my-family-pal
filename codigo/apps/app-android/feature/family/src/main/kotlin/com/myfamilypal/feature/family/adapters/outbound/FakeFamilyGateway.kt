@@ -62,6 +62,19 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
                 return FakeState(users, mutableMapOf("f-1" to family), "u-guilherme", now)
             }
 
+            /**
+             * Relógio da família semente no app sem serviço (flavor dev com `dev.fakeAdapters`): o "hoje" dos protótipos
+             * aprovados e dos dados de exemplo (8 de dezembro de 2026, meio-dia em Brasília), que corre a partir da abertura.
+             * Assim o convite do Pedro "Vale até 13 de dezembro" e o da Ana "Expirou em 5 de dezembro", como no
+             * MembroPendente, e a captura do Maestro compara a mesma data. O relógio do aparelho não muda.
+             */
+            fun prototypeClock(): () -> Instant {
+                val start = System.nanoTime()
+                return { PROTOTYPE_NOW.plusNanos(System.nanoTime() - start) }
+            }
+
+            val PROTOTYPE_NOW: Instant = Instant.parse("2026-12-08T15:00:00Z")
+
             const val PEDRO_TOKEN = "token-pedro-0000000000000"
             const val ANA_TOKEN = "token-ana-00000000000000000"
         }
