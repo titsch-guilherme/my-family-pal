@@ -1,5 +1,8 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.padding
@@ -74,6 +77,7 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
     val error by viewModel.actionError.collectAsStateWithLifecycle()
     val reauth by viewModel.needsReauth.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
+    val navigator = LocalMfpNavigator.current
     val confirm = rememberConfirm()
     var renaming by remember { mutableStateOf(false) }
     var unknownLink by remember { mutableStateOf(false) }
@@ -87,10 +91,22 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
     }
     val pendingInvite = content?.let { FamilyRules.inviteOf(it.data.invites, it.member.memberId, InviteType.Join) }
     val pendingExpired = pendingInvite?.state == InviteState.Expired
+    // From 840 dp the profile is the detail of the family list-detail (FamiliaAdaptativa): Família in the top bar,
+    // the list on the left with this member selected, and the name as the detail's heading.
+    // Your own profile stays a single pane (PerfilAdulto · proprio*), reached from "Seu perfil".
+    val wide = familyListDetail() && content != null && !content.own
     FamilyFrame(
-        title = title,
+        title = if (wide) stringResource(R.string.family_title) else title,
+        overline = if (wide) content!!.data.family.name else null,
+        large = wide,
+        back = !wide,
+        side = if (wide) ({ FamilyListPane(content!!.data, selected = memberId) }) else null,
         snackbar = snackbar,
-        dock = if (content?.member?.status == MemberStatus.Pending && pendingInvite != null) ({
+        dock = if (wide && content!!.data.viewer.isAdmin) ({
+            MfpActionDock(withTabBar = true) {
+                MfpButton(stringResource(R.string.family_add), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true)
+            }
+        }) else if (!wide && content?.member?.status == MemberStatus.Pending && pendingInvite != null) ({
             MfpActionDock {
                 MfpButton(
                     stringResource(if (pendingExpired) R.string.pending_renew else R.string.pending_share_again),
@@ -106,13 +122,14 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
             Load.Loading -> MfpProgressBar(stringResource(R.string.common_loading))
             is Load.Failed -> MfpEmptyState(stringResource(R.string.member_not_found), tone = MfpTone.Danger)
             is Load.Ready -> {
+                if (wide) Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp, lineHeight = 26.4.sp))
                 ErrorBanner(error)
                 val c = s.value
-                when {
+                CompositionLocalProvider(LocalWideDetail provides wide) { when {
                     c.member.status == MemberStatus.Pending -> PendingMember(c, viewModel, confirm, onRename = { renaming = true })
                     c.member.kind == MemberKind.Dependent -> DependentProfile(c, viewModel, confirm, onRename = { renaming = true })
                     else -> AdultProfile(c, viewModel, confirm, onRename = { renaming = true })
-                }
+                } }
             }
         }
     }
@@ -166,12 +183,23 @@ private fun Header(c: MemberViewModel.Content, name: String, meta: String, facts
             }
             badge()
         }
-        if (facts.isNotEmpty()) Facts(facts, Modifier.padding(top = 12.dp))
+        // proto-facts: 16 below the header in the list-detail (FamiliaAdaptativa), 12 on the single pane.
+        if (facts.isNotEmpty()) Facts(facts, Modifier.padding(top = if (LocalWideDetail.current) 16.dp else 12.dp))
     }
 }
 
 @Composable
-private fun Actions(modifier: Modifier = Modifier, content: @Composable () -> Unit) = Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }
+private fun Actions(modifier: Modifier = Modifier, content: @Composable () -> Unit) =
+    // In the list-detail the actions are an mfp-cluster (wrap, 8 apart) of hugging buttons; otherwise a 12 dp stack.
+    if (LocalWideDetail.current) FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+    else Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }
+
+/** True when the profile is the detail pane of the family list-detail (≥ 840 dp). */
+private val LocalWideDetail = staticCompositionLocalOf { false }
+
+/** Action button width: the full column in a single pane, the label's width in the list-detail cluster. */
+@Composable
+private fun actionWidth(): Modifier = if (LocalWideDetail.current) Modifier else Modifier.fillMaxWidth()
 
 @Composable
 private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confirm: MutableState<Confirm?>, onRename: () -> Unit) {
@@ -206,7 +234,7 @@ private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confir
     val remove = Confirm(stringResource(R.string.adult_remove_title, name), stringResource(R.string.adult_remove), vm::remove, items = listOf(stringResource(R.string.adult_remove_item1, name), stringResource(R.string.adult_remove_item2, name), stringResource(R.string.adult_remove_item3, name)))
 
     Actions {
-        val full = Modifier.fillMaxWidth()
+        val full = actionWidth()
         if (c.own) {
             MfpButton(stringResource(R.string.adult_edit_name), onRename, full, MfpButtonStyle.Outline)
             if (m.role == MemberRole.Admin && !onlyAdmin) MfpButton(stringResource(R.string.adult_demote_self), { confirm.value = demoteSelf }, full, MfpButtonStyle.Outline)
@@ -244,7 +272,15 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
         link.state == InviteState.Open -> "pending"
         else -> "expired"
     }
-    Header(c, if (c.own) stringResource(R.string.common_you, name) else name, stringResource(if (guardian) R.string.dependent_meta else R.string.dependent_meta_other)) {
+    val wide = LocalWideDetail.current
+    // List-detail (FamiliaAdaptativa): the account situation is a fact of the profile card; its actions join the profile's.
+    val accountFact = when (linkState) {
+        "linked" -> stringResource(R.string.dependent_linked)
+        "none" -> stringResource(R.string.dependent_no_account) + " " + stringResource(R.string.dependent_optional)
+        else -> stringResource(R.string.dependent_link_pending)
+    }
+    val headerFacts = if (wide && guardian) listOf(stringResource(R.string.dependent_account_title_short) to accountFact) else emptyList()
+    Header(c, if (c.own) stringResource(R.string.common_you, name) else name, stringResource(if (guardian) R.string.dependent_meta else R.string.dependent_meta_other), headerFacts) {
         MfpBadge(stringResource(R.string.badge_dependent), tone = MfpTone.Info)
     }
     if (!guardian) return
@@ -255,13 +291,30 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
         MfpDividedList(
             Modifier.padding(top = 8.dp),
             items = listOf(
-                { MfpListItem(stringResource(R.string.dependent_goals), leading = { MfpListItemIcon(DependentGlyphs.food, module = MfpModule.Alimentacao) }, chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) },
-                { MfpListItem(stringResource(R.string.dependent_objectives), leading = { MfpListItemIcon(DependentGlyphs.health, module = MfpModule.Saude) }, chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) },
-                { MfpListItem(stringResource(R.string.dependent_workouts), leading = { MfpListItemIcon(DependentGlyphs.workout, module = MfpModule.Saude) }, chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Workouts) }) },
+                { MfpListItem(stringResource(R.string.dependent_goals), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.food, module = MfpModule.Alimentacao) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) },
+                { MfpListItem(stringResource(R.string.dependent_objectives), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.health, module = MfpModule.Saude) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) },
+                { MfpListItem(stringResource(R.string.dependent_workouts), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.workout, module = MfpModule.Saude) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Workouts) }) },
             ),
         )
     }
-    MfpCard(Modifier.fillMaxWidth()) {
+    val cancelLink = Confirm(stringResource(R.string.dependent_cancel_link_title), stringResource(R.string.pending_cancel), { link?.let { vm.revokeInvite(it, leaveScreen = false) } }, body = stringResource(R.string.dependent_cancel_link_body, name), danger = true)
+    val unlink = Confirm(stringResource(R.string.dependent_unlink_title, name), stringResource(R.string.dependent_unlink), vm::unlink, body = stringResource(R.string.dependent_unlink_body, name))
+    val convert = Confirm(stringResource(R.string.dependent_convert_title, name), stringResource(R.string.dependent_convert_confirm), vm::convertToAdult, items = listOf(stringResource(R.string.dependent_convert_item1, name), stringResource(R.string.dependent_convert_item2, name), stringResource(R.string.dependent_convert_item3)))
+    val linkActions = @Composable {
+        val full = actionWidth()
+        when (linkState) {
+            "none" -> MfpButton(stringResource(R.string.dependent_share_link), vm::inviteAccountLink, full)
+            "pending" -> MfpButton(stringResource(R.string.dependent_share_again), { vm.shareAgain(link!!) }, full)
+            "expired" -> MfpButton(stringResource(R.string.dependent_renew_link), vm::renewInvite, full)
+            "linked" -> {
+                MfpButton(stringResource(R.string.dependent_unlink), { confirm.value = unlink }, full, MfpButtonStyle.Outline)
+                MfpButton(stringResource(R.string.dependent_convert), { confirm.value = convert }, full, MfpButtonStyle.Secondary)
+            }
+        }
+        if (linkState == "pending" || linkState == "expired") MfpButton(stringResource(R.string.dependent_cancel_link), { confirm.value = cancelLink }, full, MfpButtonStyle.Outline)
+    }
+    val convertHelp = @Composable { modifier: Modifier -> Text(stringResource(R.string.dependent_convert_help), modifier, style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp), color = MfpTheme.colors.textSecondary) }
+    if (!wide) MfpCard(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 // "Conta Google (opcional)": the parenthesis in body-sm, DM Sans, text-secondary.
@@ -294,30 +347,18 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
             style = MaterialTheme.typography.bodyMedium,
             color = MfpTheme.colors.textSecondary,
         )
-        val full = Modifier.fillMaxWidth()
-        val cancelLink = Confirm(stringResource(R.string.dependent_cancel_link_title), stringResource(R.string.pending_cancel), { link?.let { vm.revokeInvite(it, leaveScreen = false) } }, body = stringResource(R.string.dependent_cancel_link_body, name), danger = true)
-        val unlink = Confirm(stringResource(R.string.dependent_unlink_title, name), stringResource(R.string.dependent_unlink), vm::unlink, body = stringResource(R.string.dependent_unlink_body, name))
-        val convert = Confirm(stringResource(R.string.dependent_convert_title, name), stringResource(R.string.dependent_convert_confirm), vm::convertToAdult, items = listOf(stringResource(R.string.dependent_convert_item1, name), stringResource(R.string.dependent_convert_item2, name), stringResource(R.string.dependent_convert_item3)))
         // mfp-card__actions in a column: 16 above, 8 apart.
-        MfpCardActions(stacked = true) {
-            when (linkState) {
-                "none" -> MfpButton(stringResource(R.string.dependent_share_link), vm::inviteAccountLink, full)
-                "pending" -> MfpButton(stringResource(R.string.dependent_share_again), { vm.shareAgain(link!!) }, full)
-                "expired" -> MfpButton(stringResource(R.string.dependent_renew_link), vm::renewInvite, full)
-                "linked" -> {
-                    MfpButton(stringResource(R.string.dependent_unlink), { confirm.value = unlink }, full, MfpButtonStyle.Outline)
-                    MfpButton(stringResource(R.string.dependent_convert), { confirm.value = convert }, full, MfpButtonStyle.Secondary)
-                }
-            }
-            if (linkState == "pending" || linkState == "expired") MfpButton(stringResource(R.string.dependent_cancel_link), { confirm.value = cancelLink }, full, MfpButtonStyle.Outline)
-        }
-        if (linkState != "linked") Text(stringResource(R.string.dependent_convert_help), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp), color = MfpTheme.colors.textSecondary)
+        MfpCardActions(stacked = true) { linkActions() }
+        if (linkState != "linked") convertHelp(Modifier.padding(top = 8.dp))
     }
     val remove = Confirm(stringResource(R.string.dependent_remove_title, name), stringResource(R.string.dependent_remove_confirm), vm::remove, items = listOf(stringResource(R.string.dependent_remove_item1, name), stringResource(R.string.dependent_remove_item2), stringResource(R.string.dependent_remove_item3)))
     Actions {
-        MfpButton(stringResource(R.string.adult_edit_name), onRename, Modifier.fillMaxWidth(), MfpButtonStyle.Outline)
-        MfpButton(stringResource(R.string.adult_remove), { confirm.value = remove }, Modifier.fillMaxWidth(), MfpButtonStyle.Danger)
+        if (wide) linkActions()
+        MfpButton(stringResource(R.string.adult_edit_name), onRename, actionWidth(), MfpButtonStyle.Outline)
+        MfpButton(stringResource(R.string.adult_remove), { confirm.value = remove }, actionWidth(), MfpButtonStyle.Danger)
     }
+    // Without a linked account the profile cannot become adult yet: the same help as on the phone, as the note.
+    if (wide && linkState != "linked") convertHelp(Modifier)
 }
 
 @Composable
@@ -325,11 +366,15 @@ private fun PendingMember(c: MemberViewModel.Content, vm: MemberViewModel, confi
     val name = c.member.displayName
     val invite = FamilyRules.inviteOf(c.data.invites, c.member.memberId, InviteType.Join)
     val expired = invite?.state == InviteState.Expired
-    Header(c, name, stringResource(if (expired) R.string.family_meta_pending_expired else R.string.family_meta_pending_open)) {
+    val wide = LocalWideDetail.current
+    val situation = invite?.let { stringResource(R.string.pending_situation) to stringResource(if (expired) R.string.pending_expired_on else R.string.pending_valid_until, formatDate(it.expiresAt)) }
+    // List-detail (FamiliaAdaptativa): situation and link are facts of the profile card, without the Convite card.
+    val headerFacts = if (!wide || situation == null) emptyList() else if (expired) listOf(situation) else listOf(situation, stringResource(R.string.pending_link) to stringResource(R.string.pending_link_hidden))
+    Header(c, name, stringResource(if (expired) R.string.family_meta_pending_expired else R.string.family_meta_pending_open), headerFacts) {
         MfpBadge(stringResource(R.string.badge_pending), tone = MfpTone.Warning)
     }
     if (expired) MfpBanner(stringResource(R.string.pending_expired_body, name), tone = MfpTone.Warning, title = stringResource(R.string.pending_expired_title), icon = MfpGlyphs.Clock)
-    if (invite != null) {
+    if (invite != null && !wide) {
         MfpCard(Modifier.fillMaxWidth()) {
             MfpCardTitle(stringResource(R.string.pending_invite))
             Facts(
@@ -348,8 +393,13 @@ private fun PendingMember(c: MemberViewModel.Content, vm: MemberViewModel, confi
     }
     // mfp-stack with margin-top 4: the help line and the buttons, 12 apart.
     Actions(Modifier.padding(top = 4.dp)) {
-        Text(stringResource(if (expired) R.string.pending_renew_help else R.string.pending_share_again_help), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
-        MfpButton(stringResource(R.string.pending_fix_name), onRename, Modifier.fillMaxWidth(), MfpButtonStyle.Outline)
-        if (cancel != null) MfpButton(stringResource(R.string.pending_cancel), { confirm.value = cancel }, Modifier.fillMaxWidth(), MfpButtonStyle.Danger)
+        if (!wide) Text(stringResource(if (expired) R.string.pending_renew_help else R.string.pending_share_again_help), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
+        // List-detail: the share/renew action leaves the dock (it holds "Adicionar membro") and leads the cluster.
+        if (wide && invite != null) MfpButton(
+            stringResource(if (expired) R.string.pending_renew else R.string.pending_share_again),
+            onClick = { if (expired) vm.renewInvite() else vm.shareAgain(invite) },
+        )
+        MfpButton(stringResource(R.string.pending_fix_name), onRename, actionWidth(), MfpButtonStyle.Outline)
+        if (cancel != null) MfpButton(stringResource(R.string.pending_cancel), { confirm.value = cancel }, actionWidth(), MfpButtonStyle.Danger)
     }
 }

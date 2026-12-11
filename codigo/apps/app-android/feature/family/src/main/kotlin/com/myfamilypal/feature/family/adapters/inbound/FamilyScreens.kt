@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
+import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.buildAnnotatedString
@@ -113,7 +115,9 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
     LaunchedEffect(Unit) { viewModel.refresh() }
 
     val ready = (state as? Load.Ready)?.value
+    val wide = familyListDetail() && ready != null
     FamilyFrame(
+        side = if (wide) ({ FamilyListPane(ready!!, selected = null) }) else null,
         title = stringResource(R.string.family_title),
         overline = ready?.family?.name,
         large = true,
@@ -135,7 +139,7 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
                 tone = MfpTone.Danger,
                 actions = if (s.error is MfpError.Forbidden) null else ({ MfpButton(stringResource(R.string.common_retry), onClick = viewModel::refresh) }),
             )
-            is Load.Ready -> {
+            is Load.Ready -> if (wide) ChooseMemberWide() else {
                 val data = s.value
                 if (data.viewer.isAdmin) Text(stringResource(R.string.family_admin_help), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -403,3 +407,36 @@ internal fun EntryHeading(overline: String?, title: String, lead: String) {
 /** Estado vazio do painel de detalhe em telas largas. */
 @Composable
 internal fun ChooseMember() = MfpEmptyState(stringResource(R.string.family_choose_member), body = stringResource(R.string.family_choose_member_body), icon = MfpGlyphs.Person)
+
+/** Two people (Família), the illustration of the empty detail in FamiliaAdaptativa. */
+private val FamilyGlyph by lazy { mfpStrokeIcon("FamilyPeople", MfpNavGlyphs.FAMILY) }
+
+/** Empty detail of the list-detail (FamiliaAdaptativa · nenhum): "Escolha um membro", next to the list. */
+@Composable
+internal fun ChooseMemberWide(modifier: Modifier = Modifier) = Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+    MfpEmptyState(stringResource(R.string.family_choose_member), body = stringResource(R.string.family_choose_member_body_wide), icon = FamilyGlyph)
+}
+
+/** Family list of the list-detail (≥ 840 dp): admin help, then every member; [selected] is the open profile. */
+@Composable
+internal fun FamilyListPane(data: FamilyData, selected: String?) {
+    val navigator = LocalMfpNavigator.current
+    if (data.viewer.isAdmin) Text(stringResource(R.string.family_admin_help), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
+    Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        data.members.forEach { member ->
+            val self = member.memberId == data.viewer.memberId
+            MfpListItem(
+                title = if (self) stringResource(R.string.common_you, member.displayName) else member.displayName,
+                meta = memberMeta(member, data.viewer, data.invites),
+                leading = { MfpAvatar(member.displayName, tone = avatarToneFor(member.memberId)) },
+                trailing = { StatusBadge(member) },
+                selected = member.memberId == selected,
+                onClick = if (FamilyRules.canOpen(data.viewer, member)) ({ navigator.navigate(MfpRoute.FamilyMember(member.memberId)) }) else null,
+            )
+        }
+    }
+}
+
+/** Expanded window (≥ 840 dp): Família and the profiles are a list-detail (FamiliaAdaptativa). */
+@Composable
+internal fun familyListDetail(): Boolean = LocalConfiguration.current.screenWidthDp >= 840

@@ -127,16 +127,6 @@ class AccountScreenshotTest(private val v: Variante) {
                 { IntroRoute(IntroViewModel(FakeSessionProvider(session = null, token = null), config)) }
             },
             // Seu perfil sem família (PerfilAdulto · semFamilia): sair da conta e excluir conta.
-            Caso(listOf("RF-IDF-AUTH-008", "RF-IDF-AUTH-010", "RF-IDF-FAMILIA-008"), "perfil-proprio", detalhe = true) {
-                {
-                    ProfileRoute(
-                        ProfileViewModel(
-                            AccountUseCases(FakeAccountGateway(context = AccountContext("u-nova", "Guilherme", null))),
-                            FakeSessionProvider(Session(userId = "u-nova", familyId = null, role = null, displayName = "Guilherme Silva", email = "guilherme@exemplo.com")),
-                        ),
-                    )
-                }
-            },
             // Conta nova: sem termos aceitos e sem família.
             Caso(listOf("RF-IDF-AUTH-011"), "termos") {
                 { TermsRoute(TermsViewModel(AccountUseCases(FakeAccountGateway(context = null)), FakeSessionProvider(Session(userId = "u-nova", familyId = null, role = null, displayName = "Guilherme Silva")), config)) }

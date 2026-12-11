@@ -49,14 +49,14 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
                     "f-1", "Família de Guilherme",
                     mutableListOf(
                         FakeMember("m-guilherme", "Guilherme", MemberKind.Adult, MemberRole.Admin, MemberStatus.Active, "u-guilherme"),
-                        FakeMember("m-marina", "Marina", MemberKind.Adult, MemberRole.Member, MemberStatus.Active, "u-marina"),
-                        FakeMember("m-pedro", "Pedro", MemberKind.Adult, MemberRole.Member, MemberStatus.Pending),
-                        FakeMember("m-ana", "Ana", MemberKind.Adult, MemberRole.Member, MemberStatus.Pending),
-                        FakeMember("m-lia", "Lia", MemberKind.Dependent, null, MemberStatus.Active),
+                        FakeMember("m-marina1", "Marina", MemberKind.Adult, MemberRole.Member, MemberStatus.Active, "u-marina"),
+                        FakeMember("m-pedro2", "Pedro", MemberKind.Adult, MemberRole.Member, MemberStatus.Pending),
+                        FakeMember("m-ana3", "Ana", MemberKind.Adult, MemberRole.Member, MemberStatus.Pending),
+                        FakeMember("m-lia1", "Lia", MemberKind.Dependent, null, MemberStatus.Active),
                     ),
                     mutableListOf(
-                        FakeInvite("i-pedro", InviteType.Join, "m-pedro", PEDRO_TOKEN, "open", days(5)),
-                        FakeInvite("i-ana", InviteType.Join, "m-ana", ANA_TOKEN, "open", days(-3)),
+                        FakeInvite("i-pedro", InviteType.Join, "m-pedro2", PEDRO_TOKEN, "open", days(5)),
+                        FakeInvite("i-ana", InviteType.Join, "m-ana3", ANA_TOKEN, "open", days(-3)),
                     ),
                 )
                 return FakeState(users, mutableMapOf("f-1" to family), "u-guilherme", now)

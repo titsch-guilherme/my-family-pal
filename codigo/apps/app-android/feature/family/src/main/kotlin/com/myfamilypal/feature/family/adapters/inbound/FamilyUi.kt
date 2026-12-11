@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -105,6 +107,8 @@ internal fun FamilyFrame(
     dock: (@Composable () -> Unit)? = null,
     gap: Dp = 16.dp,
     maxWidth: Dp = 720.dp,
+    /** List-detail from 840 dp (FamiliaAdaptativa): the 360 dp family list beside [content], 24 apart. */
+    side: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
@@ -126,6 +130,18 @@ internal fun FamilyFrame(
     ) { padding ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
             val margin = if (mfpCompactWindow()) 16.dp else 24.dp
+            if (side != null) {
+                // mfp-list-detail: list 360, gap 24, detail fills the rest; each pane scrolls on its own.
+                Row(Modifier.fillMaxSize().padding(start = margin, end = margin), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                    Column(Modifier.width(360.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(top = 8.dp, bottom = 24.dp), content = side)
+                    Column(
+                        Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(top = 8.dp, bottom = 24.dp),
+                        verticalArrangement = Arrangement.spacedBy(gap),
+                        content = content,
+                    )
+                }
+                return@BoxWithConstraints
+            }
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,

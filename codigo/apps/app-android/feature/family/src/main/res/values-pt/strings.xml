@@ -23,6 +23,7 @@
     <string name="family_rename_help">Aparece para todos os membros e nos próximos convites.</string>
     <string name="family_choose_member">Escolha um membro</string>
     <string name="family_choose_member_body">O perfil aparece aqui.</string>
+    <string name="family_choose_member_body_wide">O perfil aparece aqui, ao lado da lista.</string>
     <string name="family_load_error">Não foi possível carregar os membros</string>
     <string name="family_no_access">Você não tem acesso a esta família</string>
     <string name="family_meta_adult">Conta Google · %1$s</string>
@@ -198,6 +199,8 @@
     <string name="dependent_remove_item3">Não dá para desfazer.</string>
     <string name="dependent_remove_confirm">Remover e excluir</string>
     <string name="dependent_removed">Perfil de %1$s removido.</string>
+    <string name="dependent_account_title_short">Conta Google</string>
+    <string name="dependent_optional">(opcional)</string>
 
     <string name="accept_loading">Carregando o convite</string>
     <string name="accept_overline">Convite de %1$s</string>

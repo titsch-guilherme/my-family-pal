@@ -1030,7 +1030,8 @@
       "en-US": "none yet",
       "pt-BR": "nenhuma ainda",
       "destinos": [
-        "android:account"
+        "android:account",
+        "web:account"
       ]
     },
     "profile.noFamily": {
@@ -1039,13 +1040,6 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
-      ]
-    },
-    "profile.familyNone": {
-      "en-US": "none yet",
-      "pt-BR": "nenhuma ainda",
-      "destinos": [
         "web:account"
       ]
     },
@@ -1253,6 +1247,7 @@
       "en-US": "Their profile shows up here, next to the list.",
       "pt-BR": "O perfil aparece aqui, ao lado da lista.",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },
@@ -2964,6 +2959,7 @@
       "en-US": "Google account",
       "pt-BR": "Conta Google",
       "destinos": [
+        "android:family",
         "web:family",
         "web:account"
       ],
@@ -2976,6 +2972,7 @@
       "en-US": "(optional)",
       "pt-BR": "(opcional)",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },

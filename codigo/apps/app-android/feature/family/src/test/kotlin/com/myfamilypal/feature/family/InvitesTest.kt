@@ -83,10 +83,10 @@ class InvitesTest {
     fun `(RF-IDF-CONVITE-003) C01 pendente mostra a validade`() = runTest(main.dispatcher) {
         val w = World()
         val vm = MemberViewModel(w.useCases, w.session)
-        vm.load("m-pedro")
+        vm.load("m-pedro2")
         advanceUntilIdle()
         val c = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
-        val invite = FamilyRules.inviteOf(c.data.invites, "m-pedro", InviteType.Join)!!
+        val invite = FamilyRules.inviteOf(c.data.invites, "m-pedro2", InviteType.Join)!!
         assertEquals(InviteState.Open, invite.state)
     }
 
@@ -95,10 +95,10 @@ class InvitesTest {
         val w = World()
         val vm = MemberViewModel(w.useCases, w.session)
         val effects = effectsOf(vm)
-        vm.load("m-pedro")
+        vm.load("m-pedro2")
         advanceUntilIdle()
         val c = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
-        val invite = FamilyRules.inviteOf(c.data.invites, "m-pedro", InviteType.Join)!!
+        val invite = FamilyRules.inviteOf(c.data.invites, "m-pedro2", InviteType.Join)!!
         vm.shareAgain(invite)
         advanceUntilIdle()
         val stored = w.state.families.values.single().invites.single { it.inviteId == invite.inviteId }
@@ -111,15 +111,15 @@ class InvitesTest {
         val w = World()
         val vm = MemberViewModel(w.useCases, w.session)
         val effects = effectsOf(vm)
-        vm.load("m-pedro")
+        vm.load("m-pedro2")
         advanceUntilIdle()
         val c = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
-        vm.revokeInvite(FamilyRules.inviteOf(c.data.invites, "m-pedro")!!, leaveScreen = true)
+        vm.revokeInvite(FamilyRules.inviteOf(c.data.invites, "m-pedro2")!!, leaveScreen = true)
         advanceUntilIdle()
         assertTrue(FamilyEffect.Snackbar(Message.InviteCancelled) in effects)
         assertTrue(FamilyEffect.Back in effects)
         val members = (w.gateway.listMembers("f-1") as com.myfamilypal.core.common.MfpResult.Success).value
-        assertTrue(members.none { it.memberId == "m-pedro" })
+        assertTrue(members.none { it.memberId == "m-pedro2" })
     }
 
     @Test
@@ -127,13 +127,13 @@ class InvitesTest {
         val w = World()
         val vm = MemberViewModel(w.useCases, w.session)
         val effects = effectsOf(vm)
-        vm.load("m-ana")
+        vm.load("m-ana3")
         advanceUntilIdle()
         vm.renewInvite()
         advanceUntilIdle()
         assertTrue(assertIs<FamilyEffect.Share>(effects.single()).url!!.contains("/invite/"))
         val c = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
-        assertEquals(InviteState.Open, FamilyRules.inviteOf(c.data.invites, "m-ana", InviteType.Join)?.state)
+        assertEquals(InviteState.Open, FamilyRules.inviteOf(c.data.invites, "m-ana3", InviteType.Join)?.state)
     }
 
     private fun invite(w: World, token: String, session: FakeSessionProvider = w.session) = InviteViewModel(w.useCases, session, testConfig).apply { load(token) }
@@ -158,7 +158,7 @@ class InvitesTest {
         vm.accept()
         advanceUntilIdle()
         assertEquals(FamilyEffect.Navigate(MfpRoute.Home, replace = true), effects.single())
-        assertEquals(MemberStatus.Active, w.member("m-pedro")?.status)
+        assertEquals(MemberStatus.Active, w.member("m-pedro2")?.status)
     }
 
     @Test

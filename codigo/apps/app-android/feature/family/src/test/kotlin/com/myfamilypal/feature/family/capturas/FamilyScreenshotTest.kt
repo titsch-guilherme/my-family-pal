@@ -60,7 +60,7 @@ enum class Tamanho(val qualifiers: String) {
  * Um estado de tela do `roteiro-de-captura.json` do módulo 01 (ADR-0044). `nome` cita os RFs, como os demais testes,
  * para a auditoria ligar o resultado ao RF; `id` é o mesmo do roteiro e do fluxo Maestro.
  */
-class Caso(val rfs: List<String>, val id: String, val montar: (World) -> @Composable () -> Unit, val agir: ComposeContentTestRule.() -> Unit = {}, val usuario: String = "u-guilherme", val destino: Boolean = false, val detalhe: Boolean = false, val preparar: (World) -> Unit = {}) {
+class Caso(val rfs: List<String>, val id: String, val montar: (World) -> @Composable () -> Unit, val agir: ComposeContentTestRule.() -> Unit = {}, val usuario: String = "u-guilherme", val destino: Boolean = false, val detalhe: Boolean = false, val preparar: (World) -> Unit = {}, val tamanhos: List<Tamanho> = Tamanho.entries) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
 }
 
@@ -157,27 +157,36 @@ class FamilyScreenshotTest(private val v: Variante) {
         private fun toque(texto: String): ComposeContentTestRule.() -> Unit = { onNodeWithText(texto).performScrollTo().performClick() }
 
         /** PerfilAdulto · proprioAdmin: Guilherme is an admin but not the only one (Marina is admin too). */
-        private val outroAdmin: (World) -> Unit = { w -> w.member("m-marina")!!.role = com.myfamilypal.feature.family.domain.MemberRole.Admin }
+        private val outroAdmin: (World) -> Unit = { w -> w.member("m-marina1")!!.role = com.myfamilypal.feature.family.domain.MemberRole.Admin }
+
+        /**
+         * Dialogs over Família and the member profiles: from 840 dp the screen under them is the list-detail
+         * (FamiliaAdaptativa), which has no dialog prototype; they are proven in compact and medium, as on the web
+         * (roteiro, decision of 2026-12-11).
+         */
+        private val semListaDetalhe = listOf(Tamanho.compact, Tamanho.medium)
 
         val casos = listOf(
             Caso(listOf("RF-IDF-FAMILIA-002", "RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005"), "familia-admin", ::familia, destino = true),
-            Caso(listOf("RF-IDF-FAMILIA-003"), "familia-renomear", ::familia, { onNodeWithContentDescription("Renomear a família").performClick() }, destino = true),
+            Caso(listOf("RF-IDF-FAMILIA-003"), "familia-renomear", ::familia, { onNodeWithContentDescription("Renomear a família").performClick() }, destino = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-CONVITE-001"), "adicionar-membro", ::adicionar, detalhe = true),
             Caso(listOf("RF-IDF-MEMBRO-001", "RF-IDF-CONVITE-001"), "adicionar-dependente", ::adicionar, {
                 onNodeWithText("Como a família vai ver").performTextInput("Lia")
                 onNodeWithText("É dependente").performClick()
             }, detalhe = true),
-            Caso(listOf("RF-IDF-MEMBRO-008", "RF-IDF-MEMBRO-010", "RF-IDF-FAMILIA-004", "RF-IDF-FAMILIA-006"), "membro-adulto", membro("m-marina"), detalhe = true),
-            Caso(listOf("RF-IDF-FAMILIA-004"), "promover-admin", membro("m-marina"), toque("Tornar administrador"), detalhe = true),
-            Caso(listOf("RF-IDF-FAMILIA-006"), "remover-membro", membro("m-marina"), toque("Remover da família"), detalhe = true),
-            Caso(listOf("RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005", "RF-IDF-CONVITE-006", "RF-IDF-CONVITE-007"), "pendente-valido", membro("m-pedro"), detalhe = true),
-            Caso(listOf("RF-IDF-CONVITE-007"), "pendente-cancelar", membro("m-pedro"), toque("Cancelar convite"), detalhe = true),
-            Caso(listOf("RF-IDF-MEMBRO-009"), "pendente-corrigir-nome", membro("m-pedro"), toque("Corrigir nome"), detalhe = true),
-            Caso(listOf("RF-IDF-CONVITE-008", "RF-IDF-CONVITE-005"), "pendente-expirado", membro("m-ana"), detalhe = true),
-            Caso(listOf("RF-IDF-MEMBRO-002", "RF-IDF-MEMBRO-003", "RF-IDF-MEMBRO-004", "RF-IDF-MEMBRO-007", "RF-IDF-FAMILIA-007"), "dependente", membro("m-lia"), detalhe = true),
+            Caso(listOf("RF-IDF-MEMBRO-008", "RF-IDF-MEMBRO-010", "RF-IDF-FAMILIA-004", "RF-IDF-FAMILIA-006"), "membro-adulto", membro("m-marina1"), detalhe = true),
+            Caso(listOf("RF-IDF-FAMILIA-004"), "promover-admin", membro("m-marina1"), toque("Tornar administrador"), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-FAMILIA-006"), "remover-membro", membro("m-marina1"), toque("Remover da família"), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005", "RF-IDF-CONVITE-006", "RF-IDF-CONVITE-007"), "pendente-valido", membro("m-pedro2"), detalhe = true),
+            Caso(listOf("RF-IDF-CONVITE-007"), "pendente-cancelar", membro("m-pedro2"), toque("Cancelar convite"), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-MEMBRO-009"), "pendente-corrigir-nome", membro("m-pedro2"), toque("Corrigir nome"), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-CONVITE-008", "RF-IDF-CONVITE-005"), "pendente-expirado", membro("m-ana3"), detalhe = true),
+            Caso(listOf("RF-IDF-MEMBRO-002", "RF-IDF-MEMBRO-003", "RF-IDF-MEMBRO-004", "RF-IDF-MEMBRO-007", "RF-IDF-FAMILIA-007"), "dependente", membro("m-lia1"), detalhe = true),
             Caso(listOf("RF-IDF-CONVITE-009", "RF-IDF-CONVITE-004"), "aceitar-convite", convite(FakeState.PEDRO_TOKEN, logado = false)),
             Caso(listOf("RF-IDF-CONVITE-010", "RF-IDF-CONVITE-012"), "aceitar-convite-fluxo", convite(FakeState.PEDRO_TOKEN), toque("Aceitar convite")),
             Caso(listOf("RF-IDF-CONVITE-011"), "convite-indisponivel", convite(FakeState.ANA_TOKEN)),
+            // Seu perfil with a family, as its only admin (PerfilAdulto · proprioUltimoAdmin); "Avatar/Seu perfil".
+            Caso(listOf("RF-IDF-AUTH-008", "RF-IDF-AUTH-010", "RF-IDF-FAMILIA-008"), "perfil-proprio", membro("m-guilherme"), detalhe = true),
             Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta", membro("m-guilherme"), toque("Excluir conta"), preparar = outroAdmin, detalhe = true),
             Caso(listOf("RF-IDF-AUTH-008"), "sair-conta", membro("m-guilherme"), toque("Sair da conta"), preparar = outroAdmin, detalhe = true),
             // Persona "nova": Guilherme ainda sem família; o nome sugerido vem do primeiro nome.
@@ -187,6 +196,6 @@ class FamilyScreenshotTest(private val v: Variante) {
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
         fun variantes(): List<Array<Any>> =
-            casos.flatMap { c -> Tamanho.entries.flatMap { t -> listOf(false, true).map { e -> arrayOf<Any>(Variante(c, t, e)) } } }
+            casos.flatMap { c -> c.tamanhos.flatMap { t -> listOf(false, true).map { e -> arrayOf<Any>(Variante(c, t, e)) } } }
     }
 }
