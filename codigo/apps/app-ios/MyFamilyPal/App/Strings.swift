@@ -22,6 +22,7 @@ enum AppText {
     static var navGoals: String { pick("Objetivos", "Goals") }
     static var navNutrition: String { pick("Alimentação", "Nutrition") }
     static var navHealth: String { pick("Saúde", "Health") }
+    static var shellMainNavigation: String { pick("Navegação principal", "Main navigation") }
     static var navWorkoutsSection: String { pick("Treinos", "Workouts") }
     static var navMeasurements: String { pick("Medidas", "Measurements") }
     static var navMenuSection: String { pick("Cardápio", "Menu") }

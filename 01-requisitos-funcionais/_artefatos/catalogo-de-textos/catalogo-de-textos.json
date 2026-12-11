@@ -694,6 +694,7 @@
       "en-US": "Main navigation",
       "pt-BR": "Navegação principal",
       "destinos": [
+        "ios:app",
         "web:shell"
       ],
       "nota": "Rótulo acessível da navegação (rail e tab bar)."
