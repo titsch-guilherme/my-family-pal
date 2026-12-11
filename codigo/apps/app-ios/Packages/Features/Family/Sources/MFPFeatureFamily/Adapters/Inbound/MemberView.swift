@@ -80,6 +80,9 @@ struct MemberView: View {
         if c.own && onlyAdult { MfpBanner(T.adultOnlyAdultNote) }
 
         if c.own {
+            // Personalizar navegação (RF-APP-NAV-010), a partir do próprio perfil.
+            Button { navigator.go(to: .navigationSettings) } label: { MfpListItem(T.navigationCustomize, chevron: true) }
+                .buttonStyle(.plain)
             MfpButton(T.adultEditName, variant: .outline) { renaming = true }
             if m.role == .admin && !onlyAdmin {
                 MfpButton(T.adultDemoteSelf, variant: .outline) {

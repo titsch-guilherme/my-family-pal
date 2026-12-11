@@ -23,6 +23,10 @@ public enum Route: Hashable, Sendable {
     case menu
     case workouts
     case goals
+    /// Medidas, seção de Saúde (Treinos · Objetivos · Medidas, RN-APP-NAV-008).
+    case measurements
+    /// Personalizar navegação (RF-APP-NAV-010), junto das preferências do próprio perfil.
+    case navigationSettings
     case assistant
     case invite(token: String)
 }
