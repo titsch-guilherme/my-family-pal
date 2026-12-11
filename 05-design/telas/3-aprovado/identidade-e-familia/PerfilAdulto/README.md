@@ -7,7 +7,6 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/id
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-11
 aprovado_em: 2026-12-11
-reaprovar: "2026-12-11: no excluir conta (confirmarExcluirContaUnico e confirmarExcluirContaUltimoAdmin) só os nomes, sem o papel: \"Perdem o acesso: Marina.\" e \"São excluídos: Lia, os convites…\", como o app e o catálogo (decisão do responsável, 22:59, DEC-016)"
 ---
 
 # 7. Perfil de adulto (de outro e o próprio)

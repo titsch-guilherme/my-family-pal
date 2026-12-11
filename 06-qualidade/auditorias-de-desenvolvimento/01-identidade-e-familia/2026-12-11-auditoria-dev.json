@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-11T17:14:43",
-  "sha": "001b03c",
+  "gerado_em": "2026-12-11T18:03:30",
+  "sha": "a36d400",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -8394,7 +8394,7 @@
       ],
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→23edcbd6; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+        "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→232bcbdb; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
       ],
       "testes": {
         "app-android": [
@@ -8631,7 +8631,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→23edcbd6; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→232bcbdb; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
         },
         {
           "chave": "criterios",
@@ -8649,7 +8649,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→23edcbd6; Componente `Field` d0756c9f→d52ff7b1"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→232bcbdb; Componente `Field` d0756c9f→d52ff7b1"
         },
         {
           "chave": "execucao",
