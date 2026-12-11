@@ -103,8 +103,8 @@ struct MemberView: View {
                 MfpAvatar(c.member.displayName, tone: MfpAvatar.tone(for: c.member.memberId), size: .large)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(name).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary)
-                    Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.bodySm).lineSpacing(2)
-                        .foregroundStyle(MfpColor.textSecondary)
+                    Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.bodySm)
+                        .foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .layoutPriority(1)
@@ -187,7 +187,7 @@ struct MemberView: View {
                 }
             }
         }
-        if !c.own { Text(T.adultPrivacy).font(MfpFont.sans(12, .caption)).lineSpacing(6).foregroundStyle(MfpColor.textSecondary) }
+        if !c.own { Text(T.adultPrivacy).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 12) }
     }
 
     // MARK: Dependente
@@ -205,8 +205,8 @@ struct MemberView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     // mfp-card__title--display e mfp-card__body (6 pt abaixo); lista dividida e compacta 12 pt abaixo.
                     Text(T.dependentControlTitle).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
-                    Text(T.dependentControlBody(name)).font(MfpFont.bodySm).lineSpacing(4).foregroundStyle(MfpColor.textSecondary)
-                        .padding(.top, 6)
+                    Text(T.dependentControlBody(name)).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+                        .mfpLineHeight(1.45, size: 14).padding(.top, 6)
                     VStack(spacing: 0) {
                         manage(T.dependentGoals, MfpGlyph.food, .alimentacao) { navigator.go(to: .goals) }
                         Divider().overlay(MfpColor.borderDefault)
@@ -237,8 +237,10 @@ struct MemberView: View {
 
     /// Cartão "Conta Google (opcional)" do dependente: vínculo, convite de vínculo e conversão em adulto.
     private func accountCard(name: String, link: PendingInvite?, linkState: String) -> some View {
+        // mfp-card__header, mfp-card__body 6 pt abaixo, mfp-card__actions 16 pt abaixo (8 entre botões) e a ajuda
+        // (caption 12/1.5) 12 pt abaixo.
         MfpCard {
-            VStack(alignment: .leading, spacing: MfpSpace.s3) {
+            VStack(alignment: .leading, spacing: 0) {
                 HStack {
                     displayTitle(T.dependentAccountTitle)
                     Spacer()
@@ -252,29 +254,34 @@ struct MemberView: View {
                      : linkState == "pending" ? T.dependentLinkPendingBody(name, formatDate(link!.expiresAt))
                      : linkState == "expired" ? T.dependentLinkExpiredBody(name) : T.dependentNoAccountBody(name))
                     .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
-                switch linkState {
-                case "none": MfpButton(T.dependentShareLink, busy: model.busy) { Task { await model.inviteAccountLink() } }
-                case "pending": MfpButton(T.dependentShareAgain, systemImage: "square.and.arrow.up") { Task { await model.shareAgain(link!) } }
-                case "expired": MfpButton(T.dependentRenewLink, busy: model.busy) { Task { await model.renewInvite() } }
-                default:
-                    MfpButton(T.dependentUnlink, variant: .outline) {
-                        confirm = Confirm(title: T.dependentUnlinkTitle(name), confirm: T.dependentUnlink, body: T.dependentUnlinkBody(name),
-                                          action: { await model.unlink() })
+                    .mfpLineHeight(1.45, size: 14).padding(.top, 6)
+                VStack(spacing: MfpSpace.s2) {
+                    switch linkState {
+                    case "none": MfpButton(T.dependentShareLink, busy: model.busy) { Task { await model.inviteAccountLink() } }
+                    case "pending": MfpButton(T.dependentShareAgain, systemImage: "square.and.arrow.up") { Task { await model.shareAgain(link!) } }
+                    case "expired": MfpButton(T.dependentRenewLink, busy: model.busy) { Task { await model.renewInvite() } }
+                    default:
+                        MfpButton(T.dependentUnlink, variant: .outline) {
+                            confirm = Confirm(title: T.dependentUnlinkTitle(name), confirm: T.dependentUnlink, body: T.dependentUnlinkBody(name),
+                                              action: { await model.unlink() })
+                        }
+                        MfpButton(T.dependentConvert, variant: .secondary) {
+                            confirm = Confirm(title: T.dependentConvertTitle(name), confirm: T.dependentConvertConfirm,
+                                              items: [T.dependentConvertItem1(name), T.dependentConvertItem2(name), T.dependentConvertItem3],
+                                              destructive: true, action: { await model.convertToAdult() })
+                        }
                     }
-                    MfpButton(T.dependentConvert, variant: .secondary) {
-                        confirm = Confirm(title: T.dependentConvertTitle(name), confirm: T.dependentConvertConfirm,
-                                          items: [T.dependentConvertItem1(name), T.dependentConvertItem2(name), T.dependentConvertItem3],
-                                          destructive: true, action: { await model.convertToAdult() })
+                    if let link, linkState == "pending" || linkState == "expired" {
+                        MfpButton(T.dependentCancelLink, variant: .outline) {
+                            confirm = Confirm(title: T.dependentCancelLinkTitle, confirm: T.pendingCancel, body: T.dependentCancelLinkBody(name),
+                                              destructive: true, action: { _ = await model.revokeInvite(link, leaveScreen: false) })
+                        }
                     }
                 }
-                if let link, linkState == "pending" || linkState == "expired" {
-                    MfpButton(T.dependentCancelLink, variant: .outline) {
-                        confirm = Confirm(title: T.dependentCancelLinkTitle, confirm: T.pendingCancel, body: T.dependentCancelLinkBody(name),
-                                          destructive: true, action: { _ = await model.revokeInvite(link, leaveScreen: false) })
-                    }
-                }
+                .padding(.top, MfpSpace.s4)
                 if linkState != "linked" {
-                    Text(T.dependentConvertHelp).font(MfpFont.sans(12, .caption)).lineSpacing(6).foregroundStyle(MfpColor.textSecondary)
+                    Text(T.dependentConvertHelp).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
+                        .mfpLineHeight(1.5, size: 12).padding(.top, MfpSpace.s3)
                 }
             }
         }

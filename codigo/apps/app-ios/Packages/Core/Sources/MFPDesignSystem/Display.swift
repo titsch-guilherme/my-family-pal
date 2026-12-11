@@ -220,8 +220,8 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
                 Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary).lineLimit(1)
                 // mfp-list-item__meta 13/1.4; o separador " · " quebra depois do ponto, como no navegador.
                 if let meta {
-                    Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.meta).lineSpacing(1.5)
-                        .foregroundStyle(MfpColor.textSecondary)
+                    Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.meta)
+                        .foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
                 }
             }
             // mfp-list-item__content é flex: 1 (sem espaçador): só dois vãos de 12 pt na linha, como no CSS. Um Spacer
