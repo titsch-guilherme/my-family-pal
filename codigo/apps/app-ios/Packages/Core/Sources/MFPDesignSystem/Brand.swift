@@ -128,7 +128,9 @@ public struct MfpLegalNotice: View {
 /// Entry screens without app navigation (`proto-entry`), measured by the window width like the prototype:
 /// - below 600 pt: one column, 36/24/32 pt padding, groups 16 pt apart and spread over the height (justify-content:
 ///   space-between): `top` at the top, `middle` centered, `bottom` anchored at the bottom; `inlineArt` puts the cover
-///   (220 pt) above `top`;
+///   (220 pt) above `top`; the 36/32 pt are margins from the screen edge (the prototype frame is the whole phone
+///   screen), so on a phone the safe area counts towards them instead of adding to them: max(inset, 36) and
+///   max(inset, 32);
 /// - from 600 pt: the groups centered as one column of 560 pt, 40 pt apart, 48/32 pt padding (cover 260 pt);
 /// - from 840 pt: the cover fills a panel on the left (1.1 : 1; 1.4 : 1 from 1200 pt) and the column narrows to 480
 ///   (520) pt.
@@ -172,8 +174,8 @@ public struct MfpEntryScreen<Top: View, Middle: View, Bottom: View>: View {
                         }
                         .frame(maxWidth: wide ? (large ? 520 : 480) : (regular ? 560 : .infinity))
                         .padding(.horizontal, regular ? MfpSpace.s8 : MfpSpace.s6)
-                        .padding(.top, regular ? 48 : 36)
-                        .padding(.bottom, regular ? 48 : MfpSpace.s8)
+                        .padding(.top, regular ? 48 : max(0, 36 - g.safeAreaInsets.top))
+                        .padding(.bottom, regular ? 48 : max(0, MfpSpace.s8 - g.safeAreaInsets.bottom))
                         // Phone: the column fills the height (space-between); wider: centered on both axes.
                         .frame(maxWidth: .infinity, minHeight: pane.size.height, alignment: regular ? .center : .top)
                     }

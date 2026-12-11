@@ -27,7 +27,7 @@ import UIKit
         let w = World()
         let model = FamilyListModel(useCases: w.useCases, flash: w.flash)
         await model.refresh()
-        try await Captura.gravar("familia-admin") { FamilyListView(model: model, navigator: navigator()) }
+        try await Captura.gravar("familia-admin", destino: true) { FamilyListView(model: model, navigator: navigator()) }
     }
 
     @Test("[RF-IDF-CONVITE-001] adicionar-membro")
@@ -118,10 +118,24 @@ enum Captura {
             case .expanded: CGSize(width: 1024, height: 768)
             }
         }
-        var safeArea: UIEdgeInsets { self == .compact ? UIEdgeInsets(top: 47, left: 0, bottom: 34, right: 0) : UIEdgeInsets(top: 24, left: 0, bottom: 20, right: 0) }
+        /// Sem área segura, como o Roborazzi no Android: a moldura do protótipo (390×844 etc.) é a área do app, sem barra
+        /// de status nem de gestos. As capturas do aparelho (Maestro) mostram o app com as barras reais.
+        var safeArea: UIEdgeInsets { .zero }
     }
 
-    static func gravar<V: View>(_ id: String, @ViewBuilder _ tela: () -> V) async throws {
+    /// Destinos principais da moldura do app (RootView), na ordem padrão. Rótulos e glifos como em `AppText`/
+    /// `DestinationAppearance` do alvo do app, que o pacote não enxerga.
+    static let destinos: [MfpNavItem] = [
+        MfpNavItem(id: "home", label: "Início", glyph: MfpGlyph.home),
+        MfpNavItem(id: "nutrition", label: "Alimentação", glyph: MfpGlyph.food, module: .alimentacao),
+        MfpNavItem(id: "health", label: "Saúde", glyph: MfpGlyph.health, module: .saude),
+        MfpNavItem(id: "assistant", label: "Assistente", glyph: MfpGlyph.assistant, module: .assistente),
+        MfpNavItem(id: "family", label: "Família", glyph: MfpGlyph.family),
+    ]
+
+    /// `destino`: tela raiz de um destino principal, renderizada dentro da moldura do app como no RootView: TabBar em
+    /// `compact` e rail nos demais (como o teste de captura do Android faz com o MfpNavigationSuite).
+    static func gravar<V: View>(_ id: String, destino: Bool = false, @ViewBuilder _ tela: () -> V) async throws {
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
         if let pasta { try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true) }
         for tamanho in Tamanho.allCases {
@@ -134,7 +148,23 @@ enum Captura {
                     t.displayScale = 2
                     t.preferredContentSizeCategory = .large
                 }
-                let raiz = NavigationStack { tela() }
+                let pilha = NavigationStack { tela() }
+                let raiz = Group {
+                    if !destino {
+                        pilha
+                    } else if tamanho == .compact {
+                        VStack(spacing: 0) {
+                            pilha
+                            MfpTabBar(items: destinos, selected: "family", label: "", onSelect: { _ in })
+                        }
+                    } else {
+                        HStack(spacing: 0) {
+                            MfpNavRail(items: destinos, selected: "family", expanded: false, label: "", onSelect: { _ in })
+                            pilha
+                        }
+                    }
+                }
+                    .background(MfpColor.bgApp)
                     .tint(MfpColor.actionPrimaryBg)
                     .environment(\.locale, Locale(identifier: "pt_BR"))
                 let vc = UIHostingController(rootView: raiz)

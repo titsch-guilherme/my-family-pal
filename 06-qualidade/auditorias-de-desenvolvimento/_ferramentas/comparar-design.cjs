@@ -223,8 +223,10 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, D
     const dataUrl = (p) => 'data:image/png;base64,' + fs.readFileSync(p).toString('base64');
     const r = await calc.evaluate(compararNoNavegador, {
       protoUrl: dataUrl(protoPng), implUrl: dataUrl(impl), largura: TAMANHOS[tamanho][0], busca: c.plataforma === 'web' ? 8 : 48, DESFOQUE: Number(o.desfoque || 3), AREA_MIN,
-      // Roborazzi renderiza só o app (sem barras do sistema); swift-snapshot-testing reserva a área segura do iPhone.
-      corte: c.origem === 'roborazzi' ? [0, 0] : c.plataforma === 'and' ? [0.052, 0.022] : c.plataforma === 'ios' ? [0.056, 0.035] : [0, 0],
+      // Roborazzi renderiza só o app (sem barras do sistema). swift-snapshot-testing renderiza a tela inteira do iPhone
+      // (390×844, como a moldura do protótipo) com a área segura vazia, sem barra de status nem de gestos: cortar
+      // encurtaria só a captura (9%) e desalinharia o que é ancorado embaixo. Só capturas do aparelho têm barras.
+      corte: c.origem === 'roborazzi' || c.origem === 'swift-snapshot-testing' ? [0, 0] : c.plataforma === 'and' ? [0.052, 0.022] : c.plataforma === 'ios' ? [0.056, 0.035] : [0, 0],
     });
     const diffPng = path.join(saida, `diff-${c.arquivo.replace(/\.[a-z]+$/, '')}.png`);
     fs.writeFileSync(diffPng, Buffer.from(r.diff, 'base64'));
