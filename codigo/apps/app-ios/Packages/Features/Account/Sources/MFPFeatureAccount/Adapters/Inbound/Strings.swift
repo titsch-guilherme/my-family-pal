@@ -37,6 +37,7 @@ enum A {
     static var termsError: String { pick("Não foi possível criar a conta. Verifique a conexão e tente de novo.", "Couldn't create the account. Check your connection and try again.") }
     static var profileTitle: String { pick("Seu perfil", "Your profile") }
     static var profileNoFamily: String { pick("Sem família", "No family") }
+    static var profileFamilyNone: String { pick("nenhuma ainda", "none yet") }
     static var profileCreateFamily: String { pick("Criar sua família", "Create your family") }
     static var profileSignOut: String { pick("Sair da conta", "Sign out") }
     static var profileSignOutTitle: String { pick("Sair da conta neste dispositivo?", "Sign out on this device?") }
@@ -52,8 +53,7 @@ enum A {
     static var profileReauthConfirm: String { pick("Entrar de novo", "Sign in again") }
     static var profileError: String { pick("Não foi possível concluir. Verifique a conexão e tente de novo.", "Couldn't finish. Check your connection and try again.") }
     static func profileYou(_ name: String) -> String { pick("\(name) (você)", "\(name) (you)") }
-    static var profileGoogleAccount: String { pick("Conta Google", "Google account") }
     static var profileEmail: String { pick("E-mail", "Email") }
     static var profileFamily: String { pick("Família", "Family") }
-    static var profileFamilyNone: String { pick("nenhuma ainda", "none yet") }
+    static var profileGoogleAccount: String { pick("Conta Google", "Google account") }
 }

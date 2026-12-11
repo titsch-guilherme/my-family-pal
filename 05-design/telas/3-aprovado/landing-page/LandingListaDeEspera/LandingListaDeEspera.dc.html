@@ -187,7 +187,7 @@
           <ul class="mfp-site-footer__list"><sc-for list="{{c.langs}}" as="l"><li><button type="button" class="mfp-site-footer__link" lang="{{l.code}}" aria-current="{{l.current}}" onClick="{{l.pick}}">{{l.label}}</button></li></sc-for></ul>
         </nav>
       </div>
-      <p class="mfp-site-footer__legal">{{c.legal}}</p>
+      <p class="mfp-site-footer__legal">{{c.legal}} {{c.contact}}: <a class="mfp-site-footer__link" href="mailto:support@my-family-pal.com">support@my-family-pal.com</a></p>
     </div>
   </footer>
   </div>
@@ -275,7 +275,7 @@ class Component extends DCLogic {
       fProduct: 'Product', fLegal: 'Legal', fLang: 'Language', fCookies: 'Cookie preferences',
       product: [['inicio', 'Home'], ['recursos', 'Features'], ['app', 'Open the web app']],
       legalLinks: [['privacidade', 'Privacy Policy'], ['termos', 'Terms of Use'], ['excluir', 'Delete your account']],
-      legal: '© 2026 My Family Pal. My Family Pal helps families organize; it does not give medical or nutrition advice.',
+      legal: '© 2026 My Family Pal. My Family Pal helps families organize; it does not give medical or nutrition advice.', contact: 'Contact',
       k: { aria: 'Cookie consent', title: 'Cookies and usage analytics', body: 'We use Google Analytics to understand how the site is used and improve it. We only turn it on if you accept. Learn more in the', policy: 'Privacy Policy',
         decline: 'Decline', prefs: 'Customize', save: 'Save choices', accept: 'Accept', prefsAria: 'Cookie categories',
         necTitle: 'Necessary', necBody: 'Keep the site working and remember this choice. Always on.', anTitle: 'Analytics (Google Analytics)', anBody: 'Counts visits and pages anonymously. Off unless you turn it on.' }
@@ -287,7 +287,7 @@ class Component extends DCLogic {
       fProduct: 'Produto', fLegal: 'Legal', fLang: 'Idioma', fCookies: 'Preferências de cookies',
       product: [['inicio', 'Início'], ['recursos', 'Recursos'], ['app', 'Abrir no navegador']],
       legalLinks: [['privacidade', 'Política de privacidade'], ['termos', 'Termos de uso'], ['excluir', 'Excluir sua conta']],
-      legal: '© 2026 My Family Pal. O My Family Pal ajuda a família a se organizar; não faz orientação médica nem nutricional.',
+      legal: '© 2026 My Family Pal. O My Family Pal ajuda a família a se organizar; não faz orientação médica nem nutricional.', contact: 'Contato',
       k: { aria: 'Consentimento de cookies', title: 'Cookies e análise de uso', body: 'Usamos o Google Analytics para entender como o site é usado e melhorá-lo. Só ativamos se você aceitar. Saiba mais na', policy: 'Política de privacidade',
         decline: 'Recusar', prefs: 'Personalizar', save: 'Salvar escolhas', accept: 'Aceitar', prefsAria: 'Categorias de cookies',
         necTitle: 'Necessários', necBody: 'Mantêm o site funcionando e guardam esta escolha. Sempre ativos.', anTitle: 'Análise (Google Analytics)', anBody: 'Conta visitas e páginas de forma anônima. Desligado, a menos que você ative.' }
@@ -300,7 +300,7 @@ class Component extends DCLogic {
       menuOpen: String(menuOpen), menuIsOpen: menuOpen, menuClosed: !menuOpen, menuIcon: menuOpen ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16',
       toggleMenu: () => this.setState({ menu: !menuOpen }),
       switchLang: setLang(en ? 'pt' : 'en'),
-      langs: [['en', 'English', 'en-US'], ['pt', 'Português (Brasil)', 'pt-BR']].map(([id, label, code]) => ({ label, code, current: String(id === lang), pick: setLang(id) })),
+      langs: [['en', 'English (US)', 'en-US'], ['pt', 'Português (Brasil)', 'pt-BR']].map(([id, label, code]) => ({ label, code, current: String(id === lang), pick: setLang(id) })),
       consentOpen, consentPrefs: consentOpen && !!st.prefs, consentNoPrefs: consentOpen && !st.prefs,
       openConsent: () => this.setState({ consent: true, prefs: false }),
       closeConsent: () => this.setState({ consent: false, prefs: false }),

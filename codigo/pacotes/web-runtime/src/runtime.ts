@@ -47,7 +47,7 @@ export function createWebRuntime(config: RuntimeConfig, options: CreateWebRuntim
 }
 
 function createSession(config: RuntimeConfig, origin: string, fetchImpl?: typeof globalThis.fetch): SessionProvider {
-  if (config.auth.mode === 'dev') return createDevSessionProvider();
+  if (config.auth.mode === 'dev') return createDevSessionProvider({ persistSignOut: true });
   const { auth } = config;
   return createCognitoSessionProvider({
     domain: auth.domain,

@@ -74,6 +74,11 @@
         </div>
       </sc-if>
 
+      <sc-if value="{{hasPreferences}}">
+        <!-- Preferências do próprio perfil (RF-APP-NAV-010, APP-P-07), depois das ações da conta -->
+        <a class="mfp-list-item mfp-card" href="#personalizar-navegacao"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
+      </sc-if>
+
       <sc-if value="{{hasPrivacy}}">
         <p class="mfp-text-caption mfp-text-secondary" style="line-height:1.5">{{privacy}}</p>
       </sc-if>
@@ -235,6 +240,7 @@ class Component extends DCLogic {
       hasNote: !!p.note, note: p.note || '',
       hasActions: actions.length > 0, actions,
       hasPrivacy: !!p.privacy,
+      hasPreferences: !!p.own && !p.noFamily,
       privacy: 'Os adultos da família veem e editam as informações uns dos outros, inclusive medidas. Perfis de dependentes ficam com os responsáveis.',
       hasDialog: !!d,
       dialogDanger: !!(d && d.danger),

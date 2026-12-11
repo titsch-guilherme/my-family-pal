@@ -4,7 +4,7 @@
 import { Button, Dialog, Field, useSnackbar } from '@mfp/ui';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { NAME_MAX_LENGTH, isValidName } from '../../../domain/family.ts';
-import { AlertIcon, CheckIcon } from './icons.tsx';
+import { CheckIcon, CopyIcon } from './icons.tsx';
 import { problemCode } from './state.ts';
 import { t } from './texts.ts';
 
@@ -31,6 +31,8 @@ export function ConfirmDialog(props: { readonly spec: ConfirmSpec | null; readon
       body={spec.body}
       onClose={onClose}
       dismissible={!busy}
+      danger={!!spec.items}
+      {...(spec.items ? { consequences: spec.items } : {})}
       actions={
         <>
           <Button variant="text" onClick={onClose} disabled={busy}>
@@ -54,18 +56,6 @@ export function ConfirmDialog(props: { readonly spec: ConfirmSpec | null; readon
         </>
       }
     >
-      {spec.items ? (
-        <>
-          <span className="mfp-dialog__icon" style={{ color: 'var(--mfp-danger-fg)' }}>
-            <AlertIcon />
-          </span>
-          <ul className="mfp-dialog__body" style={{ margin: 0, paddingInlineStart: 20 }}>
-            {spec.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </>
-      ) : null}
       {props.error ? (
         <p className="mfp-field__error" role="alert" style={{ display: 'flex' }}>
           {props.error}
@@ -175,6 +165,7 @@ export function ShareInviteDialog(props: {
       open={props.open}
       alert={false}
       title={props.title ?? t.share.title}
+      className="mfp-share-dialog"
       body={props.url ? t.share.body(props.name, props.validityDays ?? 7) : t.share.unknownLink}
       onClose={props.onClose}
       actions={
@@ -183,7 +174,8 @@ export function ShareInviteDialog(props: {
             {t.common.close}
           </Button>
           {props.url ? (
-            <Button onClick={() => void copy()} aria-live="polite" icon={copied ? <CheckIcon /> : undefined}>
+            // Focus on the main action when the dialog opens (the link field stays as the prototype draws it, unselected).
+            <Button onClick={() => void copy()} aria-live="polite" icon={copied ? <CheckIcon /> : <CopyIcon />} data-autofocus>
               {copied ? t.share.copied : t.share.copy}
             </Button>
           ) : null}

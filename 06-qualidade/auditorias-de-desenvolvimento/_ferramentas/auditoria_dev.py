@@ -51,7 +51,7 @@ import xml.etree.ElementTree as ET
 PASTA = "06-qualidade/auditorias-de-desenvolvimento"
 ESPECIFICACAO_PY = "11-especificacoes/_ferramentas/especificacao.py"
 LOCAL = "_local"                     # ignorado pelo git: mídias e XML de testes
-PLATAFORMAS_UI = {"web-app": "web", "app-android": "and", "app-ios": "ios"}
+PLATAFORMAS_UI = {"web-app": "web", "landing-page": "web", "app-android": "and", "app-ios": "ios"}
 ROTULO_PLAT = {"web": "Web", "and": "Android", "ios": "iOS"}
 ROTULO_COMP = {"servico-identidade-familia": "Serviço", "web-app": "Web", "app-android": "Android", "app-ios": "iOS",
                "landing-page": "Landing", "web-admin-app": "Backoffice", "api-agente": "Assistente"}
@@ -423,7 +423,7 @@ def coletar(mod: str) -> dict:
     for r in ctx["rfs"]:
         rid, rf = r["id"], r["rf"]
         comps = r["comps"]
-        plats_ui = [PLATAFORMAS_UI[c] for c in comps if c in PLATAFORMAS_UI]
+        plats_ui = list(dict.fromkeys(PLATAFORMAS_UI[c] for c in comps if c in PLATAFORMAS_UI))
         checks = []
 
         # 1. Requisito pronto para desenvolvimento
@@ -644,7 +644,7 @@ def figura(c: dict, href: str) -> str:
         midia = (f'<video src="{esc(href)}" poster="{esc(poster)}" muted preload="none"></video>' if tem_poster
                  else f'<video src="{esc(href)}#t=1" muted preload="metadata"></video>')
     else:
-        midia = f'<img loading="lazy" src="{esc(href)}" alt="{esc(leg)}" onerror="this.outerHTML=\'<div class=falta>arquivo fora do repositório:<br>{esc(c["arquivo"])}</div>\'">'
+        midia = f'<img loading="lazy" src="{esc(href)}" alt="{esc(leg)}" onerror="this.outerHTML=\'<div class=falta>arquivo não incluído nesta publicação (capturado em outra máquina):<br>{esc(c["arquivo"])}</div>\'">'
     return (f'<figure class="cap" data-p="{esc(c["plataforma"])}" data-src="{esc(href)}" data-tipo="{c["tipo"]}" data-leg="{esc(titulo)}">'
             f'{midia}<figcaption><b>{esc(leg)}</b>{" ▶ vídeo" if c["tipo"] == "video" else ""}<br>{esc(desc)}</figcaption></figure>')
 
@@ -677,7 +677,7 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
         leg = f"{c['tela']} · {c.get('estado', '')} · {ROTULO_PLAT.get(c['plataforma'], c['plataforma'])} · {c.get('tamanho', '')}"
         def fig(src, rot):
             return (f'<figure class="cap" data-src="{esc(src)}" data-tipo="imagem" data-leg="{esc(rot + " — " + leg)}">'
-                    f'<img loading="lazy" src="{esc(src)}" alt="{esc(rot)}" onerror="this.outerHTML=\'<div class=falta>arquivo fora do repositório</div>\'">'
+                    f'<img loading="lazy" src="{esc(src)}" alt="{esc(rot)}" onerror="this.outerHTML=\'<div class=falta>arquivo não incluído nesta publicação</div>\'">'
                     f'<figcaption><b>{esc(rot)}</b></figcaption></figure>')
         return (f'<div class="trio {cls}" data-p="{esc(c["plataforma"])}" data-st="{cls}"><div class="trio-cab"><b>{esc(leg)}</b>'
                 f'<span class="nota {cls}">{c["aderencia"]:.0%}</span>'
