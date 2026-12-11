@@ -1061,6 +1061,28 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         for c in r["checks"]:
             if c["status"] == FALHA:
                 contagem_checks[c["rotulo"]] = contagem_checks.get(c["rotulo"], 0) + 1
+    # Tela ou fluxo aprovado cujo RF mudou (ou foi aprovado) depois: o protótipo precisa ser atualizado antes de
+    # implementar (decisão DEC-003, BKL-007). Com `rfs_hash` gravado na aprovação, compara hashes; sem ele
+    # (aprovações antigas), compara a rodada de aprovação do RF com a da tela.
+    a_atualizar = []
+    for k, v in itens.items():
+        if v["tipo"] not in ("TELA", "FLUXO") or invalidada(k) or not (v.get("etapa") == "3-aprovado" or aprovado_rev(k)):
+            continue
+        reg = est.get("itens", {}).get(k) or {}
+        for rid in v.get("rfs", []):
+            rv = itens.get(f"RF:{rid}")
+            if not rv:
+                continue
+            motivo = ""
+            if rid in (reg.get("rfs_hash") or {}):
+                if reg["rfs_hash"][rid] and reg["rfs_hash"][rid] != rv["hash"]:
+                    motivo = f"RF alterado depois da aprovação da tela ({reg['rfs_hash'][rid][:8]} → {rv['hash'][:8]})"
+            elif reg.get("decisao") == "aprovado":
+                rr = est.get("itens", {}).get(f"RF:{rid}") or {}
+                if rr.get("decisao") == "aprovado" and (rr.get("data", ""), rr.get("rodada", "")) > (reg.get("data", ""), reg.get("rodada", "")):
+                    motivo = f"RF aprovado em {rr.get('rodada') or rr.get('data')}, depois da tela ({reg.get('rodada') or reg.get('data')})"
+            if motivo:
+                a_atualizar.append({"chave": k, "tipo": v["tipo"], "id": v["id"], "rf": rid, "motivo": motivo})
     alteradas = [{"chave": k, "tipo": v["tipo"], "id": v["id"], "titulo": v.get("titulo", ""), "decisao": sit[k]["decisao"], "rodada": sit[k]["rodada"],
                   "invalida_aprovacao": sit[k]["decisao"] == "aprovado"}
                  for k, v in itens.items() if sit[k]["decisao"] and sit[k]["alterado"]]
@@ -1072,6 +1094,7 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         "pqs_abertas": [{"id": v["id"], "titulo": v["titulo"], "sugestao": v["sugestao"]} for v in pqs_abertas],
         "adiadas": inv["adiadas"], "avisos": inv["avisos"], "revisao_adiada": mod_item.get("revisao_adiada"),
         "alterados_desde_decisao": alteradas,
+        "telas_a_atualizar": a_atualizar,
         "resolvidos": resolvidos,
     }
 
@@ -1379,6 +1402,12 @@ def html_auditoria(inv: dict, aud: dict, historico: list[dict], saida_dir: str) 
         for a in aud["alterados_desde_decisao"]:
             inv_txt = " — <strong>aprovação invalidada</strong> (`reabrir --propagar` volta o status; registros de validação ficam ⚠ revalidar)" if a.get("invalida_aprovacao") else ""
             corpo.append(f"<li><strong>{esc(a['id'])}</strong> {esc(a['titulo'])} — {esc(a['decisao'])} na rodada {esc(a['rodada'])}{inv_txt}</li>")
+        corpo.append("</ul>")
+    if aud.get("telas_a_atualizar"):
+        corpo.append("<h2>Telas a atualizar (requisito mais novo que o protótipo)</h2><p class='small muted'>O RF mudou ou foi aprovado depois da tela. "
+                     "O protótipo muda (uma vez, para as três plataformas) e volta para reaprovação junto com o RF: skill <code>/sincronizar-prototipo</code> (DEC-003).</p><ul>")
+        for a in aud["telas_a_atualizar"]:
+            corpo.append(f"<li><strong>{esc(a['id'])}</strong> × {esc(a['rf'])} — {esc(a['motivo'])}</li>")
         corpo.append("</ul>")
     if aud["avisos"]:
         corpo.append("<h2>Avisos da coleta</h2><ul>" + "".join(f"<li>{md_inline(a, {'fonte':'','saida':''})}</li>" for a in aud["avisos"]) + "</ul>")
@@ -2013,6 +2042,10 @@ def cmd_auditar(a) -> None:
     if inval:
         print(f"Aprovações invalidadas (alterados depois de aprovados): {', '.join(x['id'] for x in inval)}")
         print(f"  → `revisao_requisitos.py reabrir {mod}` mostra o que volta; `--propagar` aplica. Depois: `validacao.py impacto`.")
+    if aud.get("telas_a_atualizar"):
+        print(f"Telas a atualizar (RF mais novo que o protótipo; /sincronizar-prototipo): {len(aud['telas_a_atualizar'])}")
+        for x in aud["telas_a_atualizar"][:12]:
+            print(f"  - {x['id']} × {x['rf']}: {x['motivo']}")
     if aud["adiadas"]:
         print("Decisões adiadas relacionadas: " + ", ".join(x["id"] for x in aud["adiadas"]))
     for av in aud["avisos"]:
@@ -2066,6 +2099,7 @@ def cmd_registrar(a) -> None:
         escrever(destino, json.dumps(dec, ensure_ascii=False, indent=2) + "\n")
     data = (dec.get("exportado_em") or agora())[:10]
     aprov, rej, pend, mudou, desconhecidos = [], [], [], [], []
+    snap = json.loads(ler(f"{pasta}/itens.json") or "{}").get("itens", {})
     for chave, d in dec.get("itens", {}).items():
         item = inv["itens"].get(chave)
         if not item:
@@ -2082,10 +2116,13 @@ def cmd_registrar(a) -> None:
         if decisao in ("aprovado", "rejeitado"):
             reg.update({"decisao": decisao, "rodada": rodada, "data": data, "revisor": dec.get("revisor", ""),
                         "feedback": d.get("feedback", ""), "hash": d.get("hash")})
+            if decisao == "aprovado" and item["tipo"] in ("TELA", "FLUXO"):
+                # Hash de cada RF citado, como estava na geração da página: RF que muda depois deixa a tela "a atualizar".
+                reg["rfs_hash"] = {rid: (snap.get(f"RF:{rid}") or inv["itens"].get(f"RF:{rid}") or {}).get("hash")
+                                   for rid in item.get("rfs", []) if f"RF:{rid}" in inv["itens"]}
             (aprov if decisao == "aprovado" else rej).append(chave)
         else:
             pend.append(chave)
-    snap = json.loads(ler(f"{pasta}/itens.json") or "{}").get("itens", {})
     # itens já resolvidos na geração da página não pediam decisão: não contam como pendentes
     total_itens = len([k for k, v in snap.items() if not v.get("resolvido")]) if snap else len(inv["itens"])
     for r in est.get("rodadas", []):

@@ -101,6 +101,15 @@ A página de revisão só pede decisão do que ainda não tem. Um item **não pe
 
 Esses itens aparecem, em cada seção, numa lista recolhida **"Já aprovados ou decididos"**, com o status e onde foram decididos (rodada e módulo), sem os botões de decisão; não entram no progresso nem no `decisoes.json`. Um item volta a pedir decisão se o conteúdo mudar depois da aprovação (aprovação invalidada, abaixo) ou se foi rejeitado e ainda não foi refeito. Na auditoria, a pergunta decidida no feedback continua bloqueando os RFs que ainda trazem `[sugestão XXX-P-NN]`, com a situação "decidida na rodada …; falta registrar no módulo".
 
+## Requisito mais novo que a tela aprovada
+
+A tela (ou fluxo) aprovada não muda quando muda um RF que ela cita, mas fica **a atualizar**: a auditoria lista o par tela × RF na seção "Telas a atualizar" e na saída do `auditar`. Isso acontece quando:
+
+- **o RF mudou depois da aprovação da tela:** ao registrar uma tela ou um fluxo aprovado, `registrar` grava em `estado.json` (`rfs_hash`) o hash de cada RF citado, como estava na página da rodada;
+- **o RF foi aprovado numa rodada posterior à da tela** (aprovações antigas, sem `rfs_hash`).
+
+A regra do responsável é que **o protótipo muda** (DEC-003 em [`decisoes-de-implementacao.md`](../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md)): a skill `/sincronizar-prototipo` atualiza a tela uma vez, para as três plataformas, e a leva à próxima rodada junto com o RF. Origem: atrito A1 da [análise de 2026-12-11](../08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md), BKL-007.
+
 ## Item aprovado que muda: a aprovação é invalidada
 
 Cada decisão guarda o hash do conteúdo revisado (sem front matter e sem o nome da pasta de etapa). Mudar o **conteúdo** de um item aprovado (RF, ADR, componente, tela, fluxo, artefato, capacidade, pergunta) **invalida a aprovação**:
