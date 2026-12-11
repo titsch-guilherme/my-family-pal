@@ -51,4 +51,9 @@ enum A {
     static var profileReauthBody: String { pick("Por segurança, entre de novo com a sua conta Google e repita a exclusão logo em seguida.", "For security, sign in again with your Google account and repeat the deletion right after.") }
     static var profileReauthConfirm: String { pick("Entrar de novo", "Sign in again") }
     static var profileError: String { pick("Não foi possível concluir. Verifique a conexão e tente de novo.", "Couldn't finish. Check your connection and try again.") }
+    static func profileYou(_ name: String) -> String { pick("\(name) (você)", "\(name) (you)") }
+    static var profileGoogleAccount: String { pick("Conta Google", "Google account") }
+    static var profileEmail: String { pick("E-mail", "Email") }
+    static var profileFamily: String { pick("Família", "Family") }
+    static var profileFamilyNone: String { pick("nenhuma ainda", "none yet") }
 }

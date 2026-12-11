@@ -27,7 +27,7 @@ public final class AccountModule {
         AccountModule(gateway: persona == "nova" ? FakeAccountGateway(context: nil) : FakeAccountGateway(), session: session, environment: environment)
     }
 
-    public func makeIntroView(navigator: any Navigator) -> some View { IntroView(model: IntroModel(session: session), navigator: navigator) }
+    public func makeIntroView(navigator: any Navigator) -> some View { IntroView(model: IntroModel(session: session), legal: legal, navigator: navigator) }
     public func makeStartView(navigator: any Navigator) -> some View { AccountStartView(model: AccountStartModel(useCases: useCases), navigator: navigator) }
     public func makeTermsView(navigator: any Navigator) -> some View { TermsView(model: TermsModel(useCases: useCases, session: session), legal: legal, navigator: navigator) }
     public func makeProfileView(navigator: any Navigator) -> some View { ProfileView(model: ProfileModel(useCases: useCases, session: session), navigator: navigator) }

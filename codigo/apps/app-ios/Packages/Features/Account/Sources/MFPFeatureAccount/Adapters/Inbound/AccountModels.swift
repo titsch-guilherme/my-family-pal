@@ -58,10 +58,16 @@ public final class TermsModel {
     public private(set) var error = false
     public var refused = false
     public private(set) var next: Route?
+    /// Primeiro nome da conta Google, para a saudação ("Olá, Guilherme"); sem nome, a saudação não aparece.
+    public private(set) var firstName: String?
     private let useCases: AccountUseCases
     private let session: any SessionProvider
 
     public init(useCases: AccountUseCases, session: any SessionProvider) { self.useCases = useCases; self.session = session }
+
+    public func load() async {
+        if let name = await session.currentSession()?.name { firstName = AccountRules.firstName(name) }
+    }
 
     public func accept() async {
         guard !busy else { return }
@@ -92,12 +98,15 @@ public final class ProfileModel {
     public private(set) var error = false
     public var needsReauth = false
     public private(set) var next: Route?
+    /// E-mail da conta Google (do ID token), na linha "E-mail" do cartão.
+    public private(set) var email: String?
     private let useCases: AccountUseCases
     private let session: any SessionProvider
 
     public init(useCases: AccountUseCases, session: any SessionProvider) { self.useCases = useCases; self.session = session }
 
     public func refresh() async {
+        email = await session.currentSession()?.email
         do {
             guard let context = try await useCases.gateway.getMyContext() else { next = .accountTerms; return }
             if let memberId = context.memberId { next = .familyMember(id: memberId); return }

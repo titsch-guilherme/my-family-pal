@@ -36,14 +36,14 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
 
     @Test func signInExchangesTheCodeAndReadsTheMfpClaims() async {
         let access = jwt(#"{"sub":"s-1","mfp:uid":"u-ana","mfp:memberships":"f-1:admin","exp":4102444800}"#)
-        let endpoint = FakeEndpoint(TokenResponse(accessToken: access, idToken: "id", refreshToken: "r-1", expiresIn: 3600))
+        let endpoint = FakeEndpoint(TokenResponse(accessToken: access, idToken: jwt(#"{"sub":"s-1","name":"Ana Souza","email":"ana@example.test"}"#), refreshToken: "r-1", expiresIn: 3600))
         let browser = FakeBrowser { login in
             #expect(login.queryItems!.contains(.init(name: "identity_provider", value: "Google")))
             return URL(string: "com.myfamilypal.app.dev:/oauth2redirect?code=abc&state=\(state(login))")
         }
         let provider = CognitoSessionProvider(config: config, endpoint: endpoint, store: MemoryStore(), authenticator: browser)
         #expect(await provider.signIn() == .success)
-        #expect(await provider.currentSession() == Session(userId: "u-ana", familyId: "f-1", role: "admin"))
+        #expect(await provider.currentSession() == Session(userId: "u-ana", familyId: "f-1", role: "admin", name: "Ana Souza", email: "ana@example.test"))
         #expect(endpoint.forms.first?["code"] == "abc")
         #expect(await provider.accessToken() == access)
     }

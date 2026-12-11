@@ -21,7 +21,7 @@ import UIKit
     @Test("[RF-IDF-AUTH-002][RF-IDF-AUTH-003] login")
     func login() async throws {
         let model = IntroModel(session: FakeSessionProvider(signedIn: false))
-        try await Captura.gravar("login") { IntroView(model: model, navigator: SemNavegacao()) }
+        try await Captura.gravar("login") { IntroView(model: model, legal: legal, navigator: SemNavegacao()) }
     }
 
     /// Conta nova: sem termos aceitos e sem família.

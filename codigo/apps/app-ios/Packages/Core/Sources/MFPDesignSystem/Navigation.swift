@@ -231,6 +231,42 @@ public struct MfpTopBar<Actions: View>: View {
     }
 }
 
+private struct MfpTopBarModifier<Actions: View>: ViewModifier {
+    let title: String
+    let overline: String?
+    let subtitle: String?
+    let large: Bool
+    let back: Bool
+    let backLabel: String
+    let actions: Actions
+    @Environment(\.dismiss) private var dismiss
+
+    func body(content: Content) -> some View {
+        content
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                MfpTopBar(title, overline: overline, subtitle: subtitle, large: large, backLabel: backLabel,
+                          onBack: back ? { dismiss() } : nil) { actions }
+            }
+            .background(MfpColor.bgApp)
+            #if os(iOS)
+            .toolbar(.hidden, for: .navigationBar)
+            #endif
+            .navigationTitle(title)
+    }
+}
+
+extension View {
+    /// Puts the prototype's TopBar on a screen in place of the system navigation bar (iOS follows the prototype):
+    /// `back` shows the outline back button, which pops the stack or closes the cover; `large` for root screens.
+    public func mfpTopBar<Actions: View>(_ title: String, overline: String? = nil, subtitle: String? = nil, large: Bool = false,
+                                         back: Bool = true, backLabel: String = "Voltar",
+                                         @ViewBuilder actions: () -> Actions = { EmptyView() }) -> some View {
+        modifier(MfpTopBarModifier(title: title, overline: overline, subtitle: subtitle, large: large, back: back, backLabel: backLabel,
+                                   actions: actions()))
+    }
+}
+
 /// SegmentedControl, variante navegação (`mfp-segmented`): seções de um destino no topo da tela raiz. Trilha
 /// `bg-subtle` em pílula com 4 pt de respiro; segmento de 40 pt (alvo de 48), 14 pt 500; selecionado em
 /// `action-secondary`, 700.

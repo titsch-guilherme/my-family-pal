@@ -8,6 +8,7 @@ enum T {
     nonisolated(unsafe) static var portuguese: Bool = Locale.preferredLanguages.first?.hasPrefix("pt") ?? false
     private static func pick(_ pt: String, _ en: String) -> String { portuguese ? pt : en }
 
+    static var brand: String { pick("My Family Pal", "My Family Pal") }
     static var commonCancel: String { pick("Cancelar", "Cancel") }
     static var commonSave: String { pick("Salvar", "Save") }
     static var commonClose: String { pick("Fechar", "Close") }
@@ -51,6 +52,7 @@ enum T {
     static func createLeft(_ family: String) -> String { pick("Você não faz mais parte da família \(family).", "You're no longer part of \(family).") }
     static var createSignOutTitle: String { pick("Sair da conta neste dispositivo?", "Sign out on this device?") }
     static var createSignOutBody: String { pick("Você pode entrar de novo com a mesma conta Google quando quiser.", "You can sign in again with the same Google account whenever you want.") }
+    static func createProfileLabel(_ name: String) -> String { pick("Seu perfil: \(name)", "Your profile: \(name)") }
     static var badgeActive: String { pick("Ativo", "Active") }
     static var badgePending: String { pick("Pendente", "Pending") }
     static var badgeDependent: String { pick("Dependente", "Dependent") }
@@ -77,6 +79,7 @@ enum T {
     static var shareChooser: String { pick("Compartilhar convite", "Share invite") }
     static func shareMessage(_ inviter: String, _ link: String) -> String { pick("\(inviter) convidou você para a família no My Family Pal. Toque para entrar: \(link)", "\(inviter) invited you to their family on My Family Pal. Tap to join: \(link)") }
     static var shareUnknownLink: String { pick("Não foi possível recuperar o link deste convite. Tente de novo ou cancele o convite e crie outro.", "Couldn't get this invite's link. Try again, or cancel the invite and create another.") }
+    static func sharePreviewTitle(_ inviter: String) -> String { pick("Convite para a família de \(inviter) · vale por 7 dias", "Invite to \(inviter)'s family · valid for 7 days") }
     static var pendingExpiredTitle: String { pick("Convite expirado", "Invite expired") }
     static func pendingExpiredBody(_ name: String) -> String { pick("O link não funciona mais. Gere um novo convite para \(name); não precisa cadastrar de novo.", "The link no longer works. Create a new invite for \(name); no need to add them again.") }
     static var pendingInvite: String { pick("Convite", "Invite") }

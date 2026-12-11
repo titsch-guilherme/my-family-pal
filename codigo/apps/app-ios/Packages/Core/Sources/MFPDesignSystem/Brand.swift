@@ -74,46 +74,124 @@ public struct MfpBrandArt: View {
     }
 }
 
-/// Entry screens without app navigation (proto-entry): content on top and actions anchored at the bottom on the
-/// phone (36/24/32 pt); a centered 560 pt column in regular width; the cover illustration beside it on wide windows.
-public struct MfpEntryScreen<Top: View, Bottom: View>: View {
+/// Large lockup of the Login (`login-lockup`): the 44 pt symbol tile above the name in Fraunces 44 (56 from 840 pt),
+/// 12 pt apart (16 from 840 pt).
+public struct MfpBrandLockup: View {
+    let name: String
+    let wide: Bool
+    public init(_ name: String = "My Family Pal", wide: Bool = false) { self.name = name; self.wide = wide }
+    public var body: some View {
+        VStack(alignment: .leading, spacing: wide ? MfpSpace.s4 : MfpSpace.s3) {
+            MfpBrandSymbol().frame(width: 27, height: 27)
+                .frame(width: 44, height: 44)
+                .background(MfpColor.bgBrand, in: .rect(cornerRadius: MfpRadius.md))
+            Text(name).font(MfpFont.serif(wide ? 56 : 44, .largeTitle)).foregroundStyle(MfpColor.textPrimary)
+                .accessibilityAddTraits(.isHeader)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Legal sentence with inline links (`mfp-link`: text-link, underlined), centered under the entry actions:
+/// "Ao continuar, você concorda com os Termos de Uso e a Política de Privacidade." Each `links` entry names the exact
+/// words of `text` that open the URL.
+public struct MfpLegalNotice: View {
+    let text: String
+    let links: [(String, URL)]
+    let small: Bool
+    public init(_ text: String, links: [(String, URL)], small: Bool = true) { self.text = text; self.links = links; self.small = small }
+
+    private var attributed: AttributedString {
+        var value = AttributedString(text)
+        for (words, url) in links {
+            if let range = value.range(of: words) {
+                value[range].link = url
+                value[range].swiftUI.foregroundColor = MfpColor.textLink
+                value[range].swiftUI.underlineStyle = .single
+            }
+        }
+        return value
+    }
+
+    public var body: some View {
+        Text(attributed)
+            .font(small ? MfpFont.caption.weight(.regular) : MfpFont.bodySm)
+            .lineSpacing(small ? 6 : 4)
+            .foregroundStyle(MfpColor.textSecondary)
+            .tint(MfpColor.textLink)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+    }
+}
+
+/// Entry screens without app navigation (`proto-entry`), measured by the window width like the prototype:
+/// - below 600 pt: one column, 36/24/32 pt padding, groups 16 pt apart and spread over the height (justify-content:
+///   space-between): `top` at the top, `middle` centered, `bottom` anchored at the bottom; `inlineArt` puts the cover
+///   (220 pt) above `top`;
+/// - from 600 pt: the groups centered as one column of 560 pt, 40 pt apart, 48/32 pt padding (cover 260 pt);
+/// - from 840 pt: the cover fills a panel on the left (1.1 : 1; 1.4 : 1 from 1200 pt) and the column narrows to 480
+///   (520) pt.
+public struct MfpEntryScreen<Top: View, Middle: View, Bottom: View>: View {
     let inlineArt: Bool
     let top: Top
+    let middle: Middle
+    let hasMiddle: Bool
     let bottom: Bottom
-    @Environment(\.horizontalSizeClass) private var sizeClass
 
-    public init(inlineArt: Bool = false, @ViewBuilder top: () -> Top, @ViewBuilder bottom: () -> Bottom = { EmptyView() }) {
-        self.inlineArt = inlineArt; self.top = top(); self.bottom = bottom()
+    public init(inlineArt: Bool = false, @ViewBuilder top: () -> Top, @ViewBuilder middle: () -> Middle,
+                @ViewBuilder bottom: () -> Bottom) {
+        self.inlineArt = inlineArt; self.top = top(); self.middle = middle(); self.hasMiddle = true; self.bottom = bottom()
     }
 
     public var body: some View {
         GeometryReader { g in
-            let wide = g.size.width >= 840
+            let width = g.size.width
+            let regular = width >= 600
+            let wide = width >= 840
+            let large = width >= 1200
             HStack(spacing: 0) {
-                if wide { MfpBrandArt().padding(MfpSpace.s6).frame(width: g.size.width * (g.size.width >= 1200 ? 1.4 / 2.4 : 1.1 / 2.1)) }
-                ScrollView {
-                    VStack(alignment: .leading, spacing: sizeClass == .regular ? MfpSpace.s8 : MfpSpace.s4) {
-                        VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                            if inlineArt && !wide { MfpBrandArt().frame(height: sizeClass == .regular ? 260 : 220) }
-                            top
-                        }
-                        if sizeClass != .regular { Spacer(minLength: 0) }
-                        VStack(spacing: MfpSpace.s4) { bottom }
-                    }
-                    // Phone: the column fills the height so the actions sit at the bottom (justify-content: space-between).
-                    .frame(minHeight: sizeClass == .regular ? nil : max(0, g.size.height - 36 - MfpSpace.s8), alignment: .top)
-                    .frame(maxWidth: wide ? (g.size.width >= 1200 ? 520 : 480) : (sizeClass == .regular ? 560 : .infinity))
-                    .padding(.horizontal, sizeClass == .regular ? MfpSpace.s8 : MfpSpace.s6)
-                    .padding(.top, sizeClass == .regular ? 48 : 36)
-                    .padding(.bottom, sizeClass == .regular ? 48 : MfpSpace.s8)
-                    .frame(maxWidth: .infinity, minHeight: g.size.height, alignment: sizeClass == .regular ? .center : .top)
+                if wide {
+                    MfpBrandArt().padding(MfpSpace.s6)
+                        .frame(width: width * (large ? 1.4 / 2.4 : 1.1 / 2.1))
                 }
-                .scrollDismissesKeyboard(.immediately)
+                GeometryReader { pane in
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: regular ? 40 : MfpSpace.s4) {
+                            VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                                if inlineArt && !wide { MfpBrandArt().frame(height: regular ? 260 : 220) }
+                                top
+                            }
+                            if !regular { Spacer(minLength: 0) }
+                            if hasMiddle {
+                                VStack(alignment: .leading, spacing: MfpSpace.s5) { middle }
+                                if !regular { Spacer(minLength: 0) }
+                            }
+                            // proto-entry__bottom is 16 pt; the mfp-stack of the three-group screens is 12 pt.
+                            VStack(spacing: hasMiddle ? MfpSpace.s3 : MfpSpace.s4) { bottom }
+                        }
+                        .frame(maxWidth: wide ? (large ? 520 : 480) : (regular ? 560 : .infinity))
+                        .padding(.horizontal, regular ? MfpSpace.s8 : MfpSpace.s6)
+                        .padding(.top, regular ? 48 : 36)
+                        .padding(.bottom, regular ? 48 : MfpSpace.s8)
+                        // Phone: the column fills the height (space-between); wider: centered on both axes.
+                        .frame(maxWidth: .infinity, minHeight: pane.size.height, alignment: regular ? .center : .top)
+                    }
+                    .scrollDismissesKeyboard(.immediately)
+                    .scrollBounceBehavior(.basedOnSize)
+                }
             }
         }
         .background(MfpColor.bgApp)
         #if os(iOS)
         .toolbar(.hidden, for: .navigationBar)
         #endif
+    }
+}
+
+extension MfpEntryScreen where Middle == EmptyView {
+    /// Two groups only (Login, Termos): `top` at the top and `bottom` at the bottom on the phone.
+    public init(inlineArt: Bool = false, @ViewBuilder top: () -> Top, @ViewBuilder bottom: () -> Bottom = { EmptyView() }) {
+        self.inlineArt = inlineArt; self.top = top(); self.middle = EmptyView(); self.hasMiddle = false; self.bottom = bottom()
     }
 }

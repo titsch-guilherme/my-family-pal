@@ -74,14 +74,25 @@ extension ButtonStyle where Self == MfpButtonStyle {
     public static var mfpDanger: MfpButtonStyle { MfpButtonStyle(.danger) }
 }
 
-/// "G" do Google desenhado com as quatro cores da marca (diretrizes de marca do botão de login).
+/// Logotipo "G" do Google com as quatro cores oficiais (`mfp-button__google-logo`, 20 pt; diretrizes de marca do
+/// botão de login), desenhado a partir do mesmo SVG do protótipo.
 struct GoogleMark: View {
+    private static let parts: [(String, Color)] = [
+        ("M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z",
+         Color(red: 1, green: 0.757, blue: 0.027)),
+        ("M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z",
+         Color(red: 1, green: 0.239, blue: 0)),
+        ("M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z",
+         Color(red: 0.298, green: 0.686, blue: 0.314)),
+        ("M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z",
+         Color(red: 0.098, green: 0.463, blue: 0.824)),
+    ]
     var body: some View {
-        Text("G").font(.system(size: 18, weight: .bold))
-            .foregroundStyle(AngularGradient(colors: [Color(red: 0.92, green: 0.26, blue: 0.21), Color(red: 0.98, green: 0.74, blue: 0.02),
-                                                      Color(red: 0.20, green: 0.66, blue: 0.33), Color(red: 0.26, green: 0.52, blue: 0.96),
-                                                      Color(red: 0.92, green: 0.26, blue: 0.21)], center: .center))
-            .accessibilityHidden(true)
+        ZStack {
+            ForEach(Self.parts.indices, id: \.self) { i in SVGPathShape48(Self.parts[i].0).fill(Self.parts[i].1) }
+        }
+        .frame(width: 20, height: 20)
+        .accessibilityHidden(true)
     }
 }
 
@@ -121,7 +132,8 @@ public struct MfpButton: View {
 
 // MARK: - Card
 
-/// Variantes do cartão: contorno (padrão), preenchido, elevado (sombra só no claro) e marca (cantos de 28 pt).
+/// Variantes do cartão: contorno (padrão), preenchido, elevado (`bg-surface-raised`, sombra só no claro) e marca
+/// (cantos de 28 pt, 20 pt de respiro).
 public enum MfpCardVariant: Sendable { case outlined, filled, elevated, brand }
 
 struct MfpCardModifier: ViewModifier {
@@ -131,12 +143,13 @@ struct MfpCardModifier: ViewModifier {
     func body(content: Content) -> some View {
         let radius = variant == .brand ? MfpRadius.xl : MfpRadius.lg
         let bg: Color = switch variant {
-        case .outlined, .elevated: MfpColor.bgSurface
+        case .outlined: MfpColor.bgSurface
+        case .elevated: MfpColor.bgSurfaceRaised
         case .filled: MfpColor.bgSubtle
         case .brand: MfpColor.bgBrand
         }
         content
-            .padding(variant == .brand ? MfpSpace.s6 : MfpSpace.s4)
+            .padding(variant == .brand ? MfpSpace.s5 : MfpSpace.s4)
             .frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(variant == .brand ? MfpColor.textOnBrand : MfpColor.textPrimary)
             .background(bg, in: .rect(cornerRadius: radius))

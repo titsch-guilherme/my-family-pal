@@ -27,13 +27,14 @@ struct RootView: View {
         }
         .task { await dependencies.launch() }
         .fullScreenCover(item: inviteBinding) { invite in
-            // Aceitar convite (RF-IDF-CONVITE-009 a -014), por cima de qualquer tela, com ou sem sessão.
+            // Aceitar convite (RF-IDF-CONVITE-009 a -014), por cima de qualquer tela, com ou sem sessão: tela de entrada do
+            // protótipo, sem barra; as ações do próprio convite levam ao app.
             NavigationStack {
                 dependencies.family.makeInviteView(token: invite.token, navigator: router)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button(AppText.commonClose) { router.pendingInviteToken = nil } } }
             }
         }
-        .sheet(isPresented: $router.showingAccount) {
+        // Seu perfil (sem família) em tela cheia, com a TopBar e o voltar do protótipo.
+        .fullScreenCover(isPresented: $router.showingAccount) {
             NavigationStack { dependencies.account.makeProfileView(navigator: router) }
         }
         .sheet(isPresented: $router.showingNavigationSettings) {

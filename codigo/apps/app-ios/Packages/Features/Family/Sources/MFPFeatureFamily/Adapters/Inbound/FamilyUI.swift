@@ -1,6 +1,7 @@
 import MFPDesignSystem
 import SwiftUI
 #if canImport(UIKit)
+import LinkPresentation
 import UIKit
 #endif
 
@@ -29,84 +30,116 @@ struct Confirm: Identifiable {
 }
 
 extension View {
-    /// Mostra a confirmação pendente como alerta do sistema (destrutiva em vermelho).
+    /// Mostra a confirmação pendente no Dialog do design system, como nos protótipos: título, corpo ou lista de
+    /// consequências, "Cancelar" e a ação (perigo, com o ícone de alerta, quando é destrutiva).
     func confirmHost(_ confirm: Binding<Confirm?>) -> some View {
-        alert(confirm.wrappedValue?.title ?? "", isPresented: Binding(get: { confirm.wrappedValue != nil }, set: { if !$0 { confirm.wrappedValue = nil } }),
-              presenting: confirm.wrappedValue) { spec in
-            Button(spec.confirm, role: spec.destructive ? .destructive : nil) { Task { await spec.action() } }
-            Button(spec.dismiss, role: .cancel) {}
-        } message: { spec in
-            Text(spec.message)
+        mfpDialog(item: confirm) { spec in
+            MfpDialog(spec.title, danger: spec.destructive, actions: [
+                MfpDialogAction(spec.dismiss) { confirm.wrappedValue = nil },
+                MfpDialogAction(spec.confirm, variant: spec.destructive ? .danger : .primary) {
+                    confirm.wrappedValue = nil
+                    Task { await spec.action() }
+                },
+            ], onDismiss: spec.destructive ? nil : { confirm.wrappedValue = nil }) {
+                if let body = spec.body { MfpDialogBody(body) }
+                if !spec.items.isEmpty { MfpConsequences(spec.items) }
+            }
         }
     }
 
-    /// Diálogo de nome (renomear família, editar nome, corrigir nome do convite).
+    /// Diálogo de nome (renomear família, editar nome, corrigir nome do convite): Dialog com o Field "Nome" e a ajuda.
     func nameDialog(_ title: String, isPresented: Binding<Bool>, initial: String, help: String, save: @escaping (String) async -> Bool) -> some View {
-        modifier(NameDialog(title: title, isPresented: isPresented, initial: initial, help: help, save: save))
+        mfpDialog(isPresented: isPresented) {
+            NameDialog(title: title, isPresented: isPresented, initial: initial, help: help, save: save)
+        }
     }
 }
 
-private struct NameDialog: ViewModifier {
+private struct NameDialog: View {
     let title: String
     @Binding var isPresented: Bool
     let initial: String
     let help: String
     let save: (String) async -> Bool
-    @State private var value = ""
-
-    func body(content: Content) -> some View {
-        content
-            .onChange(of: isPresented) { _, shown in if shown { value = initial } }
-            .alert(title, isPresented: $isPresented) {
-                TextField(T.commonName, text: $value)
-                    .submitLabel(.done)
-                    // Return saves, like the Save button; an invalid name sends nothing (Field, "Envio pelo teclado").
-                    .onSubmit {
-                        guard FamilyRules.isValidName(value) else { return }
-                        isPresented = false
-                        Task { _ = await save(String(value.prefix(nameMaxLength))) }
-                    }
-                Button(T.commonSave) { Task { _ = await save(String(value.prefix(nameMaxLength))) } }
-                    .disabled(!FamilyRules.isValidName(value))
-                Button(T.commonCancel, role: .cancel) {}
-            } message: {
-                Text(help.isEmpty ? T.commonNameHelp : help)
-            }
-    }
-}
-
-/// Folha de compartilhamento do convite (RF-IDF-CONVITE-002): a folha nativa do sistema e "Copiar link".
-struct ShareInviteSheet: View {
-    let request: ShareRequest
-    @Environment(\.dismiss) private var dismiss
-    @State private var copied = false
+    @State private var value: String?
 
     var body: some View {
-        NavigationStack {
-            MfpScreen(maxWidth: 480) {
-                if let url = request.url, let message = request.message {
-                    Text(T.familyAfterShare(request.name)).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
-                    Text(url.absoluteString).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).textSelection(.enabled)
-                    ShareLink(item: url, message: Text(message)) {
-                        Label(T.shareChooser, systemImage: "square.and.arrow.up")
-                    }
-                    .buttonStyle(.mfp(.primary, large: true))
-                    MfpButton(copied ? "Link copiado" : "Copiar link", variant: .outline, systemImage: "doc.on.doc") {
-                        #if canImport(UIKit)
-                        UIPasteboard.general.string = url.absoluteString
-                        #endif
-                        copied = true
-                    }
-                } else {
-                    MfpBanner(T.shareUnknownLink, tone: .warning)
-                }
-            }
-            .navigationTitle(T.shareChooser)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(T.commonClose) { dismiss() } } }
+        let text = Binding(get: { value ?? initial }, set: { value = $0 })
+        let valid = FamilyRules.isValidName(text.wrappedValue)
+        MfpDialog(title, actions: [
+            MfpDialogAction(T.commonCancel) { isPresented = false },
+            MfpDialogAction(T.commonSave, variant: .primary, disabled: !valid) { submit(text.wrappedValue) },
+        ], onDismiss: { isPresented = false }) {
+            // Return saves, like the Save button; an invalid name sends nothing (Field, "Envio pelo teclado").
+            MfpField(T.commonName, text: text, help: help.isEmpty ? T.commonNameHelp : help, kind: .name, maxLength: nameMaxLength,
+                     onSubmit: { if valid { submit(text.wrappedValue) } })
         }
-        .presentationDetents([.medium, .large])
+    }
+
+    private func submit(_ name: String) {
+        isPresented = false
+        Task { _ = await save(String(name.prefix(nameMaxLength))) }
     }
 }
+
+/// Folha de compartilhamento do convite (RF-IDF-CONVITE-002; protótipo Compartilhar, estado `nativo`): a folha nativa
+/// do sistema, não desenhada pelo app, com a prévia do link ("Convite para a família de … · vale por 7 dias") e a
+/// mensagem pronta. Sem o link (criado em outro aparelho), um aviso.
+struct ShareInviteSheet: View {
+    let request: ShareRequest
+
+    var body: some View {
+        if let url = request.url, let message = request.message {
+            #if canImport(UIKit)
+            ActivitySheet(url: url, message: message, title: T.sharePreviewTitle(request.inviter))
+                .ignoresSafeArea()
+                .presentationDetents([.medium, .large])
+            #else
+            ShareLink(item: url, message: Text(message))
+            #endif
+        } else {
+            MfpScreen(maxWidth: 480) { MfpBanner(T.shareUnknownLink, tone: .warning) }
+                .presentationDetents([.medium])
+        }
+    }
+}
+
+#if canImport(UIKit)
+/// `UIActivityViewController` with the invite message and a link preview titled like the prototype's card.
+private struct ActivitySheet: UIViewControllerRepresentable {
+    let url: URL
+    let message: String
+    let title: String
+    @Environment(\.dismiss) private var dismiss
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        let controller = UIActivityViewController(activityItems: [InviteItem(url: url, message: message, title: title)], applicationActivities: nil)
+        controller.completionWithItemsHandler = { _, _, _, _ in dismiss() }
+        return controller
+    }
+
+    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+}
+
+private final class InviteItem: NSObject, UIActivityItemSource {
+    let url: URL
+    let message: String
+    let title: String
+    init(url: URL, message: String, title: String) { self.url = url; self.message = message; self.title = title }
+
+    func activityViewControllerPlaceholderItem(_ controller: UIActivityViewController) -> Any { message }
+    func activityViewController(_ controller: UIActivityViewController, itemForActivityType type: UIActivity.ActivityType?) -> Any? {
+        type == .copyToPasteboard ? url : message
+    }
+    func activityViewControllerLinkMetadata(_ controller: UIActivityViewController) -> LPLinkMetadata? {
+        let metadata = LPLinkMetadata()
+        metadata.title = title
+        metadata.originalURL = url
+        metadata.url = url
+        return metadata
+    }
+}
+#endif
 
 /// Aviso rápido (Snackbar) no rodapé, some sozinho.
 struct ToastOverlay: ViewModifier {

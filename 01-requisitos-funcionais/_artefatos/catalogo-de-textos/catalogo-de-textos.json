@@ -318,7 +318,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "ios:family"
       ],
       "chaves": {
         "web:account": "terms.brand"
@@ -1126,6 +1127,44 @@
         "web:account"
       ]
     },
+    "profile.you": {
+      "en-US": "{name} (you)",
+      "pt-BR": "{name} (você)",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "ios:account"
+      ]
+    },
+    "profile.googleAccount": {
+      "en-US": "Google account",
+      "pt-BR": "Conta Google",
+      "destinos": [
+        "ios:account"
+      ]
+    },
+    "profile.email": {
+      "en-US": "Email",
+      "pt-BR": "E-mail",
+      "destinos": [
+        "ios:account"
+      ]
+    },
+    "profile.family": {
+      "en-US": "Family",
+      "pt-BR": "Família",
+      "destinos": [
+        "ios:account"
+      ]
+    },
+    "profile.familyNone": {
+      "en-US": "none yet",
+      "pt-BR": "nenhuma ainda",
+      "destinos": [
+        "ios:account"
+      ]
+    },
     "family.title": {
       "en-US": "Family",
       "pt-BR": "Família",
@@ -1436,6 +1475,17 @@
       "destinos": [
         "web:family"
       ]
+    },
+    "create.profileLabel": {
+      "en-US": "Your profile: {name}",
+      "pt-BR": "Seu perfil: {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "ios:family"
+      ],
+      "nota": "Nome acessível do avatar no canto de Criar sua família."
     },
     "badge.active": {
       "en-US": "Active",
@@ -1766,6 +1816,17 @@
       "destinos": [
         "web:family"
       ]
+    },
+    "share.previewTitle": {
+      "en-US": "Invite to {inviter}'s family · valid for 7 days",
+      "pt-BR": "Convite para a família de {inviter} · vale por 7 dias",
+      "parametros": [
+        "inviter"
+      ],
+      "destinos": [
+        "ios:family"
+      ],
+      "nota": "Título da prévia do link na folha de compartilhamento nativa (protótipo Compartilhar, estado nativo)."
     },
     "pending.expiredTitle": {
       "en-US": "Invite expired",

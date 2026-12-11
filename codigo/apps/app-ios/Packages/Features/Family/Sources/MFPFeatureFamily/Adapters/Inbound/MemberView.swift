@@ -23,8 +23,7 @@ struct MemberView: View {
                 else { adult(c) }
             }
         }
-        .navigationTitle(title)
-        .mfpInlineTitle()
+        .mfpTopBar(title, backLabel: T.commonBack)
         .mfpHidesTabBarOnPhone()
         .task { await model.refresh() }
         .onChange(of: model.noFamily) { _, none in if none { navigator.go(to: .familyCreate) } }
@@ -35,10 +34,12 @@ struct MemberView: View {
             await model.rename($0)
         }
         .sheet(item: $model.share) { ShareInviteSheet(request: $0) }
-        .alert(T.adultReauthTitle, isPresented: $model.needsReauth) {
-            Button(T.adultReauthConfirm) { Task { await model.reauthenticate() } }
-            Button(T.commonCancel, role: .cancel) {}
-        } message: { Text(T.adultReauthBody) }
+        .mfpDialog(isPresented: $model.needsReauth) {
+            MfpDialog(T.adultReauthTitle, actions: [
+                MfpDialogAction(T.commonCancel) { model.needsReauth = false },
+                MfpDialogAction(T.adultReauthConfirm, variant: .primary) { Task { await model.reauthenticate() } },
+            ], onDismiss: { model.needsReauth = false }) { MfpDialogBody(T.adultReauthBody) }
+        }
     }
 
     private var title: String {

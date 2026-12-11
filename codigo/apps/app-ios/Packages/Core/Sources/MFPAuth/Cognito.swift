@@ -94,8 +94,10 @@ enum Claims {
         return object
     }
 
-    static func session(_ jwt: String) -> Session? {
+    static func session(_ jwt: String, idToken: String? = nil) -> Session? {
         let claims = of(jwt)
+        let identity = idToken.map(of) ?? [:]
+        func idText(_ key: String) -> String? { (identity[key] as? String).flatMap { $0.isEmpty ? nil : $0 } }
         func text(_ key: String) -> String? { (claims[key] as? String).flatMap { $0.isEmpty ? nil : $0 } }
         guard let userId = text("mfp:uid") ?? text("sub") else { return nil }
         let membership = text("mfp:memberships")?.split(separator: " ").first { $0.contains(":") }
@@ -103,6 +105,8 @@ enum Claims {
             userId: userId,
             familyId: membership.map { String($0.split(separator: ":")[0]) },
             role: membership.map { String($0.split(separator: ":")[1]) },
+            name: idText("name"),
+            email: idText("email"),
         )
     }
 
@@ -145,7 +149,7 @@ public actor CognitoSessionProvider: SessionProvider {
         return components.url!
     }
 
-    public func currentSession() async -> Session? { tokens.flatMap { Claims.session($0.accessToken) } }
+    public func currentSession() async -> Session? { tokens.flatMap { Claims.session($0.accessToken, idToken: $0.idToken) } }
 
     public func signIn() async -> SignInOutcome {
         let verifier = PKCE.random(32)

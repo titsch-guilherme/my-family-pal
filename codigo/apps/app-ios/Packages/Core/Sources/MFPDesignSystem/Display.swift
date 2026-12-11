@@ -105,7 +105,7 @@ public struct MfpAvatar: View {
     public var body: some View {
         let (bg, fg) = Self.colors(tone)
         Text(placeholder ? "?" : Self.initial(name))
-            .font(.system(size: size.rawValue * 0.4, weight: .bold))
+            .font(MfpFont.sans(size.rawValue * 0.4, .body, .bold))
             .foregroundStyle(placeholder ? MfpColor.textSecondary : fg)
             .frame(width: size.rawValue, height: size.rawValue)
             .background(placeholder ? MfpColor.bgSubtle : bg, in: .circle)

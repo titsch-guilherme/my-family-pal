@@ -12,95 +12,140 @@ struct InviteView: View {
     @State private var confirm: Confirm?
 
     var body: some View {
-        MfpScreen(maxWidth: 480) {
-            switch model.state {
-            case .loading:
-                ProgressView(T.acceptLoading).frame(maxWidth: .infinity)
-            case .networkError:
-                MfpEmptyState(T.acceptNetworkTitle, message: T.acceptNetworkBody, systemImage: "wifi.exclamationmark", tone: .danger) {
-                    MfpButton(T.commonRetry) { Task { await model.refresh() } }
+        content
+            .task { await model.refresh() }
+            .onChange(of: model.accepted) { _, ok in if ok { navigator.go(to: .home) } }
+            .confirmHost($confirm)
+    }
+
+    /// Layout de entrada do protótipo (AceitarConvite): logotipo em cima, o convite ou o estado vazio no meio e as
+    /// ações (com o aviso legal quando é preciso entrar) ancoradas embaixo.
+    @ViewBuilder private var content: some View {
+        switch model.state {
+        case .loading:
+            MfpEntryScreen { MfpBrandLogo(T.brand) } middle: { EmptyView() } bottom: { EmptyView() }
+                .overlay(alignment: .top) {
+                    ProgressView().progressViewStyle(.linear).tint(MfpColor.progressFill).frame(height: 4)
+                        .accessibilityLabel(T.acceptLoading)
                 }
-            case .unavailable:
-                MfpEmptyState(T.acceptUnavailableTitle, message: T.acceptUnavailableBody, systemImage: "xmark", tone: .danger) {
-                    MfpButton(T.acceptGoToApp, variant: .outline) { navigator.go(to: .home) }
-                }
-            case .alreadyMember:
-                MfpEmptyState(T.acceptAlreadyTitle, message: T.acceptAlreadyBody, systemImage: "checkmark", tone: .success) {
-                    MfpButton(T.acceptGoHome) { navigator.go(to: .home) }
-                }
-            case .signedOut(let preview):
-                intro(preview)
+        case .networkError:
+            entry {
+                MfpEmptyState(T.acceptNetworkTitle, message: T.acceptNetworkBody, glyph: MfpGlyph.wifiOff)
+            } bottom: {
+                MfpButton(T.commonRetry, large: true) { Task { await model.refresh() } }
+            }
+        case .unavailable:
+            entry {
+                MfpEmptyState(T.acceptUnavailableTitle, message: T.acceptUnavailableBody, glyph: MfpGlyph.linkBroken, tone: .danger)
+            } bottom: {
+                MfpButton(T.acceptGoToApp, variant: .outline, large: true) { navigator.go(to: .home) }
+            }
+        case .alreadyMember:
+            entry {
+                MfpEmptyState(T.acceptAlreadyTitle, message: T.acceptAlreadyBody, glyph: MfpGlyph.check, tone: .success)
+            } bottom: {
+                MfpButton(T.acceptGoHome, large: true) { navigator.go(to: .home) }
+            }
+        case .signedOut(let preview):
+            entry { hero(preview) } bottom: {
                 MfpButton(isLink(preview) ? T.acceptSignInAndLink : T.acceptSignInAndAccept, variant: .google, large: true) {
                     Task { await model.signInAndAccept() }
                 }
                 legalNotice
-            case .ready(let preview, let registered):
-                intro(preview)
+            }
+        case .ready(let preview, let registered):
+            entry { hero(preview) } bottom: {
                 if let error = errorText(model.actionError) { MfpBanner(error, tone: .danger) }
                 MfpButton(isLink(preview) ? T.acceptLink : T.acceptAccept, busy: model.busy, large: true) { Task { await model.accept() } }
                 if !registered { legalNotice }
-            case .linkInFamily(let preview):
+            }
+        case .linkInFamily(let preview):
+            entry {
                 if case let .valid(_, _, _, invited) = preview {
-                    MfpEmptyState(T.acceptLinkInFamilyTitle, message: T.acceptLinkInFamilyBody(invited), systemImage: "person") {
-                        MfpButton(T.acceptOtherAccount, variant: .outline) { Task { await model.signInWithOtherAccount() } }
-                        MfpButton(T.acceptGoToApp, variant: .text) { navigator.go(to: .home) }
-                    }
+                    MfpEmptyState(T.acceptLinkInFamilyTitle, message: T.acceptLinkInFamilyBody(invited), glyph: MfpGlyph.personBlocked)
                 }
-            case .otherFamily(let preview, let data, let blocked, let onlyAdult):
-                let current = data.family.name
-                intro(preview)
+            } bottom: {
+                MfpButton(T.acceptOtherAccount, variant: .google, large: true) { Task { await model.signInWithOtherAccount() } }
+                MfpButton(T.acceptGoToApp, variant: .text) { navigator.go(to: .home) }
+            }
+        case .otherFamily(let preview, let data, let blocked, let onlyAdult):
+            let current = data.family.name
+            entry {
+                hero(preview, short: true)
+                if blocked {
+                    MfpBanner(T.acceptBlockedBody(current), title: T.acceptBlockedTitle, tone: .warning, glyph: MfpGlyph.none)
+                } else {
+                    MfpBanner(T.acceptOtherBody, title: T.acceptOtherTitle(current), tone: .warning, glyph: MfpGlyph.none)
+                }
+            } bottom: {
                 if case let .valid(_, _, inviter, invited) = preview {
                     if blocked {
-                        MfpBanner(T.acceptBlockedBody(current), title: T.acceptBlockedTitle, tone: .warning)
-                        MfpButton(T.acceptOpenMembers, variant: .secondary) { navigator.go(to: .family) }
-                        MfpButton(T.acceptKeep, variant: .outline) { navigator.go(to: .home) }
+                        MfpButton(T.acceptOpenMembers, variant: .secondary, large: true) { navigator.go(to: .family) }
+                        MfpButton(T.acceptKeep, variant: .outline, large: true) { navigator.go(to: .home) }
                     } else {
-                        MfpBanner(T.acceptOtherBody, title: T.acceptOtherTitle(current), tone: .warning)
                         if let error = errorText(model.actionError) { MfpBanner(error, tone: .danger) }
-                        MfpButton(T.acceptSwitch, variant: .danger, busy: model.busy) {
+                        MfpButton(T.acceptSwitch, variant: .danger, busy: model.busy, large: true) {
                             confirm = onlyAdult
                                 ? Confirm(title: T.acceptSwitchOnlyTitle(current), confirm: T.acceptSwitchOnlyConfirm(current),
                                           items: [T.acceptSwitchOnlyItem1(current), T.acceptSwitchOnlyItem2, T.acceptSwitchItem3(inviter, invited)],
-                                          destructive: true, action: { await model.switchAndAccept() })
+                                          dismiss: T.commonBack, destructive: true, action: { await model.switchAndAccept() })
                                 : Confirm(title: T.acceptSwitchTitle(current, inviter), confirm: T.acceptSwitchConfirm,
                                           items: [T.acceptSwitchItem1(current), T.acceptSwitchItem2(current), T.acceptSwitchItem3(inviter, invited)],
-                                          destructive: true, action: { await model.switchAndAccept() })
+                                          dismiss: T.commonBack, destructive: true, action: { await model.switchAndAccept() })
                         }
-                        MfpButton(T.acceptKeep, variant: .outline) { navigator.go(to: .home) }
+                        MfpButton(T.acceptKeep, variant: .outline, large: true) { navigator.go(to: .home) }
                     }
                 }
             }
         }
-        .task { await model.refresh() }
-        .onChange(of: model.accepted) { _, ok in if ok { navigator.go(to: .home) } }
-        .confirmHost($confirm)
+    }
+
+    private func entry<Middle: View, Bottom: View>(@ViewBuilder _ middle: () -> Middle, @ViewBuilder bottom: () -> Bottom) -> some View {
+        MfpEntryScreen { MfpBrandLogo(T.brand) } middle: { middle() } bottom: { bottom() }
     }
 
     private func isLink(_ preview: InvitePreview) -> Bool {
         if case let .valid(type, _, _, _) = preview { type == .link } else { false }
     }
 
-    @ViewBuilder private func intro(_ preview: InvitePreview) -> some View {
+    /// Convite (`accept-hero`): os dois avatares de 72 pt sobrepostos (o convidado tracejado com "?"), a sobrelinha, o título
+    /// em Fraunces 30 e o texto com o nome do convidado em negrito, tudo centralizado e 20 pt abaixo dos avatares.
+    @ViewBuilder private func hero(_ preview: InvitePreview, short: Bool = false) -> some View {
         if case let .valid(type, _, inviter, invited) = preview {
             let link = type == .link
-            HStack(spacing: -12) {
-                MfpAvatar(inviter, size: .xLarge)
-                MfpAvatar(invited, tone: 2, size: .xLarge, placeholder: !link)
+            VStack(spacing: MfpSpace.s5) {
+                HStack(spacing: -16) {
+                    MfpAvatar(inviter, size: .xLarge)
+                        .overlay { Circle().inset(by: -1.5).stroke(MfpColor.bgApp, lineWidth: 3) }
+                    MfpAvatar(invited, tone: 4, size: .xLarge, placeholder: !link)
+                        .overlay { Circle().inset(by: -1.5).stroke(MfpColor.bgApp, lineWidth: 3) }
+                }
+                .accessibilityHidden(true)
+                VStack(spacing: 0) {
+                    Text(link ? T.acceptLinkOverline(inviter) : T.acceptOverline(inviter)).font(MfpFont.label).foregroundStyle(MfpColor.textSecondary)
+                    Text(link ? T.acceptLinkTitle(invited) : T.acceptTitle(inviter)).font(MfpFont.serif(30, .title))
+                        .foregroundStyle(MfpColor.textPrimary).padding(.top, 6)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(lead(link ? T.acceptLinkLead(inviter, invited) : T.acceptLead(invited), bold: invited))
+                        .font(MfpFont.body).lineSpacing(6).foregroundStyle(MfpColor.textSecondary).padding(.top, 12)
+                }
+                .multilineTextAlignment(.center)
             }
-            Text(link ? T.acceptLinkOverline(inviter) : T.acceptOverline(inviter)).font(MfpFont.label).foregroundStyle(MfpColor.textSecondary)
-            Text(link ? T.acceptLinkTitle(invited) : T.acceptTitle(inviter)).font(MfpFont.h1).foregroundStyle(MfpColor.textPrimary)
-            Text(link ? T.acceptLinkLead(inviter, invited) : T.acceptLead(invited)).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
+            .frame(maxWidth: .infinity)
         }
     }
 
-    private var legalNotice: some View {
-        VStack(alignment: .leading, spacing: MfpSpace.s2) {
-            Text(T.acceptLegal).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
-            HStack(spacing: MfpSpace.s4) {
-                Link(T.acceptTermsLink, destination: legal.terms)
-                Link(T.acceptPolicyLink, destination: legal.privacy)
-            }
-            .font(MfpFont.bodySm)
+    /// The invited name in bold `text-primary` inside the lead, as the prototype does.
+    private func lead(_ text: String, bold name: String) -> AttributedString {
+        var value = AttributedString(text)
+        if let range = value.range(of: name) {
+            value[range].swiftUI.font = MfpFont.sans(16, .body, .bold)
+            value[range].swiftUI.foregroundColor = MfpColor.textPrimary
         }
+        return value
+    }
+
+    private var legalNotice: some View {
+        MfpLegalNotice(T.acceptLegal, links: [(T.acceptTermsLink, legal.terms), (T.acceptPolicyLink, legal.privacy)])
     }
 }
