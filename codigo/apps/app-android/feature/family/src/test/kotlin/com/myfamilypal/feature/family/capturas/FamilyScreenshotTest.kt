@@ -185,4 +185,3 @@ class FamilyScreenshotTest(private val v: Variante) {
             casos.flatMap { c -> Tamanho.entries.flatMap { t -> listOf(false, true).map { e -> arrayOf<Any>(Variante(c, t, e)) } } }
     }
 }
-

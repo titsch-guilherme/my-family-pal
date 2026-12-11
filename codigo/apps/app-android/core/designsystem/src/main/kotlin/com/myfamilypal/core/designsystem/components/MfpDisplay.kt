@@ -35,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.PathEffect
@@ -453,7 +454,7 @@ fun MfpTopBar(
     val c = MfpTheme.colors
     BoxWithConstraints(modifier.fillMaxWidth().background(c.bgApp)) {
       // Side margin: layout-margin-compact 16, medium and wider 24 (mfp-top-bar).
-      val margin = if (maxWidth < 600.dp) 16.dp else 24.dp
+      val margin = if (mfpCompactWindow()) 16.dp else 24.dp
       Column(Modifier.fillMaxWidth()) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = margin, vertical = 8.dp),
@@ -482,6 +483,13 @@ fun MfpTopBar(
     }
 }
 
+/**
+ * `compact` by the window width (< 600 dp, RN-APP-NAV-003), not by the pane: beside the rail a medium window leaves
+ * less than 600 dp to the content, and the prototypes still use the medium margins (24) and the end-aligned dock.
+ */
+@Composable
+fun mfpCompactWindow(): Boolean = LocalConfiguration.current.screenWidthDp < 600
+
 // ---------------------------------------------------------------------------------------------- ActionDock
 
 /**
@@ -500,7 +508,7 @@ fun MfpActionDock(modifier: Modifier = Modifier, withTabBar: Boolean = false, co
             .then(if (withTabBar) Modifier else Modifier.navigationBarsPadding()),
         contentAlignment = Alignment.CenterEnd,
     ) {
-        val compact = maxWidth < 600.dp
+        val compact = mfpCompactWindow()
         Row(
             (if (compact) Modifier.fillMaxWidth() else Modifier.widthIn(min = 220.dp))
                 .padding(horizontal = if (compact) 16.dp else 24.dp, vertical = 12.dp),

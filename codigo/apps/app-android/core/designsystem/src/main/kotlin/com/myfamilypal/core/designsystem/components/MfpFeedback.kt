@@ -1,5 +1,10 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.BorderStroke
 import android.view.ViewGroup
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -41,7 +46,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarData
@@ -246,9 +250,10 @@ private val FieldErrorGlyph: ImageVector by lazy { mfpStrokeIcon("FieldError", "
 
 @Composable
 private fun FieldError(text: String, modifier: Modifier = Modifier) {
-    Row(modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(FieldErrorGlyph, contentDescription = null, tint = MfpTheme.colors.dangerFg, modifier = Modifier.size(14.dp))
-        Text(text, style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.dangerFg)
+    // mfp-field__error: 6 below the field, 16 dp icon 1 dp down, 6 apart, 12/1.45 500 danger.
+    Row(modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Icon(FieldErrorGlyph, contentDescription = null, tint = MfpTheme.colors.dangerFg, modifier = Modifier.padding(top = 1.dp).size(16.dp))
+        Text(text, style = MaterialTheme.typography.bodySmall.copy(lineHeight = 17.4.sp), color = MfpTheme.colors.dangerFg)
     }
 }
 
@@ -287,26 +292,37 @@ fun MfpField(
             Text(label, style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
             if (optionalLabel != null) Text(optionalLabel, style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
         }
-        OutlinedTextField(
+        val interaction = remember { MutableInteractionSource() }
+        val fieldColors = OutlinedTextFieldDefaults.colors(
+            unfocusedContainerColor = if (readOnly) c.bgSubtle else c.bgSurface,
+            focusedContainerColor = c.bgSurface,
+            disabledContainerColor = c.bgSubtle,
+            errorContainerColor = c.bgSurface,
+            unfocusedBorderColor = if (readOnly) c.borderDefault else c.borderControl,
+            focusedBorderColor = c.borderFocus,
+            disabledBorderColor = c.borderStrong,
+            errorBorderColor = c.dangerFg,
+            disabledTextColor = c.textDisabled,
+        )
+        val singleLine = kind != MfpFieldKind.LongText
+        val shape = RoundedCornerShape(12.dp)
+        val textColor = if (enabled) c.textPrimary else c.textDisabled
+        // mfp-field__input: 48 dp (Material's OutlinedTextField has a 56 dp minimum), padding 0 14, 1.5 dp border, 16/1.4.
+        BasicTextField(
             value = value,
             onValueChange = { next -> onValueChange(if (maxLength != null) next.take(maxLength) else next) },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics {
+            modifier = Modifier.fillMaxWidth().heightIn(min = if (singleLine) 48.dp else 96.dp).semantics {
                 // The label sits above the field, so the field carries it (and the unit) as its accessible name.
                 contentDescription = if (unit != null) "$label, $unit" else label
                 if (error != null) error(error)
             },
-            placeholder = placeholder?.let { { Text(it) } },
-            leadingIcon = leadingIcon?.let { { Icon(it, contentDescription = null) } },
-            trailingIcon = when {
-                trailing != null -> trailing
-                unit != null -> ({ Text(unit, style = MaterialTheme.typography.bodyLarge, color = c.textSecondary, modifier = Modifier.padding(end = 12.dp)) })
-                else -> null
-            },
-            isError = error != null,
-            singleLine = kind != MfpFieldKind.LongText,
-            minLines = if (kind == MfpFieldKind.LongText) 3 else 1,
-            readOnly = readOnly,
             enabled = enabled,
+            readOnly = readOnly,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 22.4.sp, color = textColor),
+            cursorBrush = SolidColor(c.borderFocus),
+            singleLine = singleLine,
+            minLines = if (singleLine) 1 else 3,
+            interactionSource = interaction,
             keyboardOptions = when (kind) {
                 MfpFieldKind.Integer -> KeyboardOptions(keyboardType = KeyboardType.Number)
                 MfpFieldKind.Decimal -> KeyboardOptions(keyboardType = KeyboardType.Decimal)
@@ -321,22 +337,41 @@ fun MfpField(
                 onSend = { onSubmit() },
                 onSearch = { onSubmit() },
             ),
-            shape = RoundedCornerShape(12.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                unfocusedContainerColor = if (readOnly) c.bgSubtle else c.bgSurface,
-                focusedContainerColor = c.bgSurface,
-                disabledContainerColor = c.bgSubtle,
-                errorContainerColor = c.bgSurface,
-                unfocusedBorderColor = if (readOnly) c.borderDefault else c.borderControl,
-                focusedBorderColor = c.borderFocus,
-                disabledBorderColor = c.borderStrong,
-                errorBorderColor = c.dangerFg,
-                disabledTextColor = c.textDisabled,
-            ),
-        )
+        ) { inner ->
+            OutlinedTextFieldDefaults.DecorationBox(
+                value = value,
+                innerTextField = inner,
+                enabled = enabled,
+                singleLine = singleLine,
+                visualTransformation = VisualTransformation.None,
+                interactionSource = interaction,
+                isError = error != null,
+                placeholder = placeholder?.let { { Text(it, style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 22.4.sp), color = c.textSecondary) } },
+                leadingIcon = leadingIcon?.let { { Icon(it, contentDescription = null, tint = c.textSecondary) } },
+                trailingIcon = when {
+                    trailing != null -> trailing
+                    unit != null -> ({ Text(unit, style = MaterialTheme.typography.bodyLarge, color = c.textSecondary, modifier = Modifier.padding(end = 12.dp)) })
+                    else -> null
+                },
+                colors = fieldColors,
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = if (singleLine) 0.dp else 12.dp),
+                container = {
+                    OutlinedTextFieldDefaults.Container(
+                        enabled = enabled,
+                        isError = error != null,
+                        interactionSource = interaction,
+                        colors = fieldColors,
+                        shape = shape,
+                        focusedBorderThickness = 2.dp,
+                        unfocusedBorderThickness = 1.5.dp,
+                    )
+                },
+            )
+        }
         when {
             error != null -> FieldError(error)
-            help != null -> Text(help, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Normal), color = c.textSecondary)
+            // mfp-field__help: caption 12/1.45 500, 6 below the field (the field gap).
+            help != null -> Text(help, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall.copy(lineHeight = 17.4.sp), color = c.textSecondary)
         }
     }
 }

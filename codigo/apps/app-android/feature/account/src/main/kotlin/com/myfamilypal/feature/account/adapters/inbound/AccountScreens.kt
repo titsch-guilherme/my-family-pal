@@ -49,6 +49,7 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCard
 import com.myfamilypal.core.designsystem.components.MfpDialog
+import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
@@ -233,7 +234,7 @@ fun ProfileRoute(viewModel: ProfileViewModel = hiltViewModel()) {
     Column(Modifier.fillMaxSize().background(c.bgApp)) {
         MfpTopBar(title = stringResource(R.string.profile_title), onBack = navigator::back)
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            val margin = if (maxWidth < 600.dp) 16.dp else 24.dp
+            val margin = if (mfpCompactWindow()) 16.dp else 24.dp
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,

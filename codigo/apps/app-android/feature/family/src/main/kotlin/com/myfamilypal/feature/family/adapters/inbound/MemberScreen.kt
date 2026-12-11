@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.semantics.heading
@@ -118,10 +119,11 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
     ConfirmHost(confirm, busy)
     if (renaming && content != null) {
         val pending = content.member.status == MemberStatus.Pending
+        val resources = LocalContext.current.resources
         NameDialog(
             title = stringResource(if (pending) R.string.pending_fix_name else R.string.adult_edit_name),
             initial = content.member.displayName,
-            help = { if (pending) "“$it”" else "" },
+            help = { if (pending) resources.getString(R.string.pending_fix_name_help, it) else "" },
             busy = busy,
             error = error,
             onSave = { viewModel.rename(it) { renaming = false } },

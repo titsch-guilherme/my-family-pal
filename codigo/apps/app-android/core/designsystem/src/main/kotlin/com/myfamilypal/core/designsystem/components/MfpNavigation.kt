@@ -1,5 +1,14 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.foundation.layout.plus
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -129,6 +138,15 @@ fun MfpNavigationSuite(
         )
         return
     }
+    if (layoutType == NavigationSuiteType.NavigationRail) {
+        // Medium and expanded: the approved rail (mfp-nav-rail) instead of Material's.
+        NavigationSuiteScaffoldLayout(
+            navigationSuite = { MfpNavRail(destinations, selected, onSelect) },
+            layoutType = layoutType,
+            content = { Box(modifier.fillMaxSize().background(c.bgApp)) { content() } },
+        )
+        return
+    }
     NavigationSuiteScaffold(
         modifier = modifier,
         layoutType = layoutType,
@@ -170,43 +188,68 @@ fun MfpTabBar(destinations: List<MfpNavDestination>, selected: Any?, onSelect: (
         Row(
             Modifier.fillMaxWidth().selectableGroup().navigationBarsPadding().padding(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
         ) {
-            destinations.forEach { d ->
-                val active = d.key == selected
-                val (pill, iconOn) = if (d.module != null) moduleColors(d.module) else c.bgSubtle to c.textPrimary
-                Column(
-                    Modifier
-                        .weight(1f)
-                        .heightIn(min = 52.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .selectable(selected = active, onClick = { onSelect(d) }, role = Role.Tab)
-                        .padding(horizontal = 2.dp, vertical = 4.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
-                ) {
-                    Box(
-                        Modifier.size(width = 56.dp, height = 30.dp).background(if (active) pill else Color.Transparent, CircleShape),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(if (active) d.selectedIcon else d.icon, contentDescription = null, tint = if (active) iconOn else c.textSecondary, modifier = Modifier.size(24.dp))
-                        if (d.badge != null) {
-                            Badge(
-                                containerColor = c.dangerFg,
-                                contentColor = c.bgSurface,
-                                modifier = Modifier.align(Alignment.TopEnd).semantics { d.badgeLabel?.let { contentDescription = it } },
-                            ) { Text("${d.badge}") }
-                        }
-                    }
-                    Text(
-                        d.label,
-                        color = if (active) c.textPrimary else c.textSecondary,
-                        fontSize = 12.sp,
-                        lineHeight = 14.4.sp,
-                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                        maxLines = 1,
-                    )
-                }
+            destinations.forEach { d -> NavItem(d, d.key == selected, onSelect, Modifier.weight(1f).heightIn(min = 52.dp)) }
+        }
+    }
+}
+
+/**
+ * NavigationRail (mfp-nav-rail): 80 dp of `bg-surface` with a 1 dp line on the right, padding 12 plus the system bars,
+ * items of 60 dp 4 apart, each with the icon in a 56 x 30 pill (module pair when active) and the label 12 sp below.
+ */
+@Composable
+fun MfpNavRail(destinations: List<MfpNavDestination>, selected: Any?, onSelect: (MfpNavDestination) -> Unit, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    Row(modifier.fillMaxHeight().background(c.bgSurface)) {
+        Column(
+            Modifier
+                .width(79.dp)
+                .fillMaxHeight()
+                .selectableGroup()
+                .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start))
+                .padding(vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            destinations.forEach { d -> NavItem(d, d.key == selected, onSelect, Modifier.fillMaxWidth().heightIn(min = 60.dp)) }
+        }
+        VerticalDivider(color = c.borderDefault)
+    }
+}
+
+/** One TabBar or rail item: 56 x 30 pill with the icon (and badge), 3 dp, label 12/14.4 (700 when active). */
+@Composable
+private fun NavItem(d: MfpNavDestination, active: Boolean, onSelect: (MfpNavDestination) -> Unit, modifier: Modifier) {
+    val c = MfpTheme.colors
+    val (pill, iconOn) = if (d.module != null) moduleColors(d.module) else c.bgSubtle to c.textPrimary
+    Column(
+        modifier
+            .clip(RoundedCornerShape(12.dp))
+            .selectable(selected = active, onClick = { onSelect(d) }, role = Role.Tab)
+            .padding(horizontal = 2.dp, vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
+    ) {
+        Box(
+            Modifier.size(width = 56.dp, height = 30.dp).background(if (active) pill else Color.Transparent, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(if (active) d.selectedIcon else d.icon, contentDescription = null, tint = if (active) iconOn else c.textSecondary, modifier = Modifier.size(24.dp))
+            if (d.badge != null) {
+                Badge(
+                    containerColor = c.dangerFg,
+                    contentColor = c.bgSurface,
+                    modifier = Modifier.align(Alignment.TopEnd).semantics { d.badgeLabel?.let { contentDescription = it } },
+                ) { Text("${d.badge}") }
             }
         }
+        Text(
+            d.label,
+            color = if (active) c.textPrimary else c.textSecondary,
+            fontSize = 12.sp,
+            lineHeight = 14.4.sp,
+            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+            maxLines = 1,
+        )
     }
 }
 

@@ -140,11 +140,11 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
         }
     }
     if (renaming && ready != null) {
+        val renameHelp = stringResource(R.string.family_rename_help)
         NameDialog(
             title = stringResource(R.string.family_rename_title),
-            label = stringResource(R.string.family_rename_title),
             initial = ready.family.name,
-            help = { "" },
+            help = { renameHelp },
             busy = busy,
             error = actionError,
             onSave = { viewModel.rename(it) { renaming = false } },

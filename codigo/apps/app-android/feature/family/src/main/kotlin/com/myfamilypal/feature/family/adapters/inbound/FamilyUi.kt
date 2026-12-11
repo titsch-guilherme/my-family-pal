@@ -34,6 +34,7 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpDialog
+import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.MfpTone
@@ -124,7 +125,7 @@ internal fun FamilyFrame(
         snackbarHost = { MfpSnackbarHost(snackbar) },
     ) { padding ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
-            val margin = if (this.maxWidth < 600.dp) 16.dp else 24.dp
+            val margin = if (mfpCompactWindow()) 16.dp else 24.dp
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -172,7 +173,7 @@ internal fun NameDialog(
             label = label,
             value = value,
             onValueChange = { value = it },
-            help = help(value.trim().ifEmpty { "…" }),
+            help = help(value.trim().ifEmpty { "…" }).ifEmpty { null },
             error = errorText(error),
             maxLength = NAME_MAX_LENGTH,
             // Envio pelo teclado: "Concluído" salva, como o botão; nome inválido não envia nada.
