@@ -8,5 +8,15 @@
     "cenarios": 116,
     "capturas": 344,
     "relatorio": "2026-12-10-auditoria-dev.html"
+  },
+  {
+    "data": "2026-12-11",
+    "sha": "c67b4920",
+    "completos": 0,
+    "total": 44,
+    "cenarios_ok": 57,
+    "cenarios": 116,
+    "capturas": 344,
+    "relatorio": "2026-12-11-auditoria-dev.html"
   }
 ]
