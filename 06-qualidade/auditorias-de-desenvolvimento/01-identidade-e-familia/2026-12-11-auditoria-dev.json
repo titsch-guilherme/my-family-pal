@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-11T04:34:20",
-  "sha": "7349fdb",
+  "gerado_em": "2026-12-11T04:55:49",
+  "sha": "59d9b78",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -824,7 +824,7 @@
             "nome": "RF-IDF-AUTH-005 Destino após o login > [RF-IDF-AUTH-005] C01 primeiro acesso vai para os termos",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.085263462",
+            "tempo": "0.088607127",
             "criterios": [
               "C01"
             ]
@@ -833,7 +833,7 @@
             "nome": "RF-IDF-AUTH-005 Destino após o login > [RF-IDF-AUTH-005] C02 conta sem família vai para \"Criar sua família\"",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.012950132",
+            "tempo": "0.012325687",
             "criterios": [
               "C02"
             ]
@@ -842,7 +842,7 @@
             "nome": "RF-IDF-AUTH-005 Destino após o login > [RF-IDF-AUTH-005] C03 conta com família vai para o início",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.011066276",
+            "tempo": "0.010625136",
             "criterios": [
               "C03"
             ]
@@ -851,14 +851,14 @@
             "nome": "shell > [RF-IDF-AUTH-005] / passa pelo destino de entrada e monta a navegação com os destinos configurados",
             "classe": "tests/app-shell.test.tsx",
             "status": "passou",
-            "tempo": "0.095951043",
+            "tempo": "0.094906823",
             "criterios": []
           },
           {
             "nome": "shell > [RF-IDF-AUTH-005] sem returnTo, o login volta para o destino de entrada",
             "classe": "tests/app-shell.test.tsx",
             "status": "passou",
-            "tempo": "0.000443163",
+            "tempo": "0.000333713",
             "criterios": []
           }
         ]
@@ -1461,7 +1461,7 @@
             "nome": "RF-IDF-AUTH-008 Sair da conta > [RF-IDF-AUTH-008] C01 sair pede confirmação e encerra a sessão",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.0285132",
+            "tempo": "0.027511108",
             "criterios": [
               "C01"
             ]
@@ -1470,7 +1470,7 @@
             "nome": "RF-IDF-AUTH-008 Sair da conta > [RF-IDF-AUTH-008] com família, o perfil é o do membro",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.006178546",
+            "tempo": "0.006721454",
             "criterios": []
           }
         ]
@@ -1611,8 +1611,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -1660,7 +1660,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 71% em 28 comparação(ões); reprovadas: ios-sair-conta-compact.png 55% (3 divergência(s) localizada(s)), ios-perfil-proprio-compact-escuro-nativo.png 59% (2 divergência(s) localizada(s)), ios-perfil-proprio-medium-escuro-nativo.png 59% (5 divergência(s) localizada(s)), and-perfil-proprio-expanded-escuro-nativo.png 60% (3 divergência(s) localizada(s))…"
+          "detalhe": "média 72% em 28 comparação(ões); reprovadas: ios-sair-conta-compact.png 55% (3 divergência(s) localizada(s)), ios-perfil-proprio-compact-escuro-nativo.png 59% (2 divergência(s) localizada(s)), ios-perfil-proprio-medium-escuro-nativo.png 59% (5 divergência(s) localizada(s)), and-perfil-proprio-expanded-escuro-nativo.png 60% (3 divergência(s) localizada(s))…"
         }
       ],
       "veredito": "parcial"
@@ -1706,7 +1706,7 @@
             "nome": "shell > [RF-IDF-AUTH-009] C01 Acesso ao web-app sem sessão em qualquer ambiente",
             "classe": "tests/app-shell.test.tsx",
             "status": "passou",
-            "tempo": "0.015046009",
+            "tempo": "0.01232962",
             "criterios": [
               "C01"
             ]
@@ -1715,7 +1715,7 @@
             "nome": "shell > [RF-IDF-AUTH-009] C02 Conta não convidada no ambiente dev",
             "classe": "tests/app-shell.test.tsx",
             "status": "passou",
-            "tempo": "0.00856294",
+            "tempo": "0.006295344",
             "criterios": [
               "C02"
             ]
@@ -1929,7 +1929,7 @@
             "nome": "RF-IDF-AUTH-010 Excluir conta > [RF-IDF-AUTH-010] C01 exclui após confirmação reforçada e sai",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.02037338",
+            "tempo": "0.019914293",
             "criterios": [
               "C01"
             ]
@@ -1938,7 +1938,7 @@
             "nome": "RF-IDF-AUTH-010 Excluir conta > [RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.019431962",
+            "tempo": "0.018216372",
             "criterios": [
               "C04"
             ]
@@ -2205,8 +2205,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -2339,7 +2339,7 @@
             "nome": "RF-IDF-AUTH-011 Aceitar termos no primeiro acesso > [RF-IDF-AUTH-011] C01 aceitar cria a conta com a versão aceita",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.026577541",
+            "tempo": "0.02608967",
             "criterios": [
               "C01"
             ]
@@ -2348,7 +2348,7 @@
             "nome": "RF-IDF-AUTH-011 Aceitar termos no primeiro acesso > [RF-LND-LEGAL-002] C02 o link dos termos abre a página pública no idioma do app",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.013005021",
+            "tempo": "0.012499403",
             "criterios": [
               "C02"
             ]
@@ -2357,7 +2357,7 @@
             "nome": "RF-IDF-AUTH-011 Aceitar termos no primeiro acesso > [RF-IDF-AUTH-011] C02 recusar sai da conta e não cria nada",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.019327371",
+            "tempo": "0.018898984",
             "criterios": [
               "C02"
             ]
@@ -2366,7 +2366,7 @@
             "nome": "RF-IDF-CONVITE-009/-010 Tela de aceite e aceitar > [RF-IDF-AUTH-011] C01 pessoa nova aceita os termos ao aceitar o convite (conta criada antes)",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.036200395",
+            "tempo": "0.034200458",
             "criterios": [
               "C01"
             ]
@@ -2719,7 +2719,7 @@
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-FAMILIA-001] C01 cria com o nome sugerido \"Família de {primeiro nome}\"",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.145366709",
+            "tempo": "0.117804275",
             "criterios": [
               "C01"
             ]
@@ -2728,7 +2728,7 @@
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-FAMILIA-001] C03 nome vazio desabilita \"Criar família\"",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.036499148",
+            "tempo": "0.026000263",
             "criterios": [
               "C03"
             ]
@@ -2737,7 +2737,7 @@
             "nome": "RF-IDF-FAMILIA-001 Criar a primeira família > [RF-IDF-FAMILIA-001] quem já tem família vai para a tela Família",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.038129187",
+            "tempo": "0.030770375",
             "criterios": []
           }
         ]
@@ -3025,7 +3025,7 @@
       ],
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `identidade-e-familia/Familia` 10c217d2→15eae810; Tela `identidade-e-familia/FamiliaAdaptativa` 0606af76→95474cac; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: Tela `identidade-e-familia/Familia` 10c217d2→15eae810; Tela `identidade-e-familia/FamiliaAdaptativa` 0606af76→ae4f16db; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
         "servico-identidade-familia": [
@@ -3056,7 +3056,7 @@
             "nome": "RF-IDF-FAMILIA-002 Tela Família > [RF-IDF-FAMILIA-002] C01 lista você primeiro, com papel, pendentes e dependentes",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.028550968",
+            "tempo": "0.025355255",
             "criterios": [
               "C01"
             ]
@@ -3065,7 +3065,7 @@
             "nome": "RF-IDF-FAMILIA-002 Tela Família > [RF-IDF-FAMILIA-002] C02 só administradores veem \"Adicionar membro\" e \"Renomear a família\"",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.009022114",
+            "tempo": "0.009910172",
             "criterios": [
               "C02"
             ]
@@ -3074,7 +3074,7 @@
             "nome": "RF-IDF-FAMILIA-002 Tela Família > [RF-IDF-FAMILIA-002] sem acesso (403) mostra o erro sem nova tentativa",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.01352204",
+            "tempo": "0.011726429",
             "criterios": []
           }
         ]
@@ -3265,8 +3265,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -3278,7 +3278,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/Familia` 10c217d2→15eae810; Tela `identidade-e-familia/FamiliaAdaptativa` 0606af76→95474cac; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/Familia` 10c217d2→15eae810; Tela `identidade-e-familia/FamiliaAdaptativa` 0606af76→ae4f16db; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -3296,7 +3296,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/Familia` 10c217d2→15eae810; Tela `identidade-e-familia/FamiliaAdaptativa` 0606af76→95474cac; Componente `Field` d0756c9f→d52ff7b1"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/Familia` 10c217d2→15eae810; Tela `identidade-e-familia/FamiliaAdaptativa` 0606af76→ae4f16db; Componente `Field` d0756c9f→d52ff7b1"
         },
         {
           "chave": "execucao",
@@ -3400,7 +3400,7 @@
             "nome": "RF-IDF-FAMILIA-003 Nome da família > [RF-IDF-FAMILIA-003] C01 administrador renomeia",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.043984606",
+            "tempo": "0.043413987",
             "criterios": [
               "C01"
             ]
@@ -3409,7 +3409,7 @@
             "nome": "RF-IDF-FAMILIA-003 Nome da família > [RF-IDF-FAMILIA-003] C01 Enter no campo salva, como o botão (Field: envio pelo teclado)",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.037786227",
+            "tempo": "0.029177295",
             "criterios": [
               "C01"
             ]
@@ -3418,7 +3418,7 @@
             "nome": "RF-IDF-FAMILIA-003 Nome da família > [RF-IDF-FAMILIA-003] C02 Enter com nome inválido não envia nada",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.025520434",
+            "tempo": "0.02554135",
             "criterios": [
               "C02"
             ]
@@ -3677,7 +3677,7 @@
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-004] C01 promove membro a administrador com confirmação",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.046997643",
+            "tempo": "0.051688937",
             "criterios": [
               "C01"
             ]
@@ -3686,7 +3686,7 @@
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-005] C02 único administrador não vê a opção de deixar o papel",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.016970886",
+            "tempo": "0.019753718",
             "criterios": [
               "C02"
             ]
@@ -3695,7 +3695,7 @@
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-006] C01 remove membro adulto após confirmação reforçada",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.030716707",
+            "tempo": "0.041742544",
             "criterios": [
               "C01"
             ]
@@ -3860,8 +3860,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -3994,7 +3994,7 @@
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-005] C02 único administrador não vê a opção de deixar o papel",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.016970886",
+            "tempo": "0.019753718",
             "criterios": [
               "C02"
             ]
@@ -4097,8 +4097,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -4252,7 +4252,7 @@
             "nome": "RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção > [RF-IDF-FAMILIA-006] C01 remove membro adulto após confirmação reforçada",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.030716707",
+            "tempo": "0.041742544",
             "criterios": [
               "C01"
             ]
@@ -4501,8 +4501,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -4630,7 +4630,7 @@
             "nome": "RF-IDF-FAMILIA-007 Remover dependente > [RF-IDF-FAMILIA-007] C01 remove e exclui o perfil do dependente",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.039950767",
+            "tempo": "0.035355922",
             "criterios": [
               "C01"
             ]
@@ -4875,7 +4875,7 @@
             "nome": "RF-IDF-FAMILIA-008 Sair da família > [RF-IDF-FAMILIA-008] C01 membro sai e vê \"Criar sua família\" com o aviso",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.036812436",
+            "tempo": "0.037989978",
             "criterios": [
               "C01"
             ]
@@ -4884,7 +4884,7 @@
             "nome": "RF-IDF-FAMILIA-008 Sair da família > [RF-IDF-FAMILIA-008] C03 único administrador é orientado a escolher outro antes",
             "classe": "tests/rf-idf-familia.test.tsx",
             "status": "passou",
-            "tempo": "0.023088402",
+            "tempo": "0.02015268",
             "criterios": [
               "C03"
             ]
@@ -5113,8 +5113,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -5255,7 +5255,7 @@
             "nome": "RF-IDF-MEMBRO-001 Adicionar dependente > [RF-IDF-MEMBRO-001] C01 marcar \"É dependente\" mostra o aviso e cria o perfil",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.235692831",
+            "tempo": "0.242000261",
             "criterios": [
               "C01"
             ]
@@ -5296,9 +5296,9 @@
         "ios-adicionar-dependente-compact-escuro-nativo.png",
         "and-adicionar-dependente-medium-escuro-nativo.png",
         "and-adicionar-dependente-compact-nativo.png",
-        "web-adicionar-dependente-large.png",
         "and-adicionar-dependente-compact-escuro-nativo.png",
         "web-adicionar-dependente-large-escuro.png",
+        "web-adicionar-dependente-large.png",
         "web-adicionar-dependente-compact-escuro.png",
         "web-adicionar-dependente-compact.png"
       ],
@@ -5440,8 +5440,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -5489,7 +5489,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 76% em 18 comparação(ões); reprovadas: ios-adicionar-dependente-expanded-nativo.png 55% (3 divergência(s) localizada(s)), ios-adicionar-dependente-compact.png 56% (3 divergência(s) localizada(s)), ios-adicionar-dependente-expanded-escuro-nativo.png 57% (5 divergência(s) localizada(s)), and-adicionar-dependente-compact.png 60% (2 divergência(s) localizada(s))…"
+          "detalhe": "média 77% em 18 comparação(ões); reprovadas: ios-adicionar-dependente-expanded-nativo.png 55% (3 divergência(s) localizada(s)), ios-adicionar-dependente-compact.png 56% (3 divergência(s) localizada(s)), ios-adicionar-dependente-expanded-escuro-nativo.png 57% (5 divergência(s) localizada(s)), and-adicionar-dependente-compact.png 60% (2 divergência(s) localizada(s))…"
         }
       ],
       "veredito": "parcial"
@@ -5567,7 +5567,7 @@
             "nome": "RF-IDF-MEMBRO-002 Perfil do dependente > [RF-IDF-MEMBRO-002] C01 responsável vê o que gerencia e a conta opcional",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.029892665",
+            "tempo": "0.025399076",
             "criterios": [
               "C01"
             ]
@@ -5576,7 +5576,7 @@
             "nome": "RF-IDF-MEMBRO-002 Perfil do dependente > [RF-IDF-MEMBRO-002] C02 adulto sem papel de administrador não vê ações do dependente",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.026700986",
+            "tempo": "0.017903265",
             "criterios": [
               "C02"
             ]
@@ -6577,7 +6577,7 @@
             "nome": "RF-IDF-MEMBRO-006/-007 Conta do dependente > [RF-IDF-MEMBRO-006] C01 desvincula a conta Google",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.0706436",
+            "tempo": "0.06873245",
             "criterios": [
               "C01"
             ]
@@ -6586,7 +6586,7 @@
             "nome": "RF-IDF-MEMBRO-006/-007 Conta do dependente > [RF-IDF-MEMBRO-007] C02 sem conta vinculada não dá para converter em adulto",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.02546515",
+            "tempo": "0.024852134",
             "criterios": [
               "C02"
             ]
@@ -6595,7 +6595,7 @@
             "nome": "RF-IDF-MEMBRO-006/-007 Conta do dependente > [RF-IDF-MEMBRO-007] C01 converte dependente com conta em adulto",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.042912004",
+            "tempo": "0.041384735",
             "criterios": [
               "C01"
             ]
@@ -6795,7 +6795,7 @@
             "nome": "RF-IDF-MEMBRO-006/-007 Conta do dependente > [RF-IDF-MEMBRO-007] C02 sem conta vinculada não dá para converter em adulto",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.02546515",
+            "tempo": "0.024852134",
             "criterios": [
               "C02"
             ]
@@ -6804,7 +6804,7 @@
             "nome": "RF-IDF-MEMBRO-006/-007 Conta do dependente > [RF-IDF-MEMBRO-007] C01 converte dependente com conta em adulto",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.042912004",
+            "tempo": "0.041384735",
             "criterios": [
               "C01"
             ]
@@ -7101,7 +7101,7 @@
       ],
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→121f43eb; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+        "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→733fcc3f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
       ],
       "testes": {
         "servico-identidade-familia": [
@@ -7125,7 +7125,7 @@
             "nome": "RF-IDF-MEMBRO-008 Perfil de membro adulto > [RF-IDF-MEMBRO-008] C01 o próprio perfil mostra e-mail, papel, status e família",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.01974149",
+            "tempo": "0.01671602",
             "criterios": [
               "C01"
             ]
@@ -7134,7 +7134,7 @@
             "nome": "RF-IDF-MEMBRO-008 Perfil de membro adulto > [RF-IDF-MEMBRO-008] C02 perfil de outro adulto não mostra o e-mail",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.023532663",
+            "tempo": "0.015200668",
             "criterios": [
               "C02"
             ]
@@ -7275,8 +7275,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -7288,7 +7288,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→121f43eb; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→733fcc3f; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02"
         },
         {
           "chave": "criterios",
@@ -7306,7 +7306,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→121f43eb; Componente `Field` d0756c9f→d52ff7b1"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/PerfilAdulto` a16274fc→733fcc3f; Componente `Field` d0756c9f→d52ff7b1"
         },
         {
           "chave": "execucao",
@@ -7418,7 +7418,7 @@
             "nome": "RF-IDF-MEMBRO-009 Editar nome de exibição > [RF-IDF-MEMBRO-009] C01 edita o próprio nome",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.037043574",
+            "tempo": "0.037211386",
             "criterios": [
               "C01"
             ]
@@ -7587,8 +7587,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -7728,7 +7728,7 @@
             "nome": "RF-IDF-MEMBRO-010 Ações conforme papel > [RF-IDF-MEMBRO-010] C01 membro sem papel de administrador não vê ações sobre outros adultos",
             "classe": "tests/rf-idf-membro.test.tsx",
             "status": "passou",
-            "tempo": "0.013154422",
+            "tempo": "0.011617951",
             "criterios": [
               "C01"
             ]
@@ -7913,8 +7913,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -8024,7 +8024,7 @@
             "nome": "RF-IDF-CONVITE-001/-015 Adicionar membro e compartilhar no web-app > [RF-IDF-CONVITE-001] C01 cria o convite e [RF-IDF-CONVITE-015] C01 copia o link",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.136993515",
+            "tempo": "0.126940075",
             "criterios": [
               "C01",
               "C01"
@@ -8034,7 +8034,7 @@
             "nome": "RF-IDF-CONVITE-001/-015 Adicionar membro e compartilhar no web-app > [RF-IDF-CONVITE-015] C02 falha ao copiar orienta a copiar manualmente",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.057880609",
+            "tempo": "0.071945972",
             "criterios": [
               "C02"
             ]
@@ -8043,7 +8043,7 @@
             "nome": "RF-IDF-CONVITE-001/-015 Adicionar membro e compartilhar no web-app > [RF-IDF-CONVITE-001] C03 nome vazio desabilita o envio",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.013171455",
+            "tempo": "0.021874404",
             "criterios": [
               "C03"
             ]
@@ -8125,18 +8125,18 @@
         "and-adicionar-dependente-medium-escuro-nativo.png",
         "and-adicionar-membro-compact-escuro-nativo.png",
         "and-adicionar-membro-compact-nativo.png",
-        "web-adicionar-membro-large.png",
-        "web-adicionar-membro-large-escuro.png",
         "and-adicionar-dependente-compact-nativo.png",
-        "web-adicionar-membro-compact-escuro.png",
-        "web-compartilhar-convite-compact.png",
-        "web-adicionar-dependente-large.png",
         "and-adicionar-dependente-compact-escuro-nativo.png",
-        "web-adicionar-membro-compact.png",
-        "web-adicionar-dependente-large-escuro.png",
+        "web-compartilhar-convite-compact.png",
         "web-compartilhar-convite-compact-escuro.png",
+        "web-adicionar-membro-large-escuro.png",
+        "web-adicionar-dependente-large-escuro.png",
+        "web-adicionar-dependente-large.png",
+        "web-adicionar-membro-large.png",
         "web-adicionar-dependente-compact-escuro.png",
-        "web-adicionar-dependente-compact.png"
+        "web-adicionar-dependente-compact.png",
+        "web-adicionar-membro-compact.png",
+        "web-adicionar-membro-compact-escuro.png"
       ],
       "cenarios": [
         {
@@ -8354,8 +8354,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -8403,7 +8403,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 76% em 40 comparação(ões); reprovadas: ios-adicionar-dependente-expanded-nativo.png 55% (3 divergência(s) localizada(s)), ios-adicionar-dependente-compact.png 56% (3 divergência(s) localizada(s)), and-compartilhar-convite-compact.png 56% (4 divergência(s) localizada(s)), ios-adicionar-dependente-expanded-escuro-nativo.png 57% (5 divergência(s) localizada(s))…"
+          "detalhe": "média 78% em 40 comparação(ões); reprovadas: ios-adicionar-dependente-expanded-nativo.png 55% (3 divergência(s) localizada(s)), ios-adicionar-dependente-compact.png 56% (3 divergência(s) localizada(s)), and-compartilhar-convite-compact.png 56% (4 divergência(s) localizada(s)), ios-adicionar-dependente-expanded-escuro-nativo.png 57% (5 divergência(s) localizada(s))…"
         }
       ],
       "veredito": "parcial"
@@ -8611,8 +8611,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -8660,7 +8660,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 74% em 4 comparação(ões); reprovadas: and-compartilhar-convite-compact.png 56% (4 divergência(s) localizada(s)), ios-compartilhar-convite-compact.png 60% (4 divergência(s) localizada(s)), web-compartilhar-convite-compact.png 89% (1 divergência(s) localizada(s)), web-compartilhar-convite-compact-escuro.png 92% (1 divergência(s) localizada(s))"
+          "detalhe": "média 79% em 4 comparação(ões); reprovadas: and-compartilhar-convite-compact.png 56% (4 divergência(s) localizada(s)), ios-compartilhar-convite-compact.png 60% (4 divergência(s) localizada(s))"
         }
       ],
       "veredito": "parcial"
@@ -8752,7 +8752,7 @@
             "nome": "RF-IDF-CONVITE-003 Membro pendente > [RF-IDF-CONVITE-003] C01 pendente aparece com validade e sem link guardado",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.025210263",
+            "tempo": "0.028586515",
             "criterios": [
               "C01"
             ]
@@ -8826,22 +8826,22 @@
         "and-pendente-valido-compact-escuro-nativo.png",
         "and-familia-admin-medium-escuro-nativo.png",
         "and-familia-admin-medium-nativo.png",
-        "web-pendente-valido-compact.png",
         "and-familia-admin-compact-nativo.png",
         "and-familia-admin-expanded-nativo.png",
-        "web-pendente-valido-compact-escuro.png",
-        "web-pendente-valido-large-escuro.png",
-        "web-pendente-valido-large.png",
         "and-familia-admin-expanded-escuro-nativo.png",
         "and-familia-admin-compact-escuro-nativo.png",
+        "web-pendente-valido-large-escuro.png",
+        "web-pendente-valido-large.png",
         "web-familia-admin-expanded.png",
         "web-familia-admin-expanded-escuro.png",
         "web-familia-admin-large-escuro.png",
         "web-familia-admin-large.png",
         "web-familia-admin-compact-escuro.png",
         "web-familia-admin-medium-escuro.png",
+        "web-pendente-valido-compact-escuro.png",
         "web-familia-admin-compact.png",
-        "web-familia-admin-medium.png"
+        "web-familia-admin-medium.png",
+        "web-pendente-valido-compact.png"
       ],
       "cenarios": [
         {
@@ -9426,7 +9426,7 @@
       ],
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `identidade-e-familia/Compartilhar` b84918db→c245e18c; Tela `identidade-e-familia/Familia` 10c217d2→15eae810; Tela `identidade-e-familia/MembroPendente` 84b2d0ce→450bcbb1; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+        "a revalidar: Tela `identidade-e-familia/Compartilhar` b84918db→e72db56e; Tela `identidade-e-familia/Familia` 10c217d2→15eae810; Tela `identidade-e-familia/MembroPendente` 84b2d0ce→6a530bf6; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
       ],
       "testes": {
         "servico-identidade-familia": [
@@ -9552,26 +9552,26 @@
         "and-pendente-expirado-compact-nativo.png",
         "and-familia-admin-medium-escuro-nativo.png",
         "and-familia-admin-medium-nativo.png",
-        "web-pendente-expirado-compact.png",
-        "web-pendente-expirado-compact-escuro.png",
-        "web-pendente-valido-compact.png",
         "and-familia-admin-compact-nativo.png",
         "and-familia-admin-expanded-nativo.png",
-        "web-pendente-valido-compact-escuro.png",
-        "web-pendente-valido-large-escuro.png",
-        "web-pendente-valido-large.png",
         "and-familia-admin-expanded-escuro-nativo.png",
         "and-familia-admin-compact-escuro-nativo.png",
         "web-pendente-expirado-large.png",
         "web-pendente-expirado-large-escuro.png",
+        "web-pendente-valido-large-escuro.png",
+        "web-pendente-valido-large.png",
         "web-familia-admin-expanded.png",
         "web-familia-admin-expanded-escuro.png",
         "web-familia-admin-large-escuro.png",
         "web-familia-admin-large.png",
         "web-familia-admin-compact-escuro.png",
         "web-familia-admin-medium-escuro.png",
+        "web-pendente-valido-compact-escuro.png",
+        "web-pendente-expirado-compact-escuro.png",
         "web-familia-admin-compact.png",
-        "web-familia-admin-medium.png"
+        "web-familia-admin-medium.png",
+        "web-pendente-valido-compact.png",
+        "web-pendente-expirado-compact.png"
       ],
       "cenarios": [
         {
@@ -9643,7 +9643,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/Compartilhar` b84918db→c245e18c; Tela `identidade-e-familia/Familia` 10c217d2→15eae810; Tela `identidade-e-familia/MembroPendente` 84b2d0ce→450bcbb1; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/Compartilhar` b84918db→e72db56e; Tela `identidade-e-familia/Familia` 10c217d2→15eae810; Tela `identidade-e-familia/MembroPendente` 84b2d0ce→6a530bf6; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -9661,7 +9661,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/Compartilhar` b84918db→c245e18c; Tela `identidade-e-familia/Familia` 10c217d2→15eae810; Tela `identidade-e-familia/MembroPendente` 84b2d0ce→450bcbb1"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/Compartilhar` b84918db→e72db56e; Tela `identidade-e-familia/Familia` 10c217d2→15eae810; Tela `identidade-e-familia/MembroPendente` 84b2d0ce→6a530bf6"
         },
         {
           "chave": "execucao",
@@ -9743,7 +9743,7 @@
       ],
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `identidade-e-familia/MembroPendente` 84b2d0ce→450bcbb1; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
+        "a revalidar: Tela `identidade-e-familia/MembroPendente` 84b2d0ce→6a530bf6; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
       ],
       "testes": {
         "servico-identidade-familia": [
@@ -9795,7 +9795,7 @@
             "nome": "RF-IDF-CONVITE-006 Compartilhar de novo > [RF-IDF-CONVITE-006] C01 Reenviar convite válido: o mesmo link, mesmo criado em outra sessão, e a validade não muda",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.027935016",
+            "tempo": "0.03012575",
             "criterios": [
               "C01"
             ]
@@ -9837,10 +9837,10 @@
         "and-pendente-valido-medium-escuro-nativo.png",
         "and-pendente-valido-compact-nativo.png",
         "and-pendente-valido-compact-escuro-nativo.png",
-        "web-pendente-valido-compact.png",
-        "web-pendente-valido-compact-escuro.png",
         "web-pendente-valido-large-escuro.png",
-        "web-pendente-valido-large.png"
+        "web-pendente-valido-large.png",
+        "web-pendente-valido-compact-escuro.png",
+        "web-pendente-valido-compact.png"
       ],
       "cenarios": [
         {
@@ -9901,8 +9901,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -9914,7 +9914,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/MembroPendente` 84b2d0ce→450bcbb1; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/MembroPendente` 84b2d0ce→6a530bf6; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
         },
         {
           "chave": "criterios",
@@ -9932,7 +9932,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/MembroPendente` 84b2d0ce→450bcbb1; Componente `Field` d0756c9f→d52ff7b1"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/MembroPendente` 84b2d0ce→6a530bf6; Componente `Field` d0756c9f→d52ff7b1"
         },
         {
           "chave": "execucao",
@@ -9950,7 +9950,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 74% em 18 comparação(ões); reprovadas: and-pendente-valido-compact.png 61% (2 divergência(s) localizada(s)), ios-pendente-valido-medium-nativo.png 63% (3 divergência(s) localizada(s)), ios-pendente-valido-medium-escuro-nativo.png 64% (2 divergência(s) localizada(s)), ios-pendente-valido-expanded-escuro-nativo.png 64% (3 divergência(s) localizada(s))…"
+          "detalhe": "média 75% em 18 comparação(ões); reprovadas: and-pendente-valido-compact.png 61% (2 divergência(s) localizada(s)), ios-pendente-valido-medium-nativo.png 63% (3 divergência(s) localizada(s)), ios-pendente-valido-medium-escuro-nativo.png 64% (2 divergência(s) localizada(s)), ios-pendente-valido-expanded-escuro-nativo.png 64% (3 divergência(s) localizada(s))…"
         }
       ],
       "veredito": "parcial"
@@ -10035,7 +10035,7 @@
             "nome": "RF-IDF-CONVITE-007 Cancelar convite > [RF-IDF-CONVITE-007] C01 cancela e o membro sai da lista",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.039608154",
+            "tempo": "0.046318787",
             "criterios": [
               "C01"
             ]
@@ -10095,12 +10095,12 @@
         "and-pendente-valido-compact-escuro-nativo.png",
         "and-pendente-cancelar-medium-escuro-nativo.png",
         "and-pendente-cancelar-expanded-escuro-nativo.png",
-        "web-pendente-valido-compact.png",
-        "web-pendente-valido-compact-escuro.png",
         "web-pendente-valido-large-escuro.png",
         "web-pendente-valido-large.png",
         "web-pendente-cancelar-compact.png",
-        "web-pendente-cancelar-compact-escuro.png"
+        "web-pendente-valido-compact-escuro.png",
+        "web-pendente-cancelar-compact-escuro.png",
+        "web-pendente-valido-compact.png"
       ],
       "cenarios": [
         {
@@ -10196,8 +10196,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -10245,7 +10245,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 74% em 28 comparação(ões); reprovadas: and-pendente-cancelar-compact.png 57% (2 divergência(s) localizada(s)), and-pendente-valido-compact.png 61% (2 divergência(s) localizada(s)), ios-pendente-cancelar-compact.png 61% (4 divergência(s) localizada(s)), ios-pendente-valido-medium-nativo.png 63% (3 divergência(s) localizada(s))…"
+          "detalhe": "média 75% em 28 comparação(ões); reprovadas: and-pendente-cancelar-compact.png 57% (2 divergência(s) localizada(s)), and-pendente-valido-compact.png 61% (2 divergência(s) localizada(s)), ios-pendente-cancelar-compact.png 61% (4 divergência(s) localizada(s)), ios-pendente-valido-medium-nativo.png 63% (3 divergência(s) localizada(s))…"
         }
       ],
       "veredito": "parcial"
@@ -10308,7 +10308,7 @@
       ],
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `identidade-e-familia/MembroPendente` 84b2d0ce→450bcbb1; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
+        "a revalidar: Tela `identidade-e-familia/MembroPendente` 84b2d0ce→6a530bf6; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
       ],
       "testes": {
         "servico-identidade-familia": [
@@ -10325,7 +10325,7 @@
             "nome": "RF-IDF-CONVITE-008 Gerar novo convite após expirar > [RF-IDF-CONVITE-008] C01 expirado mostra o aviso e gera um novo link",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.033886366",
+            "tempo": "0.030084663",
             "criterios": [
               "C01"
             ]
@@ -10367,10 +10367,10 @@
         "and-pendente-expirado-medium-escuro-nativo.png",
         "and-pendente-expirado-compact-escuro-nativo.png",
         "and-pendente-expirado-compact-nativo.png",
-        "web-pendente-expirado-compact.png",
-        "web-pendente-expirado-compact-escuro.png",
         "web-pendente-expirado-large.png",
-        "web-pendente-expirado-large-escuro.png"
+        "web-pendente-expirado-large-escuro.png",
+        "web-pendente-expirado-compact-escuro.png",
+        "web-pendente-expirado-compact.png"
       ],
       "cenarios": [
         {
@@ -10422,8 +10422,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -10435,7 +10435,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/MembroPendente` 84b2d0ce→450bcbb1; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/MembroPendente` 84b2d0ce→6a530bf6; Componente `Field` d0756c9f→d52ff7b1 → critérios C01"
         },
         {
           "chave": "criterios",
@@ -10453,7 +10453,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/MembroPendente` 84b2d0ce→450bcbb1; Componente `Field` d0756c9f→d52ff7b1"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/MembroPendente` 84b2d0ce→6a530bf6; Componente `Field` d0756c9f→d52ff7b1"
         },
         {
           "chave": "execucao",
@@ -10471,7 +10471,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 75% em 18 comparação(ões); reprovadas: and-pendente-expirado-compact.png 61% (2 divergência(s) localizada(s)), ios-pendente-expirado-medium-nativo.png 65% (2 divergência(s) localizada(s)), ios-pendente-expirado-compact.png 66% (1 divergência(s) localizada(s)), ios-pendente-expirado-expanded-escuro-nativo.png 66% (2 divergência(s) localizada(s))…"
+          "detalhe": "média 76% em 18 comparação(ões); reprovadas: and-pendente-expirado-compact.png 61% (2 divergência(s) localizada(s)), ios-pendente-expirado-medium-nativo.png 65% (2 divergência(s) localizada(s)), ios-pendente-expirado-compact.png 66% (1 divergência(s) localizada(s)), ios-pendente-expirado-expanded-escuro-nativo.png 66% (2 divergência(s) localizada(s))…"
         }
       ],
       "veredito": "parcial"
@@ -10540,7 +10540,7 @@
             "nome": "RF-IDF-CONVITE-009/-010 Tela de aceite e aceitar > [RF-IDF-CONVITE-009] C01 sem sessão mostra quem convidou, o nome e \"Entrar com Google e aceitar\"",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.107539871",
+            "tempo": "0.113929333",
             "criterios": [
               "C01"
             ]
@@ -10549,7 +10549,7 @@
             "nome": "RF-IDF-CONVITE-009/-010 Tela de aceite e aceitar > [RF-IDF-CONVITE-010] C01 com sessão e sem família aceita e entra",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.048215025",
+            "tempo": "0.050018891",
             "criterios": [
               "C01"
             ]
@@ -10558,7 +10558,7 @@
             "nome": "RF-IDF-CONVITE-009/-010 Tela de aceite e aceitar > [RF-IDF-CONVITE-010] C02 volta do login com ?accept=1 e aceita sem segundo clique",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.041126844",
+            "tempo": "0.038873932",
             "criterios": [
               "C02"
             ]
@@ -10567,7 +10567,7 @@
             "nome": "RF-IDF-CONVITE-009/-010 Tela de aceite e aceitar > [RF-IDF-AUTH-011] C01 pessoa nova aceita os termos ao aceitar o convite (conta criada antes)",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.036200395",
+            "tempo": "0.034200458",
             "criterios": [
               "C01"
             ]
@@ -10838,7 +10838,7 @@
             "nome": "RF-IDF-CONVITE-009/-010 Tela de aceite e aceitar > [RF-IDF-CONVITE-010] C01 com sessão e sem família aceita e entra",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.048215025",
+            "tempo": "0.050018891",
             "criterios": [
               "C01"
             ]
@@ -10847,7 +10847,7 @@
             "nome": "RF-IDF-CONVITE-009/-010 Tela de aceite e aceitar > [RF-IDF-CONVITE-010] C02 volta do login com ?accept=1 e aceita sem segundo clique",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.041126844",
+            "tempo": "0.038873932",
             "criterios": [
               "C02"
             ]
@@ -11152,7 +11152,7 @@
             "nome": "RF-IDF-CONVITE-011 Convite indisponível > [RF-IDF-CONVITE-011] C01 expirado e inexistente mostram a mesma tela",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.02999249",
+            "tempo": "0.033789872",
             "criterios": [
               "C01"
             ]
@@ -11404,7 +11404,7 @@
             "nome": "RF-IDF-CONVITE-012 Já é membro desta família > [RF-IDF-CONVITE-012] C01 mostra \"Você já faz parte desta família\"",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.019341245",
+            "tempo": "0.021126096",
             "criterios": [
               "C01"
             ]
@@ -11644,7 +11644,7 @@
             "nome": "RF-IDF-CONVITE-013 Já é membro de outra família > [RF-IDF-CONVITE-013] C03 único administrador com outros adultos é bloqueado",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.021380802",
+            "tempo": "0.018316821",
             "criterios": [
               "C03"
             ]
@@ -11653,7 +11653,7 @@
             "nome": "RF-IDF-CONVITE-013 Já é membro de outra família > [RF-IDF-CONVITE-013] C01 sai da família atual e aceita após confirmação",
             "classe": "tests/rf-idf-aceite.test.tsx",
             "status": "passou",
-            "tempo": "0.04770919",
+            "tempo": "0.047470271",
             "criterios": [
               "C01"
             ]
@@ -12132,7 +12132,7 @@
       ],
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `identidade-e-familia/Compartilhar` b84918db→c245e18c; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
+        "a revalidar: Tela `identidade-e-familia/Compartilhar` b84918db→e72db56e; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
       ],
       "testes": {
         "web-app": [
@@ -12140,7 +12140,7 @@
             "nome": "RF-IDF-CONVITE-001/-015 Adicionar membro e compartilhar no web-app > [RF-IDF-CONVITE-001] C01 cria o convite e [RF-IDF-CONVITE-015] C01 copia o link",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.136993515",
+            "tempo": "0.126940075",
             "criterios": [
               "C01",
               "C01"
@@ -12150,7 +12150,7 @@
             "nome": "RF-IDF-CONVITE-001/-015 Adicionar membro e compartilhar no web-app > [RF-IDF-CONVITE-015] C02 falha ao copiar orienta a copiar manualmente",
             "classe": "tests/rf-idf-convite.test.tsx",
             "status": "passou",
-            "tempo": "0.057880609",
+            "tempo": "0.071945972",
             "criterios": [
               "C02"
             ]
@@ -12247,8 +12247,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "ok",
-          "detalhe": "auditoria de requisitos sem falhas"
+          "status": "falha",
+          "detalhe": "Telas aprovadas"
         },
         {
           "chave": "specs",
@@ -12260,7 +12260,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/Compartilhar` b84918db→c245e18c; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/Compartilhar` b84918db→e72db56e; Componente `Field` d0756c9f→d52ff7b1 → critérios C01, C02, C03, C04"
         },
         {
           "chave": "criterios",
@@ -12278,7 +12278,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/Compartilhar` b84918db→c245e18c; Componente `Field` d0756c9f→d52ff7b1"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/Compartilhar` b84918db→e72db56e; Componente `Field` d0756c9f→d52ff7b1"
         },
         {
           "chave": "execucao",
@@ -12296,7 +12296,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "falha",
-          "detalhe": "média 74% em 4 comparação(ões); reprovadas: and-compartilhar-convite-compact.png 56% (4 divergência(s) localizada(s)), ios-compartilhar-convite-compact.png 60% (4 divergência(s) localizada(s)), web-compartilhar-convite-compact.png 89% (1 divergência(s) localizada(s)), web-compartilhar-convite-compact-escuro.png 92% (1 divergência(s) localizada(s))"
+          "detalhe": "média 79% em 4 comparação(ões); reprovadas: and-compartilhar-convite-compact.png 56% (4 divergência(s) localizada(s)), ios-compartilhar-convite-compact.png 60% (4 divergência(s) localizada(s))"
         }
       ],
       "veredito": "parcial"
@@ -12318,9 +12318,9 @@
     "por_check": {
       "requisito": {
         "rotulo": "Requisito pronto para desenvolvimento",
-        "ok": 44,
+        "ok": 27,
         "aviso": 0,
-        "falha": 0,
+        "falha": 17,
         "na": 0
       },
       "specs": {
@@ -12418,8 +12418,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 12,
-      "sha": "7349fdb",
-      "data": "2026-12-11T04:29:07",
+      "sha": "59d9b78",
+      "data": "2026-12-11T04:50:30",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/myfamilypal/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/web-app__account.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -12432,8 +12432,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 45,
-      "sha": "7349fdb",
-      "data": "2026-12-11T04:29:06",
+      "sha": "59d9b78",
+      "data": "2026-12-11T04:50:29",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/myfamilypal/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/web-app__family.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -12446,8 +12446,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 47,
-      "sha": "7349fdb",
-      "data": "2026-12-11T04:29:08",
+      "sha": "59d9b78",
+      "data": "2026-12-11T04:50:31",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/myfamilypal/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/web-app__shell.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -12460,8 +12460,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 28,
-      "sha": "7349fdb",
-      "data": "2026-12-11T04:29:09",
+      "sha": "59d9b78",
+      "data": "2026-12-11T04:50:32",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/myfamilypal/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/web-app__ui-web.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -17714,8 +17714,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:20",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:45",
       "origem": "playwright"
     },
     {
@@ -17734,8 +17734,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:26",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:50",
       "origem": "playwright"
     },
     {
@@ -17754,8 +17754,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:31",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:54",
       "origem": "playwright"
     },
     {
@@ -17774,8 +17774,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:31",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:54",
       "origem": "playwright"
     },
     {
@@ -17794,8 +17794,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:36",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:00",
       "origem": "playwright"
     },
     {
@@ -17814,8 +17814,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:37",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:00",
       "origem": "playwright"
     },
     {
@@ -17834,8 +17834,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:26",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:50",
       "origem": "playwright"
     },
     {
@@ -17854,8 +17854,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:32",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:56",
       "origem": "playwright"
     },
     {
@@ -17873,8 +17873,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:33",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:57",
       "origem": "playwright"
     },
     {
@@ -17892,8 +17892,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:39",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:03",
       "origem": "playwright"
     },
     {
@@ -17911,8 +17911,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:36",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:59",
       "origem": "playwright"
     },
     {
@@ -17930,8 +17930,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:41",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:05",
       "origem": "playwright"
     },
     {
@@ -17951,8 +17951,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:38",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:02",
       "origem": "playwright"
     },
     {
@@ -17972,8 +17972,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:38",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:02",
       "origem": "playwright"
     },
     {
@@ -17993,8 +17993,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:43",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:07",
       "origem": "playwright"
     },
     {
@@ -18014,8 +18014,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:43",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:08",
       "origem": "playwright"
     },
     {
@@ -18034,8 +18034,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:25",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:49",
       "origem": "playwright"
     },
     {
@@ -18054,8 +18054,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:30",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:50:55",
       "origem": "playwright"
     },
     {
@@ -18074,8 +18074,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:28",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:52",
       "origem": "playwright"
     },
     {
@@ -18094,8 +18094,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:34",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:50:58",
       "origem": "playwright"
     },
     {
@@ -18103,7 +18103,7 @@
       "tipo": "imagem",
       "plataforma": "web",
       "tela": "Convite",
-      "estado": "vazio",
+      "estado": "vazioWeb",
       "rfs": [
         "RF-IDF-CONVITE-001"
       ],
@@ -18113,8 +18113,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:20",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:44",
       "origem": "playwright"
     },
     {
@@ -18122,7 +18122,7 @@
       "tipo": "imagem",
       "plataforma": "web",
       "tela": "Convite",
-      "estado": "vazio",
+      "estado": "vazioWeb",
       "rfs": [
         "RF-IDF-CONVITE-001"
       ],
@@ -18132,8 +18132,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:25",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:50:50",
       "origem": "playwright"
     },
     {
@@ -18141,7 +18141,7 @@
       "tipo": "imagem",
       "plataforma": "web",
       "tela": "Convite",
-      "estado": "vazio",
+      "estado": "vazioWeb",
       "rfs": [
         "RF-IDF-CONVITE-001"
       ],
@@ -18151,8 +18151,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:22",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:46",
       "origem": "playwright"
     },
     {
@@ -18160,7 +18160,7 @@
       "tipo": "imagem",
       "plataforma": "web",
       "tela": "Convite",
-      "estado": "vazio",
+      "estado": "vazioWeb",
       "rfs": [
         "RF-IDF-CONVITE-001"
       ],
@@ -18170,8 +18170,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:27",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:50:52",
       "origem": "playwright"
     },
     {
@@ -18193,8 +18193,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:12",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:36",
       "origem": "playwright"
     },
     {
@@ -18216,8 +18216,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:18",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:42",
       "origem": "playwright"
     },
     {
@@ -18239,8 +18239,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:14",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:39",
       "origem": "playwright"
     },
     {
@@ -18262,8 +18262,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:20",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:44",
       "origem": "playwright"
     },
     {
@@ -18283,8 +18283,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:07",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:31",
       "origem": "playwright"
     },
     {
@@ -18304,8 +18304,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:12",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:50:37",
       "origem": "playwright"
     },
     {
@@ -18325,8 +18325,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:12",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:36",
       "origem": "playwright"
     },
     {
@@ -18346,8 +18346,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:17",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:50:42",
       "origem": "playwright"
     },
     {
@@ -18367,8 +18367,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:14",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:38",
       "origem": "playwright"
     },
     {
@@ -18388,8 +18388,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:19",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:50:44",
       "origem": "playwright"
     },
     {
@@ -18409,8 +18409,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:09",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:33",
       "origem": "playwright"
     },
     {
@@ -18430,8 +18430,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "roteiro": "familia-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:15",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:50:39",
       "origem": "playwright"
     },
     {
@@ -18449,8 +18449,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:17",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:41",
       "origem": "playwright"
     },
     {
@@ -18468,8 +18468,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:22",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:50:47",
       "origem": "playwright"
     },
     {
@@ -18487,8 +18487,8 @@
       "descricao": "Confirmação de cancelar convite pendente",
       "roteiro": "pendente-cancelar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:01",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:26",
       "origem": "playwright"
     },
     {
@@ -18506,8 +18506,8 @@
       "descricao": "Confirmação de cancelar convite pendente",
       "roteiro": "pendente-cancelar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:07",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:31",
       "origem": "playwright"
     },
     {
@@ -18525,8 +18525,8 @@
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:04",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:29",
       "origem": "playwright"
     },
     {
@@ -18544,8 +18544,8 @@
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:10",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:35",
       "origem": "playwright"
     },
     {
@@ -18564,8 +18564,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:07",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:32",
       "origem": "playwright"
     },
     {
@@ -18584,8 +18584,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:13",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:37",
       "origem": "playwright"
     },
     {
@@ -18604,8 +18604,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:09",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:34",
       "origem": "playwright"
     },
     {
@@ -18624,8 +18624,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:16",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:40",
       "origem": "playwright"
     },
     {
@@ -18646,8 +18646,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:56",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:21",
       "origem": "playwright"
     },
     {
@@ -18668,8 +18668,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:02",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:26",
       "origem": "playwright"
     },
     {
@@ -18690,8 +18690,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:58",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:23",
       "origem": "playwright"
     },
     {
@@ -18712,8 +18712,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:04",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:28",
       "origem": "playwright"
     },
     {
@@ -18731,8 +18731,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:52",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:54:16",
       "origem": "playwright"
     },
     {
@@ -18750,8 +18750,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:57",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:22",
       "origem": "playwright"
     },
     {
@@ -18772,8 +18772,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:40",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:04",
       "origem": "playwright"
     },
     {
@@ -18794,8 +18794,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:46",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:10",
       "origem": "playwright"
     },
     {
@@ -18816,8 +18816,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:42",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:07",
       "origem": "playwright"
     },
     {
@@ -18838,8 +18838,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:48",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:12",
       "origem": "playwright"
     },
     {
@@ -18859,8 +18859,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:43",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:54:06",
       "origem": "playwright"
     },
     {
@@ -18880,8 +18880,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:48",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:13",
       "origem": "playwright"
     },
     {
@@ -18901,8 +18901,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:45",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:54:09",
       "origem": "playwright"
     },
     {
@@ -18922,8 +18922,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:51",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:15",
       "origem": "playwright"
     },
     {
@@ -18941,8 +18941,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:51",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:15",
       "origem": "playwright"
     },
     {
@@ -18960,8 +18960,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:51",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:15",
       "origem": "playwright"
     },
     {
@@ -18979,8 +18979,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:56",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:20",
       "origem": "playwright"
     },
     {
@@ -18998,8 +18998,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:56",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:21",
       "origem": "playwright"
     },
     {
@@ -19017,8 +19017,8 @@
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:54",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:53:18",
       "origem": "playwright"
     },
     {
@@ -19036,8 +19036,8 @@
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:29:59",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:51:23",
       "origem": "playwright"
     },
     {
@@ -19055,8 +19055,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "sair-conta",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:58",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:54:22",
       "origem": "playwright"
     },
     {
@@ -19074,8 +19074,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "sair-conta",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:31:04",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:28",
       "origem": "playwright"
     },
     {
@@ -19093,8 +19093,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:38",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:54:02",
       "origem": "playwright"
     },
     {
@@ -19112,8 +19112,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:44",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:08",
       "origem": "playwright"
     },
     {
@@ -19131,8 +19131,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:32:40",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:54:04",
       "origem": "playwright"
     },
     {
@@ -19150,8 +19150,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "7349fdb",
-      "capturado_em": "2026-12-11T04:30:46",
+      "sha": "59d9b78",
+      "capturado_em": "2026-12-11T04:52:10",
       "origem": "playwright"
     }
   ],
@@ -19160,7 +19160,7 @@
     "modulo": "01-identidade-e-familia",
     "limiar": 0.95,
     "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-    "atualizado": "2026-12-11T04:34:19",
+    "atualizado": "2026-12-11T04:55:43",
     "comparacoes": [
       {
         "arquivo": "and-aceitar-convite-compact-escuro-nativo.png",
@@ -29279,8 +29279,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:00"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:24"
       },
       {
         "arquivo": "web-aceitar-convite-compact.png",
@@ -29302,8 +29302,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:02"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:25"
       },
       {
         "arquivo": "web-aceitar-convite-fluxo-compact-escuro.png",
@@ -29325,8 +29325,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:03"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:26"
       },
       {
         "arquivo": "web-aceitar-convite-fluxo-compact.png",
@@ -29348,8 +29348,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:04"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:28"
       },
       {
         "arquivo": "web-aceitar-convite-large-escuro.png",
@@ -29371,8 +29371,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:05"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:29"
       },
       {
         "arquivo": "web-aceitar-convite-large.png",
@@ -29394,8 +29394,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:06"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:30"
       },
       {
         "arquivo": "web-adicionar-dependente-compact-escuro.png",
@@ -29417,8 +29417,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:15"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:39"
       },
       {
         "arquivo": "web-adicionar-dependente-compact.png",
@@ -29440,8 +29440,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:16"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:40"
       },
       {
         "arquivo": "web-adicionar-dependente-large-escuro.png",
@@ -29454,26 +29454,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html",
         "prototipo_img": "proto-Convite-dependente-large-dark.png",
         "diff_img": "diff-web-adicionar-dependente-large-escuro.png",
-        "ssim": 0.8555,
-        "layout": 0.9456,
-        "cor": 0.991,
-        "conteudo": 0.3686,
-        "aderencia": 0.9096,
+        "ssim": 0.9981,
+        "layout": 1,
+        "cor": 0.997,
+        "conteudo": 0.3443,
+        "aderencia": 0.9985,
         "deslocamento": 0,
-        "regioes": [
-          {
-            "tipo": "a mais",
-            "area": 0.0445,
-            "x": 0.233,
-            "y": 0.382,
-            "w": 0.244,
-            "h": 0.213
-          }
-        ],
+        "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:17"
+        "status": "ok",
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:41"
       },
       {
         "arquivo": "web-adicionar-dependente-large.png",
@@ -29486,145 +29477,109 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html",
         "prototipo_img": "proto-Convite-dependente-large-light.png",
         "diff_img": "diff-web-adicionar-dependente-large.png",
-        "ssim": 0.819,
-        "layout": 0.9395,
-        "cor": 0.9987,
-        "conteudo": 0.318,
-        "aderencia": 0.8911,
+        "ssim": 0.9992,
+        "layout": 1,
+        "cor": 0.9991,
+        "conteudo": 0.3051,
+        "aderencia": 0.9994,
         "deslocamento": 0,
-        "regioes": [
-          {
-            "tipo": "a mais",
-            "area": 0.0417,
-            "x": 0.233,
-            "y": 0.409,
-            "w": 0.244,
-            "h": 0.187
-          }
-        ],
+        "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:19"
+        "status": "ok",
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:42"
       },
       {
         "arquivo": "web-adicionar-membro-compact-escuro.png",
         "plataforma": "web",
         "roteiro": "adicionar-membro",
         "tela": "Convite",
-        "estado": "vazio",
+        "estado": "vazioWeb",
         "tamanho": "compact",
         "tema": "escuro",
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html",
-        "prototipo_img": "proto-Convite-vazio-compact-dark.png",
+        "prototipo_img": "proto-Convite-vazioWeb-compact-dark.png",
         "diff_img": "diff-web-adicionar-membro-compact-escuro.png",
-        "ssim": 0.81,
-        "layout": 0.9745,
-        "cor": 0.961,
-        "conteudo": 0.5503,
-        "aderencia": 0.8896,
+        "ssim": 0.9999,
+        "layout": 1,
+        "cor": 1,
+        "conteudo": 0.4842,
+        "aderencia": 0.9999,
         "deslocamento": 0,
-        "regioes": [
-          {
-            "tipo": "faltando",
-            "area": 0.0401,
-            "x": 0.062,
-            "y": 0.483,
-            "w": 0.882,
-            "h": 0.066
-          }
-        ],
+        "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:20"
+        "status": "ok",
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:44"
       },
       {
         "arquivo": "web-adicionar-membro-compact.png",
         "plataforma": "web",
         "roteiro": "adicionar-membro",
         "tela": "Convite",
-        "estado": "vazio",
+        "estado": "vazioWeb",
         "tamanho": "compact",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html",
-        "prototipo_img": "proto-Convite-vazio-compact-light.png",
+        "prototipo_img": "proto-Convite-vazioWeb-compact-light.png",
         "diff_img": "diff-web-adicionar-membro-compact.png",
-        "ssim": 0.8122,
-        "layout": 0.9851,
-        "cor": 0.9993,
-        "conteudo": 0.4589,
-        "aderencia": 0.9015,
+        "ssim": 0.9997,
+        "layout": 1,
+        "cor": 1,
+        "conteudo": 0.4139,
+        "aderencia": 0.9998,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:21"
+        "status": "ok",
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:45"
       },
       {
         "arquivo": "web-adicionar-membro-large-escuro.png",
         "plataforma": "web",
         "roteiro": "adicionar-membro",
         "tela": "Convite",
-        "estado": "vazio",
+        "estado": "vazioWeb",
         "tamanho": "large",
         "tema": "escuro",
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html",
-        "prototipo_img": "proto-Convite-vazio-large-dark.png",
+        "prototipo_img": "proto-Convite-vazioWeb-large-dark.png",
         "diff_img": "diff-web-adicionar-membro-large-escuro.png",
-        "ssim": 0.7808,
-        "layout": 0.939,
-        "cor": 0.9848,
-        "conteudo": 0.3431,
-        "aderencia": 0.869,
+        "ssim": 0.9982,
+        "layout": 1,
+        "cor": 0.9967,
+        "conteudo": 0.3069,
+        "aderencia": 0.9984,
         "deslocamento": 0,
-        "regioes": [
-          {
-            "tipo": "a mais",
-            "area": 0.0445,
-            "x": 0.233,
-            "y": 0.382,
-            "w": 0.244,
-            "h": 0.213
-          }
-        ],
+        "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:22"
+        "status": "ok",
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:46"
       },
       {
         "arquivo": "web-adicionar-membro-large.png",
         "plataforma": "web",
         "roteiro": "adicionar-membro",
         "tela": "Convite",
-        "estado": "vazio",
+        "estado": "vazioWeb",
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html",
-        "prototipo_img": "proto-Convite-vazio-large-light.png",
+        "prototipo_img": "proto-Convite-vazioWeb-large-light.png",
         "diff_img": "diff-web-adicionar-membro-large.png",
-        "ssim": 0.7608,
-        "layout": 0.927,
-        "cor": 0.9987,
-        "conteudo": 0.3037,
-        "aderencia": 0.8583,
+        "ssim": 0.9994,
+        "layout": 1,
+        "cor": 0.999,
+        "conteudo": 0.2798,
+        "aderencia": 0.9995,
         "deslocamento": 0,
-        "regioes": [
-          {
-            "tipo": "a mais",
-            "area": 0.0417,
-            "x": 0.233,
-            "y": 0.409,
-            "w": 0.244,
-            "h": 0.187
-          }
-        ],
+        "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:24"
+        "status": "ok",
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:47"
       },
       {
         "arquivo": "web-compartilhar-convite-compact-escuro.png",
@@ -29637,26 +29592,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Compartilhar/Compartilhar.dc.html",
         "prototipo_img": "proto-Compartilhar-web-compact-dark.png",
         "diff_img": "diff-web-compartilhar-convite-compact-escuro.png",
-        "ssim": 0.8623,
-        "layout": 0.963,
-        "cor": 0.9971,
-        "conteudo": 0.5585,
-        "aderencia": 0.9195,
+        "ssim": 0.9929,
+        "layout": 0.9934,
+        "cor": 0.9984,
+        "conteudo": 0.5307,
+        "aderencia": 0.9942,
         "deslocamento": 0,
-        "regioes": [
-          {
-            "tipo": "a mais",
-            "area": 0.0372,
-            "x": 0.082,
-            "y": 0.209,
-            "w": 0.779,
-            "h": 0.095
-          }
-        ],
+        "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:13"
+        "status": "ok",
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:36"
       },
       {
         "arquivo": "web-compartilhar-convite-compact.png",
@@ -29669,26 +29615,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Compartilhar/Compartilhar.dc.html",
         "prototipo_img": "proto-Compartilhar-web-compact-light.png",
         "diff_img": "diff-web-compartilhar-convite-compact.png",
-        "ssim": 0.8241,
-        "layout": 0.9669,
-        "cor": 0.9394,
-        "conteudo": 0.6125,
-        "aderencia": 0.89,
+        "ssim": 0.9937,
+        "layout": 1,
+        "cor": 0.9694,
+        "conteudo": 0.5957,
+        "aderencia": 0.9907,
         "deslocamento": 0,
-        "regioes": [
-          {
-            "tipo": "a mais",
-            "area": 0.0311,
-            "x": 0.082,
-            "y": 0.218,
-            "w": 0.8,
-            "h": 0.066
-          }
-        ],
+        "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:14"
+        "status": "ok",
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:37"
       },
       {
         "arquivo": "web-convite-indisponivel-compact-escuro.png",
@@ -29710,8 +29647,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:08"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:31"
       },
       {
         "arquivo": "web-convite-indisponivel-compact.png",
@@ -29733,8 +29670,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:09"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:32"
       },
       {
         "arquivo": "web-convite-indisponivel-large-escuro.png",
@@ -29756,8 +29693,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:10"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:34"
       },
       {
         "arquivo": "web-convite-indisponivel-large.png",
@@ -29779,8 +29716,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:11"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:35"
       },
       {
         "arquivo": "web-dependente-compact-escuro.png",
@@ -29802,8 +29739,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:25"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:49"
       },
       {
         "arquivo": "web-dependente-compact.png",
@@ -29825,8 +29762,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:26"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:50"
       },
       {
         "arquivo": "web-dependente-large-escuro.png",
@@ -29848,8 +29785,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:27"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:51"
       },
       {
         "arquivo": "web-dependente-large.png",
@@ -29871,8 +29808,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:29"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:52"
       },
       {
         "arquivo": "web-excluir-conta-compact-escuro.png",
@@ -29885,17 +29822,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html",
         "prototipo_img": "proto-PerfilAdulto-confirmarExcluirConta-compact-dark.png",
         "diff_img": "diff-web-excluir-conta-compact-escuro.png",
-        "ssim": 0.9988,
+        "ssim": 0.9996,
         "layout": 1,
         "cor": 1,
-        "conteudo": 0.5526,
-        "aderencia": 0.9994,
+        "conteudo": 0.5524,
+        "aderencia": 0.9998,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:56"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:20"
       },
       {
         "arquivo": "web-excluir-conta-compact.png",
@@ -29908,17 +29845,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html",
         "prototipo_img": "proto-PerfilAdulto-confirmarExcluirConta-compact-light.png",
         "diff_img": "diff-web-excluir-conta-compact.png",
-        "ssim": 0.9969,
+        "ssim": 0.9999,
         "layout": 1,
-        "cor": 0.9827,
-        "conteudo": 0.5966,
-        "aderencia": 0.995,
+        "cor": 0.9975,
+        "conteudo": 0.5896,
+        "aderencia": 0.9994,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:57"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:21"
       },
       {
         "arquivo": "web-familia-admin-compact-escuro.png",
@@ -29940,8 +29877,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:30"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:53"
       },
       {
         "arquivo": "web-familia-admin-compact.png",
@@ -29963,8 +29900,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:31"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:54"
       },
       {
         "arquivo": "web-familia-admin-expanded-escuro.png",
@@ -29986,8 +29923,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:32"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:56"
       },
       {
         "arquivo": "web-familia-admin-expanded.png",
@@ -30009,8 +29946,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:33"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:57"
       },
       {
         "arquivo": "web-familia-admin-large-escuro.png",
@@ -30032,8 +29969,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:35"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:58"
       },
       {
         "arquivo": "web-familia-admin-large.png",
@@ -30055,8 +29992,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:36"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:54:59"
       },
       {
         "arquivo": "web-familia-admin-medium-escuro.png",
@@ -30078,8 +30015,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:37"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:00"
       },
       {
         "arquivo": "web-familia-admin-medium.png",
@@ -30101,8 +30038,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:38"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:02"
       },
       {
         "arquivo": "web-familia-renomear-compact-escuro.png",
@@ -30124,8 +30061,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:39"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:03"
       },
       {
         "arquivo": "web-familia-renomear-compact.png",
@@ -30147,8 +30084,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:41"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:04"
       },
       {
         "arquivo": "web-membro-adulto-compact-escuro.png",
@@ -30170,8 +30107,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:58"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:22"
       },
       {
         "arquivo": "web-membro-adulto-compact.png",
@@ -30193,8 +30130,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:00"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:23"
       },
       {
         "arquivo": "web-membro-adulto-large-escuro.png",
@@ -30216,8 +30153,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:01"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:24"
       },
       {
         "arquivo": "web-membro-adulto-large.png",
@@ -30239,8 +30176,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:02"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:26"
       },
       {
         "arquivo": "web-pendente-cancelar-compact-escuro.png",
@@ -30253,17 +30190,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/MembroPendente.dc.html",
         "prototipo_img": "proto-MembroPendente-cancelar-compact-dark.png",
         "diff_img": "diff-web-pendente-cancelar-compact-escuro.png",
-        "ssim": 0.951,
-        "layout": 0.9987,
+        "ssim": 0.9985,
+        "layout": 1,
         "cor": 1,
-        "conteudo": 0.4898,
-        "aderencia": 0.9751,
+        "conteudo": 0.4812,
+        "aderencia": 0.9992,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:42"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:05"
       },
       {
         "arquivo": "web-pendente-cancelar-compact.png",
@@ -30276,17 +30213,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/MembroPendente.dc.html",
         "prototipo_img": "proto-MembroPendente-cancelar-compact-light.png",
         "diff_img": "diff-web-pendente-cancelar-compact.png",
-        "ssim": 0.9486,
-        "layout": 0.9988,
-        "cor": 0.9909,
-        "conteudo": 0.5237,
-        "aderencia": 0.9721,
+        "ssim": 0.9995,
+        "layout": 1,
+        "cor": 0.9925,
+        "conteudo": 0.5184,
+        "aderencia": 0.9982,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:43"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:06"
       },
       {
         "arquivo": "web-pendente-corrigir-nome-compact-escuro.png",
@@ -30299,17 +30236,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/MembroPendente.dc.html",
         "prototipo_img": "proto-MembroPendente-corrigirNome-compact-dark.png",
         "diff_img": "diff-web-pendente-corrigir-nome-compact-escuro.png",
-        "ssim": 0.9026,
-        "layout": 0.9987,
-        "cor": 0.9726,
-        "conteudo": 0.5164,
-        "aderencia": 0.9455,
+        "ssim": 0.9408,
+        "layout": 1,
+        "cor": 0.9724,
+        "conteudo": 0.507,
+        "aderencia": 0.9649,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:44"
+        "status": "ok",
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:08"
       },
       {
         "arquivo": "web-pendente-corrigir-nome-compact.png",
@@ -30322,17 +30259,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/MembroPendente.dc.html",
         "prototipo_img": "proto-MembroPendente-corrigirNome-compact-light.png",
         "diff_img": "diff-web-pendente-corrigir-nome-compact.png",
-        "ssim": 0.8813,
-        "layout": 0.9988,
-        "cor": 0.9914,
-        "conteudo": 0.5489,
-        "aderencia": 0.9386,
+        "ssim": 0.9181,
+        "layout": 1,
+        "cor": 0.9954,
+        "conteudo": 0.5436,
+        "aderencia": 0.9581,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:45"
+        "status": "ok",
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:09"
       },
       {
         "arquivo": "web-pendente-expirado-compact-escuro.png",
@@ -30345,17 +30282,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/MembroPendente.dc.html",
         "prototipo_img": "proto-MembroPendente-expirado-compact-dark.png",
         "diff_img": "diff-web-pendente-expirado-compact-escuro.png",
-        "ssim": 0.8699,
-        "layout": 0.9995,
-        "cor": 0.9933,
-        "conteudo": 0.679,
-        "aderencia": 0.9335,
+        "ssim": 0.9987,
+        "layout": 1,
+        "cor": 0.9966,
+        "conteudo": 0.6639,
+        "aderencia": 0.9986,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:47"
+        "status": "ok",
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:10"
       },
       {
         "arquivo": "web-pendente-expirado-compact.png",
@@ -30368,17 +30305,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/MembroPendente.dc.html",
         "prototipo_img": "proto-MembroPendente-expirado-compact-light.png",
         "diff_img": "diff-web-pendente-expirado-compact.png",
-        "ssim": 0.8656,
-        "layout": 0.9983,
-        "cor": 0.9985,
-        "conteudo": 0.6092,
-        "aderencia": 0.932,
+        "ssim": 0.9996,
+        "layout": 1,
+        "cor": 0.9984,
+        "conteudo": 0.5962,
+        "aderencia": 0.9995,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:48"
+        "status": "ok",
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:11"
       },
       {
         "arquivo": "web-pendente-expirado-large-escuro.png",
@@ -30400,8 +30337,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:49"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:12"
       },
       {
         "arquivo": "web-pendente-expirado-large.png",
@@ -30423,8 +30360,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:50"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:14"
       },
       {
         "arquivo": "web-pendente-valido-compact-escuro.png",
@@ -30437,17 +30374,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/MembroPendente.dc.html",
         "prototipo_img": "proto-MembroPendente-valido-compact-dark.png",
         "diff_img": "diff-web-pendente-valido-compact-escuro.png",
-        "ssim": 0.9145,
-        "layout": 0.9984,
-        "cor": 0.9955,
-        "conteudo": 0.5755,
-        "aderencia": 0.9559,
+        "ssim": 0.9983,
+        "layout": 1,
+        "cor": 0.996,
+        "conteudo": 0.5632,
+        "aderencia": 0.9984,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:51"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:15"
       },
       {
         "arquivo": "web-pendente-valido-compact.png",
@@ -30460,17 +30397,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/MembroPendente.dc.html",
         "prototipo_img": "proto-MembroPendente-valido-compact-light.png",
         "diff_img": "diff-web-pendente-valido-compact.png",
-        "ssim": 0.9077,
-        "layout": 0.9985,
+        "ssim": 0.9994,
+        "layout": 1,
         "cor": 0.9983,
-        "conteudo": 0.537,
-        "aderencia": 0.953,
+        "conteudo": 0.525,
+        "aderencia": 0.9994,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:53"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:16"
       },
       {
         "arquivo": "web-pendente-valido-large-escuro.png",
@@ -30483,17 +30420,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html",
         "prototipo_img": "proto-FamiliaAdaptativa-pedro-large-dark-nav80.png",
         "diff_img": "diff-web-pendente-valido-large-escuro.png",
-        "ssim": 0.9208,
-        "layout": 0.9961,
-        "cor": 0.9917,
-        "conteudo": 0.3407,
-        "aderencia": 0.9575,
+        "ssim": 0.959,
+        "layout": 0.9985,
+        "cor": 0.9908,
+        "conteudo": 0.3345,
+        "aderencia": 0.9772,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:54"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:17"
       },
       {
         "arquivo": "web-pendente-valido-large.png",
@@ -30506,17 +30443,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html",
         "prototipo_img": "proto-FamiliaAdaptativa-pedro-large-light-nav80.png",
         "diff_img": "diff-web-pendente-valido-large.png",
-        "ssim": 0.921,
-        "layout": 0.9945,
+        "ssim": 0.9619,
+        "layout": 0.9972,
         "cor": 0.9953,
-        "conteudo": 0.3234,
-        "aderencia": 0.9579,
+        "conteudo": 0.3169,
+        "aderencia": 0.9792,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:33:55"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:18"
       },
       {
         "arquivo": "web-perfil-proprio-compact-escuro.png",
@@ -30538,8 +30475,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:03"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:27"
       },
       {
         "arquivo": "web-perfil-proprio-compact.png",
@@ -30561,8 +30498,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:04"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:28"
       },
       {
         "arquivo": "web-perfil-proprio-large-escuro.png",
@@ -30584,8 +30521,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:06"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:29"
       },
       {
         "arquivo": "web-perfil-proprio-large.png",
@@ -30607,8 +30544,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:07"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:30"
       },
       {
         "arquivo": "web-promover-admin-compact-escuro.png",
@@ -30630,8 +30567,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:08"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:32"
       },
       {
         "arquivo": "web-promover-admin-compact.png",
@@ -30653,8 +30590,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:09"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:33"
       },
       {
         "arquivo": "web-remover-membro-compact-escuro.png",
@@ -30676,8 +30613,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:10"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:34"
       },
       {
         "arquivo": "web-remover-membro-compact.png",
@@ -30699,8 +30636,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:12"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:35"
       },
       {
         "arquivo": "web-sair-conta-compact-escuro.png",
@@ -30713,17 +30650,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html",
         "prototipo_img": "proto-PerfilAdulto-confirmarSairConta-compact-dark.png",
         "diff_img": "diff-web-sair-conta-compact-escuro.png",
-        "ssim": 0.9549,
-        "layout": 0.9735,
+        "ssim": 0.9996,
+        "layout": 1,
         "cor": 0.9999,
-        "conteudo": 0.4845,
-        "aderencia": 0.9695,
+        "conteudo": 0.4685,
+        "aderencia": 0.9998,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:13"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:36"
       },
       {
         "arquivo": "web-sair-conta-compact.png",
@@ -30736,26 +30673,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html",
         "prototipo_img": "proto-PerfilAdulto-confirmarSairConta-compact-light.png",
         "diff_img": "diff-web-sair-conta-compact.png",
-        "ssim": 0.9577,
-        "layout": 0.9808,
-        "cor": 0.983,
+        "ssim": 0.9999,
+        "layout": 1,
+        "cor": 0.9994,
         "conteudo": 0.5376,
-        "aderencia": 0.9697,
+        "aderencia": 0.9998,
         "deslocamento": 0,
-        "regioes": [
-          {
-            "tipo": "a mais",
-            "area": 0.0207,
-            "x": 0.082,
-            "y": 0.72,
-            "w": 0.513,
-            "h": 0.066
-          }
-        ],
+        "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:14"
+        "status": "ok",
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:38"
       },
       {
         "arquivo": "web-termos-compact-escuro.png",
@@ -30777,8 +30705,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:15"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:39"
       },
       {
         "arquivo": "web-termos-compact.png",
@@ -30800,8 +30728,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:16"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:40"
       },
       {
         "arquivo": "web-termos-large-escuro.png",
@@ -30823,8 +30751,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:18"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:41"
       },
       {
         "arquivo": "web-termos-large.png",
@@ -30846,8 +30774,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7349fdb",
-        "comparado_em": "2026-12-11T04:34:19"
+        "sha": "59d9b78",
+        "comparado_em": "2026-12-11T04:55:43"
       }
     ]
   }
