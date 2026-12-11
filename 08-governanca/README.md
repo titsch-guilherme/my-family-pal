@@ -15,7 +15,7 @@ Como o projeto é **conduzido**: o que está pendente, o que pode dar errado, o 
 
 | Pasta | Conteúdo | Quando atualizar |
 |---|---|---|
-| [`backlog/`](backlog/README.md) | O que entra no backlog e o backlog inicial em épicos da Fase 0; **registro consolidado de perguntas em aberto** ([`perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md)) | Ao responder uma pergunta; ao abrir/fechar um épico |
+| [`backlog/`](backlog/README.md) | O que entra no backlog e o backlog inicial em épicos da Fase 0; **registro consolidado de perguntas em aberto** ([`perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md)); **revisões do backlog** ([`backlog/revisoes/`](backlog/revisoes/README.md)) | Ao responder uma pergunta; ao abrir/fechar um épico; revisão do backlog ao fechar um módulo ou épico |
 | [`riscos/`](riscos/README.md) | Registro de riscos (`RISCO-NNN`) com probabilidade, impacto, mitigação e origem | A cada iteração; ao surgir um achado de implementação (fluxo de retorno, `AGENTS.md` seção 4) |
 | [`atas-e-decisoes/`](atas-e-decisoes/README.md) | Ata por iteração: decisões do responsável, decisões propostas aguardando aprovação, próximos passos | Ao fim de cada iteração |
 | [`pesquisas/`](pesquisas/README.md) | Pesquisas e provas de conceito sugeridas, com pergunta e critério de saída | Ao propor ou concluir uma pesquisa |

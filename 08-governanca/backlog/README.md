@@ -2,8 +2,8 @@
 id: GOV-BACKLOG
 status: rascunho
 deriva_de: [00-visao/roadmap/README.md, 03-arquitetura/01-sistema/02-decisoes-adr/README.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 07-devops]
-afeta: [08-governanca/riscos, 06-qualidade/rastreabilidade]
-atualizado: 2026-12-08
+afeta: [08-governanca/riscos, 06-qualidade/rastreabilidade, 09-memoria-multi-sessao/decisoes-adiadas.md, 10-revisoes-de-requisitos]
+atualizado: 2026-12-11
 ---
 
 # Backlog
@@ -18,6 +18,19 @@ atualizado: 2026-12-08
 | Mitigações de risco de [`../riscos`](../riscos/README.md) | Itens de fases 1 em diante sem especificação (ver roadmap) |
 
 Regras: cada item cita sua origem (RF/RNF/ADR/PQ/RISCO), tem um épico `EP-NN` e uma definição de pronto que inclui **atualização da rastreabilidade** ([`06-qualidade/rastreabilidade`](../../06-qualidade/rastreabilidade/README.md)). Prioridade e sequência são do responsável; abaixo está só uma ordem de dependência. Perguntas **Alta** do registro bloqueiam os épicos indicados.
+
+## Como o backlog está organizado
+
+O backlog não é um arquivo só: são quatro registros com papéis diferentes, todos em pt-BR e versionados no repositório. Um item vive em **um** deles e os outros só apontam para ele.
+
+| Registro | O que guarda | ID | Quem muda o estado |
+|---|---|---|---|
+| Este arquivo | Trabalho a fazer, em épicos (`EP-NN`), com origem e dependências | `EP-NN` | Quem abre ou fecha o trabalho |
+| [`perguntas-em-aberto.md`](perguntas-em-aberto.md) | Perguntas ao responsável (aberta, encaminhada, respondida, adiada) | `PQ-NNN` | O responsável, numa revisão ou ata |
+| [`09-memoria-multi-sessao/decisoes-adiadas.md`](../../09-memoria-multi-sessao/decisoes-adiadas.md) | Decisões que o responsável **adiou de propósito** (`ADI-NNN`), com gatilho de retomada, e revisões pendentes (`REV-NNN`) | `ADI-NNN`, `REV-NNN` | O responsável |
+| [`revisoes/`](revisoes/README.md) | **Revisão do backlog**: fotografia datada de tudo o que está em aberto (decisões, ADRs `proposto`, rodadas de revisão, auditorias e PRs abertos), agrupada para o responsável | data | Gerada a cada revisão do backlog |
+
+Regra prática: uma decisão pendente vira `PQ` (ou `ADI`, se adiada); um trabalho a fazer vira item de épico; a revisão do backlog cruza os registros e aponta inconsistências, sem decidir nada.
 
 ## Backlog inicial — Fase 0 (`VIS-FASE-0`)
 
@@ -110,6 +123,18 @@ Depende de: EP-04, EP-05. Bloqueado por: iOS universal, seletor de tema, disposi
 
 Atualização (iteração 06): a **fundação de código** dos apps já existe em `codigo/apps` (`app-android`, `app-ios`, `web-app` com microfrontends, `web-admin-app`), no formato de ADR-0031 e ADR-0032 (`web-app` com webpack/Module Federation, não Vite); faltam as telas completas, a integração real com Cognito e a geração de contratos e tokens (PQ-166, PQ-187, PQ-188). Bloqueios técnicos novos: PQ-148, PQ-153, PQ-183.
 
+Atualização (revisão do backlog, 2026-12-11): pendências do módulo 01 e da navegação principal nos apps ([revisão](revisoes/2026-12-11-revisao-do-backlog.md)):
+
+| Item | Origem |
+|---|---|
+| Sincronizar a ordem dos destinos entre aparelhos (hoje vale só no aparelho; falta endpoint de preferências do membro) | `RN-APP-NAV-013`, `RF-APP-NAV-010`; PR 23 |
+| Implementar `RF-APP-DADOS-001` a `-005` (abrir com o que está guardado, puxar para atualizar, botão "Atualizar", sem conexão), adiado para uma thread própria depois da aprovação do ADR-0042 | `00-compartilhado/dados-e-conexao`; ADR-0042; REV-006 |
+| Ícones definitivos dos apps (logotipo K3): trocar o placeholder do Android (`ic_launcher_foreground.xml`), criar o do iOS (Icon Composer) e os da web | `05-design/marca` (logotipo K3, 2026-12-08); `05-design/design-system/plataformas.md` |
+| Fontes Fraunces e DM Sans com tamanho óptico também no Android e no iOS (a web já trocou) | PR 22 |
+| Atualizar a ficha do TabBar no design system: o iOS segue o protótipo (`MfpTabBar`), não o TabView do sistema | PR 23 |
+| iOS: lista-detalhe de "Adicionar membro" no tablet; testes que citem `RF-IDF-AUTH-001`, `-006` e `RF-IDF-CONVITE-014` | PR 24 |
+| Revalidar os 13 registros de validação do módulo 01 (hash de tela/`Field` mudou) nas três plataformas | PR 25, PR 26 |
+
 ### EP-08 — Landing page comercial
 
 | Item | Origem |
@@ -129,6 +154,8 @@ Atualização (2026-12-08, revisão r01): módulo aprovado; LND-P-01 a LND-P-13 
 Atualização (2026-12-08): o módulo de requisitos [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/README.md) foi escrito (`proposto`, aguarda a revisão do responsável). Perguntas novas: PQ-232 (mecânica da lista de espera), PQ-233 (endereços por idioma), PQ-234 (contato público), PQ-235 (prova social), PQ-236 (seção "Em breve"), PQ-237 (destinos por aparelho); reaproveitadas: PQ-003, PQ-004, PQ-009, PQ-077, PQ-178 a PQ-180, PQ-201, PQ-205.
 
 Atualização (iteração 06): a fundação da `landing-page` (Vite com pré-renderização própria e fallback de convite) já existe em `codigo/apps/landing-page`; faltam ids das lojas, `.well-known` reais, página pública de exclusão de conta e cabeçalhos por ambiente (PQ-178, PQ-180 a PQ-182).
+
+Atualização (revisão do backlog, 2026-12-11): faltam reaprovar as 6 telas alteradas no PR 22 (REV-007), revalidar 40 registros de validação, corrigir o SHA ausente de `RF-LND-LEGAL-003` no registro e os 2 testes do iOS que já falhavam.
 
 ### EP-09 — Assistente mínimo
 
@@ -257,6 +284,34 @@ Depende de: EP-02 (a estrutura de pastas pode começar antes).
 
 Depende de: EP-03, EP-10. Bloqueado por: política de público infantil das lojas (PQ-054, adiada) para os apps.
 
+### EP-21 — Ferramentas de revisão, auditoria e governança
+
+Melhorias nas ferramentas que o responsável usa para revisar e acompanhar o projeto (`10-revisoes-de-requisitos/_ferramentas`, `06-qualidade/validacoes`, auditoria de desenvolvimento). Origem: pedidos do responsável e pendências registradas no `RESUMO.md`.
+
+| Item | Origem |
+|---|---|
+| **BKL-001 — Delta no relatório de revisão.** Quando um requisito ou artefato volta à revisão como "atualizado" (aprovado ou rejeitado numa rodada e alterado depois), a página de revisão mostra **o que mudou** desde a última decisão. Detalhe abaixo | Pedido do responsável, 2026-12-11 |
+| Ligar `validacao.py verificar` no `ci-docs` e gerar o status dos RNF a partir de `validacoes/rnf/` | `RESUMO.md` (iteração 13) |
+| Armazenamento de longo prazo das evidências da auditoria (pilha CDK e comandos `arquivar`, `recuperar`, `promover`, `referencias`) depois da decisão do ADR-0045 | PR 20; ADI-012 (adiada) |
+
+#### BKL-001 — Delta no relatório de revisão
+
+**Problema.** Hoje a ferramenta sabe *que* um item mudou (o hash do conteúdo é diferente do hash registrado na decisão, ver `revisao_requisitos.py`, "alterado depois da aprovação"), mas não sabe *o quê*: o `estado.json` guarda só o hash. O responsável precisa reler o requisito, a tela ou o artefato inteiro para achar a diferença.
+
+**Proposta.**
+
+1. **Guardar a referência da versão decidida.** Em `registrar`, gravar em cada item do `estado.json`, além do hash, o commit (`git rev-parse HEAD`) e a lista de arquivos de origem do item. Como commits podem sumir com rebase, guardar também uma cópia do texto normalizado que gerou o hash em `10-revisoes-de-requisitos/<modulo>/versoes/<hash>.txt` (o mesmo texto de `normalizar_para_hash`), para o delta não depender do histórico do git. Itens já registrados sem cópia usam o commit da rodada (pasta `revisoes/AAAA-MM-DD-rNN`) como melhor aproximação, com aviso.
+2. **Calcular o delta.** Em `revisar` (e na auditoria, na lista "Alterados depois da última decisão"), para cada item atualizado, comparar a versão decidida com a atual:
+   - **Resumo estruturado** por tipo de item: RF (título, status, origem, critérios de aceite adicionados/removidos/alterados por cenário Gherkin, regras de negócio, telas e contratos ligados); ADR (status, seções alteradas); tela e componente (estados, textos do catálogo, tamanhos de tela declarados, componentes usados); artefato (chaves do JSON adicionadas, removidas e alteradas); pergunta (sugestão e decisão).
+   - **Diff de linhas** colapsável, lado a lado no computador e empilhado no celular, com as mudanças só de formatação (as que a normalização do hash já ignora) escondidas.
+   - **Contagem**: linhas e itens adicionados, removidos e alterados.
+3. **Mostrar na página.** Cada item atualizado ganha o selo "atualizado desde rNN (data)" e um bloco "O que mudou" aberto por padrão com o resumo, seguido do diff colapsado. Um filtro "só atualizados" no topo. O `itens.json` da rodada guarda o delta, para a rodada ficar legível depois.
+4. **Opcional, numa segunda etapa:** um parágrafo em linguagem natural do delta, gerado por quem prepara a rodada e gravado no `itens.json`, sempre ao lado do diff (nunca no lugar).
+
+**Pronto quando.** Numa rodada em que pelo menos um RF, uma tela e um artefato foram alterados depois de aprovados, a página mostra para cada um o resumo e o diff corretos; um item sem cópia da versão decidida mostra o aviso em vez de um delta errado; os testes da ferramenta cobrem RF, tela, ADR e artefato; o README de `10-revisoes-de-requisitos` documenta o bloco "O que mudou". Só biblioteca padrão do Python (`difflib`), como o resto da ferramenta.
+
+Depende de: nada (pode começar já). Afeta: `10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py`, `estado.json` de todos os módulos, skills `revisar-requisito` e `auditar-requisito`.
+
 ## Fases 1 e 2 (ainda sem backlog)
 
 As capacidades de `01-requisitos-funcionais/02-alimentacao` (`VIS-FASE-1`) e `01-requisitos-funcionais/03-saude-e-exercicios` (`VIS-FASE-2`), e a gestão do catálogo base em `05-backoffice`, já estão escritas em `rascunho`, mas dependem das perguntas PQ-107 a PQ-136 (e de PQ-018, PQ-019, PQ-028) do [registro](perguntas-em-aberto.md). Os épicos dessas fases entram aqui quando as sugestões forem confirmadas e os contratos dos serviços `servico-alimentacao` e `servico-saude` estiverem no catálogo de `03-arquitetura/01-sistema/03-cqrs-e-eventos`.
@@ -269,6 +324,7 @@ EP-01 ─► EP-02 ─► EP-03 ─► EP-04 ─► EP-05 ─► EP-06
                      ├─► EP-08       EP-04/05 ─► EP-07, EP-11
                      └─► EP-10       EP-12 e EP-13 em paralelo
                                     EP-14 a EP-20 (iteração 07): ver a seção própria
+                                    EP-21 (ferramentas) sem dependência
 ```
 
 ## Perguntas em aberto
