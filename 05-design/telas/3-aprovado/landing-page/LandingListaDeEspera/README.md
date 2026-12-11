@@ -5,8 +5,8 @@ modulo: landing-page
 componentes: [SiteHeader, SiteFooter, StoreBadge, ActionDock, Button, Badge, Banner, Field, ConsentBanner, Checkbox]
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/lista-de-espera, 03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md, 05-design/marca, 05-design/telas/landing-page.md]
 afeta: [landing-page]
-atualizado: 2026-12-09
-aprovado_em: 2026-12-09
+atualizado: 2026-12-11
+aprovado_em: 2026-12-11
 ---
 
 # Lista de espera: confirmação e saída (`/waitlist/confirm`, `/waitlist/leave`)

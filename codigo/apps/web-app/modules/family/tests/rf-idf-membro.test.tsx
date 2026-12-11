@@ -92,7 +92,7 @@ describe('RF-IDF-MEMBRO-008 Perfil de membro adulto', () => {
   it('[RF-IDF-MEMBRO-008] C01 o próprio perfil mostra e-mail, papel, status e família', async () => {
     await renderFamily('/family/members/m-guilherme');
     expect(await screen.findByText('Seu perfil')).toBeTruthy();
-    expect(screen.getByText('guilherme@example.test')).toBeTruthy();
+    expect(screen.getByText('guilherme@exemplo.com')).toBeTruthy();
     expect(screen.getAllByText('Família de Guilherme').length).toBeGreaterThan(0);
   });
 

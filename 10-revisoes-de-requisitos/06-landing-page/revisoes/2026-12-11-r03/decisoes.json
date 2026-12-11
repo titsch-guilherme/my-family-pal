@@ -1,0 +1,18 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "06-landing-page",
+  "rodada": "2026-12-11-r03",
+  "gerado_em": "2026-12-11T10:09:48",
+  "exportado_em": "2026-12-11T15:20:13.222Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "ART:catalogo-de-textos": {"decisao": "aprovado", "feedback": "", "hash": "4cda9dd3e3a660f2", "tipo": "ART", "id": "ART-TEXTOS", "titulo": "Catálogo de textos dos apps"},
+    "TELA:landing-page/Landing404": {"decisao": "aprovado", "feedback": "", "hash": "7e46e6416334d513", "tipo": "TELA", "id": "landing-page/Landing404", "titulo": "Página não encontrada (404)"},
+    "TELA:landing-page/LandingExcluirConta": {"decisao": "aprovado", "feedback": "", "hash": "cae3d5e20c8bc6d8", "tipo": "TELA", "id": "landing-page/LandingExcluirConta", "titulo": "Excluir conta (`/delete-account/`)"},
+    "TELA:landing-page/LandingInicio": {"decisao": "aprovado", "feedback": "", "hash": "cfa6bc12271be298", "tipo": "TELA", "id": "landing-page/LandingInicio", "titulo": "Página inicial (`/`)"},
+    "TELA:landing-page/LandingListaDeEspera": {"decisao": "aprovado", "feedback": "", "hash": "8ed6df55f2c4014b", "tipo": "TELA", "id": "landing-page/LandingListaDeEspera", "titulo": "Lista de espera: confirmação e saída (`/waitlist/confirm`, `/waitlist/leave`)"},
+    "TELA:landing-page/LandingPrivacidade": {"decisao": "aprovado", "feedback": "", "hash": "ed69b8c32fcab4e1", "tipo": "TELA", "id": "landing-page/LandingPrivacidade", "titulo": "Política de privacidade (`/privacy/`) e modelo dos Termos de uso (`/terms/`)"},
+    "TELA:landing-page/LandingRecursos": {"decisao": "aprovado", "feedback": "", "hash": "086f2f5a3c1f597a", "tipo": "TELA", "id": "landing-page/LandingRecursos", "titulo": "Recursos (`/features/`)"}
+  }
+}

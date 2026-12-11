@@ -77,7 +77,10 @@ export function TermsPage() {
               <ListItem as="a" href={legalHref('privacy', uiLocale())} target="_blank" rel="noreferrer" leading={<ListItemIcon><DocumentIcon /></ListItemIcon>} title={t.terms.policy} meta={t.terms.version} chevron />
             </li>
           </ul>
-          <p className="mfp-entry-note">{t.terms.pending}</p>
+          {/* Termos: the note keeps the paragraph margin of the prototype (14 px above the documents). */}
+          <p className="mfp-entry-note" style={{ margin: '14px 0' }}>
+            {t.terms.pending}
+          </p>
         </>
       }
       bottom={

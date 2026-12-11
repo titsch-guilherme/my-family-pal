@@ -63,7 +63,9 @@ export function FamilyPage() {
   const rename = useAction(useCases.renameFamily);
   const [renaming, setRenaming] = useState(false);
   const detail = useMatch({ path: '/family/:section/*' });
+  const adding = useMatch({ path: '/family/add' });
   const size = useWindowSizeClass();
+  const wide = size !== 'compact' && size !== 'medium';
 
   if (context.isPending) return <ProgressBar label={t.family.loading} />;
   if (context.error) {
@@ -75,73 +77,131 @@ export function FamilyPage() {
   const familyName = summary.data?.name ?? context.data.family?.name ?? '';
   const list = members.data ?? [];
 
+  const topBar = (
+    <TopBar
+      large
+      id="family-title"
+      overline={familyName}
+      title={t.family.title}
+      actions={
+        viewer.isAdmin ? (
+          <IconButton label={t.family.rename} onClick={() => setRenaming(true)}>
+            <EditIcon />
+          </IconButton>
+        ) : undefined
+      }
+    />
+  );
+  // FamiliaAdaptativa: "Adicionar membro" in the bottom dock at every size (`--with-tabbar`), right-aligned from medium.
+  const dock = viewer.isAdmin ? (
+    <ActionDock aria-label={t.common.mainAction} role="group" withTabBar>
+      <Link to={routes.family.add()} className="mfp-button mfp-button--primary mfp-button--lg">
+        <span className="mfp-button__icon" aria-hidden="true">
+          <PlusIcon />
+        </span>
+        {t.family.add}
+      </Link>
+    </ActionDock>
+  ) : undefined;
+  const listBody = error ? (
+    <EmptyState
+      role="alert"
+      tone="danger"
+      title={httpStatus(error) === 403 ? t.family.noAccess : t.family.loadError}
+      actions={httpStatus(error) === 403 ? undefined : <Button onClick={() => void members.refetch()}>{t.common.retry}</Button>}
+    />
+  ) : (
+    <>
+      {viewer.isAdmin ? <p className="mfp-text-body-sm mfp-text-secondary" style={wide ? { marginBottom: 12 } : undefined}>{t.family.adminHelp}</p> : null}
+      <ul className="mfp-list" aria-label={t.family.listLabel}>
+        {list.map((member) => (
+          <MemberRow key={member.memberId} member={member} viewer={viewer} invites={invites.data ?? []} />
+        ))}
+      </ul>
+    </>
+  );
+  const nameDialog = (
+    <NameDialog
+      open={renaming}
+      title={t.family.renameTitle}
+      initial={familyName}
+      help={() => t.family.renameHelp}
+      error={rename.error}
+      onClose={() => {
+        rename.reset();
+        setRenaming(false);
+      }}
+      onSave={async (name) => (await rename.run(familyId, name)).ok}
+    />
+  );
+
+  // Expanded and up (FamiliaAdaptativa, decision of 2026-12-11): one TopBar over both panes, list of 360 px and
+  // the profile beside it in one scrolling area, dock at the bottom of the screen.
+  // Adicionar membro from expanded (Convite): the family list on the left, with the new member selected, and the
+  // form with its own TopBar and dock on the right.
+  if (wide && adding) {
+    return (
+      <div className="mfp-family-add">
+        <aside className="mfp-family-add__list" aria-label={t.family.listLabel}>
+          <p className="mfp-text-label mfp-text-secondary" style={{ margin: '8px 0' }}>
+            {familyName}
+          </p>
+          <ul className="mfp-list" aria-label={t.family.listLabel}>
+            {list.map((member) => (
+              <MemberRow key={member.memberId} member={member} viewer={viewer} invites={invites.data ?? []} />
+            ))}
+            <li>
+              <div className={listItemClass(false, undefined, true)} aria-current="true">
+                <ListItemContent
+                  leading={
+                    <span className="mfp-avatar mfp-avatar--placeholder" aria-hidden="true">
+                      +
+                    </span>
+                  }
+                  title={t.add.newMember}
+                  meta={t.add.newMemberMeta}
+                />
+              </div>
+            </li>
+          </ul>
+        </aside>
+        <section className="mfp-family-add__detail">
+          <Outlet />
+        </section>
+        {nameDialog}
+      </div>
+    );
+  }
+
+  if (wide) {
+    return (
+      <section className="mfp-pane mfp-family-wide" aria-labelledby="family-title">
+        {topBar}
+        <div className="mfp-family-wide__panes">
+          <div className="mfp-list-detail" data-pane={detail ? 'detail' : 'list'}>
+            <section className="mfp-list-detail__list" aria-label={t.family.listLabel}>
+              {members.isPending ? <ProgressBar label={t.family.loading} /> : null}
+              {listBody}
+            </section>
+            <section className="mfp-list-detail__detail">
+              {detail ? <Outlet /> : <EmptyState illustration={<PeopleIcon />} title={t.family.chooseMember} body={t.family.chooseMemberBodyWide} />}
+            </section>
+          </div>
+        </div>
+        {dock}
+        {nameDialog}
+      </section>
+    );
+  }
+
   return (
     <div className="mfp-list-detail" data-pane={detail ? 'detail' : 'list'}>
-      <Screen
-        className="mfp-list-detail__list"
-        aria-labelledby="family-title"
-        topBar={
-          <TopBar
-            large
-            id="family-title"
-            overline={familyName}
-            title={t.family.title}
-            actions={
-              viewer.isAdmin ? (
-                <IconButton label={t.family.rename} onClick={() => setRenaming(true)}>
-                  <EditIcon />
-                </IconButton>
-              ) : undefined
-            }
-          />
-        }
-        dock={
-          viewer.isAdmin ? (
-            <ActionDock aria-label={t.common.mainAction} role="group" withTabBar={size === 'compact'}>
-              <Link to={routes.family.add()} className="mfp-button mfp-button--primary mfp-button--lg">
-                <span className="mfp-button__icon" aria-hidden="true">
-                  <PlusIcon />
-                </span>
-                {t.family.add}
-              </Link>
-            </ActionDock>
-          ) : undefined
-        }
-      >
+      <Screen className="mfp-list-detail__list" aria-labelledby="family-title" topBar={topBar} dock={dock}>
         {members.isPending ? <ProgressBar label={t.family.loading} /> : null}
-        {error ? (
-          <EmptyState
-            role="alert"
-            tone="danger"
-            title={httpStatus(error) === 403 ? t.family.noAccess : t.family.loadError}
-            actions={httpStatus(error) === 403 ? undefined : <Button onClick={() => void members.refetch()}>{t.common.retry}</Button>}
-          />
-        ) : (
-          <>
-            {viewer.isAdmin ? <p className="mfp-text-body-sm mfp-text-secondary">{t.family.adminHelp}</p> : null}
-            <ul className="mfp-list" aria-label={t.family.listLabel}>
-              {list.map((member) => (
-                <MemberRow key={member.memberId} member={member} viewer={viewer} invites={invites.data ?? []} />
-              ))}
-            </ul>
-          </>
-        )}
+        {listBody}
       </Screen>
-      <section className="mfp-list-detail__detail">
-        {detail ? <Outlet /> : <EmptyState illustration={<PeopleIcon />} title={t.family.chooseMember} body={t.family.chooseMemberBody} />}
-      </section>
-      <NameDialog
-        open={renaming}
-        title={t.family.renameTitle}
-        initial={familyName}
-        help={() => t.family.renameHelp}
-        error={rename.error}
-        onClose={() => {
-          rename.reset();
-          setRenaming(false);
-        }}
-        onSave={async (name) => (await rename.run(familyId, name)).ok}
-      />
+      <section className="mfp-list-detail__detail">{detail ? <Outlet /> : null}</section>
+      {nameDialog}
     </div>
   );
 }

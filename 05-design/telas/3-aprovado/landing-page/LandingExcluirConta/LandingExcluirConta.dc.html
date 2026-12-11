@@ -126,9 +126,13 @@
           <div class="mfp-banner__content"><p class="mfp-banner__title">{{t.admin.title}}</p><p class="mfp-banner__body">{{t.admin.body}}</p></div>
         </div>
       </section>
+      <section class="lp-del__block" aria-labelledby="h-dep">
+        <h2 id="h-dep">{{t.dep.title}}</h2>
+        <p class="lp-body">{{t.dep.body}}</p>
+      </section>
       <div class="lp-del__two">
         <section class="mfp-card" aria-labelledby="h-del"><h2 class="mfp-text-title" id="h-del">{{t.del.title}}</h2><ul><sc-for list="{{t.del.items}}" as="i"><li>{{i}}</li></sc-for></ul></section>
-        <section class="mfp-card" aria-labelledby="h-keep"><h2 class="mfp-text-title" id="h-keep">{{t.keep.title}}</h2><ul><sc-for list="{{t.keep.items}}" as="i"><li>{{i}}</li></sc-for></ul></section>
+        <section class="mfp-card" aria-labelledby="h-keep"><h2 class="mfp-text-title" id="h-keep">{{t.keep.title}}</h2><ul><sc-for list="{{t.keep.items}}" as="i"><li>{{i}}</li></sc-for></ul><p class="lp-body">{{t.deadline}} <a class="mfp-link" href="../LandingPrivacidade/LandingPrivacidade.dc.html#account-deletion">{{t.policyLink}}</a></p></section>
       </div>
     </div>
     <div class="mfp-action-dock lp-action-dock">
@@ -155,7 +159,7 @@
           <ul class="mfp-site-footer__list"><sc-for list="{{c.langs}}" as="l"><li><button type="button" class="mfp-site-footer__link" lang="{{l.code}}" aria-current="{{l.current}}" onClick="{{l.pick}}">{{l.label}}</button></li></sc-for></ul>
         </nav>
       </div>
-      <p class="mfp-site-footer__legal">{{c.legal}}</p>
+      <p class="mfp-site-footer__legal">{{c.legal}} {{c.contact}}: <a class="mfp-site-footer__link" href="mailto:support@my-family-pal.com">support@my-family-pal.com</a></p>
     </div>
   </footer>
   </div>
@@ -243,7 +247,7 @@ class Component extends DCLogic {
       fProduct: 'Product', fLegal: 'Legal', fLang: 'Language', fCookies: 'Cookie preferences',
       product: [['inicio', 'Home'], ['recursos', 'Features'], ['app', 'Open the web app']],
       legalLinks: [['privacidade', 'Privacy Policy'], ['termos', 'Terms of Use'], ['excluir', 'Delete your account']],
-      legal: '© 2026 My Family Pal. My Family Pal helps families organize; it does not give medical or nutrition advice.',
+      legal: '© 2026 My Family Pal. My Family Pal helps families organize; it does not give medical or nutrition advice.', contact: 'Contact',
       k: { aria: 'Cookie consent', title: 'Cookies and usage analytics', body: 'We use Google Analytics to understand how the site is used and improve it. We only turn it on if you accept. Learn more in the', policy: 'Privacy Policy',
         decline: 'Decline', prefs: 'Customize', save: 'Save choices', accept: 'Accept', prefsAria: 'Cookie categories',
         necTitle: 'Necessary', necBody: 'Keep the site working and remember this choice. Always on.', anTitle: 'Analytics (Google Analytics)', anBody: 'Counts visits and pages anonymously. Off unless you turn it on.' }
@@ -255,7 +259,7 @@ class Component extends DCLogic {
       fProduct: 'Produto', fLegal: 'Legal', fLang: 'Idioma', fCookies: 'Preferências de cookies',
       product: [['inicio', 'Início'], ['recursos', 'Recursos'], ['app', 'Abrir no navegador']],
       legalLinks: [['privacidade', 'Política de privacidade'], ['termos', 'Termos de uso'], ['excluir', 'Excluir sua conta']],
-      legal: '© 2026 My Family Pal. O My Family Pal ajuda a família a se organizar; não faz orientação médica nem nutricional.',
+      legal: '© 2026 My Family Pal. O My Family Pal ajuda a família a se organizar; não faz orientação médica nem nutricional.', contact: 'Contato',
       k: { aria: 'Consentimento de cookies', title: 'Cookies e análise de uso', body: 'Usamos o Google Analytics para entender como o site é usado e melhorá-lo. Só ativamos se você aceitar. Saiba mais na', policy: 'Política de privacidade',
         decline: 'Recusar', prefs: 'Personalizar', save: 'Salvar escolhas', accept: 'Aceitar', prefsAria: 'Categorias de cookies',
         necTitle: 'Necessários', necBody: 'Mantêm o site funcionando e guardam esta escolha. Sempre ativos.', anTitle: 'Análise (Google Analytics)', anBody: 'Conta visitas e páginas de forma anônima. Desligado, a menos que você ative.' }
@@ -268,7 +272,7 @@ class Component extends DCLogic {
       menuOpen: String(menuOpen), menuIsOpen: menuOpen, menuClosed: !menuOpen, menuIcon: menuOpen ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16',
       toggleMenu: () => this.setState({ menu: !menuOpen }),
       switchLang: setLang(en ? 'pt' : 'en'),
-      langs: [['en', 'English', 'en-US'], ['pt', 'Português (Brasil)', 'pt-BR']].map(([id, label, code]) => ({ label, code, current: String(id === lang), pick: setLang(id) })),
+      langs: [['en', 'English (US)', 'en-US'], ['pt', 'Português (Brasil)', 'pt-BR']].map(([id, label, code]) => ({ label, code, current: String(id === lang), pick: setLang(id) })),
       consentOpen, consentPrefs: consentOpen && !!st.prefs, consentNoPrefs: consentOpen && !st.prefs,
       openConsent: () => this.setState({ consent: true, prefs: false }),
       closeConsent: () => this.setState({ consent: false, prefs: false }),
@@ -285,17 +289,21 @@ class Component extends DCLogic {
     const T = en ? {
       title: 'How to delete your account', lead: 'You can delete your My Family Pal account at any time, in the app or in your browser. It takes less than a minute.',
       app: { title: 'In the app or in your browser', steps: [{ a: 'Open My Family Pal', b: 'and tap your photo to go to your Profile.' }, { a: 'Tap Delete account', b: 'at the bottom of the screen.' }, { a: 'Sign in with Google again', b: 'to confirm it’s you, read what will be deleted and confirm. You’ll be signed out right away.' }],
-        web: 'No app on this device? The same steps work at my-family-pal.com/app.', cta: 'Open in your browser' },
+        web: 'No app on this device? The same steps work at my-family-pal.com/app.', cta: 'Delete in your browser' },
       help: { title: 'Can’t sign in?', body: 'Email us from the address of the Google account you use with My Family Pal and ask us to delete it. We’ll confirm by email when it’s done.', subject: 'Delete my account' },
-      admin: { title: 'If you’re the only administrator', body: 'Make another adult an administrator first, so the family and the kids’ profiles stay in good hands.' },
+      admin: { title: 'If you’re the only administrator or the only active adult', body: 'Deleting your account deletes the whole family, including the kids’ profiles. To keep the family, make another adult an administrator first.' },
+      dep: { title: 'Deleting a child’s data', body: 'A dependent’s profile is removed by an administrator on the Family screen. A dependent with a linked Google account doesn’t delete their own account: an administrator removes the profile.' },
+      deadline: 'How long deletion takes is set out in the Privacy Policy.', policyLink: 'Account deletion and retention',
       del: { title: 'What is deleted', items: ['Your account and sign-in with Google', 'Your goals, workouts, weight and measurements', 'Your messages with the assistant', 'Your membership in the family'] },
       keep: { title: 'What may be kept', items: ['Recipes and menus you created stay with the family', 'Records the law requires, only for the required time', 'Anonymous usage statistics that don’t identify you'] }
     } : {
       title: 'Como excluir sua conta', lead: 'Você pode excluir sua conta do My Family Pal quando quiser, pelo app ou pelo navegador. Leva menos de um minuto.',
       app: { title: 'Pelo app ou pelo navegador', steps: [{ a: 'Abra o My Family Pal', b: 'e toque na sua foto para ir ao seu Perfil.' }, { a: 'Toque em Excluir conta', b: 'no fim da tela.' }, { a: 'Entre de novo com o Google', b: 'para confirmar que é você, leia o que será excluído e confirme. Você sai da conta na hora.' }],
-        web: 'Sem o app neste aparelho? Os mesmos passos valem em my-family-pal.com/app.', cta: 'Abrir no navegador' },
+        web: 'Sem o app neste aparelho? Os mesmos passos valem em my-family-pal.com/app.', cta: 'Excluir pelo navegador' },
       help: { title: 'Não consegue entrar?', body: 'Escreva para nós a partir do e-mail da conta Google que você usa no My Family Pal e peça a exclusão. Confirmamos por e-mail quando terminar.', subject: 'Excluir minha conta' },
-      admin: { title: 'Se você é o único administrador', body: 'Torne outro adulto administrador antes, para que a família e os perfis das crianças continuem bem cuidados.' },
+      admin: { title: 'Se você é o único administrador ou o único adulto ativo', body: 'Excluir a sua conta exclui a família inteira, inclusive os perfis das crianças. Para manter a família, torne outro adulto administrador antes.' },
+      dep: { title: 'Excluir os dados de uma criança', body: 'O perfil de um dependente é removido por um administrador na tela Família. Um dependente com conta Google vinculada não exclui a própria conta: um administrador remove o perfil.' },
+      deadline: 'O prazo da exclusão está na Política de privacidade.', policyLink: 'Exclusão da conta e retenção',
       del: { title: 'O que é excluído', items: ['Sua conta e o acesso com Google', 'Suas metas, treinos, peso e medidas', 'Suas conversas com o assistente', 'Sua participação na família'] },
       keep: { title: 'O que pode ser mantido', items: ['Receitas e cardápios que você criou continuam com a família', 'Registros exigidos por lei, só pelo prazo exigido', 'Estatísticas de uso anônimas, que não identificam você'] }
     };

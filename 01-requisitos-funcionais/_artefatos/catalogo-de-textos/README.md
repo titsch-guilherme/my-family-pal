@@ -7,8 +7,8 @@ requisitos: [RF-IDF-*]
 rnf: [RNF-I18N-001, RNF-I18N-002]
 deriva_de: [10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-09-r01/decisoes.json]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
-aprovado_em: 2026-12-10   # revisão holística (01-identidade-e-familia)
+atualizado: 2026-12-11
+aprovado_em: 2026-12-11   # revisão holística (06-landing-page)
 ---
 
 # Catálogo de textos dos apps
