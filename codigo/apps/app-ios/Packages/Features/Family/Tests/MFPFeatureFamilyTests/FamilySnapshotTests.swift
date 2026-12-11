@@ -27,7 +27,7 @@ import UIKit
         let w = World()
         let model = FamilyListModel(useCases: w.useCases, flash: w.flash)
         await model.refresh()
-        try await Captura.gravar("familia-admin", destino: true) { FamilyListView(model: model, navigator: navigator()) }
+        try await Captura.gravar("familia-admin", moldura: .destino) { FamilyListView(model: model, navigator: navigator()) }
     }
 
     @Test("[RF-IDF-CONVITE-001] adicionar-membro")
@@ -67,7 +67,7 @@ import UIKit
         let w = World(signedIn: false)
         let model = w.invite(FakeFamilyGateway.pedroToken)
         await model.refresh()
-        try await Captura.gravar("aceitar-convite") { InviteView(model: model, legal: legal, navigator: navigator()) }
+        try await Captura.gravar("aceitar-convite", moldura: .nenhuma) { InviteView(model: model, legal: legal, navigator: navigator()) }
     }
 
     @Test("[RF-IDF-CONVITE-010][RF-IDF-CONVITE-012] aceitar-convite-fluxo")
@@ -76,7 +76,7 @@ import UIKit
         let model = w.invite(FakeFamilyGateway.pedroToken)
         await model.refresh()
         await model.accept()
-        try await Captura.gravar("aceitar-convite-fluxo") { InviteView(model: model, legal: legal, navigator: navigator()) }
+        try await Captura.gravar("aceitar-convite-fluxo", moldura: .nenhuma) { InviteView(model: model, legal: legal, navigator: navigator()) }
     }
 
     @Test("[RF-IDF-CONVITE-011] convite-indisponivel")
@@ -84,7 +84,7 @@ import UIKit
         let w = World()
         let model = w.invite(FakeFamilyGateway.anaToken)
         await model.refresh()
-        try await Captura.gravar("convite-indisponivel") { InviteView(model: model, legal: legal, navigator: navigator()) }
+        try await Captura.gravar("convite-indisponivel", moldura: .nenhuma) { InviteView(model: model, legal: legal, navigator: navigator()) }
     }
 
     /// Persona "nova" (como na variante Dev): Guilherme ainda sem família.
@@ -93,7 +93,7 @@ import UIKit
         let w = World(FakeFamilyGateway.personaNova)
         let model = CreateFamilyModel(useCases: w.useCases, flash: w.flash, session: w.session)
         await model.refresh()
-        try await Captura.gravar("criar-familia") { CreateFamilyView(model: model, navigator: navigator()) }
+        try await Captura.gravar("criar-familia", moldura: .nenhuma) { CreateFamilyView(model: model, navigator: navigator()) }
     }
 
     private func membro(_ id: String, _ caso: String) async throws {
@@ -134,9 +134,12 @@ enum Captura {
         MfpNavItem(id: "family", label: "Família", glyph: MfpGlyph.family),
     ]
 
-    /// `destino`: tela raiz de um destino principal, renderizada dentro da moldura do app como no RootView: TabBar em
-    /// `compact` e rail nos demais (como o teste de captura do Android faz com o MfpNavigationSuite).
-    static func gravar<V: View>(_ id: String, destino: Bool = false, @ViewBuilder _ tela: () -> V) async throws {
+    /// Moldura do app (RootView) em volta da tela: `destino` é a raiz de um destino principal (TabBar em `compact`, rail
+    /// nos demais, como o teste de captura do Android faz com o MfpNavigationSuite); `detalhe` é uma tela empilhada no
+    /// destino (sem TabBar no celular; o rail continua a partir de 600 pt); `nenhuma` são as telas de entrada.
+    enum Moldura { case destino, detalhe, nenhuma }
+
+    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, @ViewBuilder _ tela: () -> V) async throws {
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
         if let pasta { try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true) }
         for tamanho in Tamanho.allCases {
@@ -151,7 +154,7 @@ enum Captura {
                 }
                 let pilha = NavigationStack { tela() }
                 let raiz = Group {
-                    if !destino {
+                    if moldura == .nenhuma || (moldura == .detalhe && tamanho == .compact) {
                         pilha
                     } else if tamanho == .compact {
                         VStack(spacing: 0) {

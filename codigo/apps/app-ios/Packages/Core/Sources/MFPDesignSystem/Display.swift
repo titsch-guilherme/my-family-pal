@@ -420,7 +420,9 @@ public struct MfpActionDock<Content: View>: View {
         let regular = sizeClass == .regular
         HStack(spacing: MfpSpace.s3) {
             if regular { Spacer(minLength: 0) }
+            // Regular: o botão (que é de bloco por padrão) fica do tamanho do rótulo, com no mínimo 220 pt (flex: none).
             content
+                .fixedSize(horizontal: regular, vertical: false)
                 .frame(minWidth: regular ? 220 : nil, maxWidth: regular ? nil : .infinity)
                 .shadow(color: .black.opacity(0.08), radius: 6, y: 2)
         }

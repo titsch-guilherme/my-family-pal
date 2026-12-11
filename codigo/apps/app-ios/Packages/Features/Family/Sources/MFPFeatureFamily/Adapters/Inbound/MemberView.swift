@@ -64,8 +64,9 @@ struct MemberView: View {
                     Text(name).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary)
                     Text(meta).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
                 }
-                Spacer()
-                badge
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .layoutPriority(1)
+                badge.fixedSize()
             }
             if !facts.isEmpty { Facts(rows: facts) }
           }
@@ -153,18 +154,28 @@ struct MemberView: View {
                badge: MfpBadge(T.badgeDependent, tone: .info))
         if guardian {
             MfpCard {
-                VStack(alignment: .leading, spacing: MfpSpace.s2) {
-                    Text(T.dependentControlTitle).font(MfpFont.title)
-                    Text(T.dependentControlBody(name)).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
-                    Button(T.dependentGoals) { navigator.go(to: .goals) }
-                    Button(T.dependentObjectives) { navigator.go(to: .goals) }
-                    Button(T.dependentWorkouts) { navigator.go(to: .workouts) }
+                VStack(alignment: .leading, spacing: 0) {
+                    // mfp-card__title--display e mfp-card__body (6 pt abaixo); lista dividida e compacta 12 pt abaixo.
+                    Text(T.dependentControlTitle).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+                    Text(T.dependentControlBody(name)).font(MfpFont.bodySm).lineSpacing(4).foregroundStyle(MfpColor.textSecondary)
+                        .padding(.top, 6)
+                    VStack(spacing: 0) {
+                        manage(T.dependentGoals, MfpGlyph.food, .alimentacao) { navigator.go(to: .goals) }
+                        Divider().overlay(MfpColor.borderDefault)
+                        manage(T.dependentObjectives, MfpGlyph.health, .saude) { navigator.go(to: .goals) }
+                        Divider().overlay(MfpColor.borderDefault)
+                        manage(T.dependentWorkouts, MfpGlyph.workout, .saude) { navigator.go(to: .workouts) }
+                    }
+                    .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+                    .clipShape(.rect(cornerRadius: MfpRadius.lg))
+                    .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+                    .padding(.top, MfpSpace.s3)
                 }
             }
             MfpCard {
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     HStack {
-                        Text(T.dependentAccountTitle).font(MfpFont.title)
+                        displayTitle(T.dependentAccountTitle)
                         Spacer()
                         switch linkState {
                         case "linked": MfpBadge(T.dependentLinked, tone: .success)
@@ -177,7 +188,7 @@ struct MemberView: View {
                          : linkState == "expired" ? T.dependentLinkExpiredBody(name) : T.dependentNoAccountBody(name))
                         .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
                     switch linkState {
-                    case "none": MfpButton(T.dependentShareLink, busy: model.busy, systemImage: "square.and.arrow.up") { Task { await model.inviteAccountLink() } }
+                    case "none": MfpButton(T.dependentShareLink, busy: model.busy) { Task { await model.inviteAccountLink() } }
                     case "pending": MfpButton(T.dependentShareAgain, systemImage: "square.and.arrow.up") { Task { await model.shareAgain(link!) } }
                     case "expired": MfpButton(T.dependentRenewLink, busy: model.busy) { Task { await model.renewInvite() } }
                     default:
@@ -197,7 +208,9 @@ struct MemberView: View {
                                               destructive: true, action: { _ = await model.revokeInvite(link, leaveScreen: false) })
                         }
                     }
-                    if linkState != "linked" { Text(T.dependentConvertHelp).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary) }
+                    if linkState != "linked" {
+                        Text(T.dependentConvertHelp).font(MfpFont.sans(12, .caption)).lineSpacing(6).foregroundStyle(MfpColor.textSecondary)
+                    }
                 }
             }
             MfpButton(T.adultEditName, variant: .outline) { renaming = true }
@@ -207,6 +220,22 @@ struct MemberView: View {
                                   action: run({ await model.remove() }, thenBack: true))
             }
         }
+    }
+
+    /// Item compacto da lista "o que você gerencia" (ícone do módulo, título e chevron).
+    private func manage(_ title: String, _ glyph: String, _ module: MfpModule, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            MfpListItem(title, compact: true, divided: true, chevron: true) { MfpListItemIcon(path: glyph, module: module) }
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// Título display do cartão; o complemento entre parênteses do catálogo ("(opcional)") sai em body-sm secundário.
+    private func displayTitle(_ text: String) -> Text {
+        guard let open = text.range(of: " (") else { return Text(text).font(MfpFont.h3).foregroundColor(MfpColor.textPrimary) }
+        let head = Text(text[..<open.lowerBound]).font(MfpFont.h3).foregroundColor(MfpColor.textPrimary)
+        let tail = Text(text[open.lowerBound...]).font(MfpFont.bodySm).foregroundColor(MfpColor.textSecondary)
+        return Text("\(head)\(tail)")
     }
 
     // MARK: Pendente

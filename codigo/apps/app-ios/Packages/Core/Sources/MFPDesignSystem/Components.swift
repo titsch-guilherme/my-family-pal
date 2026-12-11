@@ -45,7 +45,8 @@ public struct MfpButtonStyle: ButtonStyle {
             .font(size == .large ? MfpFont.buttonLarge : size == .small ? MfpFont.sans(14, .body, .bold) : MfpFont.button)
             .foregroundStyle(c.fg)
             .padding(.horizontal, variant == .text ? MfpSpace.s4 : size.paddingX)
-            .frame(maxWidth: fullWidth && variant != .text ? .infinity : nil, minHeight: size.height)
+            // mfp-button--block vale também para o botão de texto (Sair da conta, Não aceito: centralizados na coluna).
+            .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: size.height)
             .background(c.bg, in: .capsule)
             .overlay {
                 if !enabled && variant != .text {
