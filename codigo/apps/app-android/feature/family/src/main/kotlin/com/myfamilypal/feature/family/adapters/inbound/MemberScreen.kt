@@ -301,8 +301,8 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
         // mfp-card__actions in a column: 16 above, 8 apart.
         MfpCardActions(stacked = true) {
             when (linkState) {
-                "none" -> MfpButton(stringResource(R.string.dependent_share_link), vm::inviteAccountLink, full, icon = MfpGlyphs.Share)
-                "pending" -> MfpButton(stringResource(R.string.dependent_share_again), { vm.shareAgain(link!!) }, full, icon = MfpGlyphs.Share)
+                "none" -> MfpButton(stringResource(R.string.dependent_share_link), vm::inviteAccountLink, full)
+                "pending" -> MfpButton(stringResource(R.string.dependent_share_again), { vm.shareAgain(link!!) }, full)
                 "expired" -> MfpButton(stringResource(R.string.dependent_renew_link), vm::renewInvite, full)
                 "linked" -> {
                     MfpButton(stringResource(R.string.dependent_unlink), { confirm.value = unlink }, full, MfpButtonStyle.Outline)

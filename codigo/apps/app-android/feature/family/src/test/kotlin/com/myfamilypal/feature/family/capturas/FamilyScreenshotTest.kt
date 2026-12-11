@@ -164,7 +164,7 @@ class FamilyScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-IDF-FAMILIA-003"), "familia-renomear", ::familia, { onNodeWithContentDescription("Renomear a família").performClick() }, destino = true),
             Caso(listOf("RF-IDF-CONVITE-001"), "adicionar-membro", ::adicionar, detalhe = true),
             Caso(listOf("RF-IDF-MEMBRO-001", "RF-IDF-CONVITE-001"), "adicionar-dependente", ::adicionar, {
-                onNodeWithText("Como a família vai ver").performTextInput("Teo")
+                onNodeWithText("Como a família vai ver").performTextInput("Lia")
                 onNodeWithText("É dependente").performClick()
             }, detalhe = true),
             Caso(listOf("RF-IDF-MEMBRO-008", "RF-IDF-MEMBRO-010", "RF-IDF-FAMILIA-004", "RF-IDF-FAMILIA-006"), "membro-adulto", membro("m-marina"), detalhe = true),

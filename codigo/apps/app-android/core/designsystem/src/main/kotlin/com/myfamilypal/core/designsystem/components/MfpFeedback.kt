@@ -1,5 +1,6 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.graphics.SolidColor
@@ -101,6 +102,8 @@ fun MfpBanner(
     onDismiss: (() -> Unit)? = null,
     dismissLabel: String = "Fechar aviso",
     icon: ImageVector? = null,
+    /** Body with inline links (mfp-link inside mfp-banner__body); replaces [text] when given. */
+    body: AnnotatedString? = null,
 ) {
     val (bg, fg) = toneColors(tone)
     Surface(
@@ -114,7 +117,8 @@ fun MfpBanner(
             Icon(icon ?: toneIcon(tone), contentDescription = null, tint = fg, modifier = Modifier.padding(top = 1.dp).size(20.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (title != null) Text(title, style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp, lineHeight = 21.sp, fontWeight = FontWeight.Bold), color = fg)
-                Text(text, style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = MfpTheme.colors.textPrimary)
+                if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = MfpTheme.colors.textPrimary)
+                else Text(text, style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = MfpTheme.colors.textPrimary)
                 if (actions != null) Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
             }
             if (onDismiss != null) MfpIconButton(MfpGlyphs.Close, dismissLabel, onDismiss)

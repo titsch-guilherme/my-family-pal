@@ -1,5 +1,11 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.LinkAnnotation
 import com.myfamilypal.core.designsystem.theme.cssLineBox
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.foundation.verticalScroll
@@ -270,12 +276,26 @@ private fun AddMemberForm(
         )
         MfpCheckboxCard(stringResource(R.string.add_dependent), form.dependent, viewModel::setDependent, description = stringResource(R.string.add_dependent_help))
         if (form.dependent) {
-            MfpBanner(stringResource(R.string.add_dependent_note_body), title = stringResource(R.string.add_dependent_note_title))
-            MfpBanner(stringResource(R.string.add_dependent_warning_body), tone = MfpTone.Warning, title = stringResource(R.string.add_dependent_warning_title))
-            val uriHandler = LocalUriHandler.current
-            MfpButton(stringResource(R.string.add_privacy_policy), { uriHandler.openUri(viewModel.dependentsPolicyUrl) }, style = MfpButtonStyle.Text)
+            MfpBanner(stringResource(R.string.add_dependent_note_body), title = stringResource(R.string.add_dependent_note_title), icon = MfpGlyphs.Shield)
+            // "Saiba mais na Política de privacidade." with the policy as an inline link (Convite · dependente).
+            val warning = stringResource(R.string.add_dependent_warning_body)
+            val policy = stringResource(R.string.add_privacy_policy)
+            val linkColor = MfpTheme.colors.textLink
+            val body = remember(warning, policy, linkColor) {
+                buildAnnotatedString {
+                    val at = warning.indexOf(policy)
+                    if (at < 0) {
+                        append(warning)
+                    } else {
+                        append(warning.substring(0, at))
+                        withLink(LinkAnnotation.Url(viewModel.dependentsPolicyUrl, TextLinkStyles(SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline)))) { append(policy) }
+                        append(warning.substring(at + policy.length))
+                    }
+                }
+            }
+            MfpBanner(warning, tone = MfpTone.Warning, title = stringResource(R.string.add_dependent_warning_title), icon = MfpGlyphs.Warning, body = body)
         } else {
-            MfpBanner(stringResource(R.string.add_adult_note_body), title = stringResource(R.string.add_adult_note_title))
+            MfpBanner(stringResource(R.string.add_adult_note_body), title = stringResource(R.string.add_adult_note_title), icon = MfpGlyphs.Share)
         }
     }
 }
