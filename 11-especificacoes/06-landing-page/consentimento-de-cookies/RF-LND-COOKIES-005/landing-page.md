@@ -7,8 +7,8 @@ rf: RF-LND-COOKIES-005
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/consentimento-de-cookies/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: acc37029de5b4571
-atualizado: 2026-12-08
+base: f48149d9c8fcaf6f
+atualizado: 2026-12-11
 ---
 
 # RF-LND-COOKIES-005 · landing-page — Escolha lembrada e renovada
@@ -114,13 +114,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-LND-COOKIES-005` | `5219409e8e807165` |
+| RF | `RF-LND-COOKIES-005` | `c7c37343a1255dbc` |
 | Cenário | `Escolha lembrada` | `e9c451c7022e1ac6` |
 | Cenário | `Mesma escolha no web-app` | `6dde6357550c3b3d` |
 | Cenário | `Renovação` | `ddc76d5570af25dd` |
 | RN | `RN-LND-COOKIES-007` | `3cdb08b977053916` |
 | RN | `RN-LND-COOKIES-008` | `135be246ed908e2c` |
-| Tela | `landing-page/LandingInicio` | `31f9e42945d3774f` |
+| Tela | `landing-page/LandingInicio` | `ee0f9928865469c4` |
 | Componente | `Accordion` | `630532d0a271b2d3` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -134,7 +134,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Composer` | `87b07821f778a31d` |
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `ConsentBanner` | `96b2177a2d454a24` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MealCard` | `9641d3c1801d0c47` |
@@ -156,3 +156,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-11 | base alterada | Componente `Field` (d0756c9f→d52ff7b1); RF `RF-LND-COOKIES-005` (5219409e→c7c37343); Tela `landing-page/LandingInicio` (31f9e429→ee0f9928) |

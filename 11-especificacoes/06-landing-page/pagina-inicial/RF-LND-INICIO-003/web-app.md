@@ -7,8 +7,8 @@ rf: RF-LND-INICIO-003
 componente: web-app
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [web-app]
-base: d94605abdac6df82
-atualizado: 2026-12-08
+base: 12195eec4e2ca151
+atualizado: 2026-12-11
 ---
 
 # RF-LND-INICIO-003 · web-app — Obter o app conforme o dispositivo
@@ -120,7 +120,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-LND-INICIO-003` | `8d14d056f42e2608` |
+| RF | `RF-LND-INICIO-003` | `3d8a3be2a58d71c7` |
 | Cenário | `Celular Android` | `f49b4e50ef9a7b19` |
 | Cenário | `Computador` | `147d4ae8a8c404f4` |
 | Cenário | `Dispositivo não identificado` | `436f067e73394d7a` |
@@ -131,7 +131,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-LND-INICIO-002` | `c4ff6452e4a8a527` |
 | RN | `RN-LND-INICIO-004` | `59fb37e5a0e05bfa` |
 | RN | `RN-LND-INICIO-005` | `4b3a518972cce43d` |
-| Tela | `landing-page/LandingInicio` | `31f9e42945d3774f` |
+| Tela | `landing-page/LandingInicio` | `ee0f9928865469c4` |
 | Componente | `Accordion` | `630532d0a271b2d3` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -145,7 +145,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Composer` | `87b07821f778a31d` |
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `ConsentBanner` | `96b2177a2d454a24` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MealCard` | `9641d3c1801d0c47` |
@@ -167,3 +167,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-11 | base alterada | Componente `Field` (d0756c9f→d52ff7b1); RF `RF-LND-INICIO-003` (8d14d056→3d8a3be2); Tela `landing-page/LandingInicio` (31f9e429→ee0f9928) |

@@ -7,8 +7,8 @@ rf: RF-LND-INEXISTENTE-001
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-nao-encontrada/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: 0939d8a4e5a16f6f
-atualizado: 2026-12-08
+base: b3db7de43baa7364
+atualizado: 2026-12-11
 ---
 
 # RF-LND-INEXISTENTE-001 · landing-page — Página 404 própria com caminhos de volta
@@ -106,7 +106,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Não indexar` | `4972129057a1e4a9` |
 | RN | `RN-LND-INEXISTENTE-001` | `5370eed088a468c2` |
 | RN | `RN-LND-INEXISTENTE-002` | `3ed42a0df0e94e56` |
-| Tela | `landing-page/Landing404` | `d19552daa664503c` |
+| Tela | `landing-page/Landing404` | `c6c030e2439d60ae` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -129,3 +129,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-11 | base alterada | Tela `landing-page/Landing404` (d19552da→c6c030e2) |

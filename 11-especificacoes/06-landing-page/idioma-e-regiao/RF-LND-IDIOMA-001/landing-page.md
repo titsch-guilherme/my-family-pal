@@ -7,8 +7,8 @@ rf: RF-LND-IDIOMA-001
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/idioma-e-regiao/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: 00ff77381d451b5b
-atualizado: 2026-12-08
+base: e4b1c3b9e9671c3a
+atualizado: 2026-12-11
 ---
 
 # RF-LND-IDIOMA-001 · landing-page — Todo o conteúdo em en-US e pt-BR
@@ -120,7 +120,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Páginas nos dois idiomas` | `d8428b19e0069da1` |
 | RN | `RN-LND-IDIOMA-001` | `61030b3ac2a66959` |
 | RN | `RN-LND-IDIOMA-008` | `eb84aeb113ff2773` |
-| Tela | `landing-page/LandingInicio` | `31f9e42945d3774f` |
+| Tela | `landing-page/LandingInicio` | `ee0f9928865469c4` |
 | Componente | `Accordion` | `630532d0a271b2d3` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -134,7 +134,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Composer` | `87b07821f778a31d` |
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `ConsentBanner` | `96b2177a2d454a24` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MealCard` | `9641d3c1801d0c47` |
@@ -157,3 +157,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-11 | base alterada | Componente `Field` (d0756c9f→d52ff7b1); Tela `landing-page/LandingInicio` (31f9e429→ee0f9928) |

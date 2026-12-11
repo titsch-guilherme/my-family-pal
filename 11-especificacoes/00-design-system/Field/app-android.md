@@ -7,8 +7,8 @@ componente_ds: Field
 componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/Field]
 afeta: [app-android]
-base: dcd7aad485e54dcb
-atualizado: 2026-12-08
+base: 24d2ca5dc2fae035
+atualizado: 2026-12-11
 ---
 
 # Field · app-android
@@ -44,7 +44,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -58,3 +58,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-11 | base alterada | Componente `Field` (d0756c9f→d52ff7b1) |

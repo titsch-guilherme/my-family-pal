@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-COOKIES-006
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/consentimento-de-cookies]
 afeta: [landing-page]
-atualizado: 2026-12-08
+atualizado: 2026-12-11
 ---
 
 # RF-LND-COOKIES-006 — Landing completa sem consentimento

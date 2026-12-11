@@ -7,8 +7,8 @@ rf: RF-LND-INICIO-011
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: e482a9629c041f7b
-atualizado: 2026-12-08
+base: e1d3628ae5055f4b
+atualizado: 2026-12-11
 ---
 
 # RF-LND-INICIO-011 · landing-page — Rodapé
@@ -115,13 +115,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-LND-INICIO-011` | `2ff0b66b9b64a69b` |
+| RF | `RF-LND-INICIO-011` | `f084c93b58daea5b` |
 | Cenário | `Contato` | `e8cb48afaea36025` |
 | Cenário | `Itens do rodapé` | `7fd1865b596cbf01` |
 | Cenário | `Links legais` | `be3942584a3b962a` |
 | RN | `RN-LND-INICIO-014` | `b351ef866256d084` |
-| Tela | `landing-page/LandingInicio` | `31f9e42945d3774f` |
-| Tela | `landing-page/LandingRecursos` | `41ddf95fb745f0e9` |
+| Tela | `landing-page/LandingInicio` | `ee0f9928865469c4` |
+| Tela | `landing-page/LandingRecursos` | `01d85fc04a690b43` |
 | Componente | `Accordion` | `630532d0a271b2d3` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -135,7 +135,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Composer` | `87b07821f778a31d` |
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `ConsentBanner` | `96b2177a2d454a24` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MealCard` | `9641d3c1801d0c47` |
@@ -157,3 +157,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-11 | base alterada | Componente `Field` (d0756c9f→d52ff7b1); RF `RF-LND-INICIO-011` (2ff0b66b→f084c93b); Tela `landing-page/LandingInicio` (31f9e429→ee0f9928); Tela `landing-page/LandingRecursos` (41ddf95f→01d85fc0) |

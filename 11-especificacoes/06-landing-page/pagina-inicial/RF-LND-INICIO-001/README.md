@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-INICIO-001
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial]
 afeta: [web-app, landing-page]
-atualizado: 2026-12-08
+atualizado: 2026-12-11
 ---
 
 # RF-LND-INICIO-001 — Cabeçalho: logotipo, navegação, idioma e "Entrar"

@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-LND
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-08
+atualizado: 2026-12-11
 ---
 
 # Fila de `web-app` — 06-landing-page

@@ -2,7 +2,7 @@
 id: ESP-FILA-LAND-LND
 status: gerado
 afeta: [landing-page]
-atualizado: 2026-12-08
+atualizado: 2026-12-11
 ---
 
 # Fila de `landing-page` — 06-landing-page

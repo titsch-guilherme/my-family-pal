@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-LND
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-08
+atualizado: 2026-12-11
 ---
 
 # Fila de `app-ios` — 06-landing-page

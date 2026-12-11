@@ -7,8 +7,8 @@ rf: RF-LND-ESPERA-005
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/lista-de-espera/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: f11480cce122b290
-atualizado: 2026-12-08
+base: 8bb86e2021567141
+atualizado: 2026-12-11
 ---
 
 # RF-LND-ESPERA-005 · landing-page — Sair da lista
@@ -107,21 +107,21 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-LND-ESPERA-005` | `a64ce5c1f7a711d4` |
+| RF | `RF-LND-ESPERA-005` | `b083ab1fc1ed2c0d` |
 | Cenário | `Link usado de novo` | `d6e9ecc555ad6d91` |
 | Cenário | `Sair pelo link` | `dbb3a24ada12681e` |
 | RN | `RN-LND-ESPERA-007` | `09362601ba60ba4a` |
 | Contrato | `codigo/contratos/waitlist/commands/LeaveWaitlist.v1.json` | `451a2e200cffc48b` |
 | Contrato | `codigo/contratos/waitlist/events/WaitlistEntryRemoved.v1.json` | `f15dc5484517d234` |
-| Tela | `landing-page/EmailListaDeEspera` | `0f671f11572e631d` |
-| Tela | `landing-page/LandingListaDeEspera` | `64871ea4ea77c7f1` |
+| Tela | `landing-page/EmailListaDeEspera` | `ccf01a8228cd67b2` |
+| Tela | `landing-page/LandingListaDeEspera` | `43e2afb4d9dc8d48` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
 | Componente | `ConsentBanner` | `96b2177a2d454a24` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `SiteFooter` | `71263947a27618fc` |
 | Componente | `SiteHeader` | `562c1669c8022c4b` |
 | Componente | `StoreBadge` | `bd2addcb7f7bd39d` |
@@ -139,3 +139,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-11 | base alterada | Componente `Field` (d0756c9f→d52ff7b1); RF `RF-LND-ESPERA-005` (a64ce5c1→b083ab1f); Tela `landing-page/EmailListaDeEspera` (0f671f11→ccf01a82); Tela `landing-page/LandingListaDeEspera` (64871ea4→43e2afb4) |

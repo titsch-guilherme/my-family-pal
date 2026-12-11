@@ -7,8 +7,8 @@ rf: RF-LND-LEGAL-004
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: ea861f9db9162544
-atualizado: 2026-12-08
+base: 855f5f471337373b
+atualizado: 2026-12-11
 ---
 
 # RF-LND-LEGAL-004 · landing-page — Página pública de exclusão de conta
@@ -110,7 +110,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-LND-LEGAL-004` | `4bfe161622b46306` |
+| RF | `RF-LND-LEGAL-004` | `559264a04a3d4c40` |
 | Cenário | `A página não exclui nada` | `5e2e8f950279b7c9` |
 | Cenário | `Conteúdo da página` | `0619d077cbf38692` |
 | Cenário | `Excluir pelo navegador` | `86b5991e2eb58b53` |
@@ -120,7 +120,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-LND-LEGAL-006` | `7a338e9d89ed2470` |
 | RN | `RN-LND-LEGAL-008` | `43a7e91d8023d6d7` |
 | Contrato | `codigo/contratos/family/commands/DeleteUserAccount.v1.json` | `86061ee1f7bd28de` |
-| Tela | `landing-page/LandingExcluirConta` | `df3d19e240f7468b` |
+| Tela | `landing-page/LandingExcluirConta` | `617fa1551cdc48ab` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -143,3 +143,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-11 | base alterada | RF `RF-LND-LEGAL-004` (4bfe1616→559264a0); Tela `landing-page/LandingExcluirConta` (df3d19e2→617fa155) |

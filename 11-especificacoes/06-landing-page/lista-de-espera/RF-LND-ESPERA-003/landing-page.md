@@ -7,8 +7,8 @@ rf: RF-LND-ESPERA-003
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/lista-de-espera/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: fd5187a71ce8340e
-atualizado: 2026-12-08
+base: 5a17bf4bc91cc38f
+atualizado: 2026-12-11
 ---
 
 # RF-LND-ESPERA-003 · landing-page — Informar o uso do e-mail e registrar o consentimento
@@ -123,7 +123,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-LND-ESPERA-003` | `4d0ab38e2a5f895e` |
+| RF | `RF-LND-ESPERA-003` | `86385bbc359f8033` |
 | Cenário | `Público adulto` | `6d0bf0083a8d3cc0` |
 | Cenário | `Registro do consentimento` | `f9256be690ea15f8` |
 | Cenário | `Texto junto ao campo` | `effcf713955e3f55` |
@@ -133,9 +133,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/waitlist/commands/ConfirmWaitlistEmail.v1.json` | `5a5bdbac2ef5ac8a` |
 | Contrato | `codigo/contratos/waitlist/commands/JoinWaitlist.v1.json` | `0174eefb880ff7a7` |
 | Contrato | `codigo/contratos/waitlist/events/WaitlistSignupConfirmed.v1.json` | `efd304fa0e07c537` |
-| Tela | `landing-page/EmailListaDeEspera` | `0f671f11572e631d` |
-| Tela | `landing-page/LandingInicio` | `31f9e42945d3774f` |
-| Tela | `landing-page/LandingListaDeEspera` | `64871ea4ea77c7f1` |
+| Tela | `landing-page/EmailListaDeEspera` | `ccf01a8228cd67b2` |
+| Tela | `landing-page/LandingInicio` | `ee0f9928865469c4` |
+| Tela | `landing-page/LandingListaDeEspera` | `43e2afb4d9dc8d48` |
 | Componente | `Accordion` | `630532d0a271b2d3` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -149,7 +149,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Composer` | `87b07821f778a31d` |
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `ConsentBanner` | `96b2177a2d454a24` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MealCard` | `9641d3c1801d0c47` |
@@ -172,3 +172,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-11 | base alterada | Componente `Field` (d0756c9f→d52ff7b1); RF `RF-LND-ESPERA-003` (4d0ab38e→86385bbc); Tela `landing-page/EmailListaDeEspera` (0f671f11→ccf01a82); Tela `landing-page/LandingInicio` (31f9e429→ee0f9928); Tela `landing-page/LandingListaDeEspera` (64871ea4→43e2afb4) |

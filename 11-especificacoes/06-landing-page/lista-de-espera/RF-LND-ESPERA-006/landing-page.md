@@ -7,8 +7,8 @@ rf: RF-LND-ESPERA-006
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/lista-de-espera/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: e11ea5de027ebcd2
-atualizado: 2026-12-08
+base: 029885752606f627
+atualizado: 2026-12-11
 ---
 
 # RF-LND-ESPERA-006 · landing-page — Fim do modo lista de espera e retenção da inscrição
@@ -105,22 +105,22 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-LND-ESPERA-006` | `465b55aa83384782` |
+| RF | `RF-LND-ESPERA-006` | `73aa71d0a71c8399` |
 | Cenário | `Aviso de lançamento fora deste requisito` | `e8076530972ff737` |
 | Cenário | `Inscrição confirmada sem data de vencimento` | `732b6b97f77c32ef` |
 | Cenário | `Inscrição depois do lançamento` | `6fbd099d20557fed` |
 | Cenário | `Lista preservada na troca de modo` | `b6aaa92c960cf9e9` |
 | RN | `RN-LND-ESPERA-006` | `2b5bc8276b924747` |
 | RN | `RN-LND-ESPERA-008` | `ebefcce61267cc52` |
-| Tela | `landing-page/EmailListaDeEspera` | `0f671f11572e631d` |
-| Tela | `landing-page/LandingListaDeEspera` | `64871ea4ea77c7f1` |
+| Tela | `landing-page/EmailListaDeEspera` | `ccf01a8228cd67b2` |
+| Tela | `landing-page/LandingListaDeEspera` | `43e2afb4d9dc8d48` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
 | Componente | `ConsentBanner` | `96b2177a2d454a24` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `SiteFooter` | `71263947a27618fc` |
 | Componente | `SiteHeader` | `562c1669c8022c4b` |
 | Componente | `StoreBadge` | `bd2addcb7f7bd39d` |
@@ -138,3 +138,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-11 | base alterada | Componente `Field` (d0756c9f→d52ff7b1); RF `RF-LND-ESPERA-006` (465b55aa→73aa71d0); Tela `landing-page/EmailListaDeEspera` (0f671f11→ccf01a82); Tela `landing-page/LandingListaDeEspera` (64871ea4→43e2afb4) |

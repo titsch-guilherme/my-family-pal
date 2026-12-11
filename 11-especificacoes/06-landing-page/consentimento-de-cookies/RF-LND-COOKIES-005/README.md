@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-COOKIES-005
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/consentimento-de-cookies]
 afeta: [web-app, landing-page]
-atualizado: 2026-12-08
+atualizado: 2026-12-11
 ---
 
 # RF-LND-COOKIES-005 — Escolha lembrada e renovada

@@ -7,8 +7,8 @@ rf: RF-LND-RECURSOS-002
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/recursos/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: fd4902756089cd85
-atualizado: 2026-12-08
+base: 02b8cc7327b9db23
+atualizado: 2026-12-11
 ---
 
 # RF-LND-RECURSOS-002 · landing-page — Seção Família e convites
@@ -110,7 +110,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-LND-RECURSOS-002` | `16b4d22085f23946` |
 | Cenário | `Conteúdo da seção` | `c11790bdf28fa64f` |
 | RN | `RN-LND-RECURSOS-003` | `4aa020d0190cf8d1` |
-| Tela | `landing-page/LandingRecursos` | `41ddf95fb745f0e9` |
+| Tela | `landing-page/LandingRecursos` | `01d85fc04a690b43` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -120,7 +120,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ChatBubble` | `67acb76a2d00f116` |
 | Componente | `Chip` | `e8dd6477845bc4e8` |
 | Componente | `ConsentBanner` | `96b2177a2d454a24` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MealCard` | `9641d3c1801d0c47` |
@@ -142,3 +142,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-11 | base alterada | Componente `Field` (d0756c9f→d52ff7b1); Tela `landing-page/LandingRecursos` (41ddf95f→01d85fc0) |

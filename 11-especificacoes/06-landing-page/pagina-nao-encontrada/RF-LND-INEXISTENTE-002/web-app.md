@@ -7,8 +7,8 @@ rf: RF-LND-INEXISTENTE-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-nao-encontrada/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [web-app]
-base: 07d027c14970bafe
-atualizado: 2026-12-08
+base: cbfcb41d18125101
+atualizado: 2026-12-11
 ---
 
 # RF-LND-INEXISTENTE-002 · web-app — Endereços reservados não usam o 404 da landing
@@ -108,7 +108,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Link de convite` | `9bad6af9822af254` |
 | RN | `RN-LND-INEXISTENTE-003` | `099c3ad1bea32b76` |
 | Contrato | `codigo/contratos/family/queries/GetInvitePreview.v1.json` | `80234b6d0ef06489` |
-| Tela | `landing-page/Landing404` | `d19552daa664503c` |
+| Tela | `landing-page/Landing404` | `c6c030e2439d60ae` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -130,3 +130,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-11 | base alterada | Tela `landing-page/Landing404` (d19552da→c6c030e2) |
