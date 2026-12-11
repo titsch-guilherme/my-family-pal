@@ -126,7 +126,7 @@
                   <sc-for list="{{d.actions}}" as="a"><a class="{{a.cls}}" href="{{a.href}}">{{a.label}}</a></sc-for>
                 </div>
                 <sc-if value="{{d.privacy}}"><p class="mfp-text-caption mfp-text-secondary">{{d.privacy}}</p></sc-if>
-                <sc-if value="{{d.prefs}}"><a class="mfp-list-item mfp-card" href="#personalizar-navegacao"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></sc-if>
+                <sc-if value="{{d.prefs}}"><a class="mfp-list-item" href="#personalizar-navegacao"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></sc-if>
               </div>
             </sc-if>
             <sc-if value="{{noSel}}">
@@ -223,7 +223,7 @@ class Component extends DCLogic {
     const btn = (v, label, href) => ({ cls: 'mfp-button ' + v, label, href });
     const M = [
       { id: 'guilherme', init: 'G', tone: 1, name: 'Guilherme (você)', meta: 'Conta Google · Administrador', ...ok,
-        detail: { title: 'Seu perfil', facts: [{ k: 'E-mail', v: 'guilherme@exemplo.com' }, { k: 'Papel', v: 'Administrador' }, { k: 'Status', v: 'Ativo' }],
+        detail: { title: 'Seu perfil', facts: [{ k: 'E-mail', v: 'guilherme@example.test' }, { k: 'Papel', v: 'Administrador' }, { k: 'Status', v: 'Ativo' }],
           actions: [btn('mfp-button--outline', 'Editar nome', '../PerfilAdulto/PerfilAdulto.dc.html?state=editarNome'), btn('mfp-button--danger', 'Sair da família', '../PerfilAdulto/PerfilAdulto.dc.html?state=sairBloqueado'), btn('mfp-button--text', 'Sair da conta', '../PerfilAdulto/PerfilAdulto.dc.html?state=confirmarSairConta')] } },
       { id: 'marina', init: 'M', tone: 2, name: 'Marina', meta: 'Conta Google · Membro', ...ok,
         detail: { title: 'Marina', facts: [{ k: 'Papel', v: 'Membro' }, { k: 'Status', v: 'Ativo' }],
