@@ -7,7 +7,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/id
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-11
 aprovado_em: 2026-12-08
-reaprovar: "2026-12-11: lápis \"Renomear a família\" na TopBar e estado renomear (diálogo Nome da família, como em Familia) acrescentados para a lista-detalhe ter a ação (decisão do responsável, rodada da auditoria do iOS); texto de privacidade do adulto igual ao do PerfilAdulto e do catálogo (adultos veem as informações uns dos outros; decisão do responsável, 2026-12-11); entra na próxima revisão"
+reaprovar: "2026-12-11: lápis \"Renomear a família\" na TopBar e estado renomear (diálogo Nome da família, como em Familia) acrescentados para a lista-detalhe ter a ação (decisão do responsável, rodada da auditoria do iOS); texto de privacidade do adulto igual ao do PerfilAdulto e do catálogo (adultos veem as informações uns dos outros; decisão do responsável, 2026-12-11); seta de \"Personalizar navegação\" na mesma linha (sem mfp-card) e e-mail de exemplo em example.test (decisão do responsável, 2026-12-11); entra na próxima revisão"
 ---
 
 # 9. Família adaptativa: TabBar → NavigationRail → lista-detalhe

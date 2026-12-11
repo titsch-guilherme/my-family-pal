@@ -642,7 +642,7 @@
       "rfs": [
         "RF-IDF-AUTH-008"
       ],
-      "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
+      "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "plataformas": [
         "web",
         "and",
@@ -683,7 +683,15 @@
           }
         ]
       },
-      "como_chegar": "Seu perfil → Sair da conta"
+      "como_chegar": "Seu perfil → Sair da conta",
+      "design_por_plataforma": {
+        "and": {
+          "estado": "confirmarSairContaUltimoAdmin"
+        },
+        "ios": {
+          "estado": "confirmarSairContaUltimoAdmin"
+        }
+      }
     },
     {
       "id": "login",
