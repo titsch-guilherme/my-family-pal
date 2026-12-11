@@ -1,7 +1,7 @@
 ---
-id: GOV-PROCESSO-2026-12-11
-status: rascunho
-deriva_de: ["threads do projeto: Concluir módulo 01 na web, no Android e no iOS; Auditar desenvolvimento da landing page; Implementar navegação de 00-compartilhado; Criar auditoria de desenvolvimento por RF; Organizar clone principal e worktrees; Decidir armazenamento das evidências; Colocar identidade e família no ar em dev", .claude/skills, 01-requisitos-funcionais, 05-design, 06-qualidade, 10-revisoes-de-requisitos, 11-especificacoes, "PRs 22 a 32"]
+id: GOV-ATA-2026-12-11-VAI-E-VOLTA
+status: proposto
+deriva_de: [98-prompt/2026-12-11-002-analise-vai-e-volta.md, "threads do projeto: Concluir módulo 01 na web, no Android e no iOS; Auditar desenvolvimento da landing page; Implementar navegação de 00-compartilhado; Criar auditoria de desenvolvimento por RF; Organizar clone principal e worktrees; Decidir armazenamento das evidências; Colocar identidade e família no ar em dev", .claude/skills, 01-requisitos-funcionais, 05-design, 06-qualidade, 10-revisoes-de-requisitos, 11-especificacoes, "PRs 22 a 32"]
 afeta: [08-governanca/backlog, .claude/skills, .claude/settings.json, AGENTS.md, 11-especificacoes/_ferramentas, 10-revisoes-de-requisitos/_ferramentas, 06-qualidade/auditorias-de-desenvolvimento]
 atualizado: 2026-12-11
 ---
@@ -9,6 +9,8 @@ atualizado: 2026-12-11
 # Vai e volta na implementação dos módulos 01 e 06 — análise e propostas
 
 Análise do que gerou retrabalho entre 2026-12-09 e 2026-12-11, quando os módulos `01-identidade-e-familia` e `06-landing-page` foram implementados nas três plataformas e passaram pelo portão G0 (aderência ≥ 95% ao protótipo aprovado). Responde a quatro perguntas do responsável: que skills acrescentar, o que ajustar nos requisitos, o que fazer nas especificações e o que mais estruturar. Nada aqui é decisão; as propostas estão no [backlog](../backlog/README.md#ep-22--fluxo-de-implementação-e-entrega) como `BKL-002` a `BKL-017`, com status `proposto`.
+
+Como ata (formato em [`README.md`](README.md#estrutura-de-uma-ata)): **decisões do responsável:** nenhuma nesta iteração; **decisões propostas:** as seções 2.1 a 2.4, registradas no backlog como épico EP-22; **pontos de atenção:** a seção 1 (atritos A1 a A14); **próximos passos:** a seção 3. Pedido: [`98-prompt/2026-12-11-002-analise-vai-e-volta.md`](../../98-prompt/2026-12-11-002-analise-vai-e-volta.md); log da iteração 28: [`09-memoria-multi-sessao/logs/2026-12-11-28-analise-vai-e-volta.md`](../../09-memoria-multi-sessao/logs/2026-12-11-28-analise-vai-e-volta.md).
 
 ## Resumo
 

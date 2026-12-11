@@ -314,7 +314,7 @@ Depende de: nada (pode começar já). Afeta: `10-revisoes-de-requisitos/_ferrame
 
 ### EP-22 — Fluxo de implementação e entrega
 
-Propostas da [análise do vai e volta nos módulos 01 e 06](../processo/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md) (2026-12-11). Todas com status **proposto**: entram como trabalho quando o responsável aceitar (o merge do PR da análise aceita a lista; ele pode recusar item a item). A coluna "Seção" aponta o detalhe na análise.
+Propostas da [análise do vai e volta nos módulos 01 e 06](../atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md) (2026-12-11). Todas com status **proposto**: entram como trabalho quando o responsável aceitar (o merge do PR da análise aceita a lista; ele pode recusar item a item). A coluna "Seção" aponta o detalhe na análise.
 
 | Item | Prioridade | Esforço | Seção |
 |---|---|---|---|

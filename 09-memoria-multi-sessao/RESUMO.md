@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # Resumo do estado do projeto
@@ -61,6 +61,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 - **Implementação do módulo 01:** 145 specs `pronta` em `11-especificacoes/01-identidade-e-familia` (filas em `_por-componente/`). A `api-agente` tem requisitos e cronograma próprios: specs só dos `RF-IA-*` quando o módulo 04 for aprovado. Pré-requisito: gerar o `servico-identidade-familia`; ligar `especificacao.py verificar` no `ci-docs`.
 - **Revisão do módulo 01:** rodada `2026-12-08-r02` registrada e propagada: 111 itens aprovados, 44/44 RFs prontos para desenvolvimento (`10-revisoes-de-requisitos/01-identidade-e-familia`). A ferramenta ganhou o comando `rebasear` e a normalização 2 do hash (iteração 15).
 - **Design:** telas de alimentação, objetivos e progresso com o novo design system; protótipo do backoffice. Treinos: 4 telas, 5 componentes e 2 fluxos em `1-rascunho` (iteração 22, `05-design/telas/saude-e-exercicios.md`).
+- **Fluxo de implementação (iteração 28):** análise do vai e volta nos módulos 01 e 06 em `08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md`; 16 propostas no épico EP-22 do backlog (BKL-002 a BKL-017), em `proposto`.
 - **Diagrama draw.io:** conferir layout no diagrams.net.
 
 ## Índice de iterações
@@ -94,3 +95,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 24 | 2026-12-10 | Revisões r02 e r03 do módulo 03: módulo aprovado; catálogo de medidas (`ART-MEDIDAS`: circunferências, 3 e 7 dobras) e gordura estimada; ADR-0039 com Live Activity (iOS) e notificação fixa (Android), web fora; ADR-0040 (privacidade do treino em segundo plano) aprovado na r04 | [log](logs/2026-12-10-24-revisao-r02-modulo-03.md) | ativo |
 | 25 | 2026-12-10 | Contratos do `servico-saude` (catálogo e 57 JSON Schemas) e telas Objetivos, Progresso e AvaliacaoCorporal com o componente ProgressChart; auditoria 32/47 e rodada r05 do módulo 03 (aprovada); TreinosPlano com o seletor de seção e componente DatePicker; r06 aprovada, módulo 03 com 47/47 RFs prontos | [log](logs/2026-12-10-25-contratos-e-telas-objetivos-progresso.md) | ativo |
 | 26 | 2026-12-10 | Área `00-compartilhado` (sigla `APP`) para requisitos genéricos a todos os módulos: `navegacao-principal` (`RF-APP-NAV-001` a `-009`, PQ-251 a PQ-256); módulo `07-inicio` (sigla `INI`, `RF-INI-*`, PQ-257 a PQ-262); rodadas r01 | [log](logs/2026-12-10-26-requisitos-compartilhados-navegacao.md) | ativo |
+| 28 | 2026-12-11 | Análise do vai e volta na implementação dos módulos 01 e 06: 14 atritos, propostas de skills, requisitos, specs por stack e operação; épico EP-22 (BKL-002 a BKL-017) no backlog | [log](logs/2026-12-11-28-analise-vai-e-volta.md) | ativo |
