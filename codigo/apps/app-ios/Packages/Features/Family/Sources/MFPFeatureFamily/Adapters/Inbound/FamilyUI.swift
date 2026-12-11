@@ -31,10 +31,12 @@ struct Confirm: Identifiable {
 
 extension View {
     /// Mostra a confirmação pendente no Dialog do design system, como nos protótipos: título, corpo ou lista de
-    /// consequências, "Cancelar" e a ação (perigo, com o ícone de alerta, quando é destrutiva).
+    /// consequências, "Cancelar" e a ação (perigo quando é destrutiva; com o ícone de alerta quando há consequências).
     func confirmHost(_ confirm: Binding<Confirm?>) -> some View {
         mfpDialog(item: confirm) { spec in
-            MfpDialog(spec.title, danger: spec.destructive, actions: [
+            // Ícone de alerta só nos destrutivos com lista de consequências (PerfilAdulto, Dependente: `danger`);
+            // os de corpo curto (cancelar convite, cancelar vínculo) têm só o botão de perigo, como no protótipo.
+            MfpDialog(spec.title, danger: spec.destructive && !spec.items.isEmpty, actions: [
                 MfpDialogAction(spec.dismiss) { confirm.wrappedValue = nil },
                 MfpDialogAction(spec.confirm, variant: spec.destructive ? .danger : .primary) {
                     confirm.wrappedValue = nil

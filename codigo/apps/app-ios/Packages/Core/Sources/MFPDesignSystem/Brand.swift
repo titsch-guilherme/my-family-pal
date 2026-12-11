@@ -88,7 +88,7 @@ public struct MfpBrandLockup: View {
             // proto-wordmark tem altura de linha 0,95: a caixa do texto é mais baixa que a linha natural da Fraunces
             // (sobra em cima e embaixo), e o que vem depois fica mais perto.
             Text(name).font(MfpFont.serif(wide ? 56 : 44, .largeTitle)).foregroundStyle(MfpColor.textPrimary)
-                .padding(.vertical, -(wide ? 56 : 44) / 11)
+                .mfpLineHeight(0.95, size: wide ? 56 : 44, serif: true)
                 .accessibilityAddTraits(.isHeader)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -120,7 +120,8 @@ public struct MfpLegalNotice: View {
     public var body: some View {
         Text(attributed)
             .font(small ? MfpFont.caption.weight(.regular) : MfpFont.bodySm)
-            .lineSpacing(small ? 6 : 4)
+            // mfp-text-caption / body-sm com altura de linha 1,5 (12 → 18 pt; 14 → 21 pt).
+            .mfpLineHeight(1.5, size: small ? 12 : 14)
             .foregroundStyle(MfpColor.textSecondary)
             .tint(MfpColor.textLink)
             .multilineTextAlignment(.center)

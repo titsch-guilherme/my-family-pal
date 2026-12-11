@@ -254,6 +254,23 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
     }
 }
 
+/// Divisor da lista dividida (`border-top: 1px` entre os itens): 1 pt, e não o fio de 1 pixel do `Divider`.
+public struct MfpListDivider: View {
+    public init() {}
+    public var body: some View { Rectangle().fill(MfpColor.borderDefault).frame(height: 1).accessibilityHidden(true) }
+}
+
+extension View {
+    /// Caixa da lista dividida (`mfp-list--divided`): fundo de superfície, raio lg e borda de 1 pt por fora dos itens
+    /// (o conteúdo fica 1 pt para dentro, como no CSS).
+    public func mfpDividedList() -> some View {
+        padding(1)
+            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+            .clipShape(.rect(cornerRadius: MfpRadius.lg))
+            .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+    }
+}
+
 /// Chevron of the ListItem (`M9 6l6 6-6 6`, 2 pt stroke, 20 pt), as the prototypes draw it.
 public struct MfpChevron: View {
     var back = false

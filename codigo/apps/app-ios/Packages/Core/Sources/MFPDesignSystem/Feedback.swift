@@ -320,8 +320,7 @@ public struct MfpDialog<Content: View>: View {
                     StrokeGlyph(MfpGlyph.warning).frame(width: 28, height: 28).foregroundStyle(MfpColor.dangerFg)
                         .accessibilityHidden(true)
                 }
-                Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
+                MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25)
                     .accessibilityAddTraits(.isHeader)
                 content
                 ViewThatFits(in: .horizontal) {
@@ -354,8 +353,8 @@ public struct MfpDialogBody: View {
     let text: String
     public init(_ text: String) { self.text = text }
     public var body: some View {
-        Text(text).font(MfpFont.sans(15, .body)).lineSpacing(5).foregroundStyle(MfpColor.textSecondary)
-            .fixedSize(horizontal: false, vertical: true)
+        // mfp-dialog__body 15/1.5; MfpParagraph quebra as linhas como o navegador.
+        MfpParagraph(text, size: 15, lineHeight: 1.5, color: MfpColor.textSecondary)
     }
 }
 
@@ -368,7 +367,7 @@ public struct MfpConsequences: View {
             ForEach(items, id: \.self) { item in
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text("•")
-                    Text(item).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
+                    Text(item).mfpLineHeight(1.5, size: 14).fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.leading, 6)
             }

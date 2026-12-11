@@ -211,14 +211,12 @@ struct MemberView: View {
                         .mfpLineHeight(1.45, size: 14).padding(.top, 6)
                     VStack(spacing: 0) {
                         manage(T.dependentGoals, MfpGlyph.food, .alimentacao) { navigator.go(to: .goals) }
-                        Divider().overlay(MfpColor.borderDefault)
+                        MfpListDivider()
                         manage(T.dependentObjectives, MfpGlyph.health, .saude) { navigator.go(to: .goals) }
-                        Divider().overlay(MfpColor.borderDefault)
+                        MfpListDivider()
                         manage(T.dependentWorkouts, MfpGlyph.workout, .saude) { navigator.go(to: .workouts) }
                     }
-                    .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
-                    .clipShape(.rect(cornerRadius: MfpRadius.lg))
-                    .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+                    .mfpDividedList()
                     .padding(.top, MfpSpace.s3)
                 }
             }

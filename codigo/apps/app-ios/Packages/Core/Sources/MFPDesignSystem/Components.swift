@@ -50,11 +50,9 @@ public struct MfpButtonStyle: ButtonStyle {
             .background(c.bg, in: .capsule)
             .overlay {
                 if !enabled && variant != .text {
-                    Capsule().inset(by: 0.75).stroke(MfpColor.borderStrong, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+                    Capsule().strokeBorder(MfpColor.borderStrong, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
                 } else if let border = c.border {
-                    // strokeBorder na Capsule desenha um traço vertical nas pontas (raio maior que a metade da altura do contorno
-                    // recuado); o contorno recuado à mão não tem o defeito.
-                    Capsule().inset(by: 0.75).stroke(border, lineWidth: 1.5)
+                    Capsule().strokeBorder(border, lineWidth: 1.5)
                 }
             }
             .overlay { if configuration.isPressed { Capsule().fill(MfpColor.statePressed) } }

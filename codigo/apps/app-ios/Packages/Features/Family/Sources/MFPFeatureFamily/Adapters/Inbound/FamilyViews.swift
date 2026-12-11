@@ -157,9 +157,11 @@ struct CreateFamilyView: View {
                     if let left = model.leftFamily { MfpBanner(T.createLeft(left), tone: .warning, glyph: MfpGlyph.none) }
                     VStack(alignment: .leading, spacing: 0) {
                         Text(T.createHello(first)).font(MfpFont.label).foregroundStyle(MfpColor.textSecondary)
-                        Text(T.createTitle).font(MfpFont.h1).foregroundStyle(MfpColor.textPrimary).padding(.top, 6)
+                        // mfp-text-h1 28/1.15 (6 pt abaixo da sobrelinha) e mfp-text-body 16/1.5 (10 pt abaixo).
+                        Text(T.createTitle).font(MfpFont.h1).foregroundStyle(MfpColor.textPrimary)
+                            .mfpLineHeight(1.15, size: 28, serif: true).padding(.top, 6)
                             .accessibilityAddTraits(.isHeader)
-                        Text(T.createLead).font(MfpFont.body).lineSpacing(4).foregroundStyle(MfpColor.textSecondary).padding(.top, 10)
+                        MfpParagraph(T.createLead, size: 16, lineHeight: 1.5, color: MfpColor.textSecondary).padding(.top, 10)
                     }
                     MfpField(T.createNameLabel, text: $model.name, help: T.createNameHelp, kind: .name, maxLength: nameMaxLength,
                              onSubmit: { if FamilyRules.isValidName(model.name), !model.busy { Task { await model.create() } } })

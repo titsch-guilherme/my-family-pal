@@ -83,24 +83,26 @@ struct TermsView: View {
                         if let name = model.firstName {
                             Text(A.termsHello(name)).font(MfpFont.label).foregroundStyle(MfpColor.textSecondary)
                         }
-                        Text(A.termsTitle).font(MfpFont.h1).foregroundStyle(MfpColor.textPrimary).padding(.top, 6)
+                        // mfp-text-h1 28/1.15 (6 pt abaixo da sobrelinha) e mfp-text-body 16/1.5 (10 pt abaixo).
+                        Text(A.termsTitle).font(MfpFont.h1).foregroundStyle(MfpColor.textPrimary)
+                            .mfpLineHeight(1.15, size: 28, serif: true).padding(.top, 6)
                             .accessibilityAddTraits(.isHeader)
-                        Text(A.termsLead).font(MfpFont.body).lineSpacing(4).foregroundStyle(MfpColor.textSecondary).padding(.top, 10)
+                        MfpParagraph(A.termsLead, size: 16, lineHeight: 1.5, color: MfpColor.textSecondary).padding(.top, 10)
                     }
                     VStack(spacing: 0) {
                         Link(destination: legal.terms) {
                             MfpListItem(A.termsTerms, meta: A.termsVersion, divided: true, chevron: true) { MfpListItemIcon(path: MfpGlyph.document) }
                         }
-                        Divider().overlay(MfpColor.borderDefault)
+                        MfpListDivider()
                         Link(destination: legal.privacy) {
                             MfpListItem(A.termsPolicy, meta: A.termsVersion, divided: true, chevron: true) { MfpListItemIcon(path: MfpGlyph.document) }
                         }
                     }
-                    .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
-                    .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
-                    // termos-placeholder: 14/1.5, 14/16 pt de padding e a margem de 14 pt do parágrafo em cima e embaixo.
-                    Text(A.termsPending).font(MfpFont.bodySm).lineSpacing(3).foregroundStyle(MfpColor.textSecondary)
-                        .padding(.vertical, 16).padding(.horizontal, MfpSpace.s4)
+                    .mfpDividedList()
+                    // termos-placeholder: 14/1.5, 14/16 pt de padding mais a borda de 1,5 e a margem de 14 pt do parágrafo em
+                    // cima e embaixo.
+                    MfpParagraph(A.termsPending, size: 14, lineHeight: 1.5, color: MfpColor.textSecondary)
+                        .padding(.vertical, 15.5).padding(.horizontal, 17.5)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderControl, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])) }
                         .padding(.vertical, 14)
