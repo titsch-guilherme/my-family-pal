@@ -6,7 +6,7 @@ componentes: [Button, IconButton, Field, Badge, Avatar, Card, TopBar, Banner, Sh
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-11
-aprovado_em: 2026-12-11
+aprovado_em: 2026-12-08
 ---
 
 # 6. Detalhe do membro pendente
