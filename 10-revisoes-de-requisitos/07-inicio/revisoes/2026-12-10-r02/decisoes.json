@@ -1,0 +1,171 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "07-inicio",
+  "rodada": "2026-12-10-r02",
+  "gerado_em": "2026-12-10T16:18:35",
+  "exportado_em": "2026-12-10T17:00:12.792Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "MOD:07-inicio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "11a55f520ae47d73",
+      "tipo": "MOD",
+      "id": "MOD-INI",
+      "titulo": "07-inicio"
+    },
+    "CAP:atalhos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b0f246ec2cd9b8c7",
+      "tipo": "CAP",
+      "id": "CAP-INI-ATALHO",
+      "titulo": "atalhos"
+    },
+    "RF:RF-INI-ATALHO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b3fab63f1229092e",
+      "tipo": "RF",
+      "id": "RF-INI-ATALHO-001",
+      "titulo": "Atalhos no Início"
+    },
+    "RF:RF-INI-ATALHO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9034d0c421322424",
+      "tipo": "RF",
+      "id": "RF-INI-ATALHO-002",
+      "titulo": "Escolher os atalhos junto com a navegação"
+    },
+    "RF:RF-INI-ATALHO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "09a8f84d481e52e3",
+      "tipo": "RF",
+      "id": "RF-INI-ATALHO-003",
+      "titulo": "Atalhos padrão"
+    },
+    "CAP:primeiros-passos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8f31f6589a6ea5e9",
+      "tipo": "CAP",
+      "id": "CAP-INI-PASSOS",
+      "titulo": "primeiros-passos"
+    },
+    "RF:RF-INI-PASSOS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c6b8968e4f7f2277",
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-001",
+      "titulo": "Sugerir os primeiros passos"
+    },
+    "RF:RF-INI-PASSOS-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "68aecdf5bc81651a",
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-002",
+      "titulo": "Passo feito some da lista"
+    },
+    "RF:RF-INI-PASSOS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3fe004a97c719c68",
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-003",
+      "titulo": "Dispensar os primeiros passos"
+    },
+    "CAP:resumo-do-dia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "39e1d45abfb3295f",
+      "tipo": "CAP",
+      "id": "CAP-INI-RESUMO",
+      "titulo": "resumo-do-dia"
+    },
+    "RF:RF-INI-RESUMO-001": {
+      "decisao": "rejeitado",
+      "feedback": "Definir regra do que é bom dia boa tarde e boa noite, baseado no horario local do usuário",
+      "hash": "35657f594a7e2115",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-001",
+      "titulo": "Saudação com o nome e a data"
+    },
+    "RF:RF-INI-RESUMO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "666768629adb2235",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-002",
+      "titulo": "Pilha de avisos que pedem ação"
+    },
+    "RF:RF-INI-RESUMO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "11c41f46abc22f3f",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-003",
+      "titulo": "Próxima refeição da família"
+    },
+    "RF:RF-INI-RESUMO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "194711fa89f8bc16",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-006",
+      "titulo": "Sem módulos \"em breve\" no app"
+    },
+    "RF:RF-INI-RESUMO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "64c061d0a8240f1e",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-007",
+      "titulo": "Carregamento, erro e sem conexão"
+    },
+    "RF:RF-INI-RESUMO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "84ec21e35ab55bba",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-008",
+      "titulo": "Layout por tamanho de tela"
+    },
+    "PQ:INI-P-07": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b87c26c65c3997c1",
+      "tipo": "PQ",
+      "id": "INI-P-07",
+      "titulo": "Um aviso dispensado volta? Quando?"
+    },
+    "PQ:INI-P-08": {
+      "decisao": "aprovado",
+      "feedback": "coloque como \"lanche da noite\" em pt-BR e  \"Late-night snack\"  em en-US",
+      "hash": "6d498417363a1394",
+      "tipo": "PQ",
+      "id": "INI-P-08",
+      "titulo": "Como se chama a refeição de 22h01 a 4h, e ela entra no cardápio? O cardápio hoje tem só café da manhã, almoço, lanche e jantar (`RN-ALI-CARDAPIO-003`)"
+    },
+    "PQ:INI-P-09": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "acfe49e9f0d79927",
+      "tipo": "PQ",
+      "id": "INI-P-09",
+      "titulo": "Quais são os atalhos padrão do Início e quantos cabem?"
+    },
+    "ADR:ADR-0042": {
+      "decisao": "rejeitado",
+      "feedback": "seguir definiçao no ADR no 00-compartilhado",
+      "hash": "39fe66232b401222",
+      "tipo": "ADR",
+      "id": "ADR-0042",
+      "titulo": "Offline first para exibir, online first para agir"
+    }
+  }
+}

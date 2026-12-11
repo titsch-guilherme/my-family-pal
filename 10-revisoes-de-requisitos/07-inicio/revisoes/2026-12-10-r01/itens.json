@@ -1,0 +1,175 @@
+{
+  "modulo": "07-inicio",
+  "rodada": "2026-12-10-r01",
+  "gerado_em": "2026-12-10T12:30:40",
+  "itens": {
+    "MOD:07-inicio": {
+      "tipo": "MOD",
+      "id": "MOD-INI",
+      "titulo": "07-inicio",
+      "hash": "7f68c5bb9ea57505",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "PQ:INI-P-01": {
+      "tipo": "PQ",
+      "id": "INI-P-01",
+      "titulo": "Quais são os primeiros passos e quando somem?",
+      "hash": "31d761a48aa649d9",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:INI-P-02": {
+      "tipo": "PQ",
+      "id": "INI-P-02",
+      "titulo": "Que avisos que pedem ação o Início mostra, e em que ordem, se houver mais de um?",
+      "hash": "2aa0a534b7d577cd",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:INI-P-03": {
+      "tipo": "PQ",
+      "id": "INI-P-03",
+      "titulo": "A próxima refeição mostra o horário? O cardápio hoje não tem horário de refeição",
+      "hash": "03b3b8ec09ff1657",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:INI-P-04": {
+      "tipo": "PQ",
+      "id": "INI-P-04",
+      "titulo": "O Início mostra \"Módulos da família\" com os módulos futuros \"em breve\", como no protótipo?",
+      "hash": "519fd4fab1483a25",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:INI-P-05": {
+      "tipo": "PQ",
+      "id": "INI-P-05",
+      "titulo": "Sem conexão, o Início mostra o último conteúdo carregado?",
+      "hash": "f48511f3c1aca10f",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:INI-P-06": {
+      "tipo": "PQ",
+      "id": "INI-P-06",
+      "titulo": "O avatar no topo leva aonde?",
+      "hash": "2db93a16a090b870",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "RF:RF-INI-PASSOS-001": {
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-001",
+      "titulo": "Sugerir os primeiros passos",
+      "hash": "10da2c4f6d3afeb8",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "RF:RF-INI-PASSOS-002": {
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-002",
+      "titulo": "Passo feito some da lista",
+      "hash": "9483a0d1bc0af449",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "RF:RF-INI-PASSOS-003": {
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-003",
+      "titulo": "Dispensar os primeiros passos",
+      "hash": "210c26aabd1100ed",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "CAP:primeiros-passos": {
+      "tipo": "CAP",
+      "id": "CAP-INI-PASSOS",
+      "titulo": "primeiros-passos",
+      "hash": "6912079ac24c3003",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "RF:RF-INI-RESUMO-001": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-001",
+      "titulo": "Saudação com o nome e a data",
+      "hash": "c396db6b0f3c6c10",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "RF:RF-INI-RESUMO-002": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-002",
+      "titulo": "Aviso que pede ação",
+      "hash": "e5b25aaf4701e4ea",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "RF:RF-INI-RESUMO-003": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-003",
+      "titulo": "Próxima refeição da família",
+      "hash": "609d6a7879d1d7be",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "RF:RF-INI-RESUMO-004": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-004",
+      "titulo": "Próximo treino de quem está usando",
+      "hash": "f038961f08ab00cc",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "RF:RF-INI-RESUMO-005": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-005",
+      "titulo": "Atalho para o assistente",
+      "hash": "8f37f3db671c321e",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "RF:RF-INI-RESUMO-006": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-006",
+      "titulo": "Sem módulos \"em breve\" no app",
+      "hash": "6cbe0c4b67788807",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "RF:RF-INI-RESUMO-007": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-007",
+      "titulo": "Carregamento, erro e sem conexão",
+      "hash": "481908d2775f3880",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "RF:RF-INI-RESUMO-008": {
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-008",
+      "titulo": "Layout por tamanho de tela",
+      "hash": "d30a7fd768f84cf5",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "CAP:resumo-do-dia": {
+      "tipo": "CAP",
+      "id": "CAP-INI-RESUMO",
+      "titulo": "resumo-do-dia",
+      "hash": "45dc81a7a17b1812",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "ADR:ADR-0028": {
+      "tipo": "ADR",
+      "id": "ADR-0028",
+      "titulo": "Layout adaptativo por classes de largura de janela",
+      "hash": "04c17e5ea0a1a7a4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (status `aprovado` no documento)"
+    }
+  }
+}

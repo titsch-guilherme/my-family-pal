@@ -3,10 +3,10 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-10",
-  "gerado_em": "2026-12-10T05:18:32",
+  "gerado_em": "2026-12-10T12:21:27",
   "total_rf": 47,
-  "prontos": 32,
-  "percentual": 68.1,
+  "prontos": 47,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-SAU-EXECUCAO-001",
@@ -2053,8 +2053,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Objetivos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2078,9 +2078,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-OBJETIVO-002",
@@ -2175,8 +2175,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Objetivos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2200,9 +2200,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-OBJETIVO-003",
@@ -2297,8 +2297,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Progresso (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2311,8 +2311,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ProgressChart (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2322,9 +2322,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-OBJETIVO-004",
@@ -2419,8 +2419,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Objetivos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2444,9 +2444,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-OBJETIVO-005",
@@ -2541,8 +2541,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Objetivos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2566,9 +2566,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-OBJETIVO-006",
@@ -2663,8 +2663,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Objetivos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2688,9 +2688,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-OBJETIVO-007",
@@ -2785,8 +2785,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Objetivos (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2810,9 +2810,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-PROGRESSO-001",
@@ -2907,8 +2907,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Progresso (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2921,8 +2921,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ProgressChart (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2932,9 +2932,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-PROGRESSO-002",
@@ -3029,8 +3029,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Progresso (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3043,8 +3043,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ProgressChart (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3054,9 +3054,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-PROGRESSO-003",
@@ -3151,8 +3151,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Progresso (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3165,8 +3165,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ProgressChart (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3176,9 +3176,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-PROGRESSO-004",
@@ -3273,8 +3273,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Progresso (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3287,8 +3287,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ProgressChart (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3298,9 +3298,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-PROGRESSO-005",
@@ -3395,8 +3395,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Progresso (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3409,8 +3409,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ProgressChart (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3420,9 +3420,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-PROGRESSO-006",
@@ -3517,8 +3517,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Progresso (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3531,8 +3531,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ProgressChart (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3542,9 +3542,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-PROGRESSO-007",
@@ -3639,8 +3639,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AvaliacaoCorporal (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3664,9 +3664,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-PROGRESSO-008",
@@ -3761,8 +3761,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "AvaliacaoCorporal (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3786,9 +3786,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-001",
@@ -5743,70 +5743,7 @@
       "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "COMP:ProgressChart",
-      "tipo": "COMP",
-      "rotulo": "Componente ProgressChart",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-SAU-OBJETIVO-003",
-        "RF-SAU-PROGRESSO-001",
-        "RF-SAU-PROGRESSO-002",
-        "RF-SAU-PROGRESSO-003",
-        "RF-SAU-PROGRESSO-004",
-        "RF-SAU-PROGRESSO-005",
-        "RF-SAU-PROGRESSO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:saude-e-exercicios/Progresso",
-      "tipo": "TELA",
-      "rotulo": "Tela Progresso",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-SAU-OBJETIVO-003",
-        "RF-SAU-PROGRESSO-001",
-        "RF-SAU-PROGRESSO-002",
-        "RF-SAU-PROGRESSO-003",
-        "RF-SAU-PROGRESSO-004",
-        "RF-SAU-PROGRESSO-005",
-        "RF-SAU-PROGRESSO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:saude-e-exercicios/Objetivos",
-      "tipo": "TELA",
-      "rotulo": "Tela Objetivos",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-SAU-OBJETIVO-001",
-        "RF-SAU-OBJETIVO-002",
-        "RF-SAU-OBJETIVO-004",
-        "RF-SAU-OBJETIVO-005",
-        "RF-SAU-OBJETIVO-006",
-        "RF-SAU-OBJETIVO-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:saude-e-exercicios/AvaliacaoCorporal",
-      "tipo": "TELA",
-      "rotulo": "Tela AvaliacaoCorporal",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-SAU-PROGRESSO-007",
-        "RF-SAU-PROGRESSO-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
@@ -5851,11 +5788,11 @@
     },
     "TELA": {
       "total": 7,
-      "aprovado": 4,
-      "em_revisao": 3,
+      "aprovado": 7,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 4
+      "rev_aprovado": 7
     },
     "FLUXO": {
       "total": 2,
@@ -5867,11 +5804,11 @@
     },
     "COMP": {
       "total": 25,
-      "aprovado": 24,
-      "em_revisao": 1,
+      "aprovado": 25,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 24
+      "rev_aprovado": 25
     },
     "ADR": {
       "total": 8,
@@ -5882,10 +5819,7 @@
       "rev_aprovado": 8
     }
   },
-  "falhas_por_check": {
-    "Telas aprovadas": 15,
-    "Componentes aprovados": 7
-  },
+  "falhas_por_check": {},
   "pqs_abertas": [],
   "adiadas": [
     {
@@ -6015,11 +5949,14 @@
     "CAP:treinos": "aprovado na rodada 2026-12-09-r02",
     "ART:catalogo-de-exercicios": "aprovado na rodada 2026-12-09-r02",
     "ART:catalogo-de-medidas": "aprovado na rodada 2026-12-10-r03",
+    "TELA:saude-e-exercicios/AvaliacaoCorporal": "aprovado na rodada 2026-12-10-r05",
     "TELA:saude-e-exercicios/BibliotecaExercicios": "aprovado na rodada 2026-12-09-r02",
     "TELA:saude-e-exercicios/ExecucaoTreino": "aprovado na rodada 2026-12-09-r02",
+    "TELA:saude-e-exercicios/Objetivos": "aprovado na rodada 2026-12-10-r05",
+    "TELA:saude-e-exercicios/Progresso": "aprovado na rodada 2026-12-10-r05",
     "TELA:saude-e-exercicios/ResumoTreino": "aprovado na rodada 2026-12-09-r02",
-    "TELA:saude-e-exercicios/TreinosPlano": "aprovado na rodada 2026-12-09-r02",
-    "FLUXO:saude-e-exercicios/01-montar-plano": "aprovado na rodada 2026-12-09-r02",
+    "TELA:saude-e-exercicios/TreinosPlano": "aprovado na rodada 2026-12-10-r06",
+    "FLUXO:saude-e-exercicios/01-montar-plano": "aprovado na rodada 2026-12-10-r06",
     "FLUXO:saude-e-exercicios/02-fazer-treino-guiado": "aprovado na rodada 2026-12-09-r02",
     "COMP:ActionDock": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Avatar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
@@ -6036,6 +5973,7 @@
     "COMP:MuscleMap": "aprovado na rodada 2026-12-09-r02",
     "COMP:NavigationRail": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
     "COMP:ProgressBar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:ProgressChart": "aprovado na rodada 2026-12-10-r05",
     "COMP:RestTimer": "aprovado na rodada 2026-12-09-r02",
     "COMP:SegmentedControl": "aprovado na rodada 2026-12-09-r02",
     "COMP:SetRow": "aprovado na rodada 2026-12-09-r02",

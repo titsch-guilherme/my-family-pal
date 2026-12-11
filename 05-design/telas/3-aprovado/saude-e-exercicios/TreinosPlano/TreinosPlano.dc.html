@@ -17,6 +17,7 @@
 <style>
 
 .proto-shell__body > *, .tp-pane > * { flex-shrink: 0; }
+.tp-section { width: 100%; }
 .tp-members { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
 .tp-plan { display: flex; align-items: center; gap: 12px; padding: var(--mfp-space-4); border-radius: var(--mfp-radius-xl); background: var(--mfp-module-saude-bg); color: var(--mfp-text-primary); }
 .tp-plan__icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); color: var(--mfp-module-saude-fg); }
@@ -96,6 +97,9 @@
       </header>
 
       <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
+        <nav class="mfp-segmented tp-section" aria-label="Seções de saúde">
+          <sc-for list="{{sections}}" as="s"><a class="mfp-segmented__item" href="{{s.href}}" aria-pressed="{{s.pressed}}" style="flex:1;text-align:center;text-decoration:none">{{s.label}}</a></sc-for>
+        </nav>
         <div class="tp-members" role="group" aria-label="De quem são os treinos">
           <sc-for list="{{members}}" as="m"><a class="mfp-chip" href="{{m.href}}" aria-pressed="{{m.pressed}}"><span class="{{m.avatar}}" aria-hidden="true" style="width:22px;height:22px;font-size:11px">{{m.initial}}</span>{{m.label}}</a></sc-for>
         </div>
@@ -419,9 +423,12 @@ class Component extends DCLogic {
     const who = guardian ? 'theo' : 'me';
     const members = [['me', 'Você', 'G', 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-1', 'visaoGeral'], ['marina', 'Marina', 'M', 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-2', 'visaoGeral'], ['theo', 'Theo', 'T', 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-3', 'dependente']]
       .map(([id, label, initial, avatar, s]) => ({ label, initial, avatar, href: self(s), pressed: String(id === who) }));
+    const goalsF = '../Objetivos/Objetivos.dc.html', progF = '../Progresso/Progresso.dc.html';
+    const sections = [['Treinos', self(guardian ? 'dependente' : 'visaoGeral'), true], ['Objetivos', go(goalsF, guardian ? 'dependente' : 'lista'), false], ['Medidas', go(progF, guardian ? 'dependente' : 'medidas'), false]]
+      .map(([label, href, on]) => ({ label, href, pressed: String(on) }));
     const snacks = { removido: 'Mesa flexora removida do Dia 3.', copiado: 'Plano copiado para Marina. As mudanças daqui em diante não se propagam.' };
     return {
-      ...common, members,
+      ...common, members, sections,
       tbc: 'SAU-P-03 (plano semanal ou por estrutura), SAU-P-22 (cópia)',
       hasBack: false, backHref: self('visaoGeral'),
       overline: guardian ? 'Saúde · Theo' : 'Saúde',

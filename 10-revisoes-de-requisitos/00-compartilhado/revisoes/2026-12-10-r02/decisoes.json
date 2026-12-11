@@ -1,0 +1,91 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-10-r02",
+  "gerado_em": "2026-12-10T16:18:35",
+  "exportado_em": "2026-12-10T16:41:12.528Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "MOD:00-compartilhado": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "31b2f738dc136e13",
+      "tipo": "MOD",
+      "id": "MOD-APP",
+      "titulo": "00-compartilhado"
+    },
+    "CAP:navegacao-principal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c61dd0a39961a6dc",
+      "tipo": "CAP",
+      "id": "CAP-APP-NAV",
+      "titulo": "navegacao-principal"
+    },
+    "RF:RF-APP-NAV-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "406ff9f3f002d641",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-001",
+      "titulo": "Destinos principais e ordem padrão"
+    },
+    "RF:RF-APP-NAV-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "82862327078e1c59",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-003",
+      "titulo": "Trocar de destino sem perder o lugar"
+    },
+    "RF:RF-APP-NAV-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "009fe278c39ac5ef",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-007",
+      "titulo": "Seções dentro de um destino, com voltar entre seções"
+    },
+    "RF:RF-APP-NAV-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a650c32425c58754",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-009",
+      "titulo": "Endereços no navegador e \"voltar\""
+    },
+    "RF:RF-APP-NAV-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ad19f0d3644e3ea4",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-010",
+      "titulo": "Ordem dos destinos configurável e item \"Mais\""
+    },
+    "PQ:APP-P-07": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "702fdf0a69de177d",
+      "tipo": "PQ",
+      "id": "APP-P-07",
+      "titulo": "Onde fica \"Personalizar navegação\", o Início pode sair da primeira posição e a ordem vale em todos os aparelhos?"
+    },
+    "PQ:APP-P-08": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "24450fccae24761d",
+      "tipo": "PQ",
+      "id": "APP-P-08",
+      "titulo": "Rail e gaveta também usam \"Mais\"?"
+    },
+    "ADR:ADR-0042": {
+      "decisao": "rejeitado",
+      "feedback": "Adicionar mecanismo de pull-to-refresh, para o usuário ter uma forma de forçar o update se houver algo stale, fazer o ripple effect em todas as telas ja definidas",
+      "hash": "39fe66232b401222",
+      "tipo": "ADR",
+      "id": "ADR-0042",
+      "titulo": "Offline first para exibir, online first para agir"
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "07-inicio",
+  "rodada": "2026-12-10-r01",
+  "gerado_em": "2026-12-10T12:30:40",
+  "exportado_em": "2026-12-10T15:54:23.003Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "MOD:07-inicio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7f68c5bb9ea57505",
+      "tipo": "MOD",
+      "id": "MOD-INI",
+      "titulo": "07-inicio"
+    },
+    "CAP:primeiros-passos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6912079ac24c3003",
+      "tipo": "CAP",
+      "id": "CAP-INI-PASSOS",
+      "titulo": "primeiros-passos"
+    },
+    "RF:RF-INI-PASSOS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "10da2c4f6d3afeb8",
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-001",
+      "titulo": "Sugerir os primeiros passos"
+    },
+    "RF:RF-INI-PASSOS-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9483a0d1bc0af449",
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-002",
+      "titulo": "Passo feito some da lista"
+    },
+    "RF:RF-INI-PASSOS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "210c26aabd1100ed",
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-003",
+      "titulo": "Dispensar os primeiros passos"
+    },
+    "CAP:resumo-do-dia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "45dc81a7a17b1812",
+      "tipo": "CAP",
+      "id": "CAP-INI-RESUMO",
+      "titulo": "resumo-do-dia"
+    },
+    "RF:RF-INI-RESUMO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c396db6b0f3c6c10",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-001",
+      "titulo": "Saudação com o nome e a data"
+    },
+    "RF:RF-INI-RESUMO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e5b25aaf4701e4ea",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-002",
+      "titulo": "Aviso que pede ação"
+    },
+    "RF:RF-INI-RESUMO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "609d6a7879d1d7be",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-003",
+      "titulo": "Próxima refeição da família"
+    },
+    "RF:RF-INI-RESUMO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f038961f08ab00cc",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-004",
+      "titulo": "Próximo treino de quem está usando"
+    },
+    "RF:RF-INI-RESUMO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8f37f3db671c321e",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-005",
+      "titulo": "Atalho para o assistente"
+    },
+    "RF:RF-INI-RESUMO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6cbe0c4b67788807",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-006",
+      "titulo": "Sem módulos \"em breve\" no app"
+    },
+    "RF:RF-INI-RESUMO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "481908d2775f3880",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-007",
+      "titulo": "Carregamento, erro e sem conexão"
+    },
+    "RF:RF-INI-RESUMO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d30a7fd768f84cf5",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-008",
+      "titulo": "Layout por tamanho de tela"
+    },
+    "PQ:INI-P-01": {
+      "decisao": "rejeitado",
+      "feedback": "adicione cadastrar treino também",
+      "hash": "31d761a48aa649d9",
+      "tipo": "PQ",
+      "id": "INI-P-01",
+      "titulo": "Quais são os primeiros passos e quando somem?"
+    },
+    "PQ:INI-P-02": {
+      "decisao": "rejeitado",
+      "feedback": "Faça eles em uma estrutura de \"stack\" que o usuário possa fazer o dismiss e ver o proximo item, ou ao resolver o proximo item fica visivel",
+      "hash": "2aa0a534b7d577cd",
+      "tipo": "PQ",
+      "id": "INI-P-02",
+      "titulo": "Que avisos que pedem ação o Início mostra, e em que ordem, se houver mais de um?"
+    },
+    "PQ:INI-P-03": {
+      "decisao": "rejeitado",
+      "feedback": "considere uma janela de horario considerando o horario local do usuario \naté 11AM café da manha \naté 14PM almoco\naté 5PM  lanche da tarde \naté 10PM jantar \naté 10:01 PM até 4PM snack noturno ou lanche(definir melhor termo)",
+      "hash": "03b3b8ec09ff1657",
+      "tipo": "PQ",
+      "id": "INI-P-03",
+      "titulo": "A próxima refeição mostra o horário? O cardápio hoje não tem horário de refeição"
+    },
+    "PQ:INI-P-04": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "519fd4fab1483a25",
+      "tipo": "PQ",
+      "id": "INI-P-04",
+      "titulo": "O Início mostra \"Módulos da família\" com os módulos futuros \"em breve\", como no protótipo?"
+    },
+    "PQ:INI-P-05": {
+      "decisao": "aprovado",
+      "feedback": "Definir ADR para armazenamento e carregamento para a tela de inicio(talvez expandir para toda a app) \nA app deve seguir o padrão Offline first para exibiçao de informações do usuário, e seguir o padrão Online first para a execução de açoes, caso o usuário fique offline a experiencia degrade, mas a app continue sendo usável",
+      "hash": "f48511f3c1aca10f",
+      "tipo": "PQ",
+      "id": "INI-P-05",
+      "titulo": "Sem conexão, o Início mostra o último conteúdo carregado?"
+    },
+    "PQ:INI-P-06": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2db93a16a090b870",
+      "tipo": "PQ",
+      "id": "INI-P-06",
+      "titulo": "O avatar no topo leva aonde?"
+    }
+  }
+}
