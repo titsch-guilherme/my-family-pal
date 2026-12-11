@@ -147,7 +147,12 @@ class FamilyScreenshotTest(private val v: Variante) {
         )
         private fun familia(w: World): @Composable () -> Unit = { FamilyRoute(FamilyViewModel(w.useCases)) }
         private fun membro(id: String): (World) -> @Composable () -> Unit = { w -> { MemberRoute(id, MemberViewModel(w.useCases, w.session)) } }
-        private fun convite(token: String): (World) -> @Composable () -> Unit = { w -> { InviteRoute(token, InviteViewModel(w.useCases, w.session, testConfig)) } }
+        /** `logado = false`: who opens the link has no session yet (AceitarConvite · valido, "Entrar com Google e aceitar"). */
+        private fun convite(token: String, logado: Boolean = true): (World) -> @Composable () -> Unit = { w ->
+            val session = if (logado) w.session else com.myfamilypal.core.testing.FakeSessionProvider(session = null, token = null)
+            val tela: @Composable () -> Unit = { InviteRoute(token, InviteViewModel(w.useCases, session, testConfig)) }
+            tela
+        }
         private fun adicionar(w: World): @Composable () -> Unit = { AddMemberRoute(AddMemberViewModel(w.useCases, testConfig)) }
         private fun toque(texto: String): ComposeContentTestRule.() -> Unit = { onNodeWithText(texto).performScrollTo().performClick() }
 
@@ -170,7 +175,7 @@ class FamilyScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-IDF-MEMBRO-009"), "pendente-corrigir-nome", membro("m-pedro"), toque("Corrigir nome"), detalhe = true),
             Caso(listOf("RF-IDF-CONVITE-008", "RF-IDF-CONVITE-005"), "pendente-expirado", membro("m-ana"), detalhe = true),
             Caso(listOf("RF-IDF-MEMBRO-002", "RF-IDF-MEMBRO-003", "RF-IDF-MEMBRO-004", "RF-IDF-MEMBRO-007", "RF-IDF-FAMILIA-007"), "dependente", membro("m-lia"), detalhe = true),
-            Caso(listOf("RF-IDF-CONVITE-009", "RF-IDF-CONVITE-004"), "aceitar-convite", convite(FakeState.PEDRO_TOKEN)),
+            Caso(listOf("RF-IDF-CONVITE-009", "RF-IDF-CONVITE-004"), "aceitar-convite", convite(FakeState.PEDRO_TOKEN, logado = false)),
             Caso(listOf("RF-IDF-CONVITE-010", "RF-IDF-CONVITE-012"), "aceitar-convite-fluxo", convite(FakeState.PEDRO_TOKEN), toque("Aceitar convite")),
             Caso(listOf("RF-IDF-CONVITE-011"), "convite-indisponivel", convite(FakeState.ANA_TOKEN)),
             Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta", membro("m-guilherme"), toque("Excluir conta"), preparar = outroAdmin, detalhe = true),

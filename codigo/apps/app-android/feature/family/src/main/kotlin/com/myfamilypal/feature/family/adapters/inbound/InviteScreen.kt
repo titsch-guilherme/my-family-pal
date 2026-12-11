@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import com.myfamilypal.core.designsystem.theme.cssLineBox
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -196,7 +197,7 @@ private fun Intro(preview: InvitePreview.Valid) {
             )
             Text(
                 stringResource(if (link) R.string.accept_link_title else R.string.accept_title, if (link) preview.invitedName else preview.inviterFirstName),
-                Modifier.padding(top = 6.dp).semantics { heading() },
+                Modifier.padding(top = 6.dp).semantics { heading() }.cssLineBox(34.5.sp),
                 style = MaterialTheme.typography.headlineLarge.copy(fontSize = 30.sp, lineHeight = 34.5.sp),
                 textAlign = TextAlign.Center,
             )

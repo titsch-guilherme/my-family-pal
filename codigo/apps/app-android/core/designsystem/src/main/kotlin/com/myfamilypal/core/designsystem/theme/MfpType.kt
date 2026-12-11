@@ -1,5 +1,9 @@
 package com.myfamilypal.core.designsystem.theme
 
+import kotlin.math.roundToInt
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.Modifier
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
@@ -63,3 +67,20 @@ internal val MfpShapes = Shapes(
 
 /** Botões são pílulas (`radius-full`). */
 val MfpButtonShape = CircleShape
+
+/**
+ * CSS line box for display text whose line height is below the font's own height (Fraunces at 0.95–1.15): Compose
+ * keeps the font height on a single line (the 44 sp wordmark is 54 dp tall instead of 41.8), so the box is cut to
+ * lines × [lineHeight] with the glyphs centered, as in the prototypes. Put it last, right on the Text.
+ */
+fun Modifier.cssLineBox(lineHeight: TextUnit): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints)
+    val line = lineHeight.toPx()
+    val lines = (placeable.height / line).roundToInt().coerceAtLeast(1)
+    val target = (lines * line).roundToInt()
+    if (target >= placeable.height) {
+        layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+    } else {
+        layout(placeable.width, target) { placeable.place(0, -(placeable.height - target) / 2) }
+    }
+}

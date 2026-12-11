@@ -1,5 +1,8 @@
 package com.myfamilypal.feature.account.capturas
 
+import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
+import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
+import com.myfamilypal.core.designsystem.components.MfpModule
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -46,7 +49,7 @@ enum class Tamanho(val qualifiers: String) {
 }
 
 /** Um estado de tela do `roteiro-de-captura.json` do módulo 01 (ADR-0044); `toString` cita os RFs. */
-class Caso(val rfs: List<String>, val id: String, val montar: () -> @Composable () -> Unit) {
+class Caso(val rfs: List<String>, val id: String, val detalhe: Boolean = false, val montar: () -> @Composable () -> Unit) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
 }
 
@@ -93,7 +96,14 @@ class AccountScreenshotTest(private val v: Variante) {
             CompositionLocalProvider(LocalMfpNavigator provides SemNavegacao) {
                 // Fundo do app (no app, a moldura de navegação o desenha) e tema explícito
                 MfpTheme(darkTheme = v.escuro) {
-                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { tela() }
+                    // Seu perfil is pushed on Família (MfpRoute.Account is not an entry flow): the rail from medium on.
+                    if (v.caso.detalhe) {
+                        MfpNavigationSuite(destinations = destinos, selected = "familia", onSelect = {}, showTabBar = false) {
+                            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { tela() }
+                        }
+                    } else {
+                        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { tela() }
+                    }
                 }
             }
         }
@@ -104,16 +114,24 @@ class AccountScreenshotTest(private val v: Variante) {
     companion object {
         private val config = AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true)
 
+        private val destinos = listOf(
+            MfpNavGlyphs.destination("inicio", "Início", MfpNavGlyphs.HOME),
+            MfpNavGlyphs.destination("alimentacao", "Alimentação", MfpNavGlyphs.FOOD, MfpModule.Alimentacao),
+            MfpNavGlyphs.destination("saude", "Saúde", MfpNavGlyphs.HEALTH, MfpModule.Saude),
+            MfpNavGlyphs.destination("assistente", "Assistente", MfpNavGlyphs.ASSISTANT, MfpModule.Assistente),
+            MfpNavGlyphs.destination("familia", "Família", MfpNavGlyphs.FAMILY),
+        )
+
         val casos = listOf(
             Caso(listOf("RF-IDF-AUTH-002", "RF-IDF-AUTH-003"), "login") {
                 { IntroRoute(IntroViewModel(FakeSessionProvider(session = null, token = null), config)) }
             },
             // Seu perfil sem família (PerfilAdulto · semFamilia): sair da conta e excluir conta.
-            Caso(listOf("RF-IDF-AUTH-008", "RF-IDF-AUTH-010", "RF-IDF-FAMILIA-008"), "perfil-proprio") {
+            Caso(listOf("RF-IDF-AUTH-008", "RF-IDF-AUTH-010", "RF-IDF-FAMILIA-008"), "perfil-proprio", detalhe = true) {
                 {
                     ProfileRoute(
                         ProfileViewModel(
-                            AccountUseCases(FakeAccountGateway(context = AccountContext("u-nova", "Guilherme Silva", null))),
+                            AccountUseCases(FakeAccountGateway(context = AccountContext("u-nova", "Guilherme", null))),
                             FakeSessionProvider(Session(userId = "u-nova", familyId = null, role = null, displayName = "Guilherme Silva", email = "guilherme@exemplo.com")),
                         ),
                     )

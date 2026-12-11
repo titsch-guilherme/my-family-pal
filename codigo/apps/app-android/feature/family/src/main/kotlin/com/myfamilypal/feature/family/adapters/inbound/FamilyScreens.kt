@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import com.myfamilypal.core.designsystem.theme.cssLineBox
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -313,9 +314,10 @@ fun CreateFamilyRoute(viewModel: CreateFamilyViewModel = hiltViewModel()) {
                     MfpBrandLogo(Modifier.weight(1f))
                     // mfp-icon-button with the small avatar: opens the own profile (sair, excluir conta).
                     val profileLabel = stringResource(R.string.create_profile, first)
+                    // 44 dp (size-touch-min), the height of the logo row.
                     Box(
                         Modifier
-                            .size(48.dp)
+                            .size(44.dp)
                             .clip(CircleShape)
                             .clickable(role = Role.Button) { navigator.navigate(MfpRoute.Account) }
                             .semantics { contentDescription = profileLabel },
@@ -373,7 +375,7 @@ fun CreateFamilyRoute(viewModel: CreateFamilyViewModel = hiltViewModel()) {
 internal fun EntryHeading(overline: String?, title: String, lead: String) {
     Column {
         if (overline != null) Text(overline, style = MaterialTheme.typography.labelLarge, color = MfpTheme.colors.textSecondary)
-        Text(title, Modifier.padding(top = if (overline != null) 6.dp else 0.dp).semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
+        Text(title, Modifier.padding(top = if (overline != null) 6.dp else 0.dp).semantics { heading() }.cssLineBox(MaterialTheme.typography.headlineLarge.lineHeight), style = MaterialTheme.typography.headlineLarge)
         Text(lead, Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodyLarge, color = MfpTheme.colors.textSecondary)
     }
 }

@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.account.adapters.inbound
 
+import com.myfamilypal.core.designsystem.theme.cssLineBox
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -211,7 +212,7 @@ fun TermsRoute(viewModel: TermsViewModel = hiltViewModel()) {
 internal fun EntryHeading(overline: String?, title: String, lead: String) {
     Column {
         if (overline != null) Text(overline, style = MaterialTheme.typography.labelLarge, color = MfpTheme.colors.textSecondary)
-        Text(title, Modifier.padding(top = if (overline != null) 6.dp else 0.dp).semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
+        Text(title, Modifier.padding(top = if (overline != null) 6.dp else 0.dp).semantics { heading() }.cssLineBox(MaterialTheme.typography.headlineLarge.lineHeight), style = MaterialTheme.typography.headlineLarge)
         Text(lead, Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodyLarge, color = MfpTheme.colors.textSecondary)
     }
 }

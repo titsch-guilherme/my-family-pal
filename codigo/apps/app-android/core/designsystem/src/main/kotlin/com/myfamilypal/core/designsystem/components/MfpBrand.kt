@@ -1,5 +1,6 @@
 package com.myfamilypal.core.designsystem.components
 
+import com.myfamilypal.core.designsystem.theme.cssLineBox
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -95,7 +96,7 @@ fun MfpBrandWordmark(text: String = "My Family Pal", modifier: Modifier = Modifi
     val size = if (large) 56 else 44
     Text(
         text,
-        modifier,
+        modifier.cssLineBox((size * 0.95).sp),
         style = MaterialTheme.typography.displayLarge.copy(fontSize = size.sp, lineHeight = (size * 0.95).sp, fontWeight = FontWeight.SemiBold),
         color = MfpTheme.colors.textPrimary,
     )
