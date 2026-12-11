@@ -1,6 +1,6 @@
 {
   "modulo": "06-landing-page",
-  "atualizado": "2026-12-10T01:44:24",
+  "atualizado": "2026-12-11T10:46:56",
   "itens": {
     "MOD:06-landing-page": {
       "tipo": "MOD",
@@ -3281,14 +3281,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c6c030e2439d60ae"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "7e46e6416334d513",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (c6c030e2 → 7e46e641)"
+        },
+        {
+          "rodada": "2026-12-11-r03",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7e46e6416334d513"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-11-r03",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c6c030e2439d60ae"
+      "hash": "7e46e6416334d513"
     },
     "TELA:landing-page/LandingExcluirConta": {
       "tipo": "TELA",
@@ -3318,14 +3334,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "617fa1551cdc48ab"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "cae3d5e20c8bc6d8",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (617fa155 → cae3d5e2)"
+        },
+        {
+          "rodada": "2026-12-11-r03",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cae3d5e20c8bc6d8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-11-r03",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "617fa1551cdc48ab"
+      "hash": "cae3d5e20c8bc6d8"
     },
     "TELA:landing-page/LandingInicio": {
       "tipo": "TELA",
@@ -3355,14 +3387,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ee0f9928865469c4"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "cfa6bc12271be298",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (ee0f9928 → cfa6bc12)"
+        },
+        {
+          "rodada": "2026-12-11-r03",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cfa6bc12271be298"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-11-r03",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ee0f9928865469c4"
+      "hash": "cfa6bc12271be298"
     },
     "TELA:landing-page/LandingListaDeEspera": {
       "tipo": "TELA",
@@ -3392,14 +3440,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "43e2afb4d9dc8d48"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "8ed6df55f2c4014b",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (43e2afb4 → 8ed6df55)"
+        },
+        {
+          "rodada": "2026-12-11-r03",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8ed6df55f2c4014b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-11-r03",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "43e2afb4d9dc8d48"
+      "hash": "8ed6df55f2c4014b"
     },
     "TELA:landing-page/LandingPrivacidade": {
       "tipo": "TELA",
@@ -3429,14 +3493,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "79274577d03c826b"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "ed69b8c32fcab4e1",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (79274577 → ed69b8c3)"
+        },
+        {
+          "rodada": "2026-12-11-r03",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ed69b8c32fcab4e1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-11-r03",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "79274577d03c826b"
+      "hash": "ed69b8c32fcab4e1"
     },
     "TELA:landing-page/LandingRecursos": {
       "tipo": "TELA",
@@ -3466,14 +3546,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "01d85fc04a690b43"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "086f2f5a3c1f597a",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (01d85fc0 → 086f2f5a)"
+        },
+        {
+          "rodada": "2026-12-11-r03",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "086f2f5a3c1f597a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-09",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-11-r03",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "01d85fc04a690b43"
+      "hash": "086f2f5a3c1f597a"
     },
     "FLUXO:landing-page/01-visitante-ate-o-app": {
       "tipo": "FLUXO",
@@ -3606,6 +3702,27 @@
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
       "hash": "8b6041c420c15255"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "historico": [
+        {
+          "rodada": "2026-12-11-r03",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4cda9dd3e3a660f2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r03",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4cda9dd3e3a660f2"
     }
   },
   "rodadas": [
@@ -3626,6 +3743,16 @@
       "registrada_em": "2026-12-09T02:04:01",
       "revisor": "Guilherme Titschkoski",
       "aprovados": 105,
+      "rejeitados": 0,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-11-r03",
+      "gerada_em": "2026-12-11T10:09:48",
+      "itens": 106,
+      "registrada_em": "2026-12-11T10:20:41",
+      "revisor": "Guilherme",
+      "aprovados": 7,
       "rejeitados": 0,
       "pendentes": 0
     }
@@ -3663,6 +3790,26 @@
         "PQ": 13,
         "RF": 42,
         "CAP": 7,
+        "TELA": 7,
+        "FLUXO": 3,
+        "COMP": 21,
+        "ADR": 11
+      }
+    },
+    {
+      "data": "2026-12-11",
+      "gerado_em": "2026-12-11T10:46:56",
+      "total_rf": 42,
+      "prontos": 42,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-11-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 13,
+        "RF": 42,
+        "CAP": 7,
+        "ART": 0,
         "TELA": 7,
         "FLUXO": 3,
         "COMP": 21,

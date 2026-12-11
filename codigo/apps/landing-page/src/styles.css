@@ -1,6 +1,7 @@
 /* Landing-page styles, ported from the approved prototypes in 05-design/telas/3-aprovado/landing-page/.
    Only design-system tokens (--mfp-*); components come from @mfp/ui (mfp-components.css). */
 /* ---- from LandingInicio */
+body { background: var(--mfp-bg-app); }
 .lp-page { display: flex; flex-direction: column; min-height: 100vh; }
 .lp-main { flex: 1; }
 .lp-main:focus { outline: none; }
@@ -159,14 +160,15 @@
 .lp-feature__sample .mfp-chip { pointer-events: none; }
 .lp-platforms { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-5); margin: var(--mfp-space-6) 0 0; padding: 0; list-style: none; }
 .lp-platforms li { padding-top: var(--mfp-space-4); border-top: 1px solid var(--mfp-border-strong); }
-.lp-cta { display: flex; flex-wrap: wrap; gap: var(--mfp-space-3); align-items: center; margin-top: var(--mfp-space-6); }
+.lp-cta { display: flex; flex-wrap: wrap; gap: var(--mfp-space-3); align-items: center; }
+.lp-feature__text .lp-cta { margin-top: var(--mfp-space-6); }
 @media (min-width: 600px) { .lp-platforms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 840px) {
   .lp-phero { padding-block: var(--mfp-space-16) var(--mfp-space-12); }
   .lp-feature { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--mfp-space-12); padding-block: var(--mfp-space-16); }
 }
 /* Lista de espera na chamada final (modo de lançamento da landing), igual à LandingInicio */
-.lp-waitlist { width: 100%; max-width: var(--mfp-size-form-max); margin-top: var(--mfp-space-6); }
+.lp-feature__text .lp-waitlist { margin-top: var(--mfp-space-6); }
 /* ActionDock só no celular, no modo lista de espera (regra 11; ponto a confirmar em landing-page.md) */
 /* some de novo quando a chamada final (com o formulário) entra na tela */
 /* ---- from LandingPrivacidade */

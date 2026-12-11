@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-11T10:07:14",
+  "atualizado": "2026-12-11T11:00:11",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -3701,6 +3701,14 @@
           "hash": "7ed6287a68041787"
         },
         {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "4cda9dd3e3a660f2",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r03 (7ed6287a → 4cda9dd3)"
+        },
+        {
           "rodada": "2026-12-11-r04",
           "data": "2026-12-11",
           "revisor": "Guilherme",
@@ -3773,7 +3781,7 @@
       "rodada": "2026-12-11-r04",
       "gerada_em": "2026-12-11T14:50:11",
       "itens": 115,
-      "registrada_em": "2026-12-11T10:07:14",
+      "registrada_em": "2026-12-11T11:00:11",
       "revisor": "Guilherme",
       "aprovados": 6,
       "rejeitados": 0,

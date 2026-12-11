@@ -51,7 +51,7 @@ import xml.etree.ElementTree as ET
 PASTA = "06-qualidade/auditorias-de-desenvolvimento"
 ESPECIFICACAO_PY = "11-especificacoes/_ferramentas/especificacao.py"
 LOCAL = "_local"                     # ignorado pelo git: mídias e XML de testes
-PLATAFORMAS_UI = {"web-app": "web", "app-android": "and", "app-ios": "ios"}
+PLATAFORMAS_UI = {"web-app": "web", "landing-page": "web", "app-android": "and", "app-ios": "ios"}
 ROTULO_PLAT = {"web": "Web", "and": "Android", "ios": "iOS"}
 ROTULO_COMP = {"servico-identidade-familia": "Serviço", "web-app": "Web", "app-android": "Android", "app-ios": "iOS",
                "landing-page": "Landing", "web-admin-app": "Backoffice", "api-agente": "Assistente"}
@@ -423,7 +423,7 @@ def coletar(mod: str) -> dict:
     for r in ctx["rfs"]:
         rid, rf = r["id"], r["rf"]
         comps = r["comps"]
-        plats_ui = [PLATAFORMAS_UI[c] for c in comps if c in PLATAFORMAS_UI]
+        plats_ui = list(dict.fromkeys(PLATAFORMAS_UI[c] for c in comps if c in PLATAFORMAS_UI))
         checks = []
 
         # 1. Requisito pronto para desenvolvimento
