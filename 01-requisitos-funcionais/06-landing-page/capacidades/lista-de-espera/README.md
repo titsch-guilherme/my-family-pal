@@ -40,7 +40,7 @@ Visitante, pessoa na lista de espera, equipe do produto.
 
 ## Relações
 
-- Design: estado "lista de espera" do hero e da chamada final em `05-design/telas/3-aprovado/landing-page/LandingInicio/` (e da chamada final de `LandingRecursos`); caminho alternativo do fluxo `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/`.
+- Design: estado "lista de espera" do hero e da chamada final em `05-design/telas/2-em-revisao/landing-page/LandingInicio/` (e da chamada final de `LandingRecursos`); caminho alternativo do fluxo `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/`.
 - RNF: `RNF-PRIV-001` (inventário), `RNF-PRIV-004` (minimização), `RNF-PRIV-006` (exclusão), `RNF-PRIV-007` (retenção), `RNF-PRIV-016` (COPPA), `RNF-LANDING-PRIV-001`, `RNF-LANDING-ESCAL-001` (a landing deixa de ter uma única chamada à API).
 - Arquitetura: [ADR-0037](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0037-lista-de-espera-da-landing.md) (aprovado em 2026-12-08): serviço próprio, `servico-lista-de-espera`, com DynamoDB e envio pelo Amazon SES; PQ-009 e PQ-232 decididas. Contratos propostos em [`catalogo-lista-de-espera.md`](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md) (`CMD-JoinWaitlist`, `CMD-ConfirmWaitlistEmail`, `CMD-LeaveWaitlist`, `CMD-StartWaitlistLaunchNotice` e eventos `EVT-Waitlist*`), schemas em `codigo/contratos/waitlist/`. `CMD-StartWaitlistLaunchNotice` e os eventos `EVT-WaitlistLaunchNotice*` ficam reservados para o requisito futuro do aviso de lançamento (PQ-238) e não são implementados agora.
 - Validação: `06-qualidade/validacoes/06-landing-page/lista-de-espera/`.

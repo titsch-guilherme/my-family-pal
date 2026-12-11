@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-10T19:39:04",
+  "atualizado": "2026-12-11T10:09:34",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -3659,14 +3659,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7ed6287a68041787"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "4cda9dd3e3a660f2",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r03 (7ed6287a → 4cda9dd3)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r03",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme Titschkoski",
-      "feedback": "",
-      "hash": "7ed6287a68041787"
+      "feedback": "aprovação de 2026-12-10-r03 invalidada por alteração",
+      "hash": "4cda9dd3e3a660f2"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

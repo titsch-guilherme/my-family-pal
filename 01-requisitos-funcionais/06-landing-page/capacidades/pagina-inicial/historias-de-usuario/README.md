@@ -8,14 +8,14 @@ atualizado: 2026-12-08
 
 # historias-de-usuario — pagina-inicial
 
-Tela de todas as histórias desta capacidade: `05-design/telas/3-aprovado/landing-page/LandingInicio/`. Fluxo: `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/`.
+Tela de todas as histórias desta capacidade: `05-design/telas/2-em-revisao/landing-page/LandingInicio/`. Fluxo: `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/`.
 
 ### RF-LND-INICIO-001 — Cabeçalho: logotipo, navegação, idioma e "Entrar"
 
 **Como** visitante, **quero** um cabeçalho com o logotipo, os atalhos das seções, a troca de idioma e o acesso de quem já tem conta, **para** me orientar na página e entrar no app se eu já uso o produto.
 
 - Origem: pedido (iteração 2026-12-08). Regras: `RN-LND-INICIO-002`, `RN-LND-INICIO-006`, `RN-LND-INICIO-015`. Fluxo: `FL-LND-INICIO-01`, `FL-LND-INICIO-02`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/`. O mesmo cabeçalho aparece em `LandingRecursos`, `LandingPrivacidade`, `LandingExcluirConta` e `Landing404`.
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingInicio/`. O mesmo cabeçalho aparece em `LandingRecursos`, `LandingPrivacidade`, `LandingExcluirConta` e `Landing404`.
 - Componentes: landing-page, web-app (destino do "Entrar").
 
 **Critérios de aceite**
@@ -60,7 +60,7 @@ Cenário: Tela pequena
 **Como** visitante, **quero** entender logo no início o que é o My Family Pal e como começar, **para** decidir em segundos se o produto serve para a minha família.
 
 - Origem: pedido; frase de [`00-visao/proposta-de-valor`](../../../../../00-visao/proposta-de-valor/README.md) seção 3. Regras: `RN-LND-INICIO-003`, `RN-LND-INICIO-007`, `RN-LND-INICIO-010`. Fluxo: `FL-LND-INICIO-01`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/`.
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingInicio/`.
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -87,7 +87,7 @@ Cenário: Sem promessa além da fase
 **Como** visitante, **quero** ver o caminho certo para o meu aparelho (loja do celular ou navegador), **para** começar sem procurar o app.
 
 - Origem: pedido; destinos por dispositivo (decidido em 2026-12-08, LND-P-07); sem os ids das lojas (PQ-178) os selos não aparecem (decidido em 2026-12-08, LND-P-09). Regras: `RN-LND-INICIO-004`, `RN-LND-INICIO-005`, `RN-LND-ESPERA-001`. Fluxo: `FL-LND-INICIO-01`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (hero e chamada final).
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingInicio/` (hero e chamada final).
 - Componentes: landing-page, web-app.
 
 **Critérios de aceite**
@@ -132,7 +132,7 @@ Cenário: Modo lista de espera
 **Como** visitante, **quero** ver em três passos como a família começa a usar o produto, **para** entender que é simples antes de baixar.
 
 - Origem: pedido; passos derivados de `VIS-JOR-01` (entrar com Google), `VIS-JOR-02` (convite) e `VIS-JOR-03` (planejamento semanal). Regras: `RN-LND-INICIO-003`, `RN-LND-INICIO-010`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (seção "Como funciona").
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingInicio/` (seção "Como funciona").
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -161,7 +161,7 @@ Cenário: Sem cadastro extra
 **Como** visitante, **quero** ver os módulos do produto e o que cada um faz, **para** saber se resolve o que a minha casa precisa.
 
 - Origem: pedido; módulos do [`roadmap`](../../../../../00-visao/roadmap/README.md) (fases 0 a 2). Regras: `RN-LND-INICIO-003`, `RN-LND-INICIO-010`, `RN-LND-RECURSOS-004`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (seção "Módulos").
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingInicio/` (seção "Módulos").
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -190,7 +190,7 @@ Cenário: Sem prescrição
 **Como** visitante, **quero** ver o que o assistente faz por mim e com que limites, **para** confiar que ele ajuda sem agir além do que eu permitiria.
 
 - Origem: pedido; princípio `VIS-PRI-03`; comportamento real em [`04-assistente-ia`](../../../../04-assistente-ia/README.md). Regras: `RN-LND-INICIO-003`, `RN-LND-INICIO-011`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (seção "Assistente").
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingInicio/` (seção "Assistente").
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -217,7 +217,7 @@ Cenário: Interativo não é oferecido
 **Como** responsável por uma criança, **quero** saber como o produto trata os dados da família e das crianças, **para** decidir se coloco a minha família nele.
 
 - Origem: pedido; `VIS-PRI-05`, `RNF-PRIV-003`, `RNF-PRIV-016`. Regras: `RN-LND-INICIO-012`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (seção "Privacidade e dependentes", âncora `#privacy`).
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingInicio/` (seção "Privacidade e dependentes", âncora `#privacy`).
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -240,7 +240,7 @@ Cenário: Afirmação sem respaldo na política
 **Como** visitante, **quero** saber o que o produto pretende cobrir depois, **para** entender a visão de hub da casa sem achar que tudo já existe.
 
 - Origem: pedido; módulos de longo prazo do [`roadmap`](../../../../../00-visao/roadmap/README.md) (fases 3 a 6, ordem em hipótese, `VIS-PQ-09`); (decidido em 2026-12-08, LND-P-06). Regras: `RN-LND-INICIO-003`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (seção "Em breve").
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingInicio/` (seção "Em breve").
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -264,7 +264,7 @@ Cenário: Sem promessa
 **Como** visitante, **quero** respostas curtas para as dúvidas comuns, **para** tirar dúvidas sem precisar de contato.
 
 - Origem: pedido; textos finais dependem de PQ-179 (decidido em 2026-12-08, LND-P-08). Regras: `RN-LND-INICIO-009`, `RN-LND-INICIO-013`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (seção "Perguntas frequentes").
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingInicio/` (seção "Perguntas frequentes").
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -288,7 +288,7 @@ Cenário: Conteúdo indexável
 **Como** visitante que leu a página, **quero** uma última chamada para começar, **para** não voltar ao topo para baixar o app.
 
 - Origem: pedido. Regras: `RN-LND-INICIO-004`, `RN-LND-INICIO-005`, `RN-LND-ESPERA-001`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (seção final).
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingInicio/` (seção final).
 - Componentes: landing-page.
 
 **Critérios de aceite**

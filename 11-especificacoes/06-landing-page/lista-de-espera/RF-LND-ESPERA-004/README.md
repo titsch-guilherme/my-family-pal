@@ -30,4 +30,4 @@ Requisito: [RF-LND-ESPERA-004](../../../../01-requisitos-funcionais/06-landing-p
 
 ## Design
 
-[EmailListaDeEspera](../../../../05-design/telas/3-aprovado/landing-page/EmailListaDeEspera/README.md), [LandingListaDeEspera](../../../../05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/README.md) · fluxos: [03-lista-de-espera](../../../../05-design/fluxos/3-aprovado/landing-page/03-lista-de-espera/README.md) · componentes do design system: ActionDock, Badge, Banner, Button, Checkbox, ConsentBanner, Field, SiteFooter, SiteHeader, StoreBadge
+[EmailListaDeEspera](../../../../05-design/telas/3-aprovado/landing-page/EmailListaDeEspera/README.md), [LandingListaDeEspera](../../../../05-design/telas/2-em-revisao/landing-page/LandingListaDeEspera/README.md) · fluxos: [03-lista-de-espera](../../../../05-design/fluxos/3-aprovado/landing-page/03-lista-de-espera/README.md) · componentes do design system: ActionDock, Badge, Banner, Button, Checkbox, ConsentBanner, Field, SiteFooter, SiteHeader, StoreBadge

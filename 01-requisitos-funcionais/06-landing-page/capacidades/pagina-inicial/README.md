@@ -43,7 +43,7 @@ Visitante, usuário existente (usa "Entrar"), equipe do produto (mantém o conte
 
 ## Relações
 
-- Design: tela `05-design/telas/3-aprovado/landing-page/LandingInicio/`; fluxo `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/`; marca e logotipo K3 em `05-design/marca`.
+- Design: tela `05-design/telas/2-em-revisao/landing-page/LandingInicio/`; fluxo `05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/`; marca e logotipo K3 em `05-design/marca`.
 - RNF: `RNF-LANDING-DESEMP-001`, `RNF-LANDING-DESEMP-002`, `RNF-LANDING-SEO-001`, `RNF-LANDING-USAB-001`, `RNF-LANDING-I18N-001` em [`02-requisitos-nao-funcionais/02-por-componente/landing-page`](../../../../02-requisitos-nao-funcionais/02-por-componente/landing-page/README.md).
 - Arquitetura: [`03-arquitetura/02-por-componente/landing-page`](../../../../03-arquitetura/02-por-componente/landing-page/README.md), ADR-0003, ADR-0004, ADR-0032.
 - Validação: `06-qualidade/validacoes/06-landing-page/pagina-inicial/` (um registro por RF implementado; mudança em RF, regra, tela ou fluxo já validado → `validacao.py impacto` e revalidação, ver `01-requisitos-funcionais/README.md`).

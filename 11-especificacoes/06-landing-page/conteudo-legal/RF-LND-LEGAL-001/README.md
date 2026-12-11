@@ -32,4 +32,4 @@ Sem contrato: os componentes (`app-android`, `app-ios`, `web-app`, `landing-page
 
 ## Design
 
-[LandingPrivacidade](../../../../05-design/telas/3-aprovado/landing-page/LandingPrivacidade/README.md) · fluxos: [01-visitante-ate-o-app](../../../../05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/README.md) · componentes do design system: Accordion, Banner, Button, Checkbox, ConsentBanner, SiteFooter, SiteHeader
+[LandingPrivacidade](../../../../05-design/telas/2-em-revisao/landing-page/LandingPrivacidade/README.md) · fluxos: [01-visitante-ate-o-app](../../../../05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/README.md) · componentes do design system: Accordion, Banner, Button, Checkbox, ConsentBanner, SiteFooter, SiteHeader

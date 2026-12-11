@@ -1,14 +1,13 @@
 ---
 id: ART-TEXTOS
-status: aprovado
+status: proposto
 titulo: Catálogo de textos dos apps
 modulos: [todos]
 requisitos: [RF-IDF-*]
 rnf: [RNF-I18N-001, RNF-I18N-002]
 deriva_de: [10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-09-r01/decisoes.json]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
-aprovado_em: 2026-12-10   # revisão holística (01-identidade-e-familia)
+atualizado: 2026-12-11
 ---
 
 # Catálogo de textos dos apps

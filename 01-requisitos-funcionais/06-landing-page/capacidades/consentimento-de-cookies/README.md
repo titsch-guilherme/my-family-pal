@@ -36,7 +36,7 @@ Visitante.
 
 ## Relações
 
-- Design: o aviso e o painel de preferências aparecem sobre qualquer página; o estado de referência é desenhado em `05-design/telas/3-aprovado/landing-page/LandingInicio/` (estado do aviso de cookies a definir pelo design).
+- Design: o aviso e o painel de preferências aparecem sobre qualquer página; o estado de referência é desenhado em `05-design/telas/2-em-revisao/landing-page/LandingInicio/` (estado do aviso de cookies a definir pelo design).
 - RNF: `RNF-PRIV-014`, `RNF-OBS-009`, `RNF-PRIV-008`, `RNF-LANDING-PRIV-001`, `RNF-LANDING-MANUT-001`, `RNF-LANDING-USAB-001`.
 - Arquitetura: [`03-arquitetura/02-por-componente/landing-page`](../../../../03-arquitetura/02-por-componente/landing-page/README.md) (GA4 com Consent Mode v2, CSP); ADR-0012, ADR-0014.
 - Validação: `06-qualidade/validacoes/06-landing-page/consentimento-de-cookies/`.

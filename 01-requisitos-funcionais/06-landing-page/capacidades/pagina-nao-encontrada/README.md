@@ -32,7 +32,7 @@ Visitante.
 
 ## Relações
 
-- Design: `05-design/telas/3-aprovado/landing-page/Landing404/`.
+- Design: `05-design/telas/2-em-revisao/landing-page/Landing404/`.
 - RNF: `RNF-LANDING-COMPAT-001`, `RNF-LANDING-SEO-001`, `RNF-LANDING-I18N-001`.
 - Arquitetura: ADR-0003 (roteamento por path), [`03-arquitetura/02-por-componente/landing-page`](../../../../03-arquitetura/02-por-componente/landing-page/README.md).
 - Validação: `06-qualidade/validacoes/06-landing-page/pagina-nao-encontrada/`.

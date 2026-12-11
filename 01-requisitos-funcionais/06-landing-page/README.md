@@ -59,13 +59,13 @@ Mapa de rotas (en-US sem prefixo; pt-BR com o prefixo `/pt-br/` e os **mesmos** 
 
 | Rota | Conteúdo | Capacidade | Tela (design) |
 |---|---|---|---|
-| `/` | Página inicial | `pagina-inicial` | `05-design/telas/3-aprovado/landing-page/LandingInicio/` |
-| `/features/` | Recursos | `recursos` | `05-design/telas/3-aprovado/landing-page/LandingRecursos/` |
-| `/privacy/` | Política de privacidade | `conteudo-legal` | `05-design/telas/3-aprovado/landing-page/LandingPrivacidade/` |
+| `/` | Página inicial | `pagina-inicial` | `05-design/telas/2-em-revisao/landing-page/LandingInicio/` |
+| `/features/` | Recursos | `recursos` | `05-design/telas/2-em-revisao/landing-page/LandingRecursos/` |
+| `/privacy/` | Política de privacidade | `conteudo-legal` | `05-design/telas/2-em-revisao/landing-page/LandingPrivacidade/` |
 | `/terms/` | Termos de uso | `conteudo-legal` | `LandingPrivacidade` (mesmo modelo de página) |
-| `/delete-account/` | Exclusão de conta (página pública) | `conteudo-legal` | `05-design/telas/3-aprovado/landing-page/LandingExcluirConta/` |
-| qualquer outro endereço não reservado | 404 | `pagina-nao-encontrada` | `05-design/telas/3-aprovado/landing-page/Landing404/` |
-| `/waitlist/confirm`, `/waitlist/leave` | Confirmação e saída da lista de espera | `lista-de-espera` | `05-design/telas/3-aprovado/landing-page/LandingListaDeEspera/` |
+| `/delete-account/` | Exclusão de conta (página pública) | `conteudo-legal` | `05-design/telas/2-em-revisao/landing-page/LandingExcluirConta/` |
+| qualquer outro endereço não reservado | 404 | `pagina-nao-encontrada` | `05-design/telas/2-em-revisao/landing-page/Landing404/` |
+| `/waitlist/confirm`, `/waitlist/leave` | Confirmação e saída da lista de espera | `lista-de-espera` | `05-design/telas/2-em-revisao/landing-page/LandingListaDeEspera/` |
 | `/invite/{token}` | Página de convite | casa em `01-identidade-e-familia/convites` (`RF-IDF-CONVITE-004`, ADR-0023) | telas de `identidade-e-familia` |
 | `/app`, `/api`, `/agent`, `/.well-known/` | Reservados a outros componentes (ADR-0003) | fora deste módulo | nenhuma |
 

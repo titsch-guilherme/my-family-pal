@@ -34,7 +34,7 @@ Visão do módulo, rastreabilidade e pontos a confirmar: [`landing-page.md`](../
 3. Uma única ação primária em abeto (`mfp-button--primary --lg`). Nada em rosé; o latão não aparece.
 4. Textos de apoio em 14 px (`text-secondary`).
 5. Rodapé depois de uma régua: por que a pessoa recebeu o e-mail e para que o endereço é usado; **"Sair da lista"** (em negrito, sempre presente, RN-LND-ESPERA-007) e o link para a seção "Lista de espera" da Política de privacidade; nome e domínio.
-6. Cabeçalhos `List-Unsubscribe` e `List-Unsubscribe-Post: List-Unsubscribe=One-Click` (RFC 8058): o cliente de e-mail oferece "Cancelar inscrição", que executa `CMD-LeaveWaitlist` sem abrir página. O link "Sair da lista" do corpo abre [LandingListaDeEspera](../LandingListaDeEspera/README.md) `saiu-da-lista`.
+6. Cabeçalhos `List-Unsubscribe` e `List-Unsubscribe-Post: List-Unsubscribe=One-Click` (RFC 8058): o cliente de e-mail oferece "Cancelar inscrição", que executa `CMD-LeaveWaitlist` sem abrir página. O link "Sair da lista" do corpo abre [LandingListaDeEspera](../../../2-em-revisao/landing-page/LandingListaDeEspera/README.md) `saiu-da-lista`.
 
 O idioma do e-mail é o da página em que a pessoa se inscreveu (guardado como `locale`), não o do navegador de quem abre.
 

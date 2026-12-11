@@ -30,4 +30,4 @@ Sem contrato: os componentes (`web-app`, `landing-page`) são independentes entr
 
 ## Design
 
-[LandingInicio](../../../../05-design/telas/3-aprovado/landing-page/LandingInicio/README.md) · fluxos: [01-visitante-ate-o-app](../../../../05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/README.md) · componentes do design system: Accordion, ActionDock, Avatar, Badge, Banner, Button, Card, ChatBubble, Checkbox, Chip, Composer, ConfirmCard, ConsentBanner, Field, IconButton, ListItem, MealCard, ProgressBar, SiteFooter, SiteHeader, StoreBadge
+[LandingInicio](../../../../05-design/telas/2-em-revisao/landing-page/LandingInicio/README.md) · fluxos: [01-visitante-ate-o-app](../../../../05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/README.md) · componentes do design system: Accordion, ActionDock, Avatar, Badge, Banner, Button, Card, ChatBubble, Checkbox, Chip, Composer, ConfirmCard, ConsentBanner, Field, IconButton, ListItem, MealCard, ProgressBar, SiteFooter, SiteHeader, StoreBadge

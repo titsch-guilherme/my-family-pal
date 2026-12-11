@@ -3,7 +3,7 @@ id: REV-LND
 status: ativo
 deriva_de: [01-requisitos-funcionais/06-landing-page, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/06-landing-page, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-09
+atualizado: 2026-12-11
 ---
 
 # Revisões — 06-landing-page (`06-landing-page`)
@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-09T02:05:14. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-11T10:09:48. Não edite à mão._
 
-## Prontidão atual (2026-12-09)
+## Prontidão atual (2026-12-11)
 
-**42 de 42 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**0 de 42 RFs prontos para desenvolvimento (0.0%)**; 6 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -28,11 +28,17 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-09T02:05:14. Não edite �
 | Pergunta em aberto | 13 | 13 | 0 |
 | ADR | 11 | 11 | 0 |
 | Componente | 21 | 21 | 0 |
-| Tela | 7 | 7 | 0 |
+| Tela | 7 | 1 | 0 |
 | Fluxo | 3 | 3 | 0 |
 
 Principais bloqueios:
 
+- Tela LandingInicio — alterada depois da aprovação (26 RF)
+- Tela LandingRecursos — alterada depois da aprovação (10 RF)
+- Tela LandingListaDeEspera — alterada depois da aprovação (5 RF)
+- Tela LandingPrivacidade — alterada depois da aprovação (4 RF)
+- Tela Landing404 — alterada depois da aprovação (2 RF)
+- Tela LandingExcluirConta — alterada depois da aprovação (2 RF)
 
 ## Auditorias
 
@@ -45,6 +51,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-11-r03](revisoes/2026-12-11-r03/) | 2026-12-11 | — | — | — | — | — |
 | [2026-12-08-r02](revisoes/2026-12-08-r02/) | 2026-12-08 | 2026-12-09 | Guilherme Titschkoski | 105 | 0 | 0 |
 | [2026-12-08-r01](revisoes/2026-12-08-r01/) | 2026-12-08 | 2026-12-08 | — | 102 | 2 | 0 |
 

@@ -8,14 +8,14 @@ atualizado: 2026-12-08
 
 # historias-de-usuario — consentimento-de-cookies
 
-Tela de referência: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (estados com o aviso de cookies e com o painel de preferências). O aviso aparece igual em `LandingRecursos`, `LandingPrivacidade`, `LandingExcluirConta` e `Landing404`.
+Tela de referência: `05-design/telas/2-em-revisao/landing-page/LandingInicio/` (estados com o aviso de cookies e com o painel de preferências). O aviso aparece igual em `LandingRecursos`, `LandingPrivacidade`, `LandingExcluirConta` e `Landing404`.
 
 ### RF-LND-COOKIES-001 — Aviso de cookies na primeira visita
 
 **Como** visitante, **quero** ser perguntado sobre a medição antes de ela acontecer, **para** decidir se o meu uso do site é medido.
 
 - Origem: `RNF-PRIV-014`, `RNF-LANDING-PRIV-001`. Regras: `RN-LND-COOKIES-001`, `RN-LND-COOKIES-002`, `RN-LND-COOKIES-004`. Fluxo: `FL-LND-COOKIES-01`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (estado com o aviso).
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingInicio/` (estado com o aviso).
 - Componentes: landing-page.
 
 **Critérios de aceite**
@@ -44,7 +44,7 @@ Cenário: Visita com escolha já feita
 **Como** visitante, **quero** recusar a medição com um toque, como faria para aceitar, **para** não ser empurrado a aceitar.
 
 - Origem: `RNF-PRIV-014` ("recusa tão fácil quanto aceite"). Regras: `RN-LND-COOKIES-001`, `RN-LND-COOKIES-004`.
-- Tela: `05-design/telas/3-aprovado/landing-page/LandingInicio/` (estado com o aviso).
+- Tela: `05-design/telas/2-em-revisao/landing-page/LandingInicio/` (estado com o aviso).
 - Componentes: landing-page.
 
 **Critérios de aceite**
