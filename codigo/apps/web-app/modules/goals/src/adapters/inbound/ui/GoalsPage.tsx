@@ -1,3 +1,4 @@
+import { DestinationSectionNav } from '@mfp/web-navigation/react';
 import { Card, EmptyState } from '@mfp/ui';
 import { useGoals } from './use-goals.ts';
 import { t } from './texts.ts';
@@ -12,6 +13,7 @@ export function GoalsPage() {
       <h1 id="goals-title" className="mfp-text-h1">
         {t.nav.goals}
       </h1>
+      <DestinationSectionNav />
       <p className="mfp-text-body-sm mfp-text-secondary">{t.goals.skeletonBody}</p>
       {data.length === 0 ? (
         <EmptyState title={t.goals.empty} tone="saude" />

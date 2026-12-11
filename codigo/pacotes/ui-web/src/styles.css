@@ -80,3 +80,13 @@ body,
 .mfp-accept-hero { display: flex; flex-direction: column; gap: var(--mfp-space-5); text-align: center; }
 .mfp-accept-hero .mfp-avatar-stack { align-self: center; }
 .mfp-accept-hero .mfp-avatar--xl { font-size: 28px; }
+
+/* Gaveta (NavigationRail --expanded): seções do destino atual listadas abaixo dele (adaptatividade.md §3.1,
+   RN-APP-NAV-008). Linha de 48 px alinhada ao rótulo do destino; a seção atual em text-primary 700. */
+.mfp-nav-rail__section {
+  display: flex; align-items: center; min-height: 48px; padding: 0 var(--mfp-space-4) 0 56px; border-radius: var(--mfp-radius-full);
+  color: var(--mfp-text-secondary); font: 500 14px/1.2 var(--mfp-font-sans); text-decoration: none;
+}
+.mfp-nav-rail__section:hover { background-color: var(--mfp-state-hover); }
+.mfp-nav-rail__section:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: -2px; }
+.mfp-nav-rail__section[aria-current="page"] { color: var(--mfp-text-primary); font-weight: 700; }

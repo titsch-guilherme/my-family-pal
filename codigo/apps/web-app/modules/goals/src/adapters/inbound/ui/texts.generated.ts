@@ -8,10 +8,12 @@ export const PT_BR = {
   },
   nav: {
     goals: 'Objetivos',
+    measurements: 'Medidas',
   },
   goals: {
     skeletonBody: 'Objetivos e progresso. (esqueleto)',
     empty: 'Nenhum objetivo definido',
+    measurementsEmpty: 'Nenhuma medida registrada',
   },
 };
 
@@ -24,9 +26,11 @@ export const EN_US: Texts = {
   },
   nav: {
     goals: 'Goals',
+    measurements: 'Measurements',
   },
   goals: {
     skeletonBody: 'Goals and progress. (skeleton)',
     empty: 'No goals set',
+    measurementsEmpty: 'No measurements recorded',
   },
 };
