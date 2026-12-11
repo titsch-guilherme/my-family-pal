@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-11T17:13:57",
+  "atualizado": "2026-12-11T18:06:26",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -3560,14 +3560,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "23edcbd6085df679"
+        },
+        {
+          "rodada": "2026-12-11-r07",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "232bcbdb262361a0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r06",
+      "rodada": "2026-12-11-r07",
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "23edcbd6085df679",
+      "hash": "232bcbdb262361a0",
       "rfs_hash": {
         "RF-IDF-AUTH-008": "893c5f4731f325cd",
         "RF-IDF-AUTH-010": "a3395759c6777e9f",
@@ -3963,9 +3971,23 @@
       "rodada": "2026-12-11-r06",
       "gerada_em": "2026-12-11T16:55:52",
       "itens": 116,
-      "registrada_em": "2026-12-11T17:13:57",
+      "registrada_em": "2026-12-11T18:06:17",
       "revisor": "Guilherme",
       "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-11T18:06:17",
+        "confirmado_por": "Guilherme, cartão de decisão 2026-12-11 23:06 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-11-r07",
+      "gerada_em": "2026-12-11T18:00:02",
+      "itens": 116,
+      "registrada_em": "2026-12-11T18:06:26",
+      "revisor": "Guilherme",
+      "aprovados": 1,
       "rejeitados": 0,
       "pendentes": 0
     }
