@@ -22,6 +22,10 @@ import com.myfamilypal.feature.account.adapters.inbound.TermsRoute
 import com.myfamilypal.feature.account.adapters.inbound.TermsViewModel
 import com.myfamilypal.feature.account.adapters.outbound.FakeAccountGateway
 import com.myfamilypal.feature.account.application.AccountUseCases
+import com.myfamilypal.core.auth.Session
+import com.myfamilypal.feature.account.adapters.inbound.ProfileRoute
+import com.myfamilypal.feature.account.adapters.inbound.ProfileViewModel
+import com.myfamilypal.feature.account.domain.AccountContext
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -102,11 +106,22 @@ class AccountScreenshotTest(private val v: Variante) {
 
         val casos = listOf(
             Caso(listOf("RF-IDF-AUTH-002", "RF-IDF-AUTH-003"), "login") {
-                { IntroRoute(IntroViewModel(FakeSessionProvider(session = null, token = null))) }
+                { IntroRoute(IntroViewModel(FakeSessionProvider(session = null, token = null), config)) }
+            },
+            // Seu perfil sem família (PerfilAdulto · semFamilia): sair da conta e excluir conta.
+            Caso(listOf("RF-IDF-AUTH-008", "RF-IDF-AUTH-010", "RF-IDF-FAMILIA-008"), "perfil-proprio") {
+                {
+                    ProfileRoute(
+                        ProfileViewModel(
+                            AccountUseCases(FakeAccountGateway(context = AccountContext("u-nova", "Guilherme Silva", null))),
+                            FakeSessionProvider(Session(userId = "u-nova", familyId = null, role = null, displayName = "Guilherme Silva", email = "guilherme@exemplo.com")),
+                        ),
+                    )
+                }
             },
             // Conta nova: sem termos aceitos e sem família.
             Caso(listOf("RF-IDF-AUTH-011"), "termos") {
-                { TermsRoute(TermsViewModel(AccountUseCases(FakeAccountGateway(context = null)), FakeSessionProvider(), config)) }
+                { TermsRoute(TermsViewModel(AccountUseCases(FakeAccountGateway(context = null)), FakeSessionProvider(Session(userId = "u-nova", familyId = null, role = null, displayName = "Guilherme Silva")), config)) }
             },
         )
 

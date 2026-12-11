@@ -190,6 +190,8 @@ data class Confirm(
     val items: List<String> = emptyList(),
     val dismiss: String? = null,
     val danger: Boolean = items.isNotEmpty(),
+    /** Ícone de 28 dp do Dialog (reforçada: triângulo de alerta; trocar de família: sair). */
+    val icon: androidx.compose.ui.graphics.vector.ImageVector? = if (items.isNotEmpty()) com.myfamilypal.core.designsystem.components.MfpGlyphs.Warning else null,
 )
 
 @Composable
@@ -206,6 +208,7 @@ internal fun ConfirmHost(state: androidx.compose.runtime.MutableState<Confirm?>,
         dismiss = spec.dismiss ?: stringResource(R.string.common_cancel),
         danger = spec.danger,
         busy = busy,
+        icon = spec.icon,
         onConfirm = {
             spec.onConfirm()
             state.value = null
@@ -214,14 +217,39 @@ internal fun ConfirmHost(state: androidx.compose.runtime.MutableState<Confirm?>,
     )
 }
 
-/** Linhas "chave: valor" de um cartão. */
+/**
+ * proto-facts: grade de duas colunas, a das chaves com a largura da maior chave (`text-secondary`), 16 dp entre as
+ * colunas e 6 entre as linhas, 14/1,45.
+ */
 @Composable
-internal fun Facts(rows: List<Pair<String, String>>) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        rows.forEach { (key, value) ->
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text(key, style = MaterialTheme.typography.bodyMedium, color = com.myfamilypal.core.designsystem.theme.MfpTheme.colors.textSecondary, modifier = Modifier.widthIn(min = 80.dp))
-                Text(value, style = MaterialTheme.typography.bodyMedium)
+internal fun Facts(rows: List<Pair<String, String>>, modifier: Modifier = Modifier) {
+    val secondary = com.myfamilypal.core.designsystem.theme.MfpTheme.colors.textSecondary
+    val style = MaterialTheme.typography.bodyMedium
+    androidx.compose.ui.layout.Layout(
+        modifier = modifier.fillMaxWidth(),
+        content = {
+            rows.forEach { (key, value) ->
+                Text(key, style = style, color = secondary)
+                Text(value, style = style)
+            }
+        },
+    ) { measurables, constraints ->
+        val gapX = 16.dp.roundToPx()
+        val gapY = 6.dp.roundToPx()
+        val keys = measurables.filterIndexed { i, _ -> i % 2 == 0 }
+        val values = measurables.filterIndexed { i, _ -> i % 2 == 1 }
+        val keyWidth = keys.maxOfOrNull { it.maxIntrinsicWidth(constraints.maxHeight) }?.coerceAtMost(constraints.maxWidth / 2) ?: 0
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val kp = keys.map { it.measure(loose.copy(maxWidth = keyWidth)) }
+        val vp = values.map { it.measure(loose.copy(maxWidth = (constraints.maxWidth - keyWidth - gapX).coerceAtLeast(0))) }
+        val heights = kp.indices.map { maxOf(kp[it].height, vp[it].height) }
+        val total = heights.sum() + gapY * (heights.size - 1).coerceAtLeast(0)
+        layout(constraints.maxWidth, total) {
+            var y = 0
+            kp.indices.forEach { i ->
+                kp[i].place(0, y)
+                vp[i].place(keyWidth + gapX, y)
+                y += heights[i] + gapY
             }
         }
     }

@@ -46,6 +46,7 @@
     <string name="create_left">Você não faz mais parte da família %1$s.</string>
     <string name="create_sign_out_title">Sair da conta neste dispositivo?</string>
     <string name="create_sign_out_body">Você pode entrar de novo com a mesma conta Google quando quiser.</string>
+    <string name="create_profile">Seu perfil: %1$s</string>
 
     <string name="badge_active">Ativo</string>
     <string name="badge_pending">Pendente</string>

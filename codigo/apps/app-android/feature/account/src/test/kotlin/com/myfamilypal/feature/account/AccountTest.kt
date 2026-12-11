@@ -69,7 +69,7 @@ class AccountTest {
 
     @Test
     fun `(RF-IDF-AUTH-003) C01 entrar com Google segue para o destino da conta`() = runTest(main.dispatcher) {
-        val vm = IntroViewModel(FakeSessionProvider(session = null))
+        val vm = IntroViewModel(FakeSessionProvider(session = null), introConfig)
         val navs = navs(vm)
         vm.signIn()
         advanceUntilIdle()
@@ -79,7 +79,7 @@ class AccountTest {
     @Test
     fun `(RF-IDF-AUTH-007) C01 cancelar o login volta sem erro`() = runTest(main.dispatcher) {
         val session = FakeSessionProvider(session = null).apply { nextSignIn = SignInOutcome.Cancelled }
-        val vm = IntroViewModel(session)
+        val vm = IntroViewModel(session, introConfig)
         val navs = navs(vm)
         vm.signIn()
         advanceUntilIdle()
@@ -90,7 +90,7 @@ class AccountTest {
     @Test
     fun `(RF-IDF-AUTH-009) C01 conta não convidada no ambiente dev vê o aviso`() = runTest(main.dispatcher) {
         val session = FakeSessionProvider(session = null).apply { nextSignIn = SignInOutcome.Restricted }
-        val vm = IntroViewModel(session)
+        val vm = IntroViewModel(session, introConfig)
         vm.signIn()
         advanceUntilIdle()
         assertEquals(SignInOutcome.Restricted, vm.outcome.value)
@@ -193,3 +193,5 @@ class AccountTest {
         assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), navs.single())
     }
 }
+
+private val introConfig = AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true)

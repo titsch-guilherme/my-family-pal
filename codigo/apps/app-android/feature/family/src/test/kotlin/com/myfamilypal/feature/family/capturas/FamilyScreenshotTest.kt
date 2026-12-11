@@ -168,7 +168,6 @@ class FamilyScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-IDF-CONVITE-009", "RF-IDF-CONVITE-004"), "aceitar-convite", convite(FakeState.PEDRO_TOKEN)),
             Caso(listOf("RF-IDF-CONVITE-010", "RF-IDF-CONVITE-012"), "aceitar-convite-fluxo", convite(FakeState.PEDRO_TOKEN), toque("Aceitar convite")),
             Caso(listOf("RF-IDF-CONVITE-011"), "convite-indisponivel", convite(FakeState.ANA_TOKEN)),
-            Caso(listOf("RF-IDF-AUTH-008", "RF-IDF-AUTH-010", "RF-IDF-FAMILIA-008"), "perfil-proprio", membro("m-guilherme")),
             Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta", membro("m-guilherme"), toque("Excluir conta")),
             Caso(listOf("RF-IDF-AUTH-008"), "sair-conta", membro("m-guilherme"), toque("Sair da conta")),
             // Persona "nova": Guilherme ainda sem família; o nome sugerido vem do primeiro nome.

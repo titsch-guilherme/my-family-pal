@@ -3,7 +3,11 @@ package com.myfamilypal.core.auth
 import kotlinx.coroutines.flow.StateFlow
 
 /** Identidade da sessão atual (sem tokens). `familyId` e `role` vêm das claims do JWT. */
-data class Session(val userId: String, val familyId: String?, val role: String?)
+/**
+ * `displayName` e `email`: claims `name` e `email` do ID token do Google (saudação das telas de entrada antes de a conta
+ * existir e o e-mail do perfil sem família).
+ */
+data class Session(val userId: String, val familyId: String?, val role: String?, val displayName: String? = null, val email: String? = null)
 
 /**
  * Porta de sessão: é o que o resto do app enxerga da autenticação.

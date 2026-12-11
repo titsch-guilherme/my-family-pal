@@ -401,6 +401,7 @@
         "name"
       ],
       "destinos": [
+        "android:account",
         "android:family",
         "ios:family"
       ]
@@ -998,6 +999,34 @@
         "web:account"
       ]
     },
+    "profile.googleAccount": {
+      "en-US": "Google account",
+      "pt-BR": "Conta Google",
+      "destinos": [
+        "android:account"
+      ]
+    },
+    "profile.email": {
+      "en-US": "Email",
+      "pt-BR": "E-mail",
+      "destinos": [
+        "android:account"
+      ]
+    },
+    "profile.family": {
+      "en-US": "Family",
+      "pt-BR": "Família",
+      "destinos": [
+        "android:account"
+      ]
+    },
+    "profile.familyNone": {
+      "en-US": "none yet",
+      "pt-BR": "nenhuma ainda",
+      "destinos": [
+        "android:account"
+      ]
+    },
     "profile.noFamily": {
       "en-US": "No family",
       "pt-BR": "Sem família",
@@ -1434,6 +1463,7 @@
         "name"
       ],
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },

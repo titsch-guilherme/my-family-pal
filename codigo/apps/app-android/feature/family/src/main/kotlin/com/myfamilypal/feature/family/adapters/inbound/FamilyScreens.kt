@@ -1,14 +1,27 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import com.myfamilypal.core.designsystem.components.MfpAvatarSize
+import com.myfamilypal.core.designsystem.components.MfpBrandLogo
+import com.myfamilypal.core.designsystem.components.MfpDialog
+import com.myfamilypal.core.designsystem.components.MfpEntryScreen
+import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -167,7 +180,7 @@ fun AddMemberRoute(viewModel: AddMemberViewModel = hiltViewModel()) {
                     onClick = viewModel::submit,
                     enabled = form.valid,
                     busy = busy,
-                    icon = if (form.dependent) null else Icons.Filled.Share,
+                    icon = if (form.dependent) null else MfpGlyphs.Share,
                     large = true,
                 )
             }
@@ -195,7 +208,10 @@ fun AddMemberRoute(viewModel: AddMemberViewModel = hiltViewModel()) {
     }
 }
 
-/** Criar sua família (RF-IDF-FAMILIA-001, RF-IDF-AUTH-005/-008). */
+/**
+ * Criar sua família (RF-IDF-FAMILIA-001, RF-IDF-AUTH-005/-008), tela de entrada: logotipo e o perfil em cima, texto,
+ * campo e aviso do convite no meio, criar e sair da conta ancorados embaixo.
+ */
 @Composable
 fun CreateFamilyRoute(viewModel: CreateFamilyViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -203,44 +219,71 @@ fun CreateFamilyRoute(viewModel: CreateFamilyViewModel = hiltViewModel()) {
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.actionError.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
+    val navigator = LocalMfpNavigator.current
     var signingOut by remember { mutableStateOf(false) }
     CollectEffects(viewModel.effect, snackbar)
     val content = (state as? Load.Ready)?.value
     val first = FamilyRules.firstName(content?.displayName.orEmpty())
     val suggestion = stringResource(R.string.create_default_name, first)
     LaunchedEffect(content) { if (content != null) viewModel.suggest(suggestion) }
+    val full = Modifier.fillMaxWidth()
+    val valid = FamilyRules.isValidName(name.orEmpty())
 
-    FamilyFrame(title = stringResource(R.string.create_title), overline = stringResource(R.string.create_hello, first), large = true, back = false, snackbar = snackbar) {
-        when (val s = state) {
-            Load.Loading -> MfpProgressBar(stringResource(R.string.common_loading))
-            is Load.Failed -> MfpEmptyState(stringResource(R.string.create_error), tone = MfpTone.Danger, actions = { MfpButton(stringResource(R.string.common_retry), onClick = viewModel::refresh) })
-            is Load.Ready -> {
+    when (val s = state) {
+        Load.Loading -> MfpEntryScreen(top = { MfpBrandLogo() }, middle = { MfpProgressBar(stringResource(R.string.common_loading)) })
+        is Load.Failed -> MfpEntryScreen(
+            top = { MfpBrandLogo() },
+            middle = { MfpEmptyState(stringResource(R.string.create_error), tone = MfpTone.Danger, icon = MfpGlyphs.WifiOff, contentPadding = PaddingValues(vertical = 24.dp)) },
+            bottom = { MfpButton(stringResource(R.string.common_retry), viewModel::refresh, full, large = true) },
+        )
+        is Load.Ready -> MfpEntryScreen(
+            top = {
+                Row(full, verticalAlignment = Alignment.CenterVertically) {
+                    MfpBrandLogo(Modifier.weight(1f))
+                    // mfp-icon-button with the small avatar: opens the own profile (sair, excluir conta).
+                    val profileLabel = stringResource(R.string.create_profile, first)
+                    Box(
+                        Modifier
+                            .size(48.dp)
+                            .clip(CircleShape)
+                            .clickable(role = Role.Button) { navigator.navigate(MfpRoute.Account) }
+                            .semantics { contentDescription = profileLabel },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        MfpAvatar(first, size = MfpAvatarSize.Small)
+                    }
+                }
+            },
+            middle = {
                 s.value.leftFamily?.let { MfpBanner(stringResource(R.string.create_left, it), tone = MfpTone.Warning) }
-                Text(stringResource(R.string.create_lead), style = MaterialTheme.typography.bodyLarge, color = MfpTheme.colors.textSecondary)
+                EntryHeading(stringResource(R.string.create_hello, first), stringResource(R.string.create_title), stringResource(R.string.create_lead))
                 MfpField(
                     label = stringResource(R.string.create_name_label),
                     value = name.orEmpty(),
                     onValueChange = viewModel::setName,
                     help = stringResource(R.string.create_name_help),
                     maxLength = NAME_MAX_LENGTH,
-                    onSubmit = { if (!busy && FamilyRules.isValidName(name.orEmpty())) viewModel.create() },
+                    onSubmit = { if (!busy && valid) viewModel.create() },
                 )
-                MfpBanner(stringResource(R.string.create_invite_body), title = stringResource(R.string.create_invite_title))
+                MfpBanner(stringResource(R.string.create_invite_body), title = stringResource(R.string.create_invite_title), icon = MfpGlyphs.Link)
+            },
+            bottom = {
                 if (error != null) MfpBanner(errorText(error) ?: stringResource(R.string.create_error), tone = MfpTone.Danger)
                 MfpButton(
                     if (busy) stringResource(R.string.create_submitting) else stringResource(R.string.create_submit),
                     onClick = viewModel::create,
-                    modifier = Modifier.fillMaxWidth(),
-                    enabled = FamilyRules.isValidName(name.orEmpty()),
+                    modifier = full,
+                    enabled = valid,
                     busy = busy,
                     large = true,
                 )
-                MfpButton(stringResource(R.string.common_sign_out), onClick = { signingOut = true }, modifier = Modifier.fillMaxWidth(), style = MfpButtonStyle.Text)
-            }
-        }
+                MfpButton(stringResource(R.string.common_sign_out), onClick = { signingOut = true }, modifier = full, style = MfpButtonStyle.Text)
+            },
+            overlay = { MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter)) },
+        )
     }
     if (signingOut) {
-        com.myfamilypal.core.designsystem.components.MfpDialog(
+        MfpDialog(
             title = stringResource(R.string.create_sign_out_title),
             body = stringResource(R.string.create_sign_out_body),
             confirm = stringResource(R.string.common_sign_out),
@@ -251,6 +294,16 @@ fun CreateFamilyRoute(viewModel: CreateFamilyViewModel = hiltViewModel()) {
             },
             onDismiss = { signingOut = false },
         )
+    }
+}
+
+/** Sobrelinha (label 13/700 secundária), título h1 (Fraunces 28, 6 abaixo) e texto de abertura (16/1,5, 10 abaixo). */
+@Composable
+internal fun EntryHeading(overline: String?, title: String, lead: String) {
+    Column {
+        if (overline != null) Text(overline, style = MaterialTheme.typography.labelLarge, color = MfpTheme.colors.textSecondary)
+        Text(title, Modifier.padding(top = if (overline != null) 6.dp else 0.dp).semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
+        Text(lead, Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodyLarge, color = MfpTheme.colors.textSecondary)
     }
 }
 

@@ -34,7 +34,11 @@ abstract class AccountBaseViewModel : ViewModel() {
 
 /** Introdução e login (RF-IDF-AUTH-002/-003/-007/-009). Cancelar volta para cá sem mensagem de erro. */
 @HiltViewModel
-class IntroViewModel @Inject constructor(private val session: SessionProvider) : AccountBaseViewModel() {
+class IntroViewModel @Inject constructor(private val session: SessionProvider, config: AppConfig) : AccountBaseViewModel() {
+    /** Links da nota legal: páginas públicas do mesmo ambiente (RF-LND-LEGAL-002). */
+    val termsUrl: String = config.legalUrl(LegalPage.Terms)
+    val policyUrl: String = config.legalUrl(LegalPage.Privacy)
+
     private val _busy = MutableStateFlow(false)
     val busy: StateFlow<Boolean> = _busy.asStateFlow()
     private val _outcome = MutableStateFlow<SignInOutcome?>(null)
@@ -96,6 +100,9 @@ class TermsViewModel @Inject constructor(
     val termsUrl: String = config.legalUrl(LegalPage.Terms)
     val policyUrl: String = config.legalUrl(LegalPage.Privacy)
 
+    /** Primeiro nome do ID token do Google ("Olá, Guilherme"); vazio se o provedor não mandou o nome. */
+    val firstName: String = com.myfamilypal.feature.account.domain.AccountRules.firstName(session.session.value?.displayName.orEmpty())
+
     private val _busy = MutableStateFlow(false)
     val busy: StateFlow<Boolean> = _busy.asStateFlow()
     private val _error = MutableStateFlow(false)
@@ -130,6 +137,9 @@ class TermsViewModel @Inject constructor(
 /** Perfil da conta (RF-IDF-AUTH-008 e -010). Com família, o perfil é o de membro (módulo família). */
 @HiltViewModel
 class ProfileViewModel @Inject constructor(private val useCases: AccountUseCases, private val session: SessionProvider) : AccountBaseViewModel() {
+    /** E-mail da conta Google (ID token), mostrado no perfil sem família. */
+    val email: String? get() = session.session.value?.email
+
     sealed interface State {
         data object Loading : State
         data object Failed : State

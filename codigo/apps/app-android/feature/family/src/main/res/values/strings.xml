@@ -46,6 +46,7 @@
     <string name="create_left">You\'re no longer part of %1$s.</string>
     <string name="create_sign_out_title">Sign out on this device?</string>
     <string name="create_sign_out_body">You can sign in again with the same Google account whenever you want.</string>
+    <string name="create_profile">Your profile: %1$s</string>
 
     <string name="badge_active">Active</string>
     <string name="badge_pending">Pending</string>

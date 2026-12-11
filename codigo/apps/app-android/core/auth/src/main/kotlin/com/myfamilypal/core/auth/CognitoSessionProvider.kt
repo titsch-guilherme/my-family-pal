@@ -28,7 +28,7 @@ class CognitoSessionProvider(
 
     private val mutex = Mutex()
     private var tokens: Tokens? = store.load()
-    private val state = MutableStateFlow(tokens?.let { runCatching { Claims.session(it.accessToken) }.getOrNull() })
+    private val state = MutableStateFlow(tokens?.let { runCatching { Claims.session(it.accessToken, it.idToken) }.getOrNull() })
 
     override val session: StateFlow<Session?> = state.asStateFlow()
 
@@ -90,7 +90,7 @@ class CognitoSessionProvider(
         val next = Tokens(response.accessToken, response.idToken, response.refreshToken ?: previousRefresh, expiresAt)
         tokens = next
         store.save(next)
-        state.value = Claims.session(next.accessToken)
+        state.value = Claims.session(next.accessToken, next.idToken)
         return next
     }
 

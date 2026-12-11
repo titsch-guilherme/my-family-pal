@@ -1,11 +1,25 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.sp
+import com.myfamilypal.core.designsystem.components.MfpCardActions
+import com.myfamilypal.core.designsystem.components.MfpCardBody
+import com.myfamilypal.core.designsystem.components.MfpCardTitle
+import com.myfamilypal.core.designsystem.components.MfpDividedList
+import com.myfamilypal.core.designsystem.components.MfpListItemIcon
+import com.myfamilypal.core.designsystem.components.MfpModule
+import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
+import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -32,6 +46,7 @@ import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCard
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpTone
@@ -79,7 +94,7 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
                 MfpButton(
                     stringResource(if (pendingExpired) R.string.pending_renew else R.string.pending_share_again),
                     onClick = { if (pendingExpired) viewModel.renewInvite() else viewModel.shareAgain(pendingInvite) },
-                    icon = Icons.Filled.Share,
+                    icon = MfpGlyphs.Share,
                     busy = busy,
                     large = true,
                 )
@@ -137,22 +152,24 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
     }
 }
 
+/** Cartão do cabeçalho (mfp-card__header): avatar lg, nome (title 17/700), meta (body-sm), selo; `facts` 16 abaixo. */
 @Composable
-private fun Header(c: MemberViewModel.Content, name: String, meta: String, badge: @Composable () -> Unit) {
+private fun Header(c: MemberViewModel.Content, name: String, meta: String, facts: List<Pair<String, String>> = emptyList(), badge: @Composable () -> Unit) {
     MfpCard(Modifier.fillMaxWidth()) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             MfpAvatar(c.member.displayName, tone = avatarToneFor(c.member.memberId), size = MfpAvatarSize.Large)
             Column(Modifier.weight(1f)) {
                 Text(name, style = MaterialTheme.typography.titleMedium)
-                Text(meta, style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.textSecondary)
+                Text(meta, style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
             }
             badge()
         }
+        if (facts.isNotEmpty()) Facts(facts, Modifier.padding(top = 12.dp))
     }
 }
 
 @Composable
-private fun Actions(content: @Composable () -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+private fun Actions(modifier: Modifier = Modifier, content: @Composable () -> Unit) = Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }
 
 @Composable
 private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confirm: MutableState<Confirm?>, onRename: () -> Unit) {
@@ -162,18 +179,14 @@ private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confir
     val onlyAdmin = FamilyRules.isOnlyAdmin(c.data.family, m.memberId)
     val onlyAdult = FamilyRules.isOnlyActiveAdult(c.data.members, m.memberId)
     val roleLabel = stringResource(if (m.role == MemberRole.Admin) R.string.role_admin else R.string.role_member)
-    Header(c, if (c.own) stringResource(R.string.common_you, name) else name, stringResource(R.string.family_meta_adult, roleLabel)) {
-        MfpBadge(stringResource(R.string.badge_active), tone = MfpTone.Success)
+    val facts = buildList {
+        if (c.own) c.profile.email?.let { add(stringResource(R.string.adult_email) to it) }
+        add(stringResource(R.string.adult_role) to roleLabel)
+        add(stringResource(R.string.adult_status) to stringResource(R.string.badge_active))
+        if (c.own) add(stringResource(R.string.adult_family) to c.data.family.name)
     }
-    MfpCard(Modifier.fillMaxWidth()) {
-        Facts(
-            buildList {
-                if (c.own) c.profile.email?.let { add(stringResource(R.string.adult_email) to it) }
-                add(stringResource(R.string.adult_role) to roleLabel)
-                add(stringResource(R.string.adult_status) to stringResource(R.string.badge_active))
-                if (c.own) add(stringResource(R.string.adult_family) to c.data.family.name)
-            },
-        )
+    Header(c, if (c.own) stringResource(R.string.common_you, name) else name, stringResource(R.string.family_meta_adult, roleLabel), facts) {
+        MfpBadge(stringResource(R.string.badge_active), tone = MfpTone.Success)
     }
     if (c.own && onlyAdmin && !onlyAdult) MfpBanner(stringResource(R.string.adult_only_admin_note))
     if (c.own && onlyAdult) MfpBanner(stringResource(R.string.adult_only_adult_note))
@@ -206,7 +219,14 @@ private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confir
             MfpButton(stringResource(R.string.adult_remove), { confirm.value = remove }, full, MfpButtonStyle.Danger)
         }
     }
-    if (!c.own) Text(stringResource(R.string.adult_privacy), style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.textSecondary)
+    if (!c.own) Text(stringResource(R.string.adult_privacy), style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp), color = MfpTheme.colors.textSecondary)
+}
+
+/** Glyphs of the dependent's "Você controla tudo" list (prototype Dependente). */
+private object DependentGlyphs {
+    val food by lazy { mfpStrokeIcon("DepFood", MfpNavGlyphs.FOOD) }
+    val health by lazy { mfpStrokeIcon("DepHealth", MfpNavGlyphs.HEALTH) }
+    val workout by lazy { mfpStrokeIcon("DepWorkout", "M6.5 6.5 17.5 17.5M4 9l5-5M15 20l5-5M2 11l2-2M13 22l2-2M11 2l-2 2M22 13l-2 2") }
 }
 
 @Composable
@@ -227,15 +247,34 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
     }
     if (!guardian) return
     MfpCard(Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.dependent_control_title), style = MaterialTheme.typography.titleMedium)
-        Text(stringResource(R.string.dependent_control_body, name), style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.textSecondary)
-        MfpListItem(stringResource(R.string.dependent_goals), chevron = true, divided = true, onClick = { navigator.navigate(MfpRoute.Goals) })
-        MfpListItem(stringResource(R.string.dependent_objectives), chevron = true, divided = true, onClick = { navigator.navigate(MfpRoute.Goals) })
-        MfpListItem(stringResource(R.string.dependent_workouts), chevron = true, divided = true, onClick = { navigator.navigate(MfpRoute.Workouts) })
+        MfpCardTitle(stringResource(R.string.dependent_control_title), display = true)
+        MfpCardBody(stringResource(R.string.dependent_control_body, name))
+        // mfp-list--divided, 12 above, compact rows with the module icon tile.
+        MfpDividedList(
+            Modifier.padding(top = 8.dp),
+            items = listOf(
+                { MfpListItem(stringResource(R.string.dependent_goals), leading = { MfpListItemIcon(DependentGlyphs.food, module = MfpModule.Alimentacao) }, chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) },
+                { MfpListItem(stringResource(R.string.dependent_objectives), leading = { MfpListItemIcon(DependentGlyphs.health, module = MfpModule.Saude) }, chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) },
+                { MfpListItem(stringResource(R.string.dependent_workouts), leading = { MfpListItemIcon(DependentGlyphs.workout, module = MfpModule.Saude) }, chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Workouts) }) },
+            ),
+        )
     }
     MfpCard(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.dependent_account_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Text(
+                // "Conta Google (opcional)": the parenthesis in body-sm, DM Sans, text-secondary.
+                stringResource(R.string.dependent_account_title).let { title ->
+                    val cut = title.indexOf('(').takeIf { it > 0 } ?: title.length
+                    buildAnnotatedString {
+                        append(title.substring(0, cut))
+                        withStyle(SpanStyle(fontFamily = MaterialTheme.typography.bodyMedium.fontFamily, fontSize = 14.sp, fontWeight = FontWeight.Normal, color = MfpTheme.colors.textSecondary)) {
+                            append(title.substring(cut))
+                        }
+                    }
+                },
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.weight(1f).semantics { heading() },
+            )
             when (linkState) {
                 "linked" -> MfpBadge(stringResource(R.string.dependent_linked), tone = MfpTone.Success)
                 "none" -> MfpBadge(stringResource(R.string.dependent_no_account))
@@ -249,17 +288,19 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
                 "expired" -> stringResource(R.string.dependent_link_expired_body, name)
                 else -> stringResource(R.string.dependent_no_account_body, name)
             },
-            style = MaterialTheme.typography.bodySmall,
+            Modifier.padding(top = 2.dp),
+            style = MaterialTheme.typography.bodyMedium,
             color = MfpTheme.colors.textSecondary,
         )
         val full = Modifier.fillMaxWidth()
         val cancelLink = Confirm(stringResource(R.string.dependent_cancel_link_title), stringResource(R.string.pending_cancel), { link?.let { vm.revokeInvite(it, leaveScreen = false) } }, body = stringResource(R.string.dependent_cancel_link_body, name), danger = true)
         val unlink = Confirm(stringResource(R.string.dependent_unlink_title, name), stringResource(R.string.dependent_unlink), vm::unlink, body = stringResource(R.string.dependent_unlink_body, name))
         val convert = Confirm(stringResource(R.string.dependent_convert_title, name), stringResource(R.string.dependent_convert_confirm), vm::convertToAdult, items = listOf(stringResource(R.string.dependent_convert_item1, name), stringResource(R.string.dependent_convert_item2, name), stringResource(R.string.dependent_convert_item3)))
-        Actions {
+        // mfp-card__actions in a column: 16 above, 8 apart.
+        MfpCardActions(stacked = true) {
             when (linkState) {
-                "none" -> MfpButton(stringResource(R.string.dependent_share_link), vm::inviteAccountLink, full, icon = Icons.Filled.Share)
-                "pending" -> MfpButton(stringResource(R.string.dependent_share_again), { vm.shareAgain(link!!) }, full, icon = Icons.Filled.Share)
+                "none" -> MfpButton(stringResource(R.string.dependent_share_link), vm::inviteAccountLink, full, icon = MfpGlyphs.Share)
+                "pending" -> MfpButton(stringResource(R.string.dependent_share_again), { vm.shareAgain(link!!) }, full, icon = MfpGlyphs.Share)
                 "expired" -> MfpButton(stringResource(R.string.dependent_renew_link), vm::renewInvite, full)
                 "linked" -> {
                     MfpButton(stringResource(R.string.dependent_unlink), { confirm.value = unlink }, full, MfpButtonStyle.Outline)
@@ -268,7 +309,7 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
             }
             if (linkState == "pending" || linkState == "expired") MfpButton(stringResource(R.string.dependent_cancel_link), { confirm.value = cancelLink }, full, MfpButtonStyle.Outline)
         }
-        if (linkState != "linked") Text(stringResource(R.string.dependent_convert_help), style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.textSecondary)
+        if (linkState != "linked") Text(stringResource(R.string.dependent_convert_help), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp), color = MfpTheme.colors.textSecondary)
     }
     val remove = Confirm(stringResource(R.string.dependent_remove_title, name), stringResource(R.string.dependent_remove_confirm), vm::remove, items = listOf(stringResource(R.string.dependent_remove_item1, name), stringResource(R.string.dependent_remove_item2), stringResource(R.string.dependent_remove_item3)))
     Actions {
@@ -285,24 +326,27 @@ private fun PendingMember(c: MemberViewModel.Content, vm: MemberViewModel, confi
     Header(c, name, stringResource(if (expired) R.string.family_meta_pending_expired else R.string.family_meta_pending_open)) {
         MfpBadge(stringResource(R.string.badge_pending), tone = MfpTone.Warning)
     }
-    if (expired) MfpBanner(stringResource(R.string.pending_expired_body, name), tone = MfpTone.Warning, title = stringResource(R.string.pending_expired_title))
+    if (expired) MfpBanner(stringResource(R.string.pending_expired_body, name), tone = MfpTone.Warning, title = stringResource(R.string.pending_expired_title), icon = MfpGlyphs.Clock)
     if (invite != null) {
         MfpCard(Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.pending_invite), style = MaterialTheme.typography.titleMedium)
+            MfpCardTitle(stringResource(R.string.pending_invite))
             Facts(
                 listOf(
                     stringResource(R.string.pending_situation) to stringResource(if (expired) R.string.pending_expired_on else R.string.pending_valid_until, formatDate(invite.expiresAt)),
                     stringResource(R.string.pending_link) to stringResource(R.string.pending_link_hidden),
                     stringResource(R.string.pending_sees, name) to stringResource(R.string.pending_sees_value, name),
                 ),
+                // margin-top 10 (4 of the card + 6)
+                Modifier.padding(top = 6.dp),
             )
         }
     }
-    Text(stringResource(if (expired) R.string.pending_renew_help else R.string.pending_share_again_help), style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.textSecondary)
     val cancel = invite?.let {
         Confirm(stringResource(R.string.pending_cancel_title, name), stringResource(R.string.pending_cancel), { vm.revokeInvite(it, leaveScreen = true) }, body = stringResource(R.string.pending_cancel_body, name), dismiss = stringResource(R.string.pending_keep), danger = true)
     }
-    Actions {
+    // mfp-stack with margin-top 4: the help line and the buttons, 12 apart.
+    Actions(Modifier.padding(top = 4.dp)) {
+        Text(stringResource(if (expired) R.string.pending_renew_help else R.string.pending_share_again_help), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
         MfpButton(stringResource(R.string.pending_fix_name), onRename, Modifier.fillMaxWidth(), MfpButtonStyle.Outline)
         if (cancel != null) MfpButton(stringResource(R.string.pending_cancel), { confirm.value = cancel }, Modifier.fillMaxWidth(), MfpButtonStyle.Danger)
     }
