@@ -28,6 +28,8 @@ A ponte entre o requisito aprovado e o código. A revisão ([`10-revisoes-de-req
 11-especificacoes/
 ├── README.md                               este arquivo: formato, status e processo
 ├── _ferramentas/especificacao.py           gera, confere e muda o status das specs (só biblioteca padrão)
+├── _ferramentas/mapa_de_tela.py           mapa da tela por stack e medidas do protótipo (usado pelo gerador)
+├── _ferramentas/stacks.json               template por stack: nome dos componentes, onde procurar, capturas
 ├── 00-design-system/
 │   ├── README.md                           índice GERADO: componente × plataforma
 │   └── <Componente>/<plataforma>.md        ex.: Button/app-android.md, Button/app-ios.md, Button/web-app.md
@@ -81,6 +83,16 @@ A `api-agente` só ganha specs a partir dos RFs do módulo [`04-assistente-ia`](
 **Seções preservadas:** "Notas de implementação" (decisões locais, desvios, links de PR) e "Histórico" (criação, mudanças de status, mudanças da base).
 
 As specs de design system (`00-design-system/<Componente>/<plataforma>.md`) seguem o mesmo formato, com o alvo na plataforma (`Mfp<Componente>` em `:core:designsystem`, `MFPDesignSystem`, `@mfp/ui`), quem depende (telas e RFs) e a verificação.
+
+## Mapa da tela por stack e medidas do protótipo
+
+Origem: atrito A14 da [análise de 2026-12-11](../08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md), itens BKL-013 e BKL-014. A seção "Interface" das specs de `app-android`, `app-ios`, `web-app` e `landing-page` traz, gerado:
+
+- **Mapa da tela para a stack:** cada bloco do design system que o protótipo aprovado usa (`mfp-<bloco>`), as variantes usadas, o nome do componente na stack e se ele já existe no código. Bloco que "falta" é feito no design system da plataforma antes da tela. O nome por stack vem de [`_ferramentas/stacks.json`](_ferramentas/stacks.json) (Compose, SwiftUI, React), que é o template por stack: mude ali, não nas specs.
+- **Medidas próprias das telas:** as regras do `<style>` do protótipo (margens, gaps, tamanhos que não são do design system).
+- **Capturas esperadas:** as capturas do roteiro do módulo (`06-qualidade/auditorias-de-desenvolvimento/<modulo>/roteiro-de-captura.json`) que citam o RF na plataforma, com o nome do arquivo, o protótipo que vale em cada tamanho e o que é só evidência.
+
+A spec de cada componente em `00-design-system` ganha **Medidas do protótipo**: as regras do bloco, das variantes e das partes no CSS do design system, com os tokens resolvidos. Os controles do protótipo (`proto-dock`) ficam de fora. As medidas saem do CSS, não de uma renderização: valores que dependem de variável local (`var(--_size)`) aparecem como estão.
 
 ## Status
 

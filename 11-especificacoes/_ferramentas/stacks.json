@@ -1,0 +1,89 @@
+{
+  "descricao": "Per-stack template for the generated 'Mapa da tela' section of UI specs (BKL-013). `componente`: how a design system block (CSS class mfp-<block>) is named in the stack; `nomes` overrides the default rule; `procurar_em` is where the generator checks that the component exists; `capturas`: tool and file name of the expected captures (roteiro de captura).",
+  "stacks": {
+    "app-android": {
+      "rotulo": "Jetpack Compose",
+      "componente": {
+        "prefixo": "Mfp",
+        "sufixo": ""
+      },
+      "nomes": {
+        "nav-rail": "MfpNavigationSuite",
+        "list-detail": "ListDetailPaneScaffold (Material 3 adaptive)",
+        "progress": "MfpProgressBar",
+        "tab-bar": "MfpTabBar"
+      },
+      "procurar_em": "codigo/apps/app-android/core/designsystem/src/main",
+      "padrao_existe": "fun {nome}\\b",
+      "variante": "parâmetro `variant`/`size` do composable (enum na ficha do componente)",
+      "medidas": "dp = px do protótipo; texto em sp",
+      "capturas": {
+        "plataforma": "and",
+        "ferramentas": "Roborazzi (compact, sem barras) e Maestro (aparelho de referência)",
+        "arquivo": "and-<id>-<tamanho>[-escuro].png"
+      }
+    },
+    "app-ios": {
+      "rotulo": "SwiftUI",
+      "componente": {
+        "prefixo": "Mfp",
+        "sufixo": ""
+      },
+      "nomes": {
+        "nav-rail": "MfpNavRail",
+        "progress": "MfpProgressBar",
+        "top-bar": "MfpTopBar (DEC-001: do design system, não a barra do sistema)",
+        "dialog": "MfpDialog (fullScreenCover transparente, DEC-001)",
+        "tab-bar": "MfpTabBar (DEC-001)",
+        "list-detail": "NavigationSplitView (SwiftUI)"
+      },
+      "procurar_em": "codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem",
+      "padrao_existe": "struct {nome}\\b",
+      "variante": "parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente)",
+      "medidas": "pt = px do protótipo",
+      "capturas": {
+        "plataforma": "ios",
+        "ferramentas": "swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência)",
+        "arquivo": "ios-<id>-<tamanho>[-escuro].png"
+      }
+    },
+    "web-app": {
+      "rotulo": "React (@mfp/ui)",
+      "componente": {
+        "prefixo": "",
+        "sufixo": ""
+      },
+      "nomes": {
+        "nav-rail": "NavigationRail",
+        "progress": "ProgressBar",
+        "list-detail": "Screen (layout lista-detalhe)"
+      },
+      "procurar_em": "codigo/pacotes/ui-web/src",
+      "padrao_existe": "export (function|const) {nome}\\b",
+      "variante": "prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`)",
+      "medidas": "px; as classes mfp-* de @mfp/ui já trazem as medidas",
+      "capturas": {
+        "plataforma": "web",
+        "ferramentas": "capturar-web.cjs (quatro tamanhos)",
+        "arquivo": "web-<id>-<tamanho>[-escuro].png"
+      }
+    },
+    "landing-page": {
+      "rotulo": "React SSG (@mfp/ui)",
+      "componente": {
+        "prefixo": "",
+        "sufixo": ""
+      },
+      "nomes": {},
+      "procurar_em": "codigo/pacotes/ui-web/src",
+      "padrao_existe": "export (function|const) {nome}\\b",
+      "variante": "prop `variant`/`size`",
+      "medidas": "px",
+      "capturas": {
+        "plataforma": "web",
+        "ferramentas": "capturar-web.cjs (página inteira)",
+        "arquivo": "web-<id>-<tamanho>.png"
+      }
+    }
+  }
+}
