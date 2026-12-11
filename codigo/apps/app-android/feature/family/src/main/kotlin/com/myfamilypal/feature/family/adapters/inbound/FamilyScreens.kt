@@ -207,7 +207,7 @@ private fun AddMemberListPane(data: FamilyData?) {
                             title = if (self) stringResource(R.string.common_you, member.displayName) else member.displayName,
                             meta = memberMeta(member, data.viewer, data.invites),
                             leading = { MfpAvatar(member.displayName, tone = avatarToneFor(member.memberId)) },
-                            trailing = if (member.status == MemberStatus.Active && member.kind == MemberKind.Adult) null else ({ StatusBadge(member) }),
+                            trailing = { StatusBadge(member) },
                         )
                     }
                     MfpListItem(
