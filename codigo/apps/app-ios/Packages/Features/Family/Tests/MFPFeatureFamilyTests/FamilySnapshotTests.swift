@@ -14,7 +14,7 @@ import UIKit
 /// medium e expanded, claro e escuro. Grava `ios-<id>-<tamanho>[-escuro].png` na pasta de `MFP_SNAPSHOTS_DIR`
 /// (sem a variável, não grava: só renderiza). Rodam no simulador: `scripts/snapshots.sh`.
 ///
-/// Fora daqui, cobertos pelo fluxo Maestro: estados que são alertas ou folhas do sistema (renomear, tornar
+/// Fora daqui, cobertos pelo fluxo Maestro: estados que são alertas ou folhas do sistema (tornar
 /// administrador, remover, cancelar convite, corrigir nome, sair e excluir conta) e o compartilhamento nativo.
 @MainActor @Suite(.serialized) struct FamilySnapshotTests {
     init() { T.portuguese = true }
@@ -29,6 +29,27 @@ import UIKit
         await model.refresh()
         let largo = await wide(w, [])
         try await Captura.gravar("familia-admin", moldura: .destino, largo: largo) { FamilyListView(model: model, navigator: navigator()) }
+    }
+
+    /// Diálogo "Nome da família" (Dialog do app, desenhado sobre a tela): coluna em compact/medium, lista-detalhe em
+    /// expanded (FamiliaAdaptativa `renomear`, com Marina aberta).
+    @Test("[RF-IDF-FAMILIA-003] familia-renomear")
+    func familiaRenomear() async throws {
+        let w = World()
+        let model = FamilyListModel(useCases: w.useCases, flash: w.flash)
+        await model.refresh()
+        let list = FamilyListModel(useCases: w.useCases, flash: w.flash)
+        await list.refresh()
+        let marina = await w.loaded("m-marina")
+        let legal = legal, nav = navigator()
+        let largo = {
+            AnyView(FamilyWideView(list: list, path: .constant([.familyMember(id: "m-marina")]), makeMember: w.member,
+                                   makeAdd: { AddMemberModel(useCases: w.useCases, flash: w.flash) }, legal: legal, navigator: nav,
+                                   member: marina, renaming: true))
+        }
+        try await Captura.gravar("familia-renomear", moldura: .destino, largo: largo) {
+            FamilyListView(model: model, navigator: navigator(), renaming: true)
+        }
     }
 
     @Test("[RF-IDF-CONVITE-001] adicionar-membro")
@@ -119,6 +140,12 @@ import UIKit
     }
 }
 
+/// Diálogo aberto pela tela, sobre a captura inteira (como a cobertura do app no aparelho).
+private struct CamadaDeDialogo: View {
+    let host: MfpDialogHost
+    var body: some View { if let content = host.content { content } }
+}
+
 private struct SemNavegacao: Navigator {
     func go(to route: Route) {}
 }
@@ -172,6 +199,7 @@ enum Captura {
                     t.preferredContentSizeCategory = .large
                 }
                 let pilha = NavigationStack { tela() }
+                let host = MfpDialogHost()
                 let raiz = Group {
                     if moldura == .nenhuma || (moldura == .detalhe && tamanho == .compact) {
                         pilha
@@ -187,9 +215,11 @@ enum Captura {
                         }
                     }
                 }
+                    .overlay { CamadaDeDialogo(host: host) }
                     .background(MfpColor.bgApp)
                     .tint(MfpColor.actionPrimaryBg)
                     .environment(\.locale, Locale(identifier: "pt_BR"))
+                    .environment(\.mfpDialogHost, host)
                 let vc = UIHostingController(rootView: raiz)
                 let config = ViewImageConfig(safeArea: tamanho.safeArea, size: tamanho.tela, traits: traits)
                 let imagem = await withCheckedContinuation { (c: CheckedContinuation<UIImage, Never>) in

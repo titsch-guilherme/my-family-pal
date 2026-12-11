@@ -2511,8 +2511,7 @@
       "en-US": "Pending invites stop working and all of the family's data is deleted.",
       "pt-BR": "Os convites pendentes deixam de funcionar e todos os dados da família são excluídos.",
       "destinos": [
-        "android:family",
-        "ios:family"
+        "android:family"
       ]
     },
     "adult.deleteFamilyConfirm": {
@@ -2558,17 +2557,19 @@
         "adults"
       ],
       "destinos": [
-        "web:family"
+        "web:family",
+        "ios:family"
       ],
-      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+      "nota": "Item da lista adult.deleteFamilyItems (web: montada em texts.ts; iOS: em MemberView)."
     },
     "adult.deleteFamilyPendingInvites": {
       "en-US": "Pending invites stop working.",
       "pt-BR": "Os convites pendentes deixam de funcionar.",
       "destinos": [
-        "web:family"
+        "web:family",
+        "ios:family"
       ],
-      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+      "nota": "Item da lista adult.deleteFamilyItems (web: montada em texts.ts; iOS: em MemberView)."
     },
     "adult.deleteFamilyDeleted": {
       "en-US": "Deleted: {dependents}, the invites and all of the family's data.",
@@ -2577,25 +2578,28 @@
         "dependents"
       ],
       "destinos": [
-        "web:family"
+        "web:family",
+        "ios:family"
       ],
-      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+      "nota": "Item da lista adult.deleteFamilyItems (web: montada em texts.ts; iOS: em MemberView)."
     },
     "adult.deleteFamilyDeletedNoDependents": {
       "en-US": "The invites and all of the family's data are deleted.",
       "pt-BR": "São excluídos os convites e todos os dados da família.",
       "destinos": [
-        "web:family"
+        "web:family",
+        "ios:family"
       ],
-      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+      "nota": "Item da lista adult.deleteFamilyItems (web: montada em texts.ts; iOS: em MemberView)."
     },
     "adult.deleteFamilyCantUndo": {
       "en-US": "This can't be undone.",
       "pt-BR": "Não dá para desfazer.",
       "destinos": [
-        "web:family"
+        "web:family",
+        "ios:family"
       ],
-      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+      "nota": "Item da lista adult.deleteFamilyItems (web: montada em texts.ts; iOS: em MemberView)."
     },
     "dependent.meta": {
       "en-US": "Minor · managed by you",

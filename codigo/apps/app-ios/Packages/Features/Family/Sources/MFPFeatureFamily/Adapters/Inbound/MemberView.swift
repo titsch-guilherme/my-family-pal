@@ -72,6 +72,17 @@ struct MemberView: View {
         return layout { buttons() }.environment(\.mfpInlineButtons, pane)
     }
 
+    /// Consequências de excluir a conta quando a família deixa de existir, como no PerfilAdulto
+    /// (`confirmarExcluirContaUnico`/`UltimoAdmin`): quem perde o acesso e o que é excluído, em itens separados.
+    private func deleteFamilyItems(_ data: FamilyData, familyName: String, memberId: String) -> [String] {
+        let adults = FamilyRules.activeAdults(data.members).filter { $0.memberId != memberId }.map(\.displayName)
+        let dependents = data.members.filter { $0.kind == .dependent }.map(\.displayName)
+        return [T.adultDeleteFamilyItem1(familyName),
+                adults.isEmpty ? T.adultDeleteFamilyPendingInvites : T.adultDeleteFamilyLosingAccess(adults.joined(separator: ", ")),
+                dependents.isEmpty ? T.adultDeleteFamilyDeletedNoDependents : T.adultDeleteFamilyDeleted(dependents.joined(separator: ", ")),
+                T.adultDeleteFamilyCantUndo]
+    }
+
     private func back() { if let onClose { onClose() } else { dismiss() } }
 
     private var title: String {
@@ -146,7 +157,7 @@ struct MemberView: View {
                 MfpButton(T.adultDeleteAccount, variant: .danger, busy: model.busy) {
                     confirm = onlyAdmin || onlyAdult
                         ? Confirm(title: T.adultDeleteFamilyTitle, confirm: T.adultDeleteFamilyConfirm,
-                                  items: [T.adultDeleteFamilyItem1(familyName), T.adultDeleteFamilyItem2, T.adultDeleteItem4], destructive: true,
+                                  items: deleteFamilyItems(c.data, familyName: familyName, memberId: m.memberId), destructive: true,
                                   action: { await model.deleteAccount() })
                         : Confirm(title: T.adultDeleteTitle, confirm: T.adultDeleteConfirm,
                                   items: [T.adultDeleteItem1, T.adultDeleteItem2, T.adultDeleteItem3, T.adultDeleteItem4], destructive: true,

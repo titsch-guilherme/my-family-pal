@@ -8,7 +8,8 @@ import SwiftUI
 struct FamilyListView: View {
     @State var model: FamilyListModel
     let navigator: any Navigator
-    @State private var renaming = false
+    /// Diálogo "Nome da família" aberto (testes de captura podem abrir já aberto).
+    @State var renaming = false
 
     var body: some View {
         Group {

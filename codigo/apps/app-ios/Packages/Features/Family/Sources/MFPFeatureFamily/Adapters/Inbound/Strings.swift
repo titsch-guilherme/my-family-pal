@@ -156,11 +156,15 @@ enum T {
     static var adultDeleteConfirm: String { pick("Excluir minha conta", "Delete my account") }
     static var adultDeleteFamilyTitle: String { pick("Excluir sua conta e a família?", "Delete your account and the family?") }
     static func adultDeleteFamilyItem1(_ family: String) -> String { pick("Você é o único administrador ou o único adulto ativo: a \(family) deixa de existir.", "You're the only admin or the only active adult: \(family) will no longer exist.") }
-    static var adultDeleteFamilyItem2: String { pick("Os convites pendentes deixam de funcionar e todos os dados da família são excluídos.", "Pending invites stop working and all of the family's data is deleted.") }
     static var adultDeleteFamilyConfirm: String { pick("Excluir conta e família", "Delete account and family") }
     static var adultReauthTitle: String { pick("Confirme que é você", "Confirm it's you") }
     static var adultReauthBody: String { pick("Por segurança, entre de novo com a sua conta Google e repita a exclusão logo em seguida.", "For security, sign in again with your Google account and repeat the deletion right after.") }
     static var adultReauthConfirm: String { pick("Entrar de novo", "Sign in again") }
+    static func adultDeleteFamilyLosingAccess(_ adults: String) -> String { pick("Perdem o acesso: \(adults). Os convites pendentes deixam de funcionar.", "Losing access: \(adults). Pending invites stop working.") }
+    static var adultDeleteFamilyPendingInvites: String { pick("Os convites pendentes deixam de funcionar.", "Pending invites stop working.") }
+    static func adultDeleteFamilyDeleted(_ dependents: String) -> String { pick("São excluídos: \(dependents), os convites e todos os dados da família.", "Deleted: \(dependents), the invites and all of the family's data.") }
+    static var adultDeleteFamilyDeletedNoDependents: String { pick("São excluídos os convites e todos os dados da família.", "The invites and all of the family's data are deleted.") }
+    static var adultDeleteFamilyCantUndo: String { pick("Não dá para desfazer.", "This can't be undone.") }
     static var dependentMeta: String { pick("Menor de idade · gerenciado por você", "Minor · managed by you") }
     static var dependentMetaOther: String { pick("Menor de idade", "Minor") }
     static var dependentControlTitle: String { pick("Você controla tudo", "You're in control") }

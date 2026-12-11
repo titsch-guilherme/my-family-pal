@@ -394,13 +394,44 @@ extension View {
 
 public struct MfpDialogToken: Identifiable { public let id = 0 }
 
+/// Onde desenhar os diálogos em vez do `fullScreenCover` (que o snapshot não captura): só nos testes de captura, que
+/// põem `content` sobre a tela inteira (barras e rail incluídos, como a cobertura no aparelho). O app não o usa.
+@MainActor @Observable public final class MfpDialogHost {
+    public private(set) var content: AnyView?
+    /// Quem pôs o diálogo atual: um presenter fechado só limpa o que é seu (há vários na mesma tela).
+    private var owner: UUID?
+    public init() {}
+    func show(_ view: AnyView, by id: UUID) { content = view; owner = id }
+    func hide(by id: UUID) { if owner == id { content = nil; owner = nil } }
+}
+
+public extension EnvironmentValues {
+    @Entry var mfpDialogHost: MfpDialogHost? = nil
+}
+
 private struct MfpDialogPresenter<Item: Identifiable, Dialog: View>: ViewModifier {
     @Binding var item: Item?
     let dialog: (Item) -> Dialog
     @State private var shown = false
+    @Environment(\.mfpDialogHost) private var host
+    @State private var hostId = UUID()
 
     func body(content: Content) -> some View {
         #if os(iOS)
+        if let host {
+            content.onChange(of: item != nil, initial: true) { _, present in
+                if present, let item { host.show(AnyView(dialog(item)), by: hostId) } else { host.hide(by: hostId) }
+            }
+        } else {
+            covered(content)
+        }
+        #else
+        content.overlay { if let item { dialog(item) } }
+        #endif
+    }
+
+    #if os(iOS)
+    private func covered(_ content: Content) -> some View {
         content
             .fullScreenCover(isPresented: Binding(get: { shown }, set: { if !$0 { item = nil } })) {
                 if let item { FadeIn { dialog(item) }.presentationBackground(.clear) }
@@ -411,10 +442,8 @@ private struct MfpDialogPresenter<Item: Identifiable, Dialog: View>: ViewModifie
                 t.disablesAnimations = true
                 withTransaction(t) { shown = present }
             }
-        #else
-        content.overlay { if let item { dialog(item) } }
-        #endif
     }
+    #endif
 }
 
 private struct FadeIn<Inner: View>: View {
