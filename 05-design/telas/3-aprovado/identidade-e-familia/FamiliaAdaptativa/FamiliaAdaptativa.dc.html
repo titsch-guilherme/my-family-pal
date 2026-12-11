@@ -228,7 +228,7 @@ class Component extends DCLogic {
       { id: 'marina', init: 'M', tone: 2, name: 'Marina', meta: 'Conta Google · Membro', ...ok,
         detail: { title: 'Marina', facts: [{ k: 'Papel', v: 'Membro' }, { k: 'Status', v: 'Ativo' }],
           actions: [btn('mfp-button--secondary', 'Tornar administrador', '../PerfilAdulto/PerfilAdulto.dc.html?state=confirmarPromover'), btn('mfp-button--danger', 'Remover da família', '../PerfilAdulto/PerfilAdulto.dc.html?state=confirmarRemover')],
-          privacy: 'Metas, objetivos, progresso e treinos de Marina não aparecem para outros adultos.' } },
+          privacy: 'Os adultos da família veem e editam as informações uns dos outros, inclusive medidas. Perfis de dependentes ficam com os responsáveis.' } },
       { id: 'pedro', init: 'P', tone: 3, name: 'Pedro', meta: 'Convite compartilhado · aguardando', ...wait,
         detail: { title: 'Pedro', facts: [{ k: 'Situação', v: 'Vale até 13 de dezembro' }, { k: 'Link', v: 'enviado no convite (por segurança, não fica guardado)' }],
           actions: [btn('mfp-button--primary', 'Compartilhar convite', '../Compartilhar/Compartilhar.dc.html?state=nativo'), btn('mfp-button--outline', 'Corrigir nome', '../MembroPendente/MembroPendente.dc.html?state=corrigirNome'), btn('mfp-button--danger', 'Cancelar convite', '../MembroPendente/MembroPendente.dc.html?state=cancelar')] } },
