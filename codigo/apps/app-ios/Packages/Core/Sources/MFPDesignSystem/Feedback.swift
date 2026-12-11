@@ -47,8 +47,8 @@ public struct MfpBanner<Actions: View>: View {
                     .foregroundStyle(tone.foreground).padding(.top, 1).accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 2) {
-                if let title { Text(title).font(MfpFont.button).foregroundStyle(tone.foreground) }
-                Text(styledMessage).font(MfpFont.bodySm).lineSpacing(3).foregroundStyle(MfpColor.textPrimary)
+                if let title { Text(title).font(MfpFont.button).foregroundStyle(tone.foreground).mfpLineHeight(1.4, size: 15) }
+                Text(styledMessage).font(MfpFont.bodySm).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.5, size: 14)
                 if Actions.self != EmptyView.self { HStack(spacing: MfpSpace.s2) { actions }.padding(.top, 10) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

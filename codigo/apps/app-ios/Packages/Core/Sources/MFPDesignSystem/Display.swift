@@ -224,7 +224,9 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
                         .foregroundStyle(MfpColor.textSecondary)
                 }
             }
-            Spacer(minLength: 0)
+            // mfp-list-item__content é flex: 1 (sem espaçador): só dois vãos de 12 pt na linha, como no CSS. Um Spacer
+            // aqui somava um terceiro vão e quebrava metas que cabem no protótipo ("Conta Google · Administrador").
+            .frame(maxWidth: .infinity, alignment: .leading)
             HStack(spacing: MfpSpace.s2) {
                 trailing
                 if chevron { MfpChevron().foregroundStyle(MfpColor.textSecondary) }

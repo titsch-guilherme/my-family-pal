@@ -83,7 +83,8 @@ struct AddMemberView: View {
     @State private var share: ShareRequest?
 
     var body: some View {
-        MfpScreen(maxWidth: 560, spacing: MfpSpace.s5) {
+        // mfp-screen__body--form: 560 de largura máxima contando o recuo de 24 dos dois lados, centrado (512 de conteúdo).
+        MfpScreen(maxWidth: 512, spacing: MfpSpace.s5) {
             if model.actionError != nil {
                 MfpBanner(model.dependent ? T.addErrorDependent : T.addErrorAdult, tone: .danger)
             }

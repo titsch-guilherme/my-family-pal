@@ -136,6 +136,9 @@ public enum MfpFont {
     public static var meta: Font { sans(13, .footnote) }
     public static var badge: Font { sans(12, .caption, .bold) }
 
+    /// Altura de linha natural da DM Sans (ascendente 992 + descendente 310, sem lineGap, em 1000 unidades).
+    public static let sansNaturalLineHeight: CGFloat = 1.302
+
     /// DM Sans no tamanho do token, escalado pelo estilo de texto (pesos empacotados: 400, 500 e 700).
     public static func sans(_ size: CGFloat, _ style: Font.TextStyle, _ weight: Font.Weight = .regular) -> Font {
         if registered {
@@ -189,5 +192,14 @@ public enum MfpFont {
         #else
         return size
         #endif
+    }
+}
+
+public extension View {
+    /// `line-height` do CSS para um texto em DM Sans de `size` pt: o espaço a mais vai entre as linhas e, pela metade,
+    /// em cima e embaixo da primeira e da última (a meia entrelinha do navegador), que o `lineSpacing` sozinho não põe.
+    func mfpLineHeight(_ ratio: CGFloat, size: CGFloat) -> some View {
+        let extra = max(0, size * (ratio - MfpFont.sansNaturalLineHeight))
+        return lineSpacing(extra).padding(.vertical, extra / 2)
     }
 }
