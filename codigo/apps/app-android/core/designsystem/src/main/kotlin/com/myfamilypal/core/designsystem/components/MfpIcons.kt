@@ -59,11 +59,11 @@ object MfpGlyphs {
     val Edit: ImageVector by lazy { mfpStrokeIcon("Edit", "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z") }
     /** Plus of "Adicionar membro" (2.2 stroke). */
     val Add: ImageVector by lazy { mfpStrokeIcon("Add", "M12 5v14M5 12h14", 2.2f) }
-    /** Person (choose a member, profile). */
+    /** Arrows and handle of Personalizar navegação (reorder). */
     val ArrowUp: ImageVector by lazy { mfpStrokeIcon("ArrowUp", "M12 19V5M5 12l7-7 7 7", 2f) }
     val ArrowDown: ImageVector by lazy { mfpStrokeIcon("ArrowDown", "M12 5v14M19 12l-7 7-7-7", 2f) }
     val DragHandle: ImageVector by lazy { mfpStrokeIcon("DragHandle", "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01", 2f) }
-
+    /** Person (choose a member, profile). */
     val Person: ImageVector by lazy { mfpStrokeIcon("Person", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6") }
 }
 

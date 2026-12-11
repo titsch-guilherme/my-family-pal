@@ -98,6 +98,7 @@ fun MfpApp(
     val badges by MfpDestinationBadges.badges.collectAsStateWithLifecycle()
     var moreOpen by remember { mutableStateOf(false) }
 
+    @Composable
     fun item(d: MfpDestination): MfpNavDestination {
         val look = TopLevelDestination.of(d)
         val badge = badges[d]

@@ -41,7 +41,7 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpIconButton
-import com.myfamilypal.core.designsystem.components.MfpIcons
+import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpListItemIcon
 import com.myfamilypal.core.designsystem.components.MfpTopBar
@@ -114,8 +114,8 @@ internal fun CustomizeNavigationScreen(store: NavigationOrderStore?, onBack: () 
                                     }
                                 },
                             trailing = if (fixed) null else ({
-                                MfpIconButton(MfpIcons.ArrowUp, upLabel, { move(d, -1) }, enabled = index > 1)
-                                MfpIconButton(MfpIcons.ArrowDown, downLabel, { move(d, 1) }, enabled = index < draft.lastIndex)
+                                MfpIconButton(MfpGlyphs.ArrowUp, upLabel, { move(d, -1) }, enabled = index > 1)
+                                MfpIconButton(MfpGlyphs.ArrowDown, downLabel, { move(d, 1) }, enabled = index < draft.lastIndex)
                                 Box(
                                     Modifier.size(44.dp).pointerInput(d) {
                                         detectVerticalDragGestures(
@@ -130,7 +130,7 @@ internal fun CustomizeNavigationScreen(store: NavigationOrderStore?, onBack: () 
                                         }
                                     },
                                     contentAlignment = Alignment.Center,
-                                ) { Icon(MfpIcons.DragHandle, contentDescription = null, tint = c.textSecondary) }
+                                ) { Icon(MfpGlyphs.DragHandle, contentDescription = null, tint = c.textSecondary) }
                             }),
                         )
                     }
