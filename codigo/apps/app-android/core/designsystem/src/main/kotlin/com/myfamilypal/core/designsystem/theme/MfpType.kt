@@ -10,6 +10,7 @@ import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextMotion
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -32,6 +33,7 @@ private fun style(family: FontFamily, size: Int, lineHeight: Double, weight: Int
     lineHeight = (size * lineHeight).sp,
     fontWeight = FontWeight(weight),
     lineHeightStyle = CssLineHeight,
+    textMotion = TextMotion.Animated,
 )
 
 /**

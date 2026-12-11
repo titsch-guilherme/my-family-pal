@@ -249,9 +249,9 @@ private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confir
     // Who loses access (the other active adults) and what is deleted (the dependents' profiles), one item each,
     // as in PerfilAdulto · confirmarExcluirContaUltimoAdmin.
     val losing = c.data.members.filter { it.kind == MemberKind.Adult && it.status == MemberStatus.Active && it.memberId != m.memberId }
-        .map { stringResource(R.string.adult_delete_family_adult_name, it.displayName) }
+        .map { it.displayName }
     val deleted = c.data.members.filter { it.kind == MemberKind.Dependent }
-        .map { stringResource(R.string.adult_delete_family_dependent_profile, it.displayName) }
+        .map { it.displayName }
     val deleteFamily = Confirm(
         stringResource(R.string.adult_delete_family_title),
         stringResource(R.string.adult_delete_family_confirm),

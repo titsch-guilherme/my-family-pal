@@ -2598,28 +2598,6 @@
       ],
       "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
     },
-    "adult.deleteFamilyAdultName": {
-      "en-US": "{name} (adult)",
-      "pt-BR": "{name} (adulta)",
-      "parametros": [
-        "name"
-      ],
-      "destinos": [
-        "android:family"
-      ],
-      "nota": "Cada adulto que perde o acesso em adult.deleteFamilyLosingAccess (PerfilAdulto · confirmarExcluirContaUltimoAdmin); \"adulta\" concorda com \"pessoa\"."
-    },
-    "adult.deleteFamilyDependentProfile": {
-      "en-US": "{name}'s profile (dependent)",
-      "pt-BR": "o perfil de {name} (dependente)",
-      "parametros": [
-        "name"
-      ],
-      "destinos": [
-        "android:family"
-      ],
-      "nota": "Cada dependente excluído em adult.deleteFamilyDeleted (PerfilAdulto · confirmarExcluirContaUltimoAdmin)."
-    },
     "dependent.meta": {
       "en-US": "Minor · managed by you",
       "pt-BR": "Menor de idade · gerenciado por você",
