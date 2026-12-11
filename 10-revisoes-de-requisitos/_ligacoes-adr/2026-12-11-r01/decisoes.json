@@ -1,0 +1,323 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "_ligacoes-adr",
+  "rodada": "2026-12-11-r01",
+  "gerado_em": "2026-12-11T11:16:22",
+  "exportado_em": "2026-12-11T16:23:59.523Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "LIG:RF-APP-NAV-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ed2ede14b431429b",
+      "tipo": "LIG",
+      "id": "RF-APP-NAV-006",
+      "titulo": "Selo de atenção num destino"
+    },
+    "LIG:RF-APP-NAV-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "62983424ea3c1120",
+      "tipo": "LIG",
+      "id": "RF-APP-NAV-008",
+      "titulo": "Mesma navegação para o dependente"
+    },
+    "LIG:RF-IDF-MEMBRO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "db36e05910148fbb",
+      "tipo": "LIG",
+      "id": "RF-IDF-MEMBRO-007",
+      "titulo": "Converter perfil de dependente em adulto"
+    },
+    "LIG:RF-ALI-CARDAPIO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "960ee9a2411b0c66",
+      "tipo": "LIG",
+      "id": "RF-ALI-CARDAPIO-009",
+      "titulo": "Avisos quando não é possível atender as metas"
+    },
+    "LIG:RF-SAU-EXECUCAO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ba38f55053136f82",
+      "tipo": "LIG",
+      "id": "RF-SAU-EXECUCAO-004",
+      "titulo": "Timer de descanso"
+    },
+    "LIG:RF-SAU-EXECUCAO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7bb66cc380913e72",
+      "tipo": "LIG",
+      "id": "RF-SAU-EXECUCAO-005",
+      "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão"
+    },
+    "LIG:RF-SAU-PROGRESSO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "40bfbaa618d38e9f",
+      "tipo": "LIG",
+      "id": "RF-SAU-PROGRESSO-005",
+      "titulo": "Registrar medida sem objetivo"
+    },
+    "LIG:RF-SAU-PROGRESSO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fe3019d3f5f9799b",
+      "tipo": "LIG",
+      "id": "RF-SAU-PROGRESSO-008",
+      "titulo": "Gordura corporal estimada pelas dobras"
+    },
+    "LIG:RF-LND-COOKIES-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "20d29ef16ddd1f54",
+      "tipo": "LIG",
+      "id": "RF-LND-COOKIES-006",
+      "titulo": "Landing completa sem consentimento"
+    },
+    "LIG:RF-LND-LEGAL-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "949a4076f47e3e16",
+      "tipo": "LIG",
+      "id": "RF-LND-LEGAL-001",
+      "titulo": "Política de privacidade pública"
+    },
+    "LIG:RF-LND-LEGAL-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "477ce034d08b56b7",
+      "tipo": "LIG",
+      "id": "RF-LND-LEGAL-002",
+      "titulo": "Termos de uso públicos"
+    },
+    "LIG:RF-LND-LEGAL-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "50730f2c89001436",
+      "tipo": "LIG",
+      "id": "RF-LND-LEGAL-003",
+      "titulo": "Versão e data de vigência dos textos legais"
+    },
+    "LIG:RF-LND-IDIOMA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e729c62d09979cc5",
+      "tipo": "LIG",
+      "id": "RF-LND-IDIOMA-001",
+      "titulo": "Todo o conteúdo em en-US e pt-BR"
+    },
+    "LIG:RF-LND-IDIOMA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5ff2789c81009abe",
+      "tipo": "LIG",
+      "id": "RF-LND-IDIOMA-002",
+      "titulo": "Idioma da primeira visita"
+    },
+    "LIG:RF-LND-IDIOMA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a3e966a8e67fb75e",
+      "tipo": "LIG",
+      "id": "RF-LND-IDIOMA-003",
+      "titulo": "Trocar o idioma na mesma página"
+    },
+    "LIG:RF-LND-IDIOMA-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4b5b9bdbb6472bee",
+      "tipo": "LIG",
+      "id": "RF-LND-IDIOMA-005",
+      "titulo": "Idioma levado ao app"
+    },
+    "LIG:RF-LND-IDIOMA-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "40181cfc4329da09",
+      "tipo": "LIG",
+      "id": "RF-LND-IDIOMA-006",
+      "titulo": "Selos das lojas e formatos por idioma"
+    },
+    "LIG:RF-LND-INICIO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "85d6197dee3491ca",
+      "tipo": "LIG",
+      "id": "RF-LND-INICIO-004",
+      "titulo": "Como funciona em 3 passos"
+    },
+    "LIG:RF-LND-INICIO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "22d15812b1d748d7",
+      "tipo": "LIG",
+      "id": "RF-LND-INICIO-005",
+      "titulo": "Módulos do produto"
+    },
+    "LIG:RF-LND-INICIO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4a957536f5c51634",
+      "tipo": "LIG",
+      "id": "RF-LND-INICIO-007",
+      "titulo": "Privacidade e dependentes"
+    },
+    "LIG:RF-LND-INICIO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8e729de606a4212b",
+      "tipo": "LIG",
+      "id": "RF-LND-INICIO-008",
+      "titulo": "Em breve: módulos futuros"
+    },
+    "LIG:RF-LND-INICIO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c0bc0ec1ec66a0dd",
+      "tipo": "LIG",
+      "id": "RF-LND-INICIO-009",
+      "titulo": "Perguntas frequentes"
+    },
+    "LIG:RF-LND-INICIO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "12cebd3753e1cda4",
+      "tipo": "LIG",
+      "id": "RF-LND-INICIO-010",
+      "titulo": "Chamada final"
+    },
+    "LIG:RF-LND-INICIO-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "08f0c3169224e1ee",
+      "tipo": "LIG",
+      "id": "RF-LND-INICIO-011",
+      "titulo": "Rodapé"
+    },
+    "LIG:RF-LND-RECURSOS-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2df468aa30bc747a",
+      "tipo": "LIG",
+      "id": "RF-LND-RECURSOS-002",
+      "titulo": "Seção Família e convites"
+    },
+    "LIG:RF-LND-RECURSOS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c5d9051912dc945e",
+      "tipo": "LIG",
+      "id": "RF-LND-RECURSOS-003",
+      "titulo": "Seção Alimentação"
+    },
+    "LIG:RF-LND-RECURSOS-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "40751b0b4818c022",
+      "tipo": "LIG",
+      "id": "RF-LND-RECURSOS-004",
+      "titulo": "Seção Saúde e exercícios"
+    },
+    "LIG:RF-LND-RECURSOS-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ab0d0c09866a44d3",
+      "tipo": "LIG",
+      "id": "RF-LND-RECURSOS-006",
+      "titulo": "Chamada para obter o app no fim da página"
+    },
+    "LIG:RF-INI-ATALHO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "31f7a4d7d660af81",
+      "tipo": "LIG",
+      "id": "RF-INI-ATALHO-001",
+      "titulo": "Atalhos no Início"
+    },
+    "LIG:RF-INI-ATALHO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "acfc1609ec834464",
+      "tipo": "LIG",
+      "id": "RF-INI-ATALHO-003",
+      "titulo": "Atalhos padrão"
+    },
+    "LIG:RF-INI-PASSOS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f604d93d63c37fdf",
+      "tipo": "LIG",
+      "id": "RF-INI-PASSOS-001",
+      "titulo": "Sugerir os primeiros passos"
+    },
+    "LIG:RF-INI-PASSOS-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ac78b0c0fe101ef6",
+      "tipo": "LIG",
+      "id": "RF-INI-PASSOS-002",
+      "titulo": "Passo feito some da lista"
+    },
+    "LIG:RF-INI-PASSOS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2330dd288f461776",
+      "tipo": "LIG",
+      "id": "RF-INI-PASSOS-003",
+      "titulo": "Dispensar os primeiros passos"
+    },
+    "LIG:RF-INI-RESUMO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "67e92450284fa93d",
+      "tipo": "LIG",
+      "id": "RF-INI-RESUMO-001",
+      "titulo": "Saudação com o nome e a data"
+    },
+    "LIG:RF-INI-RESUMO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "571c058a24e03d9c",
+      "tipo": "LIG",
+      "id": "RF-INI-RESUMO-002",
+      "titulo": "Pilha de avisos que pedem ação"
+    },
+    "LIG:RF-INI-RESUMO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ad38895d9512fdf6",
+      "tipo": "LIG",
+      "id": "RF-INI-RESUMO-003",
+      "titulo": "Próxima refeição da família"
+    },
+    "LIG:RF-INI-RESUMO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3aa90b6ee41fac07",
+      "tipo": "LIG",
+      "id": "RF-INI-RESUMO-004",
+      "titulo": "Próximo treino de quem está usando"
+    },
+    "LIG:RF-INI-RESUMO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7019ee2cb9c61404",
+      "tipo": "LIG",
+      "id": "RF-INI-RESUMO-005",
+      "titulo": "Atalho para o assistente"
+    },
+    "LIG:RF-INI-RESUMO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6f7f13d317580f70",
+      "tipo": "LIG",
+      "id": "RF-INI-RESUMO-006",
+      "titulo": "Sem módulos \"em breve\" no app"
+    }
+  }
+}

@@ -883,6 +883,9 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         rf["adrs"] = adrs
         if not mtz:
             ck("Arquitetura", "adr", "ADRs aprovados", NA)
+        elif not adrs and mtz.get("adr", "").strip().lower().startswith("n/a ("):
+            # "n/a (decidido em …)": decisão registrada de que nenhum ADR se aplica ao RF
+            ck("Arquitetura", "adr", "ADRs aprovados", NA, mtz["adr"].strip())
         elif not adrs:
             ck("Arquitetura", "adr", "ADRs aprovados", AVISO, "Nenhum ADR na matriz.")
         else:

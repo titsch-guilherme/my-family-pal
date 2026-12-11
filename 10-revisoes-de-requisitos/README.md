@@ -71,7 +71,7 @@ Sem nenhuma verificação em **falta** (os avisos não bloqueiam). Critérios do
 | | Componentes aprovados | Componente de alguma tela fora de `3-aprovado/` |
 | | Layouts por tamanho de tela | Alguma tela do RF não declara, na linha "Tamanhos de tela" do README, os quatro tamanhos de referência (`compact` celular, `medium` foldable, `expanded` tablet, `large` web; [`adaptatividade.md` §3.6](../05-design/design-system/adaptatividade.md)) |
 
-Avisos: RF sem regra de negócio, não citado no uso via assistente, RNF não encontrado, fluxo ausente ou não aprovado.
+Avisos: RF sem regra de negócio, não citado no uso via assistente, RNF não encontrado, fluxo ausente ou não aprovado, RF sem ADR na matriz. Quando ficou decidido que nenhum ADR se aplica ao RF, a coluna ADR da matriz traz `n/a (decidido em AAAA-MM-DD, <rodada>)` e a verificação fica como "não se aplica", sem aviso (rodadas de ligação RF → ADR em [`_ligacoes-adr/`](_ligacoes-adr/), geradas por `_ligacoes-adr/_ferramentas/gerar.py`).
 
 ## Ciclo de uma rodada de revisão
 
