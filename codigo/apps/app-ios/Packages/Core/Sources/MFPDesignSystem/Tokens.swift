@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreText
 #if canImport(UIKit)
 import UIKit
 #endif
@@ -116,9 +117,9 @@ public enum MfpRadius {
     public static let xl: CGFloat = 28
 }
 
-/// Tipografia: DM Sans (texto) e Fraunces (títulos), escalando com Dynamic Type.
-/// Enquanto as fontes da marca (ADR-0029) não estão no bundle, cai para a fonte do sistema no mesmo tamanho e peso
-/// (um `Font.custom` de família ausente perde o peso: títulos e rótulos sairiam regulares) e para uma serifada nos títulos.
+/// Tipografia: DM Sans (texto) e Fraunces (títulos), escalando com Dynamic Type. As fontes da marca vêm no pacote
+/// (ADR-0029: DM Sans 400/500/700 e Fraunces 600, as mesmas instâncias dos protótipos; licença OFL ao lado) e são
+/// registradas no primeiro uso. Se o registro falhar, cai para a fonte do sistema no mesmo tamanho e peso.
 public enum MfpFont {
     public static var display: Font { serif(38, .largeTitle) }
     public static var h1: Font { serif(28, .title) }
@@ -135,25 +136,39 @@ public enum MfpFont {
     public static var meta: Font { sans(13, .footnote) }
     public static var badge: Font { sans(12, .caption, .bold) }
 
-    /// DM Sans no tamanho do token, escalado pelo estilo de texto.
+    /// DM Sans no tamanho do token, escalado pelo estilo de texto (pesos empacotados: 400, 500 e 700).
     public static func sans(_ size: CGFloat, _ style: Font.TextStyle, _ weight: Font.Weight = .regular) -> Font {
-        if available("DM Sans") { return Font.custom("DM Sans", size: size, relativeTo: style).weight(weight) }
+        if registered {
+            let name = switch weight {
+            case .regular, .light, .thin, .ultraLight: "DMSans-Regular"
+            case .medium: "DMSans-Medium"
+            default: "DMSans-Bold"
+            }
+            return Font.custom(name, size: size, relativeTo: style)
+        }
         return Font.system(size: scaled(size, style), weight: weight)
     }
 
-    /// Fraunces semibold no tamanho do token, escalado pelo estilo de texto.
+    /// Fraunces 600 no tamanho do token, escalado pelo estilo de texto.
     public static func serif(_ size: CGFloat, _ style: Font.TextStyle) -> Font {
-        if available("Fraunces") { return Font.custom("Fraunces", size: size, relativeTo: style).weight(.semibold) }
+        if registered { return Font.custom("Fraunces-SemiBold", size: size, relativeTo: style) }
         return Font.system(size: scaled(size, style), weight: .semibold, design: .serif)
     }
 
-    private static func available(_ family: String) -> Bool {
-        #if canImport(UIKit)
-        return !UIFont.fontNames(forFamilyName: family).isEmpty
-        #else
-        return false
-        #endif
-    }
+    /// Registers the bundled fonts once, for this process.
+    private static let registered: Bool = {
+        guard let urls = Bundle.module.urls(forResourcesWithExtension: "ttf", subdirectory: "Fonts"), !urls.isEmpty else { return false }
+        var ok = true
+        for url in urls {
+            var error: Unmanaged<CFError>?
+            if !CTFontManagerRegisterFontsForURL(url as CFURL, .process, &error) {
+                // Already registered (another bundle or a second process start) still counts as available.
+                let code = (error?.takeRetainedValue()).map { CFErrorGetCode($0) } ?? 0
+                if code != CTFontManagerError.alreadyRegistered.rawValue { ok = false }
+            }
+        }
+        return ok
+    }()
 
     private static func scaled(_ size: CGFloat, _ style: Font.TextStyle) -> CGFloat {
         #if canImport(UIKit)
