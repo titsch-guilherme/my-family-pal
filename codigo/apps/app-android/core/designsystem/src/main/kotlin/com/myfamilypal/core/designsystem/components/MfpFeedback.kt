@@ -1,5 +1,6 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.ui.text.input.VisualTransformation
@@ -156,13 +157,15 @@ fun MfpCheckbox(
     error: String? = null,
     enabled: Boolean = true,
 ) {
+    // Como no web: marcar a caixa tira o foco do campo de texto (o clique foca o checkbox).
+    val focus = LocalFocusManager.current
     val c = MfpTheme.colors
     Column(modifier.fillMaxWidth()) {
         Row(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 44.dp)
-                .toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange)
+                .toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = { focus.clearFocus(); onCheckedChange(it) })
                 .semantics { if (error != null) error(error) },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -184,6 +187,8 @@ fun MfpCheckboxCard(
     description: String? = null,
     enabled: Boolean = true,
 ) {
+    // Como no web: marcar a caixa tira o foco do campo de texto (o clique foca o checkbox).
+    val focus = LocalFocusManager.current
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
     // mfp-checkbox--card: 64 dp, padding 10/16 inside a 1.5 dp border (action-primary-bg when checked), 12 apart.
@@ -193,7 +198,7 @@ fun MfpCheckboxCard(
             .heightIn(min = 64.dp)
             .background(c.bgSurface, shape)
             .border(1.5.dp, if (checked) c.actionPrimaryBg else c.borderDefault, shape)
-            .toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange)
+            .toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = { focus.clearFocus(); onCheckedChange(it) })
             .padding(horizontal = 17.5.dp, vertical = 11.5.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),

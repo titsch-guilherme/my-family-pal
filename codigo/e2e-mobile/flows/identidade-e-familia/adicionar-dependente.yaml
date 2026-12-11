@@ -11,7 +11,7 @@ tags:
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Adicionar membro"
 - tapOn: "Como a família vai ver"
-- inputText: "Teo"
+- inputText: "Lia"   # o nome do protótipo (o fluxo não envia; a Lia da semente não entra nas asserções)
 - hideKeyboard
 - tapOn: "É dependente.*"   # no iOS o rótulo acessível do toggle inclui a descrição
 - waitForAnimationToEnd
