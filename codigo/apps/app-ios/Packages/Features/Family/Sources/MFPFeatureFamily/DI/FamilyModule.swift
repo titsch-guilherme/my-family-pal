@@ -25,7 +25,8 @@ public final class FamilyModule {
     /// Mesma família semente do web-app e do Android (dev sem serviço). `persona` (testes E2E, ADR-0044): `admin`
     /// (padrão, Guilherme logado) ou `nova` (usuário ainda sem conta registrada e sem família).
     public static func fake(session: any SessionProvider, environment: AppEnvironment, persona: String = "admin") -> FamilyModule {
-        FamilyModule(gateway: FakeFamilyGateway(currentUserId: persona == "nova" ? FakeFamilyGateway.personaNova : "u-guilherme"), session: session, environment: environment)
+        FamilyModule(gateway: FakeFamilyGateway(currentUserId: persona == "nova" ? FakeFamilyGateway.personaNova : "u-guilherme",
+                                         now: FakeFamilyGateway.prototypeClock()), session: session, environment: environment)
     }
 
     /// Aba Família: lista e, na pilha, perfis de membro e "Adicionar membro" (`path` vem do app); a partir de 840 pt de

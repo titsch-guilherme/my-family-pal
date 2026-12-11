@@ -7,7 +7,8 @@ import Testing
 /// Mesma família semente do web-app e do Android.
 @MainActor
 struct World {
-    nonisolated static let now = Date(timeIntervalSince1970: 1_796_817_600) // 2026-12-09T12:00:00Z
+    // O "hoje" dos protótipos aprovados (8 de dezembro de 2026, meio-dia em Brasília), como o app sem serviço.
+    nonisolated static let now = Date(timeIntervalSince1970: 1_796_742_000) // 2026-12-08T15:00:00Z
     let gateway: FakeFamilyGateway
     let useCases: FamilyUseCases
     let flash = FamilyFlash()
