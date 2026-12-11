@@ -7,7 +7,8 @@ private typealias Destination = MFPNavigation.Tab
 /// Moldura do app com a navegação principal do protótipo aprovado (00-compartilhado, navegacao-principal,
 /// RF-APP-NAV-*): TabBar em `compact` (< 600 pt), rail em `medium`/`expanded` e gaveta em `large`/`xlarge` (≥ 1200 pt),
 /// pela largura da janela (ADR-0028), na ordem do membro com "Mais". Cada destino fica montado (estado, pilha e
-/// rascunhos preservados ao trocar, RN-APP-NAV-004); só o atual aparece e recebe toque e VoiceOver.
+/// rascunhos preservados ao trocar, RN-APP-NAV-004) num `TabView` com a barra do sistema escondida; só o atual
+/// aparece e recebe toque e VoiceOver.
 struct RootView: View {
     let dependencies: AppDependencies
     @Bindable var router: AppRouter
@@ -85,34 +86,35 @@ struct RootView: View {
     private var shell: some View {
         GeometryReader { geo in
             let width = geo.size.width
-            HStack(spacing: 0) {
-                if width >= 600 {
-                    let drawer = width >= 1200
-                    MfpNavRail(
-                        items: drawer ? arranged.drawer.map(item) : barItems,
-                        selected: drawer ? router.selectedTab.rawValue : barSelection,
-                        expanded: drawer,
-                        label: AppText.shellMainNavigation,
-                        sections: drawer ? railSections : [],
-                        onSelect: onSelect,
-                        onSelectSection: { section in
-                            if let route = router.selectedTab.sections.first(where: { "\($0)" == section.id }) { router.go(to: route) }
-                        }
-                    )
-                }
-                ZStack {
-                    ForEach(Destination.defaultOrder, id: \.self) { d in
-                        let shown = d == router.selectedTab
-                        destination(d)
-                            .opacity(shown ? 1 : 0)
-                            .allowsHitTesting(shown)
-                            .accessibilityHidden(!shown)
+            VStack(spacing: 0) {
+                HStack(spacing: 0) {
+                    if width >= 600 {
+                        let drawer = width >= 1200
+                        MfpNavRail(
+                            items: drawer ? arranged.drawer.map(item) : barItems,
+                            selected: drawer ? router.selectedTab.rawValue : barSelection,
+                            expanded: drawer,
+                            label: AppText.shellMainNavigation,
+                            sections: drawer ? railSections : [],
+                            onSelect: onSelect,
+                            onSelectSection: { section in
+                                if let route = router.selectedTab.sections.first(where: { "\($0)" == section.id }) { router.go(to: route) }
+                            }
+                        )
                     }
+                    // TabView só como contêiner que mantém cada destino montado e tira os outros do VoiceOver e do toque;
+                    // a barra do sistema fica escondida e a navegação é a TabBar/rail próprios do protótipo.
+                    TabView(selection: $router.selectedTab) {
+                        ForEach(Destination.defaultOrder, id: \.self) { d in
+                            destination(d)
+                                .tag(d)
+                                .toolbar(.hidden, for: .tabBar)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
-            // RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto.
-            .safeAreaInset(edge: .bottom, spacing: 0) {
+                // RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto. Fica abaixo do conteúdo (não
+                // por cima, como um safeAreaInset, que o TabView não repassa às telas: o botão do rodapé ficava sob a barra).
                 if width < 600 && router.atRoot && !keyboardOpen {
                     MfpTabBar(items: barItems, selected: barSelection, label: AppText.shellMainNavigation, onSelect: onSelect)
                 }
