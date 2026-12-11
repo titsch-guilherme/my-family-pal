@@ -26,6 +26,10 @@ public enum MfpGlyph {
     public static let wifiOff = "M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"
     public static let link = "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"
     /// No icon (banners drawn without one).
+    /// Escudo (Banner "Perfil gerenciado por você" do Convite).
+    public static let shield = "M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"
+    /// Compartilhar (seta para cima saindo da caixa): Banner "Convite por link" e botão "Compartilhar convite".
+    public static let share = "M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"
     public static let none = ""
     public static let info = "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 11v5M12 7.5v.5"
     public static let clock = "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 7v5l3 2"

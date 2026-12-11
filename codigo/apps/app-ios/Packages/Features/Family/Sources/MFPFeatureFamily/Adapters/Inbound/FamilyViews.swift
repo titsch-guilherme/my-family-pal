@@ -76,6 +76,8 @@ struct AddMemberView: View {
     @State var model: AddMemberModel
     let legal: LegalLinks
     let onDependentCreated: (String) -> Void
+    /// No painel da lista-detalhe (≥ 840 pt): sem o botão de voltar; fechar o compartilhamento volta para a lista.
+    var onClose: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @State private var share: ShareRequest?
 
@@ -88,11 +90,12 @@ struct AddMemberView: View {
                      maxLength: nameMaxLength, onSubmit: { submit() })
             MfpCheckbox(T.addDependent, isOn: $model.dependent, description: T.addDependentHelp, card: true)
             if model.dependent {
-                MfpBanner(T.addDependentNoteBody, title: T.addDependentNoteTitle)
-                MfpBanner(T.addDependentWarningBody, title: T.addDependentWarningTitle, tone: .warning)
-                Link(T.addPrivacyPolicy, destination: legal.dependents).font(MfpFont.bodySm)
+                MfpBanner(T.addDependentNoteBody, title: T.addDependentNoteTitle, glyph: MfpGlyph.shield)
+                // "Política de privacidade" é link dentro do texto do aviso, como no protótipo.
+                MfpBanner(T.addDependentWarningBody, title: T.addDependentWarningTitle, tone: .warning, glyph: MfpGlyph.warning,
+                          link: (T.addPrivacyPolicy, legal.dependents))
             } else {
-                MfpBanner(T.addAdultNoteBody, title: T.addAdultNoteTitle)
+                MfpBanner(T.addAdultNoteBody, title: T.addAdultNoteTitle, glyph: MfpGlyph.share)
             }
         } dock: {
             MfpActionDock {
@@ -101,9 +104,9 @@ struct AddMemberView: View {
                 .disabled(!model.valid)
             }
         }
-        .mfpTopBar(T.addTitle, backLabel: T.commonBack)
+        .mfpTopBar(T.addTitle, back: onClose == nil, backLabel: T.commonBack)
         .mfpHidesTabBarOnPhone()
-        .sheet(item: $share, onDismiss: { dismiss() }) { ShareInviteSheet(request: $0) }
+        .sheet(item: $share, onDismiss: { if let onClose { onClose() } else { dismiss() } }) { ShareInviteSheet(request: $0) }
     }
 
     /// The main action, from the button or the keyboard's return key (Field, "Envio pelo teclado").
@@ -154,7 +157,7 @@ struct CreateFamilyView: View {
                         Text(T.createHello(first)).font(MfpFont.label).foregroundStyle(MfpColor.textSecondary)
                         Text(T.createTitle).font(MfpFont.h1).foregroundStyle(MfpColor.textPrimary).padding(.top, 6)
                             .accessibilityAddTraits(.isHeader)
-                        Text(T.createLead).font(MfpFont.body).lineSpacing(6).foregroundStyle(MfpColor.textSecondary).padding(.top, 10)
+                        Text(T.createLead).font(MfpFont.body).lineSpacing(4).foregroundStyle(MfpColor.textSecondary).padding(.top, 10)
                     }
                     MfpField(T.createNameLabel, text: $model.name, help: T.createNameHelp, kind: .name, maxLength: nameMaxLength,
                              onSubmit: { if FamilyRules.isValidName(model.name), !model.busy { Task { await model.create() } } })

@@ -186,6 +186,10 @@
       },
       "como_chegar": "Família → membro adulto ativo",
       "design_por_tamanho": {
+        "expanded": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "marina"
+        },
         "large": {
           "tela": "FamiliaAdaptativa",
           "estado": "marina",
@@ -282,6 +286,10 @@
       },
       "como_chegar": "Família → membro pendente (convite válido)",
       "design_por_tamanho": {
+        "expanded": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "pedro"
+        },
         "large": {
           "tela": "FamiliaAdaptativa",
           "estado": "pedro",
@@ -363,6 +371,10 @@
       },
       "como_chegar": "Família → membro pendente com convite expirado",
       "design_por_tamanho": {
+        "expanded": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "ana"
+        },
         "large": {
           "tela": "FamiliaAdaptativa",
           "estado": "ana",
@@ -399,6 +411,10 @@
       },
       "como_chegar": "Família → dependente",
       "design_por_tamanho": {
+        "expanded": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "lia"
+        },
         "large": {
           "tela": "FamiliaAdaptativa",
           "estado": "lia",

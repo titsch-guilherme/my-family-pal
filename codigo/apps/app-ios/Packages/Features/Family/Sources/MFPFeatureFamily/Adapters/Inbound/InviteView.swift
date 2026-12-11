@@ -127,7 +127,7 @@ struct InviteView: View {
                         .foregroundStyle(MfpColor.textPrimary).padding(.top, 6)
                         .accessibilityAddTraits(.isHeader)
                     Text(lead(link ? T.acceptLinkLead(inviter, invited) : T.acceptLead(invited), bold: invited))
-                        .font(MfpFont.body).lineSpacing(6).foregroundStyle(MfpColor.textSecondary).padding(.top, 12)
+                        .font(MfpFont.body).lineSpacing(4).foregroundStyle(MfpColor.textSecondary).padding(.top, 12)
                 }
                 .multilineTextAlignment(.center)
             }

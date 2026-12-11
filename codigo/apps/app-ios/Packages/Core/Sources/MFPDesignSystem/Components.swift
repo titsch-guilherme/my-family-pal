@@ -108,6 +108,7 @@ public struct MfpButton: View {
     let glyph: String?
     let fullWidth: Bool
     let action: () -> Void
+    @Environment(\.mfpInlineButtons) private var inline
 
     public init(_ title: String, variant: MfpButtonVariant = .primary, busy: Bool = false, large: Bool = false,
                 size: MfpButtonSize? = nil, systemImage: String? = nil, glyph: String? = nil, fullWidth: Bool = true,
@@ -126,7 +127,7 @@ public struct MfpButton: View {
                 Text(title)
             }
         }
-        .buttonStyle(MfpButtonStyle(variant, size: size, fullWidth: fullWidth))
+        .buttonStyle(MfpButtonStyle(variant, size: size, fullWidth: fullWidth && !inline))
         .accessibilityAddTraits(busy ? .updatesFrequently : [])
     }
 }

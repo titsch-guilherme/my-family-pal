@@ -85,7 +85,10 @@ public struct MfpBrandLockup: View {
             MfpBrandSymbol().frame(width: 27, height: 27)
                 .frame(width: 44, height: 44)
                 .background(MfpColor.bgBrand, in: .rect(cornerRadius: MfpRadius.md))
+            // proto-wordmark tem altura de linha 0,95: a caixa do texto é mais baixa que a linha natural da Fraunces
+            // (sobra em cima e embaixo), e o que vem depois fica mais perto.
             Text(name).font(MfpFont.serif(wide ? 56 : 44, .largeTitle)).foregroundStyle(MfpColor.textPrimary)
+                .padding(.vertical, -(wide ? 56 : 44) / 11)
                 .accessibilityAddTraits(.isHeader)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -159,7 +162,8 @@ public struct MfpEntryScreen<Top: View, Middle: View, Bottom: View>: View {
                 }
                 GeometryReader { pane in
                     ScrollView {
-                        VStack(alignment: .leading, spacing: regular ? 40 : MfpSpace.s4) {
+                        // gap: var(--mfp-space-8) a partir de 600 pt (32; o 40 do CSS é só o valor reserva).
+                        VStack(alignment: .leading, spacing: regular ? MfpSpace.s8 : MfpSpace.s4) {
                             VStack(alignment: .leading, spacing: MfpSpace.s4) {
                                 if inlineArt && !wide { MfpBrandArt().frame(height: regular ? 260 : 220) }
                                 top

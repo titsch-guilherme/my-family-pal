@@ -1236,7 +1236,8 @@
       "en-US": "Their profile shows up here, next to the list.",
       "pt-BR": "O perfil aparece aqui, ao lado da lista.",
       "destinos": [
-        "web:family"
+        "web:family",
+        "ios:family"
       ]
     },
     "family.loadError": {
@@ -1321,7 +1322,8 @@
       "en-US": "Family members",
       "pt-BR": "Membros da família",
       "destinos": [
-        "web:family"
+        "web:family",
+        "ios:family"
       ]
     },
     "create.hello": {
@@ -1587,14 +1589,16 @@
       "en-US": "New member",
       "pt-BR": "Novo membro",
       "destinos": [
-        "web:family"
+        "web:family",
+        "ios:family"
       ]
     },
     "add.newMemberMeta": {
       "en-US": "Filling in on the right",
       "pt-BR": "Preenchendo à direita",
       "destinos": [
-        "web:family"
+        "web:family",
+        "ios:family"
       ]
     },
     "add.adultNoteTitle": {
@@ -2959,7 +2963,8 @@
       "destinos": [
         "web:family",
         "web:account",
-        "ios:account"
+        "ios:account",
+        "ios:family"
       ],
       "chaves": {
         "web:family": "dependent.accountTitle",

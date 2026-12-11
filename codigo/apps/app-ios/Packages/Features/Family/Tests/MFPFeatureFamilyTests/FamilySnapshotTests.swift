@@ -27,23 +27,26 @@ import UIKit
         let w = World()
         let model = FamilyListModel(useCases: w.useCases, flash: w.flash)
         await model.refresh()
-        try await Captura.gravar("familia-admin", moldura: .destino) { FamilyListView(model: model, navigator: navigator()) }
+        let largo = await wide(w, [])
+        try await Captura.gravar("familia-admin", moldura: .destino, largo: largo) { FamilyListView(model: model, navigator: navigator()) }
     }
 
     @Test("[RF-IDF-CONVITE-001] adicionar-membro")
     func adicionarMembro() async throws {
         let w = World()
         let model = AddMemberModel(useCases: w.useCases, flash: w.flash)
-        try await Captura.gravar("adicionar-membro") { AddMemberView(model: model, legal: legal) { _ in } }
+        let largo = await wide(w, [.familyAdd], add: model)
+        try await Captura.gravar("adicionar-membro", largo: largo) { AddMemberView(model: model, legal: legal) { _ in } }
     }
 
     @Test("[RF-IDF-MEMBRO-001][RF-IDF-CONVITE-001] adicionar-dependente")
     func adicionarDependente() async throws {
         let w = World()
         let model = AddMemberModel(useCases: w.useCases, flash: w.flash)
-        model.name = "Teo"
+        model.name = "Lia"
         model.dependent = true
-        try await Captura.gravar("adicionar-dependente") { AddMemberView(model: model, legal: legal) { _ in } }
+        let largo = await wide(w, [.familyAdd], add: model)
+        try await Captura.gravar("adicionar-dependente", largo: largo) { AddMemberView(model: model, legal: legal) { _ in } }
     }
 
     @Test("[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-010][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-006] membro-adulto")
@@ -59,7 +62,7 @@ import UIKit
     func dependente() async throws { try await membro("m-lia", "dependente") }
 
     @Test("[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio")
-    func perfilProprio() async throws { try await membro("m-guilherme", "perfil-proprio") }
+    func perfilProprio() async throws { try await membro("m-guilherme", "perfil-proprio", largo: false) }
 
     @Test("[RF-IDF-CONVITE-009][RF-IDF-CONVITE-004] aceitar-convite")
     func aceitarConvite() async throws {
@@ -96,9 +99,23 @@ import UIKit
         try await Captura.gravar("criar-familia", moldura: .nenhuma) { CreateFamilyView(model: model, navigator: navigator()) }
     }
 
-    private func membro(_ id: String, _ caso: String) async throws {
-        let model = await World().loaded(id)
-        try await Captura.gravar(caso) { MemberView(model: model, navigator: navigator()) }
+    private func membro(_ id: String, _ caso: String, largo usaLargo: Bool = true) async throws {
+        let w = World()
+        let model = await w.loaded(id)
+        let largo = await wide(w, [.familyMember(id: id)], member: model)
+        try await Captura.gravar(caso, largo: usaLargo ? largo : nil) { MemberView(model: model, navigator: navigator()) }
+    }
+
+    /// A partir de 840 pt (expanded) a aba Família é lista-detalhe (FamiliaAdaptativa), com os modelos já carregados.
+    private func wide(_ w: World, _ path: [Route], member: MemberModel? = nil, add: AddMemberModel? = nil) async -> () -> AnyView {
+        let list = FamilyListModel(useCases: w.useCases, flash: w.flash)
+        await list.refresh()
+        let legal = legal, nav = navigator()
+        return {
+            AnyView(FamilyWideView(list: list, path: .constant(path), makeMember: w.member,
+                                   makeAdd: { AddMemberModel(useCases: w.useCases, flash: w.flash) }, legal: legal, navigator: nav,
+                                   member: member, add: add))
+        }
     }
 }
 
@@ -139,7 +156,9 @@ enum Captura {
     /// destino (sem TabBar no celular; o rail continua a partir de 600 pt); `nenhuma` são as telas de entrada.
     enum Moldura { case destino, detalhe, nenhuma }
 
-    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, @ViewBuilder _ tela: () -> V) async throws {
+    /// `largo`: a tela em `expanded` quando ali ela é outra (a lista-detalhe da aba Família), já com o rail ao lado.
+    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, largo: (() -> AnyView)? = nil,
+                                @ViewBuilder _ tela: () -> V) async throws {
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
         if let pasta { try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true) }
         for tamanho in Tamanho.allCases {
@@ -164,7 +183,7 @@ enum Captura {
                     } else {
                         HStack(spacing: 0) {
                             MfpNavRail(items: destinos, selected: "family", expanded: false, label: "", onSelect: { _ in })
-                            pilha
+                            if tamanho == .expanded, let largo { largo() } else { pilha }
                         }
                     }
                 }

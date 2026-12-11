@@ -3,6 +3,15 @@ import MFPAuth
 import MFPNavigation
 import Observation
 
+/// Abertura do app (RF-IDF-AUTH-001/-006). A splash é a padrão do sistema (`UILaunchScreen` vazio no Info.plist, com o
+/// ícone do app); quando ela termina, sem sessão válida vem a introdução, e com sessão (guardada entre aberturas e
+/// renovada pelo provedor) o destino da conta, sem passar pela introdução. Sessão expirada ou revogada = sem sessão.
+public enum AppLaunch {
+    public static func route(_ session: any SessionProvider) async -> Route {
+        await session.currentSession() == nil ? .intro : .accountStart
+    }
+}
+
 /// Introdução e login (RF-IDF-AUTH-002/-003/-007/-009). Cancelar volta para cá sem mensagem de erro.
 @Observable @MainActor
 public final class IntroModel {

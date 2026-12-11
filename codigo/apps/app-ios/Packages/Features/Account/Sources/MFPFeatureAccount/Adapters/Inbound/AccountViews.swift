@@ -85,7 +85,7 @@ struct TermsView: View {
                         }
                         Text(A.termsTitle).font(MfpFont.h1).foregroundStyle(MfpColor.textPrimary).padding(.top, 6)
                             .accessibilityAddTraits(.isHeader)
-                        Text(A.termsLead).font(MfpFont.body).lineSpacing(6).foregroundStyle(MfpColor.textSecondary).padding(.top, 10)
+                        Text(A.termsLead).font(MfpFont.body).lineSpacing(4).foregroundStyle(MfpColor.textSecondary).padding(.top, 10)
                     }
                     VStack(spacing: 0) {
                         Link(destination: legal.terms) {
@@ -98,10 +98,12 @@ struct TermsView: View {
                     }
                     .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
                     .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
-                    Text(A.termsPending).font(MfpFont.bodySm).lineSpacing(7).foregroundStyle(MfpColor.textSecondary)
-                        .padding(.vertical, 14).padding(.horizontal, MfpSpace.s4)
+                    // termos-placeholder: 14/1.5, 14/16 pt de padding e a margem de 14 pt do parágrafo em cima e embaixo.
+                    Text(A.termsPending).font(MfpFont.bodySm).lineSpacing(3).foregroundStyle(MfpColor.textSecondary)
+                        .padding(.vertical, 16).padding(.horizontal, MfpSpace.s4)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderControl, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])) }
+                        .padding(.vertical, 14)
                 } bottom: {
                     if model.error { MfpBanner(A.termsError, tone: .danger) }
                     MfpButton(model.busy ? A.termsAccepting : A.termsAccept, busy: model.busy, large: true) { Task { await model.accept() } }

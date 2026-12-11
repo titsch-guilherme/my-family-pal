@@ -59,7 +59,8 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(await restricted.currentSession() == nil)
     }
 
-    @Test func expiredTokenIsRefreshedAndARefusedRefreshEndsTheSession() async {
+    @Test("[RF-IDF-AUTH-006] C01/C02 token vencido é renovado; renovação recusada (revogada) encerra a sessão")
+    func expiredTokenIsRefreshedAndARefusedRefreshEndsTheSession() async {
         let old = Tokens(accessToken: jwt(#"{"sub":"u-1","exp":1}"#), idToken: nil, refreshToken: "r-1", expiresAt: Date(timeIntervalSince1970: 1))
         let fresh = jwt(#"{"sub":"u-1","exp":4102444800}"#)
         let store = MemoryStore(old)

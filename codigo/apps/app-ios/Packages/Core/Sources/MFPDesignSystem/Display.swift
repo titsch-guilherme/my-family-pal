@@ -70,6 +70,8 @@ public struct MfpAvatar: View {
     let placeholder: Bool
     let ring: Bool
     let label: String?
+    /// O que o placeholder mostra: "?" (convidado ainda sem conta) ou "+" ("Novo membro" na lista-detalhe).
+    var symbol = "?"
 
     /// - Parameters:
     ///   - tone: 1 a 4 (valores fora do intervalo dão a volta).
@@ -79,6 +81,9 @@ public struct MfpAvatar: View {
         self.name = name; self.tone = tone; self.size = size; self.placeholder = placeholder; self.ring = ring
         self.label = label
     }
+
+    /// Símbolo do placeholder no lugar do "?" padrão.
+    public func symbol(_ text: String) -> Self { var c = self; c.symbol = text; return c }
 
     /// Mesmo cálculo do `avatarToneFor` do `@mfp/ui` (hash 31 em 32 bits sobre UTF-16, valor absoluto, mod 4, + 1).
     public static func tone(for id: String) -> Int {
@@ -104,7 +109,7 @@ public struct MfpAvatar: View {
 
     public var body: some View {
         let (bg, fg) = Self.colors(tone)
-        Text(placeholder ? "?" : Self.initial(name))
+        Text(placeholder ? symbol : Self.initial(name))
             .font(MfpFont.sans(size.rawValue * 0.4, .body, .bold))
             .foregroundStyle(placeholder ? MfpColor.textSecondary : fg)
             .frame(width: size.rawValue, height: size.rawValue)
@@ -454,4 +459,56 @@ public struct MfpActionDock<Content: View>: View {
         .padding()
     }
     .background(MfpColor.bgApp)
+}
+
+// MARK: - Cluster
+
+/// `mfp-cluster`: itens lado a lado que quebram linha quando falta espaço (`spacing` na horizontal e na vertical),
+/// como as ações do perfil no painel de detalhe da lista-detalhe. Cada item fica no tamanho ideal.
+public struct MfpCluster: Layout {
+    let spacing: CGFloat
+    public init(spacing: CGFloat = MfpSpace.s2) { self.spacing = spacing }
+
+    private func rows(_ width: CGFloat, _ subviews: Subviews) -> [[(Int, CGSize)]] {
+        var rows: [[(Int, CGSize)]] = [[]]
+        var x: CGFloat = 0
+        for (i, view) in subviews.enumerated() {
+            let size = view.sizeThatFits(.unspecified)
+            if x > 0 && x + size.width > width { rows.append([]); x = 0 }
+            rows[rows.count - 1].append((i, size))
+            x += size.width + spacing
+        }
+        return rows
+    }
+
+    public func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? .infinity
+        let rs = rows(width, subviews)
+        let height = rs.map { $0.map(\.1.height).max() ?? 0 }.reduce(0, +) + spacing * CGFloat(max(rs.count - 1, 0))
+        let used = rs.map { r in r.map(\.1.width).reduce(0, +) + spacing * CGFloat(max(r.count - 1, 0)) }.max() ?? 0
+        return CGSize(width: proposal.width ?? used, height: height)
+    }
+
+    public func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for row in rows(bounds.width, subviews) {
+            var x = bounds.minX
+            let h = row.map(\.1.height).max() ?? 0
+            for (i, size) in row {
+                subviews[i].place(at: CGPoint(x: x, y: y + (h - size.height) / 2), proposal: ProposedViewSize(size))
+                x += size.width + spacing
+            }
+            y += h + spacing
+        }
+    }
+}
+
+private struct MfpInlineButtonsKey: EnvironmentKey { static let defaultValue = false }
+
+extension EnvironmentValues {
+    /// Botões no tamanho do rótulo em vez de `mfp-button--block` (ações num `MfpCluster`).
+    public var mfpInlineButtons: Bool {
+        get { self[MfpInlineButtonsKey.self] }
+        set { self[MfpInlineButtonsKey.self] = newValue }
+    }
 }

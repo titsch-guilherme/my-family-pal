@@ -171,7 +171,8 @@ struct Facts: View {
     let rows: [(String, String)]
     var body: some View {
         // proto-facts: grade `auto 1fr` (a coluna do rótulo tem a largura do maior), 6/16 pt, 14 pt com altura 1,45.
-        Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: MfpSpace.s4, verticalSpacing: 6) {
+        // Linha de 20,3 pt: 6 pt de espaço + a meia entrelinha de cima e de baixo (8 pt entre linhas e 1 pt nas bordas).
+        Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: MfpSpace.s4, verticalSpacing: 8) {
             ForEach(rows, id: \.0) { key, value in
                 GridRow {
                     Text(key).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
@@ -180,6 +181,7 @@ struct Facts: View {
                 }
             }
         }
+        .padding(.vertical, 1)
     }
 }
 

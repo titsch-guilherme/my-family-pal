@@ -370,3 +370,54 @@ struct World {
         #expect(LegalLinks(environment: .dev, language: "en-US").dependents.absoluteString == "https://dev.my-family-pal.com/privacy/#dependents")
     }
 }
+
+/// Convite de vínculo de conta Google a perfil de dependente (RF-IDF-CONVITE-014), do perfil de Lia ao aceite.
+@MainActor @Suite struct AccountLinkInviteTests {
+    /// Cria o convite de vínculo de Lia como Guilherme e devolve o token do link compartilhado.
+    private func linkToken(_ w: World) async throws -> String {
+        let lia = await w.loaded("m-lia")
+        await lia.inviteAccountLink()
+        let url = try #require(lia.share?.url)
+        return url.lastPathComponent
+    }
+
+    @Test("[RF-IDF-CONVITE-014] C01 criar convite de vínculo abre o compartilhamento e o perfil mostra vínculo pendente")
+    func createsLinkInvite() async throws {
+        let w = World()
+        let lia = await w.loaded("m-lia")
+        #expect(FamilyRules.invite(of: lia.state.value?.data.invites ?? [], memberId: "m-lia", type: .link) == nil)
+        await lia.inviteAccountLink()
+        #expect(lia.share?.name == "Lia")
+        await lia.refresh()
+        let invite = try #require(FamilyRules.invite(of: lia.state.value?.data.invites ?? [], memberId: "m-lia", type: .link))
+        #expect(invite.state == .open)
+        #expect(lia.state.value?.member.hasLinkedAccount == false)
+    }
+
+    @Test("[RF-IDF-CONVITE-014] C02 conta sem família aceita o vínculo e Lia continua dependente")
+    func acceptsLinkInvite() async throws {
+        let w = World()
+        let token = try await linkToken(w)
+        await w.gateway.setCurrentUser("u-pedro")
+        let model = w.invite(token)
+        await model.refresh()
+        guard case let .ready(.valid(type, _, inviter, invited), _) = model.state else { Issue.record("esperava convite válido, veio \(model.state)"); return }
+        #expect(type == .link && inviter == "Guilherme" && invited == "Lia")
+        #expect(T.acceptLinkTitle(invited) == "Vincular sua conta Google ao perfil de Lia")
+        await model.accept()
+        #expect(model.accepted)
+        let lia = try #require(await w.gateway.member("m-lia"))
+        #expect(lia.userId == "u-pedro" && lia.kind == .dependent)
+    }
+
+    @Test("[RF-IDF-CONVITE-014] C03 conta que já participa de família não é vinculada")
+    func linkInviteForAccountInFamily() async throws {
+        let w = World()
+        let token = try await linkToken(w)
+        await w.gateway.setCurrentUser("u-marina")
+        let model = w.invite(token)
+        await model.refresh()
+        guard case .linkInFamily = model.state else { Issue.record("esperava conta já em família, veio \(model.state)"); return }
+        #expect(await w.gateway.member("m-lia")?.userId == nil)
+    }
+}

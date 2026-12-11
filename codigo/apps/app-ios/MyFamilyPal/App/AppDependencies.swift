@@ -99,7 +99,7 @@ final class AppDependencies {
     /// Primeira tela: introdução sem sessão; com sessão, o destino da conta (RF-IDF-AUTH-005/-006).
     func launch() async {
         guard !router.launched else { return }
-        router.go(to: await session.currentSession() == nil ? .intro : .accountStart)
+        router.go(to: await AppLaunch.route(session))
         if let launchLink { handle(url: launchLink) }
     }
 

@@ -14,15 +14,28 @@ public struct MfpBanner<Actions: View>: View {
     let onDismiss: (() -> Void)?
     let dismissLabel: String
     let glyph: String?
+    let link: (text: String, url: URL)?
     let actions: Actions
 
     /// - Parameter glyph: icon of the prototype for this message (`MfpGlyph`: link, clock, lock…); defaults to the
     ///   tone's icon (alert circle for warning and danger, info circle otherwise); `MfpGlyph.none` for the banners the
     ///   prototypes draw without an icon.
-    public init(_ message: String, title: String? = nil, tone: MfpTone = .info, glyph: String? = nil, onDismiss: (() -> Void)? = nil,
+    /// - Parameter link: trecho da mensagem que vira link (`mfp-link`, sublinhado), como "Política de privacidade".
+    public init(_ message: String, title: String? = nil, tone: MfpTone = .info, glyph: String? = nil, link: (text: String, url: URL)? = nil,
+                onDismiss: (() -> Void)? = nil,
                 dismissLabel: String = "Fechar aviso", @ViewBuilder actions: () -> Actions = { EmptyView() }) {
-        self.message = message; self.title = title; self.tone = tone; self.glyph = glyph; self.onDismiss = onDismiss
+        self.message = message; self.title = title; self.tone = tone; self.glyph = glyph; self.link = link; self.onDismiss = onDismiss
         self.dismissLabel = dismissLabel; self.actions = actions()
+    }
+
+    private var styledMessage: AttributedString {
+        var text = AttributedString(message)
+        if let link, let range = text.range(of: link.text) {
+            text[range].link = link.url
+            text[range].foregroundColor = MfpColor.textLink
+            text[range].underlineStyle = .single
+        }
+        return text
     }
 
     public var body: some View {
@@ -35,7 +48,7 @@ public struct MfpBanner<Actions: View>: View {
             }
             VStack(alignment: .leading, spacing: 2) {
                 if let title { Text(title).font(MfpFont.button).foregroundStyle(tone.foreground) }
-                Text(message).font(MfpFont.bodySm).lineSpacing(3).foregroundStyle(MfpColor.textPrimary)
+                Text(styledMessage).font(MfpFont.bodySm).lineSpacing(3).foregroundStyle(MfpColor.textPrimary)
                 if Actions.self != EmptyView.self { HStack(spacing: MfpSpace.s2) { actions }.padding(.top, 10) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -113,7 +126,10 @@ public struct MfpEmptyState<Actions: View>: View {
             if let message {
                 Text(message).font(MfpFont.sans(15, .body)).lineSpacing(4).foregroundStyle(MfpColor.textSecondary).multilineTextAlignment(.center)
             }
-            VStack(spacing: MfpSpace.s2) { actions }.frame(maxWidth: 320).padding(.top, MfpSpace.s2)
+            // mfp-empty-state__actions só existe quando há ações (sem ela não sobra o espaço de 12 + 8 pt embaixo).
+            if Actions.self != EmptyView.self {
+                VStack(spacing: MfpSpace.s2) { actions }.frame(maxWidth: 320).padding(.top, MfpSpace.s2)
+            }
         }
         .frame(maxWidth: 400)
         .padding(.vertical, inColumn ? MfpSpace.s6 : MfpSpace.s8)
