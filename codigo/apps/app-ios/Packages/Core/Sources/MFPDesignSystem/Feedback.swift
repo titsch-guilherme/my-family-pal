@@ -120,11 +120,12 @@ public struct MfpEmptyState<Actions: View>: View {
                     .accessibilityHidden(true)
             }
             // mfp-empty-state: title h3 (Fraunces 20), body 15/1.5, actions up to 320 pt; column of 400 pt.
-            Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary).multilineTextAlignment(.center)
+            // MfpParagraph: quebra as linhas como o navegador (o Text evita palavra sozinha na última linha).
+            MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25, alignment: .center)
                 .padding(.top, MfpSpace.s2)
                 .accessibilityAddTraits(.isHeader)
             if let message {
-                Text(message).font(MfpFont.sans(15, .body)).lineSpacing(4).foregroundStyle(MfpColor.textSecondary).multilineTextAlignment(.center)
+                MfpParagraph(message, size: 15, lineHeight: 1.5, color: MfpColor.textSecondary, alignment: .center)
             }
             // mfp-empty-state__actions só existe quando há ações (sem ela não sobra o espaço de 12 + 8 pt embaixo).
             if Actions.self != EmptyView.self {

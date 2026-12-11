@@ -161,7 +161,7 @@ public enum MfpFont {
     }
 
     /// Registers the bundled fonts once, for this process.
-    private static let registered: Bool = {
+    static let registered: Bool = {
         guard let urls = Bundle.module.urls(forResourcesWithExtension: "ttf", subdirectory: "Fonts"), !urls.isEmpty else { return false }
         var ok = true
         for url in urls {

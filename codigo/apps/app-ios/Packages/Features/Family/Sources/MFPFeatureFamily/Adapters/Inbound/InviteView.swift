@@ -123,8 +123,10 @@ struct InviteView: View {
                 .accessibilityHidden(true)
                 VStack(spacing: 0) {
                     Text(link ? T.acceptLinkOverline(inviter) : T.acceptOverline(inviter)).font(MfpFont.label).foregroundStyle(MfpColor.textSecondary)
-                    Text(link ? T.acceptLinkTitle(invited) : T.acceptTitle(inviter)).font(MfpFont.serif(30, .title))
-                        .foregroundStyle(MfpColor.textPrimary).padding(.top, 6)
+                    // h1 em 30/1.15; MfpParagraph quebra como o navegador ("Entre na família de / Guilherme").
+                    MfpParagraph(link ? T.acceptLinkTitle(invited) : T.acceptTitle(inviter), .serif, size: 30, style: .title,
+                                 lineHeight: 1.15, alignment: .center)
+                        .padding(.top, 6)
                         .accessibilityAddTraits(.isHeader)
                     Text(lead(link ? T.acceptLinkLead(inviter, invited) : T.acceptLead(invited), bold: invited))
                         .font(MfpFont.body).lineSpacing(4).foregroundStyle(MfpColor.textSecondary).padding(.top, 12)
