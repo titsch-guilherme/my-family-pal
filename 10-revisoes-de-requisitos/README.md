@@ -24,8 +24,8 @@ As duas usam o mesmo script, só com a biblioteca padrão do Python:
 ```sh
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py auditar   <modulo>
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py revisar   <modulo> [--revisor "Nome"]
-python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar <modulo> <decisoes.json> [--propagar]
-python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir   <modulo> [--propagar]   # aprovados alterados depois
+python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar <modulo> <decisoes.json> [--propagar --confirmado-por "<quem, onde, quando>"]
+python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir   <modulo> [--propagar --confirmado-por "…"]   # aprovados alterados depois
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py rebasear  <modulo> [--rev HEAD] [--aplicar]   # migra hashes registrados após mudar a normalização do hash (simula sem --aplicar)
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py coletar   <modulo>   # inventário + auditoria em JSON
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py consolidar <modulo> [--saida <arquivo.html>]   # todos os itens + histórico de decisões, só leitura
@@ -81,7 +81,7 @@ Avisos: RF sem regra de negócio, não citado no uso via assistente, RNF não en
 2. Sirva a raiz do repositório (`python3 -I -m http.server 8000`) e abra `http://localhost:8000/10-revisoes-de-requisitos/<modulo>/revisoes/<rodada>/revisao.html`. Pelo servidor, os protótipos das telas e as prévias dos componentes aparecem dentro da página. Cada protótipo de tela tem um seletor de **tamanho de tela** (Celular 390, Foldable 673, Tablet 1024, Web 1440): o quadro ganha a largura de referência, é reduzido para caber na página e o protótipo recebe `?size=`; tamanho marcado com ⚠ não está declarado no README da tela.
 3. O responsável marca cada item como **Aprovar**, **Rejeitar (retrabalho)** ou **Pendente**, com feedback. As decisões ficam no navegador até clicar em **Exportar decisões** (`decisoes.json`).
 4. `registrar` grava o `decisoes.json` na pasta da rodada, atualiza `estado.json` (decisão atual + histórico de cada item) e escreve `resumo.md` (retrabalho, aprovados, comentários).
-5. Com a confirmação do responsável, `registrar --propagar` leva as aprovações às casas de cada artefato:
+5. Com a confirmação do responsável, `registrar --propagar --confirmado-por "<quem, onde, quando>"` leva as aprovações às casas de cada artefato:
    - RF aprovado → coluna Status da tabela da capacidade vira `aprovado` (rejeitado depois de aprovado volta a `proposto`);
    - ADR aprovado → `status: aprovado` + `aprovado_em` no ADR e na linha do índice;
    - artefato aprovado → `status: aprovado` + `aprovado_em` no front matter do `README.md` do artefato (rejeitado ou alterado depois de aprovado volta a `proposto`);
@@ -100,6 +100,15 @@ A página de revisão só pede decisão do que ainda não tem. Um item **não pe
 | Pergunta em aberto | Marcada como decidida no README do módulo (`decidido em …`), sugestão aprovada numa rodada, ou rejeitada com a resposta no feedback (a decisão está tomada; falta registrá-la no módulo e ajustar os RFs) |
 
 Esses itens aparecem, em cada seção, numa lista recolhida **"Já aprovados ou decididos"**, com o status e onde foram decididos (rodada e módulo), sem os botões de decisão; não entram no progresso nem no `decisoes.json`. Um item volta a pedir decisão se o conteúdo mudar depois da aprovação (aprovação invalidada, abaixo) ou se foi rejeitado e ainda não foi refeito. Na auditoria, a pergunta decidida no feedback continua bloqueando os RFs que ainda trazem `[sugestão XXX-P-NN]`, com a situação "decidida na rodada …; falta registrar no módulo".
+
+## Requisito mais novo que a tela aprovada
+
+A tela (ou fluxo) aprovada não muda quando muda um RF que ela cita, mas fica **a atualizar**: a auditoria lista o par tela × RF na seção "Telas a atualizar" e na saída do `auditar`. Isso acontece quando:
+
+- **o RF mudou depois da aprovação da tela:** ao registrar uma tela ou um fluxo aprovado, `registrar` grava em `estado.json` (`rfs_hash`) o hash de cada RF citado, como estava na página da rodada;
+- **o RF foi aprovado numa rodada posterior à da tela** (aprovações antigas, sem `rfs_hash`).
+
+A regra do responsável é que **o protótipo muda** (DEC-003 em [`decisoes-de-implementacao.md`](../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md)): a skill `/sincronizar-prototipo` atualiza a tela uma vez, para as três plataformas, e a leva à próxima rodada junto com o RF. Origem: atrito A1 da [análise de 2026-12-11](../08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md), BKL-007.
 
 ## Item aprovado que muda: a aprovação é invalidada
 
