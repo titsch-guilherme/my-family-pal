@@ -3654,7 +3654,10 @@
       "destinos": [
         "android:app",
         "ios:app",
-        "web:shell"
+        "web:shell",
+        "web:family",
+        "android:family",
+        "ios:family"
       ]
     },
     "navigation.customizeBody": {

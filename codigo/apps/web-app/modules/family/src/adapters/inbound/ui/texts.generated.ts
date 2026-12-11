@@ -254,6 +254,9 @@ export const PT_BR = {
     linkLead: (inviter: string) => `Na família de ${inviter}, você aparece como`,
     linkLeadEnd: '. Depois do vínculo, você entra com a sua conta, e quem é responsável por você na família continua cuidando do seu perfil.',
   },
+  navigation: {
+    customize: 'Personalizar navegação',
+  },
 };
 
 export type Texts = typeof PT_BR;
@@ -510,5 +513,8 @@ export const EN_US: Texts = {
     switchOnlyItems: (current: string, inviter: string) => [`Leaving deletes ${current}, the dependents' profiles, the pending invites and all data.`, "This can't be undone.", `Then you join ${inviter}'s family as a Member.`],
     linkLead: (inviter: string) => `In ${inviter}'s family, you appear as`,
     linkLeadEnd: '. After linking, you sign in with your own account, and the person responsible for you in the family keeps looking after your profile.',
+  },
+  navigation: {
+    customize: 'Customize navigation',
   },
 };
