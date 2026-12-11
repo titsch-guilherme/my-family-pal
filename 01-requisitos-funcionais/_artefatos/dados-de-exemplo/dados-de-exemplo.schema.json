@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sample data shared by prototypes, fakes, seed and captures",
+  "type": "object",
+  "required": ["data_de_referencia", "familias", "sessoes"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "data_de_referencia": { "type": "string", "format": "date", "description": "The 'today' every prototype and capture assumes" },
+    "observacao": { "type": "string" },
+    "familias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "nome", "membros"],
+        "properties": {
+          "id": { "type": "string" },
+          "nome": { "type": "object", "required": ["pt-BR", "en-US"], "additionalProperties": { "type": "string" } },
+          "membros": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "nome", "inicial", "tom_avatar", "papel", "situacao"],
+              "properties": {
+                "id": { "type": "string" },
+                "nome": { "type": "string" },
+                "inicial": { "type": "string", "maxLength": 1 },
+                "tom_avatar": { "type": "integer", "minimum": 1, "maximum": 6 },
+                "papel": { "enum": ["admin", "membro", "dependente"] },
+                "situacao": { "enum": ["ativo", "pendente"] },
+                "conta": { "enum": ["google", "apple", "nenhuma"] },
+                "email": { "type": "string" },
+                "email_vinculo_exemplo": { "type": "string" },
+                "convite": { "type": "object", "properties": { "valido_ate": { "type": "string", "format": "date" }, "expirou_em": { "type": "string", "format": "date" } } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sessoes": { "type": "object", "additionalProperties": { "type": "object", "required": ["familia", "membro"] } }
+  }
+}

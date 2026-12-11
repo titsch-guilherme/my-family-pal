@@ -15,7 +15,7 @@ Dados que fazem parte do requisito e que o código consome como estão: catálog
 | Alcance | Pasta | Exemplo |
 |---|---|---|
 | De um módulo | `01-requisitos-funcionais/<modulo>/artefatos/<artefato>/` | — |
-| Transversal ou compartilhado entre módulos | `01-requisitos-funcionais/_artefatos/<artefato>/` | [`catalogo-de-textos`](catalogo-de-textos/README.md), `catalogo-de-exercicios` |
+| Transversal ou compartilhado entre módulos | `01-requisitos-funcionais/_artefatos/<artefato>/` | [`catalogo-de-textos`](catalogo-de-textos/README.md), `catalogo-de-exercicios`, [`dados-de-exemplo`](dados-de-exemplo/README.md) (não é requisito: `requisitos: []`) |
 
 ## O que cada pasta tem
 
