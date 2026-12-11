@@ -9,6 +9,10 @@
 // Uso (na raiz do repositório, com o web-app de pé, ex.: `pnpm local:up --profile memory --only web-app`):
 //   node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/capturar-web.cjs <modulo> \
 //        [--base http://localhost:3000/app] [--so id1,id2] [--dados "adaptadores simulados"] [--tema claro|escuro]
+// Na `config.json` do módulo: `web.base` (endereço padrão, ex.: a landing em http://localhost:3300) e
+// `web.pagina_inteira` (captura a página inteira, não só a primeira tela: páginas longas como a landing).
+// No roteiro, por item: `web.cookies` = "recusar" (padrão: fecha o aviso), "aceitar" ou "manter" (o aviso é o estado
+// capturado); `web.idioma` = idioma do navegador (padrão pt-BR; ex.: en-US, ou pt-BR numa página en-US para a sugestão de idioma).
 // Precisa do pacote `playwright` resolvível (global, NODE_PATH ou `pnpm dlx`). Dados sempre sintéticos.
 'use strict';
 const { chromium } = require('playwright');
@@ -20,7 +24,7 @@ const TAMANHOS = { compact: [390, 844], medium: [673, 841], expanded: [1024, 768
 
 function args() {
   const a = process.argv.slice(2);
-  const o = { modulo: a[0], base: 'http://localhost:3000/app', so: null, dados: 'web-app com adaptadores simulados (dev.fakeAdapters)', tema: 'claro' };
+  const o = { modulo: a[0], base: null, so: null, dados: 'web-app com adaptadores simulados (dev.fakeAdapters)', tema: 'claro' };
   for (let i = 1; i < a.length; i += 2) {
     const k = a[i].replace(/^--/, '');
     o[k] = a[i + 1];
@@ -65,8 +69,10 @@ async function passo(page, p) {
   throw new Error('passo desconhecido: ' + JSON.stringify(p));
 }
 
-async function fecharCookies(page) {
-  const b = page.getByRole('button', { name: /^(Recusar|Decline)$/ });
+async function fecharCookies(page, modo = 'recusar') {
+  if (modo === 'manter') return;
+  const nome = modo === 'aceitar' ? /^(Aceitar|Accept)$/ : /^(Recusar|Decline)$/;
+  const b = page.getByRole('button', { name: nome });
   if (await b.count()) await b.first().click().catch(() => {});
 }
 
@@ -75,6 +81,8 @@ async function fecharCookies(page) {
   const mod = resolverModulo(o.modulo);
   const pastaMod = path.join(raiz, '06-qualidade/auditorias-de-desenvolvimento', mod);
   const roteiro = JSON.parse(fs.readFileSync(path.join(pastaMod, 'roteiro-de-captura.json'), 'utf8'));
+  const cfgWeb = (JSON.parse(fs.readFileSync(path.join(pastaMod, 'config.json'), 'utf8')).web) || {};
+  const base = o.base || cfgWeb.base || 'http://localhost:3000/app';
   const midia = path.join(pastaMod, '_local', 'midia');
   const tmpVideo = path.join(pastaMod, '_local', 'video-tmp');
   fs.mkdirSync(midia, { recursive: true });
@@ -88,16 +96,16 @@ async function fecharCookies(page) {
     for (const tam of web.tamanhos || ['compact', 'large']) {
       const [w, h] = TAMANHOS[tam];
       const ctx = await browser.newContext({
-        viewport: { width: w, height: h }, locale: 'pt-BR', colorScheme: o.tema === 'escuro' ? 'dark' : 'light',
+        viewport: { width: w, height: h }, locale: web.idioma || 'pt-BR', colorScheme: o.tema === 'escuro' ? 'dark' : 'light',
         permissions: ['clipboard-read', 'clipboard-write'],
         ...(c.video ? { recordVideo: { dir: tmpVideo, size: { width: w, height: h } } } : {}),
       });
       const page = await ctx.newPage();
       const nome = `web-${c.id}-${tam}${o.tema === 'escuro' ? '-escuro' : ''}`;
       try {
-        await page.goto(o.base.replace(/\/$/, '') + '/' + (web.rota || '').replace(/^\//, ''), { waitUntil: 'networkidle' });
+        await page.goto(base.replace(/\/$/, '') + '/' + (web.rota || '').replace(/^\//, ''), { waitUntil: 'networkidle' });
         await page.waitForTimeout(600);
-        await fecharCookies(page);
+        await fecharCookies(page, web.cookies);
         for (const p of web.passos || []) {
           await passo(page, p);
           await page.waitForTimeout(c.video ? 900 : 300);
@@ -105,8 +113,11 @@ async function fecharCookies(page) {
         // Screen at rest: the pointer of the last click (cookie banner, steps) would leave a hover on what is under it.
         await page.mouse.move(0, 0);
         await page.waitForTimeout(c.video ? 1200 : 400);
+        const inteira = !!(web.pagina_inteira ?? cfgWeb.pagina_inteira);
+        // Página inteira: volta ao topo (um passo pode ter rolado até o rodapé; o cabeçalho fixo sairia no meio da imagem).
+        if (inteira) { await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300); }
         const png = path.join(midia, nome + '.png');
-        await page.screenshot({ path: png });
+        await page.screenshot({ path: png, fullPage: inteira });
         const registrar = (arquivo, extra = []) => {
           const r = spawnSync(PY, ['-I', FERRAMENTA, 'registrar-captura', mod, '--arquivo', arquivo, '--plataforma', 'web',
             '--tela', c.tela, '--estado', c.estado || '', '--rfs', (c.rfs || []).join(','), '--criterios', (c.criterios || []).join(','),

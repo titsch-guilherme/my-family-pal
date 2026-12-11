@@ -214,9 +214,19 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, D
       const q = new URLSearchParams({ state: estado, size: tamanho, theme: tema });
       await page.goto(url.pathToFileURL(proto).href + '?' + q.toString(), { waitUntil: 'load' });
       const el = page.locator('.proto-screen').first();
-      await el.waitFor({ timeout: 15000 });
-      await page.waitForTimeout(400);
-      await el.screenshot({ path: protoPng });
+      if (await el.waitFor({ timeout: 4000 }).then(() => true, () => false)) {
+        await page.waitForTimeout(400);
+        await el.screenshot({ path: protoPng });
+      } else {
+        // Páginas fluidas (landing, landing-size.js): sem moldura de aparelho. A janela na largura exata do tamanho
+        // abre a página sem a moldura; a barra "Protótipo" sai (dock=0 e CSS) e a captura é da página inteira.
+        await page.setViewportSize({ width: w, height: h });
+        q.set('dock', '0');
+        await page.goto(url.pathToFileURL(proto).href + '?' + q.toString(), { waitUntil: 'load' });
+        await page.addStyleTag({ content: '.proto-dock,.lp-dock-pill{display:none!important}' });
+        await page.waitForTimeout(1200);
+        await page.screenshot({ path: protoPng, fullPage: true });
+      }
       await page.close();
       cacheProto.set(chave, protoPng);
     }

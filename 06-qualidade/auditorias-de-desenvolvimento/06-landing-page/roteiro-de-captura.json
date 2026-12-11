@@ -1,0 +1,332 @@
+{
+  "descricao": "O que capturar para provar visualmente o módulo 06 (landing page, só web). `tela` = nome da tela em 05-design/telas/3-aprovado/landing-page; `estado` = estado do protótipo; `rfs` ligam a captura ao RF. Executado pelo capturar-web.cjs com a landing do ambiente local (adaptadores simulados: lista de espera e convites falsos). Fora do roteiro: EmailListaDeEspera (e-mails do serviço de lista de espera, ainda não implementado) e o estado `lojas` (modo pós-lançamento).",
+  "capturas": [
+    {
+      "id": "inicio-lista-de-espera",
+      "tela": "LandingInicio",
+      "estado": "lista-de-espera",
+      "rfs": [
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-002",
+        "RF-LND-INICIO-003",
+        "RF-LND-INICIO-004",
+        "RF-LND-INICIO-005",
+        "RF-LND-INICIO-006",
+        "RF-LND-INICIO-007",
+        "RF-LND-INICIO-008",
+        "RF-LND-INICIO-009",
+        "RF-LND-INICIO-010",
+        "RF-LND-INICIO-011",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003",
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-003",
+        "RF-LND-IDIOMA-006",
+        "RF-LND-IDIOMA-005"
+      ],
+      "criterios": [],
+      "descricao": "Página inicial em pt-BR no modo lista de espera (estado de lançamento)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/pt-br/",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "inicio-consentimento",
+      "tela": "LandingInicio",
+      "estado": "consentimento",
+      "rfs": [
+        "RF-LND-COOKIES-001",
+        "RF-LND-COOKIES-002"
+      ],
+      "criterios": [],
+      "descricao": "Primeira visita: aviso de cookies aberto",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/pt-br/",
+        "tamanhos": [
+          "compact",
+          "large"
+        ],
+        "cookies": "manter"
+      }
+    },
+    {
+      "id": "inicio-preferencias",
+      "tela": "LandingInicio",
+      "estado": "preferencias",
+      "rfs": [
+        "RF-LND-COOKIES-004",
+        "RF-LND-COOKIES-005"
+      ],
+      "criterios": [],
+      "descricao": "Painel de preferências aberto pelo rodapé, depois de aceitar a análise",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/pt-br/",
+        "tamanhos": [
+          "compact",
+          "large"
+        ],
+        "cookies": "aceitar",
+        "passos": [
+          {
+            "clicar": "Preferências de cookies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inicio-recusado",
+      "tela": "LandingInicio",
+      "estado": "recusado",
+      "rfs": [
+        "RF-LND-COOKIES-003",
+        "RF-LND-COOKIES-006"
+      ],
+      "criterios": [],
+      "descricao": "Página completa depois de recusar a medição",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/pt-br/",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "inicio-sugestao-idioma",
+      "tela": "LandingInicio",
+      "estado": "sugestao-idioma",
+      "rfs": [
+        "RF-LND-IDIOMA-002"
+      ],
+      "criterios": [],
+      "descricao": "Navegador em português abrindo a página en-US: faixa \"Ver em português?\"",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "inicio-en-us",
+      "tela": "LandingInicio",
+      "estado": "en-US",
+      "rfs": [
+        "RF-LND-IDIOMA-001",
+        "RF-LND-IDIOMA-004"
+      ],
+      "criterios": [],
+      "descricao": "Página inicial em en-US (idioma primário)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/",
+        "tamanhos": [
+          "compact",
+          "large"
+        ],
+        "idioma": "en-US"
+      }
+    },
+    {
+      "id": "recursos",
+      "tela": "LandingRecursos",
+      "estado": "lista-de-espera",
+      "rfs": [
+        "RF-LND-RECURSOS-001",
+        "RF-LND-RECURSOS-002",
+        "RF-LND-RECURSOS-003",
+        "RF-LND-RECURSOS-004",
+        "RF-LND-RECURSOS-005",
+        "RF-LND-RECURSOS-006",
+        "RF-LND-ESPERA-001",
+        "RF-LND-ESPERA-002",
+        "RF-LND-INICIO-001",
+        "RF-LND-INICIO-011"
+      ],
+      "criterios": [],
+      "descricao": "Página de recursos no modo lista de espera",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/pt-br/features/",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "privacidade",
+      "tela": "LandingPrivacidade",
+      "estado": "privacidade",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-002",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "descricao": "Política de privacidade",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/pt-br/privacy/",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "termos",
+      "tela": "LandingPrivacidade",
+      "estado": "termos",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "descricao": "Termos de uso",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/pt-br/terms/",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "excluir-conta",
+      "tela": "LandingExcluirConta",
+      "estado": "padrao",
+      "rfs": [
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "descricao": "Como excluir a conta e os dados",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/pt-br/delete-account/",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "pagina-nao-encontrada",
+      "tela": "Landing404",
+      "estado": "padrao",
+      "rfs": [
+        "RF-LND-INEXISTENTE-001"
+      ],
+      "criterios": [],
+      "descricao": "Endereço inexistente",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/pt-br/pagina-que-nao-existe/",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "espera-confirmado",
+      "tela": "LandingListaDeEspera",
+      "estado": "confirmado",
+      "rfs": [
+        "RF-LND-ESPERA-004"
+      ],
+      "criterios": [],
+      "descricao": "Link de confirmação aberto no prazo (token simulado válido)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/pt-br/waitlist/confirm/#t=local-confirm-token-0001",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "espera-link-expirado",
+      "tela": "LandingListaDeEspera",
+      "estado": "link-expirado",
+      "rfs": [
+        "RF-LND-ESPERA-004",
+        "RF-LND-ESPERA-002",
+        "RF-LND-ESPERA-003"
+      ],
+      "criterios": [],
+      "descricao": "Link de confirmação vencido: inscrever de novo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/pt-br/waitlist/confirm/#t=token-vencido",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "espera-saiu-da-lista",
+      "tela": "LandingListaDeEspera",
+      "estado": "saiu-da-lista",
+      "rfs": [
+        "RF-LND-ESPERA-005"
+      ],
+      "criterios": [],
+      "descricao": "Saída da lista pelo link do e-mail",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "/pt-br/waitlist/leave/#t=token-qualquer",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
+    }
+  ]
+}
