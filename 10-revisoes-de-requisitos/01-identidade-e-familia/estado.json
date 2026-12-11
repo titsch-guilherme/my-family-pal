@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-11T11:00:11",
+  "atualizado": "2026-12-11T11:43:57",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -3129,10 +3129,26 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e72db56ee8751372"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "e72db56ee8751372",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (c245e18c → e72db56e)"
+        },
+        {
+          "rodada": "2026-12-11-r05",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e72db56ee8751372"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r04",
+      "rodada": "2026-12-11-r05",
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
@@ -3166,10 +3182,26 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "234aa23a7130c69b"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "234aa23a7130c69b",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (f0778225 → 234aa23a)"
+        },
+        {
+          "rodada": "2026-12-11-r05",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "234aa23a7130c69b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r04",
+      "rodada": "2026-12-11-r05",
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
@@ -3306,10 +3338,26 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ae4f16db0e6c5bc1"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "ae4f16db0e6c5bc1",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (95474cac → ae4f16db)"
+        },
+        {
+          "rodada": "2026-12-11-r05",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ae4f16db0e6c5bc1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r04",
+      "rodada": "2026-12-11-r05",
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
@@ -3380,10 +3428,26 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6a530bf60f8b36c7"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "6a530bf60f8b36c7",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (450bcbb1 → 6a530bf6)"
+        },
+        {
+          "rodada": "2026-12-11-r05",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6a530bf60f8b36c7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r04",
+      "rodada": "2026-12-11-r05",
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
@@ -3446,10 +3510,26 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "733fcc3f37501418"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "733fcc3f37501418",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-08-r02 (121f43eb → 733fcc3f)"
+        },
+        {
+          "rodada": "2026-12-11-r05",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "733fcc3f37501418"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r04",
+      "rodada": "2026-12-11-r05",
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
@@ -3715,10 +3795,18 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "dd6ec2806665e71f"
+        },
+        {
+          "rodada": "2026-12-11-r05",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dd6ec2806665e71f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r04",
+      "rodada": "2026-12-11-r05",
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
@@ -3782,6 +3870,16 @@
       "gerada_em": "2026-12-11T14:50:11",
       "itens": 115,
       "registrada_em": "2026-12-11T11:00:11",
+      "revisor": "Guilherme",
+      "aprovados": 6,
+      "rejeitados": 0,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-11-r05",
+      "gerada_em": "2026-12-11T11:26:56",
+      "itens": 115,
+      "registrada_em": "2026-12-11T11:43:57",
       "revisor": "Guilherme",
       "aprovados": 6,
       "rejeitados": 0,
