@@ -1,0 +1,771 @@
+{
+  "formato": "mfp-ligacoes-adr/1",
+  "rodada": "2026-12-11-r01",
+  "itens": [
+    {
+      "titulo": "Selo de atenção num destino",
+      "historia": "Como administrador, quero ver na navegação quando algo num destino falhou e precisa de mim, para resolver sem ter de entrar em cada área para conferir.",
+      "fonte": "01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario/README.md",
+      "modulo": "00-compartilhado",
+      "adr_matriz": "—",
+      "id": "RF-APP-NAV-006",
+      "sugestao": [
+        {
+          "adr": "ADR-0028",
+          "motivo": "A navegação (TabBar/NavigationRail) e suas variantes vêm do layout adaptativo; os outros RF-APP-NAV já ligam a ele.",
+          "status": "aprovado",
+          "titulo": "Layout adaptativo por classes de largura de janela",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0028-layout-adaptativo-por-classes-de-janela.md"
+        },
+        {
+          "adr": "ADR-0026",
+          "motivo": "O selo é variante do componente nativo de navegação de cada plataforma.",
+          "status": "aprovado",
+          "titulo": "Componentes nativos de cada plataforma, tematizados pelos tokens",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0026-componentes-nativos-tematizados-por-plataforma.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "d1dbbc7ced97b93e"
+    },
+    {
+      "titulo": "Mesma navegação para o dependente",
+      "historia": "Como dependente com conta vinculada, quero a mesma navegação dos adultos, para usar o app do mesmo jeito, vendo só o que posso ver.",
+      "fonte": "01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario/README.md",
+      "modulo": "00-compartilhado",
+      "adr_matriz": "—",
+      "id": "RF-APP-NAV-008",
+      "sugestao": [
+        {
+          "adr": "ADR-0028",
+          "motivo": "Mesma forma de navegação por largura de janela, como os outros RF-APP-NAV.",
+          "status": "aprovado",
+          "titulo": "Layout adaptativo por classes de largura de janela",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0028-layout-adaptativo-por-classes-de-janela.md"
+        },
+        {
+          "adr": "ADR-0015",
+          "motivo": "O que o dependente vê (Família só leitura) sai do papel nas claims de família.",
+          "status": "aprovado",
+          "titulo": "Identidade com Amazon Cognito, Google federado e claims de família",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "62acd6fbd5efdac0"
+    },
+    {
+      "titulo": "Converter perfil de dependente em adulto",
+      "historia": "Como responsável, quero converter o perfil do dependente em adulto quando ele atingir a maioridade, para que ele passe a controlar os próprios dados.",
+      "fonte": "01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario/README.md",
+      "modulo": "01-identidade-e-familia",
+      "adr_matriz": "—",
+      "id": "RF-IDF-MEMBRO-007",
+      "sugestao": [
+        {
+          "adr": "ADR-0018",
+          "motivo": "Tem comando e evento (CMD-ConvertDependentToAdult, EVT-DependentConvertedToAdult).",
+          "status": "aprovado",
+          "titulo": "Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md"
+        },
+        {
+          "adr": "ADR-0015",
+          "motivo": "O convertido passa a controlar a própria conta: papel e claims de família mudam.",
+          "status": "aprovado",
+          "titulo": "Identidade com Amazon Cognito, Google federado e claims de família",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "b937914f914e92c2"
+    },
+    {
+      "titulo": "Avisos quando não é possível atender as metas",
+      "historia": "Como membro adulto, quero ser avisado quando o catálogo ou as metas não permitem um bom plano, para saber o que fazer.",
+      "fonte": "01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario/README.md",
+      "modulo": "02-alimentacao",
+      "adr_matriz": "—",
+      "id": "RF-ALI-CARDAPIO-009",
+      "sugestao": [
+        {
+          "adr": "ADR-0018",
+          "motivo": "Os avisos voltam no resultado da geração do cardápio (contrato ainda pendente no catálogo).",
+          "status": "aprovado",
+          "titulo": "Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md"
+        },
+        {
+          "adr": "ADR-0017",
+          "motivo": "A geração também roda pelo assistente (generate_weekly_menu), com as capacidades do usuário, como RF-ALI-CARDAPIO-006/007.",
+          "status": "aprovado",
+          "titulo": "O assistente age com as capacidades do usuário (repasse do token no MVP)",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0017-assistente-com-capacidades-do-usuario.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "588f7f0ee8b181c9"
+    },
+    {
+      "titulo": "Timer de descanso",
+      "historia": "Como membro, quero que o descanso comece sozinho depois de cada série e me avise quando acabar, para manter o ritmo do treino.",
+      "fonte": "01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario/README.md",
+      "modulo": "03-saude-e-exercicios",
+      "adr_matriz": "n/a",
+      "id": "RF-SAU-EXECUCAO-004",
+      "sugestao": [
+        {
+          "adr": "ADR-0039",
+          "motivo": "O timer de descanso roda no aparelho em segundo plano (Live Activity no iOS, worker no Android); a matriz já cita o ADR na coluna de contratos, mas a coluna ADR está n/a.",
+          "status": "aprovado",
+          "titulo": "Execução em segundo plano nos apps mobile: Live Activity no iOS, worker em primeiro plano com notificação fixa no Android",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0039-execucao-em-segundo-plano-nos-apps.md"
+        },
+        {
+          "adr": "ADR-0040",
+          "motivo": "O aviso do fim do descanso aparece na tela de bloqueio com conteúdo mínimo.",
+          "status": "aprovado",
+          "titulo": "Privacidade do treino em segundo plano: permissão mínima no Android e conteúdo mínimo na tela de bloqueio",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0040-privacidade-do-treino-em-segundo-plano.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "5ab0f6fa0ba3552e"
+    },
+    {
+      "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão",
+      "historia": "Como membro, quero mudar a ordem, trocar um exercício quando o aparelho está ocupado ou acrescentar um que não estava no plano, para seguir treinando sem perder o registro.",
+      "fonte": "01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario/README.md",
+      "modulo": "03-saude-e-exercicios",
+      "adr_matriz": "n/a",
+      "id": "RF-SAU-EXECUCAO-005",
+      "sugestao": [
+        {
+          "adr": "ADR-0018",
+          "motivo": "Usa o comando CMD-UpdateWorkoutSessionDraft.",
+          "status": "aprovado",
+          "titulo": "Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md"
+        },
+        {
+          "adr": "ADR-0038",
+          "motivo": "O rascunho da sessão em andamento fica no aparelho até ser enviado.",
+          "status": "aprovado",
+          "titulo": "Armazenamento local nos apps: o que fica no aparelho, onde e por quanto tempo",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0038-armazenamento-local-nos-apps.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "e3c3a0fd34aeff4e"
+    },
+    {
+      "titulo": "Registrar medida sem objetivo",
+      "historia": "Como membro, quero registrar \"pesei 77,4 kg hoje\" mesmo sem objetivo, para manter o histórico do meu peso e das minhas medidas sem precisar de uma meta.",
+      "fonte": "01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario/README.md",
+      "modulo": "03-saude-e-exercicios",
+      "adr_matriz": "—",
+      "id": "RF-SAU-PROGRESSO-005",
+      "sugestao": [
+        {
+          "adr": "ADR-0018",
+          "motivo": "Tem comando e evento (CMD-RecordProgress, EVT-ProgressRecorded).",
+          "status": "aprovado",
+          "titulo": "Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md"
+        },
+        {
+          "adr": "ADR-0019",
+          "motivo": "O evento é publicado pelo outbox, como em RF-SAU-PROGRESSO-001.",
+          "status": "aprovado",
+          "titulo": "Eventos com EventBridge + SQS e outbox via DynamoDB Streams e EventBridge Pipes",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0019-eventos-com-eventbridge-sqs-e-outbox.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "ad06dccc26b9406d"
+    },
+    {
+      "titulo": "Gordura corporal estimada pelas dobras",
+      "historia": "Como membro adulto, quero ver a estimativa da minha gordura corporal a partir das dobras, para não depender de outra ferramenta para fazer a conta.",
+      "fonte": "01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario/README.md",
+      "modulo": "03-saude-e-exercicios",
+      "adr_matriz": "—",
+      "id": "RF-SAU-PROGRESSO-008",
+      "sugestao": [
+        {
+          "adr": "ADR-0018",
+          "motivo": "Tem comando e evento (CMD-RecordBodyAssessment, EVT-BodyAssessmentRecorded).",
+          "status": "aprovado",
+          "titulo": "Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md"
+        },
+        {
+          "adr": "ADR-0019",
+          "motivo": "O evento é publicado pelo outbox.",
+          "status": "aprovado",
+          "titulo": "Eventos com EventBridge + SQS e outbox via DynamoDB Streams e EventBridge Pipes",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0019-eventos-com-eventbridge-sqs-e-outbox.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "34ae8dafb49cdcde"
+    },
+    {
+      "titulo": "Landing completa sem consentimento",
+      "historia": "Como visitante que recusou, quero usar a landing inteira, para não ser punido por recusar.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/consentimento-de-cookies/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-COOKIES-006",
+      "sugestao": [
+        {
+          "adr": "ADR-0012",
+          "motivo": "Define o GA4 só depois do consentimento (Consent Mode); recusar só desliga a medição.",
+          "status": "aprovado",
+          "titulo": "Monitoramento de mobile e frontends web",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0012-monitoramento-mobile-e-web.md"
+        },
+        {
+          "adr": "ADR-0021",
+          "motivo": "A landing é pré-renderizada: o conteúdo não depende de nenhum script ligado ao consentimento.",
+          "status": "aprovado",
+          "titulo": "Frontends web em React + Vite: SPAs e landing pré-renderizada",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0021-frontends-web-em-react-com-vite.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "ef8dc0bfd9b68578"
+    },
+    {
+      "titulo": "Política de privacidade pública",
+      "historia": "Como visitante ou usuário, quero ler a Política de privacidade numa página pública, para saber que dados o produto trata, por quê e quais são os meus direitos, antes e depois de entrar.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-LEGAL-001",
+      "sugestao": [
+        {
+          "adr": "ADR-0021",
+          "motivo": "Página pública pré-renderizada, legível por quem não tem conta e pelas lojas.",
+          "status": "aprovado",
+          "titulo": "Frontends web em React + Vite: SPAs e landing pré-renderizada",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0021-frontends-web-em-react-com-vite.md"
+        },
+        {
+          "adr": "ADR-0003",
+          "motivo": "Endereço no domínio de cada ambiente (my-family-pal.com e dev.), linkado pelos apps do mesmo ambiente.",
+          "status": "aprovado",
+          "titulo": "Domínio `my-family-pal.com` e roteamento por path no CloudFront",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0003-dominio-e-roteamento-por-path.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "ca26b616da0a4f09"
+    },
+    {
+      "titulo": "Termos de uso públicos",
+      "historia": "Como visitante ou usuário, quero ler os Termos de uso numa página pública, para saber as regras de uso antes de aceitá-las no primeiro acesso.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-LEGAL-002",
+      "sugestao": [
+        {
+          "adr": "ADR-0021",
+          "motivo": "Página pública pré-renderizada (mesmo modelo da privacidade).",
+          "status": "aprovado",
+          "titulo": "Frontends web em React + Vite: SPAs e landing pré-renderizada",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0021-frontends-web-em-react-com-vite.md"
+        },
+        {
+          "adr": "ADR-0003",
+          "motivo": "Endereço no domínio de cada ambiente, linkado pelos apps do mesmo ambiente.",
+          "status": "aprovado",
+          "titulo": "Domínio `my-family-pal.com` e roteamento por path no CloudFront",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0003-dominio-e-roteamento-por-path.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "d89957c2a107ea2b"
+    },
+    {
+      "titulo": "Versão e data de vigência dos textos legais",
+      "historia": "Como usuário, quero saber qual versão dos textos legais está valendo e o que mudou, para entender o que estou aceitando quando o app pede um novo aceite.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-LEGAL-003",
+      "sugestao": [
+        {
+          "adr": "ADR-0021",
+          "motivo": "Versão e vigência saem no cabeçalho do texto pré-renderizado.",
+          "status": "aprovado",
+          "titulo": "Frontends web em React + Vite: SPAs e landing pré-renderizada",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0021-frontends-web-em-react-com-vite.md"
+        },
+        {
+          "adr": "ADR-0018",
+          "motivo": "A versão aceita é registrada pelo servico-identidade-familia por comando.",
+          "status": "aprovado",
+          "titulo": "Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "3c62d62e242974cf"
+    },
+    {
+      "titulo": "Todo o conteúdo em en-US e pt-BR",
+      "historia": "Como visitante dos EUA ou do Brasil, quero ler a landing inteira no meu idioma, para entender o produto sem tradutor.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/idioma-e-regiao/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-IDIOMA-001",
+      "sugestao": [
+        {
+          "adr": "ADR-0021",
+          "motivo": "Cada idioma é pré-renderizado na publicação.",
+          "status": "aprovado",
+          "titulo": "Frontends web em React + Vite: SPAs e landing pré-renderizada",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0021-frontends-web-em-react-com-vite.md"
+        },
+        {
+          "adr": "ADR-0003",
+          "motivo": "Endereço por idioma no roteamento por path, como RF-LND-IDIOMA-004.",
+          "status": "aprovado",
+          "titulo": "Domínio `my-family-pal.com` e roteamento por path no CloudFront",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0003-dominio-e-roteamento-por-path.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "aebcdba3b189aed1"
+    },
+    {
+      "titulo": "Idioma da primeira visita",
+      "historia": "Como visitante que prefere português, quero ser avisado de que há versão em português, para não ter de procurar a troca de idioma.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/idioma-e-regiao/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-IDIOMA-002",
+      "sugestao": [
+        {
+          "adr": "ADR-0003",
+          "motivo": "A sugestão leva ao endereço do outro idioma, no roteamento por path.",
+          "status": "aprovado",
+          "titulo": "Domínio `my-family-pal.com` e roteamento por path no CloudFront",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0003-dominio-e-roteamento-por-path.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "ec3766e4058e2f9e"
+    },
+    {
+      "titulo": "Trocar o idioma na mesma página",
+      "historia": "Como visitante, quero trocar o idioma sem perder o ponto em que estou, para continuar a leitura no outro idioma.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/idioma-e-regiao/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-IDIOMA-003",
+      "sugestao": [
+        {
+          "adr": "ADR-0003",
+          "motivo": "A troca vai para a página equivalente no path do outro idioma.",
+          "status": "aprovado",
+          "titulo": "Domínio `my-family-pal.com` e roteamento por path no CloudFront",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0003-dominio-e-roteamento-por-path.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "bbd570c3ce25f1ba"
+    },
+    {
+      "titulo": "Idioma levado ao app",
+      "historia": "Como visitante que leu a landing em português, quero que o app no navegador comece em português, para não trocar o idioma de novo.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/idioma-e-regiao/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-IDIOMA-005",
+      "sugestao": [
+        {
+          "adr": "ADR-0003",
+          "motivo": "Landing e /app no mesmo domínio: o idioma escolhido passa ao app pelo mesmo site.",
+          "status": "aprovado",
+          "titulo": "Domínio `my-family-pal.com` e roteamento por path no CloudFront",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0003-dominio-e-roteamento-por-path.md"
+        },
+        {
+          "adr": "ADR-0032",
+          "motivo": "O web-app lê o idioma ao iniciar.",
+          "status": "aprovado",
+          "titulo": "Frontends web: React 19.3.1 em Node 26.14.0, arquitetura hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "66ad07cc4df0a144"
+    },
+    {
+      "titulo": "Selos das lojas e formatos por idioma",
+      "historia": "Como visitante, quero selos das lojas e datas no formato do meu idioma, para reconhecer as lojas e ler as datas sem confusão.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/idioma-e-regiao/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-IDIOMA-006",
+      "sugestao": [],
+      "nenhum": "Regra de conteúdo e de marca das lojas (selos e formato de datas por idioma); nenhuma decisão de arquitetura está envolvida.",
+      "hash": "747b8b5a60205276"
+    },
+    {
+      "titulo": "Como funciona em 3 passos",
+      "historia": "Como visitante, quero ver em três passos como a família começa a usar o produto, para entender que é simples antes de baixar.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-INICIO-004",
+      "sugestao": [],
+      "nenhum": "Seção de conteúdo editorial da página inicial; a arquitetura da página já está nos RF-LND-INICIO-001 a 003.",
+      "hash": "7e6591c3d36eac39"
+    },
+    {
+      "titulo": "Módulos do produto",
+      "historia": "Como visitante, quero ver os módulos do produto e o que cada um faz, para saber se resolve o que a minha casa precisa.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-INICIO-005",
+      "sugestao": [],
+      "nenhum": "Seção de conteúdo editorial (módulos do produto).",
+      "hash": "284d2853095bfcdf"
+    },
+    {
+      "titulo": "Privacidade e dependentes",
+      "historia": "Como responsável por uma criança, quero saber como o produto trata os dados da família e das crianças, para decidir se coloco a minha família nele.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-INICIO-007",
+      "sugestao": [],
+      "nenhum": "Seção de conteúdo sobre privacidade; as obrigações vêm dos RNF de privacidade, não de um ADR.",
+      "hash": "17c00cf4c3a283cd"
+    },
+    {
+      "titulo": "Em breve: módulos futuros",
+      "historia": "Como visitante, quero saber o que o produto pretende cobrir depois, para entender a visão de hub da casa sem achar que tudo já existe.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-INICIO-008",
+      "sugestao": [],
+      "nenhum": "Seção de conteúdo editorial (módulos futuros).",
+      "hash": "f7397505163e9f8c"
+    },
+    {
+      "titulo": "Perguntas frequentes",
+      "historia": "Como visitante, quero respostas curtas para as dúvidas comuns, para tirar dúvidas sem precisar de contato.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-INICIO-009",
+      "sugestao": [],
+      "nenhum": "Seção de conteúdo editorial (perguntas frequentes).",
+      "hash": "7bb0921d0ce3ef35"
+    },
+    {
+      "titulo": "Chamada final",
+      "historia": "Como visitante que leu a página, quero uma última chamada para começar, para não voltar ao topo para baixar o app.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-INICIO-010",
+      "sugestao": [
+        {
+          "adr": "ADR-0013",
+          "motivo": "A chamada mostra as lojas ou a lista de espera conforme o feature toggle, como RF-LND-ESPERA-001.",
+          "status": "aprovado",
+          "titulo": "Feature toggles",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0013-feature-toggles.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "eee25a2c735375d5"
+    },
+    {
+      "titulo": "Rodapé",
+      "historia": "Como visitante, quero um rodapé com os links legais, a escolha de cookies, o idioma e o contato, para achar essas informações em qualquer página.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-INICIO-011",
+      "sugestao": [
+        {
+          "adr": "ADR-0012",
+          "motivo": "O rodapé reabre a escolha de cookies (Consent Mode).",
+          "status": "aprovado",
+          "titulo": "Monitoramento de mobile e frontends web",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0012-monitoramento-mobile-e-web.md"
+        },
+        {
+          "adr": "ADR-0003",
+          "motivo": "A troca de idioma no rodapé usa o endereço por idioma.",
+          "status": "aprovado",
+          "titulo": "Domínio `my-family-pal.com` e roteamento por path no CloudFront",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0003-dominio-e-roteamento-por-path.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "241a9a1f080bad01"
+    },
+    {
+      "titulo": "Seção Família e convites",
+      "historia": "Como quem organiza a casa, quero saber como a família entra no produto, para ver que trazer todo mundo é simples.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/recursos/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-RECURSOS-002",
+      "sugestao": [],
+      "nenhum": "Seção de conteúdo editorial (família e convites).",
+      "hash": "97c3abcc274ed7b6"
+    },
+    {
+      "titulo": "Seção Alimentação",
+      "historia": "Como quem planeja as refeições da casa, quero ver como o cardápio semanal funciona, para saber se ele atende pessoas com metas diferentes comendo a mesma comida.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/recursos/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-RECURSOS-003",
+      "sugestao": [],
+      "nenhum": "Seção de conteúdo editorial (alimentação).",
+      "hash": "8ef3570058463155"
+    },
+    {
+      "titulo": "Seção Saúde e exercícios",
+      "historia": "Como adulto que treina, quero ver como registro treinos, objetivos e progresso, para saber se posso deixar de usar outro app.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/recursos/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-RECURSOS-004",
+      "sugestao": [],
+      "nenhum": "Seção de conteúdo editorial (saúde e exercícios).",
+      "hash": "83d173f875d3c99c"
+    },
+    {
+      "titulo": "Chamada para obter o app no fim da página",
+      "historia": "Como visitante convencido pelos recursos, quero obter o app sem voltar à página inicial, para começar logo.",
+      "fonte": "01-requisitos-funcionais/06-landing-page/capacidades/recursos/historias-de-usuario/README.md",
+      "modulo": "06-landing-page",
+      "adr_matriz": "—",
+      "id": "RF-LND-RECURSOS-006",
+      "sugestao": [
+        {
+          "adr": "ADR-0013",
+          "motivo": "A chamada mostra as lojas ou a lista de espera conforme o feature toggle, como RF-LND-ESPERA-001.",
+          "status": "aprovado",
+          "titulo": "Feature toggles",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0013-feature-toggles.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "0e5ad0292d0a1b66"
+    },
+    {
+      "titulo": "Atalhos no Início",
+      "historia": "Como membro, quero atalhos no Início para as áreas que uso e que não estão na barra, para chegar a elas com um toque.",
+      "fonte": "01-requisitos-funcionais/07-inicio/capacidades/atalhos/historias-de-usuario/README.md",
+      "modulo": "07-inicio",
+      "adr_matriz": "—",
+      "id": "RF-INI-ATALHO-001",
+      "sugestao": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Os atalhos seguem o padrão de preferências do ADR-0042 (RN-INI-ATALHO-002), como RF-INI-ATALHO-002.",
+          "status": "proposto",
+          "titulo": "Offline first para exibir, online first para agir",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "ee14f14d136c3261"
+    },
+    {
+      "titulo": "Atalhos padrão",
+      "historia": "Como membro que ainda não personalizou o Início, quero que os destinos que ficaram fora da barra apareçam como atalhos, para não depender só do \"Mais\".",
+      "fonte": "01-requisitos-funcionais/07-inicio/capacidades/atalhos/historias-de-usuario/README.md",
+      "modulo": "07-inicio",
+      "adr_matriz": "—",
+      "id": "RF-INI-ATALHO-003",
+      "sugestao": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Atalhos padrão e \"Restaurar padrão\" seguem o mesmo padrão de preferências.",
+          "status": "proposto",
+          "titulo": "Offline first para exibir, online first para agir",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "845fb6ed0c7f48d7"
+    },
+    {
+      "titulo": "Sugerir os primeiros passos",
+      "historia": "Como administrador que acabou de criar a família, quero ver o que fazer em seguida, para começar a usar o app sem procurar.",
+      "fonte": "01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/historias-de-usuario/README.md",
+      "modulo": "07-inicio",
+      "adr_matriz": "—",
+      "id": "RF-INI-PASSOS-001",
+      "sugestao": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Os passos são calculados com dados dos módulos exibidos em offline first.",
+          "status": "proposto",
+          "titulo": "Offline first para exibir, online first para agir",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "3ce662a63044c5f0"
+    },
+    {
+      "titulo": "Passo feito some da lista",
+      "historia": "Como administrador, quero que o passo que já fiz saia da lista, para ver só o que falta.",
+      "fonte": "01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/historias-de-usuario/README.md",
+      "modulo": "07-inicio",
+      "adr_matriz": "—",
+      "id": "RF-INI-PASSOS-002",
+      "sugestao": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "O passo feito sai quando o dado do módulo chega (offline first para exibir).",
+          "status": "proposto",
+          "titulo": "Offline first para exibir, online first para agir",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "7bf22748a2b2f24a"
+    },
+    {
+      "titulo": "Dispensar os primeiros passos",
+      "historia": "Como administrador que já sabe o que fazer, quero esconder os primeiros passos, para ir direto ao resumo do dia.",
+      "fonte": "01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/historias-de-usuario/README.md",
+      "modulo": "07-inicio",
+      "adr_matriz": "—",
+      "id": "RF-INI-PASSOS-003",
+      "sugestao": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Dispensar vale em todos os aparelhos do membro: segue o padrão de preferências do ADR-0042.",
+          "status": "proposto",
+          "titulo": "Offline first para exibir, online first para agir",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "bc007320fb4f2342"
+    },
+    {
+      "titulo": "Saudação com o nome e a data",
+      "historia": "Como membro, quero ser recebido pelo nome, com a saudação certa para a hora em que estou e a data de hoje, para saber que estou na minha família e no dia certo.",
+      "fonte": "01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md",
+      "modulo": "07-inicio",
+      "adr_matriz": "—",
+      "id": "RF-INI-RESUMO-001",
+      "sugestao": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Exibe dados guardados (offline first para exibir), como RF-INI-RESUMO-007.",
+          "status": "proposto",
+          "titulo": "Offline first para exibir, online first para agir",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md"
+        },
+        {
+          "adr": "ADR-0015",
+          "motivo": "Nome e família vêm da identidade (QRY-GetMyContext).",
+          "status": "aprovado",
+          "titulo": "Identidade com Amazon Cognito, Google federado e claims de família",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "07ad06ff7f9c8408"
+    },
+    {
+      "titulo": "Pilha de avisos que pedem ação",
+      "historia": "Como membro, quero ver em destaque o que está esperando uma decisão minha, um de cada vez, e poder passar para o próximo, para resolver sem procurar em cada área nem ver uma lista longa.",
+      "fonte": "01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md",
+      "modulo": "07-inicio",
+      "adr_matriz": "—",
+      "id": "RF-INI-RESUMO-002",
+      "sugestao": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Pilha exibida em offline first; dispensar segue o padrão de preferências.",
+          "status": "proposto",
+          "titulo": "Offline first para exibir, online first para agir",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "01c2fe8a9a12d8a8"
+    },
+    {
+      "titulo": "Próxima refeição da família",
+      "historia": "Como membro, quero ver a refeição da hora pelo cardápio, para saber o que preparar sem abrir a semana.",
+      "fonte": "01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md",
+      "modulo": "07-inicio",
+      "adr_matriz": "—",
+      "id": "RF-INI-RESUMO-003",
+      "sugestao": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Próxima refeição exibida em offline first.",
+          "status": "proposto",
+          "titulo": "Offline first para exibir, online first para agir",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "283865b5ab04550b"
+    },
+    {
+      "titulo": "Próximo treino de quem está usando",
+      "historia": "Como membro com plano de treino, quero ver meu próximo treino, para me organizar para ele.",
+      "fonte": "01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md",
+      "modulo": "07-inicio",
+      "adr_matriz": "—",
+      "id": "RF-INI-RESUMO-004",
+      "sugestao": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Próximo treino exibido em offline first.",
+          "status": "proposto",
+          "titulo": "Offline first para exibir, online first para agir",
+          "arquivo": "03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md"
+        }
+      ],
+      "nenhum": "",
+      "hash": "030e18f90358c469"
+    },
+    {
+      "titulo": "Atalho para o assistente",
+      "historia": "Como membro, quero pedir algo ao assistente direto do Início, para não ter de trocar de destino antes de começar.",
+      "fonte": "01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md",
+      "modulo": "07-inicio",
+      "adr_matriz": "—",
+      "id": "RF-INI-RESUMO-005",
+      "sugestao": [],
+      "nenhum": "Só abre o Composer do assistente; a arquitetura do assistente é dos RFs do módulo 04.",
+      "hash": "b5d62d12c9a922bd"
+    },
+    {
+      "titulo": "Sem módulos \"em breve\" no app",
+      "historia": "Como membro, quero que o Início mostre só o que eu posso usar, para não tocar em algo que ainda não existe.",
+      "fonte": "01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md",
+      "modulo": "07-inicio",
+      "adr_matriz": "—",
+      "id": "RF-INI-RESUMO-006",
+      "sugestao": [],
+      "nenhum": "Regra de produto (não mostrar módulos que não existem); nenhuma decisão de arquitetura.",
+      "hash": "f2570d967a5ac519"
+    }
+  ]
+}
