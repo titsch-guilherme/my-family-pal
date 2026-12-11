@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.family.capturas
 
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -60,7 +62,7 @@ enum class Tamanho(val qualifiers: String) {
  * Um estado de tela do `roteiro-de-captura.json` do módulo 01 (ADR-0044). `nome` cita os RFs, como os demais testes,
  * para a auditoria ligar o resultado ao RF; `id` é o mesmo do roteiro e do fluxo Maestro.
  */
-class Caso(val rfs: List<String>, val id: String, val montar: (World) -> @Composable () -> Unit, val agir: ComposeContentTestRule.() -> Unit = {}, val usuario: String = "u-guilherme", val destino: Boolean = false, val detalhe: Boolean = false, val preparar: (World) -> Unit = {}, val tamanhos: List<Tamanho> = Tamanho.entries) {
+class Caso(val rfs: List<String>, val id: String, val montar: (World) -> @Composable () -> Unit, val agir: ComposeContentTestRule.() -> Unit = {}, val usuario: String = "u-guilherme", val destino: Boolean = false, val detalhe: Boolean = false, val preparar: (World) -> Unit = {}, val tamanhos: List<Tamanho> = Tamanho.entries, val soltarFoco: Boolean = false) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
 }
 
@@ -110,7 +112,9 @@ class FamilyScreenshotTest(private val v: Variante) {
         world.state.users.getOrPut("u-nova") { FakeFamilyGateway.FakeUser("u-nova", "Guilherme Silva", "nova@example.test") }
         v.caso.preparar(world)
         val tela = v.caso.montar(world)
+        var foco: FocusManager? = null
         compose.setContent {
+            foco = LocalFocusManager.current
             CompositionLocalProvider(LocalMfpNavigator provides SemNavegacao) {
                 // Fundo do app (no app, a moldura de navegação o desenha) e tema explícito
                 MfpTheme(darkTheme = v.escuro) {
@@ -130,6 +134,8 @@ class FamilyScreenshotTest(private val v: Variante) {
         // Relógio manual depois da ação: o cursor do campo em foco (diálogos de nome) pisca sem parar e nunca fica ocioso.
         compose.mainClock.autoAdvance = false
         v.caso.agir(compose)
+        // The prototype shows the filled form at rest: no field in focus (no ring, no caret).
+        if (v.caso.soltarFoco) compose.runOnIdle { foco?.clearFocus() }
         repeat(4) {
             compose.mainClock.advanceTimeBy(500)
             ShadowLooper.idleMainLooper()   // anexa a janela do diálogo
@@ -173,7 +179,7 @@ class FamilyScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-IDF-MEMBRO-001", "RF-IDF-CONVITE-001"), "adicionar-dependente", ::adicionar, {
                 onNodeWithText("Como a família vai ver").performTextInput("Lia")
                 onNodeWithText("É dependente").performClick()
-            }, detalhe = true),
+            }, detalhe = true, soltarFoco = true),
             Caso(listOf("RF-IDF-MEMBRO-008", "RF-IDF-MEMBRO-010", "RF-IDF-FAMILIA-004", "RF-IDF-FAMILIA-006"), "membro-adulto", membro("m-marina1"), detalhe = true),
             Caso(listOf("RF-IDF-FAMILIA-004"), "promover-admin", membro("m-marina1"), toque("Tornar administrador"), detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-FAMILIA-006"), "remover-membro", membro("m-marina1"), toque("Remover da família"), detalhe = true, tamanhos = semListaDetalhe),

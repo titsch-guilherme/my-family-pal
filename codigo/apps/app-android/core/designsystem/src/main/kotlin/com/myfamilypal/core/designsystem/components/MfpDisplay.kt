@@ -1,5 +1,6 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.ui.layout.Layout
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -512,12 +513,31 @@ fun MfpActionDock(modifier: Modifier = Modifier, withTabBar: Boolean = false, co
     ) {
         val compact = mfpCompactWindow()
         Row(
-            (if (compact) Modifier.fillMaxWidth() else Modifier.widthIn(min = 220.dp))
+            (if (compact) Modifier.fillMaxWidth() else Modifier)
                 .padding(horizontal = if (compact) 16.dp else 24.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (compact) Box(Modifier.weight(1f)) { DockFill { content() } } else content()
+            if (compact) Box(Modifier.weight(1f)) { DockFill { content() } } else DockButtons(content)
+        }
+    }
+}
+
+/** From 600 dp each dock button hugs its label with `min-width: 220px` (mfp-action-dock > .mfp-button), 12 apart. */
+@Composable
+private fun DockButtons(content: @Composable () -> Unit) {
+    Layout(content) { measurables, constraints ->
+        val gap = 12.dp.roundToPx()
+        val min = 220.dp.roundToPx().coerceAtMost(constraints.maxWidth)
+        val placeables = measurables.map { it.measure(constraints.copy(minWidth = min, minHeight = 0)) }
+        val width = placeables.sumOf { it.width } + gap * (placeables.size - 1).coerceAtLeast(0)
+        val height = placeables.maxOfOrNull { it.height } ?: 0
+        layout(width, height) {
+            var x = 0
+            placeables.forEach { p ->
+                p.placeRelative(x, (height - p.height) / 2)
+                x += p.width + gap
+            }
         }
     }
 }
