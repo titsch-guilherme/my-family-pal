@@ -18,6 +18,7 @@ import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway.FakeSt
 import com.myfamilypal.feature.family.domain.FamilyRules
 import com.myfamilypal.feature.family.domain.InviteState
 import com.myfamilypal.feature.family.domain.InviteType
+import com.myfamilypal.feature.family.domain.MemberKind
 import com.myfamilypal.feature.family.domain.MemberStatus
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
@@ -234,5 +235,68 @@ class InvitesTest {
         val vm = invite(w, PEDRO_TOKEN)
         advanceUntilIdle()
         assertTrue(assertIs<State.OtherFamily>(vm.state.value).blocked)
+    }
+
+    /** Cria, como Guilherme, o convite de vínculo de conta de Lia e devolve o token do link compartilhado. */
+    private suspend fun kotlinx.coroutines.test.TestScope.linkToken(w: World): String {
+        val vm = MemberViewModel(w.useCases, w.session)
+        val effects = effectsOf(vm)
+        vm.load("m-lia1")
+        advanceUntilIdle()
+        vm.inviteAccountLink()
+        advanceUntilIdle()
+        return assertIs<FamilyEffect.Share>(effects.single()).url!!.substringAfterLast('/')
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-014) C01 criar convite de vínculo abre o compartilhamento e o perfil mostra vínculo pendente`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = MemberViewModel(w.useCases, w.session)
+        val effects = effectsOf(vm)
+        vm.load("m-lia1")
+        advanceUntilIdle()
+        val before = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
+        assertNull(FamilyRules.inviteOf(before.data.invites, "m-lia1", InviteType.Link))
+        vm.inviteAccountLink()
+        advanceUntilIdle()
+        val share = assertIs<FamilyEffect.Share>(effects.single())
+        assertEquals("Lia", share.name)
+        assertTrue(share.url!!.contains("/invite/"))
+        vm.refresh()
+        advanceUntilIdle()
+        val after = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
+        assertEquals(InviteState.Open, FamilyRules.inviteOf(after.data.invites, "m-lia1", InviteType.Link)?.state)
+        assertEquals(false, after.member.hasLinkedAccount)
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-014) C02 conta sem família aceita o vínculo e Lia continua dependente`() = runTest(main.dispatcher) {
+        val w = World()
+        val token = linkToken(w)
+        w.state.currentUserId = "u-pedro"
+        val vm = invite(w, token)
+        val effects = effectsOf(vm)
+        advanceUntilIdle()
+        val ready = assertIs<State.Ready>(vm.state.value)
+        assertEquals(InviteType.Link, ready.preview.type)
+        assertEquals("Guilherme", ready.preview.inviterFirstName)
+        assertEquals("Lia", ready.preview.invitedName)
+        vm.accept()
+        advanceUntilIdle()
+        assertEquals(FamilyEffect.Navigate(MfpRoute.Home, replace = true), effects.single())
+        val lia = w.member("m-lia1")!!
+        assertEquals("u-pedro", lia.userId)
+        assertEquals(MemberKind.Dependent, lia.kind)
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-014) C03 conta que já participa de família não é vinculada`() = runTest(main.dispatcher) {
+        val w = World()
+        val token = linkToken(w)
+        w.state.currentUserId = "u-marina"
+        val vm = invite(w, token)
+        advanceUntilIdle()
+        assertIs<State.LinkInFamily>(vm.state.value)
+        assertNull(w.member("m-lia1")!!.userId)
     }
 }

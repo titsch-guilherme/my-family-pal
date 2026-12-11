@@ -38,6 +38,7 @@ import com.myfamilypal.core.navigation.MfpDestination
 import com.myfamilypal.core.navigation.MfpDestinationBadges
 import com.myfamilypal.core.navigation.MfpNavState
 import com.myfamilypal.core.navigation.MfpNavigator
+import com.myfamilypal.core.navigation.MfpLaunch
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.core.navigation.NavigationOrderStore
@@ -61,10 +62,8 @@ fun MfpApp(
     navigationOrderStore: NavigationOrderStore? = null,
     onExit: () -> Unit = {},
 ) {
-    // Sem sessão começa na introdução; com sessão, "AccountStart" decide termos, criar família ou início (RF-IDF-AUTH-005/-006).
-    // Aberto por um link de convite, começa na tela do convite: "AccountStart" trocaria a própria entrada e levaria o
-    // convite junto (a tela do convite cuida de login, termos e destino, RF-IDF-CONVITE-009).
-    val start = deepLink as? MfpRoute.Invite ?: if (signedIn) MfpRoute.AccountStart else MfpRoute.Intro
+    // Introdução, "AccountStart" ou a tela do convite (MfpLaunch; RF-IDF-AUTH-001/-005/-006, RF-IDF-CONVITE-009).
+    val start = MfpLaunch.start(signedIn, deepLink)
     val nav = rememberSaveable(saver = MfpNavState.Saver) { MfpNavState(start) }
 
     val navigator = remember(nav) {
@@ -80,7 +79,7 @@ fun MfpApp(
 
     // Sessão encerrada (sair, excluir conta, token inválido): volta à introdução, exceto na tela de convite.
     LaunchedEffect(signedIn) {
-        if (!signedIn && nav.top !is MfpRoute.Invite && nav.top != MfpRoute.Intro) nav.reset(MfpRoute.Intro)
+        MfpLaunch.afterSessionChange(signedIn, nav.top)?.let(nav::reset)
     }
 
     // Deep link (ex.: /invite/{token}) entra por cima da pilha atual.
