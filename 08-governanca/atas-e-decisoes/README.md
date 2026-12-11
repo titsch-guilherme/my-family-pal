@@ -17,6 +17,8 @@ Uma ata por iteração de trabalho, no formato `AAAA-MM-DD-iteracao-NN.md` (ou `
 3. **Pontos de atenção** (inconsistências encontradas, riscos novos).
 4. **Próximos passos**.
 
+Decisões tomadas **durante a implementação** (qual protótipo vale, como medir, onde trabalhar) ficam no [registro de decisões de implementação](decisoes-de-implementacao.md) (`DEC-NNN`), escrito pela thread que recebe a decisão, no mesmo turno.
+
 ## Índice
 
 | Ata | Iteração | Resumo |

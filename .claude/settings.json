@@ -2,6 +2,13 @@
   "permissions": {
     "allow": [
       "mcp__codegraph__*"
+    ],
+    "ask": [
+      "Bash(gh pr merge:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push origin main:*)",
+      "Bash(git push origin HEAD:main:*)"
     ]
   },
   "hooks": {
