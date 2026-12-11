@@ -11,6 +11,8 @@ import {
   Card,
   EmptyState,
   ListItem,
+  ListItemContent,
+  listItemClass,
   ProgressBar,
   Screen,
   avatarToneFor,
@@ -334,6 +336,12 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
           <Banner tone="danger" role="alert">
             {failure}
           </Banner>
+        ) : null}
+        {own ? (
+          // Preferências do próprio perfil: Personalizar navegação (RF-APP-NAV-010, APP-P-07).
+          <Link to={routes.navigation.customize()} className={listItemClass(false, 'mfp-card')}>
+            <ListItemContent title={t.navigation.customize} chevron />
+          </Link>
         ) : null}
         {actions.length > 0 ? <div className="mfp-stack">{actions}</div> : null}
         {own ? null : <p className="mfp-text-body-sm mfp-text-secondary">{t.adult.privacy}</p>}

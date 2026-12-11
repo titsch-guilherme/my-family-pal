@@ -13,6 +13,6 @@ tags:
 - tapOn: "Como a família vai ver"
 - inputText: "Teo"
 - hideKeyboard
-- tapOn: "É dependente"
+- tapOn: "É dependente.*"   # no iOS o rótulo acessível do toggle inclui a descrição
 - waitForAnimationToEnd
 - takeScreenshot: ${PLAT}-adicionar-dependente-compact

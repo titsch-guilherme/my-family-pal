@@ -236,4 +236,6 @@
     <string name="accept_other_account">Sign in with another Google account</string>
     <string name="accept_network_title">Couldn\'t load the invite</string>
     <string name="accept_network_body">Check your connection and try again.</string>
+
+    <string name="navigation_customize">Customize navigation</string>
 </resources>

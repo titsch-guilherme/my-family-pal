@@ -31,6 +31,12 @@ sealed interface MfpRoute : NavKey {
     @Serializable data object Menu : MfpRoute
     @Serializable data object Workouts : MfpRoute
     @Serializable data object Goals : MfpRoute
+
+    /** Medidas, seção de Saúde (Treinos · Objetivos · Medidas, RN-APP-NAV-008). */
+    @Serializable data object Measurements : MfpRoute
+
+    /** Personalizar navegação (RF-APP-NAV-010), em Família junto das preferências do perfil. */
+    @Serializable data object NavigationSettings : MfpRoute
     @Serializable data object Assistant : MfpRoute
 
     /** Aceitar convite (deep link `https://my-family-pal.com/invite/{token}`, ADR-0023). */

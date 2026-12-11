@@ -19,6 +19,11 @@ body,
 .mfp-shell { height: 100%; min-height: 0; }
 .mfp-shell > .mfp-screen { min-height: 0; overflow: hidden; }
 .mfp-shell > .mfp-tab-bar { grid-column: 1 / -1; }
+/* Large/xlarge: the drawer (NavigationRail --expanded, size-nav-drawer) takes its own width in the grid; the
+   reference sheet sizes the column for the 80 px rail only. */
+@media (min-width: 600px) {
+  .mfp-shell:has(> .mfp-nav-rail--expanded) { grid-template-columns: var(--mfp-size-nav-drawer) minmax(0, 1fr); }
+}
 .mfp-pane { display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; }
 .mfp-pane > .mfp-top-bar, .mfp-pane > .mfp-action-dock { flex: none; }
 .mfp-list-detail { height: 100%; min-height: 0; }
@@ -81,3 +86,13 @@ body,
 .mfp-accept-hero { display: flex; flex-direction: column; gap: var(--mfp-space-5); text-align: center; }
 .mfp-accept-hero .mfp-avatar-stack { align-self: center; }
 .mfp-accept-hero .mfp-avatar--xl { font-size: 28px; }
+
+/* Gaveta (NavigationRail --expanded): seções do destino atual listadas abaixo dele (adaptatividade.md §3.1,
+   RN-APP-NAV-008). Linha de 48 px alinhada ao rótulo do destino; a seção atual em text-primary 700. */
+.mfp-nav-rail__section {
+  display: flex; align-items: center; min-height: 48px; padding: 0 var(--mfp-space-4) 0 52px; border-radius: var(--mfp-radius-full);
+  color: var(--mfp-text-secondary); font: 500 14px/1.2 var(--mfp-font-sans); text-decoration: none;
+}
+.mfp-nav-rail__section:hover { background-color: var(--mfp-state-hover); }
+.mfp-nav-rail__section:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: -2px; }
+.mfp-nav-rail__section[aria-current="page"] { color: var(--mfp-text-primary); font-weight: 700; }

@@ -8,6 +8,7 @@ import { AppLayout } from '../layout/AppLayout.tsx';
 import { RemoteRegistryProvider } from '../remotes/remote-context.tsx';
 import type { RemoteRegistry } from '../remotes/remote-registry.ts';
 import { RemoteRoutes } from '../remotes/RemoteRoutes.tsx';
+import { CustomizeNavigationPage } from '../navigation/CustomizeNavigationPage.tsx';
 import { ConsentNotice } from '../site/ConsentNotice.tsx';
 import type { ConsentStore } from '@mfp/web-consent';
 import type { SiteLocale } from '@mfp/web-navigation';
@@ -24,6 +25,15 @@ export function AppRoutes() {
       <Route element={<AppLayout />}>
         {/* RF-IDF-AUTH-005: the entry goes through `/account/start`, which routes by the person's context. */}
         <Route index element={<Navigate to={routes.account.start()} replace />} />
+        {/* RF-APP-NAV-010: Personalizar navegação, tela do shell (fica em Família, junto das preferências do perfil). */}
+        <Route
+          path="settings/navigation"
+          element={
+            <RequireSession>
+              <CustomizeNavigationPage />
+            </RequireSession>
+          }
+        />
         {MOUNTS.map(({ moduleId, mount }) => {
           const remote = <RemoteRoutes moduleId={moduleId} mount={mount} />;
           return (

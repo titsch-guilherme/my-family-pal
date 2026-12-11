@@ -49,6 +49,11 @@ object AppModule {
         return CognitoSessionProvider(config, HttpTokenEndpoint(config), KeystoreTokenStore(application), CustomTabBrowserLauncher(application))
     }
 
+    @Provides
+    @Singleton
+    fun provideNavigationOrderStore(preferences: com.myfamilypal.core.storage.UserPreferences): com.myfamilypal.core.navigation.NavigationOrderStore =
+        com.myfamilypal.app.ui.PreferencesNavigationOrderStore(preferences, kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default))
+
     private val useFakes: Boolean get() = BuildConfig.DEBUG && BuildConfig.ENVIRONMENT == "dev" && BuildConfig.FAKE_ADAPTERS_DEFAULT
 
     const val FAKE_ADAPTERS = "dev.fakeAdapters"

@@ -45,6 +45,14 @@ export const routes = {
   goals: {
     root: () => '/goals',
   },
+  /** Medidas (seção de Saúde, módulo 03; montada pelo módulo `goals`). */
+  measurements: {
+    root: () => '/measurements',
+  },
+  /** Personalizar navegação (RF-APP-NAV-010), tela do shell. */
+  navigation: {
+    customize: () => '/settings/navigation',
+  },
   assistant: {
     root: () => '/assistant',
   },

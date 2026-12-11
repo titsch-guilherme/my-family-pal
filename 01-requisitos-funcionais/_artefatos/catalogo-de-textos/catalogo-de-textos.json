@@ -303,6 +303,12 @@
     },
     "assistant": {
       "descricao": "Assistente (esqueleto)."
+    },
+    "navigation": {
+      "descricao": "Navegação principal: \"Mais\", seções dos destinos e Personalizar navegação (00-compartilhado).",
+      "capacidades": [
+        "CAP-APP-NAV"
+      ]
     }
   },
   "textos": {
@@ -327,7 +333,10 @@
         "ios:family",
         "ios:account",
         "web:family",
-        "web:account"
+        "web:account",
+        "android:app",
+        "ios:app",
+        "web:shell"
       ],
       "chaves": {
         "web:account": "profile.cancel"
@@ -339,7 +348,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:app",
+        "ios:app",
+        "web:shell"
       ]
     },
     "common.close": {
@@ -348,7 +360,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:app",
+        "ios:app",
+        "web:shell"
       ]
     },
     "common.back": {
@@ -357,7 +372,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:app",
+        "ios:app",
+        "web:shell"
       ]
     },
     "common.retry": {
@@ -607,7 +625,8 @@
         "ios:app",
         "ios:foods",
         "web:shell",
-        "web:foods"
+        "web:foods",
+        "android:app"
       ],
       "chaves": {
         "android:home": "home_foods",
@@ -624,7 +643,8 @@
         "ios:app",
         "ios:recipes",
         "web:shell",
-        "web:recipes"
+        "web:recipes",
+        "android:app"
       ],
       "chaves": {
         "android:home": "home_recipes",
@@ -641,7 +661,8 @@
         "ios:app",
         "ios:goals",
         "web:shell",
-        "web:goals"
+        "web:goals",
+        "android:app"
       ],
       "chaves": {
         "android:home": "home_goals",
@@ -653,7 +674,9 @@
       "en-US": "Nutrition",
       "pt-BR": "Alimentação",
       "destinos": [
-        "ios:app"
+        "ios:app",
+        "android:app",
+        "web:shell"
       ],
       "nota": "Nome do módulo: aba, item de navegação e título da tela."
     },
@@ -661,7 +684,9 @@
       "en-US": "Health",
       "pt-BR": "Saúde",
       "destinos": [
-        "ios:app"
+        "ios:app",
+        "android:app",
+        "web:shell"
       ],
       "nota": "Nome do módulo: aba, item de navegação e título da tela."
     },
@@ -669,6 +694,7 @@
       "en-US": "Main navigation",
       "pt-BR": "Navegação principal",
       "destinos": [
+        "ios:app",
         "web:shell"
       ],
       "nota": "Rótulo acessível da navegação (rail e tab bar)."
@@ -3560,6 +3586,235 @@
         "ios:assistant"
       ],
       "nota": "Tela placeholder do iOS; sai quando a tela real for implementada."
+    },
+    "nav.workoutsSection": {
+      "en-US": "Workouts",
+      "pt-BR": "Treinos",
+      "nota": "Seção de Saúde (Treinos · Objetivos · Medidas).",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "nav.measurements": {
+      "en-US": "Measurements",
+      "pt-BR": "Medidas",
+      "nota": "Seção de Saúde (Progresso e medidas, módulo 03).",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell",
+        "web:goals",
+        "android:goals",
+        "ios:goals"
+      ]
+    },
+    "nav.menuSection": {
+      "en-US": "Menu",
+      "pt-BR": "Cardápio",
+      "nota": "Seção de Alimentação (Cardápio · Receitas · Alimentos, APP-P-03).",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "nav.more": {
+      "en-US": "More",
+      "pt-BR": "Mais",
+      "nota": "Item da barra com os destinos que não cabem (RN-APP-NAV-002).",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.healthSections": {
+      "en-US": "Health sections",
+      "pt-BR": "Seções de saúde",
+      "nota": "Nome acessível do seletor de seção de Saúde.",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.nutritionSections": {
+      "en-US": "Food sections",
+      "pt-BR": "Seções de alimentação",
+      "nota": "Nome acessível do seletor de seção de Alimentação.",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.customize": {
+      "en-US": "Customize navigation",
+      "pt-BR": "Personalizar navegação",
+      "nota": "Opção em \"Mais\" e nas preferências do perfil; título da tela (RN-APP-NAV-013).",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell",
+        "web:family",
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "navigation.customizeBody": {
+      "en-US": "Drag to change the order. Home always stays first.",
+      "pt-BR": "Arraste para mudar a ordem. O Início fica sempre em primeiro.",
+      "nota": "Instrução da tela Personalizar navegação.",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.inBar": {
+      "en-US": "In the bar",
+      "pt-BR": "Na barra",
+      "nota": "Grupo dos destinos que aparecem na barra.",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.inMore": {
+      "en-US": "In More",
+      "pt-BR": "Em Mais",
+      "nota": "Grupo dos destinos que ficam em \"Mais\".",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.fixed": {
+      "en-US": "Always first",
+      "pt-BR": "Sempre em primeiro",
+      "nota": "Descrição do Início, que não se move (APP-P-07).",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.moveUp": {
+      "en-US": "Move {name} up",
+      "pt-BR": "Mover {name} para cima",
+      "parametros": [
+        "name"
+      ],
+      "nota": "Alternativa ao arrastar (botão).",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.moveDown": {
+      "en-US": "Move {name} down",
+      "pt-BR": "Mover {name} para baixo",
+      "parametros": [
+        "name"
+      ],
+      "nota": "Alternativa ao arrastar (botão).",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.moved": {
+      "en-US": "{name}, position {position}",
+      "pt-BR": "{name}, posição {position}",
+      "parametros": [
+        "name",
+        "position"
+      ],
+      "nota": "Anúncio ao leitor de tela depois de mover.",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.restore": {
+      "en-US": "Restore default",
+      "pt-BR": "Restaurar padrão",
+      "nota": "Volta à ordem de fábrica (RN-APP-NAV-001).",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.restoreTitle": {
+      "en-US": "Restore the default order?",
+      "pt-BR": "Restaurar a ordem padrão?",
+      "nota": "Confirmação de Restaurar padrão.",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.restoreBody": {
+      "en-US": "The navigation goes back to Home, Food, Health, Assistant and Family.",
+      "pt-BR": "A navegação volta para Início, Alimentação, Saúde, Assistente e Família.",
+      "nota": "Corpo da confirmação.",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.restoreConfirm": {
+      "en-US": "Restore",
+      "pt-BR": "Restaurar",
+      "nota": "Botão da confirmação.",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.saved": {
+      "en-US": "Navigation order saved",
+      "pt-BR": "Ordem da navegação salva",
+      "nota": "Snackbar depois de salvar.",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.dragHandle": {
+      "en-US": "Drag {name}",
+      "pt-BR": "Arrastar {name}",
+      "parametros": [
+        "name"
+      ],
+      "nota": "Nome acessível da alça de arrastar.",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "goals.measurementsEmpty": {
+      "en-US": "No measurements recorded",
+      "pt-BR": "Nenhuma medida registrada",
+      "nota": "Esqueleto da seção Medidas de Saúde (módulo 03).",
+      "destinos": [
+        "web:goals",
+        "android:goals",
+        "ios:goals"
+      ]
     }
   }
 }

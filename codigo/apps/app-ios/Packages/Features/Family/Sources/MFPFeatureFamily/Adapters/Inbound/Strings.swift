@@ -232,4 +232,5 @@ enum T {
     static var acceptOtherAccount: String { pick("Entrar com outra conta Google", "Sign in with another Google account") }
     static var acceptNetworkTitle: String { pick("Não foi possível carregar o convite", "Couldn't load the invite") }
     static var acceptNetworkBody: String { pick("Verifique a conexão e tente de novo.", "Check your connection and try again.") }
+    static var navigationCustomize: String { pick("Personalizar navegação", "Customize navigation") }
 }

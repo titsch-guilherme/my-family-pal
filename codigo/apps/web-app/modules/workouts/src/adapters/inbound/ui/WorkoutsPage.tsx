@@ -1,3 +1,4 @@
+import { DestinationSectionNav } from '@mfp/web-navigation/react';
 import { Card, EmptyState } from '@mfp/ui';
 import { useWorkouts } from './use-workouts.ts';
 import { t } from './texts.ts';
@@ -12,6 +13,7 @@ export function WorkoutsPage() {
       <h1 id="workouts-title" className="mfp-text-h1">
         {t.nav.workouts}
       </h1>
+      <DestinationSectionNav />
       <p className="mfp-text-body-sm mfp-text-secondary">{t.workouts.skeletonBody}</p>
       {data.length === 0 ? (
         <EmptyState title={t.workouts.empty} tone="saude" />

@@ -4,4 +4,7 @@
     <string name="goals_error">Não foi possível carregar. Tente de novo em instantes.</string>
 
     <string name="goals_title">Objetivos</string>
+    <string name="nav_measurements">Medidas</string>
+
+    <string name="goals_measurements_empty">Nenhuma medida registrada</string>
 </resources>

@@ -2,9 +2,40 @@
 <!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (en-US). Não edite à mão. -->
 <!-- app_name vem dos flavors (resValue). -->
 <resources>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_save">Save</string>
+    <string name="common_close">Close</string>
+    <string name="common_back">Back</string>
+
     <string name="nav_home">Home</string>
     <string name="nav_menu">Food</string>
     <string name="nav_workouts">Health</string>
     <string name="nav_assistant">Assistant</string>
     <string name="nav_family">Family</string>
+    <string name="nav_foods">Foods</string>
+    <string name="nav_recipes">Recipes</string>
+    <string name="nav_goals">Goals</string>
+    <string name="nav_nutrition">Nutrition</string>
+    <string name="nav_health">Health</string>
+    <string name="nav_workouts_section">Workouts</string>
+    <string name="nav_measurements">Measurements</string>
+    <string name="nav_menu_section">Menu</string>
+    <string name="nav_more">More</string>
+
+    <string name="navigation_health_sections">Health sections</string>
+    <string name="navigation_nutrition_sections">Food sections</string>
+    <string name="navigation_customize">Customize navigation</string>
+    <string name="navigation_customize_body">Drag to change the order. Home always stays first.</string>
+    <string name="navigation_in_bar">In the bar</string>
+    <string name="navigation_in_more">In More</string>
+    <string name="navigation_fixed">Always first</string>
+    <string name="navigation_move_up">Move %1$s up</string>
+    <string name="navigation_move_down">Move %1$s down</string>
+    <string name="navigation_moved">%1$s, position %2$s</string>
+    <string name="navigation_restore">Restore default</string>
+    <string name="navigation_restore_title">Restore the default order?</string>
+    <string name="navigation_restore_body">The navigation goes back to Home, Food, Health, Assistant and Family.</string>
+    <string name="navigation_restore_confirm">Restore</string>
+    <string name="navigation_saved">Navigation order saved</string>
+    <string name="navigation_drag_handle">Drag %1$s</string>
 </resources>
