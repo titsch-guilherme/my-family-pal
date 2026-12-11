@@ -194,7 +194,8 @@ fun TermsRoute(viewModel: TermsViewModel = hiltViewModel()) {
                     { MfpListItem(stringResource(R.string.terms_policy), meta = stringResource(R.string.terms_version), leading = { MfpListItemIcon(MfpIcons.Document) }, chevron = true, divided = true, onClick = { uriHandler.openUri(viewModel.policyUrl) }) },
                 ),
             )
-            MfpEntryNote(stringResource(R.string.terms_pending))
+            // The note is a <p> in the prototype: its 14 dp margins add to the 16 dp gap above and the gap below.
+            MfpEntryNote(stringResource(R.string.terms_pending), Modifier.padding(vertical = 14.dp))
         },
         bottom = {
             if (error) MfpBanner(stringResource(R.string.terms_error), tone = MfpTone.Danger)

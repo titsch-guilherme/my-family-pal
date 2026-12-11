@@ -5,6 +5,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -26,7 +27,14 @@ private fun style(family: FontFamily, size: Int, lineHeight: Double, weight: Int
     fontSize = size.sp,
     lineHeight = (size * lineHeight).sp,
     fontWeight = FontWeight(weight),
+    lineHeightStyle = CssLineHeight,
 )
+
+/**
+ * CSS line boxes: half-leading on both sides of every line, the first and last included. Compose trims the first and
+ * last lines by default, which makes multi-line text 1–3 dp shorter than the prototypes and shifts what follows.
+ */
+val CssLineHeight = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
 
 // Escala de tokens.json > typography mapeada para os papéis do M3.
 internal val MfpTypography = Typography(

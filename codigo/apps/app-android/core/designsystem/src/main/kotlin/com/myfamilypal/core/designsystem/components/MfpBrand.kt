@@ -221,11 +221,11 @@ fun MfpEntryNote(text: String, modifier: Modifier = Modifier) {
                     topLeft = Offset(stroke / 2, stroke / 2),
                     size = Size(size.width - stroke, size.height - stroke),
                     cornerRadius = CornerRadius(r, r),
-                    style = Stroke(stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx()))),
+                    style = Stroke(stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.5.dp.toPx(), 3.dp.toPx()))),
                 )
             }
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        style = TextStyle(fontFamily = MaterialTheme.typography.bodyMedium.fontFamily, fontSize = 14.sp, lineHeight = 21.sp),
+            .padding(horizontal = 17.5.dp, vertical = 15.5.dp), // 1.5 border + padding 14/16
+        style = TextStyle(fontFamily = MaterialTheme.typography.bodyMedium.fontFamily, fontSize = 14.sp, lineHeight = 21.sp, lineHeightStyle = com.myfamilypal.core.designsystem.theme.CssLineHeight),
         color = c.textSecondary,
     )
 }
