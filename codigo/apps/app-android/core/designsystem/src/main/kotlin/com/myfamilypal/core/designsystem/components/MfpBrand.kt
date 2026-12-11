@@ -201,7 +201,7 @@ fun MfpEntryScreen(
         } else {
             pane(Modifier.fillMaxWidth())
         }
-        overlay?.invoke()
+        overlay?.invoke(this)
     }
 }
 
