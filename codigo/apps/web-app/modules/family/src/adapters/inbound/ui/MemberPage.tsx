@@ -364,14 +364,15 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
           {failure}
         </Banner>
       ) : null}
-      {own ? (
-        // Preferências do próprio perfil: Personalizar navegação (RF-APP-NAV-010, APP-P-07).
-        <Link to={routes.navigation.customize()} className={listItemClass(false, 'mfp-card')}>
-          <ListItemContent title={t.navigation.customize} chevron />
-        </Link>
-      ) : null}
     </>
   );
+  // Preferências do próprio perfil: Personalizar navegação (RF-APP-NAV-010, APP-P-07), depois das ações da conta
+  // (o protótipo PerfilAdulto, anterior à navegação configurável, termina em "Excluir conta").
+  const preferences = own ? (
+    <Link to={routes.navigation.customize()} className={listItemClass(false, 'mfp-card')}>
+      <ListItemContent title={t.navigation.customize} chevron />
+    </Link>
+  ) : null;
   const privacy = own ? null : (
     <p className="mfp-text-caption mfp-text-secondary" style={{ lineHeight: 1.5 }}>
       {t.adult.privacy}
@@ -380,7 +381,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
 
   if (wide) {
     return (
-      <WideDetail title={own ? t.adult.ownTitle : profile.displayName} actions={actions} note={privacy} overlays={rename.dialog}>
+      <WideDetail title={own ? t.adult.ownTitle : profile.displayName} actions={actions} note={privacy ?? preferences} overlays={rename.dialog}>
         {card}
         {notes}
       </WideDetail>
@@ -393,6 +394,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
       {notes}
       {actions.length > 0 ? <div className="mfp-stack">{actions}</div> : null}
       {privacy}
+      {preferences}
     </Screen>
   );
 }
@@ -531,18 +533,19 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
   const title = profile.memberId === viewer.memberId ? `${name} ${t.common.you}` : name;
   const meta = guardian ? t.dependent.meta : t.dependent.metaOther;
   const badge = <Badge tone="info">{t.badge.dependent}</Badge>;
-  // "Você controla tudo" (Dependente): display title, body and the three areas with the module icons.
+  // "Você controla tudo" (Dependente): display title, body and the three areas, with the module icons on the
+  // phone (Dependente) and without them beside the list (FamiliaAdaptativa).
   const control = guardian ? (
     <Card titleAs="h2" displayTitle title={t.dependent.controlTitle} body={t.dependent.controlBody(name)}>
       <ul className="mfp-list mfp-list--divided" aria-label={t.dependent.manages} style={{ marginTop: 12 }}>
         <li>
-          <ListItem as="a" href={`/app${routes.goals.root()}`} leading={<ListItemIcon module="alimentacao"><FoodIcon /></ListItemIcon>} title={t.dependent.goals} chevron compact />
+          <ListItem as="a" href={`/app${routes.goals.root()}`} leading={wide ? undefined : <ListItemIcon module="alimentacao"><FoodIcon /></ListItemIcon>} title={t.dependent.goals} chevron compact />
         </li>
         <li>
-          <ListItem as="a" href={`/app${routes.goals.root()}`} leading={<ListItemIcon module="saude"><HealthIcon /></ListItemIcon>} title={t.dependent.objectives} chevron compact />
+          <ListItem as="a" href={`/app${routes.goals.root()}`} leading={wide ? undefined : <ListItemIcon module="saude"><HealthIcon /></ListItemIcon>} title={t.dependent.objectives} chevron compact />
         </li>
         <li>
-          <ListItem as="a" href={`/app${routes.workouts.root()}`} leading={<ListItemIcon module="saude"><WorkoutIcon /></ListItemIcon>} title={t.dependent.workouts} chevron compact />
+          <ListItem as="a" href={`/app${routes.workouts.root()}`} leading={wide ? undefined : <ListItemIcon module="saude"><WorkoutIcon /></ListItemIcon>} title={t.dependent.workouts} chevron compact />
         </li>
       </ul>
     </Card>
@@ -581,9 +584,25 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
 
   if (wide) {
     // FamiliaAdaptativa: the account situation is a fact of the profile card; its actions join the profile's.
-    const accountFact = { linked: t.dependent.linked, pending: t.dependent.linkPending, expired: t.dependent.linkPending, none: `${t.dependent.noAccount} ${t.dependent.optional}` }[linkState];
+    const accountFact = {
+      linked: t.dependent.linked,
+      pending: t.dependent.linkPending,
+      expired: t.dependent.linkPending,
+      none: (
+        <>
+          <span>{t.dependent.noAccount}</span> {t.dependent.optional}
+        </>
+      ),
+    }[linkState];
+    // Without a linked account the profile cannot become adult yet: the same help as on the phone, as the note.
+    const note =
+      guardian && linkState !== 'linked' ? (
+        <p className="mfp-text-caption mfp-text-secondary" style={{ lineHeight: 1.5 }}>
+          {t.dependent.convertHelp}
+        </p>
+      ) : undefined;
     return (
-      <WideDetail title={name} actions={[...linkActions, ...profileActions]} overlays={rename.dialog}>
+      <WideDetail title={name} actions={[...linkActions, ...profileActions]} note={note} overlays={rename.dialog}>
         <Header member={profile} name={title} meta={meta} badge={badge} facts={guardian ? [[t.dependent.accountTitle, accountFact]] : undefined} />
         {control}
         {failureBanner}

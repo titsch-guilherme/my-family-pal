@@ -75,7 +75,7 @@ export function createFakeState(now: () => Date = () => new Date()): FakeState {
   const at = now().getTime();
   const iso = (offsetDays: number) => new Date(at + offsetDays * DAY).toISOString();
   const users = new Map<string, FakeUser>([
-    ['u-guilherme', { userId: 'u-guilherme', name: 'Guilherme Silva', email: 'guilherme@example.test', familyId: 'f-1' }],
+    ['u-guilherme', { userId: 'u-guilherme', name: 'Guilherme Silva', email: 'guilherme@exemplo.com', familyId: 'f-1' }],
     ['u-marina', { userId: 'u-marina', name: 'Marina Souza', email: 'marina@example.test', familyId: 'f-1' }],
     ['u-casey', { userId: 'u-casey', name: 'Casey Lima', email: 'casey@example.test' }],
     ['u-pedro', { userId: 'u-pedro', name: 'Pedro Alves', email: 'pedro@example.test' }],

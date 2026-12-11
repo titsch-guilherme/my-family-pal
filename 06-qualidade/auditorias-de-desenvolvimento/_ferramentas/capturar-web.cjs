@@ -52,7 +52,7 @@ async function localizar(page, alvo) {
   return page.getByText(nome, { exact: !!exato }).first();
 }
 
-async function passo(page, p) {
+async function passo(page, p, base) {
   if (p.clicar) return (await localizar(page, p.clicar)).click();
   if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).first().fill(p.preencher.valor);
   if (p.marcar) {
@@ -62,7 +62,7 @@ async function passo(page, p) {
   if (p.esperar) return page.getByText(p.esperar).first().waitFor({ timeout: 8000 });
   if (p.tecla) return page.keyboard.press(p.tecla);
   if (p.pausa) return page.waitForTimeout(p.pausa);
-  if (p.ir) return page.goto(p.ir, { waitUntil: 'networkidle' });
+  if (p.ir) return page.goto(/^https?:/.test(p.ir) ? p.ir : base.replace(/\/$/, '') + '/' + p.ir.replace(/^\//, ''), { waitUntil: 'networkidle' });
   if (p.capturar) return undefined; // marca de onde sai a imagem; tratada no laço principal
   throw new Error('passo desconhecido: ' + JSON.stringify(p));
 }
@@ -115,7 +115,7 @@ async function fecharCookies(page) {
             fotografado = true;
             continue;
           }
-          await passo(page, p);
+          await passo(page, p, o.base);
           await page.waitForTimeout(c.video ? 900 : 300);
         }
         if (!fotografado) await fotografar();

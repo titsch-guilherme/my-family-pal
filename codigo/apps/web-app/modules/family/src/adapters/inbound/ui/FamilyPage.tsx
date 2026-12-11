@@ -63,6 +63,7 @@ export function FamilyPage() {
   const rename = useAction(useCases.renameFamily);
   const [renaming, setRenaming] = useState(false);
   const detail = useMatch({ path: '/family/:section/*' });
+  const adding = useMatch({ path: '/family/add' });
   const size = useWindowSizeClass();
   const wide = size !== 'compact' && size !== 'medium';
 
@@ -136,6 +137,42 @@ export function FamilyPage() {
 
   // Expanded and up (FamiliaAdaptativa, decision of 2026-12-11): one TopBar over both panes, list of 360 px and
   // the profile beside it in one scrolling area, dock at the bottom of the screen.
+  // Adicionar membro from expanded (Convite): the family list on the left, with the new member selected, and the
+  // form with its own TopBar and dock on the right.
+  if (wide && adding) {
+    return (
+      <div className="mfp-family-add">
+        <aside className="mfp-family-add__list" aria-label={t.family.listLabel}>
+          <p className="mfp-text-label mfp-text-secondary" style={{ margin: '8px 0' }}>
+            {familyName}
+          </p>
+          <ul className="mfp-list" aria-label={t.family.listLabel}>
+            {list.map((member) => (
+              <MemberRow key={member.memberId} member={member} viewer={viewer} invites={invites.data ?? []} />
+            ))}
+            <li>
+              <div className={listItemClass(false, undefined, true)} aria-current="true">
+                <ListItemContent
+                  leading={
+                    <span className="mfp-avatar mfp-avatar--placeholder" aria-hidden="true">
+                      +
+                    </span>
+                  }
+                  title={t.add.newMember}
+                  meta={t.add.newMemberMeta}
+                />
+              </div>
+            </li>
+          </ul>
+        </aside>
+        <section className="mfp-family-add__detail">
+          <Outlet />
+        </section>
+        {nameDialog}
+      </div>
+    );
+  }
+
   if (wide) {
     return (
       <section className="mfp-pane mfp-family-wide" aria-labelledby="family-title">

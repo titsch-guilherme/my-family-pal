@@ -34,6 +34,9 @@ body,
 .mfp-family-wide .mfp-list-detail { height: auto; align-items: start; }
 .mfp-family-wide .mfp-list-detail__list { position: sticky; top: 0; height: auto; }
 .mfp-family-wide .mfp-list-detail__detail { height: auto; }
+.mfp-family-add { display: grid; grid-template-columns: var(--mfp-size-list-pane) minmax(0, 1fr); height: 100%; min-height: 0; }
+.mfp-family-add__list { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; border-right: 1px solid var(--mfp-border-default); padding: 8px 16px; }
+.mfp-family-add__detail { min-width: 0; min-height: 0; }
 .mfp-family-detail { display: flex; flex-direction: column; gap: var(--mfp-space-4); max-width: var(--mfp-size-content-max); }
 /* Detail screen on its own from medium up: bar and body share a centered 720 px column. */
 @media (min-width: 600px) {

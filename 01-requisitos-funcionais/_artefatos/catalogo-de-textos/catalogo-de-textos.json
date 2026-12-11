@@ -1553,6 +1553,20 @@
         "web:family"
       ]
     },
+    "add.newMember": {
+      "en-US": "New member",
+      "pt-BR": "Novo membro",
+      "destinos": [
+        "web:family"
+      ]
+    },
+    "add.newMemberMeta": {
+      "en-US": "Filling in on the right",
+      "pt-BR": "Preenchendo à direita",
+      "destinos": [
+        "web:family"
+      ]
+    },
     "add.adultNoteTitle": {
       "en-US": "Invite by link",
       "pt-BR": "Convite por link",

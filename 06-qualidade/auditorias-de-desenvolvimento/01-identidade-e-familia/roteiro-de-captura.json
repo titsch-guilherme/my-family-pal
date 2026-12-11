@@ -144,7 +144,7 @@
           {
             "preencher": {
               "campo": "Nome",
-              "valor": "Rafa"
+              "valor": "Pedro"
             }
           },
           {
@@ -152,6 +152,9 @@
           },
           {
             "esperar": "Link do convite"
+          },
+          {
+            "capturar": true
           },
           {
             "clicar": "Copiar link"
@@ -413,14 +416,34 @@
         "RF-IDF-CONVITE-009",
         "RF-IDF-CONVITE-004"
       ],
-      "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer)",
+      "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "plataformas": [
         "web",
         "and",
         "ios"
       ],
       "web": {
-        "rota": "invite/token-pedro-0000000000000"
+        "rota": "account/profile",
+        "passos": [
+          {
+            "clicar": "Sair da conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Sair da conta",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "ir": "invite/token-pedro-0000000000000"
+          }
+        ]
       },
       "como_chegar": "Abrir o link de convite do seed (deep link)"
     },
@@ -515,15 +538,42 @@
       "rfs": [
         "RF-IDF-AUTH-010"
       ],
-      "descricao": "Confirmação de excluir conta",
+      "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "plataformas": [
         "web",
         "and",
         "ios"
       ],
       "web": {
-        "rota": "account/profile",
+        "rota": "family/members/m-marina",
+        "tamanhos": [
+          "compact"
+        ],
         "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
           {
             "clicar": "Excluir conta"
           }
@@ -538,15 +588,42 @@
       "rfs": [
         "RF-IDF-AUTH-008"
       ],
-      "descricao": "Confirmação de sair da conta",
+      "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "plataformas": [
         "web",
         "and",
         "ios"
       ],
       "web": {
-        "rota": "account/profile",
+        "rota": "family/members/m-marina",
+        "tamanhos": [
+          "compact"
+        ],
         "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
           {
             "clicar": "Sair da conta"
           }

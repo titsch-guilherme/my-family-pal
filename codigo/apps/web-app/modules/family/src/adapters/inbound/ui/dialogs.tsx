@@ -4,7 +4,7 @@
 import { Button, Dialog, Field, useSnackbar } from '@mfp/ui';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { NAME_MAX_LENGTH, isValidName } from '../../../domain/family.ts';
-import { CheckIcon } from './icons.tsx';
+import { CheckIcon, CopyIcon } from './icons.tsx';
 import { problemCode } from './state.ts';
 import { t } from './texts.ts';
 
@@ -173,7 +173,8 @@ export function ShareInviteDialog(props: {
             {t.common.close}
           </Button>
           {props.url ? (
-            <Button onClick={() => void copy()} aria-live="polite" icon={copied ? <CheckIcon /> : undefined}>
+            // Focus on the main action when the dialog opens (the link field stays as the prototype draws it, unselected).
+            <Button onClick={() => void copy()} aria-live="polite" icon={copied ? <CheckIcon /> : <CopyIcon />} data-autofocus>
               {copied ? t.share.copied : t.share.copy}
             </Button>
           ) : null}
