@@ -22,6 +22,8 @@ struct MemberView: View {
                 else if c.member.kind == .dependent { dependent(c) }
                 else { adult(c) }
             }
+        } dock: {
+            if case .ready(let c) = model.state, c.member.status == .pending { pendingDock(c) }
         }
         .mfpTopBar(title, backLabel: T.commonBack)
         .mfpHidesTabBarOnPhone()
@@ -51,8 +53,11 @@ struct MemberView: View {
         { if await action(), thenBack { dismiss() } }
     }
 
-    private func header(_ c: MemberModel.Content, name: String, meta: String, badge: some View) -> some View {
+    /// Cartão do membro (`mfp-card__header`); no PerfilAdulto os fatos ficam no mesmo cartão, 16 pt abaixo.
+    private func header(_ c: MemberModel.Content, name: String, meta: String, badge: some View,
+                        facts: [(String, String)] = []) -> some View {
         MfpCard {
+          VStack(alignment: .leading, spacing: MfpSpace.s4) {
             HStack(spacing: MfpSpace.s3) {
                 MfpAvatar(c.member.displayName, tone: MfpAvatar.tone(for: c.member.memberId), size: .large)
                 VStack(alignment: .leading, spacing: 2) {
@@ -62,6 +67,8 @@ struct MemberView: View {
                 Spacer()
                 badge
             }
+            if !facts.isEmpty { Facts(rows: facts) }
+          }
         }
     }
 
@@ -72,11 +79,9 @@ struct MemberView: View {
         let onlyAdmin = FamilyRules.isOnlyAdmin(c.data.family, memberId: m.memberId)
         let onlyAdult = FamilyRules.isOnlyActiveAdult(c.data.members, memberId: m.memberId)
         let role = m.role == .admin ? T.roleAdmin : T.roleMember
-        header(c, name: c.own ? T.commonYou(name) : name, meta: T.familyMetaAdult(role), badge: MfpBadge(T.badgeActive, tone: .success))
-        MfpCard {
-            Facts(rows: [c.own ? c.profile.email.map { (T.adultEmail, $0) } : nil, (T.adultRole, role), (T.adultStatus, T.badgeActive),
-                         c.own ? (T.adultFamily, familyName) : nil].compactMap { $0 })
-        }
+        header(c, name: c.own ? T.commonYou(name) : name, meta: T.familyMetaAdult(role), badge: MfpBadge(T.badgeActive, tone: .success),
+               facts: [c.own ? c.profile.email.map { (T.adultEmail, $0) } : nil, (T.adultRole, role), (T.adultStatus, T.badgeActive),
+                       c.own ? (T.adultFamily, familyName) : nil].compactMap { $0 })
         if c.own && onlyAdmin && !onlyAdult { MfpBanner(T.adultOnlyAdminNote) }
         if c.own && onlyAdult { MfpBanner(T.adultOnlyAdultNote) }
 
@@ -135,7 +140,7 @@ struct MemberView: View {
                                   action: run({ await model.remove() }, thenBack: true))
             }
         }
-        if !c.own { Text(T.adultPrivacy).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary) }
+        if !c.own { Text(T.adultPrivacy).font(MfpFont.sans(12, .caption)).lineSpacing(6).foregroundStyle(MfpColor.textSecondary) }
     }
 
     // MARK: Dependente
@@ -214,7 +219,7 @@ struct MemberView: View {
         if expired { MfpBanner(T.pendingExpiredBody(name), title: T.pendingExpiredTitle, tone: .warning) }
         if let invite {
             MfpCard {
-                VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                VStack(alignment: .leading, spacing: 10) {
                     Text(T.pendingInvite).font(MfpFont.title)
                     Facts(rows: [
                         (T.pendingSituation, expired ? T.pendingExpiredOn(formatDate(invite.expiresAt)) : T.pendingValidUntil(formatDate(invite.expiresAt))),
@@ -223,17 +228,29 @@ struct MemberView: View {
                     ])
                 }
             }
-            MfpButton(expired ? T.pendingRenew : T.pendingShareAgain, busy: model.busy, large: true, systemImage: "square.and.arrow.up") {
-                Task { if expired { await model.renewInvite() } else { await model.shareAgain(invite) } }
+        }
+        // mfp-stack com 4 pt a mais acima; a ação principal (compartilhar ou gerar outro) fica no ActionDock.
+        VStack(alignment: .leading, spacing: MfpSpace.s3) {
+            Text(expired ? T.pendingRenewHelp : T.pendingShareAgainHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+            MfpButton(T.pendingFixName, variant: .outline) { renaming = true }
+            if let invite {
+                MfpButton(T.pendingCancel, variant: .danger) {
+                    confirm = Confirm(title: T.pendingCancelTitle(name), confirm: T.pendingCancel, body: T.pendingCancelBody(name),
+                                      dismiss: T.pendingKeep, destructive: true,
+                                      action: run({ await model.revokeInvite(invite, leaveScreen: true) }, thenBack: true))
+                }
             }
         }
-        Text(expired ? T.pendingRenewHelp : T.pendingShareAgainHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
-        MfpButton(T.pendingFixName, variant: .outline) { renaming = true }
-        if let invite {
-            MfpButton(T.pendingCancel, variant: .danger) {
-                confirm = Confirm(title: T.pendingCancelTitle(name), confirm: T.pendingCancel, body: T.pendingCancelBody(name),
-                                  dismiss: T.pendingKeep, destructive: true,
-                                  action: run({ await model.revokeInvite(invite, leaveScreen: true) }, thenBack: true))
+        .padding(.top, 4)
+    }
+
+    @ViewBuilder private func pendingDock(_ c: MemberModel.Content) -> some View {
+        if let invite = FamilyRules.invite(of: c.data.invites, memberId: c.member.memberId, type: .join) {
+            let expired = invite.state == .expired
+            MfpActionDock {
+                MfpButton(expired ? T.pendingRenew : T.pendingShareAgain, busy: model.busy, large: true, systemImage: "square.and.arrow.up") {
+                    Task { if expired { await model.renewInvite() } else { await model.shareAgain(invite) } }
+                }
             }
         }
     }

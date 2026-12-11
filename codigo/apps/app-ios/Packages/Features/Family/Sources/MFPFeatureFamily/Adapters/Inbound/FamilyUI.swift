@@ -170,11 +170,13 @@ struct ToastOverlay: ViewModifier {
 struct Facts: View {
     let rows: [(String, String)]
     var body: some View {
-        VStack(alignment: .leading, spacing: MfpSpace.s2) {
+        // proto-facts: grade `auto 1fr` (a coluna do rótulo tem a largura do maior), 6/16 pt, 14 pt com altura 1,45.
+        Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: MfpSpace.s4, verticalSpacing: 6) {
             ForEach(rows, id: \.0) { key, value in
-                HStack(alignment: .firstTextBaseline, spacing: MfpSpace.s4) {
-                    Text(key).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).frame(minWidth: 80, alignment: .leading)
-                    Text(value).font(MfpFont.bodySm).foregroundStyle(MfpColor.textPrimary)
+                GridRow {
+                    Text(key).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+                    Text(value).font(MfpFont.bodySm).lineSpacing(4).foregroundStyle(MfpColor.textPrimary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
         }

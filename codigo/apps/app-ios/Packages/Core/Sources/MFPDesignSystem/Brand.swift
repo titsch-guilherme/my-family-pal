@@ -172,8 +172,9 @@ public struct MfpEntryScreen<Top: View, Middle: View, Bottom: View>: View {
                             // proto-entry__bottom is 16 pt; the mfp-stack of the three-group screens is 12 pt.
                             VStack(spacing: hasMiddle ? MfpSpace.s3 : MfpSpace.s4) { bottom }
                         }
-                        .frame(maxWidth: wide ? (large ? 520 : 480) : (regular ? 560 : .infinity))
+                        // The pane's max width includes its side padding (box-sizing: border-box in the prototype).
                         .padding(.horizontal, regular ? MfpSpace.s8 : MfpSpace.s6)
+                        .frame(maxWidth: wide ? (large ? 520 : 480) : (regular ? 560 : .infinity))
                         .padding(.top, regular ? 48 : max(0, 36 - g.safeAreaInsets.top))
                         .padding(.bottom, regular ? 48 : max(0, MfpSpace.s8 - g.safeAreaInsets.bottom))
                         // Phone: the column fills the height (space-between); wider: centered on both axes.

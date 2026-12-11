@@ -63,7 +63,8 @@ import UIKit
 
     @Test("[RF-IDF-CONVITE-009][RF-IDF-CONVITE-004] aceitar-convite")
     func aceitarConvite() async throws {
-        let w = World()
+        // Estado "valido" do protótipo: convite válido, sem sessão (Entrar com Google e aceitar).
+        let w = World(signedIn: false)
         let model = w.invite(FakeFamilyGateway.pedroToken)
         await model.refresh()
         try await Captura.gravar("aceitar-convite") { InviteView(model: model, legal: legal, navigator: navigator()) }
