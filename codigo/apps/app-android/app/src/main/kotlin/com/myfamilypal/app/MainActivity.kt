@@ -17,6 +17,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.MfpDeepLinks
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
+import com.myfamilypal.core.navigation.NavigationOrderStore
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -27,6 +28,8 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var entryInstallers: Set<@JvmSuppressWildcards NavEntryInstaller>
 
     @Inject lateinit var sessionProvider: SessionProvider
+
+    @Inject lateinit var navigationOrderStore: NavigationOrderStore
 
     private var pendingDeepLink by mutableStateOf<MfpRoute?>(null)
 
@@ -46,6 +49,9 @@ class MainActivity : ComponentActivity() {
                     signedIn = session != null,
                     deepLink = pendingDeepLink,
                     onDeepLinkConsumed = { pendingDeepLink = null },
+                    navigationOrderStore = navigationOrderStore,
+                    // Voltar no Início fecha o app (RN-APP-NAV-011).
+                    onExit = { finish() },
                 )
             }
         }

@@ -177,6 +177,8 @@ private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confir
     }
     if (c.own && onlyAdmin && !onlyAdult) MfpBanner(stringResource(R.string.adult_only_admin_note))
     if (c.own && onlyAdult) MfpBanner(stringResource(R.string.adult_only_adult_note))
+    // Preferências do próprio perfil: Personalizar navegação (RF-APP-NAV-010, APP-P-07).
+    if (c.own) MfpListItem(stringResource(R.string.navigation_customize), chevron = true, onClick = { navigator.navigate(MfpRoute.NavigationSettings) })
 
     // Textos dos diálogos (montados aqui: dependem de recursos).
     val leaveBlocked = Confirm(stringResource(R.string.adult_leave_blocked_title), stringResource(R.string.adult_leave_blocked_confirm), { navigator.back() }, body = stringResource(R.string.adult_leave_blocked_body), dismiss = stringResource(R.string.adult_leave_blocked_cancel))

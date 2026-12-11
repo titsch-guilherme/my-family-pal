@@ -34,7 +34,8 @@ export const DESTINATIONS: readonly Destination[] = [
   { id: 'home', icon: 'home', mounts: ['home'], sections: [], root: routes.home.root() },
   {
     id: 'nutrition',
-    icon: 'food',
+    // Talheres, como na TabBar aprovada.
+    icon: 'menu',
     accent: 'alimentacao',
     mounts: [],
     // APP-P-03: Cardápio · Receitas · Alimentos, abrindo em Cardápio.

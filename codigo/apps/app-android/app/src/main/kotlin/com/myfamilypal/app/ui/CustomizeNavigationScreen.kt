@@ -1,0 +1,175 @@
+package com.myfamilypal.app.ui
+
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.app.R
+import com.myfamilypal.core.designsystem.components.MfpActionDock
+import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpButtonStyle
+import com.myfamilypal.core.designsystem.components.MfpDialog
+import com.myfamilypal.core.designsystem.components.MfpIconButton
+import com.myfamilypal.core.designsystem.components.MfpIcons
+import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpListItemIcon
+import com.myfamilypal.core.designsystem.components.MfpTopBar
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.MfpDestination
+import com.myfamilypal.core.navigation.NavigationOrderStore
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+
+/**
+ * Personalizar navegação (RF-APP-NAV-010, RN-APP-NAV-013): arrastar pela alça (ou "Mover para cima/baixo", também como
+ * ações do TalkBack) muda a ordem; o Início fica fixo em primeiro; "Salvar" grava e "Restaurar padrão" volta à ordem de
+ * fábrica, com confirmação. Sem protótipo aprovado ainda: TopBar, ListItem, IconButton, Button, ActionDock e Dialog.
+ */
+@Composable
+internal fun CustomizeNavigationScreen(store: NavigationOrderStore?, onBack: () -> Unit) {
+    val c = MfpTheme.colors
+    val fallback = remember { MutableStateFlow<List<String>?>(null) }
+    val saved by (store?.order ?: fallback).collectAsStateWithLifecycle()
+    val order = MfpDestination.normalize(saved)
+    var draft by remember { mutableStateOf(order) }
+    LaunchedEffect(saved) { draft = MfpDestination.normalize(saved) }
+    var confirming by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val arranged = MfpDestination.arrange(draft)
+    val rowHeight = with(LocalDensity.current) { 72.dp.toPx() }
+
+    var pendingAnnounce by remember { mutableStateOf<MfpDestination?>(null) }
+    val announcement = pendingAnnounce?.let { d ->
+        stringResource(R.string.navigation_moved, stringResource(TopLevelDestination.of(d).label), (draft.indexOf(d) + 1).toString())
+    }.orEmpty()
+
+    fun move(d: MfpDestination, delta: Int) {
+        draft = MfpDestination.move(draft, d, delta)
+        pendingAnnounce = d
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        MfpTopBar(title = stringResource(R.string.navigation_customize), onBack = onBack, backLabel = stringResource(R.string.common_back))
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(stringResource(R.string.navigation_customize_body), style = MaterialTheme.typography.bodyLarge, color = c.textSecondary)
+            listOf(arranged.bar to R.string.navigation_in_bar, arranged.more to R.string.navigation_in_more).forEach { (group, title) ->
+                if (group.isEmpty()) return@forEach
+                if (arranged.more.isNotEmpty()) Text(stringResource(title), style = MaterialTheme.typography.labelMedium, color = c.textSecondary)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    group.forEach { d ->
+                        val look = TopLevelDestination.of(d)
+                        val name = stringResource(look.label)
+                        val index = draft.indexOf(d)
+                        val fixed = d == MfpDestination.fixedFirst
+                        val upLabel = stringResource(R.string.navigation_move_up, name)
+                        val downLabel = stringResource(R.string.navigation_move_down, name)
+                        var dragged by remember(d) { mutableFloatStateOf(0f) }
+                        var dragging by remember(d) { mutableStateOf(false) }
+                        MfpListItem(
+                            title = name,
+                            meta = if (fixed) stringResource(R.string.navigation_fixed) else null,
+                            leading = { MfpListItemIcon(look.icon, module = look.module) },
+                            modifier = Modifier
+                                .alpha(if (dragging) 0.6f else 1f)
+                                .semantics {
+                                    if (!fixed) {
+                                        customActions = listOfNotNull(
+                                            CustomAccessibilityAction(upLabel) { move(d, -1); true }.takeIf { index > 1 },
+                                            CustomAccessibilityAction(downLabel) { move(d, 1); true }.takeIf { index < draft.lastIndex },
+                                        )
+                                    }
+                                },
+                            trailing = if (fixed) null else ({
+                                MfpIconButton(MfpIcons.ArrowUp, upLabel, { move(d, -1) }, enabled = index > 1)
+                                MfpIconButton(MfpIcons.ArrowDown, downLabel, { move(d, 1) }, enabled = index < draft.lastIndex)
+                                Box(
+                                    Modifier.size(44.dp).pointerInput(d) {
+                                        detectVerticalDragGestures(
+                                            onDragStart = { dragging = true },
+                                            onDragEnd = { dragging = false; dragged = 0f },
+                                            onDragCancel = { dragging = false; dragged = 0f },
+                                        ) { change, amount ->
+                                            change.consume()
+                                            dragged += amount
+                                            if (dragged > rowHeight) { move(d, 1); dragged -= rowHeight }
+                                            if (dragged < -rowHeight) { move(d, -1); dragged += rowHeight }
+                                        }
+                                    },
+                                    contentAlignment = Alignment.Center,
+                                ) { Icon(MfpIcons.DragHandle, contentDescription = null, tint = c.textSecondary) }
+                            }),
+                        )
+                    }
+                }
+            }
+            MfpButton(
+                stringResource(R.string.navigation_restore),
+                { confirming = true },
+                style = MfpButtonStyle.Secondary,
+                enabled = draft != MfpDestination.defaultOrder || order != MfpDestination.defaultOrder,
+                modifier = Modifier.widthIn(min = 0.dp),
+            )
+            Text(announcement, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.size(1.dp))
+        }
+        MfpActionDock {
+            MfpButton(
+                stringResource(R.string.common_save),
+                {
+                    scope.launch {
+                        store?.save(draft.map { it.name })
+                        onBack()
+                    }
+                },
+                enabled = draft != order,
+            )
+        }
+    }
+
+    if (confirming) {
+        MfpDialog(
+            title = stringResource(R.string.navigation_restore_title),
+            body = stringResource(R.string.navigation_restore_body),
+            confirm = stringResource(R.string.navigation_restore_confirm),
+            dismiss = stringResource(R.string.common_cancel),
+            onConfirm = {
+                confirming = false
+                scope.launch { store?.save(null) }
+            },
+            onDismiss = { confirming = false },
+        )
+    }
+}

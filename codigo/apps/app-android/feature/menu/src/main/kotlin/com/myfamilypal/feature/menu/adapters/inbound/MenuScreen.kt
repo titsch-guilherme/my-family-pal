@@ -19,6 +19,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpCard
+import com.myfamilypal.core.designsystem.components.MfpSectionNav
+import com.myfamilypal.core.navigation.LocalDestinationSections
+import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.feature.menu.R
 import com.myfamilypal.feature.menu.domain.PlannedMeal
@@ -34,6 +37,7 @@ fun MenuRoute(viewModel: MenuViewModel = hiltViewModel()) {
 internal fun MenuScreen(state: MenuUiState, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(R.string.menu_title), style = MaterialTheme.typography.headlineLarge)
+        SectionNav()
         when (state) {
             MenuUiState.Loading -> CircularProgressIndicator()
             is MenuUiState.Content -> LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -55,4 +59,12 @@ private fun MenuScreenPreview() {
     MfpTheme {
         MenuScreen(MenuUiState.Content(listOf(PlannedMeal("1", "Exemplo", "Texto de exemplo"))))
     }
+}
+
+/** Seletor de seção do destino (RN-APP-NAV-008), fornecido pelo shell; trocar de seção empilha no destino. */
+@Composable
+private fun SectionNav() {
+    val sections = LocalDestinationSections.current ?: return
+    val navigator = LocalMfpNavigator.current
+    MfpSectionNav(sections.label, sections.items.map { it.label to it.selected }, { navigator.navigate(sections.items[it].route) })
 }

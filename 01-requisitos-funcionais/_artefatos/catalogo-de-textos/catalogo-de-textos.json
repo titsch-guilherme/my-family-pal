@@ -3604,7 +3604,9 @@
         "android:app",
         "ios:app",
         "web:shell",
-        "web:goals"
+        "web:goals",
+        "android:goals",
+        "ios:goals"
       ]
     },
     "nav.menuSection": {
@@ -3808,7 +3810,9 @@
       "pt-BR": "Nenhuma medida registrada",
       "nota": "Esqueleto da seção Medidas de Saúde (módulo 03).",
       "destinos": [
-        "web:goals"
+        "web:goals",
+        "android:goals",
+        "ios:goals"
       ]
     }
   }
