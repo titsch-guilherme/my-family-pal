@@ -32,7 +32,7 @@ class World(user: String = "u-guilherme") {
     fun member(id: String) = family().members.firstOrNull { it.memberId == id }
 
     companion object {
-        val NOW: Instant = Instant.parse("2026-12-09T12:00:00Z")
+        val NOW: Instant = Instant.parse("2026-12-08T12:00:00Z") // the prototypes' day: Pedro valid until 13, Ana expired on 5 December
     }
 }
 
