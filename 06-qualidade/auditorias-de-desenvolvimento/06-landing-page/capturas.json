@@ -2,6 +2,378 @@
   "modulo": "06-landing-page",
   "capturas": [
     {
+      "arquivo": "and-excluir-conta-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "LandingExcluirConta",
+      "estado": "padrao",
+      "rfs": [
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Como excluir a conta e os dados",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:42:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "LandingExcluirConta",
+      "estado": "padrao",
+      "rfs": [
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Como excluir a conta e os dados",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:42:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "LandingExcluirConta",
+      "estado": "padrao",
+      "rfs": [
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Como excluir a conta e os dados",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:42:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "LandingExcluirConta",
+      "estado": "padrao",
+      "rfs": [
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Como excluir a conta e os dados",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:42:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "LandingExcluirConta",
+      "estado": "padrao",
+      "rfs": [
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Como excluir a conta e os dados",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:42:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "LandingExcluirConta",
+      "estado": "padrao",
+      "rfs": [
+        "RF-LND-LEGAL-004",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Como excluir a conta e os dados",
+      "roteiro": "excluir-conta",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:42:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "LandingPrivacidade",
+      "estado": "termos",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Termos de uso",
+      "roteiro": "termos",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:42:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "LandingPrivacidade",
+      "estado": "termos",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Termos de uso",
+      "roteiro": "termos",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:42:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "LandingPrivacidade",
+      "estado": "termos",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Termos de uso",
+      "roteiro": "termos",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:42:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "LandingPrivacidade",
+      "estado": "termos",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Termos de uso",
+      "roteiro": "termos",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:42:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "LandingPrivacidade",
+      "estado": "termos",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Termos de uso",
+      "roteiro": "termos",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:42:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-termos-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "LandingPrivacidade",
+      "estado": "termos",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Termos de uso",
+      "roteiro": "termos",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:42:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "ios-termos-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "LandingPrivacidade",
+      "estado": "termos",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Termos de uso",
+      "roteiro": "termos",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:41:44",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "LandingPrivacidade",
+      "estado": "termos",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Termos de uso",
+      "roteiro": "termos",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:41:44",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "LandingPrivacidade",
+      "estado": "termos",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Termos de uso",
+      "roteiro": "termos",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:41:44",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "LandingPrivacidade",
+      "estado": "termos",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Termos de uso",
+      "roteiro": "termos",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:41:44",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "LandingPrivacidade",
+      "estado": "termos",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Termos de uso",
+      "roteiro": "termos",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:41:44",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-termos-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "LandingPrivacidade",
+      "estado": "termos",
+      "rfs": [
+        "RF-LND-LEGAL-001",
+        "RF-LND-LEGAL-003",
+        "RF-LND-LEGAL-005"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Termos de uso",
+      "roteiro": "termos",
+      "dados": "app com adaptadores simulados",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:41:44",
+      "origem": "swift-snapshot-testing"
+    },
+    {
       "arquivo": "web-pagina-nao-encontrada-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -16,8 +388,8 @@
       "descricao": "Endereço inexistente",
       "roteiro": "pagina-nao-encontrada",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:16:09",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:41",
       "origem": "playwright"
     },
     {
@@ -35,8 +407,8 @@
       "descricao": "Endereço inexistente",
       "roteiro": "pagina-nao-encontrada",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:16:11",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:43",
       "origem": "playwright"
     },
     {
@@ -55,8 +427,8 @@
       "descricao": "Como excluir a conta e os dados",
       "roteiro": "excluir-conta",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:16:05",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:37",
       "origem": "playwright"
     },
     {
@@ -75,8 +447,8 @@
       "descricao": "Como excluir a conta e os dados",
       "roteiro": "excluir-conta",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:16:07",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:39",
       "origem": "playwright"
     },
     {
@@ -95,8 +467,8 @@
       "descricao": "Primeira visita: aviso de cookies aberto",
       "roteiro": "inicio-consentimento",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:25",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:39:55",
       "origem": "playwright"
     },
     {
@@ -115,8 +487,8 @@
       "descricao": "Primeira visita: aviso de cookies aberto",
       "roteiro": "inicio-consentimento",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:28",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:39:58",
       "origem": "playwright"
     },
     {
@@ -135,8 +507,8 @@
       "descricao": "Página inicial em en-US (idioma primário)",
       "roteiro": "inicio-en-us",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:46",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:16",
       "origem": "playwright"
     },
     {
@@ -155,8 +527,8 @@
       "descricao": "Página inicial em en-US (idioma primário)",
       "roteiro": "inicio-en-us",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:48",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:18",
       "origem": "playwright"
     },
     {
@@ -191,8 +563,8 @@
       "descricao": "Página inicial em pt-BR no modo lista de espera (estado de lançamento)",
       "roteiro": "inicio-lista-de-espera",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:16",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:39:45",
       "origem": "playwright"
     },
     {
@@ -227,8 +599,8 @@
       "descricao": "Página inicial em pt-BR no modo lista de espera (estado de lançamento)",
       "roteiro": "inicio-lista-de-espera",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:21",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:39:50",
       "origem": "playwright"
     },
     {
@@ -263,8 +635,8 @@
       "descricao": "Página inicial em pt-BR no modo lista de espera (estado de lançamento)",
       "roteiro": "inicio-lista-de-espera",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:23",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:39:52",
       "origem": "playwright"
     },
     {
@@ -299,8 +671,8 @@
       "descricao": "Página inicial em pt-BR no modo lista de espera (estado de lançamento)",
       "roteiro": "inicio-lista-de-espera",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:18",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:39:47",
       "origem": "playwright"
     },
     {
@@ -319,8 +691,8 @@
       "descricao": "Painel de preferências aberto pelo rodapé, depois de aceitar a análise",
       "roteiro": "inicio-preferencias",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:31",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:01",
       "origem": "playwright"
     },
     {
@@ -339,8 +711,8 @@
       "descricao": "Painel de preferências aberto pelo rodapé, depois de aceitar a análise",
       "roteiro": "inicio-preferencias",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:33",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:04",
       "origem": "playwright"
     },
     {
@@ -359,8 +731,8 @@
       "descricao": "Página completa depois de recusar a medição",
       "roteiro": "inicio-recusado",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:36",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:06",
       "origem": "playwright"
     },
     {
@@ -379,8 +751,8 @@
       "descricao": "Página completa depois de recusar a medição",
       "roteiro": "inicio-recusado",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:38",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:09",
       "origem": "playwright"
     },
     {
@@ -398,8 +770,8 @@
       "descricao": "Navegador em português abrindo a página en-US: faixa \"Ver em português?\"",
       "roteiro": "inicio-sugestao-idioma",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:41",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:11",
       "origem": "playwright"
     },
     {
@@ -417,8 +789,8 @@
       "descricao": "Navegador em português abrindo a página en-US: faixa \"Ver em português?\"",
       "roteiro": "inicio-sugestao-idioma",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:43",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:13",
       "origem": "playwright"
     },
     {
@@ -436,8 +808,8 @@
       "descricao": "Link de confirmação aberto no prazo (token simulado válido)",
       "roteiro": "espera-confirmado",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:16:14",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:45",
       "origem": "playwright"
     },
     {
@@ -455,8 +827,8 @@
       "descricao": "Link de confirmação aberto no prazo (token simulado válido)",
       "roteiro": "espera-confirmado",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:16:16",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:48",
       "origem": "playwright"
     },
     {
@@ -476,8 +848,8 @@
       "descricao": "Link de confirmação vencido: inscrever de novo",
       "roteiro": "espera-link-expirado",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:16:18",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:50",
       "origem": "playwright"
     },
     {
@@ -497,8 +869,8 @@
       "descricao": "Link de confirmação vencido: inscrever de novo",
       "roteiro": "espera-link-expirado",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:16:20",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:53",
       "origem": "playwright"
     },
     {
@@ -516,8 +888,8 @@
       "descricao": "Saída da lista pelo link do e-mail",
       "roteiro": "espera-saiu-da-lista",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:16:23",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:55",
       "origem": "playwright"
     },
     {
@@ -535,8 +907,8 @@
       "descricao": "Saída da lista pelo link do e-mail",
       "roteiro": "espera-saiu-da-lista",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:16:25",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:58",
       "origem": "playwright"
     },
     {
@@ -556,8 +928,8 @@
       "descricao": "Política de privacidade",
       "roteiro": "privacidade",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:55",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:25",
       "origem": "playwright"
     },
     {
@@ -577,8 +949,8 @@
       "descricao": "Política de privacidade",
       "roteiro": "privacidade",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:58",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:28",
       "origem": "playwright"
     },
     {
@@ -598,8 +970,8 @@
       "descricao": "Termos de uso",
       "roteiro": "termos",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:16:00",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:32",
       "origem": "playwright"
     },
     {
@@ -619,8 +991,8 @@
       "descricao": "Termos de uso",
       "roteiro": "termos",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:16:02",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:34",
       "origem": "playwright"
     },
     {
@@ -647,8 +1019,8 @@
       "descricao": "Página de recursos no modo lista de espera",
       "roteiro": "recursos",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:50",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:20",
       "origem": "playwright"
     },
     {
@@ -675,10 +1047,10 @@
       "descricao": "Página de recursos no modo lista de espera",
       "roteiro": "recursos",
       "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "3593143",
-      "capturado_em": "2026-12-11T04:15:53",
+      "sha": "53b7072",
+      "capturado_em": "2026-12-11T12:40:23",
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-11T04:16:25"
+  "atualizado": "2026-12-11T12:42:20"
 }

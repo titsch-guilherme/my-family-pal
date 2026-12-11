@@ -28,6 +28,8 @@ python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registra
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir   <modulo> [--propagar]   # aprovados alterados depois
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py rebasear  <modulo> [--rev HEAD] [--aplicar]   # migra hashes registrados após mudar a normalização do hash (simula sem --aplicar)
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py coletar   <modulo>   # inventário + auditoria em JSON
+python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py consolidar <modulo> [--saida <arquivo.html>]   # todos os itens + histórico de decisões, só leitura
+python3 -I 10-revisoes-de-requisitos/_ferramentas/empacotar_standalone.py <relatorio.html> <saida.html>   # um só HTML, abre sem servidor e sem internet
 ```
 
 `<modulo>` aceita `01-identidade-e-familia`, `identidade-e-familia`, `01` ou a sigla (`IDF`).
