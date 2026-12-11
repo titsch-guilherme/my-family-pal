@@ -232,9 +232,10 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
                 if chevron { MfpChevron().foregroundStyle(MfpColor.textSecondary) }
             }
         }
-        // mfp-list-item: 10/14 pt padding, 64 pt minimum (48 compact).
-        .padding(.horizontal, 14)
-        .padding(.vertical, compact ? 6 : 10)
+        // mfp-list-item: 10/14 pt padding, 64 pt minimum (48 compact), border-box: com a borda de 1 pt (fora da lista
+        // dividida, que não tem borda) o conteúdo fica a 11/15 da beirada.
+        .padding(.horizontal, divided ? 14 : 15)
+        .padding(.vertical, (compact ? 6 : 10) + (divided ? 0 : 1))
         .frame(minHeight: compact ? 48 : 64)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)

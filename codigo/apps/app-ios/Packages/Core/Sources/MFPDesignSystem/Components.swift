@@ -150,12 +150,14 @@ struct MfpCardModifier: ViewModifier {
         case .filled: MfpColor.bgSubtle
         case .brand: MfpColor.bgBrand
         }
+        // mfp-card é border-box com borda de 1 pt em todas as variantes (transparente fora do outlined): o conteúdo
+        // fica a padding + 1 da beirada.
         content
-            .padding(variant == .brand ? MfpSpace.s5 : MfpSpace.s4)
+            .padding((variant == .brand ? MfpSpace.s5 : MfpSpace.s4) + 1)
             .frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(variant == .brand ? MfpColor.textOnBrand : MfpColor.textPrimary)
             .background(bg, in: .rect(cornerRadius: radius))
-            .overlay { if variant == .outlined { RoundedRectangle(cornerRadius: radius).stroke(MfpColor.borderDefault) } }
+            .overlay { if variant == .outlined { RoundedRectangle(cornerRadius: radius).strokeBorder(MfpColor.borderDefault) } }
             .shadow(color: variant == .elevated && scheme == .light ? .black.opacity(0.08) : .clear, radius: 6, y: 2)
     }
 }
