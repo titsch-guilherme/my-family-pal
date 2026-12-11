@@ -1,5 +1,10 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.WindowInsets
 import com.myfamilypal.core.designsystem.theme.cssLineBox
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -152,7 +157,9 @@ fun MfpEntryScreen(
     top: @Composable ColumnScope.() -> Unit,
 ) {
     val c = MfpTheme.colors
-    BoxWithConstraints(modifier.fillMaxSize().background(c.bgApp)) {
+    // The background runs edge to edge; the content stays above the navigation bar and the keyboard (the app frame
+    // already clears the status bar), as the prototype's bottom group sits above the viewport's edge.
+    BoxWithConstraints(modifier.fillMaxSize().background(c.bgApp).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))) {
         val w = maxWidth
         val compact = w < 600.dp
         val side = w >= 840.dp

@@ -1,5 +1,6 @@
 package com.myfamilypal.core.designsystem.components
 
+import com.myfamilypal.core.designsystem.theme.cssLineBox
 import androidx.compose.ui.layout.Layout
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -306,7 +307,8 @@ fun MfpListItem(
             .then(container)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .semantics(mergeDescendants = true) { if (selected) stateDescription = "selecionado" }
-            .padding(horizontal = 14.dp, vertical = if (compact) 6.dp else 10.dp),
+            // The bordered item reserves its 1 dp border as CSS does (border-box); the divided row has none.
+            .padding(horizontal = if (divided) 14.dp else 15.dp, vertical = (if (compact) 6.dp else 10.dp) + (if (divided) 0.dp else 1.dp)),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -470,10 +472,12 @@ fun MfpTopBar(
             }
             Column(Modifier.weight(1f)) {
                 if (overline != null) Text(overline, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, fontWeight = FontWeight.Medium), color = c.textSecondary)
+                val titleStyle = if (large) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.headlineMedium
                 Text(
                     title,
-                    style = if (large) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.headlineMedium,
-                    modifier = Modifier.semantics { heading() },
+                    style = titleStyle,
+                    // Fraunces is taller than line-height 1.15/1.2: the CSS line box, not the font's (mfp-top-bar 65 / 64).
+                    modifier = Modifier.semantics { heading() }.cssLineBox(titleStyle.lineHeight),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )

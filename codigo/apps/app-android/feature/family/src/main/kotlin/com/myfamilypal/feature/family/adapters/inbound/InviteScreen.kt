@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import androidx.compose.ui.layout.layout
 import com.myfamilypal.core.designsystem.theme.cssLineBox
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -182,7 +183,15 @@ private fun Intro(preview: InvitePreview.Valid) {
     val link = preview.type == InviteType.Link
     val c = MfpTheme.colors
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
-        Row(Modifier.clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy((-(72 * 0.22f) - 6).dp)) {
+        // The 3 dp ring is a box-shadow in the prototype (mfp-avatar-stack, 72 tall): it takes no room in the column.
+        Row(
+            Modifier.clearAndSetSemantics {}.layout { measurable, constraints ->
+                val ring = 3.dp.roundToPx()
+                val p = measurable.measure(constraints)
+                layout(p.width, (p.height - 2 * ring).coerceAtLeast(0)) { p.place(0, -ring) }
+            },
+            horizontalArrangement = Arrangement.spacedBy((-(72 * 0.22f) - 6).dp),
+        ) {
             Box(Modifier.background(c.bgApp, CircleShape).padding(3.dp)) { MfpAvatar(preview.inviterFirstName, size = MfpAvatarSize.XLarge) }
             Box(Modifier.background(c.bgApp, CircleShape).padding(3.dp)) {
                 MfpAvatar(preview.invitedName, size = MfpAvatarSize.XLarge, tone = if (link) 4 else 1, placeholder = !link)

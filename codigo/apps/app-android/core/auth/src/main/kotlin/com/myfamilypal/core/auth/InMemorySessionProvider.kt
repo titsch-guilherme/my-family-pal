@@ -25,7 +25,8 @@ class InMemorySessionProvider internal constructor(private val store: SessionSto
     override suspend fun accessToken(): String? = state.value?.let { DEV_TOKEN }
 
     override suspend fun signIn(): SignInOutcome {
-        val session = Session(userId = DEV_USER, familyId = null, role = null)
+        // As the Google ID token does, the dev sign-in carries the person's name (greeting of the entry screens).
+        val session = Session(userId = DEV_USER, familyId = null, role = null, displayName = DEV_DISPLAY_NAME)
         store.save(session)
         state.value = session
         return SignInOutcome.Success
@@ -44,6 +45,8 @@ class InMemorySessionProvider internal constructor(private val store: SessionSto
     companion object {
         const val DEV_USER = "dev-user"
         const val DEV_TOKEN = "dev-access-token"
+        /** Synthetic name of the local test person (the fake seeds' "Guilherme Silva"). */
+        const val DEV_DISPLAY_NAME = "Guilherme Silva"
     }
 }
 
@@ -54,10 +57,10 @@ internal interface SessionStore {
 
 private class PreferencesSessionStore(context: Context) : SessionStore {
     private val prefs = context.getSharedPreferences("mfp-session", Context.MODE_PRIVATE)
-    override fun load(): Session? = prefs.getString("userId", null)?.let { Session(it, prefs.getString("familyId", null), prefs.getString("role", null)) }
+    override fun load(): Session? = prefs.getString("userId", null)?.let { Session(it, prefs.getString("familyId", null), prefs.getString("role", null), prefs.getString("displayName", null)) }
     override fun save(session: Session?) {
         prefs.edit().apply {
-            if (session == null) clear() else putString("userId", session.userId).putString("familyId", session.familyId).putString("role", session.role)
+            if (session == null) clear() else putString("userId", session.userId).putString("familyId", session.familyId).putString("role", session.role).putString("displayName", session.displayName)
         }.apply()
     }
 }

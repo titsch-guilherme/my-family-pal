@@ -45,7 +45,8 @@ fun MfpCard(
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(if (variant == MfpCardVariant.Brand) 28.dp else 16.dp)
     val inner: @Composable ColumnScope.() -> Unit = {
-        Column(Modifier.padding(if (variant == MfpCardVariant.Brand) 20.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp), content = content)
+        // CSS padding sits inside the 1 dp border; a Compose border takes no room, so the padding carries it (+1).
+        Column(Modifier.padding(if (variant == MfpCardVariant.Brand) 21.dp else 17.dp), verticalArrangement = Arrangement.spacedBy(4.dp), content = content)
     }
     when (variant) {
         MfpCardVariant.Outlined -> {

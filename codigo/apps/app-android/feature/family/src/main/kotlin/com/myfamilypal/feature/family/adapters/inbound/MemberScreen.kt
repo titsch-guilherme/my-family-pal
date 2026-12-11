@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import com.myfamilypal.core.designsystem.theme.cssLineBox
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -126,7 +127,7 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
             Load.Loading -> MfpProgressBar(stringResource(R.string.common_loading))
             is Load.Failed -> MfpEmptyState(stringResource(R.string.member_not_found), tone = MfpTone.Danger)
             is Load.Ready -> {
-                if (wide) Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp, lineHeight = 26.4.sp))
+                if (wide) Text(title, Modifier.semantics { heading() }.cssLineBox(26.4.sp), style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp, lineHeight = 26.4.sp))
                 ErrorBanner(error)
                 val c = s.value
                 CompositionLocalProvider(LocalWideDetail provides wide) { when {
@@ -202,8 +203,8 @@ private fun Header(c: MemberViewModel.Content, name: String, meta: String, facts
             }
             badge()
         }
-        // proto-facts: 16 below the header in the list-detail (FamiliaAdaptativa), 12 on the single pane.
-        if (facts.isNotEmpty()) Facts(facts, Modifier.padding(top = if (LocalWideDetail.current) 16.dp else 12.dp))
+        // proto-facts: 16 below the header (12 + the card's 4 dp spacing), in the single pane and in the list-detail.
+        if (facts.isNotEmpty()) Facts(facts, Modifier.padding(top = 12.dp))
     }
 }
 
@@ -426,8 +427,8 @@ private fun PendingMember(c: MemberViewModel.Content, vm: MemberViewModel, confi
     val cancel = invite?.let {
         Confirm(stringResource(R.string.pending_cancel_title, name), stringResource(R.string.pending_cancel), { vm.revokeInvite(it, leaveScreen = true) }, body = stringResource(R.string.pending_cancel_body, name), dismiss = stringResource(R.string.pending_keep), danger = true)
     }
-    // mfp-stack with margin-top 4: the help line and the buttons, 12 apart.
-    Actions(Modifier.padding(top = 4.dp)) {
+    // mfp-stack with margin-top 4: the help line and the buttons, 12 apart. In the list-detail, the cluster 16 below the card.
+    Actions(if (wide) Modifier else Modifier.padding(top = 4.dp)) {
         if (!wide) Text(stringResource(if (expired) R.string.pending_renew_help else R.string.pending_share_again_help), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
         // List-detail: the share/renew action leaves the dock (it holds "Adicionar membro") and leads the cluster.
         if (wide && invite != null) MfpButton(

@@ -28,6 +28,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -36,6 +39,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -113,7 +117,8 @@ fun MfpBanner(
         border = BorderStroke(1.dp, fg.copy(alpha = .28f)),
     ) {
         // mfp-banner: padding 14/16, gap 12, icon 20 (1 dp down), title 15/1.4 in the tone colour, body 14/1.5 text-primary.
-        Row(Modifier.padding(start = 16.dp, top = 14.dp, bottom = 14.dp, end = if (onDismiss != null) 6.dp else 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        // + the 1 dp border, which a Compose border does not reserve.
+        Row(Modifier.padding(start = 17.dp, top = 15.dp, bottom = 15.dp, end = if (onDismiss != null) 7.dp else 17.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Icon(icon ?: toneIcon(tone), contentDescription = null, tint = fg, modifier = Modifier.padding(top = 1.dp).size(20.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (title != null) Text(title, style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp, lineHeight = 21.sp, fontWeight = FontWeight.Bold), color = fg)
@@ -248,7 +253,8 @@ fun MfpEmptyState(
 ) {
     val (bg, fg) = if (module != null) moduleColors(module) else toneColors(tone)
     Column(
-        modifier.fillMaxWidth().widthIn(max = 400.dp).padding(contentPadding)
+        // max-width 400 centred (mfp-empty-state): fillMaxWidth first would pin the width to the parent and void the cap.
+        modifier.fillMaxWidth().wrapContentWidth().widthIn(max = 400.dp).fillMaxWidth().padding(contentPadding)
             .semantics { if (tone == MfpTone.Danger) liveRegion = LiveRegionMode.Polite },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -444,7 +450,9 @@ fun MfpDialog(
             Modifier
                 .fillMaxSize()
                 .background(c.scrim)
-                .pointerInput(dismissible) { detectTapGestures { if (dismissible) onDismiss() } },
+                .pointerInput(dismissible) { detectTapGestures { if (dismissible) onDismiss() } }
+                // Centred in the safe area (between the system bars and above the keyboard), as in the web viewport.
+                .windowInsetsPadding(WindowInsets.safeDrawing),
             contentAlignment = Alignment.Center,
         ) {
             Column(
