@@ -24,14 +24,14 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-CONVITE-009` | `cc3fe8a0a3f44935` | E1 |
 | RN | `RN-IDF-CONVITE-010` | `76dd43ee80787420` | E1 |
 | Contrato | `codigo/contratos/family/queries/GetInviteShareLink.v1.json` | `99c598ec92ccbf07` | E1 |
-| Tela | `identidade-e-familia/MembroPendente` | `84b2d0cec63cd196` | E1 |
+| Tela | `identidade-e-familia/MembroPendente` | `21453ae31220c328` | E4 |
 | Componente | `ActionDock` | `8b6041c420c15255` | E1 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
 | Componente | `Button` | `14619664fcc3d575` | E1 |
 | Componente | `Card` | `b02205848c0fef54` | E1 |
-| Componente | `Field` | `d0756c9fa4bfc5eb` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E4 |
 | Componente | `IconButton` | `9f61e15a74322502` | E1 |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` | E1 |
 | Componente | `Sheet` | `893ee580fec3df97` | E1 |
@@ -44,11 +44,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Reenviar convite válido | id-fam | integração (command + projetor + query, memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-006.test.ts` | Local (Vitest) | E2 | passou |
-| C01 Reenviar convite válido | id-fam | unidade (handlers + cifra local) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-006.test.ts` | Local (Vitest) | E2 | passou |
-| C01 Reenviar convite válido | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E2 | passou |
-| C01 Reenviar convite válido | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (Gradle JVM) | E3 | passou |
-| C01 Reenviar convite válido | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Reenviar convite válido | id-fam | integração (command + projetor + query, memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-006.test.ts` | Local (Vitest) | E4 | passou |
+| C01 Reenviar convite válido | id-fam | unidade (handlers + cifra local) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-006.test.ts` | Local (Vitest) | E4 | passou |
+| C01 Reenviar convite válido | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Reenviar convite válido | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (Gradle JVM) | E4 | passou |
+| C01 Reenviar convite válido | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E4 | passou |
 
 ## 2. Execuções
 
@@ -59,6 +59,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-09 | `a75d4f4` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 | E2 | 2026-12-09 | `8312919` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR. Link recuperado pelo serviço (`QRY-GetInviteShareLink`, ADR-0041) |
 | E3 | 2026-12-11 | `fc6e0e7` | Local macOS: Gradle JVM e Roborazzi (Android), Maestro no emulador Android (API 37) | passou | branch `claude/project-thread-mt46xf` (e `claude/project-thread-cp0i4n`); ainda sem CI nem PR, anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` (relatório publicado localmente). Gradle JVM 205 passou / 0 falhou / 0 pulou, Maestro 22 passou / 0 falhou / 0 pulou; capturas nativas comparadas aos protótipos (auditoria de desenvolvimento do módulo 01). Só a parte Android: web, iOS e serviço ainda não reexecutados nesta rodada |
+| E4 | 2026-12-11 | `19af37aa` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test (iOS), Maestro no emulador Android e no simulador iOS | passou | PR titsch-guilherme/my-family-pal#26 (branch `claude/project-thread-mt46xf`); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`. Serviço 126 passou (89 command-side, 37 query-side); web-app 132 passou (family 45, account 12, shell 47, ui-web 28); Android Gradle JVM 215 e Maestro 22 passou; iOS core 17, family 38, account 17, snapshots 15 e Maestro 22 passou; nenhum falhou. Revalida as telas aprovadas na r06/r07 (`Field`, Dependente, MembroPendente, AceitarConvite, Compartilhar, Familia/FamiliaAdaptativa, PerfilAdulto, Login) |
 
 ## 3. RNF verificados junto
 
@@ -72,6 +73,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-09 | validação inicial | C01 | — | E1 |
+| V2 | 2026-12-11 | Tela `identidade-e-familia/MembroPendente` 84b2d0ce→21453ae3; Componente `Field` d0756c9f→d52ff7b1 | C01 | — | E4 |
 
 ## 5. Critérios retirados
 

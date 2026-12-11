@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [servico-identidade-familia]
 rf: RF-IDF-AUTH-004
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-09
+atualizado: 2026-12-11
 ---
 
 # Validação — RF-IDF-AUTH-004 Criação da conta no primeiro acesso
@@ -25,7 +25,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-AUTH-004` | `08cea709e135a000` | E1 |
 | Contrato | `codigo/contratos/family/commands/RegisterUserAccount.v1.json` | `3ea0e95221951c68` | E1 |
 | Contrato | `codigo/contratos/family/events/UserAccountRegistered.v1.json` | `eee61b9dbed56cb7` | E1 |
-| Tela | `identidade-e-familia/Login` | `72aeb84c9da191ae` | E1 |
+| Tela | `identidade-e-familia/Login` | `5671854831596d38` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
 | Componente | `Button` | `14619664fcc3d575` | E1 |
 | Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` | E1 |
@@ -36,7 +36,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Primeiro login de uma conta Google | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-004.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Primeiro login de uma conta Google | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-004.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -45,6 +45,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-09 | `a75d4f4` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
+| E2 | 2026-12-11 | `19af37aa` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test (iOS), Maestro no emulador Android e no simulador iOS | passou | PR titsch-guilherme/my-family-pal#26 (branch `claude/project-thread-mt46xf`); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`. Serviço 126 passou (89 command-side, 37 query-side); web-app 132 passou (family 45, account 12, shell 47, ui-web 28); Android Gradle JVM 215 e Maestro 22 passou; iOS core 17, family 38, account 17, snapshots 15 e Maestro 22 passou; nenhum falhou. Revalida as telas aprovadas na r06/r07 (`Field`, Dependente, MembroPendente, AceitarConvite, Compartilhar, Familia/FamiliaAdaptativa, PerfilAdulto, Login) |
 
 ## 3. RNF verificados junto
 
@@ -58,6 +59,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-09 | validação inicial | C01 | — | E1 |
+| V2 | 2026-12-11 | Tela `identidade-e-familia/Login` 72aeb84c→56718548 | C01 | — | E2 |
 
 ## 5. Critérios retirados
 
