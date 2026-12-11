@@ -213,7 +213,11 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
             VStack(alignment: .leading, spacing: 2) {
                 if let overline { Text(overline).font(MfpFont.badge).foregroundStyle(MfpColor.textSecondary) }
                 Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary).lineLimit(1)
-                if let meta { Text(meta).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
+                // mfp-list-item__meta 13/1.4; o separador " · " quebra depois do ponto, como no navegador.
+                if let meta {
+                    Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.meta).lineSpacing(1.5)
+                        .foregroundStyle(MfpColor.textSecondary)
+                }
             }
             Spacer(minLength: 0)
             HStack(spacing: MfpSpace.s2) {

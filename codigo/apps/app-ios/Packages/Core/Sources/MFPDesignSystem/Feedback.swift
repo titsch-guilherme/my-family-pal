@@ -68,8 +68,13 @@ public struct MfpEmptyState<Actions: View>: View {
     let message: String?
     let systemImage: String?
     var glyph: String?
+    var inColumn = false
     let colors: (Color, Color)
     let actions: Actions
+
+    /// Inside a screen column that already has its side margins (AceitarConvite): 24 pt above and below, none on the
+    /// sides (`style="padding: var(--mfp-space-6) 0"` in the prototype), so the text uses the column's full width.
+    public func inColumn(_ on: Bool = true) -> Self { var c = self; c.inColumn = on; return c }
 
     public init(_ title: String, message: String? = nil, systemImage: String? = nil, tone: MfpTone = .neutral,
                 @ViewBuilder actions: () -> Actions = { EmptyView() }) {
@@ -111,8 +116,8 @@ public struct MfpEmptyState<Actions: View>: View {
             VStack(spacing: MfpSpace.s2) { actions }.frame(maxWidth: 320).padding(.top, MfpSpace.s2)
         }
         .frame(maxWidth: 400)
-        .padding(.vertical, MfpSpace.s8)
-        .padding(.horizontal, MfpSpace.s6)
+        .padding(.vertical, inColumn ? MfpSpace.s6 : MfpSpace.s8)
+        .padding(.horizontal, inColumn ? 0 : MfpSpace.s6)
         .frame(maxWidth: .infinity)
     }
 }

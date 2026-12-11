@@ -175,7 +175,7 @@ struct Facts: View {
             ForEach(rows, id: \.0) { key, value in
                 GridRow {
                     Text(key).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
-                    Text(value).font(MfpFont.bodySm).lineSpacing(4).foregroundStyle(MfpColor.textPrimary)
+                    Text(value).font(MfpFont.bodySm).lineSpacing(2).foregroundStyle(MfpColor.textPrimary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }

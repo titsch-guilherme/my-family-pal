@@ -30,19 +30,19 @@ struct InviteView: View {
                 }
         case .networkError:
             entry {
-                MfpEmptyState(T.acceptNetworkTitle, message: T.acceptNetworkBody, glyph: MfpGlyph.wifiOff)
+                MfpEmptyState(T.acceptNetworkTitle, message: T.acceptNetworkBody, glyph: MfpGlyph.wifiOff).inColumn()
             } bottom: {
                 MfpButton(T.commonRetry, large: true) { Task { await model.refresh() } }
             }
         case .unavailable:
             entry {
-                MfpEmptyState(T.acceptUnavailableTitle, message: T.acceptUnavailableBody, glyph: MfpGlyph.linkBroken, tone: .danger)
+                MfpEmptyState(T.acceptUnavailableTitle, message: T.acceptUnavailableBody, glyph: MfpGlyph.linkBroken, tone: .danger).inColumn()
             } bottom: {
                 MfpButton(T.acceptGoToApp, variant: .outline, large: true) { navigator.go(to: .home) }
             }
         case .alreadyMember:
             entry {
-                MfpEmptyState(T.acceptAlreadyTitle, message: T.acceptAlreadyBody, glyph: MfpGlyph.check, tone: .success)
+                MfpEmptyState(T.acceptAlreadyTitle, message: T.acceptAlreadyBody, glyph: MfpGlyph.check, tone: .success).inColumn()
             } bottom: {
                 MfpButton(T.acceptGoHome, large: true) { navigator.go(to: .home) }
             }
@@ -62,7 +62,7 @@ struct InviteView: View {
         case .linkInFamily(let preview):
             entry {
                 if case let .valid(_, _, _, invited) = preview {
-                    MfpEmptyState(T.acceptLinkInFamilyTitle, message: T.acceptLinkInFamilyBody(invited), glyph: MfpGlyph.personBlocked)
+                    MfpEmptyState(T.acceptLinkInFamilyTitle, message: T.acceptLinkInFamilyBody(invited), glyph: MfpGlyph.personBlocked).inColumn()
                 }
             } bottom: {
                 MfpButton(T.acceptOtherAccount, variant: .google, large: true) { Task { await model.signInWithOtherAccount() } }

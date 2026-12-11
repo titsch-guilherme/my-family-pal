@@ -62,7 +62,8 @@ struct MemberView: View {
                 MfpAvatar(c.member.displayName, tone: MfpAvatar.tone(for: c.member.memberId), size: .large)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(name).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary)
-                    Text(meta).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+                    Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.bodySm).lineSpacing(2)
+                        .foregroundStyle(MfpColor.textSecondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .layoutPriority(1)
