@@ -48,6 +48,14 @@ public actor FakeFamilyGateway: FamilyGateway {
     private var sequence = 0
 
     /// Família de Guilherme: Guilherme (admin, logado), Marina, Pedro (pendente), Ana (expirado), Lia (dependente).
+    /// Relógio da família semente no app sem serviço: o "hoje" dos protótipos aprovados (8 de dezembro de 2026, meio-dia
+    /// em Brasília), que corre a partir da abertura. Assim o convite do Pedro "Vale até 13 de dezembro" e o da Ana
+    /// "Expirou em 5 de dezembro", como no MembroPendente, e a captura compara a mesma data.
+    public static func prototypeClock() -> @Sendable () -> Date {
+        let start = Date(), base = Date(timeIntervalSince1970: 1_796_742_000) // 2026-12-08T15:00:00Z
+        return { base.addingTimeInterval(Date().timeIntervalSince(start)) }
+    }
+
     public init(currentUserId: String = "u-guilherme", now: @escaping @Sendable () -> Date = { Date() }) {
         self.now = now
         self.currentUserId = currentUserId

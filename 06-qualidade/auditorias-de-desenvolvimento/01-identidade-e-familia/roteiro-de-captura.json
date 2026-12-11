@@ -66,7 +66,21 @@
           "compact"
         ]
       },
-      "como_chegar": "Família → ícone de editar ao lado do nome"
+      "como_chegar": "Família → ícone de editar ao lado do nome",
+      "design_por_tamanho": {
+        "expanded": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "renomear"
+        },
+        "large": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "renomear",
+          "navegacao": {
+            "prototipo": 80,
+            "implementacao": 320
+          }
+        }
+      }
     },
     {
       "id": "adicionar-membro",

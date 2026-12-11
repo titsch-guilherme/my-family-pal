@@ -7,25 +7,37 @@ import SwiftUI
 struct MemberView: View {
     @State var model: MemberModel
     let navigator: any Navigator
+    /// Painel de detalhe da lista-detalhe (FamiliaAdaptativa, ≥ 840 pt): título h2 no lugar da TopBar, sem ActionDock e
+    /// ações lado a lado (`mfp-cluster`); `onClose` volta para "Escolha um membro" quando o membro sai da família.
+    var pane = false
+    var onClose: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @State private var confirm: Confirm?
     @State private var renaming = false
 
     var body: some View {
-        MfpScreen {
-            switch model.state {
-            case .loading: ProgressView(T.commonLoading).frame(maxWidth: .infinity)
-            case .failed: MfpEmptyState(T.memberNotFound, systemImage: "person.crop.circle.badge.questionmark", tone: .danger)
-            case .ready(let c):
-                if let error = errorText(model.actionError) { MfpBanner(error, tone: .danger) }
-                if c.member.status == .pending { pending(c) }
-                else if c.member.kind == .dependent { dependent(c) }
-                else { adult(c) }
+        Group {
+            if pane {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                        Text(title).font(MfpFont.h2).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.2, size: 22, serif: true)
+                            .accessibilityAddTraits(.isHeader)
+                        content
+                    }
+                    .frame(maxWidth: 1040, alignment: .leading)
+                    .padding(.top, MfpSpace.s2)
+                    .padding(.bottom, MfpSpace.s6)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .background(MfpColor.bgApp)
+            } else {
+                MfpScreen { content } dock: {
+                    if case .ready(let c) = model.state, c.member.status == .pending { pendingDock(c) }
+                }
+                .mfpTopBar(title, backLabel: T.commonBack)
+                .mfpHidesTabBarOnPhone()
             }
         }
-        .navigationTitle(title)
-        .mfpInlineTitle()
-        .mfpHidesTabBarOnPhone()
         .task { await model.refresh() }
         .onChange(of: model.noFamily) { _, none in if none { navigator.go(to: .familyCreate) } }
         .confirmHost($confirm)
@@ -35,11 +47,44 @@ struct MemberView: View {
             await model.rename($0)
         }
         .sheet(item: $model.share) { ShareInviteSheet(request: $0) }
-        .alert(T.adultReauthTitle, isPresented: $model.needsReauth) {
-            Button(T.adultReauthConfirm) { Task { await model.reauthenticate() } }
-            Button(T.commonCancel, role: .cancel) {}
-        } message: { Text(T.adultReauthBody) }
+        .mfpDialog(isPresented: $model.needsReauth) {
+            MfpDialog(T.adultReauthTitle, actions: [
+                MfpDialogAction(T.commonCancel) { model.needsReauth = false },
+                MfpDialogAction(T.adultReauthConfirm, variant: .primary) { Task { await model.reauthenticate() } },
+            ], onDismiss: { model.needsReauth = false }) { MfpDialogBody(T.adultReauthBody) }
+        }
     }
+
+    @ViewBuilder private var content: some View {
+        switch model.state {
+        case .loading: ProgressView(T.commonLoading).frame(maxWidth: .infinity)
+        case .failed: MfpEmptyState(T.memberNotFound, systemImage: "person.crop.circle.badge.questionmark", tone: .danger)
+        case .ready(let c):
+            if let error = errorText(model.actionError) { MfpBanner(error, tone: .danger) }
+            if c.member.status == .pending { pending(c) }
+            else if c.member.kind == .dependent { dependent(c) }
+            else { adult(c) }
+        }
+    }
+
+    /// Ações do perfil: empilhadas, 12 pt entre elas, na largura da coluna (`mfp-stack`) ou, no painel, lado a lado (`mfp-cluster`).
+    private func actions<Content: View>(@ViewBuilder _ buttons: () -> Content) -> some View {
+        let layout = pane ? AnyLayout(MfpCluster()) : AnyLayout(VStackLayout(alignment: .leading, spacing: MfpSpace.s3))
+        return layout { buttons() }.environment(\.mfpInlineButtons, pane)
+    }
+
+    /// Consequências de excluir a conta quando a família deixa de existir, como no PerfilAdulto
+    /// (`confirmarExcluirContaUnico`/`UltimoAdmin`): quem perde o acesso e o que é excluído, em itens separados.
+    private func deleteFamilyItems(_ data: FamilyData, familyName: String, memberId: String) -> [String] {
+        let adults = FamilyRules.activeAdults(data.members).filter { $0.memberId != memberId }.map(\.displayName)
+        let dependents = data.members.filter { $0.kind == .dependent }.map(\.displayName)
+        return [T.adultDeleteFamilyItem1(familyName),
+                adults.isEmpty ? T.adultDeleteFamilyPendingInvites : T.adultDeleteFamilyLosingAccess(adults.joined(separator: ", ")),
+                dependents.isEmpty ? T.adultDeleteFamilyDeletedNoDependents : T.adultDeleteFamilyDeleted(dependents.joined(separator: ", ")),
+                T.adultDeleteFamilyCantUndo]
+    }
+
+    private func back() { if let onClose { onClose() } else { dismiss() } }
 
     private var title: String {
         guard let c = model.state.value else { return "" }
@@ -47,20 +92,28 @@ struct MemberView: View {
     }
 
     private func run(_ action: @escaping () async -> Bool, thenBack: Bool) -> () async -> Void {
-        { if await action(), thenBack { dismiss() } }
+        { if await action(), thenBack { back() } }
     }
 
-    private func header(_ c: MemberModel.Content, name: String, meta: String, badge: some View) -> some View {
+    /// Cartão do membro (`mfp-card__header`); no PerfilAdulto os fatos ficam no mesmo cartão, 16 pt abaixo.
+    private func header(_ c: MemberModel.Content, name: String, meta: String, badge: some View,
+                        facts: [(String, String)] = []) -> some View {
         MfpCard {
+          VStack(alignment: .leading, spacing: MfpSpace.s4) {
             HStack(spacing: MfpSpace.s3) {
                 MfpAvatar(c.member.displayName, tone: MfpAvatar.tone(for: c.member.memberId), size: .large)
-                VStack(alignment: .leading, spacing: 2) {
+                // Título e meta em blocos seguidos, sem vão (spans display:block do protótipo).
+                VStack(alignment: .leading, spacing: 0) {
                     Text(name).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary)
-                    Text(meta).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+                    Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.bodySm)
+                        .foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
                 }
-                Spacer()
-                badge
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .layoutPriority(1)
+                badge.fixedSize()
             }
+            if !facts.isEmpty { Facts(rows: facts) }
+          }
         }
     }
 
@@ -71,70 +124,72 @@ struct MemberView: View {
         let onlyAdmin = FamilyRules.isOnlyAdmin(c.data.family, memberId: m.memberId)
         let onlyAdult = FamilyRules.isOnlyActiveAdult(c.data.members, memberId: m.memberId)
         let role = m.role == .admin ? T.roleAdmin : T.roleMember
-        header(c, name: c.own ? T.commonYou(name) : name, meta: T.familyMetaAdult(role), badge: MfpBadge(T.badgeActive, tone: .success))
-        MfpCard {
-            Facts(rows: [c.own ? c.profile.email.map { (T.adultEmail, $0) } : nil, (T.adultRole, role), (T.adultStatus, T.badgeActive),
-                         c.own ? (T.adultFamily, familyName) : nil].compactMap { $0 })
-        }
+        header(c, name: c.own ? T.commonYou(name) : name, meta: T.familyMetaAdult(role), badge: MfpBadge(T.badgeActive, tone: .success),
+               facts: [c.own ? c.profile.email.map { (T.adultEmail, $0) } : nil, (T.adultRole, role), (T.adultStatus, T.badgeActive),
+                       c.own ? (T.adultFamily, familyName) : nil].compactMap { $0 })
         if c.own && onlyAdmin && !onlyAdult { MfpBanner(T.adultOnlyAdminNote) }
         if c.own && onlyAdult { MfpBanner(T.adultOnlyAdultNote) }
 
         if c.own {
-            // Personalizar navegação (RF-APP-NAV-010), a partir do próprio perfil.
+            actions {
+                MfpButton(T.adultEditName, variant: .outline) { renaming = true }
+                if m.role == .admin && !onlyAdmin {
+                    MfpButton(T.adultDemoteSelf, variant: .outline) {
+                        confirm = Confirm(title: T.adultDemoteSelfTitle, confirm: T.adultDemoteSelfConfirm, body: T.adultDemoteSelfBody,
+                                          action: run({ await model.changeRole(.member) }, thenBack: true))
+                    }
+                }
+                MfpButton(T.adultLeave, variant: .danger) {
+                    if onlyAdmin && !onlyAdult {
+                        confirm = Confirm(title: T.adultLeaveBlockedTitle, confirm: T.adultLeaveBlockedConfirm, body: T.adultLeaveBlockedBody,
+                                          dismiss: T.adultLeaveBlockedCancel, action: { back() })
+                    } else if onlyAdult {
+                        confirm = Confirm(title: T.adultLeaveOnlyTitle, confirm: T.adultLeaveOnlyConfirm,
+                                          items: [T.adultLeaveOnlyItem1, T.adultLeaveOnlyItem2, T.adultLeaveOnlyItem3], destructive: true,
+                                          action: { _ = await model.leave() })
+                    } else {
+                        confirm = Confirm(title: T.adultLeaveTitle(familyName), confirm: T.adultLeave,
+                                          items: [T.adultLeaveItem1, T.adultLeaveItem2, T.adultLeaveItem3], destructive: true,
+                                          action: { _ = await model.leave() })
+                    }
+                }
+                MfpButton(T.commonSignOut, variant: .text) {
+                    confirm = Confirm(title: T.adultSignOutTitle, confirm: T.commonSignOut, body: T.adultSignOutBody, action: { await model.signOut() })
+                }
+                MfpButton(T.adultDeleteAccount, variant: .danger, busy: model.busy) {
+                    confirm = onlyAdmin || onlyAdult
+                        ? Confirm(title: T.adultDeleteFamilyTitle, confirm: T.adultDeleteFamilyConfirm,
+                                  items: deleteFamilyItems(c.data, familyName: familyName, memberId: m.memberId), destructive: true,
+                                  action: { await model.deleteAccount() })
+                        : Confirm(title: T.adultDeleteTitle, confirm: T.adultDeleteConfirm,
+                                  items: [T.adultDeleteItem1, T.adultDeleteItem2, T.adultDeleteItem3, T.adultDeleteItem4], destructive: true,
+                                  action: { await model.deleteAccount() })
+                }
+            }
+            // Personalizar navegação (RF-APP-NAV-010, APP-P-07): preferência do próprio perfil, depois das ações da conta.
             Button { navigator.go(to: .navigationSettings) } label: { MfpListItem(T.navigationCustomize, chevron: true) }
                 .buttonStyle(.plain)
-            MfpButton(T.adultEditName, variant: .outline) { renaming = true }
-            if m.role == .admin && !onlyAdmin {
-                MfpButton(T.adultDemoteSelf, variant: .outline) {
-                    confirm = Confirm(title: T.adultDemoteSelfTitle, confirm: T.adultDemoteSelfConfirm, body: T.adultDemoteSelfBody,
-                                      action: run({ await model.changeRole(.member) }, thenBack: true))
-                }
-            }
-            MfpButton(T.adultLeave, variant: .danger) {
-                if onlyAdmin && !onlyAdult {
-                    confirm = Confirm(title: T.adultLeaveBlockedTitle, confirm: T.adultLeaveBlockedConfirm, body: T.adultLeaveBlockedBody,
-                                      dismiss: T.adultLeaveBlockedCancel, action: { dismiss() })
-                } else if onlyAdult {
-                    confirm = Confirm(title: T.adultLeaveOnlyTitle, confirm: T.adultLeaveOnlyConfirm,
-                                      items: [T.adultLeaveOnlyItem1, T.adultLeaveOnlyItem2, T.adultLeaveOnlyItem3], destructive: true,
-                                      action: { _ = await model.leave() })
-                } else {
-                    confirm = Confirm(title: T.adultLeaveTitle(familyName), confirm: T.adultLeave,
-                                      items: [T.adultLeaveItem1, T.adultLeaveItem2, T.adultLeaveItem3], destructive: true,
-                                      action: { _ = await model.leave() })
-                }
-            }
-            MfpButton(T.commonSignOut, variant: .text) {
-                confirm = Confirm(title: T.adultSignOutTitle, confirm: T.commonSignOut, body: T.adultSignOutBody, action: { await model.signOut() })
-            }
-            MfpButton(T.adultDeleteAccount, variant: .danger, busy: model.busy) {
-                confirm = onlyAdmin || onlyAdult
-                    ? Confirm(title: T.adultDeleteFamilyTitle, confirm: T.adultDeleteFamilyConfirm,
-                              items: [T.adultDeleteFamilyItem1(familyName), T.adultDeleteFamilyItem2, T.adultDeleteItem4], destructive: true,
-                              action: { await model.deleteAccount() })
-                    : Confirm(title: T.adultDeleteTitle, confirm: T.adultDeleteConfirm,
-                              items: [T.adultDeleteItem1, T.adultDeleteItem2, T.adultDeleteItem3, T.adultDeleteItem4], destructive: true,
-                              action: { await model.deleteAccount() })
-            }
         } else if c.data.viewer.isAdmin {
-            if m.role == .admin {
-                MfpButton(T.adultDemote, variant: .outline) {
-                    confirm = Confirm(title: T.adultDemoteTitle(name), confirm: T.adultDemoteConfirm, body: T.adultDemoteBody(name),
-                                      action: { _ = await model.changeRole(.member) })
+            actions {
+                if m.role == .admin {
+                    MfpButton(T.adultDemote, variant: .outline) {
+                        confirm = Confirm(title: T.adultDemoteTitle(name), confirm: T.adultDemoteConfirm, body: T.adultDemoteBody(name),
+                                          action: { _ = await model.changeRole(.member) })
+                    }
+                } else {
+                    MfpButton(T.adultPromote, variant: .secondary) {
+                        confirm = Confirm(title: T.adultPromoteTitle(name), confirm: T.adultPromote, body: T.adultPromoteBody(name),
+                                          action: { _ = await model.changeRole(.admin) })
+                    }
                 }
-            } else {
-                MfpButton(T.adultPromote, variant: .secondary) {
-                    confirm = Confirm(title: T.adultPromoteTitle(name), confirm: T.adultPromote, body: T.adultPromoteBody(name),
-                                      action: { _ = await model.changeRole(.admin) })
+                MfpButton(T.adultRemove, variant: .danger) {
+                    confirm = Confirm(title: T.adultRemoveTitle(name), confirm: T.adultRemove,
+                                      items: [T.adultRemoveItem1(name), T.adultRemoveItem2(name), T.adultRemoveItem3(name)], destructive: true,
+                                      action: run({ await model.remove() }, thenBack: true))
                 }
-            }
-            MfpButton(T.adultRemove, variant: .danger) {
-                confirm = Confirm(title: T.adultRemoveTitle(name), confirm: T.adultRemove,
-                                  items: [T.adultRemoveItem1(name), T.adultRemoveItem2(name), T.adultRemoveItem3(name)], destructive: true,
-                                  action: run({ await model.remove() }, thenBack: true))
             }
         }
-        if !c.own { Text(T.adultPrivacy).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary) }
+        if !c.own { Text(T.adultPrivacy).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 12) }
     }
 
     // MARK: Dependente
@@ -143,35 +198,66 @@ struct MemberView: View {
         let m = c.member, name = m.displayName, guardian = c.data.viewer.isAdmin
         let link = FamilyRules.invite(of: c.data.invites, memberId: m.memberId, type: .link)
         let linkState = m.hasLinkedAccount ? "linked" : link == nil ? "none" : link?.state == .open ? "pending" : "expired"
+        // No painel (FamiliaAdaptativa) a situação da conta Google vai para o cartão do membro.
+        let accountFact = linkState == "linked" ? T.dependentLinked : linkState == "none" ? T.dependentNoAccount : T.dependentLinkPending
         header(c, name: c.own ? T.commonYou(name) : name, meta: guardian ? T.dependentMeta : T.dependentMetaOther,
-               badge: MfpBadge(T.badgeDependent, tone: .info))
+               badge: MfpBadge(T.badgeDependent, tone: .info), facts: pane ? [(T.dependentAccountTitleShort, accountFact)] : [])
         if guardian {
             MfpCard {
-                VStack(alignment: .leading, spacing: MfpSpace.s2) {
-                    Text(T.dependentControlTitle).font(MfpFont.title)
+                VStack(alignment: .leading, spacing: 0) {
+                    // mfp-card__title--display e mfp-card__body (6 pt abaixo); lista dividida e compacta 12 pt abaixo.
+                    Text(T.dependentControlTitle).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
                     Text(T.dependentControlBody(name)).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
-                    Button(T.dependentGoals) { navigator.go(to: .goals) }
-                    Button(T.dependentObjectives) { navigator.go(to: .goals) }
-                    Button(T.dependentWorkouts) { navigator.go(to: .workouts) }
+                        .mfpLineHeight(1.45, size: 14).padding(.top, 6)
+                    VStack(spacing: 0) {
+                        manage(T.dependentGoals, MfpGlyph.food, .alimentacao) { navigator.go(to: .goals) }
+                        MfpListDivider()
+                        manage(T.dependentObjectives, MfpGlyph.health, .saude) { navigator.go(to: .goals) }
+                        MfpListDivider()
+                        manage(T.dependentWorkouts, MfpGlyph.workout, .saude) { navigator.go(to: .workouts) }
+                    }
+                    .mfpDividedList()
+                    .padding(.top, MfpSpace.s3)
                 }
             }
-            MfpCard {
-                VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                    HStack {
-                        Text(T.dependentAccountTitle).font(MfpFont.title)
-                        Spacer()
-                        switch linkState {
-                        case "linked": MfpBadge(T.dependentLinked, tone: .success)
-                        case "none": MfpBadge(T.dependentNoAccount)
-                        default: MfpBadge(T.dependentLinkPending, tone: .warning)
-                        }
-                    }
-                    Text(linkState == "linked" ? T.dependentLinkedBody(name)
-                         : linkState == "pending" ? T.dependentLinkPendingBody(name, formatDate(link!.expiresAt))
-                         : linkState == "expired" ? T.dependentLinkExpiredBody(name) : T.dependentNoAccountBody(name))
-                        .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+            if !(pane && linkState == "none") { accountCard(name: name, link: link, linkState: linkState) }
+            actions {
+                if pane && linkState == "none" {
+                    MfpButton(T.dependentShareLink, busy: model.busy) { Task { await model.inviteAccountLink() } }
+                }
+                MfpButton(T.adultEditName, variant: .outline) { renaming = true }
+                MfpButton(T.adultRemove, variant: .danger) {
+                    confirm = Confirm(title: T.dependentRemoveTitle(name), confirm: T.dependentRemoveConfirm,
+                                      items: [T.dependentRemoveItem1(name), T.dependentRemoveItem2, T.dependentRemoveItem3], destructive: true,
+                                      action: run({ await model.remove() }, thenBack: true))
+                }
+            }
+        }
+    }
+
+    /// Cartão "Conta Google (opcional)" do dependente: vínculo, convite de vínculo e conversão em adulto.
+    private func accountCard(name: String, link: PendingInvite?, linkState: String) -> some View {
+        // mfp-card__header, mfp-card__body 6 pt abaixo, mfp-card__actions 16 pt abaixo (8 entre botões) e a ajuda
+        // (caption 12/1.5) 12 pt abaixo.
+        MfpCard {
+            VStack(alignment: .leading, spacing: 0) {
+                HStack {
+                    displayTitle(T.dependentAccountTitle)
+                    Spacer()
                     switch linkState {
-                    case "none": MfpButton(T.dependentShareLink, busy: model.busy, systemImage: "square.and.arrow.up") { Task { await model.inviteAccountLink() } }
+                    case "linked": MfpBadge(T.dependentLinked, tone: .success)
+                    case "none": MfpBadge(T.dependentNoAccount)
+                    default: MfpBadge(T.dependentLinkPending, tone: .warning)
+                    }
+                }
+                Text(linkState == "linked" ? T.dependentLinkedBody(name)
+                     : linkState == "pending" ? T.dependentLinkPendingBody(name, formatDate(link!.expiresAt))
+                     : linkState == "expired" ? T.dependentLinkExpiredBody(name) : T.dependentNoAccountBody(name))
+                    .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+                    .mfpLineHeight(1.45, size: 14).padding(.top, 6)
+                VStack(spacing: MfpSpace.s2) {
+                    switch linkState {
+                    case "none": MfpButton(T.dependentShareLink, busy: model.busy) { Task { await model.inviteAccountLink() } }
                     case "pending": MfpButton(T.dependentShareAgain, systemImage: "square.and.arrow.up") { Task { await model.shareAgain(link!) } }
                     case "expired": MfpButton(T.dependentRenewLink, busy: model.busy) { Task { await model.renewInvite() } }
                     default:
@@ -191,16 +277,33 @@ struct MemberView: View {
                                               destructive: true, action: { _ = await model.revokeInvite(link, leaveScreen: false) })
                         }
                     }
-                    if linkState != "linked" { Text(T.dependentConvertHelp).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary) }
+                }
+                .padding(.top, MfpSpace.s4)
+                if linkState != "linked" {
+                    Text(T.dependentConvertHelp).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
+                        .mfpLineHeight(1.5, size: 12).padding(.top, MfpSpace.s3)
                 }
             }
-            MfpButton(T.adultEditName, variant: .outline) { renaming = true }
-            MfpButton(T.adultRemove, variant: .danger) {
-                confirm = Confirm(title: T.dependentRemoveTitle(name), confirm: T.dependentRemoveConfirm,
-                                  items: [T.dependentRemoveItem1(name), T.dependentRemoveItem2, T.dependentRemoveItem3], destructive: true,
-                                  action: run({ await model.remove() }, thenBack: true))
+        }
+    }
+
+    /// Item compacto da lista "o que você gerencia" (ícone do módulo, título e chevron).
+    private func manage(_ title: String, _ glyph: String, _ module: MfpModule, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            MfpListItem(title, compact: true, divided: true, chevron: true) {
+                // No painel da lista-detalhe (FamiliaAdaptativa) a lista é só de texto.
+                if !pane { MfpListItemIcon(path: glyph, module: module) }
             }
         }
+        .buttonStyle(.plain)
+    }
+
+    /// Título display do cartão; o complemento entre parênteses do catálogo ("(opcional)") sai em body-sm secundário.
+    private func displayTitle(_ text: String) -> Text {
+        guard let open = text.range(of: " (") else { return Text(text).font(MfpFont.h3).foregroundColor(MfpColor.textPrimary) }
+        let head = Text(text[..<open.lowerBound]).font(MfpFont.h3).foregroundColor(MfpColor.textPrimary)
+        let tail = Text(text[open.lowerBound...]).font(MfpFont.bodySm).foregroundColor(MfpColor.textSecondary)
+        return Text("\(head)\(tail)")
     }
 
     // MARK: Pendente
@@ -209,11 +312,40 @@ struct MemberView: View {
         let name = c.member.displayName
         let invite = FamilyRules.invite(of: c.data.invites, memberId: c.member.memberId, type: .join)
         let expired = invite?.state == .expired
+        if pane {
+            // FamiliaAdaptativa: situação e link no cartão do membro; compartilhar, corrigir e cancelar lado a lado.
+            header(c, name: name, meta: expired ? T.familyMetaPendingExpired : T.familyMetaPendingOpen, badge: MfpBadge(T.badgePending, tone: .warning),
+                   facts: invite.map { i in expired ? [(T.pendingSituation, T.pendingExpiredOn(formatDate(i.expiresAt)))]
+                                                    : [(T.pendingSituation, T.pendingValidUntil(formatDate(i.expiresAt))), (T.pendingLink, T.pendingLinkHidden)] } ?? [])
+            if expired { MfpBanner(T.pendingExpiredBody(name), title: T.pendingExpiredTitle, tone: .warning) }
+            actions {
+                if let invite {
+                    MfpButton(expired ? T.pendingRenew : T.pendingShareAgain, busy: model.busy) {
+                        Task { if expired { await model.renewInvite() } else { await model.shareAgain(invite) } }
+                    }
+                }
+                MfpButton(T.pendingFixName, variant: .outline) { renaming = true }
+                if let invite { cancelInvite(invite, name: name) }
+            }
+        } else {
+            pendingColumn(c, invite: invite, expired: expired, name: name)
+        }
+    }
+
+    private func cancelInvite(_ invite: PendingInvite, name: String) -> some View {
+        MfpButton(T.pendingCancel, variant: .danger) {
+            confirm = Confirm(title: T.pendingCancelTitle(name), confirm: T.pendingCancel, body: T.pendingCancelBody(name),
+                              dismiss: T.pendingKeep, destructive: true,
+                              action: run({ await model.revokeInvite(invite, leaveScreen: true) }, thenBack: true))
+        }
+    }
+
+    @ViewBuilder private func pendingColumn(_ c: MemberModel.Content, invite: PendingInvite?, expired: Bool, name: String) -> some View {
         header(c, name: name, meta: expired ? T.familyMetaPendingExpired : T.familyMetaPendingOpen, badge: MfpBadge(T.badgePending, tone: .warning))
         if expired { MfpBanner(T.pendingExpiredBody(name), title: T.pendingExpiredTitle, tone: .warning) }
         if let invite {
             MfpCard {
-                VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                VStack(alignment: .leading, spacing: 10) {
                     Text(T.pendingInvite).font(MfpFont.title)
                     Facts(rows: [
                         (T.pendingSituation, expired ? T.pendingExpiredOn(formatDate(invite.expiresAt)) : T.pendingValidUntil(formatDate(invite.expiresAt))),
@@ -222,17 +354,23 @@ struct MemberView: View {
                     ])
                 }
             }
-            MfpButton(expired ? T.pendingRenew : T.pendingShareAgain, busy: model.busy, large: true, systemImage: "square.and.arrow.up") {
-                Task { if expired { await model.renewInvite() } else { await model.shareAgain(invite) } }
-            }
         }
-        Text(expired ? T.pendingRenewHelp : T.pendingShareAgainHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
-        MfpButton(T.pendingFixName, variant: .outline) { renaming = true }
-        if let invite {
-            MfpButton(T.pendingCancel, variant: .danger) {
-                confirm = Confirm(title: T.pendingCancelTitle(name), confirm: T.pendingCancel, body: T.pendingCancelBody(name),
-                                  dismiss: T.pendingKeep, destructive: true,
-                                  action: run({ await model.revokeInvite(invite, leaveScreen: true) }, thenBack: true))
+        // mfp-stack com 4 pt a mais acima; a ação principal (compartilhar ou gerar outro) fica no ActionDock.
+        VStack(alignment: .leading, spacing: MfpSpace.s3) {
+            Text(expired ? T.pendingRenewHelp : T.pendingShareAgainHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+            MfpButton(T.pendingFixName, variant: .outline) { renaming = true }
+            if let invite { cancelInvite(invite, name: name) }
+        }
+        .padding(.top, 4)
+    }
+
+    @ViewBuilder private func pendingDock(_ c: MemberModel.Content) -> some View {
+        if let invite = FamilyRules.invite(of: c.data.invites, memberId: c.member.memberId, type: .join) {
+            let expired = invite.state == .expired
+            MfpActionDock {
+                MfpButton(expired ? T.pendingRenew : T.pendingShareAgain, busy: model.busy, large: true, systemImage: "square.and.arrow.up") {
+                    Task { if expired { await model.renewInvite() } else { await model.shareAgain(invite) } }
+                }
             }
         }
     }

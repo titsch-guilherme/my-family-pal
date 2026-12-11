@@ -136,6 +136,16 @@ Detalhes em [`infra-como-codigo`](../infra-como-codigo/README.md). Região únic
 - Logs do pipeline não imprimem tokens nem `config.json` de outros ambientes.
 - Evidências anexadas aos PRs só com dados sintéticos (ADR-0036 §7).
 
+## 6. Checagens locais do fluxo de trabalho
+
+Ferramentas em [`_ferramentas/`](_ferramentas/), só com biblioteca padrão, para o trabalho no Mac (`AGENTS.md`, seção 7, regras 14 a 17). Origem: [análise de 2026-12-11](../../08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md), EP-22.
+
+| Ferramenta | O que confere | Skill |
+|---|---|---|
+| `verificar_ambiente.sh [android\|ios\|web\|servicos\|docs]` | A sessão está no clone principal e numa worktree de `.claude/worktrees/`; toolchain da área; hook ligado; lista de worktrees | `/iniciar-trabalho` |
+| `verificar_merge.py todos --base <ref>` | Base contida, sem marcadores de conflito, nenhuma aprovação da base perdida nos `estado.json`; lista os arquivos gerados a regerar | `/merge-seguro` |
+| `.githooks/pre-commit` | Recusa commit com marcador de conflito. Ligue uma vez por clone: `git config core.hooksPath .githooks` | `/merge-seguro` |
+
 ## Perguntas em aberto
 
 1. ~~Plano do GitHub (minutos de macOS para iOS entram no custo).~~ Respondida em 2026-12-07: a CI não usa macOS.

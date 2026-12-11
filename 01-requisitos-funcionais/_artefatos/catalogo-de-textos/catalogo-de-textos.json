@@ -318,7 +318,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "ios:family"
       ],
       "chaves": {
         "web:account": "terms.brand"
@@ -1031,7 +1032,8 @@
       "pt-BR": "nenhuma ainda",
       "destinos": [
         "android:account",
-        "web:account"
+        "web:account",
+        "ios:account"
       ]
     },
     "profile.noFamily": {
@@ -1162,6 +1164,16 @@
         "web:account"
       ]
     },
+    "profile.you": {
+      "en-US": "{name} (you)",
+      "pt-BR": "{name} (você)",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "ios:account"
+      ]
+    },
     "family.title": {
       "en-US": "Family",
       "pt-BR": "Família",
@@ -1248,7 +1260,8 @@
       "pt-BR": "O perfil aparece aqui, ao lado da lista.",
       "destinos": [
         "android:family",
-        "web:family"
+        "web:family",
+        "ios:family"
       ]
     },
     "family.loadError": {
@@ -1334,7 +1347,8 @@
       "pt-BR": "Membros da família",
       "destinos": [
         "android:family",
-        "web:family"
+        "web:family",
+        "ios:family"
       ]
     },
     "create.hello": {
@@ -1483,6 +1497,17 @@
         "web:family"
       ]
     },
+    "create.profileLabel": {
+      "en-US": "Your profile: {name}",
+      "pt-BR": "Seu perfil: {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "ios:family"
+      ],
+      "nota": "Nome acessível do avatar no canto de Criar sua família."
+    },
     "badge.active": {
       "en-US": "Active",
       "pt-BR": "Ativo",
@@ -1604,14 +1629,16 @@
       "en-US": "New member",
       "pt-BR": "Novo membro",
       "destinos": [
-        "web:family"
+        "web:family",
+        "ios:family"
       ]
     },
     "add.newMemberMeta": {
       "en-US": "Filling in on the right",
       "pt-BR": "Preenchendo à direita",
       "destinos": [
-        "web:family"
+        "web:family",
+        "ios:family"
       ]
     },
     "add.adultNoteTitle": {
@@ -1840,6 +1867,17 @@
       "destinos": [
         "web:family"
       ]
+    },
+    "share.previewTitle": {
+      "en-US": "Invite to {inviter}'s family · valid for 7 days",
+      "pt-BR": "Convite para a família de {inviter} · vale por 7 dias",
+      "parametros": [
+        "inviter"
+      ],
+      "destinos": [
+        "ios:family"
+      ],
+      "nota": "Título da prévia do link na folha de compartilhamento nativa (protótipo Compartilhar, estado nativo)."
     },
     "pending.expiredTitle": {
       "en-US": "Invite expired",
@@ -2077,10 +2115,12 @@
         "android:family",
         "ios:family",
         "web:family",
-        "web:account"
+        "web:account",
+        "ios:account"
       ],
       "chaves": {
-        "web:account": "profile.email"
+        "web:account": "profile.email",
+        "ios:account": "profileEmail"
       }
     },
     "adult.role": {
@@ -2108,10 +2148,12 @@
         "android:family",
         "ios:family",
         "web:family",
-        "web:account"
+        "web:account",
+        "ios:account"
       ],
       "chaves": {
-        "web:account": "profile.family"
+        "web:account": "profile.family",
+        "ios:account": "profileFamily"
       }
     },
     "adult.privacy": {
@@ -2505,13 +2547,6 @@
         "web:family"
       ]
     },
-    "adult.deleteFamilyItem2": {
-      "en-US": "Pending invites stop working and all of the family's data is deleted.",
-      "pt-BR": "Os convites pendentes deixam de funcionar e todos os dados da família são excluídos.",
-      "destinos": [
-        "ios:family"
-      ]
-    },
     "adult.deleteFamilyConfirm": {
       "en-US": "Delete account and family",
       "pt-BR": "Excluir conta e família",
@@ -2556,18 +2591,20 @@
       ],
       "destinos": [
         "android:family",
-        "web:family"
+        "web:family",
+        "ios:family"
       ],
-      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+      "nota": "Item da lista adult.deleteFamilyItems (web: montada em texts.ts; iOS: em MemberView)."
     },
     "adult.deleteFamilyPendingInvites": {
       "en-US": "Pending invites stop working.",
       "pt-BR": "Os convites pendentes deixam de funcionar.",
       "destinos": [
         "android:family",
-        "web:family"
+        "web:family",
+        "ios:family"
       ],
-      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+      "nota": "Item da lista adult.deleteFamilyItems (web: montada em texts.ts; iOS: em MemberView)."
     },
     "adult.deleteFamilyDeleted": {
       "en-US": "Deleted: {dependents}, the invites and all of the family's data.",
@@ -2577,26 +2614,29 @@
       ],
       "destinos": [
         "android:family",
-        "web:family"
+        "web:family",
+        "ios:family"
       ],
-      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+      "nota": "Item da lista adult.deleteFamilyItems (web: montada em texts.ts; iOS: em MemberView)."
     },
     "adult.deleteFamilyDeletedNoDependents": {
       "en-US": "The invites and all of the family's data are deleted.",
       "pt-BR": "São excluídos os convites e todos os dados da família.",
       "destinos": [
         "android:family",
-        "web:family"
+        "web:family",
+        "ios:family"
       ],
-      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+      "nota": "Item da lista adult.deleteFamilyItems (web: montada em texts.ts; iOS: em MemberView)."
     },
     "adult.deleteFamilyCantUndo": {
       "en-US": "This can't be undone.",
       "pt-BR": "Não dá para desfazer.",
       "destinos": [
-        "web:family"
+        "web:family",
+        "ios:family"
       ],
-      "nota": "Item da lista adult.deleteFamilyItems do web-app (montada em texts.ts)."
+      "nota": "Item da lista adult.deleteFamilyItems (web: montada em texts.ts; iOS: em MemberView)."
     },
     "dependent.meta": {
       "en-US": "Minor · managed by you",
@@ -2964,11 +3004,14 @@
       "destinos": [
         "android:family",
         "web:family",
-        "web:account"
+        "web:account",
+        "ios:account",
+        "ios:family"
       ],
       "chaves": {
         "web:family": "dependent.accountTitle",
-        "web:account": "profile.googleAccount"
+        "web:account": "profile.googleAccount",
+        "ios:account": "profileGoogleAccount"
       }
     },
     "dependent.optional": {

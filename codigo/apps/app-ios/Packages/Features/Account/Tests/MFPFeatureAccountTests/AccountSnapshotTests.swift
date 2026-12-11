@@ -21,13 +21,14 @@ import UIKit
     @Test("[RF-IDF-AUTH-002][RF-IDF-AUTH-003] login")
     func login() async throws {
         let model = IntroModel(session: FakeSessionProvider(signedIn: false))
-        try await Captura.gravar("login") { IntroView(model: model, navigator: SemNavegacao()) }
+        try await Captura.gravar("login") { IntroView(model: model, legal: legal, navigator: SemNavegacao()) }
     }
 
     /// Conta nova: sem termos aceitos e sem família.
     @Test("[RF-IDF-AUTH-011] termos")
     func termos() async throws {
         let model = TermsModel(useCases: AccountUseCases(gateway: FakeAccountGateway(context: nil)), session: FakeSessionProvider())
+        await model.load()   // saudação com o primeiro nome, como o .task da tela faz
         try await Captura.gravar("termos") { TermsView(model: model, legal: legal, navigator: SemNavegacao()) }
     }
 }
@@ -49,7 +50,9 @@ enum Captura {
             case .expanded: CGSize(width: 1024, height: 768)
             }
         }
-        var safeArea: UIEdgeInsets { self == .compact ? UIEdgeInsets(top: 47, left: 0, bottom: 34, right: 0) : UIEdgeInsets(top: 24, left: 0, bottom: 20, right: 0) }
+        /// Sem área segura, como o Roborazzi no Android: a moldura do protótipo (390×844 etc.) é a área do app, sem barra
+        /// de status nem de gestos. As capturas do aparelho (Maestro) mostram o app com as barras reais.
+        var safeArea: UIEdgeInsets { .zero }
     }
 
     static func gravar<V: View>(_ id: String, @ViewBuilder _ tela: () -> V) async throws {

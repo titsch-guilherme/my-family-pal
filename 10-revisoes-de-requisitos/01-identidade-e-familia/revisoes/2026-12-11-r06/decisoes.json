@@ -1,0 +1,51 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-11-r06",
+  "gerado_em": "2026-12-11T16:55:52",
+  "exportado_em": "2026-12-11T22:13:43.400Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "48fea649a5e2f3f7",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a6c8bc828dc6331b",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "TELA:identidade-e-familia/FamiliaAdaptativa": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bfade68c94e1a078",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/FamiliaAdaptativa",
+      "titulo": "9. Família adaptativa: TabBar → NavigationRail → lista-detalhe"
+    },
+    "TELA:identidade-e-familia/MembroPendente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "21453ae31220c328",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/MembroPendente",
+      "titulo": "6. Detalhe do membro pendente"
+    },
+    "TELA:identidade-e-familia/PerfilAdulto": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "23edcbd6085df679",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/PerfilAdulto",
+      "titulo": "7. Perfil de adulto (de outro e o próprio)"
+    }
+  }
+}

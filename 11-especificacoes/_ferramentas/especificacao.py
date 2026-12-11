@@ -161,6 +161,7 @@ DOM_PISTAS = re.compile(r"\b(cria|criad|registr|evento|expira|inv[aá]lid|v[aá]
 R = ""
 val = None  # módulo validacao.py
 rr = None   # módulo revisao_requisitos.py
+mapa = None  # mapa_de_tela.Mapa (mapa da tela por stack e medidas do protótipo)
 
 
 # ------------------------------------------------------------------ utilidades
@@ -171,7 +172,11 @@ def raiz() -> str:
 
 
 def carregar_modulos() -> None:
-    global val, rr
+    global val, rr, mapa
+    spec_m = importlib.util.spec_from_file_location("mapa_de_tela", os.path.join(R, PASTA, "_ferramentas", "mapa_de_tela.py"))
+    mod_m = importlib.util.module_from_spec(spec_m)
+    spec_m.loader.exec_module(mod_m)
+    mapa = mod_m.Mapa(R)
     spec = importlib.util.spec_from_file_location("validacao", os.path.join(R, VALIDACAO_PY))
     val = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(val)
@@ -587,11 +592,48 @@ def secao_ui(comp: str, r: dict, saida: str, ctx: dict) -> str:
             et = ctx["inv"]["comps_todos"].get(c, {}).get("etapa", "?")
             spec = link(caminho_ds(c, plat), saida, f"{c}/{plat}.md") if plat in PLATAFORMAS_DS_ALVO else "—"
             out.append(f"| {c} | {spec} | {et} |")
+    if comp in mapa.stacks and r["telas"]:
+        out.append(secao_mapa_da_tela(comp, r, saida, ctx))
     if r["fluxos"]:
         out.append("\n**Fluxos:** " + ", ".join(link(f["fontes"][0], saida, f["nome"]) for f in r["fluxos"]) + ".")
     out.append(f"\n**Sempre:** textos em recurso traduzível en-US e pt-BR ({link(I18N_DS, saida, 'internacionalização')}), "
                f"quatro tamanhos de tela com ActionDock na ação primária ({link(ADAPT_DS, saida, 'adaptatividade')}), temas claro e escuro, "
                f"tokens de {link(PLATAFORMAS_DS, saida, 'plataformas.md')}.")
+    return "\n".join(out)
+
+
+def secao_mapa_da_tela(comp: str, r: dict, saida: str, ctx: dict) -> str:
+    """Mapa por stack (BKL-013): blocos e variantes do protótipo, nome no código, medidas próprias da tela e capturas."""
+    st = mapa.stacks[comp]
+    out = [f"\n**Mapa da tela para {st['rotulo']}** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; {st['medidas']}):\n",
+           "| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |\n|---|---|---|---|---|"]
+    locais = []
+    for t in r["telas"]:
+        if not t.get("prototipo"):
+            continue
+        m = mapa.tela(t["prototipo"], comp)
+        for b in m["blocos"]:
+            ex = {True: "✓", False: "falta", None: "—"}[b["existe"]]
+            out.append(f"| {t['nome']} | `mfp-{b['bloco']}` | {', '.join(f'`{v}`' for v in b['variantes']) or '—'} | `{b['nome']}` | {ex} |")
+        locais += [f"- {t['nome']}: {x}" for x in m["locais"]]
+    out.append(f"\nVariante no código: {st['variante']}. Bloco que \"falta\" é implementado (ou estendido) no design system da plataforma antes da tela.")
+    if locais:
+        out.append("\n**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):\n")
+        out += locais
+    caps = mapa.capturas(ctx["mod"], r["id"], comp)
+    if caps:
+        cp = st["capturas"]
+        out.append(f"\n**Capturas esperadas** ({cp['ferramentas']}; arquivo `{cp['arquivo']}`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/{ctx['mod']}/roteiro-de-captura.json`):\n")
+        out.append("| Captura | Tela e estado | Tamanhos | Observação |\n|---|---|---|---|")
+        for c in caps:
+            obs = []
+            if c["por_tamanho"]:
+                obs.append("em " + ", ".join(f"{k} segue {v}" for k, v in c["por_tamanho"].items()))
+            if c["so_evidencia"]:
+                obs.append("só evidência, sem nota")
+            if c["video"]:
+                obs.append("com vídeo do fluxo")
+            out.append(f"| `{c['id']}` | {c['tela']} `{c['estado'] or 'padrão'}` | {', '.join(c['tamanhos'])} | {'; '.join(obs) or '—'} |")
     return "\n".join(out)
 
 
@@ -796,6 +838,9 @@ def gerar_ds(ctx_list: list[dict], comp_ds: str, plat: str, uso: dict) -> tuple[
         + (f", {link(info['preview'], saida, 'preview')}" if info and info.get("preview") else "") + ").",
         f"- **Tokens e mapeamento por plataforma:** {link(PLATAFORMAS_DS, saida, 'plataformas.md')}; tamanhos e adaptatividade em {link(ADAPT_DS, saida, 'adaptatividade.md')}.",
         f"- **Arquivo sugerido:** `{PLAT[plat]['ds_arquivo'].format(C=comp_ds)}`.",
+        "",
+        "**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):\n",
+        *([f"- {x}" for x in mapa.medidas_do_componente(comp_ds)] or ["- Sem regra de medida no CSS do design system."]),
         "",
         "## 3. Quem depende\n",
         f"- **Telas:** {', '.join(telas) or '—'}.",

@@ -8,6 +8,7 @@ enum T {
     nonisolated(unsafe) static var portuguese: Bool = Locale.preferredLanguages.first?.hasPrefix("pt") ?? false
     private static func pick(_ pt: String, _ en: String) -> String { portuguese ? pt : en }
 
+    static var brand: String { pick("My Family Pal", "My Family Pal") }
     static var commonCancel: String { pick("Cancelar", "Cancel") }
     static var commonSave: String { pick("Salvar", "Save") }
     static var commonClose: String { pick("Fechar", "Close") }
@@ -29,6 +30,7 @@ enum T {
     static var familyRenameHelp: String { pick("Aparece para todos os membros e nos próximos convites.", "Everyone in the family sees it, and so do the next invites.") }
     static var familyChooseMember: String { pick("Escolha um membro", "Choose a member") }
     static var familyChooseMemberBody: String { pick("O perfil aparece aqui.", "Their profile shows up here.") }
+    static var familyChooseMemberBodyWide: String { pick("O perfil aparece aqui, ao lado da lista.", "Their profile shows up here, next to the list.") }
     static var familyLoadError: String { pick("Não foi possível carregar os membros", "Couldn't load the members") }
     static var familyNoAccess: String { pick("Você não tem acesso a esta família", "You don't have access to this family") }
     static func familyMetaAdult(_ role: String) -> String { pick("Conta Google · \(role)", "Google account · \(role)") }
@@ -37,6 +39,7 @@ enum T {
     static var familyMetaDependentGuardian: String { pick("Menor de idade · gerenciado por você", "Minor · managed by you") }
     static var familyMetaDependent: String { pick("Menor de idade", "Minor") }
     static func familyAfterShare(_ name: String) -> String { pick("Convite pronto para \(name). Aparece como Pendente até aceitar.", "Invite ready for \(name). Shows as Pending until accepted.") }
+    static var familyListLabel: String { pick("Membros da família", "Family members") }
     static func createHello(_ name: String) -> String { pick("Olá, \(name)", "Hi, \(name)") }
     static var createTitle: String { pick("Criar sua família", "Create your family") }
     static var createLead: String { pick("A família reúne cardápio, receitas e a rotina de saúde de todos. Depois de criar, você adiciona as outras pessoas.", "The family brings together everyone's menu, recipes and health routine. After you create it, you add the other people.") }
@@ -51,6 +54,7 @@ enum T {
     static func createLeft(_ family: String) -> String { pick("Você não faz mais parte da família \(family).", "You're no longer part of \(family).") }
     static var createSignOutTitle: String { pick("Sair da conta neste dispositivo?", "Sign out on this device?") }
     static var createSignOutBody: String { pick("Você pode entrar de novo com a mesma conta Google quando quiser.", "You can sign in again with the same Google account whenever you want.") }
+    static func createProfileLabel(_ name: String) -> String { pick("Seu perfil: \(name)", "Your profile: \(name)") }
     static var badgeActive: String { pick("Ativo", "Active") }
     static var badgePending: String { pick("Pendente", "Pending") }
     static var badgeDependent: String { pick("Dependente", "Dependent") }
@@ -61,6 +65,8 @@ enum T {
     static var addPlaceholder: String { pick("Como a família vai ver", "How the family will see them") }
     static var addDependent: String { pick("É dependente", "Dependent") }
     static var addDependentHelp: String { pick("Menor de idade; você gerencia o perfil com total autonomia", "A minor; you manage the profile with full autonomy") }
+    static var addNewMember: String { pick("Novo membro", "New member") }
+    static var addNewMemberMeta: String { pick("Preenchendo à direita", "Filling in on the right") }
     static var addAdultNoteTitle: String { pick("Convite por link", "Invite by link") }
     static var addAdultNoteBody: String { pick("Você envia o link pelo app que preferir (WhatsApp, SMS, e-mail ou outro). A pessoa entra com a conta Google dela.", "You send the link with the app you prefer (WhatsApp, SMS, email or another). The person signs in with their own Google account.") }
     static var addDependentNoteTitle: String { pick("Perfil gerenciado por você", "Profile managed by you") }
@@ -77,6 +83,7 @@ enum T {
     static var shareChooser: String { pick("Compartilhar convite", "Share invite") }
     static func shareMessage(_ inviter: String, _ link: String) -> String { pick("\(inviter) convidou você para a família no My Family Pal. Toque para entrar: \(link)", "\(inviter) invited you to their family on My Family Pal. Tap to join: \(link)") }
     static var shareUnknownLink: String { pick("Não foi possível recuperar o link deste convite. Tente de novo ou cancele o convite e crie outro.", "Couldn't get this invite's link. Try again, or cancel the invite and create another.") }
+    static func sharePreviewTitle(_ inviter: String) -> String { pick("Convite para a família de \(inviter) · vale por 7 dias", "Invite to \(inviter)'s family · valid for 7 days") }
     static var pendingExpiredTitle: String { pick("Convite expirado", "Invite expired") }
     static func pendingExpiredBody(_ name: String) -> String { pick("O link não funciona mais. Gere um novo convite para \(name); não precisa cadastrar de novo.", "The link no longer works. Create a new invite for \(name); no need to add them again.") }
     static var pendingInvite: String { pick("Convite", "Invite") }
@@ -149,11 +156,15 @@ enum T {
     static var adultDeleteConfirm: String { pick("Excluir minha conta", "Delete my account") }
     static var adultDeleteFamilyTitle: String { pick("Excluir sua conta e a família?", "Delete your account and the family?") }
     static func adultDeleteFamilyItem1(_ family: String) -> String { pick("Você é o único administrador ou o único adulto ativo: a \(family) deixa de existir.", "You're the only admin or the only active adult: \(family) will no longer exist.") }
-    static var adultDeleteFamilyItem2: String { pick("Os convites pendentes deixam de funcionar e todos os dados da família são excluídos.", "Pending invites stop working and all of the family's data is deleted.") }
     static var adultDeleteFamilyConfirm: String { pick("Excluir conta e família", "Delete account and family") }
     static var adultReauthTitle: String { pick("Confirme que é você", "Confirm it's you") }
     static var adultReauthBody: String { pick("Por segurança, entre de novo com a sua conta Google e repita a exclusão logo em seguida.", "For security, sign in again with your Google account and repeat the deletion right after.") }
     static var adultReauthConfirm: String { pick("Entrar de novo", "Sign in again") }
+    static func adultDeleteFamilyLosingAccess(_ adults: String) -> String { pick("Perdem o acesso: \(adults). Os convites pendentes deixam de funcionar.", "Losing access: \(adults). Pending invites stop working.") }
+    static var adultDeleteFamilyPendingInvites: String { pick("Os convites pendentes deixam de funcionar.", "Pending invites stop working.") }
+    static func adultDeleteFamilyDeleted(_ dependents: String) -> String { pick("São excluídos: \(dependents), os convites e todos os dados da família.", "Deleted: \(dependents), the invites and all of the family's data.") }
+    static var adultDeleteFamilyDeletedNoDependents: String { pick("São excluídos os convites e todos os dados da família.", "The invites and all of the family's data are deleted.") }
+    static var adultDeleteFamilyCantUndo: String { pick("Não dá para desfazer.", "This can't be undone.") }
     static var dependentMeta: String { pick("Menor de idade · gerenciado por você", "Minor · managed by you") }
     static var dependentMetaOther: String { pick("Menor de idade", "Minor") }
     static var dependentControlTitle: String { pick("Você controla tudo", "You're in control") }
@@ -191,6 +202,7 @@ enum T {
     static var dependentRemoveItem3: String { pick("Não dá para desfazer.", "This can't be undone.") }
     static var dependentRemoveConfirm: String { pick("Remover e excluir", "Remove and delete") }
     static func dependentRemoved(_ name: String) -> String { pick("Perfil de \(name) removido.", "\(name)'s profile removed.") }
+    static var dependentAccountTitleShort: String { pick("Conta Google", "Google account") }
     static var acceptLoading: String { pick("Carregando o convite", "Loading the invite") }
     static func acceptOverline(_ inviter: String) -> String { pick("Convite de \(inviter)", "Invite from \(inviter)") }
     static func acceptTitle(_ inviter: String) -> String { pick("Entre na família de \(inviter)", "Join \(inviter)'s family") }

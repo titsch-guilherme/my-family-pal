@@ -3,7 +3,7 @@ id: MEM-DECISOES-ADIADAS
 status: ativo
 deriva_de: [99-temp/my-family-pal-review (revisão do responsável, 2026-12-07), 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md, 08-governanca/backlog/perguntas-em-aberto.md]
 afeta: [AGENTS.md, 09-memoria-multi-sessao/RESUMO.md]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # Decisões adiadas e revisões pendentes
@@ -31,6 +31,7 @@ Este arquivo é memória de trabalho: aponta para onde a decisão será registra
 | `DADOS-REAIS` | Antes de coletar dados reais (saúde, dependentes) em `prod`: beta pública ou lançamento |
 | `LOJAS` | Antes da primeira submissão às lojas (teste externo no TestFlight, teste fechado no Google Play) |
 | `REVISAO` | Próxima rodada de revisão do responsável (página de revisão em `99-temp/revisao-my-family-pal.html`) |
+| `EVIDENCIAS` | Quando as evidências da auditoria de desenvolvimento precisarem sair do Mac do responsável: auditoria rodando na CI ou em outra máquina, outra pessoa no projeto, ou o volume de capturas pesando no clone principal |
 
 ## 1. Decisões adiadas pelo responsável
 
@@ -47,6 +48,7 @@ Este arquivo é memória de trabalho: aponta para onde a decisão será registra
 | ADI-009 | **PQ-050: validação jurídica de privacidade** | Validação por advogado das regras de dados de dependentes e de saúde. Com o mercado primário nos EUA (PQ-001) e os dados em `us-east-1` (PQ-067), o escopo passa a ser **COPPA e leis estaduais dos EUA**, mais a LGPD para usuários no Brasil (transferência internacional). Quem é o responsável por privacidade (DPO) e qual é o canal do titular | `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`; riscos; PQ-050, PQ-051 (termos e política) | `DADOS-REAIS` | RNF de privacidade + ata | adiado (2026-12-07) |
 | ADI-010 | **PQ-054: políticas de público infantil das lojas** | Se dependentes com conta vinculada enquadram o app nas políticas infantis do Google Play e da App Store, e se isso restringe analytics e SDKs (Firebase, GA4) | Registro, PQ-054; `03-arquitetura/01-sistema/06-integracoes`; ADR-0012 | `LOJAS` (e antes de ativar analytics nos apps) | RNF de privacidade e de componente + ADR-0012 | adiado (2026-12-07) |
 | ADI-011 | **PQ-215: conteúdo compartilhado na exclusão de conta** | Se o que o usuário criou para a família (ex.: receitas) é excluído junto com a conta ou anonimizado e mantido. O responsável respondeu "nada foi criado ainda" | Registro, PQ-215; `RN-IDF-AUTH-010`; `RN-IDF-FAMILIA-011` (saída da família anonimiza) | `IMPL:identidade` (ao implementar `CMD-DeleteUserAccount`) ou `FASE-1` (quando receitas existirem), o que vier antes | `RN-IDF-AUTH-010` + registro de perguntas | adiado (2026-12-07) |
+| ADI-012 | **ADR-0045: onde guardar as evidências da auditoria** (bucket S3 na conta `mfp-dev` ou numa conta compartilhada, `mfp-shared`) | A conta do bucket, a retenção e o custo (ADR-0045 §1, §3 e §7; PQ-270 a PQ-273 do PR 20). **Enquanto isso:** as evidências ficam centralizadas no clone principal do Mac do responsável, `/Users/jessicatitschkoski/projects/my-family-pal`, e cada thread trabalha numa worktree criada a partir dele | [PR 20](https://github.com/titsch-guilherme/myfamilypal/pull/20) (ADR-0045, `proposto`); ADR-0044 (pergunta em aberto 2) | `EVIDENCIAS` | ADR-0045 (aprovar, trocar a conta ou rejeitar) | adiado (2026-12-11) |
 
 ## 2. Revisões pendentes (ainda não revisadas pelo responsável)
 
@@ -59,6 +61,10 @@ Não foram adiadas: foram produzidas depois da rodada de revisão ou ficaram for
 | REV-003 | 20 escolhas técnicas da iteração 06 (três contrariam documentos) | Listadas na ata da iteração 06, seção 2 | `08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md` | `REVISAO` |
 | REV-004 | 72 documentos que você aprovou na versão da iteração 05 e que a iteração 06 alterou depois. Não foram marcados como `aprovado` | A aprovação valeu para o texto anterior | Lista no log da iteração 07 (`logs/2026-12-07-07-incorporacao-da-revisao.md`) | `REVISAO` |
 | REV-005 | Perguntas de prioridade Média e Baixa (PQ-001 a 147) e as PQ-148 a 197 da iteração 06 | A revisão cobriu só as 33 de prioridade Alta | Registro de perguntas, filtro por estado `aberta` | Pelo gatilho de cada uma (seção 3) ou `REVISAO` |
+| REV-006 | ADR-0042 (offline first para leitura, online first para ações) e os RFs `RF-APP-DADOS-001` a `-005` (`proposto`; módulo `00-compartilhado` ainda `rascunho`) | Criados depois das rodadas r01 a r03 do `00-compartilhado`; os protótipos aprovados ainda não mostram puxar para atualizar nem o botão "Atualizar" | `03-arquitetura/01-sistema/02-decisoes-adr/0042-*.md`; `01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/` | `REVISAO` (antes de implementar RF-APP-DADOS) |
+| REV-007 | Reaprovar 6 telas da landing alteradas para seguir requisitos aprovados mais novos (lista de espera, rodapé, excluir conta, recursos) | A auditoria marca "Telas aprovadas" em falta até a reaprovação | [PR 22](https://github.com/titsch-guilherme/myfamilypal/pull/22); `/revisar-requisito 06` | Agora: bloqueia o G0 da landing |
+| REV-008 | Reaprovar 5 protótipos do módulo 01 (Convite, Compartilhar, MembroPendente, PerfilAdulto, FamiliaAdaptativa) | Atualizados pela thread do web; 17 RFs falham em "Telas aprovadas" | [PR 25](https://github.com/titsch-guilherme/myfamilypal/pull/25), [PR 26](https://github.com/titsch-guilherme/myfamilypal/pull/26); rodada r04 do módulo 01 | Agora: bloqueia o G0 do módulo 01 nos três apps |
+| REV-009 | Aceite da medição das capturas nativas do iOS sem corte (como no Android) | Mudança em `comparar-design.cjs` feita no PR 24, à espera do ok | [PR 24](https://github.com/titsch-guilherme/myfamilypal/pull/24) | Agora: define o resultado do G0 no iOS |
 
 ## 3. Perguntas abertas por gatilho
 

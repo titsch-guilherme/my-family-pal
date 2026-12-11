@@ -3,7 +3,7 @@ id: GOV-ATAS
 status: rascunho
 deriva_de: [AGENTS.md, 09-memoria-multi-sessao, 98-prompt/2026-12-07-003-apps-arch.md]
 afeta: [08-governanca]
-atualizado: 2026-12-08
+atualizado: 2026-12-11
 ---
 
 # Atas e decisões
@@ -17,6 +17,8 @@ Uma ata por iteração de trabalho, no formato `AAAA-MM-DD-iteracao-NN.md` (ou `
 3. **Pontos de atenção** (inconsistências encontradas, riscos novos).
 4. **Próximos passos**.
 
+Decisões tomadas **durante a implementação** (qual protótipo vale, como medir, onde trabalhar) ficam no [registro de decisões de implementação](decisoes-de-implementacao.md) (`DEC-NNN`), escrito pela thread que recebe a decisão, no mesmo turno.
+
 ## Índice
 
 | Ata | Iteração | Resumo |
@@ -26,6 +28,7 @@ Uma ata por iteração de trabalho, no formato `AAAA-MM-DD-iteracao-NN.md` (ou `
 | [`2026-12-07-revisao-do-responsavel.md`](2026-12-07-revisao-do-responsavel.md) | 7 (revisão do responsável; `99-temp/brief-iteracao-7.md`) | ADRs 0001, 0003–0023 e 0025–0030 aprovados; ADR-0002 com região `us-east-1`; 29 PQs respondidas; testes de dispositivo só locais com evidência no PR; ambiente local completo e workflows (ADR-0035 e ADR-0036 propostos); adiados: ADR-0024, módulos de RF 01–05, PQ-046/050/054/063 |
 | [`2026-12-08-revisao-r01-landing-page.md`](2026-12-08-revisao-r01-landing-page.md) | Revisão r01 de `06-landing-page` | Módulo aprovado; LND-P-01 a LND-P-13 decididas (landing lançada antes do app em modo lista de espera, inscrição sem vencimento, contato `support@my-family-pal.com`); `conteudo-legal` e `RF-LND-LEGAL-004` rejeitados: URLs em inglês e regra HARD de código em inglês |
 | [`2026-12-10-revisao-r01-compartilhado-e-inicio.md`](2026-12-10-revisao-r01-compartilhado-e-inicio.md) | Revisão r01 de `00-compartilhado` e `07-inicio` | Navegação com ordem configurável e "Mais"; voltar entre seções; Início com pilha de avisos, janelas de refeição e passo de treino; ADR-0042 (offline first para exibir, online first para agir) |
+| [`2026-12-11-analise-vai-e-volta-modulos-01-e-06.md`](2026-12-11-analise-vai-e-volta-modulos-01-e-06.md) | 28 (prompt `98-prompt/2026-12-11-002-analise-vai-e-volta.md`) | Análise do vai e volta na implementação dos módulos 01 e 06 (14 atritos com evidência); propostas de skills, ajustes de requisitos e design, templates de spec por stack e regras de operação, no backlog como EP-22 (BKL-002 a BKL-017, `proposto`) |
 
 ## Regras
 

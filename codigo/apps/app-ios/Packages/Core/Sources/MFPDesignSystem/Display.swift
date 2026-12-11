@@ -70,6 +70,8 @@ public struct MfpAvatar: View {
     let placeholder: Bool
     let ring: Bool
     let label: String?
+    /// O que o placeholder mostra: "?" (convidado ainda sem conta) ou "+" ("Novo membro" na lista-detalhe).
+    var symbol = "?"
 
     /// - Parameters:
     ///   - tone: 1 a 4 (valores fora do intervalo dão a volta).
@@ -79,6 +81,9 @@ public struct MfpAvatar: View {
         self.name = name; self.tone = tone; self.size = size; self.placeholder = placeholder; self.ring = ring
         self.label = label
     }
+
+    /// Símbolo do placeholder no lugar do "?" padrão.
+    public func symbol(_ text: String) -> Self { var c = self; c.symbol = text; return c }
 
     /// Mesmo cálculo do `avatarToneFor` do `@mfp/ui` (hash 31 em 32 bits sobre UTF-16, valor absoluto, mod 4, + 1).
     public static func tone(for id: String) -> Int {
@@ -104,8 +109,8 @@ public struct MfpAvatar: View {
 
     public var body: some View {
         let (bg, fg) = Self.colors(tone)
-        Text(placeholder ? "?" : Self.initial(name))
-            .font(.system(size: size.rawValue * 0.4, weight: .bold))
+        Text(placeholder ? symbol : Self.initial(name))
+            .font(MfpFont.sans(size.rawValue * 0.4, .body, .bold))
             .foregroundStyle(placeholder ? MfpColor.textSecondary : fg)
             .frame(width: size.rawValue, height: size.rawValue)
             .background(placeholder ? MfpColor.bgSubtle : bg, in: .circle)
@@ -213,17 +218,24 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
             VStack(alignment: .leading, spacing: 2) {
                 if let overline { Text(overline).font(MfpFont.badge).foregroundStyle(MfpColor.textSecondary) }
                 Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary).lineLimit(1)
-                if let meta { Text(meta).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
+                // mfp-list-item__meta 13/1.4; o separador " · " quebra depois do ponto, como no navegador.
+                if let meta {
+                    Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.meta)
+                        .foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
+                }
             }
-            Spacer(minLength: 0)
+            // mfp-list-item__content é flex: 1 (sem espaçador): só dois vãos de 12 pt na linha, como no CSS. Um Spacer
+            // aqui somava um terceiro vão e quebrava metas que cabem no protótipo ("Conta Google · Administrador").
+            .frame(maxWidth: .infinity, alignment: .leading)
             HStack(spacing: MfpSpace.s2) {
                 trailing
                 if chevron { MfpChevron().foregroundStyle(MfpColor.textSecondary) }
             }
         }
-        // mfp-list-item: 10/14 pt padding, 64 pt minimum (48 compact).
-        .padding(.horizontal, 14)
-        .padding(.vertical, compact ? 6 : 10)
+        // mfp-list-item: 10/14 pt padding, 64 pt minimum (48 compact), border-box: com a borda de 1 pt (fora da lista
+        // dividida, que não tem borda) o conteúdo fica a 11/15 da beirada.
+        .padding(.horizontal, divided ? 14 : 15)
+        .padding(.vertical, (compact ? 6 : 10) + (divided ? 0 : 1))
         .frame(minHeight: compact ? 48 : 64)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
@@ -239,6 +251,23 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
                         .strokeBorder(selected ? MfpColor.borderFocus : MfpColor.borderDefault, lineWidth: selected ? 2 : 1)
                 }
         }
+    }
+}
+
+/// Divisor da lista dividida (`border-top: 1px` entre os itens): 1 pt, e não o fio de 1 pixel do `Divider`.
+public struct MfpListDivider: View {
+    public init() {}
+    public var body: some View { Rectangle().fill(MfpColor.borderDefault).frame(height: 1).accessibilityHidden(true) }
+}
+
+extension View {
+    /// Caixa da lista dividida (`mfp-list--divided`): fundo de superfície, raio lg e borda de 1 pt por fora dos itens
+    /// (o conteúdo fica 1 pt para dentro, como no CSS).
+    public func mfpDividedList() -> some View {
+        padding(1)
+            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+            .clipShape(.rect(cornerRadius: MfpRadius.lg))
+            .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
     }
 }
 
@@ -420,7 +449,9 @@ public struct MfpActionDock<Content: View>: View {
         let regular = sizeClass == .regular
         HStack(spacing: MfpSpace.s3) {
             if regular { Spacer(minLength: 0) }
+            // Regular: o botão (que é de bloco por padrão) fica do tamanho do rótulo, com no mínimo 220 pt (flex: none).
             content
+                .fixedSize(horizontal: regular, vertical: false)
                 .frame(minWidth: regular ? 220 : nil, maxWidth: regular ? nil : .infinity)
                 .shadow(color: .black.opacity(0.08), radius: 6, y: 2)
         }
@@ -448,4 +479,56 @@ public struct MfpActionDock<Content: View>: View {
         .padding()
     }
     .background(MfpColor.bgApp)
+}
+
+// MARK: - Cluster
+
+/// `mfp-cluster`: itens lado a lado que quebram linha quando falta espaço (`spacing` na horizontal e na vertical),
+/// como as ações do perfil no painel de detalhe da lista-detalhe. Cada item fica no tamanho ideal.
+public struct MfpCluster: Layout {
+    let spacing: CGFloat
+    public init(spacing: CGFloat = MfpSpace.s2) { self.spacing = spacing }
+
+    private func rows(_ width: CGFloat, _ subviews: Subviews) -> [[(Int, CGSize)]] {
+        var rows: [[(Int, CGSize)]] = [[]]
+        var x: CGFloat = 0
+        for (i, view) in subviews.enumerated() {
+            let size = view.sizeThatFits(.unspecified)
+            if x > 0 && x + size.width > width { rows.append([]); x = 0 }
+            rows[rows.count - 1].append((i, size))
+            x += size.width + spacing
+        }
+        return rows
+    }
+
+    public func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? .infinity
+        let rs = rows(width, subviews)
+        let height = rs.map { $0.map(\.1.height).max() ?? 0 }.reduce(0, +) + spacing * CGFloat(max(rs.count - 1, 0))
+        let used = rs.map { r in r.map(\.1.width).reduce(0, +) + spacing * CGFloat(max(r.count - 1, 0)) }.max() ?? 0
+        return CGSize(width: proposal.width ?? used, height: height)
+    }
+
+    public func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for row in rows(bounds.width, subviews) {
+            var x = bounds.minX
+            let h = row.map(\.1.height).max() ?? 0
+            for (i, size) in row {
+                subviews[i].place(at: CGPoint(x: x, y: y + (h - size.height) / 2), proposal: ProposedViewSize(size))
+                x += size.width + spacing
+            }
+            y += h + spacing
+        }
+    }
+}
+
+private struct MfpInlineButtonsKey: EnvironmentKey { static let defaultValue = false }
+
+extension EnvironmentValues {
+    /// Botões no tamanho do rótulo em vez de `mfp-button--block` (ações num `MfpCluster`).
+    public var mfpInlineButtons: Bool {
+        get { self[MfpInlineButtonsKey.self] }
+        set { self[MfpInlineButtonsKey.self] = newValue }
+    }
 }
