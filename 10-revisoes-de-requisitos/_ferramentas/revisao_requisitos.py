@@ -21,8 +21,8 @@ Uso (a partir da raiz do repositório; só biblioteca padrão):
 
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py auditar 01-identidade-e-familia
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py revisar 01-identidade-e-familia [--revisor "Nome"]
-    python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar 01-identidade-e-familia <decisoes.json> [--propagar]
-    python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir 01-identidade-e-familia [--propagar]
+    python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar 01-identidade-e-familia <decisoes.json> [--propagar --confirmado-por "<quem, onde, quando>"]
+    python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir 01-identidade-e-familia [--propagar --confirmado-por "<quem, onde, quando>"]
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py coletar 01-identidade-e-familia   # JSON do inventário
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py consolidar 06-landing-page [--saida <arquivo.html>]
 
@@ -2134,7 +2134,11 @@ def cmd_registrar(a) -> None:
             for x in acoes["manual"]:
                 print("  [manual] " + x)
     else:
-        print("\nPropagando:")
+        print(f"\nPropagando (confirmado por: {a.confirmado_por}):")
+        for r in est.get("rodadas", []):
+            if r["rodada"] == rodada:
+                r["propagado"] = {"em": agora(), "confirmado_por": a.confirmado_por}
+        salvar_estado(mod, est)
         for desc, fn in acoes["auto"]:
             try:
                 fn()
@@ -2190,6 +2194,7 @@ def cmd_reabrir(a) -> None:
             tocados.add(origem)
             reg.setdefault("historico", []).append({
                 "rodada": "", "data": data, "revisor": "", "decisao": "invalidado", "hash": v["hash"],
+                "confirmado_por": a.confirmado_por,
                 "feedback": f"conteúdo alterado depois da aprovação na rodada {reg.get('rodada')} ({reg.get('hash', '')[:8]} → {v['hash'][:8]})"})
             reg.update({"decisao": "invalidado", "data": data, "hash": v["hash"],
                         "feedback": f"aprovação de {reg.get('rodada')} invalidada por alteração"})
@@ -2438,10 +2443,14 @@ def main() -> None:
     s.add_argument("modulo")
     s.add_argument("arquivo")
     s.add_argument("--propagar", action="store_true", help="aplica status aprovados nos documentos e move designs com design_status.py")
+    s.add_argument("--confirmado-por", default="", metavar="TEXTO",
+                   help="obrigatório com --propagar: onde e quando o responsável confirmou (ex.: 'Guilherme, thread de 2026-12-11 15:59')")
     s.set_defaults(f=cmd_registrar)
     s = sub.add_parser("reabrir", help="lista itens aprovados e alterados depois; --propagar registra a invalidação e volta o status")
     s.add_argument("modulo")
     s.add_argument("--propagar", action="store_true", help="grava `invalidado` no estado.json e volta status (RF → proposto, design → em revisão)")
+    s.add_argument("--confirmado-por", default="", metavar="TEXTO",
+                   help="obrigatório com --propagar: onde e quando o responsável confirmou (ex.: 'Guilherme, thread de 2026-12-11 15:59')")
     s.set_defaults(f=cmd_reabrir)
     s = sub.add_parser("rebasear", help="migra hashes registrados para a normalização atual, com uma revisão git como referência")
     s.add_argument("modulo")
@@ -2456,6 +2465,8 @@ def main() -> None:
     s.add_argument("modulo")
     s.set_defaults(f=cmd_coletar)
     a = ap.parse_args()
+    if getattr(a, "propagar", False) and not getattr(a, "confirmado_por", "").strip():
+        ap.error("--propagar exige --confirmado-por: a propagação só roda com a confirmação explícita do responsável, registrada no estado.json")
     a.f(a)
 
 

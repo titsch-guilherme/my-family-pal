@@ -24,8 +24,8 @@ As duas usam o mesmo script, só com a biblioteca padrão do Python:
 ```sh
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py auditar   <modulo>
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py revisar   <modulo> [--revisor "Nome"]
-python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar <modulo> <decisoes.json> [--propagar]
-python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir   <modulo> [--propagar]   # aprovados alterados depois
+python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar <modulo> <decisoes.json> [--propagar --confirmado-por "<quem, onde, quando>"]
+python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir   <modulo> [--propagar --confirmado-por "…"]   # aprovados alterados depois
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py rebasear  <modulo> [--rev HEAD] [--aplicar]   # migra hashes registrados após mudar a normalização do hash (simula sem --aplicar)
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py coletar   <modulo>   # inventário + auditoria em JSON
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py consolidar <modulo> [--saida <arquivo.html>]   # todos os itens + histórico de decisões, só leitura
@@ -81,7 +81,7 @@ Avisos: RF sem regra de negócio, não citado no uso via assistente, RNF não en
 2. Sirva a raiz do repositório (`python3 -I -m http.server 8000`) e abra `http://localhost:8000/10-revisoes-de-requisitos/<modulo>/revisoes/<rodada>/revisao.html`. Pelo servidor, os protótipos das telas e as prévias dos componentes aparecem dentro da página. Cada protótipo de tela tem um seletor de **tamanho de tela** (Celular 390, Foldable 673, Tablet 1024, Web 1440): o quadro ganha a largura de referência, é reduzido para caber na página e o protótipo recebe `?size=`; tamanho marcado com ⚠ não está declarado no README da tela.
 3. O responsável marca cada item como **Aprovar**, **Rejeitar (retrabalho)** ou **Pendente**, com feedback. As decisões ficam no navegador até clicar em **Exportar decisões** (`decisoes.json`).
 4. `registrar` grava o `decisoes.json` na pasta da rodada, atualiza `estado.json` (decisão atual + histórico de cada item) e escreve `resumo.md` (retrabalho, aprovados, comentários).
-5. Com a confirmação do responsável, `registrar --propagar` leva as aprovações às casas de cada artefato:
+5. Com a confirmação do responsável, `registrar --propagar --confirmado-por "<quem, onde, quando>"` leva as aprovações às casas de cada artefato:
    - RF aprovado → coluna Status da tabela da capacidade vira `aprovado` (rejeitado depois de aprovado volta a `proposto`);
    - ADR aprovado → `status: aprovado` + `aprovado_em` no ADR e na linha do índice;
    - artefato aprovado → `status: aprovado` + `aprovado_em` no front matter do `README.md` do artefato (rejeitado ou alterado depois de aprovado volta a `proposto`);
