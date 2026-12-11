@@ -238,13 +238,11 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
     const proto = prototipo(moduloDesign, tela);
     if (!proto) { console.log(`– ${c.arquivo}: sem protótipo da tela ${tela}`); continue; }
     const aparelho = c.origem === 'maestro' && tamanho === 'compact' ? APARELHOS[tamanhoPng(impl).join('x')] : null;
-    // Captura do aparelho: há protótipos que reservam o espaço das barras do sistema (telas de entrada, com respiro em
-    // cima e embaixo) e outros que começam no topo (TopBar). As duas leituras são medidas e vale a melhor:
-    //   "cortadas"   — a captura perde as barras e o protótipo abre na área do app (largura lógica × altura sem barras);
-    //   "mascaradas" — a tela inteira do aparelho nas duas, com a faixa das barras pintada igual nas duas.
+    // Captura do aparelho (Android e iOS): só a área do app. A captura perde as barras do sistema e o protótipo abre na
+    // área do app (largura lógica × altura sem barras): a moldura do protótipo é a área do app, e as margens das telas
+    // de entrada (36/32) contam da área segura (decisão do responsável em 2026-12-11).
     const modos = aparelho ? [
       { nome: 'cortadas', tela_app: [aparelho.largura, aparelho.altura - aparelho.topo - aparelho.base], corte: [aparelho.topo / aparelho.altura, aparelho.base / aparelho.altura], mascara: [0, 0] },
-      { nome: 'mascaradas', tela_app: [aparelho.largura, aparelho.altura], corte: [0, 0], mascara: [aparelho.topo / aparelho.altura, aparelho.base / aparelho.altura] },
     ] : [{ nome: null, tela_app: null, corte: null, mascara: [0, 0] }];
     let r = null, protoPng = null, modo = null;
     for (const md of modos) {
