@@ -34,4 +34,4 @@ Requisito: [RF-IDF-AUTH-010](../../../../01-requisitos-funcionais/01-identidade-
 
 ## Design
 
-[PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Field, IconButton, NavigationRail, Sheet, TopBar
+[PerfilAdulto](../../../../05-design/telas/2-em-revisao/identidade-e-familia/PerfilAdulto/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Field, IconButton, NavigationRail, Sheet, TopBar

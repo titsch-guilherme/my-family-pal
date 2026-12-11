@@ -1,12 +1,11 @@
 ---
 id: TELA-IDF-PERFILADULTO
-status: aprovado
+status: proposto
 modulo: identidade-e-familia
 componentes: [Button, IconButton, Field, Badge, Avatar, Card, TopBar, Banner, Sheet, NavigationRail]
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-11
-aprovado_em: 2026-12-08
 ---
 
 # 7. Perfil de adulto (de outro e o próprio)

@@ -151,7 +151,7 @@ Pedido do responsável na revisão r01 do módulo 01 (2026-12-08): cada tela é 
 Regras:
 
 1. O protótipo `.dc.html` é **fluido** (`proto--adaptive`): ocupa a janela e usa media queries com os limites 600 / 840 / 1200. A barra do protótipo tem o seletor **Tamanho** (Celular, Foldable, Tablet, Web), que mostra a tela na moldura do tamanho escolhido; `?size=compact|medium|expanded|large` abre direto num tamanho.
-2. O README de cada tela tem a linha **"Tamanhos de tela"** com os tamanhos cobertos e, se um tamanho for coberto por outro protótipo (ex.: o detalhe de um membro em `expanded` é o painel de [FamiliaAdaptativa](../telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md)), o link para ele.
+2. O README de cada tela tem a linha **"Tamanhos de tela"** com os tamanhos cobertos e, se um tamanho for coberto por outro protótipo (ex.: o detalhe de um membro em `expanded` é o painel de [FamiliaAdaptativa](../telas/2-em-revisao/identidade-e-familia/FamiliaAdaptativa/README.md)), o link para ele.
 3. A auditoria (`10-revisoes-de-requisitos`) acusa tela sem os quatro tamanhos, e a página de revisão mostra cada tela nos quatro tamanhos, lado a lado ou pelo seletor.
 
 ---

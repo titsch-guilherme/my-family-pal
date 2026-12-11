@@ -52,7 +52,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Convite](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/README.md) | `vazio`, `adulto`, `dependente`, `enviando`, `erroAdulto`, `erroMenor` | compact, medium, expanded, large | [Convite.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html) | 3-aprovado |
+| [Convite](../../../../05-design/telas/2-em-revisao/identidade-e-familia/Convite/README.md) | `vazio`, `adulto`, `dependente`, `enviando`, `erroAdulto`, `erroMenor` | compact, medium, expanded, large | [Convite.dc.html](../../../../05-design/telas/2-em-revisao/identidade-e-familia/Convite/Convite.dc.html) | 3-aprovado |
 | [Dependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/Dependente/README.md) | `criado`, `semConta`, `vinculoPendente`, `vinculada`, `confirmarCancelarVinculo`, `confirmarDesvincular`, `confirmarConverter`, `confirmarRemover`, `editarNome` | compact, medium, expanded, large | [Dependente.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Dependente/Dependente.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):

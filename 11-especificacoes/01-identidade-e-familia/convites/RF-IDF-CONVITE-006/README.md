@@ -32,4 +32,4 @@ Requisito: [RF-IDF-CONVITE-006](../../../../01-requisitos-funcionais/01-identida
 
 ## Design
 
-[MembroPendente](../../../../05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/README.md) · fluxos: [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, Card, Field, IconButton, NavigationRail, Sheet, TopBar
+[MembroPendente](../../../../05-design/telas/2-em-revisao/identidade-e-familia/MembroPendente/README.md) · fluxos: [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, Card, Field, IconButton, NavigationRail, Sheet, TopBar

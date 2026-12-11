@@ -52,7 +52,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Compartilhar](../../../../05-design/telas/3-aprovado/identidade-e-familia/Compartilhar/README.md) | `nativo`, `web`, `webCopiado`, `webErroCopiar` | compact, medium, expanded, large | [Compartilhar.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Compartilhar/Compartilhar.dc.html) | 3-aprovado |
+| [Compartilhar](../../../../05-design/telas/2-em-revisao/identidade-e-familia/Compartilhar/README.md) | `nativo`, `web`, `webCopiado`, `webErroCopiar` | compact, medium, expanded, large | [Compartilhar.dc.html](../../../../05-design/telas/2-em-revisao/identidade-e-familia/Compartilhar/Compartilhar.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 

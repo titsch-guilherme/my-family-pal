@@ -1,12 +1,11 @@
 ---
 id: TELA-IDF-FAMILIAADAPTATIVA
-status: aprovado
+status: proposto
 modulo: identidade-e-familia
 componentes: [Button, IconButton, Badge, Avatar, ListItem, Card, EmptyState, TopBar, TabBar, NavigationRail, Banner, ActionDock]
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-11
-aprovado_em: 2026-12-08
 ---
 
 # 9. Família adaptativa: TabBar → NavigationRail → lista-detalhe

@@ -181,15 +181,15 @@ class Component extends DCLogic {
     const av = (n) => 'mfp-avatar mfp-avatar--tone-' + n;
     const isMember = state === 'membro';
     const adminList = [
-      { init: 'G', avatar: av(1), name: 'Guilherme (você)', meta: 'Conta Google · Administrador', href: keep('../PerfilAdulto/PerfilAdulto.dc.html?state=proprioAdmin'), ...ok },
-      { init: 'M', avatar: av(2), name: 'Marina', meta: 'Conta Google · Membro', href: keep('../PerfilAdulto/PerfilAdulto.dc.html?state=adminVeMembro'), ...ok },
-      { init: 'P', avatar: av(3), name: 'Pedro', meta: 'Convite compartilhado · aguardando', href: keep('../MembroPendente/MembroPendente.dc.html?state=valido'), ...wait },
-      { init: 'A', avatar: av(2), name: 'Ana', meta: 'Convite expirado · gere um novo', href: keep('../MembroPendente/MembroPendente.dc.html?state=expirado'), ...wait },
+      { init: 'G', avatar: av(1), name: 'Guilherme (você)', meta: 'Conta Google · Administrador', href: keep('../../../2-em-revisao/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html?state=proprioAdmin'), ...ok },
+      { init: 'M', avatar: av(2), name: 'Marina', meta: 'Conta Google · Membro', href: keep('../../../2-em-revisao/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html?state=adminVeMembro'), ...ok },
+      { init: 'P', avatar: av(3), name: 'Pedro', meta: 'Convite compartilhado · aguardando', href: keep('../../../2-em-revisao/identidade-e-familia/MembroPendente/MembroPendente.dc.html?state=valido'), ...wait },
+      { init: 'A', avatar: av(2), name: 'Ana', meta: 'Convite expirado · gere um novo', href: keep('../../../2-em-revisao/identidade-e-familia/MembroPendente/MembroPendente.dc.html?state=expirado'), ...wait },
       { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade · gerenciado por você', href: keep('../Dependente/Dependente.dc.html?state=semConta'), ...kid }
     ];
     const memberList = [
-      { init: 'M', avatar: av(2), name: 'Marina (você)', meta: 'Conta Google · Membro', href: keep('../PerfilAdulto/PerfilAdulto.dc.html?state=proprioMembro'), ...ok },
-      { init: 'G', avatar: av(1), name: 'Guilherme', meta: 'Conta Google · Administrador', href: keep('../PerfilAdulto/PerfilAdulto.dc.html?state=membroVeOutro'), ...ok },
+      { init: 'M', avatar: av(2), name: 'Marina (você)', meta: 'Conta Google · Membro', href: keep('../../../2-em-revisao/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html?state=proprioMembro'), ...ok },
+      { init: 'G', avatar: av(1), name: 'Guilherme', meta: 'Conta Google · Administrador', href: keep('../../../2-em-revisao/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html?state=membroVeOutro'), ...ok },
       { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade', href: '', ...kid }
     ];
     const members = (isMember ? memberList : adminList).map((m) => ({ ...m, link: !!m.href, static: !m.href }));
@@ -197,7 +197,7 @@ class Component extends DCLogic {
     const renameValue = st.rename !== undefined ? st.rename : (st.familyName || 'Família de Guilherme');
     return {
       theme, themes, size, sizes, state,
-      addHref: keep('../Convite/Convite.dc.html'),
+      addHref: keep('../../../2-em-revisao/identidade-e-familia/Convite/Convite.dc.html'),
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value, rename: undefined }),
       tbc: '',

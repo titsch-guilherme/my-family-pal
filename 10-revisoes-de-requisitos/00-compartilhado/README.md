@@ -3,7 +3,7 @@ id: REV-APP
 status: ativo
 deriva_de: [01-requisitos-funcionais/00-compartilhado, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/00-compartilhado, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # Revisões — 00-compartilhado (`00-compartilhado`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-10T19:51:44. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-11T11:26:56. Não edite à mão._
 
-## Prontidão atual (2026-12-10)
+## Prontidão atual (2026-12-11)
 
 **0 de 15 RFs prontos para desenvolvimento (0.0%)**; 4 artefatos bloqueando.
 
@@ -26,7 +26,7 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-10T19:51:44. Não edite �
 |---|---|---|---|
 | Requisito | 15 | 10 | 0 |
 | Pergunta em aberto | 10 | 3 | 0 |
-| ADR | 4 | 3 | 0 |
+| ADR | 6 | 5 | 0 |
 
 Principais bloqueios:
 
@@ -45,6 +45,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-11-r04](revisoes/2026-12-11-r04/) | 2026-12-11 | — | — | — | — | — |
 | [2026-12-10-r03](revisoes/2026-12-10-r03/) | 2026-12-10 | — | — | — | — | — |
 | [2026-12-10-r02](revisoes/2026-12-10-r02/) | 2026-12-10 | 2026-12-10 | Guilherme | 9 | 1 | 0 |
 | [2026-12-10-r01](revisoes/2026-12-10-r01/) | 2026-12-10 | 2026-12-10 | Guilherme | 13 | 4 | 0 |

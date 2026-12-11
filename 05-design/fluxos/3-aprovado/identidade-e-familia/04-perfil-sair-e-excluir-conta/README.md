@@ -14,7 +14,7 @@ aprovado_em: 2026-12-08
 | | |
 |---|---|
 | Módulo | Identidade e família |
-| Telas | [PerfilAdulto](../../../../telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) |
+| Telas | [PerfilAdulto](../../../../telas/2-em-revisao/identidade-e-familia/PerfilAdulto/README.md) |
 | Requisitos | RF-IDF-FAMILIA-004 a 008, RF-IDF-MEMBRO-008 a 010, RF-IDF-AUTH-008, PQ-030 |
 
 

@@ -39,8 +39,8 @@ O pedido da r02 foi levar o puxar para atualizar a **todas as telas já definida
 
 | Módulo | Tela | Etapa hoje | O que muda |
 |---|---|---|---|
-| 01 | [Familia](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/README.md), [FamiliaAdaptativa](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md) | aprovado | Puxar para atualizar a lista de membros; "Adicionar membro" indisponível sem conexão |
-| 01 | [PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md), [MembroPendente](../../../../05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/README.md), [Dependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/Dependente/README.md) | aprovado | Puxar para atualizar; ações (promover, remover, reenviar convite) indisponíveis sem conexão |
+| 01 | [Familia](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/README.md), [FamiliaAdaptativa](../../../../05-design/telas/2-em-revisao/identidade-e-familia/FamiliaAdaptativa/README.md) | aprovado | Puxar para atualizar a lista de membros; "Adicionar membro" indisponível sem conexão |
+| 01 | [PerfilAdulto](../../../../05-design/telas/2-em-revisao/identidade-e-familia/PerfilAdulto/README.md), [MembroPendente](../../../../05-design/telas/2-em-revisao/identidade-e-familia/MembroPendente/README.md), [Dependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/Dependente/README.md) | aprovado | Puxar para atualizar; ações (promover, remover, reenviar convite) indisponíveis sem conexão |
 | 01 | [InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md) | aprovado | Puxar para atualizar os cartões; "Salvar metas" indisponível sem conexão |
 | 03 (PR 14) | TreinosPlano | em revisão | Puxar para atualizar o plano |
 | 03 (PR 14) | Objetivos, Progresso, AvaliacaoCorporal, BibliotecaExercicios, ResumoTreino | aprovado | Puxar para atualizar; registrar medida e criar objetivo indisponíveis sem conexão |

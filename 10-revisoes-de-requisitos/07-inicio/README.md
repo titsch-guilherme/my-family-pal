@@ -3,7 +3,7 @@ id: REV-INI
 status: ativo
 deriva_de: [01-requisitos-funcionais/07-inicio, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/07-inicio, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # Revisões — 07-inicio (`07-inicio`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-10T19:51:45. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-11T11:26:56. Não edite à mão._
 
-## Prontidão atual (2026-12-10)
+## Prontidão atual (2026-12-11)
 
 **0 de 14 RFs prontos para desenvolvimento (0.0%)**; 7 artefatos bloqueando.
 
@@ -26,15 +26,15 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-10T19:51:45. Não edite �
 |---|---|---|---|
 | Requisito | 14 | 12 | 0 |
 | Pergunta em aberto | 9 | 3 | 0 |
-| ADR | 2 | 1 | 0 |
+| ADR | 3 | 2 | 0 |
 
 Principais bloqueios:
 
+- ADR-0042 — Offline first para exibir, online first para agir — proposto (11 RF)
 - Telas da capacidade resumo-do-dia (não desenhadas) — ausentes (8 RF)
 - Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`) — pendente / lacuna (3 RF)
 - Telas da capacidade atalhos (não desenhadas) — ausentes (3 RF)
 - Telas da capacidade primeiros-passos (não desenhadas) — ausentes (3 RF)
-- ADR-0042 — Offline first para exibir, online first para agir — proposto (2 RF)
 - Aprovação dos RFs da capacidade resumo-do-dia — não aprovados (1 RF)
 - RF-INI-RESUMO-003 — Próxima refeição da família — alterado depois da aprovação (1 RF)
 
@@ -48,6 +48,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-11-r04](revisoes/2026-12-11-r04/) | 2026-12-11 | — | — | — | — | — |
 | [2026-12-10-r03](revisoes/2026-12-10-r03/) | 2026-12-10 | — | — | — | — | — |
 | [2026-12-10-r02](revisoes/2026-12-10-r02/) | 2026-12-10 | 2026-12-10 | Guilherme | 18 | 2 | 0 |
 | [2026-12-10-r01](revisoes/2026-12-10-r01/) | 2026-12-10 | 2026-12-10 | Guilherme | 17 | 3 | 0 |

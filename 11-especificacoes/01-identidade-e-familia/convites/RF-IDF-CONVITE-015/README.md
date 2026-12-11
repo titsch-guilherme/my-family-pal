@@ -30,4 +30,4 @@ Requisito: [RF-IDF-CONVITE-015](../../../../01-requisitos-funcionais/01-identida
 
 ## Design
 
-[Compartilhar](../../../../05-design/telas/3-aprovado/identidade-e-familia/Compartilhar/README.md) · componentes do design system: ActionDock, Avatar, Badge, Button, Field, IconButton, ListItem, NavigationRail, Sheet, Snackbar, TopBar
+[Compartilhar](../../../../05-design/telas/2-em-revisao/identidade-e-familia/Compartilhar/README.md) · componentes do design system: ActionDock, Avatar, Badge, Button, Field, IconButton, ListItem, NavigationRail, Sheet, Snackbar, TopBar

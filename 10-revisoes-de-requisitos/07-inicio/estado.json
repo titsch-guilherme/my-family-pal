@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-10T19:51:45",
+  "atualizado": "2026-12-11T11:26:56",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -167,14 +167,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d7122498ba9bebd4"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "c282d0043fad2786",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r02 (d7122498 → c282d004)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "d7122498ba9bebd4"
+      "feedback": "aprovação de 2026-12-10-r02 invalidada por alteração",
+      "hash": "c282d0043fad2786"
     },
     "RF:RF-INI-RESUMO-001": {
       "tipo": "RF",
@@ -254,14 +262,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "567f8d89e6c5c7d3"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "a76d31d6775fb94c",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r02 (567f8d89 → a76d31d6)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "567f8d89e6c5c7d3"
+      "feedback": "aprovação de 2026-12-10-r02 invalidada por alteração",
+      "hash": "a76d31d6775fb94c"
     },
     "RF:RF-INI-RESUMO-004": {
       "tipo": "RF",
@@ -467,14 +483,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "519fd4fab1483a25"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "62acefc33dbeec82",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r01 (519fd4fa → 62acefc3)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r01",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "519fd4fab1483a25"
+      "feedback": "aprovação de 2026-12-10-r01 invalidada por alteração",
+      "hash": "62acefc33dbeec82"
     },
     "PQ:INI-P-05": {
       "tipo": "PQ",
@@ -488,14 +512,22 @@
           "decisao": "aprovado",
           "feedback": "Definir ADR para armazenamento e carregamento para a tela de inicio(talvez expandir para toda a app) \nA app deve seguir o padrão Offline first para exibiçao de informações do usuário, e seguir o padrão Online first para a execução de açoes, caso o usuário fique offline a experiencia degrade, mas a app continue sendo usável",
           "hash": "f48511f3c1aca10f"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "54c3859b9db775c7",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r01 (f48511f3 → 54c3859b)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r01",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "Definir ADR para armazenamento e carregamento para a tela de inicio(talvez expandir para toda a app) \nA app deve seguir o padrão Offline first para exibiçao de informações do usuário, e seguir o padrão Online first para a execução de açoes, caso o usuário fique offline a experiencia degrade, mas a app continue sendo usável",
-      "hash": "f48511f3c1aca10f"
+      "feedback": "aprovação de 2026-12-10-r01 invalidada por alteração",
+      "hash": "54c3859b9db775c7"
     },
     "PQ:INI-P-06": {
       "tipo": "PQ",
@@ -509,14 +541,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2db93a16a090b870"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "42c5477a7e410b57",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r01 (2db93a16 → 42c5477a)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r01",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "2db93a16a090b870"
+      "feedback": "aprovação de 2026-12-10-r01 invalidada por alteração",
+      "hash": "42c5477a7e410b57"
     },
     "CAP:atalhos": {
       "tipo": "CAP",
@@ -614,14 +654,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b87c26c65c3997c1"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "43416b11049ef853",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r02 (b87c26c6 → 43416b11)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "b87c26c65c3997c1"
+      "feedback": "aprovação de 2026-12-10-r02 invalidada por alteração",
+      "hash": "43416b11049ef853"
     },
     "PQ:INI-P-08": {
       "tipo": "PQ",
@@ -635,14 +683,22 @@
           "decisao": "aprovado",
           "feedback": "coloque como \"lanche da noite\" em pt-BR e  \"Late-night snack\"  em en-US",
           "hash": "6d498417363a1394"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "b0543b77d5a9acfd",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r02 (6d498417 → b0543b77)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "coloque como \"lanche da noite\" em pt-BR e  \"Late-night snack\"  em en-US",
-      "hash": "6d498417363a1394"
+      "feedback": "aprovação de 2026-12-10-r02 invalidada por alteração",
+      "hash": "b0543b77d5a9acfd"
     },
     "PQ:INI-P-09": {
       "tipo": "PQ",
@@ -656,14 +712,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "acfe49e9f0d79927"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "15b9c66929ee9c62",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r02 (acfe49e9 → 15b9c669)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "acfe49e9f0d79927"
+      "feedback": "aprovação de 2026-12-10-r02 invalidada por alteração",
+      "hash": "15b9c66929ee9c62"
     },
     "ADR:ADR-0042": {
       "tipo": "ADR",
@@ -712,6 +776,12 @@
       "rodada": "2026-12-10-r03",
       "gerada_em": "2026-12-10T17:05:14",
       "itens": 29,
+      "registrada_em": null
+    },
+    {
+      "rodada": "2026-12-11-r04",
+      "gerada_em": "2026-12-11T11:26:56",
+      "itens": 31,
       "registrada_em": null
     }
   ],

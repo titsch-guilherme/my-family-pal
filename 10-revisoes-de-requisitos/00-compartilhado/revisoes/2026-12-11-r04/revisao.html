@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revisão 2026-12-11-r04 — 00-compartilhado</title><style>
+:root{--bg:#f6f4ef;--surface:#fff;--ink:#1f2a27;--muted:#5d6b66;--line:#e2ded4;--brand:#2f5d50;--brand-soft:#e3eee9;
+--rose:#c97b7b;--rose-soft:#f8e9e7;--ok:#2e7d4f;--ok-soft:#e1f2e7;--warn:#a26a00;--warn-soft:#fbf0d9;--fail:#b3261e;--fail-soft:#fbe4e2;
+--na:#8a948f;--na-soft:#eef0ef;--radius:12px;--font:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141a18;--surface:#1d2522;--ink:#e7ece9;--muted:#9fb0a9;--line:#2f3a36;--brand:#8cc3b0;
+--brand-soft:#23352f;--rose:#e3a3a3;--rose-soft:#3a2828;--ok:#7fd3a0;--ok-soft:#1f3328;--warn:#f0c06a;--warn-soft:#3a3020;--fail:#ff9c94;
+--fail-soft:#3d2422;--na:#8a948f;--na-soft:#252c29}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font)}
+a{color:var(--brand)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--na-soft);padding:.05em .35em;border-radius:5px}
+pre.code{background:var(--na-soft);padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45}pre.code code{background:none;padding:0}
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header.top h1{font-size:18px;margin:0;font-weight:700}header.top .sub{color:var(--muted);font-size:13px}
+main{max-width:1320px;margin:0 auto;padding:24px}
+h2{font-size:20px;margin:32px 0 12px}h3{font-size:16px;margin:20px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.kpi .v{font-size:28px;font-weight:700;line-height:1.1}.kpi .l{color:var(--muted);font-size:13px}
+.bar{height:8px;border-radius:99px;background:var(--na-soft);overflow:hidden;display:flex}.bar>span{display:block;height:100%}
+.tw{overflow:auto}table{border-collapse:collapse;width:100%;background:var(--surface);font-size:13.5px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--na-soft);font-weight:600}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.ok{background:var(--ok-soft);color:var(--ok)}.aviso{background:var(--warn-soft);color:var(--warn)}.falha{background:var(--fail-soft);color:var(--fail)}
+.na{background:var(--na-soft);color:var(--na)}.brand{background:var(--brand-soft);color:var(--brand)}.rose{background:var(--rose-soft);color:var(--rose)}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+td.c{text-align:center;width:34px;padding:4px}td.c span{display:inline-block;width:18px;height:18px;border-radius:5px}
+td.c .ok{background:var(--ok)}td.c .aviso{background:var(--warn)}td.c .falha{background:var(--fail)}td.c .na{background:var(--line)}
+details.rf{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:8px 0;padding:0}
+details.rf>summary{cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.rf>div{padding:0 14px 12px}
+.legend span{margin-right:10px}
+blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid var(--rose);background:var(--rose-soft);border-radius:0 8px 8px 0}
+
+details.resolvidos{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+details.resolvidos summary{cursor:pointer;color:var(--muted);font-size:13.5px}details.resolvidos td{vertical-align:top}
+details.resolvidos tr:target{outline:2px solid var(--brand)}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:0;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--surface);padding:14px 12px;font-size:13.5px}
+nav.side h1{font-size:15px;margin:0 0 4px}nav.side .grp{margin-top:14px;font-weight:700;color:var(--muted);text-transform:uppercase;font-size:11.5px;letter-spacing:.05em}
+nav.side a{display:flex;justify-content:space-between;gap:6px;text-decoration:none;color:var(--ink);padding:3px 6px;border-radius:6px}
+nav.side a:hover{background:var(--na-soft)}nav.side a .d{width:9px;height:9px;border-radius:50%;flex:none;margin-top:6px;background:var(--line)}
+nav.side a .d.aprovado{background:var(--ok)}nav.side a .d.rejeitado{background:var(--fail)}
+.content{padding:0 24px 80px;min-width:0}
+.toolbar{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar input[type=text]{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.toolbar select{padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+button{font:inherit;cursor:pointer;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 14px}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){button.primary{color:#0e1513}}
+.prog{flex:1;min-width:200px}
+section.item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:14px 0;scroll-margin-top:80px}
+section.item.dec-aprovado{border-left:6px solid var(--ok)}section.item.dec-rejeitado{border-left:6px solid var(--fail)}
+section.item>header{padding:12px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+section.item>header h3{margin:0;font-size:16px}
+.ibody{padding:4px 16px 8px}
+.ibody details{margin:8px 0}.ibody details>summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.doc{border:1px solid var(--line);border-radius:8px;padding:4px 14px;margin-top:6px;max-height:640px;overflow:auto}
+.rel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rel a{text-decoration:none}
+.decide{display:grid;grid-template-columns:1fr;gap:8px;padding:12px 16px;background:var(--na-soft);border-radius:0 0 var(--radius) var(--radius)}
+.decide .opts{display:flex;gap:6px;flex-wrap:wrap}.decide label.opt{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600}
+.decide label.opt input{accent-color:var(--brand)}
+.decide label.opt.sel-aprovado{border-color:var(--ok);color:var(--ok)}.decide label.opt.sel-rejeitado{border-color:var(--fail);color:var(--fail)}
+.decide textarea{width:100%;min-height:62px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.prev{font-size:12.5px;color:var(--muted)}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin-top:6px}
+.frame iframe{width:100%;height:1000px;border:0;display:block}.frame.comp iframe{height:640px}
+.frame.proto{background:var(--bg,#f6f6f6);overflow:hidden}.frame.proto iframe{transform-origin:0 0;width:390px;height:1104px}
+.states{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.states button{padding:2px 10px;font-size:12.5px}.states button.on{background:var(--brand-soft);border-color:var(--brand)}
+.hide{display:none!important}
+@media (max-width:900px){.layout{grid-template-columns:1fr}nav.side{position:static;height:auto}}
+</style></head><body><div class="layout"><nav class="side"><h1>Revisão holística</h1><div class="small muted">00-compartilhado<br>Rodada 2026-12-11-r04</div><div class="grp">Módulo</div><a href="#i-MOD_00-compartilhado"><span>Visão do módulo</span><span class="d"></span></a><div class="grp">Requisitos (capacidades e RFs)</div><a href="#i-CAP_dados-e-conexao"><span><strong>dados-e-conexao</strong></span><span class="d"></span></a><a href="#i-RF_RF-APP-DADOS-001" style="padding-left:18px"><span>DADOS-001 <span class="muted small">Abrir com o que está guardad</span></span><span class="d"></span></a><a href="#i-RF_RF-APP-DADOS-002" style="padding-left:18px"><span>DADOS-002 <span class="muted small">Puxar para atualizar</span></span><span class="d"></span></a><a href="#i-RF_RF-APP-DADOS-003" style="padding-left:18px"><span>DADOS-003 <span class="muted small">Sem conexão: a tela continua</span></span><span class="d"></span></a><a href="#i-RF_RF-APP-DADOS-004" style="padding-left:18px"><span>DADOS-004 <span class="muted small">Sem conexão: ações da famíli</span></span><span class="d"></span></a><a href="#i-RF_RF-APP-DADOS-005" style="padding-left:18px"><span>DADOS-005 <span class="muted small">Preferências e trabalho em a</span></span><span class="d"></span></a><a href="#res-CAP" class="small muted"><span>✓ 11 já aprovado(s) ou decidido(s)</span></a><div class="grp">Artefatos anexos aos requisitos</div><a href="#i-ART_catalogo-de-textos"><span>catalogo-de-textos</span><span class="d"></span></a><div class="grp">Perguntas em aberto</div><a href="#res-PQ" class="small muted"><span>✓ 10 já aprovado(s) ou decidido(s)</span></a><div class="grp">ADRs relacionados</div><a href="#i-ADR_ADR-0042"><span>ADR-0042 Offline first para exibir,</span><span class="d"></span></a><a href="#res-ADR" class="small muted"><span>✓ 5 já aprovado(s) ou decidido(s)</span></a></nav><div class="content"><div class="toolbar"><input type="text" id="revisor" placeholder="Seu nome (revisor)" style="width:180px"><select id="ftipo"><option value="">Todos os tipos</option><option value="MOD">Módulo</option><option value="CAP">Capacidade</option><option value="RF">Requisito</option><option value="ART">Artefato</option><option value="PQ">Pergunta em aberto</option><option value="ADR">ADR</option><option value="COMP">Componente</option><option value="TELA">Tela</option><option value="FLUXO">Fluxo</option></select><select id="fdec"><option value="">Todas as decisões</option><option value="pendente">Pendentes</option><option value="aprovado">Aprovados</option><option value="rejeitado">Rejeitados</option><option value="alterado">Alterados desde a última decisão</option></select><input type="text" id="fq" placeholder="Buscar…" style="width:150px"><div class="prog"><div class="small" id="progtxt"></div><div class="bar"><span id="pa" style="background:var(--ok)"></span><span id="pr" style="background:var(--fail)"></span></div><div class="small muted" id="salvo"></div></div><button class="primary" id="bexp">Exportar decisões</button><button id="bcopy">Copiar JSON</button><label class="small"><input type="file" id="bimp" accept="application/json" class="hide"><span class="pill na" style="cursor:pointer" onclick="this.previousElementSibling.click()">Importar</span></label><button id="blimpar">Limpar</button></div><h2>Como revisar</h2><p>Esta página reúne, para revisão de uma só vez, o requisito, os artefatos anexos, as perguntas em aberto, os ADRs, os componentes, as telas e os fluxos do módulo. Para cada item, escolha <strong>Aprovar</strong>, <strong>Rejeitar (retrabalho)</strong> ou deixe <strong>Pendente</strong> e escreva o feedback. 26 item(ns) já aprovados ou decididos (numa rodada anterior, deste ou de outro módulo, ou no próprio documento) aparecem em listas recolhidas "Já aprovados ou decididos", com o status, e não pedem decisão: só voltam se o conteúdo mudar. As decisões ficam salvas neste navegador; ao terminar, clique em <strong>Exportar decisões</strong> e salve o arquivo como <code>10-revisoes-de-requisitos/00-compartilhado/revisoes/2026-12-11-r04/decisoes.json</code> (ou peça ao Claude para registrar o arquivo baixado).</p><p class="small muted">Prontidão no momento da geração: 0 de 15 RFs prontos para desenvolvimento (0.0%). Lembre: tela só pode ser aprovada com os componentes aprovados; fluxo, com as telas aprovadas (<code>05-design/README.md</code>).</p><label class="small"><strong>Comentário geral da rodada</strong></label><textarea id="comentario" style="width:100%;min-height:60px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"></textarea><h2 id="sec-MOD">Módulo</h2><section class="item" id="i-MOD_00-compartilhado" data-key="MOD:00-compartilhado" data-hash="29807c3fe45c7c48" data-tipo="MOD" data-id="MOD-APP" data-titulo="00-compartilhado" data-alterado="0"><header><span class="pill rose">Módulo</span><h3>MOD-APP — 00-compartilhado</h3><span class="pill na">doc: rascunho</span></header><div class="ibody"><details open><summary>Visão, escopo, atores, capacidades e perguntas do módulo</summary><div class="small muted">Fonte: <a href="../../../../01-requisitos-funcionais/00-compartilhado/README.md" target="_blank">01-requisitos-funcionais/00-compartilhado/README.md</a></div><div class="doc"><h2>00-compartilhado</h2>
+<h3>Visão do módulo</h3>
+<p>Requisitos <strong>realmente genéricos</strong>: valem para todos os módulos com tela no app (Android, iOS e <code>web-app</code>) e todo módulo precisa conhecê-los ao desenhar e implementar as próprias telas. A navegação principal é o primeiro: toda tela de todo módulo decide se mostra a barra, em que destino está e o que o "voltar" faz. O segundo é dados e conexão: toda tela com dados abre com o que está guardado, deixa puxar para atualizar e diz quando está sem conexão.</p>
+<p><strong>Critério para entrar aqui:</strong> o requisito afeta todos os módulos e não tem um dono de negócio. Uma tela ou área com conteúdo próprio, mesmo que reúna dados de vários módulos, é um módulo próprio, não entra aqui (ex.: o Início é o módulo <a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank" rel="noopener"><code>07-inicio</code></a>).</p>
+<p>Antes desta pasta, a navegação estava só no design (TabBar, NavigationRail, adaptatividade) e no ADR-0028, sem história nem critério de aceite que pudesse ser revisado, especificado e validado como os RF dos módulos. Um módulo de negócio <strong>não repete</strong> um requisito daqui: ele aponta para o <code>RF-APP-*</code> e só descreve o que é próprio dele (ex.: as seções de Saúde são do módulo 03, mas a regra de como um destino mostra seções está aqui).</p>
+<h3>Escopo</h3>
+<div class='tw'><table><thead><tr><th>Entra</th><th>Não entra (nesta fase)</th></tr></thead><tbody><tr><td>Dados e conexão: abrir com o que está guardado, puxar para atualizar, sem conexão (ADR-0042)</td></tr><tr><td>Navegação principal: destinos, ordem configurável com "Mais", forma adaptativa (barra, rail, gaveta), destino ativo, selo, onde a navegação aparece, seções dentro de um destino, endereços no <code>web-app</code> e "voltar"</td><td>Cabeçalho e menu da landing page (<code>RF-LND-INICIO-001</code>, módulo 06)</td></tr><tr><td></td><td>Navegação do backoffice (<code>web-admin-app</code>, módulo 05), que tem público e densidade próprios</td></tr><tr><td></td><td>Conteúdo de cada destino (vive no módulo dono: Início no 07, Família no 01, Alimentação no 02, Saúde no 03, Assistente no 04)</td></tr><tr><td></td><td>Destino depois do login (<code>RF-IDF-AUTH-005</code>, módulo 01)</td></tr></tbody></table></div>
+<p>Candidatos a capacidades futuras desta pasta, se passarem no critério acima: comportamento comum de estados vazios e de erro; preferências do app (idioma, tema, unidades); atualização obrigatória (<code>RNF-COMPAT-006</code>).</p>
+<h3>Atores</h3>
+<div class='tw'><table><thead><tr><th>Ator</th><th>Quem é</th><th>O que faz neste módulo</th></tr></thead><tbody><tr><td>Membro</td><td>Qualquer adulto da família, administrador ou não</td><td>Usa a navegação para ir de uma área a outra</td></tr><tr><td>Dependente com conta vinculada</td><td>Menor que entra com a própria conta Google (<code>RF-IDF-MEMBRO-005</code>)</td><td>Usa a mesma navegação; o que vê em cada destino segue as permissões do módulo dono</td></tr></tbody></table></div>
+<h3>Capacidades</h3>
+<div class='tw'><table><thead><tr><th>Capacidade</th><th>Resumo</th><th>Requisitos</th></tr></thead><tbody><tr><td><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/README.md" target="_blank" rel="noopener">navegacao-principal</a></td><td>Os cinco destinos do app, a barra/rail/gaveta conforme a largura da janela, destino ativo, selo, seções internas, endereços e "voltar"</td><td><code>RF-APP-NAV-001</code> a <code>-010</code></td></tr><tr><td><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/README.md" target="_blank" rel="noopener">dados-e-conexao</a></td><td>Como toda tela com dados abre, atualiza e se comporta sem conexão: offline first para exibir, online first para agir, puxar para atualizar (ADR-0042)</td><td><code>RF-APP-DADOS-001</code> a <code>-005</code></td></tr></tbody></table></div>
+<h3>Estados e termos do módulo</h3>
+<div class='tw'><table><thead><tr><th>Termo</th><th>Significado</th></tr></thead><tbody><tr><td>Destino</td><td>Uma das cinco áreas principais do app, sempre ao alcance pela navegação: Início, Alimentação, Saúde, Assistente, Família</td></tr><tr><td>Tela raiz</td><td>A primeira tela de um destino, a que a navegação abre</td></tr><tr><td>Seção</td><td>Subdivisão de um destino, escolhida por um seletor no topo da tela raiz (ex.: Saúde → Treinos, Objetivos, Medidas)</td></tr><tr><td>Forma da navegação</td><td>Barra inferior (<code>compact</code>), rail (<code>medium</code>, <code>expanded</code>) ou gaveta permanente (<code>large</code>, <code>xlarge</code>), pelas classes de largura do ADR-0028</td></tr></tbody></table></div>
+<h3>Dependências</h3>
+<ul><li><a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0028-layout-adaptativo-por-classes-de-janela.md" target="_blank" rel="noopener">ADR-0028</a> (classes de largura e forma da navegação, aprovado).</li><li><a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md" target="_blank" rel="noopener">ADR-0042</a> (offline first para exibir, online first para agir, puxar para atualizar; proposto).</li><li>Design: <a href="../../../../05-design/design-system/componentes/3-aprovado/TabBar/README.md" target="_blank" rel="noopener">TabBar</a>, <a href="../../../../05-design/design-system/componentes/3-aprovado/NavigationRail/README.md" target="_blank" rel="noopener">NavigationRail</a>, <a href="../../../../05-design/design-system/componentes/2-em-revisao/SegmentedControl/README.md" target="_blank" rel="noopener">SegmentedControl</a>, <a href="../../../../05-design/design-system/adaptatividade.md#31-navegação-barra--rail--gaveta" target="_blank" rel="noopener"><code>adaptatividade.md</code> §3.1</a>.</li><li>RNF: <code>RNF-USAB-001</code>, <code>RNF-USAB-004</code>, <code>RNF-USAB-005</code>, <code>RNF-USAB-006</code>, <code>RNF-USAB-007</code>, <code>RNF-USAB-009</code>, <code>RNF-COMPAT-004</code> (<a href="../../../../02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade/README.md" target="_blank" rel="noopener">usabilidade e acessibilidade</a>, <a href="../../../../02-requisitos-nao-funcionais/01-sistema/compatibilidade/README.md" target="_blank" rel="noopener">compatibilidade</a>).</li><li>Código: contrato de rotas e itens de navegação do <code>web-app</code> em <code>codigo/pacotes/web-navigation</code> (<code>routes.ts</code>, <code>nav-item.ts</code>); módulo técnico <code>navigation</code> de <a href="../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md" target="_blank" rel="noopener"><code>09-modulos-e-camadas</code></a>.</li><li>Módulos que usam: todos os de negócio com tela no app (01, 02, 03, 04, 07).</li></ul>
+<h3>Dados sensíveis</h3>
+<p>A navegação não guarda nem mostra dados pessoais. O selo de um destino diz só que há algo a resolver, nunca o conteúdo (ex.: "Família, 1 convite falhou"), e o que cada destino mostra a um dependente segue <a href="../../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md" target="_blank" rel="noopener"><code>privacidade-e-conformidade</code></a> pelas regras do módulo dono.</p>
+<h3>Perguntas em aberto</h3>
+<div class='tw'><table><thead><tr><th>#</th><th>Pergunta</th><th>Sugestão registrada</th><th>Afeta</th></tr></thead><tbody><tr><td>APP-P-01</td><td>O que acontece ao tocar no destino que já está ativo?</td><td><strong>Decidido em 2026-12-10 (r01): aceita a sugestão.</strong> Leva à tela raiz do destino; se já estiver na raiz, rola até o topo (padrão do Android e do iOS)</td><td><code>RF-APP-NAV-003</code>, <code>RN-APP-NAV-005</code>; PQ-251</td></tr><tr><td>APP-P-02</td><td>O "voltar" do Android na tela raiz de um destino fecha o app ou leva ao Início?</td><td><strong>Decidido em 2026-12-10 (r01): aceita a sugestão.</strong> Na raiz de um destino que não é o Início, vai ao Início; no Início, sai do app (padrão do Material 3)</td><td><code>RF-APP-NAV-009</code>, <code>RN-APP-NAV-011</code>; PQ-252</td></tr><tr><td>APP-P-03</td><td>Alimentação tem seções, como Saúde? Quais e em que ordem?</td><td><strong>Decidido em 2026-12-10 (r01): aceita a sugestão.</strong> Sim: Cardápio · Receitas · Alimentos, abrindo em Cardápio (são as subseções que a gaveta já lista em <code>adaptatividade.md</code> §3.1)</td><td><code>RF-APP-NAV-007</code>, <code>RN-APP-NAV-008</code>; PQ-253</td></tr><tr><td>APP-P-04</td><td>Qual o endereço de cada destino no <code>web-app</code>? Alimentação e Saúde têm rota própria?</td><td><strong>Decidido em 2026-12-10 (r01): aceita a sugestão.</strong> Sem rota própria: cada destino abre a rota da primeira seção (<code>/app/home</code>, <code>/app/menu</code>, <code>/app/workouts</code>, <code>/app/assistant</code>, <code>/app/family</code>), o que já é o contrato de <code>@mfp/web-navigation</code></td><td><code>RF-APP-NAV-009</code>, <code>RN-APP-NAV-010</code>; PQ-254</td></tr><tr><td>APP-P-05</td><td>Onde entram os módulos futuros (calendário, tarefas, tarefas domésticas, medicação, plano de estudo, finanças), já que a barra tem cinco lugares?</td><td><strong>Decidido em 2026-12-10 (r01):</strong> o membro configura a ordem dos destinos; o que não cabe na barra vai para o item "Mais"; a mesma configuração escolhe os atalhos do Início (<code>RF-APP-NAV-010</code>, <code>RF-INI-ATALHO-*</code>).</td><td><code>RF-APP-NAV-001</code>, <code>RF-APP-NAV-010</code>, <code>RN-APP-NAV-002</code>; PQ-255</td></tr><tr><td>APP-P-06</td><td>Onde ficam o próprio perfil e a conta (sair, excluir conta, idioma)?</td><td><strong>Decidido em 2026-12-10 (r01): aceita a sugestão.</strong> Em Família, no próprio perfil, como nos protótipos aprovados (PerfilAdulto <code>proprio*</code>); sem destino próprio. No rail expandido, "Conta" pode aparecer como item secundário (<code>placement: secondary</code> em <code>@mfp/web-navigation</code>)</td><td><code>RF-APP-NAV-001</code>; PQ-256</td></tr><tr><td>APP-P-07</td><td>Onde fica "Personalizar navegação", o Início pode sair da primeira posição e a ordem vale em todos os aparelhos?</td><td><strong>Decidido em 2026-12-10 (r02): aceita a sugestão.</strong> Em "Mais" (quando existe) e nas preferências do próprio perfil; o Início fica fixo na primeira posição; a ordem é do membro e vale em todos os aparelhos dele; "Restaurar padrão" volta à ordem de fábrica</td><td><code>RF-APP-NAV-010</code>, <code>RN-APP-NAV-013</code>; PQ-263</td></tr><tr><td>APP-P-08</td><td>Rail e gaveta também usam "Mais"?</td><td><strong>Decidido em 2026-12-10 (r02): aceita a sugestão.</strong> O rail mostra os mesmos itens da barra (até 4 destinos + "Mais"); a gaveta (<code>large</code>/<code>xlarge</code>) tem espaço e lista todos os destinos na ordem do membro, sem "Mais"</td><td><code>RF-APP-NAV-010</code>, <code>RN-APP-NAV-002</code>; PQ-264</td></tr><tr><td>APP-P-09</td><td>No computador (<code>web-app</code> em janela <code>expanded</code> ou maior, com mouse), como o membro força a atualização, já que puxar a tela é um gesto de toque?</td><td><strong>Decidido em 2026-12-10 (r03): aceita a sugestão.</strong> Botão "Atualizar" (ícone) na TopBar de toda tela com dados, a partir de <code>expanded</code>; no celular e no tablet, puxar para atualizar; o atalho de teclado do navegador (F5) recarrega a página como hoje</td><td><code>RF-APP-DADOS-002</code>; PQ-268</td></tr><tr><td>APP-P-10</td><td>Quando a tela avisa que o dado pode estar desatualizado, com conexão?</td><td><strong>Decidido em 2026-12-10 (r03): aceita a sugestão.</strong> Só quando a última atualização falhou ou está sem conexão ("Sem conexão, mostrando dados de {hora}"); com conexão e atualização em andamento, um indicador discreto de progresso no topo, sem texto</td><td><code>RF-APP-DADOS-003</code>; PQ-269</td></tr></tbody></table></div></div></details><div class="prev">Última decisão: <strong>aprovação invalidada (conteúdo alterado depois de aprovado)</strong> na rodada 2026-12-10-r02 por Guilherme (2026-12-11)<br>Feedback: aprovação de 2026-12-10-r02 invalidada por alteração</div></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-MOD_00-compartilhado" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-MOD_00-compartilhado" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-MOD_00-compartilhado" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><h2 id="sec-CAP">Requisitos (capacidades e RFs)</h2><section class="item" id="i-CAP_dados-e-conexao" data-key="CAP:dados-e-conexao" data-hash="3049de056df69634" data-tipo="CAP" data-id="CAP-APP-DADOS" data-titulo="dados-e-conexao" data-alterado="0"><header><span class="pill rose">Capacidade</span><h3>CAP-APP-DADOS — dados-e-conexao</h3><span class="pill na">doc: proposto</span></header><div class="ibody"><div class="rel"><a class="pill brand" href="#i-RF_RF-APP-DADOS-001">DADOS-001</a><a class="pill brand" href="#i-RF_RF-APP-DADOS-002">DADOS-002</a><a class="pill brand" href="#i-RF_RF-APP-DADOS-003">DADOS-003</a><a class="pill brand" href="#i-RF_RF-APP-DADOS-004">DADOS-004</a><a class="pill brand" href="#i-RF_RF-APP-DADOS-005">DADOS-005</a></div><details open><summary>Resumo da capacidade</summary><div class="small muted">Fonte: <a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/README.md" target="_blank">01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/README.md</a></div><div class="doc"><h2>dados-e-conexao</h2>
+<h3>Resumo</h3>
+<p>Toda tela que mostra dados do usuário ou da família se comporta do mesmo jeito: <strong>abre com o que está guardado</strong> e atualiza sozinha (offline first para exibir); o membro pode <strong>puxar a tela para forçar a atualização</strong> quando achar que algo está desatualizado; <strong>sem conexão</strong>, a tela continua legível e diz de quando são os dados, e as ações que mudam dados da família ficam indisponíveis (online first para agir). Origem: revisão r01 do <code>07-inicio</code> (INI-P-05, "offline first para exibir, online first para ações; a experiência degrada, mas a app continua usável") e revisão r02 do <code>00-compartilhado</code> (pull-to-refresh "em todas as telas já definidas"). A decisão técnica está no <a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md" target="_blank" rel="noopener">ADR-0042</a>.</p>
+<h3>Atores</h3>
+<p>Membro adulto e dependente com conta vinculada.</p>
+<h3>Requisitos</h3>
+<div class='tw'><table><thead><tr><th>ID</th><th>Título</th><th>Origem</th><th>Status</th></tr></thead><tbody><tr><td>RF-APP-DADOS-001</td><td>Abrir com o que está guardado e atualizar sozinho</td><td>INI-P-05 (r01 do <code>07-inicio</code>); ADR-0042; <code>RNF-DISP-007</code></td><td>proposto</td></tr><tr><td>RF-APP-DADOS-002</td><td>Puxar para atualizar</td><td>revisão r02 do <code>00-compartilhado</code> (ADR-0042); (decidido em 2026-12-10, APP-P-09)</td><td>proposto</td></tr><tr><td>RF-APP-DADOS-003</td><td>Sem conexão: a tela continua legível</td><td>INI-P-05; ADR-0042; (decidido em 2026-12-10, APP-P-10)</td><td>proposto</td></tr><tr><td>RF-APP-DADOS-004</td><td>Sem conexão: ações da família ficam indisponíveis</td><td>INI-P-05; ADR-0042</td><td>proposto</td></tr><tr><td>RF-APP-DADOS-005</td><td>Preferências e trabalho em andamento sem conexão</td><td>ADR-0042; ADR-0038 (PR 14)</td><td>proposto</td></tr></tbody></table></div>
+<h3>Documentos</h3>
+<ul><li><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/historias-de-usuario/README.md" target="_blank" rel="noopener">Histórias de usuário</a></li><li><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/regras-de-negocio/README.md" target="_blank" rel="noopener">Regras de negócio</a></li><li><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/fluxos/README.md" target="_blank" rel="noopener">Fluxos</a></li><li><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/uso-via-assistente/README.md" target="_blank" rel="noopener">Uso via assistente</a></li></ul>
+<h3>Telas já definidas que passam a seguir esta capacidade</h3>
+<p>O pedido da r02 foi levar o puxar para atualizar a <strong>todas as telas já definidas</strong>. Como esta capacidade é genérica, ela vale para elas sem editar cada requisito. Os protótipos aprovados <strong>não foram editados</strong>, porque mudar o conteúdo invalidaria a aprovação pelo hash. Cada tela abaixo precisa ganhar no design o gesto de puxar, o indicador de atualização e o estado "sem conexão", e por isso volta à revisão de design.</p>
+<div class='tw'><table><thead><tr><th>Módulo</th><th>Tela</th><th>Etapa hoje</th><th>O que muda</th></tr></thead><tbody><tr><td>01</td><td><a href="../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/README.md" target="_blank" rel="noopener">Familia</a>, <a href="../../../../05-design/telas/2-em-revisao/identidade-e-familia/FamiliaAdaptativa/README.md" target="_blank" rel="noopener">FamiliaAdaptativa</a></td><td>aprovado</td><td>Puxar para atualizar a lista de membros; "Adicionar membro" indisponível sem conexão</td></tr><tr><td>01</td><td><a href="../../../../05-design/telas/2-em-revisao/identidade-e-familia/PerfilAdulto/README.md" target="_blank" rel="noopener">PerfilAdulto</a>, <a href="../../../../05-design/telas/2-em-revisao/identidade-e-familia/MembroPendente/README.md" target="_blank" rel="noopener">MembroPendente</a>, <a href="../../../../05-design/telas/3-aprovado/identidade-e-familia/Dependente/README.md" target="_blank" rel="noopener">Dependente</a></td><td>aprovado</td><td>Puxar para atualizar; ações (promover, remover, reenviar convite) indisponíveis sem conexão</td></tr><tr><td>01</td><td><a href="../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md" target="_blank" rel="noopener">InicioDependente</a></td><td>aprovado</td><td>Puxar para atualizar os cartões; "Salvar metas" indisponível sem conexão</td></tr><tr><td>03 (PR 14)</td><td>TreinosPlano</td><td>em revisão</td><td>Puxar para atualizar o plano</td></tr><tr><td>03 (PR 14)</td><td>Objetivos, Progresso, AvaliacaoCorporal, BibliotecaExercicios, ResumoTreino</td><td>aprovado</td><td>Puxar para atualizar; registrar medida e criar objetivo indisponíveis sem conexão</td></tr><tr><td>03 (PR 14)</td><td>ExecucaoTreino</td><td>aprovado</td><td><strong>Sem</strong> puxar para atualizar (tarefa em andamento); séries registradas offline seguem <code>RN-SAU-EXECUCAO-010</code> (exceção do ADR-0042)</td></tr><tr><td>07</td><td>Início (ainda sem tela)</td><td>—</td><td>Nasce com puxar para atualizar (<code>RN-INI-RESUMO-007</code>)</td></tr></tbody></table></div>
+<p>Telas sem dados do usuário (Login, Termos, CriarFamilia, AceitarConvite, Convite, Compartilhar) não mudam.</p>
+<h3>Relações</h3>
+<ul><li>Arquitetura: <a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md" target="_blank" rel="noopener">ADR-0042</a>; ADR-0038 (armazenamento local, PR 14).</li><li>RNF: <code>RNF-DISP-007</code> (<a href="../../../../02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia/README.md" target="_blank" rel="noopener">disponibilidade e resiliência</a>), <code>RNF-USAB-011</code>, <code>RNF-USAB-006</code> (anúncio do estado de atualização).</li><li>Design: o gesto e o indicador de atualização, e o aviso de "sem conexão" (Banner), precisam de definição no design system.</li><li>Validação: <code>06-qualidade/validacoes/00-compartilhado/dados-e-conexao/</code>.</li></ul></div></details><details><summary>Regras de negócio</summary><div class="small muted">Fonte: <a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/regras-de-negocio/README.md" target="_blank">01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/regras-de-negocio/README.md</a></div><div class="doc"><h2>regras-de-negocio</h2>
+<p>Decisão técnica: <a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md" target="_blank" rel="noopener">ADR-0042</a>. Onde e como os dados ficam no aparelho: ADR-0038 (PR 14).</p>
+<h3>Regras</h3>
+<div class='tw'><table><thead><tr><th>ID</th><th>Regra</th><th>Origem</th><th>Requisitos</th></tr></thead><tbody><tr><td>RN-APP-DADOS-001</td><td><strong>Offline first para exibir:</strong> toda tela com dados do usuário ou da família abre com o que está guardado no aparelho e atualiza em segundo plano. A atualização substitui o conteúdo sem tirar a rolagem do lugar.</td><td>INI-P-05; ADR-0042</td><td>RF-APP-DADOS-001</td></tr><tr><td>RN-APP-DADOS-002</td><td>No <code>web-app</code>, os dados ficam só na memória da aba (nada de saúde guardado no navegador); voltar a uma tela na mesma aba usa esses dados, e recarregar busca de novo.</td><td>ADR-0038; ADR-0042</td><td>RF-APP-DADOS-001</td></tr><tr><td>RN-APP-DADOS-003</td><td><strong>Puxar para atualizar</strong> existe em toda tela com dados (lista, detalhe, painel), no topo do conteúdo rolável, no Android, no iOS e no <code>web-app</code> em telas de toque. Leitores de tela têm a ação "Atualizar". A partir de <code>expanded</code>, no <code>web-app</code>, a TopBar tem o botão "Atualizar" (decidido em 2026-12-10, APP-P-09). Telas de tarefa em andamento (ex.: treino em andamento) e formulários <strong>não</strong> têm puxar para atualizar. Uma atualização em andamento não começa outra.</td><td>revisão r02 (ADR-0042)</td><td>RF-APP-DADOS-002</td></tr><tr><td>RN-APP-DADOS-004</td><td><strong>Sem conexão:</strong> a tela mostra o que está guardado com o aviso "Sem conexão, mostrando dados de {hora}"; quando a conexão volta, atualiza sozinha e o aviso some. Com conexão, só o indicador discreto de progresso aparece durante a atualização; não há aviso de dado antigo (decidido em 2026-12-10, APP-P-10). Uma parte da tela sem dado guardado mostra o próprio estado vazio ou de erro, sem derrubar o resto.</td><td>INI-P-05; ADR-0042</td><td>RF-APP-DADOS-003</td></tr><tr><td>RN-APP-DADOS-005</td><td><strong>Online first para agir:</strong> ações que mudam dados da família ou de outro membro exigem conexão. Sem conexão ficam indisponíveis, com "Sem conexão. Tente quando estiver online"; nada é enfileirado.</td><td>INI-P-05; ADR-0042</td><td>RF-APP-DADOS-004</td></tr><tr><td>RN-APP-DADOS-006</td><td><strong>Exceções enfileiradas:</strong> preferências do próprio membro (dispensar aviso ou primeiros passos, ordem da navegação, atalhos do Início, idioma, tema) e trabalho em andamento que o requisito do módulo já permite offline valem na hora e são enviados quando a conexão volta; entre aparelhos, vale a mudança mais recente. Exceção nova exige requisito no módulo dono e mudança no ADR-0042.</td><td>ADR-0042</td><td>RF-APP-DADOS-005</td></tr></tbody></table></div>
+<h3>Mensagens ao usuário</h3>
+<div class='tw'><table><thead><tr><th>Situação</th><th>Texto (sugerido)</th></tr></thead><tbody><tr><td>Sem conexão, com dados guardados</td><td>"Sem conexão, mostrando dados de {hora}"</td></tr><tr><td>Puxar sem conexão</td><td>"Sem conexão. Os dados são de {hora}"</td></tr><tr><td>Ação indisponível</td><td>"Sem conexão. Tente quando estiver online"</td></tr><tr><td>Ação acessível e anúncio</td><td>"Atualizar" · "Atualizado"</td></tr></tbody></table></div></div></details><details><summary>Fluxos (requisito)</summary><div class="small muted">Fonte: <a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/fluxos/README.md" target="_blank">01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/fluxos/README.md</a></div><div class="doc"><h2>fluxos</h2>
+<h4>FL-APP-DADOS-01 — Abrir uma tela com dados</h4>
+<ul><li>Ator principal: membro.</li><li>Requisitos: RF-APP-DADOS-001, RF-APP-DADOS-003.</li><li>Pré-condições: membro com sessão.</li><li>Gatilho: o membro abre uma tela com dados (pela navegação, por um atalho ou por um link).</li></ul>
+<p><strong>Caminho feliz</strong></p>
+<ol><li>O app mostra os dados guardados no aparelho, se houver.</li><li>O app busca os dados atuais em segundo plano, com o indicador discreto de progresso.</li><li>Os dados chegam e a tela se atualiza, sem mudar a rolagem.</li></ol>
+<p><strong>Caminhos alternativos</strong></p>
+<ul><li>A1 — no passo 1, não há dados guardados: a tela mostra o carregamento até o passo 3.</li><li>A2 — no passo 2, sem conexão: a tela fica com os dados guardados e o aviso "Sem conexão, mostrando dados de {hora}"; ações da família ficam indisponíveis (<code>RN-APP-DADOS-005</code>).</li></ul>
+<p><strong>Erros</strong></p>
+<ul><li>E1 — no passo 2, o serviço falha: a tela continua com os dados guardados e mostra o erro com "Tentar de novo"; sem dados guardados, mostra o estado de erro.</li></ul>
+<p><strong>Pós-condições</strong></p>
+<ul><li>A tela mostra os dados mais recentes que o aparelho conseguiu obter.</li></ul>
+<h4>FL-APP-DADOS-02 — Puxar para atualizar</h4>
+<ul><li>Ator principal: membro.</li><li>Requisitos: RF-APP-DADOS-002.</li><li>Pré-condições: tela com dados, rolada até o topo.</li><li>Gatilho: o membro puxa a tela para baixo e solta (ou usa "Atualizar").</li></ul>
+<p><strong>Caminho feliz</strong></p>
+<ol><li>O app mostra o indicador de atualização.</li><li>O app busca os dados de novo, ignorando o que está guardado.</li><li>A tela se atualiza e o indicador some; o leitor de tela anuncia "Atualizado".</li></ol>
+<p><strong>Caminhos alternativos</strong></p>
+<ul><li>A1 — no passo 2, sem conexão: o indicador some e a tela mostra "Sem conexão. Os dados são de {hora}".</li><li>A2 — no passo 1, já há uma atualização em andamento: o gesto só mostra o indicador dela.</li></ul>
+<p><strong>Erros</strong></p>
+<ul><li>E1 — no passo 2, o serviço falha: o indicador some, os dados guardados continuam e aparece a mensagem de erro com "Tentar de novo".</li></ul>
+<p><strong>Pós-condições</strong></p>
+<ul><li>A tela mostra os dados atuais ou diz por que não conseguiu.</li></ul></div></details><details><summary>Uso via assistente</summary><div class="small muted">Fonte: <a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/uso-via-assistente/README.md" target="_blank">01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/uso-via-assistente/README.md</a></div><div class="doc"><h2>uso-via-assistente</h2>
+<h3>Ferramentas</h3>
+<p><strong>Nenhuma.</strong> Atualizar e guardar dados no aparelho é comportamento da interface. O assistente sempre consulta os serviços no momento da pergunta, por isso não responde com dados guardados.</p>
+<h3>Permissões e limites</h3>
+<ul><li><strong>Sem conexão, o assistente não funciona:</strong> a conversa precisa do <code>api-agente</code>. A tela do Assistente segue <code>RN-APP-DADOS-004</code> (mostra a conversa guardada, se o módulo 04 permitir guardá-la) e <code>RN-APP-DADOS-005</code> (enviar mensagem fica indisponível com "Sem conexão. Tente quando estiver online").</li></ul>
+<h3>O que não é feito pelo assistente</h3>
+<ul><li>Forçar a atualização de uma tela do app: é o gesto de puxar ou o botão "Atualizar" da própria tela.</li></ul>
+<h3>Critérios de aceite</h3>
+<pre class="code lang-gherkin"><code>Cenário: Assistente sem conexão
+  Dado que o Guilherme está sem conexão
+  Quando ele abre o Assistente
+  Então o campo de mensagem fica indisponível com &quot;Sem conexão. Tente quando estiver online&quot;</code></pre></div></details></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-CAP_dados-e-conexao" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-CAP_dados-e-conexao" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-CAP_dados-e-conexao" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><section class="item" id="i-RF_RF-APP-DADOS-001" data-key="RF:RF-APP-DADOS-001" data-hash="def6c0b3ad0549ef" data-tipo="RF" data-id="RF-APP-DADOS-001" data-titulo="Abrir com o que está guardado e atualizar sozinho" data-alterado="0"><header><span class="pill rose">Requisito</span><h3>RF-APP-DADOS-001 — Abrir com o que está guardado e atualizar sozinho</h3><span class="pill na">doc: proposto</span> <span class="pill falha">3 falta(s) p/ dev</span></header><div class="ibody"><div class="small muted">Capacidade dados-e-conexao · Origem: INI-P-05 (r01 do <code>07-inicio</code>); ADR-0042; <code>RNF-DISP-007</code></div><div class="rel"><a class="pill brand" href="#i-ADR_ADR-0042">ADR-0042</a><span class="pill na">RNF-DISP-007</span></div><div class="doc"><h4>RF-APP-DADOS-001 — Abrir com o que está guardado e atualizar sozinho</h4>
+<p><strong>Como</strong> membro, <strong>quero</strong> que a tela mostre na hora o que eu já tinha visto e se atualize sozinha, <strong>para</strong> não esperar a rede para ver minhas informações.</p>
+<ul><li>Origem: INI-P-05 (revisão r01 do <code>07-inicio</code>); ADR-0042; <code>RNF-DISP-007</code>.</li><li>Regras: <code>RN-APP-DADOS-001</code>, <code>RN-APP-DADOS-002</code>.</li><li>Fluxo: <code>FL-APP-DADOS-01</code>.</li><li>Componentes: app-android, app-ios, web-app.</li></ul>
+<p><strong>Critérios de aceite</strong></p>
+<pre class="code lang-gherkin"><code>Cenário: Abrir com o que está guardado
+  Dado que o Guilherme já abriu a tela Família neste aparelho
+  Quando ele abre Família de novo, com conexão
+  Então a lista de membros aparece na hora, com os dados guardados
+  E é atualizada quando os dados novos chegam, sem a tela piscar nem a rolagem pular
+
+Cenário: Primeira vez no aparelho
+  Dado que o Guilherme nunca abriu Família neste aparelho
+  Quando ele abre Família
+  Então a tela mostra o estado de carregamento até os dados chegarem
+
+Cenário: Navegador
+  Dado que o Guilherme usa o web-app
+  Quando ele volta a uma tela já vista na mesma aba
+  Então a tela aparece na hora com os dados da sessão e se atualiza
+  E, depois de recarregar a página, os dados são buscados de novo (nada de saúde fica guardado no navegador)</code></pre></div><details><summary>Regras de negócio ligadas (2)</summary><div class='tw'><table><tbody><tr><td>RN-APP-DADOS-001</td><td><strong>Offline first para exibir:</strong> toda tela com dados do usuário ou da família abre com o que está guardado no aparelho e atualiza em segundo plano. A atualização substitui o conteúdo sem tirar a rolagem do lugar.</td></tr><tr><td>RN-APP-DADOS-002</td><td>No <code>web-app</code>, os dados ficam só na memória da aba (nada de saúde guardado no navegador); voltar a uma tela na mesma aba usa esses dados, e recarregar busca de novo.</td></tr></tbody></table></div></details><details><summary>O que falta para desenvolvimento</summary><ul class='small'><li><strong>Requisito aprovado</strong>: status <code>proposto</code></li><li><strong>ADRs aprovados</strong>: ADR-0042 (proposto)</li><li><strong>Tela desenhada</strong>: Nenhuma tela em 05-design/telas/&lt;etapa&gt;/compartilhado/ cita o RF. Matriz: Telas com dados dos módulos 01, 03 e 07</li></ul></details></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-RF_RF-APP-DADOS-001" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-RF_RF-APP-DADOS-001" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-RF_RF-APP-DADOS-001" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><section class="item" id="i-RF_RF-APP-DADOS-002" data-key="RF:RF-APP-DADOS-002" data-hash="443f9b4de2d3856d" data-tipo="RF" data-id="RF-APP-DADOS-002" data-titulo="Puxar para atualizar" data-alterado="0"><header><span class="pill rose">Requisito</span><h3>RF-APP-DADOS-002 — Puxar para atualizar</h3><span class="pill na">doc: proposto</span> <span class="pill falha">3 falta(s) p/ dev</span></header><div class="ibody"><div class="small muted">Capacidade dados-e-conexao · Origem: revisão r02 do <code>00-compartilhado</code> (ADR-0042); (decidido em 2026-12-10, APP-P-09)</div><div class="rel"><a class="pill brand" href="#i-ADR_ADR-0042">ADR-0042</a><a class="pill brand" href="#i-ADR_ADR-0028">ADR-0028</a><span class="pill na">RNF-DISP-007</span><span class="pill na">RNF-USAB-010</span></div><div class="doc"><h4>RF-APP-DADOS-002 — Puxar para atualizar (decidido em 2026-12-10, APP-P-09)</h4>
+<p><strong>Como</strong> membro, <strong>quero</strong> puxar a tela para baixo para forçar a atualização, <strong>para</strong> ter certeza de que estou vendo o mais recente quando desconfio que algo está desatualizado.</p>
+<ul><li>Origem: revisão r02 do <code>00-compartilhado</code> (pedido do responsável em 2026-12-10, no ADR-0042); computador: (decidido em 2026-12-10, APP-P-09).</li><li>Regras: <code>RN-APP-DADOS-003</code>.</li><li>Fluxo: <code>FL-APP-DADOS-02</code>.</li><li>Componentes: app-android, app-ios, web-app.</li></ul>
+<p><strong>Critérios de aceite</strong></p>
+<pre class="code lang-gherkin"><code>Cenário: Puxar para atualizar no celular
+  Dado que o Guilherme está na tela Família no topo da lista
+  Quando ele puxa a tela para baixo e solta
+  Então aparece o indicador de atualização
+  E a lista é buscada de novo e atualizada
+  E o indicador some quando termina
+
+Cenário: Puxar no meio da lista não atualiza
+  Dado que o Guilherme rolou a lista de membros até o meio
+  Quando ele arrasta para baixo
+  Então a lista só rola para cima, sem atualizar
+
+Cenário: Leitor de tela
+  Dado que o Guilherme usa TalkBack ou VoiceOver
+  Então a tela oferece a ação &quot;Atualizar&quot; sem precisar do gesto de puxar
+  E anuncia &quot;Atualizado&quot; quando termina
+
+Cenário: Computador (decidido em 2026-12-10, APP-P-09)
+  Dado que o Guilherme usa o web-app numa janela expanded ou maior
+  Então a TopBar das telas com dados mostra o botão &quot;Atualizar&quot;
+  E tocar nele atualiza a tela como o gesto de puxar
+
+Cenário: Puxar sem conexão
+  Dado que o Guilherme está sem conexão
+  Quando ele puxa a tela para atualizar
+  Então o indicador some
+  E a tela mostra &quot;Sem conexão. Os dados são de {hora}&quot; e continua com o que estava guardado
+
+Cenário: Tela de tarefa em andamento não tem puxar
+  Dado que o Guilherme está no treino em andamento
+  Quando ele arrasta a tela para baixo
+  Então nada é atualizado e a sessão continua como está</code></pre></div><details><summary>Regras de negócio ligadas (1)</summary><div class='tw'><table><tbody><tr><td>RN-APP-DADOS-003</td><td><strong>Puxar para atualizar</strong> existe em toda tela com dados (lista, detalhe, painel), no topo do conteúdo rolável, no Android, no iOS e no <code>web-app</code> em telas de toque. Leitores de tela têm a ação "Atualizar". A partir de <code>expanded</code>, no <code>web-app</code>, a TopBar tem o botão "Atualizar" (decidido em 2026-12-10, APP-P-09). Telas de tarefa em andamento (ex.: treino em andamento) e formulários <strong>não</strong> têm puxar para atualizar. Uma atualização em andamento não começa outra.</td></tr></tbody></table></div></details><details><summary>O que falta para desenvolvimento</summary><ul class='small'><li><strong>Requisito aprovado</strong>: status <code>proposto</code></li><li><strong>ADRs aprovados</strong>: ADR-0042 (proposto)</li><li><strong>Tela desenhada</strong>: Nenhuma tela em 05-design/telas/&lt;etapa&gt;/compartilhado/ cita o RF. Matriz: Telas com dados dos módulos 01, 03 e 07 (revisão de design pendente)</li></ul></details></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-RF_RF-APP-DADOS-002" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-RF_RF-APP-DADOS-002" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-RF_RF-APP-DADOS-002" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><section class="item" id="i-RF_RF-APP-DADOS-003" data-key="RF:RF-APP-DADOS-003" data-hash="326ab0a489740e6d" data-tipo="RF" data-id="RF-APP-DADOS-003" data-titulo="Sem conexão: a tela continua legível" data-alterado="0"><header><span class="pill rose">Requisito</span><h3>RF-APP-DADOS-003 — Sem conexão: a tela continua legível</h3><span class="pill na">doc: proposto</span> <span class="pill falha">3 falta(s) p/ dev</span></header><div class="ibody"><div class="small muted">Capacidade dados-e-conexao · Origem: INI-P-05; ADR-0042; (decidido em 2026-12-10, APP-P-10)</div><div class="rel"><a class="pill brand" href="#i-ADR_ADR-0042">ADR-0042</a><span class="pill na">RNF-DISP-007</span></div><div class="doc"><h4>RF-APP-DADOS-003 — Sem conexão: a tela continua legível (decidido em 2026-12-10, APP-P-10)</h4>
+<p><strong>Como</strong> membro, <strong>quero</strong> continuar vendo minhas informações sem conexão e saber de quando elas são, <strong>para</strong> usar o app mesmo com rede ruim.</p>
+<ul><li>Origem: INI-P-05; ADR-0042; quando avisar: (decidido em 2026-12-10, APP-P-10).</li><li>Regras: <code>RN-APP-DADOS-004</code>.</li><li>Componentes: app-android, app-ios, web-app.</li></ul>
+<p><strong>Critérios de aceite</strong></p>
+<pre class="code lang-gherkin"><code>Cenário: Abrir sem conexão
+  Dado que o Guilherme já viu o cardápio da semana neste aparelho
+  E está sem conexão
+  Quando ele abre o cardápio
+  Então vê o cardápio guardado com o aviso &quot;Sem conexão, mostrando dados de {hora}&quot;
+
+Cenário: A conexão volta
+  Dado que a tela mostra o aviso de sem conexão
+  Quando a conexão volta
+  Então a tela se atualiza sozinha e o aviso some
+
+Cenário: Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10)
+  Dado que o Guilherme está com conexão e a atualização está em andamento
+  Então a tela mostra só um indicador discreto de progresso no topo, sem texto</code></pre></div><details><summary>Regras de negócio ligadas (1)</summary><div class='tw'><table><tbody><tr><td>RN-APP-DADOS-004</td><td><strong>Sem conexão:</strong> a tela mostra o que está guardado com o aviso "Sem conexão, mostrando dados de {hora}"; quando a conexão volta, atualiza sozinha e o aviso some. Com conexão, só o indicador discreto de progresso aparece durante a atualização; não há aviso de dado antigo (decidido em 2026-12-10, APP-P-10). Uma parte da tela sem dado guardado mostra o próprio estado vazio ou de erro, sem derrubar o resto.</td></tr></tbody></table></div></details><details><summary>O que falta para desenvolvimento</summary><ul class='small'><li><strong>Requisito aprovado</strong>: status <code>proposto</code></li><li><strong>ADRs aprovados</strong>: ADR-0042 (proposto)</li><li><strong>Tela desenhada</strong>: Nenhuma tela em 05-design/telas/&lt;etapa&gt;/compartilhado/ cita o RF. Matriz: n/p</li></ul></details></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-RF_RF-APP-DADOS-003" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-RF_RF-APP-DADOS-003" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-RF_RF-APP-DADOS-003" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><section class="item" id="i-RF_RF-APP-DADOS-004" data-key="RF:RF-APP-DADOS-004" data-hash="f05e0727c32ab673" data-tipo="RF" data-id="RF-APP-DADOS-004" data-titulo="Sem conexão: ações da família ficam indisponíveis" data-alterado="0"><header><span class="pill rose">Requisito</span><h3>RF-APP-DADOS-004 — Sem conexão: ações da família ficam indisponíveis</h3><span class="pill na">doc: proposto</span> <span class="pill falha">3 falta(s) p/ dev</span></header><div class="ibody"><div class="small muted">Capacidade dados-e-conexao · Origem: INI-P-05; ADR-0042</div><div class="rel"><a class="pill brand" href="#i-ADR_ADR-0042">ADR-0042</a><span class="pill na">RNF-DISP-007</span></div><div class="doc"><h4>RF-APP-DADOS-004 — Sem conexão: ações da família ficam indisponíveis</h4>
+<p><strong>Como</strong> membro, <strong>quero</strong> saber na hora que uma ação precisa de conexão, <strong>para</strong> não achar que fiz algo que não foi feito.</p>
+<ul><li>Origem: INI-P-05 ("online first para a execução de ações"); ADR-0042.</li><li>Regras: <code>RN-APP-DADOS-005</code>.</li><li>Componentes: app-android, app-ios, web-app.</li></ul>
+<p><strong>Critérios de aceite</strong></p>
+<pre class="code lang-gherkin"><code>Cenário: Ação que muda dados da família
+  Dado que o Guilherme está sem conexão no cardápio em Rascunho
+  Então &quot;Aprovar cardápio&quot; aparece indisponível
+  E tocar nele mostra &quot;Sem conexão. Tente quando estiver online&quot;
+
+Cenário: Nada é enfileirado
+  Dado que o Guilherme está sem conexão
+  Quando ele tenta convidar um membro
+  Então nenhum convite é guardado para envio posterior
+
+Cenário: A ação volta com a conexão
+  Dado que &quot;Aprovar cardápio&quot; estava indisponível por falta de conexão
+  Quando a conexão volta
+  Então a ação fica disponível sem o Guilherme sair da tela</code></pre></div><details><summary>Regras de negócio ligadas (1)</summary><div class='tw'><table><tbody><tr><td>RN-APP-DADOS-005</td><td><strong>Online first para agir:</strong> ações que mudam dados da família ou de outro membro exigem conexão. Sem conexão ficam indisponíveis, com "Sem conexão. Tente quando estiver online"; nada é enfileirado.</td></tr></tbody></table></div></details><details><summary>O que falta para desenvolvimento</summary><ul class='small'><li><strong>Requisito aprovado</strong>: status <code>proposto</code></li><li><strong>ADRs aprovados</strong>: ADR-0042 (proposto)</li><li><strong>Tela desenhada</strong>: Nenhuma tela em 05-design/telas/&lt;etapa&gt;/compartilhado/ cita o RF. Matriz: n/p</li></ul></details></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-RF_RF-APP-DADOS-004" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-RF_RF-APP-DADOS-004" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-RF_RF-APP-DADOS-004" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><section class="item" id="i-RF_RF-APP-DADOS-005" data-key="RF:RF-APP-DADOS-005" data-hash="99b73486fa33a773" data-tipo="RF" data-id="RF-APP-DADOS-005" data-titulo="Preferências e trabalho em andamento sem conexão" data-alterado="0"><header><span class="pill rose">Requisito</span><h3>RF-APP-DADOS-005 — Preferências e trabalho em andamento sem conexão</h3><span class="pill na">doc: proposto</span> <span class="pill falha">3 falta(s) p/ dev</span></header><div class="ibody"><div class="small muted">Capacidade dados-e-conexao · Origem: ADR-0042; ADR-0038 (PR 14)</div><div class="rel"><a class="pill brand" href="#i-ADR_ADR-0042">ADR-0042</a><a class="pill brand" href="#i-ADR_ADR-0038">ADR-0038</a><span class="pill na">RNF-DISP-007</span></div><div class="doc"><h4>RF-APP-DADOS-005 — Preferências e trabalho em andamento sem conexão</h4>
+<p><strong>Como</strong> membro, <strong>quero</strong> que minhas preferências e o trabalho que o app já permite fazer offline valham na hora, <strong>para</strong> não perder o que fiz quando a rede cai.</p>
+<ul><li>Origem: ADR-0042 (exceções); ADR-0038 (fila de envio, PR 14).</li><li>Regras: <code>RN-APP-DADOS-006</code>.</li><li>Componentes: app-android, app-ios, web-app.</li></ul>
+<p><strong>Critérios de aceite</strong></p>
+<pre class="code lang-gherkin"><code>Cenário: Preferência sem conexão
+  Dado que o Guilherme está sem conexão
+  Quando ele dispensa um aviso do Início ou muda a ordem da navegação
+  Então a mudança vale na hora neste aparelho
+  E é enviada quando a conexão volta, valendo nos outros aparelhos dele
+
+Cenário: Conflito de preferência entre aparelhos
+  Dado que o Guilherme mudou a ordem da navegação no celular sem conexão
+  E depois mudou de novo no computador, com conexão
+  Quando o celular volta a ter conexão
+  Então vale a mudança mais recente
+
+Cenário: Trabalho em andamento previsto em requisito
+  Dado que o Guilherme registra séries de um treino em andamento sem conexão
+  Então as séries ficam guardadas e são enviadas quando a conexão voltar (RN-SAU-EXECUCAO-010)</code></pre></div><details><summary>Regras de negócio ligadas (1)</summary><div class='tw'><table><tbody><tr><td>RN-APP-DADOS-006</td><td><strong>Exceções enfileiradas:</strong> preferências do próprio membro (dispensar aviso ou primeiros passos, ordem da navegação, atalhos do Início, idioma, tema) e trabalho em andamento que o requisito do módulo já permite offline valem na hora e são enviados quando a conexão volta; entre aparelhos, vale a mudança mais recente. Exceção nova exige requisito no módulo dono e mudança no ADR-0042.</td></tr></tbody></table></div></details><details><summary>O que falta para desenvolvimento</summary><ul class='small'><li><strong>Requisito aprovado</strong>: status <code>proposto</code></li><li><strong>ADRs aprovados</strong>: ADR-0042 (proposto)</li><li><strong>Tela desenhada</strong>: Nenhuma tela em 05-design/telas/&lt;etapa&gt;/compartilhado/ cita o RF. Matriz: n/p</li></ul></details></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-RF_RF-APP-DADOS-005" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-RF_RF-APP-DADOS-005" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-RF_RF-APP-DADOS-005" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><details class="resolvidos" id="res-CAP"><summary>Já aprovados ou decididos: 11 (não pedem nova decisão; voltam só se o conteúdo mudar)</summary><div class="tw"><table><tbody><tr id="i-CAP_navegacao-principal"><td><span class="pill na">Capacidade</span></td><td><strong>CAP-APP-NAV</strong> — navegacao-principal</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-APP-NAV-001"><td><span class="pill na">Requisito</span></td><td><strong>RF-APP-NAV-001</strong> — Destinos principais e ordem padrão</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-APP-NAV-002"><td><span class="pill na">Requisito</span></td><td><strong>RF-APP-NAV-002</strong> — Forma da navegação pela largura da janela</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r01</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-APP-NAV-003"><td><span class="pill na">Requisito</span></td><td><strong>RF-APP-NAV-003</strong> — Trocar de destino sem perder o lugar</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-APP-NAV-004"><td><span class="pill na">Requisito</span></td><td><strong>RF-APP-NAV-004</strong> — Destino atual visível e anunciado</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r01</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-APP-NAV-005"><td><span class="pill na">Requisito</span></td><td><strong>RF-APP-NAV-005</strong> — Onde a navegação aparece e onde some</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r01</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-APP-NAV-006"><td><span class="pill na">Requisito</span></td><td><strong>RF-APP-NAV-006</strong> — Selo de atenção num destino</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r01</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-APP-NAV-007"><td><span class="pill na">Requisito</span></td><td><strong>RF-APP-NAV-007</strong> — Seções dentro de um destino, com voltar entre seções</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-APP-NAV-008"><td><span class="pill na">Requisito</span></td><td><strong>RF-APP-NAV-008</strong> — Mesma navegação para o dependente</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r01</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-APP-NAV-009"><td><span class="pill na">Requisito</span></td><td><strong>RF-APP-NAV-009</strong> — Endereços no navegador e &quot;voltar&quot;</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-APP-NAV-010"><td><span class="pill na">Requisito</span></td><td><strong>RF-APP-NAV-010</strong> — Ordem dos destinos configurável e item &quot;Mais&quot;</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/README.md" target="_blank">fonte</a></td></tr></tbody></table></div></details><h2 id="sec-ART">Artefatos anexos aos requisitos</h2><section class="item" id="i-ART_catalogo-de-textos" data-key="ART:catalogo-de-textos" data-hash="dd6ec2806665e71f" data-tipo="ART" data-id="ART-TEXTOS" data-titulo="Catálogo de textos dos apps" data-alterado="1"><header><span class="pill rose">Artefato</span><h3>ART-TEXTOS — Catálogo de textos dos apps</h3><span class="pill na">doc: aprovado</span> <span class="pill ok">aprovado</span></header><div class="ibody"><div class="small muted">Requisitos que o artefato atende:</div><div class="rel"><span class="pill na">nenhum RF do módulo no front matter</span></div><div class="small muted">Arquivos de dados:</div><ul class="small"><li><a href="../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json" target="_blank">catalogo-de-textos/catalogo-de-textos.json</a> <span class="muted">(102 KB; objeto com <code>$schema</code>, <code>id</code>, <code>versao</code>, <code>idiomas</code>: 3, <code>destinos</code>: 30, <code>grupos</code>: 27, <code>textos</code>: 353)</span><details><summary>Prévia</summary><pre>{
+  &quot;$schema&quot;: &quot;./catalogo-de-textos.schema.json&quot;,
+  &quot;id&quot;: &quot;ART-TEXTOS&quot;,
+  &quot;versao&quot;: 1,
+  &quot;idiomas&quot;: {
+    &quot;padrao&quot;: &quot;en-US&quot;,
+    &quot;traducoes&quot;: [
+      &quot;pt-BR&quot;
+    ],
+    &quot;android&quot;: {
+      &quot;en-US&quot;: &quot;&quot;,
+      &quot;pt-BR&quot;: &quot;pt&quot;
+    }
+  },
+  &quot;destinos&quot;: {
+    &quot;android:app&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/app/src/main/res&quot;,
+      &quot;comentario&quot;: &quot;app_name vem dos flavors (resValue).&quot;
+    },
+    &quot;android:home&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/home/src/main/res&quot;
+    },
+    &quot;android:menu&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/menu/src/main/res&quot;
+    },
+    &quot;android:workouts&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/workouts/src/main/res&quot;
+    },
+    &quot;android:goals&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/goals/src/main/res&quot;
+    },
+    &quot;android:recipes&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/recipes/src/main/res&quot;
+    },
+    &quot;android:foods&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/foods/src/main/res&quot;
+    },
+    &quot;android:assistant&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/assistant/src/main/res&quot;
+    },
+    &quot;android:family&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/family/src/main/res&quot;
+    },
+    &quot;android:account&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/account/src/main/res&quot;
+    },
+    &quot;ios:app&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/MyFamilyPal/App/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;AppText&quot;
+    },
+    &quot;ios:home&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Home/Sources/MFPFeatureHome/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:menu&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Menu/Sources/MFPFeatureMenu/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:workouts&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Workouts/Sources/MFPFeatureWorkouts/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:goals&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Goals/Sources/MFPFeatureGoals/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:recipes&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Recipes/Sources/MFPFeatureRecipes/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:foods&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Foods/Sources/MFPFeatureFoods/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:assistant&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Assistant/Sources/MFPFeatureAssistant/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:family&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Family/Sources/MFPFeatureFamily/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:account&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Account/Sources/MFPFeatureAccount/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;A&quot;
+    },
+    &quot;web:shell&quot;: {
+      &quot;plataforma&quot;: &quot;web&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/web-app/shell/src/texts.generated.ts&quot;
+    },
+    &quot;web:home&quot;: {
+      &quot;plataforma&quot;: &quot;web&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/web-app/modules/home/src/adapters/inbound/ui/texts.generated.ts&quot;
+    },
+    &quot;web:menu&quot;: {
+      &quot;plataforma&quot;: &quot;web&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/web-app/modules/menu/src/adapters/inbound/ui/texts.generated.ts&quot;
+    },
+    &quot;web:workouts&quot;: {
+      &quot;plataforma&quot;: &quot;web&quot;,</pre><div class='small muted'>… 3744 linha(s) a mais.</div></details></li><li><a href="../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.schema.json" target="_blank">catalogo-de-textos/catalogo-de-textos.schema.json</a> <span class="muted">(4 KB; objeto com <code>$schema</code>, <code>$id</code>, <code>title</code>, <code>description</code>, <code>type</code>, <code>required</code>: 6, <code>additionalProperties</code>, <code>properties</code>: 7 …)</span><details><summary>Prévia</summary><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;$id&quot;: &quot;catalogo-de-textos.schema.json&quot;,
+  &quot;title&quot;: &quot;Catálogo de textos dos apps (ART-TEXTOS)&quot;,
+  &quot;description&quot;: &quot;Cada texto visível ao usuário nos apps frontend, com a tradução de cada idioma e os destinos (plataforma e módulo) que o usam. Gera os recursos de Android, iOS e web-app (catalogo_de_textos.py gerar).&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [
+    &quot;id&quot;,
+    &quot;versao&quot;,
+    &quot;idiomas&quot;,
+    &quot;destinos&quot;,
+    &quot;grupos&quot;,
+    &quot;textos&quot;
+  ],
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;$schema&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: {
+      &quot;const&quot;: &quot;ART-TEXTOS&quot;
+    },
+    &quot;versao&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 1
+    },
+    &quot;idiomas&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [
+        &quot;padrao&quot;,
+        &quot;traducoes&quot;,
+        &quot;android&quot;
+      ],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;padrao&quot;: {
+          &quot;const&quot;: &quot;en-US&quot;,
+          &quot;description&quot;: &quot;Idioma primário (RNF-I18N-001): o texto que a pessoa vê quando o idioma do aparelho ou do navegador não é suportado.&quot;
+        },
+        &quot;traducoes&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/idioma&quot;
+          },
+          &quot;uniqueItems&quot;: true
+        },
+        &quot;android&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;description&quot;: &quot;Qualificador da pasta values-&lt;q&gt; de cada idioma no Android (&#x27;&#x27; para a pasta values padrão).&quot;,
+          &quot;additionalProperties&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        }
+      }
+    },
+    &quot;destinos&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;description&quot;: &quot;Onde os textos são gerados. A chave é &lt;plataforma&gt;:&lt;módulo&gt;.&quot;,
+      &quot;propertyNames&quot;: {
+        &quot;pattern&quot;: &quot;^(android|ios|web):[a-z]+$&quot;
+      },
+      &quot;additionalProperties&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/destino&quot;
+      }
+    },
+    &quot;grupos&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;description&quot;: &quot;Primeiro segmento do id de cada texto: o que o grupo cobre e de que capacidades e telas vem.&quot;,
+      &quot;propertyNames&quot;: {
+        &quot;pattern&quot;: &quot;^[a-z][A-Za-z0-9]*$&quot;
+      },
+      &quot;additionalProperties&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [
+          &quot;descricao&quot;
+        ],
+        &quot;additionalProperties&quot;: false,
+        &quot;properties&quot;: {
+          &quot;descricao&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;capacidades&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;pattern&quot;: &quot;^CAP-[A-Z]+-[A-Z]+$&quot;
+            }
+          },
+          &quot;telas&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          }
+        }
+      }
+    },
+    &quot;textos&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;propertyNames&quot;: {
+        &quot;pattern&quot;: &quot;^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)*$&quot;
+      },
+      &quot;additionalProperties&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/texto&quot;
+      }
+    }
+  },
+  &quot;$defs&quot;: {
+    &quot;idioma&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[a-z]{2}-[A-Z]{2}$&quot;
+    },
+    &quot;destino&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [
+        &quot;plataforma&quot;
+      ],
+      &quot;properties&quot;: {
+        &quot;plataforma&quot;: {
+          &quot;enum&quot;: [</pre><div class='small muted'>… 90 linha(s) a mais.</div></details></li></ul><details open><summary>Descrição do artefato (README)</summary><div class="small muted">Fonte: <a href="../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/README.md" target="_blank">01-requisitos-funcionais/_artefatos/catalogo-de-textos/README.md</a></div><div class="doc"><h2>Catálogo de textos dos apps</h2>
+<p>Uma fonte para todos os textos visíveis ao usuário nos apps frontend (Android, iOS e web-app) e para as suas traduções: <strong>en-US</strong> (idioma primário) e <strong>pt-BR</strong>. Os recursos de cada plataforma são gerados a partir de <a href="../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json" target="_blank" rel="noopener"><code>catalogo-de-textos.json</code></a> e não se editam à mão. Pedido na revisão r01 do módulo 03 (<code>SAU-P-17</code>): "padronizar todas as strings usadas nas apps frontend derivando desse catálogo único, também centralizando a tradução".</p>
+<p>Hoje o catálogo cobre o que já está implementado: identidade e família (módulo 01), o shell e a navegação de cada app e as telas esqueleto dos módulos ainda não implementados. A landing page e o web-admin-app ainda têm os textos no próprio código (próximos passos, abaixo).</p>
+<h3>Formato</h3>
+<pre class="code lang-jsonc"><code>&quot;textos&quot;: {
+  &quot;family.metaAdult&quot;: {
+    &quot;en-US&quot;: &quot;Google account · {role}&quot;,
+    &quot;pt-BR&quot;: &quot;Conta Google · {role}&quot;,
+    &quot;parametros&quot;: [&quot;role&quot;],
+    &quot;destinos&quot;: [&quot;android:family&quot;, &quot;ios:family&quot;, &quot;web:family&quot;]
+  },
+  &quot;adult.leaveItems&quot;: {                       // lista: itens de um diálogo
+    &quot;en-US&quot;: [&quot;You lose access…&quot;, &quot;…&quot;],
+    &quot;pt-BR&quot;: [&quot;Você perde o acesso…&quot;, &quot;…&quot;],
+    &quot;destinos&quot;: [&quot;android:family&quot;, &quot;ios:family&quot;, &quot;web:family&quot;]
+  }
+}</code></pre>
+<div class='tw'><table><thead><tr><th>Campo</th><th>O que é</th></tr></thead><tbody><tr><td>id (chave do objeto)</td><td><code>&lt;grupo&gt;.&lt;nome&gt;</code> em camelCase, em inglês. O grupo (primeiro segmento) está descrito em <code>grupos</code>, com as capacidades e telas de onde vem</td></tr><tr><td><code>en-US</code>, <code>pt-BR</code></td><td>O texto em cada idioma. Texto ou lista de textos do mesmo tamanho nos dois</td></tr><tr><td><code>parametros</code></td><td><code>{nome}</code> no texto, na ordem da chamada. <code>nome:number</code> só muda o tipo no web-app</td></tr><tr><td><code>destinos</code></td><td><code>&lt;plataforma&gt;:&lt;módulo&gt;</code> onde o texto é gerado (lista em <code>destinos</code> no topo do arquivo)</td></tr><tr><td><code>chaves</code></td><td>Só quando a chave no destino não é a derivada do id (ex.: <code>{&quot;web:account&quot;: &quot;start.retry&quot;}</code>)</td></tr><tr><td><code>nota</code></td><td>Contexto para quem traduz ou revisa</td></tr></tbody></table></div>
+<p>O <a href="../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.schema.json" target="_blank" rel="noopener">JSON Schema</a> descreve o formato completo.</p>
+<h3>O que é gerado</h3>
+<div class='tw'><table><thead><tr><th>Plataforma</th><th>Arquivo</th><th>Chave</th><th>Parâmetro</th></tr></thead><tbody><tr><td>Android</td><td><code>&lt;módulo&gt;/src/main/res/values/strings.xml</code> (en-US) e <code>values-pt/strings.xml</code> (pt-BR)</td><td>id em snake_case (<code>family_meta_adult</code>); item de lista <code>&lt;base&gt;_item&lt;n&gt;</code></td><td><code>%1$s</code>, <code>%2$s</code>…</td></tr><tr><td>iOS</td><td><code>Strings.swift</code> do pacote (<code>enum T</code>; <code>A</code> em Account; <code>AppText</code> no app)</td><td>chave Android em camelCase (<code>familyMetaAdult</code>)</td><td>função <code>(_ role: String)</code></td></tr><tr><td>web-app</td><td><code>texts.generated.ts</code> do módulo ou do shell (<code>PT_BR</code>, <code>EN_US</code>, tipo <code>Texts</code>)</td><td>o id como caminho (<code>t.family.metaAdult</code>)</td><td>função <code>(role: string) =&gt;</code></td></tr></tbody></table></div>
+<p>No web-app, o <code>texts.ts</code> de cada módulo só escolhe o idioma (<code>localized</code>, segue o <code>&lt;html lang&gt;</code>). O da família também monta os dois textos que escolhem uma variante em tempo de execução (<code>dependent.linkedBody</code> e <code>adult.deleteFamilyItems</code>).</p>
+<h3>Como mudar um texto</h3>
+<ol><li>Edite <code>catalogo-de-textos.json</code>: o texto nos <strong>dois</strong> idiomas, os parâmetros e os destinos. Texto novo de tela vem do protótipo aprovado em <code>05-design/telas/3-aprovado/</code>.</li><li>Gere e confira (da raiz do repositório):</li></ol>
+<pre class="code lang-bash"><code>   python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py gerar
+   python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py verificar</code></pre>
+<ol><li>Faça commit do catálogo junto com os arquivos gerados. <code>verificar</code> falha se faltar um idioma, se os parâmetros divergirem entre idiomas, se uma chave se repetir num destino ou se algum arquivo gerado estiver diferente do catálogo.</li></ol>
+<p><code>status</code> lista quantos textos cada destino tem e os textos iguais com ids diferentes.</p>
+<h3>Divergências encontradas na migração</h3>
+<p>O catálogo nasceu dos textos que já estavam nos apps (branch de en-US e pt-BR), sem mudar o que a pessoa vê, com uma exceção:</p>
+<ul><li><strong>Aba e título de Treinos no Android em pt-BR:</strong> eram "Exercícios" (com en-US "Workouts"), enquanto o iOS e o web-app usam "Treinos". Passaram a "Treinos" (<code>nav.workouts</code>).</li></ul>
+<p>Ficaram como estão, para decisão:</p>
+<ul><li>O web-app quebra alguns textos em pedaços para pôr um link ou um nome em negrito no meio (<code>add.dependentWarningBodyLead</code>, <code>accept.leadPrefix</code>, <code>accept.linkLeadPrefix</code>, <code>accept.legalParts</code>, <code>common.youSuffix</code>); Android e iOS usam a frase inteira. O ideal é uma frase só, com marcação para o trecho destacado.</li><li>Textos com a mesma redação em mais de um id (26 grupos, ex.: <code>profile.deleteTitle</code> e <code>adult.deleteTitle</code>). Alguns são o mesmo texto em telas diferentes e podem continuar separados; outros podem virar um só (<code>status</code> lista todos).</li><li>Itens de diálogo diferentes entre plataformas: <code>adult.deleteFamilyItems</code> e <code>accept.switchItems</code> têm mais itens no web-app do que no Android e no iOS.</li><li><code>add.adultNoteBodyCopyLink</code> (web, "Você copia o link…") e <code>add.adultNoteBody</code> (apps, "Você envia o link…"): o web-app copia o link, os apps abrem o compartilhamento do sistema.</li><li>Telas esqueleto: o web-app mostra "(esqueleto)" no texto e o iOS não; os textos saem quando as telas forem implementadas.</li></ul>
+<h3>Próximos passos</h3>
+<ul><li>Landing page (<code>codigo/apps/landing-page</code>): migrar os textos de <code>src/modules/*/domain</code> para o catálogo (destinos <code>web:landing-*</code>).</li><li>web-admin-app: hoje só em pt-BR.</li><li>Rodar <code>verificar</code> na CI e no hook de pre-commit quando os workflows de verificação forem criados (ADR-0036).</li><li>Módulo 03 (treinos): os textos das telas aprovadas entram no catálogo quando forem implementados; o catálogo de exercícios (ART-EXERCICIOS) guarda os nomes dos exercícios.</li></ul></div></details><div class="prev">Última decisão: <strong>aprovação invalidada (conteúdo alterado depois de aprovado)</strong> na rodada 2026-12-10-r03 por Guilherme Titschkoski (2026-12-11) — <strong>o conteúdo mudou desde então</strong><br>Feedback: aprovação de 2026-12-10-r03 invalidada por alteração</div></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-ART_catalogo-de-textos" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-ART_catalogo-de-textos" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-ART_catalogo-de-textos" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><h2 id="sec-PQ">Perguntas em aberto</h2><details class="resolvidos" id="res-PQ"><summary>Já aprovados ou decididos: 10 (não pedem nova decisão; voltam só se o conteúdo mudar)</summary><div class="tw"><table><tbody><tr id="i-PQ_APP-P-01"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>APP-P-01</strong> — O que acontece ao tocar no destino que já está ativo?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_APP-P-02"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>APP-P-02</strong> — O &quot;voltar&quot; do Android na tela raiz de um destino fecha o app ou leva ao Início?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_APP-P-03"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>APP-P-03</strong> — Alimentação tem seções, como Saúde? Quais e em que ordem?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_APP-P-04"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>APP-P-04</strong> — Qual o endereço de cada destino no `web-app`? Alimentação e Saúde têm rota própria?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_APP-P-05"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>APP-P-05</strong> — Onde entram os módulos futuros (calendário, tarefas, tarefas domésticas, medicação, plano de estudo, finanças), já que a barra tem cinco lugares?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_APP-P-06"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>APP-P-06</strong> — Onde ficam o próprio perfil e a conta (sair, excluir conta, idioma)?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_APP-P-07"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>APP-P-07</strong> — Onde fica &quot;Personalizar navegação&quot;, o Início pode sair da primeira posição e a ordem vale em todos os aparelhos?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_APP-P-08"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>APP-P-08</strong> — Rail e gaveta também usam &quot;Mais&quot;?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_APP-P-09"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>APP-P-09</strong> — No computador (`web-app` em janela `expanded` ou maior, com mouse), como o membro força a atualização, já que puxar a tela é um gesto de toque?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_APP-P-10"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>APP-P-10</strong> — Quando a tela avisa que o dado pode estar desatualizado, com conexão?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/00-compartilhado/README.md" target="_blank">fonte</a></td></tr></tbody></table></div></details><h2 id="sec-ADR">ADRs relacionados</h2><section class="item" id="i-ADR_ADR-0042" data-key="ADR:ADR-0042" data-hash="9a65e9cabe7b5052" data-tipo="ADR" data-id="ADR-0042" data-titulo="Offline first para exibir, online first para agir" data-alterado="1"><header><span class="pill rose">ADR</span><h3>ADR-0042 — Offline first para exibir, online first para agir</h3><span class="pill na">doc: proposto</span></header><div class="ibody"><div class="small muted">Por que está aqui: matriz: RF-APP-DADOS-001; matriz: RF-APP-DADOS-002; matriz: RF-APP-DADOS-003; matriz: RF-APP-DADOS-004; matriz: RF-APP-DADOS-005; matriz: RF-APP-NAV-010</div><div class="rel"><a class="pill brand" href="#i-RF_RF-APP-DADOS-001">DADOS-001</a><a class="pill brand" href="#i-RF_RF-APP-DADOS-002">DADOS-002</a><a class="pill brand" href="#i-RF_RF-APP-DADOS-003">DADOS-003</a><a class="pill brand" href="#i-RF_RF-APP-DADOS-004">DADOS-004</a><a class="pill brand" href="#i-RF_RF-APP-DADOS-005">DADOS-005</a><a class="pill brand" href="#i-RF_RF-APP-NAV-010">NAV-010</a></div><details><summary>Texto do ADR</summary><div class="small muted">Fonte: <a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md" target="_blank">03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md</a></div><div class="doc"><h2>ADR-0042 — Offline first para exibir, online first para agir</h2>
+<h3>Contexto</h3>
+<ul><li>Na revisão r01 do módulo <code>07-inicio</code> (2026-12-10), o responsável aprovou a INI-P-05 (o Início mostra o último conteúdo carregado quando está sem conexão) e pediu um ADR para o <strong>armazenamento e o carregamento</strong> do Início, "talvez expandindo para toda a app". A regra dada: <strong>a app segue o padrão offline first para exibir informações do usuário e online first para executar ações; se o usuário fica offline, a experiência degrada, mas a app continua usável</strong>.</li><li><code>RNF-DISP-007</code> (proposto) já pede "dados recentes em cache legíveis offline; escritas enfileiradas ou erro claro", sem dizer qual dos dois.</li><li>O ADR-0038 (armazenamento local nos apps, aprovado na branch do módulo 03, PR 14, ainda não mergeado) define <strong>onde</strong> e <strong>com que proteção</strong> cada classe de dado fica no aparelho: credenciais, preferências, cache de leitura, trabalho em andamento e fila de envio. Este ADR define <strong>quando</strong> se lê do aparelho e quando uma ação pode acontecer sem rede. Os dois se complementam.</li></ul>
+<h3>Decisão</h3>
+<h4>1. Exibir: offline first</h4>
+<ul><li>Toda tela que mostra dados do usuário ou da família <strong>abre com o que está guardado no aparelho</strong> (cache de leitura) e atualiza em segundo plano: <em>stale-while-revalidate</em>. O membro nunca espera a rede para ver algo que já viu.</li><li>Sem conexão, a tela mostra o conteúdo guardado com a indicação da hora ("Sem conexão, mostrando dados de {hora}"). Uma parte sem cache mostra o próprio estado vazio ou de erro, sem derrubar o resto da tela (ex.: cartões do Início, <code>RN-INI-RESUMO-007</code>).</li><li>O cache de leitura segue as regras de proteção, expiração e limpeza do ADR-0038 (dono, apagado ao sair da conta ou da família).</li><li><strong>Atualizar sob demanda (pull-to-refresh):</strong> toda tela que mostra dados do usuário ou da família deixa o membro forçar a atualização, para quando suspeita de algo desatualizado. No celular é o gesto de puxar a lista para baixo; em telas largas (a partir de <code>expanded</code>, ADR-0028) há também o botão "Atualizar" na barra do topo. A atualização forçada ignora a idade do cache, mostra um indicador enquanto busca e, se falhar, mantém o conteúdo guardado com o aviso da hora. Telas que só registram trabalho em andamento (ex.: execução do treino) não têm o gesto. Requisito: <code>RF-APP-DADOS-002</code> (<a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/README.md" target="_blank" rel="noopener"><code>dados-e-conexao</code></a>).</li><li><strong>web-app:</strong> o cache de leitura fica em memória durante a sessão da aba (regra do <code>web-app</code> de não persistir dados sensíveis no navegador, mantida pelo ADR-0038). Na web, "offline first" vale enquanto a aba está aberta; recarregar sem rede mostra o estado sem conexão.</li></ul>
+<h4>2. Agir: online first</h4>
+<ul><li>Ações que <strong>mudam dados da família ou de outro membro</strong> (aprovar cardápio, convidar, criar ou excluir receita, alterar treino de outro membro) <strong>exigem conexão</strong>. Sem rede, a ação fica indisponível com a mensagem "Sem conexão. Tente quando estiver online"; nada é enfileirado para depois.</li><li>Exceções, que valem na hora no aparelho e são enviadas quando a conexão volta (fila de envio do ADR-0038, com chave de idempotência):</li></ul>
+<ol><li><strong>Preferências do próprio membro</strong>: dispensar aviso ou primeiros passos, ordem da navegação, atalhos do Início, idioma, tema. Conflito entre aparelhos: vale a mais recente.</li><li><strong>Trabalho em andamento</strong> que o requisito do módulo já permite offline (ex.: séries da sessão de treino em andamento, <code>RN-SAU-EXECUCAO-010</code> no PR 14).</li></ol>
+<ul><li>Uma exceção nova precisa de requisito no módulo dono e de mudança neste ADR.</li></ul>
+<h4>3. Onde fica o código</h4>
+<ul><li>Repositórios dos módulos de domínio leem primeiro do cache (<code>core:storage</code> no Android, <code>MFPStorage</code> no iOS, cache do TanStack Query no <code>web-app</code>) e expõem um estado com a idade do dado. O estado de conectividade vem de <code>core:networking</code> (Android), do pacote de rede do <code>Core</code> (iOS) e de <code>@mfp/web-networking</code> (web) (<a href="../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md" target="_blank" rel="noopener"><code>09-modulos-e-camadas</code></a>).</li></ul>
+<h3>Alternativas consideradas</h3>
+<div class='tw'><table><thead><tr><th>Opção</th><th>Prós</th><th>Contras</th></tr></thead><tbody><tr><td><strong>Offline first para exibir, online first para agir</strong> (escolhida)</td><td>Abertura instantânea; sem conflito de escrita em dados compartilhados da família; simples de testar</td><td>Ações ficam indisponíveis sem rede</td></tr><tr><td>Offline first completo (escritas enfileiradas)</td><td>Funciona tudo sem rede</td><td>Conflitos em dados compartilhados (dois adultos editam o mesmo cardápio); resolução complexa; contraria a regra do responsável</td></tr><tr><td>Online first para tudo</td><td>Mais simples</td><td>Tela vazia sem rede; abertura lenta; contraria <code>RNF-DISP-007</code> e a INI-P-05</td></tr></tbody></table></div>
+<h3>Consequências</h3>
+<ul><li><code>RNF-DISP-007</code> fica respondido: leitura com cache; escrita com erro claro, salvo as exceções do item 2.</li><li>Todo módulo com tela precisa conhecer esta regra. Ela virou requisito genérico em <a href="../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/README.md" target="_blank" rel="noopener"><code>00-compartilhado/capacidades/dados-e-conexao</code></a> (<code>RF-APP-DADOS-001</code> a <code>-005</code>), que lista as telas já definidas que passam a segui-la (módulos 01, 03 e 07).</li><li>Os protótipos aprovados dessas telas ainda não mostram o pull-to-refresh nem o botão "Atualizar": precisam de revisão de design (não foram editados para não invalidar a aprovação).</li><li>Testes: cada tela com dados é testada com rede desligada (cache presente e ausente) e cada ação com rede desligada (indisponível ou enfileirada, conforme o item 2).</li><li>O componente de aviso de "sem conexão" precisa de desenho no design system.</li></ul>
+<h3>Perguntas</h3>
+<ol><li>~~Expandir para um requisito genérico em <code>00-compartilhado</code>?~~ Feito na revisão r02: capacidade <code>dados-e-conexao</code>.</li><li>Alternativa ao gesto no desktop: botão "Atualizar" na barra do topo a partir de <code>expanded</code> (APP-P-09, decidido em 2026-12-10).</li><li>Aviso de dado antigo só sem conexão ou após falha, sem aviso por idade com rede (APP-P-10, decidido em 2026-12-10).</li></ol></div></details><div class="prev">Última decisão: <strong>rejeitado</strong> na rodada 2026-12-10-r02 por Guilherme (2026-12-10) — <strong>o conteúdo mudou desde então</strong><br>Feedback: Adicionar mecanismo de pull-to-refresh, para o usuário ter uma forma de forçar o update se houver algo stale, fazer o ripple effect em todas as telas ja definidas</div></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-ADR_ADR-0042" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-ADR_ADR-0042" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-ADR_ADR-0042" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><details class="resolvidos" id="res-ADR"><summary>Já aprovados ou decididos: 5 (não pedem nova decisão; voltam só se o conteúdo mudar)</summary><div class="tw"><table><tbody><tr id="i-ADR_ADR-0015"><td><span class="pill na">ADR</span></td><td><strong>ADR-0015</strong> — Identidade com Amazon Cognito, Google federado e claims de família</td><td><span class="pill ok">aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios</span></td><td class="small"><a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md" target="_blank">fonte</a></td></tr><tr id="i-ADR_ADR-0026"><td><span class="pill na">ADR</span></td><td><strong>ADR-0026</strong> — Componentes nativos de cada plataforma, tematizados pelos tokens</td><td><span class="pill ok">aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia</span></td><td class="small"><a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0026-componentes-nativos-tematizados-por-plataforma.md" target="_blank">fonte</a></td></tr><tr id="i-ADR_ADR-0028"><td><span class="pill na">ADR</span></td><td><strong>ADR-0028</strong> — Layout adaptativo por classes de largura de janela</td><td><span class="pill ok">aprovado (status <code>aprovado</code> no documento)</span></td><td class="small"><a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0028-layout-adaptativo-por-classes-de-janela.md" target="_blank">fonte</a></td></tr><tr id="i-ADR_ADR-0032"><td><span class="pill na">ADR</span></td><td><strong>ADR-0032</strong> — Frontends web: React 19.3.1 em Node 26.14.0, arquitetura hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2</td><td><span class="pill ok">aprovado na rodada 2026-12-08-r02 de 06-landing-page</span></td><td class="small"><a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md" target="_blank">fonte</a></td></tr><tr id="i-ADR_ADR-0038"><td><span class="pill na">ADR</span></td><td><strong>ADR-0038</strong> — Armazenamento local nos apps: o que fica no aparelho, onde e por quanto tempo</td><td><span class="pill ok">aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios</span></td><td class="small"><a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0038-armazenamento-local-nos-apps.md" target="_blank">fonte</a></td></tr></tbody></table></div></details></div></div><script type="application/json" id="meta">{"modulo": "00-compartilhado", "rodada": "2026-12-11-r04", "gerado_em": "2026-12-11T11:26:56", "revisor": "Guilherme"}</script><script>
+const META = JSON.parse(document.getElementById('meta').textContent);
+const KEY = 'mfp-revisao:' + META.modulo + ':' + META.rodada;
+const itens = [...document.querySelectorAll('section.item')];
+let st = {revisor: META.revisor || '', comentario_geral: '', itens: {}};
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) st = s; } catch (e) {}
+let semStorage = false;
+function salvar(){
+  st.salvo_em = new Date().toISOString();
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { semStorage = true; }
+  atualizar();
+}
+function aplicar(sec){
+  const k = sec.dataset.key, d = st.itens[k] || {};
+  const v = d.decisao || 'pendente';
+  sec.querySelectorAll('input[type=radio]').forEach(r => { r.checked = (r.value === v); r.closest('label').className = 'opt' + (r.checked && v !== 'pendente' ? ' sel-' + v : ''); });
+  sec.querySelector('textarea').value = d.feedback || '';
+  sec.classList.remove('dec-aprovado', 'dec-rejeitado');
+  if (v !== 'pendente') sec.classList.add('dec-' + v);
+  const dot = document.querySelector('nav.side a[href="#' + CSS.escape(sec.id) + '"] .d');
+  if (dot) dot.className = 'd ' + (v !== 'pendente' ? v : '');
+}
+itens.forEach(sec => {
+  sec.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', () => {
+    const k = sec.dataset.key; st.itens[k] = st.itens[k] || {}; st.itens[k].decisao = r.value; aplicar(sec); salvar();
+  }));
+  sec.querySelector('textarea').addEventListener('input', e => {
+    const k = sec.dataset.key; st.itens[k] = st.itens[k] || {}; st.itens[k].feedback = e.target.value; salvar();
+  });
+  aplicar(sec);
+});
+const rev = document.getElementById('revisor'); rev.value = st.revisor || ''; rev.addEventListener('input', e => { st.revisor = e.target.value; salvar(); });
+const cg = document.getElementById('comentario'); cg.value = st.comentario_geral || ''; cg.addEventListener('input', e => { st.comentario_geral = e.target.value; salvar(); });
+function atualizar(){
+  let a = 0, r = 0; itens.forEach(s => { const d = (st.itens[s.dataset.key] || {}).decisao; if (d === 'aprovado') a++; else if (d === 'rejeitado') r++; });
+  const t = itens.length;
+  document.getElementById('progtxt').textContent = `${a} aprovados · ${r} rejeitados · ${t - a - r} pendentes de ${t}`;
+  document.getElementById('pa').style.width = (100 * a / t) + '%'; document.getElementById('pr').style.width = (100 * r / t) + '%';
+  document.getElementById('salvo').textContent = semStorage ? 'este navegador não guarda as decisões: exporte antes de fechar' :
+    (st.salvo_em ? 'salvo no navegador ' + new Date(st.salvo_em).toLocaleTimeString() : '');
+}
+atualizar();
+function filtrar(){
+  const tipo = document.getElementById('ftipo').value, dec = document.getElementById('fdec').value, q = document.getElementById('fq').value.toLowerCase();
+  itens.forEach(s => {
+    const d = (st.itens[s.dataset.key] || {}).decisao || 'pendente';
+    const ok = (!tipo || s.dataset.tipo === tipo) && (!dec || d === dec || (dec === 'alterado' && s.dataset.alterado === '1')) && (!q || s.textContent.toLowerCase().includes(q));
+    s.classList.toggle('hide', !ok);
+  });
+}
+['ftipo','fdec'].forEach(id => document.getElementById(id).addEventListener('change', filtrar));
+document.getElementById('fq').addEventListener('input', filtrar);
+function exportar(){
+  const out = {formato: 'mfp-revisao/1', modulo: META.modulo, rodada: META.rodada, gerado_em: META.gerado_em, exportado_em: new Date().toISOString(),
+    revisor: st.revisor || '', comentario_geral: st.comentario_geral || '', itens: {}};
+  itens.forEach(s => { const d = st.itens[s.dataset.key]; if (d && ((d.decisao && d.decisao !== 'pendente') || (d.feedback || '').trim()))
+    out.itens[s.dataset.key] = {decisao: d.decisao || 'pendente', feedback: (d.feedback || '').trim(), hash: s.dataset.hash, tipo: s.dataset.tipo, id: s.dataset.id, titulo: s.dataset.titulo}; });
+  return out;
+}
+document.getElementById('bexp').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(exportar(), null, 2)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'decisoes.json'; a.click();
+});
+document.getElementById('bcopy').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(JSON.stringify(exportar(), null, 2)); alert('JSON das decisões copiado.');
+});
+document.getElementById('bimp').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return; const j = JSON.parse(await f.text());
+  st.revisor = j.revisor || st.revisor; st.comentario_geral = j.comentario_geral || st.comentario_geral;
+  Object.entries(j.itens || {}).forEach(([k, v]) => st.itens[k] = {decisao: v.decisao, feedback: v.feedback}); itens.forEach(aplicar); salvar();
+  rev.value = st.revisor; cg.value = st.comentario_geral;
+});
+document.getElementById('blimpar').addEventListener('click', () => { if (confirm('Apagar todas as decisões desta rodada salvas no navegador?')) { st = {revisor: st.revisor, comentario_geral: '', itens: {}}; itens.forEach(aplicar); salvar(); cg.value=''; }});
+const comSize = (url, fr) => { const box = fr.parentElement; if (!box.classList.contains('proto')) return url;
+  return url + (url.indexOf('?') < 0 ? '?' : '&') + 'size=' + (box.dataset.size || 'compact'); };
+const ajustar = (fr) => { const box = fr.parentElement; if (!box.classList.contains('proto')) return;
+  const w = +(box.dataset.w || 390), h = +(box.dataset.h || 844) + 260, sc = Math.min(1, box.clientWidth / w);
+  fr.style.width = w + 'px'; fr.style.height = h + 'px'; fr.style.transform = 'scale(' + sc + ')'; box.style.height = (h * sc) + 'px'; };
+document.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => {
+  const fr = b.closest('.ibody').querySelector('iframe'); fr.src = comSize(b.dataset.src, fr); fr.dataset.cur = b.dataset.src;
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+}));
+document.querySelectorAll('[data-size]').forEach(b => { if (b.tagName !== 'BUTTON') return; b.addEventListener('click', () => {
+  const fr = b.closest('.ibody').querySelector('iframe'), box = fr.parentElement;
+  box.dataset.size = b.dataset.size; box.dataset.w = b.dataset.w; box.dataset.h = b.dataset.h;
+  fr.src = comSize(fr.dataset.cur || fr.dataset.base, fr); ajustar(fr);
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+}); });
+function abrirAlvo(){ const id = decodeURIComponent(location.hash.slice(1)); const el = id && document.getElementById(id);
+  if (el){ const d = el.closest('details'); if (d && !d.open){ d.open = true; el.scrollIntoView(); } } }
+window.addEventListener('hashchange', abrirAlvo); abrirAlvo();
+window.addEventListener('resize', () => document.querySelectorAll('.frame.proto iframe').forEach(ajustar));
+document.querySelectorAll('details.lazy').forEach(d => d.addEventListener('toggle', () => {
+  const fr = d.querySelector('iframe'); if (d.open && fr && !fr.src) { fr.src = fr.dataset.src; ajustar(fr); }
+}));
+</script></body></html>

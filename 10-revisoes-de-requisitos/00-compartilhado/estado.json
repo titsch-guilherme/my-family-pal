@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-10T19:51:44",
+  "atualizado": "2026-12-11T11:26:56",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -22,14 +22,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "31b2f738dc136e13"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "29807c3fe45c7c48",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r02 (31b2f738 → 29807c3f)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "31b2f738dc136e13"
+      "feedback": "aprovação de 2026-12-10-r02 invalidada por alteração",
+      "hash": "29807c3fe45c7c48"
     },
     "CAP:navegacao-principal": {
       "tipo": "CAP",
@@ -293,14 +301,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b594caf277805ce7"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "f7a7dea82e5e1f7b",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r01 (b594caf2 → f7a7dea8)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r01",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "b594caf277805ce7"
+      "feedback": "aprovação de 2026-12-10-r01 invalidada por alteração",
+      "hash": "f7a7dea82e5e1f7b"
     },
     "PQ:APP-P-02": {
       "tipo": "PQ",
@@ -314,14 +330,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f8df8ca4b79f12fa"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "04b756e76c5366e9",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r01 (f8df8ca4 → 04b756e7)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r01",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "f8df8ca4b79f12fa"
+      "feedback": "aprovação de 2026-12-10-r01 invalidada por alteração",
+      "hash": "04b756e76c5366e9"
     },
     "PQ:APP-P-03": {
       "tipo": "PQ",
@@ -335,14 +359,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a5a18dfa950d5e60"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "540c72b4293c27cd",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r01 (a5a18dfa → 540c72b4)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r01",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "a5a18dfa950d5e60"
+      "feedback": "aprovação de 2026-12-10-r01 invalidada por alteração",
+      "hash": "540c72b4293c27cd"
     },
     "PQ:APP-P-04": {
       "tipo": "PQ",
@@ -356,14 +388,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8c6401dd9cb99acc"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "ae92c4dc1fa8f251",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r01 (8c6401dd → ae92c4dc)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r01",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "8c6401dd9cb99acc"
+      "feedback": "aprovação de 2026-12-10-r01 invalidada por alteração",
+      "hash": "ae92c4dc1fa8f251"
     },
     "PQ:APP-P-05": {
       "tipo": "PQ",
@@ -398,14 +438,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c3b3101bba14e04d"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "2042b97b9479f4be",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r01 (c3b3101b → 2042b97b)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r01",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "c3b3101bba14e04d"
+      "feedback": "aprovação de 2026-12-10-r01 invalidada por alteração",
+      "hash": "2042b97b9479f4be"
     },
     "RF:RF-APP-NAV-010": {
       "tipo": "RF",
@@ -440,14 +488,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "702fdf0a69de177d"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "270623675e6a0d0d",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r02 (702fdf0a → 27062367)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "702fdf0a69de177d"
+      "feedback": "aprovação de 2026-12-10-r02 invalidada por alteração",
+      "hash": "270623675e6a0d0d"
     },
     "PQ:APP-P-08": {
       "tipo": "PQ",
@@ -461,14 +517,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "24450fccae24761d"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "0ab97cff2dc4b370",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r02 (24450fcc → 0ab97cff)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "24450fccae24761d"
+      "feedback": "aprovação de 2026-12-10-r02 invalidada por alteração",
+      "hash": "0ab97cff2dc4b370"
     },
     "ADR:ADR-0042": {
       "tipo": "ADR",
@@ -517,6 +581,12 @@
       "rodada": "2026-12-10-r03",
       "gerada_em": "2026-12-10T17:05:14",
       "itens": 31,
+      "registrada_em": null
+    },
+    {
+      "rodada": "2026-12-11-r04",
+      "gerada_em": "2026-12-11T11:26:56",
+      "itens": 35,
       "registrada_em": null
     }
   ],
