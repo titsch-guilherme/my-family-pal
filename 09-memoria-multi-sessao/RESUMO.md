@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # Resumo do estado do projeto
@@ -94,3 +94,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 24 | 2026-12-10 | Revisões r02 e r03 do módulo 03: módulo aprovado; catálogo de medidas (`ART-MEDIDAS`: circunferências, 3 e 7 dobras) e gordura estimada; ADR-0039 com Live Activity (iOS) e notificação fixa (Android), web fora; ADR-0040 (privacidade do treino em segundo plano) aprovado na r04 | [log](logs/2026-12-10-24-revisao-r02-modulo-03.md) | ativo |
 | 25 | 2026-12-10 | Contratos do `servico-saude` (catálogo e 57 JSON Schemas) e telas Objetivos, Progresso e AvaliacaoCorporal com o componente ProgressChart; auditoria 32/47 e rodada r05 do módulo 03 (aprovada); TreinosPlano com o seletor de seção e componente DatePicker; r06 aprovada, módulo 03 com 47/47 RFs prontos | [log](logs/2026-12-10-25-contratos-e-telas-objetivos-progresso.md) | ativo |
 | 26 | 2026-12-10 | Área `00-compartilhado` (sigla `APP`) para requisitos genéricos a todos os módulos: `navegacao-principal` (`RF-APP-NAV-001` a `-009`, PQ-251 a PQ-256); módulo `07-inicio` (sigla `INI`, `RF-INI-*`, PQ-257 a PQ-262); rodadas r01 | [log](logs/2026-12-10-26-requisitos-compartilhados-navegacao.md) | ativo |
+| 27 | 2026-12-11 | Ligações RF → ADR (`_ligacoes-adr` r01: 39 RFs; `n/a (decidido em …)` aceito pela auditoria); ADR-0042 aprovado; reaprovação dos itens invalidados no 00 (r04, módulo aprovado), 01 (r05, 44/44 prontos) e 07 (r04) | [log](logs/2026-12-11-27-ligacoes-adr-e-reaprovacoes.md) | ativo |

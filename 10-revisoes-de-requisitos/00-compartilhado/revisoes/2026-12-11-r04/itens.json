@@ -1,0 +1,287 @@
+{
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-11-r04",
+  "gerado_em": "2026-12-11T11:26:56",
+  "itens": {
+    "MOD:00-compartilhado": {
+      "tipo": "MOD",
+      "id": "MOD-APP",
+      "titulo": "00-compartilhado",
+      "hash": "29807c3fe45c7c48",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "PQ:APP-P-01": {
+      "tipo": "PQ",
+      "id": "APP-P-01",
+      "titulo": "O que acontece ao tocar no destino que já está ativo?",
+      "hash": "f7a7dea82e5e1f7b",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-02": {
+      "tipo": "PQ",
+      "id": "APP-P-02",
+      "titulo": "O \"voltar\" do Android na tela raiz de um destino fecha o app ou leva ao Início?",
+      "hash": "04b756e76c5366e9",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-03": {
+      "tipo": "PQ",
+      "id": "APP-P-03",
+      "titulo": "Alimentação tem seções, como Saúde? Quais e em que ordem?",
+      "hash": "540c72b4293c27cd",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-04": {
+      "tipo": "PQ",
+      "id": "APP-P-04",
+      "titulo": "Qual o endereço de cada destino no `web-app`? Alimentação e Saúde têm rota própria?",
+      "hash": "ae92c4dc1fa8f251",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-05": {
+      "tipo": "PQ",
+      "id": "APP-P-05",
+      "titulo": "Onde entram os módulos futuros (calendário, tarefas, tarefas domésticas, medicação, plano de estudo, finanças), já que a barra tem cinco lugares?",
+      "hash": "094b3f6209fd1055",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-06": {
+      "tipo": "PQ",
+      "id": "APP-P-06",
+      "titulo": "Onde ficam o próprio perfil e a conta (sair, excluir conta, idioma)?",
+      "hash": "2042b97b9479f4be",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-07": {
+      "tipo": "PQ",
+      "id": "APP-P-07",
+      "titulo": "Onde fica \"Personalizar navegação\", o Início pode sair da primeira posição e a ordem vale em todos os aparelhos?",
+      "hash": "270623675e6a0d0d",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-08": {
+      "tipo": "PQ",
+      "id": "APP-P-08",
+      "titulo": "Rail e gaveta também usam \"Mais\"?",
+      "hash": "0ab97cff2dc4b370",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-09": {
+      "tipo": "PQ",
+      "id": "APP-P-09",
+      "titulo": "No computador (`web-app` em janela `expanded` ou maior, com mouse), como o membro força a atualização, já que puxar a tela é um gesto de toque?",
+      "hash": "a0948ea7ac1fbf6c",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-10": {
+      "tipo": "PQ",
+      "id": "APP-P-10",
+      "titulo": "Quando a tela avisa que o dado pode estar desatualizado, com conexão?",
+      "hash": "f0172c6d6f64c88b",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "RF:RF-APP-DADOS-001": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-001",
+      "titulo": "Abrir com o que está guardado e atualizar sozinho",
+      "hash": "def6c0b3ad0549ef",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-APP-DADOS-002": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-002",
+      "titulo": "Puxar para atualizar",
+      "hash": "443f9b4de2d3856d",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-APP-DADOS-003": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-003",
+      "titulo": "Sem conexão: a tela continua legível",
+      "hash": "326ab0a489740e6d",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-APP-DADOS-004": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-004",
+      "titulo": "Sem conexão: ações da família ficam indisponíveis",
+      "hash": "f05e0727c32ab673",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-APP-DADOS-005": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-005",
+      "titulo": "Preferências e trabalho em andamento sem conexão",
+      "hash": "99b73486fa33a773",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CAP:dados-e-conexao": {
+      "tipo": "CAP",
+      "id": "CAP-APP-DADOS",
+      "titulo": "dados-e-conexao",
+      "hash": "3049de056df69634",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-APP-NAV-001": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-001",
+      "titulo": "Destinos principais e ordem padrão",
+      "hash": "2f46711022f9d392",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-APP-NAV-002": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-002",
+      "titulo": "Forma da navegação pela largura da janela",
+      "hash": "8c968d5858787216",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r01"
+    },
+    "RF:RF-APP-NAV-003": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-003",
+      "titulo": "Trocar de destino sem perder o lugar",
+      "hash": "f017af15e2c21fb0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-APP-NAV-004": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-004",
+      "titulo": "Destino atual visível e anunciado",
+      "hash": "9d2aa95759c838d7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r01"
+    },
+    "RF:RF-APP-NAV-005": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-005",
+      "titulo": "Onde a navegação aparece e onde some",
+      "hash": "9ef07a6a02b73625",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r01"
+    },
+    "RF:RF-APP-NAV-006": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-006",
+      "titulo": "Selo de atenção num destino",
+      "hash": "0869c5cefb772064",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r01"
+    },
+    "RF:RF-APP-NAV-007": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-007",
+      "titulo": "Seções dentro de um destino, com voltar entre seções",
+      "hash": "822335147cd27a4f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-APP-NAV-008": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-008",
+      "titulo": "Mesma navegação para o dependente",
+      "hash": "cbcaa365c3320001",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r01"
+    },
+    "RF:RF-APP-NAV-009": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-009",
+      "titulo": "Endereços no navegador e \"voltar\"",
+      "hash": "e61562408dae4ddb",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-APP-NAV-010": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-010",
+      "titulo": "Ordem dos destinos configurável e item \"Mais\"",
+      "hash": "bf5a26f9b0383cf8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "CAP:navegacao-principal": {
+      "tipo": "CAP",
+      "id": "CAP-APP-NAV",
+      "titulo": "navegacao-principal",
+      "hash": "b6214daea686d37a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "hash": "dd6ec2806665e71f",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "ADR:ADR-0015": {
+      "tipo": "ADR",
+      "id": "ADR-0015",
+      "titulo": "Identidade com Amazon Cognito, Google federado e claims de família",
+      "hash": "49fa12e266df3efd",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0026": {
+      "tipo": "ADR",
+      "id": "ADR-0026",
+      "titulo": "Componentes nativos de cada plataforma, tematizados pelos tokens",
+      "hash": "e7536d6602448f31",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "ADR:ADR-0028": {
+      "tipo": "ADR",
+      "id": "ADR-0028",
+      "titulo": "Layout adaptativo por classes de largura de janela",
+      "hash": "04c17e5ea0a1a7a4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (status `aprovado` no documento)"
+    },
+    "ADR:ADR-0032": {
+      "tipo": "ADR",
+      "id": "ADR-0032",
+      "titulo": "Frontends web: React 19.3.1 em Node 26.14.0, arquitetura hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2",
+      "hash": "07d4d751f4d7dd6c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "ADR:ADR-0038": {
+      "tipo": "ADR",
+      "id": "ADR-0038",
+      "titulo": "Armazenamento local nos apps: o que fica no aparelho, onde e por quanto tempo",
+      "hash": "17364cbd56b44095",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0042": {
+      "tipo": "ADR",
+      "id": "ADR-0042",
+      "titulo": "Offline first para exibir, online first para agir",
+      "hash": "9a65e9cabe7b5052",
+      "status_doc": "proposto",
+      "resolvido": ""
+    }
+  }
+}
