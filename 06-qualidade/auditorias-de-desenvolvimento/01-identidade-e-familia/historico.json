@@ -11,12 +11,12 @@
   },
   {
     "data": "2026-12-11",
-    "sha": "a36d400",
+    "sha": "20bbe230",
     "completos": 0,
     "total": 44,
     "cenarios_ok": 57,
     "cenarios": 116,
-    "capturas": 338,
+    "capturas": 328,
     "relatorio": "2026-12-11-auditoria-dev.html"
   }
 ]
