@@ -227,6 +227,15 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, e
         await el.waitFor({ timeout: 15000 });
         await page.waitForTimeout(400);
         await el.screenshot({ path: protoPng });
+      } else if (cfg.web && cfg.web.pagina_inteira) {
+        // Páginas fluidas e longas (landing, landing-size.js): sem moldura de aparelho. A janela na largura exata do
+        // tamanho abre a página sem a moldura; a barra "Protótipo" sai (dock=0 e CSS) e a captura é da página inteira.
+        await page.setViewportSize({ width: w, height: h });
+        q.set('dock', '0');
+        await page.goto(url.pathToFileURL(proto).href + '?' + q.toString(), { waitUntil: 'load' });
+        await page.addStyleTag({ content: '.proto-dock,.lp-dock-pill{display:none!important}' });
+        await page.waitForTimeout(1200);
+        await page.screenshot({ path: protoPng, fullPage: true });
       } else {
         // Protótipo que responde à largura da janela (sem moldura de aparelho): a janela é a tela; os controles
         // do protótipo (proto-dock) não fazem parte dela.

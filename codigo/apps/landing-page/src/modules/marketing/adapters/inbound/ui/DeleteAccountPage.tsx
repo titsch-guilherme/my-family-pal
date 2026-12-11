@@ -1,5 +1,6 @@
 // Public account deletion page (RF-LND-LEGAL-004): informative, no form, deletes nothing (RN-LND-LEGAL-005).
 
+import { Banner } from '@mfp/ui';
 import { DELETE_ACCOUNT } from '../../../domain/delete-account.ts';
 import { CONTACT_EMAIL, PAGE_PATHS } from '../../../domain/site.ts';
 import { useSite } from './site-context.tsx';
@@ -9,6 +10,7 @@ export function DeleteAccountPage() {
   const t = DELETE_ACCOUNT[site.locale];
   const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.help.subject)}`;
   return (
+    <>
     <div className="lp-wrap lp-del">
       <header className="lp-del__head">
         <h1 className="lp-h1 lp-h1--page">{t.title}</h1>
@@ -26,31 +28,32 @@ export function DeleteAccountPage() {
           ))}
         </ol>
         <p className="lp-body">{t.steps.web}</p>
-        <div className="lp-cta">
-          <a className="mfp-button mfp-button--primary mfp-button--lg" href={site.webAppHref} onClick={() => site.track('cta_click', { target: 'web-app' })}>
-            {t.steps.cta}
-          </a>
-        </div>
       </section>
-      <div className="lp-del__block">
-        <section aria-labelledby="del-help">
-          <h2 id="del-help">{t.help.title}</h2>
-          <p className="lp-body">
-            {t.help.body}{' '}
-            <a className="mfp-link" href={mailto}>
-              {CONTACT_EMAIL}
-            </a>
-          </p>
-        </section>
-        <section aria-labelledby="del-last">
-          <h2 id="del-last">{t.lastAdult.title}</h2>
-          <p className="lp-body">{t.lastAdult.body}</p>
-        </section>
-        <section aria-labelledby="del-dep">
-          <h2 id="del-dep">{t.dependents.title}</h2>
-          <p className="lp-body">{t.dependents.body}</p>
-        </section>
-      </div>
+      <section className="lp-del__block" aria-labelledby="del-help">
+        <h2 id="del-help">{t.help.title}</h2>
+        <p className="lp-body">{t.help.body}</p>
+        <p className="lp-body">
+          <a className="mfp-link" href={mailto}>
+            {CONTACT_EMAIL}
+          </a>
+        </p>
+        <Banner
+          tone="warning"
+          role="region"
+          title={t.lastAdult.title}
+          icon={
+            <svg className="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 8v5M12 16.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" />
+            </svg>
+          }
+        >
+          {t.lastAdult.body}
+        </Banner>
+      </section>
+      <section className="lp-del__block" aria-labelledby="del-dep">
+        <h2 id="del-dep">{t.dependents.title}</h2>
+        <p className="lp-body">{t.dependents.body}</p>
+      </section>
       <div className="lp-del__two">
         <section className="mfp-card" aria-labelledby="del-deleted">
           <h2 className="mfp-text-title" id="del-deleted">
@@ -80,5 +83,12 @@ export function DeleteAccountPage() {
         </section>
       </div>
     </div>
+    {/* ActionDock (rule 11): "Delete in the browser" stays fixed at the bottom of the page. */}
+    <div className="mfp-action-dock lp-action-dock">
+      <a className="mfp-button mfp-button--primary mfp-button--lg" href={site.webAppHref} onClick={() => site.track('cta_click', { target: 'web-app' })}>
+        {t.steps.cta}
+      </a>
+    </div>
+    </>
   );
 }

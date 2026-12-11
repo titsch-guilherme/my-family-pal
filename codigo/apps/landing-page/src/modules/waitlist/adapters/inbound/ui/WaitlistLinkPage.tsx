@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useWaitlist } from '../../../di/waitlist-context.tsx';
 import { WAITLIST_TEXTS, type ResultTexts } from '../../../domain/texts.ts';
 import { parseLinkToken, type ConfirmOutcome, type Locale } from '../../../domain/waitlist.ts';
-import { WaitlistSignup } from './WaitlistSignup.tsx';
+import { WaitlistSignup, waitlistFormId } from './WaitlistSignup.tsx';
 
 export interface WaitlistLinkPageProps {
   readonly action: 'confirm' | 'leave';
@@ -34,6 +34,7 @@ export function WaitlistLinkPage(props: WaitlistLinkPageProps) {
   const { confirm, leave } = useWaitlist();
   const [view, setView] = useState<View>('checking');
   const [token, setToken] = useState<string | null>(null);
+  const [againSent, setAgainSent] = useState(false);
 
   const run = useCallback(
     async (value: string | null) => {
@@ -58,22 +59,26 @@ export function WaitlistLinkPage(props: WaitlistLinkPageProps) {
 
   const links = (primary: 'features' | 'home') => {
     const features = (
-      <a key="f" className={`mfp-button mfp-button--${primary === 'features' ? 'primary' : 'secondary'} mfp-button--lg`} href={props.featuresHref}>
+      <a key="f" className={`mfp-button mfp-button--${primary === 'features' ? 'primary' : 'outline'} mfp-button--lg`} href={props.featuresHref}>
         {t.features}
       </a>
     );
     const home = (
-      <a key="h" className={`mfp-button mfp-button--${primary === 'home' ? 'primary' : 'secondary'} mfp-button--lg`} href={props.homeHref}>
+      <a key="h" className={`mfp-button mfp-button--${primary === 'home' ? 'primary' : 'outline'} mfp-button--lg`} href={props.homeHref}>
         {t.home}
       </a>
     );
-    return <div className="lp-cta">{primary === 'features' ? [features, home] : [home, features]}</div>;
+    // ActionDock (rule 11), secondary first.
+    return <div className="mfp-action-dock lp-action-dock">{primary === 'features' ? [home, features] : [features, home]}</div>;
   };
 
-  const result = (texts: ResultTexts, tone: 'success' | 'warning', body: ReactNode, art = '') => (
-    <Result where={t.where} texts={texts} tone={tone} art={art}>
-      {body}
-    </Result>
+  const result = (texts: ResultTexts, tone: 'success' | 'warning', body: ReactNode, art = '', dock: ReactNode = null) => (
+    <>
+      <Result where={t.where} texts={texts} tone={tone} art={art}>
+        {body}
+      </Result>
+      {dock}
+    </>
   );
 
   return (
@@ -86,11 +91,23 @@ export function WaitlistLinkPage(props: WaitlistLinkPageProps) {
           </div>
         </section>
       ) : null}
-      {view === 'confirmed' ? result(t.confirmed, 'success', links('features')) : null}
-      {view === 'left' ? result(t.left, 'success', links('home'), 'vazio') : null}
+      {view === 'confirmed' ? result(t.confirmed, 'success', null, '', links('features')) : null}
+      {view === 'left' ? result(t.left, 'success', null, 'vazio', links('home')) : null}
       {view === 'launched' ? result(t.launched, 'success', props.getApp) : null}
       {view === 'expired'
-        ? result(t.expired, 'warning', <WaitlistSignup locale={props.locale} policyHref={props.policyHref} idPrefix="wl-again" ariaLabel={t.againLabel} {...(props.onJoined ? { onJoined: props.onJoined } : {})} />, 'tracejado')
+        ? result(
+            t.expired,
+            'warning',
+            <WaitlistSignup locale={props.locale} policyHref={props.policyHref} idPrefix="wl-again" ariaLabel={t.againLabel} submitInDock onJoined={() => { setAgainSent(true); props.onJoined?.(); }} />,
+            'tracejado',
+            againSent ? null : (
+              <div className="mfp-action-dock lp-action-dock">
+                <button type="submit" form={waitlistFormId('wl-again')} className="mfp-button mfp-button--primary mfp-button--lg">
+                  {WAITLIST_TEXTS[props.locale].submit}
+                </button>
+              </div>
+            ),
+          )
         : null}
       {view === 'error' ? (
         <section className="lp-wrap lp-wl">

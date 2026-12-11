@@ -265,7 +265,7 @@
                 <input class="mfp-field__input" id="wl-email-1" name="email" type="email" autocomplete="email" inputmode="email" placeholder="{{t.wl.ph}}" aria-describedby="wl-help-1">
                 <button type="submit" class="mfp-button mfp-button--primary mfp-button--lg">{{t.wl.submit}}</button>
               </div>
-              <p class="mfp-field__help" id="wl-help-1">{{t.wl.help}}</p>
+              <p class="mfp-field__help" id="wl-help-1">{{t.wl.help}} <a class="mfp-link" href="../LandingPrivacidade/LandingPrivacidade.dc.html#waitlist">{{t.wl.policy}}</a></p>
             </div>
           </form>
         </sc-if>
@@ -446,7 +446,7 @@
                 <input class="mfp-field__input" id="wl-email-2" name="email" type="email" autocomplete="email" inputmode="email" placeholder="{{t.wl.ph}}" aria-describedby="wl-help-2">
                 <button type="submit" class="mfp-button mfp-button--primary mfp-button--lg">{{t.wl.submit}}</button>
               </div>
-              <p class="mfp-field__help" id="wl-help-2">{{t.wl.help}}</p>
+              <p class="mfp-field__help" id="wl-help-2">{{t.wl.help}} <a class="mfp-link" href="../LandingPrivacidade/LandingPrivacidade.dc.html#waitlist">{{t.wl.policy}}</a></p>
             </div>
           </form>
         </sc-if>
@@ -488,7 +488,7 @@
           <ul class="mfp-site-footer__list"><sc-for list="{{c.langs}}" as="l"><li><button type="button" class="mfp-site-footer__link" lang="{{l.code}}" aria-current="{{l.current}}" onClick="{{l.pick}}">{{l.label}}</button></li></sc-for></ul>
         </nav>
       </div>
-      <p class="mfp-site-footer__legal">{{c.legal}}</p>
+      <p class="mfp-site-footer__legal">{{c.legal}} {{c.contact}}: <a class="mfp-site-footer__link" href="mailto:support@my-family-pal.com">support@my-family-pal.com</a></p>
     </div>
   </footer>
   </div>
@@ -610,7 +610,7 @@ class Component extends DCLogic {
       fProduct: 'Product', fLegal: 'Legal', fLang: 'Language', fCookies: 'Cookie preferences',
       product: [['inicio', 'Home'], ['recursos', 'Features'], ['app', 'Open the web app']],
       legalLinks: [['privacidade', 'Privacy Policy'], ['termos', 'Terms of Use'], ['excluir', 'Delete your account']],
-      legal: '© 2026 My Family Pal. My Family Pal helps families organize; it does not give medical or nutrition advice.',
+      legal: '© 2026 My Family Pal. My Family Pal helps families organize; it does not give medical or nutrition advice.', contact: 'Contact',
       k: { aria: 'Cookie consent', title: 'Cookies and usage analytics', body: 'We use Google Analytics to understand how the site is used and improve it. We only turn it on if you accept. Learn more in the', policy: 'Privacy Policy',
         decline: 'Decline', prefs: 'Customize', save: 'Save choices', accept: 'Accept', prefsAria: 'Cookie categories',
         panelTitle: 'Cookie preferences', close: 'Close without saving', cancel: 'Cancel', currentLabel: 'Your current choice:',
@@ -625,7 +625,7 @@ class Component extends DCLogic {
       fProduct: 'Produto', fLegal: 'Legal', fLang: 'Idioma', fCookies: 'Preferências de cookies',
       product: [['inicio', 'Início'], ['recursos', 'Recursos'], ['app', 'Abrir no navegador']],
       legalLinks: [['privacidade', 'Política de privacidade'], ['termos', 'Termos de uso'], ['excluir', 'Excluir sua conta']],
-      legal: '© 2026 My Family Pal. O My Family Pal ajuda a família a se organizar; não faz orientação médica nem nutricional.',
+      legal: '© 2026 My Family Pal. O My Family Pal ajuda a família a se organizar; não faz orientação médica nem nutricional.', contact: 'Contato',
       k: { aria: 'Consentimento de cookies', title: 'Cookies e análise de uso', body: 'Usamos o Google Analytics para entender como o site é usado e melhorá-lo. Só ativamos se você aceitar. Saiba mais na', policy: 'Política de privacidade',
         decline: 'Recusar', prefs: 'Personalizar', save: 'Salvar escolhas', accept: 'Aceitar', prefsAria: 'Categorias de cookies',
         panelTitle: 'Preferências de cookies', close: 'Fechar sem salvar', cancel: 'Cancelar', currentLabel: 'Sua escolha atual:',
@@ -641,7 +641,7 @@ class Component extends DCLogic {
       menuOpen: String(menuOpen), menuIsOpen: menuOpen, menuClosed: !menuOpen, menuIcon: menuOpen ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16',
       toggleMenu: () => this.setState({ menu: !menuOpen }),
       switchLang: setLang(en ? 'pt' : 'en'),
-      langs: [['en', 'English', 'en-US'], ['pt', 'Português (Brasil)', 'pt-BR']].map(([id, label, code]) => ({ label, code, current: String(id === lang), pick: setLang(id) })),
+      langs: [['en', 'English (US)', 'en-US'], ['pt', 'Português (Brasil)', 'pt-BR']].map(([id, label, code]) => ({ label, code, current: String(id === lang), pick: setLang(id) })),
       consentOpen, consentPrefs: consentOpen && !!st.prefs, consentNoPrefs: consentOpen && !st.prefs,
       openConsent: () => this.setState({ consent: true, prefs: false, panel: false }),
       closeConsent: () => this.setState({ consent: false, prefs: false }),
@@ -671,7 +671,7 @@ class Component extends DCLogic {
       hero: { title: 'The family routine, all in one place.', lead: "Plan one weekly menu that works for everyone, keep track of each person's workouts and goals, and ask the assistant to do what you'd do on screen. Made for families with kids.", web: 'Use in your browser', note: 'Sign in with your Google account. Kids don’t need an account.', artAlt: 'Example from the menu: chicken curry for Thursday dinner, with a serving size for each person in the family.' },
       store: { playSmall: 'Get it on', appSmall: 'Download on the', playAria: 'Get My Family Pal on Google Play', appAria: 'Download My Family Pal on the App Store' },
       meal: { time: 'Thursday dinner', name: 'Chicken curry with brown rice', kcal: '620 kcal per serving', servings: [['G', 1, 'Guilherme 1.5'], ['M', 2, 'Marina 1'], ['L', 4, 'Lia 0.5']] },
-      wl: { badge: 'Coming soon to Android and iPhone', aria: 'Waitlist', label: 'Your email', ph: 'you@example.com', submit: 'Notify me', help: 'We only use it to tell you when we launch. You can leave the list anytime.', doneTitle: 'Check your email', doneBodyFor: 'We sent a confirmation link to {email}. Your sign-up counts once you open it, within 7 days.', doneBody: 'If this address isn’t on the list yet, we sent a confirmation link. Your sign-up counts once you confirm.' },
+      wl: { badge: 'Coming soon to Android and iPhone', aria: 'Waitlist', label: 'Your email', ph: 'you@example.com', submit: 'Notify me', help: 'We’ll only use your email to tell you when we launch. You can leave the list anytime. For adults only.', policy: 'How we handle the waitlist', doneTitle: 'Check your email', doneBodyFor: 'We sent a confirmation link to {email}. Your sign-up counts once you open it, within 7 days.', doneBody: 'If this address isn’t on the list yet, we sent a confirmation link. Your sign-up counts once you confirm.' },
       steps: { title: 'Get started in three steps', items: [
         ['Sign in with Google', 'No sign-up form and no new password. Create your family and give it a name.'],
         ['Invite with a link', 'Share the invite in the messaging app you already use. For kids, a name is enough: you manage their profile.'],
@@ -707,7 +707,7 @@ class Component extends DCLogic {
       hero: { title: 'A rotina da família, num só lugar.', lead: 'Planeje um cardápio da semana que sirva para todos, acompanhe os treinos e objetivos de cada um e peça ao assistente o que você faria nas telas. Feito para famílias com crianças.', web: 'Usar no navegador', note: 'Entre com sua conta Google. Crianças não precisam de conta.', artAlt: 'Exemplo do cardápio: frango ao curry no jantar de quinta, com a porção de cada pessoa da família.' },
       store: { playSmall: 'Disponível no', appSmall: 'Baixar na', playAria: 'Baixar o My Family Pal no Google Play', appAria: 'Baixar o My Family Pal na App Store' },
       meal: { time: 'Jantar de quinta', name: 'Frango ao curry com arroz integral', kcal: '620 kcal por porção', servings: [['G', 1, 'Guilherme 1,5'], ['M', 2, 'Marina 1'], ['L', 4, 'Lia 0,5']] },
-      wl: { badge: 'Em breve para Android e iPhone', aria: 'Lista de espera', label: 'Seu e-mail', ph: 'voce@exemplo.com', submit: 'Quero ser avisado', help: 'Só usamos para avisar do lançamento. Você sai da lista quando quiser.', doneTitle: 'Confira seu e-mail', doneBodyFor: 'Enviamos um link de confirmação para {email}. A inscrição vale depois que você abrir o link, em até 7 dias.', doneBody: 'Se o endereço ainda não estiver na lista, enviamos um link de confirmação. A inscrição vale depois que você confirmar.' },
+      wl: { badge: 'Em breve para Android e iPhone', aria: 'Lista de espera', label: 'Seu e-mail', ph: 'voce@exemplo.com', submit: 'Quero ser avisado', help: 'Usaremos seu e-mail só para avisar do lançamento. Você pode sair da lista quando quiser. Inscrição para pessoas adultas.', policy: 'Como tratamos a lista de espera', doneTitle: 'Confira seu e-mail', doneBodyFor: 'Enviamos um link de confirmação para {email}. A inscrição vale depois que você abrir o link, em até 7 dias.', doneBody: 'Se o endereço ainda não estiver na lista, enviamos um link de confirmação. A inscrição vale depois que você confirmar.' },
       steps: { title: 'Comece em três passos', items: [
         ['Entre com o Google', 'Sem formulário de cadastro e sem senha nova. Você cria a família e dá um nome a ela.'],
         ['Convide pelo link', 'Compartilhe o convite pelo app de mensagens que vocês já usam. Para as crianças, basta o nome: o perfil fica com você.'],

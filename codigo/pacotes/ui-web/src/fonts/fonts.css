@@ -1,4 +1,4 @@
-/* Brand fonts, self-hosted (ADR-0029): DM Sans (variable, opsz and wght) and Fraunces 600, latin subset, as the
+/* Brand fonts, self-hosted (ADR-0029): DM Sans (variable, opsz and wght) and Fraunces 600 (variable, opsz 9-144: optical sizing narrows the large titles), latin subset, as the
    approved prototypes load them. SIL Open Font License 1.1 (OFL-*.txt beside this file). */
 @font-face {
   font-family: "DM Sans";

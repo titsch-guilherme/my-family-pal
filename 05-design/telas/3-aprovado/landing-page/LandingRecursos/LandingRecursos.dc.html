@@ -215,7 +215,7 @@
                   <input class="mfp-field__input" id="wl-email-r" name="email" type="email" autocomplete="email" inputmode="email" placeholder="{{t.wl.ph}}" aria-describedby="wl-help-r">
                   <button type="submit" class="mfp-button mfp-button--primary mfp-button--lg">{{t.wl.submit}}</button>
                 </div>
-                <p class="mfp-field__help" id="wl-help-r">{{t.wl.help}}</p>
+                <p class="mfp-field__help" id="wl-help-r">{{t.wl.help}} <a class="mfp-link" href="../LandingPrivacidade/LandingPrivacidade.dc.html#waitlist">{{t.wl.policy}}</a></p>
               </div>
             </form>
           </sc-if>
@@ -257,7 +257,7 @@
           <ul class="mfp-site-footer__list"><sc-for list="{{c.langs}}" as="l"><li><button type="button" class="mfp-site-footer__link" lang="{{l.code}}" aria-current="{{l.current}}" onClick="{{l.pick}}">{{l.label}}</button></li></sc-for></ul>
         </nav>
       </div>
-      <p class="mfp-site-footer__legal">{{c.legal}}</p>
+      <p class="mfp-site-footer__legal">{{c.legal}} {{c.contact}}: <a class="mfp-site-footer__link" href="mailto:support@my-family-pal.com">support@my-family-pal.com</a></p>
     </div>
   </footer>
   </div>
@@ -345,7 +345,7 @@ class Component extends DCLogic {
       fProduct: 'Product', fLegal: 'Legal', fLang: 'Language', fCookies: 'Cookie preferences',
       product: [['inicio', 'Home'], ['recursos', 'Features'], ['app', 'Open the web app']],
       legalLinks: [['privacidade', 'Privacy Policy'], ['termos', 'Terms of Use'], ['excluir', 'Delete your account']],
-      legal: '© 2026 My Family Pal. My Family Pal helps families organize; it does not give medical or nutrition advice.',
+      legal: '© 2026 My Family Pal. My Family Pal helps families organize; it does not give medical or nutrition advice.', contact: 'Contact',
       k: { aria: 'Cookie consent', title: 'Cookies and usage analytics', body: 'We use Google Analytics to understand how the site is used and improve it. We only turn it on if you accept. Learn more in the', policy: 'Privacy Policy',
         decline: 'Decline', prefs: 'Customize', save: 'Save choices', accept: 'Accept', prefsAria: 'Cookie categories',
         necTitle: 'Necessary', necBody: 'Keep the site working and remember this choice. Always on.', anTitle: 'Analytics (Google Analytics)', anBody: 'Counts visits and pages anonymously. Off unless you turn it on.' }
@@ -357,7 +357,7 @@ class Component extends DCLogic {
       fProduct: 'Produto', fLegal: 'Legal', fLang: 'Idioma', fCookies: 'Preferências de cookies',
       product: [['inicio', 'Início'], ['recursos', 'Recursos'], ['app', 'Abrir no navegador']],
       legalLinks: [['privacidade', 'Política de privacidade'], ['termos', 'Termos de uso'], ['excluir', 'Excluir sua conta']],
-      legal: '© 2026 My Family Pal. O My Family Pal ajuda a família a se organizar; não faz orientação médica nem nutricional.',
+      legal: '© 2026 My Family Pal. O My Family Pal ajuda a família a se organizar; não faz orientação médica nem nutricional.', contact: 'Contato',
       k: { aria: 'Consentimento de cookies', title: 'Cookies e análise de uso', body: 'Usamos o Google Analytics para entender como o site é usado e melhorá-lo. Só ativamos se você aceitar. Saiba mais na', policy: 'Política de privacidade',
         decline: 'Recusar', prefs: 'Personalizar', save: 'Salvar escolhas', accept: 'Aceitar', prefsAria: 'Categorias de cookies',
         necTitle: 'Necessários', necBody: 'Mantêm o site funcionando e guardam esta escolha. Sempre ativos.', anTitle: 'Análise (Google Analytics)', anBody: 'Conta visitas e páginas de forma anônima. Desligado, a menos que você ative.' }
@@ -370,7 +370,7 @@ class Component extends DCLogic {
       menuOpen: String(menuOpen), menuIsOpen: menuOpen, menuClosed: !menuOpen, menuIcon: menuOpen ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16',
       toggleMenu: () => this.setState({ menu: !menuOpen }),
       switchLang: setLang(en ? 'pt' : 'en'),
-      langs: [['en', 'English', 'en-US'], ['pt', 'Português (Brasil)', 'pt-BR']].map(([id, label, code]) => ({ label, code, current: String(id === lang), pick: setLang(id) })),
+      langs: [['en', 'English (US)', 'en-US'], ['pt', 'Português (Brasil)', 'pt-BR']].map(([id, label, code]) => ({ label, code, current: String(id === lang), pick: setLang(id) })),
       consentOpen, consentPrefs: consentOpen && !!st.prefs, consentNoPrefs: consentOpen && !st.prefs,
       openConsent: () => this.setState({ consent: true, prefs: false }),
       closeConsent: () => this.setState({ consent: false, prefs: false }),
@@ -395,17 +395,20 @@ class Component extends DCLogic {
         ['Weekly family menu', 'Breakfast, lunch, dinner and snacks for the week, with each person’s serving size.'],
         ['Family recipes', 'Save the recipes you cook. The menu uses them first.'],
         ['Food catalog', 'Search foods or scan a barcode. The base catalog starts with US foods.'],
-        ['Macro goals per person', 'Protein, carbs and fat goals for each person, set by an adult for the kids.']]),
+        ['Macro goals per person', 'Protein, carbs and fat goals for each person, set by an adult for the kids.'],
+        ['Organizes, doesn’t prescribe', 'My Family Pal helps you plan and track. It doesn’t prescribe diets or replace a nutrition professional.']]),
         s: { time: 'Thursday dinner', name: 'Chicken curry with brown rice', kcal: '620 kcal per serving', legend: [['proteina', 'Protein 34%'], ['carboidrato', 'Carbs 38%'], ['gordura', 'Fat 28%']], servings: [['G', 1, 'Guilherme 1.5'], ['M', 2, 'Marina 1'], ['L', 4, 'Lia 0.5']] } },
       health: { id: 'health-and-fitness', title: 'Health and fitness', lead: 'A place for each adult’s workouts and goals, tied to the family routine.', items: kv([
         ['Workouts', 'Build workouts for yourself or for another adult in the family.'],
         ['Goals', 'Set a target, like a weight or a measurement, and a date if you want one.'],
-        ['Progress', 'Log weight and measurements in seconds, on screen or by chat. No guilt, no pressure.']]),
+        ['Progress', 'Log weight and measurements in seconds, on screen or by chat. No guilt, no pressure.'],
+        ['Tracks, doesn’t diagnose', 'The app doesn’t diagnose, prescribe medication or replace health professionals.']]),
         s: [bar('Marina’s goal', 62, '62% done', '2.4 lb to go'), bar('Workouts this week', 75, '3 of 4', 'Workout A next')] },
       ai: { id: 'assistant', title: 'Assistant', lead: 'Ask in your own words. The assistant knows your family’s data and can do what you’d do on screen.', items: kv([
         ['Same permissions as you', 'It can only do what you’re allowed to do in the family. Never more.'],
         ['Confirms before changing data', 'Saving, swapping or deleting needs a tap on Confirm. Nothing changes on its own.'],
-        ['Shows its work', 'Every answer says what changed and where, so you can open it and check.']]),
+        ['Shows its work', 'Every answer says what changed and where, so you can open it and check.'],
+        ['Never messages anyone for you', 'It doesn’t send emails or messages on any channel by itself.']]),
         s: ['Swap Wednesday’s dinner for something lighter', 'Log Workout A for me today'], reply: 'Ready to swap it for vegetable soup. Confirm to save the change.' },
       fam: { id: 'family', title: 'Family and invites', lead: 'Bring everyone in with a link. Kids don’t need an account.', items: kv([
         ['Invite with a link', 'Share it in any messaging app. It works once and expires after 7 days.'],
@@ -421,17 +424,20 @@ class Component extends DCLogic {
         ['Cardápio semanal da família', 'Café, almoço, jantar e lanches da semana, com a porção de cada pessoa.'],
         ['Receitas da família', 'Guarde as receitas que vocês fazem. O cardápio usa essas primeiro.'],
         ['Catálogo de alimentos', 'Busque alimentos ou leia o código de barras. O catálogo base começa com alimentos dos EUA.'],
-        ['Metas de macros por pessoa', 'Proteína, carboidrato e gordura de cada um; as das crianças são definidas por um adulto.']]),
+        ['Metas de macros por pessoa', 'Proteína, carboidrato e gordura de cada um; as das crianças são definidas por um adulto.'],
+        ['Organiza, não prescreve', 'O My Family Pal ajuda a planejar e acompanhar. Não prescreve dieta nem substitui um profissional de nutrição.']]),
         s: { time: 'Jantar de quinta', name: 'Frango ao curry com arroz integral', kcal: '620 kcal por porção', legend: [['proteina', 'Proteína 34%'], ['carboidrato', 'Carboidrato 38%'], ['gordura', 'Gordura 28%']], servings: [['G', 1, 'Guilherme 1,5'], ['M', 2, 'Marina 1'], ['L', 4, 'Lia 0,5']] } },
       health: { id: 'health-and-fitness', title: 'Saúde e exercícios', lead: 'Um lugar para os treinos e objetivos de cada adulto, ligado à rotina da casa.', items: kv([
         ['Treinos', 'Monte treinos para você ou para outro adulto da família.'],
         ['Objetivos', 'Defina um alvo, como um peso ou uma medida, e uma data se quiser.'],
-        ['Progresso', 'Registre peso e medidas em segundos, na tela ou por conversa. Sem culpa e sem pressão.']]),
+        ['Progresso', 'Registre peso e medidas em segundos, na tela ou por conversa. Sem culpa e sem pressão.'],
+        ['Acompanha, não diagnostica', 'O app não diagnostica, não prescreve remédio e não substitui profissionais de saúde.']]),
         s: [bar('Objetivo de Marina', 62, '62% concluído', 'faltam 1,1 kg'), bar('Treinos da semana', 75, '3 de 4', 'próximo: Treino A')] },
       ai: { id: 'assistant', title: 'Assistente', lead: 'Peça com suas palavras. O assistente conhece os dados da família e faz o que você faria nas telas.', items: kv([
         ['As mesmas permissões que você', 'Ele só faz o que você pode fazer na família. Nunca mais do que isso.'],
         ['Confirma antes de mudar dados', 'Salvar, trocar ou apagar pede um toque em Confirmar. Nada muda sozinho.'],
-        ['Mostra o que fez', 'Cada resposta diz o que mudou e onde, para você abrir e conferir.']]),
+        ['Mostra o que fez', 'Cada resposta diz o que mudou e onde, para você abrir e conferir.'],
+        ['Não manda mensagens por você', 'Ele não envia e-mails nem mensagens por canal nenhum por conta própria.']]),
         s: ['Troque o jantar de quarta por algo mais leve', 'Registre o Treino A de hoje para mim'], reply: 'Posso trocar por sopa de legumes. Confirme para salvar a mudança.' },
       fam: { id: 'family', title: 'Família e convites', lead: 'Traga todo mundo com um link. Crianças não precisam de conta.', items: kv([
         ['Convite por link', 'Compartilhe por qualquer app de mensagens. Vale uma vez e expira em 7 dias.'],
@@ -445,8 +451,8 @@ class Component extends DCLogic {
     T.food.s.servings = T.food.s.servings.map(([init, tone, label]) => ({ init, avatar: av(tone), label }));
     T.fam.s = T.fam.s.map(([init, tone, name, meta, b, chip]) => ({ init, avatar: av(tone), name, meta, badge: 'mfp-badge mfp-badge--' + b, chip }));
     T.wl = en
-      ? { aria: 'Waitlist', label: 'Your email', ph: 'you@example.com', submit: 'Notify me', help: 'We only use it to tell you when we launch. You can leave the list anytime.', doneTitle: 'Check your email', doneBody: 'If this address isn’t on the list yet, we sent a confirmation link. Your sign-up counts once you confirm.' }
-      : { aria: 'Lista de espera', label: 'Seu e-mail', ph: 'voce@exemplo.com', submit: 'Quero ser avisado', help: 'Só usamos para avisar do lançamento. Você sai da lista quando quiser.', doneTitle: 'Confira seu e-mail', doneBody: 'Se o endereço ainda não estiver na lista, enviamos um link de confirmação. A inscrição vale depois que você confirmar.' };
+      ? { aria: 'Waitlist', label: 'Your email', ph: 'you@example.com', submit: 'Notify me', help: 'We’ll only use your email to tell you when we launch. You can leave the list anytime. For adults only.', policy: 'How we handle the waitlist', doneTitle: 'Check your email', doneBody: 'If this address isn’t on the list yet, we sent a confirmation link. Your sign-up counts once you confirm.' }
+      : { aria: 'Lista de espera', label: 'Seu e-mail', ph: 'voce@exemplo.com', submit: 'Quero ser avisado', help: 'Usaremos seu e-mail só para avisar do lançamento. Você pode sair da lista quando quiser. Inscrição para pessoas adultas.', policy: 'Como tratamos a lista de espera', doneTitle: 'Confira seu e-mail', doneBody: 'Se o endereço ainda não estiver na lista, enviamos um link de confirmação. A inscrição vale depois que você confirmar.' };
     const PRE = state !== 'lojas'; // modo lista de espera: estado de lançamento da landing
     return {
       ...common, t: T, live: !PRE, prelaunch: PRE, finalId: PRE ? 'waitlist' : 'get-the-app',
