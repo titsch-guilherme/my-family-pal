@@ -22,6 +22,7 @@ Junta numa ordem só o que as threads do módulo 01 fizeram em quatro rodadas. O
 ## Implementar
 
 - **Design system primeiro.** Para cada componente que a tela usa, confira a spec da plataforma (`11-especificacoes/00-design-system/<Componente>/<plataforma>.md`) e **todas** as props do componente em `05-design/design-system/componentes/3-aprovado/<Componente>`. Corrigir o componente compartilhado conserta todas as telas.
+- **Mapa da tela na spec:** a seção "Interface" da spec traz os blocos e variantes do protótipo com o nome na sua stack e se já existem (o que "falta" vai antes, no design system), as medidas próprias da tela e as capturas esperadas; a spec de cada componente traz as medidas dele. Rode `especificacao.py gerar <modulo>` se a spec ainda não tem essas seções.
 - **Medidas do protótipo**, não do olho: espaçamentos, alturas de linha, ancoragem e larguras vêm de `proto.css`, `mfp-components.css` e `tokens.css`. Margens contam a partir da borda da tela (DEC-006c).
 - **Todos os estados e tamanhos** da tela (`?state=`, `?size=` compact, medium, expanded, large), claro e escuro.
 - **Textos só do catálogo** (`01-requisitos-funcionais/_artefatos/catalogo-de-textos`): falta chave → acrescente no JSON e rode `catalogo_de_textos.py gerar` e `verificar`. Nunca texto fixo no código; nunca edite arquivo gerado.
