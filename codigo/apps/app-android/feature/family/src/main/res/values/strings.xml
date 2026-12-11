@@ -22,7 +22,7 @@
     <string name="family_rename_title">Family name</string>
     <string name="family_rename_help">Everyone in the family sees it, and so do the next invites.</string>
     <string name="family_choose_member">Choose a member</string>
-    <string name="family_choose_member_body">Their profile shows up here, next to the list.</string>
+    <string name="family_choose_member_body">Their profile shows up here.</string>
     <string name="family_load_error">Couldn\'t load the members</string>
     <string name="family_no_access">You don\'t have access to this family</string>
     <string name="family_meta_adult">Google account · %1$s</string>

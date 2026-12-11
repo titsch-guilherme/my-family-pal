@@ -1212,11 +1212,18 @@
       ]
     },
     "family.chooseMemberBody": {
-      "en-US": "Their profile shows up here, next to the list.",
-      "pt-BR": "O perfil aparece aqui, ao lado da lista.",
+      "en-US": "Their profile shows up here.",
+      "pt-BR": "O perfil aparece aqui.",
       "destinos": [
         "android:family",
         "ios:family",
+        "web:family"
+      ]
+    },
+    "family.chooseMemberBodyWide": {
+      "en-US": "Their profile shows up here, next to the list.",
+      "pt-BR": "O perfil aparece aqui, ao lado da lista.",
+      "destinos": [
         "web:family"
       ]
     },

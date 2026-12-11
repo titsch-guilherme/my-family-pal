@@ -184,7 +184,7 @@ export function FamilyPage() {
               {listBody}
             </section>
             <section className="mfp-list-detail__detail">
-              {detail ? <Outlet /> : <EmptyState illustration={<PeopleIcon />} title={t.family.chooseMember} body={t.family.chooseMemberBody} />}
+              {detail ? <Outlet /> : <EmptyState illustration={<PeopleIcon />} title={t.family.chooseMember} body={t.family.chooseMemberBodyWide} />}
             </section>
           </div>
         </div>

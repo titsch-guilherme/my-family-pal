@@ -28,7 +28,7 @@ enum T {
     static var familyRenameTitle: String { pick("Nome da família", "Family name") }
     static var familyRenameHelp: String { pick("Aparece para todos os membros e nos próximos convites.", "Everyone in the family sees it, and so do the next invites.") }
     static var familyChooseMember: String { pick("Escolha um membro", "Choose a member") }
-    static var familyChooseMemberBody: String { pick("O perfil aparece aqui, ao lado da lista.", "Their profile shows up here, next to the list.") }
+    static var familyChooseMemberBody: String { pick("O perfil aparece aqui.", "Their profile shows up here.") }
     static var familyLoadError: String { pick("Não foi possível carregar os membros", "Couldn't load the members") }
     static var familyNoAccess: String { pick("Você não tem acesso a esta família", "You don't have access to this family") }
     static func familyMetaAdult(_ role: String) -> String { pick("Conta Google · \(role)", "Google account · \(role)") }
