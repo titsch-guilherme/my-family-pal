@@ -8,6 +8,7 @@ import {
   Dialog,
   IconButton,
   ListItem,
+  ListItemIcon,
   NavigationRail,
   ProgressBar,
   Sheet,
@@ -53,6 +54,18 @@ describe('Badge, IconButton, ProgressBar', () => {
 });
 
 describe('ListItem', () => {
+  it('ListItemIcon: caixa de 44 px neutra, do módulo ou danger (linha destrutiva)', () => {
+    render(
+      <>
+        <ListItemIcon module="saude">a</ListItemIcon>
+        <ListItemIcon tone="danger">b</ListItemIcon>
+      </>,
+    );
+    const [saude, danger] = [screen.getByText('a'), screen.getByText('b')];
+    expect(saude.className).toBe('mfp-list-item__icon mfp-list-item__icon--saude');
+    expect(danger.style.background).toBe('var(--mfp-danger-bg)');
+    expect(danger.style.color).toBe('var(--mfp-danger-fg)');
+  });
   it('uma única ação por linha, com título, meta, selo e chevron', () => {
     const onClick = vi.fn();
     render(<ListItem as="button" title="Pedro" meta="Convite enviado" trailing={<Badge>Pendente</Badge>} chevron onClick={onClick} />);
