@@ -140,7 +140,7 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
 
     fun create() {
         val s = (_state.value as? Load.Ready)?.value ?: return
-        effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseCreate(name = s.query.trim().ifEmpty { null })))
+        effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseCreate(name = s.query.trim().ifEmpty { null }, workoutId = s.workout?.id)))
     }
 
     /**
@@ -266,20 +266,24 @@ data class ExerciseForm(
 )
 
 @HiltViewModel
-class ExerciseCreateViewModel @Inject constructor(private val exercises: ExerciseUseCases) : ViewModel() {
+class ExerciseCreateViewModel @Inject constructor(private val exercises: ExerciseUseCases, private val workouts: WorkoutUseCases) : ViewModel() {
     private val _state = MutableStateFlow(ExerciseForm())
     val state: StateFlow<ExerciseForm> = _state
     private val effects = Channel<HealthEffect>(Channel.BUFFERED)
     val effect = effects.receiveAsFlow()
 
-    fun load(name: String?, copyOf: String?) {
+    fun load(name: String?, copyOf: String?, workoutId: String? = null) {
         viewModelScope.launch {
             val data = (exercises.library(null) as? MfpResult.Success)?.value ?: return@launch
             val vocabulary = data.catalog.vocabulary
             val source = copyOf?.let { id -> data.catalog.exercises.firstOrNull { it.id == id } }
             // The four groups most used as primary in the library, then "Mais…" for the whole list.
-            val frequent = data.catalog.exercises.flatMap { it.primaryMuscles }.groupingBy { it }.eachCount()
+            val byLibrary = data.catalog.exercises.flatMap { it.primaryMuscles }.groupingBy { it }.eachCount()
                 .entries.sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { vocabulary.muscles.keys.indexOf(it.key) }).map { it.key }
+            // Created from a workout's library (Pernas 1): its muscles first, in the library's order.
+            val fromWorkout = workoutId?.let { (workouts.workout(it) as? MfpResult.Success)?.value }?.exercises.orEmpty()
+                .flatMap { it.primaryMuscles }.toSet().let { used -> vocabulary.muscles.keys.filter { it in used } }
+            val frequent = (fromWorkout + byLibrary).distinct()
             val base = ExerciseForm(
                 name = name.orEmpty(),
                 vocabulary = vocabulary,

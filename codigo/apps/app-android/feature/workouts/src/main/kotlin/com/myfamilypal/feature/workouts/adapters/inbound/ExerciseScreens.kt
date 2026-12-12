@@ -579,7 +579,7 @@ private fun LineChart(values: List<Double>, modifier: Modifier) {
 fun ExerciseCreateRoute(route: MfpRoute.ExerciseCreate, viewModel: ExerciseCreateViewModel = hiltViewModel()) {
     val f by viewModel.state.collectAsStateWithLifecycle()
     CollectHealthEffects(viewModel.effect)
-    LaunchedEffect(route) { viewModel.load(route.name, route.copyOf) }
+    LaunchedEffect(route) { viewModel.load(route.name, route.copyOf, route.workoutId) }
     val v = f.vocabulary
     HealthFrame(
         title = stringResource(if (f.editingId != null) R.string.exercises_edit_title else R.string.exercises_create_title),

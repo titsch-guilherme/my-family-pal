@@ -35,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
@@ -636,7 +637,7 @@ private fun CopyDialog(o: PlanOverlay.Copy, ui: PlanUi, vm: WorkoutsPlanViewMode
                 val role = stringResource(if (m.dependent) R.string.workouts_copy_role_dependent else R.string.workouts_copy_role_adult)
                 val effect = stringResource(if (m.dependent) R.string.workouts_copy_blank_weights else R.string.workouts_copy_replaces_plan)
                 Row(
-                    Modifier.fillMaxWidth().background(c.bgSurface, shape).border(if (selected) 1.5.dp else 1.dp, if (selected) c.actionPrimaryBg else c.borderDefault, shape)
+                    Modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape)
                         .selectable(selected, role = Role.RadioButton, onClick = { vm.chooseCopyTarget(m.id) }).padding(horizontal = 12.dp, vertical = 10.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -646,7 +647,7 @@ private fun CopyDialog(o: PlanOverlay.Copy, ui: PlanUi, vm: WorkoutsPlanViewMode
                         Text(m.name, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp))
                         Text(stringResource(R.string.health_join_dot, role, effect), style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
                     }
-                    RadioButton(selected, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = c.actionPrimaryBg, unselectedColor = c.borderControl))
+                    RadioButton(selected, onClick = null, modifier = Modifier.scale(0.7f), colors = RadioButtonDefaults.colors(selectedColor = c.actionPrimaryBg, unselectedColor = c.borderControl))
                 }
             }
         }
