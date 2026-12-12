@@ -89,7 +89,7 @@
     <string name="exercises_duplicate_help">Library exercises can\'t be edited or deleted. The copy gets the “Family” badge and can be adjusted.</string>
     <string name="exercises_last_time">Your last session</string>
     <string name="exercises_estimated1rm">Estimated 1RM: %1$s</string>
-    <string name="exercises_view_history_records">View history and PRs</string>
+    <string name="exercises_view_history_records">View history</string>
     <string name="exercises_muscles">Muscles</string>
     <string name="exercises_primary_list">Primary: %1$s</string>
     <string name="exercises_secondary_list">Secondary: %1$s</string>
@@ -137,6 +137,8 @@
     <string name="workouts_plan_actions">Plan actions</string>
     <string name="workouts_plan_by_structure">Rotation</string>
     <string name="workouts_plan_by_weekday">Weekly</string>
+    <string name="workouts_plan_model">Plan model</string>
+    <string name="workouts_week_label">Plan week</string>
     <string name="workouts_cycle_summary">%1$s-day cycle · %2$s, %3$s</string>
     <string name="workouts_count_workouts">%1$s workouts</string>
     <string name="workouts_count_workouts_one">%1$s workout</string>
@@ -218,6 +220,11 @@
     <string name="workouts_conflict_body">%1$s. Pick up where you left off, or discard it and start %2$s?</string>
     <string name="workouts_discard_and_start">Discard and start new</string>
     <string name="workouts_continue_session">Resume workout</string>
+    <string name="workouts_edit_workout">Edit workout</string>
+    <string name="workouts_delete_workout">Delete workout</string>
+    <string name="workouts_delete_title">Delete “%1$s”?</string>
+    <string name="workouts_delete_workout_body">It leaves the plan. Sessions already logged stay.</string>
+    <string name="workouts_workout_actions">Workout actions</string>
 
     <string name="session_member_workout">%1$s\'s workout</string>
     <string name="session_logged_by_you">logged by you</string>
@@ -230,6 +237,7 @@
     <string name="session_step_item_done">Exercise %1$s of %2$s: %3$s (done)</string>
     <string name="session_step">Exercise %1$s of %2$s</string>
     <string name="session_skipped">Skipped: %1$s</string>
+    <string name="session_step_item_skipped">Exercise %1$s of %2$s: %3$s (skipped)</string>
     <string name="session_sets_done">%1$s of %2$s</string>
     <string name="session_superset_banner">Superset · %1$s of %2$s: %3$s → %4$s. Rest starts after %4$s and adds up both: %5$s.</string>
     <string name="session_free_body">This workout starts empty. Add exercises in the order you\'ll do them; sets are prefilled with your last weight for each.</string>
@@ -256,9 +264,12 @@
     <string name="session_set_of_total">Set %1$s of %2$s</string>
     <string name="session_rest_remaining">Rest: %1$s</string>
     <string name="session_rest_done_notification">Rest\'s over: set %1$s of %2$s</string>
+    <string name="session_edit_set_n">Fix set %1$s</string>
+    <string name="session_set_removed">Set %1$s removed.</string>
     <string name="session_swap_today">Swap for today only</string>
     <string name="session_swap_today_help">The workout doesn\'t change unless you choose to when saving</string>
     <string name="session_add_after">Add exercise after this one</string>
+    <string name="session_add_after_help">It goes after %1$s, with 3 sets. The workout doesn\'t change unless you choose to when saving.</string>
     <string name="session_skip_exercise">Skip exercise</string>
     <string name="session_view_history">View history</string>
     <string name="session_finish">Finish workout</string>
@@ -271,12 +282,13 @@
     <string name="session_notify_body">Even with the app closed, your phone vibrates and shows “%1$s”. You can change this later in Settings.</string>
     <string name="session_resume_title">You left a workout open</string>
     <string name="session_resume_body">%1$s, %2$s. You logged %3$s of %4$s sets. Finish with what you logged, or discard it?</string>
+    <string name="session_today_at">today at %1$s</string>
     <string name="session_yesterday_at">yesterday at %1$s</string>
     <string name="session_finish_with_logged">Finish with what\'s logged</string>
     <string name="session_not_synced">Not synced</string>
 
     <string name="summary_back_to_workout">Back to workout</string>
-    <string name="summary_offline">Workout saved on this device. We\'ll upload it when you\'re back online; until then it shows as “%1$s”.</string>
+    <string name="summary_offline">Session saved on this device. We\'ll upload it when you\'re back online; until then it shows as “%1$s”.</string>
     <string name="summary_title">Workout complete</string>
     <string name="summary_subtitle">Nice work, %1$s. You set %2$s today.</string>
     <string name="summary_subtitle_no_records">Nice work, %1$s.</string>
@@ -293,6 +305,7 @@
     <string name="summary_col1rm">Est. 1RM</string>
     <string name="summary_one_rm_over_reps">— (over %1$s reps)</string>
     <string name="summary_swapped_today">Swapped today: the workout has “%1$s”</string>
+    <string name="summary_muscles_none">no muscles worked</string>
     <string name="summary_view_others">View the other %1$s exercises</string>
     <string name="summary_before_save">Before saving</string>
     <string name="summary_note_label">Workout note</string>
@@ -309,6 +322,12 @@
     <string name="summary_discard_title">Discard this workout?</string>
     <string name="summary_discard_body">Nothing you logged today will be saved, and your plan stays on %1$s.</string>
     <string name="summary_saved">Workout saved. Up next: %1$s.</string>
+    <string name="summary_saved_plain">Workout saved.</string>
+    <string name="summary_save_as_new">Save as a new workout</string>
+    <string name="summary_save_as_new_help">It\'s added to your workouts with today\'s exercises and sets</string>
+
+    <string name="session_channel_ongoing">Workout in progress</string>
+    <string name="session_channel_rest">Workout rest</string>
 
     <string name="nav_workouts_section">Workouts</string>
     <string name="nav_measurements">Measurements</string>

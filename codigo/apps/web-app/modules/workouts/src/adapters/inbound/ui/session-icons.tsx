@@ -1,0 +1,33 @@
+// Icons of the guided session screens (stroke paths of the approved prototypes ExecucaoTreino and ResumoTreino).
+
+import type { Equipment, LogType } from '../../../domain/workouts.ts';
+
+export const ICON = {
+  back: 'M15 6l-6 6 6 6',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  clock: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
+  chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  note: 'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3',
+  swap: 'M4 8h13l-3-3M20 16H7l3 3',
+  plus: 'M12 5v14M5 12h14',
+  skip: 'M6 6l8 6-8 6zM18 6v12',
+  check: 'M5 12.5l4.5 4.5L19 7',
+  bell: 'M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4',
+  person: 'M12 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M12 8.5v6.5M7.5 11h9M9 21l3-6 3 6',
+  dumbbell: 'M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11',
+  barbell: 'M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19',
+  offline: 'M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18',
+  trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+} as const;
+
+export function Icon({ d, className }: { readonly d: string; readonly className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
+/** Drawing of the exercise in the header: a person for body weight, a barbell, or dumbbells. */
+export const artOf = (equipment: Equipment, logType: LogType): string =>
+  logType === 'reps' || equipment === 'bodyweight' ? ICON.person : equipment === 'barbell' ? ICON.barbell : ICON.dumbbell;

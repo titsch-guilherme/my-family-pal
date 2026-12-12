@@ -1,0 +1,140 @@
+package com.myfamilypal.feature.goals.domain
+
+import java.time.Instant
+import java.time.LocalDate
+
+// Goals and progress of the health module (RF-SAU-OBJETIVO-*, RF-SAU-PROGRESSO-*). Values are stored in SI units.
+
+enum class MemberKind { Adult, Dependent }
+
+/** A family member as the health service sees them: who can see and change whose goals (RN-SAU-OBJETIVO-008). */
+data class HealthMember(
+    val id: String,
+    val name: String,
+    val initial: String,
+    val tone: Int,
+    val kind: MemberKind,
+    val hasAccount: Boolean = kind == MemberKind.Adult,
+    val guardianIds: Set<String> = emptySet(),
+    /** Only for the body-fat estimate; asked in the assessment when missing (RN-SAU-PROGRESSO-010). */
+    val sex: Sex? = null,
+    val birthDate: LocalDate? = null,
+)
+
+/** What a goal or a progress entry measures: a catalog measure (ART-MEDIDAS) or a free performance measure. */
+sealed interface Metric {
+    val key: String
+    val unitSymbol: String
+}
+
+data class CatalogMetric(val measureId: String) : Metric {
+    val measure: Measure get() = requireNotNull(MeasureCatalog.measure(measureId)) { "unknown measure $measureId" }
+    override val key: String get() = measureId
+    override val unitSymbol: String get() = measure.unit.symbol
+}
+
+/** Free name and unit (RN-SAU-OBJETIVO-002): "Nadar 1.500 m" in min, "Nado contínuo" in m. */
+data class PerformanceMetric(val name: String, val unit: String) : Metric {
+    override val key: String get() = "performance:$name"
+    override val unitSymbol: String get() = unit
+}
+
+enum class GoalType { BodyWeight, BodyMeasure, Performance }
+
+enum class GoalStatus { Active, Completed, Archived }
+
+enum class Direction { Decrease, Increase }
+
+data class Goal(
+    val id: String,
+    val memberId: String,
+    val type: GoalType,
+    val metric: Metric,
+    val title: String,
+    val initialValue: Double,
+    val initialDate: LocalDate,
+    val initialEntryId: String,
+    val target: Double,
+    val deadline: LocalDate? = null,
+    val status: GoalStatus = GoalStatus.Active,
+    /** Completed or archived on, with the value of that day (the card of a closed goal does not move). */
+    val closedOn: LocalDate? = null,
+    val closedValue: Double? = null,
+)
+
+enum class EntrySource { Manual, EstimatedFromSkinfolds }
+
+data class ProgressEntry(
+    val id: String,
+    val memberId: String,
+    val metric: Metric,
+    val value: Double,
+    val date: LocalDate,
+    val authorId: String,
+    val createdAt: Instant,
+    val note: String? = null,
+    val editedBy: String? = null,
+    val assessmentId: String? = null,
+    val source: EntrySource = EntrySource.Manual,
+)
+
+/** Several catalog measures on one date, free or by protocol (RN-SAU-PROGRESSO-009). */
+data class BodyAssessment(
+    val id: String,
+    val memberId: String,
+    val date: LocalDate,
+    val protocolId: String?,
+    val entryIds: List<String>,
+    val estimateEntryId: String? = null,
+)
+
+/** Everything the screens of goals and progress need from the service, for one family and one signed-in member. */
+data class HealthSnapshot(
+    val viewerId: String,
+    val today: LocalDate,
+    val now: Instant,
+    val members: List<HealthMember>,
+    val goals: List<Goal>,
+    val entries: List<ProgressEntry>,
+    val assessments: List<BodyAssessment>,
+) {
+    val viewer: HealthMember get() = members.first { it.id == viewerId }
+    fun member(id: String): HealthMember? = members.firstOrNull { it.id == id }
+    fun goal(id: String): Goal? = goals.firstOrNull { it.id == id }
+    fun entry(id: String): ProgressEntry? = entries.firstOrNull { it.id == id }
+    fun assessment(id: String): BodyAssessment? = assessments.firstOrNull { it.id == id }
+
+    /** Entries of one member and measure, newest first (date, then creation: RN-SAU-PROGRESSO-003). */
+    fun history(memberId: String, metric: Metric): List<ProgressEntry> =
+        entries.filter { it.memberId == memberId && it.metric.key == metric.key }.sortedWith(GoalRules.newestFirst)
+
+    fun goalsOf(memberId: String): List<Goal> = goals.filter { it.memberId == memberId }
+    fun activeGoals(memberId: String, metric: Metric): List<Goal> =
+        goals.filter { it.memberId == memberId && it.status == GoalStatus.Active && it.metric.key == metric.key }
+}
+
+/** The goal as the screens show it: current value, % done, what is left (RN-SAU-OBJETIVO-004). */
+data class GoalProgress(
+    val goal: Goal,
+    val current: Double,
+    val percent: Int,
+    val remaining: Double,
+    val reached: Boolean,
+    val entries: List<ProgressEntry>,
+)
+
+/** Domain error codes (MfpError.Validation / Forbidden). The UI maps each one to a catalog text. */
+object HealthErrors {
+    const val TARGET_EQUALS_INITIAL = "TARGET_EQUALS_INITIAL"
+    const val VALUE_NOT_POSITIVE = "VALUE_NOT_POSITIVE"
+    const val FUTURE_DATE = "FUTURE_DATE"
+    const val TITLE_INVALID = "TITLE_INVALID"
+    const val PAST_DEADLINE = "PAST_DEADLINE"
+    const val OUT_OF_RANGE = "OUT_OF_RANGE"
+    const val PROTOCOL_INCOMPLETE = "PROTOCOL_INCOMPLETE"
+    const val EMPTY_ASSESSMENT = "EMPTY_ASSESSMENT"
+    const val INITIAL_ENTRY = "INITIAL_ENTRY"
+    const val TYPE_IMMUTABLE = "TYPE_IMMUTABLE"
+    const val INITIAL_IMMUTABLE = "INITIAL_IMMUTABLE"
+    const val NOT_ALLOWED = "NOT_ALLOWED"
+}

@@ -1,0 +1,311 @@
+// The guided workout session (capacidade execucao-de-treino, RF-SAU-EXECUCAO-001..010): the active session as
+// QRY-GetActiveWorkoutSession returns it, plus what the screen needs from the library (log type, equipment, muscles,
+// last note, best marks), and the pure rules of logging sets, rest, supersets, volume, records and the summary.
+// Pure (R2): no React, HTTP or browser.
+
+import { estimatedOneRepMax, type Equipment, type LogType, type Muscle } from './workouts.ts';
+
+/** One set of the session: target values until it is logged, then the logged values with `completedAt`. */
+export interface SessionSet {
+  readonly reps?: number;
+  readonly loadKg?: number;
+  readonly durationSeconds?: number;
+  readonly distanceMeters?: number;
+  readonly completedAt?: string | null;
+}
+
+/** Best marks of the member before this session (QRY-ListPersonalRecords), to flag records (RN-SAU-EXERCICIO-007). */
+export interface PreviousBest {
+  readonly loadKg?: number;
+  readonly oneRmKg?: number;
+  readonly reps?: number;
+}
+
+export interface SessionExercise {
+  readonly exerciseId: string;
+  readonly exerciseName: string;
+  readonly logType: LogType;
+  readonly equipment: Equipment;
+  readonly primaryMuscles: ReadonlyArray<Muscle>;
+  readonly secondaryMuscles: ReadonlyArray<Muscle>;
+  readonly sets: ReadonlyArray<SessionSet>;
+  readonly restSeconds: number;
+  readonly supersetGroup?: number | null;
+  readonly note?: string;
+  readonly skipped?: boolean;
+  /** Swapped only for today (RF-SAU-EXECUCAO-005): the exercise of the workout. */
+  readonly swappedFrom?: { readonly exerciseId: string; readonly exerciseName: string } | null;
+  /** Added during the session (RF-SAU-EXECUCAO-005). */
+  readonly added?: boolean;
+  /** Sets added or removed during the session (RF-SAU-EXECUCAO-003). */
+  readonly setsChanged?: boolean;
+  /** Note of the last session of this exercise ("Nota da última vez", RF-SAU-EXECUCAO-006). */
+  readonly lastNote?: string | null;
+  /** Estimated 1RM shown under the name: the current estimate, or the one of the last session. */
+  readonly oneRm?: { readonly kg: number; readonly fromLastSession: boolean } | null;
+  readonly best?: PreviousBest;
+}
+
+/** Rest running between sets (kept on the device: the contract does not carry it). */
+export interface RestState {
+  /** Epoch ms when the rest ends. */
+  readonly endsAt: number;
+  readonly totalSeconds: number;
+}
+
+export interface ActiveSession {
+  readonly sessionId: string;
+  readonly memberId: string;
+  readonly workoutId: string | null;
+  readonly workoutName: string | null;
+  readonly startedAt: string;
+  readonly lastActivityAt: string;
+  readonly exercises: ReadonlyArray<SessionExercise>;
+  readonly note?: string;
+  readonly recordedBy: string;
+  /** Without activity for 6 hours (RF-SAU-EXECUCAO-009). */
+  readonly stale: boolean;
+  readonly revision: number;
+  /** Position of the workout's day in the active plan ("o plano continua no Dia 2"). */
+  readonly planDay?: number | null;
+  /** Exercise on screen and the rest running (device state, restored when the page reopens: RF-SAU-EXECUCAO-009). */
+  readonly current?: number;
+  readonly rest?: RestState | null;
+  /** Saved on the device without network, waiting to be sent (RF-SAU-EXECUCAO-009). */
+  readonly unsynced?: boolean;
+}
+
+export interface FinishOptions {
+  readonly note?: string;
+  readonly updateWorkout: boolean;
+  readonly useTodayLoadsAsTargets: boolean;
+  readonly recordedBy: string;
+  readonly finishedAt: string;
+}
+
+export interface FinishResult {
+  /** Next day of the plan ("Próximo: Dia 3, Pernas 1"). */
+  readonly next: { readonly position: number | null; readonly workoutName: string } | null;
+  /** Kept on the device because there was no network. */
+  readonly offline: boolean;
+}
+
+/* --------------------------------------------------------------------------------------------- sets */
+
+export const isDone = (set: SessionSet): boolean => !!set.completedAt;
+export const weighted = (ex: Pick<SessionExercise, 'logType'>): boolean => ex.logType === 'weight_reps';
+export const perDumbbell = (ex: Pick<SessionExercise, 'equipment'>): boolean => ex.equipment === 'dumbbell_pair';
+
+export const doneSets = (ex: SessionExercise): number => ex.sets.filter(isDone).length;
+export const pendingSet = (ex: SessionExercise): number => ex.sets.findIndex((s) => !isDone(s));
+export const isFinished = (ex: SessionExercise): boolean => !!ex.skipped || pendingSet(ex) < 0;
+
+export const totalSetCount = (s: ActiveSession): number => s.exercises.filter((e) => !e.skipped).reduce((n, e) => n + e.sets.length, 0);
+export const doneSetCount = (s: ActiveSession): number => s.exercises.reduce((n, e) => n + doneSets(e), 0);
+export const doneExerciseCount = (s: ActiveSession): number => s.exercises.filter((e) => !e.skipped && e.sets.length > 0 && pendingSet(e) < 0).length;
+
+/** Exercise to show when the session opens: the saved one, else the first with sets to do. */
+export function currentExercise(s: ActiveSession): number {
+  if (s.current !== undefined && s.current >= 0 && s.current < s.exercises.length) return s.current;
+  const i = s.exercises.findIndex((e) => !isFinished(e));
+  return i < 0 ? Math.max(0, s.exercises.length - 1) : i;
+}
+
+/** The set without its undefined fields (exactOptionalPropertyTypes). */
+export function setValues(x: { reps?: number | undefined; loadKg?: number | undefined; durationSeconds?: number | undefined; distanceMeters?: number | undefined }): SessionSet {
+  const out: { reps?: number; loadKg?: number; durationSeconds?: number; distanceMeters?: number } = {};
+  if (x.reps !== undefined) out.reps = x.reps;
+  if (x.loadKg !== undefined) out.loadKg = x.loadKg;
+  if (x.durationSeconds !== undefined) out.durationSeconds = x.durationSeconds;
+  if (x.distanceMeters !== undefined) out.distanceMeters = x.distanceMeters;
+  return out;
+}
+
+const replaceExercise = (s: ActiveSession, index: number, change: (ex: SessionExercise) => SessionExercise): ActiveSession => ({
+  ...s,
+  exercises: s.exercises.map((e, i) => (i === index ? change(e) : e)),
+});
+
+/** Logs (or corrects) a set with the values shown (RF-SAU-EXECUCAO-002). */
+export function logSet(s: ActiveSession, exercise: number, set: number, values: SessionSet, at: string): ActiveSession {
+  return replaceExercise(s, exercise, (ex) => ({
+    ...ex,
+    sets: ex.sets.map((x, i) => (i === set ? { ...x, ...values, completedAt: x.completedAt ?? at } : x)),
+  }));
+}
+
+/** A new set with the values of the last one (RF-SAU-EXECUCAO-003). */
+export function addSet(s: ActiveSession, exercise: number): ActiveSession {
+  return replaceExercise(s, exercise, (ex) => {
+    const last = ex.sets[ex.sets.length - 1];
+    const copy: SessionSet = last ? setValues(last) : {};
+    return { ...ex, sets: [...ex.sets, copy], setsChanged: true };
+  });
+}
+
+/** Removes a set not yet done (RF-SAU-EXECUCAO-003); the session only. */
+export function removeSet(s: ActiveSession, exercise: number, set: number): ActiveSession {
+  return replaceExercise(s, exercise, (ex) => (ex.sets[set] && !isDone(ex.sets[set]) ? { ...ex, sets: ex.sets.filter((_, i) => i !== set), setsChanged: true } : ex));
+}
+
+export const skipExercise = (s: ActiveSession, exercise: number): ActiveSession => replaceExercise(s, exercise, (ex) => ({ ...ex, skipped: true }));
+
+/** Swaps for today only: sets and reps stay, the load is cleared when the equipment changes (RF-SAU-EXECUCAO-005). */
+export function swapExercise(s: ActiveSession, exercise: number, by: Omit<SessionExercise, 'sets' | 'restSeconds'>): ActiveSession {
+  return replaceExercise(s, exercise, (ex) => ({
+    ...by,
+    sets: ex.sets.map((x) => (isDone(x) ? x : setValues({ reps: x.reps, durationSeconds: x.durationSeconds, loadKg: by.equipment === ex.equipment ? x.loadKg : undefined }))),
+    restSeconds: ex.restSeconds,
+    supersetGroup: ex.supersetGroup ?? null,
+    swappedFrom: ex.swappedFrom ?? { exerciseId: ex.exerciseId, exerciseName: ex.exerciseName },
+  }));
+}
+
+/** Adds an exercise right after the current one, with 3 sets from its last values (RF-SAU-EXECUCAO-005). */
+export function addExerciseAfter(s: ActiveSession, exercise: number, ex: Omit<SessionExercise, 'sets'>, last: SessionSet = {}): ActiveSession {
+  const set: SessionSet = { reps: last.reps ?? 10, ...(last.loadKg !== undefined ? { loadKg: last.loadKg } : {}) };
+  const added: SessionExercise = { ...ex, sets: [set, set, set], added: true, supersetGroup: null };
+  const at = s.exercises.length === 0 ? 0 : exercise + 1;
+  return { ...s, exercises: [...s.exercises.slice(0, at), added, ...s.exercises.slice(at)] };
+}
+
+export const setNote = (s: ActiveSession, exercise: number, note: string): ActiveSession => replaceExercise(s, exercise, (ex) => ({ ...ex, note }));
+
+/* ------------------------------------------------------------------------------------ rest, superset */
+
+/** Exercises of the superset that holds `index` (consecutive ones with the same group), or just `index`. */
+export function supersetOf(s: ActiveSession, index: number): number[] {
+  const group = s.exercises[index]?.supersetGroup;
+  if (!group) return [index];
+  let start = index;
+  while (start > 0 && s.exercises[start - 1]?.supersetGroup === group) start--;
+  const out: number[] = [];
+  for (let i = start; i < s.exercises.length && s.exercises[i]!.supersetGroup === group; i++) out.push(i);
+  return out;
+}
+
+export interface AfterLog {
+  /** Exercise that comes next on screen. */
+  readonly exercise: number;
+  /** Rest to start, in seconds (0 = none: next exercise of a superset). */
+  readonly restSeconds: number;
+}
+
+/**
+ * What happens after a set of `index` is logged (RF-SAU-EXECUCAO-004): inside a superset the app goes to the next
+ * exercise of the group without rest; after the last one the rest is the sum of the group's rests (RN-SAU-EXECUCAO-005).
+ */
+export function afterLog(s: ActiveSession, index: number): AfterLog {
+  const group = supersetOf(s, index);
+  const at = group.indexOf(index);
+  if (group.length > 1) {
+    const restSum = group.reduce((n, i) => n + (s.exercises[i]?.restSeconds ?? 0), 0);
+    const nextInGroup = group.slice(at + 1).find((i) => !isFinished(s.exercises[i]!));
+    if (nextInGroup !== undefined) return { exercise: nextInGroup, restSeconds: 0 };
+    const first = group.find((i) => !isFinished(s.exercises[i]!));
+    if (first !== undefined) return { exercise: first, restSeconds: restSum };
+    return { exercise: nextExercise(s, group[group.length - 1]!), restSeconds: restSum };
+  }
+  const ex = s.exercises[index]!;
+  if (!isFinished(ex)) return { exercise: index, restSeconds: ex.restSeconds };
+  return { exercise: nextExercise(s, index), restSeconds: ex.restSeconds };
+}
+
+/** Next exercise with sets to do after `index` (wrapping), or `index` when none is left. */
+export function nextExercise(s: ActiveSession, index: number): number {
+  for (let k = 1; k <= s.exercises.length; k++) {
+    const i = (index + k) % s.exercises.length;
+    if (!isFinished(s.exercises[i]!)) return i;
+  }
+  return index;
+}
+
+/** Rest of the superset that holds `index` (sum of the group), for the "Descanso" chip and the banner. */
+export const groupRest = (s: ActiveSession, index: number): number => supersetOf(s, index).reduce((n, i) => n + (s.exercises[i]?.restSeconds ?? 0), 0);
+
+/* ------------------------------------------------------------------------------------ volume, records */
+
+/** Volume of one set: load × reps, twice with dumbbells in pairs (RF-SAU-EXECUCAO-007, RN-SAU-EXERCICIO-002). */
+export const setVolume = (ex: SessionExercise, set: SessionSet): number =>
+  isDone(set) && set.loadKg && set.reps ? set.loadKg * set.reps * (perDumbbell(ex) ? 2 : 1) : 0;
+export const exerciseVolume = (ex: SessionExercise): number => ex.sets.reduce((n, x) => n + setVolume(ex, x), 0);
+export const sessionVolume = (s: ActiveSession): number => Math.round(s.exercises.reduce((n, e) => n + exerciseVolume(e), 0) * 10) / 10;
+
+/** Estimated 1RM of a set; none above 12 reps or without load (RN-SAU-EXERCICIO-005). */
+export const setOneRm = (set: SessionSet): number | null => (set.loadKg && set.reps && set.reps <= 12 ? estimatedOneRepMax(set.loadKg, set.reps) : null);
+
+/** The 1RM as shown: rounded to 0.5 kg (RN-SAU-EXERCICIO-006). */
+export const roundHalf = (kg: number): number => Math.round(kg * 2) / 2;
+
+/**
+ * Sets of the exercise that beat the member's previous best (heaviest load, estimated 1RM or most reps): the first set
+ * of the session that reaches each new best gets the "Recorde" mark (RN-SAU-EXERCICIO-007).
+ */
+export function recordSets(ex: SessionExercise): ReadonlySet<number> {
+  const best = ex.best ?? {};
+  const out = new Set<number>();
+  const mark = (value: (x: SessionSet) => number | null | undefined, previous: number | undefined) => {
+    let top = previous ?? 0;
+    let at = -1;
+    ex.sets.forEach((x, i) => {
+      const v = isDone(x) ? value(x) : null;
+      if (v !== null && v !== undefined && v > top) {
+        top = v;
+        at = i;
+      }
+    });
+    if (at >= 0 && previous !== undefined) out.add(at);
+  };
+  if (weighted(ex)) {
+    mark((x) => x.loadKg, best.loadKg);
+    mark(setOneRm, best.oneRmKg);
+  }
+  mark((x) => x.reps, best.reps);
+  return out;
+}
+
+export const recordCount = (s: ActiveSession): number => s.exercises.reduce((n, e) => n + recordSets(e).size, 0);
+
+export interface SessionSummary {
+  readonly durationMinutes: number;
+  readonly setCount: number;
+  readonly volumeKg: number;
+  readonly recordCount: number;
+  readonly musclesPrimary: ReadonlyArray<Muscle>;
+  readonly musclesSecondary: ReadonlyArray<Muscle>;
+  /** Exercises with sets done, in the order they were done in the session. */
+  readonly exercises: ReadonlyArray<SessionExercise>;
+}
+
+/** The summary before saving (RF-SAU-EXECUCAO-007): computed on the device from the session. */
+export function summarize(s: ActiveSession, finishedAtMs: number): SessionSummary {
+  const worked = s.exercises.filter((e) => doneSets(e) > 0);
+  const primary = new Set<Muscle>();
+  const secondary = new Set<Muscle>();
+  for (const e of worked) e.primaryMuscles.forEach((m) => primary.add(m));
+  for (const e of worked) e.secondaryMuscles.forEach((m) => !primary.has(m) && secondary.add(m));
+  return {
+    durationMinutes: Math.max(0, Math.round((finishedAtMs - Date.parse(s.startedAt)) / 60000)),
+    setCount: doneSetCount(s),
+    volumeKg: sessionVolume(s),
+    recordCount: recordCount(s),
+    musclesPrimary: [...primary],
+    musclesSecondary: [...secondary],
+    exercises: worked,
+  };
+}
+
+/** Exercises with sets still to do (not skipped): "Faltam Rosca direta e Tríceps corda". */
+export const missingExercises = (s: ActiveSession): ReadonlyArray<string> =>
+  s.exercises.filter((e) => !e.skipped && e.sets.some((x) => !isDone(x))).map((e) => e.exerciseName);
+
+/** Changes the person can take to the workout when saving (RF-SAU-EXECUCAO-008). */
+export const sessionChanges = (s: ActiveSession) => ({
+  swaps: s.exercises.filter((e) => e.swappedFrom).map((e) => ({ from: e.swappedFrom!.exerciseName, to: e.exerciseName })),
+  other: s.exercises.some((e) => e.added || e.setsChanged),
+});
+
+export const hasChanges = (s: ActiveSession): boolean => {
+  const c = sessionChanges(s);
+  return c.swaps.length > 0 || c.other;
+};

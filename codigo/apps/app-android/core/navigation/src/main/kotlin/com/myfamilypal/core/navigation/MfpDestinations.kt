@@ -47,7 +47,9 @@ enum class MfpDestination {
         fun of(route: NavKey?): MfpDestination? = when (route) {
             MfpRoute.Home -> Home
             MfpRoute.Menu, MfpRoute.Recipes, MfpRoute.Foods -> Nutrition
-            MfpRoute.Workouts, MfpRoute.Goals, MfpRoute.Measurements -> Health
+            MfpRoute.Workouts, MfpRoute.Goals, MfpRoute.Measurements, is MfpRoute.ExerciseLibrary, is MfpRoute.ExerciseDetail,
+            is MfpRoute.ExerciseHistory, is MfpRoute.ExerciseCreate, is MfpRoute.WorkoutSession, is MfpRoute.WorkoutSummary,
+            is MfpRoute.MemberGoals, is MfpRoute.GoalDetail, is MfpRoute.MeasureDetail, is MfpRoute.BodyAssessment -> Health
             MfpRoute.Assistant -> Assistant
             MfpRoute.Family, MfpRoute.FamilyAdd, is MfpRoute.FamilyMember, MfpRoute.Account, MfpRoute.NavigationSettings -> Family
             else -> null

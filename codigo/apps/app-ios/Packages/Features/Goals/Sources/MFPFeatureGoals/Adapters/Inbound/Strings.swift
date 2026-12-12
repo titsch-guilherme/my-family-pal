@@ -70,11 +70,11 @@ enum T {
     static func goalsTypeBodyWeightHelp(_ weight: String) -> String { pick("Ex.: chegar a \(weight)", "E.g., reach \(weight)") }
     static var goalsTypeMeasurement: String { pick("Medida corporal", "Body measurement") }
     static var goalsTypeMeasurementHelp: String { pick("Cintura, braço, dobras ou gordura corporal, da lista de medidas", "Waist, arm, skinfolds or body fat, from the measurement list") }
-    static var goalsTypePerformance: String { pick("Desempenho", "Performance") }
+    static var goalsTypePerformance: String { pick("Outro", "Other") }
     static var goalsTypePerformanceHelp: String { pick("Nome e unidade livres. Ex.: nadar 1.500 m em 30 min; correr 5 km", "Any name and unit. E.g., swim 1,500 m in 30 min; run 5 km") }
-    static var goalsSearchMeasure: String { pick("Buscar medida", "Search measurements") }
     static var goalsPerformanceName: String { pick("Nome do desempenho", "Performance name") }
     static var goalsPerformanceUnit: String { pick("Unidade", "Unit") }
+    static var goalsSearchMeasure: String { pick("Buscar medida", "Search measurements") }
     static var goalsGroupCompositionSkinfolds: String { pick("Composição e dobras", "Composition and skinfolds") }
     static func goalsLastEntry(_ value: String, _ date: String) -> String { pick("Último registro: \(value) em \(date)", "Last entry: \(value) on \(date)") }
     static func goalsLastEstimated(_ value: String, _ date: String) -> String { pick("Último: \(value) estimado pelas dobras em \(date)", "Last: \(value) estimated from skinfolds on \(date)") }
@@ -85,11 +85,16 @@ enum T {
     static var goalsStartValueLockedHelp: String { pick("Para corrigir, edite o primeiro registro no histórico.", "To correct it, edit the first entry in the history.") }
     static var goalsTarget: String { pick("Alvo", "Target") }
     static func goalsReduceBy(_ value: String) -> String { pick("Reduzir \(value).", "Down \(value).") }
+    static var goalsErrorTargetEqualsStart: String { pick("O alvo precisa ser diferente do valor de partida.", "The target must be different from the starting value.") }
+    static var goalsErrorDeadlinePast: String { pick("O prazo precisa ser depois de hoje.", "The deadline must be after today.") }
     static func goalsIncreaseBy(_ value: String) -> String { pick("Aumentar \(value).", "Up \(value).") }
     static var goalsDeadline: String { pick("Prazo", "Deadline") }
+    static func goalsDaysLeft(_ count: Int) -> String { pick("faltam \(count) dias", "\(count) days left") }
+    static var goalsDaysLeftOne: String { pick("falta 1 dia", "1 day left") }
     static var goalsName: String { pick("Nome do objetivo", "Goal name") }
     static func goalsDefaultNameReach(_ value: String) -> String { pick("Chegar a \(value)", "Reach \(value)") }
-    static func goalsDefaultNameMeasure(_ measure: String, _ value: String) -> String { pick("\(measure) em \(value)", "\(measure) at \(value)") }
+    static func goalsDefaultNameMeasure(_ measure: String, _ value: String) -> String { pick("Reduzir \(measure) para \(value)", "Reduce \(measure) to \(value)") }
+    static func goalsDefaultNameMeasureIncrease(_ measure: String, _ value: String) -> String { pick("Aumentar \(measure) para \(value)", "Increase \(measure) to \(value)") }
     static func goalsPreviousEntries(_ count: Int, _ measure: String) -> String { pick("Os \(count) registros anteriores de \(measure) aparecem no histórico do objetivo.", "The \(count) earlier \(measure) entries appear in the goal's history.") }
     static var goalsCreate: String { pick("Criar objetivo", "Create goal") }
     static func goalsCreated(_ name: String) -> String { pick("Objetivo criado: \(name).", "Goal created: \(name).") }
@@ -97,6 +102,7 @@ enum T {
     static var goalsActionEdit: String { pick("Editar nome, alvo ou prazo", "Edit name, target or deadline") }
     static var goalsComplete: String { pick("Concluir", "Complete") }
     static var goalsArchive: String { pick("Arquivar", "Archive") }
+    static var goalsReactivate: String { pick("Reativar", "Reactivate") }
     static var goalsArchiveHelp: String { pick("Sai da lista e guarda o histórico", "Removes it from the list and keeps its history") }
     static func goalsReachedTitle(_ value: String) -> String { pick("Você chegou a \(value)!", "You reached \(value)!") }
     static func goalsReachedBody(_ name: String) -> String { pick("“\(name)” atingiu o alvo. Quer concluir o objetivo? Ele continua com o histórico em Concluídos.", "“\(name)” hit its target. Mark the goal as complete? It keeps its history under Completed.") }
@@ -180,14 +186,18 @@ enum T {
     static var assessmentProtocolCustom: String { pick("Escolher as medidas", "Choose measurements") }
     static func assessmentProtocolCustomHelp(_ count: Int) -> String { pick("Só as que você quiser, da lista de \(count) medidas.", "Just the ones you want, from the list of \(count) measurements.") }
     static var assessmentProtocolCustomName: String { pick("Avaliação livre", "Custom assessment") }
+    static var assessmentMeasuresLabel: String { pick("Medidas da avaliação", "Assessment measurements") }
+    static var assessmentRequiredInProtocol: String { pick("Obrigatória no protocolo.", "Required in this protocol.") }
     static var assessmentSkinfold3Male: String { pick("3 dobras (homens)", "3-site skinfold (men)") }
     static var assessmentSkinfold3Female: String { pick("3 dobras (mulheres)", "3-site skinfold (women)") }
     static func assessmentSkinfoldShort(_ sites: Int) -> String { pick("\(sites) dobras", "\(sites)-site skinfold") }
     static var assessmentSkinfoldHint: String { pick("Dobras são medidas com adipômetro, no lado direito do corpo; registre a média de 3 medições.", "Skinfolds are measured with calipers on the right side of the body; log the average of 3 readings.") }
     static func assessmentRangeError(_ min: Int, _ max: Int) -> String { pick("Entre \(min) e \(max) mm. Confira se a medida está em milímetros.", "Between \(min) and \(max) mm. Check that the measurement is in millimeters.") }
+    static var assessmentSaveAsFree: String { pick("Salvar como avaliação livre", "Save as a free assessment") }
     static var assessmentGroupTorso: String { pick("Tronco", "Torso") }
     static var assessmentGroupLimbs: String { pick("Membros · direito e esquerdo", "Limbs · right and left") }
     static func assessmentMoreMeasures(_ count: Int, _ names: String) -> String { pick("Mais \(count) medidas: \(names)", "\(count) more measurements: \(names)") }
+    static var assessmentMoreMeasuresForearmsCalves: String { pick("antebraços e panturrilhas", "forearms and calves") }
     static var assessmentBeforeCalc: String { pick("Antes de calcular", "Before calculating") }
     static var assessmentProfileBanner: String { pick("Para estimar a gordura, a conta precisa de sexo e idade. Eles servem só para este cálculo e não ficam no seu perfil.", "To estimate body fat, the formula needs sex and age. They're used only for this calculation and aren't saved to your profile.") }
     static var assessmentSex: String { pick("Sexo para a equação", "Sex for the formula") }
@@ -213,6 +223,7 @@ enum T {
     static func assessmentDeleteItemsSkinfold(_ sites: Int) -> String { pick("as \(sites) dobras e a gordura estimada", "the \(sites) skinfolds and the estimated body fat") }
     static func assessmentDeleteItemsMeasures(_ count: Int) -> String { pick("as \(count) medidas", "the \(count) measurements") }
     static func assessmentDeleteBody(_ count: Int, _ items: String) -> String { pick("Os \(count) registros dela também saem do histórico: \(items).", "Its \(count) entries will also be removed from the history: \(items).") }
+    static func assessmentDeleteItemsSkinfoldsEstimate(_ count: Int) -> String { pick("as \(count) dobras e a gordura estimada", "the \(count) skinfolds and the estimated body fat") }
     static var navWorkoutsSection: String { pick("Treinos", "Workouts") }
     static var navMeasurements: String { pick("Medidas", "Measurements") }
     static var navigationHealthSections: String { pick("Seções de saúde", "Health sections") }

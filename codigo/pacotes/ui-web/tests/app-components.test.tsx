@@ -124,6 +124,19 @@ describe('Sheet e Dialog', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it('Sheet com ilustração: a ilustração vem antes do título centrado', () => {
+    render(
+      <Sheet open title="Quer um aviso?" onClose={() => undefined} illustration={<svg data-testid="art" aria-hidden="true" />}>
+        <p>Corpo</p>
+      </Sheet>,
+    );
+    const sheet = screen.getByRole('dialog', { name: 'Quer um aviso?' });
+    const art = screen.getByTestId('art');
+    expect(sheet.querySelector('.mfp-sheet__illustration')?.contains(art)).toBe(true);
+    expect(sheet.querySelector('.mfp-sheet__header--centered')).toBeTruthy();
+    expect(art.compareDocumentPosition(screen.getByRole('heading', { name: 'Quer um aviso?' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('Dialog de confirmação é alertdialog descrito pelo corpo e não fecha durante ação destrutiva', () => {
     const onClose = vi.fn();
     render(<Dialog open title="Remover Pedro?" body="Ele perde o acesso." onClose={onClose} dismissible={false} actions={<button type="button">Remover</button>} />);

@@ -5,13 +5,13 @@ modulo: saude-e-exercicios
 componentes: [Button, IconButton, Banner, Field, Checkbox, ListItem, SegmentedControl, TopBar, TabBar, NavigationRail, ActionDock]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/_artefatos/catalogo-de-medidas, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-12
 aprovado_em: 2026-12-10
 ---
 
 # Avaliação corporal
 
-Protótipo: [`AvaliacaoCorporal.dc.html`](AvaliacaoCorporal.dc.html) (abrir por um servidor local, ver [como abrir](../../../saude-e-exercicios.md#como-abrir)). **Em revisão**: aguarda a revisão do responsável (rodada r05 do módulo 03).
+Protótipo: [`AvaliacaoCorporal.dc.html`](AvaliacaoCorporal.dc.html) (abrir por um servidor local, ver [como abrir](../../../saude-e-exercicios.md#como-abrir)). **Aprovado** (2026-12-10). Ajustado na rodada r09 do módulo 03 (2026-12-12): avaliação de 8 dez (era 10 dez, depois de "hoje"); no resultado, a dobra abdominal não cita mais o objetivo inexistente "Abdômen definido"; no `dependente` (Escolher as medidas), o seletor das medidas da avaliação; aguarda reaprovação nessa rodada.
 
 | | |
 |---|---|

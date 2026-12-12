@@ -1,0 +1,287 @@
+// Criar objetivo (RF-SAU-OBJETIVO-002, -007; RF-SAU-PROGRESSO-005) in three steps (type, measure, values) and
+// Editar objetivo (RF-SAU-OBJETIVO-004): title, target and deadline; start value, type and unit do not change.
+
+import { ActionDock, Checkbox, Field, Screen, useSnackbar } from '@mfp/ui';
+import { routes, uiLocale } from '@mfp/web-navigation';
+import { useMemo, useState, type FormEvent } from 'react';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
+import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
+import { entryKey, parseDecimal, type GoalType, type Household, type Member, type ProgressEntry } from '../../../domain/health.ts';
+import { BODY_FAT, BODY_WEIGHT, CATALOG, activeMeasures, groupName, measureById, unitSymbol, type MeasureDef } from '../../../domain/measures.ts';
+import { HealthHeader, HealthTopBar, LoadState, SearchIcon, memberQuery, overlineFor, useMemberParam } from './common.tsx';
+import { formatDate, formatNumber, formatValue, lowerFirst, measureName } from './format.ts';
+import { useCommand, useGoal, useHistory, useHousehold } from './state.ts';
+import { t } from './texts.ts';
+
+const STEP_OF: Record<string, number> = { criarTipo: 1, criarMedida: 2, criarValores: 3 };
+/** Measures offered before "Ver as 25 medidas" (Objetivos, estado criarMedida). */
+const FEATURED: Readonly<Record<string, ReadonlyArray<string>>> = {
+  circumference: ['circumference-waist', 'circumference-abdomen', 'circumference-arm-flexed-right'],
+  composition: [BODY_FAT, 'skinfold-abdominal'],
+};
+
+/** Name of a measure in the picker: skinfolds read "Dobra abdominal". */
+const pickerName = (m: MeasureDef) => (m.group === 'skinfold' ? t.progress.skinfoldName(lowerFirst(measureName(m.id))) : measureName(m.id));
+
+const isoOk = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
+
+function MeasureOption(props: { readonly measure: MeasureDef; readonly latest: ProgressEntry | undefined; readonly checked: boolean; readonly onPick: () => void }) {
+  const { measure, latest } = props;
+  const description = !latest
+    ? t.goals.noEntries
+    : latest.source === 'estimated_from_skinfolds'
+      ? t.goals.lastEstimated(formatValue(latest.value, latest.unit), formatDate(latest.date))
+      : t.goals.lastEntry(formatValue(latest.value, latest.unit), formatDate(latest.date));
+  return <Checkbox card type="radio" name="measure" label={pickerName(measure)} description={description} checked={props.checked} onChange={props.onPick} />;
+}
+
+export function GoalCreatePage() {
+  const household = useHousehold();
+  const [member] = useMemberParam(household.data);
+  const proto = useProtoState();
+  const [params] = useSearchParams();
+  const askedMeasure = params.get('measure');
+  const history = useHistory(member ? { memberId: member.memberId } : null);
+  const uc = useGoalsUseCases();
+  const navigate = useNavigate();
+  const snackbar = useSnackbar();
+  const create = useCommand(uc.createGoal);
+
+  const protoStep = STEP_OF[proto ?? ''] ?? null;
+  const [type, setType] = useState<GoalType>(askedMeasure ? (askedMeasure === BODY_WEIGHT ? 'body_weight' : 'body_measure') : protoStep && protoStep > 1 ? 'body_measure' : 'body_weight');
+  const [measureId, setMeasureId] = useState<string>(askedMeasure ?? 'circumference-waist');
+  const [step, setStep] = useState<number>(askedMeasure ? 3 : (protoStep ?? 1));
+  const [query, setQuery] = useState('');
+  const [showAll, setShowAll] = useState(false);
+  const [values, setValues] = useState<{ start: string | null; target: string | null; deadline: string; title: string | null; perfName: string; unit: string }>({
+    start: null,
+    target: protoStep === 3 ? '88' : null,
+    deadline: protoStep === 3 ? '2027-02-28' : '',
+    title: null,
+    perfName: '',
+    unit: '',
+  });
+  const [tried, setTried] = useState(false);
+
+  const entries = history.data?.items ?? [];
+  const latestByKey = useMemo(() => {
+    const map = new Map<string, ProgressEntry>();
+    for (const e of entries) {
+      const prev = map.get(entryKey(e));
+      if (!prev || e.date >= prev.date) map.set(entryKey(e), e);
+    }
+    return map;
+  }, [entries]);
+
+  if (!household.data || !member) return <LoadState error={household.error} />;
+  const hh = household.data;
+  const forMember = memberQuery(hh, member);
+  const back = `${routes.goals.root()}${forMember}`;
+  const chosen = type === 'body_weight' ? BODY_WEIGHT : type === 'body_measure' ? measureId : null;
+  const measure = measureById(chosen);
+  const unit = measure?.unit ?? values.unit.trim();
+  const latest = chosen ? latestByKey.get(`m:${chosen}`) : undefined;
+  const previousCount = chosen ? entries.filter((e) => e.measureId === chosen).length : 0;
+  const start = values.start ?? (latest ? formatNumber(latest.value, latest.unit) : '');
+  const startValue = parseDecimal(start);
+  const targetValue = parseDecimal(values.target ?? '');
+  const subject = measure ? measureName(measure.id) : values.perfName.trim();
+  const short = type === 'performance';
+  const defaultTitle =
+    targetValue === null ? '' : type === 'body_measure' ? t.goals.defaultNameMeasure(subject, formatValue(targetValue, unit, true)) : t.goals.defaultNameReach(formatValue(targetValue, unit, true));
+  const title = values.title ?? defaultTitle;
+  const total = type === 'body_measure' ? 3 : 2;
+  const shownStep = type === 'body_measure' ? step : step === 3 ? 2 : 1;
+  const stepName = step === 1 ? t.goals.stepType : step === 2 ? t.goals.stepMeasure : t.goals.stepValues;
+  const same = startValue !== null && targetValue !== null && startValue === targetValue;
+  const valid = startValue !== null && startValue > 0 && targetValue !== null && targetValue > 0 && !same && title.trim().length > 0 && title.trim().length <= 80 && (!values.deadline || (isoOk(values.deadline) && values.deadline > uc.today())) && (type !== 'performance' || (subject.length > 0 && unit.length > 0));
+
+  const next = async (event?: FormEvent) => {
+    event?.preventDefault();
+    if (step === 1) return setStep(type === 'body_measure' ? 2 : 3);
+    if (step === 2) return setStep(3);
+    setTried(true);
+    if (!valid || startValue === null || targetValue === null) return;
+    await create.mutateAsync([
+      {
+        memberId: member.memberId,
+        type,
+        ...(chosen ? { measureId: chosen } : { performanceName: subject }),
+        unit,
+        title: title.trim(),
+        initialValue: startValue,
+        targetValue,
+        ...(values.deadline ? { deadline: values.deadline } : {}),
+      },
+    ]);
+    snackbar({ text: t.goals.created(title.trim()) });
+    navigate(back);
+  };
+
+  const pool = activeMeasures().filter((m) => m.id !== BODY_WEIGHT);
+  const search = query.trim().toLocaleLowerCase(uiLocale());
+  const groups: ReadonlyArray<{ readonly label: string; readonly items: ReadonlyArray<MeasureDef> }> = search
+    ? [{ label: '', items: pool.filter((m) => pickerName(m).toLocaleLowerCase(uiLocale()).includes(search)) }]
+    : showAll
+      ? CATALOG.groups.filter((g) => g.id !== 'body_weight').map((g) => ({ label: groupName(g.id, uiLocale()), items: pool.filter((m) => m.group === g.id) }))
+      : [
+          { label: groupName('circumference', uiLocale()), items: FEATURED.circumference!.map((id) => measureById(id)!) },
+          { label: t.goals.groupCompositionSkinfolds, items: FEATURED.composition!.map((id) => measureById(id)!) },
+        ];
+
+  return (
+    <Screen
+      centered
+      gap={4}
+      aria-labelledby="goal-new-title"
+      bodyAs="form"
+      bodyProps={{ id: 'goal-form', onSubmit: (e: FormEvent) => void next(e), noValidate: true } as never}
+      topBar={<HealthTopBar overline={overlineFor(hh, member, t.nav.health)} title={<span id="goal-new-title">{t.goals.new}</span>} back={back} />}
+      dock={
+        <ActionDock aria-label={t.common.mainAction} role="group">
+          <div className="mfp-goals-dock">
+            <button type="submit" form="goal-form" className="mfp-button mfp-button--primary mfp-button--lg" disabled={create.isPending}>
+              {step === 3 ? t.goals.create : t.common.continue}
+            </button>
+          </div>
+        </ActionDock>
+      }
+    >
+      <HealthHeader household={hh} member={member} to={(id) => `${routes.goals.root()}/new${id === hh.viewerMemberId ? '' : `?member=${id}`}`} guardianText={t.goals.guardianBanner} />
+      <div className="mfp-goals-form mfp-goals-opt">
+        <p className="mfp-text-overline mfp-text-secondary" style={{ margin: 0 }}>
+          {t.health.step(shownStep, total, stepName)}
+        </p>
+        {step === 1 ? (
+          <div className="mfp-goals-opt" role="radiogroup" aria-label={t.goals.typeLabel}>
+            <Checkbox card type="radio" name="type" label={t.goals.typeBodyWeight} description={t.goals.typeBodyWeightHelp(formatValue(78, 'kg', true))} checked={type === 'body_weight'} onChange={() => setType('body_weight')} />
+            <Checkbox card type="radio" name="type" label={t.goals.typeMeasurement} description={t.goals.typeMeasurementHelp} checked={type === 'body_measure'} onChange={() => setType('body_measure')} />
+            <Checkbox card type="radio" name="type" label={t.goals.typePerformance} description={t.goals.typePerformanceHelp} checked={type === 'performance'} onChange={() => setType('performance')} />
+          </div>
+        ) : null}
+        {step === 2 ? (
+          <>
+            <div className="mfp-field mfp-field--leading">
+              <label className="mfp-visually-hidden" htmlFor="goal-measure-search">
+                {t.goals.searchMeasure}
+              </label>
+              <div className="mfp-field__control">
+                <span className="mfp-field__leading">
+                  <SearchIcon />
+                </span>
+                <input className="mfp-field__input" id="goal-measure-search" type="search" placeholder={t.goals.searchMeasure} value={query} onChange={(e) => setQuery(e.target.value)} />
+              </div>
+            </div>
+            {groups.map((g) => (
+              <div key={g.label || 'search'} className="mfp-goals-opt">
+                {g.label ? <p className="mfp-goals-group">{g.label}</p> : null}
+                <div className="mfp-goals-opt" role="radiogroup" aria-label={g.label || t.goals.searchMeasure}>
+                  {g.items.map((m) => (
+                    <MeasureOption key={m.id} measure={m} latest={latestByKey.get(`m:${m.id}`)} checked={measureId === m.id} onPick={() => setMeasureId(m.id)} />
+                  ))}
+                </div>
+              </div>
+            ))}
+            {!showAll && !search ? (
+              <button type="button" className="mfp-button mfp-button--text" onClick={() => setShowAll(true)}>
+                {t.goals.viewAllMeasures(CATALOG.measures.length)}
+              </button>
+            ) : null}
+          </>
+        ) : null}
+        {step === 3 ? (
+          <>
+            {type === 'performance' ? (
+              <>
+                <Field label={t.goals.performanceName} placeholder={t.goals.performanceNameHint} value={values.perfName} onChange={(e) => setValues({ ...values, perfName: e.target.value })} maxLength={60} />
+                <Field label={t.goals.unit} value={values.unit} onChange={(e) => setValues({ ...values, unit: e.target.value })} maxLength={16} />
+              </>
+            ) : null}
+            <Field
+              label={t.goals.startValue}
+              inputMode="decimal"
+              {...(unit ? { unit: unitSymbol(unit) } : {})}
+              value={start}
+              onChange={(e) => setValues({ ...values, start: e.target.value })}
+              help={latest ? t.goals.startValueHelp(formatDate(latest.date)) : undefined}
+            />
+            <Field
+              label={t.goals.target}
+              inputMode="decimal"
+              {...(unit ? { unit: unitSymbol(unit) } : {})}
+              value={values.target ?? ''}
+              onChange={(e) => setValues({ ...values, target: e.target.value })}
+              error={tried && same ? t.goals.targetMustDiffer : undefined}
+              help={startValue !== null && targetValue !== null && !same ? (targetValue < startValue ? t.goals.reduceBy : t.goals.increaseBy)(formatValue(Math.abs(startValue - targetValue), unit, short)) : undefined}
+            />
+            <Field label={t.goals.deadline} optionalLabel={t.common.optional} type="date" value={values.deadline} min={uc.today()} onChange={(e) => setValues({ ...values, deadline: e.target.value })} />
+            <Field label={t.goals.name} value={title} maxLength={80} onChange={(e) => setValues({ ...values, title: e.target.value })} />
+            {previousCount > 0 && measure ? (
+              <p className="mfp-text-body-sm mfp-text-secondary" style={{ margin: 0 }}>
+                {t.goals.previousEntries(previousCount, lowerFirst(measureName(measure.id)))}
+              </p>
+            ) : null}
+          </>
+        ) : null}
+      </div>
+    </Screen>
+  );
+}
+
+export function GoalEditPage() {
+  const { goalId } = useParams();
+  const household = useHousehold();
+  const goal = useGoal(goalId);
+  const uc = useGoalsUseCases();
+  const navigate = useNavigate();
+  const update = useCommand(uc.updateGoal);
+  const [edits, setEdits] = useState<{ target?: string; deadline?: string; title?: string }>({});
+  const [tried, setTried] = useState(false);
+  const hh: Household | undefined = household.data;
+  const member: Member | undefined = hh?.members.find((m) => m.memberId === goal.data?.memberId);
+  if (!hh || !goal.data || !member) return <LoadState error={household.error ?? goal.error} />;
+  const g = goal.data;
+  const short = g.type === 'performance';
+  const target = edits.target ?? formatNumber(g.targetValue, g.unit, true);
+  const deadline = edits.deadline ?? g.deadline ?? '';
+  const title = edits.title ?? g.title;
+  const targetValue = parseDecimal(target);
+  const same = targetValue !== null && targetValue === g.initialValue;
+  const valid = targetValue !== null && targetValue > 0 && !same && title.trim().length > 0 && title.trim().length <= 80;
+  const back = `${routes.goals.root()}${memberQuery(hh, member)}`;
+  const save = async (event: FormEvent) => {
+    event.preventDefault();
+    setTried(true);
+    if (!valid || targetValue === null) return;
+    await update.mutateAsync([g.goalId, { title: title.trim(), targetValue, deadline: deadline || null }]);
+    navigate(back);
+  };
+  return (
+    <Screen
+      centered
+      gap={4}
+      aria-labelledby="goal-edit-title"
+      bodyAs="form"
+      bodyProps={{ id: 'goal-edit-form', onSubmit: (e: FormEvent) => void save(e), noValidate: true } as never}
+      topBar={<HealthTopBar overline={overlineFor(hh, member, t.nav.health)} title={<span id="goal-edit-title">{t.goals.editTitle}</span>} back={back} />}
+      dock={
+        <ActionDock aria-label={t.common.mainAction} role="group">
+          <div className="mfp-goals-dock">
+            <button type="submit" form="goal-edit-form" className="mfp-button mfp-button--primary mfp-button--lg" disabled={update.isPending}>
+              {t.common.save}
+            </button>
+          </div>
+        </ActionDock>
+      }
+    >
+      <HealthHeader household={hh} member={member} to={(id) => `${routes.goals.root()}${id === hh.viewerMemberId ? '' : `?member=${id}`}`} guardianText={t.goals.guardianBanner} />
+      <div className="mfp-goals-form mfp-goals-opt">
+        <Field label={t.goals.startValue} value={formatValue(g.initialValue, g.unit, short)} disabled help={t.goals.startValueLockedHelp} />
+        <Field label={t.goals.target} inputMode="decimal" unit={unitSymbol(g.unit)} value={target} onChange={(e) => setEdits({ ...edits, target: e.target.value })} error={tried && same ? t.goals.targetMustDiffer : undefined} />
+        <Field label={t.goals.deadline} optionalLabel={t.common.optional} type="date" value={deadline} onChange={(e) => setEdits({ ...edits, deadline: e.target.value })} />
+        <Field label={t.goals.name} value={title} maxLength={80} onChange={(e) => setEdits({ ...edits, title: e.target.value })} />
+      </div>
+    </Screen>
+  );
+}
+

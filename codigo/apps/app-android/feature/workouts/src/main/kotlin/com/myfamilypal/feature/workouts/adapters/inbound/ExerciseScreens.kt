@@ -1,0 +1,652 @@
+package com.myfamilypal.feature.workouts.adapters.inbound
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.layout.layout
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.MfpActionDock
+import com.myfamilypal.core.designsystem.components.MfpBadge
+import com.myfamilypal.core.designsystem.components.MfpBanner
+import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpButtonSize
+import com.myfamilypal.core.designsystem.components.MfpButtonStyle
+import com.myfamilypal.core.designsystem.components.MfpCard
+import com.myfamilypal.core.designsystem.components.MfpCardTitle
+import com.myfamilypal.core.designsystem.components.MfpChip
+import com.myfamilypal.core.designsystem.components.MfpDialog
+import com.myfamilypal.core.designsystem.components.MfpDividedList
+import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpField
+import com.myfamilypal.core.designsystem.components.MfpGlyphs
+import com.myfamilypal.core.designsystem.components.MfpHealthGlyphs
+import com.myfamilypal.core.designsystem.components.MfpIconButton
+import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpModule
+import com.myfamilypal.core.designsystem.components.MfpMuscle
+import com.myfamilypal.core.designsystem.components.MfpMuscleLegend
+import com.myfamilypal.core.designsystem.components.MfpMuscleLevel
+import com.myfamilypal.core.designsystem.components.MfpMuscleMap
+import com.myfamilypal.core.designsystem.components.MfpProgressBar
+import com.myfamilypal.core.designsystem.components.MfpSegmented
+import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.workouts.R
+import com.myfamilypal.feature.workouts.application.ExerciseOverview
+import com.myfamilypal.feature.workouts.application.ExerciseProgress
+import com.myfamilypal.feature.workouts.domain.Equipment
+import com.myfamilypal.feature.workouts.domain.Exercise
+import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
+import com.myfamilypal.feature.workouts.domain.ExerciseSession
+import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
+import com.myfamilypal.feature.workouts.domain.LogType
+import com.myfamilypal.feature.workouts.domain.Muscles
+import com.myfamilypal.feature.workouts.domain.RecordKind
+import com.myfamilypal.feature.workouts.domain.Strength
+import kotlinx.coroutines.flow.Flow
+
+/** Navigation effects of a workouts screen. */
+@Composable
+internal fun CollectHealthEffects(effects: Flow<HealthEffect>) {
+    val navigator = LocalMfpNavigator.current
+    LaunchedEffect(effects) {
+        effects.collect { e ->
+            when (e) {
+                is HealthEffect.Navigate -> navigator.navigate(e.route)
+                HealthEffect.Back -> navigator.back()
+            }
+        }
+    }
+}
+
+@Composable
+private fun <T> LoadBody(state: Load<T>, content: @Composable (T) -> Unit) {
+    when (state) {
+        Load.Loading -> MfpProgressBar(stringResource(R.string.common_main_action))
+        is Load.Failed -> MfpEmptyState(stringResource(R.string.workouts_error), tone = MfpTone.Danger)
+        is Load.Ready -> content(state.value)
+    }
+}
+
+// ------------------------------------------------------------------------------------------------ Library
+
+/** BibliotecaExercicios · lista, filtro, trocar, vazio (RF-SAU-EXERCICIO-001, RF-SAU-TREINO-003/-014). */
+@Composable
+fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLibraryViewModel = hiltViewModel()) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    CollectHealthEffects(viewModel.effect)
+    LaunchedEffect(route) { viewModel.load(route) }
+    val ui = (state as? Load.Ready)?.value
+    val swap = ui?.mode == LibraryMode.Swap
+    val title = stringResource(if (swap) R.string.exercises_swap_title else R.string.exercises_title)
+    val overline = if (swap && ui?.swapping != null && ui.workout != null) stringResource(R.string.health_join_dot, ui.swapping.name, ui.workout.name) else stringResource(R.string.health_overline_workouts)
+    HealthFrame(
+        title = title,
+        overline = overline,
+        snackbar = null,
+        dock = if (ui != null && ui.mode == LibraryMode.Pick && ui.selected.isNotEmpty()) ({
+            val count = ui.selected.size
+            val text = if (ui.dayNumber != null) stringResource(R.string.exercises_add_count_to_day, count, stringResource(R.string.workouts_day_n, ui.dayNumber)) else stringResource(R.string.exercises_add_count, count)
+            val newName = stringResource(R.string.workouts_new_workout)
+            MfpActionDock { MfpButton(text, { viewModel.addSelected(newName) }, large = true, busy = ui.busy) }
+        }) else null,
+    ) {
+        LoadBody(state) { s -> LibraryBody(s, viewModel) }
+    }
+}
+
+@Composable
+private fun LibraryBody(s: LibraryUi, vm: ExerciseLibraryViewModel) {
+    val vocabulary = s.data.catalog.vocabulary
+    SearchField(s.query, vm::setQuery, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder))
+    ChipRow(stringResource(R.string.exercises_filter_muscle_label)) {
+        MuscleChip.entries.forEach { chip -> MfpChip(muscleChipLabel(chip, vocabulary), selected = s.muscle == chip, onClick = { vm.selectMuscle(chip) }) }
+    }
+    ChipRow(stringResource(R.string.exercises_filter_equipment_label)) {
+        EquipmentChip.entries.forEach { chip -> MfpChip(equipmentChipLabel(chip, vocabulary), selected = s.equipment == chip, onClick = { vm.toggleEquipment(chip) }) }
+    }
+    val rows = s.rows
+    if (rows.isEmpty()) {
+        MfpEmptyState(
+            title = stringResource(R.string.exercises_empty_title),
+            body = if (s.query.isNotBlank()) stringResource(R.string.exercises_empty_body, s.query.trim()) else null,
+            icon = MfpHealthGlyphs.Search,
+            module = MfpModule.Saude,
+            actions = { MfpButton(stringResource(R.string.exercises_create_family), vm::create) },
+        )
+        return
+    }
+    when {
+        s.mode == LibraryMode.Swap -> {
+            val muscles = s.swapping?.primaryMuscles.orEmpty().map { lower(vocabulary.muscle(it)) }
+            Overline(stringResource(R.string.exercises_same_muscles, joinedList(muscles)))
+        }
+        s.recentOverline -> Overline(stringResource(R.string.exercises_recent))
+    }
+    MfpDividedList(items = rows.map { e ->
+        {
+            MfpListItem(
+                title = e.name,
+                meta = exerciseMeta(e, vocabulary),
+                divided = true,
+                leading = { ExerciseArt(exerciseGlyph(e.equipment)) },
+                onClick = { vm.open(e) },
+                trailing = if (e.origin == ExerciseOrigin.Family || s.mode == LibraryMode.Pick) ({
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (e.origin == ExerciseOrigin.Family) MfpBadge(stringResource(R.string.exercises_family_badge), module = MfpModule.Saude)
+                        if (s.mode == LibraryMode.Pick) SmallCheck(e.id in s.selected, stringResource(R.string.exercises_select, e.name)) { vm.toggle(e.id) }
+                    }
+                }) else null,
+            )
+        }
+    })
+}
+
+@Composable
+private fun muscleChipLabel(chip: MuscleChip, v: ExerciseVocabulary): String = when (chip) {
+    MuscleChip.All -> stringResource(R.string.exercises_filter_all)
+    MuscleChip.Legs -> stringResource(R.string.exercises_filter_legs)
+    MuscleChip.Arms -> stringResource(R.string.exercises_filter_arms)
+    else -> v.muscle(chip.muscles.first())
+}
+
+@Composable
+private fun equipmentChipLabel(chip: EquipmentChip, v: ExerciseVocabulary): String = when (chip) {
+    EquipmentChip.Dumbbells -> stringResource(R.string.exercises_filter_dumbbells)
+    else -> v.equipment(chip.equipment.first())
+}
+
+/** bl-chips: one line of chips that scrolls sideways, 8 apart. */
+@Composable
+internal fun ChipRow(label: String, content: @Composable () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 2.dp).semantics { contentDescription = label },
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) { content() }
+}
+
+/** bl-check: native 22 dp checkbox in the primary colour. */
+@Composable
+internal fun SmallCheck(checked: Boolean, label: String, onToggle: () -> Unit) {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(3.dp)
+    // 22 dp in the layout (as the native checkbox), with a 44 dp touch area around it.
+    Box(Modifier.size(22.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.requiredSize(44.dp).toggleable(checked, role = Role.Checkbox, onValueChange = { onToggle() }).semantics { contentDescription = label })
+        Box(
+            Modifier.size(22.dp).background(if (checked) c.actionPrimaryBg else c.bgSurface, shape).border(if (checked) 0.dp else 1.5.dp, c.borderControl, shape),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (checked) Icon(MfpGlyphs.Check, contentDescription = null, tint = c.actionPrimaryFg, modifier = Modifier.size(16.dp))
+        }
+    }
+}
+
+/** Search Field with the leading magnifier and a visually hidden label (mfp-field--leading). */
+@Composable
+internal fun SearchField(value: String, onChange: (String) -> Unit, label: String, placeholder: String) {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(12.dp)
+    BasicTextField(
+        value = value,
+        onValueChange = onChange,
+        singleLine = true,
+        textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 22.4.sp, color = c.textPrimary),
+        cursorBrush = SolidColor(c.borderFocus),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics { contentDescription = label },
+    ) { inner ->
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).background(c.bgSurface, shape).border(1.5.dp, c.borderControl, shape).padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Icon(MfpHealthGlyphs.Search, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(20.dp))
+            Box(Modifier.weight(1f)) {
+                if (value.isEmpty()) Text(placeholder, style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 22.4.sp), color = c.textSecondary)
+                inner()
+            }
+        }
+    }
+}
+
+// ------------------------------------------------------------------------------------------------ Detail
+
+/** BibliotecaExercicios · detalhe (RF-SAU-EXERCICIO-002, -004). */
+@Composable
+fun ExerciseDetailRoute(route: MfpRoute.ExerciseDetail, viewModel: ExerciseDetailViewModel = hiltViewModel()) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val deleting by viewModel.deleting.collectAsStateWithLifecycle()
+    CollectHealthEffects(viewModel.effect)
+    LaunchedEffect(route) { viewModel.load(route.exerciseId, route.memberId) }
+    val ready = (state as? Load.Ready)?.value
+    HealthFrame(
+        title = ready?.exercise?.name.orEmpty(),
+        overline = stringResource(R.string.health_overline_workouts),
+        snackbar = null,
+        actions = if (ready?.canEdit == true) ({
+            MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.common_edit), viewModel::duplicateOrEdit)
+            MfpIconButton(WorkoutGlyphs.Trash, stringResource(R.string.common_delete), viewModel::askDelete)
+        }) else null,
+        dock = if (ready != null) ({ MfpActionDock { MfpButton(stringResource(R.string.exercises_add_to_workout), viewModel::addToWorkout, large = true) } }) else null,
+    ) {
+        LoadBody(state) { o -> DetailBody(o, viewModel) }
+    }
+    val count = deleting
+    if (count != null && ready != null) {
+        MfpDialog(
+            title = stringResource(R.string.exercises_delete_title, ready.exercise.name),
+            body = when (count) {
+                0 -> stringResource(R.string.exercises_delete_body_unused)
+                1 -> stringResource(R.string.exercises_delete_body_one, count)
+                else -> stringResource(R.string.exercises_delete_body, count)
+            },
+            confirm = stringResource(R.string.common_delete),
+            dismiss = stringResource(R.string.common_cancel),
+            danger = true,
+            onConfirm = viewModel::confirmDelete,
+            onDismiss = viewModel::dismissDelete,
+        )
+    }
+}
+
+@Composable
+private fun DetailBody(o: ExerciseOverview, vm: ExerciseDetailViewModel) {
+    val e = o.exercise
+    val v = o.catalog.vocabulary
+    val left: @Composable () -> Unit = {
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Box(
+                Modifier.fillMaxWidth().height(180.dp).background(MfpTheme.colors.moduleSaudeBg, RoundedCornerShape(20.dp))
+                    .semantics { contentDescription = "" ; role = Role.Image },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(exerciseGlyph(e.equipment), contentDescription = stringResource(R.string.exercises_illustration_label), tint = MfpTheme.colors.moduleSaudeFg, modifier = Modifier.size(96.dp))
+            }
+            Facts(listOf(
+                stringResource(R.string.exercises_equipment) to (if (e.perDumbbell) stringResource(R.string.exercises_equipment_per_dumbbell, v.equipment(e.equipment)) else v.equipment(e.equipment)),
+                stringResource(R.string.exercises_log_type) to v.logType(e.logType),
+                stringResource(R.string.exercises_origin) to stringResource(if (e.origin == ExerciseOrigin.Base) R.string.exercises_origin_library else R.string.exercises_origin_family),
+            ))
+            if (e.origin == ExerciseOrigin.Base) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    MfpButton(stringResource(R.string.exercises_duplicate), vm::duplicateOrEdit, style = MfpButtonStyle.Outline, modifier = Modifier.fillMaxWidth())
+                    Text(stringResource(R.string.exercises_duplicate_help), style = bodySm(), color = MfpTheme.colors.textSecondary)
+                }
+            }
+            val last = o.last
+            if (last != null) {
+                MfpCard(Modifier.fillMaxWidth()) {
+                    MfpCardTitle(stringResource(R.string.exercises_last_time))
+                    Text(stringResource(R.string.health_join_dot, longDate(last.date), setsLine(last, e.perDumbbell)), style = bodySm(), modifier = Modifier.padding(top = 2.dp))
+                    o.lastOneRepMax?.let { Text(stringResource(R.string.exercises_estimated1rm, kg(it)), style = bodySm(), color = MfpTheme.colors.textSecondary, modifier = Modifier.offset(y = (-2).dp)) }
+                    // margin-top 10 on a 36dp button: the 48dp touch target overflows the layout instead of adding room.
+                    MfpButton(stringResource(R.string.exercises_view_history_records), vm::history, style = MfpButtonStyle.Outline, size = MfpButtonSize.Small,
+                        modifier = Modifier.overflowTouchTarget())
+                }
+            }
+        }
+    }
+    val right: @Composable () -> Unit = {
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            if ((e.primaryMuscles + e.secondaryMuscles).any { it in MUSCLE_MAP }) {
+                MfpCard(Modifier.fillMaxWidth()) {
+                    MfpCardTitle(stringResource(R.string.exercises_muscles))
+                    MuscleFigure(e.primaryMuscles, e.secondaryMuscles, v, Modifier.padding(top = 8.dp))
+                }
+            }
+            if (e.steps.isNotEmpty()) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SectionTitle(stringResource(R.string.exercises_how_to), Modifier.semantics { heading() })
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        e.steps.forEachIndexed { i, step ->
+                            Row {
+                                Text("${i + 1}.", style = body15(), modifier = Modifier.width(20.dp))
+                                Text(step, style = body15())
+                            }
+                        }
+                    }
+                }
+            }
+            MfpBanner(stringResource(R.string.exercises_disclaimer), icon = WorkoutGlyphs.Info)
+        }
+    }
+    TwoPanes(left, right)
+}
+
+/** bl-split: one column, two from 840 dp. */
+@Composable
+internal fun TwoPanes(left: @Composable () -> Unit, right: @Composable () -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth >= 600.dp && androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 840) {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Box(Modifier.weight(1f)) { left() }
+                Box(Modifier.weight(1f)) { right() }
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) { left(); right() }
+        }
+    }
+}
+
+@Composable
+private fun Facts(rows: List<Pair<String, String>>) {
+    val c = MfpTheme.colors
+    // bl-facts: two columns (auto, 1fr), 6 × 16 apart, 14/1.45.
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { rows.forEach { Text(it.first, style = body14(), color = c.textSecondary) } }
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { rows.forEach { Text(it.second, style = body14(), color = c.textPrimary) } }
+    }
+}
+
+/** "14 kg × 12, 12, 12 e 10" (same load) or "13 × 12 · 14 × 10" (different loads); "por halter" for a pair. */
+@Composable
+internal fun setsLine(session: ExerciseSession, perDumbbell: Boolean): String {
+    val loads = session.sets.map { it.loadKg }.distinct()
+    val text = if (loads.size == 1 && loads[0] != null) {
+        stringResource(R.string.health_set_weight_reps, kg(loads[0]!!), joinedList(session.sets.map { (it.reps ?: 0).toString() }))
+    } else {
+        val locale = appLocale()
+        session.sets.joinToString(DOT) { s -> s.loadKg?.let { "${number(it, locale)} × ${s.reps ?: 0}" } ?: "${s.reps ?: 0}" }
+    }
+    return if (perDumbbell) "$text ${stringResource(R.string.health_per_dumbbell)}" else text
+}
+
+private val MUSCLE_MAP = mapOf(
+    Muscles.CHEST to MfpMuscle.Chest, Muscles.BACK to MfpMuscle.Back, Muscles.SHOULDERS to MfpMuscle.Shoulders, Muscles.BICEPS to MfpMuscle.Biceps,
+    Muscles.TRICEPS to MfpMuscle.Triceps, Muscles.FOREARMS to MfpMuscle.Forearms, Muscles.ABS to MfpMuscle.Abs, Muscles.LOWER_BACK to MfpMuscle.LowerBack,
+    Muscles.GLUTES to MfpMuscle.Glutes, Muscles.QUADRICEPS to MfpMuscle.Quads, Muscles.HAMSTRINGS to MfpMuscle.Hamstrings, Muscles.CALVES to MfpMuscle.Calves,
+)
+
+private val FRONT = setOf(MfpMuscle.Shoulders, MfpMuscle.Chest, MfpMuscle.Biceps, MfpMuscle.Forearms, MfpMuscle.Abs, MfpMuscle.Quads, MfpMuscle.Calves)
+
+/** MuscleMap of the exercise (or of the day) with its legend. */
+@Composable
+internal fun MuscleFigure(primary: List<String>, secondary: List<String>, v: ExerciseVocabulary, modifier: Modifier = Modifier) {
+    val map = buildMap {
+        secondary.mapNotNull(MUSCLE_MAP::get).forEach { put(it, MfpMuscleLevel.Secondary) }
+        primary.mapNotNull(MUSCLE_MAP::get).forEach { put(it, MfpMuscleLevel.Primary) }
+    }
+    val front = map.keys.filter { it in FRONT }
+    val back = map.keys.filter { it !in FRONT }
+    fun names(keys: List<MfpMuscle>) = keys.mapNotNull { m -> MUSCLE_MAP.entries.firstOrNull { it.value == m }?.key }
+    val frontCaption = stringResource(R.string.health_map_front)
+    val backCaption = stringResource(R.string.health_map_back)
+    val locale = appLocale()
+    Column(modifier) {
+        MfpMuscleMap(
+            muscles = map,
+            frontCaption = frontCaption,
+            backCaption = backCaption,
+            frontLabel = "$frontCaption: " + joinedList(names(front).map { lower(v.muscle(it)) }),
+            backLabel = "$backCaption: " + joinedList(names(back).map { lower(v.muscle(it)) }),
+        )
+        MfpMuscleLegend(
+            primary = primary.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.exercises_primary_list, it.joinToString(", ") { m -> v.muscle(m).lowercase(locale) }) },
+            secondary = secondary.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.exercises_secondary_list, it.joinToString(", ") { m -> v.muscle(m).lowercase(locale) }) },
+        )
+    }
+}
+
+@Composable internal fun bodySm() = MaterialTheme.typography.bodySmall.copy(fontSize = 14.sp, lineHeight = 20.3.sp, fontWeight = FontWeight.Normal)
+@Composable internal fun body14() = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 20.3.sp)
+@Composable internal fun body15() = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp)
+
+// ------------------------------------------------------------------------------------------------ History
+
+/** BibliotecaExercicios · historico (RF-SAU-EXERCICIO-005, -006). */
+@Composable
+fun ExerciseHistoryRoute(route: MfpRoute.ExerciseHistory, viewModel: ExerciseHistoryViewModel = hiltViewModel()) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val metric by viewModel.metric.collectAsStateWithLifecycle()
+    LaunchedEffect(route) { viewModel.load(route.exerciseId, route.memberId) }
+    val ready = (state as? Load.Ready)?.value
+    val who = ready?.let { p -> if (p.memberId == p.viewer.memberId) stringResource(R.string.health_you_lower) else p.viewer.member(p.memberId)?.name.orEmpty() }
+    HealthFrame(
+        title = ready?.exercise?.name.orEmpty(),
+        overline = who?.let { stringResource(R.string.health_join_dot, stringResource(R.string.session_history), it) },
+        snackbar = null,
+    ) {
+        LoadBody(state) { p -> HistoryBody(p, metric, viewModel::select) }
+    }
+}
+
+@Composable
+private fun HistoryBody(p: ExerciseProgress, metric: HistoryMetric, onMetric: (HistoryMetric) -> Unit) {
+    val c = MfpTheme.colors
+    val e = p.exercise
+    val labels = listOf(stringResource(R.string.exercises_metric1rm), stringResource(R.string.exercises_metric_heaviest), stringResource(R.string.exercises_metric_volume))
+    MfpSegmented(labels, HistoryMetric.entries.indexOf(metric), { onMetric(HistoryMetric.entries[it]) }, label = stringResource(R.string.exercises_chart_metric_label))
+    val chronological = p.sessions.sortedBy { it.date }
+    val values = chronological.map { s ->
+        when (metric) {
+            HistoryMetric.OneRepMax -> Strength.sessionOneRepMax(s.sets)
+            HistoryMetric.Heaviest -> s.sets.mapNotNull { it.loadKg }.maxOrNull()
+            HistoryMetric.Volume -> Strength.volume(s.sets)
+        }
+    }
+    if (chronological.isNotEmpty()) {
+        val points = chronological.zip(values).filter { it.second != null }.map { it.first.date to it.second!! }
+        if (points.isNotEmpty()) {
+            val first = points.first()
+            val lastP = points.last()
+            val chartLabel = stringResource(R.string.exercises_chart_label, labels[HistoryMetric.entries.indexOf(metric)], kg(first.second), shortDate(first.first), kg(lastP.second), shortDate(lastP.first))
+            Column {
+                LineChart(points.map { it.second }, Modifier.fillMaxWidth().height(160.dp).semantics { contentDescription = chartLabel; role = Role.Image })
+                val ticks = listOf(0, (points.size - 1) / 3, 2 * (points.size - 1) / 3, points.size - 1).distinct()
+                Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                    ticks.forEach { Text(shortDate(points[it].first), style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 13.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary) }
+                }
+            }
+        }
+    }
+    if (p.records.isNotEmpty()) {
+        SectionTitle(stringResource(R.string.exercises_records), Modifier.semantics { heading() })
+        val boxes = p.records.map { r ->
+            val date = shortDate(r.date)
+            when (r.kind) {
+                RecordKind.Heaviest -> Triple(stringResource(R.string.exercises_metric_heaviest), kg(r.value), if (e.perDumbbell) stringResource(R.string.health_join_dot, stringResource(R.string.health_per_dumbbell), date) else date)
+                RecordKind.OneRepMax -> Triple(stringResource(R.string.exercises_metric1rm), kg(r.value), stringResource(R.string.health_join_dot, stringResource(R.string.health_set_weight_reps, kg(r.loadKg ?: 0.0), r.reps ?: 0), date))
+                RecordKind.MostReps -> Triple(stringResource(R.string.exercises_record_most_reps), r.value.toInt().toString(), r.loadKg?.let { stringResource(R.string.health_join_dot, stringResource(R.string.exercises_record_with_weight, kg(it)), date) } ?: date)
+                RecordKind.Volume -> Triple(stringResource(R.string.exercises_record_volume), kg(r.value), stringResource(R.string.health_join_dot, stringResource(R.string.exercises_record_in_session), date))
+            }
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            boxes.chunked(2).forEach { pair ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    pair.forEach { (label, value, small) -> RecordBox(label, value, small, Modifier.weight(1f)) }
+                    if (pair.size == 1) Box(Modifier.weight(1f))
+                }
+            }
+        }
+    }
+    if (p.sessions.isNotEmpty()) {
+        SectionTitle(stringResource(R.string.exercises_sessions), Modifier.semantics { heading() })
+        val unit = if (e.perDumbbell) " " + stringResource(R.string.exercises_unit_per_dumbbell, KG) else ""
+        MfpDividedList(items = p.sessions.take(SESSIONS_SHOWN).map { s ->
+            {
+                val locale = appLocale()
+                val sets = s.sets.joinToString(DOT) { set -> set.loadKg?.let { "${number(it, locale)} × ${set.reps ?: 0}" } ?: "${set.reps ?: 0}" } + unit
+                val note = s.note?.let { stringResource(R.string.health_note_ref, it) }
+                MfpListItem(
+                    title = stringResource(R.string.health_join_dot, longDate(s.date), s.workoutName),
+                    meta = listOfNotNull(sets, note).joinToString(DOT),
+                    divided = true,
+                )
+            }
+        })
+    }
+}
+
+private const val SESSIONS_SHOWN = 3
+
+@Composable
+private fun RecordBox(label: String, value: String, small: String, modifier: Modifier) {
+    val c = MfpTheme.colors
+    Column(modifier.background(c.accentBg, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 10.dp)) {
+        Text(label, color = c.accentFg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium))
+        Text(value, color = c.accentFg, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 18.sp, lineHeight = 21.6.sp, fontWeight = FontWeight.SemiBold), modifier = Modifier.padding(top = 2.dp))
+        Text(small, color = c.accentFg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Normal))
+    }
+}
+
+/** bl-chart: dashed grid at 25 % and 56 %, the line in `module-saude-fg`, the record point in `accent-fg`. */
+@Composable
+private fun LineChart(values: List<Double>, modifier: Modifier) {
+    val c = MfpTheme.colors
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val dash = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 4.dp.toPx()))
+        listOf(40f / 160f, 90f / 160f).forEach { f -> drawLine(c.borderDefault, Offset(0f, h * f), Offset(w, h * f), 1.dp.toPx(), pathEffect = dash) }
+        drawLine(c.borderDefault, Offset(0f, h - 0.5.dp.toPx()), Offset(w, h - 0.5.dp.toPx()), 1.dp.toPx())
+        val min = values.min()
+        val max = values.max()
+        val sx = w / 320f
+        fun x(i: Int) = if (values.size == 1) w / 2 else (10f + i * (300f / (values.size - 1))) * sx
+        fun y(v: Double) = h * ((130f - (if (max == min) 0.5f else ((v - min) / (max - min)).toFloat()) * 78f) / 160f)
+        val path = Path()
+        values.forEachIndexed { i, v -> if (i == 0) path.moveTo(x(i), y(v)) else path.lineTo(x(i), y(v)) }
+        drawPath(path, c.moduleSaudeFg, style = Stroke(2.5.dp.toPx()))
+        val record = values.indexOfFirst { it == max }
+        values.forEachIndexed { i, v ->
+            val r = (if (i == record) 5 else 4).dp.toPx()
+            drawCircle(if (i == record) c.accentFg else c.bgSurface, r, Offset(x(i), y(v)))
+            drawCircle(if (i == record) c.accentFg else c.moduleSaudeFg, r, Offset(x(i), y(v)), style = Stroke(2.dp.toPx()))
+        }
+    }
+}
+
+// ------------------------------------------------------------------------------------------------ Create
+
+/** BibliotecaExercicios · criar (RF-SAU-EXERCICIO-003, -004): new family exercise, a duplicate of a base one, or an edit. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ExerciseCreateRoute(route: MfpRoute.ExerciseCreate, viewModel: ExerciseCreateViewModel = hiltViewModel()) {
+    val f by viewModel.state.collectAsStateWithLifecycle()
+    CollectHealthEffects(viewModel.effect)
+    LaunchedEffect(route) { viewModel.load(route.name, route.copyOf, route.workoutId) }
+    val v = f.vocabulary
+    HealthFrame(
+        title = stringResource(if (f.editingId != null) R.string.exercises_edit_title else R.string.exercises_create_title),
+        overline = stringResource(R.string.health_overline_workouts),
+        snackbar = null,
+        maxWidth = 560.dp,
+        dock = {
+            MfpActionDock {
+                MfpButton(stringResource(if (f.editingId != null) R.string.common_save else R.string.exercises_save_and_add), viewModel::save, large = true, busy = f.busy, enabled = f.name.isNotBlank())
+            }
+        },
+    ) {
+        if (v == null) return@HealthFrame
+        MfpField(
+            label = stringResource(R.string.common_name),
+            value = f.name,
+            onValueChange = viewModel::setName,
+        )
+        Column {
+            FieldLabel(stringResource(R.string.exercises_primary_muscle))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val shown = if (f.allMuscles) f.muscleOrder else (f.suggested + listOfNotNull(f.primary)).distinct()
+                shown.forEach { m -> MfpChip(v.muscle(m), selected = f.primary == m, onClick = { viewModel.selectMuscle(m) }) }
+                if (!f.allMuscles) MfpChip(stringResource(R.string.exercises_more_muscles), onClick = viewModel::showAllMuscles)
+            }
+        }
+        EquipmentSelect(f.equipment, f.equipmentOrder, v, viewModel::setEquipment)
+        Column {
+            FieldLabel(stringResource(R.string.exercises_how_to_log))
+            val types = listOf(LogType.WeightReps, LogType.Reps, LogType.Duration)
+            MfpSegmented(types.map(v::logType), types.indexOf(f.logType).coerceAtLeast(0), { viewModel.setLogType(types[it]) }, label = stringResource(R.string.exercises_log_type_label))
+        }
+        Text(stringResource(R.string.exercises_create_help), style = bodySm(), color = MfpTheme.colors.textSecondary)
+    }
+}
+
+@Composable
+private fun FieldLabel(text: String) {
+    Text(text, Modifier.padding(bottom = 8.dp), style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold), color = MfpTheme.colors.textPrimary)
+}
+
+/** Select of the equipment (a read-only Field that opens the list). */
+@Composable
+private fun EquipmentSelect(value: String, options: List<String>, v: ExerciseVocabulary, onSelect: (String) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val label = stringResource(R.string.exercises_equipment)
+    // A select (`<select class="mfp-field__input">`): the field as drawn by the prototype, opening the options on touch.
+    Box {
+        MfpField(label = label, value = v.equipment(value), onValueChange = {})
+        Box(
+            Modifier.matchParentSize().clickable(role = Role.DropdownList, onClickLabel = label) { open = true }
+                .semantics { contentDescription = "$label: ${v.equipment(value)}" },
+        )
+        DropdownMenu(open, onDismissRequest = { open = false }) {
+            (listOf(Equipment.OTHER) + options.filterNot { it == Equipment.OTHER }).forEach { id ->
+                DropdownMenuItem(text = { Text(v.equipment(id)) }, onClick = { onSelect(id); open = false })
+            }
+        }
+    }
+}
+
+/** For screens that list exercises of a session or workout: the library meta of a base or family exercise. */
+internal fun Exercise.isFamily() = origin == ExerciseOrigin.Family
+
+/** Lays the control out at its drawn size: the minimum touch target (48dp) still receives touches, overflowing by 4dp. */
+internal fun Modifier.overflowTouchTarget(): Modifier = layout { measurable, constraints ->
+    val p = measurable.measure(constraints)
+    val trim = 4.dp.roundToPx().coerceAtMost(p.height / 4)
+    layout(p.width, p.height - 2 * trim) { p.place(0, -trim) }
+}

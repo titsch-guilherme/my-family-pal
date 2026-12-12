@@ -1,0 +1,93 @@
+package com.myfamilypal.feature.goals
+
+import com.myfamilypal.core.common.code
+import com.myfamilypal.core.testing.MainDispatcherRule
+import com.myfamilypal.feature.goals.adapters.inbound.GoalDialog
+import com.myfamilypal.feature.goals.adapters.inbound.GoalsViewModel
+import com.myfamilypal.feature.goals.adapters.inbound.HealthEffect
+import com.myfamilypal.feature.goals.adapters.outbound.FakeHealthGateway.FakeState
+import com.myfamilypal.feature.goals.domain.CatalogMetric
+import com.myfamilypal.feature.goals.domain.CreateGoalCommand
+import com.myfamilypal.feature.goals.domain.GoalRules
+import com.myfamilypal.feature.goals.domain.GoalStatus
+import com.myfamilypal.feature.goals.domain.GoalType
+import com.myfamilypal.feature.goals.domain.HealthAccess
+import com.myfamilypal.feature.goals.domain.HealthErrors
+import com.myfamilypal.feature.goals.domain.PerformanceMetric
+import com.myfamilypal.feature.goals.domain.UpdateGoalCommand
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
+import org.junit.Rule
+import java.time.LocalDate
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+/** RF-SAU-OBJETIVO-002: create a goal. */
+class RfSauObjetivo002Test {
+    @get:Rule val main = MainDispatcherRule()
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C01 Objetivo de peso`() = runTest(main.dispatcher) {
+        val w = World { goals.removeAll { it.metric == FakeState.WEIGHT }; entries.removeAll { it.metric == FakeState.WEIGHT } }
+        val id = w.useCases.createGoal(CreateGoalCommand("guilherme", GoalType.BodyWeight, FakeState.WEIGHT, "Chegar a 78 kg", 86.0, 78.0, LocalDate.of(2027, 6, 30))).ok()
+        val goal = w.goal(id)
+        assertEquals("Chegar a 78 kg", goal.title)
+        assertEquals(GoalStatus.Active, goal.status)
+        val first = w.state.entries.single { it.id == goal.initialEntryId }
+        assertEquals(86.0, first.value)
+        assertEquals(w.state.today, first.date)
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C02 Medida corporal`() = runTest(main.dispatcher) {
+        val vm = GoalsViewModel(World { goals.removeAll { it.id == "g-waist" } }.useCases)
+        vm.start(null)
+        advanceUntilIdle()
+        vm.startCreate()
+        vm.updateCreate { it.copy(type = GoalType.BodyMeasure) }
+        vm.next()
+        vm.updateCreate { it.copy(measureId = "circumference-waist") }
+        vm.next()
+        vm.updateCreate { it.copy(initial = "96", target = "86") }
+        vm.submitCreate("Reduzir a cintura para 86 cm")
+        advanceUntilIdle()
+        assertNull(vm.create.value)
+        val goal = vm.snapshotNow().goals.single { it.title == "Reduzir a cintura para 86 cm" }
+        assertEquals(CatalogMetric("circumference-waist"), goal.metric)
+        assertEquals(96.0, goal.initialValue)
+        assertEquals(86.0, goal.target)
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C03 Desempenho`() = runTest(main.dispatcher) {
+        val w = World()
+        val metric = PerformanceMetric("Corrida 5 km", "min")
+        val id = w.useCases.createGoal(CreateGoalCommand("guilherme", GoalType.Performance, metric, "Corrida 5 km em 28 min", 36.0, 28.0, null)).ok()
+        assertEquals(metric, w.goal(id).metric)
+        assertEquals(GoalStatus.Active, w.goal(id).status)
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C04 Alvo igual ao valor atual`() = runTest(main.dispatcher) {
+        val w = World()
+        val before = w.state.goals.size
+        val error = w.useCases.createGoal(CreateGoalCommand("guilherme", GoalType.BodyWeight, FakeState.WEIGHT, "Manter 81,4 kg", 81.4, 81.4, null)).error()
+        assertEquals(HealthErrors.TARGET_EQUALS_INITIAL, error.code)
+        assertEquals(before, w.state.goals.size)
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-002) C05 Dependente com conta vinculada`() = runTest(main.dispatcher) {
+        val w = World(viewer = "theo")
+        val s = w.snapshot()
+        assertEquals(listOf("theo"), HealthAccess.visibleMembers(s).map { it.id })
+        val own = w.useCases.createGoal(CreateGoalCommand("theo", GoalType.Performance, FakeState.SWIM_CONTINUOUS, "Nadar 100 m", 35.0, 100.0, null))
+        assertIs<com.myfamilypal.core.common.MfpResult.Success<String>>(own)
+        val other = w.useCases.createGoal(CreateGoalCommand("guilherme", GoalType.BodyWeight, FakeState.WEIGHT, "Chegar a 75 kg", 81.4, 75.0, null))
+        assertIs<com.myfamilypal.core.common.MfpError.Forbidden>(other.error())
+    }
+}

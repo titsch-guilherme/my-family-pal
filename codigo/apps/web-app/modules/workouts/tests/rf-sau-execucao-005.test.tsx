@@ -1,0 +1,60 @@
+// @vitest-environment jsdom
+// RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão, on the web-app over the fakes.
+import { cleanup, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { click, heading, open, sessionOf, type } from './session-helpers.ts';
+
+afterEach(cleanup);
+
+describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão', () => {
+  it('[RF-SAU-EXECUCAO-005] C01 Ir para outro exercício', async () => {
+    const fake = await open('/workouts/session?state=descanso');
+    await heading('Pullover com halter');
+    const before = sessionOf(fake).exercises[3]!.sets;
+    await click('Exercício 1 de 7: Barra fixa (feito)');
+    expect(await heading('Barra fixa')).toBeTruthy();
+    await waitFor(() => expect(sessionOf(fake).current).toBe(0));
+    expect(sessionOf(fake).exercises[3]!.sets).toEqual(before);
+    await click('Exercício 4 de 7: Pullover com halter');
+    expect(await heading('Pullover com halter')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Corrigir série 1' })).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C02 Trocar na hora', async () => {
+    const updateWorkout = vi.fn();
+    const fake = await open('/workouts/session?state=serie', { edit: (f) => ((f.library as { updateWorkout: unknown }).updateWorkout = updateWorkout) });
+    await heading('Pullover com halter');
+    await click('Mais ações do exercício');
+    await click(/Trocar só hoje/);
+    expect(await screen.findByRole('dialog', { name: 'Trocar exercício' })).toBeTruthy();
+    await click(/^Puxada na polia/);
+    expect(await heading('Puxada na polia')).toBeTruthy();
+    await waitFor(() => expect(sessionOf(fake).exercises[3]).toMatchObject({ exerciseId: 'lat-pulldown', swappedFrom: { exerciseName: 'Pullover com halter' } }));
+    expect(sessionOf(fake).exercises[3]!.sets).toHaveLength(3);
+    expect(updateWorkout).not.toHaveBeenCalled();
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C03 Adicionar exercício na hora', async () => {
+    const fake = await open('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    await click('Mais ações do exercício');
+    await click('Adicionar exercício depois deste');
+    type('Buscar exercício', 'Encolhimento');
+    await click(/^Encolhimento com halteres/);
+    expect(await heading('Encolhimento com halteres')).toBeTruthy();
+    await waitFor(() => expect(sessionOf(fake).exercises[4]).toMatchObject({ exerciseName: 'Encolhimento com halteres', added: true }));
+    expect(sessionOf(fake).exercises[4]!.sets).toHaveLength(3);
+    expect(sessionOf(fake).exercises).toHaveLength(8);
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C04 Pular exercício', async () => {
+    const fake = await open('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    await click('Mais ações do exercício');
+    await click('Pular exercício');
+    expect(await heading('Puxada na polia')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Exercício 4 de 7: Pulado: Pullover com halter' })).toBeTruthy();
+    expect(screen.getByText('Exercício 5 de 7 · Pulado: Pullover com halter')).toBeTruthy();
+    await waitFor(() => expect(sessionOf(fake).exercises[3]!.skipped).toBe(true));
+  });
+});

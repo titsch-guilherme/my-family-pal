@@ -1,0 +1,106 @@
+package com.myfamilypal.feature.workouts.application
+
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.workouts.domain.Exercise
+import com.myfamilypal.feature.workouts.domain.ExerciseCatalog
+import com.myfamilypal.feature.workouts.domain.ExerciseDraft
+import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
+import com.myfamilypal.feature.workouts.domain.ExerciseQuery
+import com.myfamilypal.feature.workouts.domain.ExerciseRepository
+import com.myfamilypal.feature.workouts.domain.ExerciseSearch
+import com.myfamilypal.feature.workouts.domain.ExerciseSession
+import com.myfamilypal.feature.workouts.domain.HealthAccess
+import com.myfamilypal.feature.workouts.domain.HealthMembers
+import com.myfamilypal.feature.workouts.domain.HealthViewer
+import com.myfamilypal.feature.workouts.domain.PersonalRecord
+import com.myfamilypal.feature.workouts.domain.Strength
+import java.time.Instant
+
+/** What the library screen needs to search: catalog, the member's usage and who is looking. */
+data class LibraryData(val catalog: ExerciseCatalog, val lastUsed: Map<String, Instant>, val viewer: HealthViewer, val memberId: String) {
+    fun search(query: ExerciseQuery): List<Exercise> = ExerciseSearch.search(catalog.exercises, query, lastUsed)
+}
+
+/** Exercise detail (RF-SAU-EXERCICIO-002): the exercise, the member's last session with it and its estimated 1RM. */
+data class ExerciseOverview(val exercise: Exercise, val catalog: ExerciseCatalog, val last: ExerciseSession?, val lastOneRepMax: Double?, val canEdit: Boolean)
+
+/** History and records of a member with one exercise (RF-SAU-EXERCICIO-005/-006). */
+data class ExerciseProgress(val exercise: Exercise, val sessions: List<ExerciseSession>, val records: List<PersonalRecord>, val memberId: String, val viewer: HealthViewer)
+
+/** Use cases of the exercise library (RF-SAU-EXERCICIO-001 to -006). */
+class ExerciseUseCases(private val exercises: ExerciseRepository, private val members: HealthMembers) {
+
+    suspend fun library(memberId: String?): MfpResult<LibraryData> {
+        val viewer = members.viewer().orFail { return it }
+        val member = memberId ?: viewer.memberId
+        if (!HealthAccess.canManage(viewer, member)) return MfpResult.Failure(MfpError.Forbidden(FORBIDDEN))
+        val catalog = exercises.catalog().orFail { return it }
+        val used = exercises.lastUsed(member).orFail { return it }
+        return MfpResult.Success(LibraryData(catalog, used, viewer, member))
+    }
+
+    suspend fun overview(exerciseId: String, memberId: String?): MfpResult<ExerciseOverview> {
+        val viewer = members.viewer().orFail { return it }
+        val member = memberId ?: viewer.memberId
+        val catalog = exercises.catalog().orFail { return it }
+        val exercise = exercises.get(exerciseId).orFail { return it }
+        val history = if (HealthAccess.canManage(viewer, member)) exercises.history(member, exerciseId).orFail { return it } else emptyList()
+        val last = history.maxByOrNull { it.date }
+        return MfpResult.Success(ExerciseOverview(exercise, catalog, last, last?.let { Strength.sessionOneRepMax(it.sets) }, canEdit(viewer, exercise)))
+    }
+
+    /** History of another member only for who manages their workouts (RF-SAU-EXERCICIO-005 C03, RN-SAU-TREINO-002). */
+    suspend fun progress(exerciseId: String, memberId: String?): MfpResult<ExerciseProgress> {
+        val viewer = members.viewer().orFail { return it }
+        val member = memberId ?: viewer.memberId
+        if (!HealthAccess.canManage(viewer, member)) return MfpResult.Failure(MfpError.Forbidden(FORBIDDEN))
+        val exercise = exercises.get(exerciseId).orFail { return it }
+        val sessions = exercises.history(member, exerciseId).orFail { return it }.sortedByDescending { it.date }
+        return MfpResult.Success(ExerciseProgress(exercise, sessions, Strength.records(sessions, exercise.logType), member, viewer))
+    }
+
+    suspend fun create(draft: ExerciseDraft): MfpResult<Exercise> {
+        if (!ExerciseSearch.validate(draft)) return MfpResult.Failure(MfpError.Validation(code = INVALID))
+        return exercises.createCustom(draft.copy(name = draft.name.trim()))
+    }
+
+    /** "Duplicar como exercício da família": copies the attributes of a base exercise (RN-SAU-EXERCICIO-005). */
+    fun duplicateDraft(base: Exercise): ExerciseDraft =
+        ExerciseDraft(base.name, base.primaryMuscles, base.secondaryMuscles, base.equipment, base.logType, duplicatedFrom = base.id)
+
+    suspend fun update(exerciseId: String, draft: ExerciseDraft): MfpResult<Exercise> {
+        val viewer = members.viewer().orFail { return it }
+        val current = exercises.get(exerciseId).orFail { return it }
+        if (!canEdit(viewer, current)) return MfpResult.Failure(MfpError.Forbidden(BASE_READ_ONLY))
+        if (!ExerciseSearch.validate(draft)) return MfpResult.Failure(MfpError.Validation(code = INVALID))
+        return exercises.updateCustom(exerciseId, draft.copy(name = draft.name.trim()))
+    }
+
+    suspend fun workoutsUsing(exerciseId: String): MfpResult<Int> = exercises.workoutsUsing(exerciseId)
+
+    suspend fun delete(exerciseId: String): MfpResult<Int> {
+        val viewer = members.viewer().orFail { return it }
+        val current = exercises.get(exerciseId).orFail { return it }
+        if (!canEdit(viewer, current)) return MfpResult.Failure(MfpError.Forbidden(BASE_READ_ONLY))
+        return exercises.deleteCustom(exerciseId)
+    }
+
+    /** Base exercises are read-only; adults edit any family one, a dependent only the ones they created. */
+    fun canEdit(viewer: HealthViewer, exercise: Exercise): Boolean = when {
+        exercise.origin == ExerciseOrigin.Base -> false
+        viewer.self.dependent -> exercise.createdBy == viewer.memberId
+        else -> true
+    }
+
+    companion object {
+        const val FORBIDDEN = "HEALTH_FORBIDDEN"
+        const val INVALID = "EXERCISE_INVALID"
+        const val BASE_READ_ONLY = "EXERCISE_BASE_READ_ONLY"
+    }
+}
+
+internal inline fun <T> MfpResult<T>.orFail(onFailure: (MfpResult.Failure) -> Nothing): T = when (this) {
+    is MfpResult.Success -> value
+    is MfpResult.Failure -> onFailure(this)
+}

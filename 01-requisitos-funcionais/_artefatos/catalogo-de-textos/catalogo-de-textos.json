@@ -535,7 +535,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:workouts"
       ]
     },
     "common.network": {
@@ -4161,6 +4162,13 @@
         "web:workouts"
       ]
     },
+    "health.colSeconds": {
+      "en-US": "Seconds",
+      "pt-BR": "Segundos",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
     "health.colWeightUnit": {
       "en-US": "Weight ({unit})",
       "pt-BR": "Carga ({unit})",
@@ -4195,6 +4203,16 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "health.secondsOfSet": {
+      "en-US": "Seconds for set {n}",
+      "pt-BR": "Segundos da série {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
         "web:workouts"
       ]
     },
@@ -4621,13 +4639,14 @@
       "nota": "Valor já formatado com a unidade de exibição (kg ou lb; cm ou in), a partir do valor em SI (ART-MEDIDAS, PQ-147)."
     },
     "exercises.viewHistoryRecords": {
-      "en-US": "View history and PRs",
-      "pt-BR": "Ver histórico e recordes",
+      "en-US": "View history",
+      "pt-BR": "Ver histórico",
       "destinos": [
         "android:workouts",
         "ios:workouts",
         "web:workouts"
-      ]
+      ],
+      "nota": "Atalho do detalhe para o histórico (RF-SAU-EXERCICIO-002: \"Ver histórico\"; DIV-016, rodada r09). A chave guarda o nome antigo porque o código já a usa."
     },
     "exercises.muscles": {
       "en-US": "Muscles",
@@ -4935,6 +4954,22 @@
         "web:workouts"
       ]
     },
+    "exercises.nameInvalid": {
+      "en-US": "Enter a name with 1 to 80 characters.",
+      "pt-BR": "Digite um nome de 1 a 80 caracteres.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RN-SAU-EXERCICIO-002."
+    },
+    "exercises.logTypeRequired": {
+      "en-US": "Choose how to log it.",
+      "pt-BR": "Escolha como registrar.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-003, C02."
+    },
     "workouts.libraryLabel": {
       "en-US": "Exercise library",
       "pt-BR": "Biblioteca de exercícios",
@@ -5092,6 +5127,34 @@
         "web:workouts"
       ],
       "nota": "Modelo de plano por dia da semana (RF-SAU-TREINO-006)."
+    },
+    "workouts.planModel": {
+      "en-US": "Plan model",
+      "pt-BR": "Modelo do plano",
+      "destinos": [
+        "web:workouts",
+        "android:workouts",
+        "ios:workouts"
+      ]
+    },
+    "workouts.weekLabel": {
+      "en-US": "Plan week",
+      "pt-BR": "Semana do plano",
+      "destinos": [
+        "web:workouts",
+        "android:workouts",
+        "ios:workouts"
+      ]
+    },
+    "workouts.timeOf": {
+      "en-US": "Time on {day}",
+      "pt-BR": "Horário de {day}",
+      "parametros": [
+        "day:string"
+      ],
+      "destinos": [
+        "web:workouts"
+      ]
     },
     "workouts.cycleSummary": {
       "en-US": "{days}-day cycle · {workouts}, {rests}",
@@ -5415,6 +5478,13 @@
         "web:workouts"
       ]
     },
+    "workouts.otherWorkouts": {
+      "en-US": "Other workouts",
+      "pt-BR": "Outros treinos",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
     "workouts.nextWorkout": {
       "en-US": "Next workout · {when}",
       "pt-BR": "Próximo treino · {when}",
@@ -5437,6 +5507,27 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.todayAt": {
+      "en-US": "today {time}",
+      "pt-BR": "hoje {time}",
+      "parametros": [
+        "time:string"
+      ],
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "workouts.weekdayAt": {
+      "en-US": "{day} {time}",
+      "pt-BR": "{day} {time}",
+      "parametros": [
+        "day:string",
+        "time:string"
+      ],
+      "destinos": [
         "web:workouts"
       ]
     },
@@ -5702,7 +5793,7 @@
         "ios:workouts",
         "web:workouts"
       ],
-      "nota": "Snackbar com Desfazer. O protótipo diz \"Mesa flexora removida do Dia 3.\"; a forma com \"saiu\" não depende do gênero do nome do exercício."
+      "nota": "Snackbar com Desfazer. A forma com \"saiu\" não depende do gênero do exercício; o protótipo a usa desde a rodada r09."
     },
     "workouts.setsTitle": {
       "en-US": "{name} · sets",
@@ -5867,7 +5958,7 @@
         "ios:workouts",
         "web:workouts"
       ],
-      "nota": "pt-BR: o artigo (do/da, ele/ela) segue o membro; o app ainda não guarda gênero, então o texto usa a forma do protótipo. Revisar quando houver o dado. O protótipo mostra \"Adulta\" para Marina."
+      "nota": "Papel do destino da cópia. O app não guarda gênero; o protótipo usa \"Adulto\" para todos desde a rodada r09."
     },
     "workouts.copyRoleDependent": {
       "en-US": "Dependent",
@@ -5886,7 +5977,7 @@
         "ios:workouts",
         "web:workouts"
       ],
-      "nota": "O protótipo diz \"substitui o plano ativo dela\"; a forma sem pronome não depende do gênero."
+      "nota": "Forma sem pronome, que não depende do gênero; o protótipo a usa desde a rodada r09."
     },
     "workouts.copyBlankWeights": {
       "en-US": "weights come in blank",
@@ -5958,6 +6049,64 @@
         "ios:workouts",
         "web:workouts"
       ]
+    },
+    "workouts.editWorkout": {
+      "en-US": "Edit workout",
+      "pt-BR": "Editar treino",
+      "destinos": [
+        "web:workouts",
+        "android:workouts",
+        "ios:workouts"
+      ]
+    },
+    "workouts.deleteWorkout": {
+      "en-US": "Delete workout",
+      "pt-BR": "Excluir treino",
+      "destinos": [
+        "web:workouts",
+        "android:workouts",
+        "ios:workouts"
+      ]
+    },
+    "workouts.deleteTitle": {
+      "en-US": "Delete “{name}”?",
+      "pt-BR": "Excluir “{name}”?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Título da confirmação simples de excluir treino (RF-SAU-TREINO-005); o corpo é workouts.deleteWorkoutBody."
+    },
+    "workouts.deleteWorkoutBody": {
+      "en-US": "It leaves the plan. Sessions already logged stay.",
+      "pt-BR": "Ele sai do plano. As sessões já registradas ficam.",
+      "destinos": [
+        "web:workouts",
+        "android:workouts",
+        "ios:workouts"
+      ],
+      "nota": "RN-SAU-TREINO-007: confirmação simples; as sessões ficam."
+    },
+    "workouts.workoutActions": {
+      "en-US": "Workout actions",
+      "pt-BR": "Ações do treino",
+      "destinos": [
+        "web:workouts",
+        "android:workouts",
+        "ios:workouts"
+      ]
+    },
+    "workouts.needOneExercise": {
+      "en-US": "Pick at least one exercise.",
+      "pt-BR": "Escolha ao menos um exercício.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RN-SAU-TREINO-004."
     },
     "session.memberWorkout": {
       "en-US": "{name}'s workout",
@@ -6088,7 +6237,22 @@
         "ios:workouts",
         "web:workouts"
       ],
-      "nota": "O protótipo diz \"Puxada na polia pulada\"; a forma com dois-pontos não depende do gênero."
+      "nota": "A forma com dois-pontos não depende do gênero; o protótipo a usa desde a rodada r09."
+    },
+    "session.stepItemSkipped": {
+      "en-US": "Exercise {n} of {total}: {name} (skipped)",
+      "pt-BR": "Exercício {n} de {total}: {name} (pulado)",
+      "parametros": [
+        "n:number",
+        "total:number",
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível do segmento de um exercício pulado (RF-SAU-EXECUCAO-005 C04)."
     },
     "session.setsDone": {
       "en-US": "{done} of {total}",
@@ -6389,6 +6553,30 @@
       ],
       "nota": "Notificação no fim do descanso, fora do app (só mobile, ADR-0039)."
     },
+    "session.editSetN": {
+      "en-US": "Fix set {n}",
+      "pt-BR": "Corrigir série {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Nome acessível da série já feita: abre a correção (RF-SAU-EXECUCAO-002)."
+    },
+    "session.setRemoved": {
+      "en-US": "Set {n} removed.",
+      "pt-BR": "Série {n} removida.",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Snackbar com \"Desfazer\" ao remover uma série ainda não feita (RF-SAU-EXECUCAO-003)."
+    },
     "session.swapToday": {
       "en-US": "Swap for today only",
       "pt-BR": "Trocar só hoje",
@@ -6415,6 +6603,19 @@
         "ios:workouts",
         "web:workouts"
       ]
+    },
+    "session.addAfterHelp": {
+      "en-US": "It goes after {name}, with 3 sets. The workout doesn't change unless you choose to when saving.",
+      "pt-BR": "Entra depois de {name}, com 3 séries. O treino não muda, a menos que você escolha ao salvar.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Folha de adicionar exercício na hora (RF-SAU-EXECUCAO-005 C03)."
     },
     "session.skipExercise": {
       "en-US": "Skip exercise",
@@ -6545,6 +6746,19 @@
         "web:workouts"
       ]
     },
+    "session.todayAt": {
+      "en-US": "today at {time}",
+      "pt-BR": "hoje às {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "when de session.resumeBody (\"Puxar 1, hoje às 7:42\")."
+    },
     "session.yesterdayAt": {
       "en-US": "yesterday at {time}",
       "pt-BR": "ontem às {time}",
@@ -6574,7 +6788,7 @@
         "ios:workouts",
         "web:workouts"
       ],
-      "nota": "Selo da sessão salva sem rede (RF-SAU-EXECUCAO-009). O banner do resumo do protótipo escreve \"Não sincronizado\" (treino); o RF escreve \"Não sincronizada\" (sessão)."
+      "nota": "Selo da sessão salva sem rede (RF-SAU-EXECUCAO-009); o protótipo usa o mesmo texto desde a rodada r09 (DIV-013)."
     },
     "summary.backToWorkout": {
       "en-US": "Back to workout",
@@ -6586,8 +6800,8 @@
       ]
     },
     "summary.offline": {
-      "en-US": "Workout saved on this device. We'll upload it when you're back online; until then it shows as “{status}”.",
-      "pt-BR": "Treino salvo no aparelho. Vamos enviar quando a conexão voltar; até lá ele aparece como “{status}”.",
+      "en-US": "Session saved on this device. We'll upload it when you're back online; until then it shows as “{status}”.",
+      "pt-BR": "Sessão salva no aparelho. Vamos enviar quando a conexão voltar; até lá ela aparece como “{status}”.",
       "parametros": [
         "status"
       ],
@@ -6763,7 +6977,17 @@
         "ios:workouts",
         "web:workouts"
       ],
-      "nota": "O protótipo diz \"Trocada hoje\"; a forma \"Troca só de hoje\" não depende do gênero."
+      "nota": "\"Troca só de hoje\" não depende do gênero; o protótipo a usa desde a rodada r09."
+    },
+    "summary.musclesNone": {
+      "en-US": "no muscles worked",
+      "pt-BR": "nenhum músculo trabalhado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível do mapa muscular vazio (RN-SAU-EXECUCAO-008)."
     },
     "summary.viewOthers": {
       "en-US": "View the other {count} exercises",
@@ -6931,6 +7155,50 @@
         "web:workouts"
       ],
       "nota": "next: workouts.dayWithName."
+    },
+    "summary.savedPlain": {
+      "en-US": "Workout saved.",
+      "pt-BR": "Treino salvo.",
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Sem plano ativo para dizer o próximo dia."
+    },
+    "summary.saveAsNew": {
+      "en-US": "Save as a new workout",
+      "pt-BR": "Salvar como treino novo",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Treino livre (RN-SAU-EXECUCAO-006)."
+    },
+    "summary.saveAsNewHelp": {
+      "en-US": "It's added to your workouts with today's exercises and sets",
+      "pt-BR": "Entra na sua lista de treinos com os exercícios e as séries de hoje",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Descrição da opção do treino livre (RN-SAU-EXECUCAO-006)."
+    },
+    "session.channelOngoing": {
+      "en-US": "Workout in progress",
+      "pt-BR": "Treino em andamento",
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Canal de notificação do Android: notificação fixa da sessão (ADR-0039)."
+    },
+    "session.channelRest": {
+      "en-US": "Workout rest",
+      "pt-BR": "Descanso do treino",
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Canal de notificação do Android: aviso do fim do descanso com som (ADR-0039)."
     },
     "goals.skeletonBody": {
       "en-US": "Goals and progress. (skeleton)",
@@ -7283,14 +7551,14 @@
       ]
     },
     "goals.typePerformance": {
-      "en-US": "Performance",
-      "pt-BR": "Desempenho",
+      "en-US": "Other",
+      "pt-BR": "Outro",
       "destinos": [
         "android:goals",
         "ios:goals",
         "web:goals"
       ],
-      "nota": "Tipo de objetivo com nome e unidade livres. O RF-SAU-OBJETIVO-002 chama de \"Outro\"; o protótipo aprovado, de \"Desempenho\"."
+      "nota": "Tipo de objetivo com nome e unidade livres (RF-SAU-OBJETIVO-002, \"Outro\"; DIV-011, rodada r09)."
     },
     "goals.typePerformanceHelp": {
       "en-US": "Any name and unit. E.g., swim 1,500 m in 30 min; run 5 km",
@@ -7300,6 +7568,23 @@
         "ios:goals",
         "web:goals"
       ]
+    },
+    "goals.performanceName": {
+      "en-US": "What to measure",
+      "pt-BR": "O que medir",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.performanceUnit": {
+      "en-US": "Unit",
+      "pt-BR": "Unidade",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Desempenho: unidade livre, ex.: min, m."
     },
     "goals.searchMeasure": {
       "en-US": "Search measurements",
@@ -7436,6 +7721,26 @@
         "web:goals"
       ]
     },
+    "goals.errorTargetEqualsStart": {
+      "en-US": "The target must be different from the starting value.",
+      "pt-BR": "O alvo precisa ser diferente do valor de partida.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "RF-SAU-OBJETIVO-002 C04."
+    },
+    "goals.errorDeadlinePast": {
+      "en-US": "The deadline must be after today.",
+      "pt-BR": "O prazo precisa ser depois de hoje.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "RN-SAU-OBJETIVO-001: prazo futuro na criação."
+    },
     "goals.increaseBy": {
       "en-US": "Up {value}.",
       "pt-BR": "Aumentar {value}.",
@@ -7448,12 +7753,68 @@
         "web:goals"
       ]
     },
+    "goals.targetMustDiffer": {
+      "en-US": "The target must be different from the start value.",
+      "pt-BR": "O alvo precisa ser diferente do valor de partida.",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.performanceNameHint": {
+      "en-US": "E.g.: swim 1,500 m",
+      "pt-BR": "Ex.: nadar 1.500 m",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.unit": {
+      "en-US": "Unit",
+      "pt-BR": "Unidade",
+      "destinos": [
+        "web:goals"
+      ]
+    },
     "goals.deadline": {
       "en-US": "Deadline",
       "pt-BR": "Prazo",
       "destinos": [
         "android:goals",
         "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.daysLeft": {
+      "en-US": "{count} days left",
+      "pt-BR": "faltam {count} dias",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "web:goals",
+        "android:goals",
+        "ios:goals"
+      ]
+    },
+    "goals.daysLeftOne": {
+      "en-US": "1 day left",
+      "pt-BR": "falta 1 dia",
+      "destinos": [
+        "web:goals",
+        "android:goals",
+        "ios:goals"
+      ]
+    },
+    "goals.dueToday": {
+      "en-US": "due today",
+      "pt-BR": "vence hoje",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.overdue": {
+      "en-US": "past due",
+      "pt-BR": "prazo vencido",
+      "destinos": [
         "web:goals"
       ]
     },
@@ -7480,8 +7841,8 @@
       "nota": "Nome sugerido para objetivo de peso. Valor já formatado com a unidade de exibição (kg ou lb; cm ou in), a partir do valor em SI (ART-MEDIDAS, PQ-147)."
     },
     "goals.defaultNameMeasure": {
-      "en-US": "{measure} at {value}",
-      "pt-BR": "{measure} em {value}",
+      "en-US": "Reduce {measure} to {value}",
+      "pt-BR": "Reduzir {measure} para {value}",
       "parametros": [
         "measure",
         "value"
@@ -7491,7 +7852,21 @@
         "ios:goals",
         "web:goals"
       ],
-      "nota": "Nome sugerido para objetivo de medida (\"Cintura em 88 cm\")."
+      "nota": "Nome sugerido para objetivo de medida com alvo menor que a partida (RF-SAU-OBJETIVO-002: \"Reduzir a cintura para 86 cm\"; DIV-012, rodada r09). measure: nome do ART-MEDIDAS em minúsculas, em pt-BR com o artigo (\"a cintura\"); value já formatado com a unidade."
+    },
+    "goals.defaultNameMeasureIncrease": {
+      "en-US": "Increase {measure} to {value}",
+      "pt-BR": "Aumentar {measure} para {value}",
+      "parametros": [
+        "measure",
+        "value"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Nome sugerido para objetivo de medida com alvo maior que a partida (\"Aumentar o braço contraído direito para 40 cm\"); measure como em goals.defaultNameMeasure."
     },
     "goals.previousEntries": {
       "en-US": "The {count} earlier {measure} entries appear in the goal's history.",
@@ -7564,6 +7939,16 @@
         "web:goals"
       ]
     },
+    "goals.reactivate": {
+      "en-US": "Reactivate",
+      "pt-BR": "Reativar",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "RF-SAU-OBJETIVO-005 C03: volta a Ativo um objetivo Concluído ou Arquivado."
+    },
     "goals.archiveHelp": {
       "en-US": "Removes it from the list and keeps its history",
       "pt-BR": "Sai da lista e guarda o histórico",
@@ -7605,7 +7990,7 @@
         "ios:goals",
         "web:goals"
       ],
-      "nota": "Texto do cenário de RF-SAU-OBJETIVO-005 (aviso acessível ou notificação); o diálogo do protótipo usa goals.reachedTitle."
+      "nota": "Título do diálogo de alvo atingido (RF-SAU-OBJETIVO-005; DIV-014, rodada r09). goals.reachedTitle não aparece mais no protótipo."
     },
     "goals.completeGoal": {
       "en-US": "Complete goal",
@@ -8230,7 +8615,7 @@
         "ios:goals",
         "web:goals"
       ],
-      "nota": "Texto do cenário de RF-SAU-PROGRESSO-001; a folha de registro do protótipo usa common.save."
+      "nota": "Ação da folha de registrar (RF-SAU-PROGRESSO-001; DIV-015, rodada r09). Editar um registro continua com common.save."
     },
     "progress.errorPositive": {
       "en-US": "Enter a value greater than 0.",
@@ -8344,7 +8729,7 @@
         "ios:goals",
         "web:goals"
       ],
-      "nota": "O protótipo diz \"Peso registrado. Faltam 2,9 kg para o alvo.\"; \"Registro salvo\" vale para qualquer medida, sem concordância de gênero."
+      "nota": "\"Registro salvo\" vale para qualquer medida, sem gênero; o protótipo o usa desde a rodada r09."
     },
     "progress.recordedNoGoal": {
       "en-US": "Entry saved.",
@@ -8466,6 +8851,33 @@
       ],
       "nota": "Nome da avaliação com medidas escolhidas (RF-SAU-PROGRESSO-007)."
     },
+    "assessment.measuresLabel": {
+      "en-US": "Assessment measurements",
+      "pt-BR": "Medidas da avaliação",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Rótulo do seletor de medidas do protocolo \"Escolher as medidas\" (RF-SAU-PROGRESSO-007 C03)."
+    },
+    "assessment.requiredInProtocol": {
+      "en-US": "Required in this protocol.",
+      "pt-BR": "Obrigatória no protocolo.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "RF-SAU-PROGRESSO-007 C04."
+    },
+    "assessment.saveAsCustom": {
+      "en-US": "Save as a custom assessment",
+      "pt-BR": "Salvar como avaliação livre",
+      "destinos": [
+        "web:goals"
+      ]
+    },
     "assessment.skinfold3Male": {
       "en-US": "3-site skinfold (men)",
       "pt-BR": "3 dobras (homens)",
@@ -8520,6 +8932,16 @@
       ],
       "nota": "Dobras ficam sempre em mm (ART-MEDIDAS)."
     },
+    "assessment.saveAsFree": {
+      "en-US": "Save as a free assessment",
+      "pt-BR": "Salvar como avaliação livre",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "RF-SAU-PROGRESSO-007 C03/C04: guarda só as medidas preenchidas."
+    },
     "assessment.groupTorso": {
       "en-US": "Torso",
       "pt-BR": "Tronco",
@@ -8551,6 +8973,16 @@
         "web:goals"
       ],
       "nota": "names: \"antebraços e panturrilhas\"."
+    },
+    "assessment.moreMeasuresForearmsCalves": {
+      "en-US": "forearms and calves",
+      "pt-BR": "antebraços e panturrilhas",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "names de assessment.moreMeasures nas circunferências completas."
     },
     "assessment.beforeCalc": {
       "en-US": "Before calculating",
@@ -8815,6 +9247,32 @@
         "web:goals"
       ],
       "nota": "items: \"as 3 dobras e a gordura estimada\"."
+    },
+    "assessment.deleteItemsSkinfoldsEstimate": {
+      "en-US": "the {count} skinfolds and the estimated body fat",
+      "pt-BR": "as {count} dobras e a gordura estimada",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "items de assessment.deleteBody."
+    },
+    "assessment.deleteItemsMeasures": {
+      "en-US": "the {count} measurements",
+      "pt-BR": "as {count} medidas",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "items de assessment.deleteBody sem estimativa."
     },
     "recipes.skeletonBody": {
       "en-US": "The family's recipes. (skeleton)",

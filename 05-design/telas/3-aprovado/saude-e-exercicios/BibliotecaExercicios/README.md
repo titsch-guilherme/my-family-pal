@@ -11,7 +11,7 @@ aprovado_em: 2026-12-10
 
 # Biblioteca de exercícios
 
-Protótipo: [`BibliotecaExercicios.dc.html`](BibliotecaExercicios.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). **Aprovado** (2026-12-10). Ajustado na rodada r07 do módulo 03 (2026-12-12, DEC-025): termo "exercício da família" na busca vazia e "Duplicar como exercício da família" no detalhe de um exercício base; aguarda reaprovação nessa rodada.
+Protótipo: [`BibliotecaExercicios.dc.html`](BibliotecaExercicios.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). **Aprovado** (2026-12-10). Ajustado na rodada r07 do módulo 03 (2026-12-12, DEC-025): termo "exercício da família" na busca vazia e "Duplicar como exercício da família" no detalhe de um exercício base; reaprovado em 2026-12-12 (r07 e r08). Ajustado na rodada r09 do módulo 03 (2026-12-12): as listas batem com a busca "remada" (`lista`), com os filtros Costas + Halteres (`filtro`) e com os mesmos músculos da Remada curvada com barra (`trocar`, agora com escolha única e o botão "Trocar"); "Remada baixa no cabo" e "Posteriores de coxa" como no catálogo de exercícios; Pullover com halter com peito e costas em destaque e tríceps auxiliar (ART-EXERCICIOS); "Ver histórico" (RF-SAU-EXERCICIO-002); histórico com as 6 sessões até 2 de dezembro (nada depois de hoje, 8 de dezembro) e recordes que fecham com elas; aguarda reaprovação nessa rodada.
 
 | | |
 |---|---|

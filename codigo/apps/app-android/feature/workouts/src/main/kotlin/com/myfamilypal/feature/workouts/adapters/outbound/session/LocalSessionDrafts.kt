@@ -1,0 +1,127 @@
+package com.myfamilypal.feature.workouts.adapters.outbound.session
+
+import com.myfamilypal.core.storage.LocalCache
+import com.myfamilypal.feature.workouts.domain.ExerciseSession
+import com.myfamilypal.feature.workouts.domain.LogType
+import com.myfamilypal.feature.workouts.domain.LoggedSet
+import com.myfamilypal.feature.workouts.domain.SetTarget
+import com.myfamilypal.feature.workouts.domain.WorkoutExercise
+import com.myfamilypal.feature.workouts.domain.session.RestState
+import com.myfamilypal.feature.workouts.domain.session.SessionDrafts
+import com.myfamilypal.feature.workouts.domain.session.SessionExercise
+import com.myfamilypal.feature.workouts.domain.session.SessionOrigin
+import com.myfamilypal.feature.workouts.domain.session.SessionSet
+import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import java.time.Instant
+import java.time.LocalDate
+
+/**
+ * The sessions in progress on this device (RN-SAU-EXECUCAO-010, ADR-0038): kept in the app's private cache (erased at
+ * logout) after every change, so the session reopens at the same point, with the rest that was left.
+ */
+class LocalSessionDrafts(private val cache: LocalCache) : SessionDrafts {
+    private val mutex = Mutex()
+    private var loaded: MutableMap<String, WorkoutSession>? = null
+
+    private suspend fun all(): MutableMap<String, WorkoutSession> = loaded ?: run {
+        val text = cache.get(KEY)
+        val list = text?.let { runCatching { json.decodeFromString<List<DraftDto>>(it) }.getOrNull() }.orEmpty()
+        list.map { it.toDomain() }.associateBy { it.id }.toMutableMap().also { loaded = it }
+    }
+
+    private suspend fun persist(map: Map<String, WorkoutSession>) = cache.put(KEY, json.encodeToString(map.values.map(::DraftDto)))
+
+    override suspend fun get(memberId: String) = mutex.withLock { all().values.firstOrNull { it.memberId == memberId } }
+
+    override suspend fun byId(sessionId: String) = mutex.withLock { all()[sessionId] }
+
+    override suspend fun put(session: WorkoutSession) = mutex.withLock {
+        val map = all()
+        map[session.id] = session
+        persist(map)
+    }
+
+    override suspend fun remove(sessionId: String) = mutex.withLock {
+        val map = all()
+        if (map.remove(sessionId) != null) persist(map)
+    }
+
+    private companion object {
+        const val KEY = "health.session-drafts"
+        val json = Json { ignoreUnknownKeys = true }
+    }
+}
+
+/** In memory, for the tests and the fake adapters. */
+class InMemorySessionDrafts : SessionDrafts {
+    val sessions = linkedMapOf<String, WorkoutSession>()
+    override suspend fun get(memberId: String) = sessions.values.firstOrNull { it.memberId == memberId }
+    override suspend fun byId(sessionId: String) = sessions[sessionId]
+    override suspend fun put(session: WorkoutSession) { sessions[session.id] = session }
+    override suspend fun remove(sessionId: String) { sessions.remove(sessionId) }
+}
+
+@Serializable
+private data class DraftDto(
+    val id: String, val memberId: String, val loggedBy: String, val workoutId: String?, val workoutName: String,
+    val startedAt: Long, val lastActivityAt: Long, val exercises: List<ExerciseDto>, val current: Int,
+    val rest: RestDto?, val restDone: RestDto?, val note: String?,
+) {
+    constructor(s: WorkoutSession) : this(
+        s.id, s.memberId, s.loggedBy, s.workoutId, s.workoutName, s.startedAt.toEpochMilli(), s.lastActivityAt.toEpochMilli(),
+        s.exercises.map(::ExerciseDto), s.current, s.rest?.let(::RestDto), s.restDone?.let(::RestDto), s.note,
+    )
+
+    fun toDomain() = WorkoutSession(
+        id, memberId, loggedBy, workoutId, workoutName, Instant.ofEpochMilli(startedAt), Instant.ofEpochMilli(lastActivityAt),
+        exercises.map { it.toDomain() }, current, rest?.toDomain(), restDone?.toDomain(), note,
+    )
+}
+
+@Serializable
+private data class RestDto(val total: Int, val endsAt: Long, val exercise: Int, val set: Int?) {
+    constructor(r: RestState) : this(r.totalSeconds, r.endsAt.toEpochMilli(), r.exerciseIndex, r.setIndex)
+    fun toDomain() = RestState(total, Instant.ofEpochMilli(endsAt), exercise, set)
+}
+
+@Serializable
+private data class SetDto(val reps: Int? = null, val load: Double? = null, val duration: Int? = null, val done: Boolean = false, val record: Boolean = false)
+
+@Serializable
+private data class ItemDto(
+    val id: String, val exerciseId: String, val name: String, val logType: String, val equipment: String,
+    val primary: List<String>, val secondary: List<String>, val targets: List<SetDto>, val rest: Int, val group: Int?, val note: String?,
+)
+
+@Serializable
+private data class LastDto(val sessionId: String, val date: String, val workoutName: String, val sets: List<SetDto>, val note: String?)
+
+@Serializable
+private data class ExerciseDto(
+    val item: ItemDto, val sets: List<SetDto>, val origin: String, val swappedFrom: String?, val skipped: Boolean,
+    val note: String?, val lastNote: String?, val last: LastDto?,
+) {
+    constructor(e: SessionExercise) : this(
+        ItemDto(
+            e.item.id, e.item.exerciseId, e.item.name, e.item.logType.key, e.item.equipment, e.item.primaryMuscles, e.item.secondaryMuscles,
+            e.item.sets.map { SetDto(it.reps, it.loadKg, it.durationSeconds) }, e.item.restSeconds, e.item.supersetGroup, e.item.note,
+        ),
+        e.sets.map { SetDto(it.reps, it.loadKg, it.durationSeconds, it.done, it.record) },
+        e.origin.name, e.swappedFrom, e.skipped, e.note, e.lastNote,
+        e.last?.let { l -> LastDto(l.sessionId, l.date.toString(), l.workoutName, l.sets.map { SetDto(it.reps, it.loadKg, it.durationSeconds) }, l.note) },
+    )
+
+    fun toDomain() = SessionExercise(
+        item = WorkoutExercise(
+            item.id, item.exerciseId, item.name, LogType.of(item.logType), item.equipment, item.primary, item.secondary,
+            item.targets.map { SetTarget(it.reps, it.duration, it.load) }, item.rest, item.group, item.note,
+        ),
+        sets = sets.map { SessionSet(it.reps, it.load, it.duration, it.done, it.record) },
+        origin = SessionOrigin.valueOf(origin), swappedFrom = swappedFrom, skipped = skipped, note = note, lastNote = lastNote,
+        last = last?.let { l -> ExerciseSession(l.sessionId, LocalDate.parse(l.date), l.workoutName, l.sets.map { LoggedSet(it.reps, it.load, it.duration) }, l.note) },
+    )
+}

@@ -1,0 +1,60 @@
+package com.myfamilypal.feature.workouts.domain.session
+
+import com.myfamilypal.core.common.MfpResult
+
+/**
+ * The session in progress, kept on the device where it started (RN-SAU-EXECUCAO-010, ADR-0038): saved at every set
+ * and read back at the same point, rest included. One per member (RN-SAU-EXECUCAO-001).
+ */
+interface SessionDrafts {
+    suspend fun get(memberId: String): WorkoutSession?
+
+    suspend fun byId(sessionId: String): WorkoutSession?
+
+    suspend fun put(session: WorkoutSession)
+
+    suspend fun remove(sessionId: String)
+}
+
+/** Where a finished session goes; [synced] is false when it stays on the device until the network is back. */
+data class SaveReceipt(val synced: Boolean)
+
+/**
+ * Finished sessions (outbound port, the health service). Offline, the session is kept as "Não sincronizada" and sent
+ * when the network is back, once (the session id is the idempotency key, RN-SAU-EXECUCAO-010).
+ */
+interface SessionArchive {
+    suspend fun save(session: CompletedSession): MfpResult<SaveReceipt>
+
+    /** Sends what was kept offline; returns how many went. */
+    suspend fun flush(): Int
+}
+
+/** Everything the device does around the rest, out of the screen (RN-SAU-EXECUCAO-004/-005/-013, ADR-0039). */
+interface RestAlerts {
+    /** The notification permission was already asked (it is asked before the first rest, never earlier). */
+    fun permissionAsked(): Boolean
+
+    fun markPermissionAsked()
+
+    /**
+     * The rest started or changed: the persistent notification (Android) with the exercise, the set and the count, with
+     * "Pular descanso" and "+15 s"; the local alert and the 3 pulses at the end are scheduled.
+     */
+    fun restStarted(session: WorkoutSession, rest: RestState)
+
+    /** The rest was skipped, finished or the session ended: cancels the notification and the sound. */
+    fun restCleared()
+
+    /**
+     * 3 s before the end with the app open: `rest-countdown.wav` (three pulses 1 s apart) on the alert channel; the music
+     * keeps playing, at most ducked (RN-SAU-EXECUCAO-013). In the background the notification of the rest plays it.
+     */
+    fun countdown()
+
+    /** The execution screen is in front (the countdown plays in the app) or not (the notification plays it). */
+    fun appVisible(visible: Boolean)
+
+    /** The session was saved or discarded: the persistent notification and its worker end. */
+    fun sessionEnded()
+}

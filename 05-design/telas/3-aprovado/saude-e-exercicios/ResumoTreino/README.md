@@ -5,17 +5,17 @@ modulo: saude-e-exercicios
 componentes: [Button, IconButton, Banner, Card, Field, Checkbox, TopBar, NavigationRail, ActionDock, Sheet, Snackbar, StatGroup, MuscleMap]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-12
 aprovado_em: 2026-12-10
 ---
 
 # Resumo do treino concluído
 
-Protótipo: [`ResumoTreino.dc.html`](ResumoTreino.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). **Aprovado** (2026-12-10).
+Protótipo: [`ResumoTreino.dc.html`](ResumoTreino.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). **Aprovado** (2026-12-10). Ajustado na rodada r09 do módulo 03 (2026-12-12): data "terça, 8 de dezembro"; números que fecham com Puxar 1 (21 séries, 6.748 kg; `incompleto` "Concluir com 18 de 21 séries?" com 18 séries e 5.938 kg); troca do dia por "Remada baixa no cabo" com "Troca só de hoje: no treino é “Remada curvada com barra”"; mapa muscular pelos exercícios feitos (com tríceps; vazio sem séries); `semRede` depois de salvar, com "Não sincronizada" (DIV-013) e "Pronto"; estado novo `livre` com "Salvar como treino novo" (RN-SAU-EXECUCAO-006); aguarda reaprovação nessa rodada.
 
 | | |
 |---|---|
-| Estados (`?state=`) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde` |
+| Estados (`?state=`) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde`, `livre` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): uma coluna no celular; a partir de `expanded`, mapa muscular e lista de exercícios lado a lado; quatro números em linha a partir do foldable |
 | Requisitos | RF-SAU-EXECUCAO-007, -008, -009; RF-SAU-EXERCICIO-006; RF-SAU-TREINO-007 |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [StatGroup](../../../../design-system/componentes/3-aprovado/StatGroup/README.md), [MuscleMap](../../../../design-system/componentes/3-aprovado/MuscleMap/README.md) |

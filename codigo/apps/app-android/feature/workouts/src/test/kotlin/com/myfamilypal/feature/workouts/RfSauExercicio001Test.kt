@@ -1,0 +1,111 @@
+package com.myfamilypal.feature.workouts
+
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.testing.MainDispatcherRule
+import com.myfamilypal.feature.workouts.adapters.inbound.EquipmentChip
+import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.HealthEffect
+import com.myfamilypal.feature.workouts.adapters.inbound.LibraryUi
+import com.myfamilypal.feature.workouts.adapters.inbound.Load
+import com.myfamilypal.feature.workouts.adapters.inbound.MuscleChip
+import com.myfamilypal.feature.workouts.adapters.outbound.ExerciseCatalogSource
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore
+import com.myfamilypal.feature.workouts.domain.Equipment
+import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
+import com.myfamilypal.feature.workouts.domain.ExerciseQuery
+import com.myfamilypal.feature.workouts.domain.ExerciseSearch
+import com.myfamilypal.feature.workouts.domain.Muscles
+import com.myfamilypal.feature.workouts.domain.Workouts
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
+import org.junit.Rule
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+/** RF-SAU-EXERCICIO-001: search and filter the library (BibliotecaExercicios · lista, filtro, vazio). */
+class RfSauExercicio001Test {
+    @get:Rule val main = MainDispatcherRule()
+
+    private fun library(world: HealthWorld, route: MfpRoute.ExerciseLibrary = MfpRoute.ExerciseLibrary()) =
+        ExerciseLibraryViewModel(world.exercises, world.workouts).also { it.load(route) }
+
+    private fun ui(vm: ExerciseLibraryViewModel) = assertIs<Load.Ready<LibraryUi>>(vm.state.value).value
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C01 Buscar por nome`() = runTest(main.dispatcher) {
+        val vm = library(HealthWorld())
+        advanceUntilIdle()
+        vm.setQuery("remada")
+        val rows = ui(vm).rows
+        assertTrue(rows.isNotEmpty())
+        assertTrue(rows.all { ExerciseSearch.matchesText(it, "remada") }, "every row has \"remada\" in the name or a synonym")
+        assertTrue(rows.any { it.origin == ExerciseOrigin.Base } && rows.any { it.origin == ExerciseOrigin.Family }, "base and family exercises")
+        assertTrue(FakeHealthStore.INVERTED_ROW in rows.map { it.id })
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C02 Filtrar por grupo muscular e equipamento`() = runTest(main.dispatcher) {
+        val vm = library(HealthWorld())
+        advanceUntilIdle()
+        vm.selectMuscle(MuscleChip.Back)
+        vm.toggleEquipment(EquipmentChip.Dumbbells)
+        val rows = ui(vm).rows
+        assertTrue(rows.isNotEmpty())
+        rows.forEach {
+            assertTrue(Muscles.BACK in it.primaryMuscles + it.secondaryMuscles, it.id)
+            assertTrue(it.equipment in Equipment.DUMBBELLS, it.id)
+        }
+        // The active chips come off with a second touch (removable filters).
+        vm.toggleEquipment(EquipmentChip.Dumbbells)
+        vm.selectMuscle(MuscleChip.All)
+        assertNull(ui(vm).equipment)
+        assertEquals(MuscleChip.All, ui(vm).muscle)
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C03 Busca no idioma do app`() {
+        val pt = ExerciseCatalogSource.load("pt-BR")
+        val en = ExerciseCatalogSource.load("en-US")
+        val found = ExerciseSearch.search(en.exercises, ExerciseQuery("row"), emptyMap()).map { it.id }
+        assertTrue(found.containsAll(listOf("barbell-bent-over-row", "one-arm-dumbbell-row", "seated-cable-row")))
+        val ptNames = pt.exercises.associate { it.id to it.name }
+        en.exercises.filter { it.id in found }.forEach { assertTrue(it.name != ptNames[it.id], "${it.id} named in English: ${it.name}") }
+        assertEquals(pt.exercises.map { it.id }.toSet(), en.exercises.map { it.id }.toSet(), "the same base exercises")
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C04 Nada encontrado`() = runTest(main.dispatcher) {
+        val vm = library(HealthWorld())
+        advanceUntilIdle()
+        vm.setQuery("Pular no trampolim")
+        assertTrue(ui(vm).rows.isEmpty())
+        vm.create()
+        val effect = assertIs<HealthEffect.Navigate>(vm.effect.first())
+        assertEquals(MfpRoute.ExerciseCreate(name = "Pular no trampolim"), effect.route, "the name is filled in")
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C05 Escolher varios para o treino`() = runTest(main.dispatcher) {
+        val world = HealthWorld()
+        val before = world.workout(FakeHealthStore.PULL1).exercises.size
+        val vm = library(world, MfpRoute.ExerciseLibrary(mode = "pick", workoutId = FakeHealthStore.PULL1, memberId = FakeHealthStore.GUILHERME))
+        advanceUntilIdle()
+        assertEquals(2, ui(vm).dayNumber, "\"Adicionar 3 ao Dia 2\"")
+        listOf("face-pull", "dumbbell-curl", "plank").forEach(vm::toggle)
+        vm.addSelected()
+        advanceUntilIdle()
+        val after = world.workout(FakeHealthStore.PULL1).exercises
+        assertEquals(before + 3, after.size)
+        val added = after.takeLast(3)
+        assertEquals(listOf("face-pull", "dumbbell-curl", "plank"), added.map { it.exerciseId }, "at the end, in the chosen order")
+        added.forEach {
+            assertEquals(3, it.sets.size)
+            assertEquals(Workouts.DEFAULT_REST_SECONDS, it.restSeconds)
+        }
+        assertIs<HealthEffect.Back>(vm.effect.first())
+    }
+}

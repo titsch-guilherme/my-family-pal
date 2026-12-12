@@ -1,0 +1,78 @@
+// HTTP adapter of LibraryGateway: servico-saude (codigo/contratos/health) over @mfp/web-networking — QRY-SearchExercises,
+// QRY-GetExercise, QRY-GetExerciseHistory, QRY-ListPersonalRecords, QRY-ListWorkouts, QRY-GetWorkout,
+// QRY-GetWorkoutPlan and the commands of exercises, workouts and plans. New ids come back in `aggregateId`.
+
+import { uiLocale } from '@mfp/web-navigation';
+import { command, query, type HttpClient } from '@mfp/web-networking';
+import type { Call } from '../../domain/household-gateway.ts';
+import type { LibraryGateway } from '../../domain/library-gateway.ts';
+import type { Exercise, ExerciseHistoryItem, ExerciseSummary, PersonalRecord, PlanView, Workout, WorkoutSummary } from '../../domain/workouts.ts';
+import type { HttpHousehold } from './http-household.ts';
+
+const params = (o: Record<string, unknown>): Record<string, string> =>
+  Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '').map(([k, v]) => [k, String(v)]));
+
+export function createHttpLibraryGateway(http: HttpClient, household: HttpHousehold): LibraryGateway {
+  const get = async <T>(name: string, p: Record<string, unknown>, call?: Call) =>
+    query<T>(http, { service: 'health', name, params: params({ familyId: await household.familyId(call), ...p }), ...(call?.signal ? { signal: call.signal } : {}) });
+  const send = async (name: string, body: Record<string, unknown>) => command(http, { service: 'health', name, body: { familyId: await household.familyId(), ...body } });
+  /** Every page of a paged query. */
+  const pages = async <T>(name: string, p: Record<string, unknown>, call?: Call): Promise<T[]> => {
+    const items: T[] = [];
+    let nextToken: string | null = null;
+    do {
+      const page: { items: T[]; nextToken?: string | null } = await get(name, { ...p, limit: 100, nextToken }, call);
+      items.push(...page.items);
+      nextToken = page.nextToken ?? null;
+    } while (nextToken);
+    return items;
+  };
+
+  return {
+    searchExercises: (search, call) =>
+      get<{ items: ExerciseSummary[] }>('SearchExercises', { ...search, locale: search.locale ?? uiLocale(), limit: 100 }, call).then((r) => r.items),
+    getExercise: (exerciseId, call) => get<Exercise>('GetExercise', { exerciseId, locale: uiLocale() }, call),
+    createCustomExercise: async (exercise) => ({ exerciseId: (await send('CreateCustomExercise', { ...exercise })).aggregateId ?? '' }),
+    updateCustomExercise: async (exerciseId, exercise) => {
+      const { duplicatedFrom: _d, ...rest } = exercise;
+      await send('UpdateCustomExercise', { exerciseId, ...rest });
+    },
+    deleteCustomExercise: async (exerciseId) => {
+      await send('DeleteCustomExercise', { exerciseId });
+    },
+    // The delete dialog counts the family's workouts that use the exercise (no query of its own in v1).
+    countWorkoutsUsing: async (exerciseId, call) => {
+      const hh = await household.getHousehold(call);
+      let count = 0;
+      for (const m of hh.members) {
+        const list = await pages<WorkoutSummary>('ListWorkouts', { memberId: m.memberId }, call).catch(() => []);
+        for (const w of list) {
+          const workout = await get<Workout>('GetWorkout', { workoutId: w.workoutId }, call);
+          if (workout.exercises.some((e) => e.exerciseId === exerciseId)) count++;
+        }
+      }
+      return count;
+    },
+    getExerciseHistory: (memberId, exerciseId, call) => pages<ExerciseHistoryItem>('GetExerciseHistory', { memberId, exerciseId }, call),
+    listPersonalRecords: (memberId, q, call) => get<{ items: PersonalRecord[] }>('ListPersonalRecords', { memberId, ...q }, call).then((r) => r.items),
+
+    listWorkouts: (memberId, call) => pages<WorkoutSummary>('ListWorkouts', { memberId }, call),
+    getWorkout: (workoutId, call) => get<Workout>('GetWorkout', { workoutId }, call),
+    createWorkout: async (memberId, workout) => ({ workoutId: (await send('CreateWorkout', { memberId, ...workout })).aggregateId ?? '' }),
+    updateWorkout: async (workoutId, workout) => {
+      await send('UpdateWorkout', { workoutId, ...workout });
+    },
+    deleteWorkout: async (workoutId) => {
+      await send('DeleteWorkout', { workoutId });
+    },
+    copyWorkout: async (scope, sourceId, targetMemberId) => {
+      const r = await send('CopyWorkout', { scope, sourceId, targetMemberId });
+      const result = (r.result ?? {}) as { workoutIds?: string[]; planId?: string | null };
+      return { workoutIds: result.workoutIds ?? [], planId: result.planId ?? null };
+    },
+    getWorkoutPlan: (memberId, call) => get<PlanView>('GetWorkoutPlan', { memberId }, call),
+    setWorkoutPlan: async (memberId, plan, planId) => {
+      await send('SetWorkoutPlan', { memberId, ...(planId ? { planId } : {}), plan });
+    },
+  };
+}

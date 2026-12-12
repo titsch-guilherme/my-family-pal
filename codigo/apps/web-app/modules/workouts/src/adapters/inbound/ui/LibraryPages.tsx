@@ -1,0 +1,672 @@
+// Tela BibliotecaExercicios (RF-SAU-EXERCICIO-001..006; RF-SAU-TREINO-003, -014): search and filters, choosing
+// exercises for a workout ("Adicionar 2 ao Dia 3"), the swap list (same muscles first), the empty search that creates a
+// family exercise, the exercise form (create, edit, delete, duplicate), the detail and the history with records.
+
+import { ActionDock, Badge, Banner, Chip, Dialog, EmptyState, Field, MuscleMap, Screen, SegmentedControl, iconButtonClass, useSnackbar } from '@mfp/ui';
+import { routes, uiLocale } from '@mfp/web-navigation';
+import { useQuery } from '@tanstack/react-query';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { useLibraryUseCases, useProtoState } from '../../../di/workouts-dependencies.tsx';
+import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, musclesOfFilter, type EquipmentFilterId, type MuscleFilterId } from '../../../domain/exercises.ts';
+import { swapExercise, workoutInput } from '../../../domain/plan.ts';
+import { EQUIPMENT, MUSCLES, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
+import { DumbbellIcon, ExerciseArt, LoadState, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
+import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, shortDate } from './library-format.ts';
+import { muscleMapLabels } from './plan-sheets.tsx';
+import { t } from './texts.ts';
+
+const ROOT = routes.workouts.root();
+/** How many recently used exercises the library shows before a search (prototype: five). */
+const RECENT_COUNT = 5;
+const LIB = `${ROOT}/exercises`;
+
+/** Where the library was opened from: adding to a workout (or a new one), or swapping one exercise of a workout. */
+interface Context {
+  readonly add: string | null;
+  readonly day: string | null;
+  readonly swap: { readonly workoutId: string; readonly index: number } | null;
+  readonly ex: ReadonlyArray<string>;
+  readonly name: string | null;
+}
+
+/** The context of a prototype state: the library opened from Pernas 1 (Dia 3), or swapping Remada curvada in Puxar 1. */
+function useContext_(): Context {
+  const [params] = useSearchParams();
+  const proto = useProtoState();
+  const swap = params.get('swap') ?? (proto === 'trocar' ? 'w-pull-1:1' : null);
+  const add = params.get('add') ?? (proto && ['lista', 'filtro', 'detalhe', 'criar'].includes(proto) ? 'w-legs-1' : null);
+  return {
+    add: swap ? null : add,
+    day: params.get('day') ?? (proto && !params.get('add') && add ? '3' : null),
+    swap: swap ? { workoutId: swap.split(':')[0]!, index: Number(swap.split(':')[1] ?? 0) } : null,
+    ex: (params.get('ex') ?? '').split(',').filter(Boolean),
+    name: params.get('name'),
+  };
+}
+
+const contextParams = (c: Context): Record<string, string> => ({
+  ...(c.add ? { add: c.add } : {}),
+  ...(c.day ? { day: c.day } : {}),
+  ...(c.swap ? { swap: `${c.swap.workoutId}:${c.swap.index}` } : {}),
+  ...(c.ex.length ? { ex: c.ex.join(',') } : {}),
+  ...(c.name ? { name: c.name } : {}),
+});
+
+/** Back to where the library was opened: the plan's day, the new workout form, or the plan. */
+function backHref(c: Context, keep: Record<string, string>): string {
+  if (c.add === 'new') return withParams(`${ROOT}/new`, { ...keep, ...(c.ex.length ? { ex: c.ex.join(',') } : {}), ...(c.name ? { name: c.name } : {}) });
+  const workoutId = c.add ?? c.swap?.workoutId;
+  if (!workoutId) return withParams(ROOT, keep);
+  return withParams(ROOT, { ...keep, ...(c.day ? { day: c.day } : { workout: workoutId }) });
+}
+
+export function LibraryPage() {
+  const uc = useLibraryUseCases();
+  const proto = useProtoState();
+  const household = useHousehold();
+  const member = useMember(household.data);
+  const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
+  const ctx = useContext_();
+  const memberId = member?.memberId ?? '';
+  const text = params.get('q') ?? (proto === 'vazio' ? 'subida no caixote com mochila' : '');
+  const equipFilter = (params.get('equip') ?? (proto === 'filtro' ? 'dumbbells' : null)) as EquipmentFilterId | null;
+  const [picked, setPicked] = useState<string[]>(() => (proto === 'lista' || proto === 'filtro' ? ['one-arm-dumbbell-row', 'dumbbell-pullover'] : []));
+  const workout = useQuery({ queryKey: keys.workout(ctx.swap?.workoutId ?? ''), queryFn: ({ signal }) => uc.getWorkout(ctx.swap!.workoutId, { signal }), enabled: !!ctx.swap });
+  const swapping = ctx.swap && workout.data ? workout.data.exercises[ctx.swap.index] : undefined;
+  const search = useQuery({
+    queryKey: keys.search({ memberId, text, similarTo: swapping?.exerciseId ?? null, locale: uiLocale() }),
+    queryFn: ({ signal }) => uc.searchExercises({ memberId, ...(text ? { text } : {}), ...(swapping ? { similarTo: swapping.exerciseId } : {}), locale: uiLocale() as 'pt-BR' | 'en-US' }, { signal }),
+    enabled: !!member && (!ctx.swap || !!swapping),
+  });
+  const source = useQuery({ queryKey: keys.exercise(swapping?.exerciseId ?? ''), queryFn: ({ signal }) => uc.getExercise(swapping!.exerciseId, { signal }), enabled: !!swapping });
+  // Swapping starts on the group of the exercise being swapped ("Costas" for Remada curvada).
+  const sourceGroup = source.data ? MUSCLE_FILTERS.find((f) => f.id !== 'all' && f.muscles.includes(source.data.primaryMuscles[0]!))?.id : undefined;
+  const muscleFilter = (params.get('muscle') ?? (proto === 'filtro' ? 'back' : (sourceGroup ?? 'all'))) as MuscleFilterId;
+  const save = useCommand(uc.saveExercises);
+  const add = useCommand(uc.addExercises);
+  const snackbar = useSnackbar();
+
+  const filtered = useMemo(
+    () => (search.data ?? []).filter((e) => matchesFilters(e, { muscles: musclesOfFilter(muscleFilter), equipment: equipmentOfFilter(equipFilter) })),
+    [search.data, muscleFilter, equipFilter],
+  );
+  const browsing = !text && muscleFilter === 'all' && !equipFilter && !ctx.swap;
+  const recent = browsing ? [...filtered].filter((e) => e.lastUsedAt).sort((a, b) => b.lastUsedAt!.localeCompare(a.lastUsedAt!)).slice(0, RECENT_COUNT) : [];
+  // Swapping without a search shows the closest suggestions first, like the recent list (prototype: five rows).
+  const shown = recent.length ? recent : ctx.swap && !text ? filtered.slice(0, RECENT_COUNT) : filtered;
+
+  if (!household.data || !member) return <LoadState error={household.error} />;
+  const hh = household.data;
+  const keep = memberParam(hh, member);
+  const setParam = (k: string, v: string | null) => {
+    const next = new URLSearchParams(params);
+    if (v === null) next.delete(k);
+    else next.set(k, v);
+    setParams(next, { replace: true });
+  };
+  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const chosen = (search.data ?? []).filter((e) => picked.includes(e.exerciseId));
+  const confirmAdd = async () => {
+    if (!ctx.add || chosen.length === 0) return;
+    if (ctx.add === 'new') {
+      navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, ...chosen.map((e) => e.exerciseId)].join(','), ...(ctx.name ? { name: ctx.name } : {}) }));
+      return;
+    }
+    await add.mutateAsync([ctx.add, chosen]);
+    navigate(backHref(ctx, keep));
+  };
+  const pickSwap = async (x: ExerciseSummary) => {
+    if (!workout.data || !ctx.swap) return;
+    const next = workout.data.exercises.map((e, i) => (i === ctx.swap!.index ? swapExercise(e, x) : e));
+    await save.mutateAsync([workout.data, next]);
+    navigate(backHref(ctx, keep));
+  };
+  const dayName = ctx.day ? t.workouts.dayN(Number(ctx.day)) : null;
+  const detailHref = (id: string) => withParams(`${LIB}/${id}`, { ...keep, ...contextParams(ctx) });
+  const createHref = withParams(`${LIB}/new`, { ...keep, ...contextParams(ctx), ...(text ? { name: text } : {}) });
+  void snackbar;
+
+  return (
+    <Screen className="tp-screen"
+      centered
+      gap={4}
+      aria-labelledby="bl-title"
+      topBar={<WorkoutsTopBar overline={swapping && workout.data ? dot(swapping.exerciseName, workout.data.name) : t.health.overlineWorkouts} title={<span id="bl-title">{ctx.swap ? t.exercises.swapTitle : t.exercises.title}</span>} back={backHref(ctx, keep)} />}
+      dock={
+        ctx.add ? (
+          <ActionDock aria-label={t.common.mainAction} role="group">
+            <div className="tp-dock">
+              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" disabled={chosen.length === 0} onClick={() => void confirmAdd()}>
+                {dayName ? t.exercises.addCountToDay(chosen.length, dayName) : t.exercises.addCount(chosen.length)}
+              </button>
+            </div>
+          </ActionDock>
+        ) : undefined
+      }
+    >
+      <div className="mfp-field mfp-field--leading">
+        <label className="mfp-visually-hidden" htmlFor="bl-q">
+          {t.exercises.searchLabel}
+        </label>
+        <div className="mfp-field__control">
+          <span className="mfp-field__leading">
+            <SearchIcon />
+          </span>
+          <input className="mfp-field__input" id="bl-q" type="search" value={text} placeholder={t.exercises.searchPlaceholder} onChange={(e) => setParam('q', e.target.value || null)} />
+        </div>
+      </div>
+      <div className="bl-chips" role="group" aria-label={t.exercises.filterMuscleLabel}>
+        {MUSCLE_FILTERS.map((f) => (
+          <Chip key={f.id} selected={muscleFilter === f.id} onClick={() => setParam('muscle', muscleFilter === f.id && f.id !== 'all' ? 'all' : f.id)}>
+            {muscleFilterName(f.id)}
+          </Chip>
+        ))}
+      </div>
+      <div className="bl-chips" role="group" aria-label={t.exercises.filterEquipmentLabel}>
+        {EQUIPMENT_FILTERS.map((f) => (
+          <Chip key={f.id} selected={equipFilter === f.id} onClick={() => setParam('equip', equipFilter === f.id ? null : f.id)}>
+            {f.id === 'dumbbells' ? t.exercises.filterDumbbells : equipment(f.equipment[0]!)}
+          </Chip>
+        ))}
+      </div>
+      {ctx.swap && source.data ? (
+        <p className="mfp-text-overline mfp-text-secondary" style={{ margin: 0 }}>
+          {t.exercises.sameMuscles(list(source.data.primaryMuscles.map((m) => lowerFirst(muscle(m)))))}
+        </p>
+      ) : null}
+      {recent.length ? (
+        <p className="mfp-text-overline mfp-text-secondary" style={{ margin: 0 }}>
+          {t.exercises.recent}
+        </p>
+      ) : null}
+      {search.isPending && !search.data ? <LoadState error={search.error} /> : null}
+      {search.data && shown.length === 0 ? (
+        <EmptyState
+          tone="saude"
+          illustration={<DumbbellIcon />}
+          title={t.exercises.emptyTitle}
+          body={t.exercises.emptyBody(text)}
+          actions={
+            <Link to={createHref} className="mfp-button mfp-button--primary">
+              {t.exercises.createFamily}
+            </Link>
+          }
+        />
+      ) : null}
+      {shown.length ? (
+        <ul className="mfp-list mfp-list--divided" aria-label={t.exercises.title}>
+          {shown.map((e) => (
+            <li key={e.exerciseId}>
+              <div className="mfp-list-item">
+                <span className="mfp-list-item__leading">
+                  <ExerciseArt equipment={e.equipment} className="bl-art" />
+                </span>
+                {ctx.swap ? (
+                  <button type="button" className="mfp-list-item__content bl-pick" onClick={() => void pickSwap(e)} style={{ textAlign: 'left', background: 'none', border: 0, padding: 0, font: 'inherit', color: 'inherit', cursor: 'pointer' }}>
+                    <span className="mfp-list-item__title">{e.name}</span>
+                    <span className="mfp-list-item__meta">{exerciseMeta(e)}</span>
+                  </button>
+                ) : (
+                  <Link className="mfp-list-item__content" to={detailHref(e.exerciseId)} style={{ textDecoration: 'none', color: 'inherit' }}>
+                    <span className="mfp-list-item__title">{e.name}</span>
+                    <span className="mfp-list-item__meta">{exerciseMeta(e)}</span>
+                  </Link>
+                )}
+                <span className="mfp-list-item__trailing" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+                  {e.origin === 'family' ? <Badge tone="module-saude">{t.exercises.familyBadge}</Badge> : null}
+                  {ctx.add ? <input className="bl-check" type="checkbox" aria-label={t.exercises.select(e.name)} checked={picked.includes(e.exerciseId)} onChange={() => toggle(e.exerciseId)} /> : null}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </Screen>
+  );
+}
+
+const muscleFilterName = (id: MuscleFilterId): string =>
+  id === 'all' ? t.exercises.filterAll : id === 'legs' ? t.exercises.filterLegs : id === 'arms' ? t.exercises.filterArms : muscle(id as Muscle);
+
+/* ---------------------------------------------------------------------------------- exercise form */
+
+const FORM_MUSCLES: ReadonlyArray<Muscle> = ['glutes', 'quadriceps', 'hamstrings', 'calves'];
+const FORM_EQUIPMENT: ReadonlyArray<Equipment> = ['other', 'dumbbell_pair', 'dumbbell_single', 'barbell', 'machine', 'bodyweight', 'cable', 'kettlebell', 'band'];
+const FORM_LOG: ReadonlyArray<LogType> = ['weight_reps', 'reps', 'duration'];
+
+/** Novo exercício da família (RF-SAU-EXERCICIO-003), editar e excluir (-004), duplicar um exercício base (-004 C03). */
+export function ExerciseCreatePage() {
+  const uc = useLibraryUseCases();
+  const proto = useProtoState();
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const household = useHousehold();
+  const member = useMember(household.data);
+  const ctx = useContext_();
+  const editId = params.get('edit');
+  const fromId = params.get('from');
+  const baseId = editId ?? fromId;
+  const base = useQuery({ queryKey: keys.exercise(baseId ?? ''), queryFn: ({ signal }) => uc.getExercise(baseId!, { signal }), enabled: !!baseId });
+  const inUse = useQuery({ queryKey: [...keys.exercise(editId ?? ''), 'uses'], queryFn: ({ signal }) => uc.countWorkoutsUsing(editId!, { signal }), enabled: !!editId });
+  const [name, setName] = useState(params.get('name') ?? (proto === 'criar' ? 'Subida no caixote com mochila' : ''));
+  const [primary, setPrimary] = useState<Muscle[]>(proto === 'criar' ? ['quadriceps'] : []);
+  const [equip, setEquip] = useState<Equipment>('other');
+  const [log, setLog] = useState<LogType | null>(proto === 'criar' ? 'weight_reps' : null);
+  const [more, setMore] = useState(false);
+  const [errors, setErrors] = useState<{ name?: boolean; log?: boolean }>({});
+  const [confirm, setConfirm] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const create = useCommand(uc.createExercise);
+  const update = useCommand(uc.updateExercise);
+  const remove = useCommand(uc.deleteExercise);
+  const add = useCommand(uc.addExercises);
+
+  useEffect(() => {
+    if (base.data && !loaded) {
+      setLoaded(true);
+      setName(base.data.name);
+      setPrimary([...base.data.primaryMuscles]);
+      setEquip(base.data.equipment);
+      setLog(base.data.logType);
+    }
+  }, [base.data, loaded]);
+
+  if (!household.data || !member) return <LoadState error={household.error} />;
+  const keep = memberParam(household.data, member);
+  const muscles = more ? MUSCLES.filter((m) => m !== 'full_body') : [...new Set([...FORM_MUSCLES, ...primary])];
+  const submit = async () => {
+    const bad = { name: name.trim().length < 1 || name.trim().length > 80, log: !log };
+    setErrors(bad);
+    if (bad.name || bad.log || !log) return;
+    const input = { name: name.trim(), primaryMuscles: primary, secondaryMuscles: editId ? (base.data?.secondaryMuscles ?? []) : fromId ? (base.data?.secondaryMuscles ?? []) : [], equipment: equip, logType: log, ...(fromId ? { duplicatedFrom: fromId } : {}) };
+    if (editId) {
+      await update.mutateAsync([editId, input]);
+      navigate(withParams(`${LIB}/${editId}`, { ...keep, ...contextParams(ctx) }));
+      return;
+    }
+    const { exerciseId } = await create.mutateAsync([input]);
+    const summary: ExerciseSummary = { exerciseId, origin: 'family', name: input.name, primaryMuscles: primary, equipment: equip, logType: log };
+    if (ctx.add === 'new') navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, exerciseId].join(','), ...(ctx.name ? { name: ctx.name } : {}) }));
+    else if (ctx.add) {
+      await add.mutateAsync([ctx.add, [summary]]);
+      navigate(backHref(ctx, keep));
+    } else navigate(withParams(`${LIB}/${exerciseId}`, keep));
+  };
+  const uses = inUse.data ?? 0;
+  return (
+    <Screen className="tp-screen"
+      form
+      gap={4}
+      aria-labelledby="ex-title"
+      topBar={<WorkoutsTopBar overline={t.health.overlineWorkouts} title={<span id="ex-title">{editId ? t.exercises.editTitle : t.exercises.createTitle}</span>} back={withParams(editId ? `${LIB}/${editId}` : LIB, { ...keep, ...contextParams(ctx) })} />}
+      dock={
+        confirm ? undefined : (
+          <ActionDock aria-label={t.common.mainAction} role="group">
+            <div className="tp-dock">
+              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => void submit()}>
+                {ctx.add && !editId ? t.exercises.saveAndAdd : t.common.save}
+              </button>
+            </div>
+          </ActionDock>
+        )
+      }
+    >
+      <div className="proto-form-col bl-form">
+        <Field label={t.common.name} value={name} onChange={(e) => setName(e.target.value)} {...(errors.name ? { error: t.exercises.nameInvalid } : {})} />
+        <div>
+          <p className="mfp-field__label" style={{ margin: '0 0 8px' }} id="ex-muscle">
+            {t.exercises.primaryMuscle}
+          </p>
+          <div className="bl-chips" style={{ flexWrap: 'wrap' }} role="group" aria-labelledby="ex-muscle">
+            {muscles.map((m) => (
+              <Chip key={m} selected={primary.includes(m)} onClick={() => setPrimary((p) => (p.includes(m) ? p.filter((x) => x !== m) : [...p, m]))}>
+                {muscle(m)}
+              </Chip>
+            ))}
+            {more ? null : (
+              <Chip mode="action" onClick={() => setMore(true)}>
+                {t.exercises.moreMuscles}
+              </Chip>
+            )}
+          </div>
+        </div>
+        <div className="mfp-field">
+          <label className="mfp-field__label" htmlFor="ex-eq">
+            {t.exercises.equipment}
+          </label>
+          <select className="mfp-field__input bl-select" id="ex-eq" value={equip} onChange={(e) => setEquip(e.target.value as Equipment)}>
+            {FORM_EQUIPMENT.filter((x) => EQUIPMENT.includes(x)).map((x) => (
+              <option key={x} value={x}>
+                {equipment(x)}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <p className="mfp-field__label" style={{ margin: '0 0 8px' }}>
+            {t.exercises.howToLog}
+          </p>
+          <SegmentedControl mode="radio" label={t.exercises.logTypeLabel} value={(log ?? '') as LogType} items={FORM_LOG.map((l) => ({ id: l, label: logType(l) }))} onChange={(l) => setLog(l)} />
+          {errors.log ? (
+            <p className="mfp-field__error" role="alert" style={{ margin: '6px 0 0' }}>
+              {t.exercises.logTypeRequired}
+            </p>
+          ) : null}
+        </div>
+        <p className="mfp-text-body-sm mfp-text-secondary" style={{ margin: 0 }}>
+          {t.exercises.createHelp}
+        </p>
+        {editId ? (
+          <button type="button" className="mfp-button mfp-button--text tp-danger" onClick={() => setConfirm(true)}>
+            <TrashIcon />
+            {t.common.delete}
+          </button>
+        ) : null}
+      </div>
+      <Dialog
+        open={confirm}
+        title={t.exercises.deleteTitle(base.data?.name ?? name)}
+        body={uses === 0 ? t.exercises.deleteBodyUnused : uses === 1 ? t.exercises.deleteBodyOne(uses) : t.exercises.deleteBody(uses)}
+        onClose={() => setConfirm(false)}
+        actions={
+          <>
+            <button type="button" className="mfp-button mfp-button--text" onClick={() => setConfirm(false)}>
+              {t.common.cancel}
+            </button>
+            <button
+              type="button"
+              className="mfp-button mfp-button--danger"
+              onClick={async () => {
+                setConfirm(false);
+                await remove.mutateAsync([editId!]);
+                navigate(withParams(LIB, keep));
+              }}
+            >
+              {t.common.delete}
+            </button>
+          </>
+        }
+      />
+    </Screen>
+  );
+}
+
+/* ---------------------------------------------------------------------------------------- detail */
+
+/** "14 kg × 12, 12, 12 e 10 por halter" (same load) or "14 kg × 12 · 12 kg × 10". */
+function setsLine(sets: ReadonlyArray<DoneSet>, eq: Equipment): string {
+  const loads = new Set(sets.map((s) => s.loadKg));
+  const text =
+    loads.size === 1 && sets[0]?.loadKg !== undefined && sets.every((s) => s.reps !== undefined)
+      ? t.health.setWeightReps(kg(sets[0].loadKg), list(sets.map((s) => num(s.reps!))))
+      : doneSets(sets);
+  return eq === 'dumbbell_pair' ? t.health.perDumbbellValue(text) : text;
+}
+
+const heroLabel = () => t.exercises.illustrationLabel;
+
+/** Detalhe do exercício (RF-SAU-EXERCICIO-002): illustration, facts, muscles, steps, the disclaimer and the last time. */
+export function ExerciseDetailPage() {
+  const uc = useLibraryUseCases();
+  const { exerciseId = '' } = useParams();
+  const household = useHousehold();
+  const member = useMember(household.data);
+  const ctx = useContext_();
+  const navigate = useNavigate();
+  const exercise = useQuery({ queryKey: keys.exercise(exerciseId), queryFn: ({ signal }) => uc.getExercise(exerciseId, { signal }) });
+  const history = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
+  const add = useCommand(uc.addExercises);
+  if (!household.data || !member || !exercise.data) return <LoadState error={household.error ?? exercise.error} />;
+  const keep = memberParam(household.data, member);
+  const x: Exercise = exercise.data;
+  const last = history.data?.last ?? null;
+  const family = x.origin === 'family';
+  const addToWorkout = async () => {
+    if (!ctx.add) return;
+    if (ctx.add === 'new') {
+      navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, x.exerciseId].join(','), ...(ctx.name ? { name: ctx.name } : {}) }));
+      return;
+    }
+    await add.mutateAsync([ctx.add, [x]]);
+    navigate(backHref(ctx, keep));
+  };
+  return (
+    <Screen className="tp-screen"
+      centered
+      gap={4}
+      aria-labelledby="ex-title"
+      topBar={
+        <WorkoutsTopBar
+          overline={t.health.overlineWorkouts}
+          title={<span id="ex-title">{x.name}</span>}
+          back={withParams(LIB, { ...keep, ...contextParams(ctx) })}
+          actions={
+            family ? (
+              <Link to={withParams(`${LIB}/new`, { ...keep, edit: x.exerciseId })} className={iconButtonClass()} aria-label={t.exercises.editTitle}>
+                <EditIcon />
+              </Link>
+            ) : undefined
+          }
+        />
+      }
+      dock={
+        ctx.add ? (
+          <ActionDock aria-label={t.common.mainAction} role="group">
+            <div className="tp-dock">
+              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => void addToWorkout()}>
+                {t.exercises.addToWorkout}
+              </button>
+            </div>
+          </ActionDock>
+        ) : undefined
+      }
+    >
+      <div className="bl-split">
+        <div className="bl-col">
+          <div className="bl-hero" role="img" aria-label={heroLabel()}>
+            <DumbbellIcon />
+          </div>
+          <dl className="bl-facts">
+            <dt>{t.exercises.equipment}</dt>
+            <dd>{x.equipment === 'dumbbell_pair' ? t.exercises.equipmentPerDumbbell(equipment(x.equipment)) : equipment(x.equipment)}</dd>
+            <dt>{t.exercises.logType}</dt>
+            <dd>{logType(x.logType)}</dd>
+            <dt>{t.exercises.origin}</dt>
+            <dd>{family ? t.exercises.originFamily : t.exercises.originLibrary}</dd>
+          </dl>
+          {family ? null : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <Link to={withParams(`${LIB}/new`, { ...keep, from: x.exerciseId })} className="mfp-button mfp-button--outline">
+                {t.exercises.duplicate}
+              </Link>
+              <p className="mfp-text-body-sm mfp-text-secondary" style={{ margin: 0 }}>
+                {t.exercises.duplicateHelp}
+              </p>
+            </div>
+          )}
+          {last ? (
+            <section className="mfp-card" aria-labelledby="ls-t">
+              <h2 className="mfp-card__title" id="ls-t">
+                {t.exercises.lastTime}
+              </h2>
+              <p className="mfp-text-body-sm" style={{ margin: '6px 0 0' }}>
+                {dot(longDate(last.performedAt), setsLine(last.sets, x.equipment))}
+              </p>
+              {last.estimatedOneRepMaxKg !== null ? (
+                <p className="mfp-text-body-sm mfp-text-secondary" style={{ margin: '2px 0 0' }}>
+                  {t.exercises.estimated1rm(kg(Math.round(last.estimatedOneRepMaxKg * 2) / 2))}
+                </p>
+              ) : null}
+              <Link className="mfp-button mfp-button--outline mfp-button--sm" style={{ marginTop: 10 }} to={withParams(`${LIB}/${x.exerciseId}/history`, keep)}>
+                {t.exercises.viewHistoryRecords}
+              </Link>
+            </section>
+          ) : null}
+        </div>
+        <div className="bl-col">
+          <section className="mfp-card" aria-labelledby="mu-t">
+            <h2 className="mfp-card__title" id="mu-t">
+              {t.exercises.muscles}
+            </h2>
+            <MuscleMap style={{ marginTop: 12 }} primary={x.primaryMuscles} secondary={x.secondaryMuscles} {...muscleMapLabels(x.primaryMuscles, x.secondaryMuscles)} />
+          </section>
+          {x.steps?.length ? (
+            <section aria-labelledby="pa-t">
+              <h2 className="mfp-text-title" id="pa-t" style={{ margin: '0 0 8px' }}>
+                {t.exercises.howTo}
+              </h2>
+              <ol className="bl-steps">
+                {x.steps.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
+          <Banner>{t.exercises.disclaimer}</Banner>
+        </div>
+      </div>
+    </Screen>
+  );
+}
+
+/* --------------------------------------------------------------------------------------- history */
+
+type Metric = '1rm' | 'heaviest' | 'volume';
+const RECORD_OF: Record<Metric, RecordKind> = { '1rm': 'max_estimated_1rm', heaviest: 'max_load', volume: 'max_session_volume' };
+
+const metricValue = (h: ExerciseHistoryItem, m: Metric): number | null =>
+  m === '1rm' ? (h.estimatedOneRepMaxKg === null ? null : Math.round(h.estimatedOneRepMaxKg * 2) / 2) : m === 'volume' ? h.volumeKg : Math.max(0, ...h.sets.map((s) => s.loadKg ?? 0)) || null;
+
+/** Histórico do exercício (RF-SAU-EXERCICIO-005) e recordes (-006), of any member the viewer may see. */
+export function ExerciseHistoryPage() {
+  const uc = useLibraryUseCases();
+  const { exerciseId = '' } = useParams();
+  const household = useHousehold();
+  const member = useMember(household.data);
+  const [metric, setMetric] = useState<Metric>('1rm');
+  const data = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
+  if (!household.data || !member || !data.data) return <LoadState error={household.error ?? data.error} />;
+  const hh = household.data;
+  const keep = memberParam(hh, member);
+  const { exercise, history, records } = data.data;
+  const pair = exercise.equipment === 'dumbbell_pair';
+  const who = member.memberId === hh.viewerMemberId ? t.health.youLower : member.displayName;
+  const record = (kind: RecordKind) => records.find((r) => r.kind === kind);
+  return (
+    <Screen className="tp-screen"
+      centered
+      gap={4}
+      aria-labelledby="hi-title"
+      topBar={<WorkoutsTopBar overline={t.exercises.historyOverline(who)} title={<span id="hi-title">{exercise.name}</span>} back={withParams(`${LIB}/${exercise.exerciseId}`, keep)} />}
+    >
+      {history.length ? (
+        <>
+          <SegmentedControl
+            className="tp-tabs"
+            label={t.exercises.chartMetricLabel}
+            value={metric}
+            onChange={setMetric}
+            items={[
+              { id: '1rm', label: t.exercises.metric1rm },
+              { id: 'heaviest', label: t.exercises.metricHeaviest },
+              { id: 'volume', label: t.exercises.metricVolume },
+            ]}
+          />
+          <HistoryChart history={history} metric={metric} recordSession={record(RECORD_OF[metric])?.sessionId ?? null} />
+          {records.length ? (
+            <>
+              <h2 className="mfp-text-title" style={{ margin: 0 }}>
+                {t.exercises.records}
+              </h2>
+              <dl className="bl-recs">{records.map((r) => <RecordCard key={r.kind} record={r} pair={pair} />)}</dl>
+            </>
+          ) : null}
+          <h2 className="mfp-text-title" style={{ margin: 0 }}>
+            {t.exercises.sessions}
+          </h2>
+          <ul className="mfp-list mfp-list--divided" aria-label={t.exercises.sessions}>
+            {history.map((h) => (
+              <li key={h.sessionId}>
+                <div className="mfp-list-item">
+                  <span className="mfp-list-item__content">
+                    <span className="mfp-list-item__title">{h.workoutName ? dot(longDate(h.performedAt), h.workoutName) : longDate(h.performedAt)}</span>
+                    <span className="mfp-list-item__meta">{dot(pair ? `${doneSets(h.sets)} ${t.exercises.unitPerDumbbell(t.health.unitKg)}` : doneSets(h.sets), h.note ? t.health.noteRef(h.note) : null)}</span>
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <EmptyState tone="saude" illustration={<DumbbellIcon />} title={t.exercises.sessions} />
+      )}
+    </Screen>
+  );
+}
+
+function RecordCard(props: { readonly record: PersonalRecord; readonly pair: boolean }) {
+  const r = props.record;
+  const date = shortDate(r.achievedAt);
+  const label = r.kind === 'max_load' ? t.exercises.metricHeaviest : r.kind === 'max_estimated_1rm' ? t.exercises.metric1rm : r.kind === 'max_reps' ? t.exercises.recordMostReps : t.exercises.recordVolume;
+  const value = r.unit === 'reps' ? num(r.value) : kg(r.value);
+  const detail =
+    r.kind === 'max_load'
+      ? props.pair
+        ? dot(t.health.perDumbbell, date)
+        : date
+      : r.kind === 'max_estimated_1rm' && r.detail?.loadKg !== undefined && r.detail.reps !== undefined
+        ? dot(t.health.setWeightReps(kg(r.detail.loadKg), num(r.detail.reps)), date)
+        : r.kind === 'max_reps' && r.detail?.loadKg !== undefined
+          ? dot(t.exercises.recordWithWeight(kg(r.detail.loadKg)), date)
+          : r.kind === 'max_session_volume'
+            ? dot(t.exercises.recordInSession, date)
+            : date;
+  return (
+    <div className="bl-rec">
+      <dt>{label}</dt>
+      <dd>{value}</dd>
+      <small>{detail}</small>
+    </div>
+  );
+}
+
+/** Line of the metric per session, oldest first; the record session is marked (prototype `bl-chart`). */
+function HistoryChart(props: { readonly history: ReadonlyArray<ExerciseHistoryItem>; readonly metric: Metric; readonly recordSession: string | null }) {
+  const points = [...props.history]
+    .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+    .map((h) => ({ h, v: metricValue(h, props.metric) }))
+    .filter((p): p is { h: ExerciseHistoryItem; v: number } => p.v !== null);
+  if (!points.length) return null;
+  const values = points.map((p) => p.v);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const x = (i: number) => (points.length === 1 ? 160 : 10 + (i * 300) / (points.length - 1));
+  const y = (v: number) => (max === min ? 80 : 130 - ((v - min) / (max - min)) * 78);
+  const name = props.metric === '1rm' ? t.exercises.metric1rm : props.metric === 'heaviest' ? t.exercises.metricHeaviest : t.exercises.metricVolume;
+  const first = points[0]!;
+  const lastP = points[points.length - 1]!;
+  const ticks = points.length <= 4 ? points : [0, Math.round((points.length - 1) / 3), Math.round((2 * (points.length - 1)) / 3), points.length - 1].map((i) => points[i]!);
+  return (
+    <div>
+      <div className="bl-chart" role="img" aria-label={t.exercises.chartLabel(name, kg(first.v), shortDate(first.h.performedAt), kg(lastP.v), shortDate(lastP.h.performedAt))}>
+        <svg viewBox="0 0 320 160" preserveAspectRatio="none" aria-hidden="true">
+          <line className="grid" x1="0" y1="40" x2="320" y2="40" />
+          <line className="grid" x1="0" y1="90" x2="320" y2="90" />
+          <polyline className="ln" points={points.map((p, i) => `${x(i)},${y(p.v)}`).join(' ')} />
+          {points.map((p, i) => (
+            <circle key={p.h.sessionId} className={p.h.sessionId === props.recordSession ? 'pt rec' : 'pt'} cx={x(i)} cy={y(p.v)} r={p.h.sessionId === props.recordSession ? 5 : 4} />
+          ))}
+        </svg>
+      </div>
+      <div className="bl-x" aria-hidden="true">
+        {ticks.map((p) => (
+          <span key={p.h.sessionId}>{shortDate(p.h.performedAt)}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export { workoutInput };

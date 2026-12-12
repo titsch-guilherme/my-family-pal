@@ -93,7 +93,7 @@ enum T {
     static var exercisesDuplicateHelp: String { pick("Exercícios da biblioteca não podem ser editados nem excluídos. A cópia fica com o selo “Da família” e pode ser ajustada.", "Library exercises can't be edited or deleted. The copy gets the “Family” badge and can be adjusted.") }
     static var exercisesLastTime: String { pick("Sua última vez", "Your last session") }
     static func exercisesEstimated1rm(_ weight: String) -> String { pick("1RM estimado: \(weight)", "Estimated 1RM: \(weight)") }
-    static var exercisesViewHistoryRecords: String { pick("Ver histórico e recordes", "View history and PRs") }
+    static var exercisesViewHistoryRecords: String { pick("Ver histórico", "View history") }
     static var exercisesMuscles: String { pick("Músculos", "Muscles") }
     static func exercisesPrimaryList(_ muscles: String) -> String { pick("Principal: \(muscles)", "Primary: \(muscles)") }
     static func exercisesSecondaryList(_ muscles: String) -> String { pick("Auxiliar: \(muscles)", "Secondary: \(muscles)") }
@@ -140,6 +140,8 @@ enum T {
     static var workoutsPlanActions: String { pick("Ações do plano", "Plan actions") }
     static var workoutsPlanByStructure: String { pick("Por estrutura", "Rotation") }
     static var workoutsPlanByWeekday: String { pick("Por dia da semana", "Weekly") }
+    static var workoutsPlanModel: String { pick("Modelo do plano", "Plan model") }
+    static var workoutsWeekLabel: String { pick("Semana do plano", "Plan week") }
     static func workoutsCycleSummary(_ days: Int, _ workouts: String, _ rests: String) -> String { pick("Ciclo de \(days) dias · \(workouts), \(rests)", "\(days)-day cycle · \(workouts), \(rests)") }
     static func workoutsCountWorkouts(_ count: Int) -> String { pick("\(count) treinos", "\(count) workouts") }
     static func workoutsCountWorkoutsOne(_ count: Int) -> String { pick("\(count) treino", "\(count) workout") }
@@ -221,6 +223,11 @@ enum T {
     static func workoutsConflictBody(_ ongoing: String, _ workout: String) -> String { pick("\(ongoing). Quer continuar de onde parou ou descartar e começar \(workout)?", "\(ongoing). Pick up where you left off, or discard it and start \(workout)?") }
     static var workoutsDiscardAndStart: String { pick("Descartar e começar outra", "Discard and start new") }
     static var workoutsContinueSession: String { pick("Continuar a sessão", "Resume workout") }
+    static var workoutsEditWorkout: String { pick("Editar treino", "Edit workout") }
+    static var workoutsDeleteWorkout: String { pick("Excluir treino", "Delete workout") }
+    static func workoutsDeleteTitle(_ name: String) -> String { pick("Excluir “\(name)”?", "Delete “\(name)”?") }
+    static var workoutsDeleteWorkoutBody: String { pick("Ele sai do plano. As sessões já registradas ficam.", "It leaves the plan. Sessions already logged stay.") }
+    static var workoutsWorkoutActions: String { pick("Ações do treino", "Workout actions") }
     static func sessionMemberWorkout(_ name: String) -> String { pick("Treino do \(name)", "\(name)'s workout") }
     static var sessionLoggedByYou: String { pick("registrado por você", "logged by you") }
     static var sessionExit: String { pick("Sair da execução (o treino continua em andamento)", "Leave workout (it stays in progress)") }
@@ -232,6 +239,7 @@ enum T {
     static func sessionStepItemDone(_ n: Int, _ total: Int, _ name: String) -> String { pick("Exercício \(n) de \(total): \(name) (feito)", "Exercise \(n) of \(total): \(name) (done)") }
     static func sessionStep(_ n: Int, _ total: Int) -> String { pick("Exercício \(n) de \(total)", "Exercise \(n) of \(total)") }
     static func sessionSkipped(_ name: String) -> String { pick("Pulado: \(name)", "Skipped: \(name)") }
+    static func sessionStepItemSkipped(_ n: Int, _ total: Int, _ name: String) -> String { pick("Exercício \(n) de \(total): \(name) (pulado)", "Exercise \(n) of \(total): \(name) (skipped)") }
     static func sessionSetsDone(_ done: Int, _ total: Int) -> String { pick("\(done) de \(total)", "\(done) of \(total)") }
     static func sessionSupersetBanner(_ pos: Int, _ count: Int, _ current: String, _ next: String, _ rest: String) -> String { pick("Superset · \(pos) de \(count): \(current) → \(next). O descanso começa depois de \(next) e soma os dois: \(rest).", "Superset · \(pos) of \(count): \(current) → \(next). Rest starts after \(next) and adds up both: \(rest).") }
     static var sessionFreeBody: String { pick("A sessão começou vazia. Adicione os exercícios na ordem em que for fazer; as séries vêm com a última carga de cada um.", "This workout starts empty. Add exercises in the order you'll do them; sets are prefilled with your last weight for each.") }
@@ -258,9 +266,11 @@ enum T {
     static func sessionSetOfTotal(_ n: Int, _ total: Int) -> String { pick("Série \(n) de \(total)", "Set \(n) of \(total)") }
     static func sessionRestRemaining(_ time: String) -> String { pick("Descanso: \(time)", "Rest: \(time)") }
     static func sessionRestDoneNotification(_ n: Int, _ name: String) -> String { pick("Descanso acabou: série \(n) de \(name)", "Rest's over: set \(n) of \(name)") }
+    static func sessionEditSetN(_ n: Int) -> String { pick("Corrigir série \(n)", "Fix set \(n)") }
     static var sessionSwapToday: String { pick("Trocar só hoje", "Swap for today only") }
     static var sessionSwapTodayHelp: String { pick("O treino não muda, a menos que você escolha ao salvar", "The workout doesn't change unless you choose to when saving") }
     static var sessionAddAfter: String { pick("Adicionar exercício depois deste", "Add exercise after this one") }
+    static func sessionAddAfterHelp(_ name: String) -> String { pick("Entra depois de \(name), com 3 séries. O treino não muda, a menos que você escolha ao salvar.", "It goes after \(name), with 3 sets. The workout doesn't change unless you choose to when saving.") }
     static var sessionSkipExercise: String { pick("Pular exercício", "Skip exercise") }
     static var sessionViewHistory: String { pick("Ver histórico", "View history") }
     static var sessionFinish: String { pick("Concluir treino", "Finish workout") }
@@ -273,11 +283,12 @@ enum T {
     static func sessionNotifyBody(_ example: String) -> String { pick("Mesmo com o app fechado, o celular vibra e mostra “\(example)”. Você pode mudar isso depois nos ajustes.", "Even with the app closed, your phone vibrates and shows “\(example)”. You can change this later in Settings.") }
     static var sessionResumeTitle: String { pick("Você deixou um treino aberto", "You left a workout open") }
     static func sessionResumeBody(_ workout: String, _ when: String, _ done: Int, _ total: Int) -> String { pick("\(workout), \(when). Você registrou \(done) de \(total) séries. Quer concluir com o que foi registrado ou descartar?", "\(workout), \(when). You logged \(done) of \(total) sets. Finish with what you logged, or discard it?") }
+    static func sessionTodayAt(_ time: String) -> String { pick("hoje às \(time)", "today at \(time)") }
     static func sessionYesterdayAt(_ time: String) -> String { pick("ontem às \(time)", "yesterday at \(time)") }
     static var sessionFinishWithLogged: String { pick("Concluir com o que foi registrado", "Finish with what's logged") }
     static var sessionNotSynced: String { pick("Não sincronizada", "Not synced") }
     static var summaryBackToWorkout: String { pick("Voltar ao treino", "Back to workout") }
-    static func summaryOffline(_ status: String) -> String { pick("Treino salvo no aparelho. Vamos enviar quando a conexão voltar; até lá ele aparece como “\(status)”.", "Workout saved on this device. We'll upload it when you're back online; until then it shows as “\(status)”.") }
+    static func summaryOffline(_ status: String) -> String { pick("Sessão salva no aparelho. Vamos enviar quando a conexão voltar; até lá ela aparece como “\(status)”.", "Session saved on this device. We'll upload it when you're back online; until then it shows as “\(status)”.") }
     static var summaryTitle: String { pick("Treino concluído", "Workout complete") }
     static func summarySubtitle(_ name: String, _ records: String) -> String { pick("Mandou bem, \(name). Você bateu \(records) hoje.", "Nice work, \(name). You set \(records) today.") }
     static func summarySubtitleNoRecords(_ name: String) -> String { pick("Mandou bem, \(name).", "Nice work, \(name).") }
@@ -294,6 +305,7 @@ enum T {
     static var summaryCol1rm: String { pick("1RM est.", "Est. 1RM") }
     static func summaryOneRmOverReps(_ reps: String) -> String { pick("— (mais de \(reps))", "— (over \(reps) reps)") }
     static func summarySwappedToday(_ original: String) -> String { pick("Troca só de hoje: no treino é “\(original)”", "Swapped today: the workout has “\(original)”") }
+    static var summaryMusclesNone: String { pick("nenhum músculo trabalhado", "no muscles worked") }
     static func summaryViewOthers(_ count: Int) -> String { pick("Ver os outros \(count) exercícios", "View the other \(count) exercises") }
     static var summaryBeforeSave: String { pick("Antes de salvar", "Before saving") }
     static var summaryNoteLabel: String { pick("Nota do treino", "Workout note") }
@@ -310,6 +322,8 @@ enum T {
     static var summaryDiscardTitle: String { pick("Descartar este treino?", "Discard this workout?") }
     static func summaryDiscardBody(_ day: String) -> String { pick("Nada do que você registrou hoje será guardado, e o plano continua no \(day).", "Nothing you logged today will be saved, and your plan stays on \(day).") }
     static func summarySaved(_ next: String) -> String { pick("Treino salvo. Próximo: \(next).", "Workout saved. Up next: \(next).") }
+    static var summarySaveAsNew: String { pick("Salvar como treino novo", "Save as a new workout") }
+    static var summarySaveAsNewHelp: String { pick("Entra na sua lista de treinos com os exercícios e as séries de hoje", "It's added to your workouts with today's exercises and sets") }
     static var navWorkoutsSection: String { pick("Treinos", "Workouts") }
     static var navMeasurements: String { pick("Medidas", "Measurements") }
     static var navigationHealthSections: String { pick("Seções de saúde", "Health sections") }

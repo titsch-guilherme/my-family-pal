@@ -5,13 +5,13 @@ modulo: saude-e-exercicios
 componentes: [Button, IconButton, Banner, Badge, Avatar, Chip, Field, Checkbox, ListItem, EmptyState, ProgressBar, SegmentedControl, TopBar, TabBar, NavigationRail, ActionDock, Sheet, Snackbar]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-12
 aprovado_em: 2026-12-10
 ---
 
 # Objetivos
 
-Protótipo: [`Objetivos.dc.html`](Objetivos.dc.html) (abrir por um servidor local, ver [como abrir](../../../saude-e-exercicios.md#como-abrir)). **Em revisão**: aguarda a revisão do responsável (rodada r05 do módulo 03).
+Protótipo: [`Objetivos.dc.html`](Objetivos.dc.html) (abrir por um servidor local, ver [como abrir](../../../saude-e-exercicios.md#como-abrir)). **Aprovado** (2026-12-10). Ajustado na rodada r09 do módulo 03 (2026-12-12): tipo "Outro" no lugar de "Desempenho" (RF-SAU-OBJETIVO-002); objetivo de cintura "Reduzir a cintura para 86 cm", recém-criado (partida 90,5 cm, 0% concluído, faltam 4,5 cm, "Os 2 registros anteriores"); diálogo de alvo atingido "Você atingiu o objetivo" (RF-SAU-OBJETIVO-005); datas até 8 dez; botão Fechar na folha de ações; aguarda reaprovação nessa rodada.
 
 | | |
 |---|---|

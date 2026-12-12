@@ -1,25 +1,321 @@
-import { DestinationSectionNav } from '@mfp/web-navigation/react';
-import { Card, EmptyState } from '@mfp/ui';
-import { useGoals } from './use-goals.ts';
+// Tela Objetivos (RF-SAU-OBJETIVO-001, -005, -006, -007): the member's goals by state, with current value and
+// progress; a goal that reached its target offers to complete it; actions, deletion and the dependent warning.
+
+import { ActionDock, Badge, Checkbox, Dialog, EmptyState, ListItemContent, Screen, SegmentedControl, Sheet, listItemClass, useSnackbar } from '@mfp/ui';
+import { routes } from '@mfp/web-navigation';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router';
+import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
+import type { Goal, GoalStatus, Household, Member } from '../../../domain/health.ts';
+import { ArchiveIcon, ChartIcon, CheckIcon, EditIcon, GoalProgress, HealthHeader, HealthTopBar, LoadState, TrashIcon, goalMeta, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
+import { unitSymbol } from '../../../domain/measures.ts';
+import { formatNumber, lowerFirst, subjectName } from './format.ts';
+import { useCommand, useGoals, useHousehold } from './state.ts';
 import { t } from './texts.ts';
 
-/** Página placeholder do módulo goals. */
+const TAB_OF: Record<string, GoalStatus> = { concluidos: 'completed', arquivados: 'archived' };
+
+/** Member a prototype state shows (`?state=vazio` is Marina, the dependent states are Theo). */
+export function protoMember(household: Household | undefined, proto: string | null): Member | undefined {
+  if (!household || !proto) return undefined;
+  if (proto === 'vazio') return household.members.find((m) => m.kind === 'adult' && m.memberId !== household.viewerMemberId);
+  if (proto === 'dependente' || proto === 'avisoDependente') return household.members.find((m) => m.kind === 'dependent');
+  return undefined;
+}
+
+type Overlay =
+  | { readonly kind: 'actions'; readonly goal: Goal }
+  | { readonly kind: 'reached'; readonly goal: Goal }
+  | { readonly kind: 'delete'; readonly goal: Goal }
+  | { readonly kind: 'dependent' }
+  | null;
+
+export function GoalCard(props: { readonly goal: Goal; readonly to?: string; readonly onOpen?: () => void }) {
+  const { goal } = props;
+  const badge =
+    goal.status === 'completed' ? <Badge tone="success">{t.goals.completed}</Badge> : goal.status === 'archived' ? <Badge>{t.goals.archived}</Badge> : goal.targetReached ? <Badge tone="success">{t.goals.targetReached}</Badge> : null;
+  const end =
+    goal.status === 'completed' ? t.goals.completedLower : goal.status === 'archived' ? t.goals.archivedLower : goal.targetReached ? t.goals.targetReachedLower : t.goals.remaining(goalValue(goal, goal.remaining));
+  const body = (
+    <>
+      <div className="mfp-goals-card__top">
+        <div>
+          <h3 className="mfp-goals-card__title">{goal.title}</h3>
+          <p className="mfp-goals-card__meta">{goalMeta(goal)}</p>
+        </div>
+        {badge}
+      </div>
+      <span className="mfp-goals-card__now">
+        {formatNumber(goal.currentValue, goal.unit, goal.type === 'performance')}
+        <small>{unitSymbol(goal.unit)}</small>
+      </span>
+      <GoalProgress goal={goal} end={end} />
+    </>
+  );
+  return props.onOpen ? (
+    <button type="button" className="mfp-goals-card" onClick={props.onOpen}>
+      {body}
+    </button>
+  ) : (
+    <Link to={props.to ?? routes.goals.root()} className="mfp-goals-card">
+      {body}
+    </Link>
+  );
+}
+
 export function GoalsPage() {
-  const { data, isPending, isError } = useGoals();
-  if (isPending) return <p role="status">{t.common.loading}</p>;
-  if (isError) return <EmptyState role="alert" tone="danger" title={t.common.loadError} />;
+  const household = useHousehold();
+  const proto = useProtoState();
+  const [params] = useSearchParams();
+  const [paramMember, to] = useMemberParam(household.data);
+  const member = (params.get('member') ? undefined : protoMember(household.data, proto)) ?? paramMember;
+  const all = useGoals(member?.memberId, undefined);
+  const status: GoalStatus = (params.get('status') as GoalStatus | null) ?? TAB_OF[proto ?? ''] ?? 'active';
+  const navigate = useNavigate();
+  const uc = useGoalsUseCases();
+  const snackbar = useSnackbar();
+  const [overlay, setOverlay] = useState<Overlay>(null);
+  const [understood, setUnderstood] = useState(false);
+  const update = useCommand(uc.updateGoal);
+  const remove = useCommand(uc.deleteGoal);
+  const seeded = useRef(false);
+
+  const goals = all.data ?? [];
+  // Opens the overlay a prototype state shows (fake adapters only), once the data is there.
+  useEffect(() => {
+    if (seeded.current || !proto || !all.data) return;
+    seeded.current = true;
+    const active = all.data.filter((g) => g.status === 'active');
+    if (proto === 'acoes' && active[0]) setOverlay({ kind: 'actions', goal: active[0] });
+    if (proto === 'alvoAtingido') {
+      const reached = active.find((g) => g.targetReached);
+      if (reached) setOverlay({ kind: 'reached', goal: reached });
+    }
+    if (proto === 'excluir') {
+      const g = active.find((x) => x.entryCount > 1);
+      if (g) setOverlay({ kind: 'delete', goal: g });
+    }
+    if (proto === 'excluirSimples') {
+      const g = active.find((x) => x.entryCount <= 1);
+      if (g) setOverlay({ kind: 'delete', goal: g });
+    }
+    if (proto === 'avisoDependente') setOverlay({ kind: 'dependent' });
+    if (proto === 'criado') {
+      const g = active.find((x) => x.measureId === 'circumference-waist') ?? active[active.length - 1];
+      if (g) snackbar({ text: t.goals.created(g.title), duration: 0 });
+    }
+  }, [proto, all.data, snackbar]);
+
+  if (!household.data || !member) return <LoadState error={household.error} />;
+  const hh = household.data;
+  const forMember = memberQuery(hh, member);
+  const shown = goals.filter((g) => g.status === status);
+  const hasOthers = goals.some((g) => g.status !== 'active');
+  const dependent = member.kind === 'dependent';
+  const ownDependent = hh.viewerKind === 'dependent';
+  const statusHref = (s: GoalStatus) => `${routes.goals.root()}?${new URLSearchParams({ ...(forMember ? { member: member.memberId } : {}), ...(s === 'active' ? {} : { status: s }) }).toString()}`;
+  const close = () => {
+    setOverlay(null);
+    setUnderstood(false);
+  };
+  const newGoal = () => (dependent && !ownDependent ? setOverlay({ kind: 'dependent' }) : navigate(`${routes.goals.root()}/new${forMember}`));
+  const empty = all.data && goals.length === 0;
+  const dockLabel = empty ? t.goals.createFirst : dependent && !ownDependent ? t.goals.newFor(member.displayName) : t.goals.new;
+
+  const setStatus = async (goal: Goal, next: GoalStatus) => {
+    close();
+    await update.mutateAsync([goal.goalId, { status: next }]);
+    navigate(statusHref(next));
+  };
+
   return (
-    <section aria-labelledby="goals-title" className="mfp-screen__body">
-      <h1 id="goals-title" className="mfp-text-h1">
-        {t.nav.goals}
-      </h1>
-      <DestinationSectionNav />
-      <p className="mfp-text-body-sm mfp-text-secondary">{t.goals.skeletonBody}</p>
-      {data.length === 0 ? (
-        <EmptyState title={t.goals.empty} tone="saude" />
+    <Screen
+      centered
+      gap={4}
+      aria-labelledby="goals-title"
+      topBar={<HealthTopBar overline={overlineFor(hh, member, t.nav.health)} title={<span id="goals-title">{t.nav.goals}</span>} />}
+      dock={
+        overlay ? undefined : (
+          <ActionDock aria-label={t.common.mainAction} role="group" withTabBar>
+            <div className="mfp-goals-dock">
+              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={newGoal}>
+                {dockLabel}
+              </button>
+            </div>
+          </ActionDock>
+        )
+      }
+    >
+      <HealthHeader household={hh} member={member} to={(id) => `${routes.goals.root()}${id === hh.viewerMemberId ? '' : `?member=${id}`}`} guardianText={t.goals.guardianBanner} />
+      {hasOthers ? (
+        <SegmentedControl
+          className="mfp-goals-tabs"
+          label={t.goals.statusLabel}
+          value={status}
+          items={[
+            { id: 'active', label: t.goals.tabActive },
+            { id: 'completed', label: t.goals.tabCompleted },
+            { id: 'archived', label: t.goals.tabArchived },
+          ]}
+          onChange={(s) => navigate(statusHref(s))}
+        />
+      ) : null}
+      {all.isPending || all.error ? <LoadState error={all.error} /> : null}
+      {empty ? (
+        <EmptyState className="mfp-goals-empty" tone="saude" illustration={<ChartIcon />} title={t.goals.emptyTitle} body={t.goals.emptyBody} />
       ) : (
-        data.map((item) => <Card key={item.id} as="article" title={item.title} />)
+        <div className="mfp-goals-grid">
+          {shown.map((g) =>
+            g.status === 'active' && g.targetReached ? (
+              <GoalCard key={g.goalId} goal={g} onOpen={() => setOverlay({ kind: 'reached', goal: g })} />
+            ) : (
+              <GoalCard key={g.goalId} goal={g} to={`${routes.goals.root()}/${g.goalId}`} />
+            ),
+          )}
+        </div>
       )}
-    </section>
+      {status === 'archived' && shown.length > 0 ? <p className="mfp-text-body-sm mfp-text-secondary" style={{ margin: 0 }}>{t.goals.archivedHint}</p> : null}
+
+      <GoalActionsSheet goal={overlay?.kind === 'actions' ? overlay.goal : null} onClose={close} onDelete={(goal) => setOverlay({ kind: 'delete', goal })} onStatus={setStatus} />
+      <Dialog
+        open={overlay?.kind === 'reached'}
+        alert={false}
+        title={overlay?.kind === 'reached' ? t.goals.reachedTitle(goalValue(overlay.goal, overlay.goal.currentValue, true)) : ''}
+        body={overlay?.kind === 'reached' ? t.goals.reachedBody(overlay.goal.title) : ''}
+        onClose={close}
+        actions={
+          <>
+            <button type="button" className="mfp-button mfp-button--text" onClick={close}>
+              {t.common.notNow}
+            </button>
+            <button type="button" className="mfp-button mfp-button--primary" onClick={() => overlay?.kind === 'reached' && void setStatus(overlay.goal, 'completed')}>
+              {t.goals.completeGoal}
+            </button>
+          </>
+        }
+      />
+      <DeleteGoalDialog
+        goal={overlay?.kind === 'delete' ? overlay.goal : null}
+        understood={understood}
+        onUnderstood={setUnderstood}
+        onClose={close}
+        onArchive={(goal) => void setStatus(goal, 'archived')}
+        onDelete={async (goal) => {
+          close();
+          await remove.mutateAsync([goal.goalId]);
+        }}
+      />
+      <Dialog
+        open={overlay?.kind === 'dependent'}
+        alert={false}
+        title={t.goals.dependentWarningTitle(member.displayName)}
+        body={t.goals.dependentWarningBody}
+        onClose={close}
+        actions={
+          <>
+            <button type="button" className="mfp-button mfp-button--text" onClick={close}>
+              {t.common.cancel}
+            </button>
+            <button type="button" className="mfp-button mfp-button--primary" onClick={() => navigate(`${routes.goals.root()}/new${forMember}`)}>
+              {t.common.gotIt}
+            </button>
+          </>
+        }
+      />
+    </Screen>
+  );
+}
+
+/** Actions of a goal (Objetivos, estado acoes): edit, complete, archive, delete. */
+export function GoalActionsSheet(props: { readonly goal: Goal | null; readonly onClose: () => void; readonly onDelete: (goal: Goal) => void; readonly onStatus: (goal: Goal, status: GoalStatus) => void }) {
+  const { goal } = props;
+  return (
+    <Sheet open={!!goal} title={goal?.title ?? ''} onClose={props.onClose} closeLabel={t.common.close}>
+      {goal ? (
+        <ul className="mfp-list">
+          <li>
+            <Link to={`${routes.goals.root()}/${goal.goalId}/edit`} className={listItemClass(false, 'mfp-list-item--interactive')}>
+              <ListItemContent leading={<EditIcon />} title={t.goals.actionEdit} />
+            </Link>
+          </li>
+          {goal.status === 'active' ? (
+            <>
+              <li>
+                <button type="button" className={listItemClass(false, 'mfp-list-item--interactive')} onClick={() => props.onStatus(goal, 'completed')}>
+                  <ListItemContent leading={<CheckIcon />} title={t.goals.complete} />
+                </button>
+              </li>
+              <li>
+                <button type="button" className={listItemClass(false, 'mfp-list-item--interactive')} onClick={() => props.onStatus(goal, 'archived')}>
+                  <ListItemContent leading={<ArchiveIcon />} title={t.goals.archive} meta={t.goals.archiveHelp} />
+                </button>
+              </li>
+            </>
+          ) : (
+            <li>
+              <button type="button" className={listItemClass(false, 'mfp-list-item--interactive')} onClick={() => props.onStatus(goal, 'active')}>
+                <ListItemContent leading={<ArchiveIcon />} title={t.goals.reactivate} />
+              </button>
+            </li>
+          )}
+          <li>
+            <button type="button" className={listItemClass(false, 'mfp-list-item--interactive mfp-goals-danger')} onClick={() => props.onDelete(goal)}>
+              <ListItemContent leading={<TrashIcon />} title={t.common.delete} />
+            </button>
+          </li>
+        </ul>
+      ) : null}
+    </Sheet>
+  );
+}
+
+/** Deleting a goal (RN-SAU-OBJETIVO-007): simple with only the start entry, reinforced with others, offering to archive. */
+export function DeleteGoalDialog(props: {
+  readonly goal: Goal | null;
+  readonly understood: boolean;
+  readonly onUnderstood: (value: boolean) => void;
+  readonly onClose: () => void;
+  readonly onArchive: (goal: Goal) => void;
+  readonly onDelete: (goal: Goal) => void;
+}) {
+  const { goal } = props;
+  const reinforced = (goal?.entryCount ?? 0) > 1;
+  return (
+    <Dialog
+      open={!!goal}
+      alert={false}
+      title={goal ? t.goals.deleteTitle(goal.title) : ''}
+      body={goal ? (reinforced ? t.goals.deleteBody(goal.entryCount, lowerFirst(subjectName(goal))) : t.goals.deleteSimpleBody) : ''}
+      onClose={props.onClose}
+      actions={
+        goal ? (
+          reinforced ? (
+            <>
+              <button type="button" className="mfp-button mfp-button--text" onClick={() => props.onArchive(goal)}>
+                {t.goals.archive}
+              </button>
+              <button type="button" className="mfp-button mfp-button--danger" disabled={!props.understood} onClick={() => props.onDelete(goal)}>
+                {t.common.delete}
+              </button>
+            </>
+          ) : (
+            <>
+              <button type="button" className="mfp-button mfp-button--text" onClick={props.onClose}>
+                {t.common.cancel}
+              </button>
+              <button type="button" className="mfp-button mfp-button--danger" onClick={() => props.onDelete(goal)}>
+                {t.common.delete}
+              </button>
+            </>
+          )
+        ) : null
+      }
+    >
+      {goal && reinforced ? (
+        <div style={{ marginTop: 4 }}>
+          <Checkbox label={t.goals.deleteConfirm(goal.entryCount)} checked={props.understood} onChange={(e) => props.onUnderstood(e.target.checked)} />
+        </div>
+      ) : null}
+    </Dialog>
   );
 }

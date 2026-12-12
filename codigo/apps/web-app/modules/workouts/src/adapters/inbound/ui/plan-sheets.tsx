@@ -1,0 +1,263 @@
+// Sheets and dialogs of TreinosPlano: the exercise's actions (RF-SAU-TREINO-012..-014), the targets of each set and the
+// rest (RF-SAU-TREINO-011, -015), the swap (RF-SAU-TREINO-014), the superset partner (RF-SAU-TREINO-013), the copy to
+// another member (RF-SAU-TREINO-016) and the muscles of the day.
+
+import { Badge, Avatar, Checkbox, Dialog, Field, ListItemContent, MuscleLegend, MuscleMap, Sheet, SetTable, iconButtonClass, listItemClass } from '@mfp/ui';
+import { useQuery } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
+import { useLibraryUseCases } from '../../../di/workouts-dependencies.tsx';
+import { copyTargets } from '../../../domain/members.ts';
+import { DEFAULT_REST_SECONDS, applyLoadToNext, editedMinutes, withLoad } from '../../../domain/plan.ts';
+import type { ExerciseSummary, Household, Member, Muscle, SetTarget, Workout, WorkoutExercise } from '../../../domain/workouts.ts';
+import { CloseIcon, DownIcon, EditIcon, ExerciseArt, LinkIcon, SearchIcon, SwapIcon, TrashIcon, UpIcon, keys, toneOf } from './library-common.tsx';
+import { clock, dot, duration, equipment, exerciseMeta, list, lowerFirst, muscle, num, parseClock, parseNumber, setValue, target } from './library-format.ts';
+import { t } from './texts.ts';
+
+const item = (extra = '') => listItemClass(false, `mfp-list-item--interactive ${extra}`.trim());
+
+export function ExerciseActionsSheet(props: {
+  readonly exercise: WorkoutExercise | null;
+  readonly canUp: boolean;
+  readonly canDown: boolean;
+  readonly onSets: () => void;
+  readonly onSwap: () => void;
+  readonly onSuperset: () => void;
+  readonly onMove: (direction: -1 | 1) => void;
+  readonly onRemove: () => void;
+  readonly onClose: () => void;
+}) {
+  const e = props.exercise;
+  return (
+    <Sheet open={!!e} title={e?.exerciseName ?? ''} onClose={props.onClose} closeLabel={t.common.close}>
+      {e ? (
+        <ul className="mfp-list tp-sheet-list">
+          <li>
+            <button type="button" className={item()} onClick={props.onSets}>
+              <ListItemContent leading={<EditIcon className="mfp-list-item__icon" />} title={t.workouts.actionEditSets} meta={dot(target(e), clock(e.restSeconds))} />
+            </button>
+          </li>
+          <li>
+            <button type="button" className={item()} onClick={props.onSwap}>
+              <ListItemContent leading={<SwapIcon className="mfp-list-item__icon" />} title={t.workouts.actionSwap} meta={t.workouts.actionSwapHelp} />
+            </button>
+          </li>
+          <li>
+            <button type="button" className={item()} onClick={props.onSuperset}>
+              <ListItemContent leading={<LinkIcon className="mfp-list-item__icon" />} title={t.workouts.actionSuperset} meta={t.workouts.actionSupersetHelp} />
+            </button>
+          </li>
+          {props.canUp ? (
+            <li>
+              <button type="button" className={item()} onClick={() => props.onMove(-1)}>
+                <ListItemContent leading={<UpIcon className="mfp-list-item__icon" />} title={t.workouts.moveUp} />
+              </button>
+            </li>
+          ) : null}
+          {props.canDown ? (
+            <li>
+              <button type="button" className={item()} onClick={() => props.onMove(1)}>
+                <ListItemContent leading={<DownIcon className="mfp-list-item__icon" />} title={t.workouts.moveDown} />
+              </button>
+            </li>
+          ) : null}
+          <li>
+            <button type="button" className={item('tp-danger')} onClick={props.onRemove}>
+              <ListItemContent leading={<TrashIcon className="mfp-list-item__icon" />} title={t.workouts.removeFromDay} />
+            </button>
+          </li>
+        </ul>
+      ) : null}
+    </Sheet>
+  );
+}
+
+/** Targets of each set (reps or duration by the log type, optional load) and the rest; "Pronto" applies them. */
+export function SetsSheet(props: { readonly workout: Workout | null; readonly index: number; readonly exercises: ReadonlyArray<WorkoutExercise>; readonly onDone: (e: WorkoutExercise) => void; readonly onClose: () => void }) {
+  const source = props.exercises[props.index];
+  const [sets, setSets] = useState<SetTarget[]>([]);
+  const [rest, setRest] = useState('');
+  const [apply, setApply] = useState(false);
+  useEffect(() => {
+    if (source) {
+      setSets([...source.sets]);
+      setRest(clock(source.restSeconds));
+      setApply(false);
+    }
+  }, [source, props.workout]);
+  if (!props.workout || !source) return null;
+  const byDuration = source.logType === 'duration' || source.logType === 'distance_duration';
+  const weighted = source.logType === 'weight_reps';
+  const restSeconds = parseClock(rest) ?? source.restSeconds;
+  const edited: WorkoutExercise = { ...source, sets: apply ? applyLoadToNext(sets, 0) : sets, restSeconds };
+  const minutes = editedMinutes(props.workout, props.exercises.map((e, i) => (i === props.index ? edited : e)));
+  const set = (i: number, patch: Partial<SetTarget>) => setSets((s) => s.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  const later = sets.length > 1 ? list(sets.slice(1).map((_, i) => num(i + 2))) : '';
+  return (
+    <Sheet open title={t.workouts.setsTitle(source.exerciseName)} onClose={props.onClose} closeLabel={t.common.close}>
+      <div className="tp-sets-sheet">
+        <SetTable
+          label={t.workouts.setsTable}
+          headers={{ index: t.health.colSet, values: [...(weighted ? [t.health.colWeightUnit(t.health.unitKg)] : []), byDuration ? t.health.colSeconds : t.health.colReps], done: t.workouts.colRemove }}
+          {...(sets.length < 20 ? { addLabel: t.health.addSet } : {})}
+          onAdd={() => setSets((s) => [...s, { ...(s[s.length - 1] ?? {}) }])}
+        >
+          {sets.map((s, i) => (
+            <div key={i} className={i === 0 ? 'mfp-set-row mfp-set-row--current' : 'mfp-set-row'} role="row">
+              <span className="mfp-set-row__index" role="cell">
+                {i + 1}
+              </span>
+              {weighted ? (
+                <span className="mfp-set-row__value" role="cell">
+                  <input className="mfp-set-row__input" aria-label={t.health.weightOfSet(i + 1)} inputMode="decimal" value={setValue(s.loadKg)} onChange={(ev) => setSets((all) => all.map((x, j) => (j === i ? withLoad(x, parseNumber(ev.target.value)) : x)))} />
+                </span>
+              ) : null}
+              <span className="mfp-set-row__value" role="cell">
+                {byDuration ? (
+                  <input className="mfp-set-row__input" aria-label={t.health.secondsOfSet(i + 1)} inputMode="numeric" value={setValue(s.durationSeconds)} onChange={(ev) => { const v = parseNumber(ev.target.value); set(i, v === undefined ? { durationSeconds: undefined as unknown as number } : { durationSeconds: v }); }} />
+                ) : (
+                  <input className="mfp-set-row__input" aria-label={t.health.repsOfSet(i + 1)} inputMode="numeric" value={setValue(s.reps)} onChange={(ev) => { const v = parseNumber(ev.target.value); set(i, v === undefined ? { reps: undefined as unknown as number } : { reps: v }); }} />
+                )}
+              </span>
+              <span role="cell">
+                <button type="button" className={iconButtonClass()} aria-label={t.workouts.removeSet(i + 1)} disabled={sets.length <= 1} onClick={() => setSets((all) => all.filter((_, j) => j !== i))}>
+                  <CloseIcon />
+                </button>
+              </span>
+            </div>
+          ))}
+        </SetTable>
+        {weighted && sets.length > 1 ? <Checkbox label={t.workouts.applyToNext} description={t.workouts.applyToNextHelp(1, later)} checked={apply} onChange={(e) => setApply(e.target.checked)} /> : null}
+        <Field label={t.workouts.restBetweenSets} unit={t.health.unitMinutes} inputMode="numeric" value={rest} onChange={(e) => setRest(e.target.value)} help={t.workouts.estimatedDuration(duration(minutes))} />
+        <button type="button" className="mfp-button mfp-button--primary mfp-button--block" onClick={() => props.onDone({ ...edited, sets: edited.sets.map(clean) })}>
+          {t.common.done}
+        </button>
+      </div>
+    </Sheet>
+  );
+}
+
+const clean = (s: SetTarget): SetTarget => Object.fromEntries(Object.entries(s).filter(([, v]) => v !== undefined)) as SetTarget;
+
+/** Swap suggestions: the same primary muscles first, then "Buscar outro exercício" in the library. */
+export function SwapSheet(props: { readonly exercise: WorkoutExercise | null; readonly memberId: string; readonly inWorkout: ReadonlyArray<string>; readonly searchHref: string; readonly onPick: (e: ExerciseSummary) => void; readonly onClose: () => void }) {
+  const uc = useLibraryUseCases();
+  const e = props.exercise;
+  const options = useQuery({ queryKey: keys.search({ similarTo: e?.exerciseId, memberId: props.memberId }), queryFn: ({ signal }) => uc.searchExercises({ memberId: props.memberId, similarTo: e!.exerciseId }, { signal }), enabled: !!e });
+  const source = useQuery({ queryKey: keys.exercise(e?.exerciseId ?? ''), queryFn: ({ signal }) => uc.getExercise(e!.exerciseId, { signal }), enabled: !!e });
+  const shown = (options.data ?? []).filter((x) => !props.inWorkout.includes(x.exerciseId)).slice(0, 3);
+  const primary = source.data?.primaryMuscles ?? [];
+  return (
+    <Sheet open={!!e} title={e ? t.workouts.swapSheetTitle(e.exerciseName) : ''} onClose={props.onClose} closeLabel={t.common.close}>
+      <p className="mfp-sheet__body">{t.workouts.swapHelp}</p>
+      {primary.length ? (
+        <p className="mfp-text-overline mfp-text-secondary" style={{ margin: 0 }}>
+          {t.exercises.sameMuscles(list(primary.map((m) => lowerFirst(muscle(m)))))}
+        </p>
+      ) : null}
+      <ul className="mfp-list mfp-list--divided tp-swap-list">
+        {shown.map((x) => (
+          <li key={x.exerciseId}>
+            <button type="button" className={item()} onClick={() => props.onPick(x)}>
+              <ListItemContent leading={<ExerciseArt equipment={x.equipment} className="tp-ex__art tp-ex__art--sm" />} title={x.name} meta={e && x.equipment === e.equipment ? dot(muscleList(x.primaryMuscles), lowerFirst(equipment(x.equipment)), t.workouts.swapSameWeight) : exerciseMeta(x)} {...(x.origin === 'family' ? { trailing: <Badge tone="module-saude">{t.exercises.familyBadge}</Badge> } : {})} />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <Link to={props.searchHref} className="mfp-button mfp-button--outline mfp-button--block">
+        <SearchIcon />
+        {t.workouts.searchOther}
+      </Link>
+    </Sheet>
+  );
+}
+
+const muscleList = (ms: ReadonlyArray<Muscle>): string => ms.map((m, i) => (i === 0 ? muscle(m) : lowerFirst(muscle(m)))).join(', ');
+
+/** "Fazer superset com…": the exercise above or below. */
+export function SupersetSheet(props: { readonly exercises: ReadonlyArray<WorkoutExercise>; readonly index: number | null; readonly onPick: (withIndex: number) => void; readonly onClose: () => void }) {
+  const i = props.index;
+  const around = i === null ? [] : [i - 1, i + 1].filter((j) => j >= 0 && j < props.exercises.length);
+  return (
+    <Sheet open={i !== null} title={t.workouts.actionSuperset} onClose={props.onClose} closeLabel={t.common.close}>
+      <p className="mfp-sheet__body">{t.workouts.actionSupersetHelp}</p>
+      <ul className="mfp-list">
+        {around.map((j) => (
+          <li key={j}>
+            <button type="button" className={item()} onClick={() => props.onPick(j)}>
+              <ListItemContent leading={<ExerciseArt equipment={props.exercises[j]!.equipment} />} title={props.exercises[j]!.exerciseName} meta={target(props.exercises[j]!)} />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </Sheet>
+  );
+}
+
+/** "Copiar para…" (RF-SAU-TREINO-016): independent copy, loads blank for a dependent. */
+export function CopyDialog(props: { readonly open: boolean; readonly name: string; readonly household: Household; readonly owner: Member; readonly onCopy: (target: Member) => void; readonly onClose: () => void }) {
+  const targets = copyTargets(props.household, props.owner.memberId);
+  const [chosen, setChosen] = useState<string | null>(null);
+  useEffect(() => {
+    if (props.open) setChosen(targets[0]?.memberId ?? null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.open]);
+  const target = targets.find((m) => m.memberId === chosen);
+  return (
+    <Dialog
+      open={props.open}
+      alert={false}
+      title={t.workouts.copyTitle(props.name)}
+      body={t.workouts.copyBody}
+      onClose={props.onClose}
+      actions={
+        <>
+          <button type="button" className="mfp-button mfp-button--text" onClick={props.onClose}>
+            {t.common.cancel}
+          </button>
+          <button type="button" className="mfp-button mfp-button--primary" disabled={!target} onClick={() => target && props.onCopy(target)}>
+            {t.workouts.copy}
+          </button>
+        </>
+      }
+    >
+      <ul className="mfp-list" role="radiogroup" aria-label={t.workouts.copyTo}>
+        {targets.map((m) => (
+          <li key={m.memberId}>
+            <label className="mfp-list-item">
+              <span className="mfp-list-item__leading">
+                <Avatar name={m.displayName} tone={toneOf(props.household, m)} />
+              </span>
+              <span className="mfp-list-item__content">
+                <span className="mfp-list-item__title">{m.memberId === props.household.viewerMemberId ? t.health.memberYou : m.displayName}</span>
+                <span className="mfp-list-item__meta">{m.kind === 'dependent' ? dot(t.workouts.copyRoleDependent, t.workouts.copyBlankWeights) : dot(t.workouts.copyRoleAdult, t.workouts.copyReplacesPlan)}</span>
+              </span>
+              <span className="mfp-list-item__trailing">
+                <input type="radio" name="copy-target" aria-label={m.displayName} checked={chosen === m.memberId} onChange={() => setChosen(m.memberId)} />
+              </span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </Dialog>
+  );
+}
+
+/** Muscles of the day (the workout's primary and secondary muscles on the map). */
+export function MusclesSheet(props: { readonly open: boolean; readonly primary: ReadonlyArray<Muscle>; readonly secondary: ReadonlyArray<Muscle>; readonly onClose: () => void }) {
+  return (
+    <Sheet open={props.open} title={t.workouts.dayMuscles} onClose={props.onClose} closeLabel={t.common.close}>
+      <MuscleMap primary={props.primary} secondary={props.secondary} {...muscleMapLabels(props.primary, props.secondary)} />
+      <MuscleLegend primary={t.health.musclePrimary} secondary={t.health.muscleSecondary} />
+    </Sheet>
+  );
+}
+
+export { DEFAULT_REST_SECONDS };
+
+/** Captions and accessible names of the muscle map ("Frente · Principal: costas · Auxiliar: tríceps"). */
+export function muscleMapLabels(primary: ReadonlyArray<Muscle>, secondary: ReadonlyArray<Muscle>) {
+  const names = (ms: ReadonlyArray<Muscle>) => list(ms.map((m) => lowerFirst(muscle(m))));
+  const what = dot(primary.length ? t.exercises.primaryList(names(primary)) : null, secondary.length ? t.exercises.secondaryList(names(secondary)) : null);
+  return { frontCaption: t.health.mapFront, backCaption: t.health.mapBack, frontLabel: dot(t.health.mapFront, what), backLabel: dot(t.health.mapBack, what) };
+}

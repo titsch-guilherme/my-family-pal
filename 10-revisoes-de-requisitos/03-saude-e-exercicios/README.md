@@ -3,7 +3,7 @@ id: REV-SAU
 status: ativo
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # Revisões — 03-saude-e-exercicios (`03-saude-e-exercicios`)
@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-11T22:36:38. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-12T07:36:09. Não edite à mão._
 
-## Prontidão atual (2026-12-11)
+## Prontidão atual (2026-12-12)
 
-**47 de 47 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**1 de 47 RFs prontos para desenvolvimento (2.1%)**; 8 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -28,16 +28,25 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-11T22:36:38. Não edite �
 | Pergunta em aberto | 25 | 6 | 0 |
 | ADR | 8 | 8 | 0 |
 | Componente | 25 | 25 | 0 |
-| Tela | 7 | 7 | 0 |
+| Tela | 7 | 0 | 0 |
 | Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
+- Tela TreinosPlano — alterada depois da aprovação (15 RF)
+- Tela ExecucaoTreino — alterada depois da aprovação (9 RF)
+- Tela BibliotecaExercicios — alterada depois da aprovação (8 RF)
+- Tela Progresso — alterada depois da aprovação (8 RF)
+- Tela Objetivos — alterada depois da aprovação (6 RF)
+- Artefato ART-EXERCICIOS — Catálogo base de exercícios — alterado depois da aprovação (5 RF)
+- Tela ResumoTreino — alterada depois da aprovação (5 RF)
+- Tela AvaliacaoCorporal — alterada depois da aprovação (2 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-12 | 47 / 47 | 100.0% | 0 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
 | 2026-12-11 | 47 / 47 | 100.0% | 0 | [2026-12-11-auditoria.html](auditorias/2026-12-11-auditoria.html) |
 | 2026-12-10 | 47 / 47 | 100.0% | 0 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
 | 2026-12-09 | 0 / 45 | 0.0% | 22 | [2026-12-09-auditoria.html](auditorias/2026-12-09-auditoria.html) |
@@ -46,6 +55,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-12-r09](revisoes/2026-12-12-r09/) | 2026-12-12 | — | — | — | — | — |
 | [2026-12-11-r08](revisoes/2026-12-11-r08/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |
 | [2026-12-11-r07](revisoes/2026-12-11-r07/) | 2026-12-11 | 2026-12-11 | Guilherme | 9 | 0 | 0 |
 | [2026-12-10-r06](revisoes/2026-12-10-r06/) | 2026-12-10 | 2026-12-10 | Guilherme | 2 | 0 | 0 |

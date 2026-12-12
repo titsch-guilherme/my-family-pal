@@ -1,0 +1,263 @@
+// Goals, progress entries and body assessments of module 03 (capacidades objetivos e progresso). Shapes follow
+// codigo/contratos/health (QRY-ListGoals, QRY-GetProgressHistory, CMD-CreateGoal, CMD-RecordBodyAssessment…);
+// the rules are pure (R2): no React, HTTP or browser APIs.
+
+import { isSkinfoldProtocol, protocolById, rangeOf } from './measures.ts';
+
+export type MemberKind = 'adult' | 'dependent';
+
+export interface Member {
+  readonly memberId: string;
+  readonly displayName: string;
+  readonly kind: MemberKind;
+  readonly hasLinkedAccount: boolean;
+  /** The viewer is this dependent's guardian. */
+  readonly isGuardianOf: boolean;
+}
+
+/** Who is looking and whose data they may open (GetMyContext + ListFamilyMembers of the family service). */
+export interface Household {
+  readonly familyId: string;
+  readonly viewerMemberId: string;
+  readonly viewerKind: MemberKind;
+  readonly members: ReadonlyArray<Member>;
+}
+
+export type GoalType = 'body_weight' | 'body_measure' | 'performance';
+export type GoalStatus = 'active' | 'completed' | 'archived';
+export type Direction = 'decrease' | 'increase';
+
+export interface Goal {
+  readonly goalId: string;
+  readonly memberId: string;
+  readonly type: GoalType;
+  readonly measureId?: string | null;
+  readonly performanceName?: string | null;
+  readonly unit: string;
+  readonly title: string;
+  readonly initialValue: number;
+  readonly targetValue: number;
+  readonly currentValue: number;
+  readonly direction: Direction;
+  readonly percentComplete: number;
+  readonly remaining: number;
+  /** Local date (YYYY-MM-DD) or null. */
+  readonly deadline: string | null;
+  readonly status: GoalStatus;
+  readonly targetReached: boolean;
+  readonly entryCount: number;
+  /** When it was completed or archived; not in QRY-ListGoals v1 (the card then shows only the state). */
+  readonly statusChangedAt?: string | null;
+}
+
+export type EntrySource = 'manual' | 'assessment' | 'estimated_from_skinfolds';
+
+export interface ProgressEntry {
+  readonly entryId: string;
+  readonly memberId?: string;
+  readonly measureId?: string | null;
+  readonly performanceName?: string | null;
+  readonly value: number;
+  readonly unit: string;
+  /** Local date (YYYY-MM-DD). */
+  readonly date: string;
+  readonly note?: string | null;
+  readonly source: EntrySource;
+  readonly assessmentId?: string | null;
+  readonly isGoalInitial?: boolean;
+  readonly createdBy: string;
+  readonly editedBy?: string | null;
+  /** Local time of the record ("07:42"); not in QRY-GetProgressHistory v1. */
+  readonly createdAtTime?: string | null;
+}
+
+export interface ProgressHistory {
+  readonly items: ReadonlyArray<ProgressEntry>;
+  readonly targetValue?: number | null;
+}
+
+export interface NewGoal {
+  readonly memberId: string;
+  readonly type: GoalType;
+  readonly measureId?: string;
+  readonly performanceName?: string;
+  readonly unit: string;
+  readonly title: string;
+  readonly initialValue: number;
+  readonly targetValue: number;
+  readonly deadline?: string;
+}
+
+export interface NewEntry {
+  readonly memberId: string;
+  readonly measureId?: string;
+  readonly performanceName?: string;
+  readonly unit?: string;
+  readonly value: number;
+  readonly date: string;
+  readonly note?: string;
+}
+
+export type Sex = 'male' | 'female';
+
+export interface NewAssessment {
+  /** Client-generated (ULID), so a retry does not record twice. */
+  readonly assessmentId: string;
+  readonly memberId: string;
+  readonly protocolId: string;
+  readonly date: string;
+  readonly measures: ReadonlyArray<{ readonly measureId: string; readonly value: number }>;
+  readonly estimateInputs?: { readonly sex: Sex; readonly ageYears: number };
+  readonly note?: string;
+}
+
+// ------------------------------------------------------------------------------------------- Progress
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/**
+ * RN-SAU-OBJETIVO-003/-004: direction from target vs. initial; % = (initial − current) ÷ (initial − target),
+ * clamped to 0–100 and rounded; remaining = |current − target|, 0 once reached.
+ */
+export function progressOf(initial: number, current: number, target: number) {
+  const direction: Direction = target < initial ? 'decrease' : 'increase';
+  const span = initial - target;
+  const raw = span === 0 ? 100 : ((initial - current) / span) * 100;
+  const percentComplete = Math.max(0, Math.min(100, Math.round(Math.round(raw * 1000) / 1000)));
+  const targetReached = direction === 'decrease' ? current <= target : current >= target;
+  const remaining = targetReached ? 0 : round2(Math.abs(current - target));
+  return { direction, percentComplete, remaining, targetReached };
+}
+
+/** Latest entry by date (ties: the last one recorded), RN-SAU-PROGRESSO-003. */
+export function latestOf<T extends { readonly date: string }>(entries: ReadonlyArray<T>): T | undefined {
+  let best: T | undefined;
+  for (const e of entries) if (!best || e.date >= best.date) best = e;
+  return best;
+}
+
+/** Entries newest first (stable for the same date: last recorded first). */
+export const newestFirst = <T extends { readonly date: string }>(entries: ReadonlyArray<T>): T[] =>
+  entries
+    .map((e, i) => ({ e, i }))
+    .sort((a, b) => (a.e.date === b.e.date ? b.i - a.i : a.e.date < b.e.date ? 1 : -1))
+    .map(({ e }) => e);
+
+export const oldestFirst = <T extends { readonly date: string }>(entries: ReadonlyArray<T>): T[] => newestFirst(entries).reverse();
+
+export const entryKey = (e: { readonly measureId?: string | null; readonly performanceName?: string | null }): string =>
+  e.measureId ? `m:${e.measureId}` : `p:${e.performanceName ?? ''}`;
+
+export const goalKey = (g: Pick<Goal, 'measureId' | 'performanceName'>): string => entryKey(g);
+
+// ---------------------------------------------------------------------------------------- Permissions
+
+export const memberOf = (household: Household, memberId: string | null | undefined): Member | undefined =>
+  household.members.find((m) => m.memberId === memberId);
+
+/** Members whose health data the viewer opens (RN-SAU-OBJETIVO-008): all adults and the dependents in their care; a dependent only himself. */
+export function visibleMembers(household: Household): ReadonlyArray<Member> {
+  if (household.viewerKind === 'dependent') return household.members.filter((m) => m.memberId === household.viewerMemberId);
+  return household.members.filter((m) => m.kind === 'adult' || m.isGuardianOf);
+}
+
+/** Correcting or deleting entries: adults and guardians; a dependent with an account only records (PQ-026). */
+export const canFixEntries = (household: Household): boolean => household.viewerKind === 'adult';
+
+// ----------------------------------------------------------------------------------------- Validation
+
+export type EntryError = 'positive' | 'futureDate' | 'range';
+
+/** RF-SAU-PROGRESSO-001: positive value, date up to today; catalog range for skinfolds and circumferences. */
+export function validateEntry(input: { readonly value: number | null; readonly date: string; readonly measureId?: string | null }, today: string) {
+  const errors: { value?: EntryError; date?: EntryError } = {};
+  const range = rangeOf(input.measureId);
+  if (input.value === null || !Number.isFinite(input.value) || input.value <= 0) errors.value = 'positive';
+  else if (range && (input.value < range.min || input.value > range.max)) errors.value = 'range';
+  if (!input.date || input.date > today) errors.date = 'futureDate';
+  return errors;
+}
+
+/** Parses "81,4" or "81.4"; null when it is not a number. */
+export function parseDecimal(text: string): number | null {
+  const clean = text.trim().replace(/\s/g, '');
+  if (!clean) return null;
+  const normalized = clean.includes(',') ? clean.replace(/\./g, '').replace(',', '.') : clean;
+  const n = Number(normalized);
+  return Number.isFinite(n) ? n : null;
+}
+
+// ------------------------------------------------------------------------------- Body fat estimate
+
+/**
+ * Body fat estimated from skinfolds (RN-SAU-PROGRESSO-010): Jackson & Pollock body density, Siri equation, one
+ * decimal. Only for adults (18+); null when it does not apply.
+ */
+export function estimateBodyFat(protocolId: string, values: ReadonlyArray<number>, sex: Sex, ageYears: number): number | null {
+  if (!isSkinfoldProtocol(protocolId) || ageYears < 18) return null;
+  const sites = protocolById(protocolId)?.measures.length ?? 0;
+  if (values.length !== sites || values.some((v) => !(v > 0))) return null;
+  const s = values.reduce((a, b) => a + b, 0);
+  let density: number;
+  if (sites === 3) {
+    density = sex === 'male' ? 1.10938 - 0.0008267 * s + 0.0000016 * s * s - 0.0002574 * ageYears : 1.0994921 - 0.0009929 * s + 0.0000023 * s * s - 0.0001392 * ageYears;
+  } else {
+    density = sex === 'male' ? 1.112 - 0.00043499 * s + 0.00000055 * s * s - 0.00028826 * ageYears : 1.097 - 0.00046971 * s + 0.00000056 * s * s - 0.00012828 * ageYears;
+  }
+  return Math.round((495 / density - 450) * 10) / 10;
+}
+
+// ------------------------------------------------------------------------------------- Chart axis
+
+const NICE = [1, 2, 2.5, 3, 5];
+
+function niceStep(raw: number): number {
+  if (raw <= 0) return 1;
+  const power = 10 ** Math.floor(Math.log10(raw));
+  for (const n of NICE) if (n * power >= raw - 1e-9) return n * power;
+  return 10 * power;
+}
+
+/**
+ * Value axis of the progress chart, four ticks from top to bottom. With a target: from the whole value above the
+ * data down in "nice" steps until the target fits; without: one unit of margin above and below, split in thirds.
+ * A single value gets ±0.7 % around it.
+ */
+export function chartAxis(values: ReadonlyArray<number>, target?: number | null): { readonly domain: readonly [number, number]; readonly ticks: ReadonlyArray<number> } {
+  if (values.length === 0) return { domain: [0, 1], ticks: [1, 0] };
+  if (values.length === 1) {
+    const v = values[0]!;
+    const d = Math.max(0.1, Math.round(v * 0.007 * 10) / 10);
+    return { domain: [v - d, v + d], ticks: [v + d, v, v - d] };
+  }
+  const all = target === null || target === undefined ? values : [...values, target];
+  const lo = Math.min(...all);
+  const hi = Math.max(...all);
+  if (target === null || target === undefined) {
+    const top = Math.ceil(hi) + 1;
+    const bottom = Math.floor(lo) - 1;
+    const step = (top - bottom) / 3;
+    return { domain: [bottom, top], ticks: [top, top - step, top - 2 * step, bottom] };
+  }
+  const top = Math.ceil(hi);
+  const step = niceStep((top - Math.floor(lo)) / 3);
+  const bottom = top - 3 * step;
+  return { domain: [bottom, top], ticks: [top, top - step, top - 2 * step, bottom] };
+}
+
+/** Days between two local dates. */
+export const daysBetween = (from: string, to: string): number => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
+
+/** Local date `months` before `date` (same day of month). */
+export function monthsBefore(date: string, months: number): string {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCMonth(d.getUTCMonth() - months);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Local date `days` after `date`. */
+export function addDays(date: string, days: number): string {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
