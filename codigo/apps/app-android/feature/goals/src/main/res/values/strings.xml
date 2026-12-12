@@ -66,7 +66,7 @@
     <string name="goals_type_body_weight_help">E.g., reach %1$s</string>
     <string name="goals_type_measurement">Body measurement</string>
     <string name="goals_type_measurement_help">Waist, arm, skinfolds or body fat, from the measurement list</string>
-    <string name="goals_type_performance">Other</string>
+    <string name="goals_type_performance">Performance</string>
     <string name="goals_type_performance_help">Any name and unit. E.g., swim 1,500 m in 30 min; run 5 km</string>
     <string name="goals_performance_unit">Unit</string>
     <string name="goals_search_measure">Search measurements</string>
@@ -119,6 +119,13 @@
     <string name="progress_estimated_from_skinfolds">estimated from skinfolds</string>
     <string name="progress_body_fat_estimated">%1$s: %2$s (estimated from skinfolds)</string>
     <string name="progress_skinfold_name">%1$s skinfold</string>
+    <string name="progress_skinfold_chest">Chest skinfold</string>
+    <string name="progress_skinfold_midaxillary">Midaxillary skinfold</string>
+    <string name="progress_skinfold_triceps">Triceps skinfold</string>
+    <string name="progress_skinfold_subscapular">Subscapular skinfold</string>
+    <string name="progress_skinfold_abdominal">Abdominal skinfold</string>
+    <string name="progress_skinfold_suprailiac">Suprailiac skinfold</string>
+    <string name="progress_skinfold_thigh">Thigh skinfold</string>
     <string name="progress_assessment_title">Body assessment</string>
     <string name="progress_assessment_body">Several measurements on the same date: 3 or 7 skinfolds, circumferences, or just the ones you pick. Your last one was on %1$s (%2$s).</string>
     <string name="progress_assessment_body_first">Several measurements on the same date: 3 or 7 skinfolds, circumferences, or just the ones you pick.</string>

@@ -7551,14 +7551,14 @@
       ]
     },
     "goals.typePerformance": {
-      "en-US": "Other",
-      "pt-BR": "Outro",
+      "en-US": "Performance",
+      "pt-BR": "Desempenho",
       "destinos": [
         "android:goals",
         "ios:goals",
         "web:goals"
       ],
-      "nota": "Tipo de objetivo com nome e unidade livres (RF-SAU-OBJETIVO-002, \"Outro\"; DIV-011, rodada r09)."
+      "nota": "Tipo de objetivo com nome e unidade livres (RF-SAU-OBJETIVO-002, \"Desempenho\"; DEC-037)."
     },
     "goals.typePerformanceHelp": {
       "en-US": "Any name and unit. E.g., swim 1,500 m in 30 min; run 5 km",
@@ -7950,7 +7950,8 @@
         "android:goals",
         "ios:goals",
         "web:goals"
-      ]
+      ],
+      "nota": "Título do diálogo de alvo atingido (RF-SAU-OBJETIVO-005; DEC-037). value: o alvo formatado (\"2.000 m\")."
     },
     "goals.reachedBody": {
       "en-US": "“{name}” hit its target. Mark the goal as complete? It keeps its history under Completed.",
@@ -7972,7 +7973,7 @@
         "ios:goals",
         "web:goals"
       ],
-      "nota": "Título do diálogo de alvo atingido (RF-SAU-OBJETIVO-005; DIV-014, rodada r09). goals.reachedTitle não aparece mais no protótipo."
+      "nota": "Fora de uso desde a DEC-037 (o título é goals.reachedTitle). Remover quando nenhuma plataforma usar."
     },
     "goals.completeGoal": {
       "en-US": "Complete goal",
@@ -8152,7 +8153,77 @@
         "ios:goals",
         "web:goals"
       ],
-      "nota": "Nome de uma dobra fora da seção Dobras cutâneas (\"Dobra abdominal\"). measure: nome do ART-MEDIDAS; em pt-BR, em minúsculas e com a preposição quando o protótipo usa (\"Dobra da coxa\")."
+      "nota": "Fora de uso desde a DEC-037: use a chave da dobra (progress.skinfoldThigh etc.), para não montar preposição no código."
+    },
+    "progress.skinfoldChest": {
+      "en-US": "Chest skinfold",
+      "pt-BR": "Dobra peitoral",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Nome da dobra skinfold-chest do ART-MEDIDAS fora da seção Dobras cutâneas (DEC-037)."
+    },
+    "progress.skinfoldMidaxillary": {
+      "en-US": "Midaxillary skinfold",
+      "pt-BR": "Dobra axilar média",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Nome da dobra skinfold-midaxillary do ART-MEDIDAS fora da seção Dobras cutâneas (DEC-037)."
+    },
+    "progress.skinfoldTriceps": {
+      "en-US": "Triceps skinfold",
+      "pt-BR": "Dobra do tríceps",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Nome da dobra skinfold-triceps do ART-MEDIDAS fora da seção Dobras cutâneas (DEC-037)."
+    },
+    "progress.skinfoldSubscapular": {
+      "en-US": "Subscapular skinfold",
+      "pt-BR": "Dobra subescapular",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Nome da dobra skinfold-subscapular do ART-MEDIDAS fora da seção Dobras cutâneas (DEC-037)."
+    },
+    "progress.skinfoldAbdominal": {
+      "en-US": "Abdominal skinfold",
+      "pt-BR": "Dobra abdominal",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Nome da dobra skinfold-abdominal do ART-MEDIDAS fora da seção Dobras cutâneas (DEC-037)."
+    },
+    "progress.skinfoldSuprailiac": {
+      "en-US": "Suprailiac skinfold",
+      "pt-BR": "Dobra supra-ilíaca",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Nome da dobra skinfold-suprailiac do ART-MEDIDAS fora da seção Dobras cutâneas (DEC-037)."
+    },
+    "progress.skinfoldThigh": {
+      "en-US": "Thigh skinfold",
+      "pt-BR": "Dobra da coxa",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Nome da dobra skinfold-thigh do ART-MEDIDAS fora da seção Dobras cutâneas (DEC-037)."
     },
     "progress.assessmentTitle": {
       "en-US": "Body assessment",

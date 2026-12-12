@@ -66,7 +66,7 @@
     <string name="goals_type_body_weight_help">Ex.: chegar a %1$s</string>
     <string name="goals_type_measurement">Medida corporal</string>
     <string name="goals_type_measurement_help">Cintura, braço, dobras ou gordura corporal, da lista de medidas</string>
-    <string name="goals_type_performance">Outro</string>
+    <string name="goals_type_performance">Desempenho</string>
     <string name="goals_type_performance_help">Nome e unidade livres. Ex.: nadar 1.500 m em 30 min; correr 5 km</string>
     <string name="goals_performance_unit">Unidade</string>
     <string name="goals_search_measure">Buscar medida</string>
@@ -119,6 +119,13 @@
     <string name="progress_estimated_from_skinfolds">estimado pelas dobras</string>
     <string name="progress_body_fat_estimated">%1$s: %2$s (estimado pelas dobras)</string>
     <string name="progress_skinfold_name">Dobra %1$s</string>
+    <string name="progress_skinfold_chest">Dobra peitoral</string>
+    <string name="progress_skinfold_midaxillary">Dobra axilar média</string>
+    <string name="progress_skinfold_triceps">Dobra do tríceps</string>
+    <string name="progress_skinfold_subscapular">Dobra subescapular</string>
+    <string name="progress_skinfold_abdominal">Dobra abdominal</string>
+    <string name="progress_skinfold_suprailiac">Dobra supra-ilíaca</string>
+    <string name="progress_skinfold_thigh">Dobra da coxa</string>
     <string name="progress_assessment_title">Avaliação corporal</string>
     <string name="progress_assessment_body">Várias medidas na mesma data: 3 ou 7 dobras, circunferências ou só as que você escolher. A última foi em %1$s (%2$s).</string>
     <string name="progress_assessment_body_first">Várias medidas na mesma data: 3 ou 7 dobras, circunferências ou só as que você escolher.</string>

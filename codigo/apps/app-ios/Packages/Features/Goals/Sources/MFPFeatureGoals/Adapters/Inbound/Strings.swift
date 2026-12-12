@@ -70,7 +70,7 @@ enum T {
     static func goalsTypeBodyWeightHelp(_ weight: String) -> String { pick("Ex.: chegar a \(weight)", "E.g., reach \(weight)") }
     static var goalsTypeMeasurement: String { pick("Medida corporal", "Body measurement") }
     static var goalsTypeMeasurementHelp: String { pick("Cintura, braço, dobras ou gordura corporal, da lista de medidas", "Waist, arm, skinfolds or body fat, from the measurement list") }
-    static var goalsTypePerformance: String { pick("Outro", "Other") }
+    static var goalsTypePerformance: String { pick("Desempenho", "Performance") }
     static var goalsTypePerformanceHelp: String { pick("Nome e unidade livres. Ex.: nadar 1.500 m em 30 min; correr 5 km", "Any name and unit. E.g., swim 1,500 m in 30 min; run 5 km") }
     static var goalsPerformanceUnit: String { pick("Unidade", "Unit") }
     static var goalsSearchMeasure: String { pick("Buscar medida", "Search measurements") }
@@ -122,6 +122,13 @@ enum T {
     static var progressEstimatedFromSkinfolds: String { pick("estimado pelas dobras", "estimated from skinfolds") }
     static func progressBodyFatEstimated(_ measure: String, _ value: String) -> String { pick("\(measure): \(value) (estimado pelas dobras)", "\(measure): \(value) (estimated from skinfolds)") }
     static func progressSkinfoldName(_ measure: String) -> String { pick("Dobra \(measure)", "\(measure) skinfold") }
+    static var progressSkinfoldChest: String { pick("Dobra peitoral", "Chest skinfold") }
+    static var progressSkinfoldMidaxillary: String { pick("Dobra axilar média", "Midaxillary skinfold") }
+    static var progressSkinfoldTriceps: String { pick("Dobra do tríceps", "Triceps skinfold") }
+    static var progressSkinfoldSubscapular: String { pick("Dobra subescapular", "Subscapular skinfold") }
+    static var progressSkinfoldAbdominal: String { pick("Dobra abdominal", "Abdominal skinfold") }
+    static var progressSkinfoldSuprailiac: String { pick("Dobra supra-ilíaca", "Suprailiac skinfold") }
+    static var progressSkinfoldThigh: String { pick("Dobra da coxa", "Thigh skinfold") }
     static var progressAssessmentTitle: String { pick("Avaliação corporal", "Body assessment") }
     static func progressAssessmentBody(_ date: String, _ `protocol`: String) -> String { pick("Várias medidas na mesma data: 3 ou 7 dobras, circunferências ou só as que você escolher. A última foi em \(date) (\(`protocol`)).", "Several measurements on the same date: 3 or 7 skinfolds, circumferences, or just the ones you pick. Your last one was on \(date) (\(`protocol`)).") }
     static var progressAssessmentBodyFirst: String { pick("Várias medidas na mesma data: 3 ou 7 dobras, circunferências ou só as que você escolher.", "Several measurements on the same date: 3 or 7 skinfolds, circumferences, or just the ones you pick.") }
