@@ -102,12 +102,17 @@ public struct BodyAssessment: Equatable, Sendable, Identifiable {
     /// `nil` = avaliação livre.
     public let protocolId: String?
     public let date: Day
+    /// Registros da avaliação, na ordem salva, quando conhecidos (o salvar devolve; QRY-ListBodyAssessments não traz).
     public let entryIds: [String]
+    /// Medidas registradas que ainda existem, sem a gordura estimada (QRY-ListBodyAssessments).
+    public let measureCount: Int
     public let estimatedBodyFat: Double?
     public var id: String { assessmentId }
-    public init(assessmentId: String, memberId: String, protocolId: String?, date: Day, entryIds: [String], estimatedBodyFat: Double?) {
+    public init(assessmentId: String, memberId: String, protocolId: String?, date: Day, entryIds: [String], measureCount: Int? = nil,
+                estimatedBodyFat: Double?) {
         self.assessmentId = assessmentId; self.memberId = memberId; self.protocolId = protocolId; self.date = date
-        self.entryIds = entryIds; self.estimatedBodyFat = estimatedBodyFat
+        self.entryIds = entryIds; self.measureCount = measureCount ?? entryIds.count - (estimatedBodyFat == nil ? 0 : 1)
+        self.estimatedBodyFat = estimatedBodyFat
     }
 }
 

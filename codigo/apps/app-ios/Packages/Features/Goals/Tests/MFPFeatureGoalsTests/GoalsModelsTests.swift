@@ -48,6 +48,11 @@ private let g = FakeGoalsGateway.self
         #expect(form.valuesValid)
         #expect(await form.save())
         #expect(session.flash == .goalCreated("Cintura em 88 cm"))
+        // O id do objetivo novo (aggregateId de CMD-CreateGoal, DEC-050) abre o progresso dele.
+        let created = try #require(form.createdGoalId)
+        let opened = ProgressModel(useCases: w.useCases, session: session, subject: .goal(created))
+        await opened.refresh()
+        #expect(opened.goal?.title == "Cintura em 88 cm")
     }
 
     @Test("[RF-SAU-OBJETIVO-007] C02 Aviso de saúde: objetivo de dependente pede o aviso")

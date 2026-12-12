@@ -150,6 +150,8 @@ public final class GoalFormModel: GoalsActionModel {
     public enum Step: Int, Sendable, CaseIterable { case type = 1, measure, values }
 
     public let editing: Goal?
+    /// Objetivo criado (o `aggregateId` de CMD-CreateGoal, DEC-050): a tela que pediu a criação o abre por ele.
+    public private(set) var createdGoalId: String?
     public var step: Step = .type
     public var type: GoalType?
     public var measureId: String?
@@ -265,7 +267,7 @@ public final class GoalFormModel: GoalsActionModel {
             try await useCases.createGoal(d, GoalDraft(memberId: d.member.memberId, type: type, measure: measure, unit: unit,
                                                       initialValue: initialValue, targetValue: targetValue, deadline: deadline, title: title))
         }
-        if id != nil { session.flash = .goalCreated(GoalRules.normalize(title)) }
+        if let id { createdGoalId = id; session.flash = .goalCreated(GoalRules.normalize(title)) }
         return id != nil
     }
 }
@@ -479,7 +481,9 @@ public final class AssessmentModel: GoalsActionModel {
     /// Registros da avaliação salva, na ordem salva.
     public var savedEntries: [ProgressEntry] {
         guard let a = saved, let d = data else { return [] }
-        return a.entryIds.compactMap { id in d.entries.first { $0.entryId == id } }
+        let mine = d.entries.filter { $0.assessmentId == a.assessmentId }
+        guard !a.entryIds.isEmpty else { return mine.sorted { $0.createdAt < $1.createdAt } }
+        return a.entryIds.compactMap { id in mine.first { $0.entryId == id } }
     }
 }
 

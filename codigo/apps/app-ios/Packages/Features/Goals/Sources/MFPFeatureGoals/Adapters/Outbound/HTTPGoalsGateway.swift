@@ -10,6 +10,7 @@ enum HealthGoalsPath {
     static func c(_ name: String) -> String { ContractPath.command(.health, name) }
     static let listGoals = q("ListGoals")
     static let getProgressHistory = q("GetProgressHistory")
+    static let listBodyAssessments = q("ListBodyAssessments")
     static let createGoal = c("CreateGoal")
     static let updateGoal = c("UpdateGoal")
     static let deleteGoal = c("DeleteGoal")
@@ -38,6 +39,9 @@ struct GoalDTO: Codable, Equatable, Sendable {
     let status: String
     let targetReached: Bool?
     let entryCount: Int?
+    /// Instantes UTC (ISO 8601) da criação e da última mudança de estado (DEC-050).
+    let createdAt: String?
+    let statusChangedAt: String?
 }
 
 struct ListGoalsResponse: Codable, Sendable { let items: [GoalDTO] }
@@ -55,12 +59,33 @@ struct ProgressEntryDTO: Codable, Equatable, Sendable {
     let isGoalInitial: Bool?
     let createdBy: String
     let editedBy: String?
+    /// Instantes UTC (ISO 8601): criação (não muda) e última edição (`nil` se nunca editado), DEC-050.
+    let createdAt: String?
+    let editedAt: String?
 }
 
 struct ProgressHistoryResponse: Codable, Sendable { let items: [ProgressEntryDTO]; let targetValue: Double? }
 struct RecordProgressResult: Codable, Sendable { let entryId: String; let goalIds: [String]; let suggestCreateGoal: Bool }
-struct GoalIdResult: Codable, Sendable { let goalId: String }
+struct CreateGoalResult: Codable, Sendable { let goalId: String; let initialEntryId: String?; let status: String? }
 struct RecordAssessmentResult: Codable, Sendable { let entryIds: [String]; let estimatedBodyFatPercent: Double? }
+
+struct BodyAssessmentDTO: Codable, Equatable, Sendable {
+    let assessmentId: String
+    let date: String
+    let protocolId: String?
+    let measureCount: Int
+    let estimatedBodyFatPercent: Double?
+}
+
+struct ListBodyAssessmentsResponse: Codable, Sendable { let items: [BodyAssessmentDTO] }
+
+/// `CommandAccepted` com o `result` do command (`x-result`): `aggregateId` é o id do agregado criado (DEC-050).
+struct Accepted<Result: Decodable & Sendable>: Decodable, Sendable {
+    let commandId: String?
+    let status: String?
+    let aggregateId: String?
+    let result: Result?
+}
 
 /// Adaptador HTTP do [GoalsGateway]: servico-saude para objetivos, registros e avaliações; servico-identidade-familia
 /// para quem olha e os membros.
@@ -110,21 +135,45 @@ public actor HTTPGoalsGateway: GoalsGateway {
 
     // MARK: Mapeamento (valores desconhecidos caem no padrão mais restritivo)
 
-    static func goal(_ d: GoalDTO, initialDate: Day?, today: Day) -> Goal {
+    /// Instante UTC do contrato (ISO 8601, com ou sem fração de segundo).
+    static func instant(_ s: String?) -> Date? {
+        guard let s else { return nil }
+        if let d = try? Date(s, strategy: .iso8601) { return d }
+        return try? Date(s, strategy: Date.ISO8601FormatStyle(includingFractionalSeconds: true))
+    }
+
+    static func goal(_ d: GoalDTO, today: Day, timeZone: TimeZone = .current) -> Goal {
         let measure: MeasureKey = d.measureId.map(MeasureKey.catalog) ?? .performance(d.performanceName ?? "")
+        let status = GoalStatus(rawValue: d.status) ?? .archived
+        // "concluído em 2 out", "arquivado em 2 out": o dia local de `statusChangedAt` (na criação, igual a `createdAt`).
+        let changed = status == .active ? nil : instant(d.statusChangedAt).map { Day($0, timeZone: timeZone) }
         return Goal(goalId: d.goalId, memberId: d.memberId, type: GoalType(rawValue: d.type) ?? .performance, measure: measure, unit: d.unit,
                     title: d.title ?? "", initialValue: d.initialValue, targetValue: d.targetValue, currentValue: d.currentValue,
-                    deadline: d.deadline.flatMap(Day.init(iso:)), status: GoalStatus(rawValue: d.status) ?? .archived,
-                    entryCount: d.entryCount ?? 1, createdOn: initialDate ?? today)
+                    deadline: d.deadline.flatMap(Day.init(iso:)), status: status, entryCount: d.entryCount ?? 1,
+                    createdOn: instant(d.createdAt).map { Day($0, timeZone: timeZone) } ?? today, statusChangedOn: changed)
     }
 
     static func entry(_ d: ProgressEntryDTO, memberId: String, order: Int) -> ProgressEntry {
         let measure: MeasureKey = d.measureId.map(MeasureKey.catalog) ?? .performance(d.performanceName ?? "")
-        // O contrato não traz a hora da criação: a ordem da resposta (mais recente primeiro) desempata o mesmo dia.
+        // `createdAt` dá a hora de "1 dez, 7:42" e desempata o mesmo dia; sem ele, a ordem da resposta (mais recente primeiro).
         return ProgressEntry(entryId: d.entryId, memberId: memberId, measure: measure, value: d.value, unit: d.unit,
                              date: Day(iso: d.date) ?? Day(1970, 1, 1), note: d.note, source: EntrySource(rawValue: d.source ?? "") ?? .manual,
                              assessmentId: d.assessmentId, initialOfGoalId: d.isGoalInitial == true ? "" : nil, createdBy: d.createdBy,
-                             createdAt: Date(timeIntervalSince1970: TimeInterval(-order)), editedBy: d.editedBy)
+                             createdAt: instant(d.createdAt) ?? Date(timeIntervalSince1970: TimeInterval(-order)), editedBy: d.editedBy,
+                             editedAt: instant(d.editedAt))
+    }
+
+    static func assessment(_ d: BodyAssessmentDTO, memberId: String) -> BodyAssessment {
+        BodyAssessment(assessmentId: d.assessmentId, memberId: memberId, protocolId: d.protocolId, date: Day(iso: d.date) ?? Day(1970, 1, 1),
+                       entryIds: [], measureCount: d.measureCount, estimatedBodyFat: d.estimatedBodyFatPercent)
+    }
+
+    /// `CommandAccepted` do corpo da resposta; o `result` cai para o corpo inteiro se o serviço o mandar sem o envelope.
+    static func accepted<R: Decodable & Sendable>(_ data: Data, as _: R.Type) -> Accepted<R> {
+        let envelope = try? JSONDecoder().decode(Accepted<R>.self, from: data)
+        if let envelope, envelope.result != nil { return envelope }
+        return Accepted(commandId: envelope?.commandId, status: envelope?.status, aggregateId: envelope?.aggregateId,
+                        result: try? JSONDecoder().decode(R.self, from: data))
     }
 
     static func measureFields(_ m: MeasureKey) -> [String: JSONValue] {
@@ -165,15 +214,7 @@ public actor HTTPGoalsGateway: GoalsGateway {
     public func listGoals(_ familyId: String, memberId: String) async throws -> [Goal] {
         let page: ListGoalsResponse = try await query(HealthGoalsPath.listGoals, ["familyId": familyId, "memberId": memberId])
         let today = Day(now())
-        var out: [Goal] = []
-        for d in page.items {
-            // A data de criação não vem no contrato: a do registro de partida faz as vezes.
-            let history: ProgressHistoryResponse = try await query(HealthGoalsPath.getProgressHistory,
-                                                                   ["familyId": familyId, "memberId": memberId, "goalId": d.goalId])
-            let initial = history.items.first { $0.isGoalInitial == true }.flatMap { Day(iso: $0.date) }
-            out.append(Self.goal(d, initialDate: initial, today: today))
-        }
-        return out
+        return page.items.map { Self.goal($0, today: today) }
     }
 
     public func progressHistory(_ familyId: String, memberId: String) async throws -> [ProgressEntry] {
@@ -181,16 +222,10 @@ public actor HTTPGoalsGateway: GoalsGateway {
         return page.items.enumerated().map { Self.entry($1, memberId: memberId, order: $0) }
     }
 
-    /// Não há query de avaliações: elas saem dos registros agrupados por `assessmentId`.
+    /// QRY-ListBodyAssessments (DEC-050): da mais recente para a mais antiga.
     public func assessments(_ familyId: String, memberId: String) async throws -> [BodyAssessment] {
-        let entries = try await progressHistory(familyId, memberId: memberId).filter { $0.assessmentId != nil }
-        var order: [String] = []
-        for e in entries where !order.contains(e.assessmentId!) { order.append(e.assessmentId!) }
-        return order.map { id in
-            let mine = entries.filter { $0.assessmentId == id }
-            return BodyAssessment(assessmentId: id, memberId: memberId, protocolId: nil, date: mine[0].date, entryIds: mine.map(\.entryId),
-                                  estimatedBodyFat: mine.first { $0.source == .estimatedFromSkinfolds }?.value)
-        }
+        let page: ListBodyAssessmentsResponse = try await query(HealthGoalsPath.listBodyAssessments, ["familyId": familyId, "memberId": memberId])
+        return page.items.map { Self.assessment($0, memberId: memberId) }
     }
 
     // MARK: Commands
@@ -202,7 +237,10 @@ public actor HTTPGoalsGateway: GoalsGateway {
         body.merge(Self.measureFields(draft.measure)) { $1 }
         if let d = draft.deadline { body["deadline"] = .string(d.iso) }
         let data = try await command(HealthGoalsPath.createGoal, body)
-        return (try? JSONDecoder().decode(GoalIdResult.self, from: data).goalId) ?? ""
+        // O `aggregateId` vem sempre no command que cria (DEC-050); o `result.goalId` é o mesmo valor.
+        let a = Self.accepted(data, as: CreateGoalResult.self)
+        guard let id = a.aggregateId ?? a.result?.goalId else { throw GoalsError(.network) }
+        return id
     }
 
     public func updateGoal(_ familyId: String, goalId: String, _ change: GoalChange) async throws {
@@ -224,8 +262,9 @@ public actor HTTPGoalsGateway: GoalsGateway {
         body.merge(Self.measureFields(draft.measure)) { $1 }
         if !draft.note.isEmpty { body["note"] = .string(draft.note) }
         let data = try await command(HealthGoalsPath.recordProgress, body)
-        let r = try JSONDecoder().decode(RecordProgressResult.self, from: data)
-        return RecordResult(entryId: r.entryId, goalIds: r.goalIds, suggestCreateGoal: r.suggestCreateGoal)
+        let a = Self.accepted(data, as: RecordProgressResult.self)
+        guard let r = a.result else { throw GoalsError(.network) }
+        return RecordResult(entryId: a.aggregateId ?? r.entryId, goalIds: r.goalIds, suggestCreateGoal: r.suggestCreateGoal)
     }
 
     public func updateEntry(_ familyId: String, entryId: String, value: Double, date: Day, note: String) async throws {
@@ -248,8 +287,9 @@ public actor HTTPGoalsGateway: GoalsGateway {
             body["estimateInputs"] = .object(["sex": .string(sex.rawValue), "ageYears": .number(Double(age))])
         }
         let data = try await command(HealthGoalsPath.recordBodyAssessment, body)
-        let r = try JSONDecoder().decode(RecordAssessmentResult.self, from: data)
-        return BodyAssessment(assessmentId: assessmentId, memberId: draft.memberId, protocolId: draft.protocolId, date: draft.date,
+        let a = Self.accepted(data, as: RecordAssessmentResult.self)
+        guard let r = a.result else { throw GoalsError(.network) }
+        return BodyAssessment(assessmentId: a.aggregateId ?? assessmentId, memberId: draft.memberId, protocolId: draft.protocolId, date: draft.date,
                               entryIds: r.entryIds, estimatedBodyFat: r.estimatedBodyFatPercent)
     }
 

@@ -311,14 +311,16 @@ public struct ProgressEntry: Equatable, Sendable, Identifiable {
     /// Ordem de criação (desempate no mesmo dia, RN-SAU-PROGRESSO-003) e a hora de "1 dez, 7:42".
     public let createdAt: Date
     public var editedBy: String?
+    /// Última edição (`nil` se nunca editado, RN-SAU-PROGRESSO-006).
+    public var editedAt: Date?
     public var id: String { entryId }
 
     public init(entryId: String, memberId: String, measure: MeasureKey, value: Double, unit: String, date: Day, note: String? = nil,
                 source: EntrySource = .manual, assessmentId: String? = nil, initialOfGoalId: String? = nil, createdBy: String,
-                createdAt: Date, editedBy: String? = nil) {
+                createdAt: Date, editedBy: String? = nil, editedAt: Date? = nil) {
         self.entryId = entryId; self.memberId = memberId; self.measure = measure; self.value = value; self.unit = unit; self.date = date
         self.note = note; self.source = source; self.assessmentId = assessmentId; self.initialOfGoalId = initialOfGoalId
-        self.createdBy = createdBy; self.createdAt = createdAt; self.editedBy = editedBy
+        self.createdBy = createdBy; self.createdAt = createdAt; self.editedBy = editedBy; self.editedAt = editedAt
     }
 
     public var isGoalInitial: Bool { initialOfGoalId != nil }

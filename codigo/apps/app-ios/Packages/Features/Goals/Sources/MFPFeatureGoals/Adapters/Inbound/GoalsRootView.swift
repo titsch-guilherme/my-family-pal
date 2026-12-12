@@ -44,6 +44,13 @@ public struct GoalsRootView: View {
     private func push(_ s: GoalsScreen) { stack.append(s) }
     private func pop() { _ = stack.popLast() }
 
+    /// Depois de salvar: da lista, volta a ela (com o aviso "Objetivo criado", estado `criado`); do progresso de uma
+    /// medida ("Criar objetivo de cintura"), abre o objetivo novo pelo id que o serviço devolveu (DEC-050).
+    private func done(_ form: GoalFormModel) {
+        pop()
+        if let id = form.createdGoalId, case .measure? = stack.last { stack[stack.count - 1] = .goal(id) }
+    }
+
     private func prepare() {
         switch stack.last {
         case nil:
@@ -100,7 +107,7 @@ public struct GoalsRootView: View {
                 }
             }
         case .create, .edit:
-            if let form { GoalFormView(model: form, sectionNav: sectionNav, onBack: pop, onDone: pop) }
+            if let form { GoalFormView(model: form, sectionNav: sectionNav, onBack: pop, onDone: { done(form) }) }
         case .assessment:
             if let assessment {
                 AssessmentView(model: assessment, onBack: { self.assessment = nil; pop() },
