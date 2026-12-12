@@ -31,15 +31,13 @@ struct FamilyListView: View {
                 // As in the prototype: help text and the member cards (8 pt apart) in a 560 pt column, 12 pt between
                 // blocks; "Adicionar membro" anchored in the ActionDock.
                 MfpScreen(maxWidth: 560, spacing: MfpSpace.s3) {
-                    if data.viewer.isAdmin {
-                        Text(T.familyAdminHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
-                    }
+                    FamilyHelp(viewer: data.viewer)
                     VStack(spacing: MfpSpace.s2) {
-                        ForEach(data.members) { member in
+                        ForEach(FamilyRules.visibleMembers(data.viewer, data.members)) { member in
                             let row = MfpListItem(member.memberId == data.viewer.memberId ? T.commonYou(member.displayName) : member.displayName,
                                                   meta: memberMeta(member, viewer: data.viewer, invites: data.invites)) {
                                 MfpAvatar(member.displayName, tone: MfpAvatar.tone(for: member.memberId))
-                            } trailing: { StatusBadge(member: member) }
+                            } trailing: { StatusBadge(member: member, viewer: data.viewer) }
                             if FamilyRules.canOpen(data.viewer, member) {
                                 NavigationLink(value: Route.familyMember(id: member.memberId)) { row }.buttonStyle(.plain)
                             } else {

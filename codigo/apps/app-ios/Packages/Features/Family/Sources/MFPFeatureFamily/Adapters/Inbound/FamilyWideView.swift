@@ -85,9 +85,7 @@ struct FamilyWideView: View {
         HStack(alignment: .top, spacing: MfpSpace.s6) {
             ScrollView {
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                    if list.state.value?.viewer.isAdmin == true {
-                        Text(T.familyAdminHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
-                    }
+                    if let viewer = list.state.value?.viewer { FamilyHelp(viewer: viewer) }
                     rows(newMember: false)
                 }
                 .padding(.top, MfpSpace.s2)
@@ -162,12 +160,12 @@ struct FamilyWideView: View {
     @ViewBuilder private func rows(newMember: Bool) -> some View {
         if let data = list.state.value {
             VStack(spacing: MfpSpace.s2) {
-                ForEach(data.members) { member in
+                ForEach(FamilyRules.visibleMembers(data.viewer, data.members)) { member in
                     let row = MfpListItem(member.memberId == data.viewer.memberId ? T.commonYou(member.displayName) : member.displayName,
                                           meta: memberMeta(member, viewer: data.viewer, invites: data.invites),
                                           selected: member.memberId == selected) {
                         MfpAvatar(member.displayName, tone: MfpAvatar.tone(for: member.memberId))
-                    } trailing: { StatusBadge(member: member) }
+                    } trailing: { StatusBadge(member: member, viewer: data.viewer) }
                     if FamilyRules.canOpen(data.viewer, member) {
                         Button { path = [.familyMember(id: member.memberId)] } label: { row }.buttonStyle(.plain)
                             .accessibilityAddTraits(member.memberId == selected ? .isSelected : [])

@@ -1359,6 +1359,33 @@
         "web:family"
       ]
     },
+    "family.dependentViewIntro": {
+      "en-US": "The admins manage the family. You only see the members' names.",
+      "pt-BR": "Quem gerencia a família são os administradores. Você vê só os nomes dos membros.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.metaYourGuardian": {
+      "en-US": "Admin · your guardian",
+      "pt-BR": "Administrador · seu responsável",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.metaDependentLinkedSelf": {
+      "en-US": "Dependent · linked account",
+      "pt-BR": "Dependente · conta vinculada",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
     "family.afterShare": {
       "en-US": "Invite ready for {name}. Shows as Pending until accepted.",
       "pt-BR": "Convite pronto para {name}. Aparece como Pendente até aceitar.",

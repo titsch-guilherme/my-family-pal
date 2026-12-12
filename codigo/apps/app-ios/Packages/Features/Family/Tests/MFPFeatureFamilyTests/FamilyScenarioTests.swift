@@ -269,6 +269,19 @@ private func code(_ block: () async throws -> Void) async -> String? {
         #expect(await w.gateway.member("m-marina")?.displayName == "Marina")
     }
 
+    @Test("(RF-APP-NAV-008) C02 a Lia, com a conta vinculada, vê em Família só os nomes")
+    func dependentSeesNamesOnly() async throws {
+        let w = await liaSignedIn()
+        let context = try #require(try await w.gateway.getMyContext())
+        let viewer = try #require(FamilyRules.viewer(of: context))
+        let members = try await w.gateway.listMembers("f-1")
+        let visible = FamilyRules.visibleMembers(viewer, members)
+        #expect(visible.map(\.displayName) == ["Guilherme", "Marina", "Lia"])
+        #expect(visible.map { memberMeta($0, viewer: viewer, invites: []) }
+            == [T.familyMetaYourGuardian, T.roleMember, T.familyMetaDependentLinkedSelf])
+        #expect(visible.map { FamilyRules.showsStatusBadge(viewer, $0) } == [false, false, true])
+    }
+
     @Test("(RF-IDF-MEMBRO-007) C03 sem data de nascimento, nenhum dependente vira adulto sozinho")
     func noAutomaticTransition() async throws {
         let later = World.now.addingTimeInterval(20 * 365 * 86_400)
