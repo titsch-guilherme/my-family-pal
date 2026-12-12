@@ -22,7 +22,7 @@ public actor FakeGoalsGateway: GoalsGateway {
     public static let marinaEntry = "e-w-1201", initialWeightEntry = "e-w-1006", assessment1210 = "a-1210"
 
     /// Hoje dos protótipos de objetivos e medidas.
-    public static let prototypeToday = Day(2026, 12, 10)
+    public static let prototypeToday = Day(2026, 12, 8)
 
     public var members: [HealthMember]
     public var viewerId: String
@@ -70,9 +70,9 @@ public actor FakeGoalsGateway: GoalsGateway {
         let waist = MeasureKey.catalog("circumference-waist")
 
         if seed == .singleEntry {
-            f.entries = [e("e-w-1210", g, w, 85.4, "kg", Day(2026, 12, 10), initialOf: weightGoal)]
+            f.entries = [e("e-w-1208", g, w, 85.4, "kg", Day(2026, 12, 8), initialOf: weightGoal)]
             f.goals = [Goal(goalId: weightGoal, memberId: g, type: .bodyWeight, measure: w, unit: "kg", title: "Chegar a 78 kg", initialValue: 85.4,
-                            targetValue: 78, currentValue: 85.4, deadline: Day(2027, 3, 31), status: .active, entryCount: 1, createdOn: Day(2026, 12, 10))]
+                            targetValue: 78, currentValue: 85.4, deadline: Day(2027, 3, 31), status: .active, entryCount: 1, createdOn: Day(2026, 12, 8))]
             return
         }
 
@@ -93,20 +93,20 @@ public actor FakeGoalsGateway: GoalsGateway {
             e("e-s2k-1115", g, swim, 1200, "m", Day(2026, 11, 15), initialOf: reachedGoal),
             e("e-s2k-1207", g, swim, 2000, "m", Day(2026, 12, 7)),
         ]
-        // Circunferências de 5 nov, 19 nov e 3 dez; dobras e gordura estimada da avaliação de 10 dez (3 dobras).
+        // Circunferências de 5 nov, 19 nov e 3 dez; dobras e gordura estimada da avaliação de 8 dez (3 dobras).
         let waistGoalId: String? = seed == .standard ? waistGoal : nil
         f.entries += [
-            e("e-waist-1105", g, waist, 92.0, "cm", Day(2026, 11, 5), initialOf: waistGoalId),
+            e("e-waist-1105", g, waist, 92.0, "cm", Day(2026, 11, 5)),
             e("e-waist-1119", g, waist, 91.2, "cm", Day(2026, 11, 19)),
-            e("e-waist-1203", g, waist, 90.5, "cm", Day(2026, 12, 3)),
+            e("e-waist-1203", g, waist, 90.5, "cm", Day(2026, 12, 3), initialOf: waistGoalId),
             e("e-arm-1203", g, .catalog("circumference-arm-flexed-right"), 38.0, "cm", Day(2026, 12, 3)),
             e("e-thigh-1203", g, .catalog("circumference-thigh-right"), 58.5, "cm", Day(2026, 12, 3)),
-            e("e-sf-chest-1210", g, .catalog("skinfold-chest"), 12.0, "mm", Day(2026, 12, 10), source: .assessment, assessment: assessment1210, hour: 7),
-            e("e-sf-abd-1210", g, .catalog("skinfold-abdominal"), 22.5, "mm", Day(2026, 12, 10), source: .assessment, assessment: assessment1210, hour: 7),
-            e("e-sf-thigh-1210", g, .catalog("skinfold-thigh"), 15.0, "mm", Day(2026, 12, 10), source: .assessment, assessment: assessment1210, hour: 7),
-            e("e-bf-1210", g, .bodyFat, 14.9, "%", Day(2026, 12, 10), source: .estimatedFromSkinfolds, assessment: assessment1210, hour: 7),
+            e("e-sf-chest-1210", g, .catalog("skinfold-chest"), 12.0, "mm", Day(2026, 12, 8), source: .assessment, assessment: assessment1210, hour: 7),
+            e("e-sf-abd-1210", g, .catalog("skinfold-abdominal"), 22.5, "mm", Day(2026, 12, 8), source: .assessment, assessment: assessment1210, hour: 7),
+            e("e-sf-thigh-1210", g, .catalog("skinfold-thigh"), 15.0, "mm", Day(2026, 12, 8), source: .assessment, assessment: assessment1210, hour: 7),
+            e("e-bf-1210", g, .bodyFat, 14.9, "%", Day(2026, 12, 8), source: .estimatedFromSkinfolds, assessment: assessment1210, hour: 7),
         ]
-        f.assessments = [BodyAssessment(assessmentId: assessment1210, memberId: g, protocolId: MeasureCatalog.jp3Male, date: Day(2026, 12, 10),
+        f.assessments = [BodyAssessment(assessmentId: assessment1210, memberId: g, protocolId: MeasureCatalog.jp3Male, date: Day(2026, 12, 8),
                                         entryIds: ["e-sf-chest-1210", "e-sf-abd-1210", "e-sf-thigh-1210", "e-bf-1210"], estimatedBodyFat: 14.9)]
         // Theo: nado contínuo, registrado pelo responsável.
         f.entries += [
@@ -133,7 +133,7 @@ public actor FakeGoalsGateway: GoalsGateway {
             goal(theoGoal, .performance, swim, "m", "Nadar 50 m contínuos", 25, 50, created: Day(2026, 10, 18), member: theo),
         ]
         if seed == .standard {
-            f.goals.insert(goal(waistGoal, .bodyMeasure, waist, "cm", "Cintura em 88 cm", 92.0, 88, deadline: Day(2027, 2, 28), created: Day(2026, 11, 5)), at: 2)
+            f.goals.insert(goal(waistGoal, .bodyMeasure, waist, "cm", "Reduzir a cintura para 86 cm", 90.5, 86, deadline: Day(2027, 2, 28), created: Day(2026, 12, 3)), at: 2)
         }
     }
 

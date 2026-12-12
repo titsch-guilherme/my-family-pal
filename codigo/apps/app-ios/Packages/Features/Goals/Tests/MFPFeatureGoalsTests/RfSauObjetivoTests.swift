@@ -11,7 +11,7 @@ private let g = FakeGoalsGateway.self
     @Test("[RF-SAU-OBJETIVO-001] C01 Lista") func list() async throws {
         let data = try await World().load()
         let active = data.goals(.active)
-        #expect(active.map(\.title) == ["Chegar a 78 kg", "Nadar 1.500 m em 30 min", "Cintura em 88 cm", "Nadar 2 km contínuos"])
+        #expect(active.map(\.title) == ["Chegar a 78 kg", "Nadar 1.500 m em 30 min", "Reduzir a cintura para 86 cm", "Nadar 2 km contínuos"])
         let weight = try #require(data.goal(g.weightGoal))
         #expect(weight.currentValue == 81.4)
         #expect(weight.percentComplete == 58)
@@ -125,7 +125,7 @@ private let g = FakeGoalsGateway.self
 
     @Test("[RF-SAU-OBJETIVO-003] C03 Prazo") func deadline() async throws {
         let goal = try await World().goal(g.weightGoal)
-        #expect(GoalRules.daysLeft(try #require(goal.deadline), today: World.today) == 111)
+        #expect(GoalRules.daysLeft(try #require(goal.deadline), today: World.today) == 113)
         #expect(GoalRules.daysLeft(Day(2026, 12, 1), today: World.today) < 0)
     }
 }

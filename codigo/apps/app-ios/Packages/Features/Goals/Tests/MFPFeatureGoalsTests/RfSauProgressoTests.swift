@@ -3,7 +3,7 @@ import Testing
 @testable import MFPFeatureGoals
 
 // Cenários Gherkin da capacidade `progresso` (RF-SAU-PROGRESSO-001 a -008) no iOS, com a família dos protótipos no
-// serviço em memória ("hoje" = 10 dez 2026).
+// serviço em memória ("hoje" = 8 dez 2026).
 
 private let g = FakeGoalsGateway.self
 private let waist = MeasureKey.catalog("circumference-waist")
@@ -271,7 +271,7 @@ private func weight(_ value: Double?, _ date: Day = World.today, note: String = 
         let draft = AssessmentDraft(memberId: g.guilherme, protocolId: nil, date: World.today, values: ["circumference-waist": 89.5])
         _ = try await w.useCases.recordAssessment(try await w.load(), draft)
         let goal = try await w.goal(g.waistGoal)
-        #expect(goal.currentValue == 89.5 && goal.remaining == 1.5)
+        #expect(goal.currentValue == 89.5 && abs(goal.remaining - 3.5) < 0.001)
     }
 }
 
