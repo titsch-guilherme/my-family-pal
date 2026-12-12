@@ -3,14 +3,14 @@ id: GH-WORKFLOWS
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 07-devops/ci-cd]
 afeta: [codigo, landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra, codigo/contratos]
-atualizado: 2026-12-07
+atualizado: 2026-12-11
 ---
 
 # .github/workflows
 
 Estrutura **planejada** dos workflows do GitHub Actions. Decisão: [ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) (proposto); pipelines e promoção dev → prod: [`07-devops/ci-cd`](../../07-devops/ci-cd/README.md).
 
-> **Nenhum workflow está ativo.** Esta iteração (07) só define a estrutura: não existe nenhum arquivo `.yml` nesta pasta. **Próximo passo:** criar os arquivos na primeira iteração de implementação, nesta ordem: `_node.yml` → `ci-docs.yml` → `ci-web-app.yml`, `ci-web-admin-app.yml`, `ci-landing-page.yml`, `ci-servicos.yml`, `ci-contratos.yml` → `ci-app-android.yml`, `ci-app-ios.yml`, `ci-api-agente.yml` → `ci-infra.yml` e `_cdk-deploy.yml`, `_frontend-deploy.yml` → `deploy-dev.yml` → `deploy-prod.yml`; depois, configurar a proteção de `main` (checks `<workflow> / resultado`) e os Environments `dev` e `prod`.
+> **Um workflow ativo: `ci-docs.yml`** (2026-12-11, BKL-024), com as checagens de documentos que não dependem de código: marcadores de conflito, catálogo de textos, specs e registros de validação. Os demais seguem planejados. **Próximo passo:** criar os arquivos na primeira iteração de implementação, nesta ordem: `_node.yml` → `ci-web-app.yml`, `ci-web-admin-app.yml`, `ci-landing-page.yml`, `ci-servicos.yml`, `ci-contratos.yml` → `ci-app-android.yml`, `ci-app-ios.yml`, `ci-api-agente.yml` → `ci-infra.yml` e `_cdk-deploy.yml`, `_frontend-deploy.yml` → `deploy-dev.yml` → `deploy-prod.yml`; depois, configurar a proteção de `main` (checks `<workflow> / resultado`) e os Environments `dev` e `prod`.
 
 ## Arquivos previstos
 
@@ -25,7 +25,7 @@ Estrutura **planejada** dos workflows do GitHub Actions. Decisão: [ADR-0036](..
 | `ci-api-agente.yml` | CI (+ agendado) | `codigo/servicos/api-agente/**`, `service-kit`, contratos, base | Typecheck, test com LLM `mock`, contrato das ferramentas, imagem sem publicar; agendado: avaliação semanal em `dev` |
 | `ci-contratos.yml` | CI | `codigo/contratos/**` | Schemas, exemplos, retrocompatibilidade, cobertura do catálogo, flags |
 | `ci-infra.yml` | CI (+ agendado) | `codigo/infra/**` | Asserções, `cdk synth`, `cdk-nag`, `cdk diff` (OIDC `mfp-ci-plan`); agendado: drift de `prod` |
-| `ci-docs.yml` | CI | `**/*.md`, `.github/**` | Links relativos e front matter (templates de PR são exceção) |
+| `ci-docs.yml` | CI | todo PR e `push` em `main` | **Ativo.** `verificar_merge.py marcadores`, `catalogo_de_textos.py verificar`, `especificacao.py verificar`, `validacao.py verificar` (só Python da biblioteca padrão, sem segredo). A fazer: links relativos e front matter (templates de PR são exceção) e o filtro de caminho pelo job `changes` |
 | `deploy-dev.yml` | Deploy | `push` em `main` | Build único por SHA → implanta só o que mudou em `dev` → G2 (fumaça, integração, E2E, avaliação do assistente com o modelo real) |
 | `deploy-prod.yml` | Deploy | `workflow_dispatch` (SHA aprovado em `dev`) | Aprovação manual no Environment `prod` → mesmos artefatos → canário com rollback |
 | `_node.yml` | Reutilizável | — | Node/pnpm fixados, conferência de toolchain, `pnpm install --frozen-lockfile`, tarefas por filtro |
