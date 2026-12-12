@@ -1,0 +1,69 @@
+// Use cases of the exercise library, workouts and plans (capacidades exercicios e treinos), one per intention: search,
+// see and manage exercises (RF-SAU-EXERCICIO-001..006), list, see, create, change and delete workouts
+// (RF-SAU-TREINO-001..005, -011..-015), the plan (RF-SAU-TREINO-006, -010) and copies (RF-SAU-TREINO-016).
+
+import type { Call, HouseholdGateway } from '../domain/household-gateway.ts';
+import type { LibraryGateway, PlanInput, WorkoutInput } from '../domain/library-gateway.ts';
+import { lastSession, personalRecords } from '../domain/exercises.ts';
+import { newWorkoutExercise, workoutInput } from '../domain/plan.ts';
+import type { ExerciseSearch, ExerciseSummary, NewCustomExercise, PlanView, Workout, WorkoutExercise, WorkoutSummary } from '../domain/workouts.ts';
+
+/** What the plan screen shows: the plan, every workout of the member (with its exercises) and the library to name muscles. */
+export interface PlanOverview {
+  readonly view: PlanView;
+  readonly summaries: ReadonlyArray<WorkoutSummary>;
+  readonly workouts: ReadonlyMap<string, Workout>;
+  readonly library: ReadonlyMap<string, ExerciseSummary>;
+}
+
+export function createLibraryUseCases(library: LibraryGateway, household: HouseholdGateway) {
+  return {
+    getHousehold: household.getHousehold,
+    today: () => household.today(),
+    now: () => household.now(),
+
+    /* exercises (RF-SAU-EXERCICIO-001..004) */
+    searchExercises: (search: ExerciseSearch, call?: Call) => library.searchExercises(search, call),
+    getExercise: (exerciseId: string, call?: Call) => library.getExercise(exerciseId, call),
+    createExercise: (exercise: NewCustomExercise) => library.createCustomExercise(exercise),
+    updateExercise: (exerciseId: string, exercise: NewCustomExercise) => library.updateCustomExercise(exerciseId, exercise),
+    deleteExercise: (exerciseId: string) => library.deleteCustomExercise(exerciseId),
+    countWorkoutsUsing: (exerciseId: string, call?: Call) => library.countWorkoutsUsing(exerciseId, call),
+
+    /** RF-SAU-EXERCICIO-002 C02, -005, -006: the member's sessions of the exercise, the last one up to now and the records. */
+    async exerciseHistory(memberId: string, exerciseId: string, call?: Call) {
+      const [exercise, history, records] = await Promise.all([
+        library.getExercise(exerciseId, call),
+        library.getExerciseHistory(memberId, exerciseId, call),
+        library.listPersonalRecords(memberId, { exerciseId }, call),
+      ]);
+      return { exercise, history, last: lastSession(history, household.now()), records: records.length ? records : personalRecords(exercise, history) };
+    },
+
+    /* workouts (RF-SAU-TREINO-001..005) */
+    listWorkouts: (memberId: string, call?: Call) => library.listWorkouts(memberId, call),
+    getWorkout: (workoutId: string, call?: Call) => library.getWorkout(workoutId, call),
+    createWorkout: (memberId: string, workout: WorkoutInput) => library.createWorkout(memberId, workout),
+    deleteWorkout: (workoutId: string) => library.deleteWorkout(workoutId),
+    /** Saves the exercises of a workout as shown (order, sets, rest, supersets, swaps); the manual duration stays. */
+    saveExercises: (workout: Workout, exercises: ReadonlyArray<WorkoutExercise>) => library.updateWorkout(workout.workoutId, workoutInput(workout, exercises)),
+    rename: (workout: Workout, name: string) => library.updateWorkout(workout.workoutId, workoutInput({ ...workout, name }, workout.exercises)),
+    /** RF-SAU-EXERCICIO-001 C05: the chosen exercises go to the end with 3 sets and the default rest. */
+    async addExercises(workoutId: string, chosen: ReadonlyArray<ExerciseSummary>) {
+      const workout = await library.getWorkout(workoutId);
+      await library.updateWorkout(workoutId, workoutInput(workout, [...workout.exercises, ...chosen.map(newWorkoutExercise)]));
+    },
+    copy: (scope: 'workout' | 'plan', sourceId: string, targetMemberId: string) => library.copyWorkout(scope, sourceId, targetMemberId),
+
+    /* plan (RF-SAU-TREINO-006, -010) */
+    async planOverview(memberId: string, call?: Call): Promise<PlanOverview> {
+      const [view, summaries, all] = await Promise.all([library.getWorkoutPlan(memberId, call), library.listWorkouts(memberId, call), library.searchExercises({ memberId }, call)]);
+      const workouts = new Map<string, Workout>();
+      await Promise.all(summaries.map(async (s) => workouts.set(s.workoutId, await library.getWorkout(s.workoutId, call))));
+      return { view, summaries, workouts, library: new Map(all.map((e) => [e.exerciseId, e])) };
+    },
+    setPlan: (memberId: string, plan: PlanInput, planId?: string) => library.setWorkoutPlan(memberId, plan, planId),
+  };
+}
+
+export type LibraryUseCases = ReturnType<typeof createLibraryUseCases>;

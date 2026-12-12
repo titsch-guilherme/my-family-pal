@@ -13,6 +13,24 @@
       "nome": "query-side",
       "pasta": "codigo/servicos/servicos-cqrs/servico-saude/query-side",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "workouts",
+      "pasta": "codigo/apps/web-app/modules/workouts",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "goals",
+      "pasta": "codigo/apps/web-app/modules/goals",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "ui-web",
+      "pasta": "codigo/pacotes/ui-web",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
     }
   ],
   "excecoes_aderencia": [],

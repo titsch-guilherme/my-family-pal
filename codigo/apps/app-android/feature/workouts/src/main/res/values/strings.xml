@@ -24,6 +24,8 @@
     <string name="nav_health">Health</string>
 
     <string name="health_join_dot">%1$s · %2$s</string>
+    <string name="health_join_and">%1$s and %2$s</string>
+    <string name="health_plus">%1$s + %2$s</string>
     <string name="health_member_you">You</string>
     <string name="health_you_lower">you</string>
     <string name="health_whose_workouts">Whose workouts</string>
@@ -35,6 +37,11 @@
     <string name="health_muscle_secondary">Secondary</string>
     <string name="health_record_badge">PR</string>
     <string name="health_per_dumbbell">per dumbbell</string>
+    <string name="health_per_dumbbell_value">%1$s per dumbbell</string>
+    <string name="health_unit_kg">kg</string>
+    <string name="health_duration_hours_minutes">%1$s h %2$s</string>
+    <string name="health_duration_hours">%1$s h</string>
+    <string name="health_duration_minutes">%1$s min</string>
     <string name="health_set_weight_reps">%1$s × %2$s</string>
     <string name="health_col_set">Set</string>
     <string name="health_col_reps">Reps</string>
@@ -88,6 +95,7 @@
     <string name="exercises_secondary_list">Secondary: %1$s</string>
     <string name="exercises_how_to">How to</string>
     <string name="exercises_disclaimer">This app doesn\'t replace guidance from a qualified fitness professional.</string>
+    <string name="exercises_history_overline">History · %1$s</string>
     <string name="exercises_chart_metric_label">Chart metric</string>
     <string name="exercises_metric1rm">Estimated 1RM</string>
     <string name="exercises_metric_heaviest">Heaviest weight</string>
@@ -248,6 +256,8 @@
     <string name="session_set_of_total">Set %1$s of %2$s</string>
     <string name="session_rest_remaining">Rest: %1$s</string>
     <string name="session_rest_done_notification">Rest\'s over: set %1$s of %2$s</string>
+    <string name="session_edit_set_n">Fix set %1$s</string>
+    <string name="session_set_removed">Set %1$s removed</string>
     <string name="session_swap_today">Swap for today only</string>
     <string name="session_swap_today_help">The workout doesn\'t change unless you choose to when saving</string>
     <string name="session_add_after">Add exercise after this one</string>

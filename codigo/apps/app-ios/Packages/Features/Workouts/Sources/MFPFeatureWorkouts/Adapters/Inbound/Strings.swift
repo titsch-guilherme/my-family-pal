@@ -29,6 +29,8 @@ enum T {
     static var navHealth: String { pick("Saúde", "Health") }
     static var workoutsPlaceholderBody: String { pick("Exercícios e treinos.", "Exercises and workouts.") }
     static func healthJoinDot(_ first: String, _ second: String) -> String { pick("\(first) · \(second)", "\(first) · \(second)") }
+    static func healthJoinAnd(_ first: String, _ last: String) -> String { pick("\(first) e \(last)", "\(first) and \(last)") }
+    static func healthPlus(_ first: String, _ second: String) -> String { pick("\(first) + \(second)", "\(first) + \(second)") }
     static var healthMemberYou: String { pick("Você", "You") }
     static var healthYouLower: String { pick("você", "you") }
     static var healthWhoseWorkouts: String { pick("De quem são os treinos", "Whose workouts") }
@@ -40,6 +42,11 @@ enum T {
     static var healthMuscleSecondary: String { pick("Auxiliar", "Secondary") }
     static var healthRecordBadge: String { pick("Recorde", "PR") }
     static var healthPerDumbbell: String { pick("por halter", "per dumbbell") }
+    static func healthPerDumbbellValue(_ value: String) -> String { pick("\(value) por halter", "\(value) per dumbbell") }
+    static var healthUnitKg: String { pick("kg", "kg") }
+    static func healthDurationHoursMinutes(_ hours: Int, _ minutes: String) -> String { pick("\(hours) h \(minutes)", "\(hours) h \(minutes)") }
+    static func healthDurationHours(_ hours: Int) -> String { pick("\(hours) h", "\(hours) h") }
+    static func healthDurationMinutes(_ minutes: Int) -> String { pick("\(minutes) min", "\(minutes) min") }
     static func healthSetWeightReps(_ weight: String, _ reps: String) -> String { pick("\(weight) × \(reps)", "\(weight) × \(reps)") }
     static var healthColSet: String { pick("Série", "Set") }
     static var healthColReps: String { pick("Repetições", "Reps") }
@@ -92,6 +99,7 @@ enum T {
     static func exercisesSecondaryList(_ muscles: String) -> String { pick("Auxiliar: \(muscles)", "Secondary: \(muscles)") }
     static var exercisesHowTo: String { pick("Como fazer", "How to") }
     static var exercisesDisclaimer: String { pick("Este app não substitui orientação de um profissional de educação física.", "This app doesn't replace guidance from a qualified fitness professional.") }
+    static func exercisesHistoryOverline(_ name: String) -> String { pick("Histórico · \(name)", "History · \(name)") }
     static var exercisesChartMetricLabel: String { pick("Métrica do gráfico", "Chart metric") }
     static var exercisesMetric1rm: String { pick("1RM estimado", "Estimated 1RM") }
     static var exercisesMetricHeaviest: String { pick("Maior carga", "Heaviest weight") }
@@ -172,7 +180,7 @@ enum T {
     static func workoutsWeightRange(_ min: Int, _ max: Int, _ unit: String) -> String { pick("\(min) a \(max) \(unit)", "\(min)–\(max) \(unit)") }
     static func workoutsExerciseActions(_ name: String) -> String { pick("Ações de \(name)", "Actions for \(name)") }
     static var workoutsSuperset: String { pick("Superset", "Superset") }
-    static func workoutsSupersetRest(_ total: Int, _ breakdown: String) -> String { pick("Superset · descanso no fim: \(total) (\(breakdown))", "Superset · rest after: \(total) (\(breakdown))") }
+    static func workoutsSupersetRest(_ total: String, _ breakdown: String) -> String { pick("Superset · descanso no fim: \(total) (\(breakdown))", "Superset · rest after: \(total) (\(breakdown))") }
     static var workoutsUndoSuperset: String { pick("Desfazer superset", "Remove superset") }
     static var workoutsAddExercise: String { pick("Adicionar exercício", "Add exercise") }
     static var workoutsStart: String { pick("Iniciar treino", "Start workout") }
@@ -250,6 +258,8 @@ enum T {
     static func sessionSetOfTotal(_ n: Int, _ total: Int) -> String { pick("Série \(n) de \(total)", "Set \(n) of \(total)") }
     static func sessionRestRemaining(_ time: String) -> String { pick("Descanso: \(time)", "Rest: \(time)") }
     static func sessionRestDoneNotification(_ n: Int, _ name: String) -> String { pick("Descanso acabou: série \(n) de \(name)", "Rest's over: set \(n) of \(name)") }
+    static func sessionEditSetN(_ n: Int) -> String { pick("Corrigir série \(n)", "Fix set \(n)") }
+    static func sessionSetRemoved(_ n: Int) -> String { pick("Série \(n) removida", "Set \(n) removed") }
     static var sessionSwapToday: String { pick("Trocar só hoje", "Swap for today only") }
     static var sessionSwapTodayHelp: String { pick("O treino não muda, a menos que você escolha ao salvar", "The workout doesn't change unless you choose to when saving") }
     static var sessionAddAfter: String { pick("Adicionar exercício depois deste", "Add exercise after this one") }

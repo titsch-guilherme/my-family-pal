@@ -1,0 +1,99 @@
+// @vitest-environment jsdom
+// RF-SAU-EXECUCAO-004 Timer de descanso, on the web-app over the fake gateways (the fake clock stops at 19:42).
+import { cleanup, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { NOW } from '../src/adapters/outbound/fake-household.ts';
+import { click, heading, open, sessionOf } from './session-helpers.ts';
+
+afterEach(cleanup);
+
+describe('RF-SAU-EXECUCAO-004 Timer de descanso', () => {
+  it('[RF-SAU-EXECUCAO-004] C01 Descanso automático', async () => {
+    await open('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    await click('Registrar série');
+    const timer = await screen.findByRole('timer', { name: 'Descanso: faltam 60 segundos' });
+    expect(timer.textContent).toContain('01:00');
+    expect(timer.textContent).toContain('Depois: série 2 · 14 kg × 12');
+  });
+
+  it('[RF-SAU-EXECUCAO-004] C02 Ajustar e pular', async () => {
+    const fake = await open('/workouts/session?state=descanso');
+    await heading('Pullover com halter');
+    expect((await screen.findByRole('timer')).textContent).toContain('00:58');
+    await click('Mais 15 segundos');
+    await waitFor(() => expect(screen.getByRole('timer').textContent).toContain('01:13'));
+    await click('Menos 15 segundos');
+    await waitFor(() => expect(screen.getByRole('timer').textContent).toContain('00:58'));
+    await click('Pular descanso');
+    await waitFor(() => expect(screen.queryByRole('timer')).toBeNull());
+    expect(sessionOf(fake).rest).toBeNull();
+    expect(screen.getByRole('textbox', { name: 'Carga da série 2' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Registrar série' })).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-004] C03 Fim do descanso com o app em segundo plano', async () => {
+    const fake = await open('/workouts/session?state=descanso', { edit: (f) => (f.device.permission = 'granted') });
+    await heading('Pullover com halter');
+    fake.state.household.now = NOW + 60_000;
+    expect(await screen.findByText('Descanso acabou')).toBeTruthy();
+    expect(fake.device.notices).toEqual(['Descanso acabou: série 2 de Pullover com halter']);
+  });
+
+  it('[RF-SAU-EXECUCAO-004] C04 Treino visível fora do app (apps mobile)', async () => {
+    // Live Activity and the fixed notification exist only on iOS and Android (ADR-0039, DEC-026): the web-app keeps the
+    // rest inside the tab, with the same "Pular descanso" and "+15 s".
+    await open('/workouts/session?state=segundoPlano');
+    expect(screen.queryByLabelText(/Fora do app/)).toBeNull();
+    cleanup();
+    await open('/workouts/session?state=descanso');
+    expect(await screen.findByRole('timer')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Pular descanso' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Mais 15 segundos' })).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-004] C05 Web sem segundo plano', async () => {
+    const fake = await open('/workouts/session?state=descanso', { edit: (f) => (f.device.permission = 'denied') });
+    await heading('Pullover com halter');
+    fake.state.household.now = NOW + 60_000;
+    const done = await screen.findByText('Descanso acabou');
+    expect(done.closest('[role=status]')?.getAttribute('aria-live')).toBe('assertive');
+    expect(fake.device.notices).toEqual([]);
+  });
+
+  it('[RF-SAU-EXECUCAO-004] C06 Superset', async () => {
+    const fake = await open('/workouts/session?state=superset');
+    await heading('Rosca direta');
+    expect(screen.getByText('Superset · 1 de 2: Rosca direta → Tríceps corda. O descanso começa depois de Tríceps corda e soma os dois: 2:30.')).toBeTruthy();
+    await click('Registrar série');
+    expect(await heading('Tríceps corda')).toBeTruthy();
+    expect(screen.queryByRole('timer')).toBeNull();
+    await click('Registrar série');
+    expect(await screen.findByRole('timer', { name: 'Descanso: faltam 150 segundos' })).toBeTruthy();
+    expect(sessionOf(fake).rest?.totalSeconds).toBe(150);
+  });
+
+  it('[RF-SAU-EXECUCAO-004] C07 Som nos últimos 3 segundos', async () => {
+    const fake = await open('/workouts/session?state=descanso');
+    await heading('Pullover com halter');
+    const endsAt = sessionOf(fake).rest!.endsAt;
+    expect(fake.device.pulses).toBe(0);
+    for (const left of [3, 2, 1]) {
+      fake.state.household.now = endsAt - left * 1000;
+      await waitFor(() => expect(fake.device.pulses).toBe(4 - left));
+    }
+    fake.state.household.now = endsAt;
+    await screen.findByText('Descanso acabou');
+    // Three pulses, one per second, on the notice channel (the Web Audio pulse mixes with the person's music).
+    expect(fake.device.pulses).toBe(3);
+  });
+
+  it('[RF-SAU-EXECUCAO-004] C08 Movimento reduzido', async () => {
+    const fake = await open('/workouts/session?state=descanso', { edit: (f) => (f.device.reducedMotion = true) });
+    await heading('Pullover com halter');
+    expect(document.querySelector('.mfp-sx--still .mfp-rest-timer')).toBeTruthy();
+    fake.state.household.now = NOW + 60_000;
+    const done = await screen.findByText('Descanso acabou');
+    expect(done.closest('[role=status]')?.getAttribute('aria-live')).toBe('assertive');
+  });
+});

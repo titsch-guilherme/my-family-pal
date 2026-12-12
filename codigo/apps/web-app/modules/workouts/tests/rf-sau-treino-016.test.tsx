@@ -1,0 +1,55 @@
+// @vitest-environment jsdom
+// RF-SAU-TREINO-016 — Copiar treino ou plano para outro membro.
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { GUILHERME, MARINA, THEO } from '../src/adapters/outbound/fake-household.ts';
+import { copyTargets } from '../src/domain/members.ts';
+import { button, renderWorkouts } from './harness.tsx';
+
+afterEach(cleanup);
+const ofMember = (f: Awaited<ReturnType<typeof renderWorkouts>>, memberId: string) => [...f.state.library.workouts.values()].filter((w) => w.memberId === memberId);
+
+describe('RF-SAU-TREINO-016', () => {
+  it('[RF-SAU-TREINO-016] C01 Copiar para outro adulto', async () => {
+    const fake = await renderWorkouts('/workouts');
+    fireEvent.click(await button('Ações do plano'));
+    fireEvent.click(await button('Copiar para…'));
+    const d = within(await screen.findByRole('dialog', { name: /Copiar “Empurrar, puxar e pernas” para…/ }));
+    fireEvent.click(d.getByRole('radio', { name: 'Marina' }));
+    fireEvent.click(d.getByRole('button', { name: 'Copiar' }));
+    expect(await screen.findByText('Plano copiado para Marina. As mudanças daqui em diante não se propagam.')).toBeTruthy();
+    const plan = fake.state.library.plans.find((p) => p.memberId === MARINA && p.active)!;
+    expect(plan.createdBy).toBe(GUILHERME);
+    expect(ofMember(fake, MARINA)).toHaveLength(6);
+    expect(fake.state.library.sessions.filter((s) => s.memberId === MARINA && s.workoutId && ofMember(fake, MARINA).some((w) => w.workoutId === s.workoutId))).toHaveLength(0);
+  });
+
+  it('[RF-SAU-TREINO-016] C02 Copiar para um dependente', async () => {
+    const fake = await renderWorkouts('/workouts?workout=w-legs-1');
+    fireEvent.click(await button('Ações do treino'));
+    fireEvent.click(await button('Copiar para…'));
+    const d = within(await screen.findByRole('dialog', { name: /Copiar “Pernas 1” para…/ }));
+    fireEvent.click(d.getByRole('radio', { name: 'Theo' }));
+    fireEvent.click(d.getByRole('button', { name: 'Copiar' }));
+    await waitFor(() => expect(ofMember(fake, THEO).some((w) => w.name === 'Pernas 1')).toBe(true));
+    const copy = ofMember(fake, THEO).find((w) => w.name === 'Pernas 1')!;
+    expect(copy.exercises.flatMap((e) => e.sets).every((s) => s.loadKg === undefined)).toBe(true);
+  });
+
+  it('[RF-SAU-TREINO-016] C03 Cópia independente', async () => {
+    const fake = await renderWorkouts('/workouts');
+    const [workoutId] = (await fake.library.copyWorkout('workout', 'w-legs-1', MARINA)).workoutIds;
+    const original = fake.state.library.workouts.get('w-legs-1')!;
+    await fake.library.updateWorkout('w-legs-1', { name: 'Pernas 1 novo', exercises: original.exercises.slice(1) as never });
+    const copy = fake.state.library.workouts.get(workoutId!)!;
+    expect(copy.name).toBe('Pernas 1');
+    expect(copy.exercises).toHaveLength(7);
+  });
+
+  it('[RF-SAU-TREINO-016] C04 Sem permissão', async () => {
+    const fake = await renderWorkouts('/workouts');
+    fake.state.household.viewerMemberId = THEO;
+    const household = await fake.household.getHousehold();
+    expect(copyTargets(household, THEO).map((m) => m.memberId)).toEqual([THEO]);
+  });
+});

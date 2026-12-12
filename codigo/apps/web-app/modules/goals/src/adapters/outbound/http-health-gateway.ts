@@ -1,0 +1,69 @@
+// HTTP adapter of HealthGateway: servico-saude (codigo/contratos/health) and, for the viewer and the members,
+// servico-identidade-familia (QRY-GetMyContext, QRY-ListFamilyMembers), over @mfp/web-networking.
+
+import { command, query, type HttpClient } from '@mfp/web-networking';
+import type { Call, HealthGateway } from '../../domain/health-gateway.ts';
+import type { Goal, Household, Member, MemberKind, ProgressHistory } from '../../domain/health.ts';
+
+interface MyContext {
+  readonly family: { readonly familyId: string; readonly memberId: string; readonly kind: MemberKind } | null;
+}
+
+interface MemberItem {
+  readonly memberId: string;
+  readonly displayName: string;
+  readonly kind: MemberKind;
+  readonly status: 'pending' | 'active' | 'removed';
+  readonly hasLinkedAccount?: boolean;
+  readonly isGuardianOf?: boolean;
+}
+
+const localToday = (): string => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+const drop = <T extends object>(o: T): Record<string, string> =>
+  Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => [k, String(v)]));
+
+export function createHttpHealthGateway(http: HttpClient): HealthGateway {
+  let familyId: string | null = null;
+  const get = <T>(service: 'health' | 'family', name: string, params: Record<string, string>, call?: Call) =>
+    query<T>(http, { service, name, params, ...(call?.signal ? { signal: call.signal } : {}) });
+  const send = async (name: string, body: object): Promise<void> => {
+    await command(http, { service: 'health', name, body: { familyId: await family(), ...body } });
+  };
+  async function household(call?: Call): Promise<Household> {
+    const context = await get<MyContext>('family', 'GetMyContext', {}, call);
+    if (!context.family) throw Object.assign(new Error('no_family'), { status: 404 });
+    familyId = context.family.familyId;
+    const members: Member[] = [];
+    let nextToken: string | null = null;
+    do {
+      const page: { items: MemberItem[]; nextToken: string | null } = await get('family', 'ListFamilyMembers', drop({ familyId, limit: 100, nextToken }), call);
+      for (const m of page.items) {
+        if (m.status !== 'active') continue;
+        members.push({ memberId: m.memberId, displayName: m.displayName, kind: m.kind, hasLinkedAccount: m.hasLinkedAccount ?? false, isGuardianOf: m.isGuardianOf ?? false });
+      }
+      nextToken = page.nextToken;
+    } while (nextToken);
+    return { familyId, viewerMemberId: context.family.memberId, viewerKind: context.family.kind, members };
+  }
+  const family = async (call?: Call) => familyId ?? (await household(call)).familyId;
+
+  return {
+    today: localToday,
+    getHousehold: household,
+    listGoals: async (memberId, status, call) => (await get<{ items: Goal[] }>('health', 'ListGoals', drop({ familyId: await family(call), memberId, status }), call)).items,
+    getGoal: async (goalId, call) => get<Goal>('health', 'GetGoal', { familyId: await family(call), goalId }, call),
+    getProgressHistory: async (q, call) => get<ProgressHistory>('health', 'GetProgressHistory', drop({ familyId: await family(call), ...q }), call),
+    createGoal: (goal) => send('CreateGoal', goal),
+    updateGoal: (goalId, changes) => send('UpdateGoal', { goalId, ...changes }),
+    deleteGoal: (goalId) => send('DeleteGoal', { goalId }),
+    recordProgress: (entry) => send('RecordProgress', entry),
+    updateProgressEntry: (entryId, changes) => send('UpdateProgressEntry', { entryId, ...changes }),
+    deleteProgressEntry: (entryId) => send('DeleteProgressEntry', { entryId }),
+    recordBodyAssessment: (assessment) => send('RecordBodyAssessment', assessment),
+    deleteBodyAssessment: (assessmentId) => send('DeleteBodyAssessment', { assessmentId }),
+  };
+}

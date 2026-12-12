@@ -1,0 +1,39 @@
+// @vitest-environment jsdom
+// RF-SAU-EXERCICIO-004 — Editar e excluir exercício da família.
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { button, renderWorkouts } from './harness.tsx';
+
+afterEach(cleanup);
+
+describe('RF-SAU-EXERCICIO-004', () => {
+  it('[RF-SAU-EXERCICIO-004] C01 Editar', async () => {
+    const fake = await renderWorkouts('/workouts/exercises/fx-abdominal-infra');
+    fireEvent.click(await screen.findByRole('link', { name: 'Editar exercício' }));
+    const field = await screen.findByRole('textbox', { name: 'Nome' });
+    await waitFor(() => expect((field as HTMLInputElement).value).toBe('Abdominal infra'));
+    fireEvent.change(field, { target: { value: 'Abdominal infra no banco' } });
+    fireEvent.click(await button('Salvar'));
+    await waitFor(() => expect(fake.state.library.family.find((e) => e.exerciseId === 'fx-abdominal-infra')?.name).toBe('Abdominal infra no banco'));
+    // Workouts that use it show the new name.
+    expect(fake.state.library.workouts.get('w-legs-1')!.exercises.find((e) => e.exerciseId === 'fx-abdominal-infra')?.exerciseName).toBe('Abdominal infra no banco');
+  });
+
+  it('[RF-SAU-EXERCICIO-004] C02 Excluir em uso', async () => {
+    const fake = await renderWorkouts('/workouts/exercises/new?edit=fx-abdominal-infra');
+    fireEvent.click(await button('Excluir'));
+    const d = within(await screen.findByRole('alertdialog'));
+    expect(d.getByText(/^Ele sai de 1 treino\. As sessões já registradas ficam\.$/)).toBeTruthy();
+    fireEvent.click(d.getByRole('button', { name: 'Excluir' }));
+    await waitFor(() => expect(fake.state.library.family.some((e) => e.exerciseId === 'fx-abdominal-infra')).toBe(false));
+    expect(fake.state.library.workouts.get('w-legs-1')!.exercises.some((e) => e.exerciseId === 'fx-abdominal-infra')).toBe(false);
+  });
+
+  it('[RF-SAU-EXERCICIO-004] C03 Exercício base não é editável', async () => {
+    await renderWorkouts('/workouts/exercises/back-squat');
+    expect(await screen.findByRole('heading', { name: 'Agachamento livre' })).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Editar exercício' })).toBeNull();
+    const dup = screen.getByRole('link', { name: 'Duplicar como exercício da família' });
+    expect(dup.getAttribute('href')).toContain('from=back-squat');
+  });
+});

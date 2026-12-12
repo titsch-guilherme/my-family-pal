@@ -2,6 +2,15 @@
 
 import { useId, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
 
+/** The info-circle the approved prototypes draw before a field error. */
+function ErrorIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0" />
+    </svg>
+  );
+}
+
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
 export interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'className'> {
@@ -48,6 +57,7 @@ export function Field({ label, help, error, optionalLabel, unit, className, id, 
       )}
       {error ? (
         <p className="mfp-field__error" id={`${inputId}-error`} role="alert">
+          <ErrorIcon />
           {error}
         </p>
       ) : help ? (
@@ -63,17 +73,21 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
   readonly label: ReactNode;
   readonly description?: ReactNode;
   readonly card?: boolean;
+  /** `radio` for a single choice among cards (the box stays empty, as the prototypes' radio cards). */
+  readonly type?: 'checkbox' | 'radio';
   readonly className?: string;
 }
 
-export function Checkbox({ label, description, card, className, ...input }: CheckboxProps) {
+export function Checkbox({ label, description, card, type = 'checkbox', className, ...input }: CheckboxProps) {
   return (
     <label className={cx('mfp-checkbox', card && 'mfp-checkbox--card', className)}>
-      <input className="mfp-checkbox__input" type="checkbox" {...input} />
+      <input className="mfp-checkbox__input" type={type} {...input} />
       <span className="mfp-checkbox__box" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-          <path d="m5 12 5 5 9-10" />
-        </svg>
+        {type === 'radio' ? null : (
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m5 12 5 5 9-10" />
+          </svg>
+        )}
       </span>
       <span className="mfp-checkbox__text">
         <span className="mfp-checkbox__label">{label}</span>

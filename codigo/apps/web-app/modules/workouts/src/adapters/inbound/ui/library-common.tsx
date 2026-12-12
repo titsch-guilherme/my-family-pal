@@ -1,0 +1,139 @@
+// Pieces shared by the TreinosPlano and BibliotecaExercicios screens: icons (same paths as the approved prototypes),
+// the TopBar, the health header (sections, whose workouts, guardian banner), the member in the URL and the queries.
+
+import { Avatar, Banner, EmptyState, ProgressBar, TopBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
+import { DestinationSectionNav } from '@mfp/web-navigation/react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
+import { Link, useSearchParams } from 'react-router';
+import { useLibraryUseCases } from '../../../di/workouts-dependencies.tsx';
+import { visibleMembers } from '../../../domain/members.ts';
+import type { Household, Member } from '../../../domain/workouts.ts';
+import { t } from './texts.ts';
+import './library.css';
+
+const icon = (d: string, base?: string) =>
+  function Icon(props: { readonly className?: string }) {
+    const className = [base, props.className].filter(Boolean).join(' ') || undefined;
+    return (
+      <svg className={className} viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d={d} />
+      </svg>
+    );
+  };
+
+export const BackIcon = icon('M15 6l-6 6 6 6');
+export const MoreIcon = icon('M5 12h.01M12 12h.01M19 12h.01');
+export const SearchIcon = icon('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3');
+export const HandleIcon = icon('M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01', 'tp-handle');
+export const BarbellIcon = icon('M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19');
+export const MachineIcon = icon('M5 21V4M19 21V4M5 8h14M9 8v7h6V8M9 15v6');
+export const DumbbellIcon = icon('M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11');
+export const BodyIcon = icon('M12 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M12 8.5v6.5M7.5 11h9M9 21l3-6 3 6');
+export const PlusIcon = icon('M12 5v14M5 12h14');
+export const LinkIcon = icon('M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1');
+export const EditIcon = icon('M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4');
+export const SwapIcon = icon('M4 8h13l-3-3M20 16H7l3 3');
+export const UpIcon = icon('M12 19V5M6 11l6-6 6 6');
+export const DownIcon = icon('M12 5v14M6 13l6 6 6-6');
+export const CloseIcon = icon('M6 6l12 12M18 6L6 18');
+export const TrashIcon = icon('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3');
+export const PlanIcon = icon('M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19');
+export const BodyMapIcon = icon('M12 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 3M8 9h8l-1 6h-6zM9 15l-1 6M15 15l1 6M8 9l-3 5M16 9l3 5');
+export const ClockIcon = icon('M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0');
+export const CopyIcon = icon('M8 8h11v11H8zM5 16V5h11');
+
+/** Art of an exercise by its equipment (the illustrations come with the curation, PQ-242). */
+export function ExerciseArt(props: { readonly equipment: string; readonly className?: string }) {
+  const Icon = props.equipment === 'barbell' ? BarbellIcon : props.equipment === 'machine' || props.equipment === 'cable' ? MachineIcon : props.equipment.startsWith('dumbbell') || props.equipment === 'kettlebell' ? DumbbellIcon : BodyIcon;
+  return (
+    <span className={props.className ?? 'tp-ex__art'}>
+      <Icon />
+    </span>
+  );
+}
+
+const ROOT = 'health-workouts';
+
+export const keys = {
+  household: [ROOT, 'household'] as const,
+  plan: (memberId: string) => [ROOT, 'plan', memberId] as const,
+  workout: (workoutId: string) => [ROOT, 'workout', workoutId] as const,
+  search: (q: object) => [ROOT, 'search', q] as const,
+  exercise: (exerciseId: string) => [ROOT, 'exercise', exerciseId] as const,
+  history: (memberId: string, exerciseId: string) => [ROOT, 'history', memberId, exerciseId] as const,
+};
+
+export function useHousehold() {
+  const uc = useLibraryUseCases();
+  return useQuery({ queryKey: keys.household, queryFn: ({ signal }) => uc.getHousehold({ signal }), staleTime: 60_000 });
+}
+
+/** Runs a command and refreshes what the module shows. */
+export function useCommand<A extends unknown[], R>(run: (...args: A) => Promise<R>) {
+  const client = useQueryClient();
+  return useMutation({ mutationFn: (args: A) => run(...args), onSuccess: () => client.invalidateQueries({ queryKey: [ROOT] }) });
+}
+
+/** The member whose workouts the screen shows (`?member=`), the viewer by default. */
+export function useMember(household: Household | undefined, fallback?: Member): Member | undefined {
+  const [params] = useSearchParams();
+  const asked = params.get('member');
+  const visible = household ? visibleMembers(household) : [];
+  return visible.find((m) => m.memberId === asked) ?? fallback ?? visible[0];
+}
+
+/** `member=` to keep on links ('' for the viewer). */
+export const memberParam = (household: Household, member: Member): Record<string, string> => (member.memberId === household.viewerMemberId ? {} : { member: member.memberId });
+export const withParams = (path: string, p: Record<string, string | undefined | null>): string => {
+  const q = new URLSearchParams(Object.entries(p).filter((e): e is [string, string] => !!e[1])).toString();
+  return q ? `${path}?${q}` : path;
+};
+
+export const toneOf = (household: Household, member: Member): AvatarTone => (((household.members.indexOf(member) % 6) + 1) as AvatarTone);
+export const nameOf = (household: Household, member: Member): string => (member.memberId === household.viewerMemberId ? t.health.memberYou : member.displayName);
+
+export function WorkoutsTopBar(props: { readonly overline: ReactNode; readonly title: ReactNode; readonly back?: string | undefined; readonly actions?: ReactNode }) {
+  return (
+    <TopBar
+      large
+      overline={props.overline}
+      title={props.title}
+      navigation={
+        props.back ? (
+          <Link to={props.back} className={iconButtonClass('outline')} aria-label={t.common.back}>
+            <BackIcon />
+          </Link>
+        ) : undefined
+      }
+      actions={props.actions}
+    />
+  );
+}
+
+/** Sections of Saúde, whose workouts (member chips) and the guardian banner of a dependent (RF-SAU-TREINO-008). */
+export function MembersHeader(props: { readonly household: Household; readonly member: Member; readonly to: (member: Member) => string; readonly sections?: boolean }) {
+  const { household, member } = props;
+  const visible = visibleMembers(household);
+  return (
+    <>
+      {props.sections === false ? null : <DestinationSectionNav className="tp-section" />}
+      {visible.length > 1 ? (
+        <div className="tp-members" role="group" aria-label={t.health.whoseWorkouts}>
+          {visible.map((m) => (
+            <Link key={m.memberId} to={props.to(m)} className="mfp-chip" aria-pressed={m.memberId === member.memberId}>
+              <Avatar name={m.displayName} size="sm" tone={toneOf(household, m)} />
+              {nameOf(household, m)}
+            </Link>
+          ))}
+        </div>
+      ) : null}
+      {member.kind === 'dependent' && household.viewerKind !== 'dependent' ? <Banner>{t.workouts.guardianBanner(member.displayName)}</Banner> : null}
+    </>
+  );
+}
+
+export function LoadState(props: { readonly error?: unknown }) {
+  if (!props.error) return <ProgressBar label={t.common.loading} />;
+  return <EmptyState role="alert" tone="danger" title={t.common.loadError} />;
+}

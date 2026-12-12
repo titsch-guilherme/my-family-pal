@@ -1,4 +1,5 @@
 export declare const BASE_PATH: '/app/';
+export declare const DEV_PORT_OFFSET: number;
 export declare const SHELL_DEV_PORT: number;
 export declare const REMOTE_DEV_PORTS: Readonly<Record<string, number>>;
 export declare const containerName: (id: string) => string;

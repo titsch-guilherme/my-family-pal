@@ -535,7 +535,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:workouts"
       ]
     },
     "common.network": {
@@ -3874,6 +3875,37 @@
       ],
       "nota": "Junta dois trechos com ponto médio (data · treino, músculos · equipamento, nome · você). Encadeie para mais de dois."
     },
+    "health.joinAnd": {
+      "en-US": "{first} and {last}",
+      "pt-BR": "{first} e {last}",
+      "parametros": [
+        "first",
+        "last"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Fecho de lista: os anteriores já vêm separados por vírgula (lista de músculos, de exercícios)."
+    },
+    "health.plus": {
+      "en-US": "{first} + {second}",
+      "pt-BR": "{first} + {second}",
+      "parametros": [
+        "first",
+        "second"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Soma de dois itens num valor (carga com halteres em par, exercícios em superset)."
+    },
     "health.memberYou": {
       "en-US": "You",
       "pt-BR": "Você",
@@ -4032,6 +4064,72 @@
       ],
       "nota": "Carga de exercício com halteres em par: o valor é de cada halter (RN-SAU-EXERCICIO-002)."
     },
+    "health.perDumbbellValue": {
+      "en-US": "{value} per dumbbell",
+      "pt-BR": "{value} por halter",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Carga com a unidade e o sufixo por halter (RN-SAU-EXERCICIO-002)."
+    },
+    "health.unitKg": {
+      "en-US": "kg",
+      "pt-BR": "kg",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Unidade de massa no sistema métrico (ART-MEDIDAS)."
+    },
+    "health.durationHoursMinutes": {
+      "en-US": "{hours} h {minutes}",
+      "pt-BR": "{hours} h {minutes}",
+      "parametros": [
+        "hours:number",
+        "minutes"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Duração com horas e minutos (minutos com dois dígitos)."
+    },
+    "health.durationHours": {
+      "en-US": "{hours} h",
+      "pt-BR": "{hours} h",
+      "parametros": [
+        "hours:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Duração em horas cheias."
+    },
+    "health.durationMinutes": {
+      "en-US": "{minutes} min",
+      "pt-BR": "{minutes} min",
+      "parametros": [
+        "minutes:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Duração em minutos."
+    },
     "health.setWeightReps": {
       "en-US": "{weight} × {reps}",
       "pt-BR": "{weight} × {reps}",
@@ -4061,6 +4159,13 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "health.colSeconds": {
+      "en-US": "Seconds",
+      "pt-BR": "Segundos",
+      "destinos": [
         "web:workouts"
       ]
     },
@@ -4098,6 +4203,16 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "health.secondsOfSet": {
+      "en-US": "Seconds for set {n}",
+      "pt-BR": "Segundos da série {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
         "web:workouts"
       ]
     },
@@ -4583,6 +4698,19 @@
         "web:workouts"
       ]
     },
+    "exercises.historyOverline": {
+      "en-US": "History · {name}",
+      "pt-BR": "Histórico · {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Sobretítulo da tela de histórico de um exercício (RF-SAU-EXERCICIO-006)."
+    },
     "exercises.chartMetricLabel": {
       "en-US": "Chart metric",
       "pt-BR": "Métrica do gráfico",
@@ -4825,6 +4953,22 @@
         "web:workouts"
       ]
     },
+    "exercises.nameInvalid": {
+      "en-US": "Enter a name with 1 to 80 characters.",
+      "pt-BR": "Digite um nome de 1 a 80 caracteres.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RN-SAU-EXERCICIO-002."
+    },
+    "exercises.logTypeRequired": {
+      "en-US": "Choose how to log it.",
+      "pt-BR": "Escolha como registrar.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-003, C02."
+    },
     "workouts.libraryLabel": {
       "en-US": "Exercise library",
       "pt-BR": "Biblioteca de exercícios",
@@ -4982,6 +5126,30 @@
         "web:workouts"
       ],
       "nota": "Modelo de plano por dia da semana (RF-SAU-TREINO-006)."
+    },
+    "workouts.planModel": {
+      "en-US": "Plan model",
+      "pt-BR": "Modelo do plano",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "workouts.weekLabel": {
+      "en-US": "Plan week",
+      "pt-BR": "Semana do plano",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "workouts.timeOf": {
+      "en-US": "Time on {day}",
+      "pt-BR": "Horário de {day}",
+      "parametros": [
+        "day:string"
+      ],
+      "destinos": [
+        "web:workouts"
+      ]
     },
     "workouts.cycleSummary": {
       "en-US": "{days}-day cycle · {workouts}, {rests}",
@@ -5305,6 +5473,13 @@
         "web:workouts"
       ]
     },
+    "workouts.otherWorkouts": {
+      "en-US": "Other workouts",
+      "pt-BR": "Outros treinos",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
     "workouts.nextWorkout": {
       "en-US": "Next workout · {when}",
       "pt-BR": "Próximo treino · {when}",
@@ -5327,6 +5502,27 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.todayAt": {
+      "en-US": "today {time}",
+      "pt-BR": "hoje {time}",
+      "parametros": [
+        "time:string"
+      ],
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "workouts.weekdayAt": {
+      "en-US": "{day} {time}",
+      "pt-BR": "{day} {time}",
+      "parametros": [
+        "day:string",
+        "time:string"
+      ],
+      "destinos": [
         "web:workouts"
       ]
     },
@@ -5440,7 +5636,7 @@
       "en-US": "Superset · rest after: {total} ({breakdown})",
       "pt-BR": "Superset · descanso no fim: {total} ({breakdown})",
       "parametros": [
-        "total:number",
+        "total",
         "breakdown"
       ],
       "destinos": [
@@ -5848,6 +6044,43 @@
         "ios:workouts",
         "web:workouts"
       ]
+    },
+    "workouts.editWorkout": {
+      "en-US": "Edit workout",
+      "pt-BR": "Editar treino",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "workouts.deleteWorkout": {
+      "en-US": "Delete workout",
+      "pt-BR": "Excluir treino",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "workouts.deleteWorkoutBody": {
+      "en-US": "It leaves the plan. Sessions already logged stay.",
+      "pt-BR": "Ele sai do plano. As sessões já registradas ficam.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RN-SAU-TREINO-007: confirmação simples; as sessões ficam."
+    },
+    "workouts.workoutActions": {
+      "en-US": "Workout actions",
+      "pt-BR": "Ações do treino",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "workouts.needOneExercise": {
+      "en-US": "Pick at least one exercise.",
+      "pt-BR": "Escolha ao menos um exercício.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RN-SAU-TREINO-004."
     },
     "session.memberWorkout": {
       "en-US": "{name}'s workout",
@@ -6278,6 +6511,32 @@
         "web:workouts"
       ],
       "nota": "Notificação no fim do descanso, fora do app (só mobile, ADR-0039)."
+    },
+    "session.editSetN": {
+      "en-US": "Fix set {n}",
+      "pt-BR": "Corrigir série {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Nome acessível da série já feita: abre a correção (RF-SAU-EXECUCAO-002)."
+    },
+    "session.setRemoved": {
+      "en-US": "Set {n} removed",
+      "pt-BR": "Série {n} removida",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Snackbar com \"Desfazer\" ao remover uma série não feita (RF-SAU-EXECUCAO-003)."
     },
     "session.swapToday": {
       "en-US": "Swap for today only",
@@ -7320,12 +7579,71 @@
         "web:goals"
       ]
     },
+    "goals.targetMustDiffer": {
+      "en-US": "The target must be different from the start value.",
+      "pt-BR": "O alvo precisa ser diferente do valor de partida.",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.performanceName": {
+      "en-US": "What to measure",
+      "pt-BR": "O que medir",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.performanceNameHint": {
+      "en-US": "E.g.: swim 1,500 m",
+      "pt-BR": "Ex.: nadar 1.500 m",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.unit": {
+      "en-US": "Unit",
+      "pt-BR": "Unidade",
+      "destinos": [
+        "web:goals"
+      ]
+    },
     "goals.deadline": {
       "en-US": "Deadline",
       "pt-BR": "Prazo",
       "destinos": [
         "android:goals",
         "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.daysLeft": {
+      "en-US": "{count} days left",
+      "pt-BR": "faltam {count} dias",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.daysLeftOne": {
+      "en-US": "1 day left",
+      "pt-BR": "falta 1 dia",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.dueToday": {
+      "en-US": "due today",
+      "pt-BR": "vence hoje",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.overdue": {
+      "en-US": "past due",
+      "pt-BR": "prazo vencido",
+      "destinos": [
         "web:goals"
       ]
     },
@@ -7433,6 +7751,13 @@
       "destinos": [
         "android:goals",
         "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.reactivate": {
+      "en-US": "Reactivate",
+      "pt-BR": "Reativar",
+      "destinos": [
         "web:goals"
       ]
     },
@@ -8337,6 +8662,23 @@
         "web:goals"
       ],
       "nota": "Nome da avaliação com medidas escolhidas (RF-SAU-PROGRESSO-007)."
+    },
+    "assessment.requiredInProtocol": {
+      "en-US": "{measure} is required in this protocol.",
+      "pt-BR": "{measure} é obrigatória neste protocolo.",
+      "parametros": [
+        "measure"
+      ],
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "assessment.saveAsCustom": {
+      "en-US": "Save as a custom assessment",
+      "pt-BR": "Salvar como avaliação livre",
+      "destinos": [
+        "web:goals"
+      ]
     },
     "assessment.skinfold3Male": {
       "en-US": "3-site skinfold (men)",

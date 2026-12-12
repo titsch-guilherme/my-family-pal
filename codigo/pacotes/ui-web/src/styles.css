@@ -120,3 +120,12 @@ body,
 .mfp-entry__wordmark { margin: 0; font: 600 44px/.95 var(--mfp-font-display); color: var(--mfp-text-primary); }
 .mfp-entry__hint { margin: 0; text-align: center; }
 @media (min-width: 840px) { .mfp-entry__lockup { gap: var(--mfp-space-4); } .mfp-entry__wordmark { font-size: 56px; } }
+
+/* Sheet with an illustration (a question to the person, e.g. the notice permission of ExecucaoTreino): the
+   illustration and the title are centered, as the prototype draws it; the close button stays at the top corner. */
+.mfp-sheet__illustration { display: flex; justify-content: center; }
+.mfp-sheet__header--centered .mfp-sheet__title { text-align: center; }
+.mfp-sheet__header--centered > .mfp-icon-button { position: absolute; top: var(--mfp-space-3); right: var(--mfp-space-3); }
+/* The close button of a sheet does not make the header taller than its title (the prototypes draw the sheets
+   without it; the button stays for keyboard and screen reader users). */
+.mfp-sheet__header > .mfp-icon-button { margin-block: -10px; }

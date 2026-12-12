@@ -1,0 +1,41 @@
+// @vitest-environment jsdom
+// RF-SAU-OBJETIVO-007 Gerenciar os objetivos de um dependente, on the web-app over the fake health gateway.
+import { cleanup, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { GUILHERME, THEO } from '../src/adapters/outbound/fake-health-gateway.ts';
+import { renderGoals } from './harness.tsx';
+import { click, type } from './steps.ts';
+
+afterEach(cleanup);
+
+describe('RF-SAU-OBJETIVO-007 Gerenciar os objetivos de um dependente', () => {
+  it('[RF-SAU-OBJETIVO-007] C01 Responsável cria o objetivo', async () => {
+    const { state } = await renderGoals('/goals?member=m-theo');
+    await click('Novo objetivo para o Theo');
+    await click('Entendi');
+    await click('Continuar');
+    type('Valor de partida', '50');
+    type('Alvo', '56');
+    type('Nome do objetivo', 'Ganhar massa: 56 kg');
+    await click('Criar objetivo');
+    await waitFor(() => expect(state.goals.find((g) => g.title === 'Ganhar massa: 56 kg')).toMatchObject({ memberId: THEO, status: 'active' }));
+    expect(state.entries.find((e) => e.memberId === THEO && e.value === 50)?.createdBy).toBe(GUILHERME);
+  });
+
+  it('[RF-SAU-OBJETIVO-007] C02 Aviso de saúde', async () => {
+    await renderGoals('/goals?member=m-theo');
+    expect(await screen.findByText(/Você é responsável por ele/)).toBeTruthy();
+    await click('Novo objetivo para o Theo');
+    const dialog = await screen.findByRole('dialog', { name: 'Antes de criar um objetivo para o Theo' });
+    expect(within(dialog).getByText(/não substitui a orientação/)).toBeTruthy();
+  });
+
+  it('[RF-SAU-OBJETIVO-007] C03 Dependente com conta vinculada', async () => {
+    const { state } = await renderGoals('/goals/g-theo-swim/edit', { variant: 'theoViewer' });
+    await screen.findByLabelText('Alvo');
+    type('Alvo', '60');
+    await click('Salvar');
+    await waitFor(() => expect(state.goals.find((g) => g.goalId === 'g-theo-swim')?.targetValue).toBe(60));
+    expect(await screen.findByText('Nadar 50 m contínuos')).toBeTruthy();
+  });
+});
