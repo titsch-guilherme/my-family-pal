@@ -625,7 +625,7 @@ private fun PlanSheet(onDismiss: () -> Unit, title: String, inset: Dp = 20.dp, c
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         dragHandle = { Box(Modifier.padding(top = 12.dp).size(width = 36.dp, height = 4.dp).background(c.borderControl, CircleShape)) },
     ) {
-        Column(Modifier.fillMaxWidth().padding(start = inset, end = inset, top = 12.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(Modifier.fillMaxWidth().padding(start = inset, end = inset, top = 21.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(Modifier.padding(horizontal = 20.dp - inset), verticalAlignment = Alignment.CenterVertically) {
                 Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.weight(1f).semantics { heading() })
                 MfpIconButton(MfpGlyphs.Close, stringResource(R.string.common_close), onDismiss)
