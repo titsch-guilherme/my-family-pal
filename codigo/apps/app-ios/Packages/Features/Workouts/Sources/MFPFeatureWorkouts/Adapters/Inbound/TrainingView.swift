@@ -49,7 +49,9 @@ public struct TrainingView: View {
             .background(MfpColor.bgApp)
             // A folha cobre a tela inteira, TabBar e rail incluídos, como no protótipo.
             .mfpDialog(isPresented: Binding(get: { isSheet }, set: { if !$0 { model.sheet = nil } })) { LiveLayer { sheets } }
-            .mfpSnackbar(snackbar)
+            // `.proto-snackbar`: 84 pt acima da borda de baixo da tela; no compact a TabBar (fora desta view) já ocupa
+            // a maior parte disso, no medium/expanded o respiro fica aqui (acima da barra de ação).
+            .overlay { Color.clear.padding(.bottom, sizeClass == .regular ? 72 : 0).mfpSnackbar(snackbar) }
         }
         .task { if model.state == .loading { await model.refresh() } }
         .onChange(of: model.flow.flash) { _, flash in show(flash) }
@@ -375,7 +377,7 @@ public struct TrainingView: View {
     private func swapSheet(_ item: WorkoutItem, _ list: [Exercise]) -> some View {
         let muscles = Fmt.list(item.exercise.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })
         return MfpContainedSheet(T.workoutsSwapSheetTitle(item.exercise.name(Fmt.language)), onDismiss: { model.sheet = nil }) {
-            VStack(alignment: .leading, spacing: MfpSpace.s3) {
+            VStack(alignment: .leading, spacing: MfpSpace.s4) {
                 Text(T.workoutsSwapHelp).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.5, size: 14)
                 Text(T.exercisesSameMuscles(muscles).uppercased(with: Fmt.locale))
@@ -531,14 +533,15 @@ struct SetsSheet: View {
         var items = w.items
         items[i].sets = sets
         items[i].restSeconds = Fmt.seconds(rest) ?? item.restSeconds
-        return T.workoutsEstimatedDuration(Fmt.duration(minutes: WorkoutRules.estimatedMinutes(items)))
+        // A duração informada à mão prevalece sobre a calculada (RN-SAU-TREINO-015).
+        return T.workoutsEstimatedDuration(Fmt.duration(minutes: w.manualMinutes ?? WorkoutRules.estimatedMinutes(items)))
     }
 
     var body: some View {
         MfpContainedSheet(T.workoutsSetsTitle(item.exercise.name(Fmt.language)), onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: MfpSpace.s3) {
-                    Text(T.healthColSet).frame(width: 24, alignment: .leading)
+                    Text(T.healthColSet).frame(width: 44, alignment: .leading)
                     if hasLoad { Text(T.healthColWeightUnit(T.healthUnitKg)).frame(maxWidth: .infinity, alignment: .leading) }
                     Text(item.exercise.logType.hasDuration ? T.summaryDuration : T.healthColReps).frame(maxWidth: .infinity, alignment: .leading)
                     Color.clear.frame(width: 44, height: 1)
@@ -547,7 +550,7 @@ struct SetsSheet: View {
                 .padding(.horizontal, 14).padding(.bottom, 6)
                 ForEach(loads.indices, id: \.self) { i in
                     HStack(spacing: MfpSpace.s3) {
-                        Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 24, alignment: .leading)
+                        Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 44, alignment: .leading)
                         if hasLoad { field($loads[i], label: T.healthWeightOfSet(i + 1)) }
                         field($reps[i], label: T.healthRepsOfSet(i + 1))
                         Button { loads.remove(at: i); reps.remove(at: i) } label: { MfpStrokeIcon(HealthGlyph.close, size: 20) }
@@ -601,11 +604,13 @@ struct SetsSheet: View {
     }
 
     private func field(_ text: Binding<String>, label: String) -> some View {
+        // `mfp-set-row__input`, como a célula editável do MfpSetRow: 20 semibold, até 96 pt.
         TextField("", text: text).decimalKeyboard()
-            .font(MfpFont.sans(16, .body)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-            .padding(.horizontal, MfpSpace.s3).frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
+            .font(MfpFont.sans(20, .title3, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+            .padding(.horizontal, 8).frame(maxWidth: 96, minHeight: 40, alignment: .leading)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.sm))
-            .overlay(RoundedRectangle(cornerRadius: MfpRadius.sm).strokeBorder(MfpColor.borderStrong, lineWidth: 1.5))
+            .overlay(RoundedRectangle(cornerRadius: MfpRadius.sm).strokeBorder(MfpColor.borderControl, lineWidth: 1.5))
+            .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityLabel(label)
     }
 }

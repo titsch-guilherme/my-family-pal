@@ -128,6 +128,7 @@ public struct SummaryView: View {
                 Button(T.summaryViewOthers(sum.exercises.count - 3)) { showAll = true }.buttonStyle(.mfp(.text, fullWidth: false))
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func exerciseCard(_ row: SessionSummary.ExerciseRow) -> some View {

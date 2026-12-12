@@ -153,15 +153,31 @@ struct HealthActionRow: View {
     var danger = false
     let action: () -> Void
     var body: some View {
+        // `mfp-list-item` em cartão. No protótipo o próprio <svg> leva a classe `mfp-list-item__icon` (44 × 44, fundo
+        // `bg-subtle`): o traço de 2 no viewBox de 24 sai com 44 pt (3,67 pt). A ação de risco pinta a linha toda em
+        // `danger-fg` (a cor vem do link).
+        let tint = danger ? MfpColor.dangerFg : MfpColor.textPrimary
         Button(action: action) {
-            MfpListItem(title, meta: meta) {
-                MfpStrokeIcon(glyph, size: 22)
-                    .foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary)
-                    .frame(width: 44, height: 44)
-                    .background(danger ? MfpColor.dangerBg : MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
+            HStack(spacing: MfpSpace.s3) {
+                MfpStrokeIcon(glyph, size: 44, lineWidth: 44 / 12)
+                    .foregroundStyle(tint)
+                    .background(MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
                     .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(tint).lineLimit(1)
+                    if let meta {
+                        Text(meta.replacingOccurrences(of: " · ", with: "\u{00A0}· ")).font(MfpFont.meta)
+                            .foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .padding(.horizontal, 15).padding(.vertical, 11)
+            .frame(minHeight: 64)
+            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+            .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault, lineWidth: 1) }
             .contentShape(.rect)
+            .accessibilityElement(children: .combine)
         }
         .buttonStyle(.plain)
     }

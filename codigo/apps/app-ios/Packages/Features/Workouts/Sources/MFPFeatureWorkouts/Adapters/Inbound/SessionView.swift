@@ -145,6 +145,8 @@ public struct SessionView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        // `mfp-screen__body`: 8 pt de respiro em cima.
+        .padding(.top, MfpSpace.s2)
     }
 
     /// O rótulo em negrito no começo da frase do catálogo ("**Nota da última vez:** banco no furo 3").

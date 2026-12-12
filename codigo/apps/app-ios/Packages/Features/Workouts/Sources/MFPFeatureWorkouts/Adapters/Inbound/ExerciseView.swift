@@ -166,8 +166,9 @@ public struct ExerciseView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 // `mfp-list--divided`: itens de 64 pt com 10/14 de respiro.
-                .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 10).padding(.horizontal, 14)
+                .frame(minHeight: 64)
                 .overlay(alignment: .bottom) { if i < min(3, c.history.count) - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
             }
         }
