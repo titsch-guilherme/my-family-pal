@@ -19,6 +19,7 @@ export interface Harness {
   readonly state: FakeState;
   readonly gateway: FamilyGateway;
   readonly signOut: () => Promise<void>;
+  readonly session: ReturnType<typeof createWebRuntime>['session'];
 }
 
 export async function renderFamily(
@@ -45,7 +46,7 @@ export async function renderFamily(
       </FamilyDependenciesProvider>
     </WebRuntimeProvider>,
   );
-  return { state, gateway, signOut: () => runtime.session.signOut() };
+  return { state, gateway, signOut: () => runtime.session.signOut(), session: runtime.session };
 }
 
 export const family = (state: FakeState) => state.families.get('f-1')!;

@@ -5,7 +5,7 @@ import type { ModuleId } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Navigate, useParams } from 'react-router';
 import { safeReturnTo } from '../src/auth/auth-pages.tsx';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -115,6 +115,14 @@ describe('shell', () => {
   it('[RF-IDF-AUTH-009] C02 Conta não convidada no ambiente dev', async () => {
     await renderShell('/auth/sign-in?error=restricted', { anonymous: true });
     expect((await screen.findByRole('alert')).textContent).toContain('Esta conta não foi convidada para o ambiente de desenvolvimento.');
+  });
+
+  it('[RF-IDF-AUTH-009] C03 Mesma regra de destino: o login com Google no web-app passa pelo destino de entrada (RF-IDF-AUTH-005)', async () => {
+    await renderShell('/auth/sign-in', { anonymous: true });
+    fireEvent.click(await screen.findByRole('button', { name: 'Continuar com Google' }));
+    // `/account/start` (here a stand-in that sends to Início) decides the destination.
+    expect(await screen.findByRole('heading', { name: 'Hoje' })).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Navegação principal' })).toBeTruthy();
   });
 
   it('[RF-IDF-AUTH-005] sem returnTo, o login volta para o destino de entrada', () => {

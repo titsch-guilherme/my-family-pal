@@ -91,3 +91,53 @@ describe('RF-IDF-AUTH-010 Excluir conta', () => {
     expect(state.account).not.toBeNull();
   });
 });
+
+describe('RF-IDF-AUTH-011 Nova versão dos termos', () => {
+  const olderTerms = (family: boolean) =>
+    createFakeAccountState({
+      userId: 'u-1',
+      displayName: 'Guilherme Silva',
+      family: family ? { familyId: 'f-1', name: 'Família de Guilherme', memberId: 'm-1' } : null,
+      termsAcceptedVersion: 'terms-0.0+privacy-0.0',
+    });
+
+  it('[RF-IDF-AUTH-011] C03 Nova versão dos termos: ao abrir o app, precisa aceitar a nova versão para continuar', async () => {
+    const state = olderTerms(true);
+    await renderAccount('/account/start', state);
+    expect(await screen.findByRole('heading', { name: 'Antes de começar' })).toBeTruthy();
+    expect(screen.queryByTestId('where')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Aceitar e criar conta' }));
+    // Accepted: the version in force is recorded and the person goes on to the family they already have.
+    expect(await where()).toBe('/home');
+    expect(state.acceptedTerms).toBe(CURRENT_TERMS_VERSION);
+    expect(state.account?.termsAcceptedVersion).toBe(CURRENT_TERMS_VERSION);
+  });
+
+  it('[RF-IDF-AUTH-011] C03 Nova versão dos termos: recusar não deixa continuar', async () => {
+    const state = olderTerms(false);
+    const { session } = await renderAccount('/account/start', state);
+    fireEvent.click(await screen.findByRole('button', { name: 'Não aceito' }));
+    expect(await screen.findByText('Conta não criada')).toBeTruthy();
+    expect(session.getSnapshot().status).toBe('anonymous');
+    expect(state.account?.termsAcceptedVersion).toBe('terms-0.0+privacy-0.0');
+  });
+
+  it('[RF-IDF-AUTH-011] C03 com a versão vigente aceita, abrir o app não pede os termos de novo', async () => {
+    await renderAccount('/account/start', createFakeAccountState({ userId: 'u-1', displayName: 'Guilherme Silva', family: null, termsAcceptedVersion: CURRENT_TERMS_VERSION }));
+    expect(await where()).toBe('/family/create');
+  });
+});
+
+describe('RF-IDF-AUTH-009 Login no web-app', () => {
+  it('[RF-IDF-AUTH-009] C03 Mesma regra de destino: depois do login com Google no web-app o destino segue RF-IDF-AUTH-005', async () => {
+    // The web-app sign-in returns to /account/start (shell/tests/app-shell.test.tsx), which routes by GetMyContext.
+    await renderAccount('/account/start', createFakeAccountState(null));
+    expect(await screen.findByRole('heading', { name: 'Antes de começar' })).toBeTruthy();
+    cleanup();
+    await renderAccount('/account/start');
+    expect(await where()).toBe('/family/create');
+    cleanup();
+    await renderAccount('/account/start', withFamily());
+    expect(await where()).toBe('/home');
+  });
+});

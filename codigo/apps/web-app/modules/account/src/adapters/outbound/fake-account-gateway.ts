@@ -30,7 +30,7 @@ export function createFakeAccountGateway(state: FakeAccountState = createFakeAcc
       await wait();
       if (termsVersion !== CURRENT_TERMS_VERSION) fail(422, 'terms-version-outdated');
       state.acceptedTerms = termsVersion;
-      state.account ??= { userId: 'u-new', displayName: 'Pessoa de Teste', family: null };
+      state.account = state.account ? { ...state.account, termsAcceptedVersion: termsVersion } : { userId: 'u-new', displayName: 'Pessoa de Teste', family: null, termsAcceptedVersion: termsVersion };
     },
     async deleteUserAccount() {
       await wait();

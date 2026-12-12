@@ -80,3 +80,70 @@ describe('RF-IDF-CONVITE-008 Gerar novo convite após expirar', () => {
     expect(family(state).invites.filter((i) => i.targetMemberId === 'm-ana3' && i.status === 'open')).toHaveLength(1);
   });
 });
+
+describe('RF-IDF-CONVITE-001 Aviso de dependente e permissão', () => {
+  it('[RF-IDF-CONVITE-001] C04 Aviso ao marcar "É dependente": disclaimer sobre dados de dependentes com link para a Política de Privacidade', async () => {
+    await renderFamily('/family/add');
+    await screen.findByLabelText('Nome');
+    expect(screen.queryByText('Dados de dependentes')).toBeNull();
+    fireEvent.click(screen.getByRole('checkbox', { name: /É dependente/ }));
+    const warning = screen.getByText('Dados de dependentes').closest('[role="region"]') as HTMLElement;
+    expect(warning.textContent).toContain('Você é responsável pelo perfil e pelos dados deste dependente.');
+    expect(within(warning).getByRole('link', { name: 'Política de privacidade' }).getAttribute('href')).toBe('/pt-br/privacy/#dependents');
+    // Unchecking hides it again.
+    fireEvent.click(screen.getByRole('checkbox', { name: /É dependente/ }));
+    expect(screen.queryByText('Dados de dependentes')).toBeNull();
+  });
+
+  it('[RF-IDF-CONVITE-001] C06 Membro sem permissão: a tela Família não mostra "Adicionar"', async () => {
+    await renderFamily('/family', { as: 'u-marina' });
+    const list = await screen.findByRole('list', { name: 'Membros da família' });
+    await waitFor(() => expect(list.textContent).toContain('Marina (você)'));
+    expect(screen.queryByRole('link', { name: /Adicionar membro/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Adicionar/ })).toBeNull();
+  });
+});
+
+describe('RF-IDF-CONVITE-003 Folha de compartilhamento fechada', () => {
+  it('[RF-IDF-CONVITE-003] C02 Folha de compartilhamento fechada sem enviar: Pedro continua Pendente e o convite pode ser compartilhado de novo', async () => {
+    const { createFakeState } = await import('../src/adapters/outbound/fake-family-gateway.ts');
+    const { NOW } = await import('./harness.tsx');
+    const state = createFakeState(() => NOW);
+    const seeded = state.families.get('f-1')!;
+    seeded.members = seeded.members.filter((m) => m.memberId !== 'm-pedro2');
+    seeded.invites = seeded.invites.filter((i) => i.targetMemberId !== 'm-pedro2');
+
+    await renderFamily('/family/add', { state });
+    fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: 'Pedro' } });
+    fireEvent.click(await button(/Compartilhar convite/));
+    const box = await screen.findByRole('dialog');
+    const link = (within(box).getByLabelText('Link do convite') as HTMLInputElement).value;
+    // Closed without copying or choosing where to send.
+    fireEvent.click(within(box).getByRole('button', { name: 'Fechar' }));
+    expect(writeText).not.toHaveBeenCalled();
+    const list = await screen.findByRole('list', { name: 'Membros da família' });
+    await waitFor(() => expect(list.textContent).toContain('Pedro'));
+    const pedro = family(state).members.find((m) => m.displayName === 'Pedro')!;
+    expect(pedro.status).toBe('pending');
+    cleanup();
+
+    // RF-IDF-CONVITE-006: share again gives the same link.
+    await renderFamily(`/family/members/${pedro.memberId}`, { state });
+    fireEvent.click(await button(/Compartilhar convite/));
+    expect((within(await screen.findByRole('dialog')).getByLabelText('Link do convite') as HTMLInputElement).value).toBe(link);
+  });
+});
+
+describe('RF-IDF-CONVITE-007 Link cancelado', () => {
+  it('[RF-IDF-CONVITE-007] C02 Link cancelado aberto depois: mostra "convite indisponível"', async () => {
+    const { state } = await renderFamily('/family/members/m-pedro2');
+    fireEvent.click(await button('Cancelar convite'));
+    fireEvent.click(within(await dialog()).getByRole('button', { name: 'Cancelar convite' }));
+    await waitFor(() => expect(member(state, 'm-pedro2')).toBeUndefined());
+    cleanup();
+    await renderFamily('/invite/token-pedro-0000000000000', { state, signedIn: false });
+    expect(await screen.findByText('Este convite não está mais disponível')).toBeTruthy();
+    expect(screen.queryByText('Pedro')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Entrar com Google e aceitar' })).toBeNull();
+  });
+});
