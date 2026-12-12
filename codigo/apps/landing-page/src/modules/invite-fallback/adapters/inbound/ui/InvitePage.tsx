@@ -1,4 +1,4 @@
-import { Avatar, Banner, Button, EmptyState, ProgressBar, StoreBadge, avatarToneFor } from '@mfp/ui';
+import { Avatar, Banner, BrandLogo, Button, EmptyState, ProgressBar, StoreBadge, avatarToneFor } from '@mfp/ui';
 import { legalHref, localizePath, type SiteLocale } from '@mfp/web-navigation';
 import { useTelemetry } from '@mfp/web-telemetry/react';
 import { useEffect, useState } from 'react';
@@ -48,7 +48,10 @@ export function InvitePage() {
   }, [rawToken, getPreview, telemetry, attempt]);
 
   return (
-    <section className="lp-section lp-wrap lp-invite" aria-live="polite" aria-busy={view.state === 'loading'}>
+    <section className="lp-invite" aria-live="polite" aria-busy={view.state === 'loading'}>
+      <div className="lp-invite__brand">
+        <BrandLogo />
+      </div>
       {view.state === 'loading' ? (
         <>
           <h1 className="mfp-text-h1">{t.pageTitle}</h1>
@@ -107,7 +110,7 @@ function ValidInvite({ preview, token, t, platform, storeListings }: ValidInvite
   const plan = planInvite(platform, storeListings, token);
   const lead = preview.invitedName ? t.leadNamed(preview.invitedName) : null;
   return (
-    <div className="mfp-stack">
+    <>
       <div className="lp-invite__hero">
         <span className="mfp-avatar-stack" aria-hidden="true">
           <Avatar name={preview.inviterFirstName} size="xl" tone={avatarToneFor(preview.inviterFirstName)} />
@@ -136,7 +139,7 @@ function ValidInvite({ preview, token, t, platform, storeListings }: ValidInvite
         </a>
       </div>
       <Banner tone="info">{plan.openOnPhoneHint ? t.openOnPhone : t.installedHint}</Banner>
-    </div>
+    </>
   );
 }
 

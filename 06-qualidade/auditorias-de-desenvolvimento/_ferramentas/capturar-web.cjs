@@ -12,7 +12,7 @@
 // Na `config.json` do módulo: `web.base` (endereço padrão, ex.: a landing em http://localhost:3300) e
 // `web.pagina_inteira` (captura a página inteira, não só a primeira tela: páginas longas como a landing).
 // No roteiro, por item: `web.cookies` = "recusar" (padrão: fecha o aviso), "aceitar" ou "manter" (o aviso é o estado
-// capturado); `web.idioma` = idioma do navegador (padrão pt-BR; ex.: en-US, ou pt-BR numa página en-US para a sugestão de idioma).
+// capturado); `web.flags` = flags somadas ao /config.json só nesta captura; `web.userAgent` = navegador simulado (ex.: celular Android, para a página que muda por aparelho); `web.idioma` = idioma do navegador (padrão pt-BR; ex.: en-US, ou pt-BR numa página en-US para a sugestão de idioma).
 // Passos: clicar, preencher, marcar, esperar, tecla, pausa, ir; `capturar` marca onde a imagem é tirada num fluxo com vídeo.
 // Precisa do pacote `playwright` resolvível (global, NODE_PATH ou `pnpm dlx`). Dados sempre sintéticos.
 'use strict';
@@ -100,9 +100,17 @@ async function fecharCookies(page, modo = 'recusar') {
       const ctx = await browser.newContext({
         viewport: { width: w, height: h }, locale: web.idioma || 'pt-BR', colorScheme: o.tema === 'escuro' ? 'dark' : 'light',
         permissions: ['clipboard-read', 'clipboard-write'],
+        ...(web.userAgent ? { userAgent: web.userAgent, isMobile: tam === 'compact', hasTouch: tam === 'compact' } : {}),
         ...(c.video ? { recordVideo: { dir: tmpVideo, size: { width: w, height: h } } } : {}),
       });
       const page = await ctx.newPage();
+      if (web.flags) {
+        // Flags of this capture only (e.g. a store listing): merged into the runtime config the page reads.
+        await page.route('**/config.json', async (route) => {
+          const r = await route.fetch(); const cfg = await r.json();
+          await route.fulfill({ response: r, json: { ...cfg, flags: { ...(cfg.flags || {}), ...web.flags } } });
+        });
+      }
       const nome = `web-${c.id}-${tam}${o.tema === 'escuro' ? '-escuro' : ''}`;
       try {
         await page.goto(base.replace(/\/$/, '') + '/' + (web.rota || '').replace(/^\//, ''), { waitUntil: 'networkidle' });

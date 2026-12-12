@@ -247,7 +247,10 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
     let r = null, protoPng = null, modo = null;
     for (const md of modos) {
     const tela_app = md.tela_app;
-    const chave = `${tela}-${estado || 'padrao'}-${tamanho}-${tema}${nav ? `-nav${nav.prototipo}` : ''}${tela_app ? `-${tela_app.join('x')}` : ''}`;
+    // `prototipo_ocultar` (no item do roteiro): seletores de anotações do protótipo que não são a tela (ex.: a nota de
+    // que o selo da loja é um marcador). Ficam ocultas só na imagem do protótipo; a lista fica declarada no roteiro.
+    const ocultar = (item.prototipo_ocultar || []).join(',');
+    const chave = `${tela}-${estado || 'padrao'}-${tamanho}-${tema}${nav ? `-nav${nav.prototipo}` : ''}${tela_app ? `-${tela_app.join('x')}` : ''}${ocultar ? `-${item.id}` : ''}`;
     const pPng = path.join(saida, `proto-${chave}.png`);
     if (!cacheProto.has(chave)) {
       const protoPng = pPng;
@@ -260,6 +263,8 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
       await page.goto(url.pathToFileURL(proto).href + '?' + q.toString(), { waitUntil: 'load' });
       // Captura do aparelho: a moldura do protótipo toma a largura lógica do aparelho e a altura da área do app.
       if (tela_app) await page.addStyleTag({ content: `.proto--adaptive[data-size] { --proto-w: ${tela_app[0]}px !important; --proto-h: ${tela_app[1]}px !important; }` });
+      // A barra do navegador simulada (proto-browser-bar) é a moldura do navegador, não a página: fica fora, como o proto-dock.
+      await page.addStyleTag({ content: `.proto-browser-bar${ocultar ? ',' + ocultar : ''} { display: none !important; }` });
       await page.waitForTimeout(600);
       const el = page.locator('.proto-screen').first();
       if (await el.count()) {

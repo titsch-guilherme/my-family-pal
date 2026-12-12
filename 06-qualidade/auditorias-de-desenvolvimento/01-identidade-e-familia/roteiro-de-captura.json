@@ -777,6 +777,42 @@
           "large"
         ]
       }
+    },
+    {
+      "id": "convite-web",
+      "tela": "ConviteWeb",
+      "estado": "android",
+      "rfs": [
+        "RF-IDF-CONVITE-004"
+      ],
+      "criterios": [],
+      "descricao": "Link de convite aberto no celular sem o app: a página do convite na landing (adaptadores simulados: convite de Guilherme para Pedro)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "ir": "http://localhost:3300/invite/token-pedro-0000000000000"
+          },
+          {
+            "pausa": 800
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ],
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+        "flags": {
+          "landing.store.googlePlay": "https://play.google.com/store/apps/details?id=com.myfamilypal.app.dev"
+        }
+      },
+      "como_chegar": "Abrir o link do convite no navegador, sem o app instalado",
+      "prototipo_ocultar": [
+        ".proto-store-badge + p.mfp-text-caption"
+      ]
     }
   ]
 }

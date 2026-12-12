@@ -3,6 +3,7 @@ import { createCookieConsentStore } from '@mfp/web-consent';
 import { parseRuntimeConfig, type RuntimeConfig } from '@mfp/web-config';
 import { createFetchHttpClient, type HttpClient } from '@mfp/web-networking';
 import { createConsoleTelemetry, noopTelemetry, type Telemetry } from '@mfp/web-telemetry';
+import { createFakeInvitePreviewGateway, createHttpInvitePreviewGateway, type InvitePreviewGateway } from '../modules/invite-fallback/index.ts';
 import { createFakeWaitlistGateway, createHttpWaitlistGateway, type WaitlistGateway } from '../modules/waitlist/index.ts';
 import { analyticsFor, deferredAnalytics } from './analytics.ts';
 import { settingsFromConfig, type LandingSettings } from './settings.ts';
@@ -17,6 +18,8 @@ export interface LandingRuntime {
   readonly consentStore: ConsentStore;
   readonly analytics: Analytics;
   readonly waitlist: WaitlistGateway;
+  /** QRY-GetInvitePreview; the fake with `dev.fakeAdapters`. Absent (pre-render, tests): HTTP over `http`. */
+  readonly invitePreview?: InvitePreviewGateway;
 }
 
 async function loadConfig(fetchImpl: typeof fetch): Promise<RuntimeConfig | null> {
@@ -31,6 +34,11 @@ async function loadConfig(fetchImpl: typeof fetch): Promise<RuntimeConfig | null
 /** Local token that confirms with the fake gateway (`/waitlist/confirm#t=local-confirm-token-0001`). */
 export const FAKE_CONFIRM_TOKEN = 'local-confirm-token-0001';
 
+/** Local invite of the canonical sample data (Guilherme invited Pedro), valid with the fake gateway (`/invite/<token>`). */
+export const FAKE_INVITE_TOKEN = 'token-pedro-0000000000000';
+const fakeInvites = createFakeInvitePreviewGateway({ preview: { state: 'valid', familyName: 'Família de Guilherme', inviterFirstName: 'Guilherme', invitedName: 'Pedro' } });
+const unavailable = createFakeInvitePreviewGateway();
+
 /**
  * A landing não tem sessão nem React Query: só HTTP anônimo (QRY-GetInvitePreview, CMD-*Waitlist*), telemetria e
  * consentimento. Config de runtime (`/config.json`, gerado por ambiente) é lida no cliente depois da hidratação.
@@ -42,9 +50,13 @@ export function createLandingRuntime(fetchImpl: typeof fetch = (...args) => fetc
   const http: HttpClient = { request: async (request) => (await httpReady).request(request) } as HttpClient;
   const telemetryReady = config.then((c) => (c?.telemetry.sink === 'console' ? createConsoleTelemetry() : noopTelemetry));
   const waitlistReady = settings.then((s) => (s.fakeAdapters ? createFakeWaitlistGateway({ validTokens: [FAKE_CONFIRM_TOKEN] }) : createHttpWaitlistGateway(http)));
+  const inviteReady = settings.then((s): InvitePreviewGateway =>
+    s.fakeAdapters ? { getPreview: (token) => (token === FAKE_INVITE_TOKEN ? fakeInvites : unavailable).getPreview(token) } : createHttpInvitePreviewGateway(http),
+  );
   return {
     http,
     settings,
+    invitePreview: { getPreview: async (token) => (await inviteReady).getPreview(token) },
     consentStore: createCookieConsentStore(document, { secure: window.location.protocol === 'https:' }),
     analytics: deferredAnalytics(settings.then(analyticsFor)),
     waitlist: {

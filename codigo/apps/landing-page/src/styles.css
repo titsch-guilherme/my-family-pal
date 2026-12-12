@@ -261,13 +261,16 @@ body { background: var(--mfp-bg-app); }
 .lp-legal-draft { max-width: 68ch; }
 .lp-hidden { display: none; }
 
-/* Invite without the app (screen ConviteWeb): avatars beside the text from medium up, legal links at the end. */
-.lp-invite { display: flex; flex-direction: column; gap: var(--mfp-space-6); max-width: calc(560px + 2 * var(--mfp-layout-margin-medium)); }
-.lp-invite__hero { display: grid; gap: var(--mfp-space-4); justify-items: start; }
+/* Invite without the app (screen ConviteWeb): entry page with the brand art beside it from 840 up, legal links at the end. */
+.lp-invite-host { min-height: 100vh; min-height: 100dvh; }
+.lp-invite-entry .mfp-entry__pane { justify-content: flex-start; padding: 28px var(--mfp-space-6); }
+@media (min-width: 600px) { .lp-invite-entry .mfp-entry__pane { justify-content: center; } }
+.lp-invite { flex: 1; display: flex; flex-direction: column; gap: var(--mfp-space-6); }
+.lp-invite__brand { display: flex; justify-content: center; }
+.lp-invite__hero { display: flex; flex-direction: column; gap: var(--mfp-space-4); text-align: center; }
+.lp-invite__hero .mfp-avatar-stack { align-self: center; }
 .lp-invite__hero h1 { margin: 6px 0 0; }
 .lp-invite__hero p { margin: 0; }
 .lp-invite__hero .mfp-text-body { margin-top: 10px; }
-.lp-invite__legal { text-align: center; line-height: 1.5; margin: 0; }
-@media (min-width: 600px) {
-  .lp-invite__hero { grid-template-columns: auto 1fr; align-items: center; }
-}
+.lp-invite .mfp-store-badge { display: flex; justify-content: center; min-height: 54px; }
+.lp-invite__legal { text-align: center; line-height: 1.5; margin: auto 0 0; }
