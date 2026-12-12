@@ -316,6 +316,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             }),
             SessionCase(listOf("RF-SAU-EXECUCAO-004"), "execucao-treino-segundo-plano", ::notifications),
             SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-na-hora", session({ openPicker(swap = true) }) { afterFirstPulloverSet() }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-busca", session({ openPicker(swap = true); searchOther(); search("supino") }) { afterFirstPulloverSet() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-adicionar-na-hora", session({ openPicker(swap = false); search("encolhimento") }) { afterFirstPulloverSet() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-001"), "execucao-treino-livre", session {
                 val s = start(workoutId = null)

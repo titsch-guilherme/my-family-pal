@@ -546,7 +546,7 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             val all = catalog?.exercises.orEmpty()
             val inWorkout = s.exercises.map { it.item.exerciseId }.toSet()
             val current = e?.let { x -> all.firstOrNull { it.id == x.item.exerciseId } }
-            val body = if (o.swap) stringResource(R.string.session_swap_today_help) + ". " + stringResource(R.string.workouts_swap_help)
+            val body = if (o.swap) stringResource(R.string.session_swap_sheet_help)
             else stringResource(R.string.session_add_after_help, e?.item?.name.orEmpty())
             Text(body, color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp))
             val list = if (o.searching) {

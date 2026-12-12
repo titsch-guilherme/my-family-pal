@@ -79,14 +79,12 @@ internal fun elapsed(from: Instant, to: Instant): String {
 /** "00:58": the rest count. */
 internal fun restClock(seconds: Int): String = "%02d:%02d".format(seconds / 60, seconds % 60)
 
-/** "terça, 8 de dezembro". */
+/** "terça-feira, 8 de dezembro": the language's long date with the weekday (r11, decision 3). */
 @Composable
 internal fun weekdayDate(date: LocalDate): String {
     val locale = appLocale()
-    val text = DateFormat.getInstanceForSkeleton("EEEEdMMMM", locale).apply { timeZone = android.icu.util.TimeZone.GMT_ZONE }
+    return DateFormat.getInstanceForSkeleton("EEEEdMMMM", locale).apply { timeZone = android.icu.util.TimeZone.GMT_ZONE }
         .format(Date.from(date.atStartOfDay(ZoneId.of("UTC")).toInstant()))
-    // The prototypes write the weekday as spoken ("terça, 8 de dezembro"); ICU's wide form is "terça-feira".
-    return if (locale.language == "pt") text.replace("-feira", "") else text
 }
 
 /** "19:10". */
