@@ -300,6 +300,8 @@ public final class ProgressModel: GoalsActionModel {
     public var suggestionDismissed = false
     /// Ponto em foco no gráfico (dica com valor e data), registro em exclusão e a lista completa aberta.
     public var focus: Int?
+    /// Folha de ações do objetivo de um dependente, aberta sobre o progresso.
+    public var actionsFor: Goal?
     public var deleting: ProgressEntry?
     public var showAllEntries = false
 

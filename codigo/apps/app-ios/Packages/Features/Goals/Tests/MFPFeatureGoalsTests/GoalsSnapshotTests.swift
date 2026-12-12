@@ -112,16 +112,16 @@ import UIKit
             $0.measureId = "circumference-waist"
             $0.step = .values
             $0.initialText = "90,5"
-            $0.targetText = "88"
+            $0.targetText = "86"
             $0.deadline = Day(2027, 2, 28)
-            $0.title = "Cintura em 88 cm"
+            $0.title = "Reduzir a cintura para 86 cm"
         }
         try await gravarFormulario("objetivos-criar-valores", m)
     }
 
     @Test("[RF-SAU-OBJETIVO-002] objetivos-criado")
     func objetivosCriado() async throws {
-        try await gravarLista("objetivos-criado", await lista(World(), flash: .goalCreated("Cintura em 88 cm")))
+        try await gravarLista("objetivos-criado", await lista(World(), flash: .goalCreated("Reduzir a cintura para 86 cm")))
     }
 
     @Test("[RF-SAU-OBJETIVO-005] objetivos-alvo-atingido")
@@ -156,13 +156,10 @@ import UIKit
 
     @Test("[RF-SAU-OBJETIVO-006] objetivos-excluir-simples")
     func objetivosExcluirSimples() async throws {
-        // O protótipo mostra a cintura com andamento na lista e "só o registro de partida" no diálogo; aqui o objetivo
-        // acabou de ser criado (só a partida), que é o caso da confirmação simples (RF-SAU-OBJETIVO-006 C02).
-        let w = World(seed: .waistWithoutGoal)
-        _ = try await w.useCases.createGoal(try await w.load(), GoalDraft(memberId: F.guilherme, type: .bodyMeasure, measure: .catalog("circumference-waist"),
-                                                  unit: "cm", initialValue: 90.5, targetValue: 88, deadline: Day(2027, 2, 28), title: "Cintura em 88 cm"))
+        // A cintura só tem o registro de partida: confirmação simples (RF-SAU-OBJETIVO-006 C02).
+        let w = World()
         let m = await lista(w)
-        m.deleting = try #require(m.data?.goals.first { $0.title == "Cintura em 88 cm" })
+        m.deleting = try await w.goal(F.waistGoal)
         try await gravarLista("objetivos-excluir-simples", m)
     }
 
@@ -227,7 +224,7 @@ import UIKit
         let m = await progresso(World(), .goal(F.weightGoal)) {
             $0.openNew()
             $0.form?.valueText = "0"
-            $0.form?.date = World.today.adding(days: 1)
+            $0.form?.date = World.today.adding(days: 3)
         }
         try await gravarProgresso("progresso-erro", m)
     }
@@ -268,6 +265,13 @@ import UIKit
     @Test("[RF-SAU-PROGRESSO-006] progresso-dependente-conta")
     func progressoDependenteConta() async throws {
         try await gravarProgresso("progresso-dependente-conta", await progresso(World(viewer: F.theo), .goal(F.theoGoal), member: F.theo))
+    }
+
+    @Test("[RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-007] progresso-acoes-dependente")
+    func progressoAcoesDependente() async throws {
+        let m = await progresso(World(), .goal(F.theoGoal), member: F.theo) { $0.actionsFor = $0.goal }
+        #expect(m.actionsFor != nil)
+        try await gravarProgresso("progresso-acoes-dependente", m)
     }
 
     // MARK: Avaliação corporal

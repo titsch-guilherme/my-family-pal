@@ -101,36 +101,16 @@ public struct GoalsListView: View {
     // MARK: Folha e diálogos
 
     private func actionsSheet(_ g: Goal) -> some View {
-        MfpContainedSheet(g.title, onDismiss: { model.actionsFor = nil }) {
-            VStack(spacing: MfpSpace.s2) {
-                sheetItem(T.goalsActionEdit) { model.actionsFor = nil; onEdit(g) }
-                if g.status == .active {
-                    sheetItem(T.goalsComplete) { model.actionsFor = nil; Task { _ = await model.complete(g) } }
-                    sheetItem(T.goalsArchive, meta: T.goalsArchiveHelp) { model.actionsFor = nil; Task { _ = await model.archive(g) } }
-                } else {
-                    sheetItem(T.goalsTabActive) { model.actionsFor = nil; Task { _ = await model.reactivate(g) } }
-                }
-                sheetItem(T.commonDelete, danger: true) { model.actionsFor = nil; model.deleteAck = false; model.deleting = g }
+        GoalActionsSheet(goal: g, onClose: { model.actionsFor = nil }) { action in
+            model.actionsFor = nil
+            switch action {
+            case .edit: onEdit(g)
+            case .complete: Task { _ = await model.complete(g) }
+            case .archive: Task { _ = await model.archive(g) }
+            case .reactivate: Task { _ = await model.reactivate(g) }
+            case .delete: model.deleteAck = false; model.deleting = g
             }
-            .padding(.horizontal, MfpSpace.s5)
-            .padding(.top, MfpSpace.s2)
         }
-    }
-
-    private func sheetItem(_ title: String, meta: String? = nil, danger: Bool = false, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary)
-                if let meta { Text(meta).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
-            }
-            .frame(maxWidth: .infinity, minHeight: meta == nil ? 44 : 44, alignment: .leading)
-            .padding(.horizontal, 15).padding(.vertical, 11)
-            .frame(minHeight: 64)
-            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
-            .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
-            .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
     }
 
     private func reachedDialog(_ g: Goal) -> some View {

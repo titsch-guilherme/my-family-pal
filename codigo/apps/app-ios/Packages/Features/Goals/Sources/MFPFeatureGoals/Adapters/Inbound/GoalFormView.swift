@@ -49,7 +49,11 @@ public struct GoalFormView: View {
         let value = GFmt.plain(target, model.unit)
         switch model.type {
         case .bodyWeight: return T.goalsDefaultNameReach(value)
-        case .bodyMeasure, .performance: return model.measure.map { T.goalsDefaultNameMeasure(GFmt.measureName($0), value) } ?? ""
+        case .bodyMeasure:
+            guard let m = model.measure else { return "" }
+            let increase = (model.initialValue ?? target) < target
+            return increase ? T.goalsDefaultNameMeasureIncrease(GFmt.measurePhrase(m), value) : T.goalsDefaultNameMeasure(GFmt.measurePhrase(m), value)
+        case .performance: return model.measure.map { T.goalsDefaultNameMeasure(GFmt.measureName($0), value) } ?? ""
         case nil: return ""
         }
     }
@@ -111,7 +115,7 @@ public struct GoalFormView: View {
     }
 
     private func measureOption(_ m: Measure) -> some View {
-        option(m.name(portuguese: T.portuguese), description(m), selected: model.measureId == m.id) { model.measureId = m.id }
+        option(GFmt.longName(.catalog(m.id)), description(m), selected: model.measureId == m.id) { model.measureId = m.id }
     }
 
     @ViewBuilder private var valuesStep: some View {

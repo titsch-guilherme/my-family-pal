@@ -110,12 +110,19 @@ public struct ProgressDetailView: View {
     let onBack: () -> Void
     let onMore: (Goal) -> Void
     let onCreateGoal: (MeasureKey) -> Void
+    let onGoalAction: (GoalAction, Goal) -> Void
     @State private var snackbar = MfpSnackbarCenter()
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     public init(model: ProgressModel, sectionNav: AnyView, onBack: @escaping () -> Void = {}, onMore: @escaping (Goal) -> Void = { _ in },
                 onCreateGoal: @escaping (MeasureKey) -> Void = { _ in }) {
+        self.init(model: model, sectionNav: sectionNav, onBack: onBack, onMore: onMore, onCreateGoal: onCreateGoal, onGoalAction: { _, _ in })
+    }
+
+    init(model: ProgressModel, sectionNav: AnyView, onBack: @escaping () -> Void, onMore: @escaping (Goal) -> Void,
+         onCreateGoal: @escaping (MeasureKey) -> Void, onGoalAction: @escaping (GoalAction, Goal) -> Void) {
         self.model = model; self.sectionNav = sectionNav; self.onBack = onBack; self.onMore = onMore; self.onCreateGoal = onCreateGoal
+        self.onGoalAction = onGoalAction
         let center = MfpSnackbarCenter()
         if let f = model.session.flash { center.show(MfpSnackbarMessage(flashText(f))); model.session.flash = nil }
         _snackbar = State(initialValue: center)
@@ -140,11 +147,16 @@ public struct ProgressDetailView: View {
     public var body: some View {
         GeometryReader { geo in
             HealthPage(title: title, overline: overline, onBack: onBack,
-                       onMore: model.goal.flatMap { g in data?.member.kind == .adult && data?.canManage == true ? { onMore(g) } : nil },
+                       onMore: model.goal.flatMap { g in
+                           guard data?.canManage == true else { return nil }
+                           // Adulto: a folha de ações da lista; dependente: a folha sobre o próprio progresso.
+                           return data?.member.kind == .adult ? { onMore(g) } : { model.actionsFor = g }
+                       },
                        sectionNav: sectionNav, data: data, select: { id in Task { await model.select(member: id) } }) {
                 if let d = data { content(d, wide: geo.size.width >= 840) }
             } dock: {
-                if data?.canManage ?? false { GoalsDock(recordTitle) { model.openNew() } }
+                // Com o diálogo de exclusão aberto a tela não mostra o dock (como no protótipo).
+                if data?.canManage ?? false, model.deleting == nil { GoalsDock(recordTitle) { model.openNew() } }
             }
         }
         .mfpDialog(isPresented: Binding(get: { model.form != nil }, set: { if !$0 { model.form = nil } })) { formSheet }
@@ -153,6 +165,9 @@ public struct ProgressDetailView: View {
         .onChange(of: model.session.flash) { _, f in show(f) }
         .onAppear { show(model.session.flash) }
         .mfpDialog(item: $model.deleting) { e in deleteDialog(e) }
+        .mfpDialog(item: $model.actionsFor) { g in
+            GoalActionsSheet(goal: g, onClose: { model.actionsFor = nil }) { action in model.actionsFor = nil; onGoalAction(action, g) }
+        }
     }
 
     private func show(_ f: GoalsFlashEvent?) {
@@ -207,7 +222,8 @@ public struct ProgressDetailView: View {
                 .init(T.progressCurrent, value: GFmt.entry(g.currentValue, g.measure, unit)),
                 .init(T.goalsTarget, value: GFmt.plain(g.targetValue, unit)),
                 .init(T.progressRemaining, value: GFmt.plain(g.remaining, unit)),
-                .init(T.goalsDeadline, value: g.deadline.map(GFmt.day) ?? T.goalsNoDeadline),
+                .init(T.goalsDeadline, value: g.deadline.map(GFmt.day) ?? T.goalsNoDeadline,
+                      meta: g.deadline.map { T.goalsDaysLeft(GoalRules.daysLeft($0, today: d.today)) }),
             ])
         } else if let cur = model.current {
             let first = model.history.last
@@ -289,7 +305,9 @@ public struct ProgressDetailView: View {
         }()
         MfpProgressChart(title: measureName, trailing: periodLabel(points), values: values, xLabels: xLabels(points),
                          yLabels: ys.map { GFmt.fixed($0, digits) }, yRange: range, target: target,
-                         targetLabel: target.map { T.progressTargetLine(GFmt.entry($0, measure, unit)) }, label: label)
+                         targetLabel: target.map { T.progressTargetLine(GFmt.entry($0, measure, unit)) }, label: label,
+                         focus: model.focus, focusValue: model.focus.flatMap { points.indices.contains($0) ? GFmt.entry(points[$0].value, measure, unit) : nil },
+                         focusCaption: model.focus.flatMap { points.indices.contains($0) ? GFmt.day(points[$0].date) : nil })
     }
 
     private var table: some View {
@@ -344,7 +362,7 @@ public struct ProgressDetailView: View {
             let entry = f.entry
             let initial = entry?.isGoalInitial == true
             let title = entry.map { initial ? T.progressStartEntryTitle(GFmt.day($0.date)) : T.progressEntryTitle(GFmt.day($0.date)) } ?? recordTitle
-            MfpContainedSheet(title, onDismiss: { model.form = nil }) {
+            MfpContainedSheet(title, closeLabel: T.commonClose, onDismiss: { model.form = nil }) {
                 VStack(alignment: .leading, spacing: MfpSpace.s4) {
                     if let e = entry {
                         if initial {
@@ -361,7 +379,7 @@ public struct ProgressDetailView: View {
                              error: model.valueInvalid ? T.progressErrorPositive : nil, kind: .decimal, unit: model.unit)
                     DateFieldRow(label: T.progressDate, day: Binding(get: { model.form?.date }, set: { if let d = $0 { model.form?.date = d } }),
                                  error: model.dateInFuture ? T.progressErrorFutureDate : nil)
-                    if !initial && !(model.valueInvalid || model.dateInFuture) {
+                    if !initial {
                         MfpField(T.healthNote, text: Binding(get: { model.form?.note ?? "" }, set: { model.form?.note = $0 }),
                                  placeholder: entry == nil ? T.progressNotePlaceholder : nil, optionalLabel: T.commonOptional,
                                  maxLength: ProgressRules.noteMaxLength)
@@ -374,7 +392,7 @@ public struct ProgressDetailView: View {
                         }
                         // `sx-dock` na folha: largura toda no celular; a partir de 600 pt, no fim com no mínimo 280 pt.
                         if sizeClass == .regular { Spacer(minLength: 0) }
-                        MfpButton(T.commonSave, busy: model.busy, large: true) { Task { _ = await model.saveForm() } }
+                        MfpButton(entry == nil ? T.progressSaveEntry : T.commonSave, busy: model.busy, large: true) { Task { _ = await model.saveForm() } }
                             .frame(width: sizeClass == .regular ? 280 : nil)
                             .disabled(!model.canSave)
                     }

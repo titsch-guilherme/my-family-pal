@@ -52,8 +52,28 @@ enum GFmt {
         }
     }
 
+    /// Medida em minúsculas para o nome sugerido do objetivo; em pt-BR com o artigo definido ("a cintura", "o braço
+    /// contraído direito"). O catálogo de medidas não traz o gênero: o artigo sai da primeira palavra (terminada em "a",
+    /// feminino; em "s", plural).
+    static func measurePhrase(_ m: MeasureKey) -> String {
+        let name = longName(m).lowercased()
+        guard T.portuguese, m.measureId != nil, let first = name.split(separator: " ").first else { return name }
+        let fem = first.hasSuffix("a") || first.hasSuffix("as"), plural = first.hasSuffix("s")
+        return "\(fem ? "a" : "o")\(plural ? "s" : "") \(name)"
+    }
+
     /// Nome longo da dobra ("Dobra peitoral"); as demais medidas como no catálogo.
     static func longName(_ m: MeasureKey) -> String {
+        switch m.measureId {
+        case "skinfold-chest": return T.progressSkinfoldChest
+        case "skinfold-midaxillary": return T.progressSkinfoldMidaxillary
+        case "skinfold-triceps": return T.progressSkinfoldTriceps
+        case "skinfold-subscapular": return T.progressSkinfoldSubscapular
+        case "skinfold-abdominal": return T.progressSkinfoldAbdominal
+        case "skinfold-suprailiac": return T.progressSkinfoldSuprailiac
+        case "skinfold-thigh": return T.progressSkinfoldThigh
+        default: break
+        }
         if let id = m.measureId, let c = catalog.measure(id), c.group == .skinfold {
             return T.progressSkinfoldName(c.name(portuguese: T.portuguese).lowercased())
         }
@@ -425,5 +445,50 @@ struct DateFieldRow: View {
             }
             if let error { MfpFieldMessage(error, error: true) }
         }
+    }
+}
+
+// MARK: - Folha de ações do objetivo
+
+enum GoalAction { case edit, complete, archive, reactivate, delete }
+
+/// Folha "Mais ações" do objetivo (RF-SAU-OBJETIVO-004/-006): título com Fechar; Editar nome, alvo ou prazo; Concluir e
+/// Arquivar (ativo) ou Reativar; Excluir. Itens `mfp-list-item` em cartão (64 pt, 700 16, meta 13).
+struct GoalActionsSheet: View {
+    let goal: Goal
+    let onClose: () -> Void
+    let onAction: (GoalAction) -> Void
+    var body: some View {
+        MfpContainedSheet(goal.title, closeLabel: T.commonClose, onDismiss: onClose) {
+            VStack(spacing: MfpSpace.s2) {
+                item(T.goalsActionEdit) { onAction(.edit) }
+                if goal.status == .active {
+                    item(T.goalsComplete) { onAction(.complete) }
+                    item(T.goalsArchive, meta: T.goalsArchiveHelp) { onAction(.archive) }
+                } else {
+                    item(T.goalsTabActive) { onAction(.reactivate) }
+                }
+                item(T.commonDelete, danger: true) { onAction(.delete) }
+            }
+            .padding(.horizontal, MfpSpace.s5)
+            .padding(.top, MfpSpace.s2)
+        }
+    }
+
+    private func item(_ title: String, meta: String? = nil, danger: Bool = false, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary)
+                if let meta { Text(meta).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
+            }
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            // mfp-list-item: 10/14 + borda; o __leading do protótipo não tem largura, mas o gap de 12 fica.
+            .padding(.leading, 27).padding(.trailing, 15).padding(.vertical, 11)
+            .frame(minHeight: 64)
+            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+            .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
     }
 }

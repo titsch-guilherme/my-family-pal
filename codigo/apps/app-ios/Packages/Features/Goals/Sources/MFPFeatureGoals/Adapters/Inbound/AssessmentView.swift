@@ -143,10 +143,38 @@ public struct AssessmentView: View {
                           variant: .text) { model.showMore = true }
             }
         } else {
+            if model.choice == AssessmentModel.free { measureChips }
             FieldsGrid { ForEach(model.measureIds, id: \.self) { field($0) } }
         }
         DateFieldRow(label: T.assessmentDate, day: Binding(get: { model.date }, set: { if let d = $0 { model.date = d } }),
                      error: model.issues.contains(.futureDate) ? T.progressErrorFutureDate : nil)
+    }
+
+    /// Medidas da avaliação livre: chips das mais usadas (ou de todas, com "Ver as N medidas").
+    static let featuredMeasures = [MeasureCatalog.bodyWeight, "circumference-waist", "circumference-hips", "circumference-arm-relaxed-right",
+                                   "circumference-thigh-right", "circumference-calf-right"]
+    @State private var allMeasures = false
+
+    private var measureChips: some View {
+        let all = catalog.measures.filter { $0.group != .skinfold || !dependent }.map(\.id)
+        let shown = allMeasures ? all : Self.featuredMeasures.filter { id in all.contains(id) }
+        return VStack(alignment: .leading, spacing: 10) {
+            Text(T.assessmentMeasuresLabel).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
+            MfpCluster(spacing: MfpSpace.s2) {
+                ForEach(shown, id: \.self) { id in
+                    let on = model.freeMeasures.contains(id)
+                    MfpChip(GFmt.longName(.catalog(id)), selected: on) {
+                        if on { model.freeMeasures.removeAll { $0 == id } } else { model.freeMeasures.append(id) }
+                    }
+                }
+            }
+            if !allMeasures {
+                // mfp-button--text --sm, no início da linha (align-self: flex-start).
+                MfpButton(T.goalsViewAllMeasures(catalog.measures.count), variant: .text, size: .small, fullWidth: false) { allMeasures = true }
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(T.assessmentMeasuresLabel)
     }
 
     @ViewBuilder private var profileStep: some View {
