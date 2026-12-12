@@ -5887,6 +5887,82 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-convite-web-indisponivel-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConviteWeb",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Link de convite expirado, usado ou inexistente: a mesma resposta para todos os casos (RN-IDF-CONVITE-015)",
+      "roteiro": "convite-web-indisponivel",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "9c26f5e3",
+      "capturado_em": "2026-12-11T19:36:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-convite-web-indisponivel-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConviteWeb",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-004"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Link de convite expirado, usado ou inexistente: a mesma resposta para todos os casos (RN-IDF-CONVITE-015)",
+      "roteiro": "convite-web-indisponivel",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "9c26f5e3",
+      "capturado_em": "2026-12-11T19:36:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-convite-web-ios-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConviteWeb",
+      "estado": "ios",
+      "rfs": [
+        "RF-IDF-CONVITE-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Link de convite aberto no iPhone sem o app: a página do convite com o selo da App Store (adaptadores simulados)",
+      "roteiro": "convite-web-ios",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "9c26f5e3",
+      "capturado_em": "2026-12-11T19:35:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-convite-web-ios-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ConviteWeb",
+      "estado": "ios",
+      "rfs": [
+        "RF-IDF-CONVITE-004"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Link de convite aberto no iPhone sem o app: a página do convite com o selo da App Store (adaptadores simulados)",
+      "roteiro": "convite-web-ios",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "9c26f5e3",
+      "capturado_em": "2026-12-11T19:35:58",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-convite-web-large.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -7004,5 +7080,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-11T19:34:44"
+  "atualizado": "2026-12-11T19:36:34"
 }

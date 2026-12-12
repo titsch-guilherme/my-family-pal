@@ -272,5 +272,6 @@ body { background: var(--mfp-bg-app); }
 .lp-invite__hero h1 { margin: 6px 0 0; }
 .lp-invite__hero p { margin: 0; }
 .lp-invite__hero .mfp-text-body { margin-top: 10px; }
+.lp-invite .mfp-empty-state { padding: var(--mfp-space-8) 0; }
 .lp-invite .mfp-store-badge { display: flex; justify-content: center; min-height: 54px; }
 .lp-invite__legal { text-align: center; line-height: 1.5; margin: auto 0 0; }

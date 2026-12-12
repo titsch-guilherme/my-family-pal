@@ -813,6 +813,75 @@
       "prototipo_ocultar": [
         ".proto-store-badge + p.mfp-text-caption"
       ]
+    },
+    {
+      "id": "convite-web-ios",
+      "tela": "ConviteWeb",
+      "estado": "ios",
+      "rfs": [
+        "RF-IDF-CONVITE-004"
+      ],
+      "criterios": [],
+      "descricao": "Link de convite aberto no iPhone sem o app: a página do convite com o selo da App Store (adaptadores simulados)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "ir": "http://localhost:3300/invite/token-pedro-0000000000000"
+          },
+          {
+            "pausa": 800
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ],
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+        "flags": {
+          "landing.store.appStore": "https://apps.apple.com/app/id0000000000"
+        }
+      },
+      "como_chegar": "Abrir o link do convite no navegador, sem o app instalado",
+      "prototipo_ocultar": [
+        ".proto-store-badge + p.mfp-text-caption"
+      ]
+    },
+    {
+      "id": "convite-web-indisponivel",
+      "tela": "ConviteWeb",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-004"
+      ],
+      "criterios": [],
+      "descricao": "Link de convite expirado, usado ou inexistente: a mesma resposta para todos os casos (RN-IDF-CONVITE-015)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "ir": "http://localhost:3300/invite/token-vencido-000000000000"
+          },
+          {
+            "pausa": 800
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ],
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+        "flags": {
+          "landing.store.googlePlay": "https://play.google.com/store/apps/details?id=com.myfamilypal.app.dev"
+        }
+      },
+      "como_chegar": "Abrir o link do convite no navegador, sem o app instalado"
     }
   ]
 }
