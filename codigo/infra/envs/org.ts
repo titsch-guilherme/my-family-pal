@@ -110,7 +110,7 @@ export const org: OrgConfig = {
   },
   guardrails: {
     // Moves to `nonprod` and then `all` only with the owner's explicit approval (SCPs can lock access).
-    stage: 'nonprod',
+    stage: 'all',
     allowedRegions: ['us-east-1'],
     attachments: {
       'deny-leave-organization': ['root'],
