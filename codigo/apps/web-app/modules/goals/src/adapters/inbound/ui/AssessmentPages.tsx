@@ -1,0 +1,406 @@
+// Tela AvaliacaoCorporal (RF-SAU-PROGRESSO-007, -008): several measures on one date, free or by protocol (3 or 7
+// skinfolds, full circumferences) with the "how to measure" of each; skinfolds estimate body fat for adults.
+
+import { ActionDock, Banner, Checkbox, Dialog, Field, ListItemContent, Screen, SegmentedControl, iconButtonClass, listItemClass } from '@mfp/ui';
+import { routes, uiLocale } from '@mfp/web-navigation';
+import { useState, type FormEvent } from 'react';
+import { useNavigate, useParams } from 'react-router';
+import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
+import { entryKey, parseDecimal, type Household, type Sex } from '../../../domain/health.ts';
+import { BODY_FAT, CATALOG, activeMeasures, isSkinfoldProtocol, measureById, protocolById, rangeOf, unitSymbol } from '../../../domain/measures.ts';
+import { HealthTopBar, LoadState, TrashIcon, memberQuery, useMemberParam } from './common.tsx';
+import { formatDate, formatValue, howToOf, inputNumber, lowerFirst, measureName } from './format.ts';
+import { useCommand, useGoals, useHistory, useHousehold } from './state.ts';
+import { t } from './texts.ts';
+
+type Choice = 'skinfold3' | 'skinfold7' | 'circumferences' | 'custom';
+type Step = 'protocol' | 'fields' | 'profile';
+
+const PROTOCOL: Record<Choice, string> = {
+  skinfold3: 'jackson-pollock-3-male',
+  skinfold7: 'jackson-pollock-7',
+  circumferences: 'circumferences-full',
+  custom: 'custom',
+};
+
+/** Values of the prototype states (AvaliacaoCorporal: dobras3, erroFaixa, circunferencias, dependente). */
+const SAMPLE: Readonly<Record<string, Readonly<Record<string, number>>>> = {
+  skinfold: { 'skinfold-chest': 12.0, 'skinfold-abdominal': 22.5, 'skinfold-thigh': 15.0 },
+  circumference: {
+    'circumference-neck': 39.0,
+    'circumference-shoulders': 118.0,
+    'circumference-chest': 101.5,
+    'circumference-waist': 90.5,
+    'circumference-abdomen': 93.0,
+    'circumference-hips': 100.0,
+    'circumference-arm-relaxed-right': 34.5,
+    'circumference-arm-relaxed-left': 34.0,
+    'circumference-arm-flexed-right': 38.0,
+    'circumference-arm-flexed-left': 37.5,
+    'circumference-thigh-right': 58.5,
+    'circumference-thigh-left': 58.0,
+  },
+  dependent: { 'circumference-waist': 62.0, 'circumference-arm-relaxed-right': 22.5 },
+};
+
+const TORSO = ['circumference-neck', 'circumference-shoulders', 'circumference-chest', 'circumference-waist', 'circumference-abdomen', 'circumference-hips'];
+const LIMBS_FIRST = 6;
+
+const list = (items: ReadonlyArray<string>) => new Intl.ListFormat(uiLocale(), { type: 'conjunction' }).format(items);
+const newId = () => (globalThis.crypto?.randomUUID?.() ?? `a-${Date.now()}`).toString();
+
+function protoSetup(proto: string | null) {
+  const values = (sample: Readonly<Record<string, number>>, measureIds: ReadonlyArray<string>) =>
+    Object.fromEntries(measureIds.map((id) => [id, sample[id] !== undefined ? inputNumber(sample[id]!, measureById(id)?.unit ?? '') : '']));
+  const jp3 = protocolById('jackson-pollock-3-male')!.measures;
+  switch (proto) {
+    case 'dobras3':
+    case 'perfil':
+    case 'confirmar':
+      return { choice: 'skinfold3' as Choice, step: (proto === 'perfil' ? 'profile' : 'fields') as Step, values: values(SAMPLE.skinfold!, jp3), confirm: proto === 'confirmar', age: '30' };
+    case 'erroFaixa':
+      return { choice: 'skinfold3' as Choice, step: 'fields' as Step, values: { ...values(SAMPLE.skinfold!, jp3), 'skinfold-abdominal': '95' }, confirm: false, age: '' };
+    case 'circunferencias':
+      return { choice: 'circumferences' as Choice, step: 'fields' as Step, values: values(SAMPLE.circumference!, protocolById('circumferences-full')!.measures), confirm: false, age: '' };
+    case 'dependente':
+      return { choice: 'custom' as Choice, step: 'fields' as Step, values: values(SAMPLE.dependent!, Object.keys(SAMPLE.dependent!)), confirm: false, age: '' };
+    default:
+      return { choice: 'skinfold3' as Choice, step: 'protocol' as Step, values: {} as Record<string, string>, confirm: false, age: '' };
+  }
+}
+
+/** /measurements/assessment — a new body assessment. */
+export function AssessmentPage() {
+  const household = useHousehold();
+  const [paramMember] = useMemberParam(household.data);
+  const proto = useProtoState();
+  const member = proto === 'dependente' && household.data ? (household.data.members.find((m) => m.kind === 'dependent') ?? paramMember) : paramMember;
+  const uc = useGoalsUseCases();
+  const navigate = useNavigate();
+  const save = useCommand(uc.recordBodyAssessment);
+  const [setup] = useState(() => protoSetup(proto));
+  const [choice, setChoice] = useState<Choice>(setup.choice);
+  const [step, setStep] = useState<Step>(setup.step);
+  const [values, setValues] = useState<Record<string, string>>(setup.values);
+  const [date, setDate] = useState(uc.today());
+  const [sex, setSex] = useState<Sex>('male');
+  const [age, setAge] = useState(setup.age);
+  const [confirm, setConfirm] = useState(setup.confirm);
+  const [moreLimbs, setMoreLimbs] = useState(false);
+  const [extra, setExtra] = useState('');
+  const [tried, setTried] = useState(false);
+
+  if (!household.data || !member) return <LoadState error={household.error} />;
+  const hh: Household = household.data;
+  const forMember = memberQuery(hh, member);
+  const dependent = member.kind === 'dependent';
+  const protocolId = choice === 'skinfold3' ? (sex === 'female' ? 'jackson-pollock-3-female' : 'jackson-pollock-3-male') : PROTOCOL[choice];
+  const protocol = protocolById(protocolId);
+  const measureIds = protocol ? protocol.measures : Object.keys(values);
+  const estimates = !!protocol && isSkinfoldProtocol(protocolId) && !dependent;
+  const parsed = measureIds.map((id) => ({ id, value: parseDecimal(values[id] ?? '') }));
+  const errorOf = (id: string) => {
+    const v = parseDecimal(values[id] ?? '');
+    const range = rangeOf(id);
+    if (v === null) return null;
+    if (v <= 0) return t.progress.errorPositive;
+    return range && (v < range.min || v > range.max) ? (measureById(id)?.group === 'skinfold' ? t.assessment.rangeError(range.min, range.max) : t.progress.errorPositive) : null;
+  };
+  const anyError = measureIds.some((id) => errorOf(id));
+  const complete = protocol ? parsed.every((p) => p.value !== null) : parsed.some((p) => p.value !== null);
+  const ageValue = parseDecimal(age);
+  const stepLabel = (name: string) => t.health.step(2, 2, name);
+  const protocolLabel =
+    choice === 'skinfold3' ? (sex === 'female' ? t.assessment.skinfold3Female : t.assessment.skinfold3Male) : choice === 'custom' ? t.assessment.protocolCustom : (protocol?.name[uiLocale()] ?? '');
+  const shortLabel = choice === 'custom' ? t.assessment.protocolCustomName : isSkinfoldProtocol(protocolId) ? t.assessment.skinfoldShort(measureIds.length) : (protocol?.name[uiLocale()] ?? '');
+  const confirmValues = list(parsed.filter((p) => p.value !== null).map((p) => `${lowerFirst(measureName(p.id))} ${formatValue(p.value!, measureById(p.id)?.unit ?? '')}`));
+  const back = `${routes.measurements.root()}${forMember}`;
+
+  const submit = async () => {
+    const assessmentId = newId();
+    await save.mutateAsync([
+      {
+        assessmentId,
+        memberId: member.memberId,
+        protocolId: protocol ? protocolId : 'custom',
+        date,
+        measures: parsed.filter((p) => p.value !== null).map((p) => ({ measureId: p.id, value: p.value! })),
+        ...(estimates && ageValue !== null ? { estimateInputs: { sex, ageYears: ageValue } } : {}),
+      },
+    ]);
+    navigate(`${routes.measurements.root()}/assessment/${assessmentId}${forMember}`);
+  };
+  const onDock = (event?: FormEvent) => {
+    event?.preventDefault();
+    if (step === 'protocol') return setStep('fields');
+    if (step === 'profile') return ageValue !== null && ageValue > 0 ? (setStep('fields'), setConfirm(true)) : undefined;
+    if (!complete) return setTried(true);
+    if (anyError) return undefined;
+    if (estimates) return setStep('profile');
+    return setConfirm(true);
+  };
+
+  const field = (id: string) => {
+    const m = measureById(id);
+    const missing = tried && !!protocol && parseDecimal(values[id] ?? '') === null;
+    const error = errorOf(id) ?? (missing ? t.assessment.requiredInProtocol(measureName(id)) : null);
+    return (
+      <Field
+        key={id}
+        id={`f-${id}`}
+        label={measureName(id)}
+        inputMode="decimal"
+        unit={unitSymbol(m?.unit ?? '')}
+        value={values[id] ?? ''}
+        onChange={(e) => setValues({ ...values, [id]: e.target.value })}
+        help={howToOf(m)}
+        error={error ?? undefined}
+      />
+    );
+  };
+  const limbs = (protocol?.measures ?? []).filter((id) => !TORSO.includes(id));
+
+  return (
+    <Screen
+      centered
+      gap={4}
+      aria-labelledby="assessment-title"
+      bodyAs="form"
+      bodyProps={{ id: 'assessment-form', onSubmit: onDock, noValidate: true } as never}
+      topBar={
+        <HealthTopBar
+          overline={dependent ? t.health.overlineMember(member.displayName) : t.health.overlineMeasurements}
+          title={<span id="assessment-title">{t.assessment.new}</span>}
+          back={back}
+        />
+      }
+      dock={
+        <ActionDock aria-label={t.common.mainAction} role="group">
+          <div className="mfp-goals-dock">
+            <button type="submit" form="assessment-form" className="mfp-button mfp-button--primary mfp-button--lg" disabled={step === 'fields' && anyError}>
+              {step === 'protocol' ? t.common.continue : step === 'profile' ? t.assessment.calcAndSave : t.assessment.save}
+            </button>
+          </div>
+        </ActionDock>
+      }
+    >
+      <p className="mfp-text-overline mfp-text-secondary" style={{ margin: 0 }}>
+        {step === 'protocol' ? t.health.step(1, 2, t.assessment.stepProtocol) : step === 'profile' ? t.assessment.beforeCalc : stepLabel(protocolLabel)}
+      </p>
+      {step === 'protocol' ? (
+        <div className="mfp-goals-form mfp-goals-opt">
+          <div className="mfp-goals-opt" role="radiogroup" aria-label={t.assessment.stepProtocol}>
+            <Checkbox card type="radio" name="protocol" label={t.assessment.protocolSkinfold3} description={t.assessment.protocolSkinfold3Help} checked={choice === 'skinfold3'} onChange={() => setChoice('skinfold3')} />
+            <Checkbox card type="radio" name="protocol" label={protocolById('jackson-pollock-7')!.name[uiLocale()]} description={t.assessment.protocolSkinfold7Help} checked={choice === 'skinfold7'} onChange={() => setChoice('skinfold7')} />
+            <Checkbox card type="radio" name="protocol" label={protocolById('circumferences-full')!.name[uiLocale()]} description={t.assessment.protocolCircumferencesHelp} checked={choice === 'circumferences'} onChange={() => setChoice('circumferences')} />
+            <Checkbox card type="radio" name="protocol" label={t.assessment.protocolCustom} description={t.assessment.protocolCustomHelp(CATALOG.measures.length)} checked={choice === 'custom'} onChange={() => setChoice('custom')} />
+          </div>
+          <p className="mfp-text-body-sm mfp-text-secondary" style={{ margin: 0 }}>
+            {t.assessment.skinfoldHint}
+          </p>
+        </div>
+      ) : null}
+      {step === 'fields' ? (
+        <div className="mfp-goals-form mfp-goals-opt">
+          {dependent ? <Banner>{t.assessment.dependentBanner(member.displayName)}</Banner> : null}
+          {choice === 'circumferences' ? (
+            <>
+              <p className="mfp-goals-group">{t.assessment.groupTorso}</p>
+              <div className="mfp-goals-fields">{TORSO.map(field)}</div>
+              <p className="mfp-goals-group">{t.assessment.groupLimbs}</p>
+              <div className="mfp-goals-fields">{(moreLimbs ? limbs : limbs.slice(0, LIMBS_FIRST)).map(field)}</div>
+              {moreLimbs ? null : (
+                <button type="button" className="mfp-button mfp-button--text" onClick={() => setMoreLimbs(true)}>
+                  {t.assessment.moreMeasures(limbs.length - LIMBS_FIRST, list(limbs.slice(LIMBS_FIRST).map((id) => lowerFirst(measureName(id)))))}
+                </button>
+              )}
+            </>
+          ) : (
+            <div className="mfp-goals-fields">{measureIds.map(field)}</div>
+          )}
+          {choice === 'custom' ? (
+            <div className="mfp-field">
+              <label className="mfp-field__label" htmlFor="assessment-add">
+                {t.goals.stepMeasure}
+              </label>
+              <select
+                className="mfp-field__input"
+                id="assessment-add"
+                value={extra}
+                onChange={(e) => {
+                  setExtra('');
+                  if (e.target.value) setValues({ ...values, [e.target.value]: values[e.target.value] ?? '' });
+                }}
+              >
+                <option value="">{t.goals.searchMeasure}</option>
+                {activeMeasures()
+                  .filter((m) => m.id !== BODY_FAT && values[m.id] === undefined)
+                  .map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {measureName(m.id)}
+                    </option>
+                  ))}
+              </select>
+            </div>
+          ) : null}
+          {tried && protocol && !complete && parsed.some((p) => p.value !== null) ? (
+            <button
+              type="button"
+              className="mfp-button mfp-button--outline"
+              style={{ alignSelf: 'flex-start' }}
+              onClick={() => {
+                setChoice('custom');
+                setValues(Object.fromEntries(Object.entries(values).filter(([, v]) => parseDecimal(v) !== null)));
+                setTried(false);
+                setConfirm(true);
+              }}
+            >
+              {t.assessment.saveAsCustom}
+            </button>
+          ) : null}
+          <Field label={t.assessment.date} type="date" value={date} max={uc.today()} onChange={(e) => setDate(e.target.value)} />
+        </div>
+      ) : null}
+      {step === 'profile' ? (
+        <div className="mfp-goals-form mfp-goals-opt">
+          <Banner>{t.assessment.profileBanner}</Banner>
+          <div>
+            <p className="mfp-field__label" style={{ margin: '0 0 8px' }}>
+              {t.assessment.sex}
+            </p>
+            <SegmentedControl
+              mode="radio"
+              label={t.assessment.sex}
+              value={sex}
+              onChange={setSex}
+              items={[
+                { id: 'male', label: t.assessment.male },
+                { id: 'female', label: t.assessment.female },
+              ]}
+            />
+          </div>
+          <Field label={t.assessment.age} inputMode="decimal" unit={t.assessment.ageUnit} value={age} onChange={(e) => setAge(e.target.value)} />
+        </div>
+      ) : null}
+      <Dialog
+        open={confirm}
+        alert={false}
+        title={t.assessment.confirmTitle(formatDate(date))}
+        body={estimates ? t.assessment.confirmBody(shortLabel, confirmValues) : t.assessment.confirmBodyNoEstimate(shortLabel, confirmValues)}
+        onClose={() => setConfirm(false)}
+        actions={
+          <>
+            <button type="button" className="mfp-button mfp-button--text" onClick={() => setConfirm(false)}>
+              {t.assessment.review}
+            </button>
+            <button type="button" className="mfp-button mfp-button--primary" disabled={save.isPending} onClick={() => void submit()}>
+              {t.common.save}
+            </button>
+          </>
+        }
+      />
+    </Screen>
+  );
+}
+
+/** /measurements/assessment/:assessmentId — what an assessment recorded, with the estimated body fat. */
+export function AssessmentResultPage() {
+  const { assessmentId } = useParams();
+  const household = useHousehold();
+  const [member] = useMemberParam(household.data);
+  const proto = useProtoState();
+  const history = useHistory(member ? { memberId: member.memberId } : null);
+  const goals = useGoals(member?.memberId, 'active');
+  const uc = useGoalsUseCases();
+  const navigate = useNavigate();
+  const remove = useCommand(uc.deleteBodyAssessment);
+  const [deleting, setDeleting] = useState(proto === 'excluir');
+  const hh = household.data;
+  if (!hh || !member || !history.data) return <LoadState error={household.error ?? history.error} />;
+  const entries = history.data.items.filter((e) => e.assessmentId === assessmentId);
+  const forMember = memberQuery(hh, member);
+  const measuresHref = `${routes.measurements.root()}${forMember}`;
+  const first = entries[0];
+  if (!first) return <LoadState error={new Error('not_found')} />;
+  const estimate = entries.find((e) => e.source === 'estimated_from_skinfolds');
+  const recorded = entries.filter((e) => e !== estimate);
+  const sites = recorded.filter((e) => measureById(e.measureId)?.group === 'skinfold').length;
+  const ordered = [...recorded, ...(estimate ? [estimate] : [])];
+  const titleOf = (id: string | null | undefined) => (measureById(id)?.group === 'skinfold' ? t.progress.skinfoldName(lowerFirst(measureName(id))) : measureName(id));
+  const goalFor = (key: string) => goals.data?.find((g) => entryKey(g) === key);
+  return (
+    <Screen
+      centered
+      gap={4}
+      aria-labelledby="assessment-result-title"
+      topBar={<HealthTopBar overline={member.kind === 'dependent' ? t.health.overlineMember(member.displayName) : t.health.overlineMeasurements} title={<span id="assessment-result-title">{t.assessment.title(formatDate(first.date))}</span>} back={measuresHref} />}
+      dock={
+        <ActionDock aria-label={t.common.mainAction} role="group">
+          <div className="mfp-goals-dock">
+            <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.assessment.delete} onClick={() => setDeleting(true)}>
+              <TrashIcon />
+            </button>
+            <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => navigate(measuresHref)}>
+              {t.assessment.viewMeasures}
+            </button>
+          </div>
+        </ActionDock>
+      }
+    >
+      <div className="mfp-goals-form mfp-goals-opt">
+        {estimate ? (
+          <div className="mfp-goals-result" role="status">
+            <p className="mfp-text-overline">{t.assessment.resultLabel(measureName(BODY_FAT))}</p>
+            <p className="mfp-goals-result__value">{formatValue(estimate.value, estimate.unit)}</p>
+            <p className="mfp-text-body-sm" style={{ marginTop: 4 }}>
+              {t.assessment.resultNote(sites)}
+            </p>
+          </div>
+        ) : null}
+        <h2 className="mfp-text-title" style={{ margin: 0 }}>
+          {t.assessment.recordedOn(formatDate(first.date))}
+        </h2>
+        <ul className="mfp-list mfp-list--divided">
+          {ordered.map((e) => {
+            const goal = goalFor(entryKey(e));
+            const kind = e === estimate ? t.progress.estimatedFromSkinfolds : measureById(e.measureId)?.group === 'skinfold' ? t.assessment.kindSkinfold : null;
+            const meta = [kind, goal ? t.progress.countsForLower(goal.title) : null].filter((x): x is string => !!x);
+            return (
+              <li key={e.entryId}>
+                <div className={listItemClass()}>
+                  <ListItemContent title={titleOf(e.measureId)} meta={meta.length ? meta.reduce((a, b) => t.health.joinDot(a, b)) : undefined} trailing={<span className="mfp-goals-value">{formatValue(e.value, e.unit)}</span>} />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <Dialog
+        open={deleting}
+        alert={false}
+        title={t.assessment.deleteTitle(formatDate(first.date))}
+        body={t.assessment.deleteBody(entries.length, list(ordered.map((e) => lowerFirst(titleOf(e.measureId)))))}
+        onClose={() => setDeleting(false)}
+        actions={
+          <>
+            <button type="button" className="mfp-button mfp-button--text" onClick={() => setDeleting(false)}>
+              {t.common.cancel}
+            </button>
+            <button
+              type="button"
+              className="mfp-button mfp-button--danger"
+              onClick={async () => {
+                setDeleting(false);
+                await remove.mutateAsync([assessmentId!]);
+                navigate(measuresHref);
+              }}
+            >
+              {t.common.delete}
+            </button>
+          </>
+        }
+      />
+    </Screen>
+  );
+}
+

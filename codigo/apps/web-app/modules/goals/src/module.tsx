@@ -6,6 +6,7 @@ import { SnackbarProvider } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
+import { AssessmentPage, AssessmentResultPage } from './adapters/inbound/ui/AssessmentPages.tsx';
 import { GoalCreatePage, GoalEditPage } from './adapters/inbound/ui/GoalFormPages.tsx';
 import { GoalsPage } from './adapters/inbound/ui/GoalsPage.tsx';
 import { GoalProgressPage, MeasurePage, MeasurementsPage } from './adapters/inbound/ui/ProgressPages.tsx';
@@ -43,6 +44,8 @@ const goalsModule: FeatureModule<'goals'> = {
       element: root,
       children: [
         { index: true, element: <MeasurementsPage /> },
+        { path: 'assessment', element: <AssessmentPage /> },
+        { path: 'assessment/:assessmentId', element: <AssessmentResultPage /> },
         { path: ':measureId', element: <MeasurePage /> },
       ],
     },
