@@ -115,7 +115,8 @@ fun MfpChip(
                 if (onClick != null) Modifier.toggleable(value = selected, enabled = enabled, role = Role.Checkbox, onValueChange = { onClick() })
                 else Modifier.semantics { if (selected) stateDescription = "selecionado" },
             )
-            .padding(horizontal = 16.dp),
+            // mfp-chip: 16 of padding inside the 1.5 border (border-box), so 17.5 from the outer edge.
+            .padding(horizontal = 17.5.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
