@@ -38,6 +38,7 @@ import datetime as dt
 import hashlib
 import importlib.util
 import json
+import glob
 import os
 import re
 import subprocess
@@ -575,6 +576,69 @@ def secao_contratos(comp: str, r: dict, saida: str, ctx: dict) -> str:
     return "| Contrato | Papel neste componente | Schema | Catálogo |\n|---|---|---|---|\n" + "\n".join(linhas) + nota
 
 
+DECISOES_MD = "08-governanca/atas-e-decisoes/decisoes-de-implementacao.md"
+# Como o registro de decisões nomeia cada plataforma na coluna "Onde vale".
+PLATAFORMA_NA_DECISAO = {"app-android": r"\bAndroid\b", "app-ios": r"\biOS\b", "web-app": r"\b[Ww]eb\b",
+                         "landing-page": r"\b[Ll]anding\b|\b[Ww]eb\b"}
+_TELAS_CONHECIDAS: set[str] = set()
+
+
+def decisoes_vigentes() -> list[dict]:
+    """Linhas `DEC-NNN` vigentes do registro de decisões de implementação (AGENTS.md, seção 7, regra 16)."""
+    p = os.path.join(R, DECISOES_MD)
+    if not os.path.exists(p):
+        return []
+    out = []
+    for linha in ler(DECISOES_MD).splitlines():
+        cels = [c.strip() for c in linha.strip().strip("|").split("|")]
+        if len(cels) < 6 or not re.match(r"^DEC-\d{3,}$", cels[0]):
+            continue
+        if not cels[5].lower().startswith("vigente"):
+            continue
+        out.append({"id": cels[0], "data": cels[1], "decisao": cels[2], "onde": cels[3], "situacao": cels[5]})
+    return out
+
+
+def decisoes_da_spec(comp: str, telas: list[str]) -> list[dict]:
+    """Decisões que valem para estas telas nesta plataforma.
+
+    Uma decisão que cita telas vale para as specs dos RFs dessas telas (e só na plataforma citada em "Onde vale",
+    se houver). Uma decisão que não cita tela e nomeia a plataforma vale para toda spec de interface dela.
+    Decisões de processo (onde trabalhar, o que pede ok) não entram.
+    """
+    if not _TELAS_CONHECIDAS:
+        _TELAS_CONHECIDAS.update(os.path.basename(os.path.dirname(x))
+                                 for x in glob.glob(os.path.join(R, "05-design/telas/*/*/*/*.dc.html")))
+    pat_plat = PLATAFORMA_NA_DECISAO.get(comp)
+    out = []
+    for d in decisoes_vigentes():
+        texto = d["decisao"] + " " + d["onde"]
+        citadas = {t for t in _TELAS_CONHECIDAS if re.search(r"\b" + re.escape(t) + r"\b", texto)}
+        plats = {c for c, pat in PLATAFORMA_NA_DECISAO.items() if re.search(pat, d["onde"])}
+        na_plat = bool(pat_plat and re.search(pat_plat, d["onde"]))
+        if citadas:
+            vale = bool(citadas & set(telas)) and (not plats or na_plat)
+        else:
+            vale = na_plat
+        if vale:
+            out.append(d)
+    return out
+
+
+def secao_decisoes(comp: str, r: dict, saida: str) -> str:
+    ds = decisoes_da_spec(comp, [t["nome"] for t in r["telas"]]) if r["telas"] else []
+    if not ds:
+        return ""
+    out = [f"\n**Decisões do responsável que valem aqui** ({link(DECISOES_MD, saida, 'registro de decisões')}; "
+           "leia a linha inteira antes de implementar):\n"]
+    for d in ds:
+        txt = cel(d["decisao"])
+        txt = txt if len(txt) <= 320 else txt[:317].rstrip() + "…"
+        sit = "" if d["situacao"].strip().lower() == "vigente" else f" _({cel(d['situacao'])})_"
+        out.append(f"- **{d['id']}** ({d['data']}): {txt}{sit}")
+    return "\n".join(out)
+
+
 def secao_ui(comp: str, r: dict, saida: str, ctx: dict) -> str:
     out = []
     if r["telas"]:
@@ -596,6 +660,9 @@ def secao_ui(comp: str, r: dict, saida: str, ctx: dict) -> str:
         out.append(secao_mapa_da_tela(comp, r, saida, ctx))
     if r["fluxos"]:
         out.append("\n**Fluxos:** " + ", ".join(link(f["fontes"][0], saida, f["nome"]) for f in r["fluxos"]) + ".")
+    dec = secao_decisoes(comp, r, saida)
+    if dec:
+        out.append(dec)
     out.append(f"\n**Sempre:** textos em recurso traduzível en-US e pt-BR ({link(I18N_DS, saida, 'internacionalização')}), "
                f"quatro tamanhos de tela com ActionDock na ação primária ({link(ADAPT_DS, saida, 'adaptatividade')}), temas claro e escuro, "
                f"tokens de {link(PLATAFORMAS_DS, saida, 'plataformas.md')}.")

@@ -30,6 +30,18 @@ const url = require('node:url');
 const AREA_MIN = 0.02;   // divergência localizada a partir de 2% da tela
 const PESOS = { estrutura: 0.5, layout: 0.3, cor: 0.2 };
 const TAMANHOS = { compact: [390, 844], medium: [673, 841], expanded: [1024, 768], large: [1440, 900] };
+// Geometria real dos aparelhos das capturas do Maestro, pela resolução da captura em pixels: escala, largura lógica
+// e as barras do sistema (status no topo, indicador de início ou gestos embaixo), em pt/dp. A captura é cortada nas
+// barras e o protótipo é aberto na largura lógica do aparelho e na altura da área do app, para que o texto quebre
+// igual e só a área do app seja comparada. Resolução fora da tabela: corte em frações, como antes.
+const APARELHOS = {
+  '1206x2622': { nome: 'iPhone 17 Pro / 18 Pro', escala: 3, largura: 402, altura: 874, topo: 62, base: 34 },
+  '1320x2868': { nome: 'iPhone 17 Pro Max / 18 Pro Max', escala: 3, largura: 440, altura: 956, topo: 62, base: 34 },
+  '1179x2556': { nome: 'iPhone 15 / 16 / 17', escala: 3, largura: 393, altura: 852, topo: 59, base: 34 },
+  '1170x2532': { nome: 'iPhone 12 a 14', escala: 3, largura: 390, altura: 844, topo: 47, base: 34 },
+  '1080x2424': { nome: 'Pixel 9 (420 dpi; emulador sdk_gphone64, barras medidas no dumpsys)', escala: 2.625, largura: 411, altura: 923, topo: 54, base: 24 },
+};
+function tamanhoPng(arq) { const b = fs.readFileSync(arq); return [b.readUInt32BE(16), b.readUInt32BE(20)]; }
 const ETAPAS = ['3-aprovado', '2-em-revisao', '1-rascunho'];
 
 function args() {
@@ -59,7 +71,7 @@ function prototipo(moduloDesign, tela) {
 }
 
 // Executado no navegador: compara duas imagens (data URLs) e devolve as notas e o mapa de diferenças.
-async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, esquerda = [0, 0], DESFOQUE, AREA_MIN }) {
+async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, mascara = [0, 0], esquerda = [0, 0], DESFOQUE, AREA_MIN }) {
   const carregar = (src) => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = src; });
   const [p, m] = await Promise.all([carregar(protoUrl), carregar(implUrl)]);
   const W = Math.round(largura / 2);                          // metade da largura: rápido e estável
@@ -76,6 +88,10 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, e
   const pixels = (img, h, sy = 0, sh = img.height, sx = 0) => { const c = new OffscreenCanvas(W, h); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, h); x.filter = `blur(${DESFOQUE}px)`; x.drawImage(img, sx, sy, img.width - sx, sh, 0, 0, W, h); return x.getImageData(0, 0, W, h).data; };
   const hM = hM2;
   const dp = pixels(p, hP, 0, p.height, eP), dm = pixels(m, hM, cT, mh, eM);
+  // mascara: frações [topo, base] pintadas de branco nas duas imagens (fundo liso igual é ignorado): as barras do
+  // sistema ficam fora da nota sem mudar a geometria da tela.
+  const pintar = (d, h) => { const t = Math.round(h * mascara[0]), b = h - Math.round(h * mascara[1]); for (let y = 0; y < h; y++) if (y < t || y >= b) for (let x = 0; x < W; x++) { const i = 4 * (y * W + x); d[i] = d[i + 1] = d[i + 2] = 255; } };
+  if (mascara[0] || mascara[1]) { pintar(dp, hP); pintar(dm, hM); }
   const lum = (d, n) => { const l = new Float32Array(n); for (let i = 0; i < n; i++) l[i] = 0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2]; return l; };
   const lp = lum(dp, W * hP), lm = lum(dm, W * hM);
   const C1 = (0.005 * 255) ** 2, C2 = (0.01 * 255) ** 2, J = 8, VAR_MIN = 2, DIF_FUNDO = 6, DIF_TOM = 8;
@@ -200,20 +216,44 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, e
     const item = rot.find((r) => r.id === c.roteiro);
     const impl = path.join(pasta, '_local/midia', c.arquivo);
     if (!item || !fs.existsSync(impl)) continue;
+    // `so_evidencia`: nessa plataforma a captura só prova o fluxo, sem nota (ex.: folha de compartilhar do sistema).
+    if ((item.so_evidencia || []).includes(c.plataforma)) { resultado.delete(c.arquivo); continue; }
     const tamanho = TAMANHOS[c.tamanho] ? c.tamanho : 'compact';
     // `design_por_tamanho`: noutro tamanho a tela segue outro protótipo aprovado (ex.: a lista-detalhe do
     // FamiliaAdaptativa em expanded/large); `navegacao` = largura da navegação no protótipo e na implementação,
     // descartada das duas (a navegação é do 00-compartilhado) com o protótipo aberto na mesma largura de conteúdo.
+    // `design_por_plataforma`: numa plataforma a tela segue outro estado (ou outra tela) do protótipo, só onde o
+    // sistema impõe algo que o app não controla (folha de compartilhar nativa, teclado, voltar) ou o produto decidiu
+    // diferente por plataforma. Chaves: web, and (ou android), ios. Sem entrada, vale o protótipo único.
+    // Precedência: design_por_tamanho > design_por_plataforma > estado_movel/estado do item.
+    const dpp = item.design_por_plataforma || {};
+    // `origem` (opcional) limita a entrada a um tipo de captura (ex.: só as do Maestro, que abrem o app com sessão).
+    const dp0 = dpp[c.plataforma] || (c.plataforma === 'and' ? dpp.android : null) || {};
+    const daPlat = !dp0.origem || dp0.origem === c.origem ? dp0 : {};
     const outro = (item.design_por_tamanho || {})[tamanho] || {};
-    const tela = outro.tela || item.tela;
-    const estado = outro.estado ?? ((c.plataforma !== 'web' && item.estado_movel) || item.estado || '');
+    const tela = outro.tela || daPlat.tela || item.tela;
+    const estado = outro.estado ?? daPlat.estado ?? ((c.plataforma !== 'web' && item.estado_movel) || item.estado || '');
     const nav = c.plataforma === 'web' && outro.navegacao ? outro.navegacao : null;
     const tema = c.tema === 'escuro' ? 'dark' : 'light';
     const proto = prototipo(moduloDesign, tela);
     if (!proto) { console.log(`– ${c.arquivo}: sem protótipo da tela ${tela}`); continue; }
-    const chave = `${tela}-${estado || 'padrao'}-${tamanho}-${tema}${nav ? `-nav${nav.prototipo}` : ''}`;
-    const protoPng = path.join(saida, `proto-${chave}.png`);
+    const aparelho = c.origem === 'maestro' && tamanho === 'compact' ? APARELHOS[tamanhoPng(impl).join('x')] : null;
+    // Captura do aparelho (Android e iOS): só a área do app. A captura perde as barras do sistema e o protótipo abre na
+    // área do app (largura lógica × altura sem barras): a moldura do protótipo é a área do app, e as margens das telas
+    // de entrada (36/32) contam da área segura (decisão do responsável em 2026-12-11).
+    const modos = aparelho ? [
+      { nome: 'cortadas', tela_app: [aparelho.largura, aparelho.altura - aparelho.topo - aparelho.base], corte: [aparelho.topo / aparelho.altura, aparelho.base / aparelho.altura], mascara: [0, 0] },
+    ] : [{ nome: null, tela_app: null, corte: null, mascara: [0, 0] }];
+    let r = null, protoPng = null, modo = null;
+    for (const md of modos) {
+    const tela_app = md.tela_app;
+    // `prototipo_ocultar` (no item do roteiro): seletores de anotações do protótipo que não são a tela (ex.: a nota de
+    // que o selo da loja é um marcador). Ficam ocultas só na imagem do protótipo; a lista fica declarada no roteiro.
+    const ocultar = (item.prototipo_ocultar || []).join(',');
+    const chave = `${tela}-${estado || 'padrao'}-${tamanho}-${tema}${nav ? `-nav${nav.prototipo}` : ''}${tela_app ? `-${tela_app.join('x')}` : ''}${ocultar ? `-${item.id}` : ''}`;
+    const pPng = path.join(saida, `proto-${chave}.png`);
     if (!cacheProto.has(chave)) {
+      const protoPng = pPng;
       const [w, h] = TAMANHOS[tamanho];
       // BrowserContext.newPage() não aceita opções: o viewport vai à parte. Sem isso o protótipo abre em 1280 px e as
       // regras @media (min-width: 600px) da folha de referência valem até no tamanho compacto (margens de 24 px).
@@ -221,6 +261,10 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, e
       await page.setViewportSize({ width: w + 80, height: h + 400 });
       const q = new URLSearchParams({ state: estado, size: tamanho, theme: tema });
       await page.goto(url.pathToFileURL(proto).href + '?' + q.toString(), { waitUntil: 'load' });
+      // Captura do aparelho: a moldura do protótipo toma a largura lógica do aparelho e a altura da área do app.
+      if (tela_app) await page.addStyleTag({ content: `.proto--adaptive[data-size] { --proto-w: ${tela_app[0]}px !important; --proto-h: ${tela_app[1]}px !important; }` });
+      // A barra do navegador simulada (proto-browser-bar) é a moldura do navegador, não a página: fica fora, como o proto-dock.
+      await page.addStyleTag({ content: `.proto-browser-bar${ocultar ? ',' + ocultar : ''} { display: none !important; }` });
       await page.waitForTimeout(600);
       const el = page.locator('.proto-screen').first();
       if (await el.count()) {
@@ -249,12 +293,20 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, e
       cacheProto.set(chave, protoPng);
     }
     const dataUrl = (p) => 'data:image/png;base64,' + fs.readFileSync(p).toString('base64');
-    const r = await calc.evaluate(compararNoNavegador, {
-      protoUrl: dataUrl(protoPng), implUrl: dataUrl(impl), largura: TAMANHOS[tamanho][0] - (nav ? nav.implementacao : 0), busca: c.plataforma === 'web' ? 8 : 48, DESFOQUE: Number(o.desfoque || 3), AREA_MIN,
-      // Roborazzi renderiza só o app (sem barras do sistema); swift-snapshot-testing reserva a área segura do iPhone.
-      corte: c.origem === 'roborazzi' ? [0, 0] : c.plataforma === 'and' ? [0.052, 0.022] : c.plataforma === 'ios' ? [0.056, 0.035] : [0, 0],
+    const ri = await calc.evaluate(compararNoNavegador, {
+      protoUrl: dataUrl(pPng), mascara: md.mascara, implUrl: dataUrl(impl), largura: (tela_app ? tela_app[0] : TAMANHOS[tamanho][0]) - (nav ? nav.implementacao : 0), busca: c.plataforma === 'web' ? 8 : 48, DESFOQUE: Number(o.desfoque || 3), AREA_MIN,
+      // Roborazzi renderiza só o app (sem barras do sistema). swift-snapshot-testing renderiza a tela inteira do iPhone
+      // (390×844, como a moldura do protótipo) com a área segura vazia, sem barra de status nem de gestos: cortar
+      // encurtaria só a captura (9%) e desalinharia o que é ancorado embaixo. Só capturas do aparelho têm barras
+      // (decisão do responsável em 2026-12-11: nativas do iOS medidas como as do Android, sem corte).
+      // Capturas do aparelho (Maestro): corta as barras do sistema pela geometria real (APARELHOS).
+      corte: md.corte || (c.origem === 'roborazzi' || c.origem === 'swift-snapshot-testing' ? [0, 0]
+        : c.plataforma === 'and' ? [0.052, 0.022] : c.plataforma === 'ios' ? [0.056, 0.035] : [0, 0]),
       esquerda: nav ? [nav.prototipo, nav.implementacao] : [0, 0],
     });
+    const nota = (x) => PESOS.estrutura * x.ssim + PESOS.layout * x.layout + PESOS.cor * x.cor - (x.regioes.length ? 1 : 0);
+    if (!r || nota(ri) > nota(r)) { r = ri; protoPng = pPng; modo = md.nome; }
+    }
     const diffPng = path.join(saida, `diff-${c.arquivo.replace(/\.[a-z]+$/, '')}.png`);
     fs.writeFileSync(diffPng, Buffer.from(r.diff, 'base64'));
     const aderencia = Math.max(0, PESOS.estrutura * r.ssim + PESOS.layout * r.layout + PESOS.cor * r.cor);
@@ -262,7 +314,7 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, e
       arquivo: c.arquivo, plataforma: c.plataforma, roteiro: c.roteiro, tela, estado, tamanho, tema: c.tema || 'claro',
       prototipo: path.relative(raiz, proto), prototipo_img: path.basename(protoPng), diff_img: path.basename(diffPng),
       ssim: +r.ssim.toFixed(4), layout: +r.layout.toFixed(4), cor: +r.cor.toFixed(4), conteudo: +r.conteudo.toFixed(4), aderencia: +aderencia.toFixed(4), deslocamento: r.deslocamento,
-      regioes: r.regioes, limiar, status: aderencia >= limiar && !r.regioes.length ? 'ok' : 'abaixo', sha, comparado_em: new Date().toISOString().slice(0, 19),
+      ...(aparelho ? { aparelho: aparelho.nome, barras: modo } : {}), regioes: r.regioes, limiar, status: aderencia >= limiar && !r.regioes.length ? 'ok' : 'abaixo', sha, comparado_em: new Date().toISOString().slice(0, 19),
     });
     n++;
     console.log(`${aderencia >= limiar && !r.regioes.length ? '✓' : '✗'} ${c.arquivo}: ${(aderencia * 100).toFixed(1)}%${r.regioes.length ? ' · ' + r.regioes.map((g) => `${g.tipo} ${(g.area * 100).toFixed(0)}% em y=${(g.y * 100).toFixed(0)}%`).join(', ') : ''} (estrutura ${(r.ssim * 100).toFixed(1)}%, layout ${(r.layout * 100).toFixed(1)}%, cor ${(r.cor * 100).toFixed(1)}%, conteúdo ${(r.conteudo * 100).toFixed(0)}% da tela)`);

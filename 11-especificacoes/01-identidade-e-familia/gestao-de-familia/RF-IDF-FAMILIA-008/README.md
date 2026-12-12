@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-FAMILIA-008
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-FAMILIA-008 — Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`)
@@ -18,9 +18,9 @@ Requisito: [RF-IDF-FAMILIA-008](../../../../01-requisitos-funcionais/01-identida
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | implementada | pronta |
-| `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
-| `web-app` | [web-app.md](web-app.md) | em implementação | pronta |
+| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
+| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

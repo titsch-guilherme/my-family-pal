@@ -48,6 +48,14 @@ public actor FakeFamilyGateway: FamilyGateway {
     private var sequence = 0
 
     /// Família de Guilherme: Guilherme (admin, logado), Marina, Pedro (pendente), Ana (expirado), Lia (dependente).
+    /// Relógio da família semente no app sem serviço: o "hoje" dos protótipos aprovados (8 de dezembro de 2026, meio-dia
+    /// em Brasília), que corre a partir da abertura. Assim o convite do Pedro "Vale até 13 de dezembro" e o da Ana
+    /// "Expirou em 5 de dezembro", como no MembroPendente, e a captura compara a mesma data.
+    public static func prototypeClock() -> @Sendable () -> Date {
+        let start = Date(), base = Date(timeIntervalSince1970: 1_796_742_000) // 2026-12-08T15:00:00Z
+        return { base.addingTimeInterval(Date().timeIntervalSince(start)) }
+    }
+
     public init(currentUserId: String = "u-guilherme", now: @escaping @Sendable () -> Date = { Date() }) {
         self.now = now
         self.currentUserId = currentUserId
@@ -169,7 +177,9 @@ public actor FakeFamilyGateway: FamilyGateway {
         let v = try viewer(in: f)
         let m = try memberOf(f, memberId)
         if v.kind == .dependent && v.memberId != memberId { throw FamilyError(.forbidden, "not-allowed") }
-        return MemberProfile(member: item(v, m), email: m.memberId == v.memberId ? m.userId.flatMap { users[$0]?.email } : nil)
+        // E-mail: o do próprio perfil e, para o responsável, o da conta vinculada ao dependente.
+        let showsEmail = m.memberId == v.memberId || (isAdmin(v) && m.kind == .dependent)
+        return MemberProfile(member: item(v, m), email: showsEmail ? m.userId.flatMap { users[$0]?.email } : nil)
     }
 
     public func listPendingInvites(_ familyId: String) async throws -> [PendingInvite] {
@@ -232,6 +242,7 @@ public actor FakeFamilyGateway: FamilyGateway {
     public func leaveFamily(_ familyId: String) async throws {
         let f = try family(familyId)
         let v = try viewer(in: f)
+        if v.kind == .dependent { throw FamilyError(.forbidden, "dependent-cannot-leave") }
         let onlyAdult = activeAdults(f).map(\.memberId) == [v.memberId]
         if isAdmin(v) && admins(f).count == 1 && !onlyAdult { throw FamilyError(.conflict, "last-admin") }
         if onlyAdult { dissolve(f) } else { remove(v, from: f) }
@@ -249,7 +260,11 @@ public actor FakeFamilyGateway: FamilyGateway {
         let f = try family(familyId)
         let v = try viewer(in: f)
         let target = try memberOf(f, memberId)
-        if v.memberId != memberId && !isAdmin(v) { throw FamilyError(.forbidden, "admin-required") }
+        // O adulto ativo edita o próprio nome; o administrador, o do dependente e o do pendente (RN-IDF-MEMBRO-010).
+        let own = v.memberId == memberId && v.kind == .adult
+        if !own && !(isAdmin(v) && (target.kind == .dependent || target.status == .pending)) {
+            throw FamilyError(.forbidden, "profile-edit-not-allowed")
+        }
         target.displayName = try name(displayName)
     }
 

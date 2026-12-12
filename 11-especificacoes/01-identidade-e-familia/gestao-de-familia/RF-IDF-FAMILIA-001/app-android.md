@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-FAMILIA-001-app-android
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-FAMILIA-001
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
 base: 61e8163ec77d000d
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-FAMILIA-001 · app-android — Criar a primeira família
@@ -66,6 +66,26 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | IconButton | [IconButton/app-android.md](../../../00-design-system/IconButton/app-android.md) | 3-aprovado |
 | ProgressBar | [ProgressBar/app-android.md](../../../00-design-system/ProgressBar/app-android.md) | 3-aprovado |
 | Sheet | [Sheet/app-android.md](../../../00-design-system/Sheet/app-android.md) | 3-aprovado |
+
+**Mapa da tela para Jetpack Compose** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; dp = px do protótipo; texto em sp):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| CriarFamilia | `mfp-avatar` | `sm`, `tone-1` | `MfpAvatar` | ✓ |
+| CriarFamilia | `mfp-banner` | `danger`, `info`, `warning` | `MfpBanner` | ✓ |
+| CriarFamilia | `mfp-button` | `block`, `lg`, `primary`, `text` | `MfpButton` | ✓ |
+| CriarFamilia | `mfp-dialog` | — | `MfpDialog` | ✓ |
+| CriarFamilia | `mfp-field` | — | `MfpField` | ✓ |
+| CriarFamilia | `mfp-icon-button` | — | `MfpIconButton` | ✓ |
+| CriarFamilia | `mfp-spinner` | — | `MfpSpinner` | ✓ |
+
+Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `criar-familia` | CriarFamilia `padrao` | compact | — |
 
 **Fluxos:** [01-entrada](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/01-entrada/README.md).
 
@@ -143,3 +163,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status em implementação → em implementação |  |
 | 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/CriarFamilia` (ac2b175f→1cebb4da) |
 | 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | status em implementação → implementada |  |

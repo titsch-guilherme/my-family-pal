@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-AUTH-010-app-ios
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-010
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: c468d195515c4b77
-atualizado: 2026-12-10
+base: d629c48e20b99ed0
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-AUTH-010 · app-ios — Excluir conta (item "Excluir conta" no perfil)
@@ -52,7 +52,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `confirmarExcluirConta`, `confirmarExcluirContaUnico`, `editarNome` | compact, medium, expanded, large | [PerfilAdulto.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html) | 3-aprovado |
+| [PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `confirmarSairContaUltimoAdmin`, `confirmarExcluirConta`, `confirmarExcluirContaUnico`, `confirmarExcluirContaUltimoAdmin`, `proprioUltimoAdmin`, `editarNome` | compact, medium, expanded, large | [PerfilAdulto.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -68,6 +68,31 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
 | Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
 | TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| PerfilAdulto | `mfp-avatar` | `lg`, `tone-` | `MfpAvatar` | ✓ |
+| PerfilAdulto | `mfp-badge` | `success` | `MfpBadge` | ✓ |
+| PerfilAdulto | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| PerfilAdulto | `mfp-button` | `block`, `danger`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| PerfilAdulto | `mfp-card` | — | `MfpCard` | ✓ |
+| PerfilAdulto | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| PerfilAdulto | `mfp-field` | — | `MfpField` | ✓ |
+| PerfilAdulto | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| PerfilAdulto | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| PerfilAdulto | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| PerfilAdulto | `mfp-top-bar` | — | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `perfil-proprio` | PerfilAdulto `proprioUltimoAdmin` | compact | — |
+| `excluir-conta` | PerfilAdulto `confirmarExcluirConta` | compact | — |
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -116,7 +141,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/family/events/FamilyDeleted.v1.json` | `25ebecdada9bf7da` |
 | Contrato | `codigo/contratos/family/events/MemberLeft.v1.json` | `1879332691fb9709` |
 | Contrato | `codigo/contratos/family/events/UserAccountDeleted.v1.json` | `851068bc53d56295` |
-| Tela | `identidade-e-familia/PerfilAdulto` | `121f43ebed18001f` |
+| Tela | `identidade-e-familia/PerfilAdulto` | `232bcbdb262361a0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -144,3 +169,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status em implementação → em implementação |  |
 | 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/PerfilAdulto` (a16274fc→121f43eb) |
 | 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/PerfilAdulto` (121f43eb→232bcbdb) |
+| 2026-12-11 | status a atualizar → implementada |  |

@@ -19,7 +19,7 @@ describe('Família em en-US', () => {
     await waitFor(() => expect(list.textContent).toContain('Guilherme (you)'));
     expect(list.textContent).toContain('Minor · managed by you');
     cleanup();
-    await renderFamily('/family/members/m-pedro');
+    await renderFamily('/family/members/m-pedro2');
     expect(await screen.findByText('Valid until December 14')).toBeTruthy();
     expect(screen.getByText(/for security, it isn't shown here/)).toBeTruthy();
   });

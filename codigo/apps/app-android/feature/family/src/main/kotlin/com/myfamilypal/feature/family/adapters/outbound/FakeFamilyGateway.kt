@@ -49,18 +49,31 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
                     "f-1", "Família de Guilherme",
                     mutableListOf(
                         FakeMember("m-guilherme", "Guilherme", MemberKind.Adult, MemberRole.Admin, MemberStatus.Active, "u-guilherme"),
-                        FakeMember("m-marina", "Marina", MemberKind.Adult, MemberRole.Member, MemberStatus.Active, "u-marina"),
-                        FakeMember("m-pedro", "Pedro", MemberKind.Adult, MemberRole.Member, MemberStatus.Pending),
-                        FakeMember("m-ana", "Ana", MemberKind.Adult, MemberRole.Member, MemberStatus.Pending),
-                        FakeMember("m-lia", "Lia", MemberKind.Dependent, null, MemberStatus.Active),
+                        FakeMember("m-marina1", "Marina", MemberKind.Adult, MemberRole.Member, MemberStatus.Active, "u-marina"),
+                        FakeMember("m-pedro2", "Pedro", MemberKind.Adult, MemberRole.Member, MemberStatus.Pending),
+                        FakeMember("m-ana3", "Ana", MemberKind.Adult, MemberRole.Member, MemberStatus.Pending),
+                        FakeMember("m-lia1", "Lia", MemberKind.Dependent, null, MemberStatus.Active),
                     ),
                     mutableListOf(
-                        FakeInvite("i-pedro", InviteType.Join, "m-pedro", PEDRO_TOKEN, "open", days(5)),
-                        FakeInvite("i-ana", InviteType.Join, "m-ana", ANA_TOKEN, "open", days(-3)),
+                        FakeInvite("i-pedro", InviteType.Join, "m-pedro2", PEDRO_TOKEN, "open", days(5)),
+                        FakeInvite("i-ana", InviteType.Join, "m-ana3", ANA_TOKEN, "open", days(-3)),
                     ),
                 )
                 return FakeState(users, mutableMapOf("f-1" to family), "u-guilherme", now)
             }
+
+            /**
+             * Relógio da família semente no app sem serviço (flavor dev com `dev.fakeAdapters`): o "hoje" dos protótipos
+             * aprovados e dos dados de exemplo (8 de dezembro de 2026, meio-dia em Brasília), que corre a partir da abertura.
+             * Assim o convite do Pedro "Vale até 13 de dezembro" e o da Ana "Expirou em 5 de dezembro", como no
+             * MembroPendente, e a captura do Maestro compara a mesma data. O relógio do aparelho não muda.
+             */
+            fun prototypeClock(): () -> Instant {
+                val start = System.nanoTime()
+                return { PROTOTYPE_NOW.plusNanos(System.nanoTime() - start) }
+            }
+
+            val PROTOTYPE_NOW: Instant = Instant.parse("2026-12-08T15:00:00Z")
 
             const val PEDRO_TOKEN = "token-pedro-0000000000000"
             const val ANA_TOKEN = "token-ana-00000000000000000"
@@ -142,7 +155,9 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         val viewer = viewerIn(f)
         val m = memberOf(f, memberId)
         if (viewer.kind == MemberKind.Dependent && viewer.memberId != memberId) fail(MfpError.Forbidden("not-allowed"))
-        MemberProfile(item(viewer, m), if (m.memberId == viewer.memberId) m.userId?.let { state.users[it]?.email } else null)
+        // E-mail: o do próprio perfil e, para o responsável, o da conta vinculada do dependente (RF-IDF-MEMBRO-004).
+        val showsEmail = m.memberId == viewer.memberId || (m.kind == MemberKind.Dependent && isAdmin(viewer))
+        MemberProfile(item(viewer, m), if (showsEmail) m.userId?.let { state.users[it]?.email } else null)
     }
 
     override suspend fun listPendingInvites(familyId: String) = run {
@@ -209,6 +224,8 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
     override suspend fun leaveFamily(familyId: String) = run {
         val f = familyOf(familyId)
         val viewer = viewerIn(f)
+        // RN-IDF-FAMILIA-009: o dependente não sai por conta própria; só o responsável o remove.
+        if (viewer.kind == MemberKind.Dependent) fail(MfpError.Forbidden("dependent-cannot-leave"))
         val onlyAdult = activeAdults(f).map { it.memberId } == listOf(viewer.memberId)
         if (isAdmin(viewer) && admins(f).size == 1 && !onlyAdult) fail(MfpError.Conflict("last-admin"))
         if (onlyAdult) {

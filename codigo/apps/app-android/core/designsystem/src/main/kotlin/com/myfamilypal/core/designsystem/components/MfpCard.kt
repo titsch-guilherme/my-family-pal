@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -44,7 +45,8 @@ fun MfpCard(
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(if (variant == MfpCardVariant.Brand) 28.dp else 16.dp)
     val inner: @Composable ColumnScope.() -> Unit = {
-        Column(Modifier.padding(if (variant == MfpCardVariant.Brand) 20.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp), content = content)
+        // CSS padding sits inside the 1 dp border; a Compose border takes no room, so the padding carries it (+1).
+        Column(Modifier.padding(if (variant == MfpCardVariant.Brand) 21.dp else 17.dp), verticalArrangement = Arrangement.spacedBy(4.dp), content = content)
     }
     when (variant) {
         MfpCardVariant.Outlined -> {
@@ -94,16 +96,20 @@ fun MfpCardTitle(text: String, modifier: Modifier = Modifier, display: Boolean =
     )
 }
 
-/** Corpo do cartão: 14 sp em `text-secondary`. */
+/** Corpo do cartão (mfp-card__body): 14/1,45 em `text-secondary`, 6 dp abaixo do título (4 do cartão + 2). */
 @Composable
 fun MfpCardBody(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier, style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
+    Text(text, modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
 }
 
-/** Linha de ações do cartão (até dois botões; no máximo um primário por vista). */
+/**
+ * Ações do cartão (mfp-card__actions): 16 dp acima (4 do cartão + 12), 8 entre os botões; até dois botões, no máximo um
+ * primário por vista. `stacked` empilha os botões na largura do cartão (Conta Google do dependente).
+ */
 @Composable
-fun MfpCardActions(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Row(modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+fun MfpCardActions(modifier: Modifier = Modifier, stacked: Boolean = false, content: @Composable () -> Unit) {
+    if (stacked) Column(modifier.padding(top = 12.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+    else Row(modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { content() }
 }
 
 @Preview

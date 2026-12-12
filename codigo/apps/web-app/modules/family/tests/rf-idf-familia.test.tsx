@@ -94,12 +94,12 @@ describe('RF-IDF-FAMILIA-003 Nome da família', () => {
 
 describe('RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção', () => {
   it('[RF-IDF-FAMILIA-004] C01 promove membro a administrador com confirmação', async () => {
-    const { state } = await renderFamily('/family/members/m-marina');
+    const { state } = await renderFamily('/family/members/m-marina1');
     fireEvent.click(await button('Tornar administrador'));
     const box = await dialog();
     expect(box.textContent).toContain('Tornar Marina administrador?');
     fireEvent.click(within(box).getByRole('button', { name: 'Tornar administrador' }));
-    await waitFor(() => expect(member(state, 'm-marina')?.role).toBe('admin'));
+    await waitFor(() => expect(member(state, 'm-marina1')?.role).toBe('admin'));
   });
 
   it('[RF-IDF-FAMILIA-005] C02 único administrador não vê a opção de deixar o papel', async () => {
@@ -109,27 +109,93 @@ describe('RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção', () => {
   });
 
   it('[RF-IDF-FAMILIA-006] C01 remove membro adulto após confirmação reforçada', async () => {
-    const { state } = await renderFamily('/family/members/m-marina');
+    const { state } = await renderFamily('/family/members/m-marina1');
     fireEvent.click(await button('Remover da família'));
     const box = await dialog();
     expect(within(box).getAllByRole('listitem')).toHaveLength(3);
     fireEvent.click(within(box).getByRole('button', { name: 'Remover da família' }));
-    await waitFor(() => expect(member(state, 'm-marina')).toBeUndefined());
+    await waitFor(() => expect(member(state, 'm-marina1')).toBeUndefined());
   });
 });
 
 describe('RF-IDF-FAMILIA-008 Sair da família', () => {
   it('[RF-IDF-FAMILIA-008] C01 membro sai e vê "Criar sua família" com o aviso', async () => {
-    const { state } = await renderFamily('/family/members/m-marina', { as: 'u-marina' });
+    const { state } = await renderFamily('/family/members/m-marina1', { as: 'u-marina' });
     fireEvent.click(await button('Sair da família'));
     fireEvent.click(within(await dialog()).getByRole('button', { name: 'Sair da família' }));
     expect(await screen.findByText('Você não faz mais parte da família Família de Guilherme.')).toBeTruthy();
-    expect(member(state, 'm-marina')).toBeUndefined();
+    expect(member(state, 'm-marina1')).toBeUndefined();
   });
 
   it('[RF-IDF-FAMILIA-008] C03 único administrador é orientado a escolher outro antes', async () => {
     await renderFamily('/family/members/m-guilherme');
     fireEvent.click(await button('Sair da família'));
     expect((await dialog()).textContent).toContain('Antes de sair, escolha outro administrador');
+  });
+});
+
+describe('RF-IDF-FAMILIA-005/-006/-008 Dois administradores, próprio perfil, pendente e dependente', () => {
+  const twoAdmins = async () => {
+    const { createFakeState } = await import('../src/adapters/outbound/fake-family-gateway.ts');
+    const { NOW } = await import('./harness.tsx');
+    const state = createFakeState(() => NOW);
+    state.families.get('f-1')!.members.find((m) => m.memberId === 'm-marina1')!.role = 'admin';
+    return state;
+  };
+
+  it('[RF-IDF-FAMILIA-005] C01 Rebaixar outro administrador: Marina passa a ter papel Membro', async () => {
+    const state = await twoAdmins();
+    await renderFamily('/family/members/m-marina1', { state });
+    fireEvent.click(await button('Remover papel de administrador'));
+    const box = await dialog();
+    expect(box.textContent).toContain('Remover o papel de administrador de Marina?');
+    fireEvent.click(within(box).getByRole('button', { name: 'Remover papel' }));
+    await waitFor(() => expect(member(state, 'm-marina1')?.role).toBe('member'));
+    expect(member(state, 'm-marina1')?.status).toBe('active');
+  });
+
+  it('[RF-IDF-FAMILIA-006] C02 Não remove a si mesmo: no próprio perfil a ação é "Sair da família", não "Remover"', async () => {
+    await renderFamily('/family/members/m-guilherme');
+    expect(await button('Sair da família')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Remover da família' })).toBeNull();
+  });
+
+  it('[RF-IDF-FAMILIA-006] C03 Remover administrador mantendo ao menos um: com dois administradores, um remove o outro', async () => {
+    const state = await twoAdmins();
+    await renderFamily('/family/members/m-marina1', { state });
+    fireEvent.click(await button('Remover da família'));
+    const box = await dialog();
+    expect(box.textContent).toContain('Remover Marina da família?');
+    fireEvent.click(within(box).getByRole('button', { name: 'Remover da família' }));
+    await waitFor(() => expect(member(state, 'm-marina1')).toBeUndefined());
+    expect(state.users.get('u-marina')?.familyId).toBeUndefined();
+    expect(member(state, 'm-guilherme')?.role).toBe('admin');
+  });
+
+  it('[RF-IDF-FAMILIA-006] C04 Membro pendente: a ação equivalente é "Cancelar convite"', async () => {
+    await renderFamily('/family/members/m-pedro2');
+    expect(await button('Cancelar convite')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Remover da família' })).toBeNull();
+  });
+
+  it('[RF-IDF-FAMILIA-008] C04 Dependente com conta vinculada: "Sair da família" não aparece; só o responsável remove', async () => {
+    const { createFakeState } = await import('../src/adapters/outbound/fake-family-gateway.ts');
+    const { NOW } = await import('./harness.tsx');
+    const state = createFakeState(() => NOW);
+    state.users.set('u-lia', { userId: 'u-lia', name: 'Lia', email: 'lia@example.test', familyId: 'f-1' });
+    state.families.get('f-1')!.members.find((m) => m.memberId === 'm-lia1')!.userId = 'u-lia';
+    await renderFamily('/family/members/m-lia1', { state, as: 'u-lia' });
+    expect((await screen.findAllByText('Lia (você)')).length).toBeGreaterThan(0);
+    expect(screen.queryByRole('button', { name: 'Sair da família' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Remover da família' })).toBeNull();
+    // The service refuses it too (RN-IDF-FAMILIA-008): nothing changes.
+    const { createFakeFamilyGateway } = await import('../src/adapters/outbound/fake-family-gateway.ts');
+    await expect(createFakeFamilyGateway(state).leaveFamily('f-1')).rejects.toMatchObject({ status: 409 });
+    expect(member(state, 'm-lia1')?.userId).toBe('u-lia');
+    cleanup();
+    // The guardian can remove her.
+    state.currentUserId = 'u-guilherme';
+    await renderFamily('/family/members/m-lia1', { state });
+    expect(await button('Remover da família')).toBeTruthy();
   });
 });

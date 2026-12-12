@@ -1,4 +1,4 @@
-import { Avatar, Banner, Button, EmptyState, ProgressBar, StoreBadge, avatarToneFor } from '@mfp/ui';
+import { Avatar, Banner, BrandLogo, Button, EmptyState, ProgressBar, StoreBadge, avatarToneFor } from '@mfp/ui';
 import { legalHref, localizePath, type SiteLocale } from '@mfp/web-navigation';
 import { useTelemetry } from '@mfp/web-telemetry/react';
 import { useEffect, useState } from 'react';
@@ -48,7 +48,10 @@ export function InvitePage() {
   }, [rawToken, getPreview, telemetry, attempt]);
 
   return (
-    <section className="lp-section lp-wrap lp-invite" aria-live="polite" aria-busy={view.state === 'loading'}>
+    <section className="lp-invite" aria-live="polite" aria-busy={view.state === 'loading'}>
+      <div className="lp-invite__brand">
+        <BrandLogo />
+      </div>
       {view.state === 'loading' ? (
         <>
           <h1 className="mfp-text-h1">{t.pageTitle}</h1>
@@ -107,7 +110,7 @@ function ValidInvite({ preview, token, t, platform, storeListings }: ValidInvite
   const plan = planInvite(platform, storeListings, token);
   const lead = preview.invitedName ? t.leadNamed(preview.invitedName) : null;
   return (
-    <div className="mfp-stack">
+    <>
       <div className="lp-invite__hero">
         <span className="mfp-avatar-stack" aria-hidden="true">
           <Avatar name={preview.inviterFirstName} size="xl" tone={avatarToneFor(preview.inviterFirstName)} />
@@ -136,13 +139,13 @@ function ValidInvite({ preview, token, t, platform, storeListings }: ValidInvite
         </a>
       </div>
       <Banner tone="info">{plan.openOnPhoneHint ? t.openOnPhone : t.installedHint}</Banner>
-    </div>
+    </>
   );
 }
 
 const BrokenLinkIcon = () => (
-  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-    <path d="M9 17H7a5 5 0 0 1 0-10h2M15 7h2a5 5 0 0 1 1.5 9.77M8 12h3M3 3l18 18" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1M4 4l16 16" />
   </svg>
 );
 

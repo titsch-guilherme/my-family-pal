@@ -29,6 +29,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-android/core/designsystem/src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpActionDock.kt`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-action-dock`: gap 12px · padding 12px 16px calc(12px + env(safe-area-inset-bottom, 0px))
+- `.mfp-action-dock--with-tabbar`: padding-bottom 12px
+- `.mfp-action-dock` (min-width: 600px): padding-inline 24px
+- `.mfp-action-dock` (max-width: 599px): padding-inline 16px
+
 ## 3. Quem depende
 
 - **Telas:** Compartilhar, Convite, Familia, FamiliaAdaptativa, InicioDependente, Landing404, LandingExcluirConta, LandingInicio, LandingListaDeEspera, LandingRecursos, MembroPendente.

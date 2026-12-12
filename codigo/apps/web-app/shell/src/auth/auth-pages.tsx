@@ -1,4 +1,4 @@
-import { Banner, Button, EmptyState } from '@mfp/ui';
+import { Banner, BrandLogo, Button, EmptyState, EntryScreen } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -37,43 +37,52 @@ export function SignInPage() {
   const [busy, setBusy] = useState(false);
 
   if (status === 'authenticated') return <Navigate to={returnTo} replace />;
+  // Layout of the approved Login prototype: entry screen with the cover art, lockup on top and the action at the bottom.
   return (
-    <main className="mfp-app mfp-screen" id="conteudo">
-      <div className="mfp-screen__body mfp-screen__body--form mfp-stack" style={{ justifyContent: 'center', ['--mfp-stack-gap' as string]: 'var(--mfp-space-6)' }}>
-        <h1 className="mfp-text-h1">My Family Pal</h1>
-        {error ? (
-          <Banner tone={'body' in error ? 'warning' : 'danger'} role="alert" title={'body' in error ? error.title : undefined}>
-            {'body' in error ? error.body : error.title}
-          </Banner>
-        ) : null}
-        <div className="mfp-stack">
-          <Button
-            variant="google"
-            size="lg"
-            block
-            busy={busy}
-            disabled={busy}
-            onClick={() => {
-              setBusy(true);
-              session.signIn({ returnTo }).finally(() => setBusy(false));
-            }}
-          >
-            {busy ? t.intro.signingIn : t.intro.continue}
-          </Button>
-          <p className="mfp-text-body-sm mfp-text-secondary">{t.intro.inviteHint}</p>
-          <p className="mfp-text-body-sm mfp-text-secondary">
-            Ao continuar, você concorda com os{' '}
-            <a className="mfp-link" href="/terms" target="_blank" rel="noreferrer">
-              Termos de Uso
-            </a>{' '}
-            e a{' '}
-            <a className="mfp-link" href="/privacy" target="_blank" rel="noreferrer">
-              Política de Privacidade
-            </a>
-            .
-          </p>
-        </div>
-      </div>
+    <main className="mfp-app mfp-entry-host" id="conteudo">
+      <EntryScreen
+        inlineArt
+        top={
+          <div className="mfp-entry__lockup">
+            <BrandLogo showName={false} />
+            <h1 className="mfp-entry__wordmark">My Family Pal</h1>
+          </div>
+        }
+        bottom={
+          <>
+            {error ? (
+              <Banner tone={'body' in error ? 'warning' : 'danger'} role="alert" title={'body' in error ? error.title : undefined}>
+                {'body' in error ? error.body : error.title}
+              </Banner>
+            ) : null}
+            <Button
+              variant="google"
+              size="lg"
+              block
+              busy={busy}
+              disabled={busy}
+              onClick={() => {
+                setBusy(true);
+                session.signIn({ returnTo }).finally(() => setBusy(false));
+              }}
+            >
+              {busy ? t.intro.signingIn : t.intro.continue}
+            </Button>
+            <p className="mfp-text-body-sm mfp-text-secondary mfp-entry__hint">{t.intro.inviteHint}</p>
+            <p className="mfp-text-caption mfp-text-secondary mfp-entry__hint" style={{ lineHeight: 1.5 }}>
+              Ao continuar, você concorda com os{' '}
+              <a className="mfp-link" href="/terms" target="_blank" rel="noreferrer">
+                Termos de Uso
+              </a>{' '}
+              e a{' '}
+              <a className="mfp-link" href="/privacy" target="_blank" rel="noreferrer">
+                Política de Privacidade
+              </a>
+              .
+            </p>
+          </>
+        }
+      />
     </main>
   );
 }

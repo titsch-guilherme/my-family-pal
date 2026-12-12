@@ -7,8 +7,8 @@ rf: RF-IDF-AUTH-004
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 059d1a83b88feaca
-atualizado: 2026-12-09
+base: f694e1d22ca6cb92
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-AUTH-004 · servico-identidade-familia — Criação da conta no primeiro acesso
@@ -82,7 +82,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Primeiro login de uma conta Google` | `ead6547453df1ea9` |
 | RN | `RN-IDF-AUTH-003` | `e31c89552f41e18b` |
 | RN | `RN-IDF-AUTH-004` | `08cea709e135a000` |
-| Contrato | `codigo/contratos/family/commands/RegisterUserAccount.v1.json` | `3ea0e95221951c68` |
+| Contrato | `codigo/contratos/family/commands/RegisterUserAccount.v1.json` | `4c5bc1a827c8907d` |
 | Contrato | `codigo/contratos/family/events/UserAccountRegistered.v1.json` | `eee61b9dbed56cb7` |
 <!-- gerado:fim -->
 
@@ -100,3 +100,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/commands/RegisterUserAccount.v1.json` (647f9c3c→3ea0e952) |
 | 2026-12-09 | status a atualizar → implementada |  |
+| 2026-12-11 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/commands/RegisterUserAccount.v1.json` (3ea0e952→4c5bc1a8) |
+| 2026-12-11 | status a atualizar → implementada |  |

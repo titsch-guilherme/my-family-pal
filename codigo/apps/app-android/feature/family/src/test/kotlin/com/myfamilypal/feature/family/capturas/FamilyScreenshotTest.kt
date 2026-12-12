@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.family.capturas
 
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -60,7 +62,7 @@ enum class Tamanho(val qualifiers: String) {
  * Um estado de tela do `roteiro-de-captura.json` do módulo 01 (ADR-0044). `nome` cita os RFs, como os demais testes,
  * para a auditoria ligar o resultado ao RF; `id` é o mesmo do roteiro e do fluxo Maestro.
  */
-class Caso(val rfs: List<String>, val id: String, val montar: (World) -> @Composable () -> Unit, val agir: ComposeContentTestRule.() -> Unit = {}, val usuario: String = "u-guilherme", val destino: Boolean = false) {
+class Caso(val rfs: List<String>, val id: String, val montar: (World) -> @Composable () -> Unit, val agir: ComposeContentTestRule.() -> Unit = {}, val usuario: String = "u-guilherme", val destino: Boolean = false, val detalhe: Boolean = false, val preparar: (World) -> Unit = {}, val tamanhos: List<Tamanho> = Tamanho.entries, val soltarFoco: Boolean = false) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
 }
 
@@ -108,14 +110,18 @@ class FamilyScreenshotTest(private val v: Variante) {
         val world = World(v.caso.usuario)
         // Persona "nova" (como na variante dev): Guilherme ainda sem família.
         world.state.users.getOrPut("u-nova") { FakeFamilyGateway.FakeUser("u-nova", "Guilherme Silva", "nova@example.test") }
+        v.caso.preparar(world)
         val tela = v.caso.montar(world)
+        var foco: FocusManager? = null
         compose.setContent {
+            foco = LocalFocusManager.current
             CompositionLocalProvider(LocalMfpNavigator provides SemNavegacao) {
                 // Fundo do app (no app, a moldura de navegação o desenha) e tema explícito
                 MfpTheme(darkTheme = v.escuro) {
                     // Main destination (Família): inside the app frame, with the TabBar (compact) or the rail, as in the app.
-                    if (v.caso.destino) {
-                        MfpNavigationSuite(destinations = destinos, selected = "familia", onSelect = {}) {
+                    // Detail screens (pushed on Família): the rail from medium on, no TabBar (RN-APP-NAV-006), as in MfpApp.
+                    if (v.caso.destino || v.caso.detalhe) {
+                        MfpNavigationSuite(destinations = destinos, selected = "familia", onSelect = {}, showTabBar = v.caso.destino) {
                             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { tela() }
                         }
                     } else {
@@ -128,6 +134,8 @@ class FamilyScreenshotTest(private val v: Variante) {
         // Relógio manual depois da ação: o cursor do campo em foco (diálogos de nome) pisca sem parar e nunca fica ocioso.
         compose.mainClock.autoAdvance = false
         v.caso.agir(compose)
+        // The prototype shows the filled form at rest: no field in focus (no ring, no caret).
+        if (v.caso.soltarFoco) compose.runOnIdle { foco?.clearFocus() }
         repeat(4) {
             compose.mainClock.advanceTimeBy(500)
             ShadowLooper.idleMainLooper()   // anexa a janela do diálogo
@@ -145,32 +153,47 @@ class FamilyScreenshotTest(private val v: Variante) {
         )
         private fun familia(w: World): @Composable () -> Unit = { FamilyRoute(FamilyViewModel(w.useCases)) }
         private fun membro(id: String): (World) -> @Composable () -> Unit = { w -> { MemberRoute(id, MemberViewModel(w.useCases, w.session)) } }
-        private fun convite(token: String): (World) -> @Composable () -> Unit = { w -> { InviteRoute(token, InviteViewModel(w.useCases, w.session, testConfig)) } }
+        /** `logado = false`: who opens the link has no session yet (AceitarConvite · valido, "Entrar com Google e aceitar"). */
+        private fun convite(token: String, logado: Boolean = true): (World) -> @Composable () -> Unit = { w ->
+            val session = if (logado) w.session else com.myfamilypal.core.testing.FakeSessionProvider(session = null, token = null)
+            val tela: @Composable () -> Unit = { InviteRoute(token, InviteViewModel(w.useCases, session, testConfig)) }
+            tela
+        }
         private fun adicionar(w: World): @Composable () -> Unit = { AddMemberRoute(AddMemberViewModel(w.useCases, testConfig)) }
         private fun toque(texto: String): ComposeContentTestRule.() -> Unit = { onNodeWithText(texto).performScrollTo().performClick() }
 
+        /** PerfilAdulto · proprioAdmin: Guilherme is an admin but not the only one (Marina is admin too). */
+
+        /**
+         * Dialogs over Família and the member profiles: from 840 dp the screen under them is the list-detail
+         * (FamiliaAdaptativa), which has no dialog prototype; they are proven in compact and medium, as on the web
+         * (roteiro, decision of 2026-12-11).
+         */
+        private val semListaDetalhe = listOf(Tamanho.compact, Tamanho.medium)
+
         val casos = listOf(
             Caso(listOf("RF-IDF-FAMILIA-002", "RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005"), "familia-admin", ::familia, destino = true),
-            Caso(listOf("RF-IDF-FAMILIA-003"), "familia-renomear", ::familia, { onNodeWithContentDescription("Renomear a família").performClick() }, destino = true),
-            Caso(listOf("RF-IDF-CONVITE-001"), "adicionar-membro", ::adicionar),
+            Caso(listOf("RF-IDF-FAMILIA-003"), "familia-renomear", ::familia, { onNodeWithContentDescription("Renomear a família").performClick() }, destino = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-CONVITE-001"), "adicionar-membro", ::adicionar, detalhe = true),
             Caso(listOf("RF-IDF-MEMBRO-001", "RF-IDF-CONVITE-001"), "adicionar-dependente", ::adicionar, {
-                onNodeWithText("Como a família vai ver").performTextInput("Teo")
+                onNodeWithText("Como a família vai ver").performTextInput("Lia")
                 onNodeWithText("É dependente").performClick()
-            }),
-            Caso(listOf("RF-IDF-MEMBRO-008", "RF-IDF-MEMBRO-010", "RF-IDF-FAMILIA-004", "RF-IDF-FAMILIA-006"), "membro-adulto", membro("m-marina")),
-            Caso(listOf("RF-IDF-FAMILIA-004"), "promover-admin", membro("m-marina"), toque("Tornar administrador")),
-            Caso(listOf("RF-IDF-FAMILIA-006"), "remover-membro", membro("m-marina"), toque("Remover da família")),
-            Caso(listOf("RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005", "RF-IDF-CONVITE-006", "RF-IDF-CONVITE-007"), "pendente-valido", membro("m-pedro")),
-            Caso(listOf("RF-IDF-CONVITE-007"), "pendente-cancelar", membro("m-pedro"), toque("Cancelar convite")),
-            Caso(listOf("RF-IDF-MEMBRO-009"), "pendente-corrigir-nome", membro("m-pedro"), toque("Corrigir nome")),
-            Caso(listOf("RF-IDF-CONVITE-008", "RF-IDF-CONVITE-005"), "pendente-expirado", membro("m-ana")),
-            Caso(listOf("RF-IDF-MEMBRO-002", "RF-IDF-MEMBRO-003", "RF-IDF-MEMBRO-004", "RF-IDF-MEMBRO-007", "RF-IDF-FAMILIA-007"), "dependente", membro("m-lia")),
-            Caso(listOf("RF-IDF-CONVITE-009", "RF-IDF-CONVITE-004"), "aceitar-convite", convite(FakeState.PEDRO_TOKEN)),
+            }, detalhe = true, soltarFoco = true),
+            Caso(listOf("RF-IDF-MEMBRO-008", "RF-IDF-MEMBRO-010", "RF-IDF-FAMILIA-004", "RF-IDF-FAMILIA-006"), "membro-adulto", membro("m-marina1"), detalhe = true),
+            Caso(listOf("RF-IDF-FAMILIA-004"), "promover-admin", membro("m-marina1"), toque("Tornar administrador"), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-FAMILIA-006"), "remover-membro", membro("m-marina1"), toque("Remover da família"), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005", "RF-IDF-CONVITE-006", "RF-IDF-CONVITE-007"), "pendente-valido", membro("m-pedro2"), detalhe = true),
+            Caso(listOf("RF-IDF-CONVITE-007"), "pendente-cancelar", membro("m-pedro2"), toque("Cancelar convite"), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-MEMBRO-009"), "pendente-corrigir-nome", membro("m-pedro2"), toque("Corrigir nome"), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-CONVITE-008", "RF-IDF-CONVITE-005"), "pendente-expirado", membro("m-ana3"), detalhe = true),
+            Caso(listOf("RF-IDF-MEMBRO-002", "RF-IDF-MEMBRO-003", "RF-IDF-MEMBRO-004", "RF-IDF-MEMBRO-007", "RF-IDF-FAMILIA-007"), "dependente", membro("m-lia1"), detalhe = true),
+            Caso(listOf("RF-IDF-CONVITE-009", "RF-IDF-CONVITE-004"), "aceitar-convite", convite(FakeState.PEDRO_TOKEN, logado = false)),
             Caso(listOf("RF-IDF-CONVITE-010", "RF-IDF-CONVITE-012"), "aceitar-convite-fluxo", convite(FakeState.PEDRO_TOKEN), toque("Aceitar convite")),
             Caso(listOf("RF-IDF-CONVITE-011"), "convite-indisponivel", convite(FakeState.ANA_TOKEN)),
-            Caso(listOf("RF-IDF-AUTH-008", "RF-IDF-AUTH-010", "RF-IDF-FAMILIA-008"), "perfil-proprio", membro("m-guilherme")),
-            Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta", membro("m-guilherme"), toque("Excluir conta")),
-            Caso(listOf("RF-IDF-AUTH-008"), "sair-conta", membro("m-guilherme"), toque("Sair da conta")),
+            // Seu perfil with a family, as its only admin (PerfilAdulto · proprioUltimoAdmin); "Avatar/Seu perfil".
+            Caso(listOf("RF-IDF-AUTH-008", "RF-IDF-AUTH-010", "RF-IDF-FAMILIA-008"), "perfil-proprio", membro("m-guilherme"), detalhe = true),
+            Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta", membro("m-guilherme"), toque("Excluir conta"), detalhe = true),
+            Caso(listOf("RF-IDF-AUTH-008"), "sair-conta", membro("m-guilherme"), toque("Sair da conta"), detalhe = true),
             // Persona "nova": Guilherme ainda sem família; o nome sugerido vem do primeiro nome.
             Caso(listOf("RF-IDF-FAMILIA-001", "RF-IDF-AUTH-005"), "criar-familia", { w -> { CreateFamilyRoute(CreateFamilyViewModel(w.useCases, w.session)) } }, usuario = "u-nova"),
         )
@@ -178,6 +201,6 @@ class FamilyScreenshotTest(private val v: Variante) {
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
         fun variantes(): List<Array<Any>> =
-            casos.flatMap { c -> Tamanho.entries.flatMap { t -> listOf(false, true).map { e -> arrayOf<Any>(Variante(c, t, e)) } } }
+            casos.flatMap { c -> c.tamanhos.flatMap { t -> listOf(false, true).map { e -> arrayOf<Any>(Variante(c, t, e)) } } }
     }
 }

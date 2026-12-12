@@ -20,7 +20,7 @@ export function Providers({ runtime, children }: { readonly runtime: LandingRunt
     };
   }, [runtime.settings]);
 
-  const [inviteGateway] = useState(() => createHttpInvitePreviewGateway(runtime.http));
+  const [inviteGateway] = useState(() => runtime.invitePreview ?? createHttpInvitePreviewGateway(runtime.http));
   const inviteStores = useMemo(
     () => ({ googlePlay: settings.storeListings['google-play'], appStore: settings.storeListings['app-store'] }),
     [settings.storeListings],

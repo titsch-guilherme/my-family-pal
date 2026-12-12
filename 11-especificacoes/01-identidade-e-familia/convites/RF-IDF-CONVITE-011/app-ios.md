@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-011
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 1b3d97f6c73578f4
-atualizado: 2026-12-10
+base: 12af602a13e51a66
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-011 · app-ios — Convite indisponível (expirado, usado, cancelado ou inexistente)
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-08-r02 (2026-12-08) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-11-r09 (2026-12-12) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | AceitarConvite |
 | Componentes do design system em `3-aprovado` | ✅ | 6 componentes |
@@ -66,6 +66,33 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ProgressBar | [ProgressBar/app-ios.md](../../../00-design-system/ProgressBar/app-ios.md) | 3-aprovado |
 | Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
 
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| AceitarConvite | `mfp-avatar` | `placeholder`, `tone-1`, `tone-4`, `xl` | `MfpAvatar` | ✓ |
+| AceitarConvite | `mfp-avatar-stack` | — | `MfpAvatarStack` | ✓ |
+| AceitarConvite | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
+| AceitarConvite | `mfp-button` | `block`, `danger`, `google`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| AceitarConvite | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| AceitarConvite | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| AceitarConvite | `mfp-link` | — | `MfpLink` | falta |
+| AceitarConvite | `mfp-progress` | `indeterminate` | `MfpProgressBar` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- AceitarConvite: `.accept-hero`: gap 20px
+- AceitarConvite: `.accept-hero .mfp-avatar--xl`: font-size 28px
+- AceitarConvite: `.accept-loading .mfp-progress`: border-radius 0 · height 4px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `convite-indisponivel` | AceitarConvite `indisponivel` | compact | — |
+
 **Fluxos:** [03-aceitar-convite](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/03-aceitar-convite/README.md).
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -104,8 +131,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IDF-CONVITE-011` | `8fb6d1b30cd98586` |
-| Cenário | `Convite expirado, usado, cancelado ou inexistente` | `b5d075d64447b660` |
+| RF | `RF-IDF-CONVITE-011` | `711787f986d3d27a` |
+| Cenário | `Convite expirado, usado, cancelado ou inexistente` | `8b1bfa560833b536` |
 | Cenário | `Token inexistente não revela nada` | `19913c567bf48421` |
 | RN | `RN-IDF-CONVITE-015` | `ac03aa3851e1c80a` |
 | RN | `RN-IDF-CONVITE-017` | `71efc1b5ad067024` |
@@ -135,3 +162,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status implementada → implementada |  |
 | 2026-12-10 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/AceitarConvite` (7ac20c14→d67a1e89) |
 | 2026-12-10 | status a atualizar → implementada |  |
+| 2026-12-11 | base alterada; status implementada → a atualizar | Cenário `Convite expirado, usado, cancelado ou inexistente` (b5d075d6→8b1bfa56); RF `RF-IDF-CONVITE-011` (8fb6d1b3→711787f9) |
+| 2026-12-11 | status a atualizar → implementada |  |

@@ -28,7 +28,7 @@ class FakeAccountGateway(
 
     override suspend fun registerUserAccount(termsVersion: String) = run {
         acceptedVersion = termsVersion
-        if (context == null) context = AccountContext("u-guilherme", "Guilherme Silva", null)
+        context = context?.copy(termsAcceptedVersion = termsVersion) ?: AccountContext("u-guilherme", "Guilherme Silva", null, termsAcceptedVersion = termsVersion)
     }
 
     override suspend fun deleteUserAccount(): MfpResult<Unit> {

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-AUTH-001
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
 afeta: [app-android, app-ios]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-AUTH-001 — Splash padrão do sistema operacional
@@ -17,8 +17,8 @@ Requisito: [RF-IDF-AUTH-001](../../../../01-requisitos-funcionais/01-identidade-
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
+| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

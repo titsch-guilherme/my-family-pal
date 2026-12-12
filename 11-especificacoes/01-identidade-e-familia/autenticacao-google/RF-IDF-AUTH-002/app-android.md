@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-AUTH-002-app-android
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-002
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
 base: c1d40fd1a60a7b20
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-AUTH-002 · app-android — Tela de introdução
@@ -55,6 +55,30 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|
 | Banner | [Banner/app-android.md](../../../00-design-system/Banner/app-android.md) | 3-aprovado |
 | Button | [Button/app-android.md](../../../00-design-system/Button/app-android.md) | 3-aprovado |
+
+**Mapa da tela para Jetpack Compose** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; dp = px do protótipo; texto em sp):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Login | `mfp-banner` | `danger`, `info`, `warning` | `MfpBanner` | ✓ |
+| Login | `mfp-button` | `block`, `google`, `lg` | `MfpButton` | ✓ |
+| Login | `mfp-link` | — | `MfpLink` | falta |
+| Login | `mfp-spinner` | — | `MfpSpinner` | ✓ |
+
+Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Login: `.login-lockup`: gap 12px
+- Login: `.login-hint`: margin 0
+- Login: `.login-lockup` (min-width: 840px): gap 16px
+- Login: `.login-lockup .proto-wordmark` (min-width: 840px): font-size 56px
+
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `login` | Login `primeiro` | compact | — |
 
 **Fluxos:** [01-entrada](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/01-entrada/README.md).
 
@@ -122,3 +146,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status em implementação → em implementação |  |
 | 2026-12-10 | base alterada; status em implementação → a atualizar | RF `RF-IDF-AUTH-002` (d419b6c8→a0266948); Tela `identidade-e-familia/Login` (72aeb84c→56718548) |
 | 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | status em implementação → implementada |  |

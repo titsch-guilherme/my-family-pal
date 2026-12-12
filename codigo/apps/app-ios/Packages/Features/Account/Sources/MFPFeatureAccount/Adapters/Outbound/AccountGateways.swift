@@ -16,7 +16,7 @@ public struct HTTPAccountGateway: AccountGateway {
     public func getMyContext() async throws -> AccountContext? {
         do {
             let d: MyContextDTO = try await client.send(.query(FamilyContracts.getMyContextPath))
-            return AccountContext(userId: d.userId, displayName: d.displayName, familyName: d.family?.name, memberId: d.family?.memberId)
+            return AccountContext(userId: d.userId, displayName: d.displayName, familyName: d.family?.name, memberId: d.family?.memberId, termsAcceptedVersion: d.termsAcceptedVersion)
         } catch let APIError.problem(p) where p.status == 404 {
             return nil
         } catch APIError.unexpectedStatus(404) {
@@ -60,7 +60,8 @@ public actor FakeAccountGateway: AccountGateway {
     public func registerUserAccount(termsVersion: String) async throws {
         try check()
         acceptedVersion = termsVersion
-        if context == nil { context = AccountContext(userId: "u-guilherme", displayName: "Guilherme Silva", familyName: nil) }
+        let c = context ?? AccountContext(userId: "u-guilherme", displayName: "Guilherme Silva", familyName: nil)
+        context = AccountContext(userId: c.userId, displayName: c.displayName, familyName: c.familyName, memberId: c.memberId, termsAcceptedVersion: termsVersion)
     }
 
     public func deleteUserAccount() async throws {

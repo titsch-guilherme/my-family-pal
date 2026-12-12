@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-MEMBRO-005-app-android
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-005
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
 base: faad271c5ab9e376
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-MEMBRO-005 · app-android — Uso do app pelo dependente com conta vinculada
@@ -67,6 +67,35 @@ Sem contrato próprio. Matriz: autorização `dependent` em todos os contratos.
 | Snackbar | [Snackbar/app-android.md](../../../00-design-system/Snackbar/app-android.md) | 3-aprovado |
 | TabBar | [TabBar/app-android.md](../../../00-design-system/TabBar/app-android.md) | 3-aprovado |
 | TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
+
+**Mapa da tela para Jetpack Compose** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; dp = px do protótipo; texto em sp):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| InicioDependente | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| InicioDependente | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-4` | `MfpAvatar` | ✓ |
+| InicioDependente | `mfp-badge` | `info` | `MfpBadge` | ✓ |
+| InicioDependente | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| InicioDependente | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `MfpButton` | ✓ |
+| InicioDependente | `mfp-card` | — | `MfpCard` | ✓ |
+| InicioDependente | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| InicioDependente | `mfp-field` | `unit` | `MfpField` | ✓ |
+| InicioDependente | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| InicioDependente | `mfp-list-item` | `compact` | `MfpListItem` | ✓ |
+| InicioDependente | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| InicioDependente | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
+| InicioDependente | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
+| InicioDependente | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
+
+Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- InicioDependente: `.ini-grid`: gap 16px
+- InicioDependente: `.ini-macros`: gap 8px · margin-top 12px
+- InicioDependente: `.ini-macro`: border 1px solid var(--mfp-border-default) · border-radius 12px · padding 10px
+- InicioDependente: `.ini-macro strong`: font 600 18px/1.2 "DM Sans"
+- InicioDependente: `.ini-macro span`: font 400 12px/1.3 "DM Sans"
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -145,3 +174,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status em implementação → em implementação |  |
 | 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1) |
 | 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | status em implementação → implementada |  |

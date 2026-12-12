@@ -29,9 +29,19 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-android/core/designsystem/src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpSheet.kt`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-sheet`: gap 16px · max-width 640px · max-height 90% · margin 0 auto · padding 8px 20px max(24px, env(safe-area-inset-bottom)) · border-radius 28px 28px 0 0
+- `.mfp-sheet__handle`: width 36px · height 4px · border-radius 999px · margin 4px 0
+- `.mfp-sheet__header`: gap 8px
+- `.mfp-sheet__title`: font 600 20px/1.25 "Fraunces", Georgia, "Times New Roman", serif · margin 0
+- `.mfp-sheet__body`: font 400 15px/1.5 "DM Sans" · margin 0
+- `.mfp-sheet__actions`: gap 8px
+- `.mfp-sheet--side`: width min(400px, 100%) · max-height none · margin 0 · border-radius 28px 0 0 28px · padding-top 24px
+
 ## 3. Quem depende
 
-- **Telas:** AceitarConvite, Compartilhar, CriarFamilia, Dependente, Familia, MembroPendente, PerfilAdulto.
+- **Telas:** AceitarConvite, Compartilhar, CriarFamilia, Dependente, Familia, FamiliaAdaptativa, MembroPendente, PerfilAdulto.
 - **RFs:** RF-IDF-AUTH-005, RF-IDF-AUTH-008, RF-IDF-AUTH-010, RF-IDF-CONVITE-002, RF-IDF-CONVITE-003, RF-IDF-CONVITE-004, RF-IDF-CONVITE-005, RF-IDF-CONVITE-006, RF-IDF-CONVITE-007, RF-IDF-CONVITE-008, RF-IDF-CONVITE-009, RF-IDF-CONVITE-010, RF-IDF-CONVITE-011, RF-IDF-CONVITE-012, RF-IDF-CONVITE-013, RF-IDF-CONVITE-014, RF-IDF-CONVITE-015, RF-IDF-FAMILIA-001, RF-IDF-FAMILIA-002, RF-IDF-FAMILIA-003, RF-IDF-FAMILIA-004, RF-IDF-FAMILIA-005, RF-IDF-FAMILIA-006, RF-IDF-FAMILIA-007, RF-IDF-FAMILIA-008, RF-IDF-MEMBRO-001, RF-IDF-MEMBRO-002, RF-IDF-MEMBRO-003, RF-IDF-MEMBRO-004, RF-IDF-MEMBRO-006, RF-IDF-MEMBRO-007, RF-IDF-MEMBRO-008, RF-IDF-MEMBRO-009, RF-IDF-MEMBRO-010. As specs de tela desses RFs em `app-android` esperam este componente pronto (ou fazem um stub local temporário, registrado nas notas).
 
 ## 4. Verificação

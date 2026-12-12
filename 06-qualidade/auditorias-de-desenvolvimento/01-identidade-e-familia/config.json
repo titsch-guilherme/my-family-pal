@@ -120,5 +120,127 @@
         "origem": "maestro"
       }
     }
+  ],
+  "excecoes_aderencia": [
+    {
+      "arquivo": "and-remover-membro-compact-nativo.png",
+      "decisao": "DEC-018",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarRemover",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "b4237c3b63fad9f0",
+      "aderencia": 0.7636,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0714,
+          "x": 0.082,
+          "y": 0.602,
+          "w": 0.841,
+          "h": 0.199
+        }
+      ]
+    },
+    {
+      "arquivo": "and-remover-membro-compact-escuro-nativo.png",
+      "decisao": "DEC-018",
+      "tela": "PerfilAdulto",
+      "estado": "confirmarRemover",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "b4237c3b63fad9f0",
+      "aderencia": 0.793,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.055,
+          "x": 0.082,
+          "y": 0.687,
+          "w": 0.841,
+          "h": 0.114
+        }
+      ]
+    },
+    {
+      "arquivo": "and-pendente-valido-medium-nativo.png",
+      "decisao": "DEC-018",
+      "tela": "MembroPendente",
+      "estado": "valido",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "3cb4674d6ec93e78",
+      "aderencia": 0.9416,
+      "regioes": []
+    },
+    {
+      "arquivo": "and-pendente-valido-medium-escuro-nativo.png",
+      "decisao": "DEC-018",
+      "tela": "MembroPendente",
+      "estado": "valido",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "3cb4674d6ec93e78",
+      "aderencia": 0.9445,
+      "regioes": []
+    },
+    {
+      "arquivo": "and-aceitar-convite-medium-nativo.png",
+      "decisao": "DEC-018",
+      "tela": "AceitarConvite",
+      "estado": "valido",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "ab0d3b02fffb10a6",
+      "aderencia": 0.9448,
+      "regioes": []
+    },
+    {
+      "arquivo": "and-adicionar-dependente-compact.png",
+      "decisao": "DEC-018",
+      "tela": "Convite",
+      "estado": "dependente",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "89fbb0446c7f5605",
+      "aderencia": 0.9488,
+      "regioes": []
+    },
+    {
+      "arquivo": "and-familia-renomear-compact.png",
+      "decisao": "DEC-018",
+      "tela": "Familia",
+      "estado": "renomear",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "b2d34bd4ffc49ff4",
+      "aderencia": 0.9486,
+      "regioes": []
+    }
+  ],
+  "telas_por_plataforma": [
+    {
+      "tela": "ConviteWeb",
+      "plataformas": [
+        "web"
+      ],
+      "decisao": "DEC-019",
+      "motivo": "No celular é a própria página da landing aberta no navegador; a captura web com user agent de celular prova a tela (Guilherme, 2026-12-12)."
+    }
+  ],
+  "adiamentos": [
+    {
+      "rf": "RF-IDF-MEMBRO-005",
+      "telas": [
+        "InicioDependente"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-020",
+      "gatilho": "início do módulo 07-inicio",
+      "motivo": "A tela depende de metas, cardápio e treinos de outros módulos (Guilherme, 2026-12-12)."
+    }
   ]
 }

@@ -29,6 +29,17 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Components.swift`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-button`: gap 8px · min-height 48px · min-width 48px · padding 0 22px · border 1.5px solid var(--_bd) · border-radius 999px · font 700 15px/1.2 "DM Sans"
+- `.mfp-button--text`: padding-inline 16px
+- `.mfp-button--google`: gap 12px
+- `.mfp-button__google-logo`: width 20px · height 20px
+- `.mfp-button--lg`: min-height 54px · font-size 16px · padding-inline 26px
+- `.mfp-button--sm`: min-height 40px · font-size 14px · padding-inline 16px
+- `.mfp-button--block`: width 100%
+- `.mfp-button__icon`: width 20px · height 20px
+
 ## 3. Quem depende
 
 - **Telas:** AceitarConvite, Compartilhar, Convite, ConviteWeb, CriarFamilia, Dependente, EmailListaDeEspera, Familia, FamiliaAdaptativa, InicioDependente, Landing404, LandingExcluirConta, LandingInicio, LandingListaDeEspera, LandingPrivacidade, LandingRecursos, Login, MembroPendente, PerfilAdulto, Termos.

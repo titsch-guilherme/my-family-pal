@@ -15,6 +15,17 @@ import Testing
         return model.next
     }
 
+    @Test("[RF-IDF-AUTH-011] C03 nova versão dos termos: ao abrir o app, precisa aceitar de novo; aceitando, segue")
+    func newTermsVersion() async throws {
+        let old = AccountContext(userId: "u-guilherme", displayName: "Guilherme", familyName: "Família de Guilherme", memberId: "m-guilherme", termsAcceptedVersion: "terms-0.0+privacy-0.0")
+        #expect(AccountRules.startDestination(old) == .terms)
+        let gateway = FakeAccountGateway(context: old)
+        try await AccountUseCases(gateway: gateway).acceptTerms()
+        #expect(AccountRules.startDestination(try await gateway.getMyContext()) == .home)
+        let current = AccountContext(userId: "u-guilherme", displayName: "Guilherme", familyName: nil, termsAcceptedVersion: currentTermsVersion)
+        #expect(AccountRules.startDestination(current) == .createFamily)
+    }
+
     @Test("[RF-IDF-AUTH-003] C01 entrar com Google segue para o destino da conta")
     func signsIn() async {
         let model = IntroModel(session: FakeSessionProvider(signedIn: false))
@@ -126,5 +137,67 @@ import Testing
         let en = LegalLinks(environment: .dev, language: "en-US")
         #expect(en.terms.absoluteString == "https://dev.my-family-pal.com/terms/")
         #expect(en.privacy.absoluteString == "https://dev.my-family-pal.com/privacy/")
+    }
+}
+
+/// Sessão que o provedor não consegue mais renovar (expirada ou revogada): sem sessão até um novo login.
+private actor EndedSession: SessionProvider {
+    private var signedIn = false
+    func accessToken() async -> String? { signedIn ? "novo-token" : nil }
+    func currentSession() async -> Session? { signedIn ? Session(userId: "u-1") : nil }
+    func signIn() async -> SignInOutcome { signedIn = true; return .success }
+    func signOut() async { signedIn = false }
+}
+
+/// Abertura do app: splash do sistema e o destino depois dela (RF-IDF-AUTH-001), sessão entre aberturas (RF-IDF-AUTH-006).
+@MainActor @Suite struct LaunchTests {
+    private func home(after route: Route) async -> Route? {
+        guard route == .accountStart else { return route }
+        let model = AccountStartModel(useCases: AccountUseCases(gateway: FakeAccountGateway(context: FakeAccountGateway.seeded)))
+        await model.start()
+        return model.next
+    }
+
+    @Test("[RF-IDF-AUTH-001] C01 a splash é a padrão do sistema, sem tela de abertura própria")
+    func systemSplash() throws {
+        // Info.plist do alvo do app (MyFamilyPal/), a partir deste arquivo: Packages/Features/Account/Tests/<alvo>/.
+        let plist = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("../../../../../MyFamilyPal/Info.plist").standardizedFileURL
+        let info = try #require(PropertyListSerialization.propertyList(from: Data(contentsOf: plist), format: nil) as? [String: Any])
+        let launch = try #require(info["UILaunchScreen"] as? [String: Any])
+        #expect(launch.isEmpty, "UILaunchScreen vazio: fundo e ícone padrão do sistema")
+        #expect(info["UILaunchStoryboardName"] == nil)
+    }
+
+    @Test("[RF-IDF-AUTH-001] C02 fim da splash sem sessão mostra a introdução")
+    func withoutSession() async {
+        #expect(await AppLaunch.route(FakeSessionProvider(signedIn: false)) == .intro)
+    }
+
+    @Test("[RF-IDF-AUTH-001][RF-IDF-AUTH-006] C03/C01 com sessão válida vai ao destino da conta sem a introdução")
+    func withSession() async {
+        let route = await AppLaunch.route(FakeSessionProvider(signedIn: true))
+        #expect(route == .accountStart)
+        #expect(await home(after: route) == .home)
+    }
+
+    @Test("[RF-IDF-AUTH-006] C01 a sessão fica guardada entre aberturas")
+    func keptBetweenLaunches() async {
+        let key = "mfp.test.session.\(UUID().uuidString)"
+        defer { UserDefaults.standard.removeObject(forKey: key) }
+        #expect(await AppLaunch.route(InMemorySessionProvider(defaultsKey: key)) == .intro)
+        _ = await InMemorySessionProvider(defaultsKey: key).signIn()
+        // Nova abertura: outro provedor lê a sessão guardada.
+        #expect(await AppLaunch.route(InMemorySessionProvider(defaultsKey: key)) == .accountStart)
+    }
+
+    @Test("[RF-IDF-AUTH-006] C02 sessão expirada ou revogada mostra a introdução e, após novo login, o início")
+    func endedSession() async {
+        let session = EndedSession()
+        #expect(await AppLaunch.route(session) == .intro)
+        let intro = IntroModel(session: session)
+        await intro.signIn()
+        #expect(intro.next == .accountStart)
+        #expect(await home(after: await AppLaunch.route(session)) == .home)
     }
 }

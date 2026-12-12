@@ -17,7 +17,7 @@ import javax.inject.Inject
 class HttpAccountGateway @Inject constructor(private val api: ApiClient) : AccountGateway {
     override suspend fun getMyContext(): MfpResult<AccountContext?> =
         when (val r = api.query<MyContextDto>(C.getMyContextPath)) {
-            is MfpResult.Success -> MfpResult.Success(AccountContext(r.value.userId, r.value.displayName, r.value.family?.name, r.value.family?.memberId))
+            is MfpResult.Success -> MfpResult.Success(AccountContext(r.value.userId, r.value.displayName, r.value.family?.name, r.value.family?.memberId, r.value.termsAcceptedVersion))
             is MfpResult.Failure -> if (r.error is MfpError.NotFound) MfpResult.Success(null) else r
         }
 

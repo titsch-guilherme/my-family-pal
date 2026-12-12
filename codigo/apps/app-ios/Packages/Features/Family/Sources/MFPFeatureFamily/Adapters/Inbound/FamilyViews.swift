@@ -8,7 +8,8 @@ import SwiftUI
 struct FamilyListView: View {
     @State var model: FamilyListModel
     let navigator: any Navigator
-    @State private var renaming = false
+    /// Diálogo "Nome da família" aberto (testes de captura podem abrir já aberto).
+    @State var renaming = false
 
     var body: some View {
         Group {
@@ -24,7 +25,7 @@ struct FamilyListView: View {
                 // blocks; "Adicionar membro" anchored in the ActionDock.
                 MfpScreen(maxWidth: 560, spacing: MfpSpace.s3) {
                     if data.viewer.isAdmin {
-                        Text(T.familyAdminHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+                        Text(T.familyAdminHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
                     }
                     VStack(spacing: MfpSpace.s2) {
                         ForEach(data.members) { member in
@@ -53,24 +54,18 @@ struct FamilyListView: View {
                     }
                 }
                 .refreshable { await model.refresh() }
-                .navigationSubtitle(data.family.name)
-                .toolbar {
-                    if data.viewer.isAdmin {
-                        ToolbarItem(placement: .primaryAction) {
-                            Button { renaming = true } label: {
-                                StrokeGlyph(MfpGlyph.edit).frame(width: 22, height: 22).foregroundStyle(MfpColor.textPrimary)
-                            }
-                            .accessibilityLabel(T.familyRename)
-                        }
-                    }
-                }
                 .nameDialog(T.familyRenameTitle, isPresented: $renaming, initial: data.family.name, help: T.familyRenameHelp) { name in
                     await model.rename(name)
                 }
             }
         }
         .background(MfpColor.bgApp)
-        .navigationTitle(T.familyTitle)
+        // TopBar grande da tela raiz: o nome da família como sobrelinha e "Renomear" (lápis) para administradores.
+        .mfpTopBar(T.familyTitle, overline: model.state.value?.family.name, large: true, back: false) {
+            if model.state.value?.viewer.isAdmin == true {
+                MfpIconButton(T.familyRename, glyph: MfpGlyph.edit) { renaming = true }
+            }
+        }
         .modifier(ToastOverlay(flash: model.flash))
         .task { await model.refresh() }
         .onChange(of: model.noFamily) { _, none in if none { navigator.go(to: .familyCreate) } }
@@ -82,11 +77,14 @@ struct AddMemberView: View {
     @State var model: AddMemberModel
     let legal: LegalLinks
     let onDependentCreated: (String) -> Void
+    /// No painel da lista-detalhe (≥ 840 pt): sem o botão de voltar; fechar o compartilhamento volta para a lista.
+    var onClose: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @State private var share: ShareRequest?
 
     var body: some View {
-        MfpScreen(maxWidth: 560, spacing: MfpSpace.s5) {
+        // mfp-screen__body--form: 560 de largura máxima contando o recuo de 24 dos dois lados, centrado (512 de conteúdo).
+        MfpScreen(maxWidth: 512, spacing: MfpSpace.s5) {
             if model.actionError != nil {
                 MfpBanner(model.dependent ? T.addErrorDependent : T.addErrorAdult, tone: .danger)
             }
@@ -94,11 +92,12 @@ struct AddMemberView: View {
                      maxLength: nameMaxLength, onSubmit: { submit() })
             MfpCheckbox(T.addDependent, isOn: $model.dependent, description: T.addDependentHelp, card: true)
             if model.dependent {
-                MfpBanner(T.addDependentNoteBody, title: T.addDependentNoteTitle)
-                MfpBanner(T.addDependentWarningBody, title: T.addDependentWarningTitle, tone: .warning)
-                Link(T.addPrivacyPolicy, destination: legal.dependents).font(MfpFont.bodySm)
+                MfpBanner(T.addDependentNoteBody, title: T.addDependentNoteTitle, glyph: MfpGlyph.shield)
+                // "Política de privacidade" é link dentro do texto do aviso, como no protótipo.
+                MfpBanner(T.addDependentWarningBody, title: T.addDependentWarningTitle, tone: .warning, glyph: MfpGlyph.warning,
+                          link: (T.addPrivacyPolicy, legal.dependents))
             } else {
-                MfpBanner(T.addAdultNoteBody, title: T.addAdultNoteTitle)
+                MfpBanner(T.addAdultNoteBody, title: T.addAdultNoteTitle, glyph: MfpGlyph.share)
             }
         } dock: {
             MfpActionDock {
@@ -107,10 +106,9 @@ struct AddMemberView: View {
                 .disabled(!model.valid)
             }
         }
-        .mfpInlineTitle()
+        .mfpTopBar(T.addTitle, back: onClose == nil, backLabel: T.commonBack)
         .mfpHidesTabBarOnPhone()
-        .navigationTitle(T.addTitle)
-        .sheet(item: $share, onDismiss: { dismiss() }) { ShareInviteSheet(request: $0) }
+        .sheet(item: $share, onDismiss: { if let onClose { onClose() } else { dismiss() } }) { ShareInviteSheet(request: $0) }
     }
 
     /// The main action, from the button or the keyboard's return key (Field, "Envio pelo teclado").
@@ -126,36 +124,54 @@ struct AddMemberView: View {
     }
 }
 
-/// Criar sua família (RF-IDF-FAMILIA-001, RF-IDF-AUTH-005/-008). Tela de entrada, sem a navegação do app.
+/// Criar sua família (RF-IDF-FAMILIA-001, RF-IDF-AUTH-005/-008). Tela de entrada, sem a navegação do app, como o
+/// protótipo: logotipo e o avatar (Seu perfil) em cima; saudação, título, texto, o Field do nome e o aviso do convite
+/// no meio; "Criar família" e "Sair da conta" ancorados embaixo.
 struct CreateFamilyView: View {
     @State var model: CreateFamilyModel
     let navigator: any Navigator
     @State private var signingOut = false
 
     var body: some View {
-        MfpScreen(maxWidth: 480) {
+        Group {
             switch model.state {
             case .loading:
-                ProgressView(T.commonLoading).frame(maxWidth: .infinity)
+                ProgressView(T.commonLoading).frame(maxWidth: .infinity, maxHeight: .infinity).background(MfpColor.bgApp)
             case .failed:
-                MfpEmptyState(T.createError, tone: .danger) { MfpButton(T.commonRetry, variant: .outline) { Task { await model.refresh() } } }
-            case .ready(let displayName):
-                Text(T.createHello(FamilyRules.firstName(displayName))).font(MfpFont.label).foregroundStyle(MfpColor.textSecondary)
-                Text(T.createTitle).font(MfpFont.h1).foregroundStyle(MfpColor.textPrimary)
-                if let left = model.leftFamily { MfpBanner(T.createLeft(left), tone: .warning) }
-                Text(T.createLead).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
-                VStack(alignment: .leading, spacing: MfpSpace.s1) {
-                    Text(T.createNameLabel).font(MfpFont.label)
-                    TextField(T.createNameLabel, text: $model.name).textFieldStyle(.roundedBorder)
-                        .submitLabel(.done)
-                        .onSubmit { if FamilyRules.isValidName(model.name), !model.busy { Task { await model.create() } } }
-                    Text(T.createNameHelp).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary)
+                MfpEntryScreen {
+                    MfpBrandLogo(T.brand)
+                } bottom: {
+                    MfpEmptyState(T.createError, tone: .danger) { MfpButton(T.commonRetry, variant: .outline) { Task { await model.refresh() } } }
                 }
-                MfpBanner(T.createInviteBody, title: T.createInviteTitle)
-                if let error = errorText(model.actionError) { MfpBanner(error, tone: .danger) }
-                MfpButton(model.busy ? T.createSubmitting : T.createSubmit, busy: model.busy, large: true) { Task { await model.create() } }
-                    .disabled(!FamilyRules.isValidName(model.name))
-                MfpButton(T.commonSignOut, variant: .text) { signingOut = true }
+            case .ready(let displayName):
+                let first = FamilyRules.firstName(displayName)
+                MfpEntryScreen {
+                    HStack {
+                        MfpBrandLogo(T.brand)
+                        Spacer(minLength: 0)
+                        Button { navigator.go(to: .account) } label: { MfpAvatar(displayName, size: .small) }
+                            .buttonStyle(.mfpIcon())
+                            .accessibilityLabel(T.createProfileLabel(first))
+                    }
+                } middle: {
+                    if let left = model.leftFamily { MfpBanner(T.createLeft(left), tone: .warning, glyph: MfpGlyph.none) }
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(T.createHello(first)).font(MfpFont.label).foregroundStyle(MfpColor.textSecondary)
+                        // mfp-text-h1 28/1.15 (6 pt abaixo da sobrelinha) e mfp-text-body 16/1.5 (10 pt abaixo).
+                        Text(T.createTitle).font(MfpFont.h1).foregroundStyle(MfpColor.textPrimary)
+                            .mfpLineHeight(1.15, size: 28, serif: true).padding(.top, 6)
+                            .accessibilityAddTraits(.isHeader)
+                        MfpParagraph(T.createLead, size: 16, lineHeight: 1.5, color: MfpColor.textSecondary).padding(.top, 10)
+                    }
+                    MfpField(T.createNameLabel, text: $model.name, help: T.createNameHelp, kind: .name, maxLength: nameMaxLength,
+                             onSubmit: { if FamilyRules.isValidName(model.name), !model.busy { Task { await model.create() } } })
+                    MfpBanner(T.createInviteBody, title: T.createInviteTitle, glyph: MfpGlyph.link)
+                } bottom: {
+                    if let error = errorText(model.actionError) { MfpBanner(error, tone: .danger) }
+                    MfpButton(model.busy ? T.createSubmitting : T.createSubmit, busy: model.busy, large: true) { Task { await model.create() } }
+                        .disabled(!FamilyRules.isValidName(model.name))
+                    MfpButton(T.commonSignOut, variant: .text) { signingOut = true }
+                }
             }
         }
         .task { await model.refresh() }
@@ -166,9 +182,11 @@ struct CreateFamilyView: View {
             case nil: break
             }
         }
-        .alert(T.createSignOutTitle, isPresented: $signingOut) {
-            Button(T.commonSignOut, role: .destructive) { Task { await model.signOut() } }
-            Button(T.commonCancel, role: .cancel) {}
-        } message: { Text(T.createSignOutBody) }
+        .mfpDialog(isPresented: $signingOut) {
+            MfpDialog(T.createSignOutTitle, actions: [
+                MfpDialogAction(T.commonCancel) { signingOut = false },
+                MfpDialogAction(T.commonSignOut, variant: .primary) { signingOut = false; Task { await model.signOut() } },
+            ], onDismiss: { signingOut = false }) { MfpDialogBody(T.createSignOutBody) }
+        }
     }
 }

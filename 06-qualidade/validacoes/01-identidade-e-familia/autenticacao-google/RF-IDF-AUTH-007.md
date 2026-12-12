@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario]
 afeta: [app-android, app-ios]
 rf: RF-IDF-AUTH-007
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-09
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-11
 ---
 
 # Validação — RF-IDF-AUTH-007 Login cancelado ou com falha
@@ -19,13 +19,13 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-IDF-AUTH-007` | `e5bc9b765db9be4f` | — |
-| Cenário | `Usuário cancela a tela do Google` | `f1b3f76599939cb2` | — |
-| Cenário | `Falha de rede ou do provedor` | `01f778e0b72421ee` | — |
-| Tela | `identidade-e-familia/Login` | `72aeb84c9da191ae` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` | — |
+| RF | `RF-IDF-AUTH-007` | `e5bc9b765db9be4f` | E2 |
+| Cenário | `Usuário cancela a tela do Google` | `f1b3f76599939cb2` | E2 |
+| Cenário | `Falha de rede ou do provedor` | `01f778e0b72421ee` | E2 |
+| Tela | `identidade-e-familia/Login` | `5671854831596d38` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -33,10 +33,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Usuário cancela a tela do Google | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Usuário cancela a tela do Google | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E1 | passou |
-| C02 Falha de rede ou do provedor | and |  |  |  |  |  |
-| C02 Falha de rede ou do provedor | ios |  |  |  |  |  |
+| C01 Usuário cancela a tela do Google | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Usuário cancela a tela do Google | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Falha de rede ou do provedor | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Falha de rede ou do provedor | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/IntroTests.swift` | Local (swift test, macOS) | E2 | passou |
 
 ## 2. Execuções
 
@@ -45,6 +45,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-09 | `a75d4f4` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
+| E2 | 2026-12-12 | `623c7d32` | Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS | passou | PR titsch-guilherme/my-family-pal#26 (branch `claude/project-thread-mt46xf`); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`. Suítes: serviço 92+41, web-app 16+67+48+28, landing 160, Android 264 JVM + 22 Maestro, iOS 22+72+20 + 15 snapshots + 22 Maestro; todas passaram. |
 
 ## 3. RNF verificados junto
 
@@ -57,6 +58,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-11 | validação inicial | C01, C02 | — | E2 |
 
 ## 5. Critérios retirados
 

@@ -13,26 +13,43 @@ public struct MfpBanner<Actions: View>: View {
     let tone: MfpTone
     let onDismiss: (() -> Void)?
     let dismissLabel: String
+    let glyph: String?
+    let link: (text: String, url: URL)?
     let actions: Actions
 
-    public init(_ message: String, title: String? = nil, tone: MfpTone = .info, onDismiss: (() -> Void)? = nil,
+    /// - Parameter glyph: icon of the prototype for this message (`MfpGlyph`: link, clock, lock…); defaults to the
+    ///   tone's icon (alert circle for warning and danger, info circle otherwise); `MfpGlyph.none` for the banners the
+    ///   prototypes draw without an icon.
+    /// - Parameter link: trecho da mensagem que vira link (`mfp-link`, sublinhado), como "Política de privacidade".
+    public init(_ message: String, title: String? = nil, tone: MfpTone = .info, glyph: String? = nil, link: (text: String, url: URL)? = nil,
+                onDismiss: (() -> Void)? = nil,
                 dismissLabel: String = "Fechar aviso", @ViewBuilder actions: () -> Actions = { EmptyView() }) {
-        self.message = message; self.title = title; self.tone = tone; self.onDismiss = onDismiss
+        self.message = message; self.title = title; self.tone = tone; self.glyph = glyph; self.link = link; self.onDismiss = onDismiss
         self.dismissLabel = dismissLabel; self.actions = actions()
+    }
+
+    private var styledMessage: AttributedString {
+        var text = AttributedString(message)
+        if let link, let range = text.range(of: link.text) {
+            text[range].link = link.url
+            text[range].foregroundColor = MfpColor.textLink
+            text[range].underlineStyle = .single
+        }
+        return text
     }
 
     public var body: some View {
         // mfp-banner: 14/16 pt padding, 12 pt gap, 20 pt icon, title 15/1.4 in the tone colour, body 14/1.5 text-primary.
         HStack(alignment: .top, spacing: MfpSpace.s3) {
-            Group {
-                if tone == .warning || tone == .danger { StrokeGlyph(MfpGlyph.alert).frame(width: 20, height: 20) }
-                else { Image(systemName: tone.systemImage).font(.system(size: 18)) }
+            if glyph != MfpGlyph.none {
+                StrokeGlyph(glyph ?? (tone == .warning || tone == .danger ? MfpGlyph.alert : MfpGlyph.info))
+                    .frame(width: 20, height: 20)
+                    .foregroundStyle(tone.foreground).padding(.top, 1).accessibilityHidden(true)
             }
-            .foregroundStyle(tone.foreground).padding(.top, 1).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                if let title { Text(title).font(MfpFont.button).foregroundStyle(tone.foreground) }
-                Text(message).font(MfpFont.bodySm).lineSpacing(3).foregroundStyle(MfpColor.textPrimary)
-                HStack(spacing: MfpSpace.s2) { actions }.padding(.top, 10)
+                if let title { Text(title).font(MfpFont.button).foregroundStyle(tone.foreground).mfpLineHeight(1.4, size: 15) }
+                Text(styledMessage).font(MfpFont.bodySm).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.5, size: 14)
+                if Actions.self != EmptyView.self { HStack(spacing: MfpSpace.s2) { actions }.padding(.top, 10) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
@@ -63,13 +80,26 @@ public struct MfpEmptyState<Actions: View>: View {
     let title: String
     let message: String?
     let systemImage: String?
+    var glyph: String?
+    var inColumn = false
     let colors: (Color, Color)
     let actions: Actions
+
+    /// Inside a screen column that already has its side margins (AceitarConvite): 24 pt above and below, none on the
+    /// sides (`style="padding: var(--mfp-space-6) 0"` in the prototype), so the text uses the column's full width.
+    public func inColumn(_ on: Bool = true) -> Self { var c = self; c.inColumn = on; return c }
 
     public init(_ title: String, message: String? = nil, systemImage: String? = nil, tone: MfpTone = .neutral,
                 @ViewBuilder actions: () -> Actions = { EmptyView() }) {
         self.title = title; self.message = message; self.systemImage = systemImage
         self.colors = (tone.background, tone.foreground); self.actions = actions()
+    }
+
+    /// Same, with a stroke glyph of the prototype (`MfpGlyph`, 40 pt) in the illustration.
+    public init(_ title: String, message: String? = nil, glyph: String, tone: MfpTone = .neutral,
+                @ViewBuilder actions: () -> Actions = { EmptyView() }) {
+        self.init(title, message: message, systemImage: nil, tone: tone, actions: actions)
+        self.glyph = glyph
     }
 
     public init(_ title: String, message: String? = nil, systemImage: String? = nil, module: MfpModule,
@@ -80,23 +110,31 @@ public struct MfpEmptyState<Actions: View>: View {
 
     public var body: some View {
         VStack(spacing: MfpSpace.s3) {
-            if let systemImage {
+            if let glyph {
+                StrokeGlyph(glyph).frame(width: 40, height: 40).foregroundStyle(colors.1)
+                    .frame(width: 96, height: 96).background(colors.0, in: .circle)
+                    .accessibilityHidden(true)
+            } else if let systemImage {
                 Image(systemName: systemImage).font(.system(size: 40)).foregroundStyle(colors.1)
                     .frame(width: 96, height: 96).background(colors.0, in: .circle)
                     .accessibilityHidden(true)
             }
             // mfp-empty-state: title h3 (Fraunces 20), body 15/1.5, actions up to 320 pt; column of 400 pt.
-            Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary).multilineTextAlignment(.center)
+            // MfpParagraph: quebra as linhas como o navegador (o Text evita palavra sozinha na última linha).
+            MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25, alignment: .center)
                 .padding(.top, MfpSpace.s2)
                 .accessibilityAddTraits(.isHeader)
             if let message {
-                Text(message).font(MfpFont.sans(15, .body)).lineSpacing(4).foregroundStyle(MfpColor.textSecondary).multilineTextAlignment(.center)
+                MfpParagraph(message, size: 15, lineHeight: 1.5, color: MfpColor.textSecondary, alignment: .center)
             }
-            VStack(spacing: MfpSpace.s2) { actions }.frame(maxWidth: 320).padding(.top, MfpSpace.s2)
+            // mfp-empty-state__actions só existe quando há ações (sem ela não sobra o espaço de 12 + 8 pt embaixo).
+            if Actions.self != EmptyView.self {
+                VStack(spacing: MfpSpace.s2) { actions }.frame(maxWidth: 320).padding(.top, MfpSpace.s2)
+            }
         }
         .frame(maxWidth: 400)
-        .padding(.vertical, MfpSpace.s8)
-        .padding(.horizontal, MfpSpace.s6)
+        .padding(.vertical, inColumn ? MfpSpace.s6 : MfpSpace.s8)
+        .padding(.horizontal, inColumn ? 0 : MfpSpace.s6)
         .frame(maxWidth: .infinity)
     }
 }
@@ -113,11 +151,12 @@ public struct MfpFieldMessage: View {
     public init(_ text: String, error: Bool = false) { self.text = text; self.error = error }
 
     public var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 4) {
-            if error { Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 12)).accessibilityHidden(true) }
-            Text(text)
+        // mfp-field__help / __error: 12 pt 500 (caption), 6 pt to the 16 pt alert icon on error.
+        HStack(alignment: .top, spacing: 6) {
+            if error { StrokeGlyph(MfpGlyph.alert).frame(width: 16, height: 16).padding(.top, 1).accessibilityHidden(true) }
+            Text(text).lineSpacing(2)
         }
-        .font(MfpFont.meta)
+        .font(MfpFont.caption)
         .foregroundStyle(error ? MfpColor.dangerFg : MfpColor.textSecondary)
     }
 }
@@ -235,6 +274,184 @@ extension View {
             .presentationSizing(.form)
             .presentationBackground(MfpColor.bgSurfaceRaised)
         }
+    }
+}
+
+// MARK: - Dialog
+
+/// Variant of a Dialog action: text (dismiss), primary or danger (the confirming one, last).
+public struct MfpDialogAction {
+    let label: String
+    let variant: MfpButtonVariant
+    let busy: Bool
+    let disabled: Bool
+    let action: () -> Void
+    public init(_ label: String, variant: MfpButtonVariant = .text, busy: Bool = false, disabled: Bool = false, action: @escaping () -> Void) {
+        self.label = label; self.variant = variant; self.busy = busy; self.disabled = disabled; self.action = action
+    }
+}
+
+/// Dialog of the design system (`mfp-dialog`), as the approved prototypes draw it on every platform: scrim
+/// (`scrim`) over the whole window, card in `bg-surface-raised` with 28 pt corners, 24 pt padding, 16 pt between parts,
+/// `shadow-overlay`, as wide as the window minus 24 pt per side up to 560 pt; optional 28 pt icon (`danger` draws the
+/// alert triangle in `danger-fg`), title in Fraunces 20 (h3), then the content (body 15/1.5 `text-secondary`,
+/// consequence list or a Field), and the actions aligned to the end, the confirming one last (they wrap when they do
+/// not fit). Tapping the scrim dismisses only non-destructive dialogs.
+public struct MfpDialog<Content: View>: View {
+    let title: String
+    let danger: Bool
+    let actions: [MfpDialogAction]
+    let onDismiss: (() -> Void)?
+    let content: Content
+    @Environment(\.colorScheme) private var scheme
+
+    public init(_ title: String, danger: Bool = false, actions: [MfpDialogAction], onDismiss: (() -> Void)? = nil,
+                @ViewBuilder content: () -> Content = { EmptyView() }) {
+        self.title = title; self.danger = danger; self.actions = actions; self.onDismiss = onDismiss; self.content = content()
+    }
+
+    public var body: some View {
+        ZStack {
+            MfpColor.scrim.ignoresSafeArea()
+                .onTapGesture { onDismiss?() }
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                if danger {
+                    StrokeGlyph(MfpGlyph.warning).frame(width: 28, height: 28).foregroundStyle(MfpColor.dangerFg)
+                        .accessibilityHidden(true)
+                }
+                MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25)
+                    .accessibilityAddTraits(.isHeader)
+                content
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: MfpSpace.s2) { Spacer(minLength: 0); buttons }
+                    VStack(alignment: .trailing, spacing: MfpSpace.s2) { buttons }.frame(maxWidth: .infinity, alignment: .trailing)
+                }
+            }
+            .padding(MfpSpace.s6)
+            .frame(maxWidth: 560, alignment: .leading)
+            .background(MfpColor.bgSurfaceRaised, in: .rect(cornerRadius: MfpRadius.xl))
+            .shadow(color: .black.opacity(scheme == .dark ? 0.6 : 0.16), radius: 12, y: 8)
+            .padding(.horizontal, MfpSpace.s6)
+            .accessibilityElement(children: .contain)
+            .accessibilityAddTraits(.isModal)
+        }
+    }
+
+    @ViewBuilder private var buttons: some View {
+        ForEach(actions.indices, id: \.self) { i in
+            let a = actions[i]
+            MfpButton(a.label, variant: a.variant, busy: a.busy, fullWidth: false, action: a.action)
+                .disabled(a.disabled)
+                .fixedSize()
+        }
+    }
+}
+
+/// Body text of a Dialog (`mfp-dialog__body`: 15/1.5, `text-secondary`).
+public struct MfpDialogBody: View {
+    let text: String
+    public init(_ text: String) { self.text = text }
+    public var body: some View {
+        // mfp-dialog__body 15/1.5; MfpParagraph quebra as linhas como o navegador.
+        MfpParagraph(text, size: 15, lineHeight: 1.5, color: MfpColor.textSecondary)
+    }
+}
+
+/// Consequence list of a reinforced confirmation (`proto-consequences`): bullets, 14/1.5 `text-primary`, 4 pt apart.
+public struct MfpConsequences: View {
+    let items: [String]
+    public init(_ items: [String]) { self.items = items }
+    public var body: some View {
+        VStack(alignment: .leading, spacing: MfpSpace.s1) {
+            ForEach(items, id: \.self) { item in
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text("•")
+                    Text(item).mfpLineHeight(1.5, size: 14).fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.leading, 6)
+            }
+        }
+        .font(MfpFont.bodySm)
+        .foregroundStyle(MfpColor.textPrimary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+extension View {
+    /// Presents an `MfpDialog` over the whole window (TopBar and TabBar included) while `item` is not nil, without the
+    /// slide of a full-screen cover: the scrim and the card fade in.
+    public func mfpDialog<Item: Identifiable, Dialog: View>(item: Binding<Item?>, @ViewBuilder dialog: @escaping (Item) -> Dialog) -> some View {
+        modifier(MfpDialogPresenter(item: item, dialog: dialog))
+    }
+
+    /// Same, driven by a Boolean.
+    public func mfpDialog<Dialog: View>(isPresented: Binding<Bool>, @ViewBuilder dialog: @escaping () -> Dialog) -> some View {
+        mfpDialog(item: Binding<MfpDialogToken?>(get: { isPresented.wrappedValue ? MfpDialogToken() : nil },
+                                                 set: { isPresented.wrappedValue = $0 != nil })) { _ in dialog() }
+    }
+}
+
+public struct MfpDialogToken: Identifiable { public let id = 0 }
+
+/// Onde desenhar os diálogos em vez do `fullScreenCover` (que o snapshot não captura): só nos testes de captura, que
+/// põem `content` sobre a tela inteira (barras e rail incluídos, como a cobertura no aparelho). O app não o usa.
+@MainActor @Observable public final class MfpDialogHost {
+    public private(set) var content: AnyView?
+    /// Quem pôs o diálogo atual: um presenter fechado só limpa o que é seu (há vários na mesma tela).
+    private var owner: UUID?
+    public init() {}
+    func show(_ view: AnyView, by id: UUID) { content = view; owner = id }
+    func hide(by id: UUID) { if owner == id { content = nil; owner = nil } }
+}
+
+public extension EnvironmentValues {
+    @Entry var mfpDialogHost: MfpDialogHost? = nil
+}
+
+private struct MfpDialogPresenter<Item: Identifiable, Dialog: View>: ViewModifier {
+    @Binding var item: Item?
+    let dialog: (Item) -> Dialog
+    @State private var shown = false
+    @Environment(\.mfpDialogHost) private var host
+    @State private var hostId = UUID()
+
+    func body(content: Content) -> some View {
+        #if os(iOS)
+        if let host {
+            content.onChange(of: item != nil, initial: true) { _, present in
+                if present, let item { host.show(AnyView(dialog(item)), by: hostId) } else { host.hide(by: hostId) }
+            }
+        } else {
+            covered(content)
+        }
+        #else
+        content.overlay { if let item { dialog(item) } }
+        #endif
+    }
+
+    #if os(iOS)
+    private func covered(_ content: Content) -> some View {
+        content
+            .fullScreenCover(isPresented: Binding(get: { shown }, set: { if !$0 { item = nil } })) {
+                if let item { FadeIn { dialog(item) }.presentationBackground(.clear) }
+            }
+            // Present and dismiss without the cover's slide (the card fades in).
+            .onChange(of: item != nil, initial: true) { _, present in
+                var t = Transaction()
+                t.disablesAnimations = true
+                withTransaction(t) { shown = present }
+            }
+    }
+    #endif
+}
+
+private struct FadeIn<Inner: View>: View {
+    @ViewBuilder let inner: () -> Inner
+    @State private var shown = false
+    var body: some View {
+        inner().opacity(shown ? 1 : 0)
+            .onAppear { withAnimation(.easeOut(duration: 0.15)) { shown = true } }
     }
 }
 

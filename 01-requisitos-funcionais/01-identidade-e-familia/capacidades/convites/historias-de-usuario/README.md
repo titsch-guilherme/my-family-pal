@@ -267,14 +267,15 @@ Cenário: Convite expira entre a abertura e o aceite
 
 **Como** convidado, **quero** saber quando um convite não vale mais e o que fazer, **para** pedir um novo.
 
-- Origem: protótipo (estado `indisponivel` das telas `AceitarConvite` e `ConviteWeb`). Regras: `RN-IDF-CONVITE-015`, `RN-IDF-CONVITE-017`. Texto sem nome de pessoa (decidido em 2026-12-08, PQ-137).
+- Origem: protótipo (estado `indisponivel` das telas `AceitarConvite` e `ConviteWeb`). Regras: `RN-IDF-CONVITE-015`, `RN-IDF-CONVITE-017`. Texto sem nome de pessoa (decidido em 2026-12-08, PQ-137). Na página web do convite (`ConviteWeb`), o botão é "Conhecer o My Family Pal", como no protótipo aprovado (decidido em 2026-12-12).
 
 ```gherkin
 Cenário: Convite expirado, usado, cancelado ou inexistente
   Dado que o link aberto corresponde a um convite expirado, já usado, cancelado ou a um token inexistente
   Então o convidado vê "Este convite não está mais disponível"
   E vê "Ele expirou ou já foi usado. Peça a quem enviou o link para compartilhar um novo convite."
-  E vê o botão "Ir para o início do app"
+  E vê o botão "Ir para o início do app", quando o link abre no app
+  E vê o botão "Conhecer o My Family Pal", quando o link abre no navegador, na página do convite
   E a mensagem é a mesma para todos esses casos, sem nome de pessoa nem de família
 
 Cenário: Token inexistente não revela nada

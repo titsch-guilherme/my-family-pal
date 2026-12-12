@@ -85,8 +85,9 @@ fun MfpButton(
         .semantics { if (busy) stateDescription = "carregando" }
     // `busy` keeps the button enabled for focus and reading but ignores the tap (no second submit).
     val action = { if (!busy) onClick() }
-    // Side padding of mfp-button: 22 (md), 26 (lg), 16 (sm and the text variant).
-    val padding = PaddingValues(horizontal = if (style == MfpButtonStyle.Text) 16.dp else size.paddingX)
+    // Side padding of mfp-button: 22 (md), 26 (lg), 16 (sm and the text variant), plus the 1.5 dp border that every
+    // mfp-button reserves (transparent when not drawn; CSS border-box). A Compose border takes no room.
+    val padding = PaddingValues(horizontal = (if (style == MfpButtonStyle.Text) 16.dp else size.paddingX) + 1.5.dp)
     val disabledColors: @Composable (ButtonColors) -> ButtonColors = { it.copy(disabledContainerColor = c.bgSubtle, disabledContentColor = c.textDisabled) }
     val dashed = if (disabled && style != MfpButtonStyle.Text) Modifier.dashedPill(c.borderStrong) else Modifier
     when (style) {

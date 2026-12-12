@@ -29,6 +29,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-android/core/designsystem/src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpIconButton.kt`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-icon-button`: width 44px · height 44px · padding 0 · border 1px solid var(--_bd) · border-radius 999px
+- `.mfp-icon-button--lg`: width 48px · height 48px
+
 ## 3. Quem depende
 
 - **Telas:** Compartilhar, Convite, CriarFamilia, Dependente, Familia, FamiliaAdaptativa, InicioDependente, LandingInicio, LandingRecursos, MembroPendente, PerfilAdulto.

@@ -65,6 +65,37 @@ object MfpGlyphs {
     val DragHandle: ImageVector by lazy { mfpStrokeIcon("DragHandle", "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01", 2f) }
     /** Person (choose a member, profile). */
     val Person: ImageVector by lazy { mfpStrokeIcon("Person", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6") }
+    private const val CIRCLE = "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0z"
+    /** Share (upload arrow over a tray): share the invite link. */
+    val Share: ImageVector by lazy { mfpStrokeIcon("Share", "M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7") }
+    /** Check mark (success EmptyState, "você já faz parte"). */
+    val Check: ImageVector by lazy { mfpStrokeIcon("Check", "M20 6 9 17l-5-5") }
+    /** Link (invite banner, "Tem um convite?"). */
+    val Link: ImageVector by lazy { mfpStrokeIcon("Link", "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1") }
+    /** Broken link: invite unavailable. */
+    val LinkOff: ImageVector by lazy { mfpStrokeIcon("LinkOff", "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1M4 4l16 16") }
+    /** No connection. */
+    val WifiOff: ImageVector by lazy { mfpStrokeIcon("WifiOff", "M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18") }
+    /** Person with a cross: the link is for someone else (already in a family). */
+    val PersonOff: ImageVector by lazy { mfpStrokeIcon("PersonOff", "M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M17 8l4 4M21 8l-4 4") }
+    /** Info circle (info Banner). */
+    val Info: ImageVector by lazy { mfpStrokeIcon("Info", "$CIRCLE M12 11v5M12 7.5v.5") }
+    /** Circle with a check (success Banner). */
+    val CheckCircle: ImageVector by lazy { mfpStrokeIcon("CheckCircle", "$CIRCLE M8 12.5l2.5 2.5L16 9.5") }
+    /** Clock (session ended, invite expiring). */
+    val Clock: ImageVector by lazy { mfpStrokeIcon("Clock", "$CIRCLE M12 7v5l3 2") }
+    /** Padlock (account blocked, restricted environment). */
+    val Lock: ImageVector by lazy { mfpStrokeIcon("Lock", "M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 11V8a4 4 0 0 1 8 0v3") }
+    /** Triangle alert: reinforced confirmations (Dialog icon) and Field error. */
+    val Warning: ImageVector by lazy { mfpStrokeIcon("Warning", "M12 3 2 21h20zM12 10v5M12 18v.5") }
+    /** Leave (arrow out of a door): switch family. */
+    val Leave: ImageVector by lazy { mfpStrokeIcon("Leave", "M10 17l5-5-5-5M15 12H3M21 3v18") }
+    /** Shield (dependent privacy). */
+    val Shield: ImageVector by lazy { mfpStrokeIcon("Shield", "M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z") }
+    /** Close (X). */
+    val Close: ImageVector by lazy { mfpStrokeIcon("Close", "M6 6l12 12M18 6 6 18") }
+    /** Copy (two sheets). */
+    val Copy: ImageVector by lazy { mfpStrokeIcon("Copy", "M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1") }
 }
 
 /** Glyphs of the five main destinations, as the approved TabBar and NavigationRail draw them (SVG paths, 24 grid). */

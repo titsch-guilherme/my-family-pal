@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-11T11:43:57",
+  "atualizado": "2026-12-11T20:45:17",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -1141,14 +1141,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "45d5393d0b0d717f"
+        },
+        {
+          "rodada": "2026-12-11-r09",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "71b507842686a182"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-11-r09",
+      "data": "2026-12-12",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "45d5393d0b0d717f"
+      "hash": "71b507842686a182"
     },
     "RF:RF-IDF-CONVITE-012": {
       "tipo": "RF",
@@ -3227,14 +3235,26 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e3096ba4b8f4b38e"
+        },
+        {
+          "rodada": "2026-12-11-r10",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7fa3b59ca508a76b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-11-r10",
+      "data": "2026-12-12",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e3096ba4b8f4b38e"
+      "hash": "7fa3b59ca508a76b",
+      "rfs_hash": {
+        "RF-IDF-CONVITE-004": "9fafb291f4777a71",
+        "RF-IDF-CONVITE-011": "71b507842686a182"
+      }
     },
     "TELA:identidade-e-familia/CriarFamilia": {
       "tipo": "TELA",
@@ -3354,14 +3374,25 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ae4f16db0e6c5bc1"
+        },
+        {
+          "rodada": "2026-12-11-r06",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bfade68c94e1a078"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r05",
+      "rodada": "2026-12-11-r06",
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ae4f16db0e6c5bc1"
+      "hash": "bfade68c94e1a078",
+      "rfs_hash": {
+        "RF-IDF-FAMILIA-002": "aceee69be662467e"
+      }
     },
     "TELA:identidade-e-familia/Login": {
       "tipo": "TELA",
@@ -3444,14 +3475,29 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6a530bf60f8b36c7"
+        },
+        {
+          "rodada": "2026-12-11-r06",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "21453ae31220c328"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r05",
+      "rodada": "2026-12-11-r06",
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6a530bf60f8b36c7"
+      "hash": "21453ae31220c328",
+      "rfs_hash": {
+        "RF-IDF-CONVITE-005": "b2731c84ce1e4a0e",
+        "RF-IDF-CONVITE-006": "c873ca473dd553bd",
+        "RF-IDF-CONVITE-007": "aa8a96eb73fbaad8",
+        "RF-IDF-CONVITE-008": "77ad186a06ed8e04",
+        "RF-IDF-MEMBRO-009": "ab379d2b12269178"
+      }
     },
     "TELA:identidade-e-familia/Menor": {
       "tipo": "TELA",
@@ -3526,14 +3572,41 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "733fcc3f37501418"
+        },
+        {
+          "rodada": "2026-12-11-r06",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "23edcbd6085df679"
+        },
+        {
+          "rodada": "2026-12-11-r07",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "232bcbdb262361a0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r05",
+      "rodada": "2026-12-11-r07",
       "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "733fcc3f37501418"
+      "hash": "232bcbdb262361a0",
+      "rfs_hash": {
+        "RF-IDF-AUTH-008": "893c5f4731f325cd",
+        "RF-IDF-AUTH-010": "a3395759c6777e9f",
+        "RF-IDF-FAMILIA-004": "d19ad08fea0d77c8",
+        "RF-IDF-FAMILIA-005": "0c05ec1e179069c8",
+        "RF-IDF-FAMILIA-006": "1f73b0ff5b8ddaac",
+        "RF-IDF-FAMILIA-008": "119ecb71f477d9e7",
+        "RF-IDF-MEMBRO-008": "1b36f8b35a260417",
+        "RF-IDF-MEMBRO-009": "ab379d2b12269178",
+        "RF-IDF-MEMBRO-010": "9f995a00b703dcc2"
+      }
     },
     "FLUXO:identidade-e-familia/01-entrada": {
       "tipo": "FLUXO",
@@ -3803,14 +3876,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "dd6ec2806665e71f"
+        },
+        {
+          "rodada": "2026-12-11-r06",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "48fea649a5e2f3f7"
+        },
+        {
+          "rodada": "2026-12-11-r08",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c1cd5d0a3c04dd08"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r05",
-      "data": "2026-12-11",
+      "rodada": "2026-12-11-r08",
+      "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "dd6ec2806665e71f"
+      "hash": "c1cd5d0a3c04dd08"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -3832,6 +3921,27 @@
       "revisor": "Guilherme Titschkoski",
       "feedback": "1. sim adicionar como gate do desenvolvimento para antes de abrir um pull request, e substituir as evidencias espalhadas em qualidade por esse relatorio consolidado \n2. sim gerar de forma automatizada, alem de ter os screenshots com os testes das stacks nativas , adicione uma stack para fazer teste E2E focado em mobile, minha ferramenta de escolha é o maestro https://github.com/mobile-dev-inc/maestro https://docs.maestro.dev/",
       "hash": "35bb12968a6e10c2"
+    },
+    "ART:dados-de-exemplo": {
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos",
+      "historico": [
+        {
+          "rodada": "2026-12-11-r06",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a6c8bc828dc6331b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r06",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a6c8bc828dc6331b"
     }
   },
   "rodadas": [
@@ -3884,6 +3994,72 @@
       "aprovados": 6,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-11-r06",
+      "gerada_em": "2026-12-11T16:55:52",
+      "itens": 116,
+      "registrada_em": "2026-12-11T18:06:17",
+      "revisor": "Guilherme",
+      "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-11T18:06:17",
+        "confirmado_por": "Guilherme, cartão de decisão 2026-12-11 23:06 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-11-r07",
+      "gerada_em": "2026-12-11T18:00:02",
+      "itens": 116,
+      "registrada_em": "2026-12-11T18:06:26",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-11-r08",
+      "gerada_em": "2026-12-11T20:07:58",
+      "itens": 116,
+      "registrada_em": "2026-12-11T20:10:27",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-11T20:10:27",
+        "confirmado_por": "Guilherme, decisoes.json da r08 enviado na thread em 2026-12-12 01:10 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-11-r09",
+      "gerada_em": "2026-12-11T20:17:17",
+      "itens": 116,
+      "registrada_em": "2026-12-11T20:26:54",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-11T20:26:54",
+        "confirmado_por": "Guilherme, 'aprovado' na thread em 2026-12-12 01:26 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-11-r10",
+      "gerada_em": "2026-12-11T20:40:56",
+      "itens": 116,
+      "registrada_em": "2026-12-11T20:45:17",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-11T20:45:17",
+        "confirmado_por": "Guilherme, 'aprovado' no chat do projeto em 2026-12-12 01:44 UTC"
+      }
     }
   ],
   "auditorias": [

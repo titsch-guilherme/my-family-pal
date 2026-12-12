@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-CONVITE-006
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-006 — Compartilhar de novo um convite pendente

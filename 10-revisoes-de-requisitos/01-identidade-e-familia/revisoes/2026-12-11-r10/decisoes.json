@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-11-r10",
+  "gerado_em": "2026-12-11T20:40:56",
+  "exportado_em": "2026-12-12T01:44:57Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "aprovado por mensagem no chat do projeto em 2026-12-12 01:44 UTC",
+  "itens": {
+    "TELA:identidade-e-familia/ConviteWeb": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7fa3b59ca508a76b",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/ConviteWeb",
+      "titulo": "10. `my-family-pal.com/invite/{token}` aberto sem o app"
+    }
+  }
+}

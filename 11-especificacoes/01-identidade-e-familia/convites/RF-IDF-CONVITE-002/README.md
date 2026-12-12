@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-CONVITE-002
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites]
 afeta: [servico-identidade-familia, app-android, app-ios]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-002 — Compartilhar convite pela folha nativa
@@ -18,8 +18,8 @@ Requisito: [RF-IDF-CONVITE-002](../../../../01-requisitos-funcionais/01-identida
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | implementada | pronta |
-| `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
+| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

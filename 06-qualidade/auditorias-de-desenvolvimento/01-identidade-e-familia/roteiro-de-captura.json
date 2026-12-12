@@ -1,5 +1,5 @@
 {
-  "descricao": "O que capturar para provar visualmente o módulo 01. `tela` = nome da tela em 05-design/telas; `estado` = estado do protótipo; `rfs`/`criterios` ligam a captura ao RF e ao cenário. `web` é executado pelo capturar-web.cjs; `como_chegar` orienta a captura no Android e no iOS (capturar-dispositivo.sh). Dados sempre sintéticos. `estado_movel`: estado do protótipo a comparar nos apps quando difere do web. `design_por_tamanho`: noutro tamanho a tela segue outro protótipo aprovado (`tela`, `estado`); `navegacao` descarta a navegação das duas imagens quando o protótipo desenha outra que a do 00-compartilhado (decisão de 2026-12-11: Família e perfis no tablet e no web seguem o FamiliaAdaptativa, lista-detalhe; diálogos sobre a lista-detalhe não têm protótipo e ficam provados no compact).",
+  "descricao": "O que capturar para provar visualmente o módulo 01. `tela` = nome da tela em 05-design/telas; `estado` = estado do protótipo; `rfs`/`criterios` ligam a captura ao RF e ao cenário. `web` é executado pelo capturar-web.cjs; `como_chegar` orienta a captura no Android e no iOS (capturar-dispositivo.sh). Dados sempre sintéticos. `estado_movel`: estado do protótipo a comparar nos apps quando difere do web. `design_por_plataforma`: `{ \"web\" | \"and\" | \"ios\": { \"estado\", \"tela\"?, \"origem\"? } }` (`origem` limita a um tipo de captura, ex.: `maestro`), estado (ou tela) do protótipo para uma plataforma, só onde o sistema impõe algo que o app não controla (folha de compartilhar nativa, teclado, voltar) ou o produto decidiu diferente por plataforma; sem entrada vale o protótipo único (decisão do responsável em 2026-12-11). Precedência: `design_por_tamanho` > `design_por_plataforma` > `estado_movel`/`estado`. `so_evidencia`: plataformas em que a captura só prova o fluxo, sem nota de aderência e sem bloquear o gate (folha de compartilhar do sistema, decisão de 2026-12-11). `design_por_tamanho`: noutro tamanho a tela segue outro protótipo aprovado (`tela`, `estado`); `navegacao` descarta a navegação das duas imagens quando o protótipo desenha outra que a do 00-compartilhado (decisão de 2026-12-11: Família e perfis no tablet e no web seguem o FamiliaAdaptativa, lista-detalhe; diálogos sobre a lista-detalhe não têm protótipo e ficam provados no compact).",
   "capturas": [
     {
       "id": "familia-admin",
@@ -66,14 +66,29 @@
           "compact"
         ]
       },
-      "como_chegar": "Família → ícone de editar ao lado do nome"
+      "como_chegar": "Família → ícone de editar ao lado do nome",
+      "design_por_tamanho": {
+        "expanded": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "renomear"
+        },
+        "large": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "renomear",
+          "navegacao": {
+            "prototipo": 80,
+            "implementacao": 320
+          }
+        }
+      }
     },
     {
       "id": "adicionar-membro",
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "plataformas": [
@@ -107,7 +122,7 @@
           {
             "preencher": {
               "campo": "Nome",
-              "valor": "Teo"
+              "valor": "Lia"
             }
           },
           {
@@ -163,7 +178,11 @@
         ]
       },
       "como_chegar": "Família → Adicionar membro → nome → Compartilhar convite (gravar a folha nativa)",
-      "estado_movel": "nativo"
+      "estado_movel": "nativo",
+      "so_evidencia": [
+        "and",
+        "ios"
+      ]
     },
     {
       "id": "membro-adulto",
@@ -173,7 +192,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "descricao": "Administrador vê o perfil de um membro adulto",
       "plataformas": [
@@ -182,10 +203,14 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-marina"
+        "rota": "family/members/m-marina1"
       },
       "como_chegar": "Família → membro adulto ativo",
       "design_por_tamanho": {
+        "expanded": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "marina"
+        },
         "large": {
           "tela": "FamiliaAdaptativa",
           "estado": "marina",
@@ -211,7 +236,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-marina",
+        "rota": "family/members/m-marina1",
         "tamanhos": [
           "compact"
         ],
@@ -249,7 +274,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-marina",
+        "rota": "family/members/m-marina1",
         "passos": [
           {
             "clicar": "Remover da família"
@@ -278,10 +303,14 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-pedro"
+        "rota": "family/members/m-pedro2"
       },
       "como_chegar": "Família → membro pendente (convite válido)",
       "design_por_tamanho": {
+        "expanded": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "pedro"
+        },
         "large": {
           "tela": "FamiliaAdaptativa",
           "estado": "pedro",
@@ -306,7 +335,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-pedro",
+        "rota": "family/members/m-pedro2",
         "passos": [
           {
             "clicar": "Cancelar convite"
@@ -332,7 +361,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-pedro",
+        "rota": "family/members/m-pedro2",
         "passos": [
           {
             "clicar": "Corrigir nome"
@@ -359,10 +388,14 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-ana"
+        "rota": "family/members/m-ana3"
       },
       "como_chegar": "Família → membro pendente com convite expirado",
       "design_por_tamanho": {
+        "expanded": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "ana"
+        },
         "large": {
           "tela": "FamiliaAdaptativa",
           "estado": "ana",
@@ -382,7 +415,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "plataformas": [
@@ -391,7 +428,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-lia",
+        "rota": "family/members/m-lia1",
         "tamanhos": [
           "compact",
           "large"
@@ -399,6 +436,10 @@
       },
       "como_chegar": "Família → dependente",
       "design_por_tamanho": {
+        "expanded": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "lia"
+        },
         "large": {
           "tela": "FamiliaAdaptativa",
           "estado": "lia",
@@ -415,7 +456,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "plataformas": [
@@ -446,7 +489,17 @@
           }
         ]
       },
-      "como_chegar": "Abrir o link de convite do seed (deep link)"
+      "como_chegar": "Abrir o link de convite do seed (deep link)",
+      "design_por_plataforma": {
+        "and": {
+          "estado": "validoConectado",
+          "origem": "maestro"
+        },
+        "ios": {
+          "estado": "validoConectado",
+          "origem": "maestro"
+        }
+      }
     },
     {
       "id": "aceitar-convite-fluxo",
@@ -530,6 +583,7 @@
       "web": {
         "rota": "account/profile"
       },
+      "estado_movel": "proprioUltimoAdmin",
       "como_chegar": "Avatar/Seu perfil"
     },
     {
@@ -546,7 +600,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-marina",
+        "rota": "family/members/m-marina1",
         "tamanhos": [
           "compact"
         ],
@@ -580,7 +634,15 @@
           }
         ]
       },
-      "como_chegar": "Seu perfil → Excluir conta"
+      "como_chegar": "Seu perfil → Excluir conta",
+      "design_por_plataforma": {
+        "and": {
+          "estado": "confirmarExcluirContaUltimoAdmin"
+        },
+        "ios": {
+          "estado": "confirmarExcluirContaUltimoAdmin"
+        }
+      }
     },
     {
       "id": "sair-conta",
@@ -589,14 +651,14 @@
       "rfs": [
         "RF-IDF-AUTH-008"
       ],
-      "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
+      "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "plataformas": [
         "web",
         "and",
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-marina",
+        "rota": "family/members/m-marina1",
         "tamanhos": [
           "compact"
         ],
@@ -630,7 +692,15 @@
           }
         ]
       },
-      "como_chegar": "Seu perfil → Sair da conta"
+      "como_chegar": "Seu perfil → Sair da conta",
+      "design_por_plataforma": {
+        "and": {
+          "estado": "confirmarSairContaUltimoAdmin"
+        },
+        "ios": {
+          "estado": "confirmarSairContaUltimoAdmin"
+        }
+      }
     },
     {
       "id": "login",
@@ -638,14 +708,50 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "descricao": "Introdução e Entrar com Google",
       "plataformas": [
+        "web",
         "and",
         "ios"
       ],
-      "como_chegar": "Abrir o app sem sessão"
+      "como_chegar": "Abrir o app sem sessão",
+      "web": {
+        "rota": "account/profile",
+        "passos": [
+          {
+            "clicar": "Sair da conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Sair da conta",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "ir": "auth/sign-in"
+          },
+          {
+            "pausa": 600
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     },
     {
       "id": "criar-familia",
@@ -653,14 +759,133 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "plataformas": [
+        "web",
         "and",
         "ios"
       ],
-      "como_chegar": "Primeiro acesso sem convite, depois dos termos"
+      "como_chegar": "Primeiro acesso sem convite, depois dos termos",
+      "web": {
+        "rota": "family/create?persona=nova",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "convite-web",
+      "tela": "ConviteWeb",
+      "estado": "android",
+      "rfs": [
+        "RF-IDF-CONVITE-004"
+      ],
+      "criterios": [],
+      "descricao": "Link de convite aberto no celular sem o app: a página do convite na landing (adaptadores simulados: convite de Guilherme para Pedro)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "ir": "http://localhost:3300/invite/token-pedro-0000000000000"
+          },
+          {
+            "pausa": 800
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ],
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+        "flags": {
+          "landing.store.googlePlay": "https://play.google.com/store/apps/details?id=com.myfamilypal.app.dev"
+        }
+      },
+      "como_chegar": "Abrir o link do convite no navegador, sem o app instalado",
+      "prototipo_ocultar": [
+        ".proto-store-badge + p.mfp-text-caption"
+      ]
+    },
+    {
+      "id": "convite-web-ios",
+      "tela": "ConviteWeb",
+      "estado": "ios",
+      "rfs": [
+        "RF-IDF-CONVITE-004"
+      ],
+      "criterios": [],
+      "descricao": "Link de convite aberto no iPhone sem o app: a página do convite com o selo da App Store (adaptadores simulados)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "ir": "http://localhost:3300/invite/token-pedro-0000000000000"
+          },
+          {
+            "pausa": 800
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ],
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+        "flags": {
+          "landing.store.appStore": "https://apps.apple.com/app/id0000000000"
+        }
+      },
+      "como_chegar": "Abrir o link do convite no navegador, sem o app instalado",
+      "prototipo_ocultar": [
+        ".proto-store-badge + p.mfp-text-caption"
+      ]
+    },
+    {
+      "id": "convite-web-indisponivel",
+      "tela": "ConviteWeb",
+      "estado": "indisponivel",
+      "rfs": [
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-011"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "descricao": "Link de convite expirado, usado ou inexistente: a mesma resposta para todos os casos (RN-IDF-CONVITE-015)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "ir": "http://localhost:3300/invite/token-vencido-000000000000"
+          },
+          {
+            "pausa": 800
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ],
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+        "flags": {
+          "landing.store.googlePlay": "https://play.google.com/store/apps/details?id=com.myfamilypal.app.dev"
+        }
+      },
+      "como_chegar": "Abrir o link do convite no navegador, sem o app instalado"
     }
   ]
 }

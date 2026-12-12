@@ -1,5 +1,7 @@
 package com.myfamilypal.core.designsystem.components
 
+import com.myfamilypal.core.designsystem.theme.cssLineBox
+import androidx.compose.ui.layout.Layout
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.PathEffect
@@ -105,6 +108,8 @@ fun MfpAvatar(
     placeholder: Boolean = false,
     ring: Boolean = false,
     label: String? = null,
+    /** What the dashed placeholder shows: "?" for someone not yet known, "+" for a row being added. */
+    placeholderText: String = "?",
 ) {
     val c = MfpTheme.colors
     val (bg, fg) = when (tone) {
@@ -125,7 +130,7 @@ fun MfpAvatar(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            if (placeholder) "?" else avatarInitial(name),
+            if (placeholder) placeholderText else avatarInitial(name),
             color = if (placeholder) c.textSecondary else fg,
             fontSize = (size.dp.value * 0.4f).sp,
             fontWeight = FontWeight.Bold,
@@ -302,7 +307,8 @@ fun MfpListItem(
             .then(container)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .semantics(mergeDescendants = true) { if (selected) stateDescription = "selecionado" }
-            .padding(horizontal = 14.dp, vertical = if (compact) 6.dp else 10.dp),
+            // The bordered item reserves its 1 dp border as CSS does (border-box); the divided row has none.
+            .padding(horizontal = if (divided) 14.dp else 15.dp, vertical = (if (compact) 6.dp else 10.dp) + (if (divided) 0.dp else 1.dp)),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -453,7 +459,7 @@ fun MfpTopBar(
     val c = MfpTheme.colors
     BoxWithConstraints(modifier.fillMaxWidth().background(c.bgApp)) {
       // Side margin: layout-margin-compact 16, medium and wider 24 (mfp-top-bar).
-      val margin = if (maxWidth < 600.dp) 16.dp else 24.dp
+      val margin = if (mfpCompactWindow()) 16.dp else 24.dp
       Column(Modifier.fillMaxWidth()) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = margin, vertical = 8.dp),
@@ -466,10 +472,12 @@ fun MfpTopBar(
             }
             Column(Modifier.weight(1f)) {
                 if (overline != null) Text(overline, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, fontWeight = FontWeight.Medium), color = c.textSecondary)
+                val titleStyle = if (large) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.headlineMedium
                 Text(
                     title,
-                    style = if (large) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.headlineMedium,
-                    modifier = Modifier.semantics { heading() },
+                    style = titleStyle,
+                    // Fraunces is taller than line-height 1.15/1.2: the CSS line box, not the font's (mfp-top-bar 65 / 64).
+                    modifier = Modifier.semantics { heading() }.cssLineBox(titleStyle.lineHeight),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -481,6 +489,13 @@ fun MfpTopBar(
       }
     }
 }
+
+/**
+ * `compact` by the window width (< 600 dp, RN-APP-NAV-003), not by the pane: beside the rail a medium window leaves
+ * less than 600 dp to the content, and the prototypes still use the medium margins (24) and the end-aligned dock.
+ */
+@Composable
+fun mfpCompactWindow(): Boolean = LocalConfiguration.current.screenWidthDp < 600
 
 // ---------------------------------------------------------------------------------------------- ActionDock
 
@@ -500,14 +515,33 @@ fun MfpActionDock(modifier: Modifier = Modifier, withTabBar: Boolean = false, co
             .then(if (withTabBar) Modifier else Modifier.navigationBarsPadding()),
         contentAlignment = Alignment.CenterEnd,
     ) {
-        val compact = maxWidth < 600.dp
+        val compact = mfpCompactWindow()
         Row(
-            (if (compact) Modifier.fillMaxWidth() else Modifier.widthIn(min = 220.dp))
+            (if (compact) Modifier.fillMaxWidth() else Modifier)
                 .padding(horizontal = if (compact) 16.dp else 24.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (compact) Box(Modifier.weight(1f)) { DockFill { content() } } else content()
+            if (compact) Box(Modifier.weight(1f)) { DockFill { content() } } else DockButtons(content)
+        }
+    }
+}
+
+/** From 600 dp each dock button hugs its label with `min-width: 220px` (mfp-action-dock > .mfp-button), 12 apart. */
+@Composable
+private fun DockButtons(content: @Composable () -> Unit) {
+    Layout(content) { measurables, constraints ->
+        val gap = 12.dp.roundToPx()
+        val min = 220.dp.roundToPx().coerceAtMost(constraints.maxWidth)
+        val placeables = measurables.map { it.measure(constraints.copy(minWidth = min, minHeight = 0)) }
+        val width = placeables.sumOf { it.width } + gap * (placeables.size - 1).coerceAtLeast(0)
+        val height = placeables.maxOfOrNull { it.height } ?: 0
+        layout(width, height) {
+            var x = 0
+            placeables.forEach { p ->
+                p.placeRelative(x, (height - p.height) / 2)
+                x += p.width + gap
+            }
         }
     }
 }

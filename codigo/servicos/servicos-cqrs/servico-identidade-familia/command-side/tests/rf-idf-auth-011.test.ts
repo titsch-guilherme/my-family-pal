@@ -25,3 +25,49 @@ describe('RF-IDF-AUTH-011 Aceitar Termos de Uso e Política de Privacidade no pr
     expect(family.body.code).toBe('account-not-registered');
   });
 });
+
+describe('RF-IDF-AUTH-011 Nova versão dos termos', () => {
+  const withOlderAcceptance = async () => {
+    const h = await makeHarness();
+    await h.register(PEOPLE.guilherme);
+    const user = h.repo.users.get(PEOPLE.guilherme.userId)!;
+    // The account accepted a previous version; the one in force is TERMS.
+    h.repo.users.set(user.userId, { ...user, termsAcceptedVersion: 'terms-0.0+privacy-0.0', termsAcceptedAt: '2026-01-01T00:00:00.000Z' });
+    h.clock.current = new Date('2026-12-10T09:00:00.000Z');
+    return h;
+  };
+
+  it('[RF-IDF-AUTH-011] C03 Nova versão dos termos: aceitar a versão vigente registra a nova versão e a data', async () => {
+    const h = await withOlderAcceptance();
+    const before = h.repo.outbox.length;
+    const result = await h.ok(PEOPLE.guilherme, 'RegisterUserAccount', { termsVersion: TERMS });
+    expect(result).toMatchObject({ userId: PEOPLE.guilherme.userId, created: false, termsAcceptedVersion: TERMS });
+    expect(h.repo.users.get(PEOPLE.guilherme.userId)).toMatchObject({
+      termsAcceptedVersion: TERMS,
+      termsAcceptedAt: '2026-12-10T09:00:00.000Z',
+      email: PEOPLE.guilherme.email,
+    });
+    // The projection is told, so GetMyContext answers the new version.
+    const events = h.repo.outbox.slice(before);
+    expect(events.map((e) => e.type)).toEqual(['mfp.family.UserTermsAccepted.v1']);
+    expect(events[0]?.data).toEqual({ userId: PEOPLE.guilherme.userId, termsVersion: TERMS });
+  });
+
+  it('[RF-IDF-AUTH-011] C03 Nova versão dos termos: sem aceitar a versão vigente nada muda', async () => {
+    const h = await withOlderAcceptance();
+    const outdated = await h.send(PEOPLE.guilherme, 'RegisterUserAccount', { termsVersion: 'terms-0.0+privacy-0.0' });
+    expect(outdated.status).toBe(422);
+    expect(outdated.body.code).toBe('terms-version-outdated');
+    expect(h.repo.users.get(PEOPLE.guilherme.userId)?.termsAcceptedVersion).toBe('terms-0.0+privacy-0.0');
+    expect(h.repo.outbox.some((e) => e.type === 'mfp.family.UserTermsAccepted.v1')).toBe(false);
+  });
+
+  it('[RF-IDF-AUTH-011] C03 conta que já aceitou a versão vigente: repetir o aceite não muda nada', async () => {
+    const h = await makeHarness();
+    await h.register(PEOPLE.guilherme);
+    const before = h.repo.outbox.length;
+    await h.register(PEOPLE.guilherme);
+    expect(h.repo.outbox.length).toBe(before);
+    expect(h.repo.users.get(PEOPLE.guilherme.userId)?.termsAcceptedAt).toBe('2026-12-08T12:00:00.000Z');
+  });
+});

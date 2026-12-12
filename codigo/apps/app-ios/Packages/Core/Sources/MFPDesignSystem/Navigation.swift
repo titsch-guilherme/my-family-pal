@@ -218,6 +218,7 @@ public struct MfpTopBar<Actions: View>: View {
                     .font(large ? MfpFont.h1 : MfpFont.h2)
                     .foregroundStyle(MfpColor.textPrimary)
                     .lineLimit(large ? 2 : 1)
+                    .mfpLineHeight(large ? 1.15 : 1.2, size: large ? 28 : 22, serif: true)
                     .accessibilityAddTraits(.isHeader)
                 if let subtitle { Text(subtitle).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary).padding(.top, 2) }
             }
@@ -228,6 +229,42 @@ public struct MfpTopBar<Actions: View>: View {
         .padding(.vertical, MfpSpace.s2)
         .frame(minHeight: 64)
         .background(MfpColor.bgApp)
+    }
+}
+
+private struct MfpTopBarModifier<Actions: View>: ViewModifier {
+    let title: String
+    let overline: String?
+    let subtitle: String?
+    let large: Bool
+    let back: Bool
+    let backLabel: String
+    let actions: Actions
+    @Environment(\.dismiss) private var dismiss
+
+    func body(content: Content) -> some View {
+        content
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                MfpTopBar(title, overline: overline, subtitle: subtitle, large: large, backLabel: backLabel,
+                          onBack: back ? { dismiss() } : nil) { actions }
+            }
+            .background(MfpColor.bgApp)
+            #if os(iOS)
+            .toolbar(.hidden, for: .navigationBar)
+            #endif
+            .navigationTitle(title)
+    }
+}
+
+extension View {
+    /// Puts the prototype's TopBar on a screen in place of the system navigation bar (iOS follows the prototype):
+    /// `back` shows the outline back button, which pops the stack or closes the cover; `large` for root screens.
+    public func mfpTopBar<Actions: View>(_ title: String, overline: String? = nil, subtitle: String? = nil, large: Bool = false,
+                                         back: Bool = true, backLabel: String = "Voltar",
+                                         @ViewBuilder actions: () -> Actions = { EmptyView() }) -> some View {
+        modifier(MfpTopBarModifier(title: title, overline: overline, subtitle: subtitle, large: large, back: back, backLabel: backLabel,
+                                   actions: actions()))
     }
 }
 

@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-FAMILIA-003-app-ios
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-FAMILIA-003
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
 base: f825993b2799ab71
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-FAMILIA-003 · app-ios — Nome da família
@@ -73,6 +73,40 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
 | TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
 | TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| CriarFamilia | `mfp-avatar` | `sm`, `tone-1` | `MfpAvatar` | ✓ |
+| CriarFamilia | `mfp-banner` | `danger`, `info`, `warning` | `MfpBanner` | ✓ |
+| CriarFamilia | `mfp-button` | `block`, `lg`, `primary`, `text` | `MfpButton` | ✓ |
+| CriarFamilia | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| CriarFamilia | `mfp-field` | — | `MfpField` | ✓ |
+| CriarFamilia | `mfp-icon-button` | — | `MfpIconButton` | ✓ |
+| CriarFamilia | `mfp-spinner` | — | `MfpSpinner` | falta |
+| Familia | `mfp-action-dock` | `with-tabbar` | `MfpActionDock` | ✓ |
+| Familia | `mfp-avatar` | `tone-` | `MfpAvatar` | ✓ |
+| Familia | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
+| Familia | `mfp-button` | `lg`, `primary`, `text` | `MfpButton` | ✓ |
+| Familia | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| Familia | `mfp-field` | — | `MfpField` | ✓ |
+| Familia | `mfp-icon-button` | — | `MfpIconButton` | ✓ |
+| Familia | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| Familia | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| Familia | `mfp-progress` | `indeterminate` | `MfpProgressBar` | ✓ |
+| Familia | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| Familia | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| Familia | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `familia-renomear` | Familia `renomear` | compact | em expanded segue FamiliaAdaptativa, large segue FamiliaAdaptativa |
+| `criar-familia` | CriarFamilia `padrao` | compact | — |
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -148,3 +182,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status em implementação → em implementação |  |
 | 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/CriarFamilia` (ac2b175f→1cebb4da); Tela `identidade-e-familia/Familia` (10c217d2→15eae810) |
 | 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | status em implementação → implementada |  |

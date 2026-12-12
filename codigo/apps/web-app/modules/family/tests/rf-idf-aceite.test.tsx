@@ -20,13 +20,13 @@ describe('RF-IDF-CONVITE-009/-010 Tela de aceite e aceitar', () => {
     const { state } = await renderFamily(`/invite/${TOKEN}`, { as: 'u-pedro' });
     fireEvent.click(await button('Aceitar convite'));
     expect(await screen.findByText('Início')).toBeTruthy();
-    expect(member(state, 'm-pedro')?.status).toBe('active');
+    expect(member(state, 'm-pedro2')?.status).toBe('active');
   });
 
   it('[RF-IDF-CONVITE-010] C02 volta do login com ?accept=1 e aceita sem segundo clique', async () => {
     const { state } = await renderFamily(`/invite/${TOKEN}?accept=1`, { as: 'u-pedro' });
     expect(await screen.findByText('Início')).toBeTruthy();
-    expect(member(state, 'm-pedro')?.status).toBe('active');
+    expect(member(state, 'm-pedro2')?.status).toBe('active');
   });
 
   it('[RF-IDF-AUTH-011] C01 pessoa nova aceita os termos ao aceitar o convite (conta criada antes)', async () => {
@@ -91,5 +91,31 @@ describe('RF-IDF-CONVITE-013 Já é membro de outra família', () => {
     expect(box.textContent).toContain('Sair da Família Alves e entrar na família de Guilherme?');
     fireEvent.click(within(box).getByRole('button', { name: 'Sair e aceitar' }));
     await waitFor(() => expect(state.users.get('u-pedro')?.familyId).toBe('f-1'));
+  });
+});
+
+describe('RF-IDF-CONVITE-010 Convite expira entre a abertura e o aceite', () => {
+  it('[RF-IDF-CONVITE-010] C03 Convite cancelado depois de aberto: ao concluir, mostra "convite indisponível" e não entra na família', async () => {
+    const state = createFakeState(() => NOW);
+    await renderFamily(`/invite/${TOKEN}`, { state, as: 'u-pedro' });
+    const accept = await button('Aceitar convite');
+    // Cancelled by the admin while the page was open.
+    state.families.get('f-1')!.invites.find((i) => i.token === TOKEN)!.status = 'revoked';
+    fireEvent.click(accept);
+    expect(await screen.findByText('Este convite não está mais disponível')).toBeTruthy();
+    expect(state.users.get('u-pedro')?.familyId).toBeUndefined();
+    expect(member(state, 'm-pedro2')?.status).toBe('pending');
+  });
+
+  it('[RF-IDF-CONVITE-010] C03 Convite expirado antes de terminar o login: a volta com ?accept=1 mostra "convite indisponível"', async () => {
+    const state = createFakeState(() => NOW);
+    // Valid when opened (before the login) ...
+    const opened = await (await import('../src/adapters/outbound/fake-family-gateway.ts')).createFakeFamilyGateway(state).getInvitePreview(TOKEN);
+    expect(opened.state).toBe('valid');
+    // ... expired when the login ends; the page still has the preview it showed.
+    state.families.get('f-1')!.invites.find((i) => i.token === TOKEN)!.expiresAt = new Date(NOW.getTime() - 1000).toISOString();
+    await renderFamily(`/invite/${TOKEN}?accept=1`, { state, as: 'u-pedro', gateway: { getInvitePreview: async () => opened } });
+    expect(await screen.findByText('Este convite não está mais disponível')).toBeTruthy();
+    expect(state.users.get('u-pedro')?.familyId).toBeUndefined();
   });
 });

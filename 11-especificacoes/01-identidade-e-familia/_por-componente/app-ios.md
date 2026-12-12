@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-IDF
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # Fila de `app-ios` — 01-identidade-e-familia
@@ -39,42 +39,42 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-IDF-AUTH-001 | Splash padrão do sistema operacional | [spec](../autenticacao-google/RF-IDF-AUTH-001/app-ios.md) | em implementação | pronta |  |
-| 2 | RF-IDF-AUTH-002 | Tela de introdução | [spec](../autenticacao-google/RF-IDF-AUTH-002/app-ios.md) | em implementação | pronta |  |
-| 3 | RF-IDF-AUTH-003 | Entrar com conta Google | [spec](../autenticacao-google/RF-IDF-AUTH-003/app-ios.md) | em implementação | pronta |  |
-| 4 | RF-IDF-AUTH-005 | Destino após o login | [spec](../autenticacao-google/RF-IDF-AUTH-005/app-ios.md) | em implementação | pronta |  |
-| 5 | RF-IDF-AUTH-006 | Sessão mantida entre aberturas | [spec](../autenticacao-google/RF-IDF-AUTH-006/app-ios.md) | em implementação | pronta |  |
-| 6 | RF-IDF-AUTH-007 | Login cancelado ou com falha | [spec](../autenticacao-google/RF-IDF-AUTH-007/app-ios.md) | em implementação | pronta |  |
-| 7 | RF-IDF-AUTH-008 | Sair da conta | [spec](../autenticacao-google/RF-IDF-AUTH-008/app-ios.md) | em implementação | pronta |  |
-| 8 | RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | [spec](../autenticacao-google/RF-IDF-AUTH-010/app-ios.md) | em implementação | pronta |  |
-| 9 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/app-ios.md) | em implementação | pronta |  |
-| 10 | RF-IDF-FAMILIA-001 | Criar a primeira família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-001/app-ios.md) | em implementação | pronta |  |
+| 1 | RF-IDF-AUTH-001 | Splash padrão do sistema operacional | [spec](../autenticacao-google/RF-IDF-AUTH-001/app-ios.md) | implementada | pronta |  |
+| 2 | RF-IDF-AUTH-002 | Tela de introdução | [spec](../autenticacao-google/RF-IDF-AUTH-002/app-ios.md) | implementada | pronta |  |
+| 3 | RF-IDF-AUTH-003 | Entrar com conta Google | [spec](../autenticacao-google/RF-IDF-AUTH-003/app-ios.md) | implementada | pronta |  |
+| 4 | RF-IDF-AUTH-005 | Destino após o login | [spec](../autenticacao-google/RF-IDF-AUTH-005/app-ios.md) | implementada | pronta |  |
+| 5 | RF-IDF-AUTH-006 | Sessão mantida entre aberturas | [spec](../autenticacao-google/RF-IDF-AUTH-006/app-ios.md) | implementada | pronta |  |
+| 6 | RF-IDF-AUTH-007 | Login cancelado ou com falha | [spec](../autenticacao-google/RF-IDF-AUTH-007/app-ios.md) | implementada | pronta |  |
+| 7 | RF-IDF-AUTH-008 | Sair da conta | [spec](../autenticacao-google/RF-IDF-AUTH-008/app-ios.md) | implementada | pronta |  |
+| 8 | RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | [spec](../autenticacao-google/RF-IDF-AUTH-010/app-ios.md) | implementada | pronta |  |
+| 9 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/app-ios.md) | implementada | pronta |  |
+| 10 | RF-IDF-FAMILIA-001 | Criar a primeira família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-001/app-ios.md) | implementada | pronta |  |
 | 11 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-002/app-ios.md) | implementada | pronta |  |
-| 12 | RF-IDF-FAMILIA-003 | Nome da família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-003/app-ios.md) | em implementação | pronta |  |
-| 13 | RF-IDF-FAMILIA-004 | Promover membro a administrador | [spec](../gestao-de-familia/RF-IDF-FAMILIA-004/app-ios.md) | em implementação | pronta |  |
-| 14 | RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-005/app-ios.md) | em implementação | pronta |  |
-| 15 | RF-IDF-FAMILIA-006 | Remover membro adulto | [spec](../gestao-de-familia/RF-IDF-FAMILIA-006/app-ios.md) | em implementação | pronta |  |
+| 12 | RF-IDF-FAMILIA-003 | Nome da família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-003/app-ios.md) | implementada | pronta |  |
+| 13 | RF-IDF-FAMILIA-004 | Promover membro a administrador | [spec](../gestao-de-familia/RF-IDF-FAMILIA-004/app-ios.md) | implementada | pronta |  |
+| 14 | RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-005/app-ios.md) | implementada | pronta |  |
+| 15 | RF-IDF-FAMILIA-006 | Remover membro adulto | [spec](../gestao-de-familia/RF-IDF-FAMILIA-006/app-ios.md) | implementada | pronta |  |
 | 16 | RF-IDF-FAMILIA-007 | Remover perfil de dependente | [spec](../gestao-de-familia/RF-IDF-FAMILIA-007/app-ios.md) | implementada | pronta |  |
-| 17 | RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-008/app-ios.md) | em implementação | pronta |  |
-| 18 | RF-IDF-MEMBRO-001 | Adicionar dependente (com aviso ao marcar "dependente", proposto) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-001/app-ios.md) | em implementação | pronta |  |
-| 19 | RF-IDF-MEMBRO-002 | Perfil do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-002/app-ios.md) | em implementação | pronta |  |
-| 20 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-004/app-ios.md) | em implementação | pronta |  |
-| 21 | RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-005/app-ios.md) | em implementação | pronta |  |
+| 17 | RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-008/app-ios.md) | implementada | pronta |  |
+| 18 | RF-IDF-MEMBRO-001 | Adicionar dependente (com aviso ao marcar "dependente", proposto) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-001/app-ios.md) | implementada | pronta |  |
+| 19 | RF-IDF-MEMBRO-002 | Perfil do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-002/app-ios.md) | implementada | pronta |  |
+| 20 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-004/app-ios.md) | implementada | pronta |  |
+| 21 | RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-005/app-ios.md) | implementada | pronta |  |
 | 22 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-006/app-ios.md) | implementada | pronta |  |
-| 23 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-007/app-ios.md) | em implementação | pronta |  |
+| 23 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-007/app-ios.md) | implementada | pronta |  |
 | 24 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-008/app-ios.md) | implementada | pronta |  |
-| 25 | RF-IDF-MEMBRO-009 | Editar nome de exibição | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-009/app-ios.md) | em implementação | pronta |  |
-| 26 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/app-ios.md) | em implementação | pronta |  |
-| 27 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | [spec](../convites/RF-IDF-CONVITE-001/app-ios.md) | em implementação | pronta |  |
-| 28 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/app-ios.md) | em implementação | pronta |  |
-| 29 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/app-ios.md) | em implementação | pronta |  |
-| 30 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/app-ios.md) | em implementação | pronta |  |
+| 25 | RF-IDF-MEMBRO-009 | Editar nome de exibição | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-009/app-ios.md) | implementada | pronta |  |
+| 26 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/app-ios.md) | implementada | pronta |  |
+| 27 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | [spec](../convites/RF-IDF-CONVITE-001/app-ios.md) | implementada | pronta |  |
+| 28 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/app-ios.md) | implementada | pronta |  |
+| 29 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/app-ios.md) | implementada | pronta |  |
+| 30 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/app-ios.md) | implementada | pronta |  |
 | 31 | RF-IDF-CONVITE-006 | Compartilhar de novo um convite pendente | [spec](../convites/RF-IDF-CONVITE-006/app-ios.md) | implementada | pronta |  |
-| 32 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/app-ios.md) | em implementação | pronta |  |
+| 32 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/app-ios.md) | implementada | pronta |  |
 | 33 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | [spec](../convites/RF-IDF-CONVITE-008/app-ios.md) | implementada | pronta |  |
-| 34 | RF-IDF-CONVITE-009 | Tela de aceite: convite válido | [spec](../convites/RF-IDF-CONVITE-009/app-ios.md) | em implementação | pronta |  |
-| 35 | RF-IDF-CONVITE-010 | Aceitar convite | [spec](../convites/RF-IDF-CONVITE-010/app-ios.md) | em implementação | pronta |  |
+| 34 | RF-IDF-CONVITE-009 | Tela de aceite: convite válido | [spec](../convites/RF-IDF-CONVITE-009/app-ios.md) | implementada | pronta |  |
+| 35 | RF-IDF-CONVITE-010 | Aceitar convite | [spec](../convites/RF-IDF-CONVITE-010/app-ios.md) | implementada | pronta |  |
 | 36 | RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | [spec](../convites/RF-IDF-CONVITE-011/app-ios.md) | implementada | pronta |  |
 | 37 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/app-ios.md) | implementada | pronta |  |
 | 38 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/app-ios.md) | implementada | pronta |  |
-| 39 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | [spec](../convites/RF-IDF-CONVITE-014/app-ios.md) | em implementação | pronta |  |
+| 39 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | [spec](../convites/RF-IDF-CONVITE-014/app-ios.md) | implementada | pronta |  |

@@ -29,6 +29,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-android/core/designsystem/src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpSnackbar.kt`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-snackbar`: gap 12px · min-height 48px · max-width 560px · padding 6px 6px 6px 16px · border-radius 12px · font 400 14px/1.45 "DM Sans"
+- `.mfp-snackbar__icon`: width 20px · height 20px
+- `.mfp-snackbar__text`: min-width 0 · margin 0 · padding-block 6px
+- `.mfp-snackbar__action`: min-height 44px · padding 0 12px · border 0 · border-radius 999px · font 700 14px/1 "DM Sans"
+
 ## 3. Quem depende
 
 - **Telas:** Compartilhar, Dependente, Familia, InicioDependente.

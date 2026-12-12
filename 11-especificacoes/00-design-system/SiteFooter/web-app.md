@@ -29,6 +29,18 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-site-footer__inner`: gap 32px · max-width calc(1040px + 2 * 24px) · margin-inline auto · padding 48px 16px 32px
+- `.mfp-site-footer__brand`: height 40px
+- `.mfp-site-footer__tagline`: margin 12px 0 0 · font 600 22px/1.25 "Fraunces", Georgia, "Times New Roman", serif · max-width 18ch
+- `.mfp-site-footer__cols`: gap 24px 16px
+- `.mfp-site-footer__title`: margin 0 0 8px · font 700 14px/1.3 "DM Sans"
+- `.mfp-site-footer__list`: margin 0 · padding 0
+- `.mfp-site-footer__link`: min-height 44px · font 400 15px/1.3 "DM Sans" · border 0 · padding 0
+- `.mfp-site-footer__legal`: margin 0 · padding-top 24px · font 400 13px/1.5 "DM Sans"
+- `.mfp-site-footer__inner` (min-width: 600px): padding-inline 24px
+
 ## 3. Quem depende
 
 - **Telas:** Landing404, LandingExcluirConta, LandingInicio, LandingListaDeEspera, LandingPrivacidade, LandingRecursos.

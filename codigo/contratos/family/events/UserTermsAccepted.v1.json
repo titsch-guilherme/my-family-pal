@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/events/UserTermsAccepted.v1.json",
+  "title": "UserTermsAccepted",
+  "description": "Conta existente aceitou a versão vigente dos Termos de Uso e da Política de Privacidade (nova versão pede novo aceite). Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-UserTermsAccepted",
+    "service": "family",
+    "type": "mfp.family.UserTermsAccepted.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções do serviço"
+    ],
+    "requirements": [
+      "RF-IDF-AUTH-011"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "userId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "termsVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Versão aceita (`acceptanceVersion` de `contratos/legal/legal-versions.json`)."
+    }
+  },
+  "required": [
+    "userId",
+    "termsVersion"
+  ]
+}

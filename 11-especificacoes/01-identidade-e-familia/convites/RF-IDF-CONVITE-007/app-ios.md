@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-CONVITE-007-app-ios
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-007
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 66233198b5b1682d
-atualizado: 2026-12-10
+base: ee1fe200f5c67414
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-007 · app-ios — Cancelar convite pendente
@@ -70,6 +70,31 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
 | TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
 
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| MembroPendente | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| MembroPendente | `mfp-avatar` | `lg`, `tone-` | `MfpAvatar` | ✓ |
+| MembroPendente | `mfp-badge` | `warning` | `MfpBadge` | ✓ |
+| MembroPendente | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
+| MembroPendente | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
+| MembroPendente | `mfp-card` | — | `MfpCard` | ✓ |
+| MembroPendente | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| MembroPendente | `mfp-field` | — | `MfpField` | ✓ |
+| MembroPendente | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| MembroPendente | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| MembroPendente | `mfp-top-bar` | — | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `pendente-valido` | MembroPendente `valido` | compact | em expanded segue FamiliaAdaptativa, large segue FamiliaAdaptativa |
+| `pendente-cancelar` | MembroPendente `cancelar` | compact | — |
+
 **Fluxos:** [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md).
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -113,7 +138,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-011` | `647f8e8c7f689ea6` |
 | Contrato | `codigo/contratos/family/commands/RevokeInvite.v1.json` | `cf71eedb6349e068` |
 | Contrato | `codigo/contratos/family/events/InviteRevoked.v1.json` | `2effbea83b4b9f4b` |
-| Tela | `identidade-e-familia/MembroPendente` | `450bcbb1523d8417` |
+| Tela | `identidade-e-familia/MembroPendente` | `21453ae31220c328` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -143,3 +168,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status em implementação → em implementação |  |
 | 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/MembroPendente` (84b2d0ce→450bcbb1) |
 | 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/MembroPendente` (450bcbb1→21453ae3) |
+| 2026-12-11 | status a atualizar → implementada |  |

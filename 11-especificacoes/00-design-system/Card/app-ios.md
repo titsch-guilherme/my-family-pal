@@ -29,6 +29,18 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Components.swift`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-card`: padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- `.mfp-card--brand`: border-radius 28px · padding 20px
+- `.mfp-card--interactive`: font inherit · width 100%
+- `.mfp-card__header`: gap 12px
+- `.mfp-card__overline`: font 700 12px/1.3 "DM Sans" · margin 0
+- `.mfp-card__title`: font 700 17px/1.3 "DM Sans" · margin 4px 0 0
+- `.mfp-card__title--display`: font 600 20px/1.25 "Fraunces", Georgia, "Times New Roman", serif
+- `.mfp-card__body`: font 400 14px/1.45 "DM Sans" · margin 6px 0 0
+- `.mfp-card__actions`: gap 8px · margin-top 16px
+
 ## 3. Quem depende
 
 - **Telas:** Dependente, FamiliaAdaptativa, InicioDependente, LandingExcluirConta, LandingInicio, LandingRecursos, MembroPendente, PerfilAdulto.

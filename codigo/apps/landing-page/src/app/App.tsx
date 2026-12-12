@@ -2,6 +2,7 @@ import { localizePath, webAppEntry, type SiteLocale } from '@mfp/web-navigation'
 import { useTelemetry } from '@mfp/web-telemetry/react';
 import { useCallback, useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { Route, Routes } from 'react-router';
+import { EntryScreen } from '@mfp/ui';
 import { ConsentUi, useConsent } from '../modules/consent/index.ts';
 import { PAGE_PATHS, SiteLayout, SiteProvider, type CtaPlacement, type SiteContextValue } from '../modules/marketing/index.ts';
 import { WaitlistSignup } from '../modules/waitlist/index.ts';
@@ -83,11 +84,25 @@ function Page({ page }: { readonly page: PageDefinition }) {
   );
 
   const Component = page.Component;
+  const overlay = <ConsentUi locale={locale} policyHref={policyHref('cookies')} />;
+  if (page.id === 'invite') {
+    // `/invite/<token>` is an entry page of the app (screen ConviteWeb), not a site page: no site header or footer.
+    return (
+      <SiteProvider value={site}>
+        <main className="mfp-app mfp-entry-host lp-invite-host" id="content" tabIndex={-1}>
+          <EntryScreen className="lp-invite-entry">
+            <Component />
+          </EntryScreen>
+        </main>
+        {overlay}
+      </SiteProvider>
+    );
+  }
   return (
     <SiteProvider value={site}>
       <SiteLayout
         banner={showHint && page.alternates ? <LanguageHint href={page.alternates['pt-BR']} onAccept={() => saveLanguage(document, 'pt-BR', secure())} onDismiss={dismiss} /> : null}
-        overlay={<ConsentUi locale={locale} policyHref={policyHref('cookies')} />}
+        overlay={overlay}
       >
         <Component />
       </SiteLayout>

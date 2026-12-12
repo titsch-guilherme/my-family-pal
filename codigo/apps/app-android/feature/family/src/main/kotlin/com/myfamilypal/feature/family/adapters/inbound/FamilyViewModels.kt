@@ -214,6 +214,12 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
         act({ useCases.rename(c.data.viewer.familyId, c.member.memberId, name) }) { onDone() }
     }
 
+    /** Renomear a família pelo lápis da TopBar da lista-detalhe (FamiliaAdaptativa · renomear, RF-IDF-FAMILIA-003). */
+    fun renameFamily(name: String, onDone: () -> Unit) {
+        val c = content ?: return
+        act({ useCases.renameFamily(c.data.viewer.familyId, name) }) { onDone() }
+    }
+
     fun changeRole(role: MemberRole) {
         val c = content ?: return
         act({ useCases.changeRole(c.data.viewer.familyId, c.member.memberId, role) }) {
@@ -326,7 +332,17 @@ class AddMemberViewModel @Inject constructor(useCases: FamilyUseCases, config: A
     private val _form = MutableStateFlow(Form())
     val form: StateFlow<Form> = _form.asStateFlow()
 
-    override fun refresh() = Unit
+    /** The family beside the form in expanded windows (list-detail, Convite); null while loading or on failure. */
+    private val _family = MutableStateFlow<FamilyData?>(null)
+    val family: StateFlow<FamilyData?> = _family.asStateFlow()
+
+    init {
+        refresh()
+    }
+
+    override fun refresh() {
+        viewModelScope.launch { (useCases.loadFamily() as? MfpResult.Success)?.let { _family.value = it.value } }
+    }
 
     fun setName(value: String) = _form.update { it.copy(name = value) }
     fun setDependent(value: Boolean) = _form.update { it.copy(dependent = value) }

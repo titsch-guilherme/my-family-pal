@@ -4,7 +4,7 @@
 import { useFlag } from '@mfp/web-config/react';
 import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { createFakeFamilyGateway } from '../adapters/outbound/fake-family-gateway.ts';
+import { createFakeFamilyGateway, createFakeStateFor, prototypeClock, type FakePersona } from '../adapters/outbound/fake-family-gateway.ts';
 import { createHttpFamilyGateway } from '../adapters/outbound/http-family-gateway.ts';
 import { createFamilyUseCases, type FamilyUseCases } from '../application/family-use-cases.ts';
 import type { FamilyGateway } from '../domain/family-gateway.ts';
@@ -13,7 +13,20 @@ const FamilyContext = createContext<FamilyUseCases | null>(null);
 
 // One fake per page load, so /family and /invite see the same data with `dev.fakeAdapters`.
 let fake: FamilyGateway | undefined;
-const sharedFake = () => (fake ??= createFakeFamilyGateway(undefined, 150));
+const PERSONA_KEY = 'mfp.dev-fake.persona';
+
+/** `?persona=nova` on any page picks the dev persona for the tab (sessionStorage), as PERSONA_NOVA on Android. */
+function devPersona(): FakePersona {
+  try {
+    const asked = new URLSearchParams(globalThis.location?.search ?? '').get('persona');
+    if (asked === 'nova' || asked === 'admin') sessionStorage.setItem(PERSONA_KEY, asked);
+    return sessionStorage.getItem(PERSONA_KEY) === 'nova' ? 'nova' : 'admin';
+  } catch {
+    return 'admin';
+  }
+}
+
+const sharedFake = () => (fake ??= createFakeFamilyGateway(createFakeStateFor(devPersona(), prototypeClock()), 150));
 
 /**
  * Provider of the module. `gateway` lets tests inject a fake; without it, a provider nested in another one

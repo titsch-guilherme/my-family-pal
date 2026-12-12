@@ -71,7 +71,7 @@ class CognitoSessionProviderTest {
     }
 
     @Test
-    fun anExpiredTokenIsRefreshedAndARefusedRefreshEndsTheSession() = runTest {
+    fun `(RF-IDF-AUTH-006) C01-C02 token vencido é renovado e renovação recusada (revogada) encerra a sessão`() = runTest {
         val old = jwt("""{"sub":"u-1","exp":1}""")
         val fresh = jwt("""{"sub":"u-1","exp":4102444800}""")
         val store = MemoryStore(Tokens(old, null, "refresh-1", 1000))

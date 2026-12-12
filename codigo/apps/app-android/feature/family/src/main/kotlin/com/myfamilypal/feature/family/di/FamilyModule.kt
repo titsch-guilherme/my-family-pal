@@ -31,12 +31,13 @@ object FamilyModule {
             !flags.isEnabled(FAKE_ADAPTERS) -> http.get()
             // Persona simulada "nova" (E2E): pessoa sem família (os termos ficam com o FakeAccountGateway).
             flags.isEnabled(PERSONA_NOVA) -> FakeFamilyGateway(
-                FakeFamilyGateway.FakeState.seed().also {
+                FakeFamilyGateway.FakeState.seed(FakeFamilyGateway.FakeState.prototypeClock()).also {
                     it.users["u-nova"] = FakeFamilyGateway.FakeUser("u-nova", "Guilherme Silva", "nova@example.test")
                     it.currentUserId = "u-nova"
                 },
             )
-            else -> FakeFamilyGateway()
+            // O relógio dos protótipos (8 de dezembro de 2026), como no iOS: as datas dos convites batem com o MembroPendente.
+            else -> FakeFamilyGateway(FakeFamilyGateway.FakeState.seed(FakeFamilyGateway.FakeState.prototypeClock()))
         }
 
     @Provides

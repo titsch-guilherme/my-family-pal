@@ -31,7 +31,7 @@ let package = Package(
         .target(name: "MFPTelemetry"),
         .target(name: "MFPTesting", dependencies: ["MFPCommon", "MFPAuth", "MFPNetworking", "MFPContracts"]),
         .testTarget(name: "MFPNetworkingTests", dependencies: ["MFPNetworking", "MFPTesting", "MFPContracts", "MFPAuth", "MFPCommon"]),
-        .testTarget(name: "MFPNavigationTests", dependencies: ["MFPNavigation"]),
+        .testTarget(name: "MFPNavigationTests", dependencies: ["MFPNavigation", "MFPConfig"]),
         .testTarget(name: "MFPAuthTests", dependencies: ["MFPAuth"]),
         .testTarget(name: "MFPDesignSystemTests", dependencies: ["MFPDesignSystem"]),
     ],

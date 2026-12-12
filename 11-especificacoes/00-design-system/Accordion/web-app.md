@@ -29,6 +29,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-accordion__summary`: gap 16px · min-height 60px · padding 16px 4px · font 700 17px/1.3 "DM Sans" · border-radius 8px
+- `.mfp-accordion__icon`: width 32px · height 32px · border-radius 999px
+- `.mfp-accordion__panel`: padding 0 4px 20px · max-width 68ch · font 400 16px/1.6 "DM Sans"
+
 ## 3. Quem depende
 
 - **Telas:** LandingInicio, LandingPrivacidade.

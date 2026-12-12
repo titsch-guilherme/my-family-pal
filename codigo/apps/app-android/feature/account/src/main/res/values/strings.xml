@@ -5,6 +5,7 @@
 
     <string name="common_cancel">Cancel</string>
     <string name="common_retry">Try again</string>
+    <string name="common_you">%1$s (you)</string>
 
     <string name="intro_continue">Continue with Google</string>
     <string name="intro_signing_in">Signing in…</string>
@@ -34,6 +35,10 @@
     <string name="terms_error">Couldn\'t create the account. Check your connection and try again.</string>
 
     <string name="profile_title">Your profile</string>
+    <string name="profile_google_account">Google account</string>
+    <string name="profile_email">Email</string>
+    <string name="profile_family">Family</string>
+    <string name="profile_family_none">none yet</string>
     <string name="profile_no_family">No family</string>
     <string name="profile_create_family">Create your family</string>
     <string name="profile_sign_out">Sign out</string>
