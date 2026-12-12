@@ -1,42 +1,190 @@
 package com.myfamilypal.feature.goals.adapters.inbound
 
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpError
-import com.myfamilypal.core.common.MfpResult
-import com.myfamilypal.feature.goals.application.ListGoals
+import com.myfamilypal.core.common.code
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.goals.application.HealthUseCases
+import com.myfamilypal.feature.goals.domain.CatalogMetric
+import com.myfamilypal.feature.goals.domain.CreateGoalCommand
 import com.myfamilypal.feature.goals.domain.Goal
+import com.myfamilypal.feature.goals.domain.GoalProgress
+import com.myfamilypal.feature.goals.domain.GoalRules
+import com.myfamilypal.feature.goals.domain.GoalStatus
+import com.myfamilypal.feature.goals.domain.GoalType
+import com.myfamilypal.feature.goals.domain.HealthAccess
+import com.myfamilypal.feature.goals.domain.HealthErrors
+import com.myfamilypal.feature.goals.domain.HealthMember
+import com.myfamilypal.feature.goals.domain.HealthSnapshot
+import com.myfamilypal.feature.goals.domain.MemberKind
+import com.myfamilypal.feature.goals.domain.Metric
+import com.myfamilypal.feature.goals.domain.PerformanceMetric
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 
-sealed interface GoalsUiState {
-    data object Loading : GoalsUiState
-    data class Content(val items: List<Goal>) : GoalsUiState
-    data class Error(val error: MfpError) : GoalsUiState
-}
-
+/** Objetivos: the goals of a member by status, create in 3 steps, actions, edit, complete, archive, delete. */
 @HiltViewModel
-class GoalsViewModel @Inject constructor(
-    private val listGoals: ListGoals,
-) : ViewModel() {
+class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewModel(useCases) {
 
-    private val _uiState = MutableStateFlow<GoalsUiState>(GoalsUiState.Loading)
-    val uiState: StateFlow<GoalsUiState> = _uiState.asStateFlow()
+    /** Whose goals: null = the signed-in member (RN-SAU-TREINO-002). */
+    private val _memberId = MutableStateFlow<String?>(null)
+    val memberId: StateFlow<String?> = _memberId.asStateFlow()
 
-    init {
+    private val _tab = MutableStateFlow(GoalStatus.Active)
+    val tab: StateFlow<GoalStatus> = _tab.asStateFlow()
+
+    /** Creation form (RF-SAU-OBJETIVO-002), null on the list. */
+    private val _create = MutableStateFlow<GoalForm?>(null)
+    val create: StateFlow<GoalForm?> = _create.asStateFlow()
+
+    private var started = false
+
+    fun start(memberId: String?) {
+        if (started) return
+        started = true
+        _memberId.value = memberId
         refresh()
     }
 
-    fun refresh() {
-        viewModelScope.launch {
-            _uiState.value = when (val result = listGoals()) {
-                is MfpResult.Success -> GoalsUiState.Content(result.value)
-                is MfpResult.Failure -> GoalsUiState.Error(result.error)
-            }
+    fun selectedMember(s: HealthSnapshot): HealthMember = s.member(_memberId.value ?: s.viewerId) ?: s.viewer
+
+    /** RF-SAU-OBJETIVO-001: the goals of the selected member in the selected status, oldest first. */
+    fun goals(s: HealthSnapshot): List<GoalProgress> =
+        s.goalsOf(selectedMember(s).id).filter { it.status == _tab.value }.map { GoalRules.progress(it, s) }
+
+    fun selectMember(id: String) {
+        _memberId.value = id
+        _tab.value = GoalStatus.Active
+        _create.value = null
+        _edit.value = null
+    }
+
+    fun selectTab(status: GoalStatus) {
+        _tab.value = status
+    }
+
+    /** A card: a reached active goal offers to complete (RF-SAU-OBJETIVO-005); the others open their progress. */
+    fun openGoal(goalId: String) {
+        val s = ready() ?: return
+        val goal = s.goal(goalId) ?: return
+        val p = GoalRules.progress(goal, s)
+        if (goal.status == GoalStatus.Active && p.reached && canManage(goal.memberId)) {
+            _dialog.value = GoalDialog.Reached(goalId)
+        } else {
+            emit(HealthEffect.Navigate(MfpRoute.GoalDetail(goalId, goal.memberId.takeIf { it != s.viewerId })))
         }
+    }
+
+    // ------------------------------------------------------------------------------------------ create
+
+    /** "Novo objetivo": for a dependent, the health warning comes first (RF-SAU-OBJETIVO-007 C02). */
+    fun startCreate() {
+        val s = ready() ?: return
+        val member = selectedMember(s)
+        if (!HealthAccess.canManageGoals(s.viewer, member)) return
+        if (member.kind == MemberKind.Dependent && member.id !in warned) {
+            _dialog.value = GoalDialog.DependentWarning(member.id)
+            return
+        }
+        _create.value = GoalForm()
+    }
+
+    override fun onWarningAccepted(memberId: String) {
+        _create.value = GoalForm()
+    }
+
+    fun updateCreate(change: (GoalForm) -> GoalForm) {
+        _create.update { it?.let { f -> change(f).copy(errors = emptyMap()) } }
+    }
+
+    fun cancelCreate() {
+        _create.value = null
+    }
+
+    /** Steps: type → measure → values, always counted as 3 (as in the prototype); body weight skips the measure step. */
+    fun totalSteps(@Suppress("UNUSED_PARAMETER") form: GoalForm): Int = 3
+
+    fun stepNumber(form: GoalForm): Int = form.step
+
+    fun metricOf(form: GoalForm): Metric? = when (form.type) {
+        GoalType.BodyWeight -> CatalogMetric(WEIGHT)
+        GoalType.BodyMeasure -> form.measureId?.let { CatalogMetric(it) }
+        GoalType.Performance -> if (form.performanceName.isNotBlank() && form.performanceUnit.isNotBlank()) PerformanceMetric(form.performanceName.trim(), form.performanceUnit.trim()) else null
+    }
+
+    fun next() {
+        val form = _create.value ?: return
+        when (form.step) {
+            1 -> if (form.type == GoalType.BodyWeight) toValues(form) else _create.value = form.copy(step = 2)
+            2 -> if (metricOf(form) != null) toValues(form)
+            3 -> Unit
+        }
+    }
+
+    fun back() {
+        val form = _create.value ?: return
+        _create.value = when {
+            form.step == 3 && form.type != GoalType.BodyWeight -> form.copy(step = 2)
+            form.step > 1 -> form.copy(step = 1)
+            else -> null
+        }
+    }
+
+    /** Values step: the initial value suggested is the latest entry of the measure (RN-SAU-PROGRESSO-008). */
+    private fun toValues(form: GoalForm) {
+        val s = ready() ?: return
+        val metric = metricOf(form) ?: return
+        val latest = s.history(selectedMember(s).id, metric).firstOrNull()
+        _create.value = form.copy(step = 3, initial = latest?.let { formatMeasured(metric, it.value, locale) } ?: form.initial)
+    }
+
+    /** RF-SAU-OBJETIVO-002: create with the title shown on screen (generated until the person edits it). */
+    fun submitCreate(title: String) {
+        val s = ready() ?: return
+        val form = _create.value ?: return
+        val metric = metricOf(form) ?: return
+        val initial = parseDecimal(form.initial, locale)
+        val target = parseDecimal(form.target, locale)
+        val errors = buildMap {
+            if (!GoalRules.isValidValue(initial)) put("initial", HealthErrors.VALUE_NOT_POSITIVE)
+            if (!GoalRules.isValidValue(target)) put("target", HealthErrors.VALUE_NOT_POSITIVE)
+            else if (initial != null && target == initial) put("target", HealthErrors.TARGET_EQUALS_INITIAL)
+            if (form.deadline != null && !form.deadline.isAfter(s.today)) put("deadline", HealthErrors.PAST_DEADLINE)
+            if (!GoalRules.isValidTitle(title)) put("title", HealthErrors.TITLE_INVALID)
+        }
+        if (errors.isNotEmpty()) {
+            _create.value = form.copy(errors = errors)
+            return
+        }
+        val command = CreateGoalCommand(selectedMember(s).id, form.type, metric, title.trim(), initial!!, target!!, form.deadline)
+        act(
+            block = { useCases.createGoal(command) },
+            onFailure = { e -> fieldError(e)?.let { (field, code) -> _create.update { it?.copy(errors = mapOf(field to code)) } } != null },
+            onSuccess = {
+                _create.value = null
+                _tab.value = GoalStatus.Active
+                emit(HealthEffect.Snackbar(HealthMessage.GoalCreated(title.trim())))
+            },
+        )
+    }
+
+    private fun fieldError(e: MfpError): Pair<String, String>? = when (e.code) {
+        HealthErrors.TARGET_EQUALS_INITIAL -> "target" to HealthErrors.TARGET_EQUALS_INITIAL
+        HealthErrors.VALUE_NOT_POSITIVE -> "target" to HealthErrors.VALUE_NOT_POSITIVE
+        HealthErrors.PAST_DEADLINE -> "deadline" to HealthErrors.PAST_DEADLINE
+        HealthErrors.TITLE_INVALID -> "title" to HealthErrors.TITLE_INVALID
+        else -> null
+    }
+
+    override fun onGoalDeleted(goal: Goal) = Unit
+
+    companion object {
+        const val WEIGHT = "body-weight"
+
+        /** Shortlist of the measure step, as in the prototype; "Ver as 25 medidas" opens the whole catalog. */
+        val SHORTLIST = listOf("circumference-waist", "circumference-abdomen", "circumference-arm-flexed-right", "body-fat-percentage", "skinfold-abdominal")
     }
 }

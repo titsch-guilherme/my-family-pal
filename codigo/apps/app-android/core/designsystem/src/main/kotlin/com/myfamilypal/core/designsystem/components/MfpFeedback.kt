@@ -46,7 +46,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -355,7 +354,8 @@ fun MfpField(
             },
             enabled = enabled,
             readOnly = readOnly,
-            textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 22.4.sp, color = textColor),
+            // mfp-field--unit: the number aligns to the end, next to the unit.
+            textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 22.4.sp, color = textColor, textAlign = if (unit != null) TextAlign.End else TextAlign.Start),
             cursorBrush = SolidColor(c.borderFocus),
             singleLine = singleLine,
             minLines = if (singleLine) 1 else 3,
@@ -387,7 +387,8 @@ fun MfpField(
                 leadingIcon = leadingIcon?.let { { Icon(it, contentDescription = null, tint = c.textSecondary) } },
                 trailingIcon = when {
                     trailing != null -> trailing
-                    unit != null -> ({ Text(unit, style = MaterialTheme.typography.bodyLarge, color = c.textSecondary, modifier = Modifier.padding(end = 12.dp)) })
+                    // mfp-field__unit: 14 from the edge; the number ends 56 from it (padding-right 56).
+                    unit != null -> ({ Text(unit, style = MaterialTheme.typography.bodyLarge, color = c.textSecondary, modifier = Modifier.padding(start = 12.dp, end = 8.dp)) })
                     else -> null
                 },
                 colors = fieldColors,
@@ -517,9 +518,10 @@ fun MfpSheet(
         containerColor = c.bgSurfaceRaised,
         scrimColor = c.scrim,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        dragHandle = { BottomSheetDefaults.DragHandle() },
+        // mfp-sheet: padding 8 20 24, gap 16; mfp-sheet__handle 36 × 4, border-control, 4 above and below.
+        dragHandle = { Box(Modifier.padding(top = 12.dp, bottom = 4.dp).size(36.dp, 4.dp).background(c.borderControl, RoundedCornerShape(2.dp))) },
     ) {
-        Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             if (title != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))

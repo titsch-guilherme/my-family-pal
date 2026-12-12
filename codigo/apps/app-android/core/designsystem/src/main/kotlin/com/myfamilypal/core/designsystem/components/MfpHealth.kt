@@ -77,6 +77,8 @@ fun MfpChip(
     icon: ImageVector? = null,
     enabled: Boolean = true,
     suggestion: Boolean = false,
+    /** Leading content (the 22 dp avatar of the member chips); a chip with it shows no check when selected. */
+    leading: (@Composable () -> Unit)? = null,
 ) {
     val c = MfpTheme.colors
     val shape = CircleShape
@@ -109,7 +111,8 @@ fun MfpChip(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (selected) Icon(MfpHealthGlyphs.ChipCheck, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
+        leading?.invoke()
+        if (selected && leading == null) Icon(MfpHealthGlyphs.ChipCheck, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
         if (icon != null) Icon(icon, contentDescription = null, tint = if (suggestion) c.moduleAssistenteFg else fg, modifier = Modifier.size(18.dp))
         Text(
             text,
