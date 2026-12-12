@@ -288,7 +288,7 @@ public struct MfpSectionNav: View {
                         .font(MfpFont.sans(14, .subheadline, section.selected ? .bold : .medium))
                         .foregroundStyle(section.selected ? MfpColor.actionSecondaryFg : MfpColor.textSecondary)
                         .lineLimit(1)
-                        .padding(.horizontal, MfpSpace.s4)
+                        .padding(.horizontal, MfpSpace.s2)
                         .frame(maxWidth: .infinity, minHeight: 40)
                         .background(section.selected ? MfpColor.actionSecondaryBg : .clear, in: .capsule)
                         .contentShape(.capsule)

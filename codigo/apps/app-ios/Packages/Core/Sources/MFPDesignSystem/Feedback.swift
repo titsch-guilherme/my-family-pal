@@ -204,10 +204,13 @@ public struct MfpField: View {
                 if let optionalLabel { Text(optionalLabel).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
             }
             .accessibilityHidden(true)
-            HStack(spacing: MfpSpace.s2) {
+            // Com unidade (`mfp-field--unit`): número alinhado ao fim, algarismos tabulares, unidade à direita.
+            HStack(spacing: unit == nil ? MfpSpace.s2 : MfpSpace.s4) {
                 if let systemImage { Image(systemName: systemImage).foregroundStyle(MfpColor.textSecondary).accessibilityHidden(true) }
                 TextField("", text: $text, prompt: placeholder.map { Text($0) }, axis: kind == .longText ? .vertical : .horizontal)
                     .lineLimit(kind == .longText ? 3...8 : 1...1)
+                    .multilineTextAlignment(unit == nil ? .leading : .trailing)
+                    .monospacedDigit()
                     .font(MfpFont.body)
                     .foregroundStyle(enabled ? MfpColor.textPrimary : MfpColor.textDisabled)
                     .focused($focused)

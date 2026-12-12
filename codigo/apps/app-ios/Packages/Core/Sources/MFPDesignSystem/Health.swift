@@ -558,7 +558,8 @@ public struct MfpProgressChart: View {
                             .padding(.horizontal, 4).background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.sm))
                             .fixedSize()
                             .frame(width: w, alignment: .trailing)
-                            .offset(y: ty - 20)
+                            // Rótulo acima da linha; com o alvo no topo do gráfico, logo abaixo dela.
+                            .offset(y: ty >= 20 ? ty - 20 : ty + 4)
                     }
                 }
                 Path { p in
