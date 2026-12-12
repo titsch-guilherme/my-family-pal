@@ -16,20 +16,40 @@
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
     },
     {
+      "componente": "web-app",
+      "nome": "family",
+      "pasta": "codigo/apps/web-app/modules/family",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "ui-web",
+      "pasta": "codigo/pacotes/ui-web",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
       "componente": "app-android",
-      "nome": "core-navigation",
+      "nome": "unit-jvm",
       "pasta": "codigo/apps/app-android",
       "requer": [
         "$ANDROID_HOME",
         "local.properties"
       ],
-      "comando": "./gradlew --console=plain :core:navigation:testDebugUnitTest",
-      "resultados": "core/navigation/build/test-results/**/TEST-*.xml"
+      "comando": "./gradlew --console=plain :core:navigation:testDebugUnitTest :core:designsystem:testDebugUnitTest :feature:family:testDebugUnitTest",
+      "resultados": "**/build/test-results/**/TEST-*.xml"
     },
     {
       "componente": "app-ios",
       "nome": "core",
       "pasta": "codigo/apps/app-ios/Packages/Core",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "family",
+      "pasta": "codigo/apps/app-ios/Packages/Features/Family",
       "requer": "xcrun",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "resultados": ".build/xunit*.xml"
@@ -41,7 +61,9 @@
       "telas": [
         "NavegacaoPrincipal"
       ],
-      "verificacoes": ["dependencia"],
+      "verificacoes": [
+        "dependencia"
+      ],
       "decisao": "DEC-032",
       "gatilho": "início do módulo 07-inicio",
       "motivo": "A personalização da ordem da navegação fecha no 00; a escolha dos atalhos do Início (RF-INI-ATALHO-001 a -003), ligada a ela, fica para o 07-inicio. Recomendação seguida com o Guilherme ausente; ele confirma ao voltar (2026-12-12)."

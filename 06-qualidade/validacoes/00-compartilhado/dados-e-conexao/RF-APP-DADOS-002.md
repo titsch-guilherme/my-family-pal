@@ -1,0 +1,72 @@
+---
+id: VAL-RF-APP-DADOS-002
+status: rascunho
+deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/historias-de-usuario]
+afeta: [app-android, app-ios, web-app]
+rf: RF-APP-DADOS-002
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-12
+---
+
+# Validação — RF-APP-DADOS-002 Puxar para atualizar
+
+Requisito: [RF-APP-DADOS-002](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/historias-de-usuario/README.md#rf-app-dados-002--puxar-para-atualizar-decidido-em-2026-12-10-app-p-09) · capacidade `dados-e-conexao` · matriz: [RF-APP-DADOS-002](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-APP-DADOS-002` | `735260cfa537f150` | — |
+| Cenário | `Puxar para atualizar no celular` | `87b108406f78c57b` | — |
+| Cenário | `Puxar no meio da lista não atualiza` | `a38c8b1a632a1ed2` | — |
+| Cenário | `Leitor de tela` | `facabfe54cf15af8` | — |
+| Cenário | `Computador (decidido em 2026-12-10, APP-P-09)` | `0056315ab772f474` | — |
+| Cenário | `Puxar sem conexão` | `f3fcb9a315cdfa01` | — |
+| Cenário | `Tela de tarefa em andamento não tem puxar` | `e3d67b67d1be7c0a` | — |
+| RN | `RN-APP-DADOS-003` | `e3cd96be6e8601d2` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-APP-DADOS-002` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Puxar para atualizar no celular | and, ios, web |  |  |  |  |  |
+| C02 Puxar no meio da lista não atualiza | and, ios, web |  |  |  |  |  |
+| C03 Leitor de tela | and, ios, web |  |  |  |  |  |
+| C04 Computador (decidido em 2026-12-10, APP-P-09) | and, ios, web |  |  |  |  |  |
+| C05 Puxar sem conexão | and, ios, web |  |  |  |  |  |
+| C06 Tela de tarefa em andamento não tem puxar | and, ios, web |  |  |  |  |  |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.
