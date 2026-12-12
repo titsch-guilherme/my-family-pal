@@ -25,6 +25,24 @@ Uso (a partir da raiz do repositório; só biblioteca padrão, Python 3.9+):
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py registrar-captura <modulo> --arquivo <caminho> \\
         --plataforma and|ios|web --tela <Tela> [--estado <estado>] --rfs RF-..,RF-.. [--criterios C01,..] [--tamanho compact] [--descricao "..."]
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py auditar <modulo> [--publicar <pasta>]
+    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pre-voo <modulo>
+    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py ligar <modulo> [--aplicar --evidencia "PR ...#NN"]
+    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py specs <modulo> [--aplicar]
+    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate <modulo> [--base origin/main] [--fechamento]
+
+`pre-voo` roda **antes do código** e só lê: lista num lote único o que o responsável precisa decidir (tela sem item no
+roteiro, texto do cenário fora do catálogo ou do protótipo, tela que o RF cita e não cita o RF, dependência de outro
+módulo). `ligar` propõe (e, com `--aplicar`, escreve) as linhas cenário × componente que faltam no registro de validação,
+a partir dos testes executados que citam o RF e o cenário. `specs` propõe o status `implementada` das specs que já têm
+todos os critérios provados. `gate --fechamento` é o portão do módulo inteiro: todos os RFs completos, ou adiados com
+decisão registrada.
+
+Na `config.json` do módulo, além de `suites`, `aderencia_minima` e `excecoes_aderencia`:
+- `telas_por_plataforma`: `[{"tela", "plataformas": ["web"|"and"|"ios"], "decisao": "DEC-NNN", "motivo"}]`: a tela só
+  existe nessas plataformas; a auditoria não cobra captura nas outras (ex.: página da landing aberta no celular).
+- `adiamentos`: `[{"rf", "telas": [...], "verificacoes": ["visual", "design", ...], "decisao": "DEC-NNN", "gatilho",
+  "motivo"}]`: essas verificações do RF ficam `adiadas` até o gatilho; o RF aparece como "completo com adiamento".
+As duas só valem com a `DEC-NNN` no registro de decisões de implementação; sem ela, a entrada é ignorada e o gate bloqueia.
 
 `testes --executar` roda as suítes da `config.json` do módulo que existem nesta máquina e grava o
 JUnit em `_local/testes/<componente>__<suite>.xml`; XML de outra máquina (ex.: Android e iOS no Mac)
@@ -57,6 +75,11 @@ ROTULO_PLAT = {"web": "Web", "and": "Android", "ios": "iOS"}
 ROTULO_COMP = {"servico-identidade-familia": "Serviço", "web-app": "Web", "app-android": "Android", "app-ios": "iOS",
                "landing-page": "Landing", "web-admin-app": "Backoffice", "api-agente": "Assistente"}
 OK, AVISO, FALHA, NA = "ok", "aviso", "falha", "na"
+ADIADO = "adiado"                    # verificação adiada por decisão do responsável (`adiamentos` na config.json)
+DECISOES_MD = "08-governanca/atas-e-decisoes/decisoes-de-implementacao.md"
+CATALOGO_JSON = "01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json"
+DADOS_EXEMPLO_JSON = "01-requisitos-funcionais/_artefatos/dados-de-exemplo/dados-de-exemplo.json"
+TELAS_DIR = "05-design/telas"
 RF_ID = re.compile(r"RF-[A-Z]+-[A-Z]+-\d{3}")
 
 R = ""
@@ -260,7 +283,8 @@ def carregar_testes(mod: str) -> dict:
                 continue
             crit = re.findall(r"\bC(\d{2})\b", c["nome"])
             for rid in ids:
-                por_rf.setdefault(rid, {}).setdefault(comp, []).append({**c, "criterios": [f"C{n}" for n in crit]})
+                por_rf.setdefault(rid, {}).setdefault(comp, []).append(
+                    {**c, "criterios": [f"C{n}" for n in crit], "suite": nome or comp, "sha": meta.get("sha", "")})
     return {"suites": suites, "por_rf": por_rf}
 
 
@@ -435,8 +459,48 @@ def cmd_capturas(a) -> None:
 
 # ------------------------------------------------------------------ coleta
 
+def decisoes_registradas() -> set[str]:
+    """IDs `DEC-NNN` do registro de decisões de implementação (AGENTS.md, seção 7, regra 16)."""
+    try:
+        with open(os.path.join(R, DECISOES_MD), encoding="utf-8") as f:
+            return set(re.findall(r"^\|\s*(DEC-\d{3,})\s*\|", f.read(), re.M))
+    except FileNotFoundError:
+        return set()
+
+
+def regras_de_cobranca(mod: str) -> dict:
+    """`telas_por_plataforma` e `adiamentos` da config.json. Só valem com a decisão no registro (`DEC-NNN`)."""
+    cfg, decs, erros = config(mod), decisoes_registradas(), []
+    telas: dict[str, dict] = {}
+    adiamentos: dict[str, list[dict]] = {}
+
+    def valida(e: dict, chave: str, obrigatorios: tuple) -> bool:
+        nome = e.get("tela") or e.get("rf") or "?"
+        falta = [k for k in obrigatorios if not e.get(k)]
+        if falta:
+            erros.append(f"config.json `{chave}` ({nome}): falta {', '.join(falta)}")
+            return False
+        if e["decisao"] not in decs:
+            erros.append(f"config.json `{chave}` ({nome}): {e['decisao']} não está em {DECISOES_MD}")
+            return False
+        return True
+
+    for t in cfg.get("telas_por_plataforma", []):
+        if not valida(t, "telas_por_plataforma", ("tela", "plataformas", "decisao")):
+            continue
+        fora = sorted(set(t["plataformas"]) - set(ROTULO_PLAT))
+        if fora:
+            erros.append(f"config.json `telas_por_plataforma` ({t['tela']}): plataforma desconhecida: {', '.join(fora)}")
+            continue
+        telas[t["tela"]] = t
+    for a in cfg.get("adiamentos", []):
+        if valida(a, "adiamentos", ("rf", "verificacoes", "decisao", "gatilho")):
+            adiamentos.setdefault(a["rf"], []).append(a)
+    return {"telas": telas, "adiamentos": adiamentos, "erros": erros}
+
+
 def nivel_status(checks: list[dict]) -> str:
-    sts = [c["status"] for c in checks if c["status"] != NA]
+    sts = [c["status"] for c in checks if c["status"] not in (NA, ADIADO)]
     if not sts:
         return NA
     if all(s == OK for s in sts):
@@ -453,6 +517,8 @@ def coletar(mod: str) -> dict:
     regs = {os.path.basename(p)[:-3]: p for p in val.registros_do_modulo(mod)}
     ader = aderencia(mod)
     comp_por_arq = {c["arquivo"]: c for c in ader["comparacoes"]}
+    regras = regras_de_cobranca(mod)
+    abrev_comp = {v: k for k, v in val.COMPONENTES.items()}
     rfs = []
     for r in ctx["rfs"]:
         rid, rf = r["id"], r["rf"]
@@ -489,9 +555,21 @@ def coletar(mod: str) -> dict:
                        "detalhe": "sem registro" if not reg_p else ("; ".join(erros[:4]) or "; ".join(avisos[:3]) or "sem erros")})
         crit = reg["criterios"] if reg else []
         cobertos = sum(1 for c in crit if c["teste"].strip("` ") and (c["resultado"].lower().startswith("passou") or c["teste"].upper().startswith("N/A")))
+        # Cada cenário precisa de uma linha em cada componente do RF (teste ou `N/A — motivo`): linha que não existe
+        # não conta como coberta.
+        sem_linha = []
+        if reg:
+            for i, (titulo, _) in enumerate(val.cenarios_texto(rf.get("historia", "")), 1):
+                tem = {c["componente"] for c in crit if val.normalizar_titulo(c["criterio"]) == val.normalizar_titulo(titulo)}
+                for c in comps:
+                    ab = abrev_comp.get(c)
+                    if ab and ab not in tem and not ("apps" in tem and ab in ("and", "ios", "web")):
+                        sem_linha.append({"cenario": f"C{i:02d}", "titulo": titulo, "componente": c})
         checks.append({"chave": "criterios", "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-                       "status": NA if not reg else (OK if crit and cobertos == len(crit) else (AVISO if cobertos else FALHA)),
-                       "detalhe": f"{cobertos}/{len(crit)} linhas critério × componente"})
+                       "status": NA if not reg else (OK if crit and cobertos == len(crit) and not sem_linha else (AVISO if cobertos else FALHA)),
+                       "detalhe": f"{cobertos}/{len(crit) + len(sem_linha)} linhas critério × componente"
+                       + ("; sem linha no registro: " + ", ".join(f"{x['cenario']} × {ROTULO_COMP.get(x['componente'], x['componente'])}" for x in sem_linha[:6])
+                          + ("…" if len(sem_linha) > 6 else "") + " (`auditoria_dev.py ligar`)" if sem_linha else "")})
         st_teste = (reg or {}).get("fm", {}).get("status_teste", "não iniciado").split("#")[0].strip() if reg else "não iniciado"
         checks.append({"chave": "status_teste", "rotulo": "Status de teste `automatizado` ou acima",
                        "status": OK if st_teste in val.STATUS_PROVADOS else (FALHA if st_teste in ("não iniciado", "regrediu") else AVISO),
@@ -515,19 +593,33 @@ def coletar(mod: str) -> dict:
         # 8. Evidência visual
         caps = [c for c in man["capturas"] if rid in c.get("rfs", [])]
         telas = [t["nome"] for t in r["telas"]]
-        faltando = []
+        adi_rf = regras["adiamentos"].get(rid, [])
+        adi_vis = [x for x in adi_rf if "visual" in x["verificacoes"]]
+        telas_adiadas = {t for x in adi_vis for t in (x.get("telas") or telas)}
+        faltando, dispensadas = [], []
         for plat in plats_ui:
             if telas:
                 for t in telas:
+                    regra = regras["telas"].get(t)
+                    if regra and plat not in regra["plataformas"]:
+                        dispensadas.append(f"{t} ({ROTULO_PLAT[plat]}, {regra['decisao']})")
+                        continue
+                    if t in telas_adiadas:
+                        continue
                     # A captura vale para a tela com que foi comparada (`design_por_tamanho`, ex.: Família em
                     # expanded/large é o FamiliaAdaptativa, DEC-002).
                     if not any(c["plataforma"] == plat and t in (c["tela"], comp_por_arq.get(c["arquivo"], {}).get("tela")) for c in caps):
                         faltando.append(f"{t} ({ROTULO_PLAT[plat]})")
             elif not any(c["plataforma"] == plat for c in caps):
                 faltando.append(f"qualquer tela ({ROTULO_PLAT[plat]})")
+        st_vis = NA if not plats_ui else (OK if not faltando else (AVISO if caps else FALHA))
+        if adi_vis and plats_ui and not faltando:
+            st_vis = ADIADO
         checks.append({"chave": "visual", "rotulo": "Capturas de cada tela do RF em cada plataforma",
-                       "status": NA if not plats_ui else (OK if not faltando else (AVISO if caps else FALHA)),
-                       "detalhe": (f"{len(caps)} captura(s)" + (f"; faltam: {', '.join(faltando[:6])}" + ("…" if len(faltando) > 6 else "") if faltando else ""))})
+                       "status": st_vis,
+                       "detalhe": (f"{len(caps)} captura(s)" + (f"; faltam: {', '.join(faltando[:6])}" + ("…" if len(faltando) > 6 else "") if faltando else "")
+                                   + (f"; não se cobra: {', '.join(dispensadas)}" if dispensadas else "")
+                                   + ("; adiado: " + "; ".join(f"{', '.join(x.get('telas') or telas)} ({x['decisao']}, retoma em: {x['gatilho']})" for x in adi_vis) if adi_vis else ""))})
 
         # 9. Aderência ao design (protótipo aprovado × captura da implementação)
         # `so_evidencia` no item do roteiro: nessas plataformas a captura prova o fluxo, sem nota de aderência (ex.: a
@@ -538,9 +630,14 @@ def coletar(mod: str) -> dict:
         abaixo = [x for x in comps_d if x["status"] == "abaixo"]
         sem_cmp = [c["arquivo"] for c in imgs if c["arquivo"] not in comp_por_arq]
         media = sum(x["aderencia"] for x in comps_d) / len(comps_d) if comps_d else 0
+        adi_des = [x for x in adi_rf if "design" in x["verificacoes"]]
+        st_des = NA if not plats_ui else (FALHA if abaixo or not comps_d else (AVISO if sem_cmp else OK))
+        if adi_des and plats_ui and not abaixo:
+            st_des = ADIADO
         checks.append({"chave": "design", "rotulo": f"Aderência ao protótipo ≥ {ader['limiar']:.0%} e sem divergência localizada, em cada captura",
-                       "status": NA if not plats_ui else (FALHA if abaixo or not comps_d else (AVISO if sem_cmp else OK)),
-                       "detalhe": ("sem comparação (`comparar-design.cjs`)" if not comps_d else
+                       "status": st_des,
+                       "detalhe": ("; ".join(f"adiado ({x['decisao']}, retoma em: {x['gatilho']})" for x in adi_des) + "; " if adi_des else "")
+                                  + ("sem comparação (`comparar-design.cjs`)" if not comps_d else
                                    f"média {media:.0%} em {len(comps_d)} comparação(ões)"
                                    + (f"; reprovadas: " + ", ".join(f"{x['arquivo']} {x['aderencia']:.0%}" + (f" ({len(x['regioes'])} divergência(s) localizada(s))" if x["regioes"] else "") for x in sorted(abaixo, key=lambda x: x["aderencia"])[:4])
                                       + ("…" if len(abaixo) > 4 else "") if abaixo else "")
@@ -553,10 +650,19 @@ def coletar(mod: str) -> dict:
             linhas = [c for c in crit if val.normalizar_titulo(c["criterio"]) == val.normalizar_titulo(titulo)]
             ok_l = [l for l in linhas if l["teste"].strip("` ") and (l["resultado"].lower().startswith("passou") or l["teste"].upper().startswith("N/A"))]
             caps_c = [c["arquivo"] for c in caps if cid in c.get("criterios", [])]
-            cens.append({"id": cid, "titulo": titulo, "gherkin": texto.strip(), "linhas": linhas,
-                         "status": OK if linhas and len(ok_l) == len(linhas) else (AVISO if ok_l else FALHA),
+            falta_c = [x["componente"] for x in sem_linha if x["cenario"] == cid]
+            cens.append({"id": cid, "titulo": titulo, "gherkin": texto.strip(), "linhas": linhas, "sem_linha": falta_c,
+                         "status": OK if linhas and len(ok_l) == len(linhas) and not falta_c else (AVISO if ok_l else FALHA),
                          "capturas": caps_c})
 
+        # Outras verificações adiadas por decisão (as de captura e design já foram tratadas acima).
+        for x in adi_rf:
+            for c in checks:
+                if c["chave"] in x["verificacoes"] and c["chave"] not in ("visual", "design") and c["status"] in (AVISO, FALHA):
+                    c["status"] = ADIADO
+                    c["detalhe"] += f"; adiado ({x['decisao']}, retoma em: {x['gatilho']})"
+        adiamento = next(({"decisao": x["decisao"], "gatilho": x["gatilho"], "motivo": x.get("motivo", "")}
+                          for x in adi_rf if any(c["status"] == ADIADO and c["chave"] in x["verificacoes"] for c in checks)), None)
         veredito = nivel_status(checks)
         rfs.append({
             "id": rid, "titulo": rf["titulo"], "capacidade": r["cap"], "historia": rf.get("historia", ""),
@@ -564,11 +670,12 @@ def coletar(mod: str) -> dict:
             "registro": reg_p, "status_teste": st_teste, "execucoes": list((reg or {}).get("execucoes", {}).values()),
             "erros_registro": erros, "avisos_registro": avisos, "testes": exec_rf, "capturas": [c["arquivo"] for c in caps],
             "design": [x["arquivo"] for x in sorted(comps_d, key=lambda x: x["aderencia"])],
-            "cenarios": cens, "checks": checks,
+            "cenarios": cens, "checks": checks, "sem_linha": sem_linha, "adiamento": adiamento,
             "veredito": "completo" if veredito == OK else ("não iniciado" if st_teste == "não iniciado" and not n_exec else "parcial"),
         })
     resumo = {
         "total": len(rfs), "completos": sum(1 for r in rfs if r["veredito"] == "completo"),
+        "adiados": sum(1 for r in rfs if r["veredito"] == "completo" and r["adiamento"]),
         "parciais": sum(1 for r in rfs if r["veredito"] == "parcial"),
         "nao_iniciados": sum(1 for r in rfs if r["veredito"] == "não iniciado"),
         "cenarios": sum(len(r["cenarios"]) for r in rfs),
@@ -577,12 +684,12 @@ def coletar(mod: str) -> dict:
     }
     for r in rfs:
         for c in r["checks"]:
-            d = resumo["por_check"].setdefault(c["chave"], {"rotulo": c["rotulo"], OK: 0, AVISO: 0, FALHA: 0, NA: 0})
+            d = resumo["por_check"].setdefault(c["chave"], {"rotulo": c["rotulo"], OK: 0, AVISO: 0, FALHA: 0, NA: 0, ADIADO: 0})
             d[c["status"]] += 1
     return {"modulo": mod, "titulo": inv.get("titulo", mod), "gerado_em": agora(), "sha": sha_atual(),
             "rfs": rfs, "caps": inv["caps"], "resumo": resumo, "suites": testes["suites"],
             "capturas": man["capturas"], "roteiro": rot.get("capturas", []), "ambiente": man.get("ambiente", {}),
-            "aderencia": ader}
+            "aderencia": ader, "config_erros": regras["erros"]}
 
 
 # ------------------------------------------------------------------ HTML
@@ -605,7 +712,7 @@ table.mx th,table.mx td{padding:7px 8px;border-bottom:1px solid var(--line);text
 table.mx td code{white-space:nowrap}table.mx th{background:var(--na-soft);font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
 td.c{text-align:center}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%}
-.dot.ok{background:var(--ok)}.dot.aviso{background:var(--warn)}.dot.falha{background:var(--fail)}.dot.na{background:var(--line)}
+.dot.ok{background:var(--ok)}.dot.aviso{background:var(--warn)}.dot.falha{background:var(--fail)}.dot.na{background:var(--line)}.dot.adiado{background:#c58a00}
 .ver{font-weight:700;border-radius:999px;padding:2px 10px;font-size:12.5px;white-space:nowrap}
 .ver.completo{background:var(--ok-soft);color:var(--ok)}.ver.parcial{background:var(--warn-soft);color:var(--warn)}.ver.nao{background:var(--fail-soft);color:var(--fail)}
 details.rf{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:10px 0;padding:0}
@@ -689,7 +796,14 @@ def figura(c: dict, href: str) -> str:
 
 
 def dot(st: str) -> str:
-    return f'<span class="dot {st}" title="{ {OK: "ok", AVISO: "parcial", FALHA: "falta", NA: "não se aplica"}[st] }"></span>'
+    return f'<span class="dot {st}" title="{ {OK: "ok", AVISO: "parcial", FALHA: "falta", NA: "não se aplica", ADIADO: "adiado por decisão"}[st] }"></span>'
+
+
+def rotulo_ver(r: dict) -> str:
+    """Veredito como aparece no relatório: o adiamento fica à vista, com a decisão."""
+    if r["veredito"] == "completo" and r.get("adiamento"):
+        return f'completo com adiamento ({r["adiamento"]["decisao"]})'
+    return r["veredito"]
 
 
 def classe_ver(v: str) -> str:
@@ -740,7 +854,8 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
     tot_t = {"passou": sum(s["passou"] for s in d["suites"]), "falhou": sum(s["falhou"] for s in d["suites"]),
              "pulou": sum(s["pulou"] for s in d["suites"])}
     out.append('<div class="kpis">'
-               f'<div class="kpi"><b>{res["completos"]}/{res["total"]}</b><span>RFs com desenvolvimento completo</span></div>'
+               f'<div class="kpi"><b>{res["completos"]}/{res["total"]}</b><span>RFs com desenvolvimento completo'
+               + (f' ({res["adiados"]} com adiamento registrado)' if res.get("adiados") else '') + '</span></div>'
                f'<div class="kpi"><b>{res["parciais"]}</b><span>RFs parciais</span></div>'
                f'<div class="kpi"><b>{res["nao_iniciados"]}</b><span>RFs não iniciados</span></div>'
                f'<div class="kpi"><b>{res["cenarios_ok"]}/{res["cenarios"]}</b><span>cenários Gherkin com teste passando em todas as plataformas</span></div>'
@@ -755,9 +870,9 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
 
     # --- Visão geral
     out.append('<section class="aba on" id="matriz"><h2>O que falta, por verificação</h2><table class="mx"><tr><th>Verificação</th>'
-               '<th class="c">ok</th><th class="c">parcial</th><th class="c">falta</th><th class="c">n/a</th></tr>')
+               '<th class="c">ok</th><th class="c">parcial</th><th class="c">falta</th><th class="c">adiado</th><th class="c">n/a</th></tr>')
     for k, v in res["por_check"].items():
-        out.append(f'<tr><td>{esc(v["rotulo"])}</td><td class="c">{v[OK]}</td><td class="c">{v[AVISO]}</td><td class="c">{v[FALHA]}</td><td class="c">{v[NA]}</td></tr>')
+        out.append(f'<tr><td>{esc(v["rotulo"])}</td><td class="c">{v[OK]}</td><td class="c">{v[AVISO]}</td><td class="c">{v[FALHA]}</td><td class="c">{v.get(ADIADO, 0)}</td><td class="c">{v[NA]}</td></tr>')
     out.append('</table><h2>Matriz RF × verificação</h2><table class="mx"><tr><th>RF</th><th>Título</th><th>Veredito</th>')
     out += [f'<th class="c">{rot_curto.get(k, k)}</th>' for k in chaves]
     out.append('<th>Status de teste</th><th class="c">Cenários</th><th class="c">Capturas</th></tr>')
@@ -768,7 +883,7 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
             out.append(f'<tr><th colspan="{len(chaves) + 6}">{esc(cap_atual)}</th></tr>')
         cok = sum(1 for c in r["cenarios"] if c["status"] == OK)
         out.append(f'<tr><td><a href="#{r["id"]}" onclick="$(\'.tabs button[data-aba=rfs]\').click();document.getElementById(\'{r["id"]}\').open=true">'
-                   f'<code>{r["id"]}</code></a></td><td>{esc(r["titulo"])}</td><td><span class="ver {classe_ver(r["veredito"])}">{esc(r["veredito"])}</span></td>')
+                   f'<code>{r["id"]}</code></a></td><td>{esc(r["titulo"])}</td><td><span class="ver {classe_ver(r["veredito"])}">{esc(rotulo_ver(r))}</span></td>')
         out += [f'<td class="c">{dot(c["status"])}</td>' for c in r["checks"]]
         out.append(f'<td>{esc(r["status_teste"])}</td><td class="c">{cok}/{len(r["cenarios"])}</td><td class="c">{len(r["capturas"])}</td></tr>')
     out.append('</table></section>')
@@ -782,7 +897,7 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
         if r["capacidade"] != cap_atual:
             cap_atual = r["capacidade"]
             out.append(f'<h2>{esc(cap_atual)}</h2>')
-        out.append(f'<details class="rf" id="{r["id"]}" data-v="{esc(r["veredito"])}"><summary><span class="ver {classe_ver(r["veredito"])}">{esc(r["veredito"])}</span>'
+        out.append(f'<details class="rf" id="{r["id"]}" data-v="{esc(r["veredito"])}"><summary><span class="ver {classe_ver(r["veredito"])}">{esc(rotulo_ver(r))}</span>'
                    f'<span class="id">{r["id"]}</span><span>{esc(r["titulo"])}</span>'
                    f'<span class="muted" style="margin-left:auto">{" ".join(dot(c["status"]) for c in r["checks"])}</span></summary><div class="corpo">')
         # história (só o parágrafo "Como… quero… para…")
@@ -901,14 +1016,17 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
                '<li><b>Requisito</b>: a auditoria de requisitos (10-revisoes-de-requisitos) não aponta falha.</li>'
                '<li><b>Specs</b>: a spec de cada componente em 11-especificacoes está <code>implementada</code>.</li>'
                '<li><b>Registro</b>: o registro em 06-qualidade/validacoes passa no <code>validacao.py verificar</code>.</li>'
-               '<li><b>Critérios</b>: cada cenário Gherkin tem, em cada componente, teste com resultado <code>passou</code> (ou <code>N/A — motivo</code>).</li>'
+               '<li><b>Critérios</b>: cada cenário Gherkin tem, em cada componente do RF, uma linha no registro com teste e resultado <code>passou</code> (ou <code>N/A — motivo</code>). Linha que não existe conta como falta.</li>'
                '<li><b>Status</b>: <code>status_teste</code> é <code>automatizado</code> ou acima.</li>'
                '<li><b>Base</b>: a base validada está fechada e nada mudou depois (sem ⚠ revalidar).</li>'
                '<li><b>Testes</b>: nesta auditoria, os testes que citam o RF rodaram em cada componente e passaram.</li>'
                '<li><b>Capturas</b>: cada tela do RF tem captura em cada plataforma de interface do RF.</li>'
                f'<li><b>Design</b>: cada captura tem aderência ao protótipo aprovado de pelo menos {ader["limiar"]:.0%} '
                '(só regiões com conteúdo: 50% estrutura, 30% layout, 20% cor) e nenhuma divergência localizada.</li></ol>'
-               '<p>Verde: ok · amarelo: parcial · vermelho: falta · cinza: não se aplica. “Não iniciado”: sem registro e sem teste executado.</p>'
+               '<p>Verde: ok · amarelo: parcial · vermelho: falta · cinza: não se aplica · ocre: adiado. “Não iniciado”: sem registro e sem teste executado.</p>'
+               '<p><b>Completo com adiamento (DEC-NNN)</b>: o responsável adiou uma verificação do RF até um gatilho (por exemplo, a tela depende de outro módulo). '
+               'O adiamento fica na <code>config.json</code> do módulo (<code>adiamentos</code>) e só vale com a decisão registrada. '
+               '<code>telas_por_plataforma</code> diz em que plataformas uma tela existe; nas outras a captura não é cobrada.</p>'
                '<p>As capturas vêm do roteiro versionado (<code>roteiro-de-captura.json</code>) e do manifesto (<code>capturas.json</code>), '
                'com o commit e os dados usados. Dados sempre sintéticos.</p></section>')
     out.append('<div id="lb"></div></div>')
@@ -935,6 +1053,31 @@ def atualizar_readme(mod: str, d: dict, html_p: str) -> None:
     rr.escrever(p, "\n".join(linhas))
 
 
+def o_que_falta(d: dict) -> list[str]:
+    """Uma linha por verificação que impede um RF de estar completo (e os adiamentos, à parte)."""
+    out = []
+    for r in d["rfs"]:
+        if r["veredito"] == "completo":
+            continue
+        for c in r["checks"]:
+            if c["status"] in (AVISO, FALHA):
+                out.append(f"{r['id']}: {c['rotulo']} — {c['detalhe']}")
+    return out
+
+
+def imprimir_o_que_falta(d: dict) -> None:
+    for e in d.get("config_erros", []):
+        print(f"  ✗ {e}")
+    falta = o_que_falta(d)
+    if falta:
+        print(f"  O que falta para o módulo fechar ({len(falta)}):")
+        for f in falta:
+            print(f"    - {f[:260]}")
+    for r in d["rfs"]:
+        if r["veredito"] == "completo" and r.get("adiamento"):
+            print(f"  ~ {r['id']}: completo com adiamento ({r['adiamento']['decisao']}; retoma em: {r['adiamento']['gatilho']})")
+
+
 def cmd_auditar(a) -> None:
     mod = rr.resolver_modulo(a.modulo)
     d = coletar(mod)
@@ -950,13 +1093,15 @@ def cmd_auditar(a) -> None:
     atualizar_readme(mod, d, html_p)
     res = d["resumo"]
     print(f"Auditoria de desenvolvimento — {mod} ({d['sha']})")
-    print(f"  RFs completos: {res['completos']}/{res['total']} · parciais: {res['parciais']} · não iniciados: {res['nao_iniciados']}")
+    print(f"  RFs completos: {res['completos']}/{res['total']}" + (f" ({res['adiados']} com adiamento)" if res.get("adiados") else "")
+          + f" · parciais: {res['parciais']} · não iniciados: {res['nao_iniciados']}")
     print(f"  Cenários com teste passando em todas as plataformas: {res['cenarios_ok']}/{res['cenarios']}")
     ad = d["aderencia"]
     print(f"  Suítes: {len(d['suites'])} · capturas: {len(d['capturas'])} · aderência ao design ≥ {ad['limiar']:.0%}: "
           f"{sum(1 for c in ad['comparacoes'] if c['status'] == 'ok')}/{len(ad['comparacoes'])} aprovadas")
     for k, v in res["por_check"].items():
-        print(f"  - {v['rotulo']}: ok {v[OK]} · parcial {v[AVISO]} · falta {v[FALHA]} · n/a {v[NA]}")
+        print(f"  - {v['rotulo']}: ok {v[OK]} · parcial {v[AVISO]} · falta {v[FALHA]} · adiado {v.get(ADIADO, 0)} · n/a {v[NA]}")
+    imprimir_o_que_falta(d)
     print(f"\nRelatório: {html_p}")
     if a.publicar:
         dest = os.path.abspath(a.publicar)
@@ -1025,9 +1170,14 @@ def cmd_gate(a) -> None:
     alterados = set(git("diff", "--name-only", base).split()) | {
         l[3:] for l in git("status", "--porcelain").splitlines() if l[3:]}
     afetados = sorted(c for c, ps in comp_p.items() if any(f == p or f.startswith(p.rstrip("/") + "/") for f in alterados for p in ps))
+    if a.fechamento:
+        # Fechamento do módulo: todos os componentes com suíte, todas as plataformas, todos os RFs.
+        afetados = sorted(set(afetados) | {s["componente"] for s in cfg["suites"]})
     d = coletar(mod)
     rfs_mod = {r["id"]: r for r in d["rfs"]}
-    if a.rfs:
+    if a.fechamento:
+        tocados = sorted(rfs_mod)
+    elif a.rfs:
         tocados = [x.strip() for x in a.rfs.split(",") if x.strip()]
     else:
         diff = git("diff", "-U0", base)
@@ -1037,6 +1187,7 @@ def cmd_gate(a) -> None:
         if not tocados and afetados:
             tocados = sorted(r["id"] for r in d["rfs"] if set(r["componentes"]) & set(afetados))
     bloqueios, avisos = [], []
+    bloqueios += d.get("config_erros", [])
     head = sha_atual()
 
     # Suítes dos componentes afetados: existem, passam e são do código atual
@@ -1059,6 +1210,8 @@ def cmd_gate(a) -> None:
 
     # RFs tocados
     plats_afetadas = {p for p, raizes in RAIZ_PLAT.items() if any(f.startswith(r + "/") for f in alterados for r in raizes)}
+    if a.fechamento:
+        plats_afetadas = set(RAIZ_PLAT)
     caps = d["capturas"]
     cmp_g = {c["arquivo"]: c for c in d["aderencia"]["comparacoes"]}
     for rid in tocados:
@@ -1078,6 +1231,19 @@ def cmd_gate(a) -> None:
         for c in r["componentes"]:
             if c in afetados and not r["testes"].get(c):
                 bloqueios.append(f"{rid}: nenhum teste executado em {ROTULO_COMP.get(c, c)} cita o RF")
+        # Cobertura por cenário: cada cenário do RF precisa, em cada componente afetado, de uma linha no registro com
+        # teste passando (ou `N/A — motivo`). Um teste qualquer que cite o RF não basta.
+        for x in r["sem_linha"]:
+            if x["componente"] in afetados:
+                bloqueios.append(f"{rid}: cenário {x['cenario']} ({x['titulo'][:60]}) sem teste ligado em "
+                                 f"{ROTULO_COMP.get(x['componente'], x['componente'])} (`auditoria_dev.py ligar {mod}`)")
+        for cen in r["cenarios"]:
+            for l in cen["linhas"]:
+                comp_l = val.COMPONENTES.get(l["componente"], l["componente"])
+                t = l["teste"].strip("` ")
+                if comp_l in afetados and not t.upper().startswith("N/A") and not (t and l["resultado"].lower().startswith("passou")):
+                    bloqueios.append(f"{rid}: cenário {cen['id']} sem teste passando em {ROTULO_COMP.get(comp_l, comp_l)} "
+                                     f"({'sem teste' if not t else 'resultado: ' + (l['resultado'] or 'vazio')})")
         for item in d["roteiro"]:
             if rid not in item.get("rfs", []):
                 continue
@@ -1107,12 +1273,24 @@ def cmd_gate(a) -> None:
                 if cs and all(c.get("origem") in ("adb", "simctl", "manual") for c in cs):
                     avisos.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) é assistida; automatizar (ADR-0044)")
 
+    if a.fechamento:
+        for f in o_que_falta(d):
+            bloqueios.append(f"fechamento — {f[:260]}")
+        for r in d["rfs"]:
+            if r["veredito"] == "completo" and r.get("adiamento"):
+                avisos.append(f"{r['id']}: completo com adiamento ({r['adiamento']['decisao']}; retoma em: {r['adiamento']['gatilho']})")
     bloqueios = list(dict.fromkeys(bloqueios))
-    res = {"modulo": mod, "sha": head, "base": a.base, "data": agora(), "componentes_afetados": afetados,
+    rs = d["resumo"]
+    res = {"modulo": mod, "sha": head, "base": a.base, "data": agora(), "fechamento": bool(a.fechamento),
+           "completos": rs["completos"], "adiados": rs.get("adiados", 0), "total": rs["total"], "componentes_afetados": afetados,
            "plataformas_afetadas": sorted(plats_afetadas), "rfs_tocados": tocados,
            "bloqueios": bloqueios, "avisos": avisos, "passou": not bloqueios}
     gravar_json(f"{pasta_mod(mod)}/{LOCAL}/gate.json", res)
-    print(f"Portão G0 (auditoria de desenvolvimento) — {mod} @ {head} contra {a.base}")
+    print(f"Portão G0 (auditoria de desenvolvimento{', fechamento do módulo' if a.fechamento else ''}) — {mod} @ {head} contra {a.base}")
+    print(f"  módulo: {rs['completos']} de {rs['total']} RFs completos"
+          + (f" ({rs['adiados']} com adiamento)" if rs.get("adiados") else "")
+          + ("" if rs["completos"] == rs["total"] or a.fechamento else
+             f"; o gate do PR não exige o módulo completo: rode `gate {mod} --fechamento` antes de levá-lo à base"))
     print(f"  componentes afetados: {', '.join(afetados) or 'nenhum'}")
     print(f"  RFs tocados ({len(tocados)}): {', '.join(tocados) or 'nenhum'}")
     for b in bloqueios:
@@ -1125,6 +1303,287 @@ def cmd_gate(a) -> None:
     print("\nResultado: " + ("PASSOU — pode abrir o PR; anexe ou linke o relatório." if not bloqueios else f"BLOQUEADO ({len(bloqueios)})"))
     if bloqueios:
         sys.exit(1)
+
+
+# ------------------------------------------------------------------ pré-voo (antes do código)
+
+def _textos_do_catalogo() -> list[str]:
+    cat = ler_json(CATALOGO_JSON, {})
+    return [v["pt-BR"] for v in (cat.get("textos") or {}).values() if isinstance(v, dict) and isinstance(v.get("pt-BR"), str)]
+
+
+def _padrao_texto(t: str) -> re.Pattern:
+    """Texto com `{parâmetro}` vira padrão; espaços e aspas tipográficas não contam."""
+    partes = [re.escape(p) for p in re.split(r"\{[^}]*\}", " ".join(t.split()))]
+    return re.compile("^" + ".+?".join(partes) + "$", re.S)
+
+
+def _nomes_de_exemplo() -> set[str]:
+    achados: set[str] = set()
+
+    def anda(o):
+        if isinstance(o, dict):
+            for v in o.values():
+                anda(v)
+        elif isinstance(o, list):
+            for v in o:
+                anda(v)
+        elif isinstance(o, str) and 1 < len(o) < 80:
+            achados.add(o)
+    anda(ler_json(DADOS_EXEMPLO_JSON, {}))
+    return achados
+
+
+def _prototipo_da_tela(mod: str, tela: str) -> str:
+    """Conteúdo do protótipo aprovado da tela, sem as marcações, para procurar um texto."""
+    achados = glob.glob(os.path.join(R, TELAS_DIR, "*", "*", tela, "*.dc.html"))
+    txt = ""
+    for p in achados:
+        with open(p, encoding="utf-8") as f:
+            txt += html.unescape(f.read())
+    return " ".join(txt.split())
+
+
+def cmd_pre_voo(a) -> None:
+    """Checagens de leitura para rodar antes de implementar um módulo. Não altera nada."""
+    mod = rr.resolver_modulo(a.modulo)
+    ctx = esp.contexto(mod)
+    rot = roteiro(mod).get("capturas", [])
+    regras = regras_de_cobranca(mod)
+    catalogo = _textos_do_catalogo()
+    padroes = [(_padrao_texto(t), t) for t in catalogo]
+    exemplos = _nomes_de_exemplo()
+    todas_telas = {os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(R, TELAS_DIR, "*", "*", "*", "*.dc.html"))}
+    sigla = next((m.group(1) for r in ctx["rfs"] for m in [re.match(r"RF-([A-Z]+)-", r["id"])] if m), "")
+    grupos: dict[str, list[str]] = {k: [] for k in ("roteiro", "tela_nao_cita", "outro_modulo", "texto_catalogo", "texto_prototipo")}
+    # Um cenário pode citar um texto de outra tela do módulo (um selo da lista, por exemplo): procura-se em todas.
+    protos_mod = {t["nome"]: _prototipo_da_tela(mod, t["nome"]) for r in ctx["rfs"] for t in r["telas"]}
+
+    for r in ctx["rfs"]:
+        rid, rf = r["id"], r["rf"]
+        hist = rf.get("historia", "")
+        telas = [t["nome"] for t in r["telas"]]
+        plats = list(dict.fromkeys(PLATAFORMAS_UI[c] for c in r["comps"] if c in PLATAFORMAS_UI))
+        adiadas = {t for x in regras["adiamentos"].get(rid, []) if "visual" in x["verificacoes"] for t in (x.get("telas") or telas)}
+
+        # 1. O roteiro pede captura de cada tela do RF em cada plataforma de interface do RF?
+        for t in telas:
+            for p in plats:
+                regra = regras["telas"].get(t)
+                if (regra and p not in regra["plataformas"]) or t in adiadas:
+                    continue
+                itens = [i for i in rot if rid in i.get("rfs", []) and p in i.get("plataformas", [])
+                         and t in ([i.get("tela")] + [v.get("tela") for v in (i.get("design_por_tamanho") or {}).values()])]
+                if not itens:
+                    grupos["roteiro"].append(f"{rid}: sem item no roteiro para a tela {t} em {ROTULO_PLAT[p]} "
+                                             f"(acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)")
+
+        # 2. O RF cita uma tela que não cita o RF de volta?
+        for t in sorted(todas_telas):
+            if t not in telas and re.search(r"`" + re.escape(t) + r"`", hist):
+                grupos["tela_nao_cita"].append(f"{rid}: a história cita a tela `{t}`, mas o README da tela não lista o RF em \"Requisitos\"")
+
+        # 3. Textos citados nos cenários: estão no catálogo? aparecem no protótipo das telas do RF?
+        for bloco in val.blocos_gherkin(hist):
+            for linha in bloco.splitlines():
+                if linha.count('"') % 2:
+                    continue
+                for q in re.findall(r'"([^"]+)"', linha):
+                    q = " ".join(q.split())
+                    if len(q) < 4 or not (q[0].isupper() or q[0].isdigit()) or q in exemplos or "@" in q:
+                        continue
+                    no_catalogo = any(p.match(q) for p, _ in padroes) or any(_padrao_texto(q).match(t) for t in catalogo if "{" in q)
+                    if not no_catalogo:
+                        grupos["texto_catalogo"].append(f"{rid}: \"{q}\" não está no catálogo de textos (pt-BR)")
+                    fixo = max(re.split(r"\{[^}]*\}", q), key=len).strip()
+                    if telas and len(fixo) >= 4 and not any(fixo in p for p in protos_mod.values()):
+                        grupos["texto_prototipo"].append(f"{rid}: \"{q}\" não aparece em nenhum protótipo do módulo (telas do RF: {', '.join(telas)})")
+
+        # 4. O RF ou as telas dele dependem de outro módulo?
+        outros = set()
+        fontes = [hist] + [rr.ler(t["caminho"]) for t in r["telas"] if t.get("caminho")]
+        for txt in fontes:
+            outros |= {m for m in re.findall(r"\b(?:RF|RN)-([A-Z]+)-[A-Z]+-\d{3}", txt) if m not in (sigla, "APP")}
+        if outros and telas:
+            grupos["outro_modulo"].append(f"{rid}: cita regras ou requisitos de {', '.join(sorted(outros))} "
+                                          f"(telas: {', '.join(telas)}); se a tela só fecha com esse módulo, registre um adiamento")
+
+    titulos = {
+        "roteiro": "Para decidir — telas sem item no roteiro de captura",
+        "tela_nao_cita": "Para decidir — RF cita uma tela que não cita o RF",
+        "outro_modulo": "Para decidir — dependência de outro módulo",
+        "texto_catalogo": "Para conferir — textos dos cenários fora do catálogo (pode ser dado de exemplo)",
+        "texto_prototipo": "Para conferir — textos dos cenários que nenhum protótipo do módulo mostra",
+    }
+    decidir = sum(len(set(grupos[k])) for k in ("roteiro", "tela_nao_cita", "outro_modulo")) + len(regras["erros"])
+    conferir = sum(len(set(grupos[k])) for k in ("texto_catalogo", "texto_prototipo"))
+    total = decidir + conferir
+    print(f"Pré-voo — {mod} @ {sha_atual()} (só leitura; rode antes de implementar)")
+    for e in regras["erros"]:
+        print(f"  ✗ {e}")
+    n = 0
+    for k, titulo in titulos.items():
+        itens = list(dict.fromkeys(grupos[k]))
+        if not itens:
+            print(f"  ok  {titulo}: nada")
+            continue
+        print(f"\n  {titulo} ({len(itens)}):")
+        for i in itens:
+            n += 1
+            print(f"    {n:>3}. {i}")
+    print("\n  Telas a atualizar (RF mais novo que o protótipo): "
+          f"`python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py auditar {mod}`")
+    print(f"\n{decidir} item(ns) para decidir e {conferir} texto(s) para conferir antes do código. Leve as decisões ao responsável num lote só,"
+          "\ncom uma recomendação por item; cada decisão vira DEC-NNN no mesmo turno (AGENTS.md, seção 7, regra 16).")
+    if a.estrito and total:
+        sys.exit(1)
+
+
+# ------------------------------------------------------------------ ligar cenário e teste; status das specs
+
+ONDE_PADRAO = (("vitest", "Local (Vitest)"), ("gradlew", "Local (JVM, Gradle)"), ("swift test", "Local (swift test, macOS)"),
+               ("maestro", "Local (Maestro)"))
+
+
+def _arquivo_do_teste(caso: dict, suite: dict | None, comp: str) -> str:
+    """Caminho do arquivo de teste a partir do caso JUnit (classname do Vitest, classe do Gradle ou do swift test)."""
+    pasta = (suite or {}).get("pasta", "")
+    classe = caso.get("classe", "")
+    if pasta and classe and os.path.isfile(os.path.join(R, pasta, classe)):
+        return os.path.normpath(os.path.join(pasta, classe))
+    simples = re.split(r"[.$/]", classe)[-1] if classe else ""
+    raiz_comp = pasta or RAIZ_COMP.get(comp, "codigo")
+    for ext in (".kt", ".swift", ".ts", ".tsx"):
+        achados = [p for p in glob.glob(os.path.join(R, raiz_comp, "**", simples + ext), recursive=True)
+                   if "/build/" not in p and "/node_modules/" not in p] if simples else []
+        if achados:
+            return os.path.relpath(sorted(achados)[0], R)
+    return ""
+
+
+def _casar_teste(caso: dict, cid: str, titulo: str) -> bool:
+    if cid in caso.get("criterios", []):
+        return True
+    return val.normalizar_titulo(titulo) in val.normalizar_titulo(caso["nome"])
+
+
+def propostas_de_ligacao(mod: str, d: dict) -> list[dict]:
+    cfg = config(mod)
+    suites = {(s["componente"], s["nome"]): s for s in cfg["suites"]}
+    abrev = {v: k for k, v in val.COMPONENTES.items()}
+    # Nível e "onde roda" mais usados no módulo para cada componente, para as linhas novas ficarem como as vizinhas.
+    usados: dict[str, dict[str, dict[str, int]]] = {}
+    for r in d["rfs"]:
+        for c in r["cenarios"]:
+            for l in c["linhas"]:
+                u = usados.setdefault(l["componente"], {"nivel": {}, "onde": {}})
+                for k in ("nivel", "onde"):
+                    if l[k]:
+                        u[k][l[k]] = u[k].get(l[k], 0) + 1
+    out = []
+    for r in d["rfs"]:
+        for x in r["sem_linha"]:
+            comp, cid, titulo = x["componente"], x["cenario"], x["titulo"]
+            casos = [c for c in r["testes"].get(comp, []) if _casar_teste(c, cid, titulo)]
+            p = {"rf": r["id"], "registro": r["registro"], "cenario": cid, "titulo": titulo, "componente": comp,
+                 "abrev": abrev.get(comp, comp), "casos": casos, "motivo": ""}
+            if not casos:
+                p["motivo"] = "nenhum teste executado cita o RF e o cenário (escreva o teste com o `Cnn` no nome, ou registre `N/A — motivo`)"
+            elif any(c["status"] != "passou" for c in casos):
+                p["motivo"] = "teste que cita o cenário não passou"
+            else:
+                suite = suites.get((comp, casos[0].get("suite", "")))
+                p["arquivo"] = _arquivo_do_teste(casos[0], suite, comp)
+                if not p["arquivo"]:
+                    p["motivo"] = f"não achei o arquivo do teste ({casos[0].get('classe', '')})"
+                u = usados.get(p["abrev"], {"nivel": {}, "onde": {}})
+                p["nivel"] = max(u["nivel"], key=u["nivel"].get) if u["nivel"] else "unidade"
+                cmd = (suite or {}).get("comando", "")
+                p["onde"] = max(u["onde"], key=u["onde"].get) if u["onde"] else next((o for k, o in ONDE_PADRAO if k in cmd), "Local")
+                p["sha"] = casos[0].get("sha", "")
+            out.append(p)
+    return out
+
+
+def cmd_ligar(a) -> None:
+    mod = rr.resolver_modulo(a.modulo)
+    d = coletar(mod)
+    props = propostas_de_ligacao(mod, d)
+    if not props:
+        print(f"Nada a ligar em {mod}: todo cenário tem linha em cada componente do RF.")
+        return
+    prontas = [p for p in props if not p["motivo"]]
+    print(f"Ligação cenário × componente — {mod}: {len(props)} linha(s) faltando, {len(prontas)} com teste executado e passando")
+    for p in props:
+        rot = f"{p['rf']} {p['cenario']} × {ROTULO_COMP.get(p['componente'], p['componente'])}"
+        print(f"  {'+' if not p['motivo'] else '✗'} {rot}: " + (f"`{p['arquivo']}` ({len(p['casos'])} teste(s))" if not p["motivo"] else p["motivo"]))
+    if not a.aplicar:
+        print("\nPara escrever as linhas marcadas com + nos registros: `ligar <modulo> --aplicar --evidencia \"PR <repo>#<n>\"`.")
+        return
+    por_reg: dict[str, list[dict]] = {}
+    for p in prontas:
+        por_reg.setdefault(p["registro"], []).append(p)
+    for caminho, ps in por_reg.items():
+        reg = val.ler_registro(caminho)
+        txt = reg["txt"]
+        execs = dict(reg["execucoes"])
+        novas_exec, linhas = [], []
+        for p in ps:
+            ex = next((e["id"] for e in execs.values() if p["sha"] and (e["sha"].startswith(p["sha"]) or p["sha"].startswith(e["sha"]))), None)
+            if not ex:
+                if not a.evidencia:
+                    sys.exit(f"{caminho}: o teste rodou em {p['sha'] or 'commit desconhecido'}, que não está nas execuções do registro. "
+                             "Passe --evidencia \"PR <repo>#<n>\" para registrar a execução nova.")
+                ex = f"E{max([val.num_exec(e) for e in execs] or [0]) + 1}"
+                execs[ex] = {"id": ex, "sha": p["sha"]}
+                novas_exec.append(f"| {ex} | {hoje()} | `{p['sha']}` | {p['onde']} | passou | "
+                                  f"{a.evidencia}; anexos em `{pasta_mod(mod)}/{LOCAL}/` |")
+            linhas.append(f"| {p['cenario']} {p['titulo']} | {p['abrev']} | {p['nivel']} | `{p['arquivo']}` | {p['onde']} | {ex} | passou |")
+        txt = val.acrescentar_linhas(txt, r"1\. Critérios", linhas)
+        if novas_exec:
+            txt = val.acrescentar_linhas(txt, r"2\. Execuções", novas_exec)
+        rr.escrever(caminho, txt)
+        print(f"  escrito: {caminho} (+{len(linhas)} linha(s)" + (f", +{len(novas_exec)} execução(ões)" if novas_exec else "") + ")")
+    print(f"\nConfira com `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar {mod}` e regere o índice (`indice {mod} --matriz`).")
+
+
+def cmd_specs(a) -> None:
+    """Spec `implementada` deixa de ser marcada à mão: sai do registro de validação e dos testes executados."""
+    mod = rr.resolver_modulo(a.modulo)
+    d = coletar(mod)
+    abrev = {v: k for k, v in val.COMPONENTES.items()}
+    prontas, pendentes = [], []
+    for r in d["rfs"]:
+        for s in r["specs"]:
+            if s["status"] in ("implementada", "ausente"):
+                continue
+            comp, ab = s["componente"], abrev.get(s["componente"])
+            linhas = [l for c in r["cenarios"] for l in c["linhas"] if l["componente"] in (ab, "apps" if ab in ("and", "ios", "web") else ab)]
+            provadas = [l for l in linhas if l["teste"].strip("` ") and (l["resultado"].lower().startswith("passou") or l["teste"].strip("` ").upper().startswith("N/A"))]
+            falta_linha = [x for x in r["sem_linha"] if x["componente"] == comp]
+            casos = r["testes"].get(comp, [])
+            motivo = ""
+            if falta_linha:
+                motivo = f"{len(falta_linha)} cenário(s) sem linha no registro"
+            elif not linhas or len(provadas) < len(linhas):
+                motivo = f"{len(provadas)}/{len(linhas)} critérios provados"
+            elif not casos:
+                motivo = "nenhum teste executado cita o RF neste componente"
+            elif any(c["status"] == "falhou" for c in casos):
+                motivo = "teste falhando"
+            (pendentes if motivo else prontas).append((r["id"], comp, s["status"], motivo))
+    print(f"Status das specs — {mod}: {len(prontas)} pronta(s) para `implementada`, {len(pendentes)} ainda não")
+    for rid, comp, st, _ in prontas:
+        print(f"  + {rid} {comp} ({st} → implementada)")
+    for rid, comp, st, motivo in pendentes:
+        print(f"  ✗ {rid} {comp} ({st}): {motivo}")
+    if a.aplicar:
+        for rid, comp, _, _ in prontas:
+            r = subprocess.run([sys.executable, "-I", os.path.join(R, ESPECIFICACAO_PY), "status", rid, comp, "implementada"],
+                               cwd=R, capture_output=True, text=True)
+            print(f"  {'ok' if r.returncode == 0 else 'ERRO'} {rid} {comp}" + ("" if r.returncode == 0 else f": {(r.stderr or r.stdout).strip()[:200]}"))
+    elif prontas:
+        print("\nPara marcar: `specs <modulo> --aplicar` (usa `especificacao.py status`). A spec só fica `implementada` com o código na base do PR.")
 
 
 def main() -> None:
@@ -1173,7 +1632,22 @@ def main() -> None:
     gt.add_argument("--rfs", help="RFs a conferir (padrão: os citados no diff)")
     gt.add_argument("--publicar", help="pasta onde copiar o relatório e as mídias para anexar ao PR")
     gt.add_argument("--sem-relatorio", action="store_true", help="não gera o relatório")
+    gt.add_argument("--fechamento", action="store_true",
+                    help="portão do módulo inteiro: todos os RFs completos (ou adiados com DEC), em todos os componentes")
     gt.set_defaults(f=cmd_gate)
+    pv = sub.add_parser("pre-voo", help="antes do código: lista num lote o que o responsável precisa decidir (só lê)")
+    pv.add_argument("modulo")
+    pv.add_argument("--estrito", action="store_true", help="sai com erro se houver item a decidir")
+    pv.set_defaults(f=cmd_pre_voo)
+    lg = sub.add_parser("ligar", help="propõe as linhas cenário × componente que faltam no registro, pelos testes executados")
+    lg.add_argument("modulo")
+    lg.add_argument("--aplicar", action="store_true", help="escreve as linhas (e a execução, se preciso) nos registros")
+    lg.add_argument("--evidencia", help='registro e evidência da execução nova, ex.: "PR titsch-guilherme/my-family-pal#26"')
+    lg.set_defaults(f=cmd_ligar)
+    sp = sub.add_parser("specs", help="propõe `implementada` para as specs com todos os critérios do componente provados")
+    sp.add_argument("modulo")
+    sp.add_argument("--aplicar", action="store_true", help="marca as specs com `especificacao.py status`")
+    sp.set_defaults(f=cmd_specs)
     a = ap.parse_args()
     a.f(a)
 
