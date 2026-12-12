@@ -2,6 +2,15 @@
 
 import { useId, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
 
+/** The info-circle the approved prototypes draw before a field error. */
+function ErrorIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0" />
+    </svg>
+  );
+}
+
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
 export interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'className'> {
@@ -48,6 +57,7 @@ export function Field({ label, help, error, optionalLabel, unit, className, id, 
       )}
       {error ? (
         <p className="mfp-field__error" id={`${inputId}-error`} role="alert">
+          <ErrorIcon />
           {error}
         </p>
       ) : help ? (
