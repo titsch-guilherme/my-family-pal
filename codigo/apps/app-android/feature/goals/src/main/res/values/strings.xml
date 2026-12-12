@@ -68,6 +68,7 @@
     <string name="goals_type_measurement_help">Waist, arm, skinfolds or body fat, from the measurement list</string>
     <string name="goals_type_performance">Other</string>
     <string name="goals_type_performance_help">Any name and unit. E.g., swim 1,500 m in 30 min; run 5 km</string>
+    <string name="goals_performance_name">What to measure</string>
     <string name="goals_performance_unit">Unit</string>
     <string name="goals_search_measure">Search measurements</string>
     <string name="goals_group_composition_skinfolds">Composition and skinfolds</string>
