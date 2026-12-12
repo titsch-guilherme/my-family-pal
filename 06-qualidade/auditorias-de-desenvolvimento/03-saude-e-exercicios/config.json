@@ -1,7 +1,20 @@
 {
   "descricao": "Suítes que provam o módulo 03. Mesmo formato do config.json do módulo 01. Sem suítes ainda: o código do módulo começa depois da rodada r07, por capacidade (DEC-030). `segundoPlano` fica restrito a Android e iOS no item do roteiro (DEC-026), porque a tela ExecucaoTreino existe nas três plataformas. Sem adiamentos: a dependência do módulo 01 não adia nada (DEC-027).",
   "aderencia_minima": 0.95,
-  "suites": [],
+  "suites": [
+    {
+      "componente": "servico-saude",
+      "nome": "command-side",
+      "pasta": "codigo/servicos/servicos-cqrs/servico-saude/command-side",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "servico-saude",
+      "nome": "query-side",
+      "pasta": "codigo/servicos/servicos-cqrs/servico-saude/query-side",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    }
+  ],
   "excecoes_aderencia": [],
   "telas_por_plataforma": [],
   "adiamentos": []

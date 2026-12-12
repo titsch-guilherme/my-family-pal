@@ -290,10 +290,77 @@
       "descricao": "Cardápio (esqueleto)."
     },
     "workouts": {
-      "descricao": "Treinos (esqueleto)."
+      "descricao": "Treinos: lista, plano (por estrutura ou por dia da semana), detalhe do dia, editor de séries, troca, superset e cópia.",
+      "capacidades": [
+        "CAP-SAU-TREINO"
+      ],
+      "telas": [
+        "saude-e-exercicios/TreinosPlano"
+      ]
+    },
+    "health": {
+      "descricao": "Saúde e exercícios (módulo 03): textos comuns às telas de treinos, objetivos e medidas (seletor de membro, séries, unidades, recordes, formatos).",
+      "capacidades": [
+        "CAP-SAU-EXERCICIO",
+        "CAP-SAU-TREINO",
+        "CAP-SAU-EXECUCAO",
+        "CAP-SAU-OBJETIVO",
+        "CAP-SAU-PROGRESSO"
+      ]
+    },
+    "exercises": {
+      "descricao": "Biblioteca de exercícios: busca, filtros, detalhe, histórico e recordes, exercício da família.",
+      "capacidades": [
+        "CAP-SAU-EXERCICIO"
+      ],
+      "telas": [
+        "saude-e-exercicios/BibliotecaExercicios"
+      ]
+    },
+    "session": {
+      "descricao": "Execução guiada do treino: séries, descanso, ações na hora, treino livre e retomada.",
+      "capacidades": [
+        "CAP-SAU-EXECUCAO"
+      ],
+      "telas": [
+        "saude-e-exercicios/ExecucaoTreino"
+      ]
+    },
+    "summary": {
+      "descricao": "Resumo do treino concluído: números, recordes, mapa muscular, salvar ou descartar.",
+      "capacidades": [
+        "CAP-SAU-EXECUCAO"
+      ],
+      "telas": [
+        "saude-e-exercicios/ResumoTreino"
+      ]
     },
     "goals": {
-      "descricao": "Objetivos (esqueleto)."
+      "descricao": "Objetivos: lista por estado, criar, editar, concluir, arquivar, excluir.",
+      "capacidades": [
+        "CAP-SAU-OBJETIVO"
+      ],
+      "telas": [
+        "saude-e-exercicios/Objetivos"
+      ]
+    },
+    "progress": {
+      "descricao": "Progresso e medidas: andamento do objetivo, gráfico, registros e sugestão de objetivo.",
+      "capacidades": [
+        "CAP-SAU-PROGRESSO"
+      ],
+      "telas": [
+        "saude-e-exercicios/Progresso"
+      ]
+    },
+    "assessment": {
+      "descricao": "Avaliação corporal: protocolo, dobras, circunferências e gordura estimada.",
+      "capacidades": [
+        "CAP-SAU-PROGRESSO"
+      ],
+      "telas": [
+        "saude-e-exercicios/AvaliacaoCorporal"
+      ]
     },
     "recipes": {
       "descricao": "Receitas (esqueleto)."
@@ -337,7 +404,13 @@
         "web:account",
         "android:app",
         "ios:app",
-        "web:shell"
+        "web:shell",
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
       ],
       "chaves": {
         "web:account": "profile.cancel"
@@ -352,7 +425,13 @@
         "web:family",
         "android:app",
         "ios:app",
-        "web:shell"
+        "web:shell",
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
       ]
     },
     "common.close": {
@@ -364,7 +443,13 @@
         "web:family",
         "android:app",
         "ios:app",
-        "web:shell"
+        "web:shell",
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
       ]
     },
     "common.back": {
@@ -377,7 +462,13 @@
         "android:app",
         "ios:app",
         "web:shell",
-        "web:account"
+        "web:account",
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
       ],
       "chaves": {
         "web:account": "profile.back"
@@ -417,7 +508,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
       ],
       "chaves": {
         "web:family": "common.nameLabel"
@@ -536,9 +630,136 @@
       "en-US": "Main action",
       "pt-BR": "Ação principal",
       "destinos": [
-        "web:family"
+        "web:family",
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
       ],
       "nota": "Rótulo acessível (aria-label) do ActionDock."
+    },
+    "common.delete": {
+      "en-US": "Delete",
+      "pt-BR": "Excluir",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "common.undo": {
+      "en-US": "Undo",
+      "pt-BR": "Desfazer",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "common.continue": {
+      "en-US": "Continue",
+      "pt-BR": "Continuar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "common.notNow": {
+      "en-US": "Not now",
+      "pt-BR": "Agora não",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "common.edit": {
+      "en-US": "Edit",
+      "pt-BR": "Editar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "common.discard": {
+      "en-US": "Discard",
+      "pt-BR": "Descartar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "common.done": {
+      "en-US": "Done",
+      "pt-BR": "Pronto",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "common.optional": {
+      "en-US": "(optional)",
+      "pt-BR": "(opcional)",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Depois do rótulo de um campo opcional."
+    },
+    "common.moreActions": {
+      "en-US": "More actions",
+      "pt-BR": "Mais ações",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "common.gotIt": {
+      "en-US": "Got it",
+      "pt-BR": "Entendi",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
     },
     "nav.home": {
       "en-US": "Home",
@@ -670,7 +891,10 @@
         "ios:goals",
         "web:shell",
         "web:goals",
-        "android:app"
+        "android:app",
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
       ],
       "chaves": {
         "android:home": "home_goals",
@@ -694,7 +918,13 @@
       "destinos": [
         "ios:app",
         "android:app",
-        "web:shell"
+        "web:shell",
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
       ],
       "nota": "Nome do módulo: aba, item de navegação e título da tela."
     },
@@ -3627,6 +3857,2971 @@
       ],
       "nota": "Tela placeholder do iOS; sai quando a tela real for implementada."
     },
+    "health.joinDot": {
+      "en-US": "{first} · {second}",
+      "pt-BR": "{first} · {second}",
+      "parametros": [
+        "first",
+        "second"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Junta dois trechos com ponto médio (data · treino, músculos · equipamento, nome · você). Encadeie para mais de dois."
+    },
+    "health.memberYou": {
+      "en-US": "You",
+      "pt-BR": "Você",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Chip do próprio perfil no seletor de membro."
+    },
+    "health.youLower": {
+      "en-US": "you",
+      "pt-BR": "você",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Ex.: \"Histórico · você\", \"Pullover com halter · você\"."
+    },
+    "health.whoseWorkouts": {
+      "en-US": "Whose workouts",
+      "pt-BR": "De quem são os treinos",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível do seletor de membro em Treinos."
+    },
+    "health.whoseData": {
+      "en-US": "Whose data",
+      "pt-BR": "De quem são os dados",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Rótulo acessível do seletor de membro em Objetivos e Medidas."
+    },
+    "health.overlineMember": {
+      "en-US": "Health · {name}",
+      "pt-BR": "Saúde · {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Sobretítulo quando o responsável vê os dados de um dependente."
+    },
+    "health.overlineWorkouts": {
+      "en-US": "Health · Workouts",
+      "pt-BR": "Saúde · Treinos",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "health.overlineMeasurements": {
+      "en-US": "Health · Measurements",
+      "pt-BR": "Saúde · Medidas",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "health.step": {
+      "en-US": "Step {n} of {total} · {name}",
+      "pt-BR": "Passo {n} de {total} · {name}",
+      "parametros": [
+        "n:number",
+        "total:number",
+        "name"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Assistentes de Novo objetivo e Nova avaliação."
+    },
+    "health.mapFront": {
+      "en-US": "Front",
+      "pt-BR": "Frente",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Legenda do mapa muscular (MuscleMap)."
+    },
+    "health.mapBack": {
+      "en-US": "Back",
+      "pt-BR": "Costas",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Legenda do mapa muscular (MuscleMap): vista de trás do corpo, não o grupo muscular."
+    },
+    "health.musclePrimary": {
+      "en-US": "Primary",
+      "pt-BR": "Principal",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Legenda do mapa muscular."
+    },
+    "health.muscleSecondary": {
+      "en-US": "Secondary",
+      "pt-BR": "Auxiliar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Legenda do mapa muscular."
+    },
+    "health.recordBadge": {
+      "en-US": "PR",
+      "pt-BR": "Recorde",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Selo de recorde pessoal numa série (RN-SAU-EXERCICIO-007)."
+    },
+    "health.perDumbbell": {
+      "en-US": "per dumbbell",
+      "pt-BR": "por halter",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Carga de exercício com halteres em par: o valor é de cada halter (RN-SAU-EXERCICIO-002)."
+    },
+    "health.setWeightReps": {
+      "en-US": "{weight} × {reps}",
+      "pt-BR": "{weight} × {reps}",
+      "parametros": [
+        "weight",
+        "reps"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Série com carga. Valor já formatado com a unidade de exibição (kg ou lb; cm ou in), a partir do valor em SI (ART-MEDIDAS, PQ-147)."
+    },
+    "health.colSet": {
+      "en-US": "Set",
+      "pt-BR": "Série",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "health.colReps": {
+      "en-US": "Reps",
+      "pt-BR": "Repetições",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "health.colWeightUnit": {
+      "en-US": "Weight ({unit})",
+      "pt-BR": "Carga ({unit})",
+      "parametros": [
+        "unit"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "unit: kg ou lb."
+    },
+    "health.weightOfSet": {
+      "en-US": "Weight for set {n}",
+      "pt-BR": "Carga da série {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "health.repsOfSet": {
+      "en-US": "Reps for set {n}",
+      "pt-BR": "Repetições da série {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "health.addSet": {
+      "en-US": "Add set",
+      "pt-BR": "Adicionar série",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "health.setN": {
+      "en-US": "Set {n}",
+      "pt-BR": "Série {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "health.countSets": {
+      "en-US": "{count} sets",
+      "pt-BR": "{count} séries",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Plural: use a chave terminada em One quando a contagem for 1."
+    },
+    "health.countSetsOne": {
+      "en-US": "{count} set",
+      "pt-BR": "{count} série",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "health.countReps": {
+      "en-US": "{count} reps",
+      "pt-BR": "{count} repetições",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Plural: use a chave terminada em One quando a contagem for 1."
+    },
+    "health.countRepsOne": {
+      "en-US": "{count} rep",
+      "pt-BR": "{count} repetição",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "health.unitMinutes": {
+      "en-US": "min",
+      "pt-BR": "min",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Unidade do campo de descanso (m:ss)."
+    },
+    "health.note": {
+      "en-US": "Note",
+      "pt-BR": "Nota",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "health.noteRef": {
+      "en-US": "note: {note}",
+      "pt-BR": "nota: {note}",
+      "parametros": [
+        "note"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Nota curta numa linha de histórico."
+    },
+    "exercises.title": {
+      "en-US": "Exercises",
+      "pt-BR": "Exercícios",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.searchLabel": {
+      "en-US": "Search exercises",
+      "pt-BR": "Buscar exercício",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.searchPlaceholder": {
+      "en-US": "Search by name",
+      "pt-BR": "Buscar por nome",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.filterMuscleLabel": {
+      "en-US": "Filter by muscle group",
+      "pt-BR": "Filtrar por grupo muscular",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.filterEquipmentLabel": {
+      "en-US": "Filter by equipment",
+      "pt-BR": "Filtrar por equipamento",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.filterAll": {
+      "en-US": "All",
+      "pt-BR": "Todos",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.filterLegs": {
+      "en-US": "Legs",
+      "pt-BR": "Pernas",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Filtro que junta grupos do catálogo de exercícios: quadriceps, hamstrings, glutes, calves. Os demais chips usam os nomes de muscleGroups do ART-EXERCICIOS."
+    },
+    "exercises.filterArms": {
+      "en-US": "Arms",
+      "pt-BR": "Braços",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Filtro que junta biceps, triceps e forearms do catálogo de exercícios."
+    },
+    "exercises.filterDumbbells": {
+      "en-US": "Dumbbells",
+      "pt-BR": "Halteres",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Filtro que junta dumbbell_pair e dumbbell_single do catálogo de exercícios. Os demais chips usam os nomes de equipment do ART-EXERCICIOS."
+    },
+    "exercises.sameMuscles": {
+      "en-US": "Same muscles · {muscles}",
+      "pt-BR": "Mesmos músculos · {muscles}",
+      "parametros": [
+        "muscles"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Cabeçalho das sugestões de troca (RF-SAU-TREINO-014)."
+    },
+    "exercises.recent": {
+      "en-US": "Recently used",
+      "pt-BR": "Usados recentemente",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.select": {
+      "en-US": "Select {name}",
+      "pt-BR": "Escolher {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível da caixa de seleção de cada exercício."
+    },
+    "exercises.familyBadge": {
+      "en-US": "Family",
+      "pt-BR": "Da família",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Selo de exercício criado pela família (RF-SAU-EXERCICIO-003)."
+    },
+    "exercises.emptyTitle": {
+      "en-US": "No exercises with that name",
+      "pt-BR": "Nenhum exercício com esse nome",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.emptyBody": {
+      "en-US": "Create a family exercise with “{query}” already filled in. Everyone in your household will be able to use it.",
+      "pt-BR": "Crie um exercício da família com o nome “{query}” já preenchido. Ele fica disponível para todos aqui de casa.",
+      "parametros": [
+        "query"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.createFamily": {
+      "en-US": "Create family exercise",
+      "pt-BR": "Criar exercício da família",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.addCount": {
+      "en-US": "Add {count}",
+      "pt-BR": "Adicionar {count}",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Botão ao escolher exercícios para um treino (RF-SAU-EXERCICIO-001)."
+    },
+    "exercises.addCountToDay": {
+      "en-US": "Add {count} to {day}",
+      "pt-BR": "Adicionar {count} ao {day}",
+      "parametros": [
+        "count:number",
+        "day"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "day: \"Dia 3\" (workouts.dayN)."
+    },
+    "exercises.addToWorkout": {
+      "en-US": "Add to workout",
+      "pt-BR": "Adicionar ao treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.swapTitle": {
+      "en-US": "Swap exercise",
+      "pt-BR": "Trocar exercício",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Título da biblioteca no modo troca e rótulo acessível do botão de troca na execução."
+    },
+    "exercises.illustrationLabel": {
+      "en-US": "Exercise illustration",
+      "pt-BR": "Ilustração do exercício",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.equipment": {
+      "en-US": "Equipment",
+      "pt-BR": "Equipamento",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.equipmentPerDumbbell": {
+      "en-US": "{equipment} (weight per dumbbell)",
+      "pt-BR": "{equipment} (carga por halter)",
+      "parametros": [
+        "equipment"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.logType": {
+      "en-US": "Tracking",
+      "pt-BR": "Registro",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Rótulo do tipo de registro no detalhe; os valores vêm de logTypes do ART-EXERCICIOS."
+    },
+    "exercises.origin": {
+      "en-US": "Source",
+      "pt-BR": "Origem",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.originLibrary": {
+      "en-US": "My Family Pal library",
+      "pt-BR": "Biblioteca do My Family Pal",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.originFamily": {
+      "en-US": "Family exercise",
+      "pt-BR": "Exercício da família",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Origem de um exercício criado pela família (o protótipo mostra o caso da biblioteca)."
+    },
+    "exercises.duplicate": {
+      "en-US": "Duplicate as family exercise",
+      "pt-BR": "Duplicar como exercício da família",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.duplicateHelp": {
+      "en-US": "Library exercises can't be edited or deleted. The copy gets the “Family” badge and can be adjusted.",
+      "pt-BR": "Exercícios da biblioteca não podem ser editados nem excluídos. A cópia fica com o selo “Da família” e pode ser ajustada.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.lastTime": {
+      "en-US": "Your last session",
+      "pt-BR": "Sua última vez",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.estimated1rm": {
+      "en-US": "Estimated 1RM: {weight}",
+      "pt-BR": "1RM estimado: {weight}",
+      "parametros": [
+        "weight"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Valor já formatado com a unidade de exibição (kg ou lb; cm ou in), a partir do valor em SI (ART-MEDIDAS, PQ-147)."
+    },
+    "exercises.viewHistoryRecords": {
+      "en-US": "View history and PRs",
+      "pt-BR": "Ver histórico e recordes",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.muscles": {
+      "en-US": "Muscles",
+      "pt-BR": "Músculos",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.primaryList": {
+      "en-US": "Primary: {muscles}",
+      "pt-BR": "Principal: {muscles}",
+      "parametros": [
+        "muscles"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.secondaryList": {
+      "en-US": "Secondary: {muscles}",
+      "pt-BR": "Auxiliar: {muscles}",
+      "parametros": [
+        "muscles"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.howTo": {
+      "en-US": "How to",
+      "pt-BR": "Como fazer",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.disclaimer": {
+      "en-US": "This app doesn't replace guidance from a qualified fitness professional.",
+      "pt-BR": "Este app não substitui orientação de um profissional de educação física.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.chartMetricLabel": {
+      "en-US": "Chart metric",
+      "pt-BR": "Métrica do gráfico",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.metric1rm": {
+      "en-US": "Estimated 1RM",
+      "pt-BR": "1RM estimado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.metricHeaviest": {
+      "en-US": "Heaviest weight",
+      "pt-BR": "Maior carga",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.metricVolume": {
+      "en-US": "Volume",
+      "pt-BR": "Volume",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.chartLabel": {
+      "en-US": "{metric} per session: from {from} on {fromDate} to {to} on {toDate}",
+      "pt-BR": "{metric} por sessão: de {from} em {fromDate} a {to} em {toDate}",
+      "parametros": [
+        "metric",
+        "from",
+        "fromDate",
+        "to",
+        "toDate"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Descrição acessível do gráfico."
+    },
+    "exercises.records": {
+      "en-US": "Personal records",
+      "pt-BR": "Recordes",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.recordMostReps": {
+      "en-US": "Most reps",
+      "pt-BR": "Mais repetições",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.recordVolume": {
+      "en-US": "Highest volume",
+      "pt-BR": "Maior volume",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.recordWithWeight": {
+      "en-US": "with {weight}",
+      "pt-BR": "com {weight}",
+      "parametros": [
+        "weight"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Valor já formatado com a unidade de exibição (kg ou lb; cm ou in), a partir do valor em SI (ART-MEDIDAS, PQ-147)."
+    },
+    "exercises.recordInSession": {
+      "en-US": "in one session",
+      "pt-BR": "numa sessão",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.sessions": {
+      "en-US": "Sessions",
+      "pt-BR": "Sessões",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.unitPerDumbbell": {
+      "en-US": "({unit} per dumbbell)",
+      "pt-BR": "({unit} por halter)",
+      "parametros": [
+        "unit"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.createTitle": {
+      "en-US": "New family exercise",
+      "pt-BR": "Novo exercício da família",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.editTitle": {
+      "en-US": "Edit exercise",
+      "pt-BR": "Editar exercício",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Exercício da família (RF-SAU-EXERCICIO-004)."
+    },
+    "exercises.primaryMuscle": {
+      "en-US": "Primary muscle",
+      "pt-BR": "Músculo principal",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.moreMuscles": {
+      "en-US": "More…",
+      "pt-BR": "Mais…",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.howToLog": {
+      "en-US": "How to track",
+      "pt-BR": "Como registrar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.logTypeLabel": {
+      "en-US": "Tracking type",
+      "pt-BR": "Tipo de registro",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.createHelp": {
+      "en-US": "Available to everyone in the family, with the “Family” badge.",
+      "pt-BR": "Fica disponível para todos da família, com o selo “Da família”.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.saveAndAdd": {
+      "en-US": "Save and add",
+      "pt-BR": "Salvar e adicionar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.deleteTitle": {
+      "en-US": "Delete “{name}”?",
+      "pt-BR": "Excluir “{name}”?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.deleteBody": {
+      "en-US": "It will be removed from {count} workouts. Logged sessions are kept.",
+      "pt-BR": "Ele sai de {count} treinos. As sessões já registradas ficam.",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Plural: use a chave terminada em One quando a contagem for 1."
+    },
+    "exercises.deleteBodyOne": {
+      "en-US": "It will be removed from {count} workout. Logged sessions are kept.",
+      "pt-BR": "Ele sai de {count} treino. As sessões já registradas ficam.",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "exercises.deleteBodyUnused": {
+      "en-US": "It isn't in any workout.",
+      "pt-BR": "Ele não está em nenhum treino.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.libraryLabel": {
+      "en-US": "Exercise library",
+      "pt-BR": "Biblioteca de exercícios",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.guardianBanner": {
+      "en-US": "{name}'s workouts. You're their guardian, so you can build, change and run their workouts. Weights copied from another member come in blank for you to adjust.",
+      "pt-BR": "Treinos do {name}. Você é responsável por ele e pode montar, alterar e conduzir os treinos. As cargas copiadas de outro membro vêm em branco para você ajustar.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "pt-BR: o artigo (do/da, ele/ela) segue o membro; o app ainda não guarda gênero, então o texto usa a forma do protótipo. Revisar quando houver o dado."
+    },
+    "workouts.ongoingTitle": {
+      "en-US": "Workout in progress",
+      "pt-BR": "Treino em andamento",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.ongoingMeta": {
+      "en-US": "{workout} · {done} of {total} exercises · started at {time}",
+      "pt-BR": "{workout} · {done} de {total} exercícios · começou às {time}",
+      "parametros": [
+        "workout",
+        "done:number",
+        "total:number",
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.emptyTitle": {
+      "en-US": "No workouts yet",
+      "pt-BR": "Nenhum treino ainda",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.emptyBody": {
+      "en-US": "Create a workout with exercises, sets and weights. Then organize your workouts into a weekly plan or a rotation of workouts and rest days (like \"A B C rest\"). You can also copy a family member's plan.",
+      "pt-BR": "Crie um treino com os exercícios, as séries e as cargas. Depois, organize os treinos num plano por dia da semana ou numa estrutura de treinos e folgas (como \"A B C folga\"). Você também pode copiar o plano de alguém da família.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.newWorkout": {
+      "en-US": "New workout",
+      "pt-BR": "Novo treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.createPlan": {
+      "en-US": "Create plan",
+      "pt-BR": "Criar plano",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.copyFromFamily": {
+      "en-US": "Copy from a family member",
+      "pt-BR": "Copiar de alguém da família",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.freeWorkout": {
+      "en-US": "Empty workout",
+      "pt-BR": "Treino livre",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Sessão que começa sem exercícios (RF-SAU-EXECUCAO-001)."
+    },
+    "workouts.editTitle": {
+      "en-US": "Edit workout",
+      "pt-BR": "Editar treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Editor de treino (RF-SAU-TREINO-003, -004)."
+    },
+    "workouts.workoutName": {
+      "en-US": "Workout name",
+      "pt-BR": "Nome do treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.activePlan": {
+      "en-US": "Active plan",
+      "pt-BR": "Plano ativo",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.planActions": {
+      "en-US": "Plan actions",
+      "pt-BR": "Ações do plano",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.planByStructure": {
+      "en-US": "Rotation",
+      "pt-BR": "Por estrutura",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Modelo de plano por ciclo de treinos e folgas (RF-SAU-TREINO-010)."
+    },
+    "workouts.planByWeekday": {
+      "en-US": "Weekly",
+      "pt-BR": "Por dia da semana",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Modelo de plano por dia da semana (RF-SAU-TREINO-006)."
+    },
+    "workouts.cycleSummary": {
+      "en-US": "{days}-day cycle · {workouts}, {rests}",
+      "pt-BR": "Ciclo de {days} dias · {workouts}, {rests}",
+      "parametros": [
+        "days:number",
+        "workouts",
+        "rests"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "workouts e rests vêm de workouts.countWorkouts e workouts.countRests (ex.: \"Ciclo de 8 dias · 6 treinos, 2 folgas\")."
+    },
+    "workouts.countWorkouts": {
+      "en-US": "{count} workouts",
+      "pt-BR": "{count} treinos",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Plural: use a chave terminada em One quando a contagem for 1."
+    },
+    "workouts.countWorkoutsOne": {
+      "en-US": "{count} workout",
+      "pt-BR": "{count} treino",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.countRests": {
+      "en-US": "{count} rest days",
+      "pt-BR": "{count} folgas",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Plural: use a chave terminada em One quando a contagem for 1."
+    },
+    "workouts.countRestsOne": {
+      "en-US": "{count} rest day",
+      "pt-BR": "{count} folga",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.countExercises": {
+      "en-US": "{count} exercises",
+      "pt-BR": "{count} exercícios",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Plural: use a chave terminada em One quando a contagem for 1."
+    },
+    "workouts.countExercisesOne": {
+      "en-US": "{count} exercise",
+      "pt-BR": "{count} exercício",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.workoutsAndRests": {
+      "en-US": "{workouts} and {rests}",
+      "pt-BR": "{workouts} e {rests}",
+      "parametros": [
+        "workouts",
+        "rests"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Ex.: \"2 treinos e 1 folga\"."
+    },
+    "workouts.nextRef": {
+      "en-US": "next: {day}",
+      "pt-BR": "próximo: {day}",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.builtBy": {
+      "en-US": "built by {name}",
+      "pt-BR": "montado por {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.dayWithName": {
+      "en-US": "Day {n}, {name}",
+      "pt-BR": "Dia {n}, {name}",
+      "parametros": [
+        "n:number",
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.dayN": {
+      "en-US": "Day {n}",
+      "pt-BR": "Dia {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.dayTab": {
+      "en-US": "Day {n} · {name}",
+      "pt-BR": "Dia {n} · {name}",
+      "parametros": [
+        "n:number",
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.dayLabel": {
+      "en-US": "Day",
+      "pt-BR": "Dia",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Rótulo pequeno acima do número do dia."
+    },
+    "workouts.planView": {
+      "en-US": "Plan view",
+      "pt-BR": "Visão do plano",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.tabOverview": {
+      "en-US": "Overview",
+      "pt-BR": "Visão geral",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.planDays": {
+      "en-US": "Plan days",
+      "pt-BR": "Dias do plano",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.planHint": {
+      "en-US": "Days aren't tied to the calendar: your next workout is the one after the last one you did, and rest days are only suggestions. Drag to reorder.",
+      "pt-BR": "Os dias são livres: o próximo treino vem depois do último que você fez, e a folga é uma sugestão de descanso. Arraste para mudar a ordem.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.dayMeta": {
+      "en-US": "{muscles} · about {duration} · {exercises}",
+      "pt-BR": "{muscles} · cerca de {duration} · {exercises}",
+      "parametros": [
+        "muscles",
+        "duration",
+        "exercises"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "exercises: workouts.countExercises."
+    },
+    "workouts.lastDoneDaysAgo": {
+      "en-US": "{count} days ago",
+      "pt-BR": "há {count} dias",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Quando o treino foi feito pela última vez. 1 dia: workouts.lastDoneYesterday."
+    },
+    "workouts.lastDoneYesterday": {
+      "en-US": "yesterday",
+      "pt-BR": "ontem",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.lastDoneToday": {
+      "en-US": "today",
+      "pt-BR": "hoje",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.next": {
+      "en-US": "Up next",
+      "pt-BR": "Próximo",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Selo do próximo dia do plano."
+    },
+    "workouts.rest": {
+      "en-US": "Rest day",
+      "pt-BR": "Folga",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.restSuggested": {
+      "en-US": "Suggested rest",
+      "pt-BR": "Folga sugerida",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.restSuggestedBetween": {
+      "en-US": "Suggested rest between workouts",
+      "pt-BR": "Folga sugerida entre treinos",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.restSuggestedCycleEnd": {
+      "en-US": "Suggested rest; then the cycle starts over at Day 1",
+      "pt-BR": "Folga sugerida; depois, o ciclo recomeça no Dia 1",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.addWorkout": {
+      "en-US": "Add workout",
+      "pt-BR": "Adicionar treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.addRest": {
+      "en-US": "Add rest day",
+      "pt-BR": "Adicionar folga",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.nextWorkout": {
+      "en-US": "Next workout · {when}",
+      "pt-BR": "Próximo treino · {when}",
+      "parametros": [
+        "when"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Plano por dia da semana (RF-SAU-TREINO-006). when: ex. workouts.tomorrowAt."
+    },
+    "workouts.tomorrowAt": {
+      "en-US": "tomorrow {time}",
+      "pt-BR": "amanhã {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.dayDetail": {
+      "en-US": "Day details",
+      "pt-BR": "Detalhe do dia",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.dayDetailMeta": {
+      "en-US": "About {duration} · {exercises} · default rest {rest}",
+      "pt-BR": "Cerca de {duration} · {exercises} · descanso padrão {rest}",
+      "parametros": [
+        "duration",
+        "exercises",
+        "rest"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.dayMuscles": {
+      "en-US": "Muscles worked",
+      "pt-BR": "Músculos do dia",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.dayExercises": {
+      "en-US": "Exercises for this day",
+      "pt-BR": "Exercícios do dia",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.targetShort": {
+      "en-US": "{sets} × {reps}",
+      "pt-BR": "{sets} × {reps}",
+      "parametros": [
+        "sets",
+        "reps"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Alvo de um exercício: séries × repetições; repetições diferentes por série vêm separadas por vírgula (\"4 × 13, 9, 11, 11\")."
+    },
+    "workouts.targetShortWeight": {
+      "en-US": "{sets} × {reps} · {weight}",
+      "pt-BR": "{sets} × {reps} · {weight}",
+      "parametros": [
+        "sets",
+        "reps",
+        "weight"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Ex.: \"3 × 12 · 14 kg\". Valor já formatado com a unidade de exibição (kg ou lb; cm ou in), a partir do valor em SI (ART-MEDIDAS, PQ-147)."
+    },
+    "workouts.weightRange": {
+      "en-US": "{min}–{max} {unit}",
+      "pt-BR": "{min} a {max} {unit}",
+      "parametros": [
+        "min:number",
+        "max:number",
+        "unit"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Cargas diferentes por série (\"60 a 80 kg\")."
+    },
+    "workouts.exerciseActions": {
+      "en-US": "Actions for {name}",
+      "pt-BR": "Ações de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.superset": {
+      "en-US": "Superset",
+      "pt-BR": "Superset",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.supersetRest": {
+      "en-US": "Superset · rest after: {total} ({breakdown})",
+      "pt-BR": "Superset · descanso no fim: {total} ({breakdown})",
+      "parametros": [
+        "total:number",
+        "breakdown"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "breakdown: \"1:30 + 1:30\"."
+    },
+    "workouts.undoSuperset": {
+      "en-US": "Remove superset",
+      "pt-BR": "Desfazer superset",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.addExercise": {
+      "en-US": "Add exercise",
+      "pt-BR": "Adicionar exercício",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Também na execução (treino livre e ações do exercício)."
+    },
+    "workouts.start": {
+      "en-US": "Start workout",
+      "pt-BR": "Iniciar treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.startDay": {
+      "en-US": "Start workout · {day}",
+      "pt-BR": "Iniciar treino · {day}",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.startThis": {
+      "en-US": "Start this workout",
+      "pt-BR": "Iniciar este treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.actionEditSets": {
+      "en-US": "Edit sets and rest",
+      "pt-BR": "Editar séries e descanso",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.swap": {
+      "en-US": "Swap",
+      "pt-BR": "Trocar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.actionSwap": {
+      "en-US": "Swap for another",
+      "pt-BR": "Trocar por outro",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.actionSwapHelp": {
+      "en-US": "Suggestions that work the same muscles",
+      "pt-BR": "Sugestões com os mesmos músculos",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.actionSuperset": {
+      "en-US": "Superset with…",
+      "pt-BR": "Fazer superset com…",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.actionSupersetHelp": {
+      "en-US": "With the exercise above or below",
+      "pt-BR": "Com o exercício de cima ou de baixo",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.moveUp": {
+      "en-US": "Move up",
+      "pt-BR": "Mover para cima",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.moveDown": {
+      "en-US": "Move down",
+      "pt-BR": "Mover para baixo",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.removeFromDay": {
+      "en-US": "Remove from day",
+      "pt-BR": "Remover do dia",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.removed": {
+      "en-US": "{name} removed from {day}.",
+      "pt-BR": "{name} saiu do {day}.",
+      "parametros": [
+        "name",
+        "day"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Snackbar com Desfazer. O protótipo diz \"Mesa flexora removida do Dia 3.\"; a forma com \"saiu\" não depende do gênero do nome do exercício."
+    },
+    "workouts.setsTitle": {
+      "en-US": "{name} · sets",
+      "pt-BR": "{name} · séries",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.setsTable": {
+      "en-US": "Target for each set",
+      "pt-BR": "Alvo de cada série",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.colRemove": {
+      "en-US": "Remove",
+      "pt-BR": "Remover",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.removeSet": {
+      "en-US": "Remove set {n}",
+      "pt-BR": "Remover série {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.applyToNext": {
+      "en-US": "Apply to remaining sets",
+      "pt-BR": "Aplicar às séries seguintes",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.applyToNextHelp": {
+      "en-US": "Set {n}'s weight is copied to sets {sets}",
+      "pt-BR": "A carga da série {n} vai para as séries {sets}",
+      "parametros": [
+        "n:number",
+        "sets"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "sets: \"2 e 3\", com o formatador de listas do idioma."
+    },
+    "workouts.restBetweenSets": {
+      "en-US": "Rest between sets",
+      "pt-BR": "Descanso entre séries",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.estimatedDuration": {
+      "en-US": "Estimated duration: about {duration}",
+      "pt-BR": "Duração estimada do dia: cerca de {duration}",
+      "parametros": [
+        "duration"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.swapSheetTitle": {
+      "en-US": "Swap {name}",
+      "pt-BR": "Trocar {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.swapHelp": {
+      "en-US": "Sets and reps stay the same. The target weight is cleared when the equipment changes.",
+      "pt-BR": "As séries e repetições ficam. A carga alvo fica em branco quando o equipamento muda.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.swapSameWeight": {
+      "en-US": "same weight",
+      "pt-BR": "mesma carga",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.searchOther": {
+      "en-US": "Search for another exercise",
+      "pt-BR": "Buscar outro exercício",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.copyTo": {
+      "en-US": "Copy to…",
+      "pt-BR": "Copiar para…",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.copyTitle": {
+      "en-US": "Copy “{plan}” to…",
+      "pt-BR": "Copiar “{plan}” para…",
+      "parametros": [
+        "plan"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.copyBody": {
+      "en-US": "The copy is independent: future changes don't carry over between the two plans. History isn't copied.",
+      "pt-BR": "A cópia é independente: mudanças daqui para a frente não passam de um plano para o outro. O histórico não é copiado.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.copyRoleAdult": {
+      "en-US": "Adult",
+      "pt-BR": "Adulto",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "pt-BR: o artigo (do/da, ele/ela) segue o membro; o app ainda não guarda gênero, então o texto usa a forma do protótipo. Revisar quando houver o dado. O protótipo mostra \"Adulta\" para Marina."
+    },
+    "workouts.copyRoleDependent": {
+      "en-US": "Dependent",
+      "pt-BR": "Dependente",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.copyReplacesPlan": {
+      "en-US": "replaces their active plan, which is kept",
+      "pt-BR": "substitui o plano ativo, que fica guardado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "O protótipo diz \"substitui o plano ativo dela\"; a forma sem pronome não depende do gênero."
+    },
+    "workouts.copyBlankWeights": {
+      "en-US": "weights come in blank",
+      "pt-BR": "as cargas vão em branco",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.copy": {
+      "en-US": "Copy",
+      "pt-BR": "Copiar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.copied": {
+      "en-US": "Plan copied to {name}. Future changes won't carry over.",
+      "pt-BR": "Plano copiado para {name}. As mudanças daqui em diante não se propagam.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.conflictTitle": {
+      "en-US": "You already have a workout in progress",
+      "pt-BR": "Você já tem um treino em andamento",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.conflictBody": {
+      "en-US": "{ongoing}. Pick up where you left off, or discard it and start {workout}?",
+      "pt-BR": "{ongoing}. Quer continuar de onde parou ou descartar e começar {workout}?",
+      "parametros": [
+        "ongoing",
+        "workout"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "ongoing: workouts.ongoingMeta."
+    },
+    "workouts.discardAndStart": {
+      "en-US": "Discard and start new",
+      "pt-BR": "Descartar e começar outra",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.continueSession": {
+      "en-US": "Resume workout",
+      "pt-BR": "Continuar a sessão",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.memberWorkout": {
+      "en-US": "{name}'s workout",
+      "pt-BR": "Treino do {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Faixa durante o treino conduzido pelo responsável (RF-SAU-EXECUCAO-010). pt-BR: o artigo (do/da, ele/ela) segue o membro; o app ainda não guarda gênero, então o texto usa a forma do protótipo. Revisar quando houver o dado."
+    },
+    "session.loggedByYou": {
+      "en-US": "logged by you",
+      "pt-BR": "registrado por você",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.exit": {
+      "en-US": "Leave workout (it stays in progress)",
+      "pt-BR": "Sair da execução (o treino continua em andamento)",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível do botão de sair."
+    },
+    "session.elapsed": {
+      "en-US": "{time} elapsed",
+      "pt-BR": "{time} de treino",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.exerciseActions": {
+      "en-US": "More exercise actions",
+      "pt-BR": "Mais ações do exercício",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.exercises": {
+      "en-US": "Workout exercises",
+      "pt-BR": "Exercícios do treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.stepItem": {
+      "en-US": "Exercise {n} of {total}: {name}",
+      "pt-BR": "Exercício {n} de {total}: {name}",
+      "parametros": [
+        "n:number",
+        "total:number",
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível de cada marca da barra de progresso."
+    },
+    "session.stepItemCurrent": {
+      "en-US": "Exercise {n} of {total}: {name} (current)",
+      "pt-BR": "Exercício {n} de {total}: {name} (atual)",
+      "parametros": [
+        "n:number",
+        "total:number",
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.stepItemDone": {
+      "en-US": "Exercise {n} of {total}: {name} (done)",
+      "pt-BR": "Exercício {n} de {total}: {name} (feito)",
+      "parametros": [
+        "n:number",
+        "total:number",
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.step": {
+      "en-US": "Exercise {n} of {total}",
+      "pt-BR": "Exercício {n} de {total}",
+      "parametros": [
+        "n:number",
+        "total:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.skipped": {
+      "en-US": "Skipped: {name}",
+      "pt-BR": "Pulado: {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "O protótipo diz \"Puxada na polia pulada\"; a forma com dois-pontos não depende do gênero."
+    },
+    "session.setsDone": {
+      "en-US": "{done} of {total}",
+      "pt-BR": "{done} de {total}",
+      "parametros": [
+        "done:number",
+        "total:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Séries feitas na lista lateral."
+    },
+    "session.supersetBanner": {
+      "en-US": "Superset · {pos} of {count}: {current} → {next}. Rest starts after {next} and adds up both: {rest}.",
+      "pt-BR": "Superset · {pos} de {count}: {current} → {next}. O descanso começa depois de {next} e soma os dois: {rest}.",
+      "parametros": [
+        "pos:number",
+        "count:number",
+        "current",
+        "next",
+        "rest"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "current em negrito."
+    },
+    "session.freeBody": {
+      "en-US": "This workout starts empty. Add exercises in the order you'll do them; sets are prefilled with your last weight for each.",
+      "pt-BR": "A sessão começou vazia. Adicione os exercícios na ordem em que for fazer; as séries vêm com a última carga de cada um.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.noExercisesYet": {
+      "en-US": "no exercises yet",
+      "pt-BR": "nenhum exercício ainda",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.restChip": {
+      "en-US": "Rest {time}",
+      "pt-BR": "Descanso {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.history": {
+      "en-US": "History",
+      "pt-BR": "Histórico",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.lastNoteLabel": {
+      "en-US": "Note from last time",
+      "pt-BR": "Nota da última vez",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Em negrito, seguido da nota (RF-SAU-EXECUCAO-006)."
+    },
+    "session.lastNote": {
+      "en-US": "Note from last time: {note}",
+      "pt-BR": "Nota da última vez: {note}",
+      "parametros": [
+        "note"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.oneRmNotApplicable": {
+      "en-US": "1RM doesn't apply",
+      "pt-BR": "1RM não se aplica",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.lastEstimated1rm": {
+      "en-US": "Last estimated 1RM: {weight}",
+      "pt-BR": "1RM estimado da última vez: {weight}",
+      "parametros": [
+        "weight"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Valor já formatado com a unidade de exibição (kg ou lb; cm ou in), a partir do valor em SI (ART-MEDIDAS, PQ-147)."
+    },
+    "session.setsOf": {
+      "en-US": "Sets for {name}",
+      "pt-BR": "Séries de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.colDone": {
+      "en-US": "Done",
+      "pt-BR": "Feita",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Coluna e rótulo acessível de série feita."
+    },
+    "session.logSet": {
+      "en-US": "Log set",
+      "pt-BR": "Registrar série",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.logSetN": {
+      "en-US": "Log set {n}",
+      "pt-BR": "Registrar série {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.skipRest": {
+      "en-US": "Skip rest",
+      "pt-BR": "Pular descanso",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.rest": {
+      "en-US": "Rest",
+      "pt-BR": "Descanso",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.restTimer": {
+      "en-US": "Rest: {seconds} seconds left",
+      "pt-BR": "Descanso: faltam {seconds} segundos",
+      "parametros": [
+        "seconds:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Rótulo acessível do cronômetro."
+    },
+    "session.minusSeconds": {
+      "en-US": "−{seconds}s",
+      "pt-BR": "−{seconds} s",
+      "parametros": [
+        "seconds:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.plusSeconds": {
+      "en-US": "+{seconds}s",
+      "pt-BR": "+{seconds} s",
+      "parametros": [
+        "seconds:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.minusSecondsLabel": {
+      "en-US": "Subtract {seconds} seconds",
+      "pt-BR": "Menos {seconds} segundos",
+      "parametros": [
+        "seconds:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.plusSecondsLabel": {
+      "en-US": "Add {seconds} seconds",
+      "pt-BR": "Mais {seconds} segundos",
+      "parametros": [
+        "seconds:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.restNext": {
+      "en-US": "Next: set {n} · {target}",
+      "pt-BR": "Depois: série {n} · {target}",
+      "parametros": [
+        "n:number",
+        "target"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "target: health.setWeightReps."
+    },
+    "session.restDone": {
+      "en-US": "Rest's over",
+      "pt-BR": "Descanso acabou",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.setOfTotal": {
+      "en-US": "Set {n} of {total}",
+      "pt-BR": "Série {n} de {total}",
+      "parametros": [
+        "n:number",
+        "total:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.restRemaining": {
+      "en-US": "Rest: {time}",
+      "pt-BR": "Descanso: {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Notificação fixa do Android."
+    },
+    "session.restDoneNotification": {
+      "en-US": "Rest's over: set {n} of {name}",
+      "pt-BR": "Descanso acabou: série {n} de {name}",
+      "parametros": [
+        "n:number",
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Notificação no fim do descanso, fora do app (só mobile, ADR-0039)."
+    },
+    "session.swapToday": {
+      "en-US": "Swap for today only",
+      "pt-BR": "Trocar só hoje",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.swapTodayHelp": {
+      "en-US": "The workout doesn't change unless you choose to when saving",
+      "pt-BR": "O treino não muda, a menos que você escolha ao salvar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.addAfter": {
+      "en-US": "Add exercise after this one",
+      "pt-BR": "Adicionar exercício depois deste",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.skipExercise": {
+      "en-US": "Skip exercise",
+      "pt-BR": "Pular exercício",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.viewHistory": {
+      "en-US": "View history",
+      "pt-BR": "Ver histórico",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.finish": {
+      "en-US": "Finish workout",
+      "pt-BR": "Concluir treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.finishNow": {
+      "en-US": "Finish workout now",
+      "pt-BR": "Concluir treino agora",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.finishNowHelp": {
+      "en-US": "Shows the summary before saving",
+      "pt-BR": "Mostra o resumo antes de salvar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.historyLast": {
+      "en-US": "Last time, {date}: {sets}. Estimated 1RM: {weight}.",
+      "pt-BR": "Última vez, {date}: {sets}. 1RM estimado: {weight}.",
+      "parametros": [
+        "date",
+        "sets",
+        "weight"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.historyChart": {
+      "en-US": "Estimated 1RM over the last {count} sessions: {values}",
+      "pt-BR": "1RM estimado nas últimas {count} sessões: {values}",
+      "parametros": [
+        "count:number",
+        "values"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Descrição acessível do gráfico."
+    },
+    "session.viewFullHistory": {
+      "en-US": "View full history and PRs",
+      "pt-BR": "Ver histórico completo e recordes",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.notifyTitle": {
+      "en-US": "Get notified when your rest is over?",
+      "pt-BR": "Quer um aviso quando o descanso acabar?",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Antes do 1º descanso (SAU-P-20)."
+    },
+    "session.notifyBody": {
+      "en-US": "Even with the app closed, your phone vibrates and shows “{example}”. You can change this later in Settings.",
+      "pt-BR": "Mesmo com o app fechado, o celular vibra e mostra “{example}”. Você pode mudar isso depois nos ajustes.",
+      "parametros": [
+        "example"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "example: session.restDoneNotification."
+    },
+    "session.resumeTitle": {
+      "en-US": "You left a workout open",
+      "pt-BR": "Você deixou um treino aberto",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.resumeBody": {
+      "en-US": "{workout}, {when}. You logged {done} of {total} sets. Finish with what you logged, or discard it?",
+      "pt-BR": "{workout}, {when}. Você registrou {done} de {total} séries. Quer concluir com o que foi registrado ou descartar?",
+      "parametros": [
+        "workout",
+        "when",
+        "done:number",
+        "total:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.yesterdayAt": {
+      "en-US": "yesterday at {time}",
+      "pt-BR": "ontem às {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.finishWithLogged": {
+      "en-US": "Finish with what's logged",
+      "pt-BR": "Concluir com o que foi registrado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.notSynced": {
+      "en-US": "Not synced",
+      "pt-BR": "Não sincronizada",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Selo da sessão salva sem rede (RF-SAU-EXECUCAO-009). O banner do resumo do protótipo escreve \"Não sincronizado\" (treino); o RF escreve \"Não sincronizada\" (sessão)."
+    },
+    "summary.backToWorkout": {
+      "en-US": "Back to workout",
+      "pt-BR": "Voltar ao treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.offline": {
+      "en-US": "Workout saved on this device. We'll upload it when you're back online; until then it shows as “{status}”.",
+      "pt-BR": "Treino salvo no aparelho. Vamos enviar quando a conexão voltar; até lá ele aparece como “{status}”.",
+      "parametros": [
+        "status"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "status: session.notSynced."
+    },
+    "summary.title": {
+      "en-US": "Workout complete",
+      "pt-BR": "Treino concluído",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.subtitle": {
+      "en-US": "Nice work, {name}. You set {records} today.",
+      "pt-BR": "Mandou bem, {name}. Você bateu {records} hoje.",
+      "parametros": [
+        "name",
+        "records"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "records: summary.countRecords."
+    },
+    "summary.subtitleNoRecords": {
+      "en-US": "Nice work, {name}.",
+      "pt-BR": "Mandou bem, {name}.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.countRecords": {
+      "en-US": "{count} PRs",
+      "pt-BR": "{count} recordes",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Plural: use a chave terminada em One quando a contagem for 1."
+    },
+    "summary.countRecordsOne": {
+      "en-US": "{count} PR",
+      "pt-BR": "{count} recorde",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.emptyTitle": {
+      "en-US": "No sets logged",
+      "pt-BR": "Nenhuma série registrada",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.emptyBody": {
+      "en-US": "This workout has no completed sets, so it can't be saved. Go back to the workout or discard it.",
+      "pt-BR": "Este treino não tem séries feitas, então não pode ser salvo. Volte ao treino ou descarte.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.duration": {
+      "en-US": "Duration",
+      "pt-BR": "Duração",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.volume": {
+      "en-US": "Volume",
+      "pt-BR": "Volume",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.sets": {
+      "en-US": "Sets",
+      "pt-BR": "Séries",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.records": {
+      "en-US": "PRs",
+      "pt-BR": "Recordes",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.musclesWorked": {
+      "en-US": "Muscles worked",
+      "pt-BR": "Músculos trabalhados",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.colWeightReps": {
+      "en-US": "Weight × reps",
+      "pt-BR": "Carga × repetições",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.col1rm": {
+      "en-US": "Est. 1RM",
+      "pt-BR": "1RM est.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.oneRmOverReps": {
+      "en-US": "— (over {reps} reps)",
+      "pt-BR": "— (mais de {reps})",
+      "parametros": [
+        "reps"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "1RM não estimado acima de 12 repetições (RN-SAU-EXERCICIO-006)."
+    },
+    "summary.swappedToday": {
+      "en-US": "Swapped today: the workout has “{original}”",
+      "pt-BR": "Troca só de hoje: no treino é “{original}”",
+      "parametros": [
+        "original"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "O protótipo diz \"Trocada hoje\"; a forma \"Troca só de hoje\" não depende do gênero."
+    },
+    "summary.viewOthers": {
+      "en-US": "View the other {count} exercises",
+      "pt-BR": "Ver os outros {count} exercícios",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.beforeSave": {
+      "en-US": "Before saving",
+      "pt-BR": "Antes de salvar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.noteLabel": {
+      "en-US": "Workout note",
+      "pt-BR": "Nota do treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.notePlaceholder": {
+      "en-US": "E.g., slept badly, shoulder felt off",
+      "pt-BR": "Ex.: dormi mal, ombro incomodou",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.updateWorkout": {
+      "en-US": "Update the workout with these changes",
+      "pt-BR": "Atualizar o treino com essas mudanças",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.updateWorkoutHelp": {
+      "en-US": "{original} becomes {replacement} in “{workout}”",
+      "pt-BR": "{original} vira {replacement} em “{workout}”",
+      "parametros": [
+        "original",
+        "replacement",
+        "workout"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.useTodayWeights": {
+      "en-US": "Use today's weights as targets",
+      "pt-BR": "Usar as cargas de hoje como alvo",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.saveOrDiscard": {
+      "en-US": "Save or discard",
+      "pt-BR": "Salvar ou descartar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.discardWorkout": {
+      "en-US": "Discard workout",
+      "pt-BR": "Descartar treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.save": {
+      "en-US": "Save workout",
+      "pt-BR": "Salvar treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.incompleteTitle": {
+      "en-US": "Finish with {done} of {total} sets?",
+      "pt-BR": "Concluir com {done} de {total} séries?",
+      "parametros": [
+        "done:number",
+        "total:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.incompleteBody": {
+      "en-US": "Still to go: {exercises}. You can go back and finish.",
+      "pt-BR": "Faltam {exercises}. Você ainda pode voltar e terminar.",
+      "parametros": [
+        "exercises"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "exercises: nomes com o formatador de listas do idioma."
+    },
+    "summary.finish": {
+      "en-US": "Finish",
+      "pt-BR": "Concluir",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.discardTitle": {
+      "en-US": "Discard this workout?",
+      "pt-BR": "Descartar este treino?",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.discardBody": {
+      "en-US": "Nothing you logged today will be saved, and your plan stays on {day}.",
+      "pt-BR": "Nada do que você registrou hoje será guardado, e o plano continua no {day}.",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.saved": {
+      "en-US": "Workout saved. Up next: {next}.",
+      "pt-BR": "Treino salvo. Próximo: {next}.",
+      "parametros": [
+        "next"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "next: workouts.dayWithName."
+    },
     "goals.skeletonBody": {
       "en-US": "Goals and progress. (skeleton)",
       "pt-BR": "Objetivos e progresso. (esqueleto)",
@@ -3649,6 +6844,1825 @@
         "ios:goals"
       ],
       "nota": "Tela placeholder do iOS; sai quando a tela real for implementada."
+    },
+    "goals.guardianBanner": {
+      "en-US": "{name}'s goals. You're their guardian, so you can create and change goals and log progress.",
+      "pt-BR": "Objetivos do {name}. Você é responsável por ele e pode criar, alterar e registrar o progresso.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "pt-BR: o artigo (do/da, ele/ela) segue o membro; o app ainda não guarda gênero, então o texto usa a forma do protótipo. Revisar quando houver o dado."
+    },
+    "goals.statusLabel": {
+      "en-US": "Goal status",
+      "pt-BR": "Estado dos objetivos",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.tabActive": {
+      "en-US": "Active",
+      "pt-BR": "Ativos",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.tabCompleted": {
+      "en-US": "Completed",
+      "pt-BR": "Concluídos",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.tabArchived": {
+      "en-US": "Archived",
+      "pt-BR": "Arquivados",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.due": {
+      "en-US": "due {date}",
+      "pt-BR": "prazo {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.noDeadline": {
+      "en-US": "no deadline",
+      "pt-BR": "sem prazo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.completedOn": {
+      "en-US": "completed {date}",
+      "pt-BR": "concluído em {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.archivedOn": {
+      "en-US": "archived {date}",
+      "pt-BR": "arquivado em {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.targetReached": {
+      "en-US": "Target reached",
+      "pt-BR": "Alvo atingido",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Selo do cartão."
+    },
+    "goals.targetReachedLower": {
+      "en-US": "target reached",
+      "pt-BR": "alvo atingido",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.completed": {
+      "en-US": "Completed",
+      "pt-BR": "Concluído",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Selo do cartão."
+    },
+    "goals.completedLower": {
+      "en-US": "completed",
+      "pt-BR": "concluído",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.archived": {
+      "en-US": "Archived",
+      "pt-BR": "Arquivado",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Selo do cartão."
+    },
+    "goals.archivedLower": {
+      "en-US": "archived",
+      "pt-BR": "arquivado",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.percentDone": {
+      "en-US": "{percent} complete",
+      "pt-BR": "{percent} concluído",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "percent já formatado com o sinal de porcentagem do idioma (\"58%\"), para não pôr % literal no recurso do Android."
+    },
+    "goals.progressLabel": {
+      "en-US": "{name}: {percent} complete",
+      "pt-BR": "{name}: {percent} concluído",
+      "parametros": [
+        "name",
+        "percent"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Rótulo acessível da barra de progresso. percent já formatado (\"58%\")."
+    },
+    "goals.remaining": {
+      "en-US": "{value} to go",
+      "pt-BR": "faltam {value}",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Valor já formatado com a unidade de exibição (kg ou lb; cm ou in), a partir do valor em SI (ART-MEDIDAS, PQ-147)."
+    },
+    "goals.archivedHint": {
+      "en-US": "Archived goals keep their history. Open one to reactivate it.",
+      "pt-BR": "Objetivos arquivados guardam o histórico. Abra um para reativar.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.emptyTitle": {
+      "en-US": "No goals yet",
+      "pt-BR": "Nenhum objetivo ainda",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.emptyBody": {
+      "en-US": "A goal has a starting value, a target and, if you like, a deadline. Progress updates on its own with every measurement you log.",
+      "pt-BR": "Um objetivo tem valor de partida, alvo e prazo, se você quiser. O progresso conta sozinho a cada medida registrada.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.createFirst": {
+      "en-US": "Create your first goal",
+      "pt-BR": "Criar o primeiro objetivo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.new": {
+      "en-US": "New goal",
+      "pt-BR": "Novo objetivo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.newFor": {
+      "en-US": "New goal for {name}",
+      "pt-BR": "Novo objetivo para o {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "pt-BR: o artigo (do/da, ele/ela) segue o membro; o app ainda não guarda gênero, então o texto usa a forma do protótipo. Revisar quando houver o dado."
+    },
+    "goals.stepType": {
+      "en-US": "Type",
+      "pt-BR": "Tipo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.stepMeasure": {
+      "en-US": "Measurement",
+      "pt-BR": "Medida",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.stepValues": {
+      "en-US": "Values",
+      "pt-BR": "Valores",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.typeLabel": {
+      "en-US": "Goal type",
+      "pt-BR": "Tipo de objetivo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.typeBodyWeight": {
+      "en-US": "Body weight",
+      "pt-BR": "Peso corporal",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Tipo de objetivo (RN-SAU-OBJETIVO-002)."
+    },
+    "goals.typeBodyWeightHelp": {
+      "en-US": "E.g., reach {weight}",
+      "pt-BR": "Ex.: chegar a {weight}",
+      "parametros": [
+        "weight"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Valor já formatado com a unidade de exibição (kg ou lb; cm ou in), a partir do valor em SI (ART-MEDIDAS, PQ-147)."
+    },
+    "goals.typeMeasurement": {
+      "en-US": "Body measurement",
+      "pt-BR": "Medida corporal",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Tipo de objetivo: uma medida do ART-MEDIDAS."
+    },
+    "goals.typeMeasurementHelp": {
+      "en-US": "Waist, arm, skinfolds or body fat, from the measurement list",
+      "pt-BR": "Cintura, braço, dobras ou gordura corporal, da lista de medidas",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.typePerformance": {
+      "en-US": "Performance",
+      "pt-BR": "Desempenho",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Tipo de objetivo com nome e unidade livres. O RF-SAU-OBJETIVO-002 chama de \"Outro\"; o protótipo aprovado, de \"Desempenho\"."
+    },
+    "goals.typePerformanceHelp": {
+      "en-US": "Any name and unit. E.g., swim 1,500 m in 30 min; run 5 km",
+      "pt-BR": "Nome e unidade livres. Ex.: nadar 1.500 m em 30 min; correr 5 km",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.searchMeasure": {
+      "en-US": "Search measurements",
+      "pt-BR": "Buscar medida",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.groupCompositionSkinfolds": {
+      "en-US": "Composition and skinfolds",
+      "pt-BR": "Composição e dobras",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Os outros grupos usam os nomes de groups do ART-MEDIDAS."
+    },
+    "goals.lastEntry": {
+      "en-US": "Last entry: {value} on {date}",
+      "pt-BR": "Último registro: {value} em {date}",
+      "parametros": [
+        "value",
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.lastEstimated": {
+      "en-US": "Last: {value} estimated from skinfolds on {date}",
+      "pt-BR": "Último: {value} estimado pelas dobras em {date}",
+      "parametros": [
+        "value",
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.noEntries": {
+      "en-US": "No entries",
+      "pt-BR": "Sem registros",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.viewAllMeasures": {
+      "en-US": "See all {count} measurements",
+      "pt-BR": "Ver as {count} medidas",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.startValue": {
+      "en-US": "Starting value",
+      "pt-BR": "Valor de partida",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.startValueHelp": {
+      "en-US": "Your most recent entry ({date}). It becomes the goal's first entry.",
+      "pt-BR": "Seu registro mais recente ({date}). Ele vira o primeiro registro do objetivo.",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.startValueLockedHelp": {
+      "en-US": "To correct it, edit the first entry in the history.",
+      "pt-BR": "Para corrigir, edite o primeiro registro no histórico.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.target": {
+      "en-US": "Target",
+      "pt-BR": "Alvo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.reduceBy": {
+      "en-US": "Down {value}.",
+      "pt-BR": "Reduzir {value}.",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.increaseBy": {
+      "en-US": "Up {value}.",
+      "pt-BR": "Aumentar {value}.",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.deadline": {
+      "en-US": "Deadline",
+      "pt-BR": "Prazo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.name": {
+      "en-US": "Goal name",
+      "pt-BR": "Nome do objetivo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.defaultNameReach": {
+      "en-US": "Reach {value}",
+      "pt-BR": "Chegar a {value}",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Nome sugerido para objetivo de peso. Valor já formatado com a unidade de exibição (kg ou lb; cm ou in), a partir do valor em SI (ART-MEDIDAS, PQ-147)."
+    },
+    "goals.defaultNameMeasure": {
+      "en-US": "{measure} at {value}",
+      "pt-BR": "{measure} em {value}",
+      "parametros": [
+        "measure",
+        "value"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Nome sugerido para objetivo de medida (\"Cintura em 88 cm\")."
+    },
+    "goals.previousEntries": {
+      "en-US": "The {count} earlier {measure} entries appear in the goal's history.",
+      "pt-BR": "Os {count} registros anteriores de {measure} aparecem no histórico do objetivo.",
+      "parametros": [
+        "count:number",
+        "measure"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "measure em minúsculas."
+    },
+    "goals.create": {
+      "en-US": "Create goal",
+      "pt-BR": "Criar objetivo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.created": {
+      "en-US": "Goal created: {name}.",
+      "pt-BR": "Objetivo criado: {name}.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.editTitle": {
+      "en-US": "Edit goal",
+      "pt-BR": "Editar objetivo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.actionEdit": {
+      "en-US": "Edit name, target or deadline",
+      "pt-BR": "Editar nome, alvo ou prazo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.complete": {
+      "en-US": "Complete",
+      "pt-BR": "Concluir",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.archive": {
+      "en-US": "Archive",
+      "pt-BR": "Arquivar",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.archiveHelp": {
+      "en-US": "Removes it from the list and keeps its history",
+      "pt-BR": "Sai da lista e guarda o histórico",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.reachedTitle": {
+      "en-US": "You reached {value}!",
+      "pt-BR": "Você chegou a {value}!",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.reachedBody": {
+      "en-US": "“{name}” hit its target. Mark the goal as complete? It keeps its history under Completed.",
+      "pt-BR": "“{name}” atingiu o alvo. Quer concluir o objetivo? Ele continua com o histórico em Concluídos.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.reached": {
+      "en-US": "You reached your goal",
+      "pt-BR": "Você atingiu o objetivo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Texto do cenário de RF-SAU-OBJETIVO-005 (aviso acessível ou notificação); o diálogo do protótipo usa goals.reachedTitle."
+    },
+    "goals.completeGoal": {
+      "en-US": "Complete goal",
+      "pt-BR": "Concluir objetivo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.deleteTitle": {
+      "en-US": "Delete “{name}”?",
+      "pt-BR": "Excluir “{name}”?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.deleteBody": {
+      "en-US": "This goal's {count} {measure} entries will also be deleted, and this can't be undone. To just remove it from the list, archive it.",
+      "pt-BR": "Os {count} registros de {measure} deste objetivo também serão apagados, e isso não pode ser desfeito. Se quiser só tirar da lista, arquive.",
+      "parametros": [
+        "count:number",
+        "measure"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "measure em minúsculas."
+    },
+    "goals.deleteConfirm": {
+      "en-US": "I understand the {count} entries will be deleted",
+      "pt-BR": "Entendo que os {count} registros serão apagados",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.deleteSimpleBody": {
+      "en-US": "This goal only has its starting entry, which will also be deleted.",
+      "pt-BR": "O objetivo só tem o registro de partida, que também será apagado.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.dependentWarningTitle": {
+      "en-US": "Before creating a goal for {name}",
+      "pt-BR": "Antes de criar um objetivo para o {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "pt-BR: o artigo (do/da, ele/ela) segue o membro; o app ainda não guarda gênero, então o texto usa a forma do protótipo. Revisar quando houver o dado."
+    },
+    "goals.dependentWarningBody": {
+      "en-US": "My Family Pal only stores what you set. It doesn't replace guidance from a pediatrician, dietitian or fitness professional.",
+      "pt-BR": "O My Family Pal só guarda o que vocês definem. Ele não substitui a orientação de um pediatra, nutricionista ou profissional de educação física.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.guardianBanner": {
+      "en-US": "{name}'s progress. You're their guardian, so you can log, correct and delete entries.",
+      "pt-BR": "Progresso do {name}. Você é responsável por ele e pode registrar, corrigir e excluir.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "pt-BR: o artigo (do/da, ele/ela) segue o membro; o app ainda não guarda gênero, então o texto usa a forma do protótipo. Revisar quando houver o dado."
+    },
+    "progress.ownDependentBanner": {
+      "en-US": "You can log your progress. To correct or delete an entry, ask your guardian.",
+      "pt-BR": "Você pode registrar o seu progresso. Para corrigir ou excluir um registro, peça ao seu responsável.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.groupWeightComposition": {
+      "en-US": "Weight and composition",
+      "pt-BR": "Peso e composição",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Os outros grupos usam os nomes de groups do ART-MEDIDAS."
+    },
+    "progress.goalRef": {
+      "en-US": "goal: {goal}",
+      "pt-BR": "objetivo: {goal}",
+      "parametros": [
+        "goal"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "goal em minúsculas."
+    },
+    "progress.fromSkinfolds": {
+      "en-US": "from skinfolds",
+      "pt-BR": "pelas dobras",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.estimatedValue": {
+      "en-US": "{value} estimated",
+      "pt-BR": "{value} estimado",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.estimatedFromSkinfolds": {
+      "en-US": "estimated from skinfolds",
+      "pt-BR": "estimado pelas dobras",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.bodyFatEstimated": {
+      "en-US": "{measure}: {value} (estimated from skinfolds)",
+      "pt-BR": "{measure}: {value} (estimado pelas dobras)",
+      "parametros": [
+        "measure",
+        "value"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "RF-SAU-PROGRESSO-008."
+    },
+    "progress.skinfoldName": {
+      "en-US": "{measure} skinfold",
+      "pt-BR": "Dobra {measure}",
+      "parametros": [
+        "measure"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Nome de uma dobra fora da seção Dobras cutâneas (\"Dobra abdominal\"). measure: nome do ART-MEDIDAS; em pt-BR, em minúsculas e com a preposição quando o protótipo usa (\"Dobra da coxa\")."
+    },
+    "progress.assessmentTitle": {
+      "en-US": "Body assessment",
+      "pt-BR": "Avaliação corporal",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.assessmentBody": {
+      "en-US": "Several measurements on the same date: 3 or 7 skinfolds, circumferences, or just the ones you pick. Your last one was on {date} ({protocol}).",
+      "pt-BR": "Várias medidas na mesma data: 3 ou 7 dobras, circunferências ou só as que você escolher. A última foi em {date} ({protocol}).",
+      "parametros": [
+        "date",
+        "protocol"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.assessmentBodyFirst": {
+      "en-US": "Several measurements on the same date: 3 or 7 skinfolds, circumferences, or just the ones you pick.",
+      "pt-BR": "Várias medidas na mesma data: 3 ou 7 dobras, circunferências ou só as que você escolher.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.current": {
+      "en-US": "Current",
+      "pt-BR": "Atual",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.remaining": {
+      "en-US": "To go",
+      "pt-BR": "Faltam",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.startedAt": {
+      "en-US": "start: {value} on {date}",
+      "pt-BR": "partida: {value} em {date}",
+      "parametros": [
+        "value",
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.period": {
+      "en-US": "Chart period",
+      "pt-BR": "Período do gráfico",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.period2m": {
+      "en-US": "2 months",
+      "pt-BR": "2 meses",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.period6m": {
+      "en-US": "6 months",
+      "pt-BR": "6 meses",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.period1y": {
+      "en-US": "1 year",
+      "pt-BR": "1 ano",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.periodAll": {
+      "en-US": "All",
+      "pt-BR": "Tudo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.lastMonths": {
+      "en-US": "Last {count} months",
+      "pt-BR": "Últimos {count} meses",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.since": {
+      "en-US": "Since {date}",
+      "pt-BR": "Desde {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.chartLabel": {
+      "en-US": "{measure}: from {from} on {fromDate} to {to} on {toDate}; target {target}",
+      "pt-BR": "{measure}: de {from} em {fromDate} a {to} em {toDate}; alvo {target}",
+      "parametros": [
+        "measure",
+        "from",
+        "fromDate",
+        "to",
+        "toDate",
+        "target"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Descrição acessível do gráfico."
+    },
+    "progress.chartLabelNoTarget": {
+      "en-US": "{measure}: from {from} on {fromDate} to {to} on {toDate}",
+      "pt-BR": "{measure}: de {from} em {fromDate} a {to} em {toDate}",
+      "parametros": [
+        "measure",
+        "from",
+        "fromDate",
+        "to",
+        "toDate"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.chartLabelSingle": {
+      "en-US": "{measure}: one entry, {value} on {date}",
+      "pt-BR": "{measure}: um registro, {value} em {date}",
+      "parametros": [
+        "measure",
+        "value",
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.targetLine": {
+      "en-US": "Target {value}",
+      "pt-BR": "Alvo {value}",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.point": {
+      "en-US": "{date}: {value}",
+      "pt-BR": "{date}: {value}",
+      "parametros": [
+        "date",
+        "value"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Rótulo acessível de cada ponto do gráfico."
+    },
+    "progress.pointStart": {
+      "en-US": "{date}: {value}, starting value",
+      "pt-BR": "{date}: {value}, valor de partida",
+      "parametros": [
+        "date",
+        "value"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.viewTable": {
+      "en-US": "View as table",
+      "pt-BR": "Ver como tabela",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.viewChart": {
+      "en-US": "View as chart",
+      "pt-BR": "Ver como gráfico",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.date": {
+      "en-US": "Date",
+      "pt-BR": "Data",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.value": {
+      "en-US": "Value",
+      "pt-BR": "Valor",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.entries": {
+      "en-US": "Entries",
+      "pt-BR": "Registros",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.viewAllEntries": {
+      "en-US": "See all {count} entries",
+      "pt-BR": "Ver os {count} registros",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.recordedBy": {
+      "en-US": "logged by {name}",
+      "pt-BR": "registrado por {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.recordedByYou": {
+      "en-US": "logged by you",
+      "pt-BR": "registrado por você",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.goalStart": {
+      "en-US": "goal start",
+      "pt-BR": "partida do objetivo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.startValueLower": {
+      "en-US": "starting value",
+      "pt-BR": "valor de partida",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.today": {
+      "en-US": "Today, {date}",
+      "pt-BR": "Hoje, {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.moreValuesHint": {
+      "en-US": "Log more entries to see your trend",
+      "pt-BR": "Registre mais valores para ver a evolução",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Gráfico com um só registro (RF-SAU-PROGRESSO-002)."
+    },
+    "progress.suggestGoal": {
+      "en-US": "Want to turn this into a goal? Your latest entry becomes the starting value.",
+      "pt-BR": "Quer transformar isso em um objetivo? O último registro vira o valor de partida.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.createMeasureGoal": {
+      "en-US": "Create {measure} goal",
+      "pt-BR": "Criar objetivo de {measure}",
+      "parametros": [
+        "measure"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "measure em minúsculas (\"Criar objetivo de peso\", RF-SAU-PROGRESSO-005)."
+    },
+    "progress.howToMeasure": {
+      "en-US": "How to measure: {howTo}",
+      "pt-BR": "Como medir: {howTo}",
+      "parametros": [
+        "howTo"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "howTo: howTo da medida no ART-MEDIDAS."
+    },
+    "progress.record": {
+      "en-US": "Log",
+      "pt-BR": "Registrar",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.recordMeasure": {
+      "en-US": "Log {measure}",
+      "pt-BR": "Registrar {measure}",
+      "parametros": [
+        "measure"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "measure em minúsculas (\"Registrar peso\", \"Registrar cintura\")."
+    },
+    "progress.recordAnyMeasure": {
+      "en-US": "Log measurement",
+      "pt-BR": "Registrar medida",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.countsFor": {
+      "en-US": "Counts toward “{goal}”.",
+      "pt-BR": "Conta para “{goal}”.",
+      "parametros": [
+        "goal"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.countsForLower": {
+      "en-US": "counts toward “{goal}”",
+      "pt-BR": "conta para “{goal}”",
+      "parametros": [
+        "goal"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.notePlaceholder": {
+      "en-US": "E.g., after a workout",
+      "pt-BR": "Ex.: depois do treino",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.saveEntry": {
+      "en-US": "Save entry",
+      "pt-BR": "Salvar registro",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Texto do cenário de RF-SAU-PROGRESSO-001; a folha de registro do protótipo usa common.save."
+    },
+    "progress.errorPositive": {
+      "en-US": "Enter a value greater than 0.",
+      "pt-BR": "Informe um valor maior que 0.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.errorFutureDate": {
+      "en-US": "The date can't be in the future.",
+      "pt-BR": "A data não pode ser no futuro.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.entryTitle": {
+      "en-US": "Entry from {date}",
+      "pt-BR": "Registro de {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.entryMeta": {
+      "en-US": "Logged by {name} on {date} at {time}.",
+      "pt-BR": "Registrado por {name} em {date}, {time}.",
+      "parametros": [
+        "name",
+        "date",
+        "time"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.deleteEntry": {
+      "en-US": "Delete entry",
+      "pt-BR": "Excluir registro",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.startEntryTitle": {
+      "en-US": "Goal start · {date}",
+      "pt-BR": "Partida do objetivo · {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.startEntryBody": {
+      "en-US": "This is the starting entry for “{goal}”. You can correct the value or date; to remove it, delete the goal.",
+      "pt-BR": "Este é o registro de partida de “{goal}”. Dá para corrigir o valor ou a data; para apagá-lo, exclua o objetivo.",
+      "parametros": [
+        "goal"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.deleteTitle": {
+      "en-US": "Delete the entry from {date}?",
+      "pt-BR": "Excluir o registro de {date}?",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.deleteBody": {
+      "en-US": "{value} will be removed from the history, and the goal's progress will be recalculated.",
+      "pt-BR": "{value} sai do histórico, e o andamento do objetivo é recalculado.",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.recorded": {
+      "en-US": "Entry saved. {value} to go.",
+      "pt-BR": "Registro salvo. Faltam {value} para o alvo.",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "O protótipo diz \"Peso registrado. Faltam 2,9 kg para o alvo.\"; \"Registro salvo\" vale para qualquer medida, sem concordância de gênero."
+    },
+    "progress.recordedNoGoal": {
+      "en-US": "Entry saved.",
+      "pt-BR": "Registro salvo.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "progress.goalOverline": {
+      "en-US": "Goal · {type}",
+      "pt-BR": "Objetivo · {type}",
+      "parametros": [
+        "type"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "type em minúsculas (\"Objetivo · peso\")."
+    },
+    "assessment.new": {
+      "en-US": "New assessment",
+      "pt-BR": "Nova avaliação",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.title": {
+      "en-US": "Assessment from {date}",
+      "pt-BR": "Avaliação de {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.stepProtocol": {
+      "en-US": "Protocol",
+      "pt-BR": "Protocolo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.protocolSkinfold3": {
+      "en-US": "3-site skinfold (Jackson & Pollock)",
+      "pt-BR": "3 dobras (Jackson e Pollock)",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Opção única no passo 1; o sexo escolhe o protocolo do ART-MEDIDAS (jackson-pollock-3-male ou -female). Os outros nomes de protocolo vêm do ART-MEDIDAS."
+    },
+    "assessment.protocolSkinfold3Help": {
+      "en-US": "Men: chest, abdominal and thigh. Women: triceps, suprailiac and thigh. Calculates estimated body fat.",
+      "pt-BR": "Homens: peitoral, abdominal e coxa. Mulheres: tríceps, supra-ilíaca e coxa. Calcula a gordura estimada.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.protocolSkinfold7Help": {
+      "en-US": "Chest, midaxillary, triceps, subscapular, abdominal, suprailiac and thigh. Calculates estimated body fat.",
+      "pt-BR": "Peitoral, axilar média, tríceps, subescapular, abdominal, supra-ilíaca e coxa. Calcula a gordura estimada.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.protocolCircumferencesHelp": {
+      "en-US": "16 tape measurements: torso and arms, forearms, thighs and calves on both sides.",
+      "pt-BR": "16 medidas com fita: tronco e braços, antebraços, coxas e panturrilhas dos dois lados.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.protocolCustom": {
+      "en-US": "Choose measurements",
+      "pt-BR": "Escolher as medidas",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.protocolCustomHelp": {
+      "en-US": "Just the ones you want, from the list of {count} measurements.",
+      "pt-BR": "Só as que você quiser, da lista de {count} medidas.",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.protocolCustomName": {
+      "en-US": "Custom assessment",
+      "pt-BR": "Avaliação livre",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Nome da avaliação com medidas escolhidas (RF-SAU-PROGRESSO-007)."
+    },
+    "assessment.skinfold3Male": {
+      "en-US": "3-site skinfold (men)",
+      "pt-BR": "3 dobras (homens)",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.skinfold3Female": {
+      "en-US": "3-site skinfold (women)",
+      "pt-BR": "3 dobras (mulheres)",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.skinfoldShort": {
+      "en-US": "{sites}-site skinfold",
+      "pt-BR": "{sites} dobras",
+      "parametros": [
+        "sites:number"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Forma curta do protocolo (\"10 dez · 3 dobras\")."
+    },
+    "assessment.skinfoldHint": {
+      "en-US": "Skinfolds are measured with calipers on the right side of the body; log the average of 3 readings.",
+      "pt-BR": "Dobras são medidas com adipômetro, no lado direito do corpo; registre a média de 3 medições.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.rangeError": {
+      "en-US": "Between {min} and {max} mm. Check that the measurement is in millimeters.",
+      "pt-BR": "Entre {min} e {max} mm. Confira se a medida está em milímetros.",
+      "parametros": [
+        "min:number",
+        "max:number"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Dobras ficam sempre em mm (ART-MEDIDAS)."
+    },
+    "assessment.groupTorso": {
+      "en-US": "Torso",
+      "pt-BR": "Tronco",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.groupLimbs": {
+      "en-US": "Limbs · right and left",
+      "pt-BR": "Membros · direito e esquerdo",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.moreMeasures": {
+      "en-US": "{count} more measurements: {names}",
+      "pt-BR": "Mais {count} medidas: {names}",
+      "parametros": [
+        "count:number",
+        "names"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "names: \"antebraços e panturrilhas\"."
+    },
+    "assessment.beforeCalc": {
+      "en-US": "Before calculating",
+      "pt-BR": "Antes de calcular",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.profileBanner": {
+      "en-US": "To estimate body fat, the formula needs sex and age. They're used only for this calculation and aren't saved to your profile.",
+      "pt-BR": "Para estimar a gordura, a conta precisa de sexo e idade. Eles servem só para este cálculo e não ficam no seu perfil.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.sex": {
+      "en-US": "Sex for the formula",
+      "pt-BR": "Sexo para a equação",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.male": {
+      "en-US": "Male",
+      "pt-BR": "Masculino",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.female": {
+      "en-US": "Female",
+      "pt-BR": "Feminino",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.age": {
+      "en-US": "Age",
+      "pt-BR": "Idade",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.ageUnit": {
+      "en-US": "years",
+      "pt-BR": "anos",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.calcAndSave": {
+      "en-US": "Calculate and save",
+      "pt-BR": "Calcular e salvar",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.resultLabel": {
+      "en-US": "{measure} · estimated",
+      "pt-BR": "{measure} · estimado",
+      "parametros": [
+        "measure"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.resultNote": {
+      "en-US": "Estimated from {sites} skinfolds (Jackson & Pollock, Siri). This is an estimate, not a diagnosis.",
+      "pt-BR": "Estimado pelas {sites} dobras (Jackson e Pollock, Siri). É uma estimativa, não um diagnóstico.",
+      "parametros": [
+        "sites:number"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.recordedOn": {
+      "en-US": "Logged on {date}",
+      "pt-BR": "Registrado em {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.kindSkinfold": {
+      "en-US": "skinfold",
+      "pt-BR": "dobra",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.dependentBanner": {
+      "en-US": "{name}'s assessment. Skinfolds and circumferences go into their history; estimated body fat isn't calculated for anyone under 18 because the formulas are for adults.",
+      "pt-BR": "Avaliação do {name}. As dobras e circunferências ficam no histórico dele; a gordura estimada não é calculada para menores de 18 anos, porque as equações são de adultos.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "pt-BR: o artigo (do/da, ele/ela) segue o membro; o app ainda não guarda gênero, então o texto usa a forma do protótipo. Revisar quando houver o dado."
+    },
+    "assessment.date": {
+      "en-US": "Assessment date",
+      "pt-BR": "Data da avaliação",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.save": {
+      "en-US": "Save assessment",
+      "pt-BR": "Salvar avaliação",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.viewMeasures": {
+      "en-US": "View measurements",
+      "pt-BR": "Ver medidas",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.delete": {
+      "en-US": "Delete assessment",
+      "pt-BR": "Excluir avaliação",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.confirmTitle": {
+      "en-US": "Save the assessment from {date}?",
+      "pt-BR": "Salvar a avaliação de {date}?",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.confirmBody": {
+      "en-US": "{protocol}: {values}. Each measurement becomes an entry in the history, and estimated body fat is calculated.",
+      "pt-BR": "{protocol}: {values}. Cada medida vira um registro no histórico, e a gordura estimada é calculada.",
+      "parametros": [
+        "protocol",
+        "values"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.confirmBodyNoEstimate": {
+      "en-US": "{protocol}: {values}. Each measurement becomes an entry in the history.",
+      "pt-BR": "{protocol}: {values}. Cada medida vira um registro no histórico.",
+      "parametros": [
+        "protocol",
+        "values"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Sem gordura estimada (circunferências, avaliação livre ou dependente)."
+    },
+    "assessment.review": {
+      "en-US": "Review",
+      "pt-BR": "Revisar",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.deleteTitle": {
+      "en-US": "Delete the assessment from {date}?",
+      "pt-BR": "Excluir a avaliação de {date}?",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.deleteBody": {
+      "en-US": "Its {count} entries will also be removed from the history: {items}.",
+      "pt-BR": "Os {count} registros dela também saem do histórico: {items}.",
+      "parametros": [
+        "count:number",
+        "items"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "items: \"as 3 dobras e a gordura estimada\"."
     },
     "recipes.skeletonBody": {
       "en-US": "The family's recipes. (skeleton)",
@@ -3726,7 +8740,13 @@
       "destinos": [
         "android:app",
         "ios:app",
-        "web:shell"
+        "web:shell",
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
       ]
     },
     "nav.measurements": {
@@ -3739,7 +8759,10 @@
         "web:shell",
         "web:goals",
         "android:goals",
-        "ios:goals"
+        "ios:goals",
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
       ]
     },
     "nav.menuSection": {
@@ -3769,7 +8792,13 @@
       "destinos": [
         "android:app",
         "ios:app",
-        "web:shell"
+        "web:shell",
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
       ]
     },
     "navigation.nutritionSections": {

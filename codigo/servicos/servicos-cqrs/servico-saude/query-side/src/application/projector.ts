@@ -1,0 +1,155 @@
+import type { CloudEvent } from '@mfp/contracts';
+import type { AnyDoc, DirectoryMember, DocKind, FamilyDirectory } from '../domain/model.ts';
+import { DirectoryConflictError, type ReadModelRepository, type WriteModelSource } from '../ports/read-model.ts';
+import { SERVICE_SLUG } from '../service-info.ts';
+
+export type ProjectionOutcome = 'applied' | 'ignored';
+
+const HEALTH = `mfp.${SERVICE_SLUG}.`;
+const FAMILY = 'mfp.family.';
+
+type Data = Readonly<Record<string, unknown>>;
+type Ref = readonly [DocKind, string];
+
+const str = (data: Data, key: string): string | undefined => (typeof data[key] === 'string' ? (data[key] as string) : undefined);
+const strs = (data: Data, key: string): string[] => (Array.isArray(data[key]) ? (data[key] as unknown[]).filter((v): v is string => typeof v === 'string') : []);
+const nameOf = (type: string): string => type.replace(/^mfp\.[a-z-]+\./, '').replace(/\.v\d+$/, '');
+
+/** Documents an event touched, and the kinds of the member to re-read in full. */
+const touched = (name: string, data: Data): { refs: Ref[]; memberKinds: DocKind[] } => {
+  const ids = (kind: DocKind, ...values: Array<string | undefined>) => values.flatMap((v) => (v ? [[kind, v] as Ref] : []));
+  switch (name) {
+    case 'CustomExerciseCreated':
+    case 'CustomExerciseUpdated':
+      return { refs: ids('EXERCISE', str(data, 'exerciseId')), memberKinds: [] };
+    case 'CustomExerciseDeleted':
+      return { refs: [...ids('EXERCISE', str(data, 'exerciseId')), ...strs(data, 'removedFromWorkoutIds').map((id) => ['WORKOUT', id] as Ref)], memberKinds: [] };
+    case 'WorkoutCreated':
+    case 'WorkoutUpdated':
+      return { refs: ids('WORKOUT', str(data, 'workoutId')), memberKinds: [] };
+    case 'WorkoutDeleted':
+      return { refs: ids('WORKOUT', str(data, 'workoutId')), memberKinds: ['PLAN'] };
+    case 'WorkoutPlanSet':
+      return { refs: ids('PLAN', str(data, 'planId'), str(data, 'deactivatedPlanId')), memberKinds: [] };
+    case 'WorkoutCopied':
+      return { refs: [], memberKinds: ['WORKOUT', 'PLAN'] };
+    case 'WorkoutSessionStarted':
+    case 'WorkoutSessionUpdated':
+    case 'WorkoutSessionDiscarded':
+    case 'WorkoutSessionDeleted':
+      return { refs: ids('SESSION', str(data, 'sessionId')), memberKinds: [] };
+    case 'WorkoutSessionCompleted':
+      return { refs: [...ids('SESSION', str(data, 'sessionId')), ...ids('WORKOUT', str(data, 'workoutId'))], memberKinds: ['PLAN'] };
+    case 'GoalCreated':
+    case 'GoalUpdated':
+      return { refs: ids('GOAL', str(data, 'goalId')), memberKinds: [] };
+    case 'GoalDeleted':
+      return { refs: ids('GOAL', str(data, 'goalId')), memberKinds: ['ENTRY'] };
+    case 'ProgressRecorded':
+    case 'ProgressEntryUpdated':
+      return { refs: ids('ENTRY', str(data, 'entryId')), memberKinds: [] };
+    case 'ProgressEntryDeleted':
+      return { refs: ids('ENTRY', str(data, 'entryId')), memberKinds: ['ASSESSMENT'] };
+    case 'BodyAssessmentRecorded':
+    case 'BodyAssessmentDeleted':
+      return {
+        refs: [...ids('ASSESSMENT', str(data, 'assessmentId')), ...[...strs(data, 'entryIds'), ...strs(data, 'deletedEntryIds')].map((id) => ['ENTRY', id] as Ref)],
+        memberKinds: [],
+      };
+    default:
+      return { refs: [], memberKinds: [] };
+  }
+};
+
+/** Copy of the document with only its own fields (the source may carry storage attributes). */
+const clean = (doc: AnyDoc): AnyDoc => {
+  const { PK: _pk, SK: _sk, entity: _entity, ...rest } = doc as AnyDoc & Record<string, unknown>;
+  return rest as unknown as AnyDoc;
+};
+
+/** Members of the family as this service needs them (RN-IDF-MEMBRO-012): kind, role, linked account and state. */
+const applyFamilyEvent = (directory: FamilyDirectory, name: string, data: Data, at: string): FamilyDirectory | 'unchanged' => {
+  const memberId = str(data, 'memberId');
+  const current = memberId ? directory.members.find((m) => m.memberId === memberId) : undefined;
+  if (current && current.updatedAt > at) return 'unchanged';
+  const upsert = (patch: Partial<DirectoryMember>): FamilyDirectory => {
+    const base: DirectoryMember = current ?? { memberId: memberId as string, kind: 'adult', role: null, userId: null, status: 'active', updatedAt: at };
+    const next: DirectoryMember = { ...base, ...patch, updatedAt: at };
+    return { ...directory, members: [...directory.members.filter((m) => m.memberId !== memberId), next] };
+  };
+  switch (name) {
+    case 'MemberJoined': {
+      const kind = str(data, 'kind') === 'dependent' ? 'dependent' : 'adult';
+      const role = str(data, 'role');
+      return upsert({ kind, role: kind === 'dependent' ? null : role === 'admin' ? 'admin' : 'member', userId: str(data, 'userId') ?? null, status: 'active' });
+    }
+    case 'AccountLinkedToMember':
+      return current ? upsert({ userId: str(data, 'userId') ?? null }) : 'unchanged';
+    case 'AccountUnlinkedFromMember':
+      return current ? upsert({ userId: null }) : 'unchanged';
+    case 'DependentConvertedToAdult':
+      return current ? upsert({ kind: 'adult', role: 'member', userId: str(data, 'userId') ?? current.userId }) : 'unchanged';
+    case 'MemberRoleChanged':
+      return current ? upsert({ role: str(data, 'role') === 'admin' ? 'admin' : 'member' }) : 'unchanged';
+    case 'MemberRemoved':
+    case 'MemberLeft':
+      return current ? upsert({ status: 'removed', userId: null }) : 'unchanged';
+    default:
+      return 'unchanged';
+  }
+};
+
+const MAX_ATTEMPTS = 3;
+
+/**
+ * Idempotent projector. Health events: re-reads from the write model the documents the event touched and moves the
+ * read model forward (a deleted document leaves a tombstone), so duplicates and out-of-order deliveries converge on
+ * the current state. Identity events (`mfp.family.*`): keeps the family projection used to authorize.
+ */
+export const createProjector = (read: ReadModelRepository, source: WriteModelSource) => {
+  const resync = async (familyId: string, kind: DocKind, id: string) => {
+    const doc = await source.get(familyId, kind, id);
+    if (doc) await read.putIfNewer(clean(doc));
+    else await read.remove(familyId, kind, id);
+  };
+
+  const resyncMemberKind = async (familyId: string, kind: DocKind, memberId: string) => {
+    const [current, stored] = await Promise.all([source.list(familyId, kind, memberId), read.list(familyId, kind, memberId)]);
+    for (const doc of current) await read.putIfNewer(clean(doc));
+    for (const doc of stored) if (!current.some((d) => d.id === doc.id)) await read.remove(familyId, kind, doc.id);
+  };
+
+  const projectFamily = async (event: CloudEvent): Promise<ProjectionOutcome> => {
+    const name = nameOf(event.type);
+    const familyId = event.familyid;
+    if (name === 'FamilyDeleted') {
+      await read.deleteDirectory(familyId);
+      return 'applied';
+    }
+    for (let attempt = 1; ; attempt += 1) {
+      const stored = await read.getDirectory(familyId);
+      const next = applyFamilyEvent(stored?.directory ?? { familyId, members: [] }, name, (event.data ?? {}) as Data, event.time ?? new Date(0).toISOString());
+      if (next === 'unchanged') return 'ignored';
+      try {
+        await read.putDirectory(next, stored?.version);
+        return 'applied';
+      } catch (error) {
+        if (!(error instanceof DirectoryConflictError) || attempt >= MAX_ATTEMPTS) throw error;
+      }
+    }
+  };
+
+  return async (event: CloudEvent): Promise<ProjectionOutcome> => {
+    if (event.type.startsWith(FAMILY)) return projectFamily(event);
+    if (!event.type.startsWith(HEALTH)) return 'ignored';
+    const data = (event.data ?? {}) as Data;
+    const { refs, memberKinds } = touched(nameOf(event.type), data);
+    if (refs.length === 0 && memberKinds.length === 0) return 'ignored';
+    for (const [kind, id] of refs) await resync(event.familyid, kind, id);
+    const memberId = str(data, 'memberId') ?? str(data, 'targetMemberId');
+    if (memberId) for (const kind of memberKinds) await resyncMemberKind(event.familyid, kind, memberId);
+    return 'applied';
+  };
+};
+
+export type Projector = ReturnType<typeof createProjector>;

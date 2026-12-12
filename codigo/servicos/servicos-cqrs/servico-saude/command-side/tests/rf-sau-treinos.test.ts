@@ -1,0 +1,543 @@
+import { describe, expect, it } from 'vitest';
+import type { Plan, Session, Workout } from '../src/domain/model.ts';
+import { EX, PEOPLE, THEO, makeHarness, type Harness, type Persona } from './helpers.ts';
+
+const WEEK = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
+const weekly = (byDay: Partial<Record<(typeof WEEK)[number], string>>, time?: string) =>
+  WEEK.map((weekday) => ({ weekday, workoutId: byDay[weekday] ?? null, ...(time && byDay[weekday] ? { time } : {}) }));
+
+const abc = async (h: Harness, memberId = 'guilherme') => ({
+  a: await h.simpleWorkout(memberId, 'Treino A', EX.bench),
+  b: await h.simpleWorkout(memberId, 'Treino B', EX.squat),
+  c: await h.simpleWorkout(memberId, 'Treino C', EX.row),
+});
+
+const cyclePlan = (h: Harness, ids: Array<string | null>, memberId = 'guilherme', planId?: string) =>
+  h.ok<{ planId: string }>(PEOPLE.guilherme, 'SetWorkoutPlan', {
+    memberId,
+    ...(planId ? { planId } : {}),
+    plan: { name: 'ABC com folga', model: 'cycle', cycle: ids.map((workoutId) => ({ workoutId })) },
+  }).then((r) => r.planId);
+
+let sessionSeq = 0;
+const quickLog = (h: Harness, workoutId: string, performedAt: string, memberId = 'guilherme', who: Persona = PEOPLE.guilherme) =>
+  h.ok<{ sessionId: string; planPosition: number | null }>(who, 'LogWorkoutSession', {
+    memberId,
+    sessionId: `S-${++sessionSeq}`,
+    workoutId,
+    performedAt,
+    durationMinutes: 50,
+  });
+
+describe('RF-SAU-TREINO-003 Criar treino', () => {
+  it('[RF-SAU-TREINO-003] C01 Treino válido', async () => {
+    const h = await makeHarness();
+    const workoutId = await h.workoutA('guilherme');
+    const workout = h.doc<Workout>('WORKOUT', workoutId);
+    expect(workout).toMatchObject({ memberId: 'guilherme', name: 'Treino A — Peito e tríceps', createdBy: 'guilherme' });
+    expect(workout?.exercises[0]).toMatchObject({ exerciseId: EX.bench, restSeconds: 90 });
+    expect(workout?.exercises[0]?.sets).toEqual(Array.from({ length: 4 }, () => ({ reps: 10, loadKg: 60 })));
+    expect(h.events()).toEqual(['WorkoutCreated']);
+  });
+
+  it('[RF-SAU-TREINO-003] C02 Exercício por duração', async () => {
+    const h = await makeHarness();
+    const { workoutId } = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', {
+      memberId: 'guilherme',
+      name: 'Core',
+      exercises: [{ exerciseId: EX.plank, sets: [{ durationSeconds: 45 }, { durationSeconds: 45 }, { durationSeconds: 45 }] }],
+    });
+    expect(h.doc<Workout>('WORKOUT', workoutId)?.exercises[0]?.sets).toEqual([{ durationSeconds: 45 }, { durationSeconds: 45 }, { durationSeconds: 45 }]);
+    // Sem repetições nem duração a série não tem alvo.
+    expect(await h.refused(PEOPLE.guilherme, 'CreateWorkout', { memberId: 'guilherme', name: 'Core', exercises: [{ exerciseId: EX.plank, sets: [{}] }] })).toBe('set-target-required');
+  });
+
+  it('[RF-SAU-TREINO-003] C03 Treino sem exercícios', async () => {
+    const h = await makeHarness();
+    // O contrato exige ao menos um exercício (minItems 1): recusado antes do domínio, nada é salvo.
+    expect((await h.send(PEOPLE.guilherme, 'CreateWorkout', { memberId: 'guilherme', name: 'Vazio', exercises: [] })).status).toBe(400);
+    expect(h.repo.docs.size).toBe(0);
+  });
+
+  it('[RF-SAU-TREINO-003] C04 Dependente com conta vinculada', async () => {
+    const h = await makeHarness();
+    await h.simpleWorkout('lia', 'Treino da Lia', EX.bench, PEOPLE.lia);
+    expect(await h.refused(PEOPLE.lia, 'CreateWorkout', { memberId: 'marina', name: 'X', exercises: [{ exerciseId: EX.bench, sets: [{ reps: 5 }] }] }, 403)).toBe('dependent-own-data-only');
+    expect(await h.refused(PEOPLE.lia, 'CreateWorkout', { memberId: THEO, name: 'X', exercises: [{ exerciseId: EX.bench, sets: [{ reps: 5 }] }] }, 403)).toBe('dependent-own-data-only');
+  });
+});
+
+describe('RF-SAU-TREINO-004 Editar treino', () => {
+  it('[RF-SAU-TREINO-004] C01 Atualizar carga', async () => {
+    const h = await makeHarness();
+    const workoutId = await h.workoutA('guilherme');
+    await quickLog(h, workoutId, '2026-12-07T18:00:00.000Z');
+    const before = h.doc<Session>('SESSION', `S-${sessionSeq}`);
+    const workout = h.doc<Workout>('WORKOUT', workoutId) as Workout;
+    await h.ok(PEOPLE.guilherme, 'UpdateWorkout', {
+      workoutId,
+      name: workout.name,
+      exercises: workout.exercises.map((e, i) => ({
+        exerciseId: e.exerciseId,
+        sets: i === 0 ? e.sets.map((s) => ({ ...s, loadKg: 62.5 })) : e.sets,
+      })),
+    });
+    expect(h.doc<Workout>('WORKOUT', workoutId)?.exercises[0]?.sets[0]?.loadKg).toBe(62.5);
+    expect(h.doc<Session>('SESSION', `S-${sessionSeq}`)).toEqual(before);
+    expect(h.events().at(-1)).toBe('WorkoutUpdated');
+  });
+});
+
+describe('RF-SAU-TREINO-005 Excluir treino', () => {
+  it('[RF-SAU-TREINO-005] C01 Exclusão', async () => {
+    const h = await makeHarness();
+    const { a, b } = await abc(h);
+    const planId = await h.ok<{ planId: string }>(PEOPLE.guilherme, 'SetWorkoutPlan', {
+      memberId: 'guilherme',
+      plan: { name: 'Semana', model: 'weekly', days: weekly({ mon: a, wed: b }) },
+    }).then((r) => r.planId);
+    await quickLog(h, a, '2026-12-07T18:00:00.000Z');
+    const sessionId = `S-${sessionSeq}`;
+    await h.ok(PEOPLE.guilherme, 'DeleteWorkout', { workoutId: a });
+    expect(h.doc('WORKOUT', a)).toBeUndefined();
+    expect(h.doc<Plan>('PLAN', planId)?.days?.find((d) => d.weekday === 'mon')?.workoutId).toBeNull();
+    expect(h.doc<Session>('SESSION', sessionId)).toMatchObject({ workoutId: a, workoutName: 'Treino A' });
+    expect(h.events().at(-1)).toBe('WorkoutDeleted');
+  });
+});
+
+describe('RF-SAU-TREINO-006 Plano semanal', () => {
+  it('[RF-SAU-TREINO-006] C01 Montar o plano', async () => {
+    const h = await makeHarness();
+    const { a, b, c } = await abc(h);
+    const planId = await h.ok<{ planId: string }>(PEOPLE.guilherme, 'SetWorkoutPlan', {
+      memberId: 'guilherme',
+      plan: { name: 'Semana', model: 'weekly', days: weekly({ mon: a, wed: b, fri: c }) },
+    }).then((r) => r.planId);
+    // A, –, B, –, C, –, –
+    expect(h.doc<Plan>('PLAN', planId)?.days?.map((d) => d.workoutId)).toEqual([a, null, b, null, c, null, null]);
+    expect(h.doc<Plan>('PLAN', planId)).toMatchObject({ model: 'weekly', active: true });
+  });
+
+  it('[RF-SAU-TREINO-006] C02 Próximo treino', async () => {
+    const h = await makeHarness();
+    const { b } = await abc(h);
+    const planId = await h.ok<{ planId: string }>(PEOPLE.guilherme, 'SetWorkoutPlan', {
+      memberId: 'guilherme',
+      plan: { name: 'Semana', model: 'weekly', days: weekly({ wed: b }, '18:00') },
+    }).then((r) => r.planId);
+    // O horário fica no dia do plano; "Próximo treino · amanhã 18:00" é calculado na leitura (query-side).
+    expect(h.doc<Plan>('PLAN', planId)?.days?.find((d) => d.weekday === 'wed')).toEqual({ weekday: 'wed', workoutId: b, time: '18:00' });
+  });
+
+  it('[RF-SAU-TREINO-006] C03 Folga', async () => {
+    const h = await makeHarness();
+    const { a } = await abc(h);
+    const planId = await h.ok<{ planId: string }>(PEOPLE.guilherme, 'SetWorkoutPlan', {
+      memberId: 'guilherme',
+      plan: { name: 'Semana', model: 'weekly', days: weekly({ mon: a }, '07:00') },
+    }).then((r) => r.planId);
+    expect(h.doc<Plan>('PLAN', planId)?.days?.find((d) => d.weekday === 'sun')).toEqual({ weekday: 'sun', workoutId: null, time: null });
+  });
+
+  it('[RF-SAU-TREINO-006] C04 Sem lembrete', async () => {
+    const h = await makeHarness();
+    const { a } = await abc(h);
+    h.repo.outbox.length = 0;
+    await h.ok(PEOPLE.guilherme, 'SetWorkoutPlan', { memberId: 'guilherme', plan: { name: 'Semana', model: 'weekly', days: weekly({ mon: a }, '07:00') } });
+    // Só o fato do plano; nenhum lembrete ou notificação é agendado nesta fase (SAU-P-03).
+    expect(h.events()).toEqual(['WorkoutPlanSet']);
+  });
+});
+
+describe('RF-SAU-TREINO-007 Registrar sessão rápida', () => {
+  it('[RF-SAU-TREINO-007] C01 Registrar sessão', async () => {
+    const h = await makeHarness();
+    const workoutId = await h.workoutA('guilherme');
+    const result = await h.ok<{ sessionId: string; recordedBy: string }>(PEOPLE.guilherme, 'LogWorkoutSession', {
+      memberId: 'guilherme',
+      sessionId: 'S-QUICK',
+      workoutId,
+      performedAt: '2026-12-08T11:00:00.000Z',
+      durationMinutes: 52,
+    });
+    expect(result).toMatchObject({ sessionId: 'S-QUICK', recordedBy: 'guilherme' });
+    expect(h.doc<Session>('SESSION', 'S-QUICK')).toMatchObject({ status: 'completed', mode: 'quick', workoutId, performedAt: '2026-12-08T11:00:00.000Z', durationMinutes: 52 });
+    expect(h.lastEvent()).toMatchObject({ type: 'mfp.health.WorkoutSessionCompleted.v1', data: { mode: 'quick', durationMinutes: 52 } });
+  });
+
+  it('[RF-SAU-TREINO-007] C02 Sessão com ajustes', async () => {
+    const h = await makeHarness();
+    const workoutId = await h.workoutA('guilherme');
+    await h.ok(PEOPLE.guilherme, 'LogWorkoutSession', {
+      memberId: 'guilherme',
+      sessionId: 'S-ADJ',
+      workoutId,
+      performedAt: '2026-12-08T11:00:00.000Z',
+      exercises: [{ exerciseId: EX.bench, sets: [0, 1, 2, 3].map((setIndex) => ({ setIndex, reps: 10, loadKg: 65 })) }],
+    });
+    expect(h.doc<Session>('SESSION', 'S-ADJ')?.exercises[0]?.sets.every((s) => s.loadKg === 65 && s.completedAt)).toBe(true);
+    expect(h.doc<Workout>('WORKOUT', workoutId)?.exercises[0]?.sets[0]?.loadKg).toBe(60);
+    // Corrigir a sessão depois também não mexe no treino.
+    await h.ok(PEOPLE.guilherme, 'UpdateWorkoutSession', {
+      sessionId: 'S-ADJ',
+      exercises: [{ exerciseId: EX.bench, sets: [{ setIndex: 0, reps: 10, loadKg: 67.5 }] }],
+    });
+    expect(h.doc<Session>('SESSION', 'S-ADJ')?.exercises[0]?.sets).toHaveLength(1);
+    expect(h.doc<Workout>('WORKOUT', workoutId)?.exercises[0]?.sets[0]?.loadKg).toBe(60);
+  });
+
+  it('[RF-SAU-TREINO-007] C03 Dependente com conta vinculada', async () => {
+    const h = await makeHarness();
+    const workoutId = await h.simpleWorkout('lia', 'Treino da Lia', EX.bench, PEOPLE.lia);
+    const result = await quickLog(h, workoutId, '2026-12-08T10:00:00.000Z', 'lia', PEOPLE.lia);
+    expect(h.doc<Session>('SESSION', result.sessionId)).toMatchObject({ memberId: 'lia', recordedBy: 'lia' });
+    const marinaWorkout = await h.simpleWorkout('marina', 'Treino M');
+    expect(await h.refused(PEOPLE.lia, 'LogWorkoutSession', { memberId: 'marina', sessionId: 'S-X', workoutId: marinaWorkout, performedAt: '2026-12-08T10:00:00.000Z' }, 403)).toBe('dependent-own-data-only');
+  });
+
+  it('data futura é recusada', async () => {
+    const h = await makeHarness();
+    expect(await h.refused(PEOPLE.guilherme, 'LogWorkoutSession', { memberId: 'guilherme', sessionId: 'S-F', workoutId: null, performedAt: '2026-12-09T12:00:00.000Z' })).toBe('future-date');
+  });
+});
+
+describe('RF-SAU-TREINO-008 Treinos do dependente pelo responsável', () => {
+  it('[RF-SAU-TREINO-008] C01 Responsável', async () => {
+    const h = await makeHarness();
+    const workoutId = await h.simpleWorkout(THEO, 'Treino do Theo');
+    expect(h.doc<Workout>('WORKOUT', workoutId)).toMatchObject({ memberId: THEO, createdBy: 'guilherme' });
+  });
+
+  it('[RF-SAU-TREINO-008] C02 Não responsável', async () => {
+    const h = await makeHarness();
+    const create = { memberId: THEO, name: 'X', exercises: [{ exerciseId: EX.bench, sets: [{ reps: 5 }] }] };
+    expect(await h.refused(PEOPLE.marina, 'CreateWorkout', create, 403)).toBe('guardian-required');
+    const workoutId = await h.simpleWorkout(THEO, 'Treino do Theo');
+    const { memberId: _m, ...update } = create;
+    expect(await h.refused(PEOPLE.marina, 'UpdateWorkout', { workoutId, ...update }, 403)).toBe('guardian-required');
+    expect(await h.refused(PEOPLE.marina, 'DeleteWorkout', { workoutId }, 403)).toBe('guardian-required');
+  });
+});
+
+describe('RF-SAU-TREINO-009 Adultos editam treinos uns dos outros', () => {
+  it('[RF-SAU-TREINO-009] C01 Adulto edita o treino de outro adulto', async () => {
+    const h = await makeHarness();
+    const workoutId = await h.simpleWorkout('marina', 'Treino da Marina', EX.squat, PEOPLE.guilherme);
+    expect(h.doc<Workout>('WORKOUT', workoutId)).toMatchObject({ memberId: 'marina', createdBy: 'guilherme', updatedBy: 'guilherme' });
+    await h.ok(PEOPLE.marina, 'UpdateWorkout', { workoutId, name: 'Treino da Marina 2', exercises: [{ exerciseId: EX.squat, sets: [{ reps: 8 }] }] });
+    expect(h.doc<Workout>('WORKOUT', workoutId)).toMatchObject({ createdBy: 'guilherme', updatedBy: 'marina' });
+  });
+});
+
+describe('RF-SAU-TREINO-010 Plano por estrutura (ciclo)', () => {
+  it('[RF-SAU-TREINO-010] C01 Plano por estrutura com folgas', async () => {
+    const h = await makeHarness();
+    const { a, b, c } = await abc(h);
+    const planId = await cyclePlan(h, [a, b, c, null, a, b, c, null]);
+    const plan = h.doc<Plan>('PLAN', planId) as Plan;
+    expect(plan).toMatchObject({ model: 'cycle', name: 'ABC com folga', days: null, lastPosition: null });
+    expect(plan.cycle).toHaveLength(8);
+    expect(plan.cycle?.filter((p) => p.workoutId !== null)).toHaveLength(6);
+  });
+
+  it('[RF-SAU-TREINO-010] C02 Exemplos de estrutura', async () => {
+    const h = await makeHarness();
+    const { a, b, c } = await abc(h);
+    const d = await h.simpleWorkout('guilherme', 'Treino D', EX.curl);
+    // Estruturas de exemplo: ABC, ABCD, AB com folgas; todas são ciclos de treinos e folgas.
+    for (const structure of [[a, b, c], [a, b, c, d, null], [a, null, b, null]]) {
+      const planId = await cyclePlan(h, structure);
+      expect(h.doc<Plan>('PLAN', planId)?.cycle?.map((p) => p.workoutId)).toEqual(structure);
+    }
+    expect(await h.refused(PEOPLE.guilherme, 'SetWorkoutPlan', { memberId: 'guilherme', plan: { name: 'Só folga', model: 'cycle', cycle: [{ workoutId: null }] } })).toBe('plan-without-workouts');
+  });
+
+  it.each([
+    ['A B C folga A B C folga', 8],
+    ['A B C D folga A B C D folga', 10],
+    ['A B C D E', 5],
+  ])('[RF-SAU-TREINO-010] C03 ciclo de <tamanho> dias: %s -> %i posições', async (structure, size) => {
+    const h = await makeHarness();
+    const ids: Record<string, string> = {};
+    for (const letter of ['A', 'B', 'C', 'D', 'E']) ids[letter] = await h.simpleWorkout('guilherme', `Treino ${letter}`);
+    const planId = await cyclePlan(h, structure.split(' ').map((t) => (t === 'folga' ? null : (ids[t] as string))));
+    expect(h.doc<Plan>('PLAN', planId)?.cycle).toHaveLength(size);
+  });
+
+  it('[RF-SAU-TREINO-010] C04 Próximo treino pula a folga', async () => {
+    const h = await makeHarness();
+    const { a, b, c } = await abc(h);
+    const planId = await cyclePlan(h, [a, b, c, null, a, b, c, null]);
+    await quickLog(h, a, '2026-12-05T10:00:00.000Z');
+    await quickLog(h, b, '2026-12-06T10:00:00.000Z');
+    const third = await quickLog(h, c, '2026-12-07T10:00:00.000Z');
+    expect(third.planPosition).toBe(2); // posição 3 (base 1)
+    expect(h.doc<Plan>('PLAN', planId)?.lastPosition).toBe(2);
+    // Posição 4 é folga; a próxima sessão do Treino A cumpre a posição 5, não a 1.
+    const next = await quickLog(h, a, '2026-12-08T10:00:00.000Z');
+    expect(next.planPosition).toBe(4);
+  });
+
+  it('[RF-SAU-TREINO-010] C05 Dias livres', async () => {
+    const h = await makeHarness();
+    const { a, b, c } = await abc(h);
+    const planId = await cyclePlan(h, [a, b, c, null]);
+    await quickLog(h, a, '2026-12-05T10:00:00.000Z');
+    // Três dias depois o plano continua em B: o tempo passado não pula posições.
+    expect(h.doc<Plan>('PLAN', planId)?.lastPosition).toBe(0);
+    expect((await quickLog(h, b, '2026-12-08T10:00:00.000Z')).planPosition).toBe(1);
+  });
+
+  it('[RF-SAU-TREINO-010] C06 Volta ao início', async () => {
+    const h = await makeHarness();
+    const { a, b, c } = await abc(h);
+    await cyclePlan(h, [a, b, c, null]);
+    await quickLog(h, a, '2026-12-01T10:00:00.000Z');
+    await quickLog(h, b, '2026-12-02T10:00:00.000Z');
+    expect((await quickLog(h, c, '2026-12-03T10:00:00.000Z')).planPosition).toBe(2);
+    expect((await quickLog(h, a, '2026-12-05T10:00:00.000Z')).planPosition).toBe(0);
+  });
+
+  it('[RF-SAU-TREINO-010] C07 Reordenar o ciclo', async () => {
+    const h = await makeHarness();
+    const { a, b, c } = await abc(h);
+    const planId = await cyclePlan(h, [a, b, c, null]);
+    const done = await quickLog(h, a, '2026-12-05T10:00:00.000Z');
+    const before = h.doc<Session>('SESSION', done.sessionId);
+    await cyclePlan(h, [a, null, b, c], 'guilherme', planId);
+    expect(h.doc<Plan>('PLAN', planId)?.cycle?.map((p) => p.workoutId)).toEqual([a, null, b, c]);
+    expect(h.doc<Session>('SESSION', done.sessionId)).toEqual(before);
+  });
+
+  it('[RF-SAU-TREINO-010] C08 Trocar o modelo do plano', async () => {
+    const h = await makeHarness();
+    const { a, b, c } = await abc(h);
+    const planId = await cyclePlan(h, [a, b, c, null]);
+    // Mudar para semanal exige atribuir cada treino a um dia.
+    expect(await h.refused(PEOPLE.guilherme, 'SetWorkoutPlan', { memberId: 'guilherme', planId, plan: { name: 'ABC', model: 'weekly' } })).toBe('plan-days-invalid');
+    await h.ok(PEOPLE.guilherme, 'SetWorkoutPlan', { memberId: 'guilherme', planId, plan: { name: 'ABC', model: 'weekly', days: weekly({ mon: a, wed: b, fri: c }) } });
+    expect(h.doc<Plan>('PLAN', planId)).toMatchObject({ model: 'weekly', cycle: null, active: true });
+    for (const id of [a, b, c]) expect(h.doc('WORKOUT', id)).toBeDefined();
+  });
+
+  it('um novo plano desativa o anterior (um ativo por membro)', async () => {
+    const h = await makeHarness();
+    const { a } = await abc(h);
+    const first = await cyclePlan(h, [a]);
+    const second = await cyclePlan(h, [a, null]);
+    expect(h.doc<Plan>('PLAN', first)?.active).toBe(false);
+    expect(h.doc<Plan>('PLAN', second)?.active).toBe(true);
+    expect(h.lastEvent()?.data).toMatchObject({ deactivatedPlanId: first });
+  });
+});
+
+describe('RF-SAU-TREINO-011 Alvo por série', () => {
+  const row = (sets: object[]) => ({ memberId: 'guilherme', name: 'Costas', exercises: [{ exerciseId: EX.row, sets }] });
+
+  it('[RF-SAU-TREINO-011] C01 Séries diferentes', async () => {
+    const h = await makeHarness();
+    const { workoutId } = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', row([13, 9, 11, 11].map((reps) => ({ reps, loadKg: 40 }))));
+    expect(h.doc<Workout>('WORKOUT', workoutId)?.exercises[0]?.sets.map((s) => s.reps)).toEqual([13, 9, 11, 11]);
+  });
+
+  it('[RF-SAU-TREINO-011] C02 Séries iguais', async () => {
+    const h = await makeHarness();
+    const { workoutId } = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', row([0, 1, 2].map(() => ({ reps: 12, loadKg: 14 }))));
+    expect(h.doc<Workout>('WORKOUT', workoutId)?.exercises[0]?.sets).toEqual([0, 1, 2].map(() => ({ reps: 12, loadKg: 14 })));
+  });
+
+  it('[RF-SAU-TREINO-011] C03 Ajuste em lote', async () => {
+    const h = await makeHarness();
+    const { workoutId } = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', row([0, 1, 2].map(() => ({ reps: 12, loadKg: 14 }))));
+    // "Aplicar às séries seguintes" é montado no cliente; o service guarda o alvo de cada série recebido.
+    const { memberId: _m, ...update } = row([0, 1, 2].map(() => ({ reps: 12, loadKg: 16 })));
+    await h.ok(PEOPLE.guilherme, 'UpdateWorkout', { workoutId, ...update });
+    expect(h.doc<Workout>('WORKOUT', workoutId)?.exercises[0]?.sets.map((s) => s.loadKg)).toEqual([16, 16, 16]);
+  });
+});
+
+describe('RF-SAU-TREINO-012 Reordenar exercícios', () => {
+  const ex = (exerciseId: string, supersetGroup: number | null = null) => ({ exerciseId, sets: [{ reps: 10 }], supersetGroup });
+
+  it('[RF-SAU-TREINO-012] C01 Arrastar', async () => {
+    const h = await makeHarness();
+    const { workoutId } = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', { memberId: 'guilherme', name: 'Costas', exercises: [ex('crunch'), ex(EX.pullUp)] });
+    await h.ok(PEOPLE.guilherme, 'UpdateWorkout', { workoutId, name: 'Costas', exercises: [ex(EX.pullUp), ex('crunch')] });
+    const workout = h.doc<Workout>('WORKOUT', workoutId) as Workout;
+    expect(workout.exercises.map((e) => e.exerciseId)).toEqual([EX.pullUp, 'crunch']);
+    expect(workout.exercises.map((e) => e.sets)).toEqual([[{ reps: 10 }], [{ reps: 10 }]]);
+  });
+
+  it('[RF-SAU-TREINO-012] C02 Reordenar sem arrastar (acessibilidade)', async () => {
+    const h = await makeHarness();
+    const { workoutId } = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', { memberId: 'guilherme', name: 'Costas', exercises: [ex('crunch'), ex(EX.pullUp), ex(EX.row)] });
+    // "Mover para baixo" no primeiro: o mesmo UpdateWorkout com a nova ordem.
+    await h.ok(PEOPLE.guilherme, 'UpdateWorkout', { workoutId, name: 'Costas', exercises: [ex(EX.pullUp), ex('crunch'), ex(EX.row)] });
+    expect(h.doc<Workout>('WORKOUT', workoutId)?.exercises.map((e) => e.exerciseId)).toEqual([EX.pullUp, 'crunch', EX.row]);
+  });
+
+  it('[RF-SAU-TREINO-012] C03 Superset se move junto', async () => {
+    const h = await makeHarness();
+    const { workoutId } = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', {
+      memberId: 'guilherme',
+      name: 'Braços',
+      exercises: [ex(EX.bench), ex(EX.curl, 1), ex(EX.pushdown, 1)],
+    });
+    await h.ok(PEOPLE.guilherme, 'UpdateWorkout', { workoutId, name: 'Braços', exercises: [ex(EX.curl, 1), ex(EX.pushdown, 1), ex(EX.bench)] });
+    expect(h.doc<Workout>('WORKOUT', workoutId)?.exercises.map((e) => [e.exerciseId, e.supersetGroup])).toEqual([[EX.curl, 1], [EX.pushdown, 1], [EX.bench, null]]);
+    // Separar o grupo é recusado: um superset fica sempre junto.
+    expect(await h.refused(PEOPLE.guilherme, 'UpdateWorkout', { workoutId, name: 'Braços', exercises: [ex(EX.curl, 1), ex(EX.bench), ex(EX.pushdown, 1)] })).toBe('superset-not-consecutive');
+  });
+});
+
+describe('RF-SAU-TREINO-013 Superset', () => {
+  const arms = (curlGroup: number | null, pushdownGroup: number | null) => ({
+    memberId: 'guilherme',
+    name: 'Braços',
+    exercises: [
+      { exerciseId: EX.curl, sets: [{ reps: 10, loadKg: 30 }], restSeconds: 60, supersetGroup: curlGroup },
+      { exerciseId: EX.pushdown, sets: [{ reps: 12, loadKg: 20 }], restSeconds: 90, supersetGroup: pushdownGroup },
+    ],
+  });
+
+  it('[RF-SAU-TREINO-013] C01 Criar superset', async () => {
+    const h = await makeHarness();
+    const { workoutId } = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', arms(7, 7));
+    // O grupo é renumerado a partir de 1.
+    expect(h.doc<Workout>('WORKOUT', workoutId)?.exercises.map((e) => e.supersetGroup)).toEqual([1, 1]);
+    expect(await h.refused(PEOPLE.guilherme, 'CreateWorkout', arms(1, null))).toBe('superset-size');
+  });
+
+  it('[RF-SAU-TREINO-013] C02 Desfazer superset', async () => {
+    const h = await makeHarness();
+    const { workoutId } = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', arms(1, 1));
+    const { memberId: _m, ...update } = arms(null, null);
+    await h.ok(PEOPLE.guilherme, 'UpdateWorkout', { workoutId, ...update });
+    expect(h.doc<Workout>('WORKOUT', workoutId)?.exercises.map((e) => [e.exerciseId, e.supersetGroup])).toEqual([[EX.curl, null], [EX.pushdown, null]]);
+  });
+
+  it('[RF-SAU-TREINO-013] C03 Descanso do superset', async () => {
+    const h = await makeHarness();
+    const { workoutId } = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', arms(1, 1));
+    await h.ok(PEOPLE.guilherme, 'StartWorkoutSession', { memberId: 'guilherme', sessionId: 'S-SS', workoutId });
+    const curl = await h.ok<{ restSeconds: number }>(PEOPLE.guilherme, 'LogWorkoutSet', { sessionId: 'S-SS', exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 30 });
+    const pushdown = await h.ok<{ restSeconds: number }>(PEOPLE.guilherme, 'LogWorkoutSet', { sessionId: 'S-SS', exerciseIndex: 1, setIndex: 0, reps: 12, loadKg: 20 });
+    expect(curl.restSeconds).toBe(0);
+    expect(pushdown.restSeconds).toBe(150); // 1:00 + 1:30
+  });
+});
+
+describe('RF-SAU-TREINO-014 Trocar exercício do treino', () => {
+  it('[RF-SAU-TREINO-014] C01 Sugestões de troca', async () => {
+    const h = await makeHarness();
+    const workoutId = await h.simpleWorkout('guilherme', 'Costas', EX.row);
+    // A lista de sugestões vem de QRY-SearchExercises (similarTo, query-side); trocar por qualquer exercício da biblioteca é aceito.
+    await h.ok(PEOPLE.guilherme, 'UpdateWorkout', { workoutId, name: 'Costas', exercises: [{ exerciseId: 'lat-pulldown', sets: [{ reps: 10 }] }] });
+    expect(await h.refused(PEOPLE.guilherme, 'UpdateWorkout', { workoutId, name: 'Costas', exercises: [{ exerciseId: 'nao-existe', sets: [{ reps: 10 }] }] })).toBe('exercise-not-found');
+  });
+
+  it('[RF-SAU-TREINO-014] C02 Troca mantém as séries', async () => {
+    const h = await makeHarness();
+    const { workoutId } = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', {
+      memberId: 'guilherme',
+      name: 'Costas',
+      exercises: [{ exerciseId: EX.row, sets: [0, 1, 2, 3].map(() => ({ reps: 10, loadKg: 40 })), restSeconds: 120 }],
+    });
+    // O cliente envia o novo exercício com as mesmas séries e repetições e sem carga (equipamento mudou).
+    await h.ok(PEOPLE.guilherme, 'UpdateWorkout', {
+      workoutId,
+      name: 'Costas',
+      exercises: [{ exerciseId: EX.oneArmRow, sets: [0, 1, 2, 3].map(() => ({ reps: 10 })), restSeconds: 120 }],
+    });
+    expect(h.doc<Workout>('WORKOUT', workoutId)?.exercises[0]).toEqual({ exerciseId: EX.oneArmRow, sets: [0, 1, 2, 3].map(() => ({ reps: 10 })), restSeconds: 120, supersetGroup: null });
+  });
+});
+
+describe('RF-SAU-TREINO-015 Descanso e duração estimada', () => {
+  it('[RF-SAU-TREINO-015] C01 Descanso padrão', async () => {
+    const h = await makeHarness();
+    const { workoutId } = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', {
+      memberId: 'guilherme',
+      name: 'A',
+      exercises: [{ exerciseId: EX.bench, sets: [{ reps: 10 }] }, { exerciseId: EX.row, sets: [{ reps: 10 }], restSeconds: 45 }],
+    });
+    expect(h.doc<Workout>('WORKOUT', workoutId)?.exercises.map((e) => e.restSeconds)).toEqual([90, 45]);
+  });
+
+  it('[RF-SAU-TREINO-015] C02 Duração estimada', async () => {
+    const h = await makeHarness();
+    const ids = ['barbell-bench-press', 'incline-dumbbell-press', 'cable-crossover', 'triceps-rope-pushdown', 'overhead-dumbbell-triceps-extension', 'bench-dip', 'plank'];
+    const { workoutId } = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', {
+      memberId: 'guilherme',
+      name: 'Peito',
+      exercises: ids.map((exerciseId) => ({ exerciseId, sets: [0, 1, 2].map(() => (exerciseId === 'plank' ? { durationSeconds: 45 } : { reps: 10 })) })),
+    });
+    // Sem duração informada, a lista calcula na leitura (query-side, RN-SAU-TREINO-015); o treino guarda o necessário.
+    const workout = h.doc<Workout>('WORKOUT', workoutId) as Workout;
+    expect(workout.estimatedMinutes).toBeNull();
+    expect(workout.exercises).toHaveLength(7);
+    expect(workout.exercises.every((e) => e.sets.length === 3 && e.restSeconds === 90)).toBe(true);
+  });
+});
+
+describe('RF-SAU-TREINO-016 Copiar treino ou plano', () => {
+  const strengthPlan = async (h: Harness) => {
+    const ids = [];
+    for (const name of ['Empurrar', 'Puxar', 'Pernas', 'Ombros', 'Braços']) ids.push(await h.workoutA('guilherme').then(async (id) => {
+      const w = h.doc<Workout>('WORKOUT', id) as Workout;
+      await h.ok(PEOPLE.guilherme, 'UpdateWorkout', { workoutId: id, name, exercises: w.exercises.map(({ exerciseId, sets }) => ({ exerciseId, sets })) });
+      return id;
+    }));
+    const planId = await h.ok<{ planId: string }>(PEOPLE.guilherme, 'SetWorkoutPlan', {
+      memberId: 'guilherme',
+      plan: { name: 'Força em 5 dias', model: 'cycle', cycle: [...ids.map((workoutId) => ({ workoutId })), { workoutId: null }, { workoutId: null }] },
+    }).then((r) => r.planId);
+    return { ids, planId };
+  };
+
+  it('[RF-SAU-TREINO-016] C01 Copiar para outro adulto', async () => {
+    const h = await makeHarness();
+    const { ids, planId } = await strengthPlan(h);
+    await quickLog(h, ids[0] as string, '2026-12-07T10:00:00.000Z');
+    const result = await h.ok<{ createdIds: string[] }>(PEOPLE.guilherme, 'CopyWorkout', { scope: 'plan', sourceId: planId, targetMemberId: 'marina' });
+    expect(result.createdIds).toHaveLength(6);
+    const copies = [...h.repo.docs.values()].filter((d) => d.memberId === 'marina');
+    expect(copies.filter((d) => d.kind === 'WORKOUT')).toHaveLength(5);
+    expect(copies.filter((d) => d.kind === 'SESSION')).toHaveLength(0);
+    const plan = copies.find((d): d is Plan => d.kind === 'PLAN') as Plan;
+    expect(plan).toMatchObject({ name: 'Força em 5 dias', active: true, copiedFrom: planId, lastPosition: null });
+    expect(plan.cycle?.every((p) => p.workoutId === null || h.doc<Workout>('WORKOUT', p.workoutId)?.memberId === 'marina')).toBe(true);
+    expect(copies.filter((d): d is Workout => d.kind === 'WORKOUT').every((w) => w.copiedFromMemberId === 'guilherme')).toBe(true);
+    expect(h.lastEvent()).toMatchObject({ type: 'mfp.health.WorkoutCopied.v1', data: { sourceMemberId: 'guilherme', targetMemberId: 'marina' } });
+  });
+
+  it('[RF-SAU-TREINO-016] C02 Copiar para um dependente', async () => {
+    const h = await makeHarness();
+    const workoutId = await h.workoutA('guilherme');
+    const { createdIds } = await h.ok<{ createdIds: string[] }>(PEOPLE.guilherme, 'CopyWorkout', { scope: 'workout', sourceId: workoutId, targetMemberId: THEO });
+    const copy = h.doc<Workout>('WORKOUT', createdIds[0] as string) as Workout;
+    expect(copy.memberId).toBe(THEO);
+    expect(copy.exercises.flatMap((e) => e.sets).every((s) => s.loadKg === undefined && s.reps !== undefined)).toBe(true);
+  });
+
+  it('[RF-SAU-TREINO-016] C03 Cópia independente', async () => {
+    const h = await makeHarness();
+    const workoutId = await h.workoutA('guilherme');
+    const { createdIds } = await h.ok<{ createdIds: string[] }>(PEOPLE.guilherme, 'CopyWorkout', { scope: 'workout', sourceId: workoutId, targetMemberId: 'marina' });
+    const before = h.doc<Workout>('WORKOUT', createdIds[0] as string);
+    await h.ok(PEOPLE.guilherme, 'UpdateWorkout', { workoutId, name: 'Mudou', exercises: [{ exerciseId: EX.squat, sets: [{ reps: 5, loadKg: 100 }] }] });
+    expect(h.doc<Workout>('WORKOUT', createdIds[0] as string)).toEqual(before);
+  });
+
+  it('[RF-SAU-TREINO-016] C04 Sem permissão', async () => {
+    const h = await makeHarness();
+    const own = await h.simpleWorkout('lia', 'Treino da Lia', EX.bench, PEOPLE.lia);
+    expect(await h.refused(PEOPLE.lia, 'CopyWorkout', { scope: 'workout', sourceId: own, targetMemberId: 'marina' }, 403)).toBe('dependent-own-data-only');
+    await h.ok(PEOPLE.lia, 'CopyWorkout', { scope: 'workout', sourceId: own, targetMemberId: 'lia' });
+    const theirs = await h.simpleWorkout('guilherme', 'Treino G');
+    expect(await h.refused(PEOPLE.lia, 'CopyWorkout', { scope: 'workout', sourceId: theirs, targetMemberId: 'lia' }, 403)).toBe('dependent-own-data-only');
+    // Adulto que não é responsável não copia para o dependente.
+    expect(await h.refused(PEOPLE.marina, 'CopyWorkout', { scope: 'workout', sourceId: theirs, targetMemberId: THEO }, 403)).toBe('guardian-required');
+  });
+});
