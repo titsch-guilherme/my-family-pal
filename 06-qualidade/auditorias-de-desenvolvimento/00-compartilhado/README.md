@@ -1,0 +1,16 @@
+---
+id: AUD-DEV-00-compartilhado
+status: gerado
+deriva_de: [06-qualidade/auditorias-de-desenvolvimento/README.md, 06-qualidade/validacoes/00-compartilhado, 11-especificacoes/00-compartilhado]
+atualizado: 2026-12-11
+---
+
+# Auditoria de desenvolvimento — 00-compartilhado
+
+Gerado por `auditoria_dev.py auditar 00-compartilhado` (não edite à mão). Processo e critérios: [`06-qualidade/auditorias-de-desenvolvimento`](../README.md).
+
+| Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
+|---|---|---|---|---|---|
+| 2026-12-11 | `d22139a7` | 0/15 | 0/67 | 7 | [2026-12-11-auditoria-dev.html](2026-12-11-auditoria-dev.html) |
+
+Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), `historico.json`. Mídias e XML de testes ficam em `_local/` (fora do git; ADR-0043).

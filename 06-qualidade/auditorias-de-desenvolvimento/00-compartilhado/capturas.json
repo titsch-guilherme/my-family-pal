@@ -1,0 +1,147 @@
+{
+  "modulo": "00-compartilhado",
+  "capturas": [
+    {
+      "arquivo": "web-nav-barra-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Familia",
+      "estado": "admin",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
+      "roteiro": "nav-barra",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 28456)",
+      "sha": "d22139a7",
+      "capturado_em": "2026-12-11T21:35:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-gaveta-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Familia",
+      "estado": "admin",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Gaveta em tela larga",
+      "roteiro": "nav-gaveta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 28456)",
+      "sha": "d22139a7",
+      "capturado_em": "2026-12-11T21:35:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-gaveta-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Familia",
+      "estado": "admin",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Gaveta em tela larga",
+      "roteiro": "nav-gaveta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 28456)",
+      "sha": "d22139a7",
+      "capturado_em": "2026-12-11T21:35:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-rail-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Familia",
+      "estado": "admin",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Rail na largura média (foldable, tablet em retrato)",
+      "roteiro": "nav-rail",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 28456)",
+      "sha": "d22139a7",
+      "capturado_em": "2026-12-11T21:35:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-tela-interna-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-APP-NAV-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tela interna no celular: sem a barra de navegação",
+      "roteiro": "nav-tela-interna",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 28456)",
+      "sha": "d22139a7",
+      "capturado_em": "2026-12-11T21:35:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-personalizar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "PersonalizarNavegacao",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
+      "roteiro": "nav-personalizar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 28456)",
+      "sha": "d22139a7",
+      "capturado_em": "2026-12-11T21:35:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-personalizar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "PersonalizarNavegacao",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
+      "roteiro": "nav-personalizar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 28456)",
+      "sha": "d22139a7",
+      "capturado_em": "2026-12-11T21:35:25",
+      "origem": "playwright"
+    }
+  ],
+  "atualizado": "2026-12-11T21:35:25"
+}

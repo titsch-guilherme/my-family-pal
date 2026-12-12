@@ -1,0 +1,137 @@
+{
+  "descricao": "O que capturar para provar visualmente a navegação principal (00-compartilhado). Mesmo formato do roteiro do módulo 01. A navegação aparece sobre a tela Família (módulo 01), a única área com conteúdo nos três apps; a tela de personalizar a navegação (RF-APP-NAV-010) não tem protótipo aprovado.",
+  "capturas": [
+    {
+      "id": "nav-barra",
+      "tela": "Familia",
+      "estado": "admin",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Aba Família, logado como administrador, em celular"
+    },
+    {
+      "id": "nav-rail",
+      "tela": "Familia",
+      "estado": "admin",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "descricao": "Rail na largura média (foldable, tablet em retrato)",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "medium"
+        ]
+      },
+      "como_chegar": "Aba Família em tablet ou foldable aberto"
+    },
+    {
+      "id": "nav-gaveta",
+      "tela": "Familia",
+      "estado": "admin",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "descricao": "Gaveta em tela larga",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Família em tablet na horizontal ou desktop",
+      "design_por_tamanho": {
+        "expanded": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "nenhum"
+        },
+        "large": {
+          "tela": "FamiliaAdaptativa",
+          "estado": "nenhum",
+          "navegacao": {
+            "prototipo": 80,
+            "implementacao": 320
+          }
+        }
+      }
+    },
+    {
+      "id": "nav-tela-interna",
+      "tela": "PerfilAdulto",
+      "estado": "adminVeMembro",
+      "rfs": [
+        "RF-APP-NAV-005"
+      ],
+      "criterios": [],
+      "descricao": "Tela interna no celular: sem a barra de navegação",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família → tocar num adulto"
+    },
+    {
+      "id": "nav-personalizar",
+      "tela": "PersonalizarNavegacao",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "settings/navigation",
+        "tamanhos": [
+          "compact",
+          "expanded"
+        ]
+      },
+      "como_chegar": "Mais → Personalizar navegação (ou toque longo na barra)"
+    }
+  ]
+}
