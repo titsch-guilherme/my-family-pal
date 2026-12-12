@@ -350,7 +350,7 @@ export function AssessmentResultPage() {
       <div className="mfp-goals-form mfp-goals-opt">
         {estimate ? (
           <div className="mfp-goals-result" role="status">
-            <p className="mfp-text-overline">{t.assessment.resultLabel(measureName(BODY_FAT))}</p>
+            <p className="mfp-text-overline">{t.assessment.resultLabel(measureName(BODY_FAT).replace(/\s*\(%\)$/, ''))}</p>
             <p className="mfp-goals-result__value">{formatValue(estimate.value, estimate.unit)}</p>
             <p className="mfp-text-body-sm" style={{ marginTop: 4 }}>
               {t.assessment.resultNote(sites)}

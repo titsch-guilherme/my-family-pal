@@ -24,7 +24,7 @@ import {
   type ProgressEntry,
 } from '../../../domain/health.ts';
 import { BODY_FAT, BODY_WEIGHT, activeMeasures, groupName, measureById, unitSymbol } from '../../../domain/measures.ts';
-import { ChevronIcon, GoalProgress, HealthHeader, HealthTopBar, LoadState, SeriesChart, TrashIcon, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
+import { ChartIcon, ChevronIcon, GoalProgress, HealthHeader, HealthTopBar, LoadState, SeriesChart, TrashIcon, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
 import { formatDate, formatDelta, formatValue, howToOf, inputNumber, lowerFirst, measureName, subjectName } from './format.ts';
 import { DeleteGoalDialog, GoalActionsSheet } from './GoalsPage.tsx';
 import { useCommand, useGoal, useHistory, useHousehold, useMeasuresOverview } from './state.ts';
@@ -514,6 +514,7 @@ export function MeasurePage() {
   const suggest =
     !goal && !dismissed && history.data.items.length > 0 && measureId !== BODY_FAT ? (
       <Banner
+        icon={<ChartIcon />}
         actions={
           <div style={{ display: 'flex', gap: 8 }}>
             <Link to={`${routes.goals.root()}/new?${new URLSearchParams({ ...(forMember ? { member: member.memberId } : {}), measure: measureId }).toString()}`} className="mfp-button mfp-button--outline mfp-button--sm">

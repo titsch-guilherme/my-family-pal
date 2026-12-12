@@ -5,7 +5,7 @@
 .mfp-goals-body > * { flex-shrink: 0; }
 .mfp-goals-sections { width: 100%; }
 .mfp-goals-sections .mfp-segmented__item, .mfp-goals-tabs .mfp-segmented__item { flex: 1; text-align: center; text-decoration: none; }
-.mfp-goals-members { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
+.mfp-goals-members { display: flex; flex-shrink: 0; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
 .mfp-goals-members .mfp-chip { text-decoration: none; }
 .mfp-goals-members .mfp-avatar { width: 22px; height: 22px; font-size: 11px; }
 .mfp-goals-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-3); }
