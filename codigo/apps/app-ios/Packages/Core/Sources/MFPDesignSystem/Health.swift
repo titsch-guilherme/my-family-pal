@@ -1,0 +1,587 @@
+import SwiftUI
+
+// Componentes do design system usados pelas telas de Saúde (módulo 03): Chip, StepProgress, SetRow, RestTimer,
+// MuscleMap e MuscleLegend, StatGroup, ProgressChart, a Sheet `contained` e o campo de busca. Medidas do CSS aprovado
+// (05-design/design-system/componentes/mfp-components.css) e das specs 11-especificacoes/00-design-system/<C>/app-ios.md.
+// O SegmentedControl é o `MfpSectionNav` (Navigation.swift). Os textos chegam prontos de quem usa (sem texto fixo aqui).
+
+/// Ícone de traço do protótipo (viewBox 24, `stroke-linecap/linejoin: round`), no tamanho pedido.
+public struct MfpStrokeIcon: View {
+    let path: String
+    let size: CGFloat
+    let lineWidth: CGFloat
+    public init(_ path: String, size: CGFloat = 24, lineWidth: CGFloat = 2) { self.path = path; self.size = size; self.lineWidth = lineWidth }
+    public var body: some View {
+        SVGPathShape(path)
+            .stroke(style: StrokeStyle(lineWidth: lineWidth * 24 / size, lineCap: .round, lineJoin: .round))
+            .frame(width: 24, height: 24)
+            .scaleEffect(size / 24)
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
+    }
+}
+
+// MARK: - Chip
+
+/// `mfp-chip`: pílula de 40 pt (alvo de 48), borda 1.5 `border-strong`, 14 pt 500; marcada em `action-secondary` com
+/// borda `action-primary` e o check de 16 pt (ou o conteúdo à esquerda, como o avatar do membro).
+public struct MfpChip<Leading: View>: View {
+    let label: String
+    let selected: Bool
+    let leading: Leading
+    let action: () -> Void
+    public init(_ label: String, selected: Bool = false, action: @escaping () -> Void, @ViewBuilder leading: () -> Leading) {
+        self.label = label; self.selected = selected; self.action = action; self.leading = leading()
+    }
+    public var body: some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                if selected && Leading.self == EmptyView.self { MfpStrokeIcon(MfpGlyph.check, size: 16, lineWidth: 2.5) }
+                leading
+                Text(label).font(MfpFont.sans(14, .subheadline, selected ? .bold : .medium)).lineLimit(1)
+            }
+            .foregroundStyle(selected ? MfpColor.actionSecondaryFg : MfpColor.textPrimary)
+            .padding(.horizontal, MfpSpace.s4)
+            .frame(minHeight: 40)
+            .background {
+                Capsule().fill(selected ? MfpColor.actionSecondaryBg : MfpColor.bgSurface)
+                    .overlay { Capsule().strokeBorder(selected ? MfpColor.actionPrimaryBg : MfpColor.borderStrong, lineWidth: 1.5) }
+            }
+            .fixedSize()
+            .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? [.isSelected, .isButton] : .isButton)
+    }
+}
+
+public extension MfpChip where Leading == EmptyView {
+    init(_ label: String, selected: Bool = false, action: @escaping () -> Void) {
+        self.init(label, selected: selected, action: action) { EmptyView() }
+    }
+}
+
+/// Avatar de 22 pt dentro do chip de membro (tom do `MfpAvatar`).
+public struct MfpMiniAvatar: View {
+    let name: String
+    let tone: Int
+    public init(_ name: String, tone: Int) { self.name = name; self.tone = tone }
+    public var body: some View {
+        let i = (max(tone, 1) - 1) % 4
+        Text(MfpAvatar.initial(name))
+            .font(MfpFont.sans(11, .caption2, .bold))
+            .foregroundStyle([MfpColor.avatar1Fg, MfpColor.avatar2Fg, MfpColor.avatar3Fg, MfpColor.avatar4Fg][i])
+            .frame(width: 22, height: 22)
+            .background([MfpColor.avatar1Bg, MfpColor.avatar2Bg, MfpColor.avatar3Bg, MfpColor.avatar4Bg][i], in: .circle)
+            .accessibilityHidden(true)
+    }
+}
+
+// MARK: - Sheet contained e busca
+
+/// `mfp-sheet--contained`: folha desenhada sobre a tela com o véu, alça de 4 × 36 e cantos de 28 pt em cima; até 560
+/// pt de largura a partir de `medium`.
+public struct MfpContainedSheet<Content: View>: View {
+    let title: String?
+    let onDismiss: () -> Void
+    let content: Content
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    public init(_ title: String?, onDismiss: @escaping () -> Void, @ViewBuilder content: () -> Content) {
+        self.title = title; self.onDismiss = onDismiss; self.content = content()
+    }
+    public var body: some View {
+        ZStack(alignment: .bottom) {
+            MfpColor.scrim.ignoresSafeArea().onTapGesture(perform: onDismiss).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 0) {
+                Capsule().fill(MfpColor.borderStrong).frame(width: 36, height: 4).frame(maxWidth: .infinity).padding(.top, 8)
+                if let title {
+                    Text(title).font(MfpFont.serif(22, .title2)).foregroundStyle(MfpColor.textPrimary)
+                        .padding(.horizontal, MfpSpace.s6).padding(.top, MfpSpace.s4).padding(.bottom, MfpSpace.s2)
+                        .accessibilityAddTraits(.isHeader)
+                }
+                content
+            }
+            .padding(.bottom, MfpSpace.s6)
+            .frame(maxWidth: sizeClass == .regular ? 560 : .infinity, alignment: .leading)
+            .background(MfpColor.bgSurfaceRaised, in: UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28))
+            .accessibilityAddTraits(.isModal)
+        }
+        .transition(.move(edge: .bottom))
+    }
+}
+
+/// Item de ação de uma folha: ícone de 24, título 16/500, meta 14 (56 pt; 64 com meta).
+public struct MfpSheetRow: View {
+    let glyph: String
+    let title: String
+    let meta: String?
+    let danger: Bool
+    let action: () -> Void
+    public init(glyph: String, title: String, meta: String? = nil, danger: Bool = false, action: @escaping () -> Void) {
+        self.glyph = glyph; self.title = title; self.meta = meta; self.danger = danger; self.action = action
+    }
+    public var body: some View {
+        Button(action: action) {
+            HStack(spacing: MfpSpace.s4) {
+                MfpStrokeIcon(glyph).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textSecondary)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(MfpFont.sans(16, .body, .medium)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary)
+                    if let meta { Text(meta).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary) }
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, MfpSpace.s6)
+            .frame(minHeight: meta == nil ? 56 : 64)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// `mfp-field--leading` com o rótulo só para leitores de tela (busca).
+public struct MfpSearchField: View {
+    let label: String
+    @Binding var text: String
+    let placeholder: String
+    @FocusState private var focused: Bool
+    public init(_ label: String, text: Binding<String>, placeholder: String) { self.label = label; _text = text; self.placeholder = placeholder }
+    public var body: some View {
+        HStack(spacing: MfpSpace.s2) {
+            MfpStrokeIcon(MfpGlyph.search, size: 20).foregroundStyle(MfpColor.textSecondary)
+            TextField("", text: $text, prompt: Text(placeholder))
+                .font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
+                .focused($focused)
+                .submitLabel(.search)
+                .accessibilityLabel(label)
+        }
+        .padding(.horizontal, 14)
+        .frame(minHeight: 48)
+        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
+        .overlay { RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(focused ? MfpColor.borderFocus : MfpColor.borderControl, lineWidth: focused ? 2 : 1) }
+    }
+}
+
+// MARK: - StepProgress
+
+/// `mfp-step-progress`: um traço por etapa (feita em `success-fg`, atual de 6 pt em `action-primary`, pulada tracejada),
+/// alvo de toque de 24 pt de altura, legenda 12/500 embaixo.
+public struct MfpStepProgress: View {
+    public enum Step: Sendable { case done, current, pending, skipped }
+    let steps: [(Step, String)]
+    let label: String
+    let onSelect: (Int) -> Void
+    public init(steps: [(Step, String)], label: String, onSelect: @escaping (Int) -> Void = { _ in }) {
+        self.steps = steps; self.label = label; self.onSelect = onSelect
+    }
+    public var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 4) {
+                ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
+                    Button { onSelect(i) } label: { bar(s.0).frame(maxWidth: .infinity, minHeight: 24).contentShape(.rect) }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(s.1)
+                }
+            }
+            Text(label).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
+        }
+    }
+    @ViewBuilder private func bar(_ s: Step) -> some View {
+        switch s {
+        case .done: Capsule().fill(MfpColor.successFg).frame(height: 4)
+        case .current: Capsule().fill(MfpColor.actionPrimaryBg).frame(height: 6)
+        case .pending: Capsule().fill(MfpColor.progressTrack).frame(height: 4)
+        case .skipped:
+            Capsule().fill(.clear).frame(height: 4).overlay {
+                GeometryReader { g in
+                    HStack(spacing: 3) { ForEach(0..<Int(g.size.width / 7) + 1, id: \.self) { _ in Rectangle().fill(MfpColor.borderStrong).frame(width: 4) } }
+                }.clipShape(.capsule)
+            }
+        }
+    }
+}
+
+// MARK: - SetRow
+
+/// Uma linha de `mfp-set-table`: número, carga (opcional), repetições e o check de 44 pt; a atual em `action-secondary`
+/// com a barra de 4 pt à esquerda e os valores em campos; a feita com o check em `success`.
+public struct MfpSetRow: View {
+    public enum State: Sendable { case done, current, pending }
+    let index: Int
+    let state: State
+    let load: String?
+    let reps: String
+    let hint: String?
+    let recordLabel: String?
+    let checkLabel: String
+    let loadLabel: String
+    let repsLabel: String
+    let onCheck: () -> Void
+    public init(index: Int, state: State, load: String?, reps: String, hint: String? = nil, recordLabel: String? = nil,
+                checkLabel: String, loadLabel: String = "", repsLabel: String = "", onCheck: @escaping () -> Void) {
+        self.index = index; self.state = state; self.load = load; self.reps = reps; self.hint = hint; self.recordLabel = recordLabel
+        self.checkLabel = checkLabel; self.loadLabel = loadLabel; self.repsLabel = repsLabel; self.onCheck = onCheck
+    }
+
+    public var body: some View {
+        HStack(spacing: 8) {
+            Text("\(index)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 44, alignment: .leading)
+            if let load { cell(load, hint: hint, label: loadLabel, record: nil) }
+            cell(reps, hint: nil, label: repsLabel, record: recordLabel)
+            Button(action: onCheck) {
+                MfpStrokeIcon(MfpGlyph.check, size: 22)
+                    .foregroundStyle(state == .done ? MfpColor.successFg : state == .current ? MfpColor.actionPrimaryBg : MfpColor.textDisabled)
+                    .frame(width: 44, height: 44)
+                    .background(state == .done ? MfpColor.successBg : .clear, in: .circle)
+                    .overlay { if state != .done { Circle().strokeBorder(state == .current ? MfpColor.actionPrimaryBg : MfpColor.borderStrong, lineWidth: 1.5) } }
+            }
+            .buttonStyle(.plain)
+            .frame(width: 48)
+            .accessibilityLabel(checkLabel)
+        }
+        .padding(.horizontal, MfpSpace.s4)
+        .frame(minHeight: 56)
+        .background(state == .current ? MfpColor.actionSecondaryBg : .clear)
+        .overlay(alignment: .leading) {
+            if state == .current { UnevenRoundedRectangle(bottomTrailingRadius: 4, topTrailingRadius: 4).fill(MfpColor.actionPrimaryBg).frame(width: 4).padding(.vertical, 8) }
+        }
+        .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+    }
+
+    private func cell(_ value: String, hint: String?, label: String, record: String?) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if state == .current {
+                Text(value).font(MfpFont.sans(20, .title3, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    .padding(.horizontal, 8).frame(maxWidth: 96, minHeight: 40, alignment: .leading)
+                    .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.sm))
+                    .overlay(RoundedRectangle(cornerRadius: MfpRadius.sm).strokeBorder(MfpColor.borderControl, lineWidth: 1.5))
+                    .accessibilityLabel(label).accessibilityValue(value)
+            } else {
+                Text(value).font(MfpFont.sans(20, .title3, .medium)).monospacedDigit()
+                    .foregroundStyle(state == .done ? MfpColor.textPrimary : MfpColor.textSecondary)
+            }
+            if let hint { Text(hint).font(MfpFont.sans(12, .caption)).foregroundStyle(MfpColor.textSecondary) }
+            if let record {
+                HStack(spacing: 4) { MfpStrokeIcon(MfpGlyph.star, size: 12); Text(record) }
+                    .font(MfpFont.sans(11, .caption2, .bold)).foregroundStyle(MfpColor.accentFg)
+                    .padding(.horizontal, 8).padding(.vertical, 2).background(MfpColor.accentBg, in: .capsule)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+// MARK: - RestTimer
+
+/// `mfp-rest-timer`: painel de descanso acima da ActionDock (marca), com −/+ e a trilha; `done` em `success`.
+public struct MfpRestTimer: View {
+    public struct Adjust {
+        public let text: String
+        public let label: String
+        public let action: () -> Void
+        public init(text: String, label: String, action: @escaping () -> Void) { self.text = text; self.label = label; self.action = action }
+    }
+    let title: String
+    let time: String
+    let next: String
+    let progress: Double
+    let done: Bool
+    let minus: Adjust?
+    let plus: Adjust?
+    let accessibilityText: String
+    public init(title: String, time: String, next: String, progress: Double, done: Bool, minus: Adjust?, plus: Adjust?, accessibilityText: String) {
+        self.title = title; self.time = time; self.next = next; self.progress = progress; self.done = done
+        self.minus = minus; self.plus = plus; self.accessibilityText = accessibilityText
+    }
+    public var body: some View {
+        VStack(spacing: MfpSpace.s3) {
+            HStack(spacing: MfpSpace.s3) {
+                if !done, let minus { adjust(minus) } else { Color.clear.frame(width: 64, height: 1) }
+                VStack(spacing: 2) {
+                    Text(title.uppercased()).font(MfpFont.sans(12, .caption, .semibold)).tracking(0.96).opacity(0.85)
+                    Text(time).font(MfpFont.serif(48, .largeTitle)).monospacedDigit()
+                    Text(next).font(MfpFont.sans(13, .footnote)).opacity(0.9)
+                }
+                .frame(maxWidth: .infinity)
+                if !done, let plus { adjust(plus) } else { Color.clear.frame(width: 64, height: 1) }
+            }
+            if !done {
+                GeometryReader { g in
+                    Capsule().fill(Color.white.opacity(0.25))
+                        .overlay(alignment: .leading) { Rectangle().fill(MfpColor.textOnBrand).frame(width: g.size.width * min(max(progress, 0), 1)) }
+                        .clipShape(.capsule)
+                }
+                .frame(height: 4)
+            }
+        }
+        .foregroundStyle(done ? MfpColor.successFg : MfpColor.textOnBrand)
+        .padding(MfpSpace.s4)
+        .background(done ? MfpColor.successBg : MfpColor.bgBrand, in: UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28))
+        .shadow(color: .black.opacity(done ? 0 : 0.12), radius: 8, y: -2)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(accessibilityText)
+    }
+    private func adjust(_ a: Adjust) -> some View {
+        Button(action: a.action) {
+            Text(a.text).font(MfpFont.sans(15, .subheadline, .bold))
+                .padding(.horizontal, 12).frame(minWidth: 64, minHeight: 48)
+                .overlay(Capsule().strokeBorder(lineWidth: 1.5))
+                .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(a.label)
+    }
+}
+
+// MARK: - MuscleMap
+
+/// Grupos musculares do MuscleMap.
+public enum MfpMuscle: String, Sendable, CaseIterable {
+    case chest, back, lowerBack, shoulders, biceps, triceps, forearms, abs, glutes, quadriceps, hamstrings, calves
+}
+
+/// `mfp-muscle-map`: frente e costas em 120 × 256, principal em `module-saude-fg`, auxiliar a 50 % sobre a superfície.
+public struct MfpMuscleMap: View {
+    let primary: Set<MfpMuscle>
+    let secondary: Set<MfpMuscle>
+    let front: String
+    let back: String
+    let label: String
+    let width: CGFloat
+    public init(primary: Set<MfpMuscle>, secondary: Set<MfpMuscle>, frontCaption: String, backCaption: String, label: String, width: CGFloat = 120) {
+        self.primary = primary; self.secondary = secondary; self.front = frontCaption; self.back = backCaption; self.label = label; self.width = width
+    }
+
+    private enum Part { case rect(CGFloat, CGFloat, CGFloat, CGFloat, CGFloat), ellipse(CGFloat, CGFloat, CGFloat, CGFloat), path(String) }
+
+    private static let silhouette: [Part] = [
+        .ellipse(60, 20, 13, 13), .rect(53, 31, 14, 10, 3), .path("M30 42 Q60 34 90 42 L92 70 L86 128 L34 128 L28 70 Z"),
+        .rect(13, 44, 17, 94, 8), .rect(90, 44, 17, 94, 8), .rect(35, 124, 24, 126, 10), .rect(61, 124, 24, 126, 10),
+    ]
+    private static let frontParts: [(MfpMuscle, Part)] = [
+        (.shoulders, .ellipse(31, 50, 10, 9)), (.shoulders, .ellipse(89, 50, 10, 9)),
+        (.chest, .rect(37, 47, 22, 22, 7)), (.chest, .rect(61, 47, 22, 22, 7)),
+        (.biceps, .rect(15, 62, 13, 32, 6)), (.biceps, .rect(92, 62, 13, 32, 6)),
+        (.forearms, .rect(15, 98, 13, 36, 6)), (.forearms, .rect(92, 98, 13, 36, 6)),
+        (.abs, .rect(46, 73, 28, 48, 7)),
+        (.quadriceps, .rect(37, 134, 20, 58, 9)), (.quadriceps, .rect(63, 134, 20, 58, 9)),
+        (.calves, .rect(39, 198, 16, 44, 7)), (.calves, .rect(65, 198, 16, 44, 7)),
+    ]
+    private static let backParts: [(MfpMuscle, Part)] = [
+        (.shoulders, .ellipse(31, 50, 10, 9)), (.shoulders, .ellipse(89, 50, 10, 9)),
+        (.back, .path("M42 45 L78 45 L72 68 L48 68 Z")), (.back, .path("M38 56 L50 72 L52 104 L41 98 Z")),
+        (.back, .path("M82 56 L70 72 L68 104 L79 98 Z")),
+        (.triceps, .rect(15, 60, 13, 34, 6)), (.triceps, .rect(92, 60, 13, 34, 6)),
+        (.forearms, .rect(15, 98, 13, 36, 6)), (.forearms, .rect(92, 98, 13, 36, 6)),
+        (.lowerBack, .rect(51, 102, 18, 20, 5)),
+        (.glutes, .rect(37, 126, 22, 24, 10)), (.glutes, .rect(61, 126, 22, 24, 10)),
+        (.hamstrings, .rect(38, 154, 19, 42, 8)), (.hamstrings, .rect(63, 154, 19, 42, 8)),
+        (.calves, .rect(39, 200, 16, 42, 8)), (.calves, .rect(65, 200, 16, 42, 8)),
+    ]
+
+    public var body: some View {
+        HStack(alignment: .top, spacing: MfpSpace.s6) {
+            figure(Self.frontParts, caption: front)
+            figure(Self.backParts, caption: back)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+    }
+
+    private func figure(_ parts: [(MfpMuscle, Part)], caption: String) -> some View {
+        VStack(spacing: 4) {
+            Canvas { ctx, size in
+                let k = size.width / 120
+                ctx.scaleBy(x: k, y: k)
+                for p in Self.silhouette {
+                    let path = Self.shape(p)
+                    ctx.fill(path, with: .color(MfpColor.bgSubtle))
+                    ctx.stroke(path, with: .color(MfpColor.borderStrong), lineWidth: 1.2)
+                }
+                for (g, p) in parts {
+                    let path = Self.shape(p)
+                    let fill: Color = primary.contains(g) ? MfpColor.moduleSaudeFg
+                        : secondary.contains(g) ? MfpColor.moduleSaudeFg.opacity(0.5) : MfpColor.borderDefault
+                    if secondary.contains(g) && !primary.contains(g) { ctx.fill(path, with: .color(MfpColor.bgSurface)) }
+                    ctx.fill(path, with: .color(fill))
+                    ctx.stroke(path, with: .color(MfpColor.bgSurface), lineWidth: 1.5)
+                }
+            }
+            .frame(width: width, height: width * 256 / 120)
+            Text(caption).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
+        }
+    }
+
+    private static func shape(_ p: Part) -> Path {
+        switch p {
+        case .rect(let x, let y, let w, let h, let r): Path(roundedRect: CGRect(x: x, y: y, width: w, height: h), cornerRadius: r)
+        case .ellipse(let cx, let cy, let rx, let ry): Path(ellipseIn: CGRect(x: cx - rx, y: cy - ry, width: rx * 2, height: ry * 2))
+        case .path(let d): SVGPathShape(d).path(in: CGRect(x: 0, y: 0, width: 24, height: 24))
+        }
+    }
+}
+
+/// `mfp-muscle-legend`: quadrado de 12 pt (raio 3) e o texto 13 pt, principal e auxiliar.
+public struct MfpMuscleLegend: View {
+    let primary: String?
+    let secondary: String?
+    public init(primary: String?, secondary: String?) { self.primary = primary; self.secondary = secondary }
+    public var body: some View {
+        HStack(spacing: MfpSpace.s4) {
+            if let primary { item(primary, MfpColor.moduleSaudeFg) }
+            if let secondary { item(secondary, MfpColor.moduleSaudeFg.opacity(0.5)) }
+        }
+        .frame(maxWidth: .infinity)
+        .font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+    }
+    private func item(_ text: String, _ color: Color) -> some View {
+        HStack(spacing: 6) { RoundedRectangle(cornerRadius: 3).fill(color).frame(width: 12, height: 12); Text(text) }
+    }
+}
+
+// MARK: - StatGroup
+
+/// `mfp-stat-group`: grade de 2 colunas (gap 12) de `mfp-stat` (12 pt de respiro, raio 12, `bg-subtle`; rótulo 12/500,
+/// valor Fraunces 22); `accent` em rosé.
+public struct MfpStatGroup: View {
+    public struct Stat: Identifiable, Sendable {
+        public let id: String
+        public let label: String
+        public let value: String
+        public let accent: Bool
+        public init(_ label: String, value: String, accent: Bool = false) { self.id = label; self.label = label; self.value = value; self.accent = accent }
+    }
+    let stats: [Stat]
+    let columns: Int
+    public init(_ stats: [Stat], columns: Int = 2) { self.stats = stats; self.columns = columns }
+    public var body: some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3), count: columns), spacing: MfpSpace.s3) {
+            ForEach(stats) { s in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(s.label).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(s.accent ? MfpColor.accentFg : MfpColor.textSecondary)
+                    Text(s.value).font(MfpFont.serif(22, .title2)).monospacedDigit().foregroundStyle(s.accent ? MfpColor.accentFg : MfpColor.textPrimary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(MfpSpace.s3)
+                .background(s.accent ? MfpColor.accentBg : MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+}
+
+// MARK: - ProgressChart
+
+/// `mfp-progress-chart`: uma série na cor do módulo Saúde, linha de 2 pt, pontos de 8 (o último de 12) com anel da
+/// superfície, alvo tracejado (6 5) com rótulo direto, eixo y à esquerda (11 pt), x embaixo, área de 180 pt.
+/// `highlight`: ponto em `accent-fg` (recorde).
+public struct MfpProgressChart: View {
+    let title: String?
+    let trailing: String?
+    let values: [Double]
+    let xLabels: [String]
+    let yLabels: [String]
+    let yRange: ClosedRange<Double>
+    let target: Double?
+    let targetLabel: String?
+    let highlight: Int?
+    let height: CGFloat
+    let label: String
+    public init(title: String? = nil, trailing: String? = nil, values: [Double], xLabels: [String], yLabels: [String],
+                yRange: ClosedRange<Double>, target: Double? = nil, targetLabel: String? = nil, highlight: Int? = nil,
+                height: CGFloat = 180, label: String) {
+        self.title = title; self.trailing = trailing; self.values = values; self.xLabels = xLabels; self.yLabels = yLabels
+        self.yRange = yRange; self.target = target; self.targetLabel = targetLabel; self.highlight = highlight; self.height = height; self.label = label
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if title != nil || trailing != nil {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    if let title { Text(title).font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary) }
+                    Spacer(minLength: 0)
+                    if let trailing { Text(trailing).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary) }
+                }
+                .padding(.bottom, 8)
+            }
+            HStack(alignment: .top, spacing: 8) {
+                if !yLabels.isEmpty {
+                    VStack(alignment: .trailing, spacing: 0) {
+                        ForEach(Array(yLabels.enumerated()), id: \.offset) { i, l in
+                            Text(l).font(MfpFont.sans(11, .caption2)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
+                            if i < yLabels.count - 1 { Spacer(minLength: 0) }
+                        }
+                    }
+                    .frame(height: height)
+                }
+                VStack(spacing: 4) {
+                    plot.frame(height: height)
+                    if !xLabels.isEmpty {
+                        HStack(spacing: 0) {
+                            ForEach(Array(xLabels.enumerated()), id: \.offset) { i, l in
+                                Text(l)
+                                if i < xLabels.count - 1 { Spacer(minLength: 0) }
+                            }
+                        }
+                        .font(MfpFont.sans(11, .caption2)).foregroundStyle(MfpColor.textSecondary)
+                    }
+                }
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+    }
+
+    private func y(_ v: Double, _ h: CGFloat) -> CGFloat {
+        let span = max(yRange.upperBound - yRange.lowerBound, 0.0001)
+        return h * CGFloat(1 - (v - yRange.lowerBound) / span)
+    }
+
+    private var plot: some View {
+        GeometryReader { g in
+            let w = g.size.width, h = g.size.height
+            let n = values.count
+            let pts = values.enumerated().map { i, v in CGPoint(x: n > 1 ? w * CGFloat(i) / CGFloat(n - 1) : w / 2, y: y(v, h)) }
+            ZStack(alignment: .topLeading) {
+                if yLabels.count > 1 {
+                    ForEach(0..<yLabels.count, id: \.self) { i in
+                        Path { p in let yy = h * CGFloat(i) / CGFloat(yLabels.count - 1); p.move(to: CGPoint(x: 0, y: yy)); p.addLine(to: CGPoint(x: w, y: yy)) }
+                            .stroke(MfpColor.borderDefault, lineWidth: 1)
+                    }
+                }
+                if let target {
+                    let ty = y(target, h)
+                    Path { p in p.move(to: CGPoint(x: 0, y: ty)); p.addLine(to: CGPoint(x: w, y: ty)) }
+                        .stroke(MfpColor.textSecondary, style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
+                    if let targetLabel {
+                        Text(targetLabel).font(MfpFont.sans(12, .caption, .semibold)).foregroundStyle(MfpColor.textSecondary)
+                            .padding(.horizontal, 4).background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.sm))
+                            .fixedSize()
+                            .frame(width: w, alignment: .trailing)
+                            .offset(y: ty - 20)
+                    }
+                }
+                Path { p in
+                    guard let first = pts.first else { return }
+                    p.move(to: first)
+                    for q in pts.dropFirst() { p.addLine(to: q) }
+                }
+                .stroke(MfpColor.moduleSaudeFg, style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+                ForEach(Array(pts.enumerated()), id: \.offset) { i, q in
+                    let big = i == n - 1 || i == highlight
+                    let d: CGFloat = big ? 12 : 8
+                    Circle().fill(i == highlight ? MfpColor.accentFg : MfpColor.moduleSaudeFg)
+                        .frame(width: d, height: d)
+                        .background(Circle().fill(MfpColor.bgSurface).padding(-2))
+                        .position(q)
+                }
+            }
+            .overlay(alignment: .bottom) { Rectangle().fill(MfpColor.borderStrong).frame(height: 1) }
+        }
+    }
+}
+
+extension MfpGlyph {
+    public static let star = "M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"
+    public static let search = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3"
+}
