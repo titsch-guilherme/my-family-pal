@@ -35,6 +35,19 @@ describe('RF-SAU-OBJETIVO-002 Criar objetivo', () => {
     expect(h.events()).toEqual(['ProgressRecorded', 'GoalCreated']);
   });
 
+  it('[RF-SAU-OBJETIVO-002] C01 Objetivo de peso: a resposta traz aggregateId = goalId, também na repetição (DEC-050)', async () => {
+    const h = await makeHarness();
+    const body = { memberId: 'guilherme', type: 'body_weight', unit: 'kg', initialValue: 86, targetValue: 78, deadline: '2027-06-30' };
+    const reply = await h.send<{ goalId: string; initialEntryId: string; status: string }>(PEOPLE.guilherme, 'CreateGoal', body, 'create-goal-0001');
+    expect(reply.status).toBe(200);
+    expect(reply.body).toMatchObject({ status: 'completed', aggregateId: reply.body.result.goalId, result: { status: 'active' } });
+    expect(h.doc<Goal>('GOAL', reply.body.aggregateId as string)).toMatchObject({ status: 'active' });
+    // Reenvio com a mesma Idempotency-Key: o mesmo objetivo, nada novo.
+    const again = await h.send(PEOPLE.guilherme, 'CreateGoal', body, 'create-goal-0001');
+    expect(again.body).toEqual(reply.body);
+    expect([...h.repo.docs.values()].filter((d) => d.kind === 'GOAL')).toHaveLength(1);
+  });
+
   it('[RF-SAU-OBJETIVO-002] C02 Medida corporal', async () => {
     const h = await makeHarness();
     const { goalId } = await h.ok<{ goalId: string }>(PEOPLE.guilherme, 'CreateGoal', { memberId: 'guilherme', type: 'body_measure', measureId: 'circumference-waist', unit: 'cm', initialValue: 96, targetValue: 86 });
