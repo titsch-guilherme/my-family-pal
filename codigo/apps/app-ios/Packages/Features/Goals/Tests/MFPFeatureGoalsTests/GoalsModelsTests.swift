@@ -1,0 +1,114 @@
+import Foundation
+import Testing
+@testable import MFPFeatureGoals
+
+// Estado de tela: o que as telas de objetivos, progresso e avaliação mostram e oferecem.
+
+private let g = FakeGoalsGateway.self
+
+@MainActor @Suite struct GoalsModelsTests {
+    @Test func numbersInBrazilianFormat() {
+        #expect(GoalsFormat.number(81.4) == "81,4")
+        #expect(GoalsFormat.number(2000) == "2.000")
+        #expect(GoalsFormat.number(12, minDecimals: 1) == "12,0")
+        #expect(GoalsFormat.parse("81,4") == 81.4)
+        #expect(GoalsFormat.parse("2.000") == 2000)
+        #expect(GoalsFormat.parse("80.9") == 80.9)
+        #expect(GoalsFormat.parse("") == nil)
+    }
+
+    @Test("[RF-SAU-OBJETIVO-005] C01 Alvo atingido: a lista oferece concluir uma vez")
+    func reachedPromptOnce() async throws {
+        let w = World()
+        let model = GoalsListModel(useCases: w.useCases, session: GoalsSession())
+        await model.refresh()
+        #expect(model.reachedPrompt?.goalId == g.reachedGoal)
+        model.skipReachedPrompt()
+        await model.refresh()
+        #expect(model.reachedPrompt == nil)
+        #expect(model.goals.count == 4)
+        model.status = .completed
+        #expect(model.goals.map(\.title) == ["Chegar a 82 kg"])
+    }
+
+    @Test("[RF-SAU-OBJETIVO-002] C02 Medida corporal: o valor de partida sugerido é o último registro")
+    func formSuggestsLatest() async throws {
+        let w = World(seed: .waistWithoutGoal)
+        let session = GoalsSession()
+        let form = GoalFormModel(useCases: w.useCases, session: session)
+        await form.refresh()
+        form.type = .bodyMeasure
+        form.next()
+        form.measureId = "circumference-waist"
+        form.next()
+        #expect(form.step == .values && form.initialText == "90,5" && form.unit == "cm" && form.previousEntries == 3)
+        form.targetText = "88"
+        form.title = "Cintura em 88 cm"
+        form.deadline = Day(2027, 2, 28)
+        #expect(form.valuesValid)
+        #expect(await form.save())
+        #expect(session.flash == .goalCreated("Cintura em 88 cm"))
+    }
+
+    @Test("[RF-SAU-OBJETIVO-007] C02 Aviso de saúde: objetivo de dependente pede o aviso")
+    func dependentNotice() async throws {
+        let form = GoalFormModel(useCases: World().useCases, session: GoalsSession(memberId: g.theo))
+        await form.refresh()
+        #expect(form.needsHealthNotice)
+        form.healthNoticeAccepted = true
+        #expect(!form.needsHealthNotice)
+    }
+
+    @Test("[RF-SAU-PROGRESSO-001] C01 Registro válido: a folha salva e avisa quanto falta")
+    func recordFlow() async throws {
+        let session = GoalsSession()
+        let model = ProgressModel(useCases: World().useCases, session: session, subject: .goal(g.weightGoal))
+        await model.refresh()
+        model.openNew()
+        model.form?.valueText = "0"
+        #expect(model.valueInvalid && !model.canSave)
+        model.form?.valueText = "80,9"
+        model.form?.date = Day(2026, 12, 11)
+        #expect(model.dateInFuture && !model.canSave)
+        model.form?.date = World.today
+        #expect(await model.saveForm())
+        #expect(session.flash == .entryRecorded(.bodyWeight, unit: "kg", remaining: 2.9))
+        #expect(model.goal?.percentComplete == 64 && model.form == nil)
+    }
+
+    @Test("[RF-SAU-PROGRESSO-003] C02 Dependente com conta vinculada: não abre a correção")
+    func dependentCannotOpenEdit() async throws {
+        let model = ProgressModel(useCases: World(viewer: g.theo).useCases, session: GoalsSession(), subject: .goal(g.theoGoal))
+        await model.refresh()
+        model.openEdit(try #require(model.history.first))
+        #expect(model.form == nil)
+    }
+
+    @Test("[RF-SAU-PROGRESSO-005] C01 Registro só no histórico: a medida sem objetivo sugere criar")
+    func measureSuggestsGoal() async throws {
+        let model = ProgressModel(useCases: World(seed: .waistWithoutGoal).useCases, session: GoalsSession(),
+                                  subject: .measure(.catalog("circumference-waist")))
+        await model.refresh()
+        #expect(model.suggestsGoal && model.current?.value == 90.5 && model.chartPoints.count == 3)
+        model.suggestionDismissed = true
+        #expect(!model.suggestsGoal)
+    }
+
+    @Test("[RF-SAU-PROGRESSO-008] C02 Falta sexo ou idade: pede antes de calcular e salvar")
+    func assessmentProfileStep() async throws {
+        let model = AssessmentModel(useCases: World().useCases, session: GoalsSession())
+        await model.refresh()
+        model.choice = MeasureCatalog.jp3Male
+        model.chooseProtocol()
+        model.texts = ["skinfold-chest": "12,0", "skinfold-abdominal": "95", "skinfold-thigh": "15,0"]
+        #expect(model.issue("skinfold-abdominal") == .outOfRange("skinfold-abdominal", 2...80) && !model.canSave)
+        model.texts["skinfold-abdominal"] = "22,5"
+        #expect(!model.proceed() && model.step == .profile)
+        model.sex = .male
+        model.ageText = "30"
+        #expect(model.profileValid && !model.needsProfile)
+        #expect(await model.save())
+        #expect(model.step == .result && model.saved?.estimatedBodyFat == 14.9 && model.savedEntries.count == 4)
+        #expect(await model.deleteSaved())
+    }
+}
