@@ -2,7 +2,7 @@ import type { Actor } from '@mfp/service-kit';
 import { ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { actingMember, assertAccess } from '../domain/access.ts';
 import type { Equipment, Locale, MuscleGroup } from '../domain/catalogs.ts';
-import type { CustomExercise, DirectoryMember, FamilyDirectory, ProgressEntry, Session, SessionExercise, Workout } from '../domain/model.ts';
+import { statusChangedAtOf, type CustomExercise, type DirectoryMember, type FamilyDirectory, type ProgressEntry, type Session, type SessionExercise, type Workout } from '../domain/model.ts';
 import {
   currentRecords,
   doneSets,
@@ -336,6 +336,8 @@ export const createQueryHandlers = (deps: QueryDeps) => {
             targetValue: g.targetValue,
             deadline: g.deadline,
             status: g.status,
+            createdAt: g.createdAt,
+            statusChangedAt: statusChangedAtOf(g),
             ...goalProgress(g, entries),
           })),
       };
@@ -361,6 +363,8 @@ export const createQueryHandlers = (deps: QueryDeps) => {
         targetValue: goal.targetValue,
         deadline: goal.deadline,
         status: goal.status,
+        createdAt: goal.createdAt,
+        statusChangedAt: statusChangedAtOf(goal),
         ...goalProgress(goal, entries),
       };
     },
@@ -409,7 +413,9 @@ export const createQueryHandlers = (deps: QueryDeps) => {
             assessmentId: e.assessmentId,
             isGoalInitial: e.source === 'goal_initial',
             createdBy: e.createdBy,
+            createdAt: e.createdAt,
             editedBy: e.editedBy,
+            editedAt: e.editedAt,
           })),
         targetValue,
       };

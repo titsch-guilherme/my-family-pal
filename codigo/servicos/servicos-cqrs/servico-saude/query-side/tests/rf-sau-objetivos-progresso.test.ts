@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { PEOPLE, THEO, cloudEvent, entry, goal, makeHarness, type Harness } from './helpers.ts';
 
-interface GoalView { goalId: string; title: string; currentValue: number; targetValue: number; percentComplete: number; remaining: number; targetReached: boolean; direction: string; deadline: string | null; status: string; entryCount: number }
-interface HistoryItem { entryId: string; value: number; date: string; source: string; isGoalInitial: boolean; createdBy: string; editedBy: string | null; note?: string }
+interface GoalView { goalId: string; createdAt: string; statusChangedAt: string; title: string; currentValue: number; targetValue: number; percentComplete: number; remaining: number; targetReached: boolean; direction: string; deadline: string | null; status: string; entryCount: number }
+interface HistoryItem { entryId: string; value: number; date: string; source: string; isGoalInitial: boolean; createdBy: string; createdAt: string; editedBy: string | null; editedAt: string | null; note?: string }
 
 const weightGoal = async (h: Harness, values: Array<[number, string]> = [], memberId = 'guilherme', extra = {}) => {
   await h.save(goal('G1', memberId, { deadline: '2027-06-30', ...extra }), entry('G1-E0', memberId, 86, '2026-10-01', { source: 'goal_initial', goalIds: ['G1'] }));
@@ -38,6 +38,19 @@ describe('RF-SAU-OBJETIVO-001 Lista de objetivos', () => {
     await weightGoal(h);
     expect((await h.ok<{ items: unknown[] }>(PEOPLE.marina, 'ListGoals', { memberId: 'guilherme' })).items).toHaveLength(1);
     expect(await h.refused(PEOPLE.marina, 'ListGoals', { memberId: THEO })).toBe('guardian-required');
+  });
+
+  it('[RF-SAU-OBJETIVO-001] C01 Lista: instantes de criação e da última mudança de estado (DEC-050)', async () => {
+    const h = await makeHarness();
+    await weightGoal(h, [], 'guilherme', { status: 'archived', statusChangedAt: '2026-10-02T18:05:00.000Z' });
+    await h.save(goal('G2', 'guilherme', { createdAt: '2026-11-01T09:00:00.000Z', updatedAt: '2026-11-01T09:00:00.000Z' }));
+    const { items } = await h.ok<{ items: GoalView[] }>(PEOPLE.guilherme, 'ListGoals', { memberId: 'guilherme' });
+    expect(items.map((g) => [g.goalId, g.createdAt, g.statusChangedAt])).toEqual([
+      ['G1', '2026-10-01T10:00:00.000Z', '2026-10-02T18:05:00.000Z'],
+      // Objetivo gravado antes do campo existir: a mudança de estado é a criação.
+      ['G2', '2026-11-01T09:00:00.000Z', '2026-11-01T09:00:00.000Z'],
+    ]);
+    expect(await getGoal(h)).toMatchObject({ status: 'archived', createdAt: '2026-10-01T10:00:00.000Z', statusChangedAt: '2026-10-02T18:05:00.000Z' });
   });
 
   it('arquivados ficam fora da lista principal (filtro por estado)', async () => {
@@ -139,6 +152,29 @@ describe('RF-SAU-PROGRESSO (leitura)', () => {
     await h.save(entry('G1-E1', 'guilherme', 82.4, '2026-12-07', { goalIds: ['G1'], editedBy: 'marina' }));
     expect(await getGoal(h)).toMatchObject({ currentValue: 82.4, percentComplete: 45 });
     expect((await history(h, { goalId: 'G1' })).items.at(-1)).toMatchObject({ value: 82.4, editedBy: 'marina' });
+  });
+
+  it('[RF-SAU-PROGRESSO-003] C01 Correção: o histórico mantém o instante de criação e mostra o da edição (RN-SAU-PROGRESSO-006)', async () => {
+    const h = await makeHarness();
+    await weightGoal(h);
+    await h.save(entry('E1', 'guilherme', 82.4, '2026-12-01', { goalIds: ['G1'], createdBy: 'marina', createdAt: '2026-12-01T07:42:00.000Z' }));
+    expect((await history(h, { goalId: 'G1' })).items.at(-1)).toMatchObject({ createdBy: 'marina', createdAt: '2026-12-01T07:42:00.000Z', editedBy: null, editedAt: null });
+    await h.save(entry('E1', 'guilherme', 82.1, '2026-12-01', { goalIds: ['G1'], createdBy: 'marina', createdAt: '2026-12-01T07:42:00.000Z', editedBy: 'guilherme', editedAt: '2026-12-08T11:15:00.000Z' }));
+    expect((await history(h, { goalId: 'G1' })).items.at(-1)).toMatchObject({
+      value: 82.1,
+      createdBy: 'marina',
+      createdAt: '2026-12-01T07:42:00.000Z',
+      editedBy: 'guilherme',
+      editedAt: '2026-12-08T11:15:00.000Z',
+    });
+  });
+
+  it('[RF-SAU-PROGRESSO-006] C01 Responsável registra: autor e instante de criação no histórico', async () => {
+    const h = await makeHarness();
+    await h.save(entry('ET', THEO, 54.2, '2026-12-08', { createdBy: 'guilherme', createdAt: '2026-12-08T07:42:00.000Z' }));
+    expect((await history(h, { measureId: 'body-weight' }, THEO)).items).toEqual([
+      expect.objectContaining({ entryId: 'ET', createdBy: 'guilherme', createdAt: '2026-12-08T07:42:00.000Z', editedAt: null }),
+    ]);
   });
 
   it('[RF-SAU-PROGRESSO-004] C01 Exclusão confirmada', async () => {

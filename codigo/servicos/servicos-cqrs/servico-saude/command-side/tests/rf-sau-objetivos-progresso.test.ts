@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { BodyAssessment, Goal, ProgressEntry } from '../src/domain/model.ts';
-import { PEOPLE, THEO, makeHarness, type Harness, type Persona } from './helpers.ts';
+import { PEOPLE, START, THEO, makeHarness, type Harness, type Persona } from './helpers.ts';
 
 const weightGoal = (h: Harness, memberId = 'guilherme', who: Persona = PEOPLE.guilherme, initialValue = 86, targetValue = 78) =>
   h.ok<{ goalId: string; initialEntryId: string }>(who, 'CreateGoal', {
@@ -19,6 +19,9 @@ const record = (h: Harness, value: number, extra: object = {}, memberId = 'guilh
     value,
     ...extra,
   });
+
+/** `data` of the last event of a type in the outbox. */
+const eventData = (h: Harness, type: string) => h.repo.outbox.filter((e) => e.type === `mfp.health.${type}.v1`).at(-1)?.data;
 
 const entries = (h: Harness, memberId: string) =>
   [...h.repo.docs.values()].filter((d): d is ProgressEntry => d.kind === 'ENTRY' && d.memberId === memberId);
@@ -56,6 +59,16 @@ describe('RF-SAU-OBJETIVO-002 Criar objetivo', () => {
     const h = await makeHarness();
     await weightGoal(h, 'lia', PEOPLE.lia, 40, 42);
     expect(await h.refused(PEOPLE.lia, 'CreateGoal', { memberId: 'marina', type: 'body_weight', unit: 'kg', initialValue: 60, targetValue: 58 }, 403)).toBe('dependent-own-data-only');
+  });
+
+  it('[RF-SAU-OBJETIVO-002] C01 Objetivo de peso: instantes de criação e de estado (DEC-050)', async () => {
+    const h = await makeHarness();
+    const { goalId, initialEntryId } = await weightGoal(h);
+    const now = START.toISOString();
+    expect(h.doc<Goal>('GOAL', goalId)).toMatchObject({ createdAt: now, statusChangedAt: now });
+    expect(h.doc<ProgressEntry>('ENTRY', initialEntryId)).toMatchObject({ createdAt: now, editedAt: null });
+    expect(eventData(h, 'GoalCreated')).toMatchObject({ goalId, createdAt: now });
+    expect(eventData(h, 'ProgressRecorded')).toMatchObject({ entryId: initialEntryId, createdAt: now });
   });
 
   it('prazo no passado é recusado', async () => {
@@ -107,6 +120,19 @@ describe('RF-SAU-OBJETIVO-005 Concluir, arquivar e reativar', () => {
     expect(entries(h, 'guilherme').filter((e) => e.goalIds.includes(goalId))).toHaveLength(2);
     // Arquivado não recebe novos registros.
     expect((await record(h, 83)).goalIds).toEqual([]);
+  });
+
+  it('[RF-SAU-OBJETIVO-005] C02 Arquivar: statusChangedAt marca a mudança de estado; editar o alvo não o move (DEC-050)', async () => {
+    const h = await makeHarness();
+    const { goalId } = await weightGoal(h);
+    h.clock.current = new Date('2026-12-09T09:30:00.000Z');
+    await h.ok(PEOPLE.guilherme, 'UpdateGoal', { goalId, status: 'archived' });
+    expect(h.doc<Goal>('GOAL', goalId)).toMatchObject({ createdAt: START.toISOString(), statusChangedAt: '2026-12-09T09:30:00.000Z' });
+    expect(eventData(h, 'GoalUpdated')).toMatchObject({ status: 'archived', statusChangedAt: '2026-12-09T09:30:00.000Z' });
+    h.clock.current = new Date('2026-12-10T10:00:00.000Z');
+    await h.ok(PEOPLE.guilherme, 'UpdateGoal', { goalId, title: 'Peso de verão' });
+    expect(h.doc<Goal>('GOAL', goalId)).toMatchObject({ statusChangedAt: '2026-12-09T09:30:00.000Z', updatedAt: '2026-12-10T10:00:00.000Z' });
+    expect(eventData(h, 'GoalUpdated')).toMatchObject({ statusChangedAt: '2026-12-09T09:30:00.000Z' });
   });
 
   it('[RF-SAU-OBJETIVO-005] C03 Reativar', async () => {
@@ -222,6 +248,22 @@ describe('RF-SAU-PROGRESSO-003 Corrigir registro', () => {
     expect(h.events().at(-1)).toBe('ProgressEntryUpdated');
   });
 
+  it('[RF-SAU-PROGRESSO-003] C01 Correção mantém o instante de criação e guarda o da edição (RN-SAU-PROGRESSO-006)', async () => {
+    const h = await makeHarness();
+    const { entryId } = await record(h, 28.4);
+    const createdAt = START.toISOString();
+    h.clock.current = new Date('2026-12-09T07:42:00.000Z');
+    await h.ok(PEOPLE.marina, 'UpdateProgressEntry', { entryId, value: 82.4, date: '2026-12-07' });
+    expect(h.doc<ProgressEntry>('ENTRY', entryId)).toMatchObject({
+      date: '2026-12-07',
+      createdBy: 'guilherme',
+      createdAt,
+      editedBy: 'marina',
+      editedAt: '2026-12-09T07:42:00.000Z',
+    });
+    expect(eventData(h, 'ProgressEntryUpdated')).toEqual({ entryId, memberId: 'guilherme', editedBy: 'marina', createdAt, editedAt: '2026-12-09T07:42:00.000Z' });
+  });
+
   it('[RF-SAU-PROGRESSO-003] C02 Dependente com conta vinculada', async () => {
     const h = await makeHarness();
     const { entryId } = await record(h, 40.2, {}, 'lia', PEOPLE.lia);
@@ -283,6 +325,14 @@ describe('RF-SAU-PROGRESSO-006 Quem registra', () => {
     const { entryId, recordedBy } = await record(h, 54.2, {}, THEO, PEOPLE.guilherme);
     expect(recordedBy).toBe('guilherme');
     expect(h.doc<ProgressEntry>('ENTRY', entryId)).toMatchObject({ memberId: THEO, createdBy: 'guilherme' });
+  });
+
+  it('[RF-SAU-PROGRESSO-006] C01 Responsável registra: autor e instante de criação em UTC (DEC-050)', async () => {
+    const h = await makeHarness();
+    h.clock.current = new Date('2026-12-01T07:42:00.000Z');
+    const { entryId } = await record(h, 54.2, {}, THEO, PEOPLE.guilherme);
+    expect(h.doc<ProgressEntry>('ENTRY', entryId)).toMatchObject({ createdBy: 'guilherme', createdAt: '2026-12-01T07:42:00.000Z', editedBy: null, editedAt: null });
+    expect(eventData(h, 'ProgressRecorded')).toMatchObject({ entryId, recordedBy: 'guilherme', createdAt: '2026-12-01T07:42:00.000Z' });
   });
 
   it('[RF-SAU-PROGRESSO-006] C02 Dependente com conta registra o próprio', async () => {
