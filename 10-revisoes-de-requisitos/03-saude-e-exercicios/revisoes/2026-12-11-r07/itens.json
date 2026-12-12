@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
   "rodada": "2026-12-11-r07",
-  "gerado_em": "2026-12-11T22:26:02",
+  "gerado_em": "2026-12-11T22:27:28",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -703,7 +703,7 @@
       "tipo": "TELA",
       "id": "saude-e-exercicios/TreinosPlano",
       "titulo": "Treinos: plano e dias",
-      "hash": "7763a9d3999449e8",
+      "hash": "2ef981271da63617",
       "status_doc": "aprovado",
       "resolvido": ""
     },
