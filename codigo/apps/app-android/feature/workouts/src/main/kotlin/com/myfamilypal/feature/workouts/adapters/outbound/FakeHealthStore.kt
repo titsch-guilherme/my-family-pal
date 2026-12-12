@@ -119,12 +119,13 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
         workouts[marina.id] = marina
         plans[MARINA] = WorkoutPlan("p-marina", MARINA, "Força em 3 dias", PlanModel.Cycle, cycle = listOf(marina.id, null))
 
-        // Pullover com halter: the history of BibliotecaExercicios (14 kg per dumbbell, record of 2 December).
+        // Pullover com halter: the history of BibliotecaExercicios (14 kg, record of 2 December). The 1RM line climbs
+        // 16 → 19,5 kg as the prototype draws it; its 9/12 session (after the prototype's today) is dated 7/12.
         history[GUILHERME to PULLOVER] = mutableListOf(
-            ExerciseSession("s-1", LocalDate.of(2026, 11, 4), "Puxar 1", List(3) { LoggedSet(12, 12.0) }),
-            ExerciseSession("s-2", LocalDate.of(2026, 11, 11), "Puxar 2", listOf(LoggedSet(12, 12.0), LoggedSet(12, 12.0), LoggedSet(12, 13.0))),
-            ExerciseSession("s-3", LocalDate.of(2026, 11, 18), "Puxar 1", listOf(LoggedSet(12, 13.0), LoggedSet(10, 13.0), LoggedSet(10, 13.0))),
-            ExerciseSession("s-4", LocalDate.of(2026, 11, 25), "Puxar 2", listOf(LoggedSet(12, 13.0), LoggedSet(12, 13.0), LoggedSet(11, 13.0))),
+            ExerciseSession("s-1", LocalDate.of(2026, 11, 4), "Puxar 1", List(3) { LoggedSet(10, 12.0) }),
+            ExerciseSession("s-2", LocalDate.of(2026, 11, 11), "Puxar 2", List(3) { LoggedSet(12, 12.0) }),
+            ExerciseSession("s-3", LocalDate.of(2026, 11, 18), "Puxar 1", List(3) { LoggedSet(10, 13.0) }),
+            ExerciseSession("s-4", LocalDate.of(2026, 11, 25), "Puxar 2", List(3) { LoggedSet(11, 13.0) }),
             ExerciseSession("s-5", LocalDate.of(2026, 11, 28), "Puxar 2", listOf(LoggedSet(12, 13.0), LoggedSet(12, 13.0), LoggedSet(10, 13.0))),
             ExerciseSession("s-6", LocalDate.of(2026, 12, 2), "Puxar 1", listOf(LoggedSet(12, 14.0), LoggedSet(12, 14.0), LoggedSet(12, 14.0), LoggedSet(10, 14.0)), note = "banco no furo 3"),
             ExerciseSession("s-7", LocalDate.of(2026, 12, 7), "Puxar 1", listOf(LoggedSet(14, 14.0), LoggedSet(12, 14.0), LoggedSet(12, 14.0))),
