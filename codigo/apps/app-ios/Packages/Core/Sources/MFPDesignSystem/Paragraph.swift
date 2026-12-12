@@ -48,8 +48,17 @@ public struct MfpParagraph: UIViewRepresentable {
         return UIFontMetrics(forTextStyle: ui).scaledFont(for: base)
     }
 
-    public func makeUIView(context: Context) -> UILabel {
-        let label = UILabel()
+    /// Rótulo que desenha o texto a partir do topo, sem limite de altura: o quadro chega arredondado ao pixel
+    /// (2 × 27,6 = 55,2 vira 55,0) e o `UILabel` comum descarta a última linha que não cabe inteira.
+    public final class Label: UILabel {
+        public override func drawText(in rect: CGRect) {
+            attributedText?.draw(with: CGRect(x: rect.minX, y: rect.minY, width: rect.width, height: .greatestFiniteMagnitude),
+                                 options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
+        }
+    }
+
+    public func makeUIView(context: Context) -> Label {
+        let label = Label()
         label.numberOfLines = 0
         label.lineBreakMode = .byWordWrapping
         label.adjustsFontForContentSizeCategory = false
@@ -58,7 +67,11 @@ public struct MfpParagraph: UIViewRepresentable {
         return label
     }
 
-    public func updateUIView(_ label: UILabel, context: Context) {
+    public func updateUIView(_ label: Label, context: Context) {
+        label.attributedText = attributed(color: UIColor(cgColor: color.resolve(in: context.environment).cgColor))
+    }
+
+    private func attributed(color resolved: UIColor) -> NSAttributedString {
         let font = self.font
         // Altura de linha fracionária, como o navegador (30 × 1,15 = 34,5, sem arredondar).
         let line = font.pointSize * lineHeight
@@ -68,18 +81,22 @@ public struct MfpParagraph: UIViewRepresentable {
         paragraph.alignment = alignment
         paragraph.minimumLineHeight = line
         paragraph.maximumLineHeight = line
-        let resolved = UIColor(cgColor: color.resolve(in: context.environment).cgColor)
         // Com a altura fixa, o UIKit põe a sobra toda em cima do texto; o deslocamento da linha de base devolve metade
         // para baixo, como a meia entrelinha do CSS.
-        label.attributedText = NSAttributedString(string: text, attributes: [
+        return NSAttributedString(string: text, attributes: [
             .font: font, .foregroundColor: resolved, .paragraphStyle: paragraph,
             .baselineOffset: (line - font.lineHeight) / 2,
         ])
     }
 
-    public func sizeThatFits(_ proposal: ProposedViewSize, uiView: UILabel, context: Context) -> CGSize? {
-        let width = proposal.width ?? .greatestFiniteMagnitude
-        let fit = uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
+    public func sizeThatFits(_ proposal: ProposedViewSize, uiView: Label, context: Context) -> CGSize? {
+        // Mede o texto atribuído na largura proposta pela coluna, a mesma medida com que o rótulo desenha.
+        // Largura 0 no boundingRect quer dizer "sem limite"; a sonda de largura mínima do SwiftUI (0) tem de receber
+        // o texto quebrado palavra a palavra, como o Text responde, e não uma linha só.
+        let width = max(1, proposal.width ?? .greatestFiniteMagnitude)
+        let fit = attributed(color: .label).boundingRect(
+            with: CGSize(width: width, height: .greatestFiniteMagnitude),
+            options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
         // A altura é linhas × altura de linha exata: o UILabel arredonda para cima, o CSS não.
         let line = font.pointSize * lineHeight
         let lines = max(1, (fit.height / line).rounded())
