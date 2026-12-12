@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.MfpListItemIcon
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpBanner
@@ -535,9 +536,9 @@ private fun PlanOverlays(ui: PlanUi, vm: WorkoutsPlanViewModel) {
         is PlanOverlay.Copy -> CopyDialog(o, ui, vm)
         is PlanOverlay.WorkoutActions -> PlanSheet(vm::close, ui.overview.workouts.firstOrNull { it.id == o.workoutId }?.name.orEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextActionRow(stringResource(R.string.workouts_edit_workout), onClick = vm::editWorkout)
-                TextActionRow(stringResource(R.string.workouts_copy_to), onClick = vm::copyWorkout)
-                TextActionRow(stringResource(R.string.workouts_delete_workout), danger = true, onClick = vm::askDeleteWorkout)
+                ActionRow(WorkoutGlyphs.EditSets, stringResource(R.string.workouts_edit_workout), null, onClick = vm::editWorkout)
+                ActionRow(WorkoutGlyphs.Copy, stringResource(R.string.workouts_copy_to), null, onClick = vm::copyWorkout)
+                ActionRow(WorkoutGlyphs.Trash, stringResource(R.string.workouts_delete_workout), null, danger = true, onClick = vm::askDeleteWorkout)
             }
         }
         is PlanOverlay.DeleteWorkout -> MfpDialog(
@@ -632,20 +633,6 @@ private fun PlanSheet(onDismiss: () -> Unit, title: String, inset: Dp = 20.dp, c
     }
 }
 
-/** Row of the workout actions sheet: a bordered card with the title only; `danger` in red. */
-@Composable
-private fun TextActionRow(title: String, danger: Boolean = false, onClick: () -> Unit) {
-    val c = MfpTheme.colors
-    val shape = RoundedCornerShape(16.dp)
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = 64.dp).background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape)
-            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 27.dp, vertical = 11.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = if (danger) c.dangerFg else c.textPrimary)
-    }
-}
-
 /** Row of the actions sheet: a bordered card with the glyph tile, title and help; `danger` in red. */
 @Composable
 private fun ActionRow(icon: ImageVector, title: String, meta: String?, danger: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
@@ -662,8 +649,8 @@ private fun ActionRow(icon: ImageVector, title: String, meta: String?, danger: B
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // mfp-list-item__icon is the svg itself: the 24-unit glyph scaled to the 44dp tile, always in text-primary.
-        Icon(icon, contentDescription = null, tint = if (enabled) c.textPrimary else c.textDisabled, modifier = Modifier.size(44.dp).background(c.bgSubtle, RoundedCornerShape(12.dp)))
+        // mfp-list-item__icon: the 44dp tile with the 22dp glyph; danger-bg and danger-fg for removing.
+        MfpListItemIcon(icon, danger = danger, enabled = enabled)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = fg)
             if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
@@ -693,8 +680,8 @@ private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: W
         Column {
             MfpSetTableHead(listOf(stringResource(R.string.health_col_set), stringResource(R.string.health_col_weight_unit, KG), stringResource(R.string.health_col_reps), ""))
             o.reps.indices.forEach { i ->
-                // mfp-set-row--current: the set being edited, with the 4 dp bar on the start edge.
-                val current = i == o.current
+                // mfp-set-row--current: the set being edited (once a field of it takes focus), with the 4 dp bar on the start edge.
+                val current = o.focused && i == o.current
                 val bar = c.actionPrimaryBg
                 Column(
                     Modifier.background(if (current) c.actionSecondaryBg else Color.Transparent).then(
@@ -803,13 +790,13 @@ private fun CopyDialog(o: PlanOverlay.Copy, ui: PlanUi, vm: WorkoutsPlanViewMode
                 val selected = m.id == o.targetId
                 val role = stringResource(if (m.dependent) R.string.workouts_copy_role_dependent else R.string.workouts_copy_role_adult)
                 val effect = stringResource(if (m.dependent) R.string.workouts_copy_blank_weights else R.string.workouts_copy_replaces_plan)
-                // mfp-list > mfp-list-item: a bordered row (64, padding 10/14) with the avatar, name, role and the radio.
-                MfpListItem(
-                    title = m.name,
-                    meta = stringResource(R.string.health_join_dot, role, effect),
-                    leading = { com.myfamilypal.core.designsystem.components.MfpAvatar(m.name, tone = m.tone, size = com.myfamilypal.core.designsystem.components.MfpAvatarSize.Medium) },
-                    trailing = { SmallRadio(selected, m.name) { vm.chooseCopyTarget(m.id) } },
-                    onClick = { vm.chooseCopyTarget(m.id) },
+                // tp-copy-dest: choice cards (mfp-checkbox--card as a radio), the name and "role · effect".
+                com.myfamilypal.core.designsystem.components.MfpCheckboxCard(
+                    label = m.name,
+                    checked = selected,
+                    onCheckedChange = { vm.chooseCopyTarget(m.id) },
+                    description = stringResource(R.string.health_join_dot, role, effect),
+                    radio = true,
                 )
             }
         }

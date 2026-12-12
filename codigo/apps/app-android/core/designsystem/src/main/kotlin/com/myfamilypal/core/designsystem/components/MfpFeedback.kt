@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -188,6 +189,7 @@ fun MfpCheckboxCard(
     modifier: Modifier = Modifier,
     description: String? = null,
     enabled: Boolean = true,
+    radio: Boolean = false,
 ) {
     // Como no web: marcar a caixa tira o foco do campo de texto (o clique foca o checkbox).
     val focus = LocalFocusManager.current
@@ -200,7 +202,11 @@ fun MfpCheckboxCard(
             .heightIn(min = 64.dp)
             .background(c.bgSurface, shape)
             .border(1.5.dp, if (checked) c.actionPrimaryBg else c.borderDefault, shape)
-            .toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = { focus.clearFocus(); onCheckedChange(it) })
+            .then(
+                // A choice card (input type=radio, one of a radiogroup): selecting it never unselects.
+                if (radio) Modifier.selectable(checked, enabled = enabled, role = Role.RadioButton, onClick = { focus.clearFocus(); onCheckedChange(true) })
+                else Modifier.toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = { focus.clearFocus(); onCheckedChange(it) }),
+            )
             .padding(horizontal = 17.5.dp, vertical = 11.5.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
