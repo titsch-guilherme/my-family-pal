@@ -204,13 +204,13 @@ class PlanScreenshotTest(private val v: PlanVariant) {
                 toggleEquipment(EquipmentChip.Dumbbells)
             }),
             PlanCase(listOf("RF-SAU-TREINO-014"), "biblioteca-exercicios-trocar", { w ->
-                library(MfpRoute.ExerciseLibrary(mode = "swap", workoutId = PULL1, workoutExerciseId = exerciseId(w, PULL1, "barbell-bent-over-row"), memberId = GUILHERME))(w)
+                library(MfpRoute.ExerciseLibrary(mode = "swap", workoutId = PULL1, workoutExerciseId = exerciseId(w, PULL1, "barbell-bent-over-row"), memberId = GUILHERME)) { toggle("seated-cable-row") }(w)
             }),
             PlanCase(listOf("RF-SAU-EXERCICIO-001", "RF-SAU-EXERCICIO-003"), "biblioteca-exercicios-vazio", library(pickDay3) { setQuery("subida no caixote com mochila") },
                 prepare = { w -> w.store.family.removeAll { it.id == BOX_STEP_UP } }),
             PlanCase(listOf("RF-SAU-EXERCICIO-003"), "biblioteca-exercicios-criar", { w ->
                 val vm = ExerciseCreateViewModel(w.exercises, w.workouts)
-                PlanScreen({ ExerciseCreateRoute(MfpRoute.ExerciseCreate(name = "Subida no caixote com mochila", workoutId = LEGS1), vm) }, { vm.selectMuscle("quadriceps") })
+                PlanScreen({ ExerciseCreateRoute(MfpRoute.ExerciseCreate(name = "Subida no caixote com mochila", workoutId = LEGS1), vm) }, { vm.selectMuscle("glutes"); vm.selectMuscle("quadriceps") })
             }, prepare = { w -> w.store.family.removeAll { it.id == BOX_STEP_UP } }),
             PlanCase(listOf("RF-SAU-EXERCICIO-002", "RF-SAU-EXERCICIO-004"), "biblioteca-exercicios-detalhe", { w ->
                 val vm = ExerciseDetailViewModel(w.exercises, w.workouts)
@@ -231,7 +231,7 @@ class PlanScreenshotTest(private val v: PlanVariant) {
             PlanCase(listOf("RF-SAU-TREINO-016"), "treinos-plano-copiado", plan { openCopy(); chooseCopyTarget(MARINA); copy() }, destination = true),
             PlanCase(listOf("RF-SAU-TREINO-010"), "treinos-plano-em-andamento", plan(), destination = true, prepare = { it.store.openSession() }),
             PlanCase(listOf("RF-SAU-TREINO-008"), "treinos-plano-dependente", plan(THEO), destination = true),
-            PlanCase(listOf("RF-SAU-EXECUCAO-001"), "treinos-plano-sessao-aberta", plan { w -> w.store.openSession(); start() }, destination = true),
+            PlanCase(listOf("RF-SAU-EXECUCAO-001"), "treinos-plano-sessao-aberta", plan { openDay(2); start() }, destination = true, prepare = { it.store.openSession() }),
             PlanCase(listOf("RF-SAU-TREINO-001", "RF-SAU-TREINO-003", "RF-SAU-EXECUCAO-001"), "treinos-plano-vazio", plan(), destination = true, prepare = ::emptyPlan),
             PlanCase(listOf("RF-SAU-TREINO-002", "RF-SAU-TREINO-004", "RF-SAU-TREINO-005"), "treinos-plano-acoes-treino", plan { openDay(2); openWorkoutActions() }, destination = true),
             PlanCase(listOf("RF-SAU-TREINO-003", "RF-SAU-TREINO-004"), "treinos-plano-editar-treino", edit()),

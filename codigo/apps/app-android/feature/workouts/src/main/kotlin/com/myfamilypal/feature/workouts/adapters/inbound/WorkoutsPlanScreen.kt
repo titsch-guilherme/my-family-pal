@@ -22,8 +22,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -35,7 +33,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
@@ -206,7 +203,7 @@ private fun ColumnScope.PlanBody(ui: PlanUi, vm: WorkoutsPlanViewModel, wide: Bo
     PlanCard(plan.name, planMeta(o), vm::openPlanMenu)
     if (wide) {
         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-            Column(Modifier.width(380.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) { Overview(o, ui, vm) }
+            Column(Modifier.width(380.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { Overview(o, ui, vm) }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) { DayDetail(ui, vm) }
         }
     } else {
@@ -223,7 +220,8 @@ private fun ColumnScope.PlanBody(ui: PlanUi, vm: WorkoutsPlanViewModel, wide: Bo
             { vm.showDay(it == 1) },
             label = stringResource(R.string.workouts_plan_view),
         )
-        if (ui.dayTab) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { DayDetail(ui, vm) } else Overview(o, ui, vm)
+        // tp-pane: 12 apart.
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { if (ui.dayTab) DayDetail(ui, vm) else Overview(o, ui, vm) }
     }
 }
 
@@ -470,10 +468,9 @@ private fun DayDetail(ui: PlanUi, vm: WorkoutsPlanViewModel) {
                 style = bodySm(), color = c.textSecondary, modifier = Modifier.padding(top = 2.dp),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MfpIconButton(WorkoutGlyphs.Body, stringResource(R.string.workouts_day_muscles), { muscles = true }, style = MfpIconButtonStyle.Outline)
-            MfpIconButton(WorkoutGlyphs.MoreHorizontal, stringResource(R.string.workouts_workout_actions), vm::openWorkoutActions, style = MfpIconButtonStyle.Outline)
-        }
+        // tp-dayhead: the two buttons are items of the row, 12 apart like the text.
+        MfpIconButton(WorkoutGlyphs.Body, stringResource(R.string.workouts_day_muscles), { muscles = true }, style = MfpIconButtonStyle.Outline)
+        MfpIconButton(WorkoutGlyphs.MoreHorizontal, stringResource(R.string.workouts_workout_actions), vm::openWorkoutActions, style = MfpIconButtonStyle.Outline)
     }
     Column(Modifier.semantics { contentDescription = "" }) {
         Workouts.blocks(day.exercises).forEach { block ->
@@ -777,7 +774,7 @@ private fun SwapSheet(e: WorkoutExercise, o: PlanOverlay.Swap, ui: PlanUi, vm: W
                         title = s.name,
                         meta = swapMeta(s, v, s.equipment == e.equipment),
                         divided = true,
-                        leading = { ExerciseArt(exerciseGlyph(s.equipment), size = 44.dp, glyph = 22.dp) },
+                        leading = { ExerciseArt(exerciseGlyph(s.equipment), size = 44.dp, glyph = 28.dp) },
                         trailing = if (s.isFamily()) ({ MfpBadge(stringResource(R.string.exercises_family_badge), module = MfpModule.Saude) }) else null,
                         onClick = { vm.swapTo(s.id) },
                     )
@@ -804,22 +801,16 @@ private fun CopyDialog(o: PlanOverlay.Copy, ui: PlanUi, vm: WorkoutsPlanViewMode
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             ui.overview.copyTargets.forEach { m ->
                 val selected = m.id == o.targetId
-                val shape = RoundedCornerShape(16.dp)
                 val role = stringResource(if (m.dependent) R.string.workouts_copy_role_dependent else R.string.workouts_copy_role_adult)
                 val effect = stringResource(if (m.dependent) R.string.workouts_copy_blank_weights else R.string.workouts_copy_replaces_plan)
-                Row(
-                    Modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape)
-                        .selectable(selected, role = Role.RadioButton, onClick = { vm.chooseCopyTarget(m.id) }).padding(horizontal = 12.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    com.myfamilypal.core.designsystem.components.MfpAvatar(m.name, tone = m.tone, size = com.myfamilypal.core.designsystem.components.MfpAvatarSize.Medium)
-                    Column(Modifier.weight(1f)) {
-                        Text(m.name, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp))
-                        Text(stringResource(R.string.health_join_dot, role, effect), style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
-                    }
-                    RadioButton(selected, onClick = null, modifier = Modifier.scale(0.7f), colors = RadioButtonDefaults.colors(selectedColor = c.actionPrimaryBg, unselectedColor = c.borderControl))
-                }
+                // mfp-list > mfp-list-item: a bordered row (64, padding 10/14) with the avatar, name, role and the radio.
+                MfpListItem(
+                    title = m.name,
+                    meta = stringResource(R.string.health_join_dot, role, effect),
+                    leading = { com.myfamilypal.core.designsystem.components.MfpAvatar(m.name, tone = m.tone, size = com.myfamilypal.core.designsystem.components.MfpAvatarSize.Medium) },
+                    trailing = { SmallRadio(selected, m.name) { vm.chooseCopyTarget(m.id) } },
+                    onClick = { vm.chooseCopyTarget(m.id) },
+                )
             }
         }
     }
