@@ -58,12 +58,14 @@ public protocol WorkoutsGateway: Sendable {
     func history(memberId: String, exerciseId: String) async throws -> [ExerciseHistoryEntry]
     // Treinos e plano
     func workouts(memberId: String) async throws -> [Workout]
-    func saveWorkout(_ w: Workout) async throws
+    /// Cria ou altera; devolve o id do treino (o do serviço, quando cria: DEC-050).
+    @discardableResult func saveWorkout(_ w: Workout) async throws -> String
     func deleteWorkout(id: String) async throws
     func plan(memberId: String) async throws -> WorkoutPlan?
-    func savePlan(_ p: WorkoutPlan) async throws
-    func copyPlan(_ planId: String, to memberId: String) async throws
-    func copyWorkout(_ workoutId: String, to memberId: String) async throws
+    /// Devolve o id do plano que o serviço guardou (DEC-050).
+    @discardableResult func savePlan(_ p: WorkoutPlan) async throws -> String
+    @discardableResult func copyPlan(_ planId: String, to memberId: String) async throws -> WorkoutCopy
+    @discardableResult func copyWorkout(_ workoutId: String, to memberId: String) async throws -> WorkoutCopy
     // Sessões
     /// Idempotente por sessão: reenvio sem rede e retomada não duplicam (RN-SAU-EXECUCAO-010).
     func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws
@@ -88,4 +90,11 @@ public protocol RestAlerts: Sendable {
     func requestNotifications() async -> Bool
     func sessionChanged(_ s: WorkoutSession, language: AppLanguage) async
     func sessionEnded() async
+}
+
+/// O que a cópia criou (CopyWorkout, DEC-050): os treinos novos e o plano novo, quando a cópia é do plano.
+public struct WorkoutCopy: Sendable, Equatable {
+    public let workoutIds: [String]
+    public let planId: String?
+    public init(workoutIds: [String], planId: String?) { self.workoutIds = workoutIds; self.planId = planId }
 }

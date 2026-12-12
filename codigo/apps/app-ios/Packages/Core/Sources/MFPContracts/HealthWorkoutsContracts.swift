@@ -238,6 +238,24 @@ public struct CopyWorkoutRequest: Codable, Equatable, Sendable {
     }
 }
 
+/// `CommandAccepted` do CopyWorkout (DEC-050): `aggregateId` é a cópia (treino ou plano) e `result` traz os treinos
+/// criados e o plano novo, quando a cópia é do plano.
+public struct CopyWorkoutAccepted: Codable, Equatable, Sendable {
+    public let commandId: String
+    public let status: String
+    public let aggregateId: String
+    public let result: CopyWorkoutResultDTO
+    public init(commandId: String, status: String, aggregateId: String, result: CopyWorkoutResultDTO) {
+        self.commandId = commandId; self.status = status; self.aggregateId = aggregateId; self.result = result
+    }
+}
+
+public struct CopyWorkoutResultDTO: Codable, Equatable, Sendable {
+    public let workoutIds: [String]
+    public let planId: String?
+    public init(workoutIds: [String], planId: String?) { self.workoutIds = workoutIds; self.planId = planId }
+}
+
 public struct CreateCustomExerciseRequest: Codable, Equatable, Sendable {
     public let familyId: String
     public let name: String

@@ -129,10 +129,12 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         return workoutOrder.compactMap { workoutsById[$0] }.filter { $0.memberId == memberId }
     }
 
-    public func saveWorkout(_ w: Workout) async throws {
+    @discardableResult
+    public func saveWorkout(_ w: Workout) async throws -> String {
         try check()
         if workoutsById[w.id] == nil { workoutOrder.append(w.id) }
         workoutsById[w.id] = w
+        return w.id
     }
 
     public func deleteWorkout(id: String) async throws {
@@ -146,9 +148,11 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     }
 
     public func plan(memberId: String) async throws -> WorkoutPlan? { try check(); return plans[memberId] }
-    public func savePlan(_ p: WorkoutPlan) async throws { try check(); plans[p.memberId] = p }
+    @discardableResult
+    public func savePlan(_ p: WorkoutPlan) async throws -> String { try check(); plans[p.memberId] = p; return p.id }
 
-    public func copyPlan(_ planId: String, to memberId: String) async throws {
+    @discardableResult
+    public func copyPlan(_ planId: String, to memberId: String) async throws -> WorkoutCopy {
         try check()
         guard let source = plans.values.first(where: { $0.id == planId }),
               let target = membersList.first(where: { $0.id == memberId }) else { throw WorkoutsError(.notFound) }
@@ -160,13 +164,17 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             try await saveWorkout(copy)
         }
         let cycle = source.cycle.map { slot -> CycleSlot in slot.workoutId.map { .workout(map[$0] ?? $0) } ?? .rest }
-        plans[memberId] = WorkoutPlan(id: newId("p"), memberId: memberId, name: source.name, model: .cycle(cycle), createdBy: viewerId)
+        let plan = WorkoutPlan(id: newId("p"), memberId: memberId, name: source.name, model: .cycle(cycle), createdBy: viewerId)
+        plans[memberId] = plan
+        return WorkoutCopy(workoutIds: Array(map.values).sorted(), planId: plan.id)
     }
 
-    public func copyWorkout(_ workoutId: String, to memberId: String) async throws {
+    @discardableResult
+    public func copyWorkout(_ workoutId: String, to memberId: String) async throws -> WorkoutCopy {
         try check()
         guard let w = workoutsById[workoutId], let target = membersList.first(where: { $0.id == memberId }) else { throw WorkoutsError(.notFound) }
-        try await saveWorkout(WorkoutRules.copy(w, to: target, by: viewerId, newId: newId("w")))
+        let id = try await saveWorkout(WorkoutRules.copy(w, to: target, by: viewerId, newId: newId("w")))
+        return WorkoutCopy(workoutIds: [id], planId: nil)
     }
 
     public private(set) var finishOptions: [String: SaveOptions] = [:]
@@ -207,8 +215,8 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         return all
     }()
 
-    /// "Subida no caixote com mochila", o personalizado que o fluxo 01 cria (Pernas, Outro, carga e repetições).
-    public static let boxStepUp = Exercise(id: "fam-box-step-up", names: .init("Subida no caixote com mochila"), primary: [.quadriceps],
+    /// "Subida no caixote com mochila", o personalizado que o fluxo 01 cria (Glúteos e Quadríceps, Outro, carga e repetições).
+    public static let boxStepUp = Exercise(id: "fam-box-step-up", names: .init("Subida no caixote com mochila"), primary: [.quadriceps, .glutes],
                                            equipment: .other, logType: .weightReps, origin: .family, createdBy: guilherme)
 
     private static func item(_ wid: String, _ n: Int, _ id: String, _ sets: [SetTarget], rest: Int = 90, ss: String? = nil) -> WorkoutItem {
@@ -318,14 +326,16 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             ExerciseHistoryEntry(sessionId: id, date: d, workoutName: w, sets: sets.map { LoggedSet(loadKg: $0.0, reps: $0.1) }, note: note)
         }
         d.histories[g] = ["dumbbell-pullover": [
-            h("s-1104", at(11, 4, 7, 30), "Puxar 1", [(12, 10), (12, 10), (12, 9)]),
-            h("s-1111", at(11, 11, 7, 30), "Puxar 1", [(12, 12), (12, 12), (12, 10)]),
-            h("s-1118", at(11, 18, 7, 30), "Puxar 1", [(13, 10), (13, 10), (13, 10)]),
+            h("s-1104", at(11, 4, 7, 30), "Puxar 1", [(12, 10), (12, 10), (12, 10)]),
+            h("s-1111", at(11, 11, 7, 30), "Puxar 1", [(12, 12), (12, 12), (12, 11)]),
+            h("s-1118", at(11, 18, 7, 30), "Puxar 1", [(13, 10), (13, 10), (13, 9)]),
             h("s-1125", at(11, 25, 7, 30), "Puxar 1", [(14, 10), (14, 10), (13, 10)]),
             h("s-1128", at(11, 28, 7, 30), "Treino livre", [(14, 11), (14, 10), (14, 9)]),
             h("s-1202", at(12, 2, 7, 30), "Puxar 1", [(14, 12), (14, 12), (14, 12), (14, 10)], note: "banco no furo 3; segurar 1 s embaixo."),
         ], "barbell-curl": [
-            h("s-1202c", at(12, 2, 7, 30), "Puxar 1", [(25, 12), (25, 10), (25, 10)]),
+            // Última vez 26 × 8 (1RM estimado 33 kg, como o protótipo r11); a marca de 25 × 12 é de antes.
+            h("s-1125c", at(11, 25, 7, 30), "Puxar 1", [(25, 12), (25, 10), (25, 10)]),
+            h("s-1202c", at(12, 2, 7, 30), "Puxar 1", [(26, 8), (25, 9), (25, 9)]),
         ], "pull-up": [
             ExerciseHistoryEntry(sessionId: "s-1202p", date: at(12, 2, 7, 30), workoutName: "Puxar 1",
                                  sets: [6, 5, 6, 5].map { LoggedSet(reps: $0) }),

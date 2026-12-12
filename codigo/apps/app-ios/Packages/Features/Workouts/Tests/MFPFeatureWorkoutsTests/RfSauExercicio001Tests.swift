@@ -25,6 +25,8 @@ import Testing
         #expect(found.allSatisfy { e in !Set(e.primary + e.secondary).isDisjoint(with: MuscleRegion.back.groups) && e.equipment.filterFamily == .dumbbellPair })
         #expect(found.contains { $0.id == "one-arm-dumbbell-row" })
         #expect(!found.contains { $0.id == "barbell-bent-over-row" })
+        // Costas filtra só `back` (DIV-056): o Stiff com halteres, que tem lombar como auxiliar, não entra.
+        #expect(!found.contains { $0.id == "romanian-deadlift" })
         // O filtro conta grupo primário ou secundário: o pullover (secundário peito) entra em "Peito".
         let chest = try await w.uc.search("", filter: .init(regions: [.chest]), language: .ptBR, memberId: World.g)
         #expect(chest.contains { $0.id == "dumbbell-pullover" })

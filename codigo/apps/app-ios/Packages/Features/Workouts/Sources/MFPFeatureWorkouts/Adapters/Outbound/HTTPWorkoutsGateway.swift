@@ -52,6 +52,22 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     private func familyId() async throws -> String { try await viewer().familyId }
 
+    /// `aggregateId` do `CommandAccepted`: vem sempre nos commands que criam (DEC-050); sem ele, a resposta é inválida.
+    static func aggregateId(_ data: Data) throws -> String {
+        guard let id = (try? JSONDecoder().decode(CommandAccepted.self, from: data))?.aggregateId, !id.isEmpty else {
+            throw WorkoutsError(.network, "CommandAccepted sem aggregateId")
+        }
+        return id
+    }
+
+    /// Resposta do CopyWorkout (DEC-050): a cópia em `aggregateId` e os treinos e o plano novos em `result`.
+    static func copyResult(_ data: Data) throws -> WorkoutCopy {
+        guard let a = try? JSONDecoder().decode(CopyWorkoutAccepted.self, from: data) else {
+            throw WorkoutsError(.network, "CopyWorkout sem result")
+        }
+        return WorkoutCopy(workoutIds: a.result.workoutIds, planId: a.result.planId)
+    }
+
     // MARK: Mapeamento (valores desconhecidos caem em `other`/peso e repetições)
 
     static func muscle(_ v: String) -> MuscleGroup? { MuscleGroup(rawValue: v) }
@@ -152,8 +168,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         let data = try await command(HealthWorkoutsContracts.createCustomExercisePath, CreateCustomExerciseRequest(
             familyId: fid, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue), secondaryMuscles: e.secondary.map(\.rawValue),
             equipment: e.equipment.rawValue, logType: e.logType.rawValue, duplicatedFrom: nil), idempotencyKey: e.id)
-        struct Accepted: Decodable { let aggregateId: String? }
-        let id = (try? JSONDecoder().decode(Accepted.self, from: data))?.aggregateId ?? e.id
+        let id = try Self.aggregateId(data)
         var created = e
         created = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
                            origin: .family, steps: e.steps, createdBy: e.createdBy)
@@ -223,17 +238,19 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         return out
     }
 
-    public func saveWorkout(_ w: Workout) async throws {
+    @discardableResult
+    public func saveWorkout(_ w: Workout) async throws -> String {
         let fid = try await familyId()
         let existing = try await workouts(memberId: w.memberId).contains { $0.id == w.id }
         if existing {
             try await command(HealthWorkoutsContracts.updateWorkoutPath, UpdateWorkoutRequest(
                 familyId: fid, workoutId: w.id, name: w.name, estimatedMinutes: w.manualMinutes, exercises: Self.body(w.items)))
-        } else {
-            try await command(HealthWorkoutsContracts.createWorkoutPath, CreateWorkoutRequest(
-                familyId: fid, memberId: w.memberId, name: w.name, estimatedMinutes: w.manualMinutes, exercises: Self.body(w.items)),
-                idempotencyKey: w.id)
+            return w.id
         }
+        // O id provisório só serve de chave de idempotência; o treino fica com o do serviço.
+        return try Self.aggregateId(try await command(HealthWorkoutsContracts.createWorkoutPath, CreateWorkoutRequest(
+            familyId: fid, memberId: w.memberId, name: w.name, estimatedMinutes: w.manualMinutes, exercises: Self.body(w.items)),
+            idempotencyKey: w.id))
     }
 
     public func deleteWorkout(id: String) async throws {
@@ -259,7 +276,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .cycle(cycle), lastDonePosition: lastDone)
     }
 
-    public func savePlan(_ p: WorkoutPlan) async throws {
+    @discardableResult
+    public func savePlan(_ p: WorkoutPlan) async throws -> String {
         let fid = try await familyId()
         let body: WorkoutPlanBodyDTO = switch p.model {
         case .cycle(let c): WorkoutPlanBodyDTO(name: p.name, model: "cycle", days: nil, cycle: c.map { PlanCycleSlotDTO(workoutId: $0.workoutId) })
@@ -267,17 +285,22 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                                                 days: Weekday.allCases.map { PlanDayDTO(weekday: $0.rawValue, workoutId: d[$0]?.workoutId, time: d[$0]?.time) },
                                                 cycle: nil)
         }
-        try await command(HealthWorkoutsContracts.setWorkoutPlanPath, SetWorkoutPlanRequest(familyId: fid, memberId: p.memberId, planId: p.id, plan: body))
+        return try Self.aggregateId(try await command(HealthWorkoutsContracts.setWorkoutPlanPath,
+                                                      SetWorkoutPlanRequest(familyId: fid, memberId: p.memberId, planId: p.id, plan: body)))
     }
 
-    public func copyPlan(_ planId: String, to memberId: String) async throws {
+    @discardableResult
+    public func copyPlan(_ planId: String, to memberId: String) async throws -> WorkoutCopy {
         let fid = try await familyId()
-        try await command(HealthWorkoutsContracts.copyWorkoutPath, CopyWorkoutRequest(familyId: fid, scope: "plan", sourceId: planId, targetMemberId: memberId))
+        return try Self.copyResult(try await command(HealthWorkoutsContracts.copyWorkoutPath,
+                                                     CopyWorkoutRequest(familyId: fid, scope: "plan", sourceId: planId, targetMemberId: memberId)))
     }
 
-    public func copyWorkout(_ workoutId: String, to memberId: String) async throws {
+    @discardableResult
+    public func copyWorkout(_ workoutId: String, to memberId: String) async throws -> WorkoutCopy {
         let fid = try await familyId()
-        try await command(HealthWorkoutsContracts.copyWorkoutPath, CopyWorkoutRequest(familyId: fid, scope: "workout", sourceId: workoutId, targetMemberId: memberId))
+        return try Self.copyResult(try await command(HealthWorkoutsContracts.copyWorkoutPath,
+                                                     CopyWorkoutRequest(familyId: fid, scope: "workout", sourceId: workoutId, targetMemberId: memberId)))
     }
 
     // MARK: Sessões

@@ -17,4 +17,24 @@ import Testing
         #expect(legs.items[0].sets.map(\.loadKg) == [60, 70, 75, 80])
         #expect(legs.items.allSatisfy { $0.restSeconds == 90 })
     }
+
+    @Test("[RF-SAU-TREINO-002] Resumo de músculos do treino (decisão 1 da r11)")
+    func muscleSummary() async throws {
+        let w = await World()
+        func focus(_ id: String) async -> [MuscleRegion] { WorkoutRules.focus(await w.workout(id).items) }
+        // Regiões com 4 pontos ou mais (principal 2, auxiliar 1), as principais primeiro, até três.
+        #expect(await focus("w-push1") == [.chest, .shoulders, .triceps])
+        #expect(await focus("w-pull1") == [.back, .biceps])
+        #expect(await focus("w-legs1") == [.legs, .glutes])
+        #expect(await focus("w-marina-a") == [.chest, .shoulders, .triceps])
+        #expect(await focus("w-marina-c") == [.back, .shoulders])
+        // Menos de duas regiões com 4 pontos: as principais na ordem dos exercícios, até três (o Corpo todo A só tem
+        // o abdômen com 4 pontos; o B, nenhuma).
+        #expect(await focus("w-theo-a") == [.legs, .glutes, .chest])
+        #expect(await focus("w-theo-b") == [.legs, .glutes, .back])
+        #expect(Fmt.focus(await w.workout("w-theo-a").items) == "Pernas, glúteos e peito")
+        #expect(Fmt.focus(await w.workout("w-theo-b").items) == "Pernas, glúteos e costas")
+        #expect(Fmt.focus(await w.workout("w-legs1").items) == "Pernas e glúteos")
+        #expect(Fmt.focus(await w.workout("w-pull1").items) == "Costas e bíceps")
+    }
 }

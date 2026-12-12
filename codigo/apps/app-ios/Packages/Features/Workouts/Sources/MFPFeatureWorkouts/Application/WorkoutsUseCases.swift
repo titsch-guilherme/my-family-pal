@@ -57,8 +57,8 @@ public struct WorkoutsUseCases: Sendable {
         return e
     }
 
-    public func swapSuggestions(for exercise: Exercise, language: AppLanguage) async throws -> [Exercise] {
-        ExerciseRules.swapSuggestions(for: exercise, in: try await gateway.exercises(), language: language)
+    public func swapSuggestions(for exercise: Exercise, excluding: Set<String> = [], language: AppLanguage) async throws -> [Exercise] {
+        ExerciseRules.swapSuggestions(for: exercise, in: try await gateway.exercises(), excluding: excluding, language: language)
     }
 
     /// Cria o personalizado da família (RF-SAU-EXERCICIO-003); nada é salvo sem nome ou tipo de registro.
@@ -165,9 +165,9 @@ public struct WorkoutsUseCases: Sendable {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
         let errors = WorkoutRules.validate(name: name, items: items)
         guard errors.isEmpty else { throw WorkoutsError(.validation, "\(errors[0])") }
-        let w = Workout(id: ids.uuid(), memberId: member.id, name: name.trimmingCharacters(in: .whitespacesAndNewlines), manualMinutes: manualMinutes,
+        var w = Workout(id: ids.uuid(), memberId: member.id, name: name.trimmingCharacters(in: .whitespacesAndNewlines), manualMinutes: manualMinutes,
                         items: items, createdBy: member.id == viewer.memberId ? nil : viewer.memberId)
-        try await gateway.saveWorkout(w)
+        w.id = try await gateway.saveWorkout(w)
         return w
     }
 
@@ -191,14 +191,16 @@ public struct WorkoutsUseCases: Sendable {
     }
 
     /// "Copiar para…" (RF-SAU-TREINO-016): só para destinos permitidos.
-    public func copyPlan(_ p: WorkoutPlan, to target: HealthMember, viewer: Viewer, members: [HealthMember]) async throws {
+    @discardableResult
+    public func copyPlan(_ p: WorkoutPlan, to target: HealthMember, viewer: Viewer, members: [HealthMember]) async throws -> WorkoutCopy {
         guard WorkoutAccess.copyTargets(members, viewer: viewer, source: p.memberId).contains(target) else { throw WorkoutsError(.forbidden) }
-        try await gateway.copyPlan(p.id, to: target.id)
+        return try await gateway.copyPlan(p.id, to: target.id)
     }
 
-    public func copyWorkout(_ w: Workout, to target: HealthMember, viewer: Viewer, members: [HealthMember]) async throws {
+    @discardableResult
+    public func copyWorkout(_ w: Workout, to target: HealthMember, viewer: Viewer, members: [HealthMember]) async throws -> WorkoutCopy {
         guard WorkoutAccess.copyTargets(members, viewer: viewer, source: w.memberId).contains(target) else { throw WorkoutsError(.forbidden) }
-        try await gateway.copyWorkout(w.id, to: target.id)
+        return try await gateway.copyWorkout(w.id, to: target.id)
     }
 
     // MARK: Execução (RF-SAU-EXECUCAO-001 a -010)

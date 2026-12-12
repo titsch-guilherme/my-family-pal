@@ -26,7 +26,8 @@ public struct WorkoutItem: Sendable, Equatable, Identifiable, Hashable {
 }
 
 public struct Workout: Sendable, Equatable, Identifiable {
-    public let id: String
+    /// No treino novo, o id do serviço (`aggregateId` do CreateWorkout, DEC-050) substitui o provisório.
+    public var id: String
     public var memberId: String
     public var name: String
     /// Duração informada à mão (prevalece sobre a calculada, RN-SAU-TREINO-015).
@@ -201,37 +202,31 @@ public enum WorkoutRules {
                        lastSessionAt: nil, createdBy: author, copiedFrom: w.memberId)
     }
 
-    /// Regiões do dia ("Costas e bíceps", "Peito, ombros e tríceps"): as que são principais em 2 ou mais exercícios, mais
-    /// as que aparecem em 3 ou mais exercícios contando os músculos auxiliares. Sem nenhuma região forte (treino de corpo
-    /// todo), as três primeiras pelo músculo principal de cada exercício; com uma só, completa até duas pela participação.
-    /// Abdômen, lombar, corpo todo e cardio não entram.
+    /// Resumo de músculos do treino ("Costas e bíceps", "Pernas e glúteos"), decisão 1 da rodada r11 (regra do Android com
+    /// dois ajustes): cada exercício dá 2 pontos à região de um músculo principal e 1 à de um auxiliar que não seja região
+    /// principal do mesmo exercício; quadríceps, posteriores de coxa e panturrilhas somam como Pernas. Entram as regiões
+    /// com 4 pontos ou mais, as que são principais em algum exercício primeiro (na ordem dos exercícios), até três. Se
+    /// menos de duas chegam a 4 pontos, entram as regiões principais na ordem dos exercícios, até três.
     public static func focus(_ items: [WorkoutItem]) -> [MuscleRegion] {
-        let skip: Set<MuscleRegion> = [.abs, .fullBody, .cardio]
-        var counts: [MuscleRegion: Int] = [:], involvement: [MuscleRegion: Int] = [:]
-        var order: [MuscleRegion] = [], firstOrder: [MuscleRegion] = []
-        func regions(_ groups: [MuscleGroup]) -> [MuscleRegion] {
-            var seen: [MuscleRegion] = []
-            for g in groups where g != .lowerBack && !seen.contains(g.region) && !skip.contains(g.region) { seen.append(g.region) }
-            return seen
+        var points: [MuscleRegion: Int] = [:]
+        var primaryOrder: [MuscleRegion] = [], secondaryOrder: [MuscleRegion] = []
+        func unique(_ groups: [MuscleGroup]) -> [MuscleRegion] {
+            groups.reduce(into: [MuscleRegion]()) { if !$0.contains($1.region) { $0.append($1.region) } }
         }
         for item in items {
-            let primary = regions(item.exercise.primary)
-            if let first = primary.first, !firstOrder.contains(first) { firstOrder.append(first) }
+            let primary = unique(item.exercise.primary)
+            let secondary = unique(item.exercise.secondary).filter { !primary.contains($0) }
             for region in primary {
-                if counts[region] == nil { order.append(region) }
-                counts[region, default: 0] += 1
+                points[region, default: 0] += 2
+                if !primaryOrder.contains(region) { primaryOrder.append(region) }
             }
-            for region in Set(primary + regions(item.exercise.secondary)) { involvement[region, default: 0] += 1 }
+            for region in secondary {
+                points[region, default: 0] += 1
+                if !secondaryOrder.contains(region) { secondaryOrder.append(region) }
+            }
         }
-        let strong = order.filter { (counts[$0] ?? 0) >= 2 }
-        guard !strong.isEmpty else { return Array(firstOrder.prefix(3)) }
-        let wide = order.filter { !strong.contains($0) && (involvement[$0] ?? 0) >= 3 }
-        if strong.count + wide.count >= 2 { return strong + wide }
-        let rest = order.filter { !strong.contains($0) }.enumerated()
-            .sorted { a, b in
-                let (ia, ib) = (involvement[a.element] ?? 0, involvement[b.element] ?? 0)
-                return ia != ib ? ia > ib : a.offset < b.offset
-            }.map(\.element)
-        return Array((strong + rest).prefix(2))
+        let ranked = primaryOrder + secondaryOrder.filter { !primaryOrder.contains($0) }
+        let strong = ranked.filter { (points[$0] ?? 0) >= 4 }
+        return Array((strong.count >= 2 ? strong : primaryOrder).prefix(3))
     }
 }

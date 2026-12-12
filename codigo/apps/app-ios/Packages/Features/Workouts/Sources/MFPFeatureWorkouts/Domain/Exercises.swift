@@ -41,10 +41,11 @@ public enum MuscleGroup: String, Sendable, CaseIterable, Hashable, Codable {
 public enum MuscleRegion: String, Sendable, CaseIterable, Hashable {
     case back, chest, legs, shoulders, arms, biceps, triceps, glutes, abs, fullBody, cardio
 
-    /// Grupos que a região cobre no filtro da biblioteca ("Braços" cobre bíceps, tríceps e antebraços).
+    /// Grupos que a região cobre no filtro da biblioteca ("Braços" cobre bíceps, tríceps e antebraços). Costas filtra só
+    /// `back`, sem a lombar (DIV-056, fechada na r11).
     public var groups: Set<MuscleGroup> {
         switch self {
-        case .back: [.back, .lowerBack]
+        case .back: [.back]
         case .chest: [.chest]
         case .legs: [.quadriceps, .hamstrings, .calves, .glutes]
         case .shoulders: [.shoulders]
@@ -152,25 +153,21 @@ public enum ExerciseRules {
         return found.sorted { rank($0) < rank($1) }
     }
 
-    /// Sugestões de troca (RN-SAU-TREINO-014): primeiro o mesmo grupo primário, depois o mesmo equipamento.
-    public static func swapSuggestions(for current: Exercise, in all: [Exercise], language: AppLanguage) -> [Exercise] {
-        let candidates = all.filter { $0.id != current.id && ($0.active || $0.isFamily) }
+    /// Sugestões de troca (RN-SAU-TREINO-014, ordem literal, decisão 2 da r11): mais músculos principais em comum, depois
+    /// o mesmo equipamento, depois o nome; em seguida os de mesmo equipamento sem músculo principal em comum, pelo nome.
+    /// Saem o próprio exercício e os que o treino (ou a sessão) já tem.
+    public static func swapSuggestions(for current: Exercise, in all: [Exercise], excluding: Set<String> = [],
+                                       language: AppLanguage) -> [Exercise] {
+        let candidates = all.filter { $0.id != current.id && !excluding.contains($0.id) && ($0.active || $0.isFamily) }
         let primary = Set(current.primary)
-        let sameMuscle = candidates.filter { !primary.isDisjoint(with: $0.primary) }
-        let sameEquipment = candidates.filter { $0.equipment == current.equipment && !sameMuscle.contains($0) }
-        let byName: (Exercise, Exercise) -> Bool = { fold($0.name(language)) < fold($1.name(language)) }
-        // Dentro do mesmo grupo primário, o mais próximo primeiro: músculos principais em comum e o mesmo equipamento (a
-        // carga alvo é mantida); empate pelo nome.
-        func jaccard(_ a: [MuscleGroup], _ b: [MuscleGroup]) -> Double {
-            let (x, y) = (Set(a), Set(b))
-            return x.union(y).isEmpty ? 0 : Double(x.intersection(y).count) / Double(x.union(y).count)
+        func shared(_ e: Exercise) -> Int { primary.intersection(e.primary).count }
+        func rank(_ e: Exercise) -> (Int, Int, String) {
+            (-shared(e), e.equipment == current.equipment ? 0 : 1, fold(e.name(language)))
         }
-        func closeness(_ e: Exercise) -> Double { jaccard(current.primary, e.primary) + (e.equipment == current.equipment ? 0.5 : 0) }
-        let close = sameMuscle.sorted { a, b in
-            let (ca, cb) = (closeness(a), closeness(b))
-            return ca != cb ? ca > cb : byName(a, b)
-        }
-        return close + sameEquipment.sorted(by: byName)
+        let sameMuscle = candidates.filter { shared($0) > 0 }.sorted { rank($0) < rank($1) }
+        let sameEquipment = candidates.filter { shared($0) == 0 && $0.equipment == current.equipment }
+            .sorted { fold($0.name(language)) < fold($1.name(language)) }
+        return sameMuscle + sameEquipment
     }
 
     public enum DraftError: Error, Equatable, Sendable { case nameRequired, nameTooLong, logTypeRequired, tooManyMuscles }
