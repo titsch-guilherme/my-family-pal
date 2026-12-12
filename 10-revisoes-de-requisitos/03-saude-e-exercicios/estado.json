@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-12T13:26:41",
+  "atualizado": "2026-12-12T13:31:57",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -2916,7 +2916,7 @@
     },
     {
       "rodada": "2026-12-12-r11",
-      "gerada_em": "2026-12-12T13:26:41",
+      "gerada_em": "2026-12-12T13:31:56",
       "itens": 123,
       "registrada_em": null
     }

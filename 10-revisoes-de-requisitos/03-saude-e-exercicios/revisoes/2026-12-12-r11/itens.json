@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
   "rodada": "2026-12-12-r11",
-  "gerado_em": "2026-12-12T13:26:41",
+  "gerado_em": "2026-12-12T13:31:56",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -679,7 +679,7 @@
       "tipo": "TELA",
       "id": "saude-e-exercicios/Objetivos",
       "titulo": "Objetivos",
-      "hash": "713866ef79447239",
+      "hash": "6727f7609ed20aed",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -687,7 +687,7 @@
       "tipo": "TELA",
       "id": "saude-e-exercicios/Progresso",
       "titulo": "Progresso e medidas",
-      "hash": "c9970a025e32464e",
+      "hash": "ff7c3913587ec1d5",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -695,7 +695,7 @@
       "tipo": "TELA",
       "id": "saude-e-exercicios/ResumoTreino",
       "titulo": "Resumo do treino concluído",
-      "hash": "7d2940c53bb9ec60",
+      "hash": "25922a8176211719",
       "status_doc": "aprovado",
       "resolvido": ""
     },
