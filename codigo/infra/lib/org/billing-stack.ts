@@ -51,8 +51,12 @@ export class BillingStack extends Stack {
       frequency: 'DAILY',
       monitorArnList: [monitor.attrMonitorArn],
       subscribers: [{ type: 'EMAIL', address: config.billing.alertEmail }],
+      // As set on 2026-12-12: impact of at least US$ 5 and 40% above the expected spend.
       thresholdExpression: JSON.stringify({
-        Dimensions: { Key: 'ANOMALY_TOTAL_IMPACT_ABSOLUTE', MatchOptions: ['GREATER_THAN_OR_EQUAL'], Values: [String(config.billing.anomaly.thresholdUsd)] },
+        And: [
+          { Dimensions: { Key: 'ANOMALY_TOTAL_IMPACT_ABSOLUTE', MatchOptions: ['GREATER_THAN_OR_EQUAL'], Values: [String(config.billing.anomaly.thresholdUsd)] } },
+          { Dimensions: { Key: 'ANOMALY_TOTAL_IMPACT_PERCENTAGE', MatchOptions: ['GREATER_THAN_OR_EQUAL'], Values: [String(config.billing.anomaly.thresholdPercent)] } },
+        ],
       }),
     });
     subscription.overrideLogicalId(logicalId.anomalySubscription);

@@ -131,7 +131,7 @@ export const org: OrgConfig = {
       { name: 'mfp-dev-mensal', account: 'dev', monthlyUsd: 20, alertsPercentActual: [50, 80, 100], alertsPercentForecast: [100] },
       { name: 'mfp-prod-mensal', account: 'prod', monthlyUsd: 50, alertsPercentActual: [50, 80, 100], alertsPercentForecast: [100] },
     ],
-    anomaly: { monitorName: 'Default-Services-Monitor', subscriptionName: 'Default-Services-Subscription', thresholdUsd: 5 },
+    anomaly: { monitorName: 'Default-Services-Monitor', subscriptionName: 'Default-Services-Subscription', thresholdUsd: 5, thresholdPercent: 40 },
   },
   security: {
     alertEmail: envVar('MFP_SECURITY_ALERT_EMAIL', 'security@example.com'),

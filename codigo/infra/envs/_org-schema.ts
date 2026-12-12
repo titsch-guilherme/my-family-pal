@@ -96,7 +96,7 @@ export interface OrgConfig {
     readonly alertEmail: string;
     readonly budgets: readonly BudgetConfig[];
     /** Cost Anomaly Detection: AWS default monitor and subscription, threshold in USD (RNF-CUSTOS-004). */
-    readonly anomaly: { readonly monitorName: string; readonly subscriptionName: string; readonly thresholdUsd: number };
+    readonly anomaly: { readonly monitorName: string; readonly subscriptionName: string; readonly thresholdUsd: number; readonly thresholdPercent: number };
   };
   readonly security: {
     /** Receives the security alarms (root sign-in, BreakGlass, high GuardDuty findings, organization changes). */

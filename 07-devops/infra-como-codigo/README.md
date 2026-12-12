@@ -3,7 +3,7 @@ id: DEVOPS-IAC
 status: aprovado
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0001-estrategia-multi-conta-aws.md, 03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md, 03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/07-infraestrutura, 02-requisitos-nao-funcionais/01-sistema/custos]
 afeta: [codigo/infra, codigo/ambiente-local, 07-devops/ci-cd, 07-devops/ambientes]
-atualizado: 2026-12-07
+atualizado: 2026-12-12
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -92,6 +92,26 @@ export const dev: EnvConfig = {
   4. Criar no GitHub os Environments `dev` e `prod` (revisores obrigatórios em `prod`).
   5. Criar fora do CDK, por ambiente: cliente OAuth do Google, projeto Firebase, segredos (valores) nos recursos vazios criados pelo CDK e, em `dev`, a lista de e-mails convidados no parâmetro `/mfp/dev/auth/allowed-emails` (dado pessoal, nunca no repositório).
   6. A partir daqui, o pipeline implanta os ambientes ([`07-devops/ci-cd`](../ci-cd/README.md)).
+
+### 4.1 Adoção da organização criada à mão e ordem de deploy
+
+A organização, as contas, os permission sets e os Budgets foram criados pelo console em 2026-12-12 ([`ambientes`](../ambientes/README.md) §1.1). A app `org` ([`codigo/infra`](../../codigo/infra/README.md)) **importa** esses recursos (`cdk import`) em vez de recriá-los, e todos ficam retidos: apagar uma pilha nunca fecha conta nem remove OU. Cada passo que escreve na AWS pede o ok do responsável; os passos 1 a 4 exigem credencial de administrador na conta de gerenciamento (hoje só o root; a partir do passo 2, o permission set `BreakGlass`).
+
+| # | Passo | Comando (em `codigo/infra`) |
+|---|---|---|
+| 0 | Completar o `.env` (OUs, raiz, Identity Center, e-mails) | `node scripts/org-import-mapping.ts --profile <admin> --env` (só leitura) |
+| 1 | Bootstrap do CDK na conta de gerenciamento (as demais vêm pelo StackSet) | `npx cdk bootstrap aws://<gerenciamento>/us-east-1 --profile <admin>` |
+| 2 | Importar OUs e contas, Identity Center e Billing; depois um deploy dessas três pilhas cria `Developer`, `BreakGlass` e as atribuições novas | `node scripts/org-import-mapping.ts --profile <admin> --out <pasta fora do repositório>` e os três `npx cdk import ...` que ele imprime; `npx cdk diff` e `npx cdk deploy -a "node bin/org.ts" mfp-org-structure mfp-org-identity mfp-org-billing` |
+| 3 | Serviços da organização: tipos de política, acesso confiável, administradora delegada (`mfp-security`), gestão centralizada de root, StackSets | `npx cdk deploy -a "node bin/org.ts" mfp-org-services` |
+| 4 | Baseline das contas-membro: bootstrap do CDK (security, shared, prod) e OIDC + `mfp-ci-plan`/`mfp-ci-deploy` em todas | `npx cdk deploy -a "node bin/org.ts" mfp-org-baseline` |
+| 5 | GitHub: Environments `dev`, `prod`, `org` e `platform` (revisor obrigatório nos três últimos), segredos `MFP_DOTENV` (conteúdo do `.env`) e `MFP_ARTIFACT_KEY` (senha aleatória), variável `MFP_CI_AWS_READY=true` | Configurações do repositório ([`ci-cd`](../ci-cd/README.md) §5.1) |
+| 6 | Log archive, GuardDuty, Access Analyzer e alarmes na `mfp-security` (antes da trilha) | `deploy-platform.yml` com `target: security` |
+| 7 | OIDC e CI da conta de gerenciamento, trilha organizacional e alarmes | `npx cdk deploy -a "node bin/org.ts" mfp-org-management` (depois, `deploy-platform.yml` com `target: org`) |
+| 8 | Zona apex na `mfp-shared` com a delegação de `dev` | `deploy-platform.yml` com `target: shared`. A troca dos servidores de nome no GoDaddy é outro passo, com `--dry-run` e ok ([`dominio-e-dns`](../dominio-e-dns/README.md)) |
+| 9 | Guardrails: criar sem anexar, depois `nonprod`, observar alguns dias, depois `all` | `mfp-org-guardrails` com `guardrails.stage` em `envs/org.ts` (`detached` → `nonprod` → `all`), cada estágio num PR com ok |
+| 10 | Tags de alocação de custo (`env`, `component`, `layer`), quando já houver custo com elas | `aws ce update-cost-allocation-tags-status --profile mfp-management ...` |
+
+Fora do código, de propósito: a elevação temporária para `PlatformAdmin` em `prod` (TEAM da AWS ou atribuição temporária, a decidir em [`operacao`](../operacao/README.md)) e Security Hub e AWS Config, que entram com o primeiro workload de `prod` (ADR-0001 §7).
 
 ## 5. Ordem de deploy e dependências
 
