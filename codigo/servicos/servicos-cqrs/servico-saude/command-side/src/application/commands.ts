@@ -37,7 +37,11 @@ interface Plan<R> {
   /** Documents the rule needs (read before applying; the rule itself does no I/O). */
   readonly load: (repo: HealthRepository) => Promise<ReadonlyArray<AnyDoc | undefined>>;
   readonly apply: (work: Work, directory: FamilyDirectory, actor: DirectoryMember) => R;
-  readonly aggregateId?: (result: R) => string;
+  /**
+   * Aggregate the command acted on; always in `CommandAccepted.aggregateId`. A command that creates an aggregate answers
+   * the new id (DEC-050: CreateGoal → goalId), declared in `x-contract.aggregateId` of its schema.
+   */
+  readonly aggregateId: (result: R) => string;
 }
 
 /**
@@ -57,7 +61,7 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
     const work = new Work({ now: deps.clock.now(), newId: () => deps.ids.next() }, plan.familyId, docs);
     const result = plan.apply(work, directory as FamilyDirectory, member);
     const change = work.change();
-    const output: CommandOutput = { ...(plan.aggregateId ? { aggregateId: plan.aggregateId(result) } : {}), result };
+    const output: CommandOutput = { aggregateId: plan.aggregateId(result), result };
     try {
       await deps.repo.commit({
         familyId: plan.familyId,
@@ -195,7 +199,8 @@ export const createCommandHandlers = (deps: CommandDeps) => {
           return [source, ...sourceState, ...(await r.list(body.familyId, 'PLAN', body.targetMemberId))];
         },
         apply: (work, dir, actor) => workouts.copyWorkout(work, dir, actor, body.scope, body.sourceId, body.targetMemberId),
-        aggregateId: () => body.sourceId,
+        // The copy is the new aggregate: the plan (scope plan) or the workout (scope workout).
+        aggregateId: (r) => r.planId ?? (r.workoutIds[0] as string),
       }),
 
     // --- sessões ----------------------------------------------------------------------------------------------

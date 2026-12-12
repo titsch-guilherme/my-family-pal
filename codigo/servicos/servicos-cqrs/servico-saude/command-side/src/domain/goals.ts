@@ -11,6 +11,7 @@ import type {
   GoalType,
   ProgressEntry,
 } from './model.ts';
+import { statusChangedAtOf } from './model.ts';
 import type { Work } from './work.ts';
 
 const invalid = (code: string, message: string, pointer?: string): DomainError =>
@@ -114,6 +115,7 @@ const addEntry = (work: Work, actor: DirectoryMember, input: NewEntry): Progress
       source: entry.source,
       goalIds: entry.goalIds,
       recordedBy: actor.memberId,
+      createdAt: entry.createdAt,
     },
     entry.memberId,
     entry.id,
@@ -194,9 +196,10 @@ export const createGoal = (work: Work, directory: FamilyDirectory, actor: Direct
     createdBy: actor.memberId,
     createdAt: work.now,
     updatedAt: work.now,
+    statusChangedAt: work.now,
   };
   work.put(goal);
-  work.emit('GoalCreated', { goalId, memberId: input.memberId, type: input.type, measureId: target.measureId }, input.memberId, goalId);
+  work.emit('GoalCreated', { goalId, memberId: input.memberId, type: input.type, measureId: target.measureId, createdAt: goal.createdAt }, input.memberId, goalId);
   return { goalId, initialEntryId: entry.id, status: goal.status };
 };
 
@@ -226,16 +229,19 @@ export const updateGoal = (work: Work, directory: FamilyDirectory, actor: Direct
   if (patch.deadline && patch.deadline !== goal.deadline && patch.deadline <= work.today) {
     throw invalid('deadline-not-future', 'O prazo é uma data futura.', '/deadline');
   }
+  const status = patch.status ?? goal.status;
   const next: Goal = {
     ...goal,
     title: patch.title !== undefined ? patch.title.trim() || null : goal.title,
     targetValue,
     deadline: patch.deadline !== undefined ? patch.deadline : goal.deadline,
-    status: patch.status ?? goal.status,
+    status,
     updatedAt: work.now,
+    // Only a change of state moves it (DEC-050): editing the title, target or deadline keeps "arquivado em 2 out".
+    statusChangedAt: status !== goal.status ? work.now : statusChangedAtOf(goal),
   };
   work.put(next);
-  work.emit('GoalUpdated', { goalId, memberId: goal.memberId, status: next.status }, goal.memberId, goalId);
+  work.emit('GoalUpdated', { goalId, memberId: goal.memberId, status: next.status, statusChangedAt: statusChangedAtOf(next) }, goal.memberId, goalId);
   const current = currentEntry(next, work.all('ENTRY', goal.memberId));
   return { goalId, status: next.status, targetReached: current ? targetReached(next, current.value) : false };
 };
@@ -334,6 +340,7 @@ export const updateEntry = (work: Work, directory: FamilyDirectory, actor: Direc
   if (patch.date !== undefined) notFutureDate(work, patch.date, '/date');
   const note = patch.note !== undefined ? noteOf(patch.note, '/note') : entry.note;
   const { note: _old, ...rest } = entry;
+  // Author and creation instant stay (RN-SAU-PROGRESSO-006); only the editor and the edit instant change.
   work.put({
     ...rest,
     value: patch.value ?? entry.value,
@@ -342,7 +349,12 @@ export const updateEntry = (work: Work, directory: FamilyDirectory, actor: Direc
     editedBy: actor.memberId,
     editedAt: work.now,
   });
-  work.emit('ProgressEntryUpdated', { entryId, memberId: entry.memberId, editedBy: actor.memberId }, entry.memberId, entryId);
+  work.emit(
+    'ProgressEntryUpdated',
+    { entryId, memberId: entry.memberId, editedBy: actor.memberId, createdAt: entry.createdAt, editedAt: work.now },
+    entry.memberId,
+    entryId,
+  );
   return { entryId, reachedGoalIds: reachedGoals(work, entry.goalIds, entry.memberId) };
 };
 

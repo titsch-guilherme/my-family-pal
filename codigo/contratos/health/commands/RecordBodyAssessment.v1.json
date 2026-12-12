@@ -12,6 +12,7 @@
       "EVT-BodyAssessmentRecorded",
       "EVT-ProgressRecorded"
     ],
+    "aggregateId": "assessmentId",
     "requirements": [
       "RF-SAU-PROGRESSO-007",
       "RF-SAU-PROGRESSO-008"

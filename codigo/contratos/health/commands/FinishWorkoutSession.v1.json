@@ -13,6 +13,7 @@
       "EVT-WorkoutUpdated",
       "EVT-WorkoutCreated"
     ],
+    "aggregateId": "sessionId",
     "requirements": [
       "RF-SAU-EXECUCAO-006",
       "RF-SAU-EXECUCAO-007",

@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-004
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 50f4b8a36e0d88bb
-atualizado: 2026-12-11
+base: 70008bddb33b6d1d
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-EXECUCAO-004 · app-android — Timer de descanso
@@ -48,7 +48,7 @@ Sem contrato próprio. Matriz: sem contrato (timer no aparelho, ADR-0039).
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
+| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -73,17 +73,18 @@ Sem contrato próprio. Matriz: sem contrato (timer no aparelho, ADR-0039).
 |---|---|---|---|---|
 | ExecucaoTreino | `mfp-badge` | — | `MfpBadge` | ✓ |
 | ExecucaoTreino | `mfp-button` | `block`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
-| ExecucaoTreino | `mfp-chip` | — | `MfpChip` | falta |
+| ExecucaoTreino | `mfp-chip` | — | `MfpChip` | ✓ |
 | ExecucaoTreino | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | ExecucaoTreino | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| ExecucaoTreino | `mfp-field` | `leading` | `MfpField` | ✓ |
 | ExecucaoTreino | `mfp-icon-button` | `lg`, `outline` | `MfpIconButton` | ✓ |
 | ExecucaoTreino | `mfp-list-item` | — | `MfpListItem` | ✓ |
 | ExecucaoTreino | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
-| ExecucaoTreino | `mfp-rest-timer` | `done` | `MfpRestTimer` | falta |
-| ExecucaoTreino | `mfp-set-row` | `current`, `done` | `MfpSetRow` | falta |
+| ExecucaoTreino | `mfp-rest-timer` | `done` | `MfpRestTimer` | ✓ |
+| ExecucaoTreino | `mfp-set-row` | `current`, `done` | `MfpSetRow` | ✓ |
 | ExecucaoTreino | `mfp-set-table` | `reps` | `MfpSetTable` | falta |
 | ExecucaoTreino | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
-| ExecucaoTreino | `mfp-step-progress` | — | `MfpStepProgress` | falta |
+| ExecucaoTreino | `mfp-step-progress` | — | `MfpStepProgress` | ✓ |
 
 Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
 
@@ -137,7 +138,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 | `execucao-treino-descanso` | ExecucaoTreino `descanso` | compact | — |
 | `execucao-treino-descanso-fim` | ExecucaoTreino `descansoFim` | compact | — |
 | `execucao-treino-superset` | ExecucaoTreino `superset` | compact | — |
-| `execucao-treino-segundo-plano` | ExecucaoTreino `segundoPlano` | compact | — |
+| `execucao-treino-segundo-plano` | ExecucaoTreino `segundoPlano` | compact | só evidência, sem nota |
 
 **Fluxos:** [02-fazer-treino-guiado](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md).
 
@@ -148,6 +149,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-024** (2026-12-12): Módulo 03, segundo plano: ExecucaoTreino e o fluxo `02-fazer-treino-guiado` ganham o estado `segundoPlano` (Live Activity no iOS, notificação fixa no Android, aviso só com a aba aberta no web), conforme o RF-SAU-EXECUCAO-004 e a ADR-0039. Muda o protótipo, não o RF (DEC-003); reaprovação na mini rodada r07 do módulo…
 - **DEC-025** (2026-12-12): Módulo 03, textos e estados: (a) o termo é "exercício da família": RF-SAU-EXERCICIO-001 e -004 trocam "personalizado" e a BibliotecaExercicios ganha "Duplicar como exercício da família" no menu do exercício do catálogo (muda RF, com reaprovação e `validacao.py impacto` se houver registro); (b) TreinosPlano ganha o e…
 - **DEC-026** (2026-12-12): Módulo 03, plataformas: as 7 telas valem em Android, iOS e web; o estado `segundoPlano` da ExecucaoTreino só em Android e iOS (ADR-0039). Registrado em `telas_por_plataforma` na configuração da auditoria do 03 (D3)
+- **DEC-039** (2026-12-12): O estado `segundoPlano` da ExecucaoTreino (Live Activity no iOS, notificação fixa no Android) é só evidência (`so_evidencia`): prova o fluxo, sem nota de aderência e sem bloquear o gate
+- **DEC-044** (2026-12-12): Sugestões de troca seguem a RN-SAU-TREINO-014 literalmente: mais músculos primários em comum, depois mesmo equipamento, depois nome; excluem o próprio exercício e os que já estão no treino
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -202,17 +205,17 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Web sem segundo plano` | `b95d2a432de9d8ad` |
 | RN | `RN-SAU-EXECUCAO-005` | `21943306c3b67b19` |
 | RN | `RN-SAU-EXECUCAO-013` | `aa6ac98bb6695cb8` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `d9a164d5793388d2` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `4af4ba6a79d23639` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Chip` | `e8dd6477845bc4e8` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `RestTimer` | `14d6d0372f28a999` |
 | Componente | `SetRow` | `9b27b89f868bc0ca` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `StepProgress` | `84ba4408cd950179` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `b75e6d900e4aae70` |
@@ -229,3 +232,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Tela `saude-e-exercicios/ExecucaoTreino` (d9a164d5→4af4ba6a) |

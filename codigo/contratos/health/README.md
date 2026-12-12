@@ -3,17 +3,17 @@ id: CODIGO-CONTRATOS-HEALTH
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md, ADR-0018]
 afeta: [servico-saude, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-12
 ---
 
 # contratos/health
 
 JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (slug `health`, rotas `/api/health/v1/...`). Casa legível: [`catalogo-saude-exercicios.md`](../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md); divergência entre os dois é defeito.
 
-- **Commands** (`commands/<Nome>.v1.json`): schema do corpo do `POST`, com `additionalProperties: false`. `x-contract` traz rota, autorização, eventos e requisitos; `x-assistant` traz `exposed`, `tool`, `confirmation` e `description`. Quando o command devolve dados (ex.: o resumo do treino), o schema do `result` de `CommandAccepted` fica em `x-result`.
+- **Commands** (`commands/<Nome>.v1.json`): schema do corpo do `POST`, com `additionalProperties: false`. `x-contract` traz rota, autorização, eventos e requisitos; `x-assistant` traz `exposed`, `tool`, `confirmation` e `description`. Quando o command devolve dados (ex.: o resumo do treino), o schema do `result` de `CommandAccepted` fica em `x-result`. Command que cria um agregado declara `x-contract.aggregateId` (o id criado, ex.: `goalId` em `CreateGoal`): o `aggregateId` de `CommandAccepted` vem sempre, inclusive na repetição idempotente, e o cliente abre o item novo com ele (DEC-050).
 - **Queries** (`queries/<Nome>.v1.json`): `params` (query string) e `result` (corpo da resposta).
 - **Eventos** (`events/<Nome>.v1.json`): schema do campo `data` do envelope CloudEvents 1.0 (`type` = `mfp.health.<Nome>.v1`), sem valores de medidas, cargas nem notas.
-- Validação: os 57 schemas compilam no Ajv 2020 (`ajv/dist/2020` + `ajv-formats`), o mesmo validador do `@mfp/service-kit`.
+- Validação: os 58 schemas compilam no Ajv 2020 (`ajv/dist/2020` + `ajv-formats`), o mesmo validador do `@mfp/service-kit`.
 
 | Contrato | O que faz | Ferramenta do assistente | Requisitos |
 |---|---|---|---|
@@ -68,6 +68,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 | [`CMD-UpdateProgressEntry`](commands/UpdateProgressEntry.v1.json) | Corrige valor, data ou nota de um registro; guarda quem editou. | update_progress_entry | RF-SAU-PROGRESSO-003 |
 | [`CMD-DeleteProgressEntry`](commands/DeleteProgressEntry.v1.json) | Exclui um registro (não o inicial de um objetivo). | delete_progress_entry | RF-SAU-PROGRESSO-004 |
 | [`CMD-RecordBodyAssessment`](commands/RecordBodyAssessment.v1.json) | Registra uma avaliação corporal (livre ou por protocolo do ART-MEDIDAS): cada medida vira um registro; em 3 ou 7 dobras de adulto, registra também a gordura estimada. | record_body_assessment | RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 |
+| [`QRY-ListBodyAssessments`](queries/ListBodyAssessments.v1.json) | Avaliações corporais do membro, da mais recente para a mais antiga: data, protocolo, quantas medidas e a gordura estimada, quando houver (tela Medidas; DEC-050). | não exposto | RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 |
 | [`CMD-DeleteBodyAssessment`](commands/DeleteBodyAssessment.v1.json) | Exclui a avaliação e os registros dela. | não exposto | RF-SAU-PROGRESSO-007 |
 | [`EVT-ProgressRecorded`](events/ProgressRecorded.v1.json) | Registro de progresso criado (manual, de avaliação, estimado ou inicial de objetivo). | não exposto | RF-SAU-PROGRESSO-001, RF-SAU-PROGRESSO-005, RF-SAU-PROGRESSO-007, RF-SAU-OBJETIVO-002 |
 | [`EVT-ProgressEntryUpdated`](events/ProgressEntryUpdated.v1.json) | Registro corrigido. | não exposto | RF-SAU-PROGRESSO-003 |

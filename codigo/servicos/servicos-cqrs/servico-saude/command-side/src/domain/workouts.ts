@@ -315,6 +315,7 @@ export const copyWorkout = (
 ) => {
   const target = assertAccess(directory, actor, targetMemberId);
   const createdIds: string[] = [];
+  let planId: string | null = null;
   let sourceMemberId: string;
   if (scope === 'workout') {
     const source = managedWorkout(work, directory, actor, sourceId);
@@ -358,11 +359,13 @@ export const copyWorkout = (
     };
     work.put(copy);
     createdIds.push(copy.id);
+    planId = copy.id;
     work.emit('WorkoutPlanSet', { planId: copy.id, memberId: target.memberId, model: copy.model, deactivatedPlanId: previous?.id ?? null }, target.memberId, copy.id);
   }
   if (sourceMemberId !== target.memberId && actor.kind === 'dependent') {
     throw new ForbiddenError('O dependente copia só para o próprio perfil.', 'dependent-own-data-only');
   }
   work.emit('WorkoutCopied', { scope, sourceId, sourceMemberId, targetMemberId: target.memberId, createdIds }, target.memberId, sourceId);
-  return { scope, createdIds, targetMemberId: target.memberId };
+  // Shape of `x-result` in CopyWorkout.v1.json: the copied workouts and, for a plan, the new plan.
+  return { workoutIds: createdIds.filter((id) => id !== planId), planId };
 };

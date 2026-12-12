@@ -38,11 +38,17 @@
         "completed",
         "archived"
       ]
+    },
+    "statusChangedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Instante UTC (ISO 8601) da última mudança de estado (concluir, arquivar, reativar); na criação, igual a `createdAt`."
     }
   },
   "required": [
     "goalId",
     "memberId",
-    "status"
+    "status",
+    "statusChangedAt"
   ]
 }

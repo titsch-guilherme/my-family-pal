@@ -47,8 +47,14 @@ export interface EventDataMap {
   readonly WorkoutSessionUpdated: { readonly sessionId: string; readonly memberId: string };
   readonly WorkoutSessionDeleted: { readonly sessionId: string; readonly memberId: string };
   readonly WorkoutSessionDiscarded: { readonly sessionId: string; readonly memberId: string };
-  readonly GoalCreated: { readonly goalId: string; readonly memberId: string; readonly type: GoalType; readonly measureId: string | null };
-  readonly GoalUpdated: { readonly goalId: string; readonly memberId: string; readonly status: GoalStatus };
+  readonly GoalCreated: {
+    readonly goalId: string;
+    readonly memberId: string;
+    readonly type: GoalType;
+    readonly measureId: string | null;
+    readonly createdAt: string;
+  };
+  readonly GoalUpdated: { readonly goalId: string; readonly memberId: string; readonly status: GoalStatus; readonly statusChangedAt: string };
   readonly GoalDeleted: { readonly goalId: string; readonly memberId: string; readonly deletedEntryCount: number };
   readonly ProgressRecorded: {
     readonly entryId: string;
@@ -59,8 +65,15 @@ export interface EventDataMap {
     readonly source: EntrySource;
     readonly goalIds: ReadonlyArray<string>;
     readonly recordedBy: string;
+    readonly createdAt: string;
   };
-  readonly ProgressEntryUpdated: { readonly entryId: string; readonly memberId: string; readonly editedBy: string };
+  readonly ProgressEntryUpdated: {
+    readonly entryId: string;
+    readonly memberId: string;
+    readonly editedBy: string;
+    readonly createdAt: string;
+    readonly editedAt: string;
+  };
   readonly ProgressEntryDeleted: { readonly entryId: string; readonly memberId: string };
   readonly BodyAssessmentRecorded: {
     readonly assessmentId: string;
