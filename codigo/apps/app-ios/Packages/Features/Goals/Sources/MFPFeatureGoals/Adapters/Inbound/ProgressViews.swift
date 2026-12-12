@@ -405,7 +405,8 @@ public struct ProgressDetailView: View {
                     .padding(.top, 22)  // a ação fica 32 abaixo do último campo
                 }
                 .padding(.horizontal, MfpSpace.s5)
-                .padding(.top, MfpSpace.s2)
+                // gap 16 do mfp-sheet (8 já vêm do cabeçalho) + `sx-opt` com padding-top: 4.
+                .padding(.top, MfpSpace.s2 + 4)
             }
         }
     }
