@@ -40,6 +40,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Computador (decidido em 2026-12-10, APP-P-09) | and, ios, web |  |  |  |  |  |
 | C05 Puxar sem conexão | and, ios, web |  |  |  |  |  |
 | C06 Tela de tarefa em andamento não tem puxar | and, ios, web |  |  |  |  |  |
+| C01 Puxar para atualizar no celular | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C01 Puxar para atualizar no celular | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C01 Puxar para atualizar no celular | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Puxar no meio da lista não atualiza | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Leitor de tela | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C03 Leitor de tela | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Computador (decidido em 2026-12-10, APP-P-09) | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C04 Computador (decidido em 2026-12-10, APP-P-09) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C04 Computador (decidido em 2026-12-10, APP-P-09) | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Puxar sem conexão | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C05 Puxar sem conexão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C05 Puxar sem conexão | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -47,6 +59,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-12 | `d7a7c448` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -38,6 +38,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Tela interna no celular | and, ios, web |  |  |  |  |  |
 | C04 Tela interna em tela larga | and, ios, web |  |  |  |  |  |
 | C05 Teclado aberto | and, ios, web |  |  |  |  |  |
+| C01 Telas de entrada sem navegação | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C01 Telas de entrada sem navegação | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Tela interna no celular | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Tela interna em tela larga | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -45,6 +49,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-12 | `d7a7c448` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 
 ## 3. RNF verificados junto
 

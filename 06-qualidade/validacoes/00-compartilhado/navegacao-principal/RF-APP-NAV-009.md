@@ -39,6 +39,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Voltar e avançar do navegador | and, web |  |  |  |  |  |
 | C04 Voltar do Android numa tela interna | and, web |  |  |  |  |  |
 | C05 Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02) | and, web |  |  |  |  |  |
+| C01 Endereço de cada destino (decidido em 2026-12-10, APP-P-04) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E1 | passou |
 
 ## 2. Execuções
 
@@ -46,6 +48,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-12 | `d7a7c448` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 
 ## 3. RNF verificados junto
 
