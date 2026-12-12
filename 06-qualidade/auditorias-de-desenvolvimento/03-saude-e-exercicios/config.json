@@ -13,6 +13,54 @@
       "nome": "query-side",
       "pasta": "codigo/servicos/servicos-cqrs/servico-saude/query-side",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "core",
+      "pasta": "codigo/apps/app-ios/Packages/Core",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "workouts",
+      "pasta": "codigo/apps/app-ios/Packages/Features/Workouts",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "goals",
+      "pasta": "codigo/apps/app-ios/Packages/Features/Goals",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "snapshots",
+      "pasta": "codigo/apps/app-ios",
+      "requer": "xcrun",
+      "comando": "MFP_SNAPSHOT_PACKAGES='Workouts Goals' scripts/snapshots.sh {saida_dir} {saida}",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "ios",
+        "origem": "swift-snapshot-testing"
+      }
+    },
+    {
+      "componente": "app-ios",
+      "nome": "maestro",
+      "pasta": "codigo/e2e-mobile",
+      "requer": "maestro",
+      "comando": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_IOS_DEVICE:+--device $MFP_IOS_DEVICE} --platform ios test flows/saude-e-exercicios --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=ios --include-tags=ios --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "ios",
+        "origem": "maestro"
+      }
     }
   ],
   "excecoes_aderencia": [],
