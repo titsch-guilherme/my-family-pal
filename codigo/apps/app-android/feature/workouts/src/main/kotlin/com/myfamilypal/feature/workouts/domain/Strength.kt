@@ -45,11 +45,14 @@ object Strength {
         if (sessions.size < 2) return emptyList()
         val ordered = sessions.sortedBy { it.date }
         val out = mutableListOf<PersonalRecord>()
-        fun firstBest(kind: RecordKind, value: (ExerciseSession) -> Pair<Double, LoggedSet?>?) {
+        // `heavierWins`: an equal value with a heavier set also beats it (most reps: 12 × 14 kg over 12 × 12 kg).
+        fun firstBest(kind: RecordKind, heavierWins: Boolean = false, value: (ExerciseSession) -> Pair<Double, LoggedSet?>?) {
             var best: PersonalRecord? = null
             ordered.forEach { s ->
                 val (v, set) = value(s) ?: return@forEach
-                if (best == null || v > best!!.value) best = PersonalRecord(kind, v, s.date, set?.reps, set?.loadKg)
+                val b = best
+                val beats = b == null || v > b.value || (heavierWins && v == b.value && (set?.loadKg ?: 0.0) > (b.loadKg ?: 0.0))
+                if (beats) best = PersonalRecord(kind, v, s.date, set?.reps, set?.loadKg)
             }
             best?.let { out += it }
         }
@@ -60,7 +63,9 @@ object Strength {
             }
         }
         if (logType == LogType.WeightReps || logType == LogType.Reps) {
-            firstBest(RecordKind.MostReps) { s -> s.sets.filter { (it.reps ?: 0) > 0 }.maxByOrNull { it.reps!! }?.let { it.reps!!.toDouble() to it } }
+            firstBest(RecordKind.MostReps, heavierWins = true) { s ->
+                s.sets.filter { (it.reps ?: 0) > 0 }.maxWithOrNull(compareBy<LoggedSet> { it.reps!! }.thenBy { it.loadKg ?: 0.0 })?.let { it.reps!!.toDouble() to it }
+            }
         }
         if (logType == LogType.WeightReps) {
             firstBest(RecordKind.Volume) { s -> volume(s.sets, pair).takeIf { it > 0 }?.let { it to null } }

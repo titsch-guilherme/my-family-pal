@@ -141,12 +141,12 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
             weekly = mapOf(DayOfWeek.MONDAY to marinaA.id, DayOfWeek.WEDNESDAY to marinaB.id, DayOfWeek.FRIDAY to marinaC.id),
             times = mapOf(DayOfWeek.MONDAY to six, DayOfWeek.WEDNESDAY to six, DayOfWeek.FRIDAY to six))
 
-        // Pullover com halter (a pair, DEC-038): the history of BibliotecaExercicios, six sessions up to 2 December. The
-        // 1RM climbs 16 → 19,5 kg; 14 kg came first on 25/11; 2/12 has the most reps with 14 kg and the volume record.
+        // Pullover com halter (a pair, DEC-038): the history of BibliotecaExercicios, six sessions up to 2 December (r11).
+        // The 1RM climbs 16 → 17 → 17,5 → 19,5 kg; 14 kg came first on 25/11; 2/12 has the most reps with 14 kg and the volume record.
         history[GUILHERME to PULLOVER] = mutableListOf(
             ExerciseSession("s-1", LocalDate.of(2026, 11, 4), "Puxar 1", List(3) { LoggedSet(10, 12.0) }),
-            ExerciseSession("s-2", LocalDate.of(2026, 11, 11), "Puxar 1", List(3) { LoggedSet(12, 12.0) }),
-            ExerciseSession("s-3", LocalDate.of(2026, 11, 18), "Puxar 1", List(3) { LoggedSet(10, 13.0) }),
+            ExerciseSession("s-2", LocalDate.of(2026, 11, 11), "Puxar 1", listOf(LoggedSet(12, 12.0), LoggedSet(12, 12.0), LoggedSet(11, 12.0))),
+            ExerciseSession("s-3", LocalDate.of(2026, 11, 18), "Puxar 1", listOf(LoggedSet(10, 13.0), LoggedSet(10, 13.0), LoggedSet(9, 13.0))),
             ExerciseSession("s-4", LocalDate.of(2026, 11, 25), "Puxar 1", listOf(LoggedSet(10, 14.0), LoggedSet(10, 14.0), LoggedSet(10, 13.0))),
             ExerciseSession("s-5", LocalDate.of(2026, 11, 28), "Treino livre", listOf(LoggedSet(11, 14.0), LoggedSet(10, 14.0), LoggedSet(9, 14.0))),
             ExerciseSession("s-6", LocalDate.of(2026, 12, 2), "Puxar 1", listOf(LoggedSet(12, 14.0), LoggedSet(12, 14.0), LoggedSet(12, 14.0), LoggedSet(10, 14.0)), note = "banco no furo 3; segurar 1 s embaixo"),
