@@ -76,7 +76,7 @@ struct RootView: View {
     private static let moreId = "more"
 
     private var barSelection: String {
-        arranged.more.contains(router.selectedTab) ? Self.moreId : router.selectedTab.rawValue
+        Destination.barCurrent(router.selectedTab, in: arranged.drawer)?.rawValue ?? Self.moreId
     }
 
     private func onSelect(_ item: MfpNavItem) {
@@ -116,7 +116,7 @@ struct RootView: View {
                 }
                 // RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto. Fica abaixo do conteúdo (não
                 // por cima, como um safeAreaInset, que o TabView não repassa às telas: o botão do rodapé ficava sob a barra).
-                if form == .bar && router.atRoot && !keyboardOpen {
+                if router.showsBar(form: form, keyboardOpen: keyboardOpen) {
                     MfpTabBar(items: barItems, selected: barSelection, label: AppText.shellMainNavigation, onSelect: onSelect)
                 }
             }

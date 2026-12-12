@@ -72,6 +72,11 @@ extension Tab {
     public static func arrange<T>(_ ordered: [T], max: Int = maxBarItems) -> (bar: [T], more: [T], drawer: [T]) {
         ordered.count <= max ? (ordered, [], ordered) : (Array(ordered.prefix(max - 1)), Array(ordered.dropFirst(max - 1)), ordered)
     }
+
+    /// RF-APP-NAV-010 C05: destino aberto pelo "Mais" marca o "Mais" como atual na barra (`nil` = "Mais").
+    public static func barCurrent<T: Equatable>(_ current: T, in ordered: [T], max: Int = maxBarItems) -> T? {
+        arrange(ordered, max: max).more.contains(current) ? nil : current
+    }
 }
 
 /// Forma da navegação pela largura da janela (RF-APP-NAV-002, ADR-0028): barra abaixo de 600 pt, rail de 600 a 1199 e
