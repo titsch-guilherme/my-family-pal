@@ -166,6 +166,8 @@ public struct SessionView: View {
         HStack(spacing: 14) {
             LibraryView.art(e.exercise, size: 72, icon: 40, radius: MfpRadius.lg, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg)
             VStack(alignment: .leading, spacing: 4) {
+                // O Text evita palavra sozinha na última linha ("Remada unilateral / com halter"; o navegador deixa
+                // "halter" só). O MfpParagraph aqui recebe largura maior que a coluna e corta a segunda linha.
                 Text(e.exercise.name(Fmt.language)).font(MfpFont.serif(24, .title)).foregroundStyle(MfpColor.textPrimary)
                     .mfpLineHeight(1.15, size: 24, serif: true)
                     .accessibilityAddTraits(.isHeader)

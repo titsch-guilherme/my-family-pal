@@ -9,6 +9,7 @@ public struct SummaryView: View {
     let onDiscarded: () -> Void
     @State private var showAll = false
     @State private var snackbar: MfpSnackbarCenter
+    @Environment(\.mfpLeadingNavigationWidth) private var leadingInset
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     public init(model: SummaryModel, onSaved: @escaping () -> Void, onDiscarded: @escaping () -> Void) {
@@ -41,10 +42,11 @@ public struct SummaryView: View {
                 .background(MfpColor.bgApp)
             }
         }
-        // No protótipo o snackbar fica centrado na tela inteira (rail de 80 incluído) e 12 acima do rodapé do dock.
+        // No protótipo o snackbar fica centrado na janela inteira (rail ou gaveta incluídos) e 12 acima do rodapé do
+        // dock: desloca metade do que a navegação ocupa à esquerda.
         .overlay {
             Color.clear.mfpSnackbar(snackbar)
-                .offset(x: sizeClass == .regular ? -40 : 0, y: sizeClass == .regular ? -12 : 0)
+                .offset(x: sizeClass == .regular ? -leadingInset / 2 : 0, y: sizeClass == .regular ? -12 : 0)
                 .allowsHitTesting(snackbar.current != nil)
         }
         .mfpDialog(isPresented: Binding(get: { model.dialog != nil }, set: { if !$0 { model.dialog = nil } })) { dialog }

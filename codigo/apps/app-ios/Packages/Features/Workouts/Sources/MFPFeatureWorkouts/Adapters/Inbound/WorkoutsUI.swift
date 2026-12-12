@@ -70,7 +70,8 @@ struct HealthEmptyState<Actions: View>: View {
                 VStack(spacing: MfpSpace.s2) { actions }.frame(maxWidth: 320).padding(.top, MfpSpace.s2)
             }
         }
-        .frame(maxWidth: 400)
+        // .mfp-empty-state é border-box: max-width 400 inclui os 24 de padding dos lados.
+        .frame(maxWidth: 400 - 2 * MfpSpace.s6)
         .padding(.vertical, MfpSpace.s8)
         .padding(.horizontal, MfpSpace.s6)
         .frame(maxWidth: .infinity)
@@ -156,16 +157,20 @@ struct HealthActionRow: View {
     let action: () -> Void
     var body: some View {
         // `mfp-list-item` em cartão. No protótipo o próprio <svg> leva a classe `mfp-list-item__icon` (44 × 44, fundo
-        // `bg-subtle`): o traço de 2 no viewBox de 24 sai com 44 pt (3,67 pt). A ação de risco pinta a linha toda em
-        // `danger-fg` (a cor vem do link).
+        // `bg-subtle`): o traço de 2 no viewBox de 24 sai com 44 pt (3,67 pt). A ação de risco pinta o rótulo em
+        // `danger-fg`.
         let tint = danger ? MfpColor.dangerFg : MfpColor.textPrimary
         Button(action: action) {
             HStack(spacing: MfpSpace.s3) {
                 if let glyph {
+                    // O ícone fica em text-primary mesmo na ação de risco (só o rótulo vai em danger-fg, r11).
                     MfpStrokeIcon(glyph, size: 44, lineWidth: 44 / 12)
-                        .foregroundStyle(tint)
+                        .foregroundStyle(MfpColor.textPrimary)
                         .background(MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
                         .accessibilityHidden(true)
+                } else {
+                    // No protótipo o <svg> sem tamanho sai com 0 pt e só sobra o gap de 12 do __leading.
+                    Color.clear.frame(width: 0, height: 0)
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(tint).lineLimit(1)

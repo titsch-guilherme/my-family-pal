@@ -607,7 +607,8 @@ enum Captura {
                             // Gaveta em `large` (RF-APP-NAV-007): Treinos · Objetivos · Medidas abaixo de Saúde, Treinos em destaque.
                             MfpNavRail(items: destinos, selected: "health", expanded: tamanho == .large, label: "",
                                        sections: tamanho == .large ? secoes : [], onSelect: { _ in })
-                            if tamanho != .medium, let largo { largo() } else { pilha }
+                            Group { if tamanho != .medium, let largo { largo() } else { pilha } }
+                                .environment(\.mfpLeadingNavigationWidth, MfpNavRail.width(expanded: tamanho == .large))
                         }
                     }
                 }

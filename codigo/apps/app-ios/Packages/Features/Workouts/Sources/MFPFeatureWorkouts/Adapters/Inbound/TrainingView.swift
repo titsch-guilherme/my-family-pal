@@ -306,8 +306,8 @@ public struct TrainingView: View {
                 .frame(width: 48, height: 48)
                 .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             VStack(alignment: .leading, spacing: 2) {
-                Text(plan.name).font(MfpFont.serif(20, .title3)).foregroundStyle(MfpColor.textPrimary)
-                    .mfpLineHeight(1.2, size: 20, serif: true)
+                // Quebra como o navegador ("Empurrar, puxar e / pernas").
+                MfpParagraph(plan.name, .serif, size: 20, style: .title3, lineHeight: 1.2)
                 Text(planMeta(plan, d)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.35, size: 13)
             }
@@ -559,7 +559,7 @@ public struct TrainingView: View {
                 HealthActionRow(glyph: HealthGlyph.down, title: T.workoutsMoveDown) { Task { await model.move(itemId: item.id, by: 1) } }
                 HealthActionRow(glyph: HealthGlyph.trash, title: T.workoutsRemoveFromDay, danger: true) { Task { await model.remove(itemId: item.id) } }
             }
-            .padding(.horizontal, MfpSpace.s4)
+            .padding(.horizontal, MfpSpace.s5).padding(.top, 6)  // .tp-sheet-list alinhada ao cabeçalho, gap 16 da folha
         }
     }
 
@@ -571,7 +571,7 @@ public struct TrainingView: View {
                 HealthActionRow(glyph: nil, title: T.workoutsCopyTo) { model.sheet = .copyWorkout }
                 HealthActionRow(glyph: nil, title: T.workoutsDeleteWorkout, danger: true) { model.sheet = .deleteWorkout }
             }
-            .padding(.horizontal, MfpSpace.s4)
+            .padding(.horizontal, MfpSpace.s5).padding(.top, 6)  // .tp-sheet-list alinhada ao cabeçalho, gap 16 da folha
         }
     }
 
@@ -599,7 +599,7 @@ public struct TrainingView: View {
                     .buttonStyle(.plain)
                 }
             }
-            .padding(.horizontal, MfpSpace.s4)
+            .padding(.horizontal, MfpSpace.s5)  // alinhado ao cabeçalho da folha (20 pt)
         }
     }
 
@@ -607,8 +607,9 @@ public struct TrainingView: View {
         let muscles = Fmt.list(item.exercise.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })
         return MfpContainedSheet(T.workoutsSwapSheetTitle(item.exercise.name(Fmt.language)), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                Text(T.workoutsSwapHelp).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
-                    .mfpLineHeight(1.5, size: 14)
+                // .mfp-sheet__body: 15/1.5.
+                Text(T.workoutsSwapHelp).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary)
+                    .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
                     .padding(.top, MfpSpace.s2)
                 Text(T.exercisesSameMuscles(muscles).uppercased(with: Fmt.locale))
                     .font(MfpFont.sans(12, .caption, .bold)).tracking(0.96).foregroundStyle(MfpColor.textSecondary)
@@ -767,7 +768,7 @@ struct SetsSheet: View {
         MfpContainedSheet(T.workoutsSetsTitle(item.exercise.name(Fmt.language)), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: MfpSpace.s3) {
-                    Text(T.healthColSet).frame(width: 44, alignment: .leading)
+                    Text(T.healthColSet).frame(width: 40, alignment: .leading)
                     if hasLoad { Text(T.healthColWeightUnit(T.healthUnitKg)).frame(maxWidth: .infinity, alignment: .leading) }
                     Text(item.exercise.logType.hasDuration ? T.summaryDuration : T.healthColReps).frame(maxWidth: .infinity, alignment: .leading)
                     Color.clear.frame(width: 44, height: 1)
@@ -777,7 +778,7 @@ struct SetsSheet: View {
                 .padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 6)
                 ForEach(loads.indices, id: \.self) { i in
                     HStack(spacing: MfpSpace.s3) {
-                        Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 44, alignment: .leading)
+                        Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 40, alignment: .leading)
                         if hasLoad { field($loads[i], label: T.healthWeightOfSet(i + 1)) }
                         field($reps[i], label: T.healthRepsOfSet(i + 1))
                         Button { loads.remove(at: i); reps.remove(at: i) } label: { MfpStrokeIcon(HealthGlyph.close, size: 20) }
@@ -786,7 +787,8 @@ struct SetsSheet: View {
                             .accessibilityLabel(T.workoutsRemoveSet(i + 1))
                     }
                     .padding(.horizontal, 14).frame(minHeight: 56)
-                    .background(i == 0 ? MfpColor.actionSecondaryBg : .clear)
+                    // Retângulo explícito: o fundo só com a cor herdava o canto arredondado da folha.
+                    .background(i == 0 ? MfpColor.actionSecondaryBg : .clear, in: Rectangle())
                     .overlay(alignment: .leading) { if i == 0 { Rectangle().fill(MfpColor.actionPrimaryBg).frame(width: 4) } }
                     .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
                 }
