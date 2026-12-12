@@ -7593,10 +7593,11 @@
       ]
     },
     "goals.performanceName": {
-      "en-US": "What to measure",
-      "pt-BR": "O que medir",
+      "en-US": "Performance name",
+      "pt-BR": "Nome do desempenho",
       "destinos": [
         "android:goals",
+        "ios:goals",
         "web:goals"
       ]
     },
@@ -7613,24 +7614,6 @@
     "goals.searchMeasure": {
       "en-US": "Search measurements",
       "pt-BR": "Buscar medida",
-      "destinos": [
-        "android:goals",
-        "ios:goals",
-        "web:goals"
-      ]
-    },
-    "goals.performanceName": {
-      "en-US": "Performance name",
-      "pt-BR": "Nome do desempenho",
-      "destinos": [
-        "android:goals",
-        "ios:goals",
-        "web:goals"
-      ]
-    },
-    "goals.performanceUnit": {
-      "en-US": "Unit",
-      "pt-BR": "Unidade",
       "destinos": [
         "android:goals",
         "ios:goals",
@@ -9327,7 +9310,8 @@
         "android:goals",
         "ios:goals",
         "web:goals"
-      ]
+      ],
+      "nota": "items de assessment.deleteBody sem estimativa."
     },
     "assessment.deleteBody": {
       "en-US": "Its {count} entries will also be removed from the history: {items}.",
@@ -9355,19 +9339,6 @@
         "web:goals"
       ],
       "nota": "items de assessment.deleteBody."
-    },
-    "assessment.deleteItemsMeasures": {
-      "en-US": "the {count} measurements",
-      "pt-BR": "as {count} medidas",
-      "parametros": [
-        "count:number"
-      ],
-      "destinos": [
-        "android:goals",
-        "ios:goals",
-        "web:goals"
-      ],
-      "nota": "items de assessment.deleteBody sem estimativa."
     },
     "datePicker.choose": {
       "en-US": "Choose date",
