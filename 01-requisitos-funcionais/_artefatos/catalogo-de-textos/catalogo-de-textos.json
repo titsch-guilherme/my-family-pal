@@ -362,6 +362,18 @@
         "saude-e-exercicios/AvaliacaoCorporal"
       ]
     },
+    "datePicker": {
+      "descricao": "Campo de data e calendário (DS-COMP-DATEPICKER): atalhos, navegação do mês, digitação e limites.",
+      "capacidades": [
+        "CAP-SAU-PROGRESSO",
+        "CAP-SAU-OBJETIVOS"
+      ],
+      "telas": [
+        "saude-e-exercicios/Progresso",
+        "saude-e-exercicios/Objetivos",
+        "saude-e-exercicios/AvaliacaoCorporal"
+      ]
+    },
     "recipes": {
       "descricao": "Receitas (esqueleto)."
     },
@@ -9356,6 +9368,143 @@
         "web:goals"
       ],
       "nota": "items de assessment.deleteBody sem estimativa."
+    },
+    "datePicker.choose": {
+      "en-US": "Choose date",
+      "pt-BR": "Escolher data",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.today": {
+      "en-US": "Today",
+      "pt-BR": "Hoje",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.yesterday": {
+      "en-US": "Yesterday",
+      "pt-BR": "Ontem",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.inOneMonth": {
+      "en-US": "In 1 month",
+      "pt-BR": "Em 1 mês",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.inMonths": {
+      "en-US": "In {count} months",
+      "pt-BR": "Em {count} meses",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.use": {
+      "en-US": "Use {date}",
+      "pt-BR": "Usar {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.previousMonth": {
+      "en-US": "Previous month",
+      "pt-BR": "Mês anterior",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.nextMonth": {
+      "en-US": "Next month",
+      "pt-BR": "Próximo mês",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.previousYear": {
+      "en-US": "Previous year",
+      "pt-BR": "Ano anterior",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.nextYear": {
+      "en-US": "Next year",
+      "pt-BR": "Próximo ano",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.chooseMonth": {
+      "en-US": "Choose month and year",
+      "pt-BR": "Escolher mês e ano",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.typeDate": {
+      "en-US": "Type the date",
+      "pt-BR": "Digitar",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.calendar": {
+      "en-US": "Calendar",
+      "pt-BR": "Calendário",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.mask": {
+      "en-US": "mm/dd/yyyy",
+      "pt-BR": "dd/mm/aaaa",
+      "destinos": [
+        "web:goals"
+      ],
+      "nota": "Máscara de digitação da data no idioma (DS-COMP-DATEPICKER, Digitar)."
+    },
+    "datePicker.invalid": {
+      "en-US": "Enter a valid date.",
+      "pt-BR": "Informe uma data válida.",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.noteNoFuture": {
+      "en-US": "Future dates can't be chosen.",
+      "pt-BR": "Datas futuras não podem ser escolhidas.",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.noteFutureOnly": {
+      "en-US": "Only dates after today can be chosen.",
+      "pt-BR": "Só datas depois de hoje podem ser escolhidas.",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.dayToday": {
+      "en-US": "{day}, today",
+      "pt-BR": "{day}, hoje",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:goals"
+      ],
+      "nota": "Rótulo acessível do dia atual na grade: day é a data por extenso."
     },
     "recipes.skeletonBody": {
       "en-US": "The family's recipes. (skeleton)",
