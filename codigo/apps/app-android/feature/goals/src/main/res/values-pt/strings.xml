@@ -68,6 +68,7 @@
     <string name="goals_type_measurement_help">Cintura, braço, dobras ou gordura corporal, da lista de medidas</string>
     <string name="goals_type_performance">Desempenho</string>
     <string name="goals_type_performance_help">Nome e unidade livres. Ex.: nadar 1.500 m em 30 min; correr 5 km</string>
+    <string name="goals_performance_name">O que medir</string>
     <string name="goals_performance_unit">Unidade</string>
     <string name="goals_search_measure">Buscar medida</string>
     <string name="goals_group_composition_skinfolds">Composição e dobras</string>

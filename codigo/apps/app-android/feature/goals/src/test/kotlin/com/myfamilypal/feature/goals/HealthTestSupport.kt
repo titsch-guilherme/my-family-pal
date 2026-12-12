@@ -16,7 +16,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import java.util.Locale
 import kotlin.test.assertIs
 
-/** The prototypes' family (Guilherme logged in, Marina, Theo dependent with an account) and "today" = 10 Dec 2026. */
+/** The prototypes' family (Guilherme logged in, Marina, Theo dependent with an account) and "today" = 8 Dec 2026. */
 class World(viewer: String = "guilherme", prepare: FakeState.() -> Unit = {}) {
     val state: FakeState = FakeState.seed(viewerId = viewer).apply(prepare)
     val gateway = FakeHealthGateway(state)

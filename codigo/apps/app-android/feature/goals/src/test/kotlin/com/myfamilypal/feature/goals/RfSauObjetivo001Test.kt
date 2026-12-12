@@ -43,7 +43,8 @@ class RfSauObjetivo001Test {
         assertEquals(78.0, weight.goal.target)
         assertEquals(58, weight.percent)
         assertEquals(90.5, waist.current)
-        assertEquals(88.0, waist.goal.target)
+        assertEquals(86.0, waist.goal.target)
+        assertEquals(0, waist.percent)
         assertTrue(goals.all { it.goal.status == GoalStatus.Active })
     }
 

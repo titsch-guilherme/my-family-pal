@@ -91,4 +91,20 @@ class RfSauProgresso001Test {
         advanceUntilIdle()
         assertEquals(GoalDialog.Reached("g-weight"), vm.dialog.value)
     }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-001) C01 Registro válido com nota`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = ProgressViewModel(w.useCases)
+        vm.startGoal("g-weight", null)
+        advanceUntilIdle()
+        vm.openRecord()
+        vm.updateForm { it.copy(value = "80,9", note = "depois do treino") }
+        vm.saveRecord()
+        advanceUntilIdle()
+        val saved = w.state.entries.last { it.metric == FakeState.WEIGHT }
+        assertEquals(80.9, saved.value)
+        assertEquals("depois do treino", saved.note)
+        assertEquals(w.state.today, saved.date)
+    }
 }

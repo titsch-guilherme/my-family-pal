@@ -7573,6 +7573,7 @@
       "en-US": "What to measure",
       "pt-BR": "O que medir",
       "destinos": [
+        "android:goals",
         "web:goals"
       ]
     },

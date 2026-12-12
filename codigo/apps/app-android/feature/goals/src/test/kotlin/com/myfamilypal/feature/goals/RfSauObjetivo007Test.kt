@@ -15,6 +15,7 @@ import com.myfamilypal.feature.goals.domain.HealthAccess
 import com.myfamilypal.feature.goals.domain.HealthErrors
 import com.myfamilypal.feature.goals.domain.PerformanceMetric
 import com.myfamilypal.feature.goals.domain.UpdateGoalCommand
+import com.myfamilypal.feature.goals.adapters.inbound.ProgressViewModel
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -60,5 +61,38 @@ class RfSauObjetivo007Test {
         assertTrue(vm.canManage("theo"))
         w.useCases.updateGoal(UpdateGoalCommand("g-theo-swim", target = 60.0), 25.0).ok()
         assertEquals(60.0, w.goal("g-theo-swim").target)
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-007) C01 Responsável edita, conclui, arquiva e exclui o objetivo do dependente`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = ProgressViewModel(w.useCases)
+        vm.startGoal("g-theo-swim", "theo")
+        advanceUntilIdle()
+        // "Mais ações" on Theo's goal opens the same actions as the guardian's own goals (acoesDependente).
+        assertTrue(vm.canManage("theo"))
+        vm.openActions("g-theo-swim")
+        assertEquals("g-theo-swim", vm.sheetGoal.value)
+        vm.archive("g-theo-swim")
+        advanceUntilIdle()
+        assertEquals(GoalStatus.Archived, w.goal("g-theo-swim").status)
+        w.useCases.updateGoal(UpdateGoalCommand("g-theo-swim", status = GoalStatus.Completed), 35.0).ok()
+        assertEquals(GoalStatus.Completed, w.goal("g-theo-swim").status)
+        assertTrue(HealthAccess.canDeleteGoal(w.state.members.first { it.id == "guilherme" }, w.state.members.first { it.id == "theo" }))
+        advanceUntilIdle()
+        vm.requestDelete("g-theo-swim")
+        // Theo's goal has 4 records: the reinforced confirmation needs "Entendi" (RF-SAU-OBJETIVO-005).
+        vm.setUnderstood(true)
+        vm.confirmDelete()
+        advanceUntilIdle()
+        assertNull(w.state.goals.firstOrNull { it.id == "g-theo-swim" })
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-007) C03 Dependente com conta não exclui o próprio objetivo`() = runTest(main.dispatcher) {
+        val w = World(viewer = "theo")
+        val theo = w.state.members.first { it.id == "theo" }
+        assertTrue(HealthAccess.canManageGoals(theo, theo))
+        assertFalse(HealthAccess.canDeleteGoal(theo, theo))
     }
 }

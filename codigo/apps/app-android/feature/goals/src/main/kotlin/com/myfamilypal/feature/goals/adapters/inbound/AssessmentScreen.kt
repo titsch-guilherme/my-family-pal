@@ -3,6 +3,11 @@ package com.myfamilypal.feature.goals.adapters.inbound
 import android.icu.text.ListFormatter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import com.myfamilypal.core.designsystem.components.MfpChip
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -131,8 +136,11 @@ fun AssessmentRoute(memberId: String?, viewModel: AssessmentViewModel = hiltView
             }
             AssessmentStep.Fields -> {
                 StepLabel(stringResource(R.string.health_step, "2", "2", stepName(form)))
-                if (vm.isDependent(s)) MfpBanner(stringResource(R.string.assessment_dependent_banner, member.name), tone = MfpTone.Info, icon = InfoGlyph)
-                FormColumn { FieldsStep(form, vm, s) }
+                // proto-form-col sx-opt: the dependent's banner, the measures and the fields 10 apart.
+                FormColumn {
+                    if (vm.isDependent(s)) MfpBanner(stringResource(R.string.assessment_dependent_banner, member.name), tone = MfpTone.Info, icon = InfoGlyph)
+                    FieldsStep(form, vm, s)
+                }
             }
             else -> {
                 StepLabel(stringResource(R.string.assessment_before_calc))
@@ -209,6 +217,7 @@ private fun ColumnScope.ProtocolStep(form: AssessmentForm, vm: AssessmentViewMod
     Text(stringResource(R.string.assessment_skinfold_hint), style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = MfpTheme.colors.textSecondary)
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ColumnScope.FieldsStep(form: AssessmentForm, vm: AssessmentViewModel, s: HealthSnapshot) {
     val errors = vm.errors(form)
@@ -229,6 +238,23 @@ private fun ColumnScope.FieldsStep(form: AssessmentForm, vm: AssessmentViewModel
             }
         }
         AssessmentChoice.Custom -> {
+            // "Medidas da avaliação": the shortlist as chips plus "Ver as 25 medidas" (RF-SAU-PROGRESSO-007 C03, DIV-029).
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(stringResource(R.string.assessment_measures_label), style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Bold), color = MfpTheme.colors.textPrimary)
+                val label = stringResource(R.string.assessment_measures_label)
+                FlowRow(
+                    Modifier.semantics { contentDescription = label },
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    (AssessmentViewModel.CUSTOM_SHORTLIST + form.customIds.filterNot { it in AssessmentViewModel.CUSTOM_SHORTLIST }).forEach { id ->
+                        MfpChip(measureName(id), selected = id in form.customIds, onClick = { vm.toggleCustom(id) })
+                    }
+                }
+                if (!form.pickerOpen) {
+                    StartTextButton(stringResource(R.string.goals_view_all_measures, MeasureCatalog.measures.count { it.active }.toString()), { vm.update { it.copy(pickerOpen = true) } })
+                }
+            }
             MeasureFields(ids, form, errors, vm)
             if (form.pickerOpen) {
                 MeasureCatalog.measures.filter { it.active }.groupBy { it.group }.forEach { (g, list) ->
@@ -249,9 +275,6 @@ private fun ColumnScope.FieldsStep(form: AssessmentForm, vm: AssessmentViewModel
         dismissLabel = stringResource(R.string.common_cancel),
         modifier = Modifier.then(if (windowWidth() >= 600) Modifier.fillMaxWidth(0.5f) else Modifier),
     )
-    if (form.choice == AssessmentChoice.Custom && !form.pickerOpen) {
-        StartTextButton(stringResource(R.string.goals_view_all_measures, MeasureCatalog.measures.count { it.active }.toString()), { vm.update { it.copy(pickerOpen = true) } })
-    }
     if (form.required.isNotEmpty()) {
         StartTextButton(stringResource(R.string.assessment_save_as_free), vm::saveAsFree, small = false)
     }
@@ -333,7 +356,7 @@ private fun AssessmentResult(s: HealthSnapshot, assessmentId: String) {
             {
                 val measure = (e.metric as? CatalogMetric)?.measure
                 val skinfold = measure?.group == MeasureGroup.Skinfold
-                val title = if (skinfold) stringResource(R.string.progress_skinfold_name, measureName(measure!!.id).lowerFirst(loc)) else metricName(e.metric)
+                val title = if (skinfold) skinfoldName(measure!!.id) else metricName(e.metric)
                 val meta = when {
                     e.source == EntrySource.EstimatedFromSkinfolds -> stringResource(R.string.progress_estimated_from_skinfolds)
                     skinfold -> stringResource(R.string.assessment_kind_skinfold)

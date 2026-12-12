@@ -139,8 +139,11 @@ private fun ProgressScreen(vm: ProgressViewModel, s: HealthSnapshot, snackbar: S
         snackbar = snackbar,
         overline = overline,
         onBack = navigator::back,
-        // As in the prototype, a dependent's goal has no "…" here; its actions stay on the goal card of Objetivos.
-        onMore = if (goal != null && member.kind != MemberKind.Dependent && vm.canManage(member.id)) ({ vm.openActions(goal.id) }) else null,
+        // "Mais ações" for whoever manages the goal, the guardian included (RF-SAU-OBJETIVO-007, `acoesDependente`).
+        onMore = if (goal != null && vm.canManage(member.id)) ({ vm.openActions(goal.id) }) else null,
+        // A dependent's goal has the regular title (h2, one line), as the prototype's Theo states.
+        largeTitle = member.kind != MemberKind.Dependent,
+        dimmed = sheet != null || sheetGoal != null,
         // As in the prototype, a dialog takes the dock's place.
         dock = if (vm.canRecord(s) && dialog == null && deleteEntry == null) ({ HealthDock(recordLabel(metric), vm::openRecord) }) else null,
     ) {
@@ -180,7 +183,7 @@ private fun ProgressHeader(s: HealthSnapshot, member: HealthMember, section: Hea
     val navigator = LocalMfpNavigator.current
     SectionTabs(section, member.id, s.viewerId)
     val visible = HealthAccess.visibleMembers(s)
-    if (visible.size > 1) {
+    if (visible.isNotEmpty()) {
         MemberChips(visible, member.id, s.viewerId) { m ->
             if (m.id != member.id) navigator.navigate(if (m.id == s.viewerId) com.myfamilypal.core.navigation.MfpRoute.Goals else com.myfamilypal.core.navigation.MfpRoute.MemberGoals(m.id))
         }
@@ -201,7 +204,7 @@ private fun GoalBody(vm: ProgressViewModel, s: HealthSnapshot, goal: Goal) {
                 MfpStat(stringResource(R.string.progress_current), formatValue(goal.metric, p.current, loc)),
                 MfpStat(stringResource(R.string.goals_target), formatValue(goal.metric, goal.target, loc, measured = false)),
                 MfpStat(stringResource(R.string.progress_remaining), withUnit(formatNumber(p.remaining, loc), goal.metric.unitSymbol)),
-                MfpStat(stringResource(R.string.goals_deadline), goal.deadline?.let { shortDate(it, loc) } ?: stringResource(R.string.goals_no_deadline)),
+                MfpStat(stringResource(R.string.goals_deadline), goal.deadline?.let { shortDate(it, loc) } ?: stringResource(R.string.goals_no_deadline), note = goal.deadline?.let { daysLeftText(GoalRules.daysLeft(it, s.today)) }),
             ),
         )
         val percent = "${p.percent}%"
@@ -218,7 +221,7 @@ private fun GoalBody(vm: ProgressViewModel, s: HealthSnapshot, goal: Goal) {
                 }
             }
         }
-        if (!single && vm.hasOlder(s)) {
+        if (!single) {
             MfpSegmented(
                 items = listOf(stringResource(R.string.progress_period2m), stringResource(R.string.progress_period6m), stringResource(R.string.progress_period1y), stringResource(R.string.progress_period_all)),
                 selected = period.ordinal,
@@ -254,16 +257,16 @@ private fun MeasureBody(vm: ProgressViewModel, s: HealthSnapshot, metric: Metric
             icon = ChartGlyph,
             actions = {
                 // Small buttons draw 40 high with their 48 touch area overflowing (CSS ::before inset -4), 8 below the body.
-                Row(
+                ShrinkRow(
                     Modifier.layout { measurable, constraints ->
+                        // The buttons draw 40 high (a wrapped label too); the rest of their touch area overflows.
                         val p = measurable.measure(constraints)
-                        val trim = 4.dp.roundToPx()
+                        val drawn = 40.dp.roundToPx()
                         val lift = 2.dp.roundToPx()
-                        layout(p.width, p.height - 2 * trim - lift) { p.place(0, -trim - lift) }
+                        layout(p.width, drawn - lift) { p.place(0, -(p.height - drawn) / 2 - lift) }
                     },
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    MfpButton(stringResource(R.string.goals_create), vm::createGoalFromMeasure, style = MfpButtonStyle.Outline, size = MfpButtonSize.Small)
+                    MfpButton(stringResource(R.string.progress_create_measure_goal, metricName(metric).withoutUnitSuffix().lowerFirst(locale())), vm::createGoalFromMeasure, style = MfpButtonStyle.Outline, size = MfpButtonSize.Small)
                     MfpButton(stringResource(R.string.common_not_now), vm::dismissSuggestion, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
                 }
             },
@@ -395,8 +398,7 @@ private fun entryErrors(vm: ProgressViewModel, form: EntryForm): Pair<String?, S
 private fun RecordSheet(vm: ProgressViewModel, sheet: ProgressSheet.Record, metric: Metric, goal: Goal?, busy: Boolean) {
     val (valueError, dateError) = entryErrors(vm, sheet.form)
     val name = metricLabel(metric)
-    MfpSheet(onDismiss = vm::closeSheet, closeLabel = stringResource(R.string.common_close)) {
-        SheetTitle(stringResource(R.string.progress_record_measure, name.withoutUnitSuffix().lowerFirst(locale())))
+    MfpSheet(onDismiss = vm::closeSheet, dimBehind = false, title = stringResource(R.string.progress_record_measure, name.withoutUnitSuffix().lowerFirst(locale())), closeLabel = stringResource(R.string.common_close)) {
         SheetForm {
         MfpField(
             label = name.withoutUnitSuffix(),
@@ -427,7 +429,7 @@ private fun RecordSheet(vm: ProgressViewModel, sheet: ProgressSheet.Record, metr
         }
         }
         SheetDockGap()
-        HealthDock(stringResource(R.string.common_save), vm::saveRecord, enabled = vm.canSave(sheet.form) && !busy, inSheet = true)
+        HealthDock(stringResource(R.string.progress_save_entry), vm::saveRecord, enabled = vm.canSave(sheet.form) && !busy, inSheet = true)
     }
 }
 
@@ -438,9 +440,9 @@ private fun EntrySheet(vm: ProgressViewModel, s: HealthSnapshot, sheet: Progress
     val goal = s.goals.firstOrNull { it.initialEntryId == entry.id }
     val (valueError, dateError) = entryErrors(vm, sheet.form)
     val name = metricLabel(metric).withoutUnitSuffix()
-    MfpSheet(onDismiss = vm::closeSheet, closeLabel = stringResource(R.string.common_close)) {
-        val initial = sheet.initial && goal != null
-        SheetTitle(if (initial) stringResource(R.string.progress_start_entry_title, shortDate(entry.date, loc)) else stringResource(R.string.progress_entry_title, shortDate(entry.date, loc)))
+    val initial = sheet.initial && goal != null
+    val sheetTitle = if (initial) stringResource(R.string.progress_start_entry_title, shortDate(entry.date, loc)) else stringResource(R.string.progress_entry_title, shortDate(entry.date, loc))
+    MfpSheet(onDismiss = vm::closeSheet, dimBehind = false, title = sheetTitle, closeLabel = stringResource(R.string.common_close)) {
         SheetForm {
         if (initial) {
             Text(stringResource(R.string.progress_start_entry_body, goal!!.title), style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = MfpTheme.colors.textSecondary)
@@ -524,7 +526,7 @@ fun MeasurementsRoute(memberId: String?, viewModel: MeasurementsViewModel = hilt
     ) {
         SectionTabs(HealthSection.Measures, member.id, s.viewerId)
         val visible = HealthAccess.visibleMembers(s)
-        if (visible.size > 1) MemberChips(visible, member.id, s.viewerId) { viewModel.selectMember(it.id) }
+        if (visible.isNotEmpty()) MemberChips(visible, member.id, s.viewerId) { viewModel.selectMember(it.id) }
         val latest = viewModel.latest(s)
         val lastAssessment = s.assessments.filter { it.memberId == member.id }.maxByOrNull { it.date }
         BoxedSplit(
@@ -609,4 +611,33 @@ private fun measureMeta(e: ProgressEntry, s: HealthSnapshot): String {
         e.assessmentId != null -> s.assessment(e.assessmentId)?.protocolId?.takeIf { BodyAssessmentRules.isSkinfoldProtocol(it) }?.let { parts += protocolShort(it) }
     }
     return parts.joinToString(" · ")
+}
+
+/** "faltam 113 dias" under the deadline (RF-SAU-OBJETIVO-003 C03); nothing once the deadline has passed. */
+@Composable
+internal fun daysLeftText(days: Long): String? = when {
+    days <= 0 -> null
+    days == 1L -> stringResource(R.string.goals_days_left_one)
+    else -> stringResource(R.string.goals_days_left, days.toString())
+}
+
+/**
+ * A row of buttons, 8 apart, that shrink like CSS flex items when they do not fit: each loses room in proportion to its
+ * natural width and wraps its label (the banner of `semObjetivo`: "Criar objetivo de / cintura" and "Agora / não").
+ */
+@Composable
+private fun ShrinkRow(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    androidx.compose.ui.layout.Layout(content, modifier) { measurables, constraints ->
+        val gap = 8.dp.roundToPx()
+        val natural = measurables.map { it.maxIntrinsicWidth(constraints.maxHeight) }
+        val room = constraints.maxWidth - gap * (measurables.size - 1)
+        val total = natural.sum()
+        val widths = if (total <= room) natural else natural.map { (it - (total - room).toLong() * it / total).toInt() }
+        val placeables = measurables.mapIndexed { i, m -> m.measure(constraints.copy(minWidth = 0, maxWidth = widths[i])) }
+        val height = placeables.maxOf { it.height }
+        layout(constraints.maxWidth, height) {
+            var x = 0
+            placeables.forEach { p -> p.place(x, (height - p.height) / 2); x += p.width + gap }
+        }
+    }
 }
