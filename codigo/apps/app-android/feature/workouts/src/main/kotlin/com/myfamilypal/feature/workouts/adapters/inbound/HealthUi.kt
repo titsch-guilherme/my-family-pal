@@ -304,7 +304,7 @@ internal fun HealthFrame(
                 if (snackbar != null) MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
             }
         },
-        snackbarHost = { if (snackbar != null && dock == null) MfpSnackbarHost(snackbar) },
+        snackbarHost = { if (snackbar != null && dock == null) MfpSnackbarHost(snackbar, Modifier.padding(bottom = 6.dp)) },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             val margin = if (mfpCompactWindow()) 16.dp else 24.dp
