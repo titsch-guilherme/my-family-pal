@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import {
+  DEV_PORT_OFFSET,
   BASE_PATH,
   EXPOSED_MODULE,
   REMOTE_DEV_PORTS,
@@ -120,6 +121,23 @@ export function createShellConfig({ dir, mode }) {
       liveReload: true,
       devMiddleware: { publicPath: BASE_PATH },
       static: [{ directory: DEV_PUBLIC_DIR, publicPath: BASE_PATH, watch: true }],
+      // With MFP_WEB_PORT_OFFSET the remote URLs of config.json follow the moved ports.
+      setupMiddlewares: (middlewares) => [
+        {
+          name: 'config-port-offset',
+          path: `${BASE_PATH}config.json`,
+          middleware: (_req, res, next) => {
+            if (!DEV_PORT_OFFSET) return next();
+            const cfg = JSON.parse(readFileSync(path.join(DEV_PUBLIC_DIR, 'config.json'), 'utf8'));
+            cfg.remotes = Object.fromEntries(
+              Object.entries(cfg.remotes ?? {}).map(([id, url]) => [id, String(url).replace(/localhost:(\d+)/, (_m, p) => `localhost:${Number(p) + DEV_PORT_OFFSET}`)]),
+            );
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify(cfg));
+          },
+        },
+        ...middlewares,
+      ],
       historyApiFallback: { index: `${BASE_PATH}index.html` },
       client: { overlay: { warnings: false } },
     },
