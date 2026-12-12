@@ -82,20 +82,31 @@ public struct MfpMiniAvatar: View {
 // MARK: - Sheet contained e busca
 
 /// `mfp-sheet--contained`: folha desenhada sobre a tela com o véu, alça de 4 × 36 e cantos de 28 pt em cima; até 640
-/// pt de largura (`--mfp-size-sheet-max`).
+/// pt de largura (`--mfp-size-sheet-max`). `closeLabel`: botão Fechar (IconButton de 44 com o X) à direita do título,
+/// como no `mfp-sheet__header` aprovado.
 public struct MfpContainedSheet<Content: View>: View {
     let title: String?
+    let closeLabel: String?
     let onDismiss: () -> Void
     let content: Content
-    public init(_ title: String?, onDismiss: @escaping () -> Void, @ViewBuilder content: () -> Content) {
-        self.title = title; self.onDismiss = onDismiss; self.content = content()
+    public init(_ title: String?, closeLabel: String? = nil, onDismiss: @escaping () -> Void, @ViewBuilder content: () -> Content) {
+        self.title = title; self.closeLabel = closeLabel; self.onDismiss = onDismiss; self.content = content()
     }
     public var body: some View {
         ZStack(alignment: .bottom) {
             MfpColor.scrim.ignoresSafeArea().onTapGesture(perform: onDismiss).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
                 Capsule().fill(MfpColor.borderStrong).frame(width: 36, height: 4).frame(maxWidth: .infinity).padding(.top, 8)
-                if let title {
+                if let title, let closeLabel {
+                    // mfp-sheet__header: título (flex 1) e Fechar, gap 8; 20 pt de respiro nas laterais.
+                    HStack(spacing: MfpSpace.s2) {
+                        Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .accessibilityAddTraits(.isHeader)
+                        MfpIconButton(closeLabel, glyph: MfpGlyph.close, action: onDismiss)
+                    }
+                    .padding(.horizontal, MfpSpace.s5).padding(.top, 20).padding(.bottom, MfpSpace.s2)  // alça a 12, cabeçalho a 32, gap 16
+                } else if let title {
                     Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary)  // mfp-sheet__title: h3 (20)
                         .padding(.horizontal, MfpSpace.s6).padding(.top, MfpSpace.s4).padding(.bottom, MfpSpace.s2)
                         .accessibilityAddTraits(.isHeader)
@@ -450,7 +461,11 @@ public struct MfpStatGroup: View {
         public let label: String
         public let value: String
         public let accent: Bool
-        public init(_ label: String, value: String, accent: Bool = false) { self.id = label; self.label = label; self.value = value; self.accent = accent }
+        /// Linha de apoio 12/500 em `text-secondary`, 2 pt abaixo do valor (ex.: "faltam 113 dias").
+        public let meta: String?
+        public init(_ label: String, value: String, accent: Bool = false, meta: String? = nil) {
+            self.id = label; self.label = label; self.value = value; self.accent = accent; self.meta = meta
+        }
     }
     let stats: [Stat]
     let columns: Int
@@ -461,6 +476,9 @@ public struct MfpStatGroup: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(s.label).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(s.accent ? MfpColor.accentFg : MfpColor.textSecondary)
                     Text(s.value).font(MfpFont.serif(22, .title2)).monospacedDigit().foregroundStyle(s.accent ? MfpColor.accentFg : MfpColor.textPrimary)
+                    if let meta = s.meta {
+                        Text(meta).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary).padding(.top, 2)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(MfpSpace.s3)
@@ -475,7 +493,9 @@ public struct MfpStatGroup: View {
 
 /// `mfp-progress-chart`: uma série na cor do módulo Saúde, linha de 2 pt, pontos de 8 (o último de 12) com anel da
 /// superfície, alvo tracejado (6 5) com rótulo direto, eixo y à esquerda (11 pt), x embaixo, área de 180 pt.
-/// `highlight`: ponto em `accent-fg` (recorde).
+/// `highlight`: ponto em `accent-fg` (recorde). Os dados e a grade ocupam de 4% a 96% da altura e os pontos vão de 2%
+/// a 96% da largura (um ponto só fica no centro). `focus`: ponto em foco com a guia vertical (`__crosshair`) e o
+/// balão (`__tooltip`: valor 14/700 e legenda 12 sobre `bg-inverse`, 14 pt acima do ponto).
 /// `style: .history` é o gráfico do histórico do exercício (`.bl-chart`): pontos vazados de 8 (anel de 2 pt na cor do
 /// módulo, miolo da superfície), o recorde cheio de 10, linha de 2,5, grade tracejada (3 4) nos valores de `grid`,
 /// respiro de 10/320 nas pontas e a base em `border-default`.
@@ -494,12 +514,17 @@ public struct MfpProgressChart: View {
     let label: String
     let style: Style
     let grid: [Double]
+    let focus: Int?
+    let focusValue: String?
+    let focusCaption: String?
     public init(title: String? = nil, trailing: String? = nil, values: [Double], xLabels: [String], yLabels: [String],
                 yRange: ClosedRange<Double>, target: Double? = nil, targetLabel: String? = nil, highlight: Int? = nil,
-                height: CGFloat = 180, label: String, style: Style = .standard, grid: [Double] = []) {
+                height: CGFloat = 180, label: String, style: Style = .standard, grid: [Double] = [],
+                focus: Int? = nil, focusValue: String? = nil, focusCaption: String? = nil) {
         self.title = title; self.trailing = trailing; self.values = values; self.xLabels = xLabels; self.yLabels = yLabels
         self.yRange = yRange; self.target = target; self.targetLabel = targetLabel; self.highlight = highlight; self.height = height; self.label = label
         self.style = style; self.grid = grid
+        self.focus = focus; self.focusValue = focusValue; self.focusCaption = focusCaption
     }
 
     public var body: some View {
@@ -542,7 +567,8 @@ public struct MfpProgressChart: View {
 
     private func y(_ v: Double, _ h: CGFloat) -> CGFloat {
         let span = max(yRange.upperBound - yRange.lowerBound, 0.0001)
-        return h * CGFloat(1 - (v - yRange.lowerBound) / span)
+        let f = CGFloat(1 - (v - yRange.lowerBound) / span)
+        return style == .history ? h * f : h * (0.04 + 0.92 * f)
     }
 
     private var plot: some View {
@@ -551,8 +577,9 @@ public struct MfpProgressChart: View {
             let n = values.count
             let history = style == .history
             let inset: CGFloat = history ? w * 10 / 320 : 0
+            let left: CGFloat = history ? inset : w * 0.02, right: CGFloat = history ? inset : w * 0.04
             let pts = values.enumerated().map { i, v in
-                CGPoint(x: n > 1 ? inset + (w - 2 * inset) * CGFloat(i) / CGFloat(n - 1) : w / 2, y: y(v, h))
+                n > 1 ? CGPoint(x: left + (w - left - right) * CGFloat(i) / CGFloat(n - 1), y: y(v, h)) : CGPoint(x: w / 2, y: h / 2)
             }
             ZStack(alignment: .topLeading) {
                 ForEach(Array(grid.enumerated()), id: \.offset) { _, v in
@@ -562,9 +589,16 @@ public struct MfpProgressChart: View {
                 }
                 if yLabels.count > 1 {
                     ForEach(0..<yLabels.count, id: \.self) { i in
-                        Path { p in let yy = h * CGFloat(i) / CGFloat(yLabels.count - 1); p.move(to: CGPoint(x: 0, y: yy)); p.addLine(to: CGPoint(x: w, y: yy)) }
+                        Path { p in
+                            let f = CGFloat(i) / CGFloat(yLabels.count - 1), yy = history ? h * f : h * (0.04 + 0.92 * f)
+                            p.move(to: CGPoint(x: 0, y: yy)); p.addLine(to: CGPoint(x: w, y: yy)) }
                             .stroke(MfpColor.borderDefault, lineWidth: 1)
                     }
+                }
+                if let focus, pts.indices.contains(focus) {
+                    let fx = pts[focus].x
+                    Path { p in p.move(to: CGPoint(x: fx, y: 0)); p.addLine(to: CGPoint(x: fx, y: h)) }
+                        .stroke(MfpColor.borderStrong, lineWidth: 1)
                 }
                 if let target {
                     let ty = y(target, h)
@@ -603,6 +637,19 @@ public struct MfpProgressChart: View {
                         .position(q)
                 }
                 }
+                if let focus, pts.indices.contains(focus), focusValue != nil || focusCaption != nil {
+                    VStack(alignment: .leading, spacing: 0) {
+                        if let focusValue { Text(focusValue).font(MfpFont.sans(14, .subheadline, .bold)).monospacedDigit() }
+                        if let focusCaption { Text(focusCaption).font(MfpFont.sans(12, .caption)) }
+                    }
+                    .foregroundStyle(MfpColor.textInverse)
+                    .padding(.vertical, 6).padding(.horizontal, 10)
+                    .background(MfpColor.bgInverse, in: .rect(cornerRadius: MfpRadius.md))
+                    .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
+                    .fixedSize()
+                    .alignmentGuide(.leading) { d in d.width / 2 - pts[focus].x }
+                    .alignmentGuide(.top) { d in d.height + 14 - pts[focus].y }
+                }
             }
             .overlay(alignment: .bottom) { Rectangle().fill(history ? MfpColor.borderDefault : MfpColor.borderStrong).frame(height: 1) }
         }
@@ -612,4 +659,5 @@ public struct MfpProgressChart: View {
 extension MfpGlyph {
     public static let star = "M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"
     public static let search = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3"
+    public static let close = "M6 6l12 12M18 6 6 18"
 }
