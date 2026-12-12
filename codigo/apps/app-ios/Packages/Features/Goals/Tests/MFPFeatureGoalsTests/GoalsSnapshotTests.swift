@@ -38,7 +38,12 @@ import UIKit
     }
 
     private func gravarLista(_ id: String, _ m: GoalsListModel) async throws {
-        try await Captura.gravar(id, moldura: .destino) { GoalsListView(model: m, sectionNav: secoes(1)) }
+        // A tela consome o aviso pendente ao abrir: cada tamanho capturado o recebe de novo.
+        let flash = m.session.flash
+        try await Captura.gravar(id, moldura: .destino) {
+            let _ = { m.session.flash = flash }()
+            GoalsListView(model: m, sectionNav: secoes(1))
+        }
     }
 
     private func formulario(_ w: World, editing: String? = nil, prepare: (GoalFormModel) -> Void = { _ in }) async throws -> GoalFormModel {
@@ -63,7 +68,11 @@ import UIKit
     }
 
     private func gravarProgresso(_ id: String, _ m: ProgressModel, secao: Int = 1) async throws {
-        try await Captura.gravar(id) { ProgressDetailView(model: m, sectionNav: secoes(secao)) }
+        let flash = m.session.flash
+        try await Captura.gravar(id) {
+            let _ = { m.session.flash = flash }()
+            ProgressDetailView(model: m, sectionNav: secoes(secao))
+        }
     }
 
     private func avaliacao(_ w: World, member: String? = nil, saved: String? = nil,
@@ -427,8 +436,12 @@ enum Captura {
                     .environment(\.mfpDialogHost, host)
                 let vc = UIHostingController(rootView: raiz)
                 let config = ViewImageConfig(safeArea: tamanho.safeArea, size: tamanho.tela, traits: traits)
-                let imagem = await withCheckedContinuation { (c: CheckedContinuation<UIImage, Never>) in
-                    Snapshotting<UIViewController, UIImage>.image(on: config, traits: traits).snapshot(vc).run { c.resume(returning: $0) }
+                // A primeira renderização mede a TopBar (a folha a deixa fora do véu): grava a segunda.
+                var imagem = UIImage()
+                for _ in 0..<2 {
+                    imagem = await withCheckedContinuation { (c: CheckedContinuation<UIImage, Never>) in
+                        Snapshotting<UIViewController, UIImage>.image(on: config, traits: traits).snapshot(vc).run { c.resume(returning: $0) }
+                    }
                 }
                 let nome = "ios-\(id)-\(tamanho.rawValue)" + (escuro ? "-escuro" : "") + ".png"
                 let png = try #require(imagem.pngData())

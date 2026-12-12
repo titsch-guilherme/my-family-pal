@@ -107,8 +107,9 @@ public struct AssessmentView: View {
                    MeasureCatalog.circumferencesFull)
             option(T.assessmentProtocolCustom, T.assessmentProtocolCustomHelp(catalog.measures.count), AssessmentModel.free)
         }
-        Text(T.assessmentSkinfoldHint).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+        Text(T.assessmentSkinfoldHint).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 14)
             .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, -6)  // sx-opt: 10 abaixo das opções
     }
 
     private func field(_ id: String) -> some View {
@@ -147,15 +148,18 @@ public struct AssessmentView: View {
             let ids = model.measureIds
             let torso = ids.filter { catalog.measure($0)?.side == nil }
             let limbs = ids.filter { catalog.measure($0)?.side != nil }
-            GroupLabel(T.assessmentGroupTorso)
-            FieldsGrid { ForEach(torso, id: \.self) { field($0) } }
-            GroupLabel(T.assessmentGroupLimbs)
             let shownLimbs = model.showMore ? limbs : Array(limbs.prefix(max(0, Self.circumferenceFirst - torso.count)))
-            FieldsGrid { ForEach(shownLimbs, id: \.self) { field($0) } }
             let rest = limbs.dropFirst(shownLimbs.count)
-            if !rest.isEmpty {
-                MfpButton(T.assessmentMoreMeasures(rest.count, rest.compactMap { catalog.measure($0)?.name(portuguese: T.portuguese).lowercased(with: GFmt.locale) }.joined(separator: ", ")),
-                          variant: .text) { model.showMore = true }
+            // proto-form-col sx-opt: grupos, campos e "Mais N medidas" com 10 entre eles.
+            VStack(alignment: .leading, spacing: 10) {
+                GroupLabel(T.assessmentGroupTorso)
+                FieldsGrid { ForEach(torso, id: \.self) { field($0) } }
+                GroupLabel(T.assessmentGroupLimbs)
+                FieldsGrid { ForEach(shownLimbs, id: \.self) { field($0) } }
+                if !rest.isEmpty {
+                    MfpButton(T.assessmentMoreMeasures(rest.count, rest.compactMap { catalog.measure($0)?.name(portuguese: T.portuguese).lowercased(with: GFmt.locale) }.joined(separator: ", ")),
+                              variant: .text) { model.showMore = true }
+                }
             }
         } else {
             FieldsGrid { ForEach(model.measureIds, id: \.self) { field($0) } }

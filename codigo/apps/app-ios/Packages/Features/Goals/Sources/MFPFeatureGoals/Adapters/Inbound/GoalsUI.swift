@@ -131,6 +131,10 @@ struct HealthPage<Content: View, Dock: View>: View {
     var spacing: CGFloat = MfpSpace.s4
     /// TopBar grande (h1); a do progresso de um dependente é a normal (h2, uma linha).
     var largeTitle = true
+    /// Snackbar logo acima do dock, centrada na área do conteúdo (como no protótipo).
+    var snackbar: MfpSnackbarCenter?
+    /// Moldura global da TopBar: as folhas a deixam fora do véu (`uncovered`), como no protótipo.
+    var onTopBarFrame: ((CGRect) -> Void)?
     @ViewBuilder let content: () -> Content
     @ViewBuilder let dock: () -> Dock
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -152,6 +156,7 @@ struct HealthPage<Content: View, Dock: View>: View {
             }
             .frame(maxWidth: 720 + 2 * margin)
             .frame(maxWidth: .infinity)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { onTopBarFrame?($0) }
             ScrollView {
                 VStack(alignment: .leading, spacing: MfpSpace.s4) {
                     sectionNav
@@ -167,7 +172,13 @@ struct HealthPage<Content: View, Dock: View>: View {
                 .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.immediately)
-            .safeAreaInset(edge: .bottom, spacing: 0) { dock() }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                dock()
+                    .frame(maxWidth: .infinity)
+                    .overlay(alignment: .top) {
+                        if let snackbar { Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar) }
+                    }
+            }
         }
         .background(MfpColor.bgApp)
     }
@@ -450,6 +461,23 @@ struct DateFieldRow: View {
     }
 }
 
+// MARK: - Folhas
+
+/// Moldura global da TopBar, medida pela HealthPage. Observável: as folhas vivem na camada de diálogo e leem o valor no
+/// próprio `body`.
+@Observable final class TopBarBox { var frame: CGRect? }
+
+/// `MfpContainedSheet` com a TopBar fora do véu, como nas folhas do protótipo.
+struct GoalsSheet<Content: View>: View {
+    let title: String
+    let topBar: TopBarBox?
+    let onDismiss: () -> Void
+    @ViewBuilder let content: () -> Content
+    var body: some View {
+        MfpContainedSheet(title, closeLabel: T.commonClose, uncovered: topBar?.frame, onDismiss: onDismiss, content: content)
+    }
+}
+
 // MARK: - Folha de ações do objetivo
 
 enum GoalAction { case edit, complete, archive, reactivate, delete }
@@ -458,10 +486,11 @@ enum GoalAction { case edit, complete, archive, reactivate, delete }
 /// Arquivar (ativo) ou Reativar; Excluir. Itens `mfp-list-item` em cartão (64 pt, 700 16, meta 13).
 struct GoalActionsSheet: View {
     let goal: Goal
+    var topBar: TopBarBox?
     let onClose: () -> Void
     let onAction: (GoalAction) -> Void
     var body: some View {
-        MfpContainedSheet(goal.title, closeLabel: T.commonClose, onDismiss: onClose) {
+        GoalsSheet(title: goal.title, topBar: topBar, onDismiss: onClose) {
             VStack(spacing: MfpSpace.s2) {
                 item(T.goalsActionEdit) { onAction(.edit) }
                 if goal.status == .active {
