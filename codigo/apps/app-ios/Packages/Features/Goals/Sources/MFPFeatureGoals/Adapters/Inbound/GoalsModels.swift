@@ -95,6 +95,11 @@ public final class GoalsListModel: GoalsActionModel {
     /// Objetivo que atingiu o alvo e ainda não foi concluído: o app oferece concluir uma vez (RN-SAU-OBJETIVO-005).
     public var reachedPrompt: Goal?
     private var promptedGoals: Set<String> = []
+    /// Folha de ações do objetivo, exclusão em confirmação (e a caixa "Entendo...") e o aviso de saúde do dependente.
+    public var actionsFor: Goal?
+    public var deleting: Goal?
+    public var deleteAck = false
+    public var healthNotice = false
 
     public override init(useCases: GoalsUseCases, session: GoalsSession) { super.init(useCases: useCases, session: session) }
 
@@ -293,6 +298,10 @@ public final class ProgressModel: GoalsActionModel {
     public var form: EntryForm?
     /// "Agora não" na sugestão de criar objetivo (RF-SAU-PROGRESSO-005 C01).
     public var suggestionDismissed = false
+    /// Ponto em foco no gráfico (dica com valor e data), registro em exclusão e a lista completa aberta.
+    public var focus: Int?
+    public var deleting: ProgressEntry?
+    public var showAllEntries = false
 
     public init(useCases: GoalsUseCases, session: GoalsSession, subject: Subject) {
         self.subject = subject

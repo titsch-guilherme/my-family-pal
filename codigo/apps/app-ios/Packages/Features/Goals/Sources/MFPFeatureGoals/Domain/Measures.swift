@@ -48,6 +48,18 @@ public struct MeasureCatalog: Equatable, Sendable {
 
     public let measures: [Measure]
     public let protocols: [AssessmentProtocol]
+    /// Nome de cada grupo (pt-BR, en-US).
+    public var groupNames: [Measure.Group: (pt: String, en: String)] = [:]
+
+    public init(measures: [Measure], protocols: [AssessmentProtocol], groupNames: [Measure.Group: (pt: String, en: String)] = [:]) {
+        self.measures = measures; self.protocols = protocols; self.groupNames = groupNames
+    }
+
+    public static func == (a: MeasureCatalog, b: MeasureCatalog) -> Bool { a.measures == b.measures && a.protocols == b.protocols }
+
+    public func groupName(_ g: Measure.Group, portuguese: Bool) -> String {
+        groupNames[g].map { portuguese ? $0.pt : $0.en } ?? g.rawValue
+    }
 
     public func measure(_ id: String) -> Measure? { measures.first { $0.id == id } }
     public func `protocol`(_ id: String) -> AssessmentProtocol? { protocols.first { $0.id == id } }
@@ -66,7 +78,8 @@ public struct MeasureCatalog: Equatable, Sendable {
         struct Unit: Decodable { let id: String; let symbol: String }
         struct M: Decodable { let id: String; let group: String; let unit: String; let name: Loc; let howTo: Loc?; let side: String?; let status: String? }
         struct P: Decodable { let id: String; let name: Loc; let sex: String; let measures: [String] }
-        struct Root: Decodable { let units: [Unit]; let measures: [M]; let protocols: [P] }
+        struct G: Decodable { let id: String; let name: Loc }
+        struct Root: Decodable { let groups: [G]; let units: [Unit]; let measures: [M]; let protocols: [P] }
         let root = try JSONDecoder().decode(Root.self, from: data)
         let symbol = Dictionary(uniqueKeysWithValues: root.units.map { ($0.id, $0.symbol) })
         return MeasureCatalog(
@@ -75,7 +88,8 @@ public struct MeasureCatalog: Equatable, Sendable {
                         namePt: $0.name.pt, nameEn: $0.name.en, howToPt: $0.howTo?.pt ?? "", howToEn: $0.howTo?.en ?? "",
                         side: $0.side, active: ($0.status ?? "active") == "active")
             },
-            protocols: root.protocols.map { AssessmentProtocol(id: $0.id, namePt: $0.name.pt, nameEn: $0.name.en, sex: $0.sex, measures: $0.measures) })
+            protocols: root.protocols.map { AssessmentProtocol(id: $0.id, namePt: $0.name.pt, nameEn: $0.name.en, sex: $0.sex, measures: $0.measures) },
+            groupNames: Dictionary(uniqueKeysWithValues: root.groups.compactMap { g in Measure.Group(rawValue: g.id).map { ($0, (g.name.pt, g.name.en)) } }))
     }
 }
 

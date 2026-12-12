@@ -1,0 +1,418 @@
+import Foundation
+import MFPDesignSystem
+import SwiftUI
+
+// Peças comuns das telas de Objetivos, Progresso e Avaliação corporal, com as medidas dos protótipos aprovados
+// (05-design/telas/3-aprovado/saude-e-exercicios: `sx-*` e `proto-center`).
+
+/// Formatação do que as telas mostram (idioma do catálogo de textos).
+enum GFmt {
+    static var locale: Locale { Locale(identifier: T.portuguese ? "pt_BR" : "en_US") }
+    static var catalog: MeasureCatalog { .bundled }
+
+    /// "81,4", "2.000"; `min` casas mínimas.
+    static func number(_ v: Double, min: Int = 0) -> String {
+        v.formatted(.number.precision(.fractionLength(min...2)).locale(locale))
+    }
+
+    /// Valor de um registro: medidas do catálogo com uma casa ("38,0"), desempenho como veio ("2.000", "33,5").
+    static func entryNumber(_ v: Double, _ m: MeasureKey) -> String { number(v, min: m.measureId == nil ? 0 : 1) }
+
+    /// "81,4 kg", "14,9%".
+    static func withUnit(_ n: String, _ unit: String) -> String { unit == "%" ? n + unit : "\(n) \(unit)" }
+    static func entry(_ v: Double, _ m: MeasureKey, _ unit: String) -> String { withUnit(entryNumber(v, m), unit) }
+    static func plain(_ v: Double, _ unit: String) -> String { withUnit(number(v), unit) }
+
+    /// "31 mar", "10 dez" (en: "Mar 31").
+    static func day(_ d: Day) -> String {
+        let f = DateFormatter()
+        f.locale = locale
+        f.timeZone = TimeZone(identifier: "UTC")
+        f.dateFormat = T.portuguese ? "d MMM" : "MMM d"
+        return f.string(from: d.date).replacingOccurrences(of: ".", with: "")
+    }
+
+    /// "7:42" (hora do registro, no fuso das capturas).
+    nonisolated(unsafe) static var timeZone: TimeZone = .current
+    static func time(_ date: Date) -> String {
+        var s = Date.FormatStyle(date: .omitted, time: .shortened).locale(locale)
+        s.timeZone = timeZone
+        return date.formatted(s)
+    }
+
+    static func measureName(_ m: MeasureKey) -> String {
+        switch m {
+        case .catalog(let id): catalog.measure(id)?.name(portuguese: T.portuguese) ?? id
+        case .performance(let n): n
+        }
+    }
+
+    /// Nome longo da dobra ("Dobra peitoral"); as demais medidas como no catálogo.
+    static func longName(_ m: MeasureKey) -> String {
+        if let id = m.measureId, let c = catalog.measure(id), c.group == .skinfold {
+            return T.progressSkinfoldName(c.name(portuguese: T.portuguese).lowercased())
+        }
+        return measureName(m)
+    }
+
+    /// Tipo do objetivo na linha de detalhe: "Peso", "Cintura", "Desempenho".
+    static func typeLabel(_ g: Goal) -> String {
+        switch g.type {
+        case .bodyWeight: measureName(.bodyWeight)
+        case .bodyMeasure: measureName(g.measure)
+        case .performance: T.goalsTypePerformance
+        }
+    }
+
+    static func dateField(_ d: Day?) -> String { d?.iso ?? "" }
+}
+
+// MARK: - Moldura das telas de Saúde
+
+/// Membros da seção Saúde com o tom do avatar na ordem da lista (Você 1, Marina 2, Theo 3...).
+struct MemberChips: View {
+    let data: MemberHealth
+    let select: (String) -> Void
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: MfpSpace.s2) {
+                ForEach(Array(data.members.enumerated()), id: \.element.memberId) { i, m in
+                    MfpChip(m.memberId == data.viewer.memberId ? T.healthMemberYou : m.displayName,
+                            selected: m.memberId == data.member.memberId) { select(m.memberId) } leading: {
+                        MfpMiniAvatar(m.displayName, tone: i + 1)
+                    }
+                }
+            }
+            .padding(.top, 2).padding(.bottom, 4)
+        }
+        .scrollClipDisabled()
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(T.healthWhoseData)
+    }
+}
+
+/// Tela de Saúde: TopBar grande centrada (`proto-center`), seções e membros no topo do corpo, conteúdo na coluna de 720
+/// pt (560 nos formulários, `proto-form-col`) e a ação principal no dock.
+struct HealthPage<Content: View, Dock: View>: View {
+    let title: String
+    let overline: String
+    var onBack: (() -> Void)?
+    var onMore: (() -> Void)?
+    let sectionNav: AnyView
+    let data: MemberHealth?
+    let select: (String) -> Void
+    var form = false
+    @ViewBuilder let content: () -> Content
+    @ViewBuilder let dock: () -> Dock
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    var body: some View {
+        let regular = sizeClass == .regular
+        let margin = regular ? MfpSpace.s6 : MfpSpace.s4
+        VStack(spacing: 0) {
+            MfpTopBar(title, overline: overline, large: true, backLabel: T.commonBack, onBack: onBack) {
+                if let onMore {
+                    Button(action: onMore) { MfpStrokeIcon("M5 12h.01M12 12h.01M19 12h.01", size: 24) }
+                        .buttonStyle(.mfpIcon())
+                        .accessibilityLabel(T.commonMoreActions)
+                }
+            }
+            .frame(maxWidth: 720 + 2 * margin)
+            .frame(maxWidth: .infinity)
+            ScrollView {
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    sectionNav
+                    if let data { MemberChips(data: data, select: select) }
+                    VStack(alignment: .leading, spacing: MfpSpace.s4) { content() }
+                        .frame(maxWidth: form && regular ? 560 : .infinity, alignment: .leading)
+                        .frame(maxWidth: .infinity)
+                }
+                .frame(maxWidth: 720, alignment: .leading)
+                .padding(.horizontal, margin)
+                .padding(.top, MfpSpace.s2)
+                .padding(.bottom, MfpSpace.s6)
+                .frame(maxWidth: .infinity)
+            }
+            .scrollDismissesKeyboard(.immediately)
+            .safeAreaInset(edge: .bottom, spacing: 0) { dock() }
+        }
+        .background(MfpColor.bgApp)
+    }
+}
+
+/// `sx-dock`: no celular, o botão ocupa a largura; a partir de 600 pt, alinhado ao fim com no mínimo 280 pt.
+struct GoalsDock<Leading: View>: View {
+    let title: String
+    var disabled = false
+    var busy = false
+    let action: () -> Void
+    @ViewBuilder var leading: () -> Leading
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    var body: some View {
+        let regular = sizeClass == .regular
+        HStack(spacing: 10) {
+            if regular { Spacer(minLength: 0) }
+            leading()
+            MfpButton(title, busy: busy, large: true, fullWidth: !regular, action: action)
+                .frame(minWidth: regular ? 280 : nil)
+                .disabled(disabled)
+        }
+        .padding(.horizontal, regular ? MfpSpace.s6 : MfpSpace.s4)
+        .padding(.vertical, MfpSpace.s3)
+        .background(
+            LinearGradient(stops: [.init(color: MfpColor.bgApp.opacity(0), location: 0), .init(color: MfpColor.bgApp, location: 0.28)],
+                           startPoint: .top, endPoint: .bottom)
+        )
+    }
+}
+
+extension GoalsDock where Leading == EmptyView {
+    init(_ title: String, disabled: Bool = false, busy: Bool = false, action: @escaping () -> Void) {
+        self.init(title: title, disabled: disabled, busy: busy, action: action) { EmptyView() }
+    }
+}
+
+/// `sx-group`: rótulo de grupo 12/700 em maiúsculas, espaçado.
+struct GroupLabel: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        Text(text.uppercased(with: GFmt.locale))
+            .font(MfpFont.sans(12, .caption, .bold)).tracking(0.72)
+            .foregroundStyle(MfpColor.textSecondary)
+            .padding(.top, 6)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// `mfp-text-overline`: passo do formulário ("PASSO 1 DE 3 · TIPO").
+struct StepLabel: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        Text(text.uppercased(with: GFmt.locale))
+            .font(MfpFont.sans(12, .caption, .bold)).tracking(0.72)
+            .foregroundStyle(MfpColor.textSecondary)
+    }
+}
+
+/// Barra de progresso do módulo com o rótulo de duas pontas (`mfp-progress-label`).
+struct GoalProgress: View {
+    let label: String
+    let percent: Int
+    let left: String
+    let right: String
+    var large = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            MfpProgressBar(label, value: Double(percent) / 100, large: large, module: .saude, showLabel: false)
+            HStack(spacing: MfpSpace.s2) {
+                Text(left)
+                Spacer(minLength: 0)
+                Text(right)
+            }
+            .font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+        }
+    }
+}
+
+/// `sx-goal`: cartão de objetivo da lista.
+struct GoalCard: View {
+    let goal: Goal
+    let action: () -> Void
+
+    private var meta: String {
+        let type = GFmt.typeLabel(goal)
+        switch goal.status {
+        case .completed: return T.healthJoinDot(type, T.goalsCompletedOn(goal.statusChangedOn.map(GFmt.day) ?? ""))
+        case .archived: return T.healthJoinDot(type, T.goalsArchivedOn(goal.statusChangedOn.map(GFmt.day) ?? ""))
+        case .active: return T.healthJoinDot(type, goal.deadline.map { T.goalsDue(GFmt.day($0)) } ?? T.goalsNoDeadline)
+        }
+    }
+
+    private var right: String {
+        switch goal.status {
+        case .completed: T.goalsCompletedLower
+        case .archived: T.goalsArchivedLower
+        case .active: goal.targetReached ? T.goalsTargetReachedLower : T.goalsRemaining(GFmt.plain(goal.remaining, goal.unit))
+        }
+    }
+
+    private var percent: Int { goal.status == .completed ? 100 : goal.percentComplete }
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .top, spacing: MfpSpace.s2) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(goal.title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
+                            .mfpLineHeight(1.3, size: 16)
+                        Text(meta).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+                            .mfpLineHeight(1.35, size: 13)
+                    }
+                    Spacer(minLength: 0)
+                    switch goal.status {
+                    case .completed: MfpBadge(T.goalsCompleted, tone: .success)
+                    case .archived: MfpBadge(T.goalsArchived)
+                    case .active: if goal.targetReached { MfpBadge(T.goalsTargetReached, tone: .success) }
+                    }
+                }
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text(GFmt.entryNumber(goal.currentValue, goal.measure)).font(MfpFont.serif(22, .title2)).monospacedDigit()
+                        .foregroundStyle(MfpColor.textPrimary)
+                    Text(goal.unit).font(MfpFont.sans(13, .footnote, .medium)).foregroundStyle(MfpColor.textSecondary)
+                }
+                GoalProgress(label: T.goalsProgressLabel(goal.title, "\(percent)%"), percent: percent,
+                             left: T.goalsPercentDone("\(percent)%"), right: right)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(MfpSpace.s4)
+            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+            .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// `sx-grid`: uma coluna; duas a partir de 600 pt de área útil.
+struct GoalsGrid<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    var body: some View {
+        if sizeClass == .regular {
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: MfpSpace.s3, alignment: .top), GridItem(.flexible(), alignment: .top)],
+                      alignment: .leading, spacing: MfpSpace.s3) { content() }
+        } else {
+            VStack(spacing: MfpSpace.s3) { content() }
+        }
+    }
+}
+
+/// `sx-split`: duas colunas (3fr 2fr, vão de 16) a partir de 840 pt; uma abaixo disso.
+struct SplitColumns<Left: View, Right: View>: View {
+    let wide: Bool
+    @ViewBuilder let left: () -> Left
+    @ViewBuilder let right: () -> Right
+    var body: some View {
+        if wide {
+            RatioColumns(spacing: MfpSpace.s4) {
+                VStack(alignment: .leading, spacing: MfpSpace.s4) { left() }
+                VStack(alignment: .leading, spacing: MfpSpace.s4) { right() }
+            }
+        } else {
+            VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                left()
+                right()
+            }
+        }
+    }
+}
+
+/// Duas colunas 3:2 alinhadas no topo.
+struct RatioColumns: Layout {
+    var spacing: CGFloat
+    private func widths(_ total: CGFloat) -> (CGFloat, CGFloat) {
+        let free = max(0, total - spacing)
+        return (free * 3 / 5, free * 2 / 5)
+    }
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let w = proposal.width ?? 720
+        let (a, b) = widths(w)
+        let h = max(subviews[0].sizeThatFits(.init(width: a, height: nil)).height,
+                    subviews.count > 1 ? subviews[1].sizeThatFits(.init(width: b, height: nil)).height : 0)
+        return CGSize(width: w, height: h)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let (a, b) = widths(bounds.width)
+        subviews[0].place(at: bounds.origin, proposal: .init(width: a, height: nil))
+        if subviews.count > 1 { subviews[1].place(at: CGPoint(x: bounds.minX + a + spacing, y: bounds.minY), proposal: .init(width: b, height: nil)) }
+    }
+}
+
+/// Lista dividida de registros/medidas com o valor à direita.
+struct ValueRow: View {
+    let title: String
+    var meta: String?
+    var value: String?
+    var titleNumeric = false
+    let action: (() -> Void)?
+    var body: some View {
+        let row = MfpListItem(title, meta: meta, divided: true) {
+            EmptyView()
+        } trailing: {
+            if let value {
+                Text(value).font(MfpFont.sans(16, .body, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+            }
+        }
+        if let action {
+            Button(action: action) { row }.buttonStyle(.plain)
+        } else {
+            row
+        }
+    }
+}
+
+struct DividedList<Item: Identifiable, Row: View>: View {
+    let items: [Item]
+    @ViewBuilder let row: (Item) -> Row
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(items.enumerated()), id: \.element.id) { i, item in
+                if i > 0 { MfpListDivider() }
+                row(item)
+            }
+        }
+        .mfpDividedList()
+    }
+}
+
+/// Campo de data (`input type=date`): rótulo 13/700 e o controle de 48 pt, mostrado como o navegador do protótipo
+/// ("12/10/2026" com o ícone de calendário).
+struct DateFieldRow: View {
+    let label: String
+    var optional = false
+    @Binding var day: Day?
+    var error: String?
+    @State private var picking = false
+
+    private var text: String {
+        guard let d = day else { return "" }
+        return String(format: "%02d/%02d/%04d", d.month, d.day, d.year)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 4) {
+                Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
+                if optional { Text(T.commonOptional).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary) }
+            }
+            HStack {
+                Text(text).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary).monospacedDigit()
+                Spacer(minLength: 0)
+                MfpStrokeIcon("M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z", size: 18, lineWidth: 2)
+                    .foregroundStyle(MfpColor.textPrimary)
+            }
+            .padding(.horizontal, 14)
+            .frame(minHeight: 48)
+            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
+            .overlay {
+                RoundedRectangle(cornerRadius: MfpRadius.md)
+                    .strokeBorder(error == nil ? MfpColor.borderControl : MfpColor.dangerFg, lineWidth: 1)
+            }
+            .contentShape(.rect)
+            .onTapGesture { picking.toggle() }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(label)
+            .accessibilityValue(day.map(GFmt.day) ?? "")
+            if picking {
+                DatePicker("", selection: Binding(get: { (day ?? Day(Date())).date }, set: { day = Day($0, timeZone: TimeZone(identifier: "UTC")!) }),
+                           displayedComponents: .date)
+                    .datePickerStyle(.graphical)
+                    .environment(\.timeZone, TimeZone(identifier: "UTC")!)
+            }
+            if let error { MfpFieldMessage(error, error: true) }
+        }
+    }
+}
