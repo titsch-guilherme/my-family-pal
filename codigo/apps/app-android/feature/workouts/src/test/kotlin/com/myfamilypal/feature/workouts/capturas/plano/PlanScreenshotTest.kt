@@ -30,6 +30,8 @@ import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.MuscleChip
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutEditRoute
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutEditViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsRoute
 import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.BOX_STEP_UP
 import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.GUILHERME
@@ -169,13 +171,25 @@ class PlanScreenshotTest(private val v: PlanVariant) {
         private fun ExerciseLibraryViewModel.rowSearch() {
             setQuery("remada")
             toggle("one-arm-dumbbell-row")
-            toggle(PULLOVER)
+            toggle("barbell-bent-over-row")
         }
 
         private fun plan(memberId: String? = null, act: WorkoutsPlanViewModel.(HealthWorld) -> Unit = {}): (HealthWorld) -> PlanScreen = { w ->
             val vm = WorkoutsPlanViewModel(w.workouts, w.exercises)
             if (memberId != null) vm.load(memberId)
-            PlanScreen({ WorkoutsRoute(vm) }, { vm.act(w) })
+            // The prototypes keep "Dia 3 · Pernas 1" in the segmented of Guilherme's overview.
+            PlanScreen({ WorkoutsRoute(vm) }, { if (memberId == null) vm.focusDay(2); vm.act(w) })
+        }
+
+        private fun edit(act: WorkoutEditViewModel.() -> Unit = {}): (HealthWorld) -> PlanScreen = { w ->
+            val vm = WorkoutEditViewModel(w.workouts)
+            PlanScreen({ WorkoutEditRoute(MfpRoute.WorkoutEdit(LEGS1), vm) }, { vm.act() })
+        }
+
+        /** Guilherme without workouts or plan (the empty state). */
+        private fun emptyPlan(w: HealthWorld) {
+            w.store.workouts.values.removeAll { it.memberId == GUILHERME }
+            w.store.plans.remove(GUILHERME)
         }
 
         private val all = PlanSize.entries
@@ -184,7 +198,8 @@ class PlanScreenshotTest(private val v: PlanVariant) {
             // BibliotecaExercicios
             PlanCase(listOf("RF-SAU-EXERCICIO-001", "RF-SAU-TREINO-003"), "biblioteca-exercicios-lista", library(pickDay3) { rowSearch() }, sizes = all),
             PlanCase(listOf("RF-SAU-EXERCICIO-001"), "biblioteca-exercicios-filtro", library(pickDay3) {
-                rowSearch()
+                toggle("one-arm-dumbbell-row")
+                toggle(PULLOVER)
                 selectMuscle(MuscleChip.Back)
                 toggleEquipment(EquipmentChip.Dumbbells)
             }),
@@ -217,10 +232,13 @@ class PlanScreenshotTest(private val v: PlanVariant) {
             PlanCase(listOf("RF-SAU-TREINO-010"), "treinos-plano-em-andamento", plan(), destination = true, prepare = { it.store.openSession() }),
             PlanCase(listOf("RF-SAU-TREINO-008"), "treinos-plano-dependente", plan(THEO), destination = true),
             PlanCase(listOf("RF-SAU-EXECUCAO-001"), "treinos-plano-sessao-aberta", plan { w -> w.store.openSession(); start() }, destination = true),
-            PlanCase(listOf("RF-SAU-TREINO-001", "RF-SAU-TREINO-003", "RF-SAU-EXECUCAO-001"), "treinos-plano-vazio", plan(), destination = true, prepare = { w ->
-                w.store.workouts.values.removeAll { it.memberId == GUILHERME }
-                w.store.plans.remove(GUILHERME)
-            }),
+            PlanCase(listOf("RF-SAU-TREINO-001", "RF-SAU-TREINO-003", "RF-SAU-EXECUCAO-001"), "treinos-plano-vazio", plan(), destination = true, prepare = ::emptyPlan),
+            PlanCase(listOf("RF-SAU-TREINO-002", "RF-SAU-TREINO-004", "RF-SAU-TREINO-005"), "treinos-plano-acoes-treino", plan { openDay(2); openWorkoutActions() }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-003", "RF-SAU-TREINO-004"), "treinos-plano-editar-treino", edit()),
+            PlanCase(listOf("RF-SAU-TREINO-005"), "treinos-plano-excluir-treino", edit { askDelete() }),
+            PlanCase(listOf("RF-SAU-TREINO-006"), "treinos-plano-plano-semanal", plan(MARINA) { focusDay(2) }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-006", "RF-SAU-TREINO-010"), "treinos-plano-criar-plano", plan { openCreatePlan(); setPlanName("Empurrar, puxar e pernas") }, destination = true, prepare = ::emptyPlan),
+            PlanCase(listOf("RF-SAU-TREINO-016"), "treinos-plano-copiar-de", plan { openCopyFrom() }, destination = true, prepare = ::emptyPlan),
         )
 
         @JvmStatic

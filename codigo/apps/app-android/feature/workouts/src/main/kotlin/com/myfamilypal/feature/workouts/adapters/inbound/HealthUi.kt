@@ -135,8 +135,11 @@ internal fun daysAgo(date: LocalDate, today: LocalDate): String {
 /** "Costas · bíceps · halter único": up to two muscles (primary first, then secondary) and the equipment. */
 @Composable
 internal fun exerciseMeta(exercise: Exercise, vocabulary: ExerciseVocabulary): String {
-    val muscles = (exercise.primaryMuscles + exercise.secondaryMuscles).distinct().take(2).map(vocabulary::muscle)
-    val parts = muscles.mapIndexed { i, m -> if (i == 0) m else lower(m) } + lower(vocabulary.equipment(exercise.equipment))
+    // "Costas · bíceps · halter único", "Costas, peito · tríceps · halteres em par": the primary groups, the first
+    // secondary one and the equipment.
+    val primary = exercise.primaryMuscles.mapIndexed { i, m -> if (i == 0) vocabulary.muscle(m) else lower(vocabulary.muscle(m)) }.joinToString(", ")
+    val secondary = (exercise.secondaryMuscles - exercise.primaryMuscles.toSet()).firstOrNull()?.let { lower(vocabulary.muscle(it)) }
+    val parts = listOfNotNull(primary.ifEmpty { null }, secondary, lower(vocabulary.equipment(exercise.equipment)))
     return parts.joinToString(DOT)
 }
 
@@ -149,6 +152,9 @@ internal fun swapMeta(exercise: Exercise, vocabulary: ExerciseVocabulary, sameEq
 }
 
 internal const val DOT = " · "
+
+/** Score a muscle group needs to describe a workout (see [workoutMuscles]). */
+private const val MUSCLE_SCORE = 4
 
 /** Target of an exercise (RN-SAU-TREINO-011): "3 × 12 · 150 kg", "4 × 10, 8, 8, 6 · 60 a 80 kg", "3 × 15". */
 @Composable
@@ -168,15 +174,20 @@ internal fun targetText(exercise: WorkoutExercise): String {
 }
 
 /**
- * The muscles that describe a workout ("Peito, ombros e tríceps", "Pernas e glúteos"): the primary groups of at least
- * two exercises, in order, with thighs and calves read as "Pernas".
+ * The muscles that describe a workout ("Peito, ombros e tríceps", "Costas e bíceps", "Pernas e glúteos"): each exercise
+ * counts 2 for its primary groups and 1 for its secondary ones; the groups that reach [MUSCLE_SCORE] are named, primary
+ * ones first in the order they appear, with thighs and calves read as "Pernas".
  */
 @Composable
 internal fun workoutMuscles(workout: Workout, vocabulary: ExerciseVocabulary): String {
     val legs = Muscles.LEGS - Muscles.GLUTES
-    val counts = linkedMapOf<String, Int>()
-    workout.exercises.forEach { e -> e.primaryMuscles.map { if (it in legs) LEGS_KEY else it }.distinct().forEach { counts[it] = (counts[it] ?: 0) + 1 } }
-    val chosen = counts.filter { it.value >= 2 }.keys.ifEmpty { counts.keys }.toList()
+    fun key(m: String) = if (m in legs) LEGS_KEY else m
+    val scores = linkedMapOf<String, Int>()
+    workout.exercises.forEach { e -> e.primaryMuscles.map(::key).distinct().forEach { scores[it] = (scores[it] ?: 0) + 2 } }
+    val primaries = scores.keys.toList()
+    workout.exercises.forEach { e -> (e.secondaryMuscles.map(::key).distinct() - e.primaryMuscles.map(::key).toSet()).forEach { scores[it] = (scores[it] ?: 0) + 1 } }
+    val ordered = primaries + (scores.keys - primaries.toSet())
+    val chosen = ordered.filter { (scores[it] ?: 0) >= MUSCLE_SCORE }.ifEmpty { primaries }
     val names = chosen.mapIndexed { i, k ->
         val name = if (k == LEGS_KEY) stringResource(R.string.exercises_filter_legs) else vocabulary.muscle(k)
         if (i == 0) name else lower(name)
@@ -278,6 +289,8 @@ internal fun HealthFrame(
     maxWidth: Dp = 720.dp,
     scroll: Boolean = true,
     scrim: Boolean = false,
+    /** TreinosPlano: the snackbar sits above the dock instead of over it (copiado, removido). */
+    snackbarAboveDock: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
@@ -299,7 +312,10 @@ internal fun HealthFrame(
         },
         // With a dock, the snackbar shows over it (as in the prototypes) instead of pushing above it.
         bottomBar = {
-            if (dock != null) Box {
+            if (dock != null && snackbarAboveDock) Column {
+                if (snackbar != null) MfpSnackbarHost(snackbar, Modifier.padding(bottom = 4.dp))
+                dock()
+            } else if (dock != null) Box {
                 dock()
                 if (snackbar != null) MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
             }

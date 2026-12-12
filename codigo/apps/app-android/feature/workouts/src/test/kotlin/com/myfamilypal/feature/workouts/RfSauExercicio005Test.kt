@@ -33,7 +33,7 @@ class RfSauExercicio005Test {
     fun `(RF-SAU-EXERCICIO-005) C02 Durante a execucao`() = runTest {
         // The "Histórico" action of the guided session belongs to the session screen; this module provides the read it uses.
         val p = HealthWorld().exercises.progress(PULLOVER, GUILHERME).ok()
-        assertEquals(LocalDate.of(2026, 12, 7), p.sessions.first().date, "the last session of the exercise")
+        assertEquals(LocalDate.of(2026, 12, 2), p.sessions.first().date, "the last session of the exercise")
     }
 
     @Test

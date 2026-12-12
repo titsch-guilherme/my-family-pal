@@ -37,10 +37,11 @@ object Strength {
 
     fun sessionOneRepMax(sets: List<LoggedSet>): Double? = sets.mapNotNull { epley(it.loadKg, it.reps) }.maxOrNull()?.let(::roundHalf)
 
-    fun volume(sets: List<LoggedSet>): Double = sets.sumOf { (it.loadKg ?: 0.0) * (it.reps ?: 0) }
+    /** Σ load × reps; a pair of dumbbells counts the load per dumbbell twice (RN-SAU-EXECUCAO-007). */
+    fun volume(sets: List<LoggedSet>, pair: Boolean = false): Double = sets.sumOf { (it.loadKg ?: 0.0) * (it.reps ?: 0) } * if (pair) 2 else 1
 
     /** Records only count from the second session of the exercise (RN-SAU-EXERCICIO-007): none with fewer. */
-    fun records(sessions: List<ExerciseSession>, logType: LogType): List<PersonalRecord> {
+    fun records(sessions: List<ExerciseSession>, logType: LogType, pair: Boolean = false): List<PersonalRecord> {
         if (sessions.size < 2) return emptyList()
         val ordered = sessions.sortedBy { it.date }
         val out = mutableListOf<PersonalRecord>()
@@ -62,7 +63,7 @@ object Strength {
             firstBest(RecordKind.MostReps) { s -> s.sets.filter { (it.reps ?: 0) > 0 }.maxByOrNull { it.reps!! }?.let { it.reps!!.toDouble() to it } }
         }
         if (logType == LogType.WeightReps) {
-            firstBest(RecordKind.Volume) { s -> volume(s.sets).takeIf { it > 0 }?.let { it to null } }
+            firstBest(RecordKind.Volume) { s -> volume(s.sets, pair).takeIf { it > 0 }?.let { it to null } }
         }
         return out
     }
@@ -71,10 +72,10 @@ object Strength {
      * Records that a new session beats (used while logging, RF-SAU-EXERCICIO-006): none for the first session of the
      * exercise, since nothing was there to beat.
      */
-    fun beatenRecords(previous: List<ExerciseSession>, current: ExerciseSession, logType: LogType): Set<RecordKind> {
+    fun beatenRecords(previous: List<ExerciseSession>, current: ExerciseSession, logType: LogType, pair: Boolean = false): Set<RecordKind> {
         if (previous.isEmpty()) return emptySet()
-        val before = records(previous + previous.first().copy(sessionId = "_", sets = emptyList()), logType).associateBy { it.kind }
-        val after = records(previous + current, logType).filter { it.date == current.date && it.kind in RecordKind.entries }
+        val before = records(previous + previous.first().copy(sessionId = "_", sets = emptyList()), logType, pair).associateBy { it.kind }
+        val after = records(previous + current, logType, pair).filter { it.date == current.date && it.kind in RecordKind.entries }
         return after.filter { rec -> before[rec.kind]?.let { rec.value > it.value } ?: true }.map { it.kind }.toSet()
     }
 }

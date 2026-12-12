@@ -27,6 +27,7 @@ import com.myfamilypal.feature.workouts.domain.WorkoutPlan
 import com.myfamilypal.feature.workouts.domain.WorkoutRepository
 import com.myfamilypal.feature.workouts.domain.Workouts
 import java.time.Clock
+import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -70,17 +71,21 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
         family += Exercise(INVERTED_ROW, ExerciseOrigin.Family, "Remada invertida na mesa", listOf(Muscles.BACK), emptyList(), Equipment.BODYWEIGHT, LogType.Reps, createdBy = MARINA)
         family += Exercise(BOX_STEP_UP, ExerciseOrigin.Family, "Subida no caixote com mochila", listOf(Muscles.QUADRICEPS, Muscles.GLUTES), emptyList(), Equipment.OTHER, LogType.WeightReps, createdBy = GUILHERME)
 
+        // Round r09 of the prototypes: today is Tuesday 8 December; Empurrar 1 (day 1) was yesterday, so the next one
+        // is day 2, Puxar 1 (RN-SAU-TREINO-010), and each day was last done one day further back.
         val today = LocalDate.now(clock)
         fun ago(days: Long) = today.minusDays(days)
         val push1 = Workout("w-push1", GUILHERME, "Empurrar 1", listOf(
             item("barbell-bench-press", *sets(4, 10, 60.0)), item("incline-dumbbell-press", *sets(3, 12, 22.0)), item("cable-crossover", *sets(3, 12, 15.0)),
             item("overhead-press", *sets(3, 10, 35.0)), item("lateral-raise", *sets(3, 15, 8.0)), item("triceps-rope-pushdown", *sets(3, 12, 25.0)),
             item("overhead-dumbbell-triceps-extension", *sets(3, 12, 16.0)), item("push-up", *sets(2, 15, null)),
-        ), manualMinutes = 65, lastSessionOn = ago(5))
+        ), manualMinutes = 65, lastSessionOn = ago(1))
+        // Puxar 1 as ExecucaoTreino draws it: seven exercises, three sets each, the curl and the rope in a superset.
         val pull1 = Workout(PULL1, GUILHERME, "Puxar 1", listOf(
-            item("pull-up", *sets(3, 8, null)), item("barbell-bent-over-row", *sets(4, 10, 50.0)), item("one-arm-dumbbell-row", *sets(3, 12, 24.0)),
-            item("lat-pulldown", *sets(3, 12, 55.0)), item("seated-cable-row", *sets(3, 12, 50.0)), item("barbell-curl", *sets(3, 10, 25.0)), item("hammer-curl", *sets(3, 12, 12.0)),
-        ), manualMinutes = 58, lastSessionOn = ago(1))
+            item("pull-up", 6 to null, 5 to null, 5 to null, rest = 120), item("barbell-bent-over-row", *sets(3, 10, 50.0)), item("one-arm-dumbbell-row", *sets(3, 12, 24.0)),
+            item(PULLOVER, *sets(3, 12, 14.0), rest = 60), item("lat-pulldown", *sets(3, 10, 50.0)),
+            item("barbell-curl", 12 to 25.0, 10 to 25.0, 10 to 25.0, rest = 60, group = 1), item("triceps-rope-pushdown", *sets(3, 12, 18.0), group = 1),
+        ), manualMinutes = 58, lastSessionOn = ago(6))
         val legs1 = Workout(LEGS1, GUILHERME, "Pernas 1", listOf(
             item("back-squat", 10 to 60.0, 8 to 70.0, 8 to 75.0, 6 to 80.0),
             item(LEG_PRESS, *sets(3, 12, 150.0)),
@@ -89,50 +94,68 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
             item("barbell-hip-thrust", *sets(3, 10, 60.0), group = 1),
             item("crunch", *sets(3, 15, null), group = 1),
             item("standing-calf-raise", *sets(4, 15, 50.0)),
-        ), manualMinutes = 62, lastSessionOn = ago(11))
+        ), manualMinutes = 62, lastSessionOn = ago(5))
         val push2 = Workout("w-push2", GUILHERME, "Empurrar 2", listOf(
             item("incline-dumbbell-press", *sets(4, 10, 24.0)), item("dumbbell-fly", *sets(3, 12, 12.0)), item("push-up", *sets(3, 15, null)),
             item("seated-dumbbell-shoulder-press", *sets(3, 10, 18.0)), item("lateral-raise", *sets(3, 15, 8.0)), item("bench-dip", *sets(3, 12, null)), item("triceps-rope-pushdown", *sets(3, 12, 25.0)),
-        ), manualMinutes = 61, lastSessionOn = ago(10))
+        ), manualMinutes = 61, lastSessionOn = ago(4))
         val pull2 = Workout("w-pull2", GUILHERME, "Puxar 2", listOf(
             item("deadlift", *sets(3, 6, 90.0)), item("lat-pulldown", *sets(3, 10, 60.0)), item("seated-cable-row", *sets(3, 10, 55.0)), item("one-arm-dumbbell-row", *sets(3, 10, 26.0)),
             item("face-pull", *sets(3, 15, 15.0)), item("dumbbell-curl", *sets(3, 12, 12.0)), item("hammer-curl", *sets(3, 12, 12.0)),
-        ), manualMinutes = 60, lastSessionOn = ago(9))
+        ), manualMinutes = 60, lastSessionOn = ago(3))
         val legs2 = Workout("w-legs2", GUILHERME, "Pernas 2", listOf(
             item("goblet-squat", *sets(3, 12, 28.0)), item("romanian-deadlift", *sets(3, 10, 22.0)), item("walking-lunge", *sets(3, 12, 14.0)),
             item("leg-extension", *sets(3, 15, 40.0)), item(LEG_CURL, *sets(3, 12, 35.0)), item("standing-calf-raise", *sets(4, 15, 50.0)),
-        ), manualMinutes = 55, lastSessionOn = ago(8))
+        ), manualMinutes = 55, lastSessionOn = ago(2))
         listOf(push1, pull1, legs1, push2, pull2, legs2).forEach { workouts[it.id] = it }
         plans[GUILHERME] = WorkoutPlan("p-guilherme", GUILHERME, "Empurrar, puxar e pernas", PlanModel.Cycle,
-            cycle = listOf(push1.id, pull1.id, legs1.id, null, push2.id, pull2.id, legs2.id, null), lastDonePosition = 1)
+            cycle = listOf(push1.id, pull1.id, legs1.id, null, push2.id, pull2.id, legs2.id, null), lastDonePosition = 0)
 
-        // Prototype (TreinosPlano · dependente): Theo's plan "Corpo todo" is built by Guilherme from copies of his
-        // Empurrar 1 and Puxar 1, with the loads left blank (RF-SAU-TREINO-016) and one rest day.
-        fun copyFor(member: String, w: Workout, id: String) = w.copy(id = id, memberId = member,
-            exercises = w.exercises.map { e -> e.copy(id = newId("we"), sets = e.sets.map { it.copy(loadKg = null) }) })
-        val theoA = copyFor(THEO, push1, "w-theo-a")
-        val theoB = copyFor(THEO, pull1, "w-theo-b")
+        // TreinosPlano · dependente: Theo's plan "Corpo todo", built by Guilherme (RF-SAU-TREINO-008): two workouts and
+        // a rest; day 2 was done three days ago, so day 1 is next.
+        val theoA = Workout(THEO_A, THEO, "Corpo todo A", listOf(
+            item("goblet-squat", *sets(3, 12, 8.0)), item("push-up", *sets(3, 10, null)), item("one-arm-dumbbell-row", *sets(3, 12, 6.0)), item("plank", *sets(3, 30, null)),
+        ), lastSessionOn = ago(5))
+        val theoB = Workout("w-theo-b", THEO, "Corpo todo B", listOf(
+            item("walking-lunge", *sets(3, 10, 4.0)), item("incline-dumbbell-press", *sets(3, 10, 6.0)), item("lat-pulldown", *sets(3, 12, 20.0)), item("crunch", *sets(3, 15, null)),
+        ), lastSessionOn = ago(3))
         listOf(theoA, theoB).forEach { workouts[it.id] = it }
         plans[THEO] = WorkoutPlan("p-theo", THEO, "Corpo todo", PlanModel.Cycle, cycle = listOf(theoA.id, theoB.id, null), lastDonePosition = 1, builtBy = "Guilherme")
 
-        val marina = Workout("w-marina-a", MARINA, "Treino A", listOf(item("goblet-squat", *sets(3, 12, 16.0)), item("lat-pulldown", *sets(3, 12, 35.0))))
-        workouts[marina.id] = marina
-        plans[MARINA] = WorkoutPlan("p-marina", MARINA, "Força em 3 dias", PlanModel.Cycle, cycle = listOf(marina.id, null))
+        // TreinosPlano · planoSemanal: Marina's "Semana ABC", by weekday at 18:00 (RF-SAU-TREINO-006).
+        val marinaA = Workout("w-marina-a", MARINA, "A — Peito e tríceps", listOf(
+            item("barbell-bench-press", *sets(4, 10, 25.0)), item("incline-dumbbell-press", *sets(3, 12, 8.0)), item("overhead-press", *sets(3, 10, 12.5)),
+            item("triceps-rope-pushdown", *sets(3, 12, 12.5)), item("bench-dip", *sets(3, 10, null)),
+        ), lastSessionOn = ago(1), manualMinutes = 50)
+        val marinaB = Workout(MARINA_B, MARINA, "B — Pernas e glúteos", listOf(
+            item("back-squat", *sets(4, 10, 40.0)), item("romanian-deadlift", *sets(3, 12, 12.0)), item("barbell-hip-thrust", *sets(3, 12, 40.0)),
+            item("leg-extension", *sets(3, 12, 30.0)), item("standing-calf-raise", *sets(3, 15, 30.0)),
+        ), lastSessionOn = ago(6))
+        val marinaC = Workout("w-marina-c", MARINA, "C — Costas e ombros", listOf(
+            item("lat-pulldown", *sets(3, 12, 35.0)), item("seated-cable-row", *sets(3, 12, 30.0)), item("overhead-press", *sets(3, 10, 15.0)),
+            item("lateral-raise", *sets(3, 15, 4.0)), item("face-pull", *sets(3, 15, 10.0)),
+        ), lastSessionOn = ago(4))
+        listOf(marinaA, marinaB, marinaC).forEach { workouts[it.id] = it }
+        val six = LocalTime.of(18, 0)
+        plans[MARINA] = WorkoutPlan("p-marina", MARINA, "Semana ABC", PlanModel.Weekly,
+            weekly = mapOf(DayOfWeek.MONDAY to marinaA.id, DayOfWeek.WEDNESDAY to marinaB.id, DayOfWeek.FRIDAY to marinaC.id),
+            times = mapOf(DayOfWeek.MONDAY to six, DayOfWeek.WEDNESDAY to six, DayOfWeek.FRIDAY to six))
 
-        // Pullover com halter: the history of BibliotecaExercicios (14 kg, record of 2 December). The 1RM line climbs
-        // 16 → 19,5 kg as the prototype draws it; its 9/12 session (after the prototype's today) is dated 7/12.
+        // Pullover com halter (a pair, DEC-038): the history of BibliotecaExercicios, six sessions up to 2 December. The
+        // 1RM climbs 16 → 19,5 kg; 14 kg came first on 25/11; 2/12 has the most reps with 14 kg and the volume record.
         history[GUILHERME to PULLOVER] = mutableListOf(
             ExerciseSession("s-1", LocalDate.of(2026, 11, 4), "Puxar 1", List(3) { LoggedSet(10, 12.0) }),
-            ExerciseSession("s-2", LocalDate.of(2026, 11, 11), "Puxar 2", List(3) { LoggedSet(12, 12.0) }),
+            ExerciseSession("s-2", LocalDate.of(2026, 11, 11), "Puxar 1", List(3) { LoggedSet(12, 12.0) }),
             ExerciseSession("s-3", LocalDate.of(2026, 11, 18), "Puxar 1", List(3) { LoggedSet(10, 13.0) }),
-            ExerciseSession("s-4", LocalDate.of(2026, 11, 25), "Puxar 2", List(3) { LoggedSet(11, 13.0) }),
-            ExerciseSession("s-5", LocalDate.of(2026, 11, 28), "Puxar 2", listOf(LoggedSet(12, 13.0), LoggedSet(12, 13.0), LoggedSet(10, 13.0))),
-            ExerciseSession("s-6", LocalDate.of(2026, 12, 2), "Puxar 1", listOf(LoggedSet(12, 14.0), LoggedSet(12, 14.0), LoggedSet(12, 14.0), LoggedSet(10, 14.0)), note = "banco no furo 3"),
-            ExerciseSession("s-7", LocalDate.of(2026, 12, 7), "Puxar 1", listOf(LoggedSet(14, 14.0), LoggedSet(12, 14.0), LoggedSet(12, 14.0))),
+            ExerciseSession("s-4", LocalDate.of(2026, 11, 25), "Puxar 1", listOf(LoggedSet(10, 14.0), LoggedSet(10, 14.0), LoggedSet(10, 13.0))),
+            ExerciseSession("s-5", LocalDate.of(2026, 11, 28), "Treino livre", listOf(LoggedSet(11, 14.0), LoggedSet(10, 14.0), LoggedSet(9, 14.0))),
+            ExerciseSession("s-6", LocalDate.of(2026, 12, 2), "Puxar 1", listOf(LoggedSet(12, 14.0), LoggedSet(12, 14.0), LoggedSet(12, 14.0), LoggedSet(10, 14.0)), note = "banco no furo 3; segurar 1 s embaixo"),
         )
-        fun at(date: LocalDate, hour: Int) = date.atTime(hour, 0).toInstant(ZoneOffset.UTC)
+        // "Usados recentemente": the rows of Puxar 1 and Puxar 2 in the order of the library prototypes.
+        fun at(date: LocalDate, hour: Int, minute: Int = 0) = date.atTime(hour, minute).toInstant(ZoneOffset.UTC)
         lastUsed[GUILHERME] = mutableMapOf(
-            "one-arm-dumbbell-row" to at(ago(1), 9), PULLOVER to at(ago(1), 8), "seated-cable-row" to at(ago(9), 8), "barbell-bent-over-row" to at(ago(11), 8),
+            "one-arm-dumbbell-row" to at(ago(3), 9, 20), "barbell-bent-over-row" to at(ago(3), 9, 10), "seated-cable-row" to at(ago(3), 9, 0),
+            "lat-pulldown" to at(ago(3), 8, 50), PULLOVER to at(ago(6), 8, 20), INVERTED_ROW to at(ago(20), 8),
         )
     }
 
@@ -202,8 +225,8 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
                 CopyScope.Plan -> {
                     val plan = plans.values.firstOrNull { it.id == sourceId } ?: return MfpResult.Failure(MfpError.NotFound())
                     val ids = (plan.cycle.filterNotNull() + plan.weekly.values.filterNotNull()).distinct().associateWith(::copyWorkout)
-                    val author = members.firstOrNull { it.id == viewerId }?.name
-                    // The target's active plan is kept as an inactive one (only the copy is active here).
+                    val author = members.firstOrNull { it.id == plan.memberId }?.name
+                    // "Montado por": the member the plan comes from. The target's active plan is kept as an inactive one (only the copy is active here).
                     val copy = Plans.copyFor(plan, newId("p"), targetMemberId, ids, builtBy = author)
                     plans[targetMemberId] = copy
                     MfpResult.Success(copy.id)
@@ -227,6 +250,8 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
         const val MARINA = "m-marina1"
         const val THEO = "m-theo"
         const val PULL1 = "w-pull1"
+        const val THEO_A = "w-theo-a"
+        const val MARINA_B = "w-marina-b"
         const val LEGS1 = "w-legs1"
         const val LEG_PRESS = "leg-press-45"
         const val LEG_CURL = "lying-leg-curl"

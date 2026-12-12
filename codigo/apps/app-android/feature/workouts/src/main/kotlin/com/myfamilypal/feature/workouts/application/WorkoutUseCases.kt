@@ -13,6 +13,7 @@ import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.HealthMember
 import com.myfamilypal.feature.workouts.domain.HealthMembers
 import com.myfamilypal.feature.workouts.domain.HealthViewer
+import com.myfamilypal.feature.workouts.domain.PlanModel
 import com.myfamilypal.feature.workouts.domain.Plans
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.Workout
@@ -21,10 +22,18 @@ import com.myfamilypal.feature.workouts.domain.WorkoutPlan
 import com.myfamilypal.feature.workouts.domain.WorkoutRepository
 import com.myfamilypal.feature.workouts.domain.Workouts
 import java.time.Clock
+import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.LocalTime
 
-/** One position of the plan as the overview shows it (RF-SAU-TREINO-010). */
-data class PlanDay(val position: Int, val workout: Workout?, val next: Boolean)
+/**
+ * One position of the plan as the overview shows it: a day of the cycle (RF-SAU-TREINO-010) or, in a weekly plan, a
+ * weekday with its time (RF-SAU-TREINO-006); `workout` null is a rest.
+ */
+data class PlanDay(val position: Int, val workout: Workout?, val next: Boolean, val weekday: DayOfWeek? = null, val time: LocalTime? = null)
+
+/** A family member's plan that can be copied ("Copiar de alguém da família", RF-SAU-TREINO-016). */
+data class CopySource(val plan: WorkoutPlan, val member: HealthMember)
 
 /** Everything the Treinos screen shows for one member (RF-SAU-TREINO-001, -006, -008, -010). */
 data class WorkoutsOverview(
@@ -37,6 +46,8 @@ data class WorkoutsOverview(
     val nextPosition: Int?,
     val activeSession: ActiveSessionInfo?,
     val today: LocalDate,
+    /** Weekly plan: the date of the next workout ("amanhã 18:00"). */
+    val nextDate: LocalDate? = null,
 ) {
     val nextDay: PlanDay? get() = nextPosition?.let { days.getOrNull(it) }
     val empty: Boolean get() = workouts.isEmpty() && plan == null
@@ -62,6 +73,13 @@ class WorkoutUseCases(
         val list = workouts.list(id).orFail { return it }
         val plan = workouts.activePlan(id).orFail { return it }
         val byId = list.associateBy { it.id }
+        if (plan?.model == PlanModel.Weekly) {
+            // Monday to Sunday; the next one is the first weekday with a workout from today on (RN-SAU-TREINO-005).
+            val date = Plans.nextWeeklyDate(plan.weekly, today())
+            val next = date?.dayOfWeek?.ordinal
+            val days = DayOfWeek.entries.map { d -> PlanDay(d.ordinal, plan.weekly[d]?.let(byId::get), d.ordinal == next, d, plan.times[d]) }
+            return MfpResult.Success(WorkoutsOverview(viewer, member, HealthAccess.visibleMembers(viewer), list, plan, days, next, sessions.active(id), today(), date))
+        }
         val next = plan?.let(Plans::nextPosition)
         val days = plan?.cycle?.mapIndexed { i, w -> PlanDay(i, w?.let(byId::get), i == next) }.orEmpty()
         return MfpResult.Success(
@@ -70,6 +88,23 @@ class WorkoutUseCases(
     }
 
     suspend fun workout(workoutId: String): MfpResult<Workout> = workouts.get(workoutId)
+
+    /** "Editar treino": the new name and the exercises in their order (RF-SAU-TREINO-004). */
+    suspend fun update(workoutId: String, name: String, exercises: List<WorkoutExercise>): MfpResult<Workout> {
+        val workout = workouts.get(workoutId).orFail { return it }
+        return save(workout.copy(name = name.trim(), exercises = exercises))
+    }
+
+    /** Plans of the other adults of the family, to copy one as the member's (RF-SAU-TREINO-016, "Copiar de alguém da família"). */
+    suspend fun copySources(memberId: String?): MfpResult<List<CopySource>> {
+        val viewer = members.viewer().orFail { return it }
+        val target = memberId ?: viewer.memberId
+        return MfpResult.Success(
+            HealthAccess.visibleMembers(viewer).filter { it.id != target && !it.dependent }.mapNotNull { m ->
+                workouts.activePlan(m.id).orFail { return it }?.let { CopySource(it, m) }
+            },
+        )
+    }
 
     /** Saves after checking the rules and who may change it (RN-SAU-TREINO-002/-004). */
     suspend fun save(workout: Workout): MfpResult<Workout> {
@@ -156,12 +191,15 @@ class WorkoutUseCases(
      * New workout from the chosen library exercises (RF-SAU-TREINO-003); with [asPlan], it also becomes a structure
      * plan of one position when the member has none (RF-SAU-TREINO-010, "Criar plano").
      */
-    suspend fun create(memberId: String, name: String, exerciseIds: List<String>, asPlan: Boolean = false, planName: String = name): MfpResult<Workout> {
+    suspend fun create(memberId: String, name: String, exerciseIds: List<String>, asPlan: Boolean = false, planName: String = name, weekly: Boolean = false): MfpResult<Workout> {
         val chosen = exerciseIds.map { exercises.get(it).orFail { failure -> return failure } }
         val workout = Workout(ids.newId(), memberId, name, chosen.map { Workouts.newExercise(ids.newId(), it) })
         val saved = save(workout).orFail { return it }
         if (asPlan && workouts.activePlan(memberId).orFail { return it } == null) {
-            workouts.savePlan(WorkoutPlan(ids.newId(), memberId, planName, com.myfamilypal.feature.workouts.domain.PlanModel.Cycle, cycle = listOf(saved.id))).orFail { return it }
+            // "Criar plano": by structure, the first day; by weekday, today's weekday (the member moves it in the plan).
+            val plan = if (weekly) WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Weekly, weekly = mapOf(today().dayOfWeek to saved.id))
+            else WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Cycle, cycle = listOf(saved.id))
+            workouts.savePlan(plan).orFail { return it }
         }
         return MfpResult.Success(saved)
     }
