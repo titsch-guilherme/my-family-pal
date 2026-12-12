@@ -29,6 +29,8 @@
     <string name="family_meta_adult">Conta Google · %1$s</string>
     <string name="family_meta_pending_open">Convite compartilhado · aguardando</string>
     <string name="family_meta_pending_expired">Convite expirado · gere um novo</string>
+    <string name="family_badge_invite_failed_one">1 convite falhou</string>
+    <string name="family_badge_invite_failed_many">%1$s convites falharam</string>
     <string name="family_meta_dependent_guardian">Menor de idade · gerenciado por você</string>
     <string name="family_meta_dependent">Menor de idade</string>
     <string name="family_after_share">Convite pronto para %1$s. Aparece como Pendente até aceitar.</string>

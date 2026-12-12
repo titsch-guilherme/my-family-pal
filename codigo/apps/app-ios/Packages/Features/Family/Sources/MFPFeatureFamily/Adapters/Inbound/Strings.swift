@@ -36,6 +36,8 @@ enum T {
     static func familyMetaAdult(_ role: String) -> String { pick("Conta Google · \(role)", "Google account · \(role)") }
     static var familyMetaPendingOpen: String { pick("Convite compartilhado · aguardando", "Invite shared · waiting") }
     static var familyMetaPendingExpired: String { pick("Convite expirado · gere um novo", "Invite expired · create a new one") }
+    static var familyBadgeInviteFailedOne: String { pick("1 convite falhou", "1 invite failed") }
+    static func familyBadgeInviteFailedMany(_ count: String) -> String { pick("\(count) convites falharam", "\(count) invites failed") }
     static var familyMetaDependentGuardian: String { pick("Menor de idade · gerenciado por você", "Minor · managed by you") }
     static var familyMetaDependent: String { pick("Menor de idade", "Minor") }
     static func familyAfterShare(_ name: String) -> String { pick("Convite pronto para \(name). Aparece como Pendente até aceitar.", "Invite ready for \(name). Shows as Pending until accepted.") }

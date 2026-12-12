@@ -29,6 +29,8 @@
     <string name="family_meta_adult">Google account · %1$s</string>
     <string name="family_meta_pending_open">Invite shared · waiting</string>
     <string name="family_meta_pending_expired">Invite expired · create a new one</string>
+    <string name="family_badge_invite_failed_one">1 invite failed</string>
+    <string name="family_badge_invite_failed_many">%1$s invites failed</string>
     <string name="family_meta_dependent_guardian">Minor · managed by you</string>
     <string name="family_meta_dependent">Minor</string>
     <string name="family_after_share">Invite ready for %1$s. Shows as Pending until accepted.</string>

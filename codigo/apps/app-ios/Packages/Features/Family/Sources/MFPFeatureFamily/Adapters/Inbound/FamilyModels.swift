@@ -141,9 +141,21 @@ public class FamilyActionModel {
 /// Tela Família (RF-IDF-FAMILIA-002/-003, RF-IDF-CONVITE-003).
 @Observable @MainActor
 public final class FamilyListModel: FamilyActionModel {
-    public private(set) var state: Load<FamilyData> = .loading
+    public private(set) var state: Load<FamilyData> = .loading {
+        didSet { if let data = state.value { publishBadge(data) } }
+    }
     /// Conta sem família: a tela leva a "Criar sua família".
     public private(set) var noFamily = false
+
+    /// Onde o selo de Família é publicado (a navegação do app lê `DestinationBadges.shared`; os testes trocam).
+    @ObservationIgnored public var publishFamilyBadge: @MainActor (DestinationBadge?) -> Void = { DestinationBadges.shared.publish(.family, $0) }
+
+    /// Selo de Família na navegação (RF-APP-NAV-006): convites que falharam; some quando resolvidos.
+    private func publishBadge(_ data: FamilyData) {
+        let count = FamilyRules.failedInviteCount(data.invites, isAdmin: data.viewer.isAdmin)
+        let label = count == 1 ? T.familyBadgeInviteFailedOne : T.familyBadgeInviteFailedMany("\(count)")
+        publishFamilyBadge(count > 0 ? DestinationBadge(count: count, label: label) : nil)
+    }
 
     /// RF-APP-DADOS-001: abre com o que está guardado no aparelho e atualiza em seguida.
     public func load() async {

@@ -54,6 +54,13 @@ export interface PendingInvite {
   readonly expiresAt: string;
 }
 
+/**
+ * Convites que falharam e exigem ação do administrador (RF-APP-NAV-006, RN-APP-NAV-007): os expirados, que ele
+ * precisa gerar de novo. Quem não é administrador não resolve convite, então não vê selo.
+ */
+export const failedInviteCount = (invites: ReadonlyArray<PendingInvite>, isAdmin: boolean): number =>
+  isAdmin ? invites.filter((i) => i.state === 'expired').length : 0;
+
 export type InvitePreview =
   | { readonly state: 'valid'; readonly type: InviteType; readonly familyName: string; readonly inviterFirstName: string; readonly invitedName: string }
   | { readonly state: 'unavailable' };

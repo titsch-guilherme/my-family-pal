@@ -1318,6 +1318,29 @@
         "web:family"
       ]
     },
+    "family.badgeInviteFailedOne": {
+      "en-US": "1 invite failed",
+      "pt-BR": "1 convite falhou",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Selo de Família na navegação (RF-APP-NAV-006): a navegação anuncia \"Família, <texto>\"."
+    },
+    "family.badgeInviteFailedMany": {
+      "en-US": "{count} invites failed",
+      "pt-BR": "{count} convites falharam",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Selo de Família na navegação (RF-APP-NAV-006): a navegação anuncia \"Família, <texto>\"."
+    },
     "family.metaDependentGuardian": {
       "en-US": "Minor · managed by you",
       "pt-BR": "Menor de idade · gerenciado por você",

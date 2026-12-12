@@ -77,6 +77,12 @@ public let nameMaxLength = 60
 public let currentTermsVersion = "terms-0.1+privacy-0.1"
 
 public enum FamilyRules {
+    /// Convites que falharam e exigem ação do administrador (RF-APP-NAV-006, RN-APP-NAV-007): os expirados, que ele
+    /// precisa gerar de novo. Quem não é administrador não resolve convite, então não vê selo.
+    public static func failedInviteCount(_ invites: [PendingInvite], isAdmin: Bool) -> Int {
+        isAdmin ? invites.filter { $0.state == .expired }.count : 0
+    }
+
     public static func normalizeName(_ value: String) -> String {
         value.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }

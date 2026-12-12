@@ -69,7 +69,10 @@ import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.avatarToneFor
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.DestinationBadge
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpDestination
+import com.myfamilypal.core.navigation.MfpDestinationBadges
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.family.R
 import com.myfamilypal.feature.family.domain.FamilyRules
@@ -102,6 +105,18 @@ internal fun StatusBadge(member: MemberItem) = when {
     else -> MfpBadge(stringResource(R.string.badge_active), tone = MfpTone.Success)
 }
 
+/** Selo de Família na navegação (RF-APP-NAV-006): convites que falharam; some quando resolvidos. */
+@Composable
+internal fun FamilyBadge(data: FamilyData?) {
+    if (data == null) return
+    val count = FamilyRules.failedInviteCount(data.invites, data.viewer.isAdmin)
+    val label = if (count == 1) stringResource(R.string.family_badge_invite_failed_one)
+    else stringResource(R.string.family_badge_invite_failed_many, count.toString())
+    LaunchedEffect(count, label) {
+        MfpDestinationBadges.publish(MfpDestination.Family, if (count > 0) DestinationBadge(count, label) else null)
+    }
+}
+
 /** Tela Família (RF-IDF-FAMILIA-002/-003, RF-IDF-CONVITE-003, RF-IDF-MEMBRO-010). */
 @Composable
 fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
@@ -117,6 +132,7 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
     val ready = (state as? Load.Ready)?.value
     val wide = familyListDetail() && ready != null
     val online by viewModel.online.collectAsStateWithLifecycle()
+    FamilyBadge(ready)
     FamilyFrame(
         data = rememberFamilyDataUi(viewModel, hasData = ready != null),
         side = if (wide) ({ FamilyListPane(ready!!, selected = null) }) else null,
