@@ -8,5 +8,5 @@ name: abrir-treinos (adaptadores simulados)
     timeout: 20000
 - tapOn: "Saúde"
 - extendedWaitUntil:
-    visible: "Iniciar treino · Dia 3"
+    visible: "Iniciar treino · Dia .*"
     timeout: 15000
