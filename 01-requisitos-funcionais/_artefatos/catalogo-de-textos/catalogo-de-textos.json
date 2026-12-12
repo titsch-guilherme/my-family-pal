@@ -762,6 +762,22 @@
         "web:goals"
       ]
     },
+    "common.today": {
+      "en-US": "Today",
+      "pt-BR": "Hoje",
+      "destinos": [
+        "ios:goals"
+      ],
+      "nota": "Data relativa do DatePicker, em 700 antes da data curta: \"Hoje · 8 dez 2026\"."
+    },
+    "common.yesterday": {
+      "en-US": "Yesterday",
+      "pt-BR": "Ontem",
+      "destinos": [
+        "ios:goals"
+      ],
+      "nota": "Data relativa do DatePicker, em 700 antes da data curta: \"Ontem · 7 dez 2026\"."
+    },
     "nav.home": {
       "en-US": "Home",
       "pt-BR": "Início",

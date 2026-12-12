@@ -23,6 +23,8 @@ enum T {
     static var commonOptional: String { pick("(opcional)", "(optional)") }
     static var commonMoreActions: String { pick("Mais ações", "More actions") }
     static var commonGotIt: String { pick("Entendi", "Got it") }
+    static var commonToday: String { pick("Hoje", "Today") }
+    static var commonYesterday: String { pick("Ontem", "Yesterday") }
     static var goalsTitle: String { pick("Objetivos", "Goals") }
     static var navHealth: String { pick("Saúde", "Health") }
     static func healthJoinDot(_ first: String, _ second: String) -> String { pick("\(first) · \(second)", "\(first) · \(second)") }
