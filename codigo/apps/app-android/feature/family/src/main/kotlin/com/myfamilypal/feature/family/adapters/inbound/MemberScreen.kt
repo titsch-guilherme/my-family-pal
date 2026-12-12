@@ -311,7 +311,7 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
     val wide = LocalWideDetail.current
     // List-detail (FamiliaAdaptativa): the account situation is a fact of the profile card; its actions join the profile's.
     val accountFact = when (linkState) {
-        "linked" -> stringResource(R.string.dependent_linked)
+        "linked" -> listOfNotNull(stringResource(R.string.dependent_linked), c.profile.email).joinToString(" · ")
         "none" -> stringResource(R.string.dependent_no_account) + " " + stringResource(R.string.dependent_optional)
         else -> stringResource(R.string.dependent_link_pending)
     }
@@ -383,6 +383,8 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
             style = MaterialTheme.typography.bodyMedium,
             color = MfpTheme.colors.textSecondary,
         )
+        // The linked account's e-mail (RF-IDF-MEMBRO-004 C03), as the service sends it to the guardian.
+        if (linkState == "linked") c.profile.email?.let { Text(it, Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodyMedium) }
         // mfp-card__actions in a column: 16 above, 8 apart.
         MfpCardActions(stacked = true) { linkActions() }
         if (linkState != "linked") convertHelp(Modifier.padding(top = 8.dp))
