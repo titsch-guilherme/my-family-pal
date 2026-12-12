@@ -336,10 +336,16 @@ internal fun GroupLabel(text: String, modifier: Modifier = Modifier, top: Dp = 6
 @Composable
 internal fun StepLabel(text: String) = GroupLabel(text, top = 0.dp)
 
-/** proto-form-col sx-opt: a form column of fields 10 apart. */
+/**
+ * proto-form-col sx-opt: a form column of fields 10 apart, at most 560 dp and centred from 600 dp (the top bar and the
+ * step line keep the 720 dp of the screen).
+ */
 @Composable
 internal fun FormColumn(content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+    val max = if (mfpCompactWindow()) Dp.Unspecified else 560.dp
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        Column(Modifier.widthIn(max = max).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+    }
 }
 
 /** Section title (.mfp-text-title): 700 17/1.3. */

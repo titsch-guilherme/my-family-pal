@@ -126,7 +126,6 @@ fun AssessmentRoute(memberId: String?, viewModel: AssessmentViewModel = hiltView
         snackbar = snackbar,
         overline = overline,
         onBack = vm::back,
-        maxWidth = if (form.step == AssessmentStep.Fields) 720.dp else 560.dp,
         dock = dock,
     ) {
         when (form.step) {

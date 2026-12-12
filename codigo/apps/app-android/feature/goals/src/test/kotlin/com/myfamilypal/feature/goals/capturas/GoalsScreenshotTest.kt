@@ -248,7 +248,7 @@ class GoalsScreenshotTest(private val v: Variante) {
             }),
             Caso(listOf("RF-SAU-PROGRESSO-001"), "progresso-erro", objetivo("g-weight") {
                 openRecord()
-                updateForm { it.copy(value = "0", date = LocalDate.of(2026, 12, 9)) }
+                updateForm { it.copy(value = "0", date = LocalDate.of(2026, 12, 11)) }
             }),
             Caso(listOf("RF-SAU-PROGRESSO-003"), "progresso-registro", objetivo("g-weight") { openEntry("e-weight-dec1") }),
             Caso(listOf("RF-SAU-PROGRESSO-003"), "progresso-partida", objetivo("g-weight") { openEntry("e-weight-start") }),
