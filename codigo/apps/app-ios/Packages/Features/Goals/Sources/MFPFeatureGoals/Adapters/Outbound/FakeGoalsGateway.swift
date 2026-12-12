@@ -215,7 +215,7 @@ public actor FakeGoalsGateway: GoalsGateway {
         return id
     }
 
-    public func updateGoal(_ familyId: String, goalId: String, _ change: GoalChange) async throws {
+    public func updateGoal(_ familyId: String, goalId: String, _ change: GoalChange) async throws -> GoalUpdateResult {
         guard let i = goals.firstIndex(where: { $0.goalId == goalId }) else { throw GoalsError.notFound }
         try requireManage(goals[i].memberId)
         let c = try GoalRules.validate(change, of: goals[i])
@@ -227,6 +227,13 @@ public actor FakeGoalsGateway: GoalsGateway {
             goals[i].statusChangedOn = s == .active ? nil : todayValue
         }
         recompute()
+        return GoalUpdateResult(status: goals[i].status, targetReached: goals[i].targetReached)
+    }
+
+    /// Objetivos ativos do membro, da medida, cujo alvo o valor atual atinge (`reachedGoalIds`).
+    private func reached(_ memberId: String, _ measures: [MeasureKey]) -> [String] {
+        goals.filter { g in g.memberId == memberId && g.status == .active && g.targetReached && measures.contains { g.measure.same(as: $0) } }
+            .map(\.goalId)
     }
 
     public func deleteGoal(_ familyId: String, goalId: String) async throws {
@@ -252,10 +259,10 @@ public actor FakeGoalsGateway: GoalsGateway {
                                      note: d.note.isEmpty ? nil : d.note, createdBy: viewerId, createdAt: now()))
         recompute()
         let counted = goals.filter { $0.memberId == d.memberId && $0.status == .active && $0.measure.same(as: d.measure) }.map(\.goalId)
-        return RecordResult(entryId: id, goalIds: counted, suggestCreateGoal: counted.isEmpty)
+        return RecordResult(entryId: id, goalIds: counted, suggestCreateGoal: counted.isEmpty, reachedGoalIds: reached(d.memberId, [d.measure]))
     }
 
-    public func updateEntry(_ familyId: String, entryId: String, value: Double, date: Day, note: String) async throws {
+    public func updateEntry(_ familyId: String, entryId: String, value: Double, date: Day, note: String) async throws -> [String] {
         guard let i = entries.firstIndex(where: { $0.entryId == entryId }) else { throw GoalsError.notFound }
         try requireEdit(entries[i].memberId)
         let d = try ProgressRules.validate(EntryDraft(memberId: entries[i].memberId, measure: entries[i].measure, unit: entries[i].unit,
@@ -265,6 +272,7 @@ public actor FakeGoalsGateway: GoalsGateway {
         entries[i].note = d.note.isEmpty ? nil : d.note
         entries[i].editedBy = viewerId
         recompute()
+        return reached(entries[i].memberId, [entries[i].measure])
     }
 
     public func deleteEntry(_ familyId: String, entryId: String) async throws {
@@ -277,7 +285,7 @@ public actor FakeGoalsGateway: GoalsGateway {
 
     // MARK: Avaliação corporal
 
-    public func recordAssessment(_ familyId: String, _ draft: AssessmentDraft) async throws -> BodyAssessment {
+    public func recordAssessment(_ familyId: String, _ draft: AssessmentDraft) async throws -> AssessmentRecorded {
         try requireManage(draft.memberId)
         guard AssessmentRules.issues(draft, catalog: catalog, today: todayValue).isEmpty else { throw GoalsError(.validation, "assessment-invalid") }
         let id = nextId("a")
@@ -301,7 +309,8 @@ public actor FakeGoalsGateway: GoalsGateway {
         let a = BodyAssessment(assessmentId: id, memberId: draft.memberId, protocolId: draft.protocolId, date: draft.date, entryIds: ids, estimatedBodyFat: fat)
         assessments.append(a)
         recompute()
-        return a
+        let measures = entries.filter { $0.assessmentId == id }.map(\.measure)
+        return AssessmentRecorded(a, reachedGoalIds: reached(draft.memberId, measures))
     }
 
     public func deleteAssessment(_ familyId: String, assessmentId: String) async throws {

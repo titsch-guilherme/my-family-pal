@@ -31,13 +31,14 @@ public struct GoalsUseCases: Sendable {
     }
 
     /// RF-SAU-OBJETIVO-004 e -005 (concluir, arquivar, reativar).
-    public func updateGoal(_ data: MemberHealth, _ goal: Goal, _ change: GoalChange) async throws {
+    @discardableResult
+    public func updateGoal(_ data: MemberHealth, _ goal: Goal, _ change: GoalChange) async throws -> GoalUpdateResult {
         try check(data)
-        try await gateway.updateGoal(data.viewer.familyId, goalId: goal.goalId, GoalRules.validate(change, of: goal))
+        return try await gateway.updateGoal(data.viewer.familyId, goalId: goal.goalId, GoalRules.validate(change, of: goal))
     }
 
     public func setStatus(_ data: MemberHealth, _ goal: Goal, _ status: GoalStatus) async throws {
-        try await updateGoal(data, goal, GoalChange(status: status))
+        _ = try await updateGoal(data, goal, GoalChange(status: status))
     }
 
     /// RF-SAU-OBJETIVO-006.
@@ -53,11 +54,12 @@ public struct GoalsUseCases: Sendable {
     }
 
     /// RF-SAU-PROGRESSO-003: só o adulto que vê (dono, outro adulto ou responsável); o dependente não corrige.
-    public func editEntry(_ data: MemberHealth, _ entry: ProgressEntry, value: Double?, date: Day, note: String) async throws {
+    @discardableResult
+    public func editEntry(_ data: MemberHealth, _ entry: ProgressEntry, value: Double?, date: Day, note: String) async throws -> [String] {
         guard data.canEditEntries else { throw GoalsError.forbidden }
         let d = try ProgressRules.validate(EntryDraft(memberId: entry.memberId, measure: entry.measure, unit: entry.unit, value: value,
                                                       date: date, note: note), today: data.today)
-        try await gateway.updateEntry(data.viewer.familyId, entryId: entry.entryId, value: d.value!, date: d.date, note: d.note)
+        return try await gateway.updateEntry(data.viewer.familyId, entryId: entry.entryId, value: d.value!, date: d.date, note: d.note)
     }
 
     /// RF-SAU-PROGRESSO-004: o registro de partida não se exclui sozinho.
@@ -68,7 +70,7 @@ public struct GoalsUseCases: Sendable {
     }
 
     /// RF-SAU-PROGRESSO-007 / -008. Com problemas, não envia (a tela aponta cada um).
-    public func recordAssessment(_ data: MemberHealth, _ draft: AssessmentDraft) async throws -> BodyAssessment {
+    public func recordAssessment(_ data: MemberHealth, _ draft: AssessmentDraft) async throws -> AssessmentRecorded {
         try check(data)
         guard AssessmentRules.issues(draft, catalog: catalog, today: data.today).isEmpty else { throw GoalsError(.validation, "assessment-invalid") }
         return try await gateway.recordAssessment(data.viewer.familyId, draft)

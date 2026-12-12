@@ -15,15 +15,16 @@ public protocol GoalsGateway: Sendable {
 
     // CMD-CreateGoal, CMD-UpdateGoal, CMD-DeleteGoal
     func createGoal(_ familyId: String, _ draft: GoalDraft) async throws -> String
-    func updateGoal(_ familyId: String, goalId: String, _ change: GoalChange) async throws
+    func updateGoal(_ familyId: String, goalId: String, _ change: GoalChange) async throws -> GoalUpdateResult
     func deleteGoal(_ familyId: String, goalId: String) async throws
 
     // CMD-RecordProgress, CMD-UpdateProgressEntry, CMD-DeleteProgressEntry
     func recordProgress(_ familyId: String, _ draft: EntryDraft) async throws -> RecordResult
-    func updateEntry(_ familyId: String, entryId: String, value: Double, date: Day, note: String) async throws
+    /// Os objetivos cujo alvo o valor corrigido atingiu (`reachedGoalIds`).
+    func updateEntry(_ familyId: String, entryId: String, value: Double, date: Day, note: String) async throws -> [String]
     func deleteEntry(_ familyId: String, entryId: String) async throws
 
     // CMD-RecordBodyAssessment, CMD-DeleteBodyAssessment
-    func recordAssessment(_ familyId: String, _ draft: AssessmentDraft) async throws -> BodyAssessment
+    func recordAssessment(_ familyId: String, _ draft: AssessmentDraft) async throws -> AssessmentRecorded
     func deleteAssessment(_ familyId: String, assessmentId: String) async throws
 }
