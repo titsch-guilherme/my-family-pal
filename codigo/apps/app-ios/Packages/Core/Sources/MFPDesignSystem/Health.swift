@@ -41,7 +41,8 @@ public struct MfpChip<Leading: View>: View {
                 Text(label).font(MfpFont.sans(14, .subheadline, selected ? .bold : .medium)).lineLimit(1)
             }
             .foregroundStyle(selected ? MfpColor.actionSecondaryFg : MfpColor.textPrimary)
-            .padding(.horizontal, MfpSpace.s4)
+            // Na CSS a borda de 1.5 soma à largura (padding 16 + borda); aqui a borda é interna, então entra no padding.
+            .padding(.horizontal, MfpSpace.s4 + 1.5)
             .frame(minHeight: 40)
             .background {
                 // Pílula desenhada como retângulo de cantos circulares (o `Capsule` com borda sai com traços retos nas
@@ -83,30 +84,21 @@ public struct MfpMiniAvatar: View {
 
 /// `mfp-sheet--contained`: folha desenhada sobre a tela com o véu, alça de 4 × 36 e cantos de 28 pt em cima; até 640
 /// pt de largura (`--mfp-size-sheet-max`). `closeLabel`: botão Fechar (IconButton de 44 com o X) à direita do título,
-/// como no `mfp-sheet__header` aprovado. `uncovered`: retângulo (em coordenadas globais) que o véu não cobre, para a
-/// folha desenhada dentro do corpo da tela, abaixo da TopBar (como nas folhas de TreinosPlano); `nil` cobre tudo.
+/// como no `mfp-sheet__header` aprovado. O véu cobre a tela toda, TopBar inclusive (r11, decisão 5).
 public struct MfpContainedSheet<Content: View>: View {
     let title: String?
     let closeLabel: String?
-    let uncovered: CGRect?
     let onDismiss: () -> Void
     let content: Content
-    public init(_ title: String?, closeLabel: String? = nil, uncovered: CGRect? = nil, onDismiss: @escaping () -> Void,
+    public init(_ title: String?, closeLabel: String? = nil, onDismiss: @escaping () -> Void,
                 @ViewBuilder content: () -> Content) {
-        self.title = title; self.closeLabel = closeLabel; self.uncovered = uncovered; self.onDismiss = onDismiss; self.content = content()
+        self.title = title; self.closeLabel = closeLabel; self.onDismiss = onDismiss; self.content = content()
     }
     public var body: some View {
         ZStack(alignment: .bottom) {
-            GeometryReader { geo in
-                let origin = geo.frame(in: .global).origin
-                Path { p in
-                    p.addRect(CGRect(origin: .zero, size: geo.size))
-                    if let r = uncovered, !r.isEmpty { p.addRect(r.offsetBy(dx: -origin.x, dy: -origin.y)) }
-                }
-                .fill(MfpColor.scrim, style: FillStyle(eoFill: true))
+            MfpColor.scrim
                 .contentShape(.rect)
-            }
-            .ignoresSafeArea().onTapGesture(perform: onDismiss).accessibilityHidden(true)
+                .ignoresSafeArea().onTapGesture(perform: onDismiss).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
                 Capsule().fill(MfpColor.borderStrong).frame(width: 36, height: 4).frame(maxWidth: .infinity)
                     .padding(.top, closeLabel == nil ? 8 : 12)  // mfp-sheet: 8 de respiro + 4 de margem da alça

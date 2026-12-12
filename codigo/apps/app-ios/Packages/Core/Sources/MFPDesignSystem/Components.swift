@@ -159,9 +159,12 @@ struct MfpCardModifier: ViewModifier {
             .padding((variant == .brand ? MfpSpace.s5 : MfpSpace.s4) + 1)
             .frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(variant == .brand ? MfpColor.textOnBrand : MfpColor.textPrimary)
-            .background(bg, in: .rect(cornerRadius: radius))
+            // A sombra do elevated vai só na superfície, não nos elementos de dentro.
+            .background {
+                RoundedRectangle(cornerRadius: radius).fill(bg)
+                    .shadow(color: variant == .elevated && scheme == .light ? .black.opacity(0.08) : .clear, radius: 6, y: 2)
+            }
             .overlay { if variant == .outlined { RoundedRectangle(cornerRadius: radius).strokeBorder(MfpColor.borderDefault) } }
-            .shadow(color: variant == .elevated && scheme == .light ? .black.opacity(0.08) : .clear, radius: 6, y: 2)
     }
 }
 

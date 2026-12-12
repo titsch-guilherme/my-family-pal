@@ -361,8 +361,11 @@ public struct MfpDialog<Content: View>: View {
             }
             .padding(MfpSpace.s6)
             .frame(maxWidth: 560, alignment: .leading)
-            .background(MfpColor.bgSurfaceRaised, in: .rect(cornerRadius: MfpRadius.xl))
-            .shadow(color: .black.opacity(scheme == .dark ? 0.6 : 0.16), radius: 12, y: 8)
+            // A sombra vai só na superfície: no `VStack` inteiro ela desenharia sombra também nos cartões e botões de dentro.
+            .background {
+                RoundedRectangle(cornerRadius: MfpRadius.xl).fill(MfpColor.bgSurfaceRaised)
+                    .shadow(color: .black.opacity(scheme == .dark ? 0.6 : 0.16), radius: 12, y: 8)
+            }
             .padding(.horizontal, MfpSpace.s6)
             .accessibilityElement(children: .contain)
             .accessibilityAddTraits(.isModal)
