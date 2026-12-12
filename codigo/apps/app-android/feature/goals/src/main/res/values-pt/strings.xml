@@ -22,6 +22,7 @@
     <string name="nav_health">Saúde</string>
 
     <string name="health_join_dot">%1$s · %2$s</string>
+    <string name="health_join_and">%1$s e %2$s</string>
     <string name="health_member_you">Você</string>
     <string name="health_you_lower">você</string>
     <string name="health_whose_data">De quem são os dados</string>
@@ -29,6 +30,7 @@
     <string name="health_overline_measurements">Saúde · Medidas</string>
     <string name="health_step">Passo %1$s de %2$s · %3$s</string>
     <string name="health_record_badge">Recorde</string>
+    <string name="health_unit_kg">kg</string>
     <string name="health_note">Nota</string>
     <string name="health_note_ref">nota: %1$s</string>
 

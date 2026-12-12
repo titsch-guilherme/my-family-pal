@@ -3874,6 +3874,37 @@
       ],
       "nota": "Junta dois trechos com ponto médio (data · treino, músculos · equipamento, nome · você). Encadeie para mais de dois."
     },
+    "health.joinAnd": {
+      "en-US": "{first} and {last}",
+      "pt-BR": "{first} e {last}",
+      "parametros": [
+        "first",
+        "last"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Fecho de lista: os anteriores já vêm separados por vírgula (lista de músculos, de exercícios)."
+    },
+    "health.plus": {
+      "en-US": "{first} + {second}",
+      "pt-BR": "{first} + {second}",
+      "parametros": [
+        "first",
+        "second"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Soma de dois itens num valor (carga com halteres em par, exercícios em superset)."
+    },
     "health.memberYou": {
       "en-US": "You",
       "pt-BR": "Você",
@@ -4031,6 +4062,72 @@
         "web:workouts"
       ],
       "nota": "Carga de exercício com halteres em par: o valor é de cada halter (RN-SAU-EXERCICIO-002)."
+    },
+    "health.perDumbbellValue": {
+      "en-US": "{value} per dumbbell",
+      "pt-BR": "{value} por halter",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Carga com a unidade e o sufixo por halter (RN-SAU-EXERCICIO-002)."
+    },
+    "health.unitKg": {
+      "en-US": "kg",
+      "pt-BR": "kg",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Unidade de massa no sistema métrico (ART-MEDIDAS)."
+    },
+    "health.durationHoursMinutes": {
+      "en-US": "{hours} h {minutes}",
+      "pt-BR": "{hours} h {minutes}",
+      "parametros": [
+        "hours:number",
+        "minutes"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Duração com horas e minutos (minutos com dois dígitos)."
+    },
+    "health.durationHours": {
+      "en-US": "{hours} h",
+      "pt-BR": "{hours} h",
+      "parametros": [
+        "hours:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Duração em horas cheias."
+    },
+    "health.durationMinutes": {
+      "en-US": "{minutes} min",
+      "pt-BR": "{minutes} min",
+      "parametros": [
+        "minutes:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Duração em minutos."
     },
     "health.setWeightReps": {
       "en-US": "{weight} × {reps}",
@@ -4582,6 +4679,19 @@
         "ios:workouts",
         "web:workouts"
       ]
+    },
+    "exercises.historyOverline": {
+      "en-US": "History · {name}",
+      "pt-BR": "Histórico · {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Sobretítulo da tela de histórico de um exercício (RF-SAU-EXERCICIO-006)."
     },
     "exercises.chartMetricLabel": {
       "en-US": "Chart metric",
@@ -5440,7 +5550,7 @@
       "en-US": "Superset · rest after: {total} ({breakdown})",
       "pt-BR": "Superset · descanso no fim: {total} ({breakdown})",
       "parametros": [
-        "total:number",
+        "total",
         "breakdown"
       ],
       "destinos": [
