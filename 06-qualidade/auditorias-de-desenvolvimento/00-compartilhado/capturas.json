@@ -16,8 +16,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "2e91a308",
-      "capturado_em": "2026-12-12T01:11:56",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:28:29",
       "origem": "maestro"
     },
     {
@@ -36,8 +36,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "2e91a308",
-      "capturado_em": "2026-12-12T01:11:56",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:28:29",
       "origem": "maestro"
     },
     {
@@ -57,8 +57,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "2e91a308",
-      "capturado_em": "2026-12-12T01:11:56",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:28:29",
       "origem": "maestro"
     },
     {
@@ -76,8 +76,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "2e91a308",
-      "capturado_em": "2026-12-12T01:11:56",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:28:29",
       "origem": "maestro"
     },
     {
@@ -95,8 +95,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "2e91a308",
-      "capturado_em": "2026-12-12T01:11:56",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:28:29",
       "origem": "maestro"
     },
     {
@@ -114,8 +114,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "2e91a308",
-      "capturado_em": "2026-12-12T01:11:56",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:28:29",
       "origem": "maestro"
     },
     {
@@ -133,8 +133,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "2e91a308",
-      "capturado_em": "2026-12-12T01:13:33",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:30:52",
       "origem": "maestro"
     },
     {
@@ -154,8 +154,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "2e91a308",
-      "capturado_em": "2026-12-12T01:13:33",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:30:52",
       "origem": "maestro"
     },
     {
@@ -173,8 +173,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "2e91a308",
-      "capturado_em": "2026-12-12T01:13:33",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:30:52",
       "origem": "maestro"
     },
     {
@@ -192,8 +192,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "2e91a308",
-      "capturado_em": "2026-12-12T01:13:33",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:30:52",
       "origem": "maestro"
     },
     {
@@ -211,8 +211,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "2e91a308",
-      "capturado_em": "2026-12-12T01:13:33",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:30:52",
       "origem": "maestro"
     },
     {
@@ -230,8 +230,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
-      "sha": "909c0fbc",
-      "capturado_em": "2026-12-12T01:03:14",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:24",
       "origem": "playwright"
     },
     {
@@ -249,8 +249,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
-      "sha": "909c0fbc",
-      "capturado_em": "2026-12-12T01:03:15",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:26",
       "origem": "playwright"
     },
     {
@@ -269,8 +269,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
-      "sha": "909c0fbc",
-      "capturado_em": "2026-12-12T01:03:19",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:29",
       "origem": "playwright"
     },
     {
@@ -290,8 +290,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
-      "sha": "909c0fbc",
-      "capturado_em": "2026-12-12T01:02:59",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:09",
       "origem": "playwright"
     },
     {
@@ -311,8 +311,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
-      "sha": "909c0fbc",
-      "capturado_em": "2026-12-12T01:03:02",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:13",
       "origem": "playwright"
     },
     {
@@ -332,8 +332,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
-      "sha": "909c0fbc",
-      "capturado_em": "2026-12-12T01:03:04",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:15",
       "origem": "playwright"
     },
     {
@@ -351,8 +351,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "roteiro": "nav-mais-personalizar",
       "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
-      "sha": "909c0fbc",
-      "capturado_em": "2026-12-12T01:03:12",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:22",
       "origem": "playwright"
     },
     {
@@ -370,8 +370,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
-      "sha": "909c0fbc",
-      "capturado_em": "2026-12-12T01:03:08",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:18",
       "origem": "playwright"
     },
     {
@@ -389,8 +389,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
-      "sha": "909c0fbc",
-      "capturado_em": "2026-12-12T01:03:10",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:20",
       "origem": "playwright"
     },
     {
@@ -410,8 +410,8 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
-      "sha": "909c0fbc",
-      "capturado_em": "2026-12-12T01:03:00",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:11",
       "origem": "playwright"
     },
     {
@@ -429,10 +429,10 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
-      "sha": "909c0fbc",
-      "capturado_em": "2026-12-12T01:03:06",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:17",
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-12T01:13:33"
+  "atualizado": "2026-12-12T01:30:52"
 }
