@@ -24,7 +24,9 @@ class RfSauTreino013Test {
     @Test
     fun `(RF-SAU-TREINO-013) C02 Desfazer superset`() = runTest {
         val world = HealthWorld()
-        val before = world.workout(PULL1).exercises
+        // Puxar 1 (r09) already pairs the curl with the rope pushdown: undoing it gives the independent order.
+        val before = world.workouts.undoSuperset(PULL1, 1).ok().exercises
+        assertTrue(before.all { it.supersetGroup == null })
         val curl = before.first { it.exerciseId == "barbell-curl" }
         val group = world.workouts.superset(PULL1, curl.id, withAbove = false).ok().exercises.first { it.id == curl.id }.supersetGroup!!
         val undone = world.workouts.undoSuperset(PULL1, group).ok().exercises

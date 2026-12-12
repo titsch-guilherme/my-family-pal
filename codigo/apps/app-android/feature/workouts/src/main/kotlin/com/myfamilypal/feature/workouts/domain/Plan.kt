@@ -2,6 +2,7 @@ package com.myfamilypal.feature.workouts.domain
 
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.LocalTime
 
 enum class PlanModel { Weekly, Cycle }
 
@@ -16,6 +17,8 @@ data class WorkoutPlan(
     val model: PlanModel,
     val cycle: List<String?> = emptyList(),
     val weekly: Map<DayOfWeek, String?> = emptyMap(),
+    /** Time of each weekday of a weekly plan ("Seg 18:00"), shown only: no reminder in this phase (RF-SAU-TREINO-006 C04). */
+    val times: Map<DayOfWeek, LocalTime> = emptyMap(),
     val lastDonePosition: Int? = null,
     /** Who built it, when not the member (the guardian of a dependent, or the adult it was copied from). */
     val builtBy: String? = null,

@@ -13,6 +13,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.HealthMembers
 import com.myfamilypal.feature.workouts.domain.HealthViewer
+import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.PersonalRecord
 import com.myfamilypal.feature.workouts.domain.Strength
 import java.time.Instant
@@ -57,7 +58,7 @@ class ExerciseUseCases(private val exercises: ExerciseRepository, private val me
         if (!HealthAccess.canManage(viewer, member)) return MfpResult.Failure(MfpError.Forbidden(FORBIDDEN))
         val exercise = exercises.get(exerciseId).orFail { return it }
         val sessions = exercises.history(member, exerciseId).orFail { return it }.sortedByDescending { it.date }
-        return MfpResult.Success(ExerciseProgress(exercise, sessions, Strength.records(sessions, exercise.logType), member, viewer))
+        return MfpResult.Success(ExerciseProgress(exercise, sessions, Strength.records(sessions, exercise.logType, exercise.equipment == Equipment.DUMBBELL_PAIR), member, viewer))
     }
 
     suspend fun create(draft: ExerciseDraft): MfpResult<Exercise> {

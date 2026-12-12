@@ -29,7 +29,7 @@ class RfSauExercicio002Test {
         assertEquals("Pullover com halter", o.exercise.name)
         assertEquals(listOf(Muscles.BACK, Muscles.CHEST), o.exercise.primaryMuscles, "primary groups on the muscle map")
         assertTrue(o.exercise.steps.isNotEmpty(), "execution steps")
-        assertEquals("dumbbell_single", o.exercise.equipment)
+        assertEquals("dumbbell_pair", o.exercise.equipment, "pullover with a dumbbell pair (ART-EXERCICIOS r09)")
         // The disclaimer ("exercises_disclaimer") is part of every detail; it is checked in the detail captures.
     }
 
@@ -38,7 +38,7 @@ class RfSauExercicio002Test {
         val world = HealthWorld()
         val o = world.exercises.overview(PULLOVER, GUILHERME).ok()
         val last = assertNotNull(o.last)
-        assertEquals(LocalDate.of(2026, 12, 7), last.date, "the last session")
+        assertEquals(LocalDate.of(2026, 12, 2), last.date, "the last session")
         assertEquals(Strength.sessionOneRepMax(last.sets), o.lastOneRepMax, "estimated 1RM of that session")
         val vm = ExerciseDetailViewModel(world.exercises, world.workouts)
         vm.load(PULLOVER, GUILHERME)
