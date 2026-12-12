@@ -170,7 +170,7 @@ private fun LibraryBody(s: LibraryUi, vm: ExerciseLibraryViewModel) {
             body = if (s.query.isNotBlank()) stringResource(R.string.exercises_empty_body, s.query.trim()) else null,
             icon = MfpHealthGlyphs.Search,
             module = MfpModule.Saude,
-            actions = { MfpButton(stringResource(R.string.exercises_create_family), vm::create) },
+            actions = { MfpButton(stringResource(R.string.exercises_create_family), vm::create, modifier = Modifier.fillMaxWidth()) },
         )
         return
     }
@@ -215,9 +215,17 @@ private fun equipmentChipLabel(chip: EquipmentChip, v: ExerciseVocabulary): Stri
     else -> v.equipment(chip.equipment.first())
 }
 
-/** bl-chips: one line of chips that scrolls sideways, 8 apart. */
+/** bl-chips: one line of chips that scrolls sideways in `compact`, wrapping from `medium` (r11), 8 apart. */
 @Composable
 internal fun ChipRow(label: String, content: @Composable () -> Unit) {
+    if (!com.myfamilypal.core.designsystem.components.mfpCompactWindow()) {
+        FlowRow(
+            Modifier.fillMaxWidth().padding(bottom = 2.dp).semantics { contentDescription = label },
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) { content() }
+        return
+    }
     Row(
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 2.dp).semantics { contentDescription = label },
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -245,7 +253,8 @@ internal fun SmallCheck(checked: Boolean, label: String, onToggle: () -> Unit) {
 @Composable
 internal fun SmallRadio(selected: Boolean, label: String, onSelect: () -> Unit) {
     val c = MfpTheme.colors
-    Box(Modifier.size(22.dp), contentAlignment = Alignment.Center) {
+    // The native radio's margin (3 dp top and right, 5 dp left) is part of its footprint in the row.
+    Box(Modifier.padding(start = 5.dp, end = 3.dp, top = 3.dp).size(22.dp), contentAlignment = Alignment.Center) {
         Box(Modifier.requiredSize(44.dp).selectable(selected, role = Role.RadioButton, onClick = onSelect).semantics { contentDescription = label })
         Box(Modifier.size(22.dp).border(1.5.dp, if (selected) c.actionPrimaryBg else c.borderControl, CircleShape), contentAlignment = Alignment.Center) {
             if (selected) Box(Modifier.size(12.dp).background(c.actionPrimaryBg, CircleShape))
@@ -536,7 +545,7 @@ private fun HistoryBody(p: ExerciseProgress, metric: HistoryMetric, onMetric: (H
         SectionTitle(stringResource(R.string.exercises_sessions), Modifier.semantics { heading() })
         val unit = if (e.perDumbbell) " " + stringResource(R.string.exercises_unit_per_dumbbell, KG) else ""
         // The unit ("(kg por halter)") is said once, on the first session of the list.
-        MfpDividedList(items = p.sessions.take(SESSIONS_SHOWN).mapIndexed { i, s ->
+        MfpDividedList(items = p.sessions.mapIndexed { i, s ->
             {
                 val locale = appLocale()
                 val sets = s.sets.joinToString(DOT) { set -> set.loadKg?.let { "${number(it, locale)} × ${set.reps ?: 0}" } ?: "${set.reps ?: 0}" } + if (i == 0) unit else ""
@@ -550,8 +559,6 @@ private fun HistoryBody(p: ExerciseProgress, metric: HistoryMetric, onMetric: (H
         })
     }
 }
-
-private const val SESSIONS_SHOWN = 3
 
 @Composable
 private fun RecordBox(label: String, value: String, small: String, modifier: Modifier) {
@@ -619,18 +626,21 @@ fun ExerciseCreateRoute(route: MfpRoute.ExerciseCreate, viewModel: ExerciseCreat
         )
         Column {
             FieldLabel(stringResource(R.string.exercises_primary_muscle))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                val shown = if (f.allMuscles) f.muscleOrder else (f.suggested + listOfNotNull(f.primary)).distinct()
-                shown.forEach { m -> MfpChip(v.muscle(m), selected = f.primary == m, onClick = { viewModel.selectMuscle(m) }) }
+            // bl-chips: one scrolling line in `compact`, wrapping from `medium` (r11).
+            ChipRow(stringResource(R.string.exercises_primary_muscle)) {
+                val shown = if (f.allMuscles) f.muscleOrder else (f.suggested + f.primaries).distinct()
+                shown.forEach { m -> MfpChip(v.muscle(m), selected = m in f.primaries, onClick = { viewModel.selectMuscle(m) }) }
                 if (!f.allMuscles) MfpChip(stringResource(R.string.exercises_more_muscles), onClick = viewModel::showAllMuscles)
             }
         }
         EquipmentSelect(f.equipment, f.equipmentOrder, v, viewModel::setEquipment)
-        Column {
-            FieldLabel(stringResource(R.string.exercises_how_to_log))
-            val types = listOf(LogType.WeightReps, LogType.Reps, LogType.Duration)
-            MfpSegmented(types.map(v::logType), types.indexOf(f.logType).coerceAtLeast(0), { viewModel.setLogType(types[it]) }, label = stringResource(R.string.exercises_log_type_label))
-        }
+        // "Como registrar" is a select, as Equipamento (r11): the four ways of logging.
+        ChoiceSelect(
+            label = stringResource(R.string.exercises_how_to_log),
+            value = v.logType(f.logType),
+            options = LogType.entries.map { it to v.logType(it) },
+            onSelect = viewModel::setLogType,
+        )
         Text(stringResource(R.string.exercises_create_help), style = bodySm(), color = MfpTheme.colors.textSecondary)
     }
 }
@@ -643,19 +653,22 @@ private fun FieldLabel(text: String) {
 /** Select of the equipment (a read-only Field that opens the list). */
 @Composable
 private fun EquipmentSelect(value: String, options: List<String>, v: ExerciseVocabulary, onSelect: (String) -> Unit) {
+    val ids = listOf(Equipment.OTHER) + options.filterNot { it == Equipment.OTHER }
+    ChoiceSelect(stringResource(R.string.exercises_equipment), v.equipment(value), ids.map { it to v.equipment(it) }, onSelect)
+}
+
+/** A select (`<select class="mfp-field__input">`): the field as drawn by the prototype, opening the options on touch. */
+@Composable
+private fun <T> ChoiceSelect(label: String, value: String, options: List<Pair<T, String>>, onSelect: (T) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    val label = stringResource(R.string.exercises_equipment)
-    // A select (`<select class="mfp-field__input">`): the field as drawn by the prototype, opening the options on touch.
     Box {
-        MfpField(label = label, value = v.equipment(value), onValueChange = {})
+        MfpField(label = label, value = value, onValueChange = {})
         Box(
             Modifier.matchParentSize().clickable(role = Role.DropdownList, onClickLabel = label) { open = true }
-                .semantics { contentDescription = "$label: ${v.equipment(value)}" },
+                .semantics { contentDescription = "$label: $value" },
         )
         DropdownMenu(open, onDismissRequest = { open = false }) {
-            (listOf(Equipment.OTHER) + options.filterNot { it == Equipment.OTHER }).forEach { id ->
-                DropdownMenuItem(text = { Text(v.equipment(id)) }, onClick = { onSelect(id); open = false })
-            }
+            options.forEach { (id, text) -> DropdownMenuItem(text = { Text(text) }, onClick = { onSelect(id); open = false }) }
         }
     }
 }

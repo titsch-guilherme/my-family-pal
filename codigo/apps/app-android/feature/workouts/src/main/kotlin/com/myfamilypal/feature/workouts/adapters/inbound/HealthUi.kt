@@ -132,22 +132,20 @@ internal fun daysAgo(date: LocalDate, today: LocalDate): String {
     }
 }
 
-/** "Costas · bíceps · halter único": up to two muscles (primary first, then secondary) and the equipment. */
+/** "Costas · bíceps, lombar · barra": the primary groups, the secondary ones and the equipment (r11 library rows). */
 @Composable
 internal fun exerciseMeta(exercise: Exercise, vocabulary: ExerciseVocabulary): String {
-    // "Costas · bíceps · halter único", "Costas, peito · tríceps · halteres em par": the primary groups, the first
-    // secondary one and the equipment.
     val primary = exercise.primaryMuscles.mapIndexed { i, m -> if (i == 0) vocabulary.muscle(m) else lower(vocabulary.muscle(m)) }.joinToString(", ")
-    val secondary = (exercise.secondaryMuscles - exercise.primaryMuscles.toSet()).firstOrNull()?.let { lower(vocabulary.muscle(it)) }
-    val parts = listOfNotNull(primary.ifEmpty { null }, secondary, lower(vocabulary.equipment(exercise.equipment)))
-    return parts.joinToString(DOT)
+    val secondary = (exercise.secondaryMuscles - exercise.primaryMuscles.toSet()).map { lower(vocabulary.muscle(it)) }.joinToString(", ")
+    return listOfNotNull(primary.ifEmpty { null }, secondary.ifEmpty { null }, lower(vocabulary.equipment(exercise.equipment))).joinToString(DOT)
 }
 
-/** "Quadríceps, glúteos · halteres em par" (swap suggestions). */
+/** "Quadríceps, glúteos · posteriores de coxa · halteres em par" (swap suggestions, r11): primaries, secondaries, equipment. */
 @Composable
 internal fun swapMeta(exercise: Exercise, vocabulary: ExerciseVocabulary, sameEquipment: Boolean): String {
     val muscles = exercise.primaryMuscles.mapIndexed { i, m -> if (i == 0) vocabulary.muscle(m) else lower(vocabulary.muscle(m)) }.joinToString(", ")
-    val parts = listOfNotNull(muscles.ifEmpty { null }, lower(vocabulary.equipment(exercise.equipment)), if (sameEquipment) stringResource(R.string.workouts_swap_same_weight) else null)
+    val secondary = (exercise.secondaryMuscles - exercise.primaryMuscles.toSet()).map { lower(vocabulary.muscle(it)) }.joinToString(", ")
+    val parts = listOfNotNull(muscles.ifEmpty { null }, secondary.ifEmpty { null }, lower(vocabulary.equipment(exercise.equipment)), if (sameEquipment) stringResource(R.string.workouts_swap_same_weight) else null)
     return parts.joinToString(DOT)
 }
 
@@ -155,6 +153,9 @@ internal const val DOT = " · "
 
 /** Score a muscle group needs to describe a workout (see [workoutMuscles]). */
 private const val MUSCLE_SCORE = 4
+
+/** Most groups a workout summary names. */
+private const val MUSCLE_NAMES = 3
 
 /** Target of an exercise (RN-SAU-TREINO-011): "3 × 12 · 150 kg", "4 × 10, 8, 8, 6 · 60 a 80 kg", "3 × 15". */
 @Composable
@@ -187,7 +188,10 @@ internal fun workoutMuscles(workout: Workout, vocabulary: ExerciseVocabulary): S
     val primaries = scores.keys.toList()
     workout.exercises.forEach { e -> (e.secondaryMuscles.map(::key).distinct() - e.primaryMuscles.map(::key).toSet()).forEach { scores[it] = (scores[it] ?: 0) + 1 } }
     val ordered = primaries + (scores.keys - primaries.toSet())
-    val chosen = ordered.filter { (scores[it] ?: 0) >= MUSCLE_SCORE }.ifEmpty { primaries }
+    // DEC r11 decision 1: at most three names; with fewer than two groups at the score, the primary groups in the order
+    // of the exercises, up to three (Corpo todo A: "Pernas, glúteos e peito").
+    val strong = ordered.filter { (scores[it] ?: 0) >= MUSCLE_SCORE }
+    val chosen = (if (strong.size < 2) primaries else strong).take(MUSCLE_NAMES)
     val names = chosen.mapIndexed { i, k ->
         val name = if (k == LEGS_KEY) stringResource(R.string.exercises_filter_legs) else vocabulary.muscle(k)
         if (i == 0) name else lower(name)
@@ -201,8 +205,8 @@ private const val LEGS_KEY = "_legs"
 internal fun exerciseGlyph(equipment: String, logType: LogType? = null): ImageVector = when (equipment) {
     Equipment.BARBELL -> MfpHealthGlyphs.Barbell
     Equipment.DUMBBELL_PAIR, Equipment.DUMBBELL_SINGLE, Equipment.KETTLEBELL -> MfpHealthGlyphs.Dumbbell
-    Equipment.MACHINE -> WorkoutGlyphs.Machine
-    Equipment.CABLE -> MfpHealthGlyphs.Cable
+    // The cable uses the machine glyph, as the prototypes and the web (r11 note).
+    Equipment.MACHINE, Equipment.CABLE -> WorkoutGlyphs.Machine
     else -> MfpHealthGlyphs.Bodyweight
 }
 
@@ -313,8 +317,9 @@ internal fun HealthFrame(
         },
         // With a dock, the snackbar shows over it (as in the prototypes) instead of pushing above it.
         bottomBar = {
-            if (dock != null && snackbarAboveDock) Column {
-                if (snackbar != null) MfpSnackbarHost(snackbar, Modifier.padding(bottom = 4.dp))
+            // tp-snack--dock: centred, 164 above the bottom of the screen (16 above the dock).
+            if (dock != null && snackbarAboveDock) Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                if (snackbar != null) MfpSnackbarHost(snackbar, Modifier.padding(bottom = 16.dp))
                 dock()
             } else if (dock != null) Box {
                 dock()

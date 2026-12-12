@@ -88,7 +88,15 @@ data class LibraryUi(
             // "Buscar outro exercício": the library in its usual order, with the muscle chip of the exercise preselected
             // (same primary group first, RN-SAU-TREINO-014), without the exercise being swapped.
             // Without a search, the section "Mesmos músculos" shows the first suggestions (RN-SAU-TREINO-014).
-            if (mode == LibraryMode.Swap) return data.search(query_).filterNot { it.id == swapping?.exerciseId }.let { if (query.isBlank()) it.take(SWAP_SUGGESTIONS) else it }
+            // The workout's own exercises are not offered (r11: Remada unilateral, already in Puxar 1, is not listed).
+            if (mode == LibraryMode.Swap) {
+                val exclude = workout?.exercises?.map { it.exerciseId }.orEmpty().toSet() + listOfNotNull(swapping?.exerciseId)
+                val found = data.search(query_).filterNot { it.id in exclude }
+                if (query.isNotBlank()) return found
+                val source = all.firstOrNull { it.id == swapping?.exerciseId } ?: return found.take(SWAP_SUGGESTIONS)
+                val ids = found.map { it.id }.toSet()
+                return ExerciseSearch.swapSuggestions(all, source, exclude).filter { it.id in ids }.take(SWAP_SUGGESTIONS)
+            }
             val pinned = selected.mapNotNull { id -> all.firstOrNull { it.id == id } }
             return pinned + data.search(query_).filterNot { it.id in selected }
         }
@@ -96,7 +104,8 @@ data class LibraryUi(
     val recentOverline: Boolean get() = mode != LibraryMode.Swap && muscle == MuscleChip.All && equipment == null && rows.isNotEmpty()
 
     companion object {
-        const val SWAP_SUGGESTIONS = 5
+        /** "Mesmos músculos": the first three suggestions (BibliotecaExercicios `trocar`). */
+        const val SWAP_SUGGESTIONS = 3
     }
 }
 
@@ -126,7 +135,7 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
             _state.value = Load.Ready(
                 previous?.copy(data = data, workout = workout, dayNumber = day, selected = previous.selected + created, query = if (created.isEmpty()) previous.query else "")
                     ?: LibraryUi(data, mode, workout = workout, dayNumber = day, swapping = swapping, muscle = if (mode == LibraryMode.Swap) muscleChipOf(swapping) else MuscleChip.All, asPlan = route.mode == MODE_PLAN,
-                        planName = route.planName, planWeekly = route.planWeekly, swapChoice = if (mode == LibraryMode.Swap) data.search(ExerciseQuery("", muscleChipOf(swapping).muscles, emptySet())).firstOrNull { it.id != swapping?.exerciseId }?.id else null),
+                        planName = route.planName, planWeekly = route.planWeekly).let { ui -> if (mode == LibraryMode.Swap) ui.copy(swapChoice = ui.rows.firstOrNull()?.id) else ui },
             )
         }
     }
@@ -139,7 +148,11 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
     fun setQuery(text: String) = edit { it.copy(query = text) }
     fun selectMuscle(chip: MuscleChip) = edit { it.copy(muscle = chip) }
     fun toggleEquipment(chip: EquipmentChip) = edit { it.copy(equipment = if (it.equipment == chip) null else chip) }
-    fun toggle(exerciseId: String) = edit { s -> s.copy(selected = if (exerciseId in s.selected) s.selected - exerciseId else s.selected + exerciseId) }
+    /** Picks or unpicks an exercise; in a swap the choice is single ("Trocar"). */
+    fun toggle(exerciseId: String) = edit { s ->
+        if (s.mode == LibraryMode.Swap) s.copy(swapChoice = exerciseId)
+        else s.copy(selected = if (exerciseId in s.selected) s.selected - exerciseId else s.selected + exerciseId)
+    }
 
     fun open(exercise: Exercise) {
         val s = (_state.value as? Load.Ready)?.value ?: return
@@ -264,7 +277,8 @@ class ExerciseHistoryViewModel @Inject constructor(private val exercises: Exerci
 
 data class ExerciseForm(
     val name: String = "",
-    val primary: String? = null,
+    /** Primary groups, up to [ExerciseSearch.PRIMARY_MAX] (r11 `criar`: Glúteos and Quadríceps). */
+    val primaries: List<String> = emptyList(),
     val equipment: String = Equipment.OTHER,
     val logType: LogType = LogType.WeightReps,
     val secondary: List<String> = emptyList(),
@@ -294,9 +308,15 @@ class ExerciseCreateViewModel @Inject constructor(private val exercises: Exercis
             // The four groups most used as primary in the library, then "Mais…" for the whole list.
             val byLibrary = data.catalog.exercises.flatMap { it.primaryMuscles }.groupingBy { it }.eachCount()
                 .entries.sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { vocabulary.muscles.keys.indexOf(it.key) }).map { it.key }
-            // Created from a workout's library (Pernas 1): its muscles first, in the library's order.
-            val fromWorkout = workoutId?.let { (workouts.workout(it) as? MfpResult.Success)?.value }?.exercises.orEmpty()
-                .flatMap { it.primaryMuscles }.toSet().let { used -> vocabulary.muscles.keys.filter { it in used } }
+            // Created from a workout's library (Pernas 1): its muscles first, by weight in the workout (primary 2,
+            // secondary 1, as the workout summary), then in the library's order: Glúteos, Quadríceps, Posteriores, Panturrilhas.
+            val scores = mutableMapOf<String, Int>()
+            workoutId?.let { (workouts.workout(it) as? MfpResult.Success)?.value }?.exercises.orEmpty().forEach { e ->
+                e.primaryMuscles.forEach { scores[it] = (scores[it] ?: 0) + 2 }
+                (e.secondaryMuscles - e.primaryMuscles.toSet()).forEach { scores[it] = (scores[it] ?: 0) + 1 }
+            }
+            val order = vocabulary.muscles.keys.toList()
+            val fromWorkout = scores.keys.sortedWith(compareByDescending<String> { scores[it] ?: 0 }.thenBy { order.indexOf(it) })
             val frequent = (fromWorkout + byLibrary).distinct()
             val base = ExerciseForm(
                 name = name.orEmpty(),
@@ -307,11 +327,11 @@ class ExerciseCreateViewModel @Inject constructor(private val exercises: Exercis
             _state.value = when {
                 source == null -> base.copy(suggested = frequent.take(SUGGESTED))
                 source.origin == ExerciseOrigin.Family -> base.copy(
-                    name = source.name, primary = source.primaryMuscles.firstOrNull(), secondary = source.secondaryMuscles, equipment = source.equipment,
+                    name = source.name, primaries = source.primaryMuscles.take(ExerciseSearch.PRIMARY_MAX), secondary = source.secondaryMuscles, equipment = source.equipment,
                     logType = source.logType, editingId = source.id, suggested = (source.primaryMuscles + frequent).distinct().take(SUGGESTED),
                 )
                 else -> exercises.duplicateDraft(source).let { d ->
-                    base.copy(name = d.name, primary = d.primaryMuscles.firstOrNull(), secondary = d.primaryMuscles.drop(1) + d.secondaryMuscles, equipment = d.equipment,
+                    base.copy(name = d.name, primaries = d.primaryMuscles.take(ExerciseSearch.PRIMARY_MAX), secondary = d.primaryMuscles.drop(ExerciseSearch.PRIMARY_MAX) + d.secondaryMuscles, equipment = d.equipment,
                         logType = d.logType, duplicatedFrom = source.id, suggested = (d.primaryMuscles + frequent).distinct().take(SUGGESTED))
                 }
             }
@@ -319,7 +339,14 @@ class ExerciseCreateViewModel @Inject constructor(private val exercises: Exercis
     }
 
     fun setName(v: String) = _state.update { it.copy(name = v.take(ExerciseSearch.NAME_MAX), invalid = false) }
-    fun selectMuscle(id: String) = _state.update { it.copy(primary = if (it.primary == id) null else id) }
+    /** Toggles a primary group; a fourth one is ignored (ExerciseSearch.PRIMARY_MAX). */
+    fun selectMuscle(id: String) = _state.update {
+        when {
+            id in it.primaries -> it.copy(primaries = it.primaries - id)
+            it.primaries.size >= ExerciseSearch.PRIMARY_MAX -> it
+            else -> it.copy(primaries = it.primaries + id)
+        }
+    }
     fun showAllMuscles() = _state.update { it.copy(allMuscles = true) }
     fun setEquipment(id: String) = _state.update { it.copy(equipment = id) }
     fun setLogType(t: LogType) = _state.update { it.copy(logType = t) }
@@ -327,7 +354,7 @@ class ExerciseCreateViewModel @Inject constructor(private val exercises: Exercis
     /** "Salvar e adicionar": creates (or saves) the family exercise; the library that opened the form picks it. */
     fun save() {
         val f = _state.value
-        val draft = ExerciseDraft(f.name, listOfNotNull(f.primary), f.secondary.filter { it != f.primary }, f.equipment, f.logType, f.duplicatedFrom)
+        val draft = ExerciseDraft(f.name, f.primaries, f.secondary.filter { it !in f.primaries }, f.equipment, f.logType, f.duplicatedFrom)
         if (!ExerciseSearch.validate(draft)) { _state.update { it.copy(invalid = true) }; return }
         viewModelScope.launch {
             _state.update { it.copy(busy = true) }
