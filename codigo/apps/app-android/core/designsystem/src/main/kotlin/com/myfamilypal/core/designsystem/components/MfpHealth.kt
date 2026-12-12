@@ -1,5 +1,6 @@
 package com.myfamilypal.core.designsystem.components
 
+import com.myfamilypal.core.designsystem.theme.mfpLineHeight
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -652,9 +653,9 @@ fun MfpStatGroup(stats: List<MfpStat>, modifier: Modifier = Modifier, columns: I
 private fun StatBox(s: MfpStat, modifier: Modifier) {
     val c = MfpTheme.colors
     Column(modifier.background(if (s.accent) c.accentBg else c.bgSubtle, RoundedCornerShape(12.dp)).padding(12.dp).semantics(mergeDescendants = true) {}) {
-        Text(s.label, color = if (s.accent) c.accentFg else c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium))
-        Text(s.value, color = if (s.accent) c.accentFg else c.textPrimary, modifier = Modifier.padding(top = 2.dp), style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp, lineHeight = 26.4.sp, fontFeatureSettings = "tnum"))
-        s.note?.let { Text(it, color = if (s.accent) c.accentFg else c.textSecondary, modifier = Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium)) }
+        Text(s.label, color = if (s.accent) c.accentFg else c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = mfpLineHeight(15.6f), fontWeight = FontWeight.Medium))
+        Text(s.value, color = if (s.accent) c.accentFg else c.textPrimary, modifier = Modifier.padding(top = 2.dp), style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp, lineHeight = mfpLineHeight(26.4f), fontFeatureSettings = "tnum"))
+        s.note?.let { Text(it, color = if (s.accent) c.accentFg else c.textSecondary, modifier = Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = mfpLineHeight(15.6f), fontWeight = FontWeight.Medium)) }
     }
 }
 

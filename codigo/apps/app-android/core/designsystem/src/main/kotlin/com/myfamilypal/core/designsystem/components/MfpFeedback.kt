@@ -1,5 +1,6 @@
 package com.myfamilypal.core.designsystem.components
 
+import com.myfamilypal.core.designsystem.theme.mfpLineHeight
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.foundation.layout.RowScope
@@ -235,8 +236,8 @@ private fun MfpCheckboxBox(checked: Boolean, enabled: Boolean, error: Boolean = 
 private fun RowScope.CheckboxText(label: String, description: String?, enabled: Boolean, bold: Boolean) {
     val c = MfpTheme.colors
     Column(Modifier.weight(1f)) {
-        Text(label, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = if (bold) FontWeight.Bold else FontWeight.Medium, lineHeight = 21.6.sp), color = if (enabled) c.textPrimary else c.textDisabled)
-        if (description != null) Text(description, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = if (enabled) c.textSecondary else c.textDisabled)
+        Text(label, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = if (bold) FontWeight.Bold else FontWeight.Medium, lineHeight = mfpLineHeight(21.6f)), color = if (enabled) c.textPrimary else c.textDisabled)
+        if (description != null) Text(description, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = mfpLineHeight(18.2f), fontWeight = FontWeight.Normal), color = if (enabled) c.textSecondary else c.textDisabled)
     }
 }
 
@@ -411,7 +412,7 @@ fun MfpField(
         when {
             error != null -> FieldError(error)
             // mfp-field__help: caption 12/1.45 500, 6 below the field (the field gap).
-            help != null -> Text(help, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall.copy(lineHeight = 17.4.sp), color = c.textSecondary)
+            help != null -> Text(help, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall.copy(lineHeight = mfpLineHeight(17.4f)), color = c.textSecondary)
         }
     }
 }
