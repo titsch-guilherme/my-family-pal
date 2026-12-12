@@ -1,7 +1,8 @@
 // Pieces shared by the Objetivos, Progresso and AvaliacaoCorporal screens: icons, the TopBar, the health header
 // (sections, whose data, guardian banners), the member in the URL and the progress chart of a series.
 
-import { Avatar, Banner, Chip, EmptyState, ProgressBar, ProgressChart, TopBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
+import { Avatar, Banner, Chip, DateField, EmptyState, ProgressBar, ProgressChart, TopBar, iconButtonClass, type AvatarTone, type DateFieldProps } from '@mfp/ui';
+import { uiLocale } from '@mfp/web-navigation';
 import { DestinationSectionNav } from '@mfp/web-navigation/react';
 import type { ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
@@ -28,6 +29,37 @@ export const CheckIcon = icon('M5 12.5l4.5 4.5L19 7');
 export const ArchiveIcon = icon('M5 4h14v16H5zM9 9h6M9 13h6M9 17h3');
 export const TrashIcon = icon('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3');
 export const ChevronIcon = icon('M9 6l6 6-6 6');
+export const ReactivateIcon = icon('M4 12a8 8 0 1 0 2.3-5.6M4 4v5h5');
+
+/** The design-system DatePicker field with this module's texts and the UI locale (record: max = today; deadline: min). */
+export function GoalsDateField(props: Omit<DateFieldProps, 'labels' | 'locale'>) {
+  const d = t.datePicker;
+  return (
+    <DateField
+      {...props}
+      locale={uiLocale()}
+      labels={{
+        choose: d.choose,
+        today: d.today,
+        yesterday: d.yesterday,
+        inMonths: (n) => (n === 1 ? d.inOneMonth : d.inMonths(n)),
+        use: d.use,
+        previousMonth: d.previousMonth,
+        nextMonth: d.nextMonth,
+        previousYear: d.previousYear,
+        nextYear: d.nextYear,
+        chooseMonth: d.chooseMonth,
+        typeDate: d.typeDate,
+        calendar: d.calendar,
+        mask: d.mask,
+        invalid: d.invalid,
+        dayToday: d.dayToday,
+        noteMax: d.noteNoFuture,
+        noteMin: d.noteFutureOnly,
+      }}
+    />
+  );
+}
 
 /** The member whose data the screen shows (`?member=`), the viewer by default. */
 export function useMemberParam(household: Household | undefined): [Member | undefined, (memberId: string) => string] {

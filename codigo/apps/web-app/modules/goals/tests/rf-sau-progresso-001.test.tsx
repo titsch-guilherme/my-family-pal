@@ -4,7 +4,7 @@ import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/re
 import { afterEach, describe, expect, it } from 'vitest';
 import { toGoal } from '../src/adapters/outbound/fake-health-gateway.ts';
 import { renderGoals } from './harness.tsx';
-import { click, type } from './steps.ts';
+import { click, pickDate, type } from './steps.ts';
 
 afterEach(cleanup);
 
@@ -30,7 +30,7 @@ describe('RF-SAU-PROGRESSO-001 Registrar progresso em um objetivo', () => {
     await click('Registrar peso');
     const form = await sheet();
     type('Peso', '81');
-    type('Data', '2026-12-11');
+    pickDate('Data', '2026-12-11');
     expect(within(form).getByText('A data não pode ser no futuro.')).toBeTruthy();
     expect((within(form).getByRole('button', { name: 'Salvar registro' }) as HTMLButtonElement).disabled).toBe(true);
     expect(state.entries.length).toBe(count);
@@ -52,7 +52,7 @@ describe('RF-SAU-PROGRESSO-001 Registrar progresso em um objetivo', () => {
     await click('Registrar peso');
     const form = await sheet();
     type('Peso', '82');
-    type('Data', '2026-11-26');
+    pickDate('Data', '2026-11-26');
     fireEvent.click(within(form).getByRole('button', { name: 'Salvar registro' }));
     await waitFor(() => expect(state.entries.some((e) => e.value === 82 && e.date === '2026-11-26')).toBe(true));
     expect(goal(state, 'g-weight').currentValue).toBe(81.4);

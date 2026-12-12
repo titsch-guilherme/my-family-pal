@@ -1,14 +1,14 @@
 // Criar objetivo (RF-SAU-OBJETIVO-002, -007; RF-SAU-PROGRESSO-005) in three steps (type, measure, values) and
 // Editar objetivo (RF-SAU-OBJETIVO-004): title, target and deadline; start value, type and unit do not change.
 
-import { ActionDock, Checkbox, Field, Screen, useSnackbar } from '@mfp/ui';
+import { ActionDock, Checkbox, Field, Screen, addDays, useSnackbar } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
 import { useMemo, useState, type FormEvent } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
 import { entryKey, parseDecimal, type GoalType, type Household, type Member, type ProgressEntry } from '../../../domain/health.ts';
 import { BODY_FAT, BODY_WEIGHT, CATALOG, activeMeasures, groupName, measureById, unitSymbol, type MeasureDef } from '../../../domain/measures.ts';
-import { HealthHeader, HealthTopBar, LoadState, SearchIcon, memberQuery, overlineFor, useMemberParam } from './common.tsx';
+import { GoalsDateField, HealthHeader, HealthTopBar, LoadState, SearchIcon, memberQuery, overlineFor, useMemberParam } from './common.tsx';
 import { formatDate, formatNumber, formatValue, lowerFirst, measureName, measureSubject, skinfoldTitle } from './format.ts';
 import { useCommand, useGoal, useHistory, useHousehold } from './state.ts';
 import { t } from './texts.ts';
@@ -216,7 +216,7 @@ export function GoalCreatePage() {
               error={tried && same ? t.goals.targetMustDiffer : undefined}
               help={startValue !== null && targetValue !== null && !same ? (targetValue < startValue ? t.goals.reduceBy : t.goals.increaseBy)(formatValue(Math.abs(startValue - targetValue), unit, short)) : undefined}
             />
-            <Field label={t.goals.deadline} optionalLabel={t.common.optional} type="date" value={values.deadline} min={uc.today()} onChange={(e) => setValues({ ...values, deadline: e.target.value })} />
+            <GoalsDateField label={t.goals.deadline} optionalLabel={t.common.optional} value={values.deadline ?? ''} today={uc.today()} min={addDays(uc.today(), 1)} shortcuts="deadline" onChange={(next) => setValues({ ...values, deadline: next })} />
             <Field label={t.goals.name} value={title} maxLength={80} onChange={(e) => setValues({ ...values, title: e.target.value })} />
             {previousCount > 0 && measure ? (
               <p className="mfp-text-body-sm mfp-text-secondary" style={{ margin: 0 }}>
@@ -280,7 +280,7 @@ export function GoalEditPage() {
       <div className="mfp-goals-form mfp-goals-opt">
         <Field label={t.goals.startValue} value={formatValue(g.initialValue, g.unit, short)} disabled help={t.goals.startValueLockedHelp} />
         <Field label={t.goals.target} inputMode="decimal" unit={unitSymbol(g.unit)} value={target} onChange={(e) => setEdits({ ...edits, target: e.target.value })} error={tried && same ? t.goals.targetMustDiffer : undefined} />
-        <Field label={t.goals.deadline} optionalLabel={t.common.optional} type="date" value={deadline} onChange={(e) => setEdits({ ...edits, deadline: e.target.value })} />
+        <GoalsDateField label={t.goals.deadline} optionalLabel={t.common.optional} value={deadline ?? ''} today={uc.today()} shortcuts="deadline" onChange={(next) => setEdits({ ...edits, deadline: next })} />
         <Field label={t.goals.name} value={title} maxLength={80} onChange={(e) => setEdits({ ...edits, title: e.target.value })} />
       </div>
     </Screen>

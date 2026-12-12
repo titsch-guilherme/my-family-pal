@@ -473,7 +473,7 @@ export function DateField({
   const submitTyped = () => {
     const iso = parseTypedDate(typed, labels.mask);
     if (!iso) return setTypedError(labels.invalid);
-    if (!inLimits(iso, min, max)) return setTypedError(note ?? labels.invalid);
+    // Out of the limits still fills the field, whose owner shows the error there (README: "com o erro no campo").
     commit(iso);
   };
 

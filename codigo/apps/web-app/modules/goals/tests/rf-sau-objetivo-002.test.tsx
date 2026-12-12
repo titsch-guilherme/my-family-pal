@@ -4,7 +4,7 @@ import { cleanup, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { MARINA, toGoal } from '../src/adapters/outbound/fake-health-gateway.ts';
 import { renderGoals } from './harness.tsx';
-import { click, type } from './steps.ts';
+import { click, pickDate, type } from './steps.ts';
 
 afterEach(cleanup);
 
@@ -19,7 +19,7 @@ describe('RF-SAU-OBJETIVO-002 Criar objetivo', () => {
     await click('Continuar');
     type('Valor de partida', '86');
     type('Alvo', '78');
-    type(/Prazo/, '2027-06-30');
+    pickDate('Prazo', '2027-06-30');
     expect((screen.getByLabelText('Nome do objetivo') as HTMLInputElement).value).toBe('Chegar a 78 kg');
     await click('Criar objetivo');
     await waitFor(() => expect(goalOf(state, 'Chegar a 78 kg' ) && state.goals.some((g) => g.memberId === MARINA)).toBe(true));
@@ -48,7 +48,7 @@ describe('RF-SAU-OBJETIVO-002 Criar objetivo', () => {
     const { state } = await renderGoals('/goals/new', { edit: (s) => (s.viewerMemberId = MARINA) });
     await click(/^Desempenho/, 'radio');
     await click('Continuar');
-    type('O que medir', 'Corrida 5 km');
+    type('Nome do desempenho', 'Corrida 5 km');
     type('Unidade', 'min');
     type('Valor de partida', '36');
     type('Alvo', '28');

@@ -157,7 +157,7 @@ describe('DateField', () => {
     expect(screen.getByRole('grid').getAttribute('aria-label')).toBe('março de 2025');
   });
 
-  it('digitar: máscara do idioma, data inválida e fora do limite dão erro, Enter confirma', () => {
+  it('digitar: máscara do idioma, data inválida dá erro, Enter confirma; fora do limite vai para o campo', () => {
     const spy = vi.fn();
     render(<Harness presentation="popover" max="2026-12-08" initial="2026-12-08" spy={spy} />);
     fireEvent.click(field());
@@ -167,13 +167,15 @@ describe('DateField', () => {
     fireEvent.change(input, { target: { value: '31/02/2026' } });
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(screen.getByRole('alert').textContent).toBe('Informe uma data válida.');
-    fireEvent.change(input, { target: { value: '10/12/2026' } });
-    fireEvent.keyDown(input, { key: 'Enter' });
-    expect(screen.getByRole('alert').textContent).toBe('Datas futuras não podem ser escolhidas.');
     fireEvent.change(input, { target: { value: '03/11/2026' } });
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(spy).toHaveBeenCalledWith('2026-11-03');
     expect(field().textContent).toBe('3 nov 2026');
+    fireEvent.click(field());
+    fireEvent.click(screen.getByRole('button', { name: 'Digitar' }));
+    fireEvent.change(screen.getByPlaceholderText('dd/mm/aaaa'), { target: { value: '10/12/2026' } });
+    fireEvent.keyDown(screen.getByPlaceholderText('dd/mm/aaaa'), { key: 'Enter' });
+    expect(spy).toHaveBeenLastCalledWith('2026-12-10');
   });
 
   it('funções de data', () => {
