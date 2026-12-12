@@ -1,5 +1,6 @@
 // Termos de Uso e Política de Privacidade no primeiro acesso (RF-IDF-AUTH-011). Accepting creates the account
-// with the accepted version; refusing signs out and nothing is created.
+// with the accepted version (or records a newer version for an existing account, C03); refusing signs out and nothing
+// is created.
 import { Banner, BrandLogo, Button, EntryScreen, ListItem, ListItemIcon } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
@@ -45,9 +46,9 @@ export function TermsPage() {
     setBusy(true);
     setFailed(false);
     try {
-      await useCases.acceptTerms();
+      const next = await useCases.acceptTerms();
       await client.invalidateQueries();
-      navigate(routes.family.create(), { replace: true });
+      navigate(next === 'home' ? routes.home.root() : routes.family.create(), { replace: true });
     } catch {
       setFailed(true);
     } finally {

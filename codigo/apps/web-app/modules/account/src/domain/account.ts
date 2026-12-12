@@ -6,6 +6,8 @@ export interface AccountContext {
   readonly userId: string;
   readonly displayName: string;
   readonly family: { readonly familyId: string; readonly name: string; readonly memberId: string } | null;
+  /** Version of the legal texts the account accepted (GetMyContext); an older one asks for a new acceptance. */
+  readonly termsAcceptedVersion?: string | null;
 }
 
 /** Version of the Terms of Use and Privacy Policy accepted when the account is created (PQ-051: texts pending). */
@@ -16,6 +18,13 @@ export const CURRENT_TERMS_VERSION: string = LEGAL.acceptanceVersion;
 export type StartDestination = 'terms' | 'create-family' | 'home';
 
 export const startDestination = (context: AccountContext | null): StartDestination =>
-  context === null ? 'terms' : context.family ? 'home' : 'create-family';
+  context === null || needsNewAcceptance(context) ? 'terms' : afterTerms(context);
+
+/** A newer version of the terms is in force than the one the account accepted (RF-IDF-AUTH-011 C03). */
+export const needsNewAcceptance = (context: AccountContext): boolean =>
+  !!context.termsAcceptedVersion && context.termsAcceptedVersion !== CURRENT_TERMS_VERSION;
+
+/** Where the person goes once the terms in force are accepted. */
+export const afterTerms = (context: AccountContext | null): Exclude<StartDestination, 'terms'> => (context?.family ? 'home' : 'create-family');
 
 export const firstName = (name: string): string => name.trim().split(/\s+/)[0] ?? '';
