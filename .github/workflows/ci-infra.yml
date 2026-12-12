@@ -1,0 +1,172 @@
+# Infrastructure checks (ADR-0009, ADR-0036, 07-devops/ci-cd §3.5). Linux runner.
+# - verify: typecheck, assertion tests, synth of the environment (dev), org and platform apps with placeholder ids;
+#   cdk-nag runs inside the synth of org and platform and fails it on an unacknowledged finding.
+# - diff: `cdk diff` of every app against the live accounts through the OIDC role `mfp-ci-plan` (read only, no user
+#   data), published on the pull request with account ids removed. Runs only once the roles exist
+#   (repository variable MFP_CI_AWS_READY=true) and never for pull requests from forks.
+# - drift (weekly): CloudFormation drift of the deployed stacks.
+name: ci-infra
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-infra-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      infra: ${{ steps.filter.outputs.infra }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: filter
+        name: Paths
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then echo "infra=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          changed=$(git diff --name-only "$BASE" HEAD)
+          if echo "$changed" | grep -qE '^(codigo/infra/|codigo/servicos/servicos-cqrs/|codigo/pacotes/service-kit/|codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/(ci-infra|_cdk-deploy|deploy-[a-z]+)\.yml$|\.github/actions/infra-setup/)'; then
+            echo "infra=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "infra=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  verify:
+    name: verify
+    needs: [changes]
+    if: needs.changes.outputs.infra == 'true' && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/infra-setup
+      - name: Typecheck
+        working-directory: codigo/infra
+        run: pnpm run typecheck
+      - name: Tests
+        working-directory: codigo/infra
+        run: pnpm run test
+      - name: Synth (environment dev, org, platform) with cdk-nag
+        working-directory: codigo/infra
+        run: |
+          npx cdk synth -c env=dev -q -o cdk.out/env-dev
+          npx cdk synth -a "node bin/org.ts" -q -o cdk.out/org
+          npx cdk synth -a "node bin/platform.ts" -q -o cdk.out/platform
+
+  diff:
+    name: diff (${{ matrix.target.name }})
+    needs: [changes]
+    if: >-
+      needs.changes.outputs.infra == 'true' && vars.MFP_CI_AWS_READY == 'true' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - { name: dev, app: 'node bin/env.ts', context: '-c env=dev', stacks: '--all', account: MFP_AWS_ACCOUNT_DEV }
+          - { name: org, app: 'node bin/org.ts', context: '', stacks: '--all', account: MFP_AWS_ACCOUNT_MANAGEMENT }
+          - { name: security, app: 'node bin/platform.ts', context: '', stacks: 'mfp-security-audit', account: MFP_AWS_ACCOUNT_SECURITY }
+          - { name: shared, app: 'node bin/platform.ts', context: '', stacks: 'mfp-shared-dns', account: MFP_AWS_ACCOUNT_SHARED }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/infra-setup
+        with:
+          dotenv: ${{ secrets.MFP_DOTENV }}
+      - id: account
+        name: Account
+        env:
+          DOTENV: ${{ secrets.MFP_DOTENV }}
+        run: echo "id=$(printf '%s\n' "$DOTENV" | sed -n 's/^${{ matrix.target.account }}=//p')" >> "$GITHUB_OUTPUT"
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ steps.account.outputs.id }}:role/mfp-ci-plan
+          aws-region: us-east-1
+          mask-aws-account-id: true
+      - name: cdk diff
+        id: diff
+        working-directory: codigo/infra
+        run: |
+          set -o pipefail
+          npx cdk diff -a "${{ matrix.target.app }}" ${{ matrix.target.context }} ${{ matrix.target.stacks }} --method template --no-color 2>&1 \
+            | sed -E 's/[0-9]{12}/<account>/g; s/(o-|r-|ou-)[a-z0-9-]{4,}/\1<id>/g; s/ssoins-[a-f0-9]{16}/ssoins-<id>/g; s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<email>/g' \
+            | tee diff.txt
+      - name: Publish
+        if: always() && steps.diff.outcome != 'skipped'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          TARGET: ${{ matrix.target.name }}
+        with:
+          script: |
+            const fs = require('node:fs');
+            const text = fs.existsSync('codigo/infra/diff.txt') ? fs.readFileSync('codigo/infra/diff.txt', 'utf8') : '(no diff output)';
+            const marker = `<!-- ci-infra-diff:${process.env.TARGET} -->`;
+            const body = `${marker}\n### cdk diff: ${process.env.TARGET}\n\n<details><summary>Show</summary>\n\n\`\`\`\n${text.slice(-60000)}\n\`\`\`\n</details>`;
+            await core.summary.addRaw(body).write();
+            if (!context.payload.pull_request) return;
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const previous = comments.find((c) => c.body?.startsWith(marker));
+            if (previous) await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+
+  drift:
+    name: drift
+    if: github.event_name == 'schedule' && vars.MFP_CI_AWS_READY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/infra-setup
+        with:
+          dotenv: ${{ secrets.MFP_DOTENV }}
+      - id: account
+        env:
+          DOTENV: ${{ secrets.MFP_DOTENV }}
+        run: echo "id=$(printf '%s\n' "$DOTENV" | sed -n 's/^MFP_AWS_ACCOUNT_DEV=//p')" >> "$GITHUB_OUTPUT"
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ steps.account.outputs.id }}:role/mfp-ci-plan
+          aws-region: us-east-1
+          mask-aws-account-id: true
+      # Only dev while prod has no stacks; prod joins the matrix with its first deploy.
+      - name: cdk drift (dev)
+        working-directory: codigo/infra
+        run: npx cdk drift -c env=dev --all --fail
+
+  resultado:
+    name: resultado
+    if: always()
+    needs: [changes, verify, diff]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report
+        run: |
+          echo "changes: ${{ needs.changes.result }}, verify: ${{ needs.verify.result }}, diff: ${{ needs.diff.result }}"
+          test "${{ needs.changes.result }}" = "success"
+          case "${{ needs.verify.result }}" in success|skipped) ;; *) exit 1 ;; esac
+          case "${{ needs.diff.result }}" in success|skipped) ;; *) exit 1 ;; esac

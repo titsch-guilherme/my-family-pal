@@ -1,0 +1,57 @@
+# Shared setup of the codigo/infra jobs (07-devops/ci-cd §3.5): pinned Node and pnpm, frozen install, the Lambda
+# bundles the environment app points to, and the private values of the organization.
+# The values come from the repository secret MFP_DOTENV (same format as the local `.env`, model in `.env.example`);
+# each one is masked in the logs before the file is written. Without it, synths use placeholder ids.
+name: infra-setup
+description: Node, pnpm, dependencies, service bundles and the .env of codigo/infra
+inputs:
+  dotenv:
+    description: Content of the .env (MFP_DOTENV secret); empty = placeholder ids
+    required: false
+    default: ''
+  bundles:
+    description: Build the service bundles the environment app needs
+    required: false
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      with:
+        package_json_file: codigo/package.json
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: codigo/.nvmrc
+        cache: pnpm
+        cache-dependency-path: codigo/pnpm-lock.yaml
+    - name: Toolchain
+      shell: bash
+      run: |
+        test "$(node --version)" = "v$(cat codigo/.nvmrc)"
+        echo "node $(node --version), pnpm $(pnpm --version)"
+    - name: Install
+      shell: bash
+      working-directory: codigo
+      run: pnpm install --frozen-lockfile
+    - name: Service bundles
+      if: inputs.bundles == 'true'
+      shell: bash
+      working-directory: codigo
+      run: pnpm --filter "./servicos/servicos-cqrs/*/command-side" --filter "./servicos/servicos-cqrs/*/query-side" --if-present run build
+    - name: Private values (.env)
+      if: inputs.dotenv != ''
+      shell: bash
+      env:
+        DOTENV: ${{ inputs.dotenv }}
+      run: |
+        while IFS= read -r line; do
+          value="${line#*=}"
+          if [[ "$line" == *=* && -n "$value" && "$line" != \#* ]]; then echo "::add-mask::$value"; fi
+        done <<< "$DOTENV"
+        printf '%s\n' "$DOTENV" > .env
+    - name: Placeholder ids
+      if: inputs.dotenv == ''
+      shell: bash
+      run: |
+        echo "MFP_PLACEHOLDER_IDS=1" >> "$GITHUB_ENV"
+        echo "MFP_AWS_ACCOUNT_DEV=444444444444" >> "$GITHUB_ENV"

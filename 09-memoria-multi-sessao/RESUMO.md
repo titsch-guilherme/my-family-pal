@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # Resumo do estado do projeto
@@ -102,3 +102,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 30 | 2026-12-11 | EP-22 na integração do módulo 01: telas a atualizar (BKL-007), dados de exemplo (BKL-009), mapa da tela por stack e medidas do protótipo nas specs (BKL-013, 014) | [log](logs/2026-12-11-30-ep-22-na-integracao.md) |
 | 31 | 2026-12-11 | Revisão crítica do EP-22 e travas na auditoria: prova de origem das capturas web, cobertura por cenário e `gate --fechamento`, `pre-voo`, `ligar` e `specs`, telas por plataforma e adiamentos com `DEC`, decisões nas specs, aviso no início da sessão, regras 18 e 19 do `AGENTS.md` (BKL-018 a BKL-028, `DEC-021`) | [log](logs/2026-12-11-31-travas-da-auditoria.md) |
 | 32 | 2026-12-12 | Contas AWS da ADR-0001 criadas pelo console: OUs, `mfp-security`, `mfp-shared` e `mfp-prod`, permission sets `ReadOnly` e `SecurityAudit`, perfis SSO no Mac (DEC-022); billing: Budgets de dev e prod, alerta de anomalia em US$ 5 e permission set `Billing` (DEC-023) | [log](logs/2026-12-12-32-contas-aws-adr-0001.md) |
+| 33 | 2026-12-12 | IaC da organização (apps `org` e `platform` de `codigo/infra`, com `cdk import` do que foi criado à mão, SCP/RCP em estágio `detached`, baseline OIDC por StackSet, trilha, GuardDuty, Access Analyzer, zona apex) e esteira de infraestrutura (`ci-infra`, `deploy-dev`, `deploy-prod`, `deploy-platform`); nada aplicado na AWS ainda | [log](logs/2026-12-12-33-iac-organizacao-e-ci-cd.md) |

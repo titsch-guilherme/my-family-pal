@@ -1,0 +1,54 @@
+// `mfp-shared-dns` (mfp-shared): the apex zone `my-family-pal.com` (07-devops/dominio-e-dns, dominio-e-roteamento.md),
+// the NS records that delegate the environment sub-zones, CAA limited to Amazon's CA, and the role prod uses to write
+// its records in the apex (ADR-0003: prod lives on the apex itself).
+// Creating the zone changes nothing on the Internet: the registrar (GoDaddy) keeps answering until its name servers are
+// switched to the ones of this zone, a separate step that needs the owner's approval (`gddy domain nameserver set`,
+// with `--dry-run` first) and the copy of any record still kept at the registrar.
+import { CfnOutput, Duration, Fn, RemovalPolicy, Stack, Validations, type StackProps } from 'aws-cdk-lib';
+import * as iam from 'aws-cdk-lib/aws-iam';
+import * as route53 from 'aws-cdk-lib/aws-route53';
+import type { Construct } from 'constructs';
+import type { OrgConfig } from '../../envs/_org-schema.ts';
+
+export class SharedDnsStack extends Stack {
+  constructor(scope: Construct, id: string, config: OrgConfig, props: StackProps) {
+    super(scope, id, props);
+    const zone = new route53.PublicHostedZone(this, 'Apex', {
+      zoneName: config.dns.apex,
+      comment: 'My Family Pal apex (prod) and delegations of the environment sub-zones',
+    });
+    zone.applyRemovalPolicy(RemovalPolicy.RETAIN);
+
+    for (const [sub, nameServers] of Object.entries(config.dns.delegations)) {
+      new route53.NsRecord(this, `Delegation-${sub}`, {
+        zone,
+        recordName: sub,
+        values: [...nameServers],
+        ttl: Duration.days(2),
+      });
+    }
+
+    new route53.CaaRecord(this, 'Caa', {
+      zone,
+      values: [
+        { flag: 0, tag: route53.CaaTag.ISSUE, value: 'amazon.com' },
+        { flag: 0, tag: route53.CaaTag.ISSUEWILD, value: 'amazon.com' },
+      ],
+    });
+
+    const writer = new iam.Role(this, 'ProdDnsWriter', {
+      roleName: 'mfp-dns-prod-writer',
+      description: 'Lets the prod account write its records (apex, www, admin, auth) in the apex zone.',
+      assumedBy: new iam.AccountPrincipal(config.accounts.prod),
+      maxSessionDuration: Duration.hours(1),
+    });
+    writer.addToPolicy(
+      new iam.PolicyStatement({ actions: ['route53:ChangeResourceRecordSets', 'route53:ListResourceRecordSets', 'route53:GetHostedZone'], resources: [zone.hostedZoneArn] }),
+    );
+    writer.addToPolicy(new iam.PolicyStatement({ actions: ['route53:GetChange', 'route53:ListHostedZonesByName'], resources: ['*'] }));
+
+    Validations.of(writer).acknowledge({ id: 'AwsSolutions-IAM5', reason: 'route53:GetChange and ListHostedZonesByName have no resource scope.' });
+
+    new CfnOutput(this, 'NameServers', { value: Fn.join(' ', zone.hostedZoneNameServers ?? []) });
+  }
+}

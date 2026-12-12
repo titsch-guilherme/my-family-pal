@@ -7,5 +7,5 @@
     "types": ["node"],
     "exactOptionalPropertyTypes": false
   },
-  "include": ["bin", "envs", "lib", "aspects", "test"]
+  "include": ["bin", "envs", "lib", "aspects", "scripts", "test", "vitest.config.ts"]
 }
