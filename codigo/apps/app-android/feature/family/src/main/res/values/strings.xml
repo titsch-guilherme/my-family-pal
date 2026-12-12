@@ -248,4 +248,11 @@
     <string name="accept_network_body">Check your connection and try again.</string>
 
     <string name="navigation_customize">Customize navigation</string>
+
+    <string name="data_refresh">Refresh</string>
+    <string name="data_refreshing">Refreshing</string>
+    <string name="data_refreshed">Updated</string>
+    <string name="data_offline_showing">Offline, showing data from %1$s</string>
+    <string name="data_offline_pull">Offline. Data is from %1$s</string>
+    <string name="data_offline_action">Offline. Try again when you\'re online</string>
 </resources>

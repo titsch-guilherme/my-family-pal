@@ -248,4 +248,11 @@
     <string name="accept_network_body">Verifique a conexão e tente de novo.</string>
 
     <string name="navigation_customize">Personalizar navegação</string>
+
+    <string name="data_refresh">Atualizar</string>
+    <string name="data_refreshing">Atualizando</string>
+    <string name="data_refreshed">Atualizado</string>
+    <string name="data_offline_showing">Sem conexão, mostrando dados de %1$s</string>
+    <string name="data_offline_pull">Sem conexão. Os dados são de %1$s</string>
+    <string name="data_offline_action">Sem conexão. Tente quando estiver online</string>
 </resources>

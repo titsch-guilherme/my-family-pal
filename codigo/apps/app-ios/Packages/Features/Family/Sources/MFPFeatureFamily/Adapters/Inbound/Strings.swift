@@ -245,4 +245,10 @@ enum T {
     static var acceptNetworkTitle: String { pick("Não foi possível carregar o convite", "Couldn't load the invite") }
     static var acceptNetworkBody: String { pick("Verifique a conexão e tente de novo.", "Check your connection and try again.") }
     static var navigationCustomize: String { pick("Personalizar navegação", "Customize navigation") }
+    static var dataRefresh: String { pick("Atualizar", "Refresh") }
+    static var dataRefreshing: String { pick("Atualizando", "Refreshing") }
+    static var dataRefreshed: String { pick("Atualizado", "Updated") }
+    static func dataOfflineShowing(_ time: String) -> String { pick("Sem conexão, mostrando dados de \(time)", "Offline, showing data from \(time)") }
+    static func dataOfflinePull(_ time: String) -> String { pick("Sem conexão. Os dados são de \(time)", "Offline. Data is from \(time)") }
+    static var dataOfflineAction: String { pick("Sem conexão. Tente quando estiver online", "Offline. Try again when you're online") }
 }
