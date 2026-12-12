@@ -231,10 +231,12 @@ def secao(md: str, titulo_regex: str) -> str:
 
 ID_COMPLETO = re.compile(r"\b((?:RF|RN|FL)-[A-Z]+-[A-Z]+-)(\d{2,3})\b")
 CONTINUA = re.compile(r"\s*(,|;|\ba\b|\baté\b|\be\b|–|—)\s*-?(\d{2,3})\b(?![\d-])")
+# Faixa com o ID completo dos dois lados: `RF-APP-NAV-001 a RF-APP-NAV-010`.
+FAIXA_COMPLETA = re.compile(r"\b((?:RF|RN|FL)-[A-Z]+-[A-Z]+-)(\d{2,3})\s*(?:\ba\b|\baté\b|–|—)\s*\1(\d{2,3})\b")
 
 
 def expandir_ids(texto: str) -> set[str]:
-    """Expande `RF-IDF-AUTH-002 a -007, -009` em todos os IDs citados."""
+    """Expande `RF-IDF-AUTH-002 a -007, -009` (e `RF-IDF-AUTH-002 a RF-IDF-AUTH-007`) em todos os IDs citados."""
     out: set[str] = set()
     for m in ID_COMPLETO.finditer(texto):
         prefixo, num = m.group(1), m.group(2)
@@ -254,6 +256,10 @@ def expandir_ids(texto: str) -> set[str]:
                 out.add(f"{prefixo}{n:0{largura}d}")
             atual = n
             pos = c.end()
+    for m in FAIXA_COMPLETA.finditer(texto):
+        prefixo, ini, fim = m.group(1), m.group(2), m.group(3)
+        for k in range(int(ini), int(fim) + 1):
+            out.add(f"{prefixo}{k:0{len(ini)}d}")
     return out
 
 

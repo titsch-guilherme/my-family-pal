@@ -34,13 +34,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Destino atual destacado | and, ios, web |  |  |  |  |  |
 | C02 Leitor de tela | and, ios, web |  |  |  |  |  |
-| C03 Teclado no navegador | and, ios, web |  |  |  |  |  |
 | C04 Fonte grande | and, ios, web |  |  |  |  |  |
 | C01 Destino atual destacado | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C01 Destino atual destacado | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Leitor de tela | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C02 Leitor de tela | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
 | C04 Fonte grande | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C03 Teclado no navegador | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Teclado no navegador | and | — | N/A — cenário do teclado no navegador (web-app) | — | E2 | passou |
+| C03 Teclado no navegador | ios | — | N/A — cenário do teclado no navegador (web-app) | — | E2 | passou |
 
 ## 2. Execuções
 
@@ -49,6 +51,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-12 | `d7a7c448` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
+| E2 | 2026-12-12 | `14f79b35` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 
 ## 3. RNF verificados junto
 

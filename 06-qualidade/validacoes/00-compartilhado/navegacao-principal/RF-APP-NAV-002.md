@@ -34,11 +34,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Celular em retrato | and, ios, web |  |  |  |  |  |
-| C02 Foldable aberto, tablet ou celular em paisagem | and, ios, web |  |  |  |  |  |
-| C03 Tela larga | and, ios, web |  |  |  |  |  |
-| C04 A largura decide, não o tipo de aparelho | and, ios, web |  |  |  |  |  |
-| C05 Mudar a largura não perde o lugar | and, ios, web |  |  |  |  |  |
 | C01 Celular em retrato | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C01 Celular em retrato | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E1 | passou |
 | C01 Celular em retrato | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
@@ -50,6 +45,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 A largura decide, não o tipo de aparelho | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C04 A largura decide, não o tipo de aparelho | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E1 | passou |
 | C04 A largura decide, não o tipo de aparelho | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Foldable aberto, tablet ou celular em paisagem | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Mudar a largura não perde o lugar | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C05 Mudar a largura não perde o lugar | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C05 Mudar a largura não perde o lugar | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -58,6 +57,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-12 | `d7a7c448` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
+| E2 | 2026-12-12 | `14f79b35` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 
 ## 3. RNF verificados junto
 

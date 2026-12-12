@@ -4,7 +4,7 @@ status: gerado
 rf: RF-APP-DADOS-003
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # RF-APP-DADOS-003 — Sem conexão: a tela continua legível
@@ -17,9 +17,9 @@ Requisito: [RF-APP-DADOS-003](../../../../01-requisitos-funcionais/00-compartilh
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
-| `web-app` | [web-app.md](web-app.md) | a fazer | bloqueada |
+| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
+| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -31,4 +31,4 @@ Sem contrato: os componentes (`app-android`, `app-ios`, `web-app`) são independ
 
 ## Design
 
-Sem tela.
+[DadosEConexao](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, IconButton, ListItem, NavigationRail, ProgressBar, Snackbar, TabBar, TopBar

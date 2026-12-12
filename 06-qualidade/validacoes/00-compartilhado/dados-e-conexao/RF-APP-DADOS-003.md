@@ -31,9 +31,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Abrir sem conexão | and, ios, web |  |  |  |  |  |
-| C02 A conexão volta | and, ios, web |  |  |  |  |  |
-| C03 Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10) | and, ios, web |  |  |  |  |  |
 | C01 Abrir sem conexão | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C01 Abrir sem conexão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E1 | passou |
 | C01 Abrir sem conexão | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E1 | passou |

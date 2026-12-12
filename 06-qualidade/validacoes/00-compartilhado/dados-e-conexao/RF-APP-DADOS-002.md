@@ -34,12 +34,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Puxar para atualizar no celular | and, ios, web |  |  |  |  |  |
-| C02 Puxar no meio da lista não atualiza | and, ios, web |  |  |  |  |  |
-| C03 Leitor de tela | and, ios, web |  |  |  |  |  |
-| C04 Computador (decidido em 2026-12-10, APP-P-09) | and, ios, web |  |  |  |  |  |
-| C05 Puxar sem conexão | and, ios, web |  |  |  |  |  |
-| C06 Tela de tarefa em andamento não tem puxar | and, ios, web |  |  |  |  |  |
 | C01 Puxar para atualizar no celular | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C01 Puxar para atualizar no celular | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E1 | passou |
 | C01 Puxar para atualizar no celular | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E1 | passou |
@@ -52,6 +46,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Puxar sem conexão | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C05 Puxar sem conexão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E1 | passou |
 | C05 Puxar sem conexão | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Leitor de tela | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Puxar no meio da lista não atualiza | and | — | N/A — o gesto é o do sistema (PullToRefreshBox no Android, `.refreshable` no iOS), que só dispara com a lista no topo; o web, que tem o gesto próprio, tem teste | — | E2 | passou |
+| C02 Puxar no meio da lista não atualiza | ios | — | N/A — o gesto é o do sistema (PullToRefreshBox no Android, `.refreshable` no iOS), que só dispara com a lista no topo; o web, que tem o gesto próprio, tem teste | — | E2 | passou |
+| C06 Tela de tarefa em andamento não tem puxar | and | — | N/A — nenhuma tela de tarefa em andamento existe ainda (o treino em andamento é do módulo de Saúde); volta na validação dele | — | E2 | passou |
+| C06 Tela de tarefa em andamento não tem puxar | ios | — | N/A — nenhuma tela de tarefa em andamento existe ainda (o treino em andamento é do módulo de Saúde); volta na validação dele | — | E2 | passou |
+| C06 Tela de tarefa em andamento não tem puxar | web | — | N/A — nenhuma tela de tarefa em andamento existe ainda (o treino em andamento é do módulo de Saúde); volta na validação dele | — | E2 | passou |
 
 ## 2. Execuções
 
@@ -60,6 +60,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-12 | `d7a7c448` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
+| E2 | 2026-12-12 | `14f79b35` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -34,13 +34,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Endereço de cada destino (decidido em 2026-12-10, APP-P-04) | and, web |  |  |  |  |  |
-| C02 Recarregar mantém o lugar | and, web |  |  |  |  |  |
-| C03 Voltar e avançar do navegador | and, web |  |  |  |  |  |
-| C04 Voltar do Android numa tela interna | and, web |  |  |  |  |  |
-| C05 Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02) | and, web |  |  |  |  |  |
 | C01 Endereço de cada destino (decidido em 2026-12-10, APP-P-04) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
 | C05 Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C02 Recarregar mantém o lugar | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Voltar e avançar do navegador | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Voltar do Android numa tela interna | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Endereço de cada destino (decidido em 2026-12-10, APP-P-04) | and | — | N/A — endereços são do web-app | — | E2 | passou |
+| C02 Recarregar mantém o lugar | and | — | N/A — recarregar a página é do web-app | — | E2 | passou |
+| C03 Voltar e avançar do navegador | and | — | N/A — voltar e avançar do navegador são do web-app | — | E2 | passou |
+| C04 Voltar do Android numa tela interna | web | — | N/A — cenário do voltar do Android | — | E2 | passou |
+| C05 Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02) | web | — | N/A — cenário do voltar do Android | — | E2 | passou |
 
 ## 2. Execuções
 
@@ -49,6 +52,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-12 | `d7a7c448` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
+| E2 | 2026-12-12 | `14f79b35` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-APP-NAV-009
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal]
 afeta: [app-android, web-app]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # RF-APP-NAV-009 — Endereços no navegador e "voltar"
@@ -17,8 +17,8 @@ Requisito: [RF-APP-NAV-009](../../../../01-requisitos-funcionais/00-compartilhad
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
-| `web-app` | [web-app.md](web-app.md) | a fazer | bloqueada |
+| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
+| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -30,4 +30,4 @@ Sem contrato: os componentes (`app-android`, `web-app`) são independentes entre
 
 ## Design
 
-Sem tela.
+[NavegacaoPrincipal](../../../../05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/README.md) · componentes do design system: ActionDock, Avatar, Badge, Button, IconButton, ListItem, NavigationRail, SegmentedControl, Sheet, Snackbar, TabBar, TopBar

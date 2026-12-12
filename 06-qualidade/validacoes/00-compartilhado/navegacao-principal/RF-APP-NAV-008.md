@@ -30,11 +30,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Mesmos destinos | and, ios, web |  |  |  |  |  |
-| C02 O conteúdo segue as permissões do módulo | and, ios, web |  |  |  |  |  |
 | C01 Mesmos destinos | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C01 Mesmos destinos | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E1 | passou |
 | C01 Mesmos destinos | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 O conteúdo segue as permissões do módulo | and | — | N/A — o conteúdo de Família para o dependente é do módulo de Família e está validado em RF-IDF-MEMBRO-005 (01-identidade-e-familia) | — | E1 | passou |
+| C02 O conteúdo segue as permissões do módulo | ios | — | N/A — o conteúdo de Família para o dependente é do módulo de Família e está validado em RF-IDF-MEMBRO-005 (01-identidade-e-familia) | — | E1 | passou |
+| C02 O conteúdo segue as permissões do módulo | web | — | N/A — o conteúdo de Família para o dependente é do módulo de Família e está validado em RF-IDF-MEMBRO-005 (01-identidade-e-familia) | — | E1 | passou |
 
 ## 2. Execuções
 

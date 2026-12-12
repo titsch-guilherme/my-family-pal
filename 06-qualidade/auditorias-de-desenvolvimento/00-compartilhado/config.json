@@ -67,6 +67,18 @@
       "decisao": "DEC-032",
       "gatilho": "início do módulo 07-inicio",
       "motivo": "A personalização da ordem da navegação fecha no 00; a escolha dos atalhos do Início (RF-INI-ATALHO-001 a -003), ligada a ela, fica para o 07-inicio. Recomendação seguida com o Guilherme ausente; ele confirma ao voltar (2026-12-12)."
+    },
+    {
+      "rf": "RF-APP-DADOS-005",
+      "telas": [
+        "DadosEConexao"
+      ],
+      "verificacoes": [
+        "dependencia"
+      ],
+      "decisao": "DEC-034",
+      "gatilho": "endpoint de preferências do membro no contrato; C03 com o módulo de Saúde (RN-SAU-EXECUCAO-010)",
+      "motivo": "Enviar a preferência quando a conexão volta e resolver conflito entre aparelhos depende do endpoint de preferências do membro, que ainda não existe."
     }
   ]
 }
