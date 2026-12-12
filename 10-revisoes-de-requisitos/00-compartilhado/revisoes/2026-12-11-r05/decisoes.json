@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-11-r05",
+  "gerado_em": "2026-12-11T22:14:48",
+  "exportado_em": "2026-12-12T03:27:11.071Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "TELA:compartilhado/DadosEConexao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "400ab36feeef790b",
+      "tipo": "TELA",
+      "id": "compartilhado/DadosEConexao",
+      "titulo": "Dados e conexão"
+    },
+    "TELA:compartilhado/NavegacaoPrincipal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0902a098ea10eec5",
+      "tipo": "TELA",
+      "id": "compartilhado/NavegacaoPrincipal",
+      "titulo": "Navegação principal"
+    }
+  }
+}

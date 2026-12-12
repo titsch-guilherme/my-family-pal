@@ -16,7 +16,7 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-11T22:14:48. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-11T22:27:30. Não edite à mão._
 
 ## Prontidão atual (2026-12-11)
 
@@ -34,8 +34,8 @@ Principais bloqueios:
 
 - Telas da capacidade navegacao-principal (não desenhadas) — ausentes (8 RF)
 - Telas da capacidade dados-e-conexao (não desenhadas) — ausentes (3 RF)
-- Tela DadosEConexao — em revisão (2 RF)
-- Tela NavegacaoPrincipal — em revisão (2 RF)
+- Tela DadosEConexao — em revisão; aprovada na revisão, falta mover (2 RF)
+- Tela NavegacaoPrincipal — em revisão; aprovada na revisão, falta mover (2 RF)
 
 ## Auditorias
 
@@ -47,7 +47,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-11-r05](revisoes/2026-12-11-r05/) | 2026-12-11 | — | — | — | — | — |
+| [2026-12-11-r05](revisoes/2026-12-11-r05/) | 2026-12-11 | 2026-12-11 | Guilherme | 2 | 0 | 0 |
 | [2026-12-11-r04](revisoes/2026-12-11-r04/) | 2026-12-11 | 2026-12-11 | Guilherme | 9 | 0 | 0 |
 | [2026-12-10-r03](revisoes/2026-12-10-r03/) | 2026-12-10 | — | — | — | — | — |
 | [2026-12-10-r02](revisoes/2026-12-10-r02/) | 2026-12-10 | 2026-12-10 | Guilherme | 9 | 1 | 0 |
