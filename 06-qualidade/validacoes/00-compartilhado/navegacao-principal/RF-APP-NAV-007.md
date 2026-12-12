@@ -1,0 +1,78 @@
+---
+id: VAL-RF-APP-NAV-007
+status: rascunho
+deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario]
+afeta: [app-android, app-ios, web-app]
+rf: RF-APP-NAV-007
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-11
+---
+
+# Validação — RF-APP-NAV-007 Seções dentro de um destino, com voltar entre seções
+
+Requisito: [RF-APP-NAV-007](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario/README.md#rf-app-nav-007--seções-dentro-de-um-destino-com-voltar-entre-seções) · capacidade `navegacao-principal` · matriz: [RF-APP-NAV-007](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-APP-NAV-007` | `e835391d4258b40f` | — |
+| Cenário | `Seções de Saúde` | `33a6145ce2f01dc3` | — |
+| Cenário | `O membro escolhido acompanha a troca de seção` | `a8ba002a418112b9` | — |
+| Cenário | `Seção lembrada ao voltar ao destino` | `8b1be822f137e55e` | — |
+| Cenário | `Seções na gaveta` | `0bddceef923c40e8` | — |
+| Cenário | `Seções de Alimentação (decidido em 2026-12-10, APP-P-03)` | `f92caf2a7d30387f` | — |
+| Cenário | `Voltar do Android leva à seção anterior` | `3154bc15cdb50537` | — |
+| Cenário | `Voltar do navegador leva à seção anterior` | `5ed18dab879d5235` | — |
+| Cenário | `Na primeira seção aberta, vale o voltar da navegação principal` | `9bc6c8b08bb993b5` | — |
+| Cenário | `Trocar de seção pelo seletor também empilha` | `849ca74a066e51af` | — |
+| RN | `RN-APP-NAV-008` | `8a300cd56f90f6bb` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-APP-NAV-007` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Seções de Saúde | and, ios, web |  |  |  |  |  |
+| C02 O membro escolhido acompanha a troca de seção | and, ios, web |  |  |  |  |  |
+| C03 Seção lembrada ao voltar ao destino | and, ios, web |  |  |  |  |  |
+| C04 Seções na gaveta | and, ios, web |  |  |  |  |  |
+| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03) | and, ios, web |  |  |  |  |  |
+| C06 Voltar do Android leva à seção anterior | and, ios, web |  |  |  |  |  |
+| C07 Voltar do navegador leva à seção anterior | and, ios, web |  |  |  |  |  |
+| C08 Na primeira seção aberta, vale o voltar da navegação principal | and, ios, web |  |  |  |  |  |
+| C09 Trocar de seção pelo seletor também empilha | and, ios, web |  |  |  |  |  |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.

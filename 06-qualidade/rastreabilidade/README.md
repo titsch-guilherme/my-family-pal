@@ -43,16 +43,16 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-APP-NAV-001 | Destinos principais e ordem padrão | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | TabBar, NavigationRail; 3 Familia, 13 InicioDependente | NI |
-| RF-APP-NAV-002 | Forma da navegação pela largura da janela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | 9 FamiliaAdaptativa (`?size=`) | NI |
-| RF-APP-NAV-003 | Trocar de destino sem perder o lugar | apps | — | RNF-USAB-010 | ADR-0028 | n/p | NI |
-| RF-APP-NAV-004 | Destino atual visível e anunciado | apps | — | RNF-USAB-001, RNF-USAB-004, RNF-USAB-005, RNF-USAB-006, RNF-USAB-009 | ADR-0028 | TabBar, NavigationRail (estados) | NI |
-| RF-APP-NAV-005 | Onde a navegação aparece e onde some | apps | — | RNF-USAB-007 | ADR-0028 | 1 Login, 2 CriarFamilia, 4 Convite, 7 PerfilAdulto, 8 Dependente | NI |
-| RF-APP-NAV-006 | Selo de atenção num destino | apps | — | RNF-USAB-006, RNF-USAB-008 | ADR-0028, ADR-0026 | TabBar (variante com selo) | NI |
-| RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | apps | — | RNF-USAB-010 | ADR-0028 | Saúde: TreinosPlano, Objetivos, Progresso (módulo 03) | NI |
-| RF-APP-NAV-008 | Mesma navegação para o dependente | apps | — | — | ADR-0028, ADR-0015 | 13 InicioDependente `familia` | NI |
-| RF-APP-NAV-009 | Endereços no navegador e "voltar" | and, web | — | RNF-I18N-010, RNF-MANUT-015 | ADR-0032 | n/p | NI |
-| RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
+| RF-APP-NAV-001 | Destinos principais e ordem padrão | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | TabBar, NavigationRail; 3 Familia, 13 InicioDependente | EA 0/4 ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-001.md)) |
+| RF-APP-NAV-002 | Forma da navegação pela largura da janela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | 9 FamiliaAdaptativa (`?size=`) | EA 0/5 ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-002.md)) |
+| RF-APP-NAV-003 | Trocar de destino sem perder o lugar | apps | — | RNF-USAB-010 | ADR-0028 | n/p | EA 0/4 ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-003.md)) |
+| RF-APP-NAV-004 | Destino atual visível e anunciado | apps | — | RNF-USAB-001, RNF-USAB-004, RNF-USAB-005, RNF-USAB-006, RNF-USAB-009 | ADR-0028 | TabBar, NavigationRail (estados) | EA 0/4 ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-004.md)) |
+| RF-APP-NAV-005 | Onde a navegação aparece e onde some | apps | — | RNF-USAB-007 | ADR-0028 | 1 Login, 2 CriarFamilia, 4 Convite, 7 PerfilAdulto, 8 Dependente | EA 0/5 ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-005.md)) |
+| RF-APP-NAV-006 | Selo de atenção num destino | apps | — | RNF-USAB-006, RNF-USAB-008 | ADR-0028, ADR-0026 | TabBar (variante com selo) | EA 0/3 ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-006.md)) |
+| RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | apps | — | RNF-USAB-010 | ADR-0028 | Saúde: TreinosPlano, Objetivos, Progresso (módulo 03) | EA 0/9 ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-007.md)) |
+| RF-APP-NAV-008 | Mesma navegação para o dependente | apps | — | — | ADR-0028, ADR-0015 | 13 InicioDependente `familia` | EA 0/2 ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-008.md)) |
+| RF-APP-NAV-009 | Endereços no navegador e "voltar" | and, web | — | RNF-I18N-010, RNF-MANUT-015 | ADR-0032 | n/p | EA 0/5 ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-009.md)) |
+| RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | apps | — | RNF-USAB-010 | ADR-0042 | n/p | EA 0/8 ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-010.md)) |
 | RF-APP-DADOS-001 | Abrir com dados guardados e atualizar sozinho | apps | — | RNF-DISP-007 | ADR-0042 | Telas com dados dos módulos 01, 03 e 07 | NI |
 | RF-APP-DADOS-002 | Puxar para atualizar (e botão "Atualizar" em telas largas) | apps | — | RNF-DISP-007, RNF-USAB-010 | ADR-0042, ADR-0028 | Telas com dados dos módulos 01, 03 e 07 (revisão de design pendente) | NI |
 | RF-APP-DADOS-003 | Sem conexão, a tela continua legível | apps | — | RNF-DISP-007 | ADR-0042 | n/p | NI |
