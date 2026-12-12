@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-12T12:47:57",
+  "atualizado": "2026-12-12T12:49:44",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -822,7 +822,7 @@
     },
     {
       "rodada": "2026-12-12-r06",
-      "gerada_em": "2026-12-12T12:47:56",
+      "gerada_em": "2026-12-12T12:49:43",
       "itens": 51,
       "registrada_em": null
     }

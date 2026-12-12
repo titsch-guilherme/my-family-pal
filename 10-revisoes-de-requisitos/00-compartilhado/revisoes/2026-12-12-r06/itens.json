@@ -1,7 +1,7 @@
 {
   "modulo": "00-compartilhado",
   "rodada": "2026-12-12-r06",
-  "gerado_em": "2026-12-12T12:47:56",
+  "gerado_em": "2026-12-12T12:49:43",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -247,7 +247,7 @@
       "tipo": "TELA",
       "id": "compartilhado/NavegacaoPrincipal",
       "titulo": "Navegação principal",
-      "hash": "176acd9bada90d5f",
+      "hash": "187cde7f9da6a663",
       "status_doc": "aprovado",
       "resolvido": ""
     },

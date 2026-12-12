@@ -47,7 +47,7 @@
           <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
         </a>
         <sc-if value="{{t.sections}}">
-          <div class="nav-sections" role="list" aria-label="Seções de saúde">
+          <div class="nav-sections" role="list" aria-label="{{sectionsLabel}}">
             <sc-for list="{{t.sections}}" as="s"><a href="#" role="listitem" aria-current="{{s.current}}">{{s.label}}</a></sc-for>
           </div>
         </sc-if>
@@ -130,13 +130,13 @@
       <sc-if value="{{isOther}}">
       <main class="mfp-screen__body proto-shell__body"><div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-3)">
         <sc-if value="{{isSections}}">
-          <div class="mfp-segmented" role="tablist" aria-label="Seções de saúde">
+          <div class="mfp-segmented" role="tablist" aria-label="{{sectionsLabel}}">
             <sc-for list="{{sections}}" as="s"><button type="button" class="mfp-segmented__item" role="tab" aria-selected="{{s.current}}" aria-pressed="{{s.current}}">{{s.label}}</button></sc-for>
           </div>
-          <ul class="mfp-list" aria-label="Treinos do plano">
+          <ul class="mfp-list" aria-label="{{sectionsListLabel}}">
             <sc-for list="{{workouts}}" as="w">
               <li><a class="mfp-list-item" href="#">
-                <span class="mfp-list-item__leading"><span class="mfp-list-item__icon mfp-list-item__icon--saude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"></path></svg></span></span>
+                <span class="mfp-list-item__leading"><span class="{{sectionsIconClass}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sectionsIcon}}"></path></svg></span></span>
                 <span class="mfp-list-item__content"><span class="mfp-list-item__title">{{w.name}}</span><span class="mfp-list-item__meta">{{w.meta}}</span></span>
               </a></li>
             </sc-for>
@@ -273,6 +273,7 @@ class Component extends DCLogic {
       ['padrao', 'Cinco destinos na ordem padrão (Família ativa)'],
       ['selo', 'Selo de atenção em Família (1 convite falhou)'],
       ['secoes', 'Saúde com seções (Treinos · Objetivos · Medidas)'],
+      ['secoesAlimentacao', 'Alimentação com seções (Cardápio · Receitas · Alimentos)'],
       ['telaInterna', 'Tela interna (perfil da Marina, visto pelo administrador)'],
       ['comMais', 'Mais de cinco destinos: barra com "Mais" (exemplo futuro)'],
       ['maisAberto', '"Mais" aberto, com Personalizar navegação'],
@@ -308,7 +309,9 @@ class Component extends DCLogic {
     const reordered = state === 'personalizarAlterada';
     const base = reordered ? ['home', 'ai', 'food', 'health', 'family'] : ['home', 'food', 'health', 'ai', 'family'];
     const ids = withMore ? base.concat(['calendar', 'tasks']) : base;
-    const currentId = state === 'secoes' ? 'health' : (withMore ? 'tasks' : 'family');
+    const isFoodSections = state === 'secoesAlimentacao';
+    // RF-APP-NAV-010: "o membro abriu Calendário pelo 'Mais'"
+    const currentId = state === 'secoes' ? 'health' : (isFoodSections ? 'food' : (withMore ? 'calendar' : 'family'));
     // Família como no 01: o convite da Ana expirou, então o selo aparece sempre que a lista de Família do administrador
     // aparece (DEC-036); nas outras telas de exemplo, a Família ainda não foi aberta.
     const badgeOn = state === 'selo' || state === 'padrao';
@@ -319,9 +322,9 @@ class Component extends DCLogic {
       badgeText: badgeOn && id === 'family' ? '1 convite falhou' : '',
       sections: ''
     }));
-    const sectionDefs = [['workouts', 'Treinos'], ['goals', 'Objetivos'], ['measurements', 'Medidas']];
+    const sectionDefs = isFoodSections ? [['menu', 'Cardápio'], ['recipes', 'Receitas'], ['foods', 'Alimentos']] : [['workouts', 'Treinos'], ['goals', 'Objetivos'], ['measurements', 'Medidas']];
     const sections = sectionDefs.map(([id, label], i) => ({ id, label, current: i === 0 ? 'true' : 'false' }));
-    const drawerTabs = tabs.map((t) => (t.id === 'health' && state === 'secoes'
+    const drawerTabs = tabs.map((t) => ((t.id === 'health' && state === 'secoes') || (t.id === 'food' && isFoodSections)
       ? { ...t, sections: sections.map((s) => ({ ...s, current: s.current === 'true' ? 'page' : 'false' })) }
       : t));
     const over = tabs.length > 5;
@@ -332,7 +335,7 @@ class Component extends DCLogic {
 
     const isCustomize = ['personalizar', 'personalizarAlterada', 'restaurar'].includes(state);
     const isInternal = state === 'telaInterna';
-    const isSections = state === 'secoes';
+    const isSections = state === 'secoes' || state === 'secoesAlimentacao';
     const isPrefs = state === 'perfilPreferencias';
     const isDependent = state === 'dependente';
     const isFamily = !isCustomize && !isInternal && !isSections && !withMore && !isPrefs;
@@ -357,11 +360,12 @@ class Component extends DCLogic {
       { init: 'A', avatar: av(2), name: 'Ana', meta: 'Convite expirado · gere um novo', ...wait },
       { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade · gerenciado por você', ...kid }
     ];
-    // A Lia com conta vinculada vê a lista como um membro (Familia, estado membro): sem ações de administrador
+    // RF-APP-NAV-008 / RF-IDF-MEMBRO-005: a Lia vê só os nomes dos membros e nenhuma ação de família
+    const plain = { badge: '', chip: '' };
     const dependentMembers = [
-      { init: 'L', avatar: av(4), name: 'Lia (você)', meta: 'Menor de idade', ...kid },
-      { init: 'G', avatar: av(1), name: 'Guilherme', meta: 'Conta Google · Administrador', ...ok },
-      { init: 'M', avatar: av(2), name: 'Marina', meta: 'Conta Google · Membro', ...ok }
+      { init: 'L', avatar: av(4), name: 'Lia (você)', meta: '', ...plain },
+      { init: 'G', avatar: av(1), name: 'Guilherme', meta: '', ...plain },
+      { init: 'M', avatar: av(2), name: 'Marina', meta: '', ...plain }
     ];
     // Perfis como no protótipo PerfilAdulto (01): adminVeMembro e proprioUltimoAdmin
     const B = (variant, label) => ({ cls: 'mfp-button ' + variant + ' mfp-button--block', label });
@@ -375,17 +379,22 @@ class Component extends DCLogic {
           actions: [B('mfp-button--secondary', 'Tornar administrador'), B('mfp-button--danger', 'Remover da família')],
           privacy: 'Os adultos da família veem e editam as informações uns dos outros, inclusive medidas. Perfis de dependentes ficam com os responsáveis.' };
     const members = isDependent ? dependentMembers : adultMembers;
-    const workouts = [
+    const meals = [
+      { name: 'Segunda · Almoço', meta: 'Arroz, feijão, frango grelhado e salada' },
+      { name: 'Segunda · Jantar', meta: 'Sopa de legumes' },
+      { name: 'Terça · Almoço', meta: 'Macarrão com carne moída' }
+    ];
+    const workoutList = [
       { name: 'Treino A · Superiores', meta: 'Segunda e quinta · 45 min' },
       { name: 'Treino B · Inferiores', meta: 'Terça e sexta · 50 min' },
       { name: 'Caminhada leve', meta: 'Quarta · 30 min' }
     ];
 
     let title = 'Família', overline = 'Família de Guilherme';
-    if (isSections) { title = 'Saúde'; overline = ''; }
+    if (isSections) { title = isFoodSections ? 'Alimentação' : 'Saúde'; overline = ''; }
     if (isInternal) { title = 'Marina'; overline = ''; }
     if (isCustomize) { title = 'Personalizar navegação'; overline = ''; }
-    if (withMore) { title = 'Tarefas'; overline = 'Destino futuro (exemplo)'; }
+    if (withMore) { title = 'Calendário'; overline = 'Destino futuro (exemplo)'; }
     if (isPrefs) { title = 'Seu perfil'; overline = ''; }
     if (isDependent) { overline = 'Família de Guilherme'; }
 
@@ -397,6 +406,10 @@ class Component extends DCLogic {
       topBarClass: (isInternal || isCustomize || isPrefs) ? 'mfp-top-bar' : 'mfp-top-bar mfp-top-bar--large',
       hasBack: isInternal || isCustomize || isPrefs,
       title, overline,
+      sectionsLabel: isFoodSections ? 'Seções de alimentação' : 'Seções de saúde',
+      sectionsListLabel: isFoodSections ? 'Cardápio da semana' : 'Treinos do plano',
+      sectionsIconClass: 'mfp-list-item__icon mfp-list-item__icon--' + (isFoodSections ? 'alimentacao' : 'saude'),
+      sectionsIcon: isFoodSections ? icons.food : icons.health,
       isFamily, isSections, isCustomize,
       isProfile: isInternal || isPrefs, profile,
       isOther: !isFamily && !isInternal && !isPrefs,
@@ -407,7 +420,7 @@ class Component extends DCLogic {
       isDefaultOrder: !reordered,
       showTabBar,
       railTabs: tabs, drawerTabs, barTabs, moreTabs,
-      sections, workouts, members, order: orderRows
+      sections, workouts: isFoodSections ? meals : workoutList, members, order: orderRows
     };
   }
 }
