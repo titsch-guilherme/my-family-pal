@@ -171,7 +171,8 @@
         "RF-SAU-TREINO-002",
         "RF-SAU-TREINO-004",
         "RF-SAU-TREINO-005",
-        "RF-SAU-TREINO-006"
+        "RF-SAU-TREINO-006",
+        "RF-APP-NAV-007"
       ],
       "criterios": [],
       "descricao": "Plano: visão geral dos dias",
@@ -886,6 +887,28 @@
       "como_chegar": "Saúde → ExecucaoTreino, estado \"adicionarNaHora\" do protótipo: Adicionar exercício depois deste: folha com busca"
     },
     {
+      "id": "execucao-treino-trocar-busca",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBusca",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [],
+      "descricao": "Trocar só hoje: buscar outro exercício na própria folha",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=trocarBusca",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"trocarBusca\" do protótipo: Trocar só hoje: buscar outro exercício na própria folha"
+    },
+    {
       "id": "resumo-treino-resumo",
       "tela": "ResumoTreino",
       "estado": "resumo",
@@ -1030,7 +1053,7 @@
         "RF-SAU-EXECUCAO-008"
       ],
       "criterios": [],
-      "descricao": "Treino livre: salvar como treino novo (RN-SAU-EXECUCAO-006)",
+      "descricao": "Treino livre: salvar como treino novo, com o nome (RN-SAU-EXECUCAO-006)",
       "plataformas": [
         "web",
         "and",
@@ -1042,7 +1065,7 @@
           "compact"
         ]
       },
-      "como_chegar": "Saúde → ResumoTreino, estado \"livre\" do protótipo: Treino livre: salvar como treino novo (RN-SAU-EXECUCAO-006)"
+      "como_chegar": "Saúde → ResumoTreino, estado \"livre\" do protótipo: Treino livre: salvar como treino novo, com o nome (RN-SAU-EXECUCAO-006)"
     },
     {
       "id": "objetivos-lista",

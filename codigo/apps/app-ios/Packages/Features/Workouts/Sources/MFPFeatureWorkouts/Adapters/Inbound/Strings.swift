@@ -269,6 +269,7 @@ enum T {
     static func sessionEditSetN(_ n: Int) -> String { pick("Corrigir série \(n)", "Fix set \(n)") }
     static var sessionSwapToday: String { pick("Trocar só hoje", "Swap for today only") }
     static var sessionSwapTodayHelp: String { pick("O treino não muda, a menos que você escolha ao salvar", "The workout doesn't change unless you choose to when saving") }
+    static var sessionSwapSheetHelp: String { pick("O treino não muda, a menos que você escolha ao salvar. As séries e repetições ficam. A carga alvo fica em branco quando o equipamento muda.", "The workout doesn't change unless you choose to when saving. Sets and reps stay the same. The target weight is cleared when the equipment changes.") }
     static var sessionAddAfter: String { pick("Adicionar exercício depois deste", "Add exercise after this one") }
     static func sessionAddAfterHelp(_ name: String) -> String { pick("Entra depois de \(name), com 3 séries. O treino não muda, a menos que você escolha ao salvar.", "It goes after \(name), with 3 sets. The workout doesn't change unless you choose to when saving.") }
     static var sessionSkipExercise: String { pick("Pular exercício", "Skip exercise") }

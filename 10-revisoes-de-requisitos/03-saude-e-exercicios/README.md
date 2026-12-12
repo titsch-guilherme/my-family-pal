@@ -16,23 +16,32 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-12T10:47:12. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-12T13:26:41. Não edite à mão._
 
 ## Prontidão atual (2026-12-12)
 
-**47 de 47 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**1 de 47 RFs prontos para desenvolvimento (2.1%)**; 9 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 47 | 47 | 0 |
 | Pergunta em aberto | 25 | 6 | 0 |
 | ADR | 8 | 8 | 0 |
-| Componente | 25 | 25 | 0 |
-| Tela | 7 | 7 | 0 |
+| Componente | 25 | 23 | 0 |
+| Tela | 7 | 0 | 0 |
 | Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
+- Componente NavigationRail — alterado depois da aprovação (46 RF)
+- Componente Sheet — alterado depois da aprovação (40 RF)
+- Tela TreinosPlano — alterada depois da aprovação (15 RF)
+- Tela ExecucaoTreino — alterada depois da aprovação (9 RF)
+- Tela BibliotecaExercicios — alterada depois da aprovação (8 RF)
+- Tela Progresso — alterada depois da aprovação (8 RF)
+- Tela Objetivos — alterada depois da aprovação (6 RF)
+- Tela ResumoTreino — alterada depois da aprovação (5 RF)
+- Tela AvaliacaoCorporal — alterada depois da aprovação (2 RF)
 
 ## Auditorias
 
@@ -47,6 +56,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-12-r11](revisoes/2026-12-12-r11/) | 2026-12-12 | — | — | — | — | — |
 | [2026-12-12-r10](revisoes/2026-12-12-r10/) | 2026-12-12 | 2026-12-12 | Guilherme | 5 | 0 | 0 |
 | [2026-12-12-r09](revisoes/2026-12-12-r09/) | 2026-12-12 | 2026-12-12 | Guilherme | 9 | 0 | 0 |
 | [2026-12-11-r08](revisoes/2026-12-11-r08/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |
