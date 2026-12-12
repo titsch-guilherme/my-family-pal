@@ -41,7 +41,8 @@ Na `config.json` do módulo, além de `suites`, `aderencia_minima` e `excecoes_a
 - `telas_por_plataforma`: `[{"tela", "plataformas": ["web"|"and"|"ios"], "decisao": "DEC-NNN", "motivo"}]`: a tela só
   existe nessas plataformas; a auditoria não cobra captura nas outras (ex.: página da landing aberta no celular).
 - `adiamentos`: `[{"rf", "telas": [...], "verificacoes": ["visual", "design", ...], "decisao": "DEC-NNN", "gatilho",
-  "motivo"}]`: essas verificações do RF ficam `adiadas` até o gatilho; o RF aparece como "completo com adiamento".
+  "motivo"}]`: essas verificações do RF ficam `adiadas` até o gatilho; o RF aparece como "adiado (DEC-NNN)", que não
+  conta como completo nem como parcial e não bloqueia o gate.
 As duas só valem com a `DEC-NNN` no registro de decisões de implementação; sem ela, a entrada é ignorada e o gate bloqueia.
 
 `testes --executar` roda as suítes da `config.json` do módulo que existem nesta máquina e grava o
@@ -671,11 +672,12 @@ def coletar(mod: str) -> dict:
             "erros_registro": erros, "avisos_registro": avisos, "testes": exec_rf, "capturas": [c["arquivo"] for c in caps],
             "design": [x["arquivo"] for x in sorted(comps_d, key=lambda x: x["aderencia"])],
             "cenarios": cens, "checks": checks, "sem_linha": sem_linha, "adiamento": adiamento,
-            "veredito": "completo" if veredito == OK else ("não iniciado" if st_teste == "não iniciado" and not n_exec else "parcial"),
+            "veredito": ("adiado" if adiamento else "completo") if veredito == OK
+                        else ("não iniciado" if st_teste == "não iniciado" and not n_exec else "parcial"),
         })
     resumo = {
         "total": len(rfs), "completos": sum(1 for r in rfs if r["veredito"] == "completo"),
-        "adiados": sum(1 for r in rfs if r["veredito"] == "completo" and r["adiamento"]),
+        "adiados": sum(1 for r in rfs if r["veredito"] == "adiado"),
         "parciais": sum(1 for r in rfs if r["veredito"] == "parcial"),
         "nao_iniciados": sum(1 for r in rfs if r["veredito"] == "não iniciado"),
         "cenarios": sum(len(r["cenarios"]) for r in rfs),
@@ -714,7 +716,7 @@ td.c{text-align:center}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%}
 .dot.ok{background:var(--ok)}.dot.aviso{background:var(--warn)}.dot.falha{background:var(--fail)}.dot.na{background:var(--line)}.dot.adiado{background:#c58a00}
 .ver{font-weight:700;border-radius:999px;padding:2px 10px;font-size:12.5px;white-space:nowrap}
-.ver.completo{background:var(--ok-soft);color:var(--ok)}.ver.parcial{background:var(--warn-soft);color:var(--warn)}.ver.nao{background:var(--fail-soft);color:var(--fail)}
+.ver.completo{background:var(--ok-soft);color:var(--ok)}.ver.parcial{background:var(--warn-soft);color:var(--warn)}.ver.nao{background:var(--fail-soft);color:var(--fail)}.ver.adiado{background:#f3ead7;color:#8a6a1f}
 details.rf{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:10px 0;padding:0}
 details.rf>summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;list-style:none}
 details.rf>summary::-webkit-details-marker{display:none}
@@ -801,13 +803,13 @@ def dot(st: str) -> str:
 
 def rotulo_ver(r: dict) -> str:
     """Veredito como aparece no relatório: o adiamento fica à vista, com a decisão."""
-    if r["veredito"] == "completo" and r.get("adiamento"):
-        return f'completo com adiamento ({r["adiamento"]["decisao"]})'
+    if r["veredito"] == "adiado":
+        return f'adiado ({r["adiamento"]["decisao"]})'
     return r["veredito"]
 
 
 def classe_ver(v: str) -> str:
-    return {"completo": "completo", "parcial": "parcial"}.get(v, "nao")
+    return {"completo": "completo", "parcial": "parcial", "adiado": "adiado"}.get(v, "nao")
 
 
 def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
@@ -854,8 +856,8 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
     tot_t = {"passou": sum(s["passou"] for s in d["suites"]), "falhou": sum(s["falhou"] for s in d["suites"]),
              "pulou": sum(s["pulou"] for s in d["suites"])}
     out.append('<div class="kpis">'
-               f'<div class="kpi"><b>{res["completos"]}/{res["total"]}</b><span>RFs com desenvolvimento completo'
-               + (f' ({res["adiados"]} com adiamento registrado)' if res.get("adiados") else '') + '</span></div>'
+               f'<div class="kpi"><b>{res["completos"]}/{res["total"]}</b><span>RFs com desenvolvimento completo</span></div>'
+               + (f'<div class="kpi"><b>{res["adiados"]}</b><span>RFs adiados com decisão registrada</span></div>' if res.get("adiados") else '') +
                f'<div class="kpi"><b>{res["parciais"]}</b><span>RFs parciais</span></div>'
                f'<div class="kpi"><b>{res["nao_iniciados"]}</b><span>RFs não iniciados</span></div>'
                f'<div class="kpi"><b>{res["cenarios_ok"]}/{res["cenarios"]}</b><span>cenários Gherkin com teste passando em todas as plataformas</span></div>'
@@ -891,7 +893,9 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
     # --- RFs e histórias
     out.append('<section class="aba" id="rfs"><div class="filtros"><input id="q" placeholder="Filtrar por ID, título, tela, teste…">'
                '<button class="on" data-v="todos">Todos</button><button data-v="completo">Completos</button>'
-               '<button data-v="parcial">Parciais</button><button data-v="não iniciado">Não iniciados</button></div>')
+               '<button data-v="parcial">Parciais</button>'
+               + ('<button data-v="adiado">Adiados</button>' if res.get("adiados") else '')
+               + '<button data-v="não iniciado">Não iniciados</button></div>')
     cap_atual = None
     for r in d["rfs"]:
         if r["capacidade"] != cap_atual:
@@ -1024,7 +1028,8 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
                f'<li><b>Design</b>: cada captura tem aderência ao protótipo aprovado de pelo menos {ader["limiar"]:.0%} '
                '(só regiões com conteúdo: 50% estrutura, 30% layout, 20% cor) e nenhuma divergência localizada.</li></ol>'
                '<p>Verde: ok · amarelo: parcial · vermelho: falta · cinza: não se aplica · ocre: adiado. “Não iniciado”: sem registro e sem teste executado.</p>'
-               '<p><b>Completo com adiamento (DEC-NNN)</b>: o responsável adiou uma verificação do RF até um gatilho (por exemplo, a tela depende de outro módulo). '
+               '<p><b>Adiado (DEC-NNN)</b>: o responsável adiou uma verificação do RF até um gatilho (por exemplo, a tela depende de outro módulo) e todo o resto está provado. '
+               'O RF não conta como completo nem como parcial e não bloqueia o gate. '
                'O adiamento fica na <code>config.json</code> do módulo (<code>adiamentos</code>) e só vale com a decisão registrada. '
                '<code>telas_por_plataforma</code> diz em que plataformas uma tela existe; nas outras a captura não é cobrada.</p>'
                '<p>As capturas vêm do roteiro versionado (<code>roteiro-de-captura.json</code>) e do manifesto (<code>capturas.json</code>), '
@@ -1037,7 +1042,8 @@ def atualizar_readme(mod: str, d: dict, html_p: str) -> None:
     p = f"{pasta_mod(mod)}/README.md"
     hist = ler_json(f"{pasta_mod(mod)}/historico.json", [])
     hist = [h for h in hist if h["data"] != hoje()] + [{
-        "data": hoje(), "sha": d["sha"], "completos": d["resumo"]["completos"], "total": d["resumo"]["total"],
+        "data": hoje(), "sha": d["sha"], "completos": d["resumo"]["completos"], "adiados": d["resumo"].get("adiados", 0),
+        "total": d["resumo"]["total"],
         "cenarios_ok": d["resumo"]["cenarios_ok"], "cenarios": d["resumo"]["cenarios"], "capturas": len(d["capturas"]),
         "relatorio": os.path.basename(html_p)}]
     gravar_json(f"{pasta_mod(mod)}/historico.json", hist)
@@ -1046,7 +1052,7 @@ def atualizar_readme(mod: str, d: dict, html_p: str) -> None:
               f"Gerado por `auditoria_dev.py auditar {mod}` (não edite à mão). Processo e critérios: [`{PASTA}`](../README.md).", "",
               "| Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |", "|---|---|---|---|---|---|"]
     for h in sorted(hist, key=lambda x: x["data"], reverse=True):
-        linhas.append(f"| {h['data']} | `{h['sha']}` | {h['completos']}/{h['total']} | {h['cenarios_ok']}/{h['cenarios']} | {h['capturas']} | "
+        linhas.append(f"| {h['data']} | `{h['sha']}` | {h['completos']}/{h['total']}{f" (+{h['adiados']} adiado)" if h.get('adiados') else ''} | {h['cenarios_ok']}/{h['cenarios']} | {h['capturas']} | "
                       f"[{h['relatorio']}]({h['relatorio']}) |")
     linhas += ["", "Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), "
                "`historico.json`. Mídias e XML de testes ficam em `_local/` (fora do git; ADR-0043).", ""]
@@ -1057,7 +1063,7 @@ def o_que_falta(d: dict) -> list[str]:
     """Uma linha por verificação que impede um RF de estar completo (e os adiamentos, à parte)."""
     out = []
     for r in d["rfs"]:
-        if r["veredito"] == "completo":
+        if r["veredito"] in ("completo", "adiado"):
             continue
         for c in r["checks"]:
             if c["status"] in (AVISO, FALHA):
@@ -1074,8 +1080,8 @@ def imprimir_o_que_falta(d: dict) -> None:
         for f in falta:
             print(f"    - {f[:260]}")
     for r in d["rfs"]:
-        if r["veredito"] == "completo" and r.get("adiamento"):
-            print(f"  ~ {r['id']}: completo com adiamento ({r['adiamento']['decisao']}; retoma em: {r['adiamento']['gatilho']})")
+        if r["veredito"] == "adiado":
+            print(f"  ~ {r['id']}: adiado ({r['adiamento']['decisao']}; retoma em: {r['adiamento']['gatilho']})")
 
 
 def cmd_auditar(a) -> None:
@@ -1093,7 +1099,7 @@ def cmd_auditar(a) -> None:
     atualizar_readme(mod, d, html_p)
     res = d["resumo"]
     print(f"Auditoria de desenvolvimento — {mod} ({d['sha']})")
-    print(f"  RFs completos: {res['completos']}/{res['total']}" + (f" ({res['adiados']} com adiamento)" if res.get("adiados") else "")
+    print(f"  RFs completos: {res['completos']}/{res['total']}" + (f" · adiados com decisão: {res['adiados']}" if res.get("adiados") else "")
           + f" · parciais: {res['parciais']} · não iniciados: {res['nao_iniciados']}")
     print(f"  Cenários com teste passando em todas as plataformas: {res['cenarios_ok']}/{res['cenarios']}")
     ad = d["aderencia"]
@@ -1277,8 +1283,8 @@ def cmd_gate(a) -> None:
         for f in o_que_falta(d):
             bloqueios.append(f"fechamento — {f[:260]}")
         for r in d["rfs"]:
-            if r["veredito"] == "completo" and r.get("adiamento"):
-                avisos.append(f"{r['id']}: completo com adiamento ({r['adiamento']['decisao']}; retoma em: {r['adiamento']['gatilho']})")
+            if r["veredito"] == "adiado":
+                avisos.append(f"{r['id']}: adiado ({r['adiamento']['decisao']}; retoma em: {r['adiamento']['gatilho']})")
     bloqueios = list(dict.fromkeys(bloqueios))
     rs = d["resumo"]
     res = {"modulo": mod, "sha": head, "base": a.base, "data": agora(), "fechamento": bool(a.fechamento),
@@ -1288,8 +1294,8 @@ def cmd_gate(a) -> None:
     gravar_json(f"{pasta_mod(mod)}/{LOCAL}/gate.json", res)
     print(f"Portão G0 (auditoria de desenvolvimento{', fechamento do módulo' if a.fechamento else ''}) — {mod} @ {head} contra {a.base}")
     print(f"  módulo: {rs['completos']} de {rs['total']} RFs completos"
-          + (f" ({rs['adiados']} com adiamento)" if rs.get("adiados") else "")
-          + ("" if rs["completos"] == rs["total"] or a.fechamento else
+          + (f", {rs['adiados']} adiado(s) com decisão" if rs.get("adiados") else "")
+          + ("" if rs["completos"] + rs.get("adiados", 0) == rs["total"] or a.fechamento else
              f"; o gate do PR não exige o módulo completo: rode `gate {mod} --fechamento` antes de levá-lo à base"))
     print(f"  componentes afetados: {', '.join(afetados) or 'nenhum'}")
     print(f"  RFs tocados ({len(tocados)}): {', '.join(tocados) or 'nenhum'}")
@@ -1404,6 +1410,8 @@ def cmd_pre_voo(a) -> None:
         fontes = [hist] + [rr.ler(t["caminho"]) for t in r["telas"] if t.get("caminho")]
         for txt in fontes:
             outros |= {m for m in re.findall(r"\b(?:RF|RN)-([A-Z]+)-[A-Z]+-\d{3}", txt) if m not in (sigla, "APP")}
+        if regras["adiamentos"].get(rid):
+            outros = set()      # já decidido: o adiamento está na config.json, com a DEC
         if outros and telas:
             grupos["outro_modulo"].append(f"{rid}: cita regras ou requisitos de {', '.join(sorted(outros))} "
                                           f"(telas: {', '.join(telas)}); se a tela só fecha com esse módulo, registre um adiamento")
@@ -1435,7 +1443,7 @@ def cmd_pre_voo(a) -> None:
           f"`python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py auditar {mod}`")
     print(f"\n{decidir} item(ns) para decidir e {conferir} texto(s) para conferir antes do código. Leve as decisões ao responsável num lote só,"
           "\ncom uma recomendação por item; cada decisão vira DEC-NNN no mesmo turno (AGENTS.md, seção 7, regra 16).")
-    if a.estrito and total:
+    if a.estrito and decidir:
         sys.exit(1)
 
 
