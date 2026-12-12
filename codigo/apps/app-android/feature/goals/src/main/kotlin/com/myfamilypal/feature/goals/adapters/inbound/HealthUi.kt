@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.Alignment
@@ -369,7 +370,15 @@ internal fun SearchBox(value: String, onValueChange: (String) -> Unit, label: St
 /** A text button aligned to the start (.mfp-button--text --sm with align-self: flex-start). */
 @Composable
 internal fun StartTextButton(text: String, onClick: () -> Unit, small: Boolean = true) {
-    Box(Modifier.fillMaxWidth()) {
+    // mfp-button--sm takes 40 in the flow; its 48 touch area overflows (CSS ::before inset -4).
+    val flow = if (small) 40.dp else 48.dp
+    Box(
+        Modifier.fillMaxWidth().layout { measurable, constraints ->
+            val p = measurable.measure(constraints.copy(minHeight = 0))
+            val h = flow.roundToPx()
+            layout(p.width, h) { p.place(0, (h - p.height) / 2) }
+        },
+    ) {
         MfpButton(text, onClick, style = MfpButtonStyle.Text, size = if (small) MfpButtonSize.Small else MfpButtonSize.Medium)
     }
 }
