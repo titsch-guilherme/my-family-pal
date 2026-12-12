@@ -11,7 +11,7 @@ import type { Call } from '../domain/household-gateway.ts';
 
 const newSessionId = (): string => globalThis.crypto.randomUUID();
 
-export function createSessionUseCases(session: SessionGateway, _library: LibraryGateway, household: HouseholdGateway, device: SessionDevice) {
+export function createSessionUseCases(session: SessionGateway, library: LibraryGateway, household: HouseholdGateway, device: SessionDevice) {
   const iso = () => new Date(household.now()).toISOString();
   return {
     getHousehold: household.getHousehold,
@@ -51,6 +51,15 @@ export function createSessionUseCases(session: SessionGateway, _library: Library
     finish: (s: ActiveSession, options: Omit<FinishOptions, 'finishedAt'>) => session.finishSession(s, { ...options, finishedAt: iso() }),
 
     discard: (s: ActiveSession) => session.discardSession(s),
+
+    /** Name of a workout of the library (the conflict dialog of RF-SAU-EXECUCAO-001 C04); null when unknown. */
+    async workoutName(workoutId: string): Promise<string | null> {
+      try {
+        return (await library.getWorkout(workoutId)).name;
+      } catch {
+        return null;
+      }
+    },
 
     exerciseHistory: (memberId: string, exerciseId: string, call?: Call) => session.exerciseHistory(memberId, exerciseId, call),
     exerciseChoices: (memberId: string, exerciseId: string | null, text: string, call?: Call) => session.exerciseChoices(memberId, exerciseId, text, call),

@@ -3,8 +3,19 @@
 
 import type { NoticePermission, SessionDevice } from '../../domain/session-device.ts';
 
+const ASKED_KEY = 'mfp.workouts.noticeAsked';
+
+const storedAsked = (): boolean => {
+  try {
+    return globalThis.localStorage?.getItem(ASKED_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+
 export function createBrowserSessionDevice(): SessionDevice {
-  let asked = false;
+  // The question is asked once (SAU-P-20): the answer is kept on the device.
+  let asked = storedAsked();
   let audio: AudioContext | null = null;
   const api = (): typeof Notification | undefined => (typeof Notification === 'undefined' ? undefined : Notification);
   return {
@@ -12,6 +23,11 @@ export function createBrowserSessionDevice(): SessionDevice {
     noticeAsked: () => asked,
     async answerNotice(allow) {
       asked = true;
+      try {
+        globalThis.localStorage?.setItem(ASKED_KEY, '1');
+      } catch {
+        /* storage unavailable: asked again next time */
+      }
       const n = api();
       if (!n) return 'unsupported';
       if (!allow) return n.permission as NoticePermission;
