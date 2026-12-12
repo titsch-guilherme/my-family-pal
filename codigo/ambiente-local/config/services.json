@@ -7,6 +7,16 @@
       "commandPort": 4110,
       "queryPort": 4111,
       "subscriptions": [{ "eventTypePrefix": "mfp.family.", "consumer": "servico-identidade-familia" }]
+    },
+    {
+      "name": "servico-saude",
+      "slug": "health",
+      "commandPort": 4130,
+      "queryPort": 4131,
+      "subscriptions": [
+        { "eventTypePrefix": "mfp.health.", "consumer": "servico-saude" },
+        { "eventTypePrefix": "mfp.family.", "consumer": "servico-saude" }
+      ]
     }
   ]
 }
