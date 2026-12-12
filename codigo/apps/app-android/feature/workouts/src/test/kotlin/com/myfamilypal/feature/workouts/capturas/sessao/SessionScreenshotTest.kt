@@ -309,7 +309,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
                     for (i in 0 until PULLOVER_INDEX) s = w.logAll(s, i)
                     w.sessions.goTo(s, PULLOVER_INDEX)
                 }
-                w.clock.now = maxOf(now, Instant.parse("2026-12-08T17:00:00Z"))
+                w.clock.now = maxOf(now, Instant.parse("2026-12-08T18:00:00Z"))
                 val vm = WorkoutSessionViewModel(w.sessions).apply { tickerEnabled = false }
                 vm.load(MfpRoute.WorkoutSession(workoutId = PULL1, memberId = GUILHERME))
                 SessionScreen({ WorkoutSessionScreen(vm) })

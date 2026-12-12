@@ -278,14 +278,14 @@ private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSe
             bold(text, strong),
             color = c.textPrimary,
             style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Medium),
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp).fillMaxWidth()
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 4.dp).fillMaxWidth()
                 .background(c.moduleSaudeBg, RoundedCornerShape(topEnd = 12.dp, bottomEnd = 12.dp))
                 .drawBehind { drawRect(c.moduleSaudeFg, Offset.Zero, androidx.compose.ui.geometry.Size(3.dp.toPx(), size.height)) }
-                .padding(start = 15.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
+                .padding(start = 15.dp, end = 12.dp, top = 7.5.dp, bottom = 7.5.dp),
         )
     }
     // ex-head: the glyph on the module tile, the name and the meta.
-    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 18.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = if (block.size > 1) 10.dp else 18.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(72.dp).background(c.moduleSaudeBg, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
             Icon(exerciseGlyph(e.item.equipment, e.item.logType), contentDescription = null, tint = c.moduleSaudeFg, modifier = Modifier.size(40.dp))
         }
