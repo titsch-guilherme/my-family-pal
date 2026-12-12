@@ -1,0 +1,420 @@
+import type { Actor } from '@mfp/service-kit';
+import { ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
+import { actingMember, assertAccess } from '../domain/access.ts';
+import type { Equipment, Locale, MuscleGroup } from '../domain/catalogs.ts';
+import type { CustomExercise, DirectoryMember, FamilyDirectory, ProgressEntry, Session, SessionExercise, Workout } from '../domain/model.ts';
+import {
+  currentRecords,
+  doneSets,
+  estimatedMinutes,
+  exerciseName,
+  exerciseVolume,
+  fromBase,
+  fromCustom,
+  goalProgress,
+  goalTitle,
+  isStale,
+  library,
+  nextWorkout,
+  recordEvents,
+  search,
+  sessionOneRepMax,
+  sessionVolume,
+  type PersonalRecord,
+} from '../domain/views.ts';
+import type { Clock, ReadModelRepository, WriteModelSource } from '../ports/read-model.ts';
+import { decodePageToken, encodePageToken } from './page-token.ts';
+
+export interface QueryDeps {
+  readonly read: ReadModelRepository;
+  /** Consistent reads of the write model, only for the session in progress (resume after closing the app). */
+  readonly source: WriteModelSource;
+  readonly clock: Clock;
+}
+
+export interface Caller {
+  readonly actor: Actor;
+  readonly locale: Locale;
+}
+
+const DEFAULT_LIMIT = 50;
+
+/** The acting member on the service's own family projection (never the token claims alone). */
+const membership = async (deps: QueryDeps, actor: Actor, familyId: string): Promise<{ directory: FamilyDirectory; me: DirectoryMember }> => {
+  if (actor.type !== 'user' && actor.type !== 'assistant') throw new ForbiddenError('Consulta permitida só a membros da família.', 'user-required');
+  const stored = await deps.read.getDirectory(familyId);
+  const me = actingMember(stored?.directory, actor.userId);
+  return { directory: stored?.directory as FamilyDirectory, me };
+};
+
+/** Reading a member's data follows the same matrix as changing it (RN-SAU-TREINO-002, RN-SAU-OBJETIVO-008). */
+const reader = async (deps: QueryDeps, actor: Actor, familyId: string, memberId: string) => {
+  const { directory, me } = await membership(deps, actor, familyId);
+  assertAccess(directory, me, memberId);
+  return { directory, me };
+};
+
+const page = <T>(items: ReadonlyArray<T>, familyId: string, limit = DEFAULT_LIMIT, nextToken?: string) => {
+  let offset = 0;
+  if (nextToken) {
+    const token = decodePageToken(nextToken);
+    if (!token || token.f !== familyId || typeof token.o !== 'number') throw new ValidationError('nextToken inválido.', [{ pointer: '/nextToken', detail: 'inválido' }]);
+    offset = token.o;
+  }
+  const slice = items.slice(offset, offset + limit);
+  const more = offset + limit < items.length;
+  return { items: slice, nextToken: more ? encodePageToken({ f: familyId, o: offset + limit }) : null };
+};
+
+const lastUsedBy = (sessions: ReadonlyArray<Session>): Map<string, string> => {
+  const map = new Map<string, string>();
+  for (const s of sessions) {
+    if (s.status !== 'completed') continue;
+    for (const e of s.exercises) if ((map.get(e.exerciseId) ?? '') < s.performedAt) map.set(e.exerciseId, s.performedAt);
+  }
+  return map;
+};
+
+const sessionExerciseView = (e: SessionExercise) => ({
+  exerciseId: e.exerciseId,
+  ...(e.exerciseName ? { exerciseName: e.exerciseName } : {}),
+  sets: e.sets,
+  restSeconds: e.restSeconds,
+  supersetGroup: e.supersetGroup,
+  ...(e.note ? { note: e.note } : {}),
+  ...(e.skipped ? { skipped: true } : {}),
+});
+
+const recordView = (r: PersonalRecord, locale: Locale, customs: ReadonlyArray<CustomExercise>, sessions: ReadonlyArray<Session>) => {
+  const snapshot = sessions.find((s) => s.id === r.sessionId)?.exercises.find((e) => e.exerciseId === r.exerciseId)?.exerciseName;
+  return { ...r, exerciseName: exerciseName(r.exerciseId, locale, customs, snapshot) };
+};
+
+const sortEntries = (entries: ReadonlyArray<ProgressEntry>) =>
+  [...entries].sort((a, b) => a.date.localeCompare(b.date) || a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
+
+/** Use cases of the query side (one per contract in `codigo/contratos/health/queries`). */
+export const createQueryHandlers = (deps: QueryDeps) => {
+  const { read } = deps;
+  const completed = async (familyId: string, memberId: string) =>
+    (await read.list(familyId, 'SESSION', memberId)).filter((s) => s.status === 'completed');
+
+  const workoutView = async (familyId: string, workout: Workout, locale: Locale) => {
+    const customs = await read.list(familyId, 'EXERCISE', null);
+    return {
+      workoutId: workout.id,
+      memberId: workout.memberId,
+      name: workout.name,
+      estimatedMinutes: workout.estimatedMinutes ?? estimatedMinutes(workout),
+      estimatedMinutesSource: workout.estimatedMinutes ? ('manual' as const) : ('calculated' as const),
+      exercises: workout.exercises.map((e) => {
+        const info = fromBase(e.exerciseId, locale) ?? customs.filter((c) => c.id === e.exerciseId).map(fromCustom)[0];
+        return {
+          ...e,
+          exerciseName: exerciseName(e.exerciseId, locale, customs),
+          logType: info?.logType ?? 'weight_reps',
+          equipment: info?.equipment ?? 'other',
+        };
+      }),
+      copiedFrom: workout.copiedFrom,
+      updatedAt: workout.updatedAt,
+    };
+  };
+
+  const goalView = async (familyId: string, goalId: string) => {
+    const goal = await read.get(familyId, 'GOAL', goalId);
+    if (!goal) throw new NotFoundError('Objetivo não encontrado.', 'goal-not-found');
+    return goal;
+  };
+
+  return {
+    // --- exercícios -------------------------------------------------------------------------------------------
+    searchExercises: async (
+      { actor, locale }: Caller,
+      q: { familyId: string; memberId?: string; text?: string; muscle?: MuscleGroup; equipment?: Equipment; similarTo?: string; locale?: Locale; limit?: number; nextToken?: string },
+    ) => {
+      if (q.memberId) await reader(deps, actor, q.familyId, q.memberId);
+      else await membership(deps, actor, q.familyId);
+      const lang = q.locale ?? locale;
+      const all = library(await read.list(q.familyId, 'EXERCISE', null), lang);
+      const similarTo = q.similarTo ? all.find((e) => e.exerciseId === q.similarTo) : undefined;
+      if (q.similarTo && !similarTo) throw new NotFoundError('Exercício não encontrado.', 'exercise-not-found');
+      const lastUsed = q.memberId ? lastUsedBy(await read.list(q.familyId, 'SESSION', q.memberId)) : new Map<string, string>();
+      const found = search(all, {
+        ...(q.text ? { text: q.text } : {}),
+        ...(q.muscle ? { muscle: q.muscle } : {}),
+        ...(q.equipment ? { equipment: q.equipment } : {}),
+        ...(similarTo ? { similarTo } : {}),
+        lastUsed,
+      });
+      const result = page(found, q.familyId, q.limit, q.nextToken);
+      return {
+        items: result.items.map((e) => ({
+          exerciseId: e.exerciseId,
+          origin: e.origin,
+          name: e.name,
+          primaryMuscles: e.primaryMuscles,
+          equipment: e.equipment,
+          logType: e.logType,
+          lastUsedAt: lastUsed.get(e.exerciseId) ?? null,
+        })),
+        nextToken: result.nextToken,
+      };
+    },
+
+    getExercise: async ({ actor, locale }: Caller, q: { familyId: string; exerciseId: string; locale?: Locale }) => {
+      await membership(deps, actor, q.familyId);
+      const lang = q.locale ?? locale;
+      const custom = await read.get(q.familyId, 'EXERCISE', q.exerciseId);
+      const e = fromBase(q.exerciseId, lang) ?? (custom ? fromCustom(custom) : undefined);
+      if (!e) throw new NotFoundError('Exercício não encontrado.', 'exercise-not-found');
+      return {
+        exerciseId: e.exerciseId,
+        origin: e.origin,
+        name: e.name,
+        primaryMuscles: e.primaryMuscles,
+        secondaryMuscles: e.secondaryMuscles,
+        equipment: e.equipment,
+        logType: e.logType,
+        steps: e.steps,
+        illustration: e.illustration,
+        status: e.status,
+        createdBy: e.createdBy,
+      };
+    },
+
+    /** History of an exercise for a member, newest first (RF-SAU-EXERCICIO-005; "Nota da última vez", RF-SAU-EXECUCAO-006). */
+    getExerciseHistory: async ({ actor }: Caller, q: { familyId: string; memberId: string; exerciseId: string; limit?: number; nextToken?: string }) => {
+      await reader(deps, actor, q.familyId, q.memberId);
+      const items = (await completed(q.familyId, q.memberId))
+        .flatMap((s) => {
+          const e = s.exercises.find((x) => x.exerciseId === q.exerciseId && x.sets.some((set) => set.completedAt !== undefined));
+          return e ? [{ s, e }] : [];
+        })
+        .sort((a, b) => b.s.performedAt.localeCompare(a.s.performedAt))
+        .map(({ s, e }) => ({
+          sessionId: s.id,
+          performedAt: s.performedAt,
+          sets: e.sets.filter((set) => set.completedAt !== undefined),
+          estimatedOneRepMaxKg: sessionOneRepMax(e),
+          volumeKg: exerciseVolume(e),
+          ...(e.note ? { note: e.note } : {}),
+        }));
+      return page(items, q.familyId, q.limit, q.nextToken);
+    },
+
+    listPersonalRecords: async ({ actor, locale }: Caller, q: { familyId: string; memberId: string; exerciseId?: string; sessionId?: string }) => {
+      await reader(deps, actor, q.familyId, q.memberId);
+      const sessions = await completed(q.familyId, q.memberId);
+      const customs = await read.list(q.familyId, 'EXERCISE', null);
+      const records = q.sessionId ? recordEvents(sessions).filter((r) => r.sessionId === q.sessionId) : currentRecords(sessions);
+      return {
+        items: records.filter((r) => !q.exerciseId || r.exerciseId === q.exerciseId).map((r) => recordView(r, locale, customs, sessions)),
+      };
+    },
+
+    // --- treinos e plano --------------------------------------------------------------------------------------
+    listWorkouts: async ({ actor }: Caller, q: { familyId: string; memberId: string; limit?: number; nextToken?: string }) => {
+      await reader(deps, actor, q.familyId, q.memberId);
+      const [workouts, sessions, plans] = await Promise.all([
+        read.list(q.familyId, 'WORKOUT', q.memberId),
+        completed(q.familyId, q.memberId),
+        read.list(q.familyId, 'PLAN', q.memberId),
+      ]);
+      const active = plans.find((p) => p.active);
+      const inPlan = new Set([...(active?.days ?? []), ...(active?.cycle ?? [])].flatMap((p) => (p.workoutId ? [p.workoutId] : [])));
+      const items = [...workouts]
+        .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))
+        .map((w) => ({
+          workoutId: w.id,
+          name: w.name,
+          exerciseCount: w.exercises.length,
+          estimatedMinutes: w.estimatedMinutes ?? estimatedMinutes(w),
+          lastSessionAt: sessions.filter((s) => s.workoutId === w.id).map((s) => s.performedAt).sort().at(-1) ?? null,
+          inActivePlan: inPlan.has(w.id),
+        }));
+      return page(items, q.familyId, q.limit, q.nextToken);
+    },
+
+    getWorkout: async ({ actor, locale }: Caller, q: { familyId: string; workoutId: string }) => {
+      const workout = await read.get(q.familyId, 'WORKOUT', q.workoutId);
+      if (!workout) {
+        await membership(deps, actor, q.familyId);
+        throw new NotFoundError('Treino não encontrado.', 'workout-not-found');
+      }
+      await reader(deps, actor, q.familyId, workout.memberId);
+      return workoutView(q.familyId, workout, locale);
+    },
+
+    getWorkoutPlan: async ({ actor }: Caller, q: { familyId: string; memberId: string }) => {
+      await reader(deps, actor, q.familyId, q.memberId);
+      const plans = await read.list(q.familyId, 'PLAN', q.memberId);
+      const active = plans.find((p) => p.active);
+      const next = active ? nextWorkout(active, deps.clock.now()) : null;
+      const nextName = next ? (await read.get(q.familyId, 'WORKOUT', next.workoutId))?.name : undefined;
+      return {
+        active: active
+          ? {
+              planId: active.id,
+              name: active.name,
+              model: active.model,
+              ...(active.days ? { days: active.days } : {}),
+              ...(active.cycle ? { cycle: active.cycle } : {}),
+            }
+          : null,
+        next: next && nextName ? { ...next, workoutName: nextName } : null,
+        inactivePlans: plans.filter((p) => !p.active).map((p) => ({ planId: p.id, name: p.name, model: p.model })),
+      };
+    },
+
+    // --- sessões ----------------------------------------------------------------------------------------------
+    getActiveWorkoutSession: async ({ actor }: Caller, q: { familyId: string; memberId: string }) => {
+      await reader(deps, actor, q.familyId, q.memberId);
+      const session = (await deps.source.list(q.familyId, 'SESSION', q.memberId)).find((s) => s.status === 'in_progress');
+      if (!session) return { session: null };
+      return {
+        session: {
+          sessionId: session.id,
+          memberId: session.memberId,
+          workoutId: session.workoutId,
+          workoutName: session.workoutName,
+          startedAt: session.startedAt,
+          lastActivityAt: session.lastActivityAt,
+          exercises: session.exercises.map(sessionExerciseView),
+          ...(session.note ? { note: session.note } : {}),
+          recordedBy: session.recordedBy,
+          stale: isStale(session, deps.clock.now()),
+        },
+      };
+    },
+
+    getWorkoutSessionSummary: async ({ actor, locale }: Caller, q: { familyId: string; sessionId: string }) => {
+      const session = await read.get(q.familyId, 'SESSION', q.sessionId);
+      if (!session || session.status !== 'completed') {
+        await membership(deps, actor, q.familyId);
+        throw new NotFoundError('Sessão não encontrada.', 'session-not-found');
+      }
+      await reader(deps, actor, q.familyId, session.memberId);
+      const sessions = await completed(q.familyId, session.memberId);
+      const customs = await read.list(q.familyId, 'EXERCISE', null);
+      const worked = session.exercises.filter((e) => e.sets.some((s) => s.completedAt !== undefined));
+      const primary = [...new Set(worked.flatMap((e) => e.primaryMuscles))];
+      const secondary = [...new Set(worked.flatMap((e) => e.secondaryMuscles))].filter((m) => !primary.includes(m));
+      return {
+        sessionId: session.id,
+        memberId: session.memberId,
+        workoutName: session.workoutName,
+        performedAt: session.performedAt,
+        durationMinutes: session.durationMinutes ?? 0,
+        setCount: doneSets(session),
+        volumeKg: sessionVolume(session),
+        musclesPrimary: primary,
+        musclesSecondary: secondary,
+        records: recordEvents(sessions).filter((r) => r.sessionId === session.id).map((r) => recordView(r, locale, customs, sessions)),
+        exercises: session.exercises.map(sessionExerciseView),
+        ...(session.note ? { note: session.note } : {}),
+      };
+    },
+
+    // --- objetivos e progresso --------------------------------------------------------------------------------
+    listGoals: async ({ actor }: Caller, q: { familyId: string; memberId: string; status?: 'active' | 'completed' | 'archived' }) => {
+      await reader(deps, actor, q.familyId, q.memberId);
+      const [goals, entries] = await Promise.all([read.list(q.familyId, 'GOAL', q.memberId), read.list(q.familyId, 'ENTRY', q.memberId)]);
+      return {
+        items: goals
+          .filter((g) => !q.status || g.status === q.status)
+          .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))
+          .map((g) => ({
+            goalId: g.id,
+            memberId: g.memberId,
+            type: g.type,
+            measureId: g.measureId,
+            performanceName: g.performanceName,
+            unit: g.unit,
+            title: goalTitle(g),
+            initialValue: g.initialValue,
+            targetValue: g.targetValue,
+            deadline: g.deadline,
+            status: g.status,
+            ...goalProgress(g, entries),
+          })),
+      };
+    },
+
+    getGoal: async ({ actor }: Caller, q: { familyId: string; goalId: string }) => {
+      const goal = await read.get(q.familyId, 'GOAL', q.goalId);
+      if (!goal) {
+        await membership(deps, actor, q.familyId);
+        throw new NotFoundError('Objetivo não encontrado.', 'goal-not-found');
+      }
+      await reader(deps, actor, q.familyId, goal.memberId);
+      const entries = await read.list(q.familyId, 'ENTRY', goal.memberId);
+      return {
+        goalId: goal.id,
+        memberId: goal.memberId,
+        type: goal.type,
+        measureId: goal.measureId,
+        performanceName: goal.performanceName,
+        unit: goal.unit,
+        title: goalTitle(goal),
+        initialValue: goal.initialValue,
+        targetValue: goal.targetValue,
+        deadline: goal.deadline,
+        status: goal.status,
+        ...goalProgress(goal, entries),
+      };
+    },
+
+    /**
+     * History of a measure, a performance or a goal, by date (RN-SAU-PROGRESSO-005). For a goal: its entries and the
+     * earlier entries of the same measure (RN-SAU-PROGRESSO-008), with the target as reference. The chart's default
+     * window (2 months) is the client's `from`; without it every entry is listed.
+     */
+    getProgressHistory: async (
+      { actor }: Caller,
+      q: { familyId: string; memberId: string; goalId?: string; measureId?: string; performanceName?: string; from?: string; to?: string },
+    ) => {
+      await reader(deps, actor, q.familyId, q.memberId);
+      const entries = await read.list(q.familyId, 'ENTRY', q.memberId);
+      let selected: ProgressEntry[];
+      let targetValue: number | null = null;
+      if (q.goalId) {
+        const goal = await goalView(q.familyId, q.goalId);
+        if (goal.memberId !== q.memberId) throw new NotFoundError('Objetivo não encontrado.', 'goal-not-found');
+        targetValue = goal.targetValue;
+        const start = goal.createdAt.slice(0, 10);
+        const sameMeasure = (e: ProgressEntry) =>
+          goal.measureId ? e.measureId === goal.measureId : e.performanceName?.toLowerCase() === goal.performanceName?.toLowerCase() && e.unit === goal.unit;
+        selected = entries.filter((e) => e.goalIds.includes(goal.id) || (sameMeasure(e) && e.date < start && !e.goalIds.includes(goal.id)));
+      } else if (q.measureId) {
+        selected = entries.filter((e) => e.measureId === q.measureId);
+      } else if (q.performanceName) {
+        const name = q.performanceName.toLowerCase();
+        selected = entries.filter((e) => e.performanceName?.toLowerCase() === name);
+      } else {
+        throw new ValidationError('Informe o objetivo, a medida ou o desempenho.', [{ pointer: '/goalId', detail: 'obrigatório' }]);
+      }
+      return {
+        items: sortEntries(selected)
+          .filter((e) => (!q.from || e.date >= q.from) && (!q.to || e.date <= q.to))
+          .map((e) => ({
+            entryId: e.id,
+            measureId: e.measureId,
+            performanceName: e.performanceName,
+            value: e.value,
+            unit: e.unit,
+            date: e.date,
+            ...(e.note ? { note: e.note } : {}),
+            source: e.source === 'goal_initial' ? ('manual' as const) : e.source,
+            assessmentId: e.assessmentId,
+            isGoalInitial: e.source === 'goal_initial',
+            createdBy: e.createdBy,
+            editedBy: e.editedBy,
+          })),
+        targetValue,
+      };
+    },
+  };
+};
+
+export type QueryHandlers = ReturnType<typeof createQueryHandlers>;
