@@ -127,6 +127,21 @@ public struct AssessmentView: View {
 
     @ViewBuilder private var valuesStep: some View {
         StepLabel(T.healthStep(2, 2, protocolName))
+        if model.choice == AssessmentModel.free {
+            // proto-form-col sx-opt: aviso, medidas (sx-opt) e campos com 10 entre eles.
+            VStack(alignment: .leading, spacing: 10) {
+                if dependent, let d = data { MfpBanner(T.assessmentDependentBanner(d.member.displayName), tone: .info, glyph: MfpGlyph.info) }
+                measureChips
+                FieldsGrid { ForEach(model.measureIds, id: \.self) { field($0) } }
+            }
+        } else {
+            valuesFields
+        }
+        DateFieldRow(label: T.assessmentDate, day: Binding(get: { model.date }, set: { if let d = $0 { model.date = d } }),
+                     error: model.issues.contains(.futureDate) ? T.progressErrorFutureDate : nil)
+    }
+
+    @ViewBuilder private var valuesFields: some View {
         if dependent, let d = data { MfpBanner(T.assessmentDependentBanner(d.member.displayName), tone: .info, glyph: MfpGlyph.info) }
         if model.protocolId == MeasureCatalog.circumferencesFull {
             let ids = model.measureIds
@@ -143,11 +158,8 @@ public struct AssessmentView: View {
                           variant: .text) { model.showMore = true }
             }
         } else {
-            if model.choice == AssessmentModel.free { measureChips }
             FieldsGrid { ForEach(model.measureIds, id: \.self) { field($0) } }
         }
-        DateFieldRow(label: T.assessmentDate, day: Binding(get: { model.date }, set: { if let d = $0 { model.date = d } }),
-                     error: model.issues.contains(.futureDate) ? T.progressErrorFutureDate : nil)
     }
 
     /// Medidas da avaliação livre: chips das mais usadas (ou de todas, com "Ver as N medidas").
@@ -179,14 +191,17 @@ public struct AssessmentView: View {
 
     @ViewBuilder private var profileStep: some View {
         StepLabel(T.assessmentBeforeCalc)
-        MfpBanner(T.assessmentProfileBanner, tone: .info, glyph: MfpGlyph.info)
-        VStack(alignment: .leading, spacing: 6) {
-            Text(T.assessmentSex).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
-            MfpSectionNav(label: T.assessmentSex, sections: [(T.assessmentMale, model.sex == .male), (T.assessmentFemale, model.sex == .female)]) { i in
-                model.sex = i == 0 ? .male : .female
+        // proto-form-col sx-opt: aviso, sexo e idade com 10 entre eles; rótulo do sexo com 8 embaixo.
+        VStack(alignment: .leading, spacing: 10) {
+            MfpBanner(T.assessmentProfileBanner, tone: .info, glyph: MfpGlyph.info)
+            VStack(alignment: .leading, spacing: 8) {
+                Text(T.assessmentSex).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
+                MfpSectionNav(label: T.assessmentSex, sections: [(T.assessmentMale, model.sex == .male), (T.assessmentFemale, model.sex == .female)]) { i in
+                    model.sex = i == 0 ? .male : .female
+                }
             }
+            MfpField(T.assessmentAge, text: $model.ageText, kind: .integer, unit: T.assessmentAgeUnit)
         }
-        MfpField(T.assessmentAge, text: $model.ageText, kind: .integer, unit: T.assessmentAgeUnit)
     }
 
     private func entryTitle(_ e: ProgressEntry) -> String {
@@ -217,10 +232,14 @@ public struct AssessmentView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(20)
                 .background(MfpModule.saude.background, in: .rect(cornerRadius: MfpRadius.xl))
+                // O resultado fica sob a linha do passo (vazia neste estado) e a 9 pt do título dos registros.
+                .padding(.top, 14).padding(.bottom, -7)
             }
-            Text(T.assessmentRecordedOn(GFmt.day(a.date))).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary)
-            DividedList(items: model.savedEntries) { e in
-                ValueRow(title: entryTitle(e), meta: entryMeta(e), value: GFmt.entry(e.value, e.measure, e.unit), action: nil)
+            VStack(alignment: .leading, spacing: 10) {
+                Text(T.assessmentRecordedOn(GFmt.day(a.date))).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary)
+                DividedList(items: model.savedEntries) { e in
+                    ValueRow(title: entryTitle(e), meta: entryMeta(e), value: GFmt.entry(e.value, e.measure, e.unit), action: nil)
+                }
             }
         }
     }

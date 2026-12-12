@@ -129,6 +129,8 @@ struct HealthPage<Content: View, Dock: View>: View {
     var form = false
     /// Entre os blocos do corpo: 16 pt; 10 nos formulários de objetivo (`sx-opt`).
     var spacing: CGFloat = MfpSpace.s4
+    /// TopBar grande (h1); a do progresso de um dependente é a normal (h2, uma linha).
+    var largeTitle = true
     @ViewBuilder let content: () -> Content
     @ViewBuilder let dock: () -> Dock
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -139,13 +141,13 @@ struct HealthPage<Content: View, Dock: View>: View {
         VStack(spacing: 0) {
             Group {
                 if let onMore {
-                    MfpTopBar(title, overline: overline, large: true, backLabel: T.commonBack, onBack: onBack) {
+                    MfpTopBar(title, overline: overline, large: largeTitle, backLabel: T.commonBack, onBack: onBack) {
                         Button(action: onMore) { MfpStrokeIcon("M5 12h.01M12 12h.01M19 12h.01", size: 24) }
                             .buttonStyle(.mfpIcon())
                             .accessibilityLabel(T.commonMoreActions)
                     }
                 } else {
-                    MfpTopBar(title, overline: overline, large: true, backLabel: T.commonBack, onBack: onBack)
+                    MfpTopBar(title, overline: overline, large: largeTitle, backLabel: T.commonBack, onBack: onBack)
                 }
             }
             .frame(maxWidth: 720 + 2 * margin)
@@ -481,7 +483,7 @@ struct GoalActionsSheet: View {
                 Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary)
                 if let meta { Text(meta).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
             }
-            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
             // mfp-list-item: 10/14 + borda; o __leading do protótipo não tem largura, mas o gap de 12 fica.
             .padding(.leading, 27).padding(.trailing, 15).padding(.vertical, 11)
             .frame(minHeight: 64)

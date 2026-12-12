@@ -50,7 +50,10 @@ public struct GoalsListView: View {
                    select: { id in Task { await model.select(member: id) } }) {
             content
         } dock: {
-            if data?.canManage ?? false { GoalsDock(dockTitle) { create() } }
+            // Com uma folha ou diálogo aberto a tela não mostra o dock (como no protótipo).
+            if data?.canManage ?? false, model.actionsFor == nil, model.deleting == nil, model.reachedPrompt == nil, !model.healthNotice {
+                GoalsDock(dockTitle) { create() }
+            }
         }
         .mfpDialog(item: $model.actionsFor) { g in actionsSheet(g) }
         .mfpSnackbar(snackbar)

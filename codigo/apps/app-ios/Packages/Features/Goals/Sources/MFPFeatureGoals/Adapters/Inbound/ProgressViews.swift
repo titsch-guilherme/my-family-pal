@@ -152,11 +152,14 @@ public struct ProgressDetailView: View {
                            // Adulto: a folha de ações da lista; dependente: a folha sobre o próprio progresso.
                            return data?.member.kind == .adult ? { onMore(g) } : { model.actionsFor = g }
                        },
-                       sectionNav: sectionNav, data: data, select: { id in Task { await model.select(member: id) } }) {
+                       sectionNav: sectionNav, data: data, select: { id in Task { await model.select(member: id) } },
+                       largeTitle: data?.member.kind != .dependent) {
                 if let d = data { content(d, wide: geo.size.width >= 840) }
             } dock: {
-                // Com o diálogo de exclusão aberto a tela não mostra o dock (como no protótipo).
-                if data?.canManage ?? false, model.deleting == nil { GoalsDock(recordTitle) { model.openNew() } }
+                // Com uma folha ou diálogo aberto a tela não mostra o dock (como no protótipo).
+                if data?.canManage ?? false, model.deleting == nil, model.form == nil, model.actionsFor == nil {
+                    GoalsDock(recordTitle) { model.openNew() }
+                }
             }
         }
         .mfpDialog(isPresented: Binding(get: { model.form != nil }, set: { if !$0 { model.form = nil } })) { formSheet }
@@ -186,7 +189,9 @@ public struct ProgressDetailView: View {
         }
         if model.suggestsGoal && d.canManage {
             MfpBanner(T.progressSuggestGoal, tone: .info, glyph: "M4 20V10M10 20V4M16 20v-7M22 20H2", onDismiss: nil) {
-                MfpButton(T.goalsCreate, variant: .outline, size: .small, fullWidth: false) { onCreateGoal(measure) }
+                MfpButton(T.progressCreateMeasureGoal(measureName.lowercased(with: GFmt.locale)), variant: .outline, size: .small, fullWidth: false) {
+                    onCreateGoal(measure)
+                }
                 MfpButton(T.commonNotNow, variant: .text, size: .small, fullWidth: false) { model.suggestionDismissed = true }
             }
         }
@@ -319,7 +324,7 @@ public struct ProgressDetailView: View {
                 Text(T.progressValue)
             }
             .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
-            .padding(.horizontal, MfpSpace.s2).padding(.vertical, MfpSpace.s2)
+            .padding(.vertical, 6)  // th: 6 0
             ForEach(Array(rows), id: \.entryId) { e in
                 MfpListDivider()
                 HStack {
@@ -328,7 +333,7 @@ public struct ProgressDetailView: View {
                     Text(GFmt.entry(e.value, measure, e.unit)).monospacedDigit()
                 }
                 .font(MfpFont.bodySm).foregroundStyle(MfpColor.textPrimary)
-                .padding(.horizontal, MfpSpace.s2).frame(minHeight: 40)
+                .padding(.vertical, 8)  // td: 8 0, 14/1.3
             }
         }
     }
@@ -363,7 +368,7 @@ public struct ProgressDetailView: View {
             let initial = entry?.isGoalInitial == true
             let title = entry.map { initial ? T.progressStartEntryTitle(GFmt.day($0.date)) : T.progressEntryTitle(GFmt.day($0.date)) } ?? recordTitle
             MfpContainedSheet(title, closeLabel: T.commonClose, onDismiss: { model.form = nil }) {
-                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                VStack(alignment: .leading, spacing: 10) {  // sx-opt: 10 entre os campos
                     if let e = entry {
                         if initial {
                             Text(T.progressStartEntryBody(model.goal?.title ?? "")).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
@@ -396,7 +401,7 @@ public struct ProgressDetailView: View {
                             .frame(width: sizeClass == .regular ? 280 : nil)
                             .disabled(!model.canSave)
                     }
-                    .padding(.top, MfpSpace.s2)
+                    .padding(.top, 22)  // a ação fica 32 abaixo do último campo
                 }
                 .padding(.horizontal, MfpSpace.s5)
                 .padding(.top, MfpSpace.s2)
