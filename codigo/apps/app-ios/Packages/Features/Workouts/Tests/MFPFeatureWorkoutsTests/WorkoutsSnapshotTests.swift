@@ -162,6 +162,52 @@ import UIKit
         try await gravarPlano("treinos-plano-vazio", await plano(w))
     }
 
+    @Test("[RF-SAU-TREINO-002][RF-SAU-TREINO-004][RF-SAU-TREINO-005] treinos-plano-acoes-treino")
+    func planoAcoesTreino() async throws {
+        let w = await World()
+        try await gravarPlano("treinos-plano-acoes-treino", await plano(w, tab: .day(2)) { $0.sheet = .workoutActions })
+    }
+
+    private func gravarEdicao(_ id: String, _ m: TrainingModel) async throws {
+        try await Captura.gravar(id) { TrainingView(model: m, sectionNav: secoes(), editing: "w-legs1") }
+    }
+
+    @Test("[RF-SAU-TREINO-003][RF-SAU-TREINO-004] treinos-plano-editar-treino")
+    func planoEditarTreino() async throws {
+        let w = await World()
+        try await gravarEdicao("treinos-plano-editar-treino", await plano(w, tab: .day(2)))
+    }
+
+    @Test("[RF-SAU-TREINO-005] treinos-plano-excluir-treino")
+    func planoExcluirTreino() async throws {
+        let w = await World()
+        try await gravarEdicao("treinos-plano-excluir-treino", await plano(w, tab: .day(2)) { $0.sheet = .deleteWorkout })
+    }
+
+    @Test("[RF-SAU-TREINO-006] treinos-plano-plano-semanal")
+    func planoSemanal() async throws {
+        let w = await World()
+        try await gravarPlano("treinos-plano-plano-semanal", await plano(w, member: World.m))
+    }
+
+    @Test("[RF-SAU-TREINO-006][RF-SAU-TREINO-010] treinos-plano-criar-plano")
+    func planoCriarPlano() async throws {
+        let w = await World(seed: .empty)
+        let m = await plano(w) { $0.sheet = .createPlan }
+        try await Captura.gravar("treinos-plano-criar-plano", moldura: .destino) {
+            TrainingView(model: m, sectionNav: secoes(), draftPlanName: "Empurrar, puxar e pernas")
+        }
+    }
+
+    @Test("[RF-SAU-TREINO-016] treinos-plano-copiar-de")
+    func planoCopiarDe() async throws {
+        let w = await World()
+        // Sem treinos ainda; a Marina tem o plano semanal "Semana ABC" (o do Theo fica de fora, como no protótipo).
+        await w.gateway.clear(memberId: World.g)
+        await w.gateway.clear(memberId: World.t)
+        try await gravarPlano("treinos-plano-copiar-de", await plano(w) { await $0.openCopyFrom() })
+    }
+
     // MARK: BibliotecaExercicios
 
     private func biblioteca(_ w: World, _ purpose: LibraryPurpose, query: String = "", prepare: (LibraryModel) async -> Void = { _ in }) async -> (LibraryModel, TrainingModel) {

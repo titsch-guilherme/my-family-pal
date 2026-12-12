@@ -37,3 +37,40 @@ import Testing
         #expect(await w.alerts.updates.isEmpty)
     }
 }
+
+@Suite struct RfSauTreino006PlanTests {
+    @Test("[RF-SAU-TREINO-006] C05 Plano semanal na visão geral")
+    func weeklyOverview() async throws {
+        let w = await World()
+        let d = try await w.uc.overview(memberId: World.m, calendar: FakeWorkoutsGateway.calendar)
+        #expect(d.plan?.name == "Semana ABC")
+        #expect(d.days.map(\.weekday) == Weekday.allCases)
+        #expect(d.days.map { $0.workout?.name.prefix(1) ?? "–" } == ["A", "–", "B", "–", "C", "–", "–"])
+        // Hoje é terça: o próximo é B, amanhã às 18:00.
+        #expect(d.next?.weekday == .wed && d.next?.time == "18:00" && d.next?.inDays == 1)
+        #expect(d.others.isEmpty)
+    }
+
+    @Test("[RF-SAU-TREINO-006] C06 Criar plano")
+    @MainActor func createPlan() async throws {
+        let w = await World(seed: .empty)
+        let m = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await m.refresh()
+        await m.createPlan(name: "  Semana nova ", weekly: true)
+        let plan = try #require(await w.gateway.planOf(World.g))
+        #expect(plan.name == "Semana nova" && !plan.isCycle)
+    }
+
+    @Test("[RF-SAU-TREINO-016] C04 Copiar de alguém da família")
+    @MainActor func copyFrom() async throws {
+        let w = await World()
+        await w.gateway.clear(memberId: World.g)
+        let m = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await m.refresh()
+        await m.openCopyFrom()
+        guard case .copyFrom(let sources)? = m.sheet else { Issue.record("sem folha"); return }
+        #expect(sources.map(\.plan.name) == ["Semana ABC", "Corpo todo"])
+        await m.copy(from: sources[0])
+        #expect(await w.gateway.planOf(World.g)?.name == "Semana ABC")
+    }
+}

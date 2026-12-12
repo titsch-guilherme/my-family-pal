@@ -15,3 +15,20 @@ import Testing
         #expect(try await w.gateway.history(memberId: World.g, exerciseId: "dumbbell-pullover") == history)
     }
 }
+
+@Suite struct RfSauTreino005EditTests {
+    @Test("[RF-SAU-TREINO-004][RF-SAU-TREINO-005] Editar e excluir pela tela do plano")
+    @MainActor func editAndDelete() async throws {
+        let w = await World()
+        let m = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await m.refresh()
+        m.tab = .day(2)
+        #expect(await m.rename(workoutId: "w-legs1", to: " Pernas A "))
+        #expect(await w.workout("w-legs1").name == "Pernas A")
+        #expect(!(await m.rename(workoutId: "w-legs1", to: "  ")))
+        #expect(await m.deleteWorkout("w-legs1"))
+        #expect(await w.gateway.workout("w-legs1") == nil)
+        #expect(m.tab == .overview)
+        #expect(m.data?.days.contains { $0.workout?.id == "w-legs1" } == false)
+    }
+}

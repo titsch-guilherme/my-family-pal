@@ -8,6 +8,10 @@ public struct PlanDay: Sendable, Equatable, Identifiable {
     public let isNext: Bool
     public let isSuggestedRest: Bool
     public let isLast: Bool
+    /// Plano semanal: o dia da semana, o horário ("18:00") e em quantos dias a partir de hoje vem (no próximo).
+    public var weekday: Weekday? = nil
+    public var time: String? = nil
+    public var inDays: Int? = nil
     public var id: Int { position }
     public var isRest: Bool { workout == nil }
 }
@@ -101,7 +105,8 @@ public struct WorkoutsUseCases: Sendable {
 
     // MARK: Treinos e plano (RF-SAU-TREINO-001 a -016)
 
-    public func overview(memberId: String?) async throws -> TrainingOverview {
+    /// `calendar`: fuso do membro, para o dia da semana do plano semanal.
+    public func overview(memberId: String?, calendar: Calendar = .current) async throws -> TrainingOverview {
         async let viewerTask = gateway.viewer()
         async let membersTask = gateway.members()
         let viewer = try await viewerTask
@@ -124,7 +129,22 @@ public struct WorkoutsUseCases: Sendable {
                 days.append(day)
             }
         }
-        let inPlan = Set(plan?.cycle.compactMap(\.workoutId) ?? [])
+        if let plan, case .weekly(let slots) = plan.model {
+            // Semanal: segunda a domingo; o próximo é o primeiro dia com treino a partir de agora.
+            let cal = calendar
+            let upcoming = PlanRules.nextWeekly(slots, now: now, calendar: cal)
+            let inDays = upcoming.map { cal.dateComponents([.day], from: cal.startOfDay(for: now), to: cal.startOfDay(for: $0.date)).day ?? 0 }
+            for (i, wd) in Weekday.allCases.enumerated() {
+                let slot = slots[wd]
+                let w = slot?.workoutId.flatMap { wid in workouts.first { $0.id == wid } }
+                let isNext = upcoming?.weekday == wd && w != nil
+                let day = PlanDay(position: i, workout: w, isNext: isNext, isSuggestedRest: false, isLast: false,
+                                  weekday: wd, time: slot?.time, inDays: isNext ? inDays : nil)
+                if isNext { next = day }
+                days.append(day)
+            }
+        }
+        let inPlan = Set((plan?.cycle.compactMap(\.workoutId) ?? []) + (plan.map(PlanRules.weeklyWorkoutIds) ?? []))
         let ongoing = await store.load(memberId: id)
         return TrainingOverview(member: member, members: members, viewer: viewer, plan: plan, days: days, workouts: workouts,
                                 others: workouts.filter { !inPlan.contains($0.id) }, next: next,

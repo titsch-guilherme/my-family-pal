@@ -45,6 +45,12 @@ public struct WorkoutPlan: Sendable, Equatable, Identifiable {
 }
 
 public enum PlanRules {
+    /// Treinos do plano semanal (vazio no plano por estrutura).
+    public static func weeklyWorkoutIds(_ plan: WorkoutPlan) -> [String] {
+        guard case .weekly(let slots) = plan.model else { return [] }
+        return Weekday.allCases.compactMap { slots[$0]?.workoutId }
+    }
+
     public static let maxPositions = 28
 
     public enum ValidationError: Error, Equatable, Sendable { case noWorkout, tooLong, nameRequired }

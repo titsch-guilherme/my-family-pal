@@ -84,6 +84,19 @@ enum Fmt {
 
     static func sets(_ n: Int) -> String { n == 1 ? T.healthCountSetsOne(n) : T.healthCountSets(n) }
     static func exercises(_ n: Int) -> String { n == 1 ? T.workoutsCountExercisesOne(n) : T.workoutsCountExercises(n) }
+    /// "Seg", "Qua" (abreviação do dia da semana no idioma do app, sem o ponto).
+    static func weekdayShort(_ d: Weekday) -> String {
+        let s = calendar.shortStandaloneWeekdaySymbols[calendarIndex(d)].replacingOccurrences(of: ".", with: "")
+        return s.prefix(1).uppercased(with: locale) + s.dropFirst()
+    }
+    /// "Terça", "Tuesday" (o nome do dia sem "-feira").
+    static func weekdayLong(_ d: Weekday) -> String {
+        let s = calendar.standaloneWeekdaySymbols[calendarIndex(d)].replacingOccurrences(of: "-feira", with: "")
+        return s.prefix(1).uppercased(with: locale) + s.dropFirst()
+    }
+    /// Índice de `Calendar.weekdaySymbols` (0 = domingo).
+    private static func calendarIndex(_ d: Weekday) -> Int { [Weekday.sun, .mon, .tue, .wed, .thu, .fri, .sat].firstIndex(of: d) ?? 0 }
+
     static func workouts(_ n: Int) -> String { n == 1 ? T.workoutsCountWorkoutsOne(n) : T.workoutsCountWorkouts(n) }
     static func rests(_ n: Int) -> String { n == 1 ? T.workoutsCountRestsOne(n) : T.workoutsCountRests(n) }
 

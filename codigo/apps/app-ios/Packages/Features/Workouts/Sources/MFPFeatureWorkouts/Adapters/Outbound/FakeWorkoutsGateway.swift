@@ -66,6 +66,12 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     }
     public func workout(_ id: String) -> Workout? { workoutsById[id] }
     public func planOf(_ memberId: String) -> WorkoutPlan? { plans[memberId] }
+    /// Tira o plano e os treinos do membro (o estado "sem treinos" com o resto da família semeado).
+    public func clear(memberId: String) {
+        plans[memberId] = nil
+        for (id, w) in workoutsById where w.memberId == memberId { workoutsById[id] = nil }
+        workoutOrder.removeAll { workoutsById[$0] == nil }
+    }
 
     private func check() throws { if offline { throw WorkoutsError(.network) } }
     private func newId(_ prefix: String) -> String { defer { nextId += 1 }; return "\(prefix)-\(nextId)" }

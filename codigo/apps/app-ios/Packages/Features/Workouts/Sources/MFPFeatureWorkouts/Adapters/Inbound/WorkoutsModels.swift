@@ -33,6 +33,8 @@ public enum WorkoutsScreen: Equatable, Sendable {
     case history(String)
     case session
     case summary
+    /// "Editar treino" do treino `id` (RF-SAU-TREINO-004).
+    case editWorkout(String)
 }
 
 /// Para que a biblioteca foi aberta.
@@ -78,6 +80,23 @@ public final class TrainingModel {
         case swap(itemId: String, suggestions: [Exercise])
         case copy
         case conflict(WorkoutSession, pending: Workout?)
+        /// Ações do treino do dia: editar, copiar para…, excluir.
+        case workoutActions
+        /// "Copiar para…" do treino do dia.
+        case copyWorkout
+        /// Confirmação de "Excluir treino".
+        case deleteWorkout
+        /// "Criar plano": nome e modelo.
+        case createPlan
+        /// "Copiar de alguém da família": os planos dos outros.
+        case copyFrom([PlanSource])
+    }
+
+    /// Plano de outro membro que dá para copiar.
+    public struct PlanSource: Equatable, Sendable, Identifiable {
+        public let plan: WorkoutPlan
+        public let member: HealthMember
+        public var id: String { plan.id }
     }
 
     public private(set) var state: Load<TrainingOverview> = .loading
@@ -96,7 +115,7 @@ public final class TrainingModel {
 
     public func refresh() async {
         do {
-            let d = try await useCases.overview(memberId: flow.memberId)
+            let d = try await useCases.overview(memberId: flow.memberId, calendar: Fmt.calendar)
             flow.memberId = d.member.id
             state = .ready(d)
         } catch {
@@ -209,6 +228,62 @@ public final class TrainingModel {
         if await act({ try await useCases.copyPlan(plan, to: target, viewer: d.viewer, members: d.members) }) {
             flow.flash = .copied(member: target.name)
         }
+    }
+
+    public func copyWorkout(to target: HealthMember) async {
+        guard let d = data, let w = selectedDay?.workout else { return }
+        sheet = nil
+        _ = await act { try await useCases.copyWorkout(w, to: target, viewer: d.viewer, members: d.members) }
+    }
+
+    /// Treino aberto em "Editar treino".
+    public func workout(_ id: String) -> Workout? { data?.workouts.first { $0.id == id } }
+
+    /// "Salvar" de "Editar treino": o nome novo (os exercícios e as séries já são salvos ao mudar).
+    @discardableResult
+    public func rename(workoutId: String, to name: String) async -> Bool {
+        guard let d = data, var w = workout(workoutId) else { return false }
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return false }
+        w.name = trimmed
+        return await act { try await useCases.updateWorkout(w, member: d.member, viewer: d.viewer) }
+    }
+
+    /// "Excluir treino" confirmado: sai do plano; as sessões registradas ficam (RF-SAU-TREINO-005).
+    @discardableResult
+    public func deleteWorkout(_ id: String) async -> Bool {
+        guard let d = data, let w = workout(id) else { return false }
+        sheet = nil
+        let ok = await act { try await useCases.deleteWorkout(w, member: d.member, viewer: d.viewer) }
+        if ok { tab = .overview }
+        return ok
+    }
+
+    /// "Criar plano" (RF-SAU-TREINO-006): por estrutura (começa vazio) ou por dia da semana.
+    public func createPlan(name: String, weekly: Bool) async {
+        guard let d = data else { return }
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        sheet = nil
+        let plan = WorkoutPlan(id: useCases.ids.uuid(), memberId: d.member.id, name: trimmed, model: weekly ? .weekly([:]) : .cycle([]),
+                               createdBy: d.member.id == d.viewer.memberId ? nil : d.viewer.memberId)
+        _ = await act { try await useCases.savePlan(plan, member: d.member, viewer: d.viewer) }
+    }
+
+    /// "Copiar de alguém da família": os planos dos outros membros visíveis.
+    public func openCopyFrom() async {
+        guard let d = data else { return }
+        var sources: [PlanSource] = []
+        for m in d.members where m.id != d.member.id {
+            if let p = try? await useCases.gateway.plan(memberId: m.id) { sources.append(PlanSource(plan: p, member: m)) }
+        }
+        sheet = .copyFrom(sources)
+    }
+
+    public func copy(from source: PlanSource) async {
+        guard let d = data else { return }
+        sheet = nil
+        _ = await act { try await useCases.copyPlan(source.plan, to: d.member, viewer: d.viewer, members: d.members) }
     }
 
     /// "Iniciar treino": o próximo (overview) ou o dia aberto. Havendo sessão em andamento, pergunta.

@@ -37,13 +37,14 @@ public struct WorkoutsRootView: View {
         case .summary: if summary == nil { summary = SummaryModel(useCases: useCases, flow: flow) }
         case .plan: summary = nil; Task { await training.refresh() }
         case .session: summary = nil
+        case .editWorkout: break
         }
     }
 
     @ViewBuilder private var screen: some View {
         switch flow.screen {
         case .plan:
-            TrainingView(model: training, sectionNav: sectionNav) { flow.push(.library($0)) }
+            TrainingView(model: training, sectionNav: sectionNav, onOpenLibrary: { flow.push(.library($0)) })
         case .library:
             if let library {
                 LibraryView(model: library, training: training, onBack: { flow.pop() }, onOpen: { flow.push(.exercise($0)) }) {
@@ -70,6 +71,8 @@ public struct WorkoutsRootView: View {
                         onHistory: { flow.push(.history($0)) }, onDiscarded: { flow.reset() })
         case .summary:
             if let summary { SummaryView(model: summary, onSaved: {}, onDiscarded: {}) }
+        case .editWorkout(let id):
+            TrainingView(model: training, sectionNav: sectionNav, editing: id, onBack: { flow.pop() }, onOpenLibrary: { flow.push(.library($0)) })
         }
     }
 
