@@ -161,7 +161,7 @@ public struct MfpNavRail: View {
         }
         .padding(.vertical, MfpSpace.s3)
         .padding(.horizontal, expanded ? MfpSpace.s3 : 0)
-        .frame(width: expanded ? 320 : 80)
+        .frame(width: Self.width(expanded: expanded))
         .frame(maxHeight: .infinity, alignment: .top)
         .background(MfpColor.bgSurface.ignoresSafeArea())
         .overlay(alignment: .trailing) { Rectangle().fill(MfpColor.borderDefault).frame(width: 1).ignoresSafeArea() }
@@ -325,4 +325,15 @@ extension MfpGlyph {
     public static let more = "M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"
     public static let arrowUp = "M12 19V5M5 12l7-7 7 7"
     public static let arrowDown = "M12 5v14M19 12l-7 7-7-7"
+}
+
+public extension MfpNavRail {
+    /// Largura do rail (80) ou da gaveta (320).
+    static func width(expanded: Bool) -> CGFloat { expanded ? 320 : 80 }
+}
+
+/// Quanto a navegação (rail ou gaveta) ocupa à esquerda do conteúdo; 0 no celular. Quem monta o rail informa, para o
+/// que se centra na janela inteira (como o snackbar do protótipo) saber o deslocamento.
+public extension EnvironmentValues {
+    @Entry var mfpLeadingNavigationWidth: CGFloat = 0
 }
