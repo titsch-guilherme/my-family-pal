@@ -29,8 +29,8 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 
 /**
- * In-memory health service with the prototypes' family (Você/Guilherme, Marina, Theo) and data, "today" = 10 December
- * 2026 (the day of the health prototypes: the weight registered "Hoje, 10 dez" and the assessment of 10 dez). It applies
+ * In-memory health service with the prototypes' family (Você/Guilherme, Marina, Theo) and data, "today" = Tuesday 8
+ * December 2026 (the day of the r09 prototypes: the weight registered "Hoje, 8 dez" and the assessment of 8 dez). It applies
  * the same permission rules as the service (RN-SAU-OBJETIVO-008, RN-SAU-PROGRESSO-002/-006), answering Forbidden.
  */
 class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway {
@@ -53,8 +53,8 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
             ProgressEntry(id ?: nextId("e"), member, metric, value, LocalDate.parse(date), author, at(date, time), note, assessmentId = assessment, source = source).also { entries += it }
 
         companion object {
-            /** The prototypes' day for the health module (Progresso "Hoje, 10 dez", AvaliacaoCorporal "10 dez"). */
-            val TODAY: LocalDate = LocalDate.of(2026, 12, 10)
+            /** The prototypes' day for the health module (Progresso "Hoje, 8 dez", AvaliacaoCorporal "8 dez"); nothing after it. */
+            val TODAY: LocalDate = LocalDate.of(2026, 12, 8)
 
             val WEIGHT = CatalogMetric("body-weight")
             val WAIST = CatalogMetric("circumference-waist")
@@ -87,11 +87,11 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
                 entry(me, SWIM_1500, 33.5, "2026-12-05")
                 goals += Goal("g-swim-1500", me, GoalType.Performance, SWIM_1500, "Nadar 1.500 m em 30 min", 38.0, swimStart.date, swimStart.id, 30.0)
 
-                // Waist: 92,0 on 5 Nov → 90,5 on 3 Dec, target 88 (38 %).
-                val waistStart = entry(me, WAIST, 92.0, "2026-11-05", id = "e-waist-start")
+                // Waist: 92,0 on 5 Nov and 91,2 on 19 Nov; the goal starts at the latest, 90,5 on 3 Dec, target 86 (0 %).
+                entry(me, WAIST, 92.0, "2026-11-05", id = "e-waist-first")
                 entry(me, WAIST, 91.2, "2026-11-19")
-                entry(me, WAIST, 90.5, "2026-12-03")
-                goals += Goal("g-waist", me, GoalType.BodyMeasure, WAIST, "Cintura em 88 cm", 92.0, waistStart.date, waistStart.id, 88.0, LocalDate.of(2027, 2, 28))
+                val waistStart = entry(me, WAIST, 90.5, "2026-12-03", id = "e-waist-start")
+                goals += Goal("g-waist", me, GoalType.BodyMeasure, WAIST, "Reduzir a cintura para 86 cm", 90.5, waistStart.date, waistStart.id, 86.0, LocalDate.of(2027, 2, 28))
 
                 // Continuous swim: 1.200 → 2.000 m (target reached, not yet completed).
                 val swim2kStart = entry(me, SWIM_CONTINUOUS, 1200.0, "2026-09-15")
@@ -104,14 +104,14 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
                 entry(me, BENCH, 70.0, "2026-09-15")
                 goals += Goal("g-bench", me, GoalType.Performance, BENCH, "Supino com 80 kg", 60.0, benchStart.date, benchStart.id, 80.0, status = GoalStatus.Archived, closedOn = LocalDate.of(2026, 10, 2), closedValue = 70.0)
 
-                // Other measures of 3 Dec and the 3-skinfold assessment of 10 Dec (14,9 % estimated).
+                // Other measures of 3 Dec and the 3-skinfold assessment of 8 Dec (14,9 % estimated).
                 entry(me, CatalogMetric("circumference-arm-flexed-right"), 38.0, "2026-12-03")
                 entry(me, CatalogMetric("circumference-thigh-right"), 58.5, "2026-12-03")
-                val a = "a-dec10"
+                val a = "a-dec8"
                 val folds = listOf("skinfold-chest" to 12.0, "skinfold-abdominal" to 22.5, "skinfold-thigh" to 15.0)
-                    .map { (m, v) -> entry(me, CatalogMetric(m), v, "2026-12-10", time = "07:30", assessment = a) }
-                val fat = entry(me, BODY_FAT, 14.9, "2026-12-10", time = "07:30", assessment = a, source = EntrySource.EstimatedFromSkinfolds)
-                assessments += BodyAssessment(a, me, LocalDate.of(2026, 12, 10), "jackson-pollock-3-male", folds.map { it.id } + fat.id, fat.id)
+                    .map { (m, v) -> entry(me, CatalogMetric(m), v, "2026-12-08", time = "07:30", assessment = a) }
+                val fat = entry(me, BODY_FAT, 14.9, "2026-12-08", time = "07:30", assessment = a, source = EntrySource.EstimatedFromSkinfolds)
+                assessments += BodyAssessment(a, me, LocalDate.of(2026, 12, 8), "jackson-pollock-3-male", folds.map { it.id } + fat.id, fat.id)
 
                 // Theo (dependent, guardian Guilherme): "Nadar 50 m contínuos", 25 → 35 m (40 %), recorded by Guilherme.
                 val theoStart = entry("theo", SWIM_CONTINUOUS, 25.0, "2026-10-18", author = me)

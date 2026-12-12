@@ -54,6 +54,15 @@ class RfSauObjetivo003Test {
     fun `(RF-SAU-OBJETIVO-003) C03 Prazo`() {
         val goal = World().goal("g-weight")
         assertEquals(LocalDate.of(2027, 3, 31), goal.deadline)
-        assertEquals(111, GoalRules.daysLeft(goal.deadline!!, FakeState.TODAY))
+        assertEquals(113L, GoalRules.daysLeft(goal.deadline!!, FakeState.TODAY))
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-003) C03 Prazo da cintura e prazo vencido`() {
+        val waist = World().goal("g-waist")
+        assertEquals(LocalDate.of(2027, 2, 28), waist.deadline)
+        assertEquals(82L, GoalRules.daysLeft(waist.deadline!!, FakeState.TODAY))
+        assertEquals(1L, GoalRules.daysLeft(FakeState.TODAY.plusDays(1), FakeState.TODAY))
+        assertTrue(GoalRules.daysLeft(FakeState.TODAY.minusDays(1), FakeState.TODAY) < 0)
     }
 }
