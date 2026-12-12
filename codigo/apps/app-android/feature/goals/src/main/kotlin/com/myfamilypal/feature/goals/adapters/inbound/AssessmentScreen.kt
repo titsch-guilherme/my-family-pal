@@ -1,0 +1,353 @@
+package com.myfamilypal.feature.goals.adapters.inbound
+
+import android.icu.text.ListFormatter
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.MfpBanner
+import com.myfamilypal.core.designsystem.components.MfpCheckboxCard
+import com.myfamilypal.core.designsystem.components.MfpDateField
+import com.myfamilypal.core.designsystem.components.MfpDialog
+import com.myfamilypal.core.designsystem.components.MfpDividedList
+import com.myfamilypal.core.designsystem.components.MfpField
+import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpSegmented
+import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.feature.goals.R
+import com.myfamilypal.feature.goals.domain.BodyAssessmentRules
+import com.myfamilypal.feature.goals.domain.CatalogMetric
+import com.myfamilypal.feature.goals.domain.EntrySource
+import com.myfamilypal.feature.goals.domain.HealthErrors
+import com.myfamilypal.feature.goals.domain.HealthSnapshot
+import com.myfamilypal.feature.goals.domain.MeasureCatalog
+import com.myfamilypal.feature.goals.domain.MeasureGroup
+import com.myfamilypal.feature.goals.domain.Sex
+
+/** Avaliação corporal (RF-SAU-PROGRESSO-007, -008). */
+@Composable
+fun AssessmentRoute(memberId: String?, viewModel: AssessmentViewModel = hiltViewModel()) {
+    LaunchedEffect(memberId) { viewModel.start(memberId) }
+    val snapshot by viewModel.snapshot.collectAsStateWithLifecycle()
+    val form by viewModel.form.collectAsStateWithLifecycle()
+    val busy by viewModel.busy.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    CollectHealthEffects(viewModel.effect, snackbar)
+    val s = (snapshot as? Load.Ready)?.value
+    if (s == null) {
+        HealthFrame(stringResource(R.string.assessment_new), snackbar, overline = stringResource(R.string.health_overline_measurements), onBack = viewModel::back) {
+            if (snapshot is Load.Failed) MfpBanner(stringResource(R.string.goals_error), tone = MfpTone.Danger)
+        }
+        return
+    }
+    val vm = viewModel
+    val member = vm.member(s)
+    val loc = locale()
+    val overline = if (member.id == s.viewerId) stringResource(R.string.health_overline_measurements) else stringResource(R.string.health_overline_member, member.name)
+
+    if (form.step == AssessmentStep.Result) {
+        val assessment = form.resultId?.let { s.assessment(it) }
+        HealthFrame(
+            title = stringResource(R.string.assessment_title, assessment?.let { shortDate(it.date, loc) } ?: ""),
+            snackbar = snackbar,
+            overline = overline,
+            onBack = vm::back,
+            dock = {
+                HealthDock(
+                    stringResource(R.string.assessment_view_measures), vm::viewMeasures,
+                    leadingIcon = TrashGlyph, leadingLabel = stringResource(R.string.assessment_delete), onLeading = vm::requestDelete,
+                )
+            },
+        ) {
+            if (assessment != null) {
+                // The result sits one gap lower than the form's first line (the prototype's empty step line).
+                Spacer(Modifier.height(1.dp))
+                FormColumn { AssessmentResult(s, assessment.id) }
+            }
+        }
+        if (form.delete && assessment != null) {
+            val entries = (assessment.entryIds + listOfNotNull(assessment.estimateEntryId)).distinct().size
+            val skinfolds = assessment.entryIds.count { MeasureCatalog.measure(s.entry(it)?.metric?.key ?: "")?.group == MeasureGroup.Skinfold }
+            MfpDialog(
+                title = stringResource(R.string.assessment_delete_title, shortDate(assessment.date, loc)),
+                body = stringResource(
+                    R.string.assessment_delete_body,
+                    entries.toString(),
+                    if (assessment.estimateEntryId != null) stringResource(R.string.assessment_delete_items_skinfolds_estimate, skinfolds.toString())
+                    else stringResource(R.string.assessment_delete_items_measures, entries.toString()),
+                ),
+                confirm = stringResource(R.string.common_delete),
+                dismiss = stringResource(R.string.common_cancel),
+                onConfirm = vm::confirmDeleteAssessment,
+                onDismiss = vm::cancelDelete,
+                danger = true,
+                busy = busy,
+            )
+        }
+        return
+    }
+
+    val dock: @Composable () -> Unit = when (form.step) {
+        AssessmentStep.Protocol -> ({ HealthDock(stringResource(R.string.common_continue), vm::next) })
+        AssessmentStep.Fields -> ({ HealthDock(stringResource(R.string.assessment_save), vm::requestSave, enabled = vm.canSave(form) && !busy) })
+        else -> ({ HealthDock(stringResource(R.string.assessment_calc_and_save), vm::save, enabled = form.age.toIntOrNull() != null && !busy) })
+    }
+    HealthFrame(
+        title = stringResource(R.string.assessment_new),
+        snackbar = snackbar,
+        overline = overline,
+        onBack = vm::back,
+        maxWidth = if (form.step == AssessmentStep.Fields) 720.dp else 560.dp,
+        dock = dock,
+    ) {
+        when (form.step) {
+            AssessmentStep.Protocol -> {
+                StepLabel(stringResource(R.string.health_step, "1", "2", stringResource(R.string.assessment_step_protocol)))
+                FormColumn { ProtocolStep(form, vm) }
+            }
+            AssessmentStep.Fields -> {
+                StepLabel(stringResource(R.string.health_step, "2", "2", stepName(form)))
+                if (vm.isDependent(s)) MfpBanner(stringResource(R.string.assessment_dependent_banner, member.name), tone = MfpTone.Info, icon = InfoGlyph)
+                FormColumn { FieldsStep(form, vm, s) }
+            }
+            else -> {
+                StepLabel(stringResource(R.string.assessment_before_calc))
+                MfpBanner(stringResource(R.string.assessment_profile_banner), tone = MfpTone.Info, icon = InfoGlyph)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.assessment_sex), style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 18.2.sp), color = MfpTheme.colors.textPrimary)
+                    MfpSegmented(
+                        items = listOf(stringResource(R.string.assessment_male), stringResource(R.string.assessment_female)),
+                        selected = if (form.sex == Sex.Male) 0 else 1,
+                        onSelect = { i -> vm.update { it.copy(sex = if (i == 0) Sex.Male else Sex.Female) } },
+                        label = stringResource(R.string.assessment_sex),
+                    )
+                }
+                MfpField(
+                    label = stringResource(R.string.assessment_age),
+                    value = form.age,
+                    onValueChange = { v -> vm.update { it.copy(age = v.filter(Char::isDigit).take(3)) } },
+                    kind = MfpFieldKind.Integer,
+                    unit = stringResource(R.string.assessment_age_unit),
+                )
+            }
+        }
+    }
+    if (form.confirm) {
+        val summary = confirmSummary(form, vm)
+        val estimate = BodyAssessmentRules.isSkinfoldProtocol(vm.protocolId(form)) && !vm.isDependent(s)
+        MfpDialog(
+            title = stringResource(R.string.assessment_confirm_title, form.date?.let { shortDate(it, loc) } ?: ""),
+            body = if (estimate) stringResource(R.string.assessment_confirm_body, stepName(form, short = true), summary)
+            else stringResource(R.string.assessment_confirm_body_no_estimate, stepName(form, short = true), summary),
+            confirm = stringResource(R.string.common_save),
+            dismiss = stringResource(R.string.assessment_review),
+            onConfirm = vm::confirmSave,
+            onDismiss = vm::dismissConfirm,
+            busy = busy,
+        )
+    }
+}
+
+/** "3 dobras (homens)", "7 dobras (Jackson e Pollock)", "Circunferências completas", "Escolher as medidas" ("3 dobras" short). */
+@Composable
+private fun stepName(form: AssessmentForm, short: Boolean = false): String = when (form.choice) {
+    AssessmentChoice.Skinfold3 -> if (short) stringResource(R.string.assessment_skinfold_short, "3")
+    else stringResource(if (form.sex == Sex.Male) R.string.assessment_skinfold3_male else R.string.assessment_skinfold3_female)
+    AssessmentChoice.Skinfold7 -> if (short) stringResource(R.string.assessment_skinfold_short, "7") else protocolName(BodyAssessmentRules.skinfold7)
+    AssessmentChoice.Circumferences -> protocolName(BodyAssessmentRules.circumferences)
+    AssessmentChoice.Custom -> if (short) stringResource(R.string.assessment_protocol_custom_name) else stringResource(R.string.assessment_protocol_custom)
+}
+
+/** "peitoral 12,0 mm, abdominal 22,5 mm e coxa 15,0 mm". */
+@Composable
+private fun confirmSummary(form: AssessmentForm, vm: AssessmentViewModel): String {
+    val loc = locale()
+    val items = vm.parsed(form).mapNotNull { (id, v) -> v?.let { "${measureName(id).lowerFirst(loc)} ${formatValue(CatalogMetric(id), it, loc)}" } }
+    return ListFormatter.getInstance(loc).format(items)
+}
+
+@Composable
+private fun ColumnScope.ProtocolStep(form: AssessmentForm, vm: AssessmentViewModel) {
+    val choose: (AssessmentChoice) -> Unit = { c -> vm.update { it.copy(choice = c) } }
+    run {
+        MfpCheckboxCard(stringResource(R.string.assessment_protocol_skinfold3), form.choice == AssessmentChoice.Skinfold3, { choose(AssessmentChoice.Skinfold3) }, description = stringResource(R.string.assessment_protocol_skinfold3_help))
+        MfpCheckboxCard(protocolName(BodyAssessmentRules.skinfold7), form.choice == AssessmentChoice.Skinfold7, { choose(AssessmentChoice.Skinfold7) }, description = stringResource(R.string.assessment_protocol_skinfold7_help))
+        MfpCheckboxCard(protocolName(BodyAssessmentRules.circumferences), form.choice == AssessmentChoice.Circumferences, { choose(AssessmentChoice.Circumferences) }, description = stringResource(R.string.assessment_protocol_circumferences_help))
+        MfpCheckboxCard(
+            stringResource(R.string.assessment_protocol_custom),
+            form.choice == AssessmentChoice.Custom,
+            { choose(AssessmentChoice.Custom) },
+            description = stringResource(R.string.assessment_protocol_custom_help, MeasureCatalog.measures.count { it.active }.toString()),
+        )
+    }
+    Text(stringResource(R.string.assessment_skinfold_hint), style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = MfpTheme.colors.textSecondary)
+}
+
+@Composable
+private fun ColumnScope.FieldsStep(form: AssessmentForm, vm: AssessmentViewModel, s: HealthSnapshot) {
+    val errors = vm.errors(form)
+    val ids = vm.fieldIds(form)
+    when (form.choice) {
+        AssessmentChoice.Circumferences -> {
+            GroupLabel(stringResource(R.string.assessment_group_torso))
+            MeasureFields(ids.filter { AssessmentViewModel.isTorso(it) }, form, errors, vm)
+            GroupLabel(stringResource(R.string.assessment_group_limbs))
+            MeasureFields(ids.filter { !AssessmentViewModel.isTorso(it) && (form.showMore || !AssessmentViewModel.isExtraCircumference(it)) }, form, errors, vm)
+            if (!form.showMore) {
+                val extra = ids.count { AssessmentViewModel.isExtraCircumference(it) }
+                StartTextButton(
+                    stringResource(R.string.assessment_more_measures, extra.toString(), stringResource(R.string.assessment_more_measures_forearms_calves)),
+                    { vm.update { it.copy(showMore = true) } },
+                    small = false,
+                )
+            }
+        }
+        AssessmentChoice.Custom -> {
+            MeasureFields(ids, form, errors, vm)
+            if (form.pickerOpen) {
+                MeasureCatalog.measures.filter { it.active }.groupBy { it.group }.forEach { (g, list) ->
+                    GroupLabel(groupName(g))
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        list.forEach { m -> MfpCheckboxCard(measureName(m.id), m.id in form.customIds, { vm.toggleCustom(m.id) }) }
+                    }
+                }
+            }
+        }
+        else -> MeasureFields(ids, form, errors, vm)
+    }
+    MfpDateField(
+        label = stringResource(R.string.assessment_date),
+        value = form.date,
+        onValueChange = { d -> vm.update { it.copy(date = d) } },
+        error = form.date?.takeIf { it.isAfter(s.today) }?.let { stringResource(R.string.progress_error_future_date) },
+        dismissLabel = stringResource(R.string.common_cancel),
+        modifier = Modifier.then(if (windowWidth() >= 600) Modifier.fillMaxWidth(0.5f) else Modifier),
+    )
+    if (form.choice == AssessmentChoice.Custom && !form.pickerOpen) {
+        StartTextButton(stringResource(R.string.goals_view_all_measures, MeasureCatalog.measures.count { it.active }.toString()), { vm.update { it.copy(pickerOpen = true) } })
+    }
+    if (form.required.isNotEmpty()) {
+        StartTextButton(stringResource(R.string.assessment_save_as_free), vm::saveAsFree, small = false)
+    }
+}
+
+/** Fields with the unit and how to measure, in 2 columns from 600 dp (.sx-fields). */
+@Composable
+private fun MeasureFields(ids: List<String>, form: AssessmentForm, errors: Map<String, String>, vm: AssessmentViewModel) {
+    val columns = if (windowWidth() >= 600) 2 else 1
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        ids.chunked(columns).forEach { row ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                row.forEach { id -> Column(Modifier.weight(1f)) { MeasureField(id, form, errors[id], vm) } }
+                if (row.size < columns) Column(Modifier.weight(1f)) {}
+            }
+        }
+    }
+}
+
+@Composable
+private fun MeasureField(id: String, form: AssessmentForm, error: String?, vm: AssessmentViewModel) {
+    val measure = MeasureCatalog.measure(id) ?: return
+    val range = BodyAssessmentRules.range(measure)
+    val message = when (error) {
+        null -> null
+        HealthErrors.PROTOCOL_INCOMPLETE -> stringResource(R.string.assessment_required_in_protocol)
+        else -> if (measure.group == MeasureGroup.Skinfold && range != null) {
+            stringResource(R.string.assessment_range_error, range.start.toInt().toString(), range.endInclusive.toInt().toString())
+        } else {
+            stringResource(R.string.progress_error_positive)
+        }
+    }
+    MfpField(
+        label = measureName(id),
+        value = form.values[id] ?: "",
+        onValueChange = { v -> vm.update { it.copy(values = it.values + (id to v)) } },
+        kind = MfpFieldKind.Decimal,
+        unit = measure.unit.symbol,
+        help = howTo(id),
+        error = message,
+    )
+}
+
+/** Result: the estimate (when there is one) and the entries the assessment created. */
+@Composable
+private fun AssessmentResult(s: HealthSnapshot, assessmentId: String) {
+    val loc = locale()
+    val c = MfpTheme.colors
+    val a = s.assessment(assessmentId) ?: return
+    val estimate = a.estimateEntryId?.let { s.entry(it) }
+    if (estimate != null) {
+        val count = a.entryIds.count { it != a.estimateEntryId }
+        Column(Modifier.fillMaxWidth().background(c.moduleSaudeBg, RoundedCornerShape(20.dp)).padding(20.dp)) {
+            Text(
+                stringResource(R.string.assessment_result_label, measureName(BodyAssessmentRules.BODY_FAT_MEASURE).withoutUnitSuffix()).uppercase(loc),
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.72.sp, lineHeight = 15.6.sp),
+                color = c.moduleSaudeFg,
+            )
+            Text(
+                formatValue(estimate.metric, estimate.value, loc),
+                style = MaterialTheme.typography.headlineLarge.copy(fontSize = 40.sp, lineHeight = 44.sp, fontFeatureSettings = "tnum"),
+                color = c.moduleSaudeFg,
+            )
+            Text(
+                stringResource(R.string.assessment_result_note, count.toString()),
+                style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp),
+                color = c.moduleSaudeFg,
+                modifier = Modifier.padding(top = 4.dp),
+            )
+        }
+    }
+    SectionTitle(stringResource(R.string.assessment_recorded_on, shortDate(a.date, loc)))
+    val entries = (a.entryIds + listOfNotNull(a.estimateEntryId)).distinct().mapNotNull { s.entry(it) }
+    MfpDividedList(
+        items = entries.map { e ->
+            {
+                val measure = (e.metric as? CatalogMetric)?.measure
+                val skinfold = measure?.group == MeasureGroup.Skinfold
+                val title = if (skinfold) stringResource(R.string.progress_skinfold_name, measureName(measure!!.id).lowerFirst(loc)) else metricName(e.metric)
+                val meta = when {
+                    e.source == EntrySource.EstimatedFromSkinfolds -> stringResource(R.string.progress_estimated_from_skinfolds)
+                    skinfold -> stringResource(R.string.assessment_kind_skinfold)
+                    else -> null
+                }.let { kind ->
+                    val goal = s.activeGoals(e.memberId, e.metric).firstOrNull()
+                    listOfNotNull(kind, goal?.let { stringResource(R.string.progress_counts_for_lower, it.title) }).joinToString(" · ").ifEmpty { null }
+                }
+                MfpListItem(
+                    title = title,
+                    meta = meta,
+                    trailing = {
+                        Text(
+                            formatValue(e.metric, e.value, loc),
+                            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold, lineHeight = 16.sp, fontFeatureSettings = "tnum"),
+                            color = c.textPrimary,
+                        )
+                    },
+                    divided = true,
+                )
+            }
+        },
+    )
+}

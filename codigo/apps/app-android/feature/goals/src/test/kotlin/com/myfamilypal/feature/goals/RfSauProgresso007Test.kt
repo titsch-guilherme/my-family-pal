@@ -1,0 +1,110 @@
+package com.myfamilypal.feature.goals
+
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.code
+import com.myfamilypal.core.testing.MainDispatcherRule
+import com.myfamilypal.feature.goals.adapters.inbound.AssessmentChoice
+import com.myfamilypal.feature.goals.adapters.inbound.AssessmentStep
+import com.myfamilypal.feature.goals.adapters.inbound.AssessmentViewModel
+import com.myfamilypal.feature.goals.adapters.inbound.GoalDialog
+import com.myfamilypal.feature.goals.adapters.inbound.GoalsViewModel
+import com.myfamilypal.feature.goals.adapters.inbound.ProgressSheet
+import com.myfamilypal.feature.goals.adapters.inbound.ProgressViewModel
+import com.myfamilypal.feature.goals.adapters.outbound.FakeHealthGateway.FakeState
+import com.myfamilypal.feature.goals.domain.BodyAssessmentRules
+import com.myfamilypal.feature.goals.domain.CatalogMetric
+import com.myfamilypal.feature.goals.domain.CreateGoalCommand
+import com.myfamilypal.feature.goals.domain.EntrySource
+import com.myfamilypal.feature.goals.domain.GoalRules
+import com.myfamilypal.feature.goals.domain.GoalType
+import com.myfamilypal.feature.goals.domain.HealthErrors
+import com.myfamilypal.feature.goals.domain.MeasureCatalog
+import com.myfamilypal.feature.goals.domain.RecordAssessmentCommand
+import com.myfamilypal.feature.goals.domain.RecordProgressCommand
+import com.myfamilypal.feature.goals.domain.Sex
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
+import org.junit.Rule
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+/** RF-SAU-PROGRESSO-007: record a body assessment. */
+class RfSauProgresso007Test {
+    @get:Rule val main = MainDispatcherRule()
+
+    private val male3 = mapOf("skinfold-chest" to 12.0, "skinfold-abdominal" to 22.5, "skinfold-thigh" to 15.0)
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-007) C01 Avaliação de 3 dobras`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = AssessmentViewModel(w.useCases)
+        vm.start(null)
+        advanceUntilIdle()
+        vm.update { it.copy(choice = AssessmentChoice.Skinfold3, sex = Sex.Male) }
+        assertEquals(listOf("skinfold-chest", "skinfold-abdominal", "skinfold-thigh"), vm.fieldIds())
+        assertTrue(vm.fieldIds().all { MeasureCatalog.measure(it)!!.unit.symbol == "mm" && MeasureCatalog.measure(it)!!.howTo.isNotEmpty() })
+        val id = w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", "jackson-pollock-3-male", w.state.today, male3, Sex.Male, 30)).ok()
+        val linked = w.state.entries.filter { it.assessmentId == id && it.source == EntrySource.Manual }
+        assertEquals(male3.keys, linked.map { (it.metric as CatalogMetric).measureId }.toSet())
+        assertTrue(linked.all { it.date == w.state.today })
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-007) C02 Avaliação de 7 dobras`() = runTest(main.dispatcher) {
+        val vm = AssessmentViewModel(World().useCases)
+        vm.start(null)
+        advanceUntilIdle()
+        vm.update { it.copy(choice = AssessmentChoice.Skinfold7) }
+        assertEquals(listOf("skinfold-chest", "skinfold-midaxillary", "skinfold-triceps", "skinfold-subscapular", "skinfold-abdominal", "skinfold-suprailiac", "skinfold-thigh"), vm.fieldIds())
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-007) C03 Circunferências`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = AssessmentViewModel(w.useCases)
+        vm.start(null)
+        advanceUntilIdle()
+        vm.update { it.copy(choice = AssessmentChoice.Circumferences) }
+        val ids = vm.fieldIds()
+        assertEquals(16, ids.size)
+        listOf("arm-relaxed", "forearm", "thigh", "calf").forEach { part ->
+            assertTrue(ids.any { it.contains(part) && it.endsWith("right") } && ids.any { it.contains(part) && it.endsWith("left") }, part)
+        }
+        val free = w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", null, w.state.today, mapOf("circumference-waist" to 90.0)))
+        assertNull(w.state.assessments.single { it.id == free.ok() }.protocolId)
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-007) C04 Protocolo incompleto`() = runTest(main.dispatcher) {
+        val vm = AssessmentViewModel(World().useCases)
+        vm.start(null)
+        advanceUntilIdle()
+        vm.update { it.copy(choice = AssessmentChoice.Skinfold3, sex = Sex.Male, step = AssessmentStep.Fields, values = mapOf("skinfold-chest" to "12,0", "skinfold-abdominal" to "22,5")) }
+        vm.requestSave()
+        assertEquals(setOf("skinfold-thigh"), vm.form.value.required)
+        assertEquals(HealthErrors.PROTOCOL_INCOMPLETE, vm.errors()["skinfold-thigh"])
+        vm.saveAsFree()
+        assertEquals(AssessmentChoice.Custom, vm.form.value.choice)
+        assertEquals(listOf("skinfold-chest", "skinfold-abdominal"), vm.form.value.customIds)
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-007) C05 Medida fora do limite`() = runTest(main.dispatcher) {
+        val w = World()
+        assertEquals(mapOf("skinfold-chest" to HealthErrors.OUT_OF_RANGE), w.useCases.validateAssessment(null, mapOf("skinfold-chest" to 120.0)))
+        assertEquals(2.0..80.0, BodyAssessmentRules.SKINFOLD_RANGE)
+        assertEquals(HealthErrors.OUT_OF_RANGE, w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", null, w.state.today, mapOf("skinfold-chest" to 120.0))).error().code)
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-007) C06 Conta para os objetivos`() = runTest(main.dispatcher) {
+        val w = World()
+        w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", null, w.state.today, mapOf("circumference-waist" to 92.0))).ok()
+        val s = w.snapshot()
+        assertEquals(92.0, GoalRules.progress(s.goal("g-waist")!!, s).current)
+    }
+}
