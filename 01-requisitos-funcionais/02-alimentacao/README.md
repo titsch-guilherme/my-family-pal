@@ -1,20 +1,43 @@
 ---
 id: MOD-ALI
 status: rascunho
-deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/_arquivo/0-prototipo-inicial]
+deriva_de: [98-prompt/2026-12-12-001-alimentacao-lifesum.md, 00-visao/proposta-de-valor, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao, web-admin-app]
-atualizado: 2026-12-07
+atualizado: 2026-12-12
 ---
 
 # 02-alimentacao
 
 > **Revisão do módulo adiada pelo responsável em 2026-12-07; revisitar perto da implementação — ver `09-memoria-multi-sessao/decisoes-adiadas.md`.** As decisões das perguntas em aberto (PQ) tomadas em 2026-12-07 foram aplicadas mesmo assim.
 
-Módulo de alimentação (fase `VIS-FASE-1` do roadmap): catálogo de alimentos, catálogo de receitas da família, metas de macros por membro e o cardápio semanal único planejado pelo app.
+Módulo de alimentação (fase `VIS-FASE-1` do roadmap): catálogo de alimentos, catálogo de receitas da família, metas de calorias e macros por membro, o cardápio semanal único planejado pelo app e, proposto em 2026-12-12, o diário alimentar e as restrições alimentares de cada membro.
 
 ## Visão do módulo
 
 Tirar da cabeça de quem organiza o trabalho de planejar o que a família come na semana. A família cadastra (ou importa do catálogo base) os alimentos, monta seu catálogo de receitas e define, para cada membro que quiser, uma **meta diária de macros**. O app então planeja **um único cardápio semanal** para a família, usando só as receitas da família e buscando atender as metas de todos os membros que têm meta (pedido, primeira iteração). Tudo o que existe nas telas também pode ser pedido ao assistente (`VIS-PRI-03`).
+
+## Referência de funcionalidades: Lifesum (2026-12-12)
+
+O responsável pediu os requisitos funcionais do módulo tomando o **Lifesum** como base (24 capturas, iteração 33). O Lifesum é só **referência de funcionalidade**: o visual segue o design system do My Family Pal, como foi feito com o JEFIT no módulo 03. O que muda o que já estava sugerido virou pergunta nova (`ALI-P-21` a `ALI-P-36`); tudo o que veio do Lifesum está marcado **[sugestão ALI-P-NN]** até a decisão.
+
+| Funcionalidade do Lifesum | No My Family Pal | Onde |
+|---|---|---|
+| Diário com as refeições do dia, data navegável e "Track" | Diário alimentar por membro, com as cinco refeições de `RN-INI-RESUMO-003` e "Comi o planejado" ligado ao cardápio da família | [`diario-alimentar`](capacidades/diario-alimentar/README.md) |
+| "Recommended … kcal" em cada refeição | Faixa recomendada por refeição | `RF-ALI-DIARIO-013` |
+| Topo do diário (consumido, restante, meta, cartões de macro) e "Daily intake" na busca | Resumo do dia com barra por macro e "Ajustar meta"; sem calorias gastas (`ALI-P-34`) | `RF-ALI-DIARIO-014` |
+| Botão "+" com café da manhã, almoço, jantar, lanches e exercício | Botão "Adicionar" com as cinco refeições e "Exercício" (registro rápido do módulo 03) | `RF-ALI-DIARIO-015` |
+| Detalhe da refeição: total, faixa, situação, % por macro, nutrientes, "Adjust my meal" | Detalhe da refeição registrada | `RF-ALI-DIARIO-016` |
+| Itens escolhidos na busca (contador) | Adicionar vários alimentos de uma vez | `RF-ALI-DIARIO-017` |
+| Detalhe do alimento: quantidade, "How much?", refeição, anéis de % e informação nutricional | Medidas do alimento, distribuição das calorias por macro, nutrientes opcionais | `RF-ALI-ALIMENTO-010`, `-013`, `-014` |
+| "Verified by Lifesum" e favorito (coração) | Selo "Verificado" do catálogo base; favoritos e recentes por membro | `RF-ALI-ALIMENTO-015`, `RF-ALI-DIARIO-009` |
+| Leitor de código de barras com lanterna e digitação | Leitor a partir do diário, além do catálogo | `RF-ALI-DIARIO-004`, `RF-ALI-ALIMENTO-002` |
+| "Create food" em etapas, porção padrão ou personalizada, g ou mL | Cadastro em três etapas com valores da porção do rótulo; alimento líquido em mL; categoria | `RF-ALI-ALIMENTO-011`, `-012`, `-016` |
+| Refeição salva com ingredientes, foto e "per serving" | Receita da família com foto, ingredientes em medidas do alimento e valores por ingrediente | `RF-ALI-RECEITA-007` a `-009` |
+| "Adjust calories" e "Adjust macronutrients" (somar 100%) | Meta por calorias e % além da meta em gramas; restaurar padrão | `RF-ALI-MACRO-009`, `-011` |
+| "My goal" (perder, manter, ganhar), peso, peso alvo, ritmo por semana, resultado em kcal e % | Meta sugerida para adultos a partir do objetivo de peso do módulo Saúde; nunca para dependentes | `RF-ALI-MACRO-010`, `-012` |
+| "Dietary needs & preferences" (dietas e alergias) | Dieta e alergias por membro, respeitadas no cardápio de toda a família | [`preferencias-e-restricoes`](capacidades/preferencias-e-restricoes/README.md) |
+| Registro por conversa (IA) | Registro pelo chat a partir de uma descrição livre | `04-assistente-ia`, `RF-IA-REGISTRO-001` |
+| Hábitos (água), programas ("Sugar Detox"), comparar produtos, "Track with AI" por foto, calorias gastas ("Burned"), progresso e perfil Premium | Fora desta proposta (`ALI-P-30`, `ALI-P-34`); progresso e peso já estão no módulo 03 | — |
 
 ## Escopo
 
@@ -26,6 +49,9 @@ Tirar da cabeça de quem organiza o trabalho de planejar o que a família come n
 | Meta diária de macros por membro (adulto, ou dependente definida pelo responsável) | O app sugerir ou calcular metas nutricionais [sugestão ALI-P-15] |
 | Cardápio semanal único da família, gerado pelo app, ajustável e aprovável; replicar refeição ou cardápio anterior (backlog, proposto) | Um cardápio por pessoa; restrições alimentares permanentes por membro [sugestão ALI-P-06] |
 | Uso de todas as funcionalidades pelo assistente | Lista de compras derivada do cardápio [sugestão ALI-P-18]; integração com mercados |
+| Diário alimentar por membro [sugestão ALI-P-21] | Hábitos (água), programas prontos, comparar produtos, registro por foto [sugestão ALI-P-30] |
+| Meta por calorias e %; meta sugerida para adultos [sugestão ALI-P-23], [sugestão ALI-P-24] | Meta sugerida para dependentes (nunca) |
+| Dieta e alergias por membro [sugestão ALI-P-26]; nutrientes opcionais [sugestão ALI-P-27]; medidas caseiras [sugestão ALI-P-28] | Metas de nutrientes além de calorias e macros |
 
 Tecnologia (cálculo do cardápio, base do catálogo, leitura de código de barras) é decidida em `03-arquitetura`. Este módulo descreve só o comportamento.
 
@@ -51,6 +77,11 @@ Permissões gerais: matriz em `01-requisitos-funcionais/01-identidade-e-familia/
 | Ver e definir a meta de macros de um **dependente** | ✓ responsável | ✗ | ✗ |
 | Ver o valor da meta de outro **adulto** | ✓ (PQ-028) | ✓ (PQ-028) | ✗ |
 | Ver a cobertura (%) das metas de cada membro no cardápio | ✓ | ✓ | só a própria |
+| Ver e registrar no **próprio** diário | ✓ | ✓ | ✓ (s ALI-P-22) |
+| Ver e registrar no diário de outro **adulto** | ✓ | ✓ (s ALI-P-22) | ✗ |
+| Ver e registrar no diário de um **dependente** | ✓ responsável | ✗ | ✗ |
+| Definir dieta e alergias (próprias / outro adulto / dependente) | ✓ / ✓ / ✓ responsável | ✓ / ✓ / ✗ | só as próprias (s ALI-P-26) |
+| Calcular meta sugerida | ✓ adultos | ✓ adultos | ✗ (s ALI-P-24) |
 | Definir ou alterar a meta de outro **adulto** (sem delegação) | ✓ (PQ-028) | ✓ (PQ-028) | ✗ |
 
 ## Idioma, unidades e mercado
@@ -61,10 +92,12 @@ Decidido em 2026-12-07 (PQ-147, PQ-001): o app é multi-idioma desde o início (
 
 | Capacidade | Resumo | Requisitos |
 |---|---|---|
-| [catalogo-de-alimentos](capacidades/catalogo-de-alimentos/README.md) | Catálogo base, busca por nome e código de barras, alimentos próprios | `RF-ALI-ALIMENTO-001` a `-009` |
-| [catalogo-de-receitas](capacidades/catalogo-de-receitas/README.md) | Receitas da família, ingredientes, macros calculados | `RF-ALI-RECEITA-001` a `-006` |
-| [macros-por-membro](capacidades/macros-por-membro/README.md) | Meta diária de macros por membro; dependente pelo responsável | `RF-ALI-MACRO-001` a `-008` |
+| [catalogo-de-alimentos](capacidades/catalogo-de-alimentos/README.md) | Catálogo base, busca por nome e código de barras, alimentos próprios, medidas, nutrientes, categoria, verificado | `RF-ALI-ALIMENTO-001` a `-016` |
+| [catalogo-de-receitas](capacidades/catalogo-de-receitas/README.md) | Receitas da família, ingredientes, macros calculados, foto, valores por ingrediente | `RF-ALI-RECEITA-001` a `-009` |
+| [macros-por-membro](capacidades/macros-por-membro/README.md) | Meta diária de macros por membro (gramas, ou calorias e %); meta sugerida para adultos; dependente pelo responsável | `RF-ALI-MACRO-001` a `-012` |
 | [cardapio-semanal](capacidades/cardapio-semanal/README.md) | Cardápio único semanal gerado pelo app, ajustes, cobertura das metas, aprovação | `RF-ALI-CARDAPIO-001` a `-012` (010 e 012 propostos) |
+| [diario-alimentar](capacidades/diario-alimentar/README.md) | O que cada membro comeu, por dia e refeição, contra a meta; "Comi o planejado"; favoritos; faixa por refeição | `RF-ALI-DIARIO-001` a `-017` (novo, 2026-12-12) |
+| [preferencias-e-restricoes](capacidades/preferencias-e-restricoes/README.md) | Dieta e alergias por membro; cardápio e avisos as respeitam | `RF-ALI-RESTRICAO-001` a `-006` (novo, 2026-12-12) |
 
 ## Estados e termos do módulo
 
@@ -77,23 +110,33 @@ Decidido em 2026-12-07 (PQ-147, PQ-001): o app é multi-idioma desde o início (
 | Meta de macros | Gramas diárias de proteína, carboidrato e gordura de um membro; kcal derivada | `RN-ALI-MACRO-001` |
 | Cobertura | Quanto do alvo de cada macro, de cada membro, o cardápio atinge no dia (em %) | `RN-ALI-CARDAPIO-005` |
 | Cardápio semanal | Um por família e semana (segunda a domingo); estados **Rascunho** e **Aprovado** | `RN-ALI-CARDAPIO-001`, `-002` |
-| Refeição do cardápio | Café da manhã, almoço, lanche, jantar e, opcional, lanche da noite (INI-P-08; sem tipo "sobra"; replicar é feature de backlog, PQ-145) | `RN-ALI-CARDAPIO-003` |
+| Refeição do cardápio | Café da manhã, almoço, lanche da tarde, jantar e, opcional, lanche da noite (nomes de `RN-INI-RESUMO-003`) (INI-P-08; sem tipo "sobra"; replicar é feature de backlog, PQ-145) | `RN-ALI-CARDAPIO-003` |
 | Porção por membro | Fração de porção que cada membro com meta come em cada refeição | `RN-ALI-CARDAPIO-004` |
 
-Termos já definidos em `00-visao/glossario` (seção 3).
+| Diário alimentar | O que um membro comeu num dia, por refeição | `RN-ALI-DIARIO-001` |
+| Registro | Um item do diário (alimento, receita, refeição do cardápio ou calorias rápidas), com valores copiados no momento | `RN-ALI-DIARIO-001` |
+| Restante | Meta − consumido no dia | `RN-ALI-DIARIO-003` |
+| Medida | Forma de dizer a quantidade de um alimento (gramas, mL, fatia, colher…), com equivalência em g ou mL | `RN-ALI-ALIMENTO-013` |
+| Meta sugerida | Meta de calorias e macros calculada para um adulto a partir do objetivo de peso | `RN-ALI-MACRO-013` |
+| Restrições | Dieta e alergias ou intolerâncias de um membro | `RN-ALI-RESTRICAO-001` |
+
+Termos já definidos em `00-visao/glossario` (seção 3). Os termos novos acima entram no glossário depois da aprovação do módulo (o glossário está aprovado e não foi alterado agora).
 
 ## Dependências
 
 - Módulo `01-identidade-e-familia`: membros, dependentes, responsável, matriz de permissões.
 - Módulo `04-assistente-ia`: catálogo de ferramentas e níveis de confirmação (`RN-IA-LIMITES-005`).
-- Módulo `05-backoffice`: curadoria do catálogo base (`gestao-de-catalogo-base`).
+- Módulo `05-backoffice`: curadoria do catálogo base (`gestao-de-catalogo-base`), incluindo selo verificado, medidas, categorias, nutrientes e alérgenos dos itens base.
+- Módulo `03-saude-e-exercicios`: objetivo de peso e registros de peso usados pela meta sugerida (`RN-ALI-MACRO-014`).
+- Módulo `07-inicio`: nomes e janelas das refeições (`RN-INI-RESUMO-003`).
+- Artefatos anexos: `_artefatos/catalogo-de-restricoes-alimentares`, `_artefatos/catalogo-de-nutrientes`, `_artefatos/catalogo-de-medidas-de-porcao`, `_artefatos/catalogo-de-categorias-de-alimentos`, `_artefatos/catalogo-de-objetivos-nutricionais`.
 - RNF: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`, `desempenho` (geração do cardápio), `usabilidade-e-acessibilidade`, `02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs`.
 - Arquitetura: `03-arquitetura/01-sistema/03-cqrs-e-eventos`, `03-arquitetura/01-sistema/06-integracoes` (fonte do catálogo base).
 - Design: `05-design/_arquivo/0-prototipo-inicial` (telas `Cardapio`, `Receitas`, `Alimento`, `Assistente`).
 
 ## Dados sensíveis
 
-**Metas de macros são dados de saúde**, e as de dependentes são também dados de dependentes. Receitas e alimentos da família não são sensíveis. Adultos veem e editam as metas uns dos outros (decidido em 2026-12-07, PQ-028); retenção do histórico de metas e exclusão ao sair da família ou excluir a conta: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (e `IDF-P-11`). O módulo mostra o aviso de que o app **não substitui orientação de profissional de saúde** [sugestão ALI-P-15].
+**Metas de macros, diário alimentar, alergias e intolerâncias e os dados pessoais da meta sugerida (altura, sexo, data de nascimento, nível de atividade) são dados de saúde**, e os de dependentes são também dados de dependentes. Receitas e alimentos da família não são sensíveis. Adultos veem e editam as metas uns dos outros (decidido em 2026-12-07, PQ-028); retenção do histórico de metas e exclusão ao sair da família ou excluir a conta: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (e `IDF-P-11`). O módulo mostra o aviso de que o app **não substitui orientação de profissional de saúde** [sugestão ALI-P-15].
 
 ## Perguntas em aberto
 
@@ -106,18 +149,34 @@ As linhas marcadas "Decidido em 2026-12-07" têm a resposta do responsável (rev
 | ALI-P-03 | O que significa "meta atendida"? O protótipo mostra cobertura entre 93% e 102% | Atendida quando cada macro do dia fica entre 90% e 110% do alvo; a faixa é um parâmetro do produto | `RF-ALI-CARDAPIO-003`, `RN-ALI-CARDAPIO-005` |
 | ALI-P-04 | Como as porções por membro são definidas? O protótipo mostra porções diferentes por pessoa (ex.: 1,5 / 1 / 1,2) | O app calcula, em passos de 0,25 porção, entre 0,5 e 3 por refeição; membro sem meta come 1 porção e não entra no cálculo | `RF-ALI-CARDAPIO-002`, `-004`, `RN-ALI-CARDAPIO-004` |
 | ALI-P-05 | Quem gera, ajusta e aprova o cardápio? Editar um cardápio aprovado o devolve a rascunho? | Qualquer membro adulto; dependente com conta só vê. Editar um aprovado mantém "Aprovado" e registra a alteração | `RF-ALI-CARDAPIO-004`, `-005`, `RN-ALI-CARDAPIO-002` |
-| ALI-P-06 | Restrições e preferências: pedidos pontuais ("sem peixe") valem só para a geração? Existem restrições permanentes por membro (alergias, evitar ultraprocessados, açúcar adicionado)? | Só pedidos pontuais por geração (excluir alimento, categoria ou receita; refeição mais leve). Restrições permanentes por membro ficam para uma fase futura | `RF-ALI-CARDAPIO-007`, `RN-ALI-CARDAPIO-008` |
+| ALI-P-06 | Restrições e preferências: pedidos pontuais ("sem peixe") valem só para a geração? Existem restrições permanentes por membro (alergias, evitar ultraprocessados, açúcar adicionado)? | Só pedidos pontuais por geração (excluir alimento, categoria ou receita; refeição mais leve). Restrições permanentes por membro ficam para uma fase futura **Revista em 2026-12-12 pela [sugestão ALI-P-26]** (referência Lifesum). | `RF-ALI-CARDAPIO-007`, `RN-ALI-CARDAPIO-008` |
 | ALI-P-07 | O que fazer quando o catálogo de receitas não permite atingir as metas (poucas receitas, metas incompatíveis)? | Gerar o melhor possível, mostrar a cobertura e um aviso; nunca inventar receitas | `RF-ALI-CARDAPIO-009`, `RN-ALI-CARDAPIO-007` |
 | ALI-P-08 | Quantas vezes uma receita pode repetir na semana? | No máximo 2 vezes por semana, quando houver receitas suficientes | `RN-ALI-CARDAPIO-006` |
-| ALI-P-09 | Quais unidades de medida os ingredientes aceitam? | **Parcialmente decidido em 2026-12-07 (PQ-147):** unidade de medida configurável no app; armazenamento em unidades internacionais (g, mL) e conversão só na apresentação. Medidas caseiras (xícara, colher) seguem fora desta fase (sugestão) | `RF-ALI-RECEITA-003`, `RN-ALI-RECEITA-003` |
+| ALI-P-09 | Quais unidades de medida os ingredientes aceitam? | **Parcialmente decidido em 2026-12-07 (PQ-147):** unidade de medida configurável no app; armazenamento em unidades internacionais (g, mL) e conversão só na apresentação. Medidas caseiras (xícara, colher) seguem fora desta fase (sugestão) **Revista em 2026-12-12 pela [sugestão ALI-P-28]** (referência Lifesum). | `RF-ALI-RECEITA-003`, `RN-ALI-RECEITA-003` |
 | ALI-P-10 | Quem edita e exclui receitas? A exclusão afeta cardápios já planejados? | Qualquer membro adulto; excluir pede confirmação simples e não altera cardápios existentes (o cardápio guarda uma cópia dos macros da receita no momento da geração) | `RF-ALI-RECEITA-004`, `-005`, `RN-ALI-RECEITA-006` |
 | ALI-P-11 | Existe um catálogo de receitas pré-cadastradas pela plataforma? | Não nesta fase; só receitas da família | escopo |
 | ALI-P-12 | Qual a fonte do catálogo base (tabelas oficiais, base colaborativa, licenciada) e quem a mantém? | **Parcialmente decidido em 2026-12-07 (PQ-147):** o catálogo base considera o catálogo dos EUA inicialmente (fontes candidatas: USDA FoodData Central e Open Food Facts); a fonte final e a manutenção pelo backoffice seguem para a arquitetura | `RF-ALI-ALIMENTO-001`, `RF-BKO-CATBASE-*` |
 | ALI-P-13 | Alimento do catálogo base pode ser alterado pela família? Alterações no base afetam receitas existentes? | Família não altera o base; "adicionar ao catálogo da família" cria um alimento próprio vinculado, com valores copiados e porção padrão editável. Mudanças no base não alteram retroativamente o alimento da família | `RF-ALI-ALIMENTO-004`, `RN-ALI-ALIMENTO-003` |
-| ALI-P-14 | Outros nutrientes (fibras, sódio, açúcar adicionado) entram? Famílias podem querer limitar açúcar adicionado e ultraprocessados (hipótese a validar) | Fora desta fase; só kcal, proteína, carboidrato e gordura | `RN-ALI-ALIMENTO-004` |
-| ALI-P-15 | O app sugere metas ou limites (ex.: para crianças)? | Não: só guarda o que o usuário informa e exibe aviso de que não substitui profissional de saúde | `RF-ALI-MACRO-001`, `-002` |
+| ALI-P-14 | Outros nutrientes (fibras, sódio, açúcar adicionado) entram? Famílias podem querer limitar açúcar adicionado e ultraprocessados (hipótese a validar) | Fora desta fase; só kcal, proteína, carboidrato e gordura **Revista em 2026-12-12 pela [sugestão ALI-P-27]** (referência Lifesum). | `RN-ALI-ALIMENTO-004` |
+| ALI-P-15 | O app sugere metas ou limites (ex.: para crianças)? | Não: só guarda o que o usuário informa e exibe aviso de que não substitui profissional de saúde **Revista em 2026-12-12 pela [sugestão ALI-P-24]** (referência Lifesum). | `RF-ALI-MACRO-001`, `-002` |
 | ALI-P-16 | A meta varia por dia da semana (treino/descanso)? Guarda-se histórico de alterações? | Uma meta diária única por membro; alterações guardadas como versões com data, prazo de retenção em privacidade | `RF-ALI-MACRO-004`, `-008` |
 | ALI-P-17 | Quem vê o quê sobre as metas dos outros? O protótipo mostra a cobertura por pessoa, com nome | **Decidido em 2026-12-07 (PQ-028):** adultos veem os valores das metas uns dos outros (não só a cobertura em %); dependente com os responsáveis | `RF-ALI-MACRO-007`, `RF-ALI-CARDAPIO-003`, `RN-ALI-MACRO-006` |
 | ALI-P-18 | A lista de compras semanal (derivada do cardápio) entra neste módulo? Organizar as compras é parte da rotina de quem planeja (hipótese a validar) | Fora desta fase; candidata à próxima, a partir do cardápio aprovado | escopo |
 | ALI-P-19 | Um adulto pode gerir a meta (e o plano) de outro adulto, por delegação? Cenário plausível a validar: um adulto planeja a dieta do cônjuge | **Decidido em 2026-12-07 (PQ-028 e PQ-144):** sem delegação; todo adulto vê e edita a meta de outro adulto | `RF-ALI-MACRO-006`, `RN-ALI-MACRO-007` |
 | ALI-P-20 | Cardápios de semanas passadas são guardados? Por quanto tempo? | Sim, para consulta; retenção em RNF | `RF-ALI-CARDAPIO-008` |
+| ALI-P-21 | O módulo ganha um **diário alimentar** (o que cada membro comeu), como no Lifesum? Hoje o módulo só planeja | Sim, por membro, ao lado do cardápio; "Comi o planejado" registra a refeição do cardápio com a porção do membro; a cobertura do cardápio continua sendo o plano (PQ-270) | `RF-ALI-DIARIO-*` |
+| ALI-P-22 | Quem vê e registra o diário de outro membro? | Aplicar a regra de adultos (decidida em 2026-12-07): todo adulto vê e edita o diário de outro adulto; dependente com os responsáveis; dependente com conta registra o próprio (PQ-271) | `RF-ALI-DIARIO-011`, `RN-ALI-DIARIO-008` |
+| ALI-P-23 | A meta pode ser definida por **calorias e distribuição em %**, além de gramas? | Sim, dois modos; os gramas continuam sendo a meta guardada; % inteiros que somam 100% (PQ-272) | `RF-ALI-MACRO-009`, `-011` |
+| ALI-P-24 | O app **calcula uma meta sugerida** a partir do objetivo de peso (revê `ALI-P-15`)? | Sim, só para adultos: Mifflin-St Jeor × nível de atividade, ajuste pelo ritmo (7.700 kcal/kg), piso por sexo, conta à mostra, aviso de saúde, a pessoa aceita ou ajusta; nunca para dependentes (PQ-273) | `RF-ALI-MACRO-010`, `-012`, `RN-ALI-MACRO-004` |
+| ALI-P-25 | Onde ficam altura, sexo, data de nascimento e nível de atividade? `RN-IDF-MEMBRO-009` diz que o app não coleta data de nascimento, mas `RF-SAU-PROGRESSO-008` já pede sexo e idade (`DIV-012`) | Num "perfil de saúde" do membro no módulo 03, opcional, pedido só quando uma conta precisa (gordura estimada, meta sugerida); revisar a frase de `RN-IDF-MEMBRO-009` para "não coleta no cadastro" (PQ-274) | `RN-ALI-MACRO-015`, `RF-SAU-PROGRESSO-008` |
+| ALI-P-26 | **Restrições permanentes** por membro (dieta e alergias) entram agora (revê `ALI-P-06`)? | Sim; catálogo fechado de dietas e alérgenos (principais alérgenos dos EUA); o cardápio exclui receitas incompatíveis com quem come a refeição; avisos sem bloquear (PQ-275) | `RF-ALI-RESTRICAO-*` |
+| ALI-P-27 | **Nutrientes além dos macros** (fibras, açúcares, sódio…) entram (revê `ALI-P-14`)? | Sim, opcionais, só para exibir e somar; metas continuam só de calorias e macros (PQ-276) | `RF-ALI-ALIMENTO-013`, `RF-ALI-DIARIO-012`, `RF-ALI-RECEITA-009` |
+| ALI-P-28 | **Medidas caseiras e porções nomeadas** (fatia, colher, xícara) entram (revê parte de `ALI-P-09`)? | Sim; cada medida tem equivalência em g ou mL; volume para sólido só com densidade; cadastro pelos valores da porção do rótulo (PQ-277) | `RF-ALI-ALIMENTO-010`, `-016`, `RF-ALI-RECEITA-008` |
+| ALI-P-29 | O diário mostra uma **faixa recomendada de calorias por refeição**? | Sim, para quem tem meta de calorias: participação por refeição do artefato ± 5 pontos; só informativa (PQ-278) | `RF-ALI-DIARIO-013` |
+| ALI-P-30 | Hábitos (água), programas prontos (ex.: "Sugar Detox"), comparar produtos no leitor e registro por foto entram? | Fora desta proposta; água é candidata à próxima fase; registro por foto depende do provedor de LLM (ADR-0024 adiado) (PQ-279) | escopo |
+| ALI-P-31 | O diário aceita **datas futuras**? | Não: hoje e passado; o futuro é o cardápio (PQ-280) | `RF-ALI-DIARIO-002`, `RN-ALI-DIARIO-005` |
+| ALI-P-32 | Existe um selo de **alimento verificado**? | Sim, marcado pelo operador nos itens do catálogo base; alimentos da família nunca são verificados (PQ-281) | `RF-ALI-ALIMENTO-015` |
+| ALI-P-33 | O assistente registra refeições a partir de uma **descrição livre** ("comi dois ovos e um pão")? | Sim (`RF-IA-REGISTRO-001`): mapeia para alimentos do catálogo, mostra um cartão para confirmar, nunca inventa valores (PQ-282) | `RF-IA-REGISTRO-001` |
+| ALI-P-34 | O diário mostra **calorias gastas em exercício** e as soma ao restante, como o Lifesum ("Burned")? | Não nesta fase: o app não estima gasto calórico (precisaria de peso, intensidade e dado de saúde a mais); o restante é meta − consumido; o botão "Adicionar" leva ao registro rápido de treino do módulo 03 (PQ-283) | `RF-ALI-DIARIO-014`, `RN-ALI-DIARIO-015` |
+| ALI-P-35 | Onde fica o **Diário** na navegação? `RN-APP-NAV-008` (aprovada) dá a Alimentação as seções Cardápio · Receitas · Alimentos (`DIV-014`) | Quarta seção, "Cardápio · Diário · Receitas · Alimentos", abrindo em Cardápio como hoje; metas e restrições abrem a partir do Diário, do Cardápio e do perfil do membro (PQ-284) | `RN-APP-NAV-008`, `RF-ALI-DIARIO-001` |
+| ALI-P-36 | O diário aceita **registro sem conexão** (exceção ao ADR-0042)? | Sim, só nos apps mobile e só no próprio diário ou no do dependente, com itens já guardados no aparelho (ADR-0049) (PQ-285) | `RN-ALI-DIARIO-019` |

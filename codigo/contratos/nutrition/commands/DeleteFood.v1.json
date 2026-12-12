@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/DeleteFood.v1.json",
+  "title": "DeleteFood",
+  "description": "Exclui um alimento da família; receitas que o usam ficam avisadas e registros do diário não mudam.",
+  "x-contract": {
+    "id": "CMD-DeleteFood",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/DeleteFood",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-FoodDeleted"
+    ],
+    "requirements": [
+      "RF-ALI-ALIMENTO-007",
+      "RF-ALI-ALIMENTO-009"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "delete_food",
+    "confirmation": "simple",
+    "description": "Exclui um alimento da família; receitas que o usam ficam avisadas e registros do diário não mudam."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "foodId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "foodId"
+  ]
+}

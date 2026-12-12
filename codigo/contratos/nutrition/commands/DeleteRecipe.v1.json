@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/DeleteRecipe.v1.json",
+  "title": "DeleteRecipe",
+  "description": "Exclui uma receita da família; cardápios existentes não mudam.",
+  "x-contract": {
+    "id": "CMD-DeleteRecipe",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/DeleteRecipe",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-RecipeDeleted"
+    ],
+    "requirements": [
+      "RF-ALI-RECEITA-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "delete_recipe",
+    "confirmation": "simple",
+    "description": "Exclui uma receita da família; cardápios existentes não mudam."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "recipeId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "recipeId"
+  ]
+}

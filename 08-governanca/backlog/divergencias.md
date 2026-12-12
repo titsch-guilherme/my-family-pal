@@ -63,6 +63,17 @@ Achadas no pré-voo de 2026-12-11 ([relatório](../atas-e-decisoes/2026-12-11-pr
 | DIV-009 | plataforma | RFs do 03 × Android, iOS e web (153 itens) | Sem configuração nem roteiro de captura do 03 | 2026-12-11, pre-voo | fechada | DEC-026 | `config.json` e `roteiro-de-captura.json` em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios` (75 itens; pre-voo: 0 telas sem roteiro) |
 | DIV-010 | texto | READMEs de BibliotecaExercicios, ExecucaoTreino e ResumoTreino: "Rascunho" | Status `aprovado` das mesmas telas | 2026-12-11, leitura | fechada | sem decisão (mecânico) | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), reaprovada por Guilherme em 2026-12-12 (r07 e r08) |
 
+## Módulo 02 — alimentação
+
+Achadas em 2026-12-12 no pré-voo e na leitura da revisão do módulo com referência no Lifesum (`98-prompt/2026-12-12-001-alimentacao-lifesum.md`).
+
+| ID | Tipo | Ponta A | Ponta B | Achada em | Estado | Decisão | Correção |
+|---|---|---|---|---|---|---|---|
+| DIV-011 | texto | `RN-INI-RESUMO-003` (aprovada): "Lanche da tarde" e "Lanche da noite" | `RN-ALI-CARDAPIO-003` e README do 02: "lanche" | 2026-12-12, leitura | corrigida | sem decisão (mecânico: o 07-inicio é a casa dos nomes das refeições) | `RN-ALI-CARDAPIO-003` e história do cardápio passam a "lanche da tarde"; reaprovar na próxima rodada do 02 |
+| DIV-012 | regra | `RN-IDF-MEMBRO-009` (aprovada): o app não coleta data de nascimento | `RF-SAU-PROGRESSO-008` (aprovado) pede sexo e idade; a nova `RN-ALI-MACRO-015` também | 2026-12-12, leitura | aberta | pendente: ALI-P-25 / PQ-274 | Sugestão: "perfil de saúde" opcional no 03 e `RN-IDF-MEMBRO-009` como "não coleta no cadastro" |
+| DIV-013 | catálogo | Cenários do módulo 02 (50 frases no pré-voo) | Catálogo de textos: sem chaves do módulo | 2026-12-12, pre-voo | aberta | sem decisão (mecânico) | Criar as chaves pt-BR e en-US quando os RFs do 02 forem aprovados |
+| DIV-014 | navegação | `RN-APP-NAV-008` (aprovada): Alimentação → Cardápio · Receitas · Alimentos | Diário alimentar novo (`RF-ALI-DIARIO-*`) e as telas do 02 com a seção "Diário" | 2026-12-12, design | aberta | pendente: ALI-P-35 / PQ-284 | Sugestão: quarta seção "Diário"; muda a RN do 00-compartilhado e as telas da TabBar/gaveta |
+
 ## Histórico: módulo 01
 
 As três divergências da rodada final do módulo 01 foram achadas antes deste registro existir. Ficam aqui para referência, já decididas.

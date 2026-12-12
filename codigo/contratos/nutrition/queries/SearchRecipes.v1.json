@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/queries/SearchRecipes.v1.json",
+  "title": "SearchRecipes",
+  "description": "Receitas da família por nome e refeição.",
+  "x-contract": {
+    "id": "QRY-SearchRecipes",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/SearchRecipes",
+    "authorization": "qualquer membro da família",
+    "requirements": [
+      "RF-ALI-RECEITA-001"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "search_recipes",
+    "confirmation": "none",
+    "description": "Receitas da família por nome e refeição."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 80 caracteres, sem espaços nas pontas."
+        },
+        "meal": {
+          "type": "string",
+          "enum": [
+            "breakfast",
+            "lunch",
+            "afternoon_snack",
+            "dinner",
+            "late_snack"
+          ],
+          "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+        },
+        "cursor": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "familyId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "recipeId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 120 caracteres, sem espaços nas pontas."
+              },
+              "perServing": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kcal": {
+                    "type": "number",
+                    "maximum": 10000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Calorias (kcal)."
+                  },
+                  "proteinG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  },
+                  "carbsG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  },
+                  "fatG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  }
+                },
+                "required": [
+                  "kcal",
+                  "proteinG",
+                  "carbsG",
+                  "fatG"
+                ],
+                "description": "Calorias e macros."
+              },
+              "photoUrl": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "recipeId",
+              "name",
+              "perServing"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "nextCursor": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "items",
+        "nextCursor"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

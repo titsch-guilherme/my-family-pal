@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/UpdateRecipe.v1.json",
+  "title": "UpdateRecipe",
+  "description": "Altera uma receita da família; cardápios já gerados guardam a cópia dos valores.",
+  "x-contract": {
+    "id": "CMD-UpdateRecipe",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/UpdateRecipe",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-RecipeUpdated"
+    ],
+    "requirements": [
+      "RF-ALI-RECEITA-004",
+      "RF-ALI-RECEITA-007",
+      "RF-ALI-RECEITA-008"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "update_recipe",
+    "confirmation": "none",
+    "description": "Altera uma receita da família; cardápios já gerados guardam a cópia dos valores."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "recipeId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 120 caracteres, sem espaços nas pontas."
+    },
+    "servings": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "meals": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "breakfast",
+          "lunch",
+          "afternoon_snack",
+          "dinner",
+          "late_snack"
+        ],
+        "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+      },
+      "minItems": 1,
+      "maxItems": 5
+    },
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "foodId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+          },
+          "measureId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Medida: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou id de uma medida própria do alimento."
+          },
+          "quantity": {
+            "type": "number",
+            "maximum": 10000,
+            "multipleOf": 0.01,
+            "exclusiveMinimum": 0,
+            "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+          }
+        },
+        "required": [
+          "foodId",
+          "measureId",
+          "quantity"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 60
+    },
+    "instructions": {
+      "type": "string",
+      "maxLength": 5000
+    },
+    "photoUploadId": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "familyId",
+    "recipeId"
+  ]
+}

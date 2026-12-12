@@ -1,0 +1,41 @@
+{
+  "modulo": "02-alimentacao",
+  "atualizado": "2026-12-12T01:10:41",
+  "itens": {},
+  "rodadas": [
+    {
+      "rodada": "2026-12-12-r01",
+      "gerada_em": "2026-12-12T01:05:49",
+      "itens": 172,
+      "registrada_em": null
+    },
+    {
+      "rodada": "2026-12-12-r01",
+      "gerada_em": "2026-12-12T01:10:41",
+      "itens": 172,
+      "registrada_em": null
+    }
+  ],
+  "auditorias": [
+    {
+      "data": "2026-12-12",
+      "gerado_em": "2026-12-12T01:10:41",
+      "total_rf": 72,
+      "prontos": 0,
+      "percentual": 0.0,
+      "bloqueios": 64,
+      "arquivo": "2026-12-12-auditoria.html",
+      "aprovados": {
+        "MOD": 0,
+        "PQ": 5,
+        "RF": 0,
+        "CAP": 0,
+        "ART": 2,
+        "TELA": 0,
+        "FLUXO": 0,
+        "COMP": 20,
+        "ADR": 7
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@ id: CAP-ALI-RECEITA
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
-atualizado: 2026-12-07
+atualizado: 2026-12-12
 ---
 
 # catalogo-de-receitas
@@ -26,6 +26,9 @@ Administrador e membro adulto (criam, editam, excluem), dependente com conta vin
 | RF-ALI-RECEITA-004 | Editar receita | derivado; [sugestão ALI-P-10] | rascunho |
 | RF-ALI-RECEITA-005 | Excluir receita | derivado; [sugestão ALI-P-10] | rascunho |
 | RF-ALI-RECEITA-006 | Macros calculados da receita | pedido (iteração 1), protótipo `Receitas` | rascunho |
+| RF-ALI-RECEITA-007 | Foto da receita | referência Lifesum ("Photo of meal") | rascunho |
+| RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | referência Lifesum ("0.5 tablespoon (15 ml)"); [sugestão ALI-P-28] | rascunho |
+| RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | referência Lifesum ("Meal content (per serving)", "Nutritional information (per serving)"); [sugestão ALI-P-27] | rascunho |
 
 ## Documentos
 

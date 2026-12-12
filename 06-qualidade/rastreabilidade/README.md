@@ -175,61 +175,109 @@ Telas: o assistente não está no protótipo 1; há só o esboço `05-design/_ar
 
 ### 1.3 Alimentação (`RF-ALI-*`)
 
-Contratos: `servico-alimentacao` ainda **não tem catálogo** em `03-arquitetura/01-sistema/03-cqrs-e-eventos/` (marcado como pendente na seção 8 do `README.md` dessa pasta). A coluna traz `pendente (cat. ali)` e a ferramenta do assistente correspondente (`01-requisitos-funcionais/02-alimentacao/capacidades/*/uso-via-assistente`), que vira CMD/QRY quando o catálogo for escrito. Tela: arquivo do protótipo inicial em `05-design/_arquivo/0-prototipo-inicial/` (`P0 <arquivo>`), citado na origem do RF; `n/p` = não prototipada. `ali` = `servico-alimentacao`.
+Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) (proposto em 2026-12-12) e schemas em [`codigo/contratos/nutrition`](../../codigo/contratos/nutrition/README.md). Telas: [`05-design/telas/alimentacao.md`](../../05-design/telas/alimentacao.md) (rascunho). Os RFs do módulo estão em rascunho.
 
 #### Catálogo de alimentos (`catalogo-de-alimentos`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-ALI-ALIMENTO-001 | Buscar alimento por nome | and, ios, web, ali, agente | pendente (cat. ali); `search_foods` | RNF-CQRS-DESEMP-001 | ADR-0020 | P0 Alimento | NI |
-| RF-ALI-ALIMENTO-002 | Buscar alimento por código de barras | and, ios, ali, agente | pendente (cat. ali); `lookup_food_by_barcode` | RNF-DESEMP-009, RNF-DISP-005 | ADR-0020 | P0 Alimento | NI |
-| RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | and, ios, web, ali, agente | pendente (cat. ali); `get_food` | RNF-CQRS-DESEMP-001 | ADR-0020 | P0 Alimento | NI |
-| RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | and, ios, web, ali, agente | pendente (cat. ali); `add_food_to_family_catalog` | RNF-CQRS-SEG-001 | ADR-0018 | P0 Alimento | NI |
-| RF-ALI-ALIMENTO-005 | Cadastrar alimento próprio | and, ios, web, ali, agente | pendente (cat. ali); `create_food` | RNF-CQRS-SEG-001, RNF-CQRS-DISP-001 | ADR-0018 | n/p | NI |
-| RF-ALI-ALIMENTO-006 | Editar alimento próprio | and, ios, web, ali, agente | pendente (cat. ali); `update_food` | RNF-CQRS-SEG-001, RNF-CQRS-CONS-001 | ADR-0018, ADR-0019 | n/p | NI |
-| RF-ALI-ALIMENTO-007 | Excluir alimento próprio | and, ios, web, ali, agente | pendente (cat. ali); `delete_food` | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
-| RF-ALI-ALIMENTO-008 | Código de barras não encontrado | and, ios, ali, agente | pendente (cat. ali); `lookup_food_by_barcode`, `create_food` | RNF-USAB-011 | ADR-0020 | P0 Alimento | NI |
-| RF-ALI-ALIMENTO-009 | Catálogo base somente leitura para a família | ali | pendente (cat. ali); autorização no serviço | RNF-CQRS-SEG-001 | ADR-0018 | — | NI |
+| RF-ALI-ALIMENTO-001 | Buscar alimento por nome | and, ios, web, ali, agente | QRY-SearchFoods | RNF-CQRS-DESEMP-001 | ADR-0020, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | NI |
+| RF-ALI-ALIMENTO-002 | Buscar alimento por código de barras | and, ios, ali, agente | QRY-LookupFoodByBarcode | RNF-DESEMP-009, RNF-DISP-005 | ADR-0020, ADR-0046, ADR-0047, ADR-0048 | R1 AdicionarAlimento | NI |
+| RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | and, ios, web, ali, agente | QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0020, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | NI |
+| RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | and, ios, web, ali, agente | CMD-AddFoodToFamilyCatalog, EVT-FoodCreated | RNF-CQRS-SEG-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | NI |
+| RF-ALI-ALIMENTO-005 | Cadastrar alimento próprio | and, ios, web, ali, agente | CMD-CreateFood, EVT-FoodCreated | RNF-CQRS-SEG-001, RNF-CQRS-DISP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | NI |
+| RF-ALI-ALIMENTO-006 | Editar alimento próprio | and, ios, web, ali, agente | CMD-UpdateFood, EVT-FoodUpdated | RNF-CQRS-SEG-001, RNF-CQRS-CONS-001 | ADR-0018, ADR-0019, ADR-0046, ADR-0047 | R1 Alimentos | NI |
+| RF-ALI-ALIMENTO-007 | Excluir alimento próprio | and, ios, web, ali, agente | CMD-DeleteFood, EVT-FoodDeleted | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-007 | ADR-0017, ADR-0046, ADR-0047 | R1 Alimentos | NI |
+| RF-ALI-ALIMENTO-008 | Código de barras não encontrado | and, ios, ali, agente | CMD-CreateFood, QRY-LookupFoodByBarcode | RNF-USAB-011 | ADR-0020, ADR-0046, ADR-0047, ADR-0048 | R1 AdicionarAlimento, R1 Alimentos | NI |
+| RF-ALI-ALIMENTO-009 | Catálogo base somente leitura para a família | ali | CMD-AddFoodToFamilyCatalog, CMD-DeleteFood, CMD-UpdateFood | RNF-CQRS-SEG-001 | ADR-0018, ADR-0046, ADR-0047 | — | NI |
+| RF-ALI-ALIMENTO-010 | Medidas do alimento ("Quanto?") | and, ios, web, ali, agente | CMD-AddFoodMeasure, QRY-GetFood, EVT-FoodUpdated | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | NI |
+| RF-ALI-ALIMENTO-011 | Alimento líquido em mililitros | and, ios, web, ali, agente | CMD-CreateFood, QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | NI |
+| RF-ALI-ALIMENTO-012 | Categoria do alimento | and, ios, web, ali, agente | CMD-CreateFood, CMD-UpdateFood, QRY-SearchFoods | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | NI |
+| RF-ALI-ALIMENTO-013 | Informação nutricional completa | and, ios, web, ali, agente | CMD-CreateFood, CMD-UpdateFood, QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | NI |
+| RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | and, ios, web, ali, agente | QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | NI |
+| RF-ALI-ALIMENTO-015 | Selo de alimento verificado | and, ios, web, ali, agente | QRY-GetFood, QRY-SearchFoods | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | NI |
+| RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | and, ios, web, ali, agente | CMD-CreateFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | NI |
 
 #### Catálogo de receitas (`catalogo-de-receitas`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-ALI-RECEITA-001 | Listar e buscar receitas da família | and, ios, web, ali, agente | pendente (cat. ali); `search_recipes` | RNF-CQRS-DESEMP-001 | ADR-0020 | P0 Receitas | NI |
-| RF-ALI-RECEITA-002 | Ver receita | and, ios, web, ali, agente | pendente (cat. ali); `get_recipe` | RNF-CQRS-DESEMP-001 | ADR-0020 | P0 Receitas | NI |
-| RF-ALI-RECEITA-003 | Criar receita | and, ios, web, ali, agente | pendente (cat. ali); `create_recipe` | RNF-CQRS-SEG-001, RNF-CQRS-DISP-001 | ADR-0018, ADR-0019 | P0 Receitas | NI |
-| RF-ALI-RECEITA-004 | Editar receita | and, ios, web, ali, agente | pendente (cat. ali); `update_recipe` | RNF-CQRS-SEG-001, RNF-CQRS-CONS-001 | ADR-0018 | n/p | NI |
-| RF-ALI-RECEITA-005 | Excluir receita | and, ios, web, ali, agente | pendente (cat. ali); `delete_recipe` | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
-| RF-ALI-RECEITA-006 | Macros calculados da receita | ali | pendente (cat. ali); `get_recipe` | RNF-CQRS-CONS-001 | ADR-0020 | P0 Receitas | NI |
+| RF-ALI-RECEITA-001 | Listar e buscar receitas da família | and, ios, web, ali, agente | QRY-SearchRecipes | RNF-CQRS-DESEMP-001 | ADR-0020, ADR-0047 | R1 Receitas | NI |
+| RF-ALI-RECEITA-002 | Ver receita | and, ios, web, ali, agente | QRY-GetRecipe | RNF-CQRS-DESEMP-001 | ADR-0020, ADR-0047 | R1 Receitas | NI |
+| RF-ALI-RECEITA-003 | Criar receita | and, ios, web, ali, agente | CMD-CreateRecipe, EVT-RecipeCreated | RNF-CQRS-SEG-001, RNF-CQRS-DISP-001 | ADR-0018, ADR-0019, ADR-0047 | R1 Receitas | NI |
+| RF-ALI-RECEITA-004 | Editar receita | and, ios, web, ali, agente | CMD-UpdateRecipe, EVT-RecipeUpdated | RNF-CQRS-SEG-001, RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas | NI |
+| RF-ALI-RECEITA-005 | Excluir receita | and, ios, web, ali, agente | CMD-DeleteRecipe, EVT-RecipeDeleted | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-007 | ADR-0017, ADR-0047 | R1 Receitas | NI |
+| RF-ALI-RECEITA-006 | Macros calculados da receita | ali | QRY-GetRecipe | RNF-CQRS-CONS-001 | ADR-0020, ADR-0047 | — | NI |
+| RF-ALI-RECEITA-007 | Foto da receita | and, ios, web, ali, agente | CMD-CreateRecipe, CMD-UpdateRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas | NI |
+| RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | and, ios, web, ali, agente | CMD-CreateRecipe, CMD-UpdateRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas | NI |
+| RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | and, ios, web, ali, agente | QRY-GetRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas | NI |
 
 #### Macros por membro (`macros-por-membro`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-ALI-MACRO-001 | Definir a própria meta de macros | and, ios, web, ali, agente | pendente (cat. ali); `set_member_macro_targets` | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018 | n/p | NI |
-| RF-ALI-MACRO-002 | Definir a meta de macros de um dependente | and, ios, web, ali, agente | pendente (cat. ali); `set_member_macro_targets` (autorização `guardian`) | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | NI |
-| RF-ALI-MACRO-003 | Ver meta de macros | and, ios, web, ali, agente | pendente (cat. ali); `get_member_macro_targets` | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | NI |
-| RF-ALI-MACRO-004 | Alterar meta de macros | and, ios, web, ali, agente | pendente (cat. ali); `set_member_macro_targets` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
-| RF-ALI-MACRO-005 | Remover meta de macros | and, ios, web, ali, agente | pendente (cat. ali); `delete_member_macro_targets` | RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | n/p | NI |
-| RF-ALI-MACRO-006 | Meta de outro adulto por delegação [sugestão ALI-P-19] | ali, agente | pendente (cat. ali; depende de ALI-P-19) | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | NI |
-| RF-ALI-MACRO-007 | Visibilidade da meta entre membros [sugestão ALI-P-17] | ali, agente | pendente (cat. ali); `get_member_macro_targets`, `get_weekly_menu` (cobertura) | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | NI |
-| RF-ALI-MACRO-008 | Histórico de alterações da meta [sugestão ALI-P-16] | and, ios, web, ali, agente | pendente (cat. ali); `get_member_macro_targets(include_history)` | RNF-PRIV-007 | ADR-0020 | n/p | NI |
+| RF-ALI-MACRO-001 | Definir a própria meta de macros | and, ios, web, ali, agente | CMD-SetMemberMacroTargets, EVT-MacroTargetsSet | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional | NI |
+| RF-ALI-MACRO-002 | Definir a meta de macros de um dependente | and, ios, web, ali, agente | CMD-SetMemberMacroTargets | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017, ADR-0047 | R1 MetaNutricional | NI |
+| RF-ALI-MACRO-003 | Ver meta de macros | and, ios, web, ali, agente | QRY-GetMemberMacroTargets | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017, ADR-0047 | R1 MetaNutricional | NI |
+| RF-ALI-MACRO-004 | Alterar meta de macros | and, ios, web, ali, agente | CMD-SetMemberMacroTargets, EVT-MacroTargetsSet | RNF-CQRS-SEG-001 | ADR-0018, ADR-0047 | R1 MetaNutricional | NI |
+| RF-ALI-MACRO-005 | Remover meta de macros | and, ios, web, ali, agente | CMD-DeleteMemberMacroTargets, EVT-MacroTargetsDeleted | RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017, ADR-0047 | R1 MetaNutricional | NI |
+| RF-ALI-MACRO-006 | Adulto vê e edita a meta de outro adulto (sem delegação) | ali, agente | CMD-SetMemberMacroTargets | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017, ADR-0047 | R1 MetaNutricional | NI |
+| RF-ALI-MACRO-007 | Visibilidade da meta entre membros | ali, agente | QRY-GetMemberMacroTargets, QRY-GetWeeklyMenu | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017, ADR-0047 | R1 MetaNutricional | NI |
+| RF-ALI-MACRO-008 | Histórico de alterações da meta [sugestão ALI-P-16] | and, ios, web, ali, agente | QRY-GetMemberMacroTargets | RNF-PRIV-007 | ADR-0020, ADR-0047 | R1 MetaNutricional | NI |
+| RF-ALI-MACRO-009 | Definir a meta por calorias e distribuição em % | and, ios, web, ali, agente | CMD-SetMemberMacroTargets, EVT-MacroTargetsSet | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional | NI |
+| RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | and, ios, web, ali, agente | QRY-CalculateSuggestedMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional | NI |
+| RF-ALI-MACRO-011 | Restaurar a distribuição padrão | and, ios, web, ali, agente | CMD-SetMemberMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional | NI |
+| RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | and, ios, web, ali, agente | QRY-CalculateSuggestedMacroTargets, QRY-GetMemberMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional | NI |
 
 #### Cardápio semanal (`cardapio-semanal`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-ALI-CARDAPIO-001 | Ver o cardápio da semana | and, ios, web, ali, agente | pendente (cat. ali); `get_weekly_menu` | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020 | P0 Cardapio | NI |
-| RF-ALI-CARDAPIO-002 | Gerar o cardápio da semana | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` | RNF-DESEMP-008, RNF-CQRS-CONS-002 | ADR-0006, ADR-0019 | P0 Assistente | NI |
-| RF-ALI-CARDAPIO-003 | Ver a cobertura das metas por membro e por dia | and, ios, web, ali, agente | pendente (cat. ali); `get_weekly_menu` | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0020 | P0 Cardapio | NI |
-| RF-ALI-CARDAPIO-004 | Ajustar uma refeição | and, ios, web, ali, agente | pendente (cat. ali); `update_menu_meal` | RNF-CQRS-DESEMP-002, RNF-CQRS-CONS-002 | ADR-0018 | P0 Cardapio | NI |
-| RF-ALI-CARDAPIO-005 | Aprovar o cardápio | and, ios, web, ali, agente | pendente (cat. ali); `approve_weekly_menu` | RNF-CQRS-DISP-001 | ADR-0018, ADR-0019 | P0 Cardapio | NI |
-| RF-ALI-CARDAPIO-006 | Gerar de novo, substituindo o cardápio existente | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` | RNF-DESEMP-008, RNF-AGENTE-SEG-002 | ADR-0017 | n/p | NI |
-| RF-ALI-CARDAPIO-007 | Gerar com preferências pontuais | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` (opções) | RNF-DESEMP-008 | ADR-0017 | P0 Assistente | NI |
-| RF-ALI-CARDAPIO-008 | Navegar entre semanas e consultar semanas passadas | and, ios, web, ali, agente | pendente (cat. ali); `get_weekly_menu` | RNF-CQRS-DESEMP-001 | ADR-0020 | n/p | NI |
-| RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` | RNF-USAB-011 | ADR-0018, ADR-0017 | n/p | NI |
-| RF-ALI-CARDAPIO-010 | Marcar uma refeição como sobra de outra [sugestão ALI-P-01] | and, ios, web, ali, agente | pendente (cat. ali); `update_menu_meal` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
-| RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | and, ios, web, ali, agente | pendente (cat. ali); `get_weekly_menu(day)` | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020 | n/p | NI |
+| RF-ALI-CARDAPIO-001 | Ver o cardápio da semana | and, ios, web, ali, agente | QRY-GetWeeklyMenu | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020, ADR-0050 | R1 Cardapio | NI |
+| RF-ALI-CARDAPIO-002 | Gerar o cardápio da semana | and, ios, web, ali, agente | CMD-GenerateWeeklyMenu, EVT-WeeklyMenuGenerated | RNF-DESEMP-008, RNF-CQRS-CONS-002 | ADR-0006, ADR-0019, ADR-0050 | R1 Cardapio | NI |
+| RF-ALI-CARDAPIO-003 | Ver a cobertura das metas por membro e por dia | and, ios, web, ali, agente | QRY-GetWeeklyMenu | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0020, ADR-0050 | R1 Cardapio | NI |
+| RF-ALI-CARDAPIO-004 | Ajustar uma refeição | and, ios, web, ali, agente | CMD-UpdateMenuMeal, EVT-WeeklyMenuUpdated | RNF-CQRS-DESEMP-002, RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 Cardapio | NI |
+| RF-ALI-CARDAPIO-005 | Aprovar o cardápio | and, ios, web, ali, agente | CMD-ApproveWeeklyMenu, EVT-WeeklyMenuApproved | RNF-CQRS-DISP-001 | ADR-0018, ADR-0019, ADR-0050 | R1 Cardapio | NI |
+| RF-ALI-CARDAPIO-006 | Gerar de novo, substituindo o cardápio existente | and, ios, web, ali, agente | CMD-GenerateWeeklyMenu, EVT-WeeklyMenuGenerated | RNF-DESEMP-008, RNF-AGENTE-SEG-002 | ADR-0017, ADR-0050 | R1 Cardapio | NI |
+| RF-ALI-CARDAPIO-007 | Gerar com preferências pontuais | and, ios, web, ali, agente | CMD-GenerateWeeklyMenu | RNF-DESEMP-008 | ADR-0017, ADR-0050 | R1 Cardapio | NI |
+| RF-ALI-CARDAPIO-008 | Navegar entre semanas e consultar semanas passadas | and, ios, web, ali, agente | QRY-GetWeeklyMenu | RNF-CQRS-DESEMP-001 | ADR-0020, ADR-0050 | R1 Cardapio | NI |
+| RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | and, ios, web, ali, agente | CMD-GenerateWeeklyMenu | RNF-USAB-011 | ADR-0017, ADR-0018, ADR-0050 | R1 Cardapio | NI |
+| RF-ALI-CARDAPIO-010 | Replicar (duplicar) uma refeição | and, ios, web, ali, agente | CMD-DuplicateMeal, CMD-UpdateMenuMeal, EVT-WeeklyMenuUpdated | RNF-CQRS-SEG-001 | ADR-0018, ADR-0050 | R1 Cardapio | NI |
+| RF-ALI-CARDAPIO-012 | Replicar (duplicar) um cardápio semanal anterior | and, ios, web, ali, agente | CMD-DuplicateWeeklyMenu, EVT-WeeklyMenuGenerated | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0050 | R1 Cardapio | NI |
+| RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | and, ios, web, ali, agente | QRY-GetWeeklyMenu | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020, ADR-0050 | R1 Cardapio | NI |
+
+#### Diário alimentar (`diario-alimentar`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-ALI-DIARIO-001 | Ver o diário do dia | and, ios, web, ali, agente | QRY-GetFoodDiary | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 Diario | NI |
+| RF-ALI-DIARIO-002 | Navegar entre dias | and, ios, web, ali, agente | QRY-GetFoodDiary | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 Diario | NI |
+| RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | and, ios, web, ali, agente | CMD-LogFood, EVT-DiaryEntriesLogged | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 AdicionarAlimento | NI |
+| RF-ALI-DIARIO-004 | Registrar pelo leitor de código de barras | and, ios, ali, agente | CMD-LogFood, QRY-LookupFoodByBarcode | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0048, ADR-0049 | R1 AdicionarAlimento | NI |
+| RF-ALI-DIARIO-005 | Registrar uma receita da família | and, ios, web, ali, agente | CMD-LogFood | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 AdicionarAlimento | NI |
+| RF-ALI-DIARIO-006 | Registrar a refeição planejada no cardápio ("Comi o planejado") | and, ios, web, ali, agente | CMD-LogPlannedMeal, EVT-DiaryEntriesLogged | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 Diario | NI |
+| RF-ALI-DIARIO-007 | Registrar calorias rápidas | and, ios, web, ali, agente | CMD-LogFood | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 AdicionarAlimento | NI |
+| RF-ALI-DIARIO-008 | Editar e remover um registro | and, ios, web, ali, agente | CMD-DeleteDiaryEntry, CMD-UpdateDiaryEntry, EVT-DiaryEntryDeleted, EVT-DiaryEntryUpdated | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 Diario | NI |
+| RF-ALI-DIARIO-009 | Favoritos e recentes | and, ios, web, ali, agente | CMD-SetFavoriteItem, QRY-ListRecentAndFavoriteItems, EVT-FavoriteItemSet | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 AdicionarAlimento | NI |
+| RF-ALI-DIARIO-010 | Copiar uma refeição de outro dia | and, ios, web, ali, agente | CMD-CopyDiaryMeal, EVT-DiaryEntriesLogged | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 Diario | NI |
+| RF-ALI-DIARIO-011 | Diário de outro membro (adulto e dependente) | and, ios, web, ali, agente | QRY-GetFoodDiary | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 Diario | NI |
+| RF-ALI-DIARIO-012 | Nutrientes do dia | and, ios, web, ali, agente | QRY-GetFoodDiary | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 Diario | NI |
+| RF-ALI-DIARIO-013 | Faixa recomendada de calorias por refeição | and, ios, web, ali, agente | QRY-GetFoodDiary | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 Diario | NI |
+| RF-ALI-DIARIO-014 | Resumo do dia: consumido, restante e por macro | and, ios, web, ali, agente | QRY-GetFoodDiary | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 Diario | NI |
+| RF-ALI-DIARIO-015 | Adicionar pelo botão principal, escolhendo a refeição | and, ios, web, ali, agente | CMD-LogFood | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 Diario | NI |
+| RF-ALI-DIARIO-016 | Detalhe da refeição registrada | and, ios, web, ali, agente | QRY-GetFoodDiary | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 Diario | NI |
+| RF-ALI-DIARIO-017 | Adicionar vários alimentos de uma vez | and, ios, web, ali, agente | CMD-LogFood, QRY-ListRecentAndFavoriteItems | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047, ADR-0049 | R1 AdicionarAlimento | NI |
+
+#### Preferências e restrições (`preferencias-e-restricoes`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-ALI-RESTRICAO-001 | Definir a dieta do membro | and, ios, web, ali, agente | CMD-SetDietaryRestrictions, QRY-GetDietaryRestrictions, EVT-DietaryRestrictionsSet | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0050 | R1 Restricoes | NI |
+| RF-ALI-RESTRICAO-002 | Definir alergias e intolerâncias do membro | and, ios, web, ali, agente | CMD-SetDietaryRestrictions, QRY-GetDietaryRestrictions, EVT-DietaryRestrictionsSet | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0050 | R1 Restricoes | NI |
+| RF-ALI-RESTRICAO-003 | Restrições de um dependente | and, ios, web, ali, agente | CMD-SetDietaryRestrictions, QRY-GetDietaryRestrictions | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0050 | R1 Restricoes | NI |
+| RF-ALI-RESTRICAO-004 | Cardápio respeita as restrições de quem come | and, ios, web, ali, agente | CMD-GenerateWeeklyMenu | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0050 | R1 Cardapio | NI |
+| RF-ALI-RESTRICAO-005 | Avisos de restrição no alimento, na receita e no diário | and, ios, web, ali, agente | QRY-GetDietaryRestrictions | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0050 | R1 AdicionarAlimento, R1 Receitas | NI |
+| RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | and, ios, web, ali, agente | CMD-CreateFood, CMD-SetFoodAllergens, EVT-FoodUpdated | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0050 | R1 Alimentos | NI |
 
 ### 1.4 Saúde e exercícios (`RF-SAU-*`)
 

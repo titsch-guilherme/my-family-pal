@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/queries/GetDietaryRestrictions.v1.json",
+  "title": "GetDietaryRestrictions",
+  "description": "Dieta e alergias do membro, com o que cada uma exclui.",
+  "x-contract": {
+    "id": "QRY-GetDietaryRestrictions",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/GetDietaryRestrictions",
+    "authorization": "self; outro adulto da família; guardian (dependente); dependent com conta (as próprias)",
+    "requirements": [
+      "RF-ALI-RESTRICAO-001",
+      "RF-ALI-RESTRICAO-002",
+      "RF-ALI-RESTRICAO-003",
+      "RF-ALI-RESTRICAO-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "get_dietary_restrictions",
+    "confirmation": "none",
+    "description": "Dieta e alergias do membro, com o que cada uma exclui."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "diet": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "description": "Dieta do ART-RESTRICOES (`vegetarian`, `vegan`, `pescatarian`)."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Alergia ou intolerância do ART-RESTRICOES."
+          },
+          "minItems": 0,
+          "maxItems": 11
+        },
+        "excludedAllergens": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Alérgeno do ART-RESTRICOES."
+          },
+          "minItems": 0,
+          "maxItems": 11
+        }
+      },
+      "required": [
+        "diet",
+        "restrictions",
+        "excludedAllergens"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

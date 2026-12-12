@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/DeleteDiaryEntry.v1.json",
+  "title": "DeleteDiaryEntry",
+  "description": "Remove um registro do diário (pode ser desfeito na tela por alguns segundos).",
+  "x-contract": {
+    "id": "CMD-DeleteDiaryEntry",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/DeleteDiaryEntry",
+    "authorization": "self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "events": [
+      "EVT-DiaryEntryDeleted"
+    ],
+    "requirements": [
+      "RF-ALI-DIARIO-008"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "delete_diary_entry",
+    "confirmation": "simple",
+    "description": "Remove um registro do diário (pode ser desfeito na tela por alguns segundos)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "entryId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "entryId"
+  ]
+}

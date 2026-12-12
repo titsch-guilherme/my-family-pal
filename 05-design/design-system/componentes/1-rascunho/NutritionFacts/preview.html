@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NutritionFacts — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; background: var(--mfp-bg-app); color: var(--mfp-text-primary); }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
+.pv-group > h3 { margin: 0; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>NutritionFacts (rascunho)</h1>
+  <p>Tabela de nutrientes com pai e filhos (catálogo de nutrientes) e marca de parcial.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div class="pv-group"><h3>Alimento (por 1 colher de sopa, 15 g)</h3>
+<dl class="mfp-nutrition-facts"><dt class="is-core">Calorias</dt><dd class="is-core">64 kcal</dd><dt class="is-core">Proteína</dt><dd class="is-core">1,5 g</dd><dt class="is-core">Carboidrato</dt><dd class="is-core">1 g</dd><dt class="is-child">Fibras</dt><dd class="is-child">0 g</dd><dt class="is-child">Açúcares</dt><dd class="is-child">1 g</dd><dt class="is-core">Gordura</dt><dd class="is-core">5 g</dd><dt class="is-child">Saturada</dt><dd class="is-child">3,5 g</dd><dt class="is-child">Insaturada</dt><dd class="is-child">1,5 g</dd><dt class="">Colesterol</dt><dd class="">20 mg</dd><dt class="">Sódio</dt><dd class="">120 mg</dd></dl>
+    </div>
+    <div class="pv-group"><h3>Dia com dado parcial</h3>
+<dl class="mfp-nutrition-facts"><dt class=" is-partial">Fibras</dt><dd class="">18 g</dd><dt class="">Açúcares</dt><dd class="">41 g</dd><dt class=" is-partial">Sódio</dt><dd class="">1.480 mg</dd></dl><p class="mfp-nutrition-facts__note">* Parcial: 1 item sem este dado</p>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+    <div class="pv-group"><h3>Alimento (por 1 colher de sopa, 15 g)</h3>
+<dl class="mfp-nutrition-facts"><dt class="is-core">Calorias</dt><dd class="is-core">64 kcal</dd><dt class="is-core">Proteína</dt><dd class="is-core">1,5 g</dd><dt class="is-core">Carboidrato</dt><dd class="is-core">1 g</dd><dt class="is-child">Fibras</dt><dd class="is-child">0 g</dd><dt class="is-child">Açúcares</dt><dd class="is-child">1 g</dd><dt class="is-core">Gordura</dt><dd class="is-core">5 g</dd><dt class="is-child">Saturada</dt><dd class="is-child">3,5 g</dd><dt class="is-child">Insaturada</dt><dd class="is-child">1,5 g</dd><dt class="">Colesterol</dt><dd class="">20 mg</dd><dt class="">Sódio</dt><dd class="">120 mg</dd></dl>
+    </div>
+    <div class="pv-group"><h3>Dia com dado parcial</h3>
+<dl class="mfp-nutrition-facts"><dt class=" is-partial">Fibras</dt><dd class="">18 g</dd><dt class="">Açúcares</dt><dd class="">41 g</dd><dt class=" is-partial">Sódio</dt><dd class="">1.480 mg</dd></dl><p class="mfp-nutrition-facts__note">* Parcial: 1 item sem este dado</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

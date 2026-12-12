@@ -3,7 +3,7 @@ id: RN-ALI-CARDAPIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
-atualizado: 2026-12-10
+atualizado: 2026-12-12
 ---
 
 # regras-de-negocio — cardapio-semanal
@@ -14,7 +14,7 @@ atualizado: 2026-12-10
 |---|---|---|---|
 | RN-ALI-CARDAPIO-001 | Existe **no máximo um cardápio por família e por semana**, único para toda a família (não há cardápio por pessoa). A semana vai de segunda a domingo. | pedido (iteração 1); protótipo | RF-ALI-CARDAPIO-001, -002, -006, -011 |
 | RN-ALI-CARDAPIO-002 | Estados: **Rascunho** e **Aprovado** (diagrama abaixo). Gerar cria Rascunho. Aprovar muda para Aprovado. Gerar de novo substitui o cardápio e volta a Rascunho. Editar um aprovado o mantém aprovado, com registro da alteração. | protótipo; [sugestão ALI-P-05] | RF-ALI-CARDAPIO-002, -005, -006 |
-| RN-ALI-CARDAPIO-003 | O cardápio tem, por dia, as refeições **café da manhã, almoço, lanche e jantar** e, opcional, o **lanche da noite** (en-US "Late-night snack"); uma refeição tem uma ou mais receitas. A categoria da receita define onde ela entra: Café da manhã → café da manhã; Almoço e jantar → almoço e jantar; Lanche → lanche e lanche da noite. Ao gerar, o usuário pode escolher quais refeições planejar (padrão: as quatro primeiras; o lanche da noite só quando escolhido). | protótipo; (decidido em 2026-12-07, PQ-145: sem tipo "sobra"); lanche da noite: (decidido em 2026-12-10, INI-P-08, revisão r02 do `07-inicio`) | RF-ALI-CARDAPIO-001, -002, -004 |
+| RN-ALI-CARDAPIO-003 | O cardápio tem, por dia, as refeições **café da manhã, almoço, lanche da tarde e jantar** (nomes de `RN-INI-RESUMO-003`; corrigido em 2026-12-12, `DIV-011`) e, opcional, o **lanche da noite** (en-US "Late-night snack"); uma refeição tem uma ou mais receitas. A categoria da receita define onde ela entra: Café da manhã → café da manhã; Almoço e jantar → almoço e jantar; Lanche → lanche da tarde e lanche da noite. Ao gerar, o usuário pode escolher quais refeições planejar (padrão: as quatro primeiras; o lanche da noite só quando escolhido). | protótipo; (decidido em 2026-12-07, PQ-145: sem tipo "sobra"); lanche da noite: (decidido em 2026-12-10, INI-P-08, revisão r02 do `07-inicio`) | RF-ALI-CARDAPIO-001, -002, -004 |
 | RN-ALI-CARDAPIO-004 | **Porções por membro:** cada membro **com meta** recebe uma fração de porção por refeição, calculada pelo app em passos de 0,25 entre 0,5 e 3. Membro sem meta come 1 porção e não entra no cálculo. O usuário pode alterar a porção manualmente; gerar de novo descarta as porções manuais (`RN-ALI-CARDAPIO-002`). | protótipo ("1,5 / 1 / 1,2 porç."); [sugestão ALI-P-04] | RF-ALI-CARDAPIO-001, -004 |
 | RN-ALI-CARDAPIO-005 | **Cobertura** de um macro, para um membro e um dia = soma, nas refeições do dia, de (porções do membro × macro por porção da receita) ÷ alvo diário do macro × 100. Considera só os macros definidos na meta. O macro é "atendido" quando a cobertura está entre **90% e 110%** (parâmetro do produto). Cobertura da semana: média dos dias. | protótipo ("Metas atendidas no dia"); [sugestão ALI-P-03] | RF-ALI-CARDAPIO-003 |
 | RN-ALI-CARDAPIO-006 | O cardápio usa **apenas receitas elegíveis do catálogo da família** (`RN-ALI-RECEITA-007`). Uma receita aparece no máximo 2 vezes por semana, salvo falta de receitas. | pedido (iteração 1); [sugestão ALI-P-08] | RF-ALI-CARDAPIO-002, -009 |

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Receitas</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+
+.proto-shell__body > * { flex-shrink: 0; }
+.sx-members { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
+.sx-section { width: 100%; }
+.sx-stack { display: flex; flex-direction: column; gap: var(--mfp-space-3); min-width: 0; }
+.sx-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+@container proto (min-width: 840px) { .sx-split { grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr); align-items: start; } }
+.sx-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-3); }
+@container proto (min-width: 600px) { .sx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container proto (min-width: 1200px) { .sx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sx-day { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sx-day__label { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); text-align: center; }
+.sx-day__label small { display: block; font: 400 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.sx-group { margin: 6px 0 0; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.sx-dock { display: flex; gap: 10px; align-items: center; width: 100%; }
+.sx-dock .mfp-button--primary { flex: 1; }
+@container proto (min-width: 600px) { .sx-dock { justify-content: flex-end; } .sx-dock .mfp-button--primary { flex: none; min-width: 280px; } }
+.sx-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+@container proto (min-width: 600px) { .sx-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sx-panel { display: flex; flex-direction: column; gap: var(--mfp-space-3); padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); }
+.sx-panel h2, .sx-panel h3 { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); }
+.sx-note { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.sx-big { margin: 0; font: 600 34px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+.sx-big small { font: 500 14px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin-left: 4px; }
+.sx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sx-photo { aspect-ratio: 16 / 9; border-radius: var(--mfp-radius-lg); background: var(--mfp-module-alimentacao-bg); color: var(--mfp-module-alimentacao-fg); display: grid; place-items: center; }
+.sx-photo svg { width: 40px; height: 40px; }
+.sx-qty { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--mfp-space-3); }
+.sx-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sx-fab-space { height: 72px; }
+
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+   <div class="proto-shell">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main" style="position:relative">
+      <header class="mfp-top-bar mfp-top-bar--large proto-center">
+        <sc-if value="{{backHref}}"><a class="mfp-icon-button mfp-icon-button--outline" href="{{backHref}}" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a></sc-if>
+        <div class="mfp-top-bar__titles"><p class="mfp-top-bar__overline">{{overline}}</p><h1 class="mfp-top-bar__title">{{title}}</h1></div>
+        <sc-if value="{{moreHref}}"><a class="mfp-icon-button" href="{{moreHref}}" aria-label="Mais ações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></sc-if>
+      </header>
+      <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
+        <sc-if value="{{showSections}}">
+        <nav class="mfp-segmented sx-section" aria-label="Seções de alimentação">
+          <sc-for list="{{sections}}" as="s"><a class="mfp-segmented__item" href="{{s.href}}" aria-pressed="{{s.pressed}}" style="flex:1;text-align:center;text-decoration:none">{{s.label}}</a></sc-for>
+        </nav>
+        </sc-if>
+        <sc-if value="{{showMembers}}">
+        <div class="sx-members" role="group" aria-label="De quem são os dados">
+          <sc-for list="{{members}}" as="m"><a class="mfp-chip" href="{{m.href}}" aria-pressed="{{m.pressed}}"><span class="{{m.avatar}}" aria-hidden="true" style="width:22px;height:22px;font-size:11px">{{m.initial}}</span>{{m.label}}</a></sc-for>
+        </div>
+        </sc-if>
+        <sc-if value="{{b_lista}}"><div class="mfp-field mfp-field--leading"><label class="mfp-field__label mfp-visually-hidden" for="bus">Buscar receita</label><div class="mfp-field__control"><span class="mfp-field__leading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg></span><input class="mfp-field__input" id="bus" type="search" value="" placeholder="Buscar receita"></div></div><div class="sx-chips"><a class="mfp-chip" href="{{L_Receitas_lista}}" aria-pressed="true">Todas</a><a class="mfp-chip" href="{{L_Receitas_lista}}" aria-pressed="false">Almoço e jantar</a><a class="mfp-chip" href="{{L_Receitas_lista}}" aria-pressed="false">Café da manhã</a><a class="mfp-chip" href="{{L_Receitas_lista}}" aria-pressed="false">Lanches</a><a class="mfp-chip" href="{{L_Receitas_lista}}" aria-pressed="false">Favoritas</a></div><div class="sx-grid"><a class="mfp-card" href="{{L_Receitas_detalhe}}" style="display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none"><div class="sx-photo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15.5 9.5h.01"></path></svg></div><div><h3 class="mfp-card__title" style="margin:0">Frango ao curry com arroz</h3><p class="sx-note">4 porções · 40 min · 620 kcal por porção</p></div><div class="sx-chips"><span class="mfp-badge mfp-badge--warning">Contém leite · Guilherme</span></div></a><a class="mfp-card" href="{{L_Receitas_detalhe}}" style="display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none"><div class="sx-photo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15.5 9.5h.01"></path></svg></div><div><h3 class="mfp-card__title" style="margin:0">Omelete de legumes</h3><p class="sx-note">2 porções · 15 min · 410 kcal por porção</p></div><div class="sx-chips"><span class="mfp-badge mfp-badge--warning">Contém ovo</span></div></a><a class="mfp-card" href="{{L_Receitas_detalhe}}" style="display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none"><div class="sx-photo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15.5 9.5h.01"></path></svg></div><div><h3 class="mfp-card__title" style="margin:0">Feijoada</h3><p class="sx-note">8 porções · 3 h · 810 kcal por porção</p></div></a><a class="mfp-card" href="{{L_Receitas_detalhe}}" style="display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none"><div class="sx-photo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15.5 9.5h.01"></path></svg></div><div><h3 class="mfp-card__title" style="margin:0">Salada de grão-de-bico</h3><p class="sx-note">3 porções · 20 min · 350 kcal por porção</p></div></a></div></sc-if>
+        <sc-if value="{{b_vazio}}"><section class="mfp-empty-state" aria-labelledby="em-977"><div class="mfp-empty-state__illustration mfp-empty-state__illustration--alimentacao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7"></path></svg></div><h2 class="mfp-empty-state__title" id="em-977">Nenhuma receita ainda</h2><p class="mfp-empty-state__body">As receitas da família entram no cardápio e no diário com os valores calculados dos ingredientes.</p><div class="mfp-empty-state__actions"><a class="mfp-button mfp-button--primary" href="{{L_Receitas_criar}}">Criar receita</a></div></section></sc-if>
+        <sc-if value="{{b_detalhe}}"><div class="sx-split"><div class="sx-stack"><div class="sx-photo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15.5 9.5h.01"></path></svg></div><div class="mfp-banner mfp-banner--warning"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme.</p></div></div><section class="sx-panel"><div class="sx-row"><p class="sx-big">620<small>kcal por porção</small></p><span class="sx-note">rende 4</span></div><div class="mfp-macro-split"><div class="mfp-macro-split__donut" role="img" aria-label="Carboidrato 42%, proteína 28%, gordura 30% das calorias" style="--mfp-split-carbs:42;--mfp-split-protein:28"></div><dl class="mfp-macro-split__legend"><dt class="is-carboidrato">Carboidrato</dt><dd>42%</dd><dd>65 g</dd><dt class="is-proteina">Proteína</dt><dd>28%</dd><dd>43 g</dd><dt class="is-gordura">Gordura</dt><dd>30%</dd><dd>19 g</dd></dl></div></section></div><div class="sx-stack"><section class="sx-panel"><h2>Ingredientes</h2><ul class="mfp-list"><li><a class="mfp-list-item mfp-list-item--interactive" href="{{L_Receitas_ingrediente}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Peito de frango</span><span class="mfp-list-item__meta">500 g</span></span><span class="mfp-list-item__trailing">825 kcal</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{L_Receitas_ingrediente}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Arroz branco cru</span><span class="mfp-list-item__meta">1 xícara · 185 g</span></span><span class="mfp-list-item__trailing">670 kcal</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{L_Receitas_ingrediente}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Leite de coco</span><span class="mfp-list-item__meta">200 mL</span></span><span class="mfp-list-item__trailing">380 kcal</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{L_Receitas_ingrediente}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Creme de leite</span><span class="mfp-list-item__meta">1 caixinha · 200 g</span></span><span class="mfp-list-item__trailing">400 kcal</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{L_Receitas_ingrediente}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Cebola</span><span class="mfp-list-item__meta">1 média · 110 g</span></span><span class="mfp-list-item__trailing">44 kcal</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{L_Receitas_ingrediente}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Curry em pó</span><span class="mfp-list-item__meta">1 colher de sopa · 6 g</span></span><span class="mfp-list-item__trailing">20 kcal</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{L_Receitas_ingrediente}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Azeite</span><span class="mfp-list-item__meta">2 colheres de sopa · 26 g</span></span><span class="mfp-list-item__trailing">230 kcal</span></a></li></ul></section><section class="sx-panel"><h2>Modo de preparo</h2><p class="sx-note">1. Doure a cebola no azeite. 2. Junte o frango em cubos e o curry. 3. Acrescente o leite de coco e cozinhe 15 min. 4. Sirva com o arroz.</p></section><section class="sx-panel"><h2>Nutrientes por porção</h2><dl class="mfp-nutrition-facts"><dt class="is-core">Calorias</dt><dd class="is-core">620 kcal</dd><dt class="is-core">Carboidrato</dt><dd class="is-core">65 g</dd><dt class="is-child">Fibras</dt><dd class="is-child">2,1 g</dd><dt class="is-core">Proteína</dt><dd class="is-core">43 g</dd><dt class="is-core">Gordura</dt><dd class="is-core">19 g</dd><dt class="is-child">Saturada</dt><dd class="is-child">11 g</dd><dt class=" is-partial">Sódio</dt><dd class="">310 mg</dd></dl><p class="mfp-nutrition-facts__note">* Parcial: 1 ingrediente sem este dado (Curry em pó)</p></section></div></div></sc-if>
+        <sc-if value="{{b_criar}}"><div class="sx-stack"><a class="sx-photo" href="{{L_Receitas_criar}}" style="text-decoration:none" aria-label="Adicionar foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"></path></svg></a><div class="mfp-field"><label class="mfp-field__label" for="rn">Nome</label><input class="mfp-field__input" id="rn" type="text" value="Frango ao curry com arroz" placeholder=""></div><div class="sx-fields"><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="rr">Rende</label><div class="mfp-field__control"><input class="mfp-field__input" id="rr" inputmode="numeric" value="4"><span class="mfp-field__unit">porções</span></div></div><div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="rt">Tempo de preparo <span class="mfp-field__optional">(opcional)</span></label><div class="mfp-field__control"><input class="mfp-field__input" id="rt" inputmode="numeric" value="40"><span class="mfp-field__unit">min</span></div></div></div><p class="sx-group">Ingredientes</p><ul class="mfp-list"><li><a class="mfp-list-item mfp-list-item--interactive" href="{{L_Receitas_ingrediente}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Peito de frango</span><span class="mfp-list-item__meta">500 g</span></span><span class="mfp-list-item__trailing">825 kcal</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{L_Receitas_ingrediente}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Arroz branco cru</span><span class="mfp-list-item__meta">1 xícara · 185 g</span></span><span class="mfp-list-item__trailing">670 kcal</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{L_Receitas_ingrediente}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Leite de coco</span><span class="mfp-list-item__meta">200 mL</span></span><span class="mfp-list-item__trailing">380 kcal</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{L_Receitas_ingrediente}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Creme de leite</span><span class="mfp-list-item__meta">1 caixinha · 200 g</span></span><span class="mfp-list-item__trailing">400 kcal</span></a></li></ul><a class="mfp-button mfp-button--secondary" href="{{L_Receitas_ingrediente}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar ingrediente</a><section class="sx-panel"><div class="sx-row"><p class="sx-big">480<small>kcal por porção</small></p><span class="sx-note">calculado dos ingredientes</span></div></section><div class="mfp-field"><label class="mfp-field__label" for="mp">Modo de preparo <span class="mfp-field__optional">(opcional)</span></label><textarea class="mfp-field__input" id="mp" rows="3">Doure a cebola…</textarea></div></div></sc-if>
+        <sc-if value="{{b_ingrediente}}"><div class="sx-stack"><div class="mfp-food-item"><a href="#" style="color:inherit;text-decoration:none;display:contents"><p class="mfp-food-item__name">Leite de coco</p><p class="mfp-food-item__meta">Catálogo base · 100 mL · 190 kcal<span class="mfp-food-item__badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 1.8 3-.2.8 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.8 2.9-3-.2L12 21l-2.4-1.8-3 .2-.8-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.8-2.9 3 .2zM8.5 12l2.5 2.5 4.5-5"></path></svg>Verificado</span></p><ul class="mfp-food-item__macros" aria-label="Macros"><li class="is-carboidrato">C 3 g</li><li class="is-proteina">P 2 g</li><li class="is-gordura">G 19 g</li></ul></a></div><div class="sx-qty"><div class="mfp-field"><label class="mfp-field__label" for="iq">Quanto?</label><input class="mfp-field__input" id="iq" type="text" inputmode="decimal" value="200" placeholder=""></div><div class="mfp-field"><label class="mfp-field__label" for="im">Medida</label><select class="mfp-field__input" id="im"><option selected>mililitros</option><option>xícara (240 mL)</option><option>colher de sopa (15 mL)</option><option>garrafa (200 mL)</option></select></div></div><p class="sx-note">200 mL = 380 kcal · C 6 g · P 4 g · G 38 g</p></div></sc-if>
+      </main>
+      <sc-if value="{{fabHref}}">
+        <a class="mfp-fab mfp-fab--floating" href="{{fabHref}}" style="bottom:calc(var(--mfp-space-4) + {{fabOffset}})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar</a>
+      </sc-if>
+      <sc-if value="{{dockLabel}}">
+        <div class="mfp-action-dock" role="group" aria-label="Ação principal"><div class="sx-dock"><sc-if value="{{dock2Label}}"><a class="mfp-button mfp-button--outline mfp-button--lg" href="{{dock2Href}}">{{dock2Label}}</a></sc-if><a class="mfp-button mfp-button--primary mfp-button--lg" href="{{dockHref}}">{{dockLabel}}</a></div></div>
+      </sc-if>
+      <sc-if value="{{showTabs}}">
+      <nav class="mfp-tab-bar" aria-label="Navegação principal">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+          <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+            <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+            <span>{{t.label}}</span>
+          </a>
+        </sc-for>
+      </nav>
+      </sc-if>
+    </div>
+   </div>
+    <sc-if value="{{b_acoes}}"><div class="mfp-scrim mfp-scrim--contained"></div><section class="mfp-sheet mfp-sheet--contained" aria-labelledby="ra-t"><span class="mfp-sheet__handle" aria-hidden="true"></span><div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="ra-t">Frango ao curry com arroz</h2></div><ul class="mfp-list"><li><a class="mfp-list-item mfp-list-item--interactive" href="{{L_Receitas_editar}}"><span class="mfp-list-item__leading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"></path></svg></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Editar</span></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{L_AdicionarAlimento_receita}}"><span class="mfp-list-item__leading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Registrar no diário</span></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{L_Receitas_detalhe}}"><span class="mfp-list-item__leading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Marcar como favorita</span></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="{{L_Receitas_excluir}}" style="color:var(--mfp-danger-fg)"><span class="mfp-list-item__leading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Excluir</span></span></a></li></ul></section></sc-if>
+    <sc-if value="{{b_excluir}}"><div class="proto-overlay"><div class="mfp-scrim mfp-scrim--contained"></div><section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="re-t" aria-describedby="re-t-b"><h2 class="mfp-dialog__title" id="re-t">Excluir “Frango ao curry com arroz”?</h2><p class="mfp-dialog__body" id="re-t-b">Ela está no cardápio desta semana (almoço de terça). A refeição fica vazia para você escolher outra. Os registros do diário guardam os valores e não mudam.</p><div class="mfp-dialog__actions"><a class="mfp-button mfp-button--text" href="{{L_Receitas_detalhe}}">Cancelar</a><a class="mfp-button mfp-button--danger" href="{{L_Receitas_excluida}}">Excluir</a></div></section></div></sc-if>
+    <sc-if value="{{snack}}">
+      <div class="proto-snackbar"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">{{snack}}</p><sc-if value="{{snackAction}}"><a class="mfp-snackbar__action" href="{{snackHref}}">{{snackAction}}</a></sc-if></div></div>
+    </sc-if>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo · rascunho</p><sc-if value="{{tbc}}"><span class="proto-tbc">A decidir: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
+const CFG = {"name": "Receitas", "title": "Receitas", "overline": "Alimentação", "section": "Receitas", "tbc": "ALI-P-10 (excluir), ALI-P-28 (medidas)", "memberStates": null, "blocks": ["lista", "vazio", "detalhe", "criar", "ingrediente", "acoes", "excluir"], "links": [["AdicionarAlimento", "receita"], ["Alimentos", "lista"], ["Cardapio", "refeicao"], ["Cardapio", "semana"], ["Diario", "hoje"], ["Receitas", "acoes"], ["Receitas", "criar"], ["Receitas", "detalhe"], ["Receitas", "editar"], ["Receitas", "excluida"], ["Receitas", "excluir"], ["Receitas", "ingrediente"], ["Receitas", "lista"]], "states": [{"id": "lista", "label": "Receitas da família, com aviso de restrição (RF-ALI-RECEITA-001, RF-ALI-RESTRICAO-005)", "blocks": ["lista"], "sections": true, "fab": ["Receitas", "criar"]}, {"id": "vazio", "label": "Sem receitas", "blocks": ["vazio"], "sections": true}, {"id": "detalhe", "label": "Receita: ingredientes, valores e nutrientes por porção (RF-ALI-RECEITA-002, -006, -009)", "blocks": ["detalhe"], "title": "Frango ao curry com arroz", "back": ["Receitas", "lista"], "more": ["Receitas", "acoes"], "tabs": false, "dock": ["Registrar no diário", ["AdicionarAlimento", "receita"]]}, {"id": "acoes", "label": "Ações da receita", "blocks": ["detalhe", "acoes"], "title": "Frango ao curry com arroz", "tabs": false}, {"id": "criar", "label": "Criar receita com foto (RF-ALI-RECEITA-003, -007)", "blocks": ["criar"], "title": "Nova receita", "back": ["Receitas", "lista"], "tabs": false, "dock": ["Salvar receita", ["Receitas", "detalhe"]]}, {"id": "ingrediente", "label": "Ingrediente numa medida do alimento (RF-ALI-RECEITA-008)", "blocks": ["ingrediente"], "title": "Ingrediente", "back": ["Receitas", "criar"], "tabs": false, "dock": ["Adicionar", ["Receitas", "criar"]], "tbc": "ALI-P-28"}, {"id": "editar", "label": "Editar receita (RF-ALI-RECEITA-004)", "blocks": ["criar"], "title": "Editar receita", "back": ["Receitas", "detalhe"], "tabs": false, "dock": ["Salvar", ["Receitas", "detalhe"]]}, {"id": "excluir", "label": "Excluir receita que está no cardápio (RF-ALI-RECEITA-005)", "blocks": ["detalhe", "excluir"], "title": "Frango ao curry com arroz", "tabs": false}, {"id": "excluida", "label": "Receita excluída", "blocks": ["lista"], "sections": true, "snack": "Receita excluída. O almoço de terça ficou vazio no cardápio.", "snackAction": ["Abrir cardápio", ["Cardapio", "refeicao"]]}]};
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const ids = CFG.states.map((s) => s.id);
+    let state = st.state || q.get('state') || CFG.states[0].id;
+    if (ids.indexOf(state) < 0) state = CFG.states[0].id;
+    const S = CFG.states[ids.indexOf(state)];
+    const path = (t) => t === CFG.name ? t + '.dc.html' : (t.indexOf('/') >= 0 ? t : '../' + t + '/' + t + '.dc.html');
+    const link = (t, s) => keep(path(t) + (s ? '?state=' + s : ''));
+    const vals = {};
+    CFG.links.forEach(([t, s]) => { vals['L_' + t.replace(/[^A-Za-z0-9]/g, '') + '_' + s] = link(t, s); });
+    CFG.blocks.forEach((b) => { vals['b_' + b] = S.blocks.indexOf(b) >= 0; });
+    const arch = '../../../../_arquivo/0-prototipo-inicial/';
+    const tabs = [
+      { id: 'home', label: 'Início', href: arch + 'Main.dc.html', module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', href: link('Cardapio', 'semana'), module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
+      { id: 'health', label: 'Saúde', href: keep('../../../3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html'), module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', href: arch + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
+      { id: 'family', label: 'Família', href: arch + 'Familia.dc.html', module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, current: t.id === 'food' ? 'page' : 'false' }));
+    const SECTIONS = [['Cardápio', 'Cardapio', 'semana'], ['Diário', 'Diario', 'hoje'], ['Receitas', 'Receitas', 'lista'], ['Alimentos', 'Alimentos', 'lista']];
+    const sections = SECTIONS.map(([label, t, s]) => ({ label, href: link(t, s), pressed: String(t === CFG.section) }));
+    const who = S.who || 'me';
+    const members = [['me', 'Você', 'G', 'tone-1'], ['marina', 'Marina', 'M', 'tone-2'], ['lia', 'Lia', 'L', 'tone-4']]
+      .map(([id, label, initial, tone]) => ({ label, initial, avatar: 'mfp-avatar mfp-avatar--sm mfp-avatar--' + tone, pressed: String(id === who),
+        href: CFG.memberStates && CFG.memberStates[id] ? link(CFG.name, CFG.memberStates[id]) : link(CFG.name, state) }));
+    const L = (pair) => pair ? link(pair[0] || CFG.name, pair[1]) : '';
+    return {
+      ...vals, theme, themes, size, sizes, state, tabs, sections, members,
+      states: CFG.states.map((s) => ({ id: s.id, label: s.label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      title: S.title || CFG.title, overline: S.overline || CFG.overline,
+      backHref: L(S.back), moreHref: L(S.more), fabHref: L(S.fab), fabOffset: S.tabs === false ? '0px' : '64px',
+      showSections: !!S.sections, showMembers: !!S.members, showTabs: S.tabs !== false,
+      dockLabel: S.dock ? S.dock[0] : '', dockHref: S.dock ? L(S.dock[1]) : '',
+      dock2Label: S.dock2 ? S.dock2[0] : '', dock2Href: S.dock2 ? L(S.dock2[1]) : '',
+      snack: S.snack || '', snackAction: S.snackAction ? S.snackAction[0] : '', snackHref: S.snackAction ? L(S.snackAction[1]) : '',
+      tbc: S.tbc === undefined ? CFG.tbc : S.tbc
+    };
+  }
+}
+</script>
+</body>
+</html>

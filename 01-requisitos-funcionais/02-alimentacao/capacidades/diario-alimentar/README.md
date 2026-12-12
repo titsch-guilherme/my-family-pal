@@ -1,0 +1,60 @@
+---
+id: CAP-ALI-DIARIO
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia, 98-prompt/2026-12-12-001-alimentacao-lifesum.md]
+afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
+atualizado: 2026-12-12
+---
+
+# diario-alimentar
+
+## Resumo
+
+O **diário alimentar** é o registro do que **cada membro comeu**, por dia e por refeição. Ele fecha o ciclo do cardápio: o cardápio diz o que a família **planejou** comer; o diário guarda o que cada um **comeu de fato** e compara com a meta diária de calorias e macros do membro. O registro pode vir do catálogo de alimentos (busca, código de barras, favoritos, recentes), de uma receita da família, da refeição planejada no cardápio com um toque ("Comi o planejado") ou de calorias rápidas.
+
+Referência de funcionalidade: o diário do Lifesum (dia com as refeições, data navegável, faixa recomendada por refeição, "Track" no detalhe do alimento). O visual segue o design system do My Family Pal, não o do Lifesum. **Toda a capacidade é sugestão a confirmar** ([sugestão ALI-P-21]): até a decisão, o módulo seguia só o planejamento.
+
+**Dado de saúde** (e de dependente): `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
+
+## Atores
+
+Membro adulto (o próprio diário e, pela regra de adultos, o de outro adulto [sugestão ALI-P-22]); responsável (diário do dependente); dependente com conta vinculada (o próprio diário); assistente.
+
+## Requisitos
+
+| ID | Título | Origem | Status |
+|---|---|---|---|
+| RF-ALI-DIARIO-001 | Ver o diário do dia | referência Lifesum (diário); [sugestão ALI-P-21] | rascunho |
+| RF-ALI-DIARIO-002 | Navegar entre dias | referência Lifesum (seletor de data); [sugestão ALI-P-31] | rascunho |
+| RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | referência Lifesum ("Track"); [sugestão ALI-P-21] | rascunho |
+| RF-ALI-DIARIO-004 | Registrar pelo leitor de código de barras | referência Lifesum (leitor); `RF-ALI-ALIMENTO-002` | rascunho |
+| RF-ALI-DIARIO-005 | Registrar uma receita da família | referência Lifesum (refeição salva) | rascunho |
+| RF-ALI-DIARIO-006 | Registrar a refeição planejada no cardápio ("Comi o planejado") | derivado do cardápio único da família | rascunho |
+| RF-ALI-DIARIO-007 | Registrar calorias rápidas | derivado | rascunho |
+| RF-ALI-DIARIO-008 | Editar e remover um registro | referência Lifesum | rascunho |
+| RF-ALI-DIARIO-009 | Favoritos e recentes | referência Lifesum (coração no alimento) | rascunho |
+| RF-ALI-DIARIO-010 | Copiar uma refeição de outro dia | derivado | rascunho |
+| RF-ALI-DIARIO-011 | Diário de outro membro (adulto e dependente) | contexto familiar; [sugestão ALI-P-22] | rascunho |
+| RF-ALI-DIARIO-012 | Nutrientes do dia | referência Lifesum (informação nutricional); [sugestão ALI-P-27] | rascunho |
+| RF-ALI-DIARIO-013 | Faixa recomendada de calorias por refeição | referência Lifesum ("Recommended … kcal"); [sugestão ALI-P-29] | rascunho |
+| RF-ALI-DIARIO-014 | Resumo do dia: consumido, restante e por macro | referência Lifesum (topo do diário); [sugestão ALI-P-34] | rascunho |
+| RF-ALI-DIARIO-015 | Adicionar pelo botão principal, escolhendo a refeição | referência Lifesum (botão "+") | rascunho |
+| RF-ALI-DIARIO-016 | Detalhe da refeição registrada | referência Lifesum (detalhe da refeição) | rascunho |
+| RF-ALI-DIARIO-017 | Adicionar vários alimentos de uma vez | referência Lifesum (itens escolhidos) | rascunho |
+
+## Documentos
+
+- [Histórias de usuário](historias-de-usuario/README.md)
+- [Regras de negócio](regras-de-negocio/README.md)
+- [Fluxos](fluxos/README.md)
+- [Uso via assistente](uso-via-assistente/README.md)
+
+## Relações
+
+- Refeições e janelas de horário: `RN-INI-RESUMO-003` (casa da definição, aprovada no `07-inicio`).
+- Metas: [`macros-por-membro`](../macros-por-membro/README.md) (`RN-ALI-MACRO-001`, `-011`).
+- Itens registráveis: [`catalogo-de-alimentos`](../catalogo-de-alimentos/README.md), [`catalogo-de-receitas`](../catalogo-de-receitas/README.md), [`cardapio-semanal`](../cardapio-semanal/README.md) (porção do membro, `RN-ALI-CARDAPIO-004`).
+- Avisos de restrição: [`preferencias-e-restricoes`](../preferencias-e-restricoes/README.md).
+- Artefatos: `_artefatos/catalogo-de-objetivos-nutricionais` (distribuição das calorias por refeição), `_artefatos/catalogo-de-nutrientes`.
+- Registro por conversa: `01-requisitos-funcionais/04-assistente-ia/capacidades/registro-alimentar` (`RF-IA-REGISTRO-001`).
+- Telas: ainda não desenhadas no design system (próximo passo, `05-design/telas/1-rascunho/alimentacao/`).

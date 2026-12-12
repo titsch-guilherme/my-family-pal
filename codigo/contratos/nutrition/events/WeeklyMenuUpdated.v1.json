@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/events/WeeklyMenuUpdated.v1.json",
+  "title": "WeeklyMenuUpdated",
+  "description": "Refeição do cardápio trocada, ajustada ou replicada. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-WeeklyMenuUpdated",
+    "service": "nutrition",
+    "type": "mfp.nutrition.WeeklyMenuUpdated.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções",
+      "Início (07)"
+    ],
+    "requirements": [
+      "RF-ALI-CARDAPIO-004",
+      "RF-ALI-CARDAPIO-010"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "menuId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "weekStart": {
+      "type": "string",
+      "format": "date",
+      "description": "Segunda-feira da semana (AAAA-MM-DD)."
+    },
+    "changed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Data local (AAAA-MM-DD)."
+          },
+          "meal": {
+            "type": "string",
+            "enum": [
+              "breakfast",
+              "lunch",
+              "afternoon_snack",
+              "dinner",
+              "late_snack"
+            ],
+            "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+          }
+        },
+        "required": [
+          "date",
+          "meal"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 35
+    }
+  },
+  "required": [
+    "menuId",
+    "weekStart",
+    "changed"
+  ]
+}

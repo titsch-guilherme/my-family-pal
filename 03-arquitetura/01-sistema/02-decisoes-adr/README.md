@@ -16,7 +16,7 @@ Status possíveis: `proposto` → `aprovado` → (`substituido` | `obsoleto`).
 
 ## Faixas reservadas (iteração 4)
 
-Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. **Próximo número livre: ADR-0045.**
+Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. O módulo 02 (alimentação, 2026-12-12) usou ADR-0046 a ADR-0050 (ADR-0045 está reservado na branch da auditoria de desenvolvimento). **Próximo número livre: ADR-0051.**
 
 | Faixa | Tema | Onde o detalhe mora |
 |---|---|---|
@@ -136,6 +136,16 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 |---|---|---|
 | [ADR-0043](0043-auditoria-de-desenvolvimento-por-rf.md) | Auditoria de desenvolvimento por RF: um relatório holístico por módulo (requisito, specs, registro de validação, testes executados e capturas), com mídias fora do git | `aprovado` (2026-12-10, revisão holística) |
 | [ADR-0044](0044-gate-de-auditoria-e-evidencias-moveis-automatizadas.md) | Auditoria de desenvolvimento como portão antes do PR (substitui as evidências avulsas) e evidências móveis automatizadas: testes de captura nativos (Roborazzi, swift-snapshot-testing) e E2E móvel com Maestro | `aprovado` (2026-12-10, decisão do responsável na revisão r03) |
+
+### Alimentação (2026-12-12)
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0046](0046-catalogo-base-de-alimentos-fontes-e-licencas.md) | Catálogo base de alimentos: cópia própria e versionada, USDA FoodData Central como fonte inicial e Open Food Facts só com a licença resolvida | `proposto` |
+| [ADR-0047](0047-valores-nutricionais-medidas-e-valores-congelados.md) | Valores nutricionais por 100 g ou 100 mL, medidas convertidas no serviço e valores congelados no registro | `proposto` |
+| [ADR-0048](0048-leitor-de-codigo-de-barras.md) | Leitor de código de barras no aparelho, sem enviar imagem, e digitação na web | `proposto` |
+| [ADR-0049](0049-registro-do-diario-sem-conexao.md) | Registro no próprio diário sem conexão (exceção ao ADR-0042) | `proposto` |
+| [ADR-0050](0050-geracao-do-cardapio-por-otimizacao-no-servico.md) | Geração do cardápio por otimização determinística no serviço; o assistente só pede e explica | `proposto` |
 
 ## Relações importantes entre ADRs
 

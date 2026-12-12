@@ -1,0 +1,32 @@
+---
+id: TELA-ALI-DIARIO
+status: rascunho
+modulo: alimentacao
+componentes: [Button, IconButton, Banner, Badge, Avatar, Chip, Field, ListItem, ProgressBar, SegmentedControl, TopBar, TabBar, NavigationRail, ActionDock, Fab, Sheet, Snackbar, EnergySummary, MealLog, NutritionFacts, MacroSplit]
+deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/telas/alimentacao.md]
+afeta: [app-android, app-ios, web-app]
+atualizado: 2026-12-12
+---
+
+# Diário
+
+Protótipo: [`Diario.dc.html`](Diario.dc.html) (abrir por um servidor local, ver [como abrir](../../../alimentacao.md#como-abrir)). **Rascunho**: aguarda a revisão do responsável (rodada do módulo 02).
+
+| | |
+|---|---|
+| Estados (`?state=`) | `hoje`, `menuAdd`, `refeicao`, `itemAcoes`, `editar`, `removido`, `comiPlanejado`, `copiarRefeicao`, `copiado`, `ontem`, `futuro`, `acima`, `nutrientes`, `marina`, `lia`, `semConexao`, `maisAcoes` |
+| Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): uma coluna no celular e no foldable (resumo em cima, refeições embaixo); a partir de `expanded`, o resumo fica à esquerda e as refeições à direita; NavigationRail a partir de `medium` |
+| Requisitos | RF-ALI-DIARIO-001, -002, -006, -008, -010, -011, -012, -013, -014, -015, -016; RF-ALI-RESTRICAO-005; sugestões ALI-P-21, ALI-P-22, ALI-P-26, ALI-P-27, ALI-P-31, ALI-P-34, ALI-P-35, ALI-P-36 |
+| Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Fab](../../../../design-system/componentes/3-aprovado/Fab/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [EnergySummary](../../../../design-system/componentes/1-rascunho/EnergySummary/README.md) (rascunho), [MealLog](../../../../design-system/componentes/1-rascunho/MealLog/README.md) (rascunho), [NutritionFacts](../../../../design-system/componentes/1-rascunho/NutritionFacts/README.md) (rascunho), [MacroSplit](../../../../design-system/componentes/1-rascunho/MacroSplit/README.md) (rascunho) |
+
+O diário é de **um membro e um dia**. No topo, o seletor de seção (Cardápio · Diário · Receitas · Alimentos, `ALI-P-35`) e os chips de membro; abaixo, a navegação entre dias (o próximo dia fica desativado em hoje; o futuro aponta para o cardápio). O [EnergySummary](../../../../design-system/componentes/1-rascunho/EnergySummary/README.md) mostra consumido, restante e meta, com uma barra por macro e "Ajustar meta"; não há calorias gastas (`ALI-P-34`). Cada refeição é um [MealLog](../../../../design-system/componentes/1-rascunho/MealLog/README.md) com a faixa recomendada, a situação (sem vermelho) e, quando o cardápio tem a refeição, "Comi o planejado". O Fab "Adicionar" abre a escolha da refeição (a da janela do horário vem marcada "Agora") ou "Exercício", que leva ao registro rápido de treino da área de saúde.
+
+Estados e o que cada um mostra: `hoje` é o diário com meta; `menuAdd` é o botão Adicionar; `refeicao` o detalhe; `itemAcoes`, `editar` e `removido` editam e removem; `comiPlanejado` registra o que o cardápio planejou; `copiarRefeicao` e `copiado` copiam de outro dia; `ontem` e `futuro` navegam entre dias; `acima` mostra a meta passada sem cor de erro; `nutrientes` os nutrientes do dia com parcial; `marina` e `lia` os diários de outro adulto e do dependente; `semConexao` o registro guardado no aparelho.
+
+Visão do módulo, rastreabilidade e decisões aplicadas: [`alimentacao.md`](../../../alimentacao.md).
+
+## Critério para aprovar
+
+- Todos os componentes acima estão em `design-system/componentes/3-aprovado/`.
+- Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos de tela.
+- As sugestões que a tela desenha (`ALI-P-21`, `-22`, `-26`, `-27`, `-31`, `-34`, `-35`, `-36`) estão decididas; o selo "A decidir" da barra do protótipo cita cada uma e passa a "Decidido" quando forem.

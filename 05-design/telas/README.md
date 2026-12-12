@@ -16,6 +16,7 @@ telas/
 ├── identidade-e-familia.md      índice do módulo: telas, rastreabilidade, decisões e pontos a confirmar
 ├── landing-page.md              índice do módulo da landing (site comercial)
 ├── saude-e-exercicios.md        índice das telas de treinos (rascunho)
+├── alimentacao.md               índice das telas de alimentação (rascunho)
 ├── _compartilhado/              runtime dos protótipos (_runtime/) e moldura (proto.css); não é design
 ├── 1-rascunho/<modulo>/<Tela>/  em elaboração
 ├── 2-em-revisao/<modulo>/<Tela>/ prontas para a revisão do responsável
@@ -31,6 +32,7 @@ O front matter do `README.md` de cada tela lista os componentes usados (`compone
 | Identidade e família | [`identidade-e-familia.md`](identidade-e-familia.md) | 13 telas |
 | Landing-page (`my-family-pal.com`) | [`landing-page.md`](landing-page.md) | 7 telas (incluindo os e-mails da lista de espera), em `1-rascunho` |
 | Saúde e exercícios (treinos) | [`saude-e-exercicios.md`](saude-e-exercicios.md) | 4 telas, em `1-rascunho` (2026-12-09) |
+| Alimentação (cardápio, diário, receitas, alimentos) | [`alimentacao.md`](alimentacao.md) | 7 telas, em `1-rascunho` (2026-12-12) |
 | Início, Alimentação, Saúde (objetivos e progresso), Assistente | — | Ainda não desenhadas com o design system; esboço no [protótipo inicial arquivado](../_arquivo/0-prototipo-inicial/README.md) |
 
 ## Como abrir

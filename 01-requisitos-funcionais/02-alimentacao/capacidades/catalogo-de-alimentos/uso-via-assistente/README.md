@@ -3,7 +3,7 @@ id: UA-ALI-ALIMENTO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos, 01-requisitos-funcionais/04-assistente-ia]
 afeta: [api-agente]
-atualizado: 2026-12-07
+atualizado: 2026-12-12
 ---
 
 # uso-via-assistente — catalogo-de-alimentos
@@ -18,8 +18,9 @@ O assistente age com as permissões do usuário do chat (`RN-IA-LIMITES-001`); o
 | `get_food` | query | Detalhes de um alimento (valores por 100 g, porção, origem) | qualquer membro | nenhuma | RF-ALI-ALIMENTO-003 |
 | `lookup_food_by_barcode` | query | Procura um alimento por código de barras digitado ou ditado | membro adulto | nenhuma | RF-ALI-ALIMENTO-002, -008 |
 | `add_food_to_family_catalog` | command | Adiciona item do catálogo base ao catálogo da família | membro adulto | nenhuma | RF-ALI-ALIMENTO-004 |
-| `create_food` | command | Cadastra alimento próprio | membro adulto | nenhuma | RF-ALI-ALIMENTO-005, -008 |
+| `create_food` | command | Cadastra alimento próprio, com valores por 100 g ou por porção do rótulo, categoria, nutrientes opcionais e alérgenos | membro adulto | nenhuma | RF-ALI-ALIMENTO-005, -008 |
 | `update_food` | command | Edita alimento próprio | membro adulto | nenhuma | RF-ALI-ALIMENTO-006 |
+| `add_food_measure` | command | Adiciona uma medida nomeada a um alimento da família (ex.: fatia = 40 g) | membro adulto | nenhuma | RF-ALI-ALIMENTO-010 |
 | `delete_food` | command | Exclui alimento próprio sem uso | membro adulto | simples | RF-ALI-ALIMENTO-007 |
 
 ## Exemplos de pedidos

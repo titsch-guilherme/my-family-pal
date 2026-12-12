@@ -3,14 +3,14 @@ id: CAP-ALI-MACRO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
-atualizado: 2026-12-07
+atualizado: 2026-12-12
 ---
 
 # macros-por-membro
 
 ## Resumo
 
-Meta **diária** de macronutrientes (proteína, carboidrato, gordura, em gramas) de cada membro. É opcional e individual: o [cardápio semanal](../cardapio-semanal/README.md) considera apenas os membros que têm meta. A meta de um dependente é definida e alterada pelo responsável, com autonomia total (`RN-IDF-MEMBRO-005`). **Metas são dados de saúde.**
+Meta **diária** de macronutrientes (proteína, carboidrato, gordura, em gramas) de cada membro, que pode ser definida também por **calorias e distribuição em %** e, para adultos, **calculada a partir do objetivo de peso** (referência de funcionalidade: Lifesum; [sugestão ALI-P-23] e [sugestão ALI-P-24]). É opcional e individual: o [cardápio semanal](../cardapio-semanal/README.md) considera apenas os membros que têm meta. A meta de um dependente é definida e alterada pelo responsável, com autonomia total (`RN-IDF-MEMBRO-005`). **Metas são dados de saúde.**
 
 ## Atores
 
@@ -28,6 +28,10 @@ Membro adulto (própria meta e meta de outros adultos, PQ-028), responsável (me
 | RF-ALI-MACRO-006 | Adulto vê e edita a meta de outro adulto (sem delegação) | (decidido em 2026-12-07, PQ-028 e PQ-144) | rascunho |
 | RF-ALI-MACRO-007 | Visibilidade da meta entre membros | (decidido em 2026-12-07, PQ-028 e PQ-144) | rascunho |
 | RF-ALI-MACRO-008 | Histórico de alterações da meta | [sugestão ALI-P-16] | rascunho |
+| RF-ALI-MACRO-009 | Definir a meta por calorias e distribuição em % | referência Lifesum ("Adjust calories", "Adjust macronutrients"); [sugestão ALI-P-23] | rascunho |
+| RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | referência Lifesum ("My goal", ritmo por semana); [sugestão ALI-P-24], [sugestão ALI-P-25] | rascunho |
+| RF-ALI-MACRO-011 | Restaurar a distribuição padrão | referência Lifesum ("Set to original", "Reset to default"); [sugestão ALI-P-23] | rascunho |
+| RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | derivado; [sugestão ALI-P-24] | rascunho |
 
 ## Documentos
 
@@ -41,4 +45,6 @@ Membro adulto (própria meta e meta de outros adultos, PQ-028), responsável (me
 - Matriz de permissões e dependente: `01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio` (`RN-IDF-MEMBRO-005`, `-007`, `-012`).
 - Design: o perfil do dependente (`05-design/telas/3-aprovado/identidade-e-familia/Dependente/Dependente.dc.html`) traz o atalho "Metas diárias de macros". A tela de metas de macros não existe nos protótipos atuais (lacuna de design).
 - **Dado sensível (saúde; dependentes):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.
-- Perguntas em aberto: `ALI-P-02`, `ALI-P-15`, `ALI-P-16` (decididas: `ALI-P-17`, `ALI-P-19`, PQ-028) no [README do módulo](../../README.md#perguntas-em-aberto).
+- Objetivo de peso e peso atual: `01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos` (`RN-SAU-OBJETIVO-002`) e `progresso`; a meta calculada não cria um segundo "objetivo" no módulo 02.
+- Artefato: `_artefatos/catalogo-de-objetivos-nutricionais` (objetivos, ritmos, níveis de atividade, fórmula, pisos e distribuições padrão).
+- Perguntas em aberto: `ALI-P-23` a `ALI-P-25`, `ALI-P-02`, `ALI-P-15`, `ALI-P-16` (decididas: `ALI-P-17`, `ALI-P-19`, PQ-028) no [README do módulo](../../README.md#perguntas-em-aberto).
