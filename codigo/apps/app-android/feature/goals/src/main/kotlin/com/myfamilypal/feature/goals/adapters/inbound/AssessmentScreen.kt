@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.goals.adapters.inbound
 
+import com.myfamilypal.core.designsystem.theme.mfpLineHeight
 import android.icu.text.ListFormatter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -330,7 +331,7 @@ private fun AssessmentResult(s: HealthSnapshot, assessmentId: String) {
         Column(Modifier.fillMaxWidth().background(c.moduleSaudeBg, RoundedCornerShape(20.dp)).padding(20.dp)) {
             Text(
                 stringResource(R.string.assessment_result_label, measureName(BodyAssessmentRules.BODY_FAT_MEASURE).withoutUnitSuffix()).uppercase(loc),
-                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.72.sp, lineHeight = 15.6.sp),
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.72.sp, lineHeight = mfpLineHeight(15.6f)),
                 color = c.moduleSaudeFg,
                 modifier = Modifier.height(15.6.dp).wrapContentHeight(Alignment.CenterVertically, unbounded = true),
             )

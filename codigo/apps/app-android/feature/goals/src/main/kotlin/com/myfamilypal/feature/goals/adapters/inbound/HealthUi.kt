@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.goals.adapters.inbound
 
+import com.myfamilypal.core.designsystem.theme.mfpLineHeight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
@@ -327,7 +328,7 @@ internal fun GroupLabel(text: String, modifier: Modifier = Modifier, top: Dp = 6
     Text(
         text.uppercase(locale()),
         modifier = modifier.padding(top = top).semantics { heading() },
-        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.72.sp, lineHeight = 15.6.sp),
+        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.72.sp, lineHeight = mfpLineHeight(15.6f)),
         color = MfpTheme.colors.textSecondary,
     )
 }
