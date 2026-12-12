@@ -96,7 +96,7 @@ public struct MfpContainedSheet<Content: View>: View {
             VStack(alignment: .leading, spacing: 0) {
                 Capsule().fill(MfpColor.borderStrong).frame(width: 36, height: 4).frame(maxWidth: .infinity).padding(.top, 8)
                 if let title {
-                    Text(title).font(MfpFont.serif(22, .title2)).foregroundStyle(MfpColor.textPrimary)
+                    Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary)  // mfp-sheet__title: h3 (20)
                         .padding(.horizontal, MfpSpace.s6).padding(.top, MfpSpace.s4).padding(.bottom, MfpSpace.s2)
                         .accessibilityAddTraits(.isHeader)
                 }
