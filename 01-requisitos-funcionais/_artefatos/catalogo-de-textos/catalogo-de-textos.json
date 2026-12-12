@@ -4162,6 +4162,13 @@
         "web:workouts"
       ]
     },
+    "health.colSeconds": {
+      "en-US": "Seconds",
+      "pt-BR": "Segundos",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
     "health.colWeightUnit": {
       "en-US": "Weight ({unit})",
       "pt-BR": "Carga ({unit})",
@@ -4196,6 +4203,16 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "health.secondsOfSet": {
+      "en-US": "Seconds for set {n}",
+      "pt-BR": "Segundos da série {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
         "web:workouts"
       ]
     },
@@ -5110,6 +5127,30 @@
       ],
       "nota": "Modelo de plano por dia da semana (RF-SAU-TREINO-006)."
     },
+    "workouts.planModel": {
+      "en-US": "Plan model",
+      "pt-BR": "Modelo do plano",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "workouts.weekLabel": {
+      "en-US": "Plan week",
+      "pt-BR": "Semana do plano",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "workouts.timeOf": {
+      "en-US": "Time on {day}",
+      "pt-BR": "Horário de {day}",
+      "parametros": [
+        "day:string"
+      ],
+      "destinos": [
+        "web:workouts"
+      ]
+    },
     "workouts.cycleSummary": {
       "en-US": "{days}-day cycle · {workouts}, {rests}",
       "pt-BR": "Ciclo de {days} dias · {workouts}, {rests}",
@@ -5432,6 +5473,13 @@
         "web:workouts"
       ]
     },
+    "workouts.otherWorkouts": {
+      "en-US": "Other workouts",
+      "pt-BR": "Outros treinos",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
     "workouts.nextWorkout": {
       "en-US": "Next workout · {when}",
       "pt-BR": "Próximo treino · {when}",
@@ -5454,6 +5502,27 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "workouts.todayAt": {
+      "en-US": "today {time}",
+      "pt-BR": "hoje {time}",
+      "parametros": [
+        "time:string"
+      ],
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "workouts.weekdayAt": {
+      "en-US": "{day} {time}",
+      "pt-BR": "{day} {time}",
+      "parametros": [
+        "day:string",
+        "time:string"
+      ],
+      "destinos": [
         "web:workouts"
       ]
     },
@@ -5997,6 +6066,13 @@
         "web:workouts"
       ],
       "nota": "RN-SAU-TREINO-007: confirmação simples; as sessões ficam."
+    },
+    "workouts.workoutActions": {
+      "en-US": "Workout actions",
+      "pt-BR": "Ações do treino",
+      "destinos": [
+        "web:workouts"
+      ]
     },
     "workouts.needOneExercise": {
       "en-US": "Pick at least one exercise.",
