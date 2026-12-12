@@ -379,6 +379,7 @@ export function createFakeSessionGateway(state: FakeSessionState, library: Libra
     async logSet(session, exercise, set) {
       await sleep(latencyMs);
       state.logged.push({ sessionId: session.sessionId, exercise, set });
+      return session;
     },
     async saveDraft(session) {
       await sleep(latencyMs);

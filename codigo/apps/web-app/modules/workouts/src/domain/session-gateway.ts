@@ -18,7 +18,7 @@ export interface SessionGateway {
   /** Starts from a workout (a copy of it) or empty (`workoutId` null: treino livre). */
   startSession(memberId: string, workoutId: string | null, sessionId: string): Promise<ActiveSession>;
   /** Sends a logged set (CMD-LogWorkoutSet) and keeps the session as it is now. */
-  logSet(session: ActiveSession, exercise: number, set: number): Promise<void>;
+  logSet(session: ActiveSession, exercise: number, set: number): Promise<ActiveSession>;
   /** Saves the draft after a change (CMD-UpdateWorkoutSessionDraft) and the device state (exercise, rest). */
   saveDraft(session: ActiveSession): Promise<ActiveSession>;
   finishSession(session: ActiveSession, options: FinishOptions): Promise<FinishResult>;

@@ -33,15 +33,13 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
         rest: after.restSeconds > 0 ? { endsAt: household.now() + after.restSeconds * 1000, totalSeconds: after.restSeconds } : null,
         lastActivityAt: iso(),
       };
-      await session.logSet(next, exercise, set);
-      return session.saveDraft(next);
+      return session.saveDraft(await session.logSet(next, exercise, set));
     },
 
     /** RF-SAU-EXECUCAO-002 C07: corrects a set already done; volume and records follow from the session. */
     async correctSet(s: ActiveSession, exercise: number, set: number, values: SessionSet): Promise<ActiveSession> {
       const next = { ...logSet(s, exercise, set, values, iso()), lastActivityAt: iso() };
-      await session.logSet(next, exercise, set);
-      return session.saveDraft(next);
+      return session.saveDraft(await session.logSet(next, exercise, set));
     },
 
     /** Any other change of the session (sets, exercises, notes, exercise on screen, rest): saved as the draft. */
