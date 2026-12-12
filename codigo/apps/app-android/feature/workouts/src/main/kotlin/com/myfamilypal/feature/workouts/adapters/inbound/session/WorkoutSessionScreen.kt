@@ -194,7 +194,7 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
                 Text(name, color = c.textPrimary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.SemiBold), modifier = Modifier.semantics { heading() })
                 Text(stringResource(R.string.session_elapsed, elapsed(s.startedAt, ui.now)), color = c.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"))
             }
-            MfpIconButton(WorkoutGlyphs.MoreHorizontal, stringResource(R.string.session_exercise_actions), vm::openMenu, enabled = e != null)
+            MfpIconButton(WorkoutGlyphs.MoreHorizontal, stringResource(R.string.session_exercise_actions), vm::openMenu)
         }
         // ex-progress: one segment per exercise; the label says where we are.
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp)) {
@@ -243,6 +243,7 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
                             body = stringResource(R.string.session_free_body),
                             icon = MfpHealthGlyphs.Dumbbell,
                             module = MfpModule.Saude,
+                            modifier = Modifier.padding(top = 7.dp),
                         )
                     } else {
                         ExerciseBlock(ui, e, vm)
@@ -471,7 +472,7 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             }
         }
         SessionOverlay.Menu -> if (e != null) ContainedSheet(e.item.name, vm::close) {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                 SheetAction(WorkoutGlyphs.Swap, stringResource(R.string.session_swap_today), stringResource(R.string.session_swap_today_help)) { vm.openPicker(swap = true) }
                 SheetAction(SessionGlyphs.Plus, stringResource(R.string.session_add_after)) { vm.openPicker(swap = false) }
                 SheetAction(SessionGlyphs.Skip, stringResource(R.string.session_skip_exercise), onClick = vm::skipExercise)

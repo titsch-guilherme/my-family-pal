@@ -432,7 +432,7 @@ fun MfpRecordPill(text: String, modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(MfpHealthGlyphs.Trophy, contentDescription = null, tint = c.accentFg, modifier = Modifier.size(12.dp))
-        Text(text, color = c.accentFg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.3.sp, fontWeight = FontWeight.Bold))
+        Text(text, color = c.accentFg, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.3.sp, fontWeight = FontWeight.Bold))
     }
 }
 

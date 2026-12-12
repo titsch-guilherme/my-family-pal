@@ -128,7 +128,7 @@ internal fun BoxScope.ContainedSheet(title: String?, onDismiss: () -> Unit, cont
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Box(Modifier.align(Alignment.CenterHorizontally).size(width = 36.dp, height = 4.dp).background(c.borderControl, CircleShape))
-        if (title != null) Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.semantics { heading() })
+        if (title != null) Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.padding(top = 4.dp).semantics { heading() })
         content()
     }
 }
@@ -149,8 +149,8 @@ internal fun SheetAction(icon: ImageVector, title: String, meta: String? = null,
     ) {
         Icon(icon, contentDescription = null, tint = c.textPrimary, modifier = Modifier.size(44.dp).background(c.bgSubtle, RoundedCornerShape(12.dp)))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = c.textPrimary)
-            if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold, lineHeight = 19.5.sp), color = c.textPrimary)
+            if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 16.8.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
         }
     }
 }

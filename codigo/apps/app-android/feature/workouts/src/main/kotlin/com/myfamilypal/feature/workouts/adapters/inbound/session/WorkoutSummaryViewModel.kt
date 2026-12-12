@@ -110,7 +110,7 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
 
     fun save() {
         val u = ui ?: return
-        if (!u.summary.canSave || u.busy) return
+        if (!u.summary.canSave || u.busy || u.saved != null) return
         edit { it.copy(busy = true) }
         viewModelScope.launch {
             val noted = if (u.note != u.session.note.orEmpty()) sessions.sessionNote(u.session, u.note) else u.session

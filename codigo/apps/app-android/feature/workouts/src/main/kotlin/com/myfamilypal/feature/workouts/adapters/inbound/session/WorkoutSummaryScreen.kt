@@ -131,7 +131,7 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
     val margin = if (compact) 16.dp else 24.dp
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         // mfp-top-bar with the overline only: "Puxar 1 · terça, 8 de dezembro".
-        Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = margin, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.align(Alignment.CenterHorizontally).widthIn(max = 720.dp + margin * 2).fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = margin, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             MfpIconButton(MfpIcons.ChevronLeft, stringResource(R.string.summary_back_to_workout), vm::backToWorkout, style = MfpIconButtonStyle.Outline)
             val name = s.workoutName.ifEmpty { stringResource(R.string.workouts_free_workout) }
             Text(stringResource(R.string.health_join_dot, name, weekdayDate(ui.date)), color = c.textSecondary, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Medium))
@@ -201,7 +201,7 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
                 stringResource(R.string.summary_save),
                 vm::save,
                 if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp),
-                enabled = sum.canSave && ui.saved == null,
+                enabled = sum.canSave,
                 busy = ui.busy,
                 large = true,
             )
@@ -265,7 +265,7 @@ private fun ExerciseCard(e: SessionExercise) {
                     val text = if (e.item.logType == LogType.WeightReps && set.loadKg != null) stringResource(R.string.health_set_weight_reps, kg(set.loadKg), reps)
                     else if (reps == 1) stringResource(R.string.health_count_reps_one, reps) else stringResource(R.string.health_count_reps, reps)
                     Text(text, color = c.textPrimary, style = body)
-                    if (set.record) Box { MfpRecordPill(stringResource(R.string.health_record_badge), Modifier.width(76.dp)) }
+                    if (set.record) MfpRecordPill(stringResource(R.string.health_record_badge))
                 }
                 val oneRm = Strength.epley(set.loadKg, set.reps)?.let(Strength::roundHalf)
                 val est = when {
