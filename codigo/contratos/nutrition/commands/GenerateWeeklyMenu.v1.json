@@ -14,7 +14,6 @@
     "requirements": [
       "RF-ALI-CARDAPIO-002",
       "RF-ALI-CARDAPIO-006",
-      "RF-ALI-CARDAPIO-007",
       "RF-ALI-CARDAPIO-009",
       "RF-ALI-RESTRICAO-004"
     ]
@@ -78,61 +77,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "excludeFoodIds": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 64,
-            "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
-          },
-          "minItems": 0,
-          "maxItems": 30
-        },
-        "excludeCategories": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 40,
-            "description": "Categoria do ART-CATEGORIAS-ALIMENTOS."
-          },
-          "minItems": 0,
-          "maxItems": 21
-        },
-        "excludeRecipeIds": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 64,
-            "description": "Identificador opaco (ULID)."
-          },
-          "minItems": 0,
-          "maxItems": 30
-        },
-        "lighterMeals": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "enum": [
-              "breakfast",
-              "lunch",
-              "afternoon_snack",
-              "dinner",
-              "late_snack"
-            ],
-            "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
-          },
-          "minItems": 0,
-          "maxItems": 5
-        },
         "includeLateSnack": {
           "type": "boolean"
         }
       },
       "required": [],
-      "description": "Preferências pontuais da geração (RF-ALI-CARDAPIO-007)."
+      "description": "Opções da geração: incluir o lanche da noite (RN-ALI-CARDAPIO-003). Pedidos pontuais ficaram no backlog (BL-ALI-CARDAPIO-01)."
     }
   },
   "required": [

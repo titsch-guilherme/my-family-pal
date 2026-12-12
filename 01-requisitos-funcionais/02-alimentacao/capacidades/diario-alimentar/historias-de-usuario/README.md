@@ -28,7 +28,7 @@ Cenário: Dia com registros e meta completa
 Cenário: Acima da meta
   Dado que "Marina" já registrou 1.950 kcal hoje
   Quando abre o diário
-  Então vê "150 kcal acima da meta" no lugar de "Restam"
+  Então vê "Acima" com "+150 kcal" no lugar de "Restam"
 
 Cenário: Membro sem meta
   Dado que "Lia" não tem meta de macros
@@ -100,6 +100,11 @@ Cenário: Escolher outra refeição
   Quando "Marina" troca a refeição para "Lanche da tarde" antes de registrar
   Então o item entra no lanche da tarde
 
+Cenário: Cadastrar a partir da busca
+  Quando "Marina" toca em "Cadastrar" em "Adicionar alimento"
+  Então o app pergunta o que cadastrar: "Novo alimento" (RF-ALI-ALIMENTO-005) ou "Nova receita" (RF-ALI-RECEITA-003)
+  E ao salvar volta para a busca com o item novo na lista
+
 Cenário: Quantidade inválida
   Quando informa 0 ou deixa a quantidade em branco
   Então "Registrar" fica desativado
@@ -148,13 +153,20 @@ Cenário: Dependente com conta
 
 **Como** membro, **quero** registrar uma receita da família pelo número de porções, **para** não registrar ingrediente por ingrediente.
 
-- Origem: referência Lifesum (refeição salva com "1 Serving" e "Track"). Regras: `RN-ALI-DIARIO-001`, `-006`; `RN-ALI-RECEITA-004`.
+- Origem: referência Lifesum (refeição salva com "1 Serving" e "Track"); receitas na busca (decidido em 2026-12-12, revisão r02 do módulo 02). Regras: `RN-ALI-DIARIO-001`, `-006`; `RN-ALI-RECEITA-004`.
 
 ```gherkin
 Cenário: Registrar porções de uma receita
   Dado a receita "Strogonoff leve de frango" com 520 kcal por porção
   Quando "Guilherme" a registra no almoço com 1,5 porção
   Então o almoço ganha "Strogonoff leve de frango · 1,5 porção · 780 kcal"
+
+Cenário: Receita na lista de busca, com adição rápida
+  Dado a receita da família "Frango ao curry com arroz" com 620 kcal por porção
+  Quando "Guilherme" busca "frango" em "Adicionar alimento"
+  Então a receita aparece na mesma lista dos alimentos, com o selo "Receita" e "1 porção · 620 kcal"
+  E o botão "+" a escolhe com 1 porção, como um alimento, para registrar junto com os outros escolhidos (RF-ALI-DIARIO-017)
+  E tocar no nome abre a receita para mudar as porções
 
 Cenário: A receita muda depois
   Dado que "Guilherme" registrou a receita ontem
@@ -356,11 +368,17 @@ Cenário: Ajustar a meta pelo resumo
 
 Cenário: Acima da meta
   Dado que "Marina" já registrou 1.950 kcal hoje
-  Então o topo mostra "150 kcal acima da meta" sem cor de erro
+  Então o centro do resumo mostra só a palavra "Acima" e o número "+150 kcal", sem cor de erro
 
 Cenário: Sem meta
   Dado que "Lia" não tem meta
   Então o topo mostra só "Consumido" e o convite "Defina uma meta para ver quanto falta."
+
+Cenário: Resumo compacto ao adicionar
+  Dado que "Guilherme" registrou 1.247 de 2.200 kcal hoje
+  Quando abre "Adicionar alimento"
+  Então o topo mostra o resumo compacto em uma faixa: "Restam 953 kcal", "1.247 de 2.200" e as três barras de macro, sem os números de cada macro
+  E a lista de alimentos aparece logo abaixo, sem precisar rolar
 ```
 
 ### RF-ALI-DIARIO-015 — Adicionar pelo botão principal, escolhendo a refeição

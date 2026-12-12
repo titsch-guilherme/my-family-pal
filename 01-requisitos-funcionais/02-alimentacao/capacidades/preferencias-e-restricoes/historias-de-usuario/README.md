@@ -73,7 +73,7 @@ Cenário: Outro adulto da família
 
 **Como** quem planeja o cardápio, **quero** que o app não proponha receitas que alguém da família não pode comer, **para** não ter que conferir cada refeição.
 
-- Origem: derivado do cardápio único da família; (decidido em 2026-12-12, ALI-P-26). Regras: `RN-ALI-RESTRICAO-004`, `-005`; `RN-ALI-CARDAPIO-007`, `-008`.
+- Origem: derivado do cardápio único da família; (decidido em 2026-12-12, ALI-P-26). Regras: `RN-ALI-RESTRICAO-004`, `-005`; `RN-ALI-CARDAPIO-007`.
 
 ```gherkin
 Cenário: Receita com alérgeno fica de fora

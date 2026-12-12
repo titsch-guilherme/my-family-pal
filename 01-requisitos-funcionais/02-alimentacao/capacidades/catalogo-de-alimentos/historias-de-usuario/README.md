@@ -236,7 +236,7 @@ Cenário: Unidade imperial
 
 **Como** membro adulto, **quero** dar uma categoria ao alimento, **para** filtrar a busca e excluir categorias ao gerar o cardápio.
 
-- Origem: referência Lifesum ("Category" ao criar alimento); artefato `_artefatos/catalogo-de-categorias-de-alimentos`; usada por `RN-ALI-CARDAPIO-008` (excluir categorias numa geração). Regras: `RN-ALI-ALIMENTO-015`.
+- Origem: referência Lifesum ("Category" ao criar alimento); artefato `_artefatos/catalogo-de-categorias-de-alimentos`; será usada pelos pedidos pontuais da geração (`BL-ALI-CARDAPIO-01`). Regras: `RN-ALI-ALIMENTO-015`.
 
 ```gherkin
 Cenário: Escolher a categoria
@@ -327,3 +327,35 @@ Cenário: Nome da porção obrigatório na porção personalizada
   Dado que "Marina" escolheu porção personalizada
   Quando deixa o nome da porção em branco
   Então "Próximo" fica desativado
+
+### RF-ALI-ALIMENTO-017 — Gerar o catálogo inicial de alimentos (carga única)
+
+**Como** equipe do produto, **quero** gerar uma vez um artefato com o catálogo inicial de alimentos, **para** que a primeira versão do app já tenha alimentos para buscar e ler pelo código de barras, sem depender do backoffice pronto.
+
+- Origem: (decidido em 2026-12-12, revisão r02 do módulo 02, ADR-0046): "Fazer um requisito 1-off para gerar um artefato com o catálogo inicial de alimentos na primeira implementação, a gestão posterior será no backoffice". Regras: `RN-ALI-ALIMENTO-019`, `-001`, `-017`.
+
+```gherkin
+Cenário: Gerar o artefato
+  Dado as versões baixadas do USDA FoodData Central e do Open Food Facts
+  Quando a equipe roda o script de carga inicial
+  Então o artefato "catalogo-inicial-de-alimentos" é gerado com os itens em 100 g ou 100 mL
+  E cada item tem nutrientes do ART-NUTRIENTES, categoria do ART-CATEGORIAS-ALIMENTOS, fonte e versão da fonte
+  E nenhum item vem marcado como "Verificado"
+
+Cenário: Open Food Facts em partição separada
+  Quando o artefato é gerado
+  Então os itens do Open Food Facts ficam na partição "open-food-facts", com a atribuição da ODbL
+  E nenhum item mistura campos das duas fontes
+
+Cenário: Carga no serviço
+  Dado o artefato gerado e conferido
+  Quando o serviço de alimentação sobe pela primeira vez num ambiente
+  Então o catálogo base é carregado a partir do artefato
+  E a busca por "banana" e a leitura de um GTIN do Branded Foods encontram itens
+
+Cenário: Depois da carga inicial
+  Dado que o catálogo base já foi carregado
+  Quando é preciso importar ou corrigir itens
+  Então isso é feito no backoffice (RF-BKO-CATBASE-*), e o script de carga inicial não roda de novo
+```
+

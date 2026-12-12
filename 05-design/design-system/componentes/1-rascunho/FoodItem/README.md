@@ -8,7 +8,7 @@ atualizado: 2026-12-12
 
 # FoodItem
 
-Linha de **alimento ou receita** nas listas de busca, recentes e favoritos: nome, medida e kcal, selos "Verificado" (`RF-ALI-ALIMENTO-015`) e "Favorito" (`RF-ALI-DIARIO-009`), carboidrato, proteína, gordura e fibras, e o botão de escolher que marca o item para registrar vários de uma vez (`RF-ALI-DIARIO-017`). Composição de [ListItem](../../3-aprovado/ListItem/README.md), [Badge](../../3-aprovado/Badge/README.md) e [IconButton](../../3-aprovado/IconButton/README.md).
+Linha de **alimento ou receita** nas listas de busca, recentes e favoritos: nome, medida e kcal, selos "Receita" (receita da família na mesma lista, escolhida com 1 porção; revisão r02 do módulo 02, `RF-ALI-DIARIO-005`), "Verificado" (`RF-ALI-ALIMENTO-015`) e "Favorito" (`RF-ALI-DIARIO-009`), carboidrato, proteína, gordura e fibras, e o botão de escolher que marca o item para registrar vários de uma vez (`RF-ALI-DIARIO-017`). Composição de [ListItem](../../3-aprovado/ListItem/README.md), [Badge](../../3-aprovado/Badge/README.md) e [IconButton](../../3-aprovado/IconButton/README.md).
 
 Referência de funcionalidade: a lista "Last tracked" do Lifesum. Diferenças: selos com texto (não só ícone), macros com ponto da cor do token e letra por extenso no leitor de tela, e o "+" vira "escolhido" (✓) em vez de registrar direto.
 

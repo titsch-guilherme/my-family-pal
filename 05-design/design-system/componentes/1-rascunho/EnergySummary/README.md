@@ -8,7 +8,7 @@ atualizado: 2026-12-12
 
 # EnergySummary
 
-Resumo do **dia** no topo do diário e, em versão compacta, no topo da busca de alimentos: um anel com o que **resta** da meta de calorias, o consumido e a meta dos lados, e uma barra por macro com "feito / meta" em gramas. Composição de [ProgressBar](../../3-aprovado/ProgressBar/README.md) (barras) e [Button](../../3-aprovado/Button/README.md) ("Ajustar meta"). Requisitos: `RF-ALI-DIARIO-001`, `RF-ALI-DIARIO-014`.
+Resumo do **dia** no topo do diário (a busca de alimentos usa o [EnergySummaryCompact](../EnergySummaryCompact/README.md)): um anel com o que **resta** da meta de calorias, o consumido e a meta dos lados, e uma barra por macro com "feito / meta" em gramas. Composição de [ProgressBar](../../3-aprovado/ProgressBar/README.md) (barras) e [Button](../../3-aprovado/Button/README.md) ("Ajustar meta"). Requisitos: `RF-ALI-DIARIO-001`, `RF-ALI-DIARIO-014`.
 
 Referência de funcionalidade: o topo do diário do Lifesum ("Eaten", "Remaining", "Burned"). Diferenças de propósito: **sem "Burned"** (o app não estima gasto calórico, ALI-P-34), anel completo e não vermelho acima da meta (regra "calma, não cobrança" do design system), fundo sálvia do módulo e números em Fraunces.
 
@@ -17,9 +17,8 @@ Referência de funcionalidade: o topo do diário do Lifesum ("Eaten", "Remaining
 | Variante | Classe | Uso |
 |---|---|---|
 | Padrão | `mfp-energy-summary` | Topo do diário |
-| Acima da meta | `--over` | Anel completo, rótulo "Acima da meta"; nada em vermelho |
+| Acima da meta | `--over` | Anel completo, uma palavra só ("Acima") e o número com "+" ("+150 kcal"; revisão r02 do módulo 02); nada em vermelho |
 | Sem meta | sem barras, com "Definir meta" | Membro sem meta (`RF-ALI-DIARIO-001`) |
-| Compacto | `--compact` | Topo da busca de alimentos ("Consumo do dia") |
 
 ## Acessibilidade
 

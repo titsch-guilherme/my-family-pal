@@ -26,12 +26,17 @@ Administrador e membro adulto (geram, ajustam, aprovam (decidido em 2026-12-12, 
 | RF-ALI-CARDAPIO-004 | Ajustar uma refeição | protótipo `Cardapio`; (decidido em 2026-12-12, ALI-P-05) | rascunho |
 | RF-ALI-CARDAPIO-005 | Aprovar o cardápio | protótipo `Cardapio` ("Aprovar cardápio da semana"); (decidido em 2026-12-12, ALI-P-05) | rascunho |
 | RF-ALI-CARDAPIO-006 | Gerar de novo, substituindo o cardápio existente | protótipo `Assistente`; derivado | rascunho |
-| RF-ALI-CARDAPIO-007 | Gerar com preferências pontuais | protótipo `Assistente` ("sem peixe"); (decidido em 2026-12-12, ALI-P-06) | rascunho |
 | RF-ALI-CARDAPIO-008 | Navegar entre semanas e consultar semanas passadas | derivado; (decidido em 2026-12-12, ALI-P-20) | rascunho |
 | RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | derivado; (decidido em 2026-12-12, ALI-P-07) | rascunho |
 | RF-ALI-CARDAPIO-010 | Replicar (duplicar) uma refeição de outro dia ou refeição | (decidido em 2026-12-07, PQ-145): entra como feature de backlog, substitui o antigo tipo "sobra" | proposto |
 | RF-ALI-CARDAPIO-012 | Replicar (duplicar) um cardápio semanal anterior | (decidido em 2026-12-07, PQ-145) | proposto |
 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | jornada `VIS-JOR-04` ("O que tem para o jantar hoje?") | rascunho |
+
+## Backlog
+
+| ID | Item | Origem |
+|---|---|---|
+| BL-ALI-CARDAPIO-01 | **Pedidos pontuais na geração** ("sem peixe", "jantar de quarta mais leve"): era o `RF-ALI-CARDAPIO-007` e a regra `RN-ALI-CARDAPIO-008`. Volta com o assistente, quando o provedor de LLM for decidido. | (adiado em 2026-12-12, revisão r02 do módulo 02: depende de LLM, ADR-0024 e `ADI-001`) |
 
 ## Documentos
 

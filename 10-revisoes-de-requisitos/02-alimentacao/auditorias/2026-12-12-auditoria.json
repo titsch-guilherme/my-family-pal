@@ -3,8 +3,8 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-12",
-  "gerado_em": "2026-12-12T10:49:15",
-  "total_rf": 72,
+  "gerado_em": "2026-12-12T15:50:41",
+  "total_rf": 71,
   "prontos": 0,
   "percentual": 0.0,
   "rfs": [
@@ -24,8 +24,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -39,7 +39,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -67,7 +67,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -123,11 +123,11 @@
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
+      "falhas": 2,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -161,7 +161,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -189,7 +189,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -245,7 +245,7 @@
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
       "falhas": 3,
@@ -268,8 +268,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -283,7 +283,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -311,7 +311,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -367,11 +367,11 @@
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
+      "falhas": 2,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -390,8 +390,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -405,7 +405,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -433,7 +433,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -489,11 +489,11 @@
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
+      "falhas": 2,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -512,8 +512,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -527,7 +527,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -555,7 +555,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -611,11 +611,11 @@
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
+      "falhas": 2,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -634,8 +634,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -649,7 +649,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -677,7 +677,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -733,133 +733,11 @@
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
-      "pronto": false
-    },
-    {
-      "id": "RF-ALI-CARDAPIO-007",
-      "titulo": "Gerar com preferências pontuais",
-      "capacidade": "cardapio-semanal",
-      "checks": [
-        {
-          "grupo": "Requisito",
-          "chave": "historia",
-          "rotulo": "História com critérios de aceite",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "aprovado",
-          "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "sugestoes",
-          "rotulo": "Sem sugestão a confirmar",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "assistente",
-          "rotulo": "Uso via assistente",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "regras",
-          "rotulo": "Regras de negócio",
-          "status": "ok",
-          "detalhe": "RN-ALI-CARDAPIO-008"
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "artefatos",
-          "rotulo": "Artefatos anexos aprovados",
-          "status": "falha",
-          "detalhe": "catalogo-de-categorias-de-alimentos (`rascunho`)"
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "matriz",
-          "rotulo": "Linha na matriz de rastreabilidade",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "adr",
-          "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "contratos",
-          "rotulo": "Contratos no catálogo",
-          "status": "ok",
-          "detalhe": "CMD-GenerateWeeklyMenu"
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "schema",
-          "rotulo": "Schema em codigo/contratos",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "rnf",
-          "rotulo": "RNF citados existem",
-          "status": "ok",
-          "detalhe": "RNF-DESEMP-008"
-        },
-        {
-          "grupo": "Design",
-          "chave": "tela",
-          "rotulo": "Tela desenhada",
-          "status": "ok",
-          "detalhe": "Cardapio"
-        },
-        {
-          "grupo": "Design",
-          "chave": "tela_aprovada",
-          "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Cardapio (rascunho)"
-        },
-        {
-          "grupo": "Design",
-          "chave": "tamanhos",
-          "rotulo": "Layouts por tamanho de tela",
-          "status": "ok",
-          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
-        },
-        {
-          "grupo": "Design",
-          "chave": "componentes",
-          "rotulo": "Componentes aprovados",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Design",
-          "chave": "fluxo",
-          "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
-        }
-      ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 2,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -878,8 +756,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -893,7 +771,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -921,7 +799,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -977,11 +855,11 @@
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
+      "falhas": 2,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -1000,8 +878,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -1015,7 +893,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -1043,7 +921,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -1099,11 +977,11 @@
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
+      "falhas": 2,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -1122,8 +1000,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -1137,7 +1015,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -1165,7 +1043,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -1221,11 +1099,11 @@
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
+      "falhas": 2,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -1244,8 +1122,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -1259,7 +1137,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -1287,7 +1165,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -1343,11 +1221,11 @@
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
-      "falhas": 3,
-      "avisos": 1,
+      "falhas": 2,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -1367,7 +1245,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `rascunho`"
+          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `rascunho`)."
         },
         {
           "grupo": "Requisito",
@@ -1381,7 +1259,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -1409,7 +1287,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -1465,7 +1343,7 @@
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
       "falhas": 3,
@@ -1488,8 +1366,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -1503,7 +1381,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -1531,7 +1409,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -1566,7 +1444,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "AdicionarAlimento (rascunho), Alimentos (rascunho)"
+          "detalhe": "AdicionarAlimento (rascunho), Alimentos (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -1580,7 +1458,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "EnergySummary (rascunho), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho), ScannerFrame (rascunho), Fab (alterado depois da aprovação)"
+          "detalhe": "EnergySummaryCompact (rascunho), FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover), ScannerFrame (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -1590,8 +1468,8 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -1610,8 +1488,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -1625,7 +1503,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -1653,7 +1531,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto), ADR-0048 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto), ADR-0048 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -1702,7 +1580,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "EnergySummary (rascunho), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho), ScannerFrame (rascunho)"
+          "detalhe": "EnergySummaryCompact (rascunho), FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover), ScannerFrame (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -1712,8 +1590,8 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -1732,8 +1610,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -1747,7 +1625,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -1761,7 +1639,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-restricoes-alimentares (`rascunho`)"
+          "detalhe": "catalogo-de-restricoes-alimentares (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -1775,7 +1653,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -1810,7 +1688,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "AdicionarAlimento (rascunho), Alimentos (rascunho)"
+          "detalhe": "AdicionarAlimento (rascunho), Alimentos (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -1824,7 +1702,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "EnergySummary (rascunho), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho), ScannerFrame (rascunho), Fab (alterado depois da aprovação)"
+          "detalhe": "EnergySummaryCompact (rascunho), FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover), ScannerFrame (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -1834,8 +1712,8 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 5,
-      "avisos": 1,
+      "falhas": 4,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -1854,8 +1732,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -1869,7 +1747,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -1897,7 +1775,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -1932,7 +1810,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "Alimentos (rascunho)"
+          "detalhe": "Alimentos (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -1946,7 +1824,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -1956,8 +1834,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -1976,8 +1854,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -1991,7 +1869,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -2019,7 +1897,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -2054,7 +1932,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "Alimentos (rascunho)"
+          "detalhe": "Alimentos (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -2068,7 +1946,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -2078,8 +1956,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -2098,8 +1976,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -2113,7 +1991,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -2141,7 +2019,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -2176,7 +2054,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "Alimentos (rascunho)"
+          "detalhe": "Alimentos (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -2190,7 +2068,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -2200,8 +2078,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -2220,8 +2098,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -2235,7 +2113,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -2263,7 +2141,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -2298,7 +2176,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "Alimentos (rascunho)"
+          "detalhe": "Alimentos (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -2312,7 +2190,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -2322,8 +2200,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -2342,8 +2220,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -2357,7 +2235,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -2385,7 +2263,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto), ADR-0048 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto), ADR-0048 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -2434,7 +2312,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "EnergySummary (rascunho), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho), ScannerFrame (rascunho)"
+          "detalhe": "EnergySummaryCompact (rascunho), FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover), ScannerFrame (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -2444,8 +2322,8 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -2464,8 +2342,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -2478,8 +2356,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -2507,7 +2385,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -2566,7 +2444,7 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -2586,8 +2464,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -2601,7 +2479,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -2615,7 +2493,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-medidas-de-porcao (`rascunho`)"
+          "detalhe": "catalogo-de-medidas-de-porcao (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -2629,7 +2507,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -2664,7 +2542,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "AdicionarAlimento (rascunho), Alimentos (rascunho)"
+          "detalhe": "AdicionarAlimento (rascunho), Alimentos (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -2678,7 +2556,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "EnergySummary (rascunho), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho), ScannerFrame (rascunho), Fab (alterado depois da aprovação)"
+          "detalhe": "EnergySummaryCompact (rascunho), FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover), ScannerFrame (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -2688,8 +2566,8 @@
           "detalhe": "01-registrar-no-diario (rascunho), 03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 5,
-      "avisos": 1,
+      "falhas": 4,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -2708,8 +2586,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -2722,8 +2600,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -2737,7 +2615,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-medidas-de-porcao (`rascunho`)"
+          "detalhe": "catalogo-de-medidas-de-porcao (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -2751,7 +2629,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -2786,7 +2664,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "AdicionarAlimento (rascunho), Alimentos (rascunho)"
+          "detalhe": "AdicionarAlimento (rascunho), Alimentos (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -2800,7 +2678,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "EnergySummary (rascunho), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho), ScannerFrame (rascunho), Fab (alterado depois da aprovação)"
+          "detalhe": "EnergySummaryCompact (rascunho), FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover), ScannerFrame (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -2810,7 +2688,7 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 2,
       "pronto": false
     },
@@ -2831,7 +2709,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `rascunho`"
+          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `rascunho`)."
         },
         {
           "grupo": "Requisito",
@@ -2844,8 +2722,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -2859,7 +2737,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-categorias-de-alimentos (`rascunho`)"
+          "detalhe": "catalogo-de-categorias-de-alimentos (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -2873,7 +2751,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -2908,7 +2786,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "Alimentos (rascunho)"
+          "detalhe": "Alimentos (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -2922,7 +2800,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -2933,7 +2811,7 @@
         }
       ],
       "falhas": 5,
-      "avisos": 2,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -2952,8 +2830,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -2966,8 +2844,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -2981,7 +2859,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-nutrientes (`rascunho`)"
+          "detalhe": "catalogo-de-nutrientes (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -2995,7 +2873,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -3030,7 +2908,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "AdicionarAlimento (rascunho), Alimentos (rascunho)"
+          "detalhe": "AdicionarAlimento (rascunho), Alimentos (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -3044,7 +2922,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "EnergySummary (rascunho), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho), ScannerFrame (rascunho), Fab (alterado depois da aprovação)"
+          "detalhe": "EnergySummaryCompact (rascunho), FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover), ScannerFrame (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -3054,7 +2932,7 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 2,
       "pronto": false
     },
@@ -3074,8 +2952,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -3088,8 +2966,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -3103,7 +2981,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-nutrientes (`rascunho`)"
+          "detalhe": "catalogo-de-nutrientes (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -3117,7 +2995,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -3152,7 +3030,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "AdicionarAlimento (rascunho), Alimentos (rascunho)"
+          "detalhe": "AdicionarAlimento (rascunho), Alimentos (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -3166,7 +3044,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "EnergySummary (rascunho), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho), ScannerFrame (rascunho), Fab (alterado depois da aprovação)"
+          "detalhe": "EnergySummaryCompact (rascunho), FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover), ScannerFrame (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -3176,7 +3054,7 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 2,
       "pronto": false
     },
@@ -3196,8 +3074,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -3210,8 +3088,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -3239,7 +3117,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -3274,7 +3152,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "AdicionarAlimento (rascunho), Alimentos (rascunho)"
+          "detalhe": "AdicionarAlimento (rascunho), Alimentos (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -3288,7 +3166,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "EnergySummary (rascunho), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho), ScannerFrame (rascunho), Fab (alterado depois da aprovação)"
+          "detalhe": "EnergySummaryCompact (rascunho), FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover), ScannerFrame (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -3298,7 +3176,7 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 4,
+      "falhas": 3,
       "avisos": 2,
       "pronto": false
     },
@@ -3318,8 +3196,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -3332,8 +3210,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -3347,7 +3225,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-medidas-de-porcao (`rascunho`)"
+          "detalhe": "catalogo-de-medidas-de-porcao (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -3361,7 +3239,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0046 (proposto), ADR-0047 (proposto)"
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto)"
         },
         {
           "grupo": "Arquitetura",
@@ -3396,7 +3274,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "Alimentos (rascunho)"
+          "detalhe": "Alimentos (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -3410,7 +3288,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -3420,14 +3298,14 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 2,
       "pronto": false
     },
     {
-      "id": "RF-ALI-RECEITA-001",
-      "titulo": "Listar e buscar receitas da família",
-      "capacidade": "catalogo-de-receitas",
+      "id": "RF-ALI-ALIMENTO-017",
+      "titulo": "Gerar o catálogo inicial de alimentos (carga única)",
+      "capacidade": "catalogo-de-alimentos",
       "checks": [
         {
           "grupo": "Requisito",
@@ -3455,7 +3333,129 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "aviso",
+          "detalhe": "Nenhuma RN aponta para este RF."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
           "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0046 (alterado depois da aprovação), ADR-0047 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-CQRS-DESEMP-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 2,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-ALI-RECEITA-001",
+      "titulo": "Listar e buscar receitas da família",
+      "capacidade": "catalogo-de-receitas",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `rascunho`)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -3532,14 +3532,14 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
       "falhas": 4,
@@ -3563,7 +3563,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `rascunho`"
+          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `rascunho`)."
         },
         {
           "grupo": "Requisito",
@@ -3577,7 +3577,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -3654,14 +3654,14 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
       "falhas": 4,
@@ -3685,7 +3685,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `rascunho`"
+          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `rascunho`)."
         },
         {
           "grupo": "Requisito",
@@ -3699,7 +3699,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -3776,14 +3776,14 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
       "falhas": 4,
@@ -3806,8 +3806,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -3821,7 +3821,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -3898,18 +3898,18 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -3928,8 +3928,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -3943,7 +3943,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -4020,18 +4020,18 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -4050,8 +4050,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -4065,7 +4065,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -4152,130 +4152,8 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 0,
-      "pronto": false
-    },
-    {
-      "id": "RF-ALI-RECEITA-007",
-      "titulo": "Foto da receita",
-      "capacidade": "catalogo-de-receitas",
-      "checks": [
-        {
-          "grupo": "Requisito",
-          "chave": "historia",
-          "rotulo": "História com critérios de aceite",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "aprovado",
-          "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "sugestoes",
-          "rotulo": "Sem sugestão a confirmar",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "assistente",
-          "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "regras",
-          "rotulo": "Regras de negócio",
-          "status": "ok",
-          "detalhe": "RN-ALI-RECEITA-009"
-        },
-        {
-          "grupo": "Requisito",
-          "chave": "artefatos",
-          "rotulo": "Artefatos anexos aprovados",
-          "status": "na",
-          "detalhe": "O RF não tem artefato anexo."
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "matriz",
-          "rotulo": "Linha na matriz de rastreabilidade",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "adr",
-          "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "contratos",
-          "rotulo": "Contratos no catálogo",
-          "status": "ok",
-          "detalhe": "CMD-CreateRecipe, CMD-UpdateRecipe"
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "schema",
-          "rotulo": "Schema em codigo/contratos",
-          "status": "ok",
-          "detalhe": ""
-        },
-        {
-          "grupo": "Arquitetura",
-          "chave": "rnf",
-          "rotulo": "RNF citados existem",
-          "status": "ok",
-          "detalhe": "RNF-CQRS-CONS-001"
-        },
-        {
-          "grupo": "Design",
-          "chave": "tela",
-          "rotulo": "Tela desenhada",
-          "status": "ok",
-          "detalhe": "Receitas"
-        },
-        {
-          "grupo": "Design",
-          "chave": "tela_aprovada",
-          "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Receitas (rascunho)"
-        },
-        {
-          "grupo": "Design",
-          "chave": "tamanhos",
-          "rotulo": "Layouts por tamanho de tela",
-          "status": "ok",
-          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
-        },
-        {
-          "grupo": "Design",
-          "chave": "componentes",
-          "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
-        },
-        {
-          "grupo": "Design",
-          "chave": "fluxo",
-          "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
-        }
-      ],
-      "falhas": 4,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -4294,8 +4172,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -4308,8 +4186,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -4323,7 +4201,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-medidas-de-porcao (`rascunho`)"
+          "detalhe": "catalogo-de-medidas-de-porcao (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -4386,17 +4264,17 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 3,
       "pronto": false
     },
@@ -4416,8 +4294,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -4430,8 +4308,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -4445,7 +4323,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-nutrientes (`rascunho`)"
+          "detalhe": "catalogo-de-nutrientes (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -4508,17 +4386,17 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 2,
       "pronto": false
     },
@@ -4539,7 +4417,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `rascunho`"
+          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `rascunho`)."
         },
         {
           "grupo": "Requisito",
@@ -4553,7 +4431,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -4630,7 +4508,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), EnergySummary (rascunho), MealLog (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "EnergySummary (alterado depois da aprovação), MealLog (rascunho; aprovado na revisão, falta mover), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -4660,8 +4538,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -4675,7 +4553,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -4752,7 +4630,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), EnergySummary (rascunho), MealLog (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "EnergySummary (alterado depois da aprovação), MealLog (rascunho; aprovado na revisão, falta mover), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -4762,8 +4640,8 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -4783,7 +4661,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `rascunho`"
+          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `rascunho`)."
         },
         {
           "grupo": "Requisito",
@@ -4797,7 +4675,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -4811,7 +4689,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-medidas-de-porcao (`rascunho`), catalogo-de-restricoes-alimentares (`rascunho`)"
+          "detalhe": "catalogo-de-medidas-de-porcao (`rascunho`; aprovado na revisão, falta propagar), catalogo-de-restricoes-alimentares (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -4874,7 +4752,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "EnergySummary (rascunho), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho), ScannerFrame (rascunho)"
+          "detalhe": "EnergySummaryCompact (rascunho), FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover), ScannerFrame (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -4904,8 +4782,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -4918,8 +4796,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -4947,7 +4825,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0047 (proposto), ADR-0048 (proposto)"
+          "detalhe": "ADR-0047 (proposto), ADR-0048 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -4996,7 +4874,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "EnergySummary (rascunho), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho), ScannerFrame (rascunho)"
+          "detalhe": "EnergySummaryCompact (rascunho), FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover), ScannerFrame (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -5006,7 +4884,7 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 4,
+      "falhas": 3,
       "avisos": 2,
       "pronto": false
     },
@@ -5027,7 +4905,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `rascunho`"
+          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `rascunho`)."
         },
         {
           "grupo": "Requisito",
@@ -5041,7 +4919,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -5118,7 +4996,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "EnergySummary (rascunho), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho), ScannerFrame (rascunho)"
+          "detalhe": "EnergySummaryCompact (rascunho), FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover), ScannerFrame (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -5148,8 +5026,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -5163,7 +5041,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -5240,7 +5118,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), EnergySummary (rascunho), MealLog (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "EnergySummary (alterado depois da aprovação), MealLog (rascunho; aprovado na revisão, falta mover), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -5250,8 +5128,8 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -5270,8 +5148,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -5285,7 +5163,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -5362,7 +5240,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "EnergySummary (rascunho), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho), ScannerFrame (rascunho)"
+          "detalhe": "EnergySummaryCompact (rascunho), FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover), ScannerFrame (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -5372,8 +5250,8 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -5392,8 +5270,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -5407,7 +5285,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -5484,7 +5362,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), EnergySummary (rascunho), MealLog (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "EnergySummary (alterado depois da aprovação), MealLog (rascunho; aprovado na revisão, falta mover), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -5494,8 +5372,8 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -5514,8 +5392,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -5529,7 +5407,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -5606,7 +5484,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "EnergySummary (rascunho), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho), ScannerFrame (rascunho)"
+          "detalhe": "EnergySummaryCompact (rascunho), FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover), ScannerFrame (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -5616,8 +5494,8 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -5636,8 +5514,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -5651,7 +5529,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -5728,7 +5606,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), EnergySummary (rascunho), MealLog (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "EnergySummary (alterado depois da aprovação), MealLog (rascunho; aprovado na revisão, falta mover), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -5738,8 +5616,8 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -5758,8 +5636,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -5773,7 +5651,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -5850,7 +5728,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), EnergySummary (rascunho), MealLog (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "EnergySummary (alterado depois da aprovação), MealLog (rascunho; aprovado na revisão, falta mover), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -5860,8 +5738,8 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -5880,8 +5758,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -5895,7 +5773,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -5909,7 +5787,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-nutrientes (`rascunho`)"
+          "detalhe": "catalogo-de-nutrientes (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -5972,7 +5850,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), EnergySummary (rascunho), MealLog (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "EnergySummary (alterado depois da aprovação), MealLog (rascunho; aprovado na revisão, falta mover), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -5982,8 +5860,8 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 5,
-      "avisos": 1,
+      "falhas": 4,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -6002,8 +5880,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -6017,7 +5895,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -6031,7 +5909,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-objetivos-nutricionais (`rascunho`)"
+          "detalhe": "catalogo-de-objetivos-nutricionais (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -6094,7 +5972,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), EnergySummary (rascunho), MealLog (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "EnergySummary (alterado depois da aprovação), MealLog (rascunho; aprovado na revisão, falta mover), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -6104,8 +5982,8 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 5,
-      "avisos": 1,
+      "falhas": 4,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -6125,7 +6003,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `rascunho`"
+          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `rascunho`)."
         },
         {
           "grupo": "Requisito",
@@ -6139,7 +6017,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -6216,7 +6094,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), EnergySummary (rascunho), MealLog (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "EnergySummary (alterado depois da aprovação), MealLog (rascunho; aprovado na revisão, falta mover), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -6246,8 +6124,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -6260,8 +6138,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -6338,7 +6216,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), EnergySummary (rascunho), MealLog (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "EnergySummary (alterado depois da aprovação), MealLog (rascunho; aprovado na revisão, falta mover), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -6348,7 +6226,7 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 4,
+      "falhas": 3,
       "avisos": 2,
       "pronto": false
     },
@@ -6368,8 +6246,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -6383,7 +6261,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -6397,7 +6275,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-nutrientes (`rascunho`)"
+          "detalhe": "catalogo-de-nutrientes (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -6460,7 +6338,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), EnergySummary (rascunho), MealLog (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "EnergySummary (alterado depois da aprovação), MealLog (rascunho; aprovado na revisão, falta mover), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -6470,8 +6348,8 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 5,
-      "avisos": 1,
+      "falhas": 4,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -6490,8 +6368,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -6505,7 +6383,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -6582,7 +6460,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "EnergySummary (rascunho), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho), ScannerFrame (rascunho)"
+          "detalhe": "EnergySummaryCompact (rascunho), FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover), ScannerFrame (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -6592,8 +6470,8 @@
           "detalhe": "01-registrar-no-diario (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -6612,8 +6490,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -6627,7 +6505,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -6690,7 +6568,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "MetaNutricional (rascunho)"
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -6704,7 +6582,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "MacroSplit (rascunho)"
+          "detalhe": "MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -6714,8 +6592,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -6734,8 +6612,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -6749,7 +6627,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -6812,7 +6690,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "MetaNutricional (rascunho)"
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -6826,7 +6704,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "MacroSplit (rascunho)"
+          "detalhe": "MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -6836,8 +6714,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -6856,8 +6734,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -6871,7 +6749,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -6934,7 +6812,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "MetaNutricional (rascunho)"
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -6948,7 +6826,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "MacroSplit (rascunho)"
+          "detalhe": "MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -6958,8 +6836,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -6978,8 +6856,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -6993,7 +6871,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -7056,7 +6934,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "MetaNutricional (rascunho)"
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -7070,7 +6948,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "MacroSplit (rascunho)"
+          "detalhe": "MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -7080,8 +6958,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -7100,8 +6978,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -7115,7 +6993,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -7178,7 +7056,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "MetaNutricional (rascunho)"
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -7192,7 +7070,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "MacroSplit (rascunho)"
+          "detalhe": "MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -7202,8 +7080,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -7223,7 +7101,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `rascunho`"
+          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `rascunho`)."
         },
         {
           "grupo": "Requisito",
@@ -7237,7 +7115,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -7344,8 +7222,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -7358,8 +7236,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -7446,7 +7324,7 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -7466,8 +7344,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -7481,7 +7359,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -7544,7 +7422,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "MetaNutricional (rascunho)"
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -7558,7 +7436,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "MacroSplit (rascunho)"
+          "detalhe": "MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -7568,8 +7446,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -7588,8 +7466,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -7602,8 +7480,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -7617,7 +7495,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-objetivos-nutricionais (`rascunho`)"
+          "detalhe": "catalogo-de-objetivos-nutricionais (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -7666,7 +7544,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "MetaNutricional (rascunho)"
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -7680,7 +7558,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "MacroSplit (rascunho)"
+          "detalhe": "MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -7690,7 +7568,7 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 2,
       "pronto": false
     },
@@ -7710,8 +7588,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -7725,7 +7603,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -7739,7 +7617,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-objetivos-nutricionais (`rascunho`)"
+          "detalhe": "catalogo-de-objetivos-nutricionais (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -7788,7 +7666,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "MetaNutricional (rascunho)"
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -7802,7 +7680,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "MacroSplit (rascunho)"
+          "detalhe": "MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -7812,8 +7690,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 5,
-      "avisos": 1,
+      "falhas": 4,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -7832,8 +7710,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -7846,8 +7724,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -7861,7 +7739,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-objetivos-nutricionais (`rascunho`)"
+          "detalhe": "catalogo-de-objetivos-nutricionais (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -7910,7 +7788,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "MetaNutricional (rascunho)"
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -7924,7 +7802,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "MacroSplit (rascunho)"
+          "detalhe": "MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -7934,7 +7812,7 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 2,
       "pronto": false
     },
@@ -7954,8 +7832,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -7969,7 +7847,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -7983,7 +7861,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-objetivos-nutricionais (`rascunho`)"
+          "detalhe": "catalogo-de-objetivos-nutricionais (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -8032,7 +7910,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "MetaNutricional (rascunho)"
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8046,7 +7924,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "MacroSplit (rascunho)"
+          "detalhe": "MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -8056,8 +7934,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 5,
-      "avisos": 1,
+      "falhas": 4,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -8076,8 +7954,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -8091,7 +7969,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -8105,7 +7983,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-restricoes-alimentares (`rascunho`)"
+          "detalhe": "catalogo-de-restricoes-alimentares (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -8119,7 +7997,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -8154,7 +8032,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "Restricoes (rascunho)"
+          "detalhe": "Restricoes (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8178,8 +8056,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -8198,8 +8076,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -8213,7 +8091,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -8227,7 +8105,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-restricoes-alimentares (`rascunho`)"
+          "detalhe": "catalogo-de-restricoes-alimentares (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -8241,7 +8119,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -8276,7 +8154,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "Restricoes (rascunho)"
+          "detalhe": "Restricoes (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8300,8 +8178,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -8320,8 +8198,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -8335,7 +8213,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -8349,7 +8227,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-restricoes-alimentares (`rascunho`)"
+          "detalhe": "catalogo-de-restricoes-alimentares (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -8363,7 +8241,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -8398,7 +8276,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "Restricoes (rascunho)"
+          "detalhe": "Restricoes (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8422,8 +8300,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 3,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -8443,7 +8321,7 @@
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
           "status": "falha",
-          "detalhe": "status `rascunho`"
+          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `rascunho`)."
         },
         {
           "grupo": "Requisito",
@@ -8456,8 +8334,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -8471,7 +8349,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-restricoes-alimentares (`rascunho`)"
+          "detalhe": "catalogo-de-restricoes-alimentares (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -8485,7 +8363,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -8541,11 +8419,11 @@
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "02-planejar-a-semana (rascunho)"
+          "detalhe": "02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
       "falhas": 4,
-      "avisos": 2,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -8564,8 +8442,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -8578,8 +8456,8 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -8593,7 +8471,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-restricoes-alimentares (`rascunho`)"
+          "detalhe": "catalogo-de-restricoes-alimentares (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -8607,7 +8485,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -8663,10 +8541,10 @@
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
           "status": "aviso",
-          "detalhe": "01-registrar-no-diario (rascunho), 02-planejar-a-semana (rascunho)"
+          "detalhe": "01-registrar-no-diario (rascunho), 02-planejar-a-semana (alterado depois da aprovação)"
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 2,
       "pronto": false
     },
@@ -8686,8 +8564,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `rascunho`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-12-r02; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -8701,7 +8579,7 @@
           "chave": "assistente",
           "rotulo": "Uso via assistente",
           "status": "ok",
-          "detalhe": ""
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
         },
         {
           "grupo": "Requisito",
@@ -8715,7 +8593,7 @@
           "chave": "artefatos",
           "rotulo": "Artefatos anexos aprovados",
           "status": "falha",
-          "detalhe": "catalogo-de-restricoes-alimentares (`rascunho`)"
+          "detalhe": "catalogo-de-restricoes-alimentares (`rascunho`; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -8729,7 +8607,7 @@
           "chave": "adr",
           "rotulo": "ADRs aprovados",
           "status": "falha",
-          "detalhe": "ADR-0050 (proposto)"
+          "detalhe": "ADR-0050 (proposto; aprovado na revisão, falta propagar)"
         },
         {
           "grupo": "Arquitetura",
@@ -8764,7 +8642,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "Alimentos (rascunho)"
+          "detalhe": "Alimentos (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8778,7 +8656,7 @@
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
           "status": "falha",
-          "detalhe": "Fab (alterado depois da aprovação), FoodItem (rascunho), NutritionFacts (rascunho), MacroSplit (rascunho)"
+          "detalhe": "FoodItem (alterado depois da aprovação), NutritionFacts (rascunho; aprovado na revisão, falta mover), MacroSplit (rascunho; aprovado na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -8788,8 +8666,8 @@
           "detalhe": "03-meta-restricoes-e-catalogo (rascunho)"
         }
       ],
-      "falhas": 5,
-      "avisos": 1,
+      "falhas": 4,
+      "avisos": 2,
       "pronto": false
     }
   ],
@@ -8816,13 +8694,13 @@
         "RF-ALI-ALIMENTO-014",
         "RF-ALI-ALIMENTO-015",
         "RF-ALI-ALIMENTO-016",
+        "RF-ALI-ALIMENTO-017",
         "RF-ALI-RECEITA-001",
         "RF-ALI-RECEITA-002",
         "RF-ALI-RECEITA-003",
         "RF-ALI-RECEITA-004",
         "RF-ALI-RECEITA-005",
         "RF-ALI-RECEITA-006",
-        "RF-ALI-RECEITA-007",
         "RF-ALI-RECEITA-008",
         "RF-ALI-RECEITA-009",
         "RF-ALI-DIARIO-001",
@@ -8862,7 +8740,7 @@
       "chave": "COMP:MacroSplit",
       "tipo": "COMP",
       "rotulo": "Componente MacroSplit",
-      "situacao": "rascunho",
+      "situacao": "rascunho; aprovado na revisão, falta mover",
       "rfs": [
         "RF-ALI-ALIMENTO-001",
         "RF-ALI-ALIMENTO-002",
@@ -8884,7 +8762,6 @@
         "RF-ALI-RECEITA-003",
         "RF-ALI-RECEITA-004",
         "RF-ALI-RECEITA-005",
-        "RF-ALI-RECEITA-007",
         "RF-ALI-RECEITA-008",
         "RF-ALI-RECEITA-009",
         "RF-ALI-DIARIO-001",
@@ -8924,7 +8801,7 @@
       "chave": "COMP:NutritionFacts",
       "tipo": "COMP",
       "rotulo": "Componente NutritionFacts",
-      "situacao": "rascunho",
+      "situacao": "rascunho; aprovado na revisão, falta mover",
       "rfs": [
         "RF-ALI-ALIMENTO-001",
         "RF-ALI-ALIMENTO-002",
@@ -8946,7 +8823,6 @@
         "RF-ALI-RECEITA-003",
         "RF-ALI-RECEITA-004",
         "RF-ALI-RECEITA-005",
-        "RF-ALI-RECEITA-007",
         "RF-ALI-RECEITA-008",
         "RF-ALI-RECEITA-009",
         "RF-ALI-DIARIO-001",
@@ -8966,50 +8842,6 @@
         "RF-ALI-DIARIO-015",
         "RF-ALI-DIARIO-016",
         "RF-ALI-DIARIO-017",
-        "RF-ALI-RESTRICAO-005",
-        "RF-ALI-RESTRICAO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:Fab",
-      "tipo": "COMP",
-      "rotulo": "Componente Fab",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-003",
-        "RF-ALI-ALIMENTO-004",
-        "RF-ALI-ALIMENTO-005",
-        "RF-ALI-ALIMENTO-006",
-        "RF-ALI-ALIMENTO-007",
-        "RF-ALI-ALIMENTO-010",
-        "RF-ALI-ALIMENTO-011",
-        "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-013",
-        "RF-ALI-ALIMENTO-014",
-        "RF-ALI-ALIMENTO-015",
-        "RF-ALI-ALIMENTO-016",
-        "RF-ALI-RECEITA-001",
-        "RF-ALI-RECEITA-002",
-        "RF-ALI-RECEITA-003",
-        "RF-ALI-RECEITA-004",
-        "RF-ALI-RECEITA-005",
-        "RF-ALI-RECEITA-007",
-        "RF-ALI-RECEITA-008",
-        "RF-ALI-RECEITA-009",
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-002",
-        "RF-ALI-DIARIO-006",
-        "RF-ALI-DIARIO-008",
-        "RF-ALI-DIARIO-010",
-        "RF-ALI-DIARIO-011",
-        "RF-ALI-DIARIO-012",
-        "RF-ALI-DIARIO-013",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-DIARIO-015",
-        "RF-ALI-DIARIO-016",
         "RF-ALI-RESTRICAO-005",
         "RF-ALI-RESTRICAO-006"
       ],
@@ -9020,7 +8852,7 @@
       "chave": "COMP:FoodItem",
       "tipo": "COMP",
       "rotulo": "Componente FoodItem",
-      "situacao": "rascunho",
+      "situacao": "alterado depois da aprovação",
       "rfs": [
         "RF-ALI-ALIMENTO-001",
         "RF-ALI-ALIMENTO-002",
@@ -9042,7 +8874,6 @@
         "RF-ALI-RECEITA-003",
         "RF-ALI-RECEITA-004",
         "RF-ALI-RECEITA-005",
-        "RF-ALI-RECEITA-007",
         "RF-ALI-RECEITA-008",
         "RF-ALI-RECEITA-009",
         "RF-ALI-DIARIO-003",
@@ -9053,43 +8884,6 @@
         "RF-ALI-DIARIO-017",
         "RF-ALI-RESTRICAO-005",
         "RF-ALI-RESTRICAO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:EnergySummary",
-      "tipo": "COMP",
-      "rotulo": "Componente EnergySummary",
-      "situacao": "rascunho",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-002",
-        "RF-ALI-ALIMENTO-003",
-        "RF-ALI-ALIMENTO-008",
-        "RF-ALI-ALIMENTO-010",
-        "RF-ALI-ALIMENTO-011",
-        "RF-ALI-ALIMENTO-013",
-        "RF-ALI-ALIMENTO-014",
-        "RF-ALI-ALIMENTO-015",
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-002",
-        "RF-ALI-DIARIO-003",
-        "RF-ALI-DIARIO-004",
-        "RF-ALI-DIARIO-005",
-        "RF-ALI-DIARIO-006",
-        "RF-ALI-DIARIO-007",
-        "RF-ALI-DIARIO-008",
-        "RF-ALI-DIARIO-009",
-        "RF-ALI-DIARIO-010",
-        "RF-ALI-DIARIO-011",
-        "RF-ALI-DIARIO-012",
-        "RF-ALI-DIARIO-013",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-DIARIO-015",
-        "RF-ALI-DIARIO-016",
-        "RF-ALI-DIARIO-017",
-        "RF-ALI-RESTRICAO-005"
       ],
       "ausente": false,
       "detalhes": []
@@ -9132,38 +8926,6 @@
       "detalhes": []
     },
     {
-      "chave": "FLUXO:alimentacao/02-planejar-a-semana",
-      "tipo": "FLUXO",
-      "rotulo": "Fluxo 02-planejar-a-semana",
-      "situacao": "rascunho",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-002",
-        "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-004",
-        "RF-ALI-CARDAPIO-005",
-        "RF-ALI-CARDAPIO-006",
-        "RF-ALI-CARDAPIO-007",
-        "RF-ALI-CARDAPIO-008",
-        "RF-ALI-CARDAPIO-009",
-        "RF-ALI-CARDAPIO-010",
-        "RF-ALI-CARDAPIO-012",
-        "RF-ALI-CARDAPIO-011",
-        "RF-ALI-RECEITA-001",
-        "RF-ALI-RECEITA-002",
-        "RF-ALI-RECEITA-003",
-        "RF-ALI-RECEITA-004",
-        "RF-ALI-RECEITA-005",
-        "RF-ALI-RECEITA-007",
-        "RF-ALI-RECEITA-008",
-        "RF-ALI-RECEITA-009",
-        "RF-ALI-RESTRICAO-004",
-        "RF-ALI-RESTRICAO-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "FLUXO:alimentacao/03-meta-restricoes-e-catalogo",
       "tipo": "FLUXO",
       "rotulo": "Fluxo 03-meta-restricoes-e-catalogo",
@@ -9195,10 +8957,10 @@
       "detalhes": []
     },
     {
-      "chave": "ADR:ADR-0050",
-      "tipo": "ADR",
-      "rotulo": "ADR-0050 — Geração do cardápio por otimização determinística no serviço; o assistente só pede e explica",
-      "situacao": "proposto",
+      "chave": "FLUXO:alimentacao/02-planejar-a-semana",
+      "tipo": "FLUXO",
+      "rotulo": "Fluxo 02-planejar-a-semana",
+      "situacao": "alterado depois da aprovação",
       "rfs": [
         "RF-ALI-CARDAPIO-001",
         "RF-ALI-CARDAPIO-002",
@@ -9206,7 +8968,63 @@
         "RF-ALI-CARDAPIO-004",
         "RF-ALI-CARDAPIO-005",
         "RF-ALI-CARDAPIO-006",
-        "RF-ALI-CARDAPIO-007",
+        "RF-ALI-CARDAPIO-008",
+        "RF-ALI-CARDAPIO-009",
+        "RF-ALI-CARDAPIO-010",
+        "RF-ALI-CARDAPIO-012",
+        "RF-ALI-CARDAPIO-011",
+        "RF-ALI-RECEITA-001",
+        "RF-ALI-RECEITA-002",
+        "RF-ALI-RECEITA-003",
+        "RF-ALI-RECEITA-004",
+        "RF-ALI-RECEITA-005",
+        "RF-ALI-RECEITA-008",
+        "RF-ALI-RECEITA-009",
+        "RF-ALI-RESTRICAO-004",
+        "RF-ALI-RESTRICAO-005"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "ADR:ADR-0046",
+      "tipo": "ADR",
+      "rotulo": "ADR-0046 — Catálogo base de alimentos: cópia própria e versionada, USDA FoodData Central e Open Food Facts (banco separado sob ODbL)",
+      "situacao": "alterado depois da aprovação",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-002",
+        "RF-ALI-ALIMENTO-003",
+        "RF-ALI-ALIMENTO-004",
+        "RF-ALI-ALIMENTO-005",
+        "RF-ALI-ALIMENTO-006",
+        "RF-ALI-ALIMENTO-007",
+        "RF-ALI-ALIMENTO-008",
+        "RF-ALI-ALIMENTO-009",
+        "RF-ALI-ALIMENTO-010",
+        "RF-ALI-ALIMENTO-011",
+        "RF-ALI-ALIMENTO-012",
+        "RF-ALI-ALIMENTO-013",
+        "RF-ALI-ALIMENTO-014",
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-ALIMENTO-016",
+        "RF-ALI-ALIMENTO-017"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "ADR:ADR-0050",
+      "tipo": "ADR",
+      "rotulo": "ADR-0050 — Geração do cardápio por otimização determinística no serviço; o assistente só pede e explica",
+      "situacao": "proposto; aprovado na revisão, falta propagar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-003",
+        "RF-ALI-CARDAPIO-004",
+        "RF-ALI-CARDAPIO-005",
+        "RF-ALI-CARDAPIO-006",
         "RF-ALI-CARDAPIO-008",
         "RF-ALI-CARDAPIO-009",
         "RF-ALI-CARDAPIO-010",
@@ -9223,115 +9041,27 @@
       "detalhes": []
     },
     {
-      "chave": "RFCAP:diario-alimentar",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade diario-alimentar",
-      "situacao": "não aprovados",
+      "chave": "COMP:EnergySummaryCompact",
+      "tipo": "COMP",
+      "rotulo": "Componente EnergySummaryCompact",
+      "situacao": "rascunho",
       "rfs": [
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-002",
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-002",
+        "RF-ALI-ALIMENTO-003",
+        "RF-ALI-ALIMENTO-008",
+        "RF-ALI-ALIMENTO-010",
+        "RF-ALI-ALIMENTO-011",
+        "RF-ALI-ALIMENTO-013",
+        "RF-ALI-ALIMENTO-014",
+        "RF-ALI-ALIMENTO-015",
         "RF-ALI-DIARIO-003",
         "RF-ALI-DIARIO-004",
         "RF-ALI-DIARIO-005",
-        "RF-ALI-DIARIO-006",
         "RF-ALI-DIARIO-007",
-        "RF-ALI-DIARIO-008",
         "RF-ALI-DIARIO-009",
-        "RF-ALI-DIARIO-010",
-        "RF-ALI-DIARIO-011",
-        "RF-ALI-DIARIO-012",
-        "RF-ALI-DIARIO-013",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-DIARIO-015",
-        "RF-ALI-DIARIO-016",
-        "RF-ALI-DIARIO-017"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "DIARIO-001 `rascunho`",
-        "DIARIO-002 `rascunho`",
-        "DIARIO-003 `rascunho`",
-        "DIARIO-004 `rascunho`",
-        "DIARIO-005 `rascunho`",
-        "DIARIO-006 `rascunho`",
-        "DIARIO-007 `rascunho`",
-        "DIARIO-008 `rascunho`",
-        "DIARIO-009 `rascunho`",
-        "DIARIO-010 `rascunho`",
-        "DIARIO-011 `rascunho`",
-        "DIARIO-012 `rascunho`",
-        "DIARIO-013 `rascunho`",
-        "DIARIO-014 `rascunho`",
-        "DIARIO-015 `rascunho`",
-        "DIARIO-016 `rascunho`",
-        "DIARIO-017 `rascunho`"
-      ]
-    },
-    {
-      "chave": "RFCAP:catalogo-de-alimentos",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade catalogo-de-alimentos",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-002",
-        "RF-ALI-ALIMENTO-003",
-        "RF-ALI-ALIMENTO-004",
-        "RF-ALI-ALIMENTO-005",
-        "RF-ALI-ALIMENTO-006",
-        "RF-ALI-ALIMENTO-007",
-        "RF-ALI-ALIMENTO-008",
-        "RF-ALI-ALIMENTO-009",
-        "RF-ALI-ALIMENTO-010",
-        "RF-ALI-ALIMENTO-011",
-        "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-013",
-        "RF-ALI-ALIMENTO-014",
-        "RF-ALI-ALIMENTO-015",
-        "RF-ALI-ALIMENTO-016"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "ALIMENTO-001 `rascunho`",
-        "ALIMENTO-002 `rascunho`",
-        "ALIMENTO-003 `rascunho`",
-        "ALIMENTO-004 `rascunho`",
-        "ALIMENTO-005 `rascunho`",
-        "ALIMENTO-006 `rascunho`",
-        "ALIMENTO-007 `rascunho`",
-        "ALIMENTO-008 `rascunho`",
-        "ALIMENTO-009 `rascunho`",
-        "ALIMENTO-010 `rascunho`",
-        "ALIMENTO-011 `rascunho`",
-        "ALIMENTO-012 `rascunho`",
-        "ALIMENTO-013 `rascunho`",
-        "ALIMENTO-014 `rascunho`",
-        "ALIMENTO-015 `rascunho`",
-        "ALIMENTO-016 `rascunho`"
-      ]
-    },
-    {
-      "chave": "ADR:ADR-0046",
-      "tipo": "ADR",
-      "rotulo": "ADR-0046 — Catálogo base de alimentos: cópia própria e versionada, USDA FoodData Central e Open Food Facts (banco separado sob ODbL)",
-      "situacao": "proposto",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-002",
-        "RF-ALI-ALIMENTO-003",
-        "RF-ALI-ALIMENTO-004",
-        "RF-ALI-ALIMENTO-005",
-        "RF-ALI-ALIMENTO-006",
-        "RF-ALI-ALIMENTO-007",
-        "RF-ALI-ALIMENTO-008",
-        "RF-ALI-ALIMENTO-009",
-        "RF-ALI-ALIMENTO-010",
-        "RF-ALI-ALIMENTO-011",
-        "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-013",
-        "RF-ALI-ALIMENTO-014",
-        "RF-ALI-ALIMENTO-015",
-        "RF-ALI-ALIMENTO-016"
+        "RF-ALI-DIARIO-017",
+        "RF-ALI-RESTRICAO-005"
       ],
       "ausente": false,
       "detalhes": []
@@ -9340,7 +9070,7 @@
       "chave": "COMP:ScannerFrame",
       "tipo": "COMP",
       "rotulo": "Componente ScannerFrame",
-      "situacao": "rascunho",
+      "situacao": "rascunho; aprovado na revisão, falta mover",
       "rfs": [
         "RF-ALI-ALIMENTO-001",
         "RF-ALI-ALIMENTO-002",
@@ -9392,7 +9122,7 @@
       "chave": "TELA:alimentacao/Alimentos",
       "tipo": "TELA",
       "rotulo": "Tela Alimentos",
-      "situacao": "rascunho",
+      "situacao": "alterada depois da aprovação",
       "rfs": [
         "RF-ALI-ALIMENTO-001",
         "RF-ALI-ALIMENTO-003",
@@ -9413,103 +9143,10 @@
       "detalhes": []
     },
     {
-      "chave": "TELA:alimentacao/Cardapio",
-      "tipo": "TELA",
-      "rotulo": "Tela Cardapio",
-      "situacao": "rascunho",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-002",
-        "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-004",
-        "RF-ALI-CARDAPIO-005",
-        "RF-ALI-CARDAPIO-006",
-        "RF-ALI-CARDAPIO-007",
-        "RF-ALI-CARDAPIO-008",
-        "RF-ALI-CARDAPIO-009",
-        "RF-ALI-CARDAPIO-010",
-        "RF-ALI-CARDAPIO-012",
-        "RF-ALI-CARDAPIO-011",
-        "RF-ALI-RESTRICAO-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RFCAP:cardapio-semanal",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade cardapio-semanal",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-002",
-        "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-004",
-        "RF-ALI-CARDAPIO-005",
-        "RF-ALI-CARDAPIO-006",
-        "RF-ALI-CARDAPIO-007",
-        "RF-ALI-CARDAPIO-008",
-        "RF-ALI-CARDAPIO-009",
-        "RF-ALI-CARDAPIO-010",
-        "RF-ALI-CARDAPIO-012",
-        "RF-ALI-CARDAPIO-011"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "CARDAPIO-001 `rascunho`",
-        "CARDAPIO-002 `rascunho`",
-        "CARDAPIO-003 `rascunho`",
-        "CARDAPIO-004 `rascunho`",
-        "CARDAPIO-005 `rascunho`",
-        "CARDAPIO-006 `rascunho`",
-        "CARDAPIO-007 `rascunho`",
-        "CARDAPIO-008 `rascunho`",
-        "CARDAPIO-009 `rascunho`",
-        "CARDAPIO-010 `proposto`",
-        "CARDAPIO-012 `proposto`",
-        "CARDAPIO-011 `rascunho`"
-      ]
-    },
-    {
-      "chave": "RFCAP:macros-por-membro",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade macros-por-membro",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-ALI-MACRO-001",
-        "RF-ALI-MACRO-002",
-        "RF-ALI-MACRO-003",
-        "RF-ALI-MACRO-004",
-        "RF-ALI-MACRO-005",
-        "RF-ALI-MACRO-006",
-        "RF-ALI-MACRO-007",
-        "RF-ALI-MACRO-008",
-        "RF-ALI-MACRO-009",
-        "RF-ALI-MACRO-010",
-        "RF-ALI-MACRO-011",
-        "RF-ALI-MACRO-012"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "MACRO-001 `rascunho`",
-        "MACRO-002 `rascunho`",
-        "MACRO-003 `rascunho`",
-        "MACRO-004 `rascunho`",
-        "MACRO-005 `rascunho`",
-        "MACRO-006 `rascunho`",
-        "MACRO-007 `rascunho`",
-        "MACRO-008 `rascunho`",
-        "MACRO-009 `rascunho`",
-        "MACRO-010 `rascunho`",
-        "MACRO-011 `rascunho`",
-        "MACRO-012 `rascunho`"
-      ]
-    },
-    {
-      "chave": "COMP:MealLog",
+      "chave": "COMP:EnergySummary",
       "tipo": "COMP",
-      "rotulo": "Componente MealLog",
-      "situacao": "rascunho",
+      "rotulo": "Componente EnergySummary",
+      "situacao": "alterado depois da aprovação",
       "rfs": [
         "RF-ALI-DIARIO-001",
         "RF-ALI-DIARIO-002",
@@ -9523,6 +9160,50 @@
         "RF-ALI-DIARIO-015",
         "RF-ALI-DIARIO-016",
         "RF-ALI-RESTRICAO-005"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "COMP:MealLog",
+      "tipo": "COMP",
+      "rotulo": "Componente MealLog",
+      "situacao": "rascunho; aprovado na revisão, falta mover",
+      "rfs": [
+        "RF-ALI-DIARIO-001",
+        "RF-ALI-DIARIO-002",
+        "RF-ALI-DIARIO-006",
+        "RF-ALI-DIARIO-008",
+        "RF-ALI-DIARIO-010",
+        "RF-ALI-DIARIO-011",
+        "RF-ALI-DIARIO-012",
+        "RF-ALI-DIARIO-013",
+        "RF-ALI-DIARIO-014",
+        "RF-ALI-DIARIO-015",
+        "RF-ALI-DIARIO-016",
+        "RF-ALI-RESTRICAO-005"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:alimentacao/Cardapio",
+      "tipo": "TELA",
+      "rotulo": "Tela Cardapio",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-003",
+        "RF-ALI-CARDAPIO-004",
+        "RF-ALI-CARDAPIO-005",
+        "RF-ALI-CARDAPIO-006",
+        "RF-ALI-CARDAPIO-008",
+        "RF-ALI-CARDAPIO-009",
+        "RF-ALI-CARDAPIO-010",
+        "RF-ALI-CARDAPIO-012",
+        "RF-ALI-CARDAPIO-011",
+        "RF-ALI-RESTRICAO-004"
       ],
       "ausente": false,
       "detalhes": []
@@ -9553,7 +9234,7 @@
       "chave": "TELA:alimentacao/MetaNutricional",
       "tipo": "TELA",
       "rotulo": "Tela MetaNutricional",
-      "situacao": "rascunho",
+      "situacao": "alterada depois da aprovação",
       "rfs": [
         "RF-ALI-MACRO-001",
         "RF-ALI-MACRO-002",
@@ -9570,58 +9251,10 @@
       "detalhes": []
     },
     {
-      "chave": "RFCAP:catalogo-de-receitas",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade catalogo-de-receitas",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-ALI-RECEITA-001",
-        "RF-ALI-RECEITA-002",
-        "RF-ALI-RECEITA-003",
-        "RF-ALI-RECEITA-004",
-        "RF-ALI-RECEITA-005",
-        "RF-ALI-RECEITA-006",
-        "RF-ALI-RECEITA-007",
-        "RF-ALI-RECEITA-008",
-        "RF-ALI-RECEITA-009"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "RECEITA-001 `rascunho`",
-        "RECEITA-002 `rascunho`",
-        "RECEITA-003 `rascunho`",
-        "RECEITA-004 `rascunho`",
-        "RECEITA-005 `rascunho`",
-        "RECEITA-006 `rascunho`",
-        "RECEITA-007 `rascunho`",
-        "RECEITA-008 `rascunho`",
-        "RECEITA-009 `rascunho`"
-      ]
-    },
-    {
-      "chave": "TELA:alimentacao/Receitas",
-      "tipo": "TELA",
-      "rotulo": "Tela Receitas",
-      "situacao": "rascunho",
-      "rfs": [
-        "RF-ALI-RECEITA-001",
-        "RF-ALI-RECEITA-002",
-        "RF-ALI-RECEITA-003",
-        "RF-ALI-RECEITA-004",
-        "RF-ALI-RECEITA-005",
-        "RF-ALI-RECEITA-007",
-        "RF-ALI-RECEITA-008",
-        "RF-ALI-RECEITA-009",
-        "RF-ALI-RESTRICAO-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "ART:catalogo-de-restricoes-alimentares",
       "tipo": "ART",
       "rotulo": "Artefato ART-RESTRICOES — Catálogo de restrições alimentares",
-      "situacao": "`rascunho`",
+      "situacao": "`rascunho`; aprovado na revisão, falta propagar",
       "rfs": [
         "RF-ALI-ALIMENTO-003",
         "RF-ALI-DIARIO-003",
@@ -9636,33 +9269,28 @@
       "detalhes": []
     },
     {
-      "chave": "RFCAP:preferencias-e-restricoes",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade preferencias-e-restricoes",
-      "situacao": "não aprovados",
+      "chave": "TELA:alimentacao/Receitas",
+      "tipo": "TELA",
+      "rotulo": "Tela Receitas",
+      "situacao": "rascunho",
       "rfs": [
-        "RF-ALI-RESTRICAO-001",
-        "RF-ALI-RESTRICAO-002",
-        "RF-ALI-RESTRICAO-003",
-        "RF-ALI-RESTRICAO-004",
-        "RF-ALI-RESTRICAO-005",
-        "RF-ALI-RESTRICAO-006"
+        "RF-ALI-RECEITA-001",
+        "RF-ALI-RECEITA-002",
+        "RF-ALI-RECEITA-003",
+        "RF-ALI-RECEITA-004",
+        "RF-ALI-RECEITA-005",
+        "RF-ALI-RECEITA-008",
+        "RF-ALI-RECEITA-009",
+        "RF-ALI-RESTRICAO-005"
       ],
       "ausente": false,
-      "detalhes": [
-        "RESTRICAO-001 `rascunho`",
-        "RESTRICAO-002 `rascunho`",
-        "RESTRICAO-003 `rascunho`",
-        "RESTRICAO-004 `rascunho`",
-        "RESTRICAO-005 `rascunho`",
-        "RESTRICAO-006 `rascunho`"
-      ]
+      "detalhes": []
     },
     {
       "chave": "ART:catalogo-de-medidas-de-porcao",
       "tipo": "ART",
       "rotulo": "Artefato ART-MEDIDAS-PORCAO — Catálogo de medidas de porção",
-      "situacao": "`rascunho`",
+      "situacao": "`rascunho`; aprovado na revisão, falta propagar",
       "rfs": [
         "RF-ALI-ALIMENTO-010",
         "RF-ALI-ALIMENTO-011",
@@ -9677,7 +9305,7 @@
       "chave": "ART:catalogo-de-nutrientes",
       "tipo": "ART",
       "rotulo": "Artefato ART-NUTRIENTES — Catálogo de nutrientes",
-      "situacao": "`rascunho`",
+      "situacao": "`rascunho`; aprovado na revisão, falta propagar",
       "rfs": [
         "RF-ALI-ALIMENTO-013",
         "RF-ALI-ALIMENTO-014",
@@ -9692,7 +9320,7 @@
       "chave": "ART:catalogo-de-objetivos-nutricionais",
       "tipo": "ART",
       "rotulo": "Artefato ART-OBJETIVOS-NUTRICIONAIS — Catálogo de objetivos nutricionais",
-      "situacao": "`rascunho`",
+      "situacao": "`rascunho`; aprovado na revisão, falta propagar",
       "rfs": [
         "RF-ALI-DIARIO-013",
         "RF-ALI-MACRO-009",
@@ -9707,7 +9335,7 @@
       "chave": "ADR:ADR-0048",
       "tipo": "ADR",
       "rotulo": "ADR-0048 — Leitor de código de barras: no aparelho, sem enviar imagem, e digitação na web",
-      "situacao": "proposto",
+      "situacao": "proposto; aprovado na revisão, falta propagar",
       "rfs": [
         "RF-ALI-ALIMENTO-002",
         "RF-ALI-ALIMENTO-008",
@@ -9720,7 +9348,7 @@
       "chave": "TELA:alimentacao/Restricoes",
       "tipo": "TELA",
       "rotulo": "Tela Restricoes",
-      "situacao": "rascunho",
+      "situacao": "alterada depois da aprovação",
       "rfs": [
         "RF-ALI-RESTRICAO-001",
         "RF-ALI-RESTRICAO-002",
@@ -9730,24 +9358,162 @@
       "detalhes": []
     },
     {
-      "chave": "ART:catalogo-de-categorias-de-alimentos",
-      "tipo": "ART",
-      "rotulo": "Artefato ART-CATEGORIAS-ALIMENTOS — Catálogo de categorias de alimentos",
-      "situacao": "`rascunho`",
+      "chave": "RFCAP:cardapio-semanal",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade cardapio-semanal",
+      "situacao": "não aprovados",
       "rfs": [
-        "RF-ALI-CARDAPIO-007",
+        "RF-ALI-CARDAPIO-002"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "CARDAPIO-002 `rascunho`"
+      ]
+    },
+    {
+      "chave": "RFCAP:catalogo-de-alimentos",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade catalogo-de-alimentos",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-ALI-ALIMENTO-017"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "ALIMENTO-017 `rascunho`"
+      ]
+    },
+    {
+      "chave": "RF:RF-ALI-ALIMENTO-012",
+      "tipo": "RF",
+      "rotulo": "RF-ALI-ALIMENTO-012 — Categoria do alimento",
+      "situacao": "alterado depois da aprovação",
+      "rfs": [
         "RF-ALI-ALIMENTO-012"
       ],
       "ausente": false,
       "detalhes": []
     },
     {
-      "chave": "PQ:ALI-P-33",
-      "tipo": "PQ",
-      "rotulo": "ALI-P-33 — O assistente registra refeições a partir de uma **descrição livre** (\"comi dois ovos e um ",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
+      "chave": "RF:RF-ALI-CARDAPIO-011",
+      "tipo": "RF",
+      "rotulo": "RF-ALI-CARDAPIO-011 — Consultar o cardápio de hoje",
+      "situacao": "alterado depois da aprovação",
+      "rfs": [
+        "RF-ALI-CARDAPIO-011"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RF:RF-ALI-DIARIO-001",
+      "tipo": "RF",
+      "rotulo": "RF-ALI-DIARIO-001 — Ver o diário do dia",
+      "situacao": "alterado depois da aprovação",
+      "rfs": [
+        "RF-ALI-DIARIO-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RF:RF-ALI-DIARIO-003",
+      "tipo": "RF",
+      "rotulo": "RF-ALI-DIARIO-003 — Registrar um alimento numa refeição",
+      "situacao": "alterado depois da aprovação",
+      "rfs": [
+        "RF-ALI-DIARIO-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RF:RF-ALI-DIARIO-005",
+      "tipo": "RF",
+      "rotulo": "RF-ALI-DIARIO-005 — Registrar uma receita da família",
+      "situacao": "alterado depois da aprovação",
+      "rfs": [
+        "RF-ALI-DIARIO-005"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RF:RF-ALI-DIARIO-014",
+      "tipo": "RF",
+      "rotulo": "RF-ALI-DIARIO-014 — Resumo do dia: consumido, restante e por macro",
+      "situacao": "alterado depois da aprovação",
+      "rfs": [
+        "RF-ALI-DIARIO-014"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RF:RF-ALI-MACRO-006",
+      "tipo": "RF",
+      "rotulo": "RF-ALI-MACRO-006 — Adulto vê e edita a meta de outro adulto (sem delegação)",
+      "situacao": "alterado depois da aprovação",
+      "rfs": [
+        "RF-ALI-MACRO-006"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RF:RF-ALI-RECEITA-001",
+      "tipo": "RF",
+      "rotulo": "RF-ALI-RECEITA-001 — Listar e buscar receitas da família",
+      "situacao": "alterado depois da aprovação",
+      "rfs": [
+        "RF-ALI-RECEITA-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RF:RF-ALI-RECEITA-002",
+      "tipo": "RF",
+      "rotulo": "RF-ALI-RECEITA-002 — Ver receita",
+      "situacao": "alterado depois da aprovação",
+      "rfs": [
+        "RF-ALI-RECEITA-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RF:RF-ALI-RECEITA-003",
+      "tipo": "RF",
+      "rotulo": "RF-ALI-RECEITA-003 — Criar receita",
+      "situacao": "alterado depois da aprovação",
+      "rfs": [
+        "RF-ALI-RECEITA-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RF:RF-ALI-RESTRICAO-004",
+      "tipo": "RF",
+      "rotulo": "RF-ALI-RESTRICAO-004 — Cardápio respeita as restrições de quem come",
+      "situacao": "alterado depois da aprovação",
+      "rfs": [
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "ART:catalogo-de-categorias-de-alimentos",
+      "tipo": "ART",
+      "rotulo": "Artefato ART-CATEGORIAS-ALIMENTOS — Catálogo de categorias de alimentos",
+      "situacao": "`rascunho`; aprovado na revisão, falta propagar",
+      "rfs": [
+        "RF-ALI-ALIMENTO-012"
+      ],
+      "ausente": false,
+      "detalhes": []
     }
   ],
   "por_tipo": {
@@ -9757,24 +9523,26 @@
       "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 0,
+      "invalidado": 1
     },
     "PQ": {
       "total": 36,
-      "aprovado": 10,
-      "em_revisao": 26,
+      "aprovado": 11,
+      "em_revisao": 25,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
+      "rev_aprovado": 1,
       "invalidado": 25
     },
     "RF": {
-      "total": 72,
-      "aprovado": 0,
-      "em_revisao": 2,
-      "rascunho": 70,
+      "total": 71,
+      "aprovado": 58,
+      "em_revisao": 11,
+      "rascunho": 2,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 58,
+      "invalidado": 11
     },
     "CAP": {
       "total": 6,
@@ -9782,70 +9550,68 @@
       "em_revisao": 6,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 0,
+      "invalidado": 6
     },
     "ART": {
       "total": 7,
-      "aprovado": 2,
-      "em_revisao": 5,
+      "aprovado": 7,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 2
+      "rev_aprovado": 7
     },
     "TELA": {
       "total": 7,
       "aprovado": 0,
-      "em_revisao": 0,
-      "rascunho": 7,
+      "em_revisao": 3,
+      "rascunho": 4,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 0,
+      "invalidado": 3
     },
     "FLUXO": {
       "total": 3,
       "aprovado": 0,
-      "em_revisao": 0,
-      "rascunho": 3,
+      "em_revisao": 1,
+      "rascunho": 2,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 2,
+      "invalidado": 1
     },
     "COMP": {
-      "total": 27,
-      "aprovado": 20,
-      "em_revisao": 1,
-      "rascunho": 6,
+      "total": 28,
+      "aprovado": 21,
+      "em_revisao": 2,
+      "rascunho": 5,
       "rejeitado": 0,
-      "rev_aprovado": 20,
-      "invalidado": 1
+      "rev_aprovado": 25,
+      "invalidado": 2
     },
     "ADR": {
       "total": 13,
       "aprovado": 7,
       "em_revisao": 6,
       "rascunho": 0,
-      "rejeitado": 1,
-      "rev_aprovado": 6
+      "rejeitado": 2,
+      "rev_aprovado": 9,
+      "invalidado": 1
     }
   },
   "falhas_por_check": {
-    "Requisito aprovado": 72,
-    "ADRs aprovados": 72,
-    "Telas aprovadas": 68,
-    "Artefatos anexos aprovados": 24,
-    "Componentes aprovados": 52
+    "ADRs aprovados": 71,
+    "Telas aprovadas": 66,
+    "Requisito aprovado": 13,
+    "Componentes aprovados": 51,
+    "Artefatos anexos aprovados": 23
   },
-  "pqs_abertas": [
-    {
-      "id": "ALI-P-33",
-      "titulo": "O assistente registra refeições a partir de uma **descrição livre** (\"comi dois ovos e um pão\")?",
-      "sugestao": "**Adiado em 2026-12-12 (revisão r01 do módulo 02, `ADI-013`):** o requisito fica no módulo do assistente e é decidido quando ele for desenvolvido. _Sugestão anterior:_ Sim (`RF-IA-REGISTRO-001`): mapeia para alimentos do catálogo, mostra um cartão para confirmar, nunca inventa valores (PQ-282)"
-    }
-  ],
+  "pqs_abertas": [],
   "adiadas": [
     {
       "id": "ADI-001",
       "item": "ADR-0024: provedor de LLM (Amazon Bedrock proposto)",
       "falta": "Provedor e modelos do assistente; residência da inferência (hoje: região primária `us-east-1`, PQ-053); relação com a PoC do AgentCore. As metas de custo do LLM já foram aceitas (PQ-038: US$ 1/família/mês, teto US$ 3)",
-      "estado": "adiado (2026-12-07; reafirmado em 2026-12-12, revisão r01 do 02)",
+      "estado": "adiado (2026-12-07; reafirmado em 2026-12-12, revisões r01 e r02 do 02; na r02, o que dependia de LLM saiu do módulo 02)",
       "retomar": "`IMPL:api-agente`"
     },
     {
@@ -9892,9 +9658,9 @@
       "tipo": "MOD",
       "id": "MOD-ALI",
       "titulo": "02-alimentacao",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": false
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
     },
     {
       "chave": "PQ:ALI-P-02",
@@ -10140,15 +9906,6 @@
       "invalida_aprovacao": true
     },
     {
-      "chave": "PQ:ALI-P-33",
-      "tipo": "PQ",
-      "id": "ALI-P-33",
-      "titulo": "O assistente registra refeições a partir de uma **descrição livre** (\"comi dois ovos e um pão\")?",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": false
-    },
-    {
       "chave": "PQ:ALI-P-34",
       "tipo": "PQ",
       "id": "ALI-P-34",
@@ -10176,12 +9933,255 @@
       "invalida_aprovacao": false
     },
     {
-      "chave": "COMP:Fab",
-      "tipo": "COMP",
-      "id": "Fab",
-      "titulo": "Fab",
+      "chave": "RF:RF-ALI-CARDAPIO-002",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-002",
+      "titulo": "Gerar o cardápio da semana",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "RF:RF-ALI-CARDAPIO-011",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-011",
+      "titulo": "Consultar o cardápio de hoje",
       "decisao": "aprovado",
-      "rodada": "2026-12-07-r01",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "CAP:cardapio-semanal",
+      "tipo": "CAP",
+      "id": "CAP-ALI-CARDAPIO",
+      "titulo": "cardapio-semanal",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "RF:RF-ALI-ALIMENTO-012",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-012",
+      "titulo": "Categoria do alimento",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "CAP:catalogo-de-alimentos",
+      "tipo": "CAP",
+      "id": "CAP-ALI-ALIMENTO",
+      "titulo": "catalogo-de-alimentos",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "RF:RF-ALI-RECEITA-001",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-001",
+      "titulo": "Listar e buscar receitas da família",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "RF:RF-ALI-RECEITA-002",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-002",
+      "titulo": "Ver receita",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "RF:RF-ALI-RECEITA-003",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-003",
+      "titulo": "Criar receita",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "CAP:catalogo-de-receitas",
+      "tipo": "CAP",
+      "id": "CAP-ALI-RECEITA",
+      "titulo": "catalogo-de-receitas",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "RF:RF-ALI-DIARIO-001",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-001",
+      "titulo": "Ver o diário do dia",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "RF:RF-ALI-DIARIO-003",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-003",
+      "titulo": "Registrar um alimento numa refeição",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "RF:RF-ALI-DIARIO-005",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-005",
+      "titulo": "Registrar uma receita da família",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "RF:RF-ALI-DIARIO-014",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-014",
+      "titulo": "Resumo do dia: consumido, restante e por macro",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "CAP:diario-alimentar",
+      "tipo": "CAP",
+      "id": "CAP-ALI-DIARIO",
+      "titulo": "diario-alimentar",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "RF:RF-ALI-MACRO-006",
+      "tipo": "RF",
+      "id": "RF-ALI-MACRO-006",
+      "titulo": "Adulto vê e edita a meta de outro adulto (sem delegação)",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "CAP:macros-por-membro",
+      "tipo": "CAP",
+      "id": "CAP-ALI-MACRO",
+      "titulo": "macros-por-membro",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "RF:RF-ALI-RESTRICAO-004",
+      "tipo": "RF",
+      "id": "RF-ALI-RESTRICAO-004",
+      "titulo": "Cardápio respeita as restrições de quem come",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "CAP:preferencias-e-restricoes",
+      "tipo": "CAP",
+      "id": "CAP-ALI-RESTRICAO",
+      "titulo": "preferencias-e-restricoes",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "TELA:alimentacao/AdicionarAlimento",
+      "tipo": "TELA",
+      "id": "alimentacao/AdicionarAlimento",
+      "titulo": "Adicionar alimento",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "TELA:alimentacao/Alimentos",
+      "tipo": "TELA",
+      "id": "alimentacao/Alimentos",
+      "titulo": "Alimentos",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "TELA:alimentacao/Cardapio",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "TELA:alimentacao/Diario",
+      "tipo": "TELA",
+      "id": "alimentacao/Diario",
+      "titulo": "Diário",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "TELA:alimentacao/MetaNutricional",
+      "tipo": "TELA",
+      "id": "alimentacao/MetaNutricional",
+      "titulo": "Meta nutricional",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "TELA:alimentacao/Receitas",
+      "tipo": "TELA",
+      "id": "alimentacao/Receitas",
+      "titulo": "Receitas",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "TELA:alimentacao/Restricoes",
+      "tipo": "TELA",
+      "id": "alimentacao/Restricoes",
+      "titulo": "Dieta e alergias",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "FLUXO:alimentacao/02-planejar-a-semana",
+      "tipo": "FLUXO",
+      "id": "alimentacao/02-planejar-a-semana",
+      "titulo": "Fluxo 02. Planejar a semana da família",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "COMP:EnergySummary",
+      "tipo": "COMP",
+      "id": "EnergySummary",
+      "titulo": "EnergySummary",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "COMP:FoodItem",
+      "tipo": "COMP",
+      "id": "FoodItem",
+      "titulo": "FoodItem",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
       "invalida_aprovacao": true
     },
     {
@@ -10189,12 +10189,55 @@
       "tipo": "ADR",
       "id": "ADR-0046",
       "titulo": "Catálogo base de alimentos: cópia própria e versionada, USDA FoodData Central e Open Food Facts (banco separado sob ODbL)",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": false
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r02",
+      "invalida_aprovacao": true
     }
   ],
-  "telas_a_atualizar": [],
+  "telas_a_atualizar": [
+    {
+      "chave": "FLUXO:alimentacao/01-registrar-no-diario",
+      "tipo": "FLUXO",
+      "id": "alimentacao/01-registrar-no-diario",
+      "rf": "RF-ALI-DIARIO-001",
+      "motivo": "RF alterado depois da aprovação da tela (527cde98 → f7efca01)"
+    },
+    {
+      "chave": "FLUXO:alimentacao/01-registrar-no-diario",
+      "tipo": "FLUXO",
+      "id": "alimentacao/01-registrar-no-diario",
+      "rf": "RF-ALI-DIARIO-003",
+      "motivo": "RF alterado depois da aprovação da tela (12cfd262 → 81ebf5e0)"
+    },
+    {
+      "chave": "FLUXO:alimentacao/01-registrar-no-diario",
+      "tipo": "FLUXO",
+      "id": "alimentacao/01-registrar-no-diario",
+      "rf": "RF-ALI-DIARIO-005",
+      "motivo": "RF alterado depois da aprovação da tela (ee3ae192 → ad1cad88)"
+    },
+    {
+      "chave": "FLUXO:alimentacao/01-registrar-no-diario",
+      "tipo": "FLUXO",
+      "id": "alimentacao/01-registrar-no-diario",
+      "rf": "RF-ALI-DIARIO-014",
+      "motivo": "RF alterado depois da aprovação da tela (999125e5 → a6c42658)"
+    },
+    {
+      "chave": "FLUXO:alimentacao/03-meta-restricoes-e-catalogo",
+      "tipo": "FLUXO",
+      "id": "alimentacao/03-meta-restricoes-e-catalogo",
+      "rf": "RF-ALI-ALIMENTO-012",
+      "motivo": "RF alterado depois da aprovação da tela (c9f03b93 → c153318f)"
+    },
+    {
+      "chave": "FLUXO:alimentacao/03-meta-restricoes-e-catalogo",
+      "tipo": "FLUXO",
+      "id": "alimentacao/03-meta-restricoes-e-catalogo",
+      "rf": "RF-ALI-MACRO-006",
+      "motivo": "RF alterado depois da aprovação da tela (3eec5418 → 7d678c32)"
+    }
+  ],
   "resolvidos": {
     "PQ:ALI-P-01": "decidida (registrada no módulo)",
     "PQ:ALI-P-02": "decidida (registrada no módulo)",
@@ -10228,11 +10271,77 @@
     "PQ:ALI-P-30": "decidida (registrada no módulo)",
     "PQ:ALI-P-31": "decidida (registrada no módulo)",
     "PQ:ALI-P-32": "decidida (registrada no módulo)",
+    "PQ:ALI-P-33": "sugestão aprovada na rodada 2026-12-12-r02; falta registrar como decidida no módulo",
     "PQ:ALI-P-34": "decidida (registrada no módulo)",
     "PQ:ALI-P-35": "decidida (registrada no módulo)",
     "PQ:ALI-P-36": "decidida (registrada no módulo)",
+    "RF:RF-ALI-CARDAPIO-001": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-CARDAPIO-003": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-CARDAPIO-004": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-CARDAPIO-005": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-CARDAPIO-006": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-CARDAPIO-008": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-CARDAPIO-009": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-CARDAPIO-010": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-CARDAPIO-012": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-ALIMENTO-001": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-ALIMENTO-002": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-ALIMENTO-003": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-ALIMENTO-004": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-ALIMENTO-005": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-ALIMENTO-006": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-ALIMENTO-007": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-ALIMENTO-008": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-ALIMENTO-009": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-ALIMENTO-010": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-ALIMENTO-011": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-ALIMENTO-013": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-ALIMENTO-014": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-ALIMENTO-015": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-ALIMENTO-016": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-RECEITA-004": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-RECEITA-005": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-RECEITA-006": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-RECEITA-008": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-RECEITA-009": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-DIARIO-002": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-DIARIO-004": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-DIARIO-006": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-DIARIO-007": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-DIARIO-008": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-DIARIO-009": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-DIARIO-010": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-DIARIO-011": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-DIARIO-012": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-DIARIO-013": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-DIARIO-015": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-DIARIO-016": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-DIARIO-017": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-MACRO-001": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-MACRO-002": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-MACRO-003": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-MACRO-004": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-MACRO-005": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-MACRO-007": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-MACRO-008": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-MACRO-009": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-MACRO-010": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-MACRO-011": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-MACRO-012": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-RESTRICAO-001": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-RESTRICAO-002": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-RESTRICAO-003": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-RESTRICAO-005": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "RF:RF-ALI-RESTRICAO-006": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "ART:catalogo-de-categorias-de-alimentos": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
     "ART:catalogo-de-medidas": "aprovado na rodada 2026-12-10-r03 de 03-saude-e-exercicios",
+    "ART:catalogo-de-medidas-de-porcao": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "ART:catalogo-de-nutrientes": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "ART:catalogo-de-objetivos-nutricionais": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "ART:catalogo-de-restricoes-alimentares": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
     "ART:catalogo-de-textos": "aprovado na rodada 2026-12-11-r08 de 01-identidade-e-familia",
+    "FLUXO:alimentacao/01-registrar-no-diario": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "FLUXO:alimentacao/03-meta-restricoes-e-catalogo": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
     "COMP:ActionDock": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Avatar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
@@ -10242,12 +10351,17 @@
     "COMP:Checkbox": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Chip": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:EmptyState": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "COMP:Fab": "aprovado na rodada 2026-12-12-r02",
     "COMP:Field": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
     "COMP:IconButton": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:ListItem": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:MacroSplit": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
     "COMP:MealCard": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:MealLog": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
     "COMP:NavigationRail": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "COMP:NutritionFacts": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
     "COMP:ProgressBar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:ScannerFrame": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
     "COMP:SegmentedControl": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
     "COMP:Sheet": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
     "COMP:Snackbar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
@@ -10259,6 +10373,9 @@
     "ADR:ADR-0018": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios",
     "ADR:ADR-0019": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
     "ADR:ADR-0020": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
-    "ADR:ADR-0042": "aprovado na rodada 2026-12-11-r04 de 00-compartilhado"
+    "ADR:ADR-0042": "aprovado na rodada 2026-12-11-r04 de 00-compartilhado",
+    "ADR:ADR-0048": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "ADR:ADR-0049": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
+    "ADR:ADR-0050": "aprovado na rodada 2026-12-12-r02; falta propagar o status"
   }
 }

@@ -10,15 +10,15 @@ atualizado: 2026-12-12
 
 ### RF-ALI-RECEITA-001 — Listar e buscar receitas da família
 
-**Como** membro, **quero** ver as receitas da família e filtrá-las por categoria ou nome, **para** achar o que cozinhar.
+**Como** membro, **quero** ver as receitas da família e filtrá-las por refeição ou nome, **para** achar o que cozinhar.
 
-- Origem: protótipo `Receitas.dc.html` (campo "Buscar receita", chips Todas / Café da manhã / Almoço e jantar / Lanche). Regras: `RN-ALI-RECEITA-008`. Fluxo: `FL-ALI-RECEITA-01`.
+- Origem: protótipo `Receitas.dc.html` (campo "Buscar receita", chips Todas / Café da manhã / Almoço e jantar / Lanches). Regras: `RN-ALI-RECEITA-008`. Fluxo: `FL-ALI-RECEITA-01`.
 
 ```gherkin
 Cenário: Lista com filtro
   Dado que a família tem 6 receitas, 2 de "Café da manhã"
   Quando o usuário toca no chip "Café da manhã"
-  Então vê só as 2 receitas, cada uma com categoria, tempo, porções e "420 kcal · P 28 g · C 32 g · G 20 g" por porção
+  Então vê só as 2 receitas, cada uma com as refeições em que se aplica, tempo, porções e "420 kcal · P 28 g · C 32 g · G 20 g" por porção
 
 Cenário: Busca por nome
   Quando o usuário digita "frango"
@@ -38,7 +38,7 @@ Cenário: Catálogo vazio
 ```gherkin
 Cenário: Detalhe
   Dado que o usuário abre "Frango grelhado, arroz e feijão"
-  Então vê categoria, tempo de preparo, porções, a lista de ingredientes com quantidades e o modo de preparo
+  Então vê as refeições em que se aplica, tempo de preparo, porções, a lista de ingredientes com quantidades e o modo de preparo
   E vê calorias e macros por porção (RF-ALI-RECEITA-006)
 
 Cenário: Dependente com conta vinculada
@@ -53,7 +53,8 @@ Cenário: Dependente com conta vinculada
 
 ```gherkin
 Cenário: Receita válida
-  Dado que o usuário preencheu nome "Panqueca de banana e aveia", categoria "Café da manhã", tempo 20 min, 3 porções
+  Dado que o usuário preencheu nome "Panqueca de banana e aveia", tempo 20 min, 3 porções
+  E marcou as refeições "Café da manhã" e "Lanches"
   E adicionou ingredientes escolhidos nos catálogos (ex.: "Banana", 240 g)
   Quando toca em "Salvar"
   Então a receita é criada no catálogo da família
@@ -62,6 +63,16 @@ Cenário: Receita válida
 Cenário: Sem ingredientes
   Quando o usuário tenta salvar sem nenhum ingrediente
   Então o app recusa e pede ao menos um ingrediente
+
+Cenário: Sem refeição marcada
+  Quando o usuário tenta salvar sem marcar nenhuma refeição
+  Então o app pede "Marque ao menos uma refeição" (RN-ALI-RECEITA-002)
+
+Cenário: Receita em mais de uma refeição
+  Dado que "Frango ao curry com arroz" se aplica a "Almoço e jantar"
+  E "Panqueca de banana e aveia" se aplica a "Café da manhã" e "Lanches"
+  Quando o cardápio é gerado
+  Então a panqueca pode entrar no café da manhã, no lanche da tarde ou no lanche da noite, e o curry só no almoço e no jantar (RN-ALI-CARDAPIO-003)
 
 Cenário: Ingrediente inexistente
   Dado que o ingrediente desejado não está nos catálogos
@@ -123,26 +134,6 @@ Cenário: Cálculo
 
 Cenário: Sem digitação manual
   Então o app não oferece campo para digitar os macros da receita
-```
-
-### RF-ALI-RECEITA-007 — Foto da receita
-
-**Como** membro adulto, **quero** pôr uma foto na receita, **para** reconhecer o prato na lista e no cardápio.
-
-- Origem: referência Lifesum ("Photo of meal" ao editar a refeição). Regras: `RN-ALI-RECEITA-009`.
-
-```gherkin
-Cenário: Adicionar foto
-  Quando "Marina" edita "Strogonoff leve de frango" e escolhe uma foto da galeria
-  Então a foto aparece na receita, na lista de receitas e nas refeições do cardápio
-
-Cenário: Tirar foto
-  Quando "Marina" toca em "Tirar foto"
-  Então o app abre a câmera e usa a foto tirada
-
-Cenário: Sem permissão
-  Quando o sistema nega acesso à câmera e à galeria
-  Então a receita fica sem foto e o app explica como permitir
 ```
 
 ### RF-ALI-RECEITA-008 — Ingrediente numa medida do alimento

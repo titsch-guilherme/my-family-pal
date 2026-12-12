@@ -38,7 +38,7 @@ Cenário: Geração
   Dado que a família tem receitas elegíveis e três membros com meta
   Quando o usuário escolhe "Gerar cardápio" para a semana de 7 a 13 de dezembro
   Então o app cria um cardápio em estado Rascunho
-  E usa somente receitas do catálogo da família, em refeições compatíveis com a categoria
+  E usa somente receitas do catálogo da família, em refeições em que cada receita se aplica
   E define as porções de cada membro com meta para aproximar as metas
   E mostra a cobertura de cada membro (RF-ALI-CARDAPIO-003)
 
@@ -134,26 +134,6 @@ Cenário: Cancelar
   Então o cardápio atual permanece
 ```
 
-### RF-ALI-CARDAPIO-007 — Gerar com preferências pontuais
-
-**Como** membro adulto, **quero** pedir o cardápio com condições da semana (sem peixe, jantar de quarta mais leve), **para** que o plano reflita o que preciso agora.
-
-- Origem: protótipo `Assistente.dc.html` ("Monta o cardápio da semana que vem, sem peixe e com o jantar de quarta mais leve."); (decidido em 2026-12-12, ALI-P-06). Regras: `RN-ALI-CARDAPIO-008`.
-
-```gherkin
-Cenário: Excluir um ingrediente
-  Quando o usuário gera o cardápio pedindo "sem peixe"
-  Então nenhuma receita que tenha ingrediente do grupo "peixe" entra no cardápio
-
-Cenário: Fixar uma receita
-  Quando o usuário pede "quarta à noite: sopa de legumes"
-  Então essa refeição usa a receita pedida e o restante é planejado em volta
-
-Cenário: Preferência que não pode ser atendida
-  Quando as condições eliminam todas as receitas de um tipo de refeição
-  Então o app gera o que for possível e avisa o que ficou de fora (RF-ALI-CARDAPIO-009)
-```
-
 ### RF-ALI-CARDAPIO-008 — Navegar entre semanas e consultar semanas passadas
 
 **Como** membro, **quero** ver outras semanas, **para** planejar adiante e consultar o que foi servido.
@@ -234,7 +214,7 @@ Cenário: Replicar a semana passada
 ```gherkin
 Cenário: Hoje
   Dado que há cardápio para a semana atual
-  Quando o usuário abre "hoje" ou pergunta ao assistente "o que tem para o jantar?"
+  Quando o usuário abre "hoje"
   Então vê a receita do jantar de hoje e as porções dele (se tiver meta)
 
 Cenário: Cardápio em rascunho

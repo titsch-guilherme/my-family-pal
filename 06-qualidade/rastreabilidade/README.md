@@ -197,6 +197,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | and, ios, web, ali, agente | QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | NI |
 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | and, ios, web, ali, agente | QRY-GetFood, QRY-SearchFoods | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | NI |
 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | and, ios, web, ali, agente | CMD-CreateFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | NI |
+| RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos (carga única) | ali | — | RNF-CQRS-DESEMP-001 | ADR-0046, ADR-0047 | — | NI |
 
 #### Catálogo de receitas (`catalogo-de-receitas`)
 
@@ -208,7 +209,6 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-RECEITA-004 | Editar receita | and, ios, web, ali, agente | CMD-UpdateRecipe, EVT-RecipeUpdated | RNF-CQRS-SEG-001, RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas | NI |
 | RF-ALI-RECEITA-005 | Excluir receita | and, ios, web, ali, agente | CMD-DeleteRecipe, EVT-RecipeDeleted | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-007 | ADR-0017, ADR-0047 | R1 Receitas | NI |
 | RF-ALI-RECEITA-006 | Macros calculados da receita | ali | QRY-GetRecipe | RNF-CQRS-CONS-001 | ADR-0020, ADR-0047 | — | NI |
-| RF-ALI-RECEITA-007 | Foto da receita | and, ios, web, ali, agente | CMD-CreateRecipe, CMD-UpdateRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas | NI |
 | RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | and, ios, web, ali, agente | CMD-CreateRecipe, CMD-UpdateRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas | NI |
 | RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | and, ios, web, ali, agente | QRY-GetRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas | NI |
 
@@ -239,7 +239,6 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-CARDAPIO-004 | Ajustar uma refeição | and, ios, web, ali, agente | CMD-UpdateMenuMeal, EVT-WeeklyMenuUpdated | RNF-CQRS-DESEMP-002, RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 Cardapio | NI |
 | RF-ALI-CARDAPIO-005 | Aprovar o cardápio | and, ios, web, ali, agente | CMD-ApproveWeeklyMenu, EVT-WeeklyMenuApproved | RNF-CQRS-DISP-001 | ADR-0018, ADR-0019, ADR-0050 | R1 Cardapio | NI |
 | RF-ALI-CARDAPIO-006 | Gerar de novo, substituindo o cardápio existente | and, ios, web, ali, agente | CMD-GenerateWeeklyMenu, EVT-WeeklyMenuGenerated | RNF-DESEMP-008, RNF-AGENTE-SEG-002 | ADR-0017, ADR-0050 | R1 Cardapio | NI |
-| RF-ALI-CARDAPIO-007 | Gerar com preferências pontuais | and, ios, web, ali, agente | CMD-GenerateWeeklyMenu | RNF-DESEMP-008 | ADR-0017, ADR-0050 | R1 Cardapio | NI |
 | RF-ALI-CARDAPIO-008 | Navegar entre semanas e consultar semanas passadas | and, ios, web, ali, agente | QRY-GetWeeklyMenu | RNF-CQRS-DESEMP-001 | ADR-0020, ADR-0050 | R1 Cardapio | NI |
 | RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | and, ios, web, ali, agente | CMD-GenerateWeeklyMenu | RNF-USAB-011 | ADR-0017, ADR-0018, ADR-0050 | R1 Cardapio | NI |
 | RF-ALI-CARDAPIO-010 | Replicar (duplicar) uma refeição | and, ios, web, ali, agente | CMD-DuplicateMeal, CMD-UpdateMenuMeal, EVT-WeeklyMenuUpdated | RNF-CQRS-SEG-001 | ADR-0018, ADR-0050 | R1 Cardapio | NI |

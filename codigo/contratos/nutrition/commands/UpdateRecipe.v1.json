@@ -13,7 +13,6 @@
     ],
     "requirements": [
       "RF-ALI-RECEITA-004",
-      "RF-ALI-RECEITA-007",
       "RF-ALI-RECEITA-008"
     ]
   },
@@ -64,7 +63,8 @@
         "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
       },
       "minItems": 1,
-      "maxItems": 5
+      "maxItems": 5,
+      "description": "Refeições em que a receita se aplica (RN-ALI-RECEITA-002): a interface agrupa em Café da manhã (breakfast), Almoço e jantar (lunch, dinner) e Lanches (afternoon_snack, late_snack)."
     },
     "ingredients": {
       "type": "array",
@@ -104,19 +104,6 @@
     "instructions": {
       "type": "string",
       "maxLength": 5000
-    },
-    "photoUploadId": {
-      "oneOf": [
-        {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 64,
-          "description": "Identificador opaco (ULID)."
-        },
-        {
-          "type": "null"
-        }
-      ]
     }
   },
   "required": [

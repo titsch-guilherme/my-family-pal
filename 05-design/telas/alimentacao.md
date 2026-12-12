@@ -28,8 +28,8 @@ Abra `http://localhost:8000/telas/1-rascunho/alimentacao/Diario/Diario.dc.html`.
 | 1 | [Diario](1-rascunho/alimentacao/Diario/README.md) | Resumo do dia, refeições com faixa e situação, Comi o planejado, detalhe da refeição, editar, remover, copiar, outros dias, nutrientes, outro adulto, dependente, sem conexão | 17 | RF-ALI-DIARIO-001, -002, -006, -008, -010 a -016; RF-ALI-RESTRICAO-005 |
 | 2 | [AdicionarAlimento](1-rascunho/alimentacao/AdicionarAlimento/README.md) | Busca com consumo do dia, recentes, favoritos, escolhidos, detalhe com Quanto?, líquido, receita, aviso de restrição, leitor e código não encontrado, calorias rápidas | 15 | RF-ALI-DIARIO-003, -004, -005, -007, -009, -017; RF-ALI-ALIMENTO-001, -002, -003, -008, -010, -011, -013 a -015; RF-ALI-RESTRICAO-005 |
 | 3 | [Alimentos](1-rascunho/alimentacao/Alimentos/README.md) | Catálogo da família e base, categorias, detalhe base (só leitura) e da família, cadastrar por 100 g ou porção do rótulo, medidas, alérgenos, excluir | 11 | RF-ALI-ALIMENTO-001, -003 a -007, -009 a -016; RF-ALI-RESTRICAO-006 |
-| 4 | [Receitas](1-rascunho/alimentacao/Receitas/README.md) | Lista com aviso de restrição, detalhe com valores por ingrediente e nutrientes por porção, criar com foto, ingrediente na medida, editar, excluir | 9 | RF-ALI-RECEITA-001 a -005, -007 a -009; RF-ALI-RESTRICAO-005 |
-| 5 | [Cardapio](1-rascunho/alimentacao/Cardapio/README.md) | Semana com cobertura das metas, gerar com pedidos, rascunho, avisos, aprovar, ajustar refeição, repetir refeição e semana, semana passada, hoje | 13 | RF-ALI-CARDAPIO-001 a -012; RF-ALI-RESTRICAO-004; RF-ALI-MACRO-007 |
+| 4 | [Receitas](1-rascunho/alimentacao/Receitas/README.md) | Lista com aviso de restrição, detalhe com valores por ingrediente e nutrientes por porção, criar com as refeições em que se aplica, ingrediente na medida, editar, excluir | 9 | RF-ALI-RECEITA-001 a -005, -007 a -009; RF-ALI-RESTRICAO-005 |
+| 5 | [Cardapio](1-rascunho/alimentacao/Cardapio/README.md) | Semana com cobertura das metas, gerar, rascunho, avisos, aprovar, ajustar refeição, repetir refeição e semana, semana passada, hoje | 13 | RF-ALI-CARDAPIO-001 a -006, -008 a -012; RF-ALI-RESTRICAO-004; RF-ALI-MACRO-007 |
 | 6 | [MetaNutricional](1-rascunho/alimentacao/MetaNutricional/README.md) | Meta em gramas ou calorias e %, restaurar padrão, sugerida pelo objetivo de peso, meta antiga, dependente, outro adulto, histórico, remover | 10 | RF-ALI-MACRO-001 a -012 |
 | 7 | [Restricoes](1-rascunho/alimentacao/Restricoes/README.md) | Dieta, alergias e intolerâncias do catálogo, dependente | 5 | RF-ALI-RESTRICAO-001 a -003 |
 
@@ -56,7 +56,7 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 - **Família em primeiro plano.** Chips de membro no diário, na meta e nas restrições; o cardápio é um só, com as porções de cada um e a cobertura por pessoa; avisos de restrição dizem de quem é a restrição.
 - **Registrar rápido.** Fab "Adicionar" com a refeição da hora marcada, recentes primeiro, vários itens de uma vez, "Comi o planejado" e calorias rápidas.
 - **Números legíveis.** Fraunces nos números grandes; `tabular-nums` em kcal e gramas; unidade sempre escrita; medidas caseiras ("1 colher de sopa · 15 g").
-- **Sem imagens de comida.** Receitas mostram o espaço da foto da família; listas não têm ilustrações de alimentos.
+- **Sem imagens de comida.** Receitas não têm foto na primeira implementação (`BL-ALI-RECEITA-01`); listas não têm ilustrações de alimentos.
 
 ## Diferenças de propósito em relação à referência
 

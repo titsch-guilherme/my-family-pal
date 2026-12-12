@@ -42,6 +42,12 @@ Membro adulto (o próprio diário e, pela regra de adultos, o de outro adulto (d
 | RF-ALI-DIARIO-016 | Detalhe da refeição registrada | referência Lifesum (detalhe da refeição) | rascunho |
 | RF-ALI-DIARIO-017 | Adicionar vários alimentos de uma vez | referência Lifesum (itens escolhidos) | rascunho |
 
+## Backlog
+
+| ID | Item | Origem |
+|---|---|---|
+| BL-ALI-DIARIO-01 | **Acompanhamento de suplementação:** registrar e acompanhar suplementos por membro (creatina, fibra solúvel, ômega 3, vitamina D, multivitamínico e outros), com dose e horário. Fora do escopo atual. | pedido do responsável em 2026-12-12 |
+
 ## Documentos
 
 - [Histórias de usuário](historias-de-usuario/README.md)

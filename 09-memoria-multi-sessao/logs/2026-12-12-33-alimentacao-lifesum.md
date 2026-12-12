@@ -43,6 +43,10 @@ A branch recebeu a main com o PR 44: `divergencias.md` resolvido mantendo as dua
 
 O responsável decidiu 34 itens da r01 (25 aprovados, 9 rejeitados com resposta), registrados sem `--propagar`; ata em `08-governanca/atas-e-decisoes/2026-12-12-revisao-r01-alimentacao.md`. Retrabalho: qualquer adulto gerencia os dependentes (módulos 01 e 03 em `DIV-015`); meta sugerida com ritmo de 0,5% a 1% do peso por semana e gasto em repouso informado ou calculado; meta única na semana e gasto extra por atividade no backlog (`BL-ALI-MACRO-01`); diário mostra o planejado e o consumo estimado nos dias futuros; offline só leitura (ADR-0049 rejeitado); Open Food Facts como banco separado sob ODbL (ADR-0046) e área de licenças no backlog (`BL-IDF-LIC-01`); registro por descrição livre adiado (`ADI-013`). Auditoria: só faltam aprovações. Rodada r02 gerada (110 itens) e artefato republicado.
 
+## Decisões da rodada r02 e rodada r03
+
+O responsável decidiu os 108 itens da r02 (101 aprovados, 7 rejeitados), registrados sem `--propagar`; ata em `08-governanca/atas-e-decisoes/2026-12-12-revisao-r02-alimentacao.md`. Retrabalho: o que depende de LLM saiu do módulo (uso via assistente das seis capacidades, `FL-ALI-CARDAPIO-03`, pedidos pontuais `BL-ALI-CARDAPIO-01`, foto da receita `BL-ALI-RECEITA-01`); receita com as refeições em que se aplica no lugar da categoria; receitas na busca do diário e "Cadastrar" perguntando alimento ou receita; novo componente EnergySummaryCompact; "Acima" e "+n kcal" no resumo; campos de porção sem unidade dentro; `RF-ALI-ALIMENTO-017` (carga única do catálogo inicial, ADR-0046); suplementação no backlog (`BL-ALI-DIARIO-01`). O feedback de `RF-ALI-CARDAPIO-002` veio cortado. Rodada r03 gerada (33 itens) e artefato republicado.
+
 ## Pendências
 
 - Revisão r01 do módulo 02 pelo responsável; registrar `decisoes.json` e propagar.

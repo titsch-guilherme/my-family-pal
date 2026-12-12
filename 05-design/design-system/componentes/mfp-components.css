@@ -1152,13 +1152,23 @@ a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { backg
   .mfp-energy-summary__macro { padding: 8px; }
   .mfp-energy-summary__macro dd { font-size: 13px; }
 }
-.mfp-energy-summary--compact { padding: var(--mfp-space-4); background: var(--mfp-bg-surface); border: 1px solid var(--mfp-border-default); color: var(--mfp-text-primary); }
-.mfp-energy-summary--compact .mfp-energy-summary__macro { background: var(--mfp-bg-subtle); }
-.mfp-energy-summary--compact { gap: var(--mfp-space-3); }
-.mfp-energy-summary--compact .mfp-energy-summary__ring { width: 96px; }
-.mfp-energy-summary--compact .mfp-energy-summary__ring::before { inset: 9px; background: var(--mfp-bg-surface); }
-.mfp-energy-summary--compact .mfp-energy-summary__value { font-size: 22px; }
-.mfp-energy-summary--compact .mfp-energy-summary__label { font-size: 10px; }
+
+/* EnergySummaryCompact: faixa de uma linha no topo de "Adicionar alimento" */
+.mfp-energy-summary-compact { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(88px, 34%); align-items: center; gap: var(--mfp-space-3); padding: 10px var(--mfp-space-3); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); color: var(--mfp-text-primary); }
+.mfp-energy-summary-compact__ring { --_v: var(--mfp-energy-value, 0); position: relative; width: 44px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--mfp-action-primary-bg) calc(var(--_v) * 1turn), var(--mfp-progress-track) 0); }
+.mfp-energy-summary-compact__ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--mfp-bg-surface); }
+.mfp-energy-summary-compact__text { min-width: 0; }
+.mfp-energy-summary-compact__main { margin: 0; font: 500 14px/1.3 var(--mfp-font-sans); }
+.mfp-energy-summary-compact__main strong { font: 600 20px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+.mfp-energy-summary-compact__sub { margin: 2px 0 0; font: 400 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); font-variant-numeric: tabular-nums; }
+.mfp-energy-summary-compact__macros { display: grid; gap: 5px; }
+.mfp-energy-summary-compact__macro { display: grid; grid-template-columns: 10px 1fr; align-items: center; gap: 6px; font: 600 10px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-energy-summary-compact__bar { height: 5px; border-radius: var(--mfp-radius-full); background: var(--mfp-progress-track); overflow: hidden; }
+.mfp-energy-summary-compact__bar > span { display: block; height: 100%; width: var(--mfp-macro-value, 0%); background: var(--_c); border-radius: inherit; }
+.mfp-energy-summary-compact__macro--carboidrato { --_c: var(--mfp-macro-carboidrato); }
+.mfp-energy-summary-compact__macro--proteina { --_c: var(--mfp-macro-proteina); }
+.mfp-energy-summary-compact__macro--gordura { --_c: var(--mfp-macro-gordura); }
+.mfp-energy-summary-compact--over .mfp-energy-summary-compact__ring { background: var(--mfp-action-primary-bg); }
 
 /* MealLog: uma refeição do diário (faixa, situação, itens e adicionar) */
 .mfp-meal-log { display: flex; flex-direction: column; border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); overflow: hidden; }
@@ -1188,6 +1198,7 @@ a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { backg
 .mfp-food-item__badge { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: var(--mfp-radius-full); font: 600 11px/1.4 var(--mfp-font-sans); background: var(--mfp-info-bg); color: var(--mfp-info-fg); }
 .mfp-food-item__badge svg { width: 12px; height: 12px; }
 .mfp-food-item__badge--favorite { background: var(--mfp-accent-bg); color: var(--mfp-accent-fg); }
+.mfp-food-item__badge--recipe { background: var(--mfp-module-alimentacao-bg); color: var(--mfp-module-alimentacao-fg); }
 .mfp-food-item__macros { grid-column: 1; display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0; padding: 0; list-style: none; font: 500 12px/1.3 var(--mfp-font-sans); font-variant-numeric: tabular-nums; }
 .mfp-food-item__macros li { display: inline-flex; align-items: center; gap: 4px; }
 .mfp-food-item__macros li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--_c, var(--mfp-border-strong)); }

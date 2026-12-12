@@ -114,10 +114,6 @@ Cenário: Adulto edita a meta de outro adulto
   Quando "Guilherme" altera a meta de macros da Marina
   Então a alteração é aceita sem consentimento ou delegação
   E fica registrada como feita por "Guilherme" no histórico (RF-ALI-MACRO-008)
-
-Cenário: Mesma regra no assistente
-  Dado que "Guilherme" pede ao assistente para alterar a meta da Marina
-  Então o assistente executa com as permissões de Guilherme, sem restrição entre adultos
 ```
 
 ### RF-ALI-MACRO-007 — Visibilidade da meta entre membros

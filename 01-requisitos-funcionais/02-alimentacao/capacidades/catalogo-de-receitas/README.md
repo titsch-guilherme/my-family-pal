@@ -10,7 +10,7 @@ atualizado: 2026-12-12
 
 ## Resumo
 
-Catálogo de receitas da família: cada receita tem categoria, tempo de preparo, número de porções, ingredientes (alimentos com quantidade) e modo de preparo. Calorias e macros por porção são **sempre calculados** a partir dos ingredientes. O catálogo é a base do [cardápio semanal](../cardapio-semanal/README.md).
+Catálogo de receitas da família: cada receita tem as refeições em que se aplica, tempo de preparo, número de porções, ingredientes (alimentos com quantidade) e modo de preparo. Calorias e macros por porção são **sempre calculados** a partir dos ingredientes. O catálogo é a base do [cardápio semanal](../cardapio-semanal/README.md).
 
 ## Atores
 
@@ -26,9 +26,14 @@ Administrador e membro adulto (criam, editam, excluem), dependente com conta vin
 | RF-ALI-RECEITA-004 | Editar receita | derivado; (decidido em 2026-12-12, ALI-P-10) | rascunho |
 | RF-ALI-RECEITA-005 | Excluir receita | derivado; (decidido em 2026-12-12, ALI-P-10) | rascunho |
 | RF-ALI-RECEITA-006 | Macros calculados da receita | pedido (iteração 1), protótipo `Receitas` | rascunho |
-| RF-ALI-RECEITA-007 | Foto da receita | referência Lifesum ("Photo of meal") | rascunho |
 | RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | referência Lifesum ("0.5 tablespoon (15 ml)"); (decidido em 2026-12-12, ALI-P-28) | rascunho |
 | RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | referência Lifesum ("Meal content (per serving)", "Nutritional information (per serving)"); (decidido em 2026-12-12, ALI-P-27) | rascunho |
+
+## Backlog
+
+| ID | Item | Origem |
+|---|---|---|
+| BL-ALI-RECEITA-01 | **Foto da receita** (galeria ou câmera): era o `RF-ALI-RECEITA-007` e a regra `RN-ALI-RECEITA-009`. | (adiado em 2026-12-12, revisão r02 do módulo 02: "adiar impl do requisito de foto da receita") |
 
 ## Documentos
 

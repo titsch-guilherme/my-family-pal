@@ -3,7 +3,7 @@ id: ART-CATEGORIAS-ALIMENTOS
 status: rascunho
 titulo: Catálogo de categorias de alimentos
 modulos: [02-alimentacao]
-requisitos: [RF-ALI-ALIMENTO-012, RF-ALI-CARDAPIO-007]
+requisitos: [RF-ALI-ALIMENTO-012]
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 98-prompt/2026-12-12-001-alimentacao-lifesum.md]
 afeta: [servico-alimentacao, app-android, app-ios, web-app, api-agente, web-admin-app]
 atualizado: 2026-12-12

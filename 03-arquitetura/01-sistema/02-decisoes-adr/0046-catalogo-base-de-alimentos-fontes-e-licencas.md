@@ -1,7 +1,7 @@
 ---
 id: ADR-0046
 status: proposto
-deriva_de: [01-requisitos-funcionais/02-alimentacao (ALI-P-12, ALI-P-32; RF-ALI-ALIMENTO-001, -002, -009, -015), 01-requisitos-funcionais/05-backoffice (RF-BKO-CATBASE-*), 08-governanca/backlog/perguntas-em-aberto.md (PQ-147), ADR-0018, ADR-0020]
+deriva_de: [01-requisitos-funcionais/02-alimentacao (ALI-P-12, ALI-P-32; RF-ALI-ALIMENTO-001, -002, -009, -015, -017), 01-requisitos-funcionais/05-backoffice (RF-BKO-CATBASE-*), 08-governanca/backlog/perguntas-em-aberto.md (PQ-147), ADR-0018, ADR-0020]
 afeta: [servico-alimentacao, web-admin-app, codigo/contratos/nutrition, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md]
 atualizado: 2026-12-12
 ---
@@ -19,7 +19,7 @@ atualizado: 2026-12-12
 
 ## Decisão
 
-1. **Cópia própria e versionada.** O catálogo base é uma tabela do `servico-alimentacao`, carregada por importação feita no backoffice (`RF-BKO-CATBASE-*`). O app e o assistente **nunca consultam a fonte em tempo real**: busca e código de barras leem só a cópia (sem latência nem limite de chamada de terceiros, e sem mandar o que a pessoa procura para fora).
+1. **Cópia própria e versionada.** O catálogo base é uma tabela do `servico-alimentacao`, carregada, na primeira implementação, de um artefato gerado uma vez a partir das fontes (`RF-ALI-ALIMENTO-017`, decidido em 2026-12-12 na revisão r02 do módulo 02); depois, importações e correções são feitas só no backoffice (`RF-BKO-CATBASE-*`). O app e o assistente **nunca consultam a fonte em tempo real**: busca e código de barras leem só a cópia (sem latência nem limite de chamada de terceiros, e sem mandar o que a pessoa procura para fora).
 2. **Fonte principal: USDA FoodData Central.** Foundation e SR Legacy dão os genéricos (arroz, frango, banana); Branded Foods dá os produtos com GTIN para o leitor. A importação converte os nutrientes para os ids do `ART-NUTRIENTES` e os valores para 100 g ou 100 mL (ADR-0047). A tela de detalhe cita "Fonte: USDA FoodData Central".
 3. **Open Food Facts entra como banco separado.** Os itens importados do Open Food Facts ficam numa partição própria do catálogo base (origem `open-food-facts`), sem misturar linhas nem campos com os itens do USDA nem com dados da família. Obrigações da ODbL: atribuição "Fonte: Open Food Facts (ODbL)" no detalhe do alimento e na área de licenças do app (`BL-IDF-LIC-01`); se a partição adaptada for usada publicamente, ela é oferecida sob a ODbL; correções feitas pelo backoffice num item OFF ficam na mesma partição. Sem fotos de produto nesta fase. O leitor de código procura primeiro nos itens com GTIN do USDA e depois no Open Food Facts. A validação jurídica (PQ-050, adiada) confere o desenho antes do lançamento.
 4. **Selo "Verificado".** É um campo do item do base marcado pelo operador do backoffice depois de conferir o rótulo ou a fonte; itens importados entram sem selo. Alimentos da família nunca têm selo (`RN-ALI-ALIMENTO-017`).
@@ -41,4 +41,5 @@ atualizado: 2026-12-12
 ## Perguntas em aberto
 
 1. Validação jurídica do banco separado sob ODbL (PQ-050, adiada).
-2. Frequência de importação do Branded Foods (proposta: trimestral, conferida no backoffice).
+2. Tamanho da carga inicial: quantos itens de cada fonte entram no artefato (proposta: todos os genéricos do USDA, os produtos de marca do USDA com GTIN e os produtos do Open Food Facts vendidos nos EUA com valores completos).
+3. Frequência de importação do Branded Foods (proposta: trimestral, conferida no backoffice).

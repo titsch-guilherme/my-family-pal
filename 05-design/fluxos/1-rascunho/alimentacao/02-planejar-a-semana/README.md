@@ -25,14 +25,14 @@ Alimentação > Cardápio (abre aqui)   ‹ semana ›
    │        └─ ‹ ──▶ [`semanaPassada`] só consulta ──▶ "Repetir esta semana"
    └─ semana vazia ──▶ [`vazio`] "Gerar cardápio" | "Repetir uma semana" [`duplicarSemana`]
             ▼
-       [`gerar`] lanche da noite, pedidos pontuais ("sem peixe"), substituir rascunho
+       [`gerar`] lanche da noite, substituir rascunho
             ▼
        [`gerando`] ──▶ [`rascunho`] ──▶ metas não fecham ──▶ [`avisos`] (Receitas | meta do membro)
             ▼
        [`aprovar`] ──▶ [`aprovado`]  ──▶ no dia, o Diário oferece "Comi o planejado" (Fluxo 01)
 Receitas
    [Receitas `lista`] ──▶ [`detalhe`] ingredientes com valores, nutrientes por porção ──▶ "Registrar no diário"
-        ├─ Fab "Nova receita" ──▶ [`criar`] foto, porções, ingredientes [`ingrediente`] na medida do alimento
+        ├─ Fab "Nova receita" ──▶ [`criar`] refeições em que entra, porções, ingredientes [`ingrediente`] na medida do alimento
         └─ "…" ──▶ [`acoes`] Editar [`editar`] | Excluir [`excluir`] (avisa o uso no cardápio) ──▶ [`excluida`]
 ```
 

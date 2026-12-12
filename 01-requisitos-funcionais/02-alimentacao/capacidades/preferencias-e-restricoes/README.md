@@ -41,5 +41,5 @@ Membro adulto (as próprias e, pela regra de adultos, as de outro adulto); respo
 ## Relações
 
 - Artefato: `_artefatos/catalogo-de-restricoes-alimentares` (dietas, alérgenos e o que cada dieta exclui).
-- Usado por: [`cardapio-semanal`](../cardapio-semanal/README.md) (`RN-ALI-CARDAPIO-008`, preferências pontuais continuam), [`diario-alimentar`](../diario-alimentar/README.md), [`catalogo-de-alimentos`](../catalogo-de-alimentos/README.md), [`catalogo-de-receitas`](../catalogo-de-receitas/README.md).
+- Usado por: [`cardapio-semanal`](../cardapio-semanal/README.md) (pedidos pontuais por geração no backlog, `BL-ALI-CARDAPIO-01`), [`diario-alimentar`](../diario-alimentar/README.md), [`catalogo-de-alimentos`](../catalogo-de-alimentos/README.md), [`catalogo-de-receitas`](../catalogo-de-receitas/README.md).
 - Catálogo base: alérgenos vêm da fonte do catálogo base quando ela os informa (`ALI-P-12`, backoffice `gestao-de-catalogo-base`).

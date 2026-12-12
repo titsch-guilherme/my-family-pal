@@ -121,17 +121,6 @@
                   "fatG"
                 ],
                 "description": "Calorias e macros."
-              },
-              "photoUrl": {
-                "oneOf": [
-                  {
-                    "type": "string",
-                    "format": "uri"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
               }
             },
             "required": [

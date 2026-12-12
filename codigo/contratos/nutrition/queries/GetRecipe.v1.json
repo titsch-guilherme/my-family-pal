@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/nutrition/queries/GetRecipe.v1.json",
   "title": "GetRecipe",
-  "description": "Receita com ingredientes nas medidas do alimento, valores por ingrediente e por porção, nutrientes por porção e foto.",
+  "description": "Receita com ingredientes nas medidas do alimento, valores por ingrediente e por porção, nutrientes por porção.",
   "x-contract": {
     "id": "QRY-GetRecipe",
     "service": "nutrition",
@@ -18,7 +18,7 @@
     "exposed": true,
     "tool": "get_recipe",
     "confirmation": "none",
-    "description": "Receita com ingredientes nas medidas do alimento, valores por ingrediente e por porção, nutrientes por porção e foto."
+    "description": "Receita com ingredientes nas medidas do alimento, valores por ingrediente e por porção, nutrientes por porção."
   },
   "type": "object",
   "properties": {
@@ -230,17 +230,6 @@
           },
           "minItems": 0,
           "maxItems": 20
-        },
-        "photoUrl": {
-          "oneOf": [
-            {
-              "type": "string",
-              "format": "uri"
-            },
-            {
-              "type": "null"
-            }
-          ]
         },
         "instructions": {
           "type": "string",
