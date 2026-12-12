@@ -85,6 +85,8 @@
     <string name="goals_error_deadline_past">O prazo precisa ser depois de hoje.</string>
     <string name="goals_increase_by">Aumentar %1$s.</string>
     <string name="goals_deadline">Prazo</string>
+    <string name="goals_date_today">Hoje</string>
+    <string name="goals_date_yesterday">Ontem</string>
     <string name="goals_days_left">faltam %1$s dias</string>
     <string name="goals_days_left_one">falta 1 dia</string>
     <string name="goals_name">Nome do objetivo</string>
