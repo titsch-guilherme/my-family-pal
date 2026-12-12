@@ -188,10 +188,11 @@ public struct ProgressDetailView: View {
         }
         if model.suggestsGoal && d.canManage {
             MfpBanner(T.progressSuggestGoal, tone: .info, glyph: "M4 20V10M10 20V4M16 20v-7M22 20H2", onDismiss: nil) {
-                MfpButton(T.progressCreateMeasureGoal(measureName.lowercased(with: GFmt.locale)), variant: .outline, size: .small, fullWidth: false) {
+                // Itens flex do banner: cada botão ocupa a largura que a linha lhe dá (encolhida na proporção, como no CSS).
+                MfpButton(T.progressCreateMeasureGoal(measureName.lowercased(with: GFmt.locale)), variant: .outline, size: .small) {
                     onCreateGoal(measure)
                 }
-                MfpButton(T.commonNotNow, variant: .text, size: .small, fullWidth: false) { model.suggestionDismissed = true }
+                MfpButton(T.commonNotNow, variant: .text, size: .small) { model.suggestionDismissed = true }
             }
         }
         SplitColumns(wide: wide) {
