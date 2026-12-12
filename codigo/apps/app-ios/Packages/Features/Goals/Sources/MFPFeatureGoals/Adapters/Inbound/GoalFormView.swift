@@ -20,7 +20,7 @@ public struct GoalFormView: View {
 
     public var body: some View {
         HealthPage(title: editing ? T.goalsEditTitle : T.goalsNew, overline: T.navHealth, onBack: back, sectionNav: sectionNav,
-                   data: model.data, select: { id in Task { await model.select(member: id) } }, form: true) {
+                   data: model.data, select: { id in Task { await model.select(member: id) } }, form: true, spacing: 10) {
             if editing { editFields } else { steps }
         } dock: {
             GoalsDock(dockTitle, disabled: !model.canContinue, busy: model.busy) { primary() }
@@ -61,7 +61,7 @@ public struct GoalFormView: View {
         StepLabel(T.healthStep(model.step.rawValue, 3, names[model.step.rawValue - 1]))
         switch model.step {
         case .type: typeStep
-        case .measure: VStack(alignment: .leading, spacing: 10) { measureStep }
+        case .measure: measureStep
         case .values: valuesStep
         }
     }

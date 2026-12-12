@@ -111,4 +111,23 @@ private let g = FakeGoalsGateway.self
         #expect(model.step == .result && model.saved?.estimatedBodyFat == 14.9 && model.savedEntries.count == 4)
         #expect(await model.deleteSaved())
     }
+
+    @Test("[RF-SAU-PROGRESSO-007] C04 Medida do protocolo em branco: salva o preenchido como avaliação livre")
+    func missingSavesAsFree() async throws {
+        let w = World()
+        let m = AssessmentModel(useCases: w.useCases, session: GoalsSession())
+        await m.refresh()
+        m.choice = MeasureCatalog.circumferencesFull
+        m.step = .values
+        m.texts = ["circumference-neck": "39,0", "circumference-waist": "90,5"]
+        #expect(!m.canSave)
+        #expect(m.onlyMissing)
+        m.saveAsFree()
+        #expect(m.choice == AssessmentModel.free)
+        #expect(m.canSave)
+        #expect(await m.save())
+        #expect(m.saved?.protocolId == nil)
+        #expect(m.saved?.estimatedBodyFat == nil)
+        #expect(m.savedEntries.count == 2)
+    }
 }

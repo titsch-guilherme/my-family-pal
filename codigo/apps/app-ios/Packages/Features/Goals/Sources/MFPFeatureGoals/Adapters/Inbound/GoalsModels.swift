@@ -442,6 +442,18 @@ public final class AssessmentModel: GoalsActionModel {
 
     public func chooseProtocol() { if choice != nil { step = .values } }
 
+    /// Só faltam medidas do protocolo (RF-SAU-PROGRESSO-007 C04): dá para salvar o que foi preenchido como avaliação livre.
+    public var onlyMissing: Bool {
+        let i = issues
+        return !i.isEmpty && i.allSatisfy { if case .missing = $0 { true } else { false } }
+    }
+
+    /// Passa o que foi preenchido para uma avaliação livre (sem estimativa).
+    public func saveAsFree() {
+        freeMeasures = measureIds.filter { values[$0] != nil }
+        choice = Self.free
+    }
+
     /// Salvar a partir das medidas: pede sexo e idade antes, se faltar.
     public func proceed() -> Bool {
         guard canSave else { return false }

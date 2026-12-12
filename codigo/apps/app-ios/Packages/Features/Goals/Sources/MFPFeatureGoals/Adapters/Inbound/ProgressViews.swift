@@ -111,6 +111,7 @@ public struct ProgressDetailView: View {
     let onMore: (Goal) -> Void
     let onCreateGoal: (MeasureKey) -> Void
     @State private var snackbar = MfpSnackbarCenter()
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     public init(model: ProgressModel, sectionNav: AnyView, onBack: @escaping () -> Void = {}, onMore: @escaping (Goal) -> Void = { _ in },
                 onCreateGoal: @escaping (MeasureKey) -> Void = { _ in }) {
@@ -371,12 +372,15 @@ public struct ProgressDetailView: View {
                                 .buttonStyle(.mfpIconOutline)
                                 .accessibilityLabel(T.progressDeleteEntry)
                         }
+                        // `sx-dock` na folha: largura toda no celular; a partir de 600 pt, no fim com no mínimo 280 pt.
+                        if sizeClass == .regular { Spacer(minLength: 0) }
                         MfpButton(T.commonSave, busy: model.busy, large: true) { Task { _ = await model.saveForm() } }
+                            .frame(width: sizeClass == .regular ? 280 : nil)
                             .disabled(!model.canSave)
                     }
                     .padding(.top, MfpSpace.s2)
                 }
-                .padding(.horizontal, MfpSpace.s6)
+                .padding(.horizontal, MfpSpace.s5)
                 .padding(.top, MfpSpace.s2)
             }
         }

@@ -112,7 +112,7 @@ public struct GoalsListView: View {
                 }
                 sheetItem(T.commonDelete, danger: true) { model.actionsFor = nil; model.deleteAck = false; model.deleting = g }
             }
-            .padding(.horizontal, MfpSpace.s4)
+            .padding(.horizontal, MfpSpace.s5)
             .padding(.top, MfpSpace.s2)
         }
     }

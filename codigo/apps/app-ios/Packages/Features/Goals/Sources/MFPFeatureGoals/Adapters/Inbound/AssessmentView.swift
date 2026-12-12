@@ -72,7 +72,9 @@ public struct AssessmentView: View {
         case .chooseProtocol:
             GoalsDock(T.commonContinue, disabled: model.choice == nil) { model.chooseProtocol() }
         case .values:
-            GoalsDock(T.assessmentSave, disabled: !model.canSave) { if model.proceed() { confirming = true } }
+            GoalsDock(T.assessmentSave, disabled: !model.canSave && !model.onlyMissing) {
+                if model.onlyMissing || model.proceed() { confirming = true }
+            }
         case .profile:
             GoalsDock(T.assessmentCalcAndSave, disabled: !model.profileValid, busy: model.busy) { Task { _ = await model.save() } }
         case .result:
@@ -176,11 +178,12 @@ public struct AssessmentView: View {
         if let a = model.saved {
             if let fat = a.estimatedBodyFat {
                 let sites = a.protocolId.flatMap { catalog.protocol($0)?.measures.count } ?? 3
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 0) {
                     Text(T.assessmentResultLabel(GFmt.measureName(.bodyFat).replacingOccurrences(of: " (%)", with: "")).uppercased(with: GFmt.locale))
                         .font(MfpFont.sans(12, .caption, .bold)).tracking(0.72)
                     Text(GFmt.entry(fat, .bodyFat, "%")).font(MfpFont.serif(40, .largeTitle)).monospacedDigit()
                     Text(T.assessmentResultNote(sites)).font(MfpFont.bodySm).fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 4)
                 }
                 .foregroundStyle(MfpModule.saude.foreground)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -207,12 +210,16 @@ public struct AssessmentView: View {
 
     private var confirmDialog: some View {
         let skin = model.protocolId.flatMap { catalog.protocol($0) }?.isSkinfold == true
-        let name = model.protocolId.flatMap { catalog.protocol($0) }.map { $0.isSkinfold ? T.assessmentSkinfoldShort($0.measures.count) : $0.name(portuguese: T.portuguese) }
+        let name = model.onlyMissing ? T.assessmentProtocolCustomName : model.protocolId.flatMap { catalog.protocol($0) }.map { $0.isSkinfold ? T.assessmentSkinfoldShort($0.measures.count) : $0.name(portuguese: T.portuguese) }
             ?? T.assessmentProtocolCustomName
-        let estimates = skin && !dependent
+        let free = model.onlyMissing
+        let estimates = skin && !dependent && !free
         return MfpDialog(T.assessmentConfirmTitle(GFmt.day(model.date)), actions: [
             MfpDialogAction(T.assessmentReview) { confirming = false },
-            MfpDialogAction(T.commonSave, variant: .primary, busy: model.busy) { Task { if await model.save() { confirming = false } } },
+            MfpDialogAction(T.commonSave, variant: .primary, busy: model.busy) {
+                if free { model.saveAsFree() }
+                Task { if await model.save() { confirming = false } }
+            },
         ], onDismiss: { confirming = false }) {
             MfpDialogBody(estimates ? T.assessmentConfirmBody(name, valuesSummary) : T.assessmentConfirmBodyNoEstimate(name, valuesSummary))
         }

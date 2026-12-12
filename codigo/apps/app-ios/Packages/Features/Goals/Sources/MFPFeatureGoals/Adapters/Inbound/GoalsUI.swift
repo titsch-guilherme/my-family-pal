@@ -107,6 +107,8 @@ struct HealthPage<Content: View, Dock: View>: View {
     let data: MemberHealth?
     let select: (String) -> Void
     var form = false
+    /// Entre os blocos do corpo: 16 pt; 10 nos formulários de objetivo (`sx-opt`).
+    var spacing: CGFloat = MfpSpace.s4
     @ViewBuilder let content: () -> Content
     @ViewBuilder let dock: () -> Dock
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -115,11 +117,15 @@ struct HealthPage<Content: View, Dock: View>: View {
         let regular = sizeClass == .regular
         let margin = regular ? MfpSpace.s6 : MfpSpace.s4
         VStack(spacing: 0) {
-            MfpTopBar(title, overline: overline, large: true, backLabel: T.commonBack, onBack: onBack) {
+            Group {
                 if let onMore {
-                    Button(action: onMore) { MfpStrokeIcon("M5 12h.01M12 12h.01M19 12h.01", size: 24) }
-                        .buttonStyle(.mfpIcon())
-                        .accessibilityLabel(T.commonMoreActions)
+                    MfpTopBar(title, overline: overline, large: true, backLabel: T.commonBack, onBack: onBack) {
+                        Button(action: onMore) { MfpStrokeIcon("M5 12h.01M12 12h.01M19 12h.01", size: 24) }
+                            .buttonStyle(.mfpIcon())
+                            .accessibilityLabel(T.commonMoreActions)
+                    }
+                } else {
+                    MfpTopBar(title, overline: overline, large: true, backLabel: T.commonBack, onBack: onBack)
                 }
             }
             .frame(maxWidth: 720 + 2 * margin)
@@ -128,7 +134,7 @@ struct HealthPage<Content: View, Dock: View>: View {
                 VStack(alignment: .leading, spacing: MfpSpace.s4) {
                     sectionNav
                     if let data { MemberChips(data: data, select: select) }
-                    VStack(alignment: .leading, spacing: MfpSpace.s4) { content() }
+                    VStack(alignment: .leading, spacing: spacing) { content() }
                         .frame(maxWidth: form && regular ? 560 : .infinity, alignment: .leading)
                         .frame(maxWidth: .infinity)
                 }
@@ -159,8 +165,8 @@ struct GoalsDock<Leading: View>: View {
         HStack(spacing: 10) {
             if regular { Spacer(minLength: 0) }
             leading()
-            MfpButton(title, busy: busy, large: true, fullWidth: !regular, action: action)
-                .frame(minWidth: regular ? 280 : nil)
+            MfpButton(title, busy: busy, large: true, action: action)
+                .frame(width: regular ? 280 : nil)
                 .disabled(disabled)
         }
         .padding(.horizontal, regular ? MfpSpace.s6 : MfpSpace.s4)
@@ -256,7 +262,7 @@ struct GoalCard: View {
                         Text(meta).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                             .mfpLineHeight(1.35, size: 13)
                     }
-                    Spacer(minLength: 0)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     switch goal.status {
                     case .completed: MfpBadge(T.goalsCompleted, tone: .success)
                     case .archived: MfpBadge(T.goalsArchived)
