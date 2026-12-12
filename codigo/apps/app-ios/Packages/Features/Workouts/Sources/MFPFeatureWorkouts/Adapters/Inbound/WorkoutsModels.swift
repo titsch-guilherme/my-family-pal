@@ -74,6 +74,8 @@ public final class WorkoutsFlow {
 @Observable @MainActor
 public final class TrainingModel {
     public enum Tab: Equatable, Sendable { case overview, day(Int) }
+    /// O último dia aberto: a aba "Dia 3 · Pernas 1" (e o painel do dia no tablet) volta nele; sem nenhum, o próximo.
+    public var openedDay: Int?
     public enum Sheet: Equatable, Sendable {
         case actions(itemId: String)
         case sets(itemId: String)
@@ -100,7 +102,7 @@ public final class TrainingModel {
     }
 
     public private(set) var state: Load<TrainingOverview> = .loading
-    public var tab: Tab = .overview
+    public var tab: Tab = .overview { didSet { if case .day(let p) = tab { openedDay = p } } }
     public var sheet: Sheet?
     public private(set) var busy = false
     public var actionError: WorkoutsError?
@@ -135,7 +137,7 @@ public final class TrainingModel {
         guard let d = data else { return nil }
         switch tab {
         case .day(let p): return d.days.first { $0.position == p }
-        case .overview: return d.next
+        case .overview: return openedDay.flatMap { p in d.days.first { $0.position == p && $0.workout != nil } } ?? d.next
         }
     }
 
@@ -290,7 +292,8 @@ public final class TrainingModel {
     @discardableResult
     public func start(replacing: Bool = false) async -> Bool {
         guard let d = data, !busy else { return false }
-        let workout = selectedDay?.workout
+        // Na visão geral começa o próximo; no dia, o dia aberto.
+        let workout = tab == .overview ? d.next?.workout : selectedDay?.workout
         return await begin(workout, member: d.member, viewer: d.viewer, replacing: replacing)
     }
 

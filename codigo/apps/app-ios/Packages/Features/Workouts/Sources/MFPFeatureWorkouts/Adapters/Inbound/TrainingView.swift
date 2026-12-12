@@ -88,8 +88,12 @@ public struct TrainingView: View {
     private func editPage(_ id: String) -> some View {
         let w = model.workout(id)
         return VStack(spacing: 0) {
-            MfpTopBar(T.workoutsEditTitle, overline: w?.name ?? "", large: true, backLabel: T.commonBack, onBack: onBack)
-                .healthPageTop(sizeClass)
+            MfpTopBar(T.workoutsEditTitle, overline: w?.name ?? "", large: true, backLabel: T.commonBack, onBack: onBack) {
+                Button { onOpenLibrary(.browse) } label: { MfpStrokeIcon(HealthGlyph.search) }
+                    .buttonStyle(.mfpIcon())
+                    .accessibilityLabel(T.workoutsLibraryLabel)
+            }
+            .healthPageTop(sizeClass)
             ScrollView {
                 if let w {
                     // `.proto-form-col`: coluna de formulário de até 560 pt, centrada.
@@ -215,7 +219,7 @@ public struct TrainingView: View {
                     MfpSectionNav(label: T.workoutsPlanView, sections: [
                         (T.workoutsTabOverview, model.tab == .overview),
                         (dayTabLabel, model.tab != .overview),
-                    ]) { i in model.tab = i == 0 ? .overview : .day(model.selectedDay?.position ?? d.next?.position ?? 0) }
+                    ]) { i in model.tab = i == 0 ? .overview : .day(model.selectedDay?.position ?? 0) }
                 }
                 if wide {
                     HStack(alignment: .top, spacing: MfpSpace.s6) {
@@ -232,7 +236,7 @@ public struct TrainingView: View {
     }
 
     private var dayTabLabel: String {
-        guard let day = model.data.flatMap({ d in model.tab == .overview ? d.next : model.selectedDay }), let w = day.workout else { return "" }
+        guard let day = model.selectedDay, let w = day.workout else { return "" }
         if let wd = day.weekday { return T.healthJoinDot(Fmt.weekdayShort(wd), w.name) }
         return T.workoutsDayTab(day.position + 1, w.name)
     }
@@ -287,8 +291,9 @@ public struct TrainingView: View {
         } else {
             parts.append(T.workoutsWorkoutsAndRests(Fmt.workouts(c.workouts), Fmt.rests(c.rests)))
             if let by = plan.createdBy, let author = d.members.first(where: { $0.id == by }) {
-                parts.append(T.workoutsBuiltBy(author.id == d.viewer.memberId ? author.name : author.name))
+                parts.append(T.workoutsBuiltBy(author.name))
             }
+            if let next = d.next, let w = next.workout { parts.append(T.workoutsNextRef(T.workoutsDayWithName(next.position + 1, w.name))) }
         }
         return parts.joined(separator: " · ")
     }
@@ -542,7 +547,7 @@ public struct TrainingView: View {
 
     private func actionsSheet(_ item: WorkoutItem) -> some View {
         let name = item.exercise.name(Fmt.language)
-        return MfpContainedSheet(name, onDismiss: { model.sheet = nil }) {
+        return MfpContainedSheet(name, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
                 HealthActionRow(glyph: HealthGlyph.edit, title: T.workoutsActionEditSets,
                            meta: T.healthJoinDot(Fmt.target(item.sets), Fmt.clock(item.restSeconds))) { model.sheet = .sets(itemId: item.id) }
@@ -557,36 +562,48 @@ public struct TrainingView: View {
     }
 
     private func workoutActionsSheet(_ w: Workout) -> some View {
-        MfpContainedSheet(w.name, onDismiss: { model.sheet = nil }) {
+        MfpContainedSheet(w.name, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
-                HealthActionRow(glyph: HealthGlyph.edit, title: T.workoutsEditWorkout) { model.sheet = nil; model.flow.push(.editWorkout(w.id)) }
-                HealthActionRow(glyph: HealthGlyph.copy, title: T.workoutsCopyTo) { model.sheet = .copyWorkout }
-                HealthActionRow(glyph: HealthGlyph.trash, title: T.workoutsDeleteWorkout, danger: true) { model.sheet = .deleteWorkout }
+                // O protótipo (r09) desenha estas três linhas sem ícone.
+                HealthActionRow(glyph: nil, title: T.workoutsEditWorkout) { model.sheet = nil; model.flow.push(.editWorkout(w.id)) }
+                HealthActionRow(glyph: nil, title: T.workoutsCopyTo) { model.sheet = .copyWorkout }
+                HealthActionRow(glyph: nil, title: T.workoutsDeleteWorkout, danger: true) { model.sheet = .deleteWorkout }
             }
             .padding(.horizontal, MfpSpace.s4)
         }
     }
 
     private func copyFromSheet(_ sources: [TrainingModel.PlanSource]) -> some View {
-        MfpContainedSheet(T.workoutsCopyFromFamily, onDismiss: { model.sheet = nil }) {
-            VStack(spacing: 0) {
+        MfpContainedSheet(T.workoutsCopyFromFamily, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+            VStack(spacing: MfpSpace.s2) {
                 ForEach(sources) { src in
                     Button { Task { await model.copy(from: src) } } label: {
-                        MfpListItem(src.plan.name, meta: src.member.name) {
+                        // `mfp-list-item` em cartão: avatar, plano e de quem é.
+                        HStack(spacing: MfpSpace.s3) {
                             MfpAvatar(src.member.name, tone: src.member.avatarTone, size: .medium)
-                        } trailing: { EmptyView() }
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(src.plan.name).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
+                                Text(src.member.name).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .padding(.horizontal, 15).padding(.vertical, 11)
+                        .frame(minHeight: 64)
+                        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+                        .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault, lineWidth: 1) }
                         .contentShape(.rect)
+                        .accessibilityElement(children: .combine)
                     }
                     .buttonStyle(.plain)
                 }
             }
-            .padding(.horizontal, MfpSpace.s2)
+            .padding(.horizontal, MfpSpace.s4)
         }
     }
 
     private func swapSheet(_ item: WorkoutItem, _ list: [Exercise]) -> some View {
         let muscles = Fmt.list(item.exercise.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })
-        return MfpContainedSheet(T.workoutsSwapSheetTitle(item.exercise.name(Fmt.language)), onDismiss: { model.sheet = nil }) {
+        return MfpContainedSheet(T.workoutsSwapSheetTitle(item.exercise.name(Fmt.language)), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: MfpSpace.s4) {
                 Text(T.workoutsSwapHelp).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.5, size: 14)
@@ -752,7 +769,7 @@ struct SetsSheet: View {
     }
 
     var body: some View {
-        MfpContainedSheet(T.workoutsSetsTitle(item.exercise.name(Fmt.language)), onDismiss: { model.sheet = nil }) {
+        MfpContainedSheet(T.workoutsSetsTitle(item.exercise.name(Fmt.language)), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: MfpSpace.s3) {
                     Text(T.healthColSet).frame(width: 44, alignment: .leading)

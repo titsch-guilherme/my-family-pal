@@ -148,7 +148,8 @@ extension View {
 /// Ação de uma folha de Treinos como o protótipo a desenha: `mfp-list-item` em cartão (ícone em quadro de 44, título
 /// 16/700, meta 13), um embaixo do outro com 8 pt entre eles. `danger` pinta o quadro do ícone em `danger`.
 struct HealthActionRow: View {
-    let glyph: String
+    /// Sem ícone (`nil`): a linha só com o texto, como as ações do treino no protótipo.
+    let glyph: String?
     let title: String
     var meta: String?
     var danger = false
@@ -160,10 +161,12 @@ struct HealthActionRow: View {
         let tint = danger ? MfpColor.dangerFg : MfpColor.textPrimary
         Button(action: action) {
             HStack(spacing: MfpSpace.s3) {
-                MfpStrokeIcon(glyph, size: 44, lineWidth: 44 / 12)
-                    .foregroundStyle(tint)
-                    .background(MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
-                    .accessibilityHidden(true)
+                if let glyph {
+                    MfpStrokeIcon(glyph, size: 44, lineWidth: 44 / 12)
+                        .foregroundStyle(tint)
+                        .background(MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
+                        .accessibilityHidden(true)
+                }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(tint).lineLimit(1)
                     if let meta {

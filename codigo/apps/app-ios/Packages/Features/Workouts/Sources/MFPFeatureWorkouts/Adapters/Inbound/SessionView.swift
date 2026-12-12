@@ -330,7 +330,7 @@ public struct SessionView: View {
     }
 
     private func menu(_ e: SessionExercise) -> some View {
-        MfpContainedSheet(e.exercise.name(Fmt.language), onDismiss: { model.sheet = nil }) {
+        MfpContainedSheet(e.exercise.name(Fmt.language), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
                 HealthActionRow(glyph: HealthGlyph.swap, title: T.sessionSwapToday, meta: T.sessionSwapTodayHelp) { Task { await model.openSwap() } }
                 HealthActionRow(glyph: HealthGlyph.plus, title: T.sessionAddAfter) { model.openAdd() }
@@ -348,7 +348,7 @@ public struct SessionView: View {
         let values = recent.compactMap(\.bestOneRepMax)
         let lo = values.min() ?? 0, hi = values.max() ?? 1
         let owner = model.session.map { guardian($0) ? member($0.memberId)?.name ?? "" : T.healthYouLower } ?? T.healthYouLower
-        return MfpContainedSheet(T.healthJoinDot(e.exercise.name(Fmt.language), owner), onDismiss: { model.sheet = nil }) {
+        return MfpContainedSheet(T.healthJoinDot(e.exercise.name(Fmt.language), owner), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: MfpSpace.s3) {
                 if let last = recent.last {
                     Text(T.sessionHistoryLast(Fmt.dayMonth(last.date), lastSets(last, e.exercise), Fmt.kg(last.bestOneRepMax ?? 0)))
@@ -388,7 +388,7 @@ public struct SessionView: View {
     private func swap(_ e: SessionExercise, _ list: [Exercise]) -> some View {
         let original = e.swappedFrom ?? e.exercise
         let muscles = Fmt.list(original.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })
-        return MfpContainedSheet(T.workoutsSwapSheetTitle(e.exercise.name(Fmt.language)), onDismiss: { model.sheet = nil; model.swapSearching = false }) {
+        return MfpContainedSheet(T.workoutsSwapSheetTitle(e.exercise.name(Fmt.language)), closeLabel: T.commonClose, onDismiss: { model.sheet = nil; model.swapSearching = false }) {
             VStack(alignment: .leading, spacing: MfpSpace.s4) {
                 Text(T.sessionSwapTodayHelp + ". " + T.workoutsSwapHelp).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
@@ -408,7 +408,7 @@ public struct SessionView: View {
 
     /// "Adicionar exercício depois deste": a busca da biblioteca na folha; entra depois do atual, com 3 séries.
     private func addSheet(_ e: SessionExercise) -> some View {
-        MfpContainedSheet(T.sessionAddAfter, onDismiss: { model.sheet = nil }) {
+        MfpContainedSheet(T.sessionAddAfter, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: MfpSpace.s4) {
                 Text(T.sessionAddAfterHelp(e.exercise.name(Fmt.language))).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)

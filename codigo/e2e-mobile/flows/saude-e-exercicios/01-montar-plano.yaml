@@ -8,7 +8,7 @@ tags:
 # Telas TreinosPlano (visaoGeral, dia) e BibliotecaExercicios (lista).
 - runFlow: ../../subflows/abrir-treinos.yaml
 - startRecording: ${PLAT}-montar-plano-fluxo-compact
-- tapOn: "Dia 3 · Pernas 1"
+- tapOn: "Dia 2 · Puxar 1"
 - waitForAnimationToEnd
 - assertVisible: "Iniciar este treino"
 - scrollUntilVisible:
@@ -21,13 +21,13 @@ tags:
 - tapOn: "Buscar exercício"
 - inputText: "remada"
 - hideKeyboard
-- tapOn: "Escolher Remada unilateral com halter"
-- tapOn: "Adicionar 1 ao Dia 3"
+- tapOn: "Escolher Remada baixa no cabo"
+- tapOn: "Adicionar 1 ao Dia 2"
 - extendedWaitUntil:
     visible: "Iniciar este treino"
     timeout: 10000
 - scrollUntilVisible:
-    element: "Remada unilateral com halter"
+    element: "Remada baixa no cabo"
     direction: DOWN
-- assertVisible: "Remada unilateral com halter"
+- assertVisible: "Remada baixa no cabo"
 - stopRecording

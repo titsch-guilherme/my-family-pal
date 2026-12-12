@@ -8,7 +8,7 @@ tags:
 # conclui pelo menu e salva o resumo. Telas TreinosPlano, ExecucaoTreino e ResumoTreino.
 - runFlow: ../../subflows/abrir-treinos.yaml
 - startRecording: ${PLAT}-fazer-treino-guiado-fluxo-compact
-- tapOn: "Iniciar treino · Dia 3"
+- tapOn: "Iniciar treino · Dia 2"
 - extendedWaitUntil:
     visible: "Registrar série"
     timeout: 10000
