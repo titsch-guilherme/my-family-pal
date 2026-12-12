@@ -76,12 +76,12 @@ const modules: Partial<Record<ModuleId, FeatureModule>> = {
 
 let store: NavigationOrderStore;
 
-async function renderShell(path: string, width = 390) {
+async function renderShell(path: string, width = 390, user?: { readonly subject: string; readonly name: string; readonly email: string }) {
   Object.defineProperty(window, 'innerWidth', { configurable: true, value: width });
   const loader: RemoteLoader = { load: async (id) => modules[id] };
   const registry = createRemoteRegistry({ loader, configured: Object.keys(modules) });
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' } });
-  const session = createDevSessionProvider({ autoSignIn: true });
+  const session = createDevSessionProvider({ autoSignIn: true, ...(user ? { user } : {}) });
   await session.initialize();
   const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', session, fetch: async () => Response.json({}) });
   await registry.preloadAll();
@@ -284,5 +284,13 @@ describe('RF-APP-NAV-010 Ordem configurável', () => {
     const dialog = screen.getByRole('alertdialog', { name: 'Restaurar a ordem padrão?' });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Restaurar' }));
     expect(store.get('dev-user')).toBeNull();
+  });
+});
+
+describe('RF-APP-NAV-008 Mesma navegação para o dependente', () => {
+  it('[RF-APP-NAV-008] C01 a dependente com conta vinculada vê os mesmos cinco destinos, na mesma ordem', async () => {
+    await renderShell('/home', 390, { subject: 'dependent-lia', name: 'Lia', email: 'lia@exemplo.com' });
+    await screen.findByRole('heading', { name: 'Hoje' });
+    expect(labels()).toEqual(['Início', 'Alimentação', 'Saúde', 'Assistente', 'Família']);
   });
 });
