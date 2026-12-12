@@ -241,6 +241,7 @@ enum T {
     static func sessionSkipped(_ name: String) -> String { pick("Pulado: \(name)", "Skipped: \(name)") }
     static func sessionStepItemSkipped(_ n: Int, _ total: Int, _ name: String) -> String { pick("Exercício \(n) de \(total): \(name) (pulado)", "Exercise \(n) of \(total): \(name) (skipped)") }
     static func sessionSetsDone(_ done: Int, _ total: Int) -> String { pick("\(done) de \(total)", "\(done) of \(total)") }
+    static var sessionSideSkipped: String { pick("pulado", "skipped") }
     static func sessionSupersetBanner(_ pos: Int, _ count: Int, _ current: String, _ next: String, _ rest: String) -> String { pick("Superset · \(pos) de \(count): \(current) → \(next). O descanso começa depois de \(next) e soma os dois: \(rest).", "Superset · \(pos) of \(count): \(current) → \(next). Rest starts after \(next) and adds up both: \(rest).") }
     static var sessionFreeBody: String { pick("A sessão começou vazia. Adicione os exercícios na ordem em que for fazer; as séries vêm com a última carga de cada um.", "This workout starts empty. Add exercises in the order you'll do them; sets are prefilled with your last weight for each.") }
     static var sessionNoExercisesYet: String { pick("nenhum exercício ainda", "no exercises yet") }

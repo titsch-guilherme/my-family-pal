@@ -239,6 +239,7 @@
     <string name="session_skipped">Pulado: %1$s</string>
     <string name="session_step_item_skipped">Exercício %1$s de %2$s: %3$s (pulado)</string>
     <string name="session_sets_done">%1$s de %2$s</string>
+    <string name="session_side_skipped">pulado</string>
     <string name="session_superset_banner">Superset · %1$s de %2$s: %3$s → %4$s. O descanso começa depois de %4$s e soma os dois: %5$s.</string>
     <string name="session_free_body">A sessão começou vazia. Adicione os exercícios na ordem em que for fazer; as séries vêm com a última carga de cada um.</string>
     <string name="session_no_exercises_yet">nenhum exercício ainda</string>

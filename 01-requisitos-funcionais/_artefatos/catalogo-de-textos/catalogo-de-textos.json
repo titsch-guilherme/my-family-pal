@@ -6284,6 +6284,16 @@
       ],
       "nota": "Séries feitas na lista lateral."
     },
+    "session.sideSkipped": {
+      "en-US": "skipped",
+      "pt-BR": "pulado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Exercício pulado na lista lateral, no lugar de \"N de M\" (RF-SAU-EXECUCAO-005 C04; protótipo ExecucaoTreino `superset`, r12)."
+    },
     "session.supersetBanner": {
       "en-US": "Superset · {pos} of {count}: {current} → {next}. Rest starts after {next} and adds up both: {rest}.",
       "pt-BR": "Superset · {pos} de {count}: {current} → {next}. O descanso começa depois de {next} e soma os dois: {rest}.",
