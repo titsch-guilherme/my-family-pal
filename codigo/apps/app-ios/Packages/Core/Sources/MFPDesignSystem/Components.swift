@@ -309,12 +309,13 @@ public struct MfpCheckboxCardStyle: ToggleStyle {
                 MfpCheckboxBox(on: configuration.isOn, error: false, enabled: enabled)
                 configuration.label.frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(MfpSpace.s3)
+            // mfp-checkbox--card: 10/16 de respiro, borda de 1.5.
+            .padding(.vertical, 10).padding(.horizontal, MfpSpace.s4)
             .frame(minHeight: 64)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay {
                 RoundedRectangle(cornerRadius: MfpRadius.lg)
-                    .strokeBorder(configuration.isOn ? MfpColor.actionPrimaryBg : MfpColor.borderDefault, lineWidth: configuration.isOn ? 1.5 : 1)
+                    .strokeBorder(configuration.isOn ? MfpColor.actionPrimaryBg : MfpColor.borderDefault, lineWidth: 1.5)
             }
             .contentShape(.rect)
         }
@@ -330,12 +331,13 @@ struct MfpCheckboxBox: View {
 
     var body: some View {
         let accent = error ? MfpColor.dangerFg : MfpColor.actionPrimaryBg
+        // mfp-checkbox__box: 24 pt, raio 7, borda 2; check de 16 pt.
         ZStack {
-            RoundedRectangle(cornerRadius: 4).fill(on ? (enabled ? accent : MfpColor.textDisabled) : MfpColor.bgSurface)
-            RoundedRectangle(cornerRadius: 4).strokeBorder(on ? .clear : (error ? MfpColor.dangerFg : enabled ? MfpColor.borderControl : MfpColor.borderStrong), lineWidth: 2)
-            if on { Image(systemName: "checkmark").font(.system(size: 12, weight: .heavy)).foregroundStyle(MfpColor.actionPrimaryFg) }
+            RoundedRectangle(cornerRadius: 7).fill(on ? (enabled ? accent : MfpColor.textDisabled) : MfpColor.bgSurface)
+            RoundedRectangle(cornerRadius: 7).strokeBorder(on ? .clear : (error ? MfpColor.dangerFg : enabled ? MfpColor.borderControl : MfpColor.borderStrong), lineWidth: 2)
+            if on { MfpStrokeIcon(MfpGlyph.check, size: 16, lineWidth: 2.5).foregroundStyle(MfpColor.actionPrimaryFg) }
         }
-        .frame(width: 20, height: 20)
+        .frame(width: 24, height: 24)
         .accessibilityHidden(true)
     }
 }
@@ -364,11 +366,11 @@ public struct MfpCheckbox: View {
         VStack(alignment: .leading, spacing: MfpSpace.s1) {
             let label = VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(card ? MfpFont.sans(16, .body, .bold) : MfpFont.body)  // mfp-checkbox--card: 700 16
-                if let description { Text(description).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
+                if let description { Text(description).font(MfpFont.meta).lineSpacing(2).foregroundStyle(MfpColor.textSecondary) }  // 13/1.4
             }
             if card { Toggle(isOn: $isOn) { label }.toggleStyle(.mfpCheckboxCard) }
             else { Toggle(isOn: $isOn) { label }.toggleStyle(MfpCheckboxStyle(error: error != nil)) }
-            if let error { MfpFieldMessage(error, error: true).padding(.leading, 32) }
+            if let error { MfpFieldMessage(error, error: true).padding(.leading, 36) }
         }
         .accessibilityHint(error ?? "")
     }
