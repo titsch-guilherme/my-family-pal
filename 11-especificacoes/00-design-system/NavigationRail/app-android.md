@@ -1,14 +1,14 @@
 ---
 id: ESP-DS-NavigationRail-app-android
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: NavigationRail
 componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/NavigationRail]
 afeta: [app-android]
-base: 5986d9e2d2b44939
-atualizado: 2026-12-10
+base: dc204dae12bbb6f0
+atualizado: 2026-12-12
 ---
 
 # NavigationRail · app-android
@@ -39,6 +39,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - `.mfp-nav-rail__item`: min-height 60px
 - `.mfp-nav-rail__footer`: margin-top auto
 - `.mfp-nav-rail--expanded`: width 320px · padding-inline 12px
+- `.mfp-nav-rail__section`: min-height 48px · padding 0 16px 0 52px · border-radius 999px · font 500 14px/1.2 "DM Sans"
 
 ## 3. Quem depende
 
@@ -55,7 +56,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -71,3 +72,4 @@ Falta: FAB no cabeçalho do rail e avatar do perfil no rodapé (a API do `Naviga
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
 | 2026-12-10 | status a fazer → em implementação |  |
+| 2026-12-12 | base alterada; status em implementação → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192) |

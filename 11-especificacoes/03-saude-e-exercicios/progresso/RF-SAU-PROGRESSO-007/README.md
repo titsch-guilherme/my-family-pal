@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-PROGRESSO-007
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-PROGRESSO-007 — Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências)
@@ -24,7 +24,7 @@ Requisito: [RF-SAU-PROGRESSO-007](../../../../01-requisitos-funcionais/03-saude-
 
 ## Contratos (costura entre componentes)
 
-`CMD-DeleteBodyAssessment` ([DeleteBodyAssessment.v1.json](../../../../codigo/contratos/health/commands/DeleteBodyAssessment.v1.json)), `CMD-RecordBodyAssessment` ([RecordBodyAssessment.v1.json](../../../../codigo/contratos/health/commands/RecordBodyAssessment.v1.json)), `EVT-BodyAssessmentDeleted` ([BodyAssessmentDeleted.v1.json](../../../../codigo/contratos/health/events/BodyAssessmentDeleted.v1.json)), `EVT-BodyAssessmentRecorded` ([BodyAssessmentRecorded.v1.json](../../../../codigo/contratos/health/events/BodyAssessmentRecorded.v1.json)), `EVT-ProgressEntryDeleted` ([ProgressEntryDeleted.v1.json](../../../../codigo/contratos/health/events/ProgressEntryDeleted.v1.json)), `EVT-ProgressRecorded` ([ProgressRecorded.v1.json](../../../../codigo/contratos/health/events/ProgressRecorded.v1.json))
+`CMD-DeleteBodyAssessment` ([DeleteBodyAssessment.v1.json](../../../../codigo/contratos/health/commands/DeleteBodyAssessment.v1.json)), `CMD-RecordBodyAssessment` ([RecordBodyAssessment.v1.json](../../../../codigo/contratos/health/commands/RecordBodyAssessment.v1.json)), `EVT-BodyAssessmentDeleted` ([BodyAssessmentDeleted.v1.json](../../../../codigo/contratos/health/events/BodyAssessmentDeleted.v1.json)), `EVT-BodyAssessmentRecorded` ([BodyAssessmentRecorded.v1.json](../../../../codigo/contratos/health/events/BodyAssessmentRecorded.v1.json)), `EVT-ProgressEntryDeleted` ([ProgressEntryDeleted.v1.json](../../../../codigo/contratos/health/events/ProgressEntryDeleted.v1.json)), `EVT-ProgressRecorded` ([ProgressRecorded.v1.json](../../../../codigo/contratos/health/events/ProgressRecorded.v1.json)), `QRY-ListBodyAssessments` ([ListBodyAssessments.v1.json](../../../../codigo/contratos/health/queries/ListBodyAssessments.v1.json))
 
 ## Ordem e paralelismo
 

@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-009
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 0bb8d894be93bccc
-atualizado: 2026-12-11
+base: cc68335a098eb771
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-EXECUCAO-009 · servico-saude — Retomar sessão interrompida
@@ -34,7 +34,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Serviço:** `codigo/servicos/servicos-cqrs/servico-saude/` (ainda não gerado: `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033)); rota base `/api/health`.
+- **Serviço:** `codigo/servicos/servicos-cqrs/servico-saude/` (gerado); rota base `/api/health`.
 - **Camadas (cada lado):** `src/domain` (agregados, regras RN, eventos), `src/application` (handlers de command ou query), `src/ports`, `src/adapters` (http Fastify, dynamodb, outbox), `src/main` (composição).
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.2 e §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#32-serviços-command-side-e-query-side-e-api-agente); autorização por papel em todo command e query (`RN-IDF-MEMBRO-012`).
 - **Arquitetura e ficha:** [03-arquitetura/02-por-componente/servicos-cqrs](../../../../03-arquitetura/02-por-componente/servicos-cqrs/README.md) · [04-componentes/servicos-cqrs/servico-saude](../../../../04-componentes/servicos-cqrs/servico-saude/README.md) · [modelo de dados](../../../../03-arquitetura/01-sistema/04-dados/README.md).
@@ -89,7 +89,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sessão esquecida` | `b234b8c5984ec928` |
 | RN | `RN-SAU-EXECUCAO-010` | `e8a78aa0d13523b6` |
 | Contrato | `codigo/contratos/health/commands/DiscardWorkoutSession.v1.json` | `89f247d70bff0eef` |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `bfbb90bc53b9e139` |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `28681171e529f3fb` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `9cb2d86809a6ae76` |
 | Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `94003f966a24d6b5` |
 | Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `892e6632005c6063` |
@@ -106,3 +106,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (bfbb90bc→28681171) |

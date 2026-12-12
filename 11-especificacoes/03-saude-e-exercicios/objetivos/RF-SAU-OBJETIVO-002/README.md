@@ -4,14 +4,14 @@ status: gerado
 rf: RF-SAU-OBJETIVO-002
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-OBJETIVO-002 — Criar objetivo
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-SAU-OBJETIVO-002](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario/README.md#rf-sau-objetivo-002--criar-objetivo) · capacidade `objetivos` · revisão: aprovado em 2026-12-10-r03 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/objetivos/RF-SAU-OBJETIVO-002.md`
+Requisito: [RF-SAU-OBJETIVO-002](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario/README.md#rf-sau-objetivo-002--criar-objetivo) · capacidade `objetivos` · revisão: aprovado em 2026-12-12-r10 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/objetivos/RF-SAU-OBJETIVO-002.md`
 
 ## Specs por componente
 

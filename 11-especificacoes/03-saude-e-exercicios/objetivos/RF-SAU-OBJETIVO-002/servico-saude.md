@@ -7,8 +7,8 @@ rf: RF-SAU-OBJETIVO-002
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 3f134102464bb4b4
-atualizado: 2026-12-11
+base: 6f847df8cdf13044
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-OBJETIVO-002 · servico-saude — Criar objetivo
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-10-r03 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r10 (2026-12-12) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -34,7 +34,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Serviço:** `codigo/servicos/servicos-cqrs/servico-saude/` (ainda não gerado: `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033)); rota base `/api/health`.
+- **Serviço:** `codigo/servicos/servicos-cqrs/servico-saude/` (gerado); rota base `/api/health`.
 - **Camadas (cada lado):** `src/domain` (agregados, regras RN, eventos), `src/application` (handlers de command ou query), `src/ports`, `src/adapters` (http Fastify, dynamodb, outbox), `src/main` (composição).
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.2 e §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#32-serviços-command-side-e-query-side-e-api-agente); autorização por papel em todo command e query (`RN-IDF-MEMBRO-012`).
 - **Arquitetura e ficha:** [03-arquitetura/02-por-componente/servicos-cqrs](../../../../03-arquitetura/02-por-componente/servicos-cqrs/README.md) · [04-componentes/servicos-cqrs/servico-saude](../../../../04-componentes/servicos-cqrs/servico-saude/README.md) · [modelo de dados](../../../../03-arquitetura/01-sistema/04-dados/README.md).
@@ -89,15 +89,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-SAU-OBJETIVO-002` | `f0d541b54a4ee522` |
 | Cenário | `Alvo igual ao valor atual` | `6b6d92577c38002e` |
 | Cenário | `Dependente com conta vinculada` | `d8a87080b9434a0c` |
-| Cenário | `Desempenho` | `42123303205bc2b5` |
+| Cenário | `Desempenho` | `7401d16ba6c2e699` |
 | Cenário | `Medida corporal` | `8a6402417fc4f25d` |
 | Cenário | `Objetivo de peso` | `330b1f2d18296bcc` |
 | RN | `RN-SAU-OBJETIVO-001` | `12fc1cb159bee827` |
 | RN | `RN-SAU-OBJETIVO-002` | `aa107af6e4c94add` |
 | RN | `RN-SAU-OBJETIVO-003` | `554f7e1a8721ad61` |
-| Contrato | `codigo/contratos/health/commands/CreateGoal.v1.json` | `2baf878553f3f78a` |
-| Contrato | `codigo/contratos/health/events/GoalCreated.v1.json` | `a4fc46a8eaeb0ca1` |
-| Contrato | `codigo/contratos/health/events/ProgressRecorded.v1.json` | `5c9f532199fe69b5` |
+| Contrato | `codigo/contratos/health/commands/CreateGoal.v1.json` | `a226d4a321925ed8` |
+| Contrato | `codigo/contratos/health/events/GoalCreated.v1.json` | `e2a727f0f11d4c61` |
+| Contrato | `codigo/contratos/health/events/ProgressRecorded.v1.json` | `3d9d807a59a6b766` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -111,3 +111,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Cenário `Desempenho` (42123303→7401d16b); Contrato `codigo/contratos/health/commands/CreateGoal.v1.json` (2baf8785→a226d4a3); Contrato `codigo/contratos/health/events/GoalCreated.v1.json` (a4fc46a8→e2a727f0); Contrato `codigo/contratos/health/events/ProgressRecorded.v1.json` (5c9f5321→3d9d807a) |

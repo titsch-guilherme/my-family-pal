@@ -500,8 +500,11 @@ describe('RF-SAU-TREINO-016 Copiar treino ou plano', () => {
     const h = await makeHarness();
     const { ids, planId } = await strengthPlan(h);
     await quickLog(h, ids[0] as string, '2026-12-07T10:00:00.000Z');
-    const result = await h.ok<{ createdIds: string[] }>(PEOPLE.guilherme, 'CopyWorkout', { scope: 'plan', sourceId: planId, targetMemberId: 'marina' });
-    expect(result.createdIds).toHaveLength(6);
+    const reply = await h.send<{ workoutIds: string[]; planId: string }>(PEOPLE.guilherme, 'CopyWorkout', { scope: 'plan', sourceId: planId, targetMemberId: 'marina' });
+    expect(reply.body.result.workoutIds).toHaveLength(5);
+    // A cópia é o agregado novo (DEC-050): o plano copiado.
+    expect(reply.body.aggregateId).toBe(reply.body.result.planId);
+    expect(h.doc<Plan>('PLAN', reply.body.result.planId)).toMatchObject({ memberId: 'marina', copiedFrom: planId });
     const copies = [...h.repo.docs.values()].filter((d) => d.memberId === 'marina');
     expect(copies.filter((d) => d.kind === 'WORKOUT')).toHaveLength(5);
     expect(copies.filter((d) => d.kind === 'SESSION')).toHaveLength(0);
@@ -515,8 +518,9 @@ describe('RF-SAU-TREINO-016 Copiar treino ou plano', () => {
   it('[RF-SAU-TREINO-016] C02 Copiar para um dependente', async () => {
     const h = await makeHarness();
     const workoutId = await h.workoutA('guilherme');
-    const { createdIds } = await h.ok<{ createdIds: string[] }>(PEOPLE.guilherme, 'CopyWorkout', { scope: 'workout', sourceId: workoutId, targetMemberId: THEO });
-    const copy = h.doc<Workout>('WORKOUT', createdIds[0] as string) as Workout;
+    const reply = await h.send<{ workoutIds: string[]; planId: null }>(PEOPLE.guilherme, 'CopyWorkout', { scope: 'workout', sourceId: workoutId, targetMemberId: THEO });
+    expect(reply.body).toMatchObject({ aggregateId: reply.body.result.workoutIds[0], result: { planId: null } });
+    const copy = h.doc<Workout>('WORKOUT', reply.body.result.workoutIds[0] as string) as Workout;
     expect(copy.memberId).toBe(THEO);
     expect(copy.exercises.flatMap((e) => e.sets).every((s) => s.loadKg === undefined && s.reps !== undefined)).toBe(true);
   });
@@ -524,10 +528,10 @@ describe('RF-SAU-TREINO-016 Copiar treino ou plano', () => {
   it('[RF-SAU-TREINO-016] C03 Cópia independente', async () => {
     const h = await makeHarness();
     const workoutId = await h.workoutA('guilherme');
-    const { createdIds } = await h.ok<{ createdIds: string[] }>(PEOPLE.guilherme, 'CopyWorkout', { scope: 'workout', sourceId: workoutId, targetMemberId: 'marina' });
-    const before = h.doc<Workout>('WORKOUT', createdIds[0] as string);
+    const { workoutIds } = await h.ok<{ workoutIds: string[] }>(PEOPLE.guilherme, 'CopyWorkout', { scope: 'workout', sourceId: workoutId, targetMemberId: 'marina' });
+    const before = h.doc<Workout>('WORKOUT', workoutIds[0] as string);
     await h.ok(PEOPLE.guilherme, 'UpdateWorkout', { workoutId, name: 'Mudou', exercises: [{ exerciseId: EX.squat, sets: [{ reps: 5, loadKg: 100 }] }] });
-    expect(h.doc<Workout>('WORKOUT', createdIds[0] as string)).toEqual(before);
+    expect(h.doc<Workout>('WORKOUT', workoutIds[0] as string)).toEqual(before);
   });
 
   it('[RF-SAU-TREINO-016] C04 Sem permissão', async () => {

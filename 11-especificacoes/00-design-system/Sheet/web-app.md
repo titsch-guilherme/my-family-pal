@@ -1,14 +1,14 @@
 ---
 id: ESP-DS-Sheet-web-app
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Sheet
 componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/Sheet]
 afeta: [web-app]
-base: 80a2c68f5b9b22dd
-atualizado: 2026-12-10
+base: faec97b41724f705
+atualizado: 2026-12-12
 ---
 
 # Sheet · web-app
@@ -54,7 +54,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -70,3 +70,4 @@ Falta: teste visual no PR.
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
 | 2026-12-10 | status a fazer → em implementação |  |
+| 2026-12-12 | base alterada; status em implementação → a atualizar | Componente `Sheet` (893ee580→d93df143) |
