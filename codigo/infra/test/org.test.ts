@@ -1,0 +1,141 @@
+// Organization and platform apps (ADR-0001): the rules that must hold whatever the live ids are.
+// Runs with MFP_PLACEHOLDER_IDS=1 (vitest.config.ts), so no real account id is needed.
+import { App } from 'aws-cdk-lib';
+import { Match, Template } from 'aws-cdk-lib/assertions';
+import { describe, expect, it } from 'vitest';
+import { validateOrg, type OrgConfig } from '../envs/_org-schema.ts';
+import { org } from '../envs/org.ts';
+import { baselineTemplate } from '../lib/baseline/baseline-stack.ts';
+import { PLAN_DENIED_READS } from '../lib/baseline/ci-access.ts';
+import { BaselineStackSetsStack } from '../lib/org/baseline-stacksets-stack.ts';
+import { BillingStack } from '../lib/org/billing-stack.ts';
+import { GuardrailsStack, policyTargets } from '../lib/org/guardrails-stack.ts';
+import { logicalId } from '../lib/org/ids.ts';
+import { IdentityCenterStack } from '../lib/org/identity-center-stack.ts';
+import { guardrailPolicies } from '../lib/org/policies.ts';
+import { OrgStructureStack } from '../lib/org/structure-stack.ts';
+import { SecurityAuditStack } from '../lib/platform/security-audit-stack.ts';
+import { SharedDnsStack } from '../lib/platform/shared-dns-stack.ts';
+
+const config = validateOrg(org);
+const env = { account: config.accounts.management, region: 'us-east-1' };
+const template = (make: (app: App) => unknown) => {
+  const app = new App();
+  const stack = make(app) as import('aws-cdk-lib').Stack;
+  return Template.fromStack(stack);
+};
+const withStage = (stage: OrgConfig['guardrails']['stage']): OrgConfig => ({ ...config, guardrails: { ...config.guardrails, stage } });
+
+describe('organization config', () => {
+  it('refuses write access to prod day to day', () => {
+    const bad = { ...config, identityCenter: { ...config.identityCenter, assignments: [{ permissionSet: 'PlatformAdmin', account: 'prod' }] } } as OrgConfig;
+    expect(() => validateOrg(bad)).toThrow(/prod has no write access/);
+  });
+  it('refuses another region', () => {
+    expect(() => validateOrg({ ...config, guardrails: { ...config.guardrails, allowedRegions: ['sa-east-1'] } })).toThrow(/ADR/);
+  });
+});
+
+describe('mfp-org-structure', () => {
+  const t = template((app) => new OrgStructureStack(app, 'mfp-org-structure', config, { env }));
+  it('keeps the logical ids the import mapping uses and retains everything', () => {
+    for (const key of Object.keys(config.ous) as (keyof typeof config.ous)[]) {
+      expect(t.toJSON().Resources[logicalId.ou(key)]).toMatchObject({ DeletionPolicy: 'Retain', UpdateReplacePolicy: 'Retain' });
+    }
+    for (const key of Object.keys(config.members) as (keyof typeof config.members)[]) {
+      expect(t.toJSON().Resources[logicalId.account(key)]).toMatchObject({ Type: 'AWS::Organizations::Account', DeletionPolicy: 'Retain' });
+    }
+  });
+  it('nests NonProd and Prod under Workloads', () => {
+    t.hasResourceProperties('AWS::Organizations::OrganizationalUnit', { Name: 'NonProd', ParentId: { 'Fn::GetAtt': [logicalId.ou('workloads'), 'Id'] } });
+  });
+  it('emits no outputs (an import cannot add them)', () => {
+    expect(t.toJSON().Outputs ?? {}).toEqual({});
+  });
+});
+
+describe('mfp-org-identity and mfp-org-billing', () => {
+  it('creates the permission sets of ADR-0001 with short BreakGlass sessions', () => {
+    const t = template((app) => new IdentityCenterStack(app, 'i', config, { env }));
+    t.resourceCountIs('AWS::SSO::PermissionSet', 6);
+    t.hasResourceProperties('AWS::SSO::PermissionSet', { Name: 'BreakGlass', SessionDuration: 'PT1H' });
+    t.resourceCountIs('AWS::SSO::Assignment', config.identityCenter.assignments.length);
+  });
+  it('keeps the budgets of dev (US$ 20) and prod (US$ 50) with the four alerts', () => {
+    const t = template((app) => new BillingStack(app, 'b', config, { env }));
+    for (const [name, amount] of [['mfp-dev-mensal', 20], ['mfp-prod-mensal', 50]] as const) {
+      t.hasResourceProperties('AWS::Budgets::Budget', {
+        Budget: Match.objectLike({ BudgetName: name, BudgetLimit: { Amount: amount, Unit: 'USD' } }),
+        NotificationsWithSubscribers: Match.arrayWith([Match.objectLike({ Notification: Match.objectLike({ NotificationType: 'FORECASTED', Threshold: 100 }) })]),
+      });
+    }
+  });
+});
+
+describe('guardrails', () => {
+  it('fits the size limit of Organizations policies', () => {
+    for (const policy of guardrailPolicies(config)) expect(JSON.stringify(policy.content).length, policy.key).toBeLessThan(5120);
+  });
+  it('attaches nothing while detached', () => {
+    const t = template((app) => new GuardrailsStack(app, 'g', withStage('detached'), { env }));
+    t.allResourcesProperties('AWS::Organizations::Policy', { TargetIds: [] });
+  });
+  it('tries everything on NonProd first, and deny-all only on Suspended', () => {
+    const c = withStage('nonprod');
+    expect(policyTargets(c, 'region-allowlist')).toEqual([c.ouIds.nonProd]);
+    expect(policyTargets(c, 'deny-all')).toEqual([c.ouIds.suspended]);
+  });
+  it('attaches each policy to its own targets at stage all', () => {
+    const c = withStage('all');
+    expect(policyTargets(c, 'deny-leave-organization')).toEqual([c.rootId]);
+    expect(policyTargets(c, 'protect-kms-keys')).toEqual([c.ouIds.prod]);
+  });
+  it('only allows us-east-1', () => {
+    const region = guardrailPolicies(config).find((p) => p.key === 'region-allowlist')!;
+    expect(JSON.stringify(region.content)).toContain('"aws:RequestedRegion":["us-east-1"]');
+  });
+});
+
+describe('baseline', () => {
+  const baseline = JSON.parse(baselineTemplate({ githubOwner: 'o', githubRepo: 'r', securityAccount: config.accounts.security, alertBusName: 'b' }));
+  const role = (name: string) => Object.values<any>(baseline.Resources).find((r) => r.Properties?.RoleName === name);
+  it('lets only the GitHub Environment of the account assume the deploy role', () => {
+    const trust = JSON.stringify(role('mfp-ci-deploy').Properties.AssumeRolePolicyDocument);
+    expect(trust).toContain('repo:o/r:environment:');
+    expect(trust).not.toContain('pull_request');
+  });
+  it('keeps user data away from the plan role', () => {
+    const policy = JSON.stringify(role('mfp-ci-plan').Properties.Policies);
+    for (const action of ['dynamodb:Query', 'dynamodb:Scan', 'kms:Decrypt', 'secretsmanager:GetSecretValue']) expect(policy).toContain(action);
+    expect(PLAN_DENIED_READS).toContain('logs:GetLogEvents');
+  });
+  it('has no asset, so it can be a StackSet template', () => {
+    const resources = Object.values<any>(baseline.Resources);
+    expect(resources.filter((r) => r.Metadata?.['aws:asset:path'])).toEqual([]);
+    expect(resources.filter((r) => r.Properties?.Code?.S3Bucket)).toEqual([]);
+  });
+  it('bootstraps by StackSet only the accounts not bootstrapped by hand', () => {
+    const t = template((app) => new BaselineStackSetsStack(app, 's', config, { env }));
+    const sets = t.findResources('AWS::CloudFormation::StackSet');
+    const bootstrap = Object.values<any>(sets).find((s) => s.Properties.StackSetName === 'mfp-cdk-bootstrap');
+    const accounts = bootstrap.Properties.StackInstancesGroup.flatMap((g: any) => g.DeploymentTargets.Accounts);
+    expect(accounts).not.toContain(config.accounts.dev);
+    expect(accounts).toContain(config.accounts.prod);
+  });
+});
+
+describe('platform', () => {
+  it('keeps the audit logs private, versioned and encrypted', () => {
+    const t = template((app) => new SecurityAuditStack(app, 'a', config, { env: { account: config.accounts.security, region: 'us-east-1' } }));
+    t.hasResourceProperties('AWS::S3::Bucket', {
+      VersioningConfiguration: { Status: 'Enabled' },
+      PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true },
+      BucketEncryption: Match.objectLike({ ServerSideEncryptionConfiguration: [Match.objectLike({ ServerSideEncryptionByDefault: Match.objectLike({ SSEAlgorithm: 'aws:kms' }) })] }),
+    });
+    t.hasResourceProperties('AWS::AccessAnalyzer::Analyzer', { Type: 'ORGANIZATION' });
+  });
+  it('delegates dev from the apex zone', () => {
+    const t = template((app) => new SharedDnsStack(app, 'd', config, { env: { account: config.accounts.shared, region: 'us-east-1' } }));
+    t.hasResourceProperties('AWS::Route53::RecordSet', { Name: 'dev.my-family-pal.com.', Type: 'NS' });
+  });
+});
