@@ -48,12 +48,12 @@ public struct MfpParagraph: UIViewRepresentable {
         return UIFontMetrics(forTextStyle: ui).scaledFont(for: base)
     }
 
-    /// Rótulo que desenha o texto a partir do topo, sem limite de altura: o quadro chega arredondado ao pixel
-    /// (2 × 27,6 = 55,2 vira 55,0) e o `UILabel` comum descarta a última linha que não cabe inteira.
+    /// Rótulo com folga vertical no desenho: o quadro chega arredondado ao pixel (2 × 27,6 = 55,2 vira 55,0) e o
+    /// `UILabel` comum descarta a última linha que não cabe inteira. A folga é igual em cima e embaixo, então o texto
+    /// continua centrado onde o `UILabel` o poria.
     public final class Label: UILabel {
         public override func drawText(in rect: CGRect) {
-            attributedText?.draw(with: CGRect(x: rect.minX, y: rect.minY, width: rect.width, height: .greatestFiniteMagnitude),
-                                 options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
+            super.drawText(in: rect.insetBy(dx: 0, dy: -1))
         }
     }
 
