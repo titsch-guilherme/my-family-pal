@@ -28,6 +28,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -98,7 +101,7 @@ fun WorkoutSummaryScreen(vm: WorkoutSummaryViewModel, snackbar: SnackbarHostStat
     val ui = (state as? SummaryLoad.Ready)?.ui
     SessionBox {
         if (ui != null) SummaryContent(ui, vm)
-        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 12.dp))
+        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 24.dp))
         if (ui != null) when (ui.dialog) {
             SummaryDialog.Incomplete -> MfpDialog(
                 title = stringResource(R.string.summary_incomplete_title, ui.summary.doneSets, ui.summary.totalSets),
@@ -188,7 +191,8 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
                     muscles(Modifier.fillMaxWidth())
                     list(Modifier.fillMaxWidth())
                 }
-                if (sum.canSave) BeforeSave(ui, vm)
+                // ResumoTreino · semRede: after the offline save, only the banner and "Pronto" (nothing left to decide).
+                if (sum.canSave && ui.saved?.synced != false) BeforeSave(ui, vm)
             }
         }
         // mfp-action-dock: discard + save (save unavailable without sets, RN-SAU-EXECUCAO-008).
@@ -197,15 +201,20 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
             horizontalArrangement = Arrangement.spacedBy(10.dp, if (compact) Alignment.Start else Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            MfpIconButton(SessionGlyphs.Trash, stringResource(R.string.summary_discard_workout), vm::askDiscard, style = MfpIconButtonStyle.Outline, large = true)
-            MfpButton(
-                stringResource(R.string.summary_save),
-                vm::save,
-                if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp),
-                enabled = sum.canSave,
-                busy = ui.busy,
-                large = true,
-            )
+            if (ui.saved?.synced == false) {
+                val navigator = LocalMfpNavigator.current
+                MfpButton(stringResource(R.string.common_done), navigator::back, if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp), large = true)
+            } else {
+                MfpIconButton(SessionGlyphs.Trash, stringResource(R.string.summary_discard_workout), vm::askDiscard, style = MfpIconButtonStyle.Outline, large = true)
+                MfpButton(
+                    stringResource(R.string.summary_save),
+                    vm::save,
+                    if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp),
+                    enabled = sum.canSave,
+                    busy = ui.busy,
+                    large = true,
+                )
+            }
         }
     }
 }
@@ -224,7 +233,12 @@ private fun ExerciseList(ui: SummaryUi, vm: WorkoutSummaryViewModel, modifier: M
             color = MfpTheme.colors.textPrimary,
             modifier = Modifier.semantics { heading() },
         )
-        val shown = if (ui.showAll) worked else worked.take(PREVIEW)
+        // The preview keeps the exercises with something to tell (a record or today's swap) first, in workout order.
+        val shown = if (ui.showAll) worked else {
+            val notable = worked.filter { x -> x.origin == SessionOrigin.Swapped || x.sets.any { it.record } }.take(PREVIEW)
+            val picked = notable + worked.filter { it !in notable }.take(PREVIEW - notable.size)
+            worked.filter { it in picked }
+        }
         shown.forEach { ExerciseCard(it) }
         val others = count - shown.size
         if (!ui.showAll && others > 0 && worked.size > shown.size) {
@@ -249,36 +263,61 @@ private fun ExerciseCard(e: SessionExercise) {
             val per = if (e.item.equipment == Equipment.DUMBBELL_PAIR) stringResource(R.string.health_join_dot, sets, stringResource(R.string.health_per_dumbbell)) else sets
             Text(per, color = c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.Normal))
         }
-        if (e.origin == SessionOrigin.Swapped && e.swappedFrom != null) {
-            Text(stringResource(R.string.summary_swapped_today, e.swappedFrom), color = c.infoFg, style = small, modifier = Modifier.padding(top = 2.dp))
+        // rs-swapped is a paragraph: 12 of margin above and below (the table's 8 collapses into it).
+        val swapped = e.origin == SessionOrigin.Swapped && e.swappedFrom != null
+        if (swapped) {
+            Text(stringResource(R.string.summary_swapped_today, e.swappedFrom!!), color = c.infoFg, style = small, modifier = Modifier.padding(top = 12.dp))
         }
-        Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp)) {
-            Text(stringResource(R.string.health_col_set), Modifier.width(56.dp), color = c.textSecondary, style = small)
-            Text(stringResource(R.string.summary_col_weight_reps), Modifier.weight(1f), color = c.textSecondary, style = small)
-            Text(stringResource(R.string.summary_col1rm), color = c.textSecondary, style = small, textAlign = TextAlign.End)
+        val recordLabel = stringResource(R.string.health_record_badge)
+        val rows = e.sets.filter { it.done }.mapIndexed { i, set ->
+            val reps = set.reps ?: 0
+            val text = if (e.item.logType == LogType.WeightReps && set.loadKg != null) stringResource(R.string.health_set_weight_reps, kg(set.loadKg), reps)
+            else if (reps == 1) stringResource(R.string.health_count_reps_one, reps) else stringResource(R.string.health_count_reps, reps)
+            val oneRm = Strength.epley(set.loadKg, set.reps)?.let(Strength::roundHalf)
+            val est = when {
+                oneRm != null -> kg(oneRm)
+                (set.reps ?: 0) > 12 && (set.loadKg ?: 0.0) > 0 -> stringResource(R.string.summary_one_rm_over_reps, 12)
+                else -> "—"
+            }
+            SummaryRow((i + 1).toString(), text, set.record, est)
         }
-        e.sets.filter { it.done }.forEachIndexed { i, set ->
-            HorizontalDivider(color = c.borderDefault)
-            Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text((i + 1).toString(), Modifier.width(56.dp), color = c.textPrimary, style = body)
-                Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    val reps = set.reps ?: 0
-                    val text = if (e.item.logType == LogType.WeightReps && set.loadKg != null) stringResource(R.string.health_set_weight_reps, kg(set.loadKg), reps)
-                    else if (reps == 1) stringResource(R.string.health_count_reps_one, reps) else stringResource(R.string.health_count_reps, reps)
-                    Text(text, color = c.textPrimary, style = body)
-                    if (set.record) MfpRecordPill(stringResource(R.string.health_record_badge))
+        val heads = listOf(stringResource(R.string.health_col_set), stringResource(R.string.summary_col_weight_reps), stringResource(R.string.summary_col1rm))
+        // rs-sets is an auto-layout table: each column gets its max-content width plus a share of the rest in proportion to it.
+        val measurer = rememberTextMeasurer()
+        val density = LocalDensity.current
+        fun w(text: String, style: TextStyle): Float = with(density) { measurer.measure(text, style).size.width.toDp().value }
+        val pill = w(recordLabel, MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Bold)) + 16 + 12 + 4 + w(" ", body)
+        val content = listOf(
+            maxOf(w(heads[0], small), rows.maxOfOrNull { w(it.index, body) } ?: 0f),
+            maxOf(w(heads[1], small), rows.maxOfOrNull { w(it.text, body) + if (it.record) pill else 0f } ?: 0f),
+            maxOf(w(heads[2], small), rows.maxOfOrNull { w(it.est, body) } ?: 0f),
+        )
+        BoxWithConstraints(Modifier.fillMaxWidth().padding(top = if (swapped) 12.dp else 8.dp)) {
+            val total = content.sum().coerceAtLeast(1f)
+            val widths = content.map { (it / total * maxWidth.value).dp }
+            Column {
+                Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                    Text(heads[0], Modifier.width(widths[0]), color = c.textSecondary, style = small)
+                    Text(heads[1], Modifier.width(widths[1]), color = c.textSecondary, style = small)
+                    Text(heads[2], Modifier.width(widths[2]), color = c.textSecondary, style = small, textAlign = TextAlign.End)
                 }
-                val oneRm = Strength.epley(set.loadKg, set.reps)?.let(Strength::roundHalf)
-                val est = when {
-                    oneRm != null -> kg(oneRm)
-                    (set.reps ?: 0) > 12 && (set.loadKg ?: 0.0) > 0 -> stringResource(R.string.summary_one_rm_over_reps, 12)
-                    else -> "—"
+                rows.forEach { r ->
+                    HorizontalDivider(color = c.borderDefault)
+                    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(r.index, Modifier.width(widths[0]), color = c.textPrimary, style = body)
+                        Row(Modifier.width(widths[1]), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(r.text, color = c.textPrimary, style = body)
+                            if (r.record) MfpRecordPill(recordLabel)
+                        }
+                        Text(r.est, Modifier.width(widths[2]), color = c.textPrimary, style = body, textAlign = TextAlign.End)
+                    }
                 }
-                Text(est, color = c.textPrimary, style = body, textAlign = TextAlign.End)
             }
         }
     }
 }
+
+private data class SummaryRow(val index: String, val text: String, val record: Boolean, val est: String)
 
 @Composable
 private fun BeforeSave(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
@@ -294,7 +333,7 @@ private fun BeforeSave(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
         )
         Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (ui.session.free) {
-                MfpCheckbox(stringResource(R.string.summary_save_as_new), ui.options.saveAsNewWorkout != null, vm::toggleSaveAsNew)
+                MfpCheckbox(stringResource(R.string.summary_save_as_new), ui.options.saveAsNewWorkout != null, vm::toggleSaveAsNew, description = stringResource(R.string.summary_save_as_new_help))
             } else {
                 val swap = ui.session.exercises.firstOrNull { it.origin == SessionOrigin.Swapped && it.swappedFrom != null }
                 MfpCheckbox(

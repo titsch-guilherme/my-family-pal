@@ -11,7 +11,7 @@ import java.time.LocalDate
 
 /**
  * The data of ExecucaoTreino and ResumoTreino on top of the family store (DEC-005): "Puxar 1" as the execution
- * prototype has it (Barra fixa, Remada curvada, Remada unilateral, Pullover com halter, Puxada na polia and the Rosca
+ * prototype has it (21 sets, three per exercise: Barra fixa, Remada curvada, Remada unilateral, Pullover com halter, Puxada na polia and the Rosca
  * direta + Tríceps corda superset), the Pullover with a pair of dumbbells (RF-SAU-EXECUCAO-007 C04 and the prototype),
  * the note of 2 December and the past sessions of the pull-up and the barbell curl.
  */
@@ -29,11 +29,11 @@ object SessionSeed {
         val pullover = item(PULLOVER, 12 to null, 12 to null, 12 to null, rest = 60).copy(equipment = Equipment.DUMBBELL_PAIR)
         workouts[PULL1] = pull1.copy(
             exercises = listOf(
-                item(PULL_UP, 6 to null, 5 to null, 5 to null, 5 to null, rest = 120),
-                item(BENT_ROW, 10 to 50.0, 10 to 50.0, 10 to 50.0, 10 to 50.0),
+                item(PULL_UP, 6 to null, 5 to null, 5 to null, rest = 120),
+                item(BENT_ROW, 10 to 50.0, 10 to 50.0, 10 to 50.0),
                 item(ONE_ARM_ROW, 12 to 24.0, 12 to 24.0, 12 to 24.0),
                 pullover,
-                item(PULLDOWN, 10 to 50.0, 10 to 50.0, 10 to 50.0, 10 to 50.0),
+                item(PULLDOWN, 10 to 50.0, 10 to 50.0, 10 to 50.0),
                 item(CURL, 12 to 25.0, 10 to 25.0, 10 to 25.0, rest = 60, group = 1),
                 item(ROPE, 12 to 18.0, 12 to 18.0, 12 to 18.0, group = 1),
             ),

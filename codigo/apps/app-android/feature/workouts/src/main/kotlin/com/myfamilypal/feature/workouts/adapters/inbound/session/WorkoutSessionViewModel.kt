@@ -32,7 +32,11 @@ sealed interface SessionOverlay {
     data class History(val sessions: List<ExerciseSession>) : SessionOverlay
     /** Forgotten session (6 h without activity, RN-SAU-EXECUCAO-010). */
     data object Resume : SessionOverlay
-    data class Picker(val swap: Boolean, val query: String = "") : SessionOverlay
+    /**
+     * "Trocar só hoje" (suggestions with the same muscles, then "Buscar outro exercício" opens the search) or "Adicionar
+     * exercício depois deste" (the search) — ExecucaoTreino `trocarNaHora` and `adicionarNaHora`.
+     */
+    data class Picker(val swap: Boolean, val query: String = "", val searching: Boolean = !swap) : SessionOverlay
     data class Note(val text: String) : SessionOverlay
     /** Correct a logged set, or remove one still to do (RN-SAU-EXECUCAO-002 C07, -003 C02). */
     data class EditSet(val exercise: Int, val set: Int, val load: String, val reps: String) : SessionOverlay
@@ -277,6 +281,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     fun skipExercise() = ui?.let { u -> apply { sessions.skip(it, u.session.current) } }
 
     fun openPicker(swap: Boolean) = edit { it.copy(overlay = SessionOverlay.Picker(swap)) }
+    fun searchOther() = edit { u -> (u.overlay as? SessionOverlay.Picker)?.let { u.copy(overlay = it.copy(searching = true)) } ?: u }
     fun search(query: String) = edit { u -> (u.overlay as? SessionOverlay.Picker)?.let { u.copy(overlay = it.copy(query = query)) } ?: u }
 
     /** The exercise chosen in the picker: swapped for today only, or added after the current one (RN-SAU-EXECUCAO-005/-006). */

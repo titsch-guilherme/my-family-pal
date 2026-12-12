@@ -48,12 +48,12 @@ class RfSauExecucao007Test {
     fun `(RF-SAU-EXECUCAO-007) C03 Séries não feitas`() = runTest {
         val w = SessionWorld()
         var s = w.start(PULL1)
-        for (i in 0..4) s = w.logAll(s, i)
+        for (i in 0..5) s = w.logAll(s, i)
         val vm = summaryVm(w)
         vm.open(s)
-        assertEquals(SummaryDialog.Incomplete, vm.ui!!.dialog, "\"Concluir com 18 de 24 séries?\"")
-        assertEquals(18 to 24, vm.ui!!.summary.doneSets to vm.ui!!.summary.totalSets)
-        assertEquals(listOf("Rosca direta", "Tríceps corda"), vm.ui!!.summary.unfinished)
+        assertEquals(SummaryDialog.Incomplete, vm.ui!!.dialog, "\"Concluir com 18 de 21 séries?\"")
+        assertEquals(18 to 21, vm.ui!!.summary.doneSets to vm.ui!!.summary.totalSets)
+        assertEquals(listOf("Tríceps corda"), vm.ui!!.summary.unfinished, "\"Faltam Tríceps corda.\"")
     }
 
     @Test

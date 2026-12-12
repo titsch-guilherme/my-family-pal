@@ -35,6 +35,10 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.myfamilypal.feature.workouts.R
+import com.myfamilypal.core.designsystem.components.MfpGlyphs
+import com.myfamilypal.core.designsystem.components.MfpIconButton
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.components.MfpMuscle
 import com.myfamilypal.core.designsystem.components.MfpMuscleLevel
@@ -77,9 +81,13 @@ internal fun restClock(seconds: Int): String = "%02d:%02d".format(seconds / 60, 
 
 /** "terça, 8 de dezembro". */
 @Composable
-internal fun weekdayDate(date: LocalDate): String =
-    DateFormat.getInstanceForSkeleton("EEEEdMMMM", appLocale()).apply { timeZone = android.icu.util.TimeZone.GMT_ZONE }
+internal fun weekdayDate(date: LocalDate): String {
+    val locale = appLocale()
+    val text = DateFormat.getInstanceForSkeleton("EEEEdMMMM", locale).apply { timeZone = android.icu.util.TimeZone.GMT_ZONE }
         .format(Date.from(date.atStartOfDay(ZoneId.of("UTC")).toInstant()))
+    // The prototypes write the weekday as spoken ("terça, 8 de dezembro"); ICU's wide form is "terça-feira".
+    return if (locale.language == "pt") text.replace("-feira", "") else text
+}
 
 /** "19:10". */
 @Composable
@@ -128,7 +136,11 @@ internal fun BoxScope.ContainedSheet(title: String?, onDismiss: () -> Unit, cont
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Box(Modifier.align(Alignment.CenterHorizontally).size(width = 36.dp, height = 4.dp).background(c.borderControl, CircleShape))
-        if (title != null) Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.padding(top = 4.dp).semantics { heading() })
+        // mfp-sheet__header: the title and the Fechar icon button (DIV-031).
+        if (title != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.weight(1f).semantics { heading() })
+            MfpIconButton(MfpGlyphs.Close, stringResource(R.string.common_close), onDismiss)
+        }
         content()
     }
 }

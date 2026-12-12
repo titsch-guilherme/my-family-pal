@@ -98,6 +98,13 @@ import com.myfamilypal.feature.workouts.adapters.inbound.lower
 import com.myfamilypal.feature.workouts.adapters.inbound.number
 import com.myfamilypal.feature.workouts.adapters.inbound.setsLine
 import com.myfamilypal.feature.workouts.adapters.inbound.shortDate
+import com.myfamilypal.feature.workouts.adapters.inbound.Overline
+import com.myfamilypal.feature.workouts.adapters.inbound.SearchField
+import com.myfamilypal.feature.workouts.adapters.inbound.joinedList
+import com.myfamilypal.feature.workouts.domain.ExerciseSearch
+import com.myfamilypal.feature.workouts.domain.Exercise
+import com.myfamilypal.core.designsystem.components.MfpDividedList
+import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
 import com.myfamilypal.feature.workouts.domain.LogType
@@ -520,7 +527,10 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             body = stringResource(
                 R.string.session_resume_body,
                 s.workoutName.ifEmpty { stringResource(R.string.workouts_free_workout) },
-                stringResource(R.string.session_yesterday_at, hourMinute(s.lastActivityAt, java.time.ZoneId.systemDefault())),
+                java.time.ZoneId.systemDefault().let { zone ->
+                    val sameDay = s.lastActivityAt.atZone(zone).toLocalDate() == ui.now.atZone(zone).toLocalDate()
+                    stringResource(if (sameDay) R.string.session_today_at else R.string.session_yesterday_at, hourMinute(s.lastActivityAt, zone))
+                },
                 s.doneSets,
                 s.totalSets,
             ),
@@ -530,16 +540,42 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             onDismiss = vm::discardForgotten,
             dismissOnScrim = false,
         )
-        is SessionOverlay.Picker -> ContainedSheet(if (o.swap && e != null) stringResource(R.string.workouts_swap_sheet_title, e.item.name) else stringResource(R.string.workouts_add_exercise), vm::close) {
-            MfpField(stringResource(R.string.exercises_search_label), o.query, vm::search, placeholder = stringResource(R.string.exercises_search_placeholder), kind = MfpFieldKind.Text)
-            val all = ui.catalog?.exercises.orEmpty()
-            val q = o.query.trim().lowercase()
-            val list = all.filter { x ->
-                (q.isEmpty() || x.name.lowercase().contains(q)) && (!o.swap || e == null || (x.id != e.item.exerciseId && x.primaryMuscles.any { it in e.item.primaryMuscles }))
-            }.take(12)
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                list.forEach { x -> SheetAction(exerciseGlyph(x.equipment, x.logType), x.name, ui.catalog?.vocabulary?.let { v -> x.primaryMuscles.joinToString(", ") { v.muscle(it) } }) { vm.pick(x) } }
+        is SessionOverlay.Picker -> ContainedSheet(if (o.swap && e != null) stringResource(R.string.workouts_swap_sheet_title, e.item.name) else stringResource(R.string.session_add_after), vm::close) {
+            val catalog = ui.catalog
+            val v = catalog?.vocabulary
+            val all = catalog?.exercises.orEmpty()
+            val inWorkout = s.exercises.map { it.item.exerciseId }.toSet()
+            val current = e?.let { x -> all.firstOrNull { it.id == x.item.exerciseId } }
+            val body = if (o.swap) stringResource(R.string.session_swap_today_help) + ". " + stringResource(R.string.workouts_swap_help)
+            else stringResource(R.string.session_add_after_help, e?.item?.name.orEmpty())
+            Text(body, color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp))
+            val list = if (o.searching) {
+                SearchField(o.query, vm::search, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder))
+                val q = o.query.trim().lowercase()
+                all.filter { x -> x.active && x.id !in inWorkout && (q.isEmpty() || x.name.lowercase().contains(q)) }.take(12)
+            } else {
+                if (current != null && v != null) Overline(stringResource(R.string.exercises_same_muscles, joinedList(current.primaryMuscles.map { lower(v.muscle(it)) })))
+                if (current == null) emptyList() else ExerciseSearch.swapSuggestions(all, current, inWorkout).take(3)
             }
+            if (list.isNotEmpty() && v != null) {
+                MfpDividedList(items = list.map { x ->
+                    {
+                        MfpListItem(
+                            title = x.name,
+                            meta = pickerMeta(x, v),
+                            divided = true,
+                            // ex-art at 44 dp: the glyph on the module tile, as the head of the screen.
+                            leading = {
+                                Box(Modifier.size(44.dp).background(c.moduleSaudeBg, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
+                                    Icon(exerciseGlyph(x.equipment, x.logType), contentDescription = null, tint = c.moduleSaudeFg, modifier = Modifier.size(40.dp))
+                                }
+                            },
+                            onClick = { vm.pick(x) },
+                        )
+                    }
+                })
+            }
+            if (o.swap && !o.searching) MfpButton(stringResource(R.string.workouts_search_other), vm::searchOther, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline, icon = MfpHealthGlyphs.Search)
         }
         is SessionOverlay.Note -> ContainedSheet(e?.item?.name?.let { stringResource(R.string.health_join_dot, stringResource(R.string.health_note), it) }, vm::close) {
             MfpField(stringResource(R.string.health_note), o.text, vm::editNote, maxLength = SessionRules.NOTE_MAX, onSubmit = vm::saveNote)
@@ -562,3 +598,10 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
     }
 }
 
+/** "Costas · bíceps · cabo": primary muscles, secondary muscles and the equipment (the lists of the in-session sheets). */
+@Composable
+private fun pickerMeta(x: Exercise, v: ExerciseVocabulary): String {
+    val primary = x.primaryMuscles.mapIndexed { i, m -> if (i == 0) v.muscle(m) else lower(v.muscle(m)) }.joinToString(", ")
+    val secondary = x.secondaryMuscles.map { lower(v.muscle(it)) }.joinToString(", ")
+    return listOf(primary, secondary, lower(v.equipment(x.equipment))).filter { it.isNotEmpty() }.joinToString(DOT)
+}
