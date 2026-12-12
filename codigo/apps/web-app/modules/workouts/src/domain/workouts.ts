@@ -148,6 +148,8 @@ export interface Plan {
   readonly days?: ReadonlyArray<PlanDay>;
   /** Structure model (RF-SAU-TREINO-010): positions in order, null = rest. */
   readonly cycle?: ReadonlyArray<{ readonly workoutId: string | null }>;
+  /** Who built the plan ("montado por Guilherme" for a dependent's plan); not in QRY-GetWorkoutPlan v1. */
+  readonly createdBy?: string | null;
 }
 
 export interface PlanView {
