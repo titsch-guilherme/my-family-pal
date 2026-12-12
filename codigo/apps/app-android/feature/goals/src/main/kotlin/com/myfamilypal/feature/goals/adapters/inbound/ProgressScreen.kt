@@ -156,7 +156,7 @@ private fun ProgressScreen(vm: ProgressViewModel, s: HealthSnapshot, snackbar: S
     }
 
     when (val sh = sheet) {
-        is ProgressSheet.Record -> RecordSheet(vm, sh, metric, goal ?: vm.activeGoals(s).firstOrNull(), busy)
+        is ProgressSheet.Record -> RecordSheet(vm, sh, metric, goal ?: vm.activeGoals(s).firstOrNull(), busy, s.today)
         is ProgressSheet.Entry -> EntrySheet(vm, s, sh, metric, busy)
         null -> Unit
     }
@@ -400,7 +400,7 @@ private fun entryErrors(vm: ProgressViewModel, form: EntryForm): Pair<String?, S
 }
 
 @Composable
-private fun RecordSheet(vm: ProgressViewModel, sheet: ProgressSheet.Record, metric: Metric, goal: Goal?, busy: Boolean) {
+private fun RecordSheet(vm: ProgressViewModel, sheet: ProgressSheet.Record, metric: Metric, goal: Goal?, busy: Boolean, today: java.time.LocalDate) {
     val (valueError, dateError) = entryErrors(vm, sheet.form)
     val name = metricLabel(metric)
     MfpSheet(onDismiss = vm::closeSheet, dimBehind = false, title = stringResource(R.string.progress_record_measure, name.withoutUnitSuffix().lowerFirst(locale())), closeLabel = stringResource(R.string.common_close)) {
@@ -422,6 +422,9 @@ private fun RecordSheet(vm: ProgressViewModel, sheet: ProgressSheet.Record, metr
                 onValueChange = { d -> vm.updateForm { it.copy(date = d) } },
                 error = dateError,
                 dismissLabel = stringResource(R.string.common_cancel),
+                today = today,
+                todayLabel = stringResource(R.string.goals_date_today),
+                yesterdayLabel = stringResource(R.string.goals_date_yesterday),
             )
             MfpField(
                 label = stringResource(R.string.health_note),
@@ -470,6 +473,9 @@ private fun EntrySheet(vm: ProgressViewModel, s: HealthSnapshot, sheet: Progress
             onValueChange = { d -> vm.updateForm { it.copy(date = d) } },
             error = dateError,
             dismissLabel = stringResource(R.string.common_cancel),
+            today = s.today,
+            todayLabel = stringResource(R.string.goals_date_today),
+            yesterdayLabel = stringResource(R.string.goals_date_yesterday),
         )
         if (!sheet.initial) {
             MfpField(
